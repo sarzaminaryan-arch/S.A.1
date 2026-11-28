@@ -36,16 +36,16 @@ MIN_WORDS = 700
 # خوشه‌ای را نگه می‌دارد). `todo` یعنی دست‌نخورده؛ `draft` یعنی بستهٔ ساخت در
 # outbox آماده است و منتظر تأیید انتشار؛ `done` یعنی منتشر شده.
 STATUS = {
-    "hamedan": "draft",
-    "yazd": "draft",
-    "lahijan": "draft",
-    "astara": "draft",
-    "baneh": "draft",
-    "malayer": "draft",
-    "nahavand": "draft",
-    "shahreza": "draft",
-    "boyer-ahmad": "draft",
-    "talesh": "draft",
+    "hamedan": "done",
+    "yazd": "done",
+    "lahijan": "done",
+    "astara": "done",
+    "baneh": "done",
+    "malayer": "done",
+    "nahavand": "done",
+    "shahreza": "done",
+    "boyer-ahmad": "done",
+    "talesh": "done",
 }
 
 # یادداشت‌هایی که دادهٔ worklist نمی‌داند و باید با چشمِ انسان ثبت شود.
