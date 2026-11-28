@@ -13,13 +13,22 @@
 3. **گارد:** `tools/ops/test_probe_urls.py` (۹ تست) به job `guards` در `build-gates.yml` افزوده شد.
 4. **حافظه:** `hot.md`، `roadmap.md`، `log.md` به‌روز شد (قانون ۳ آذر ۱۴۰۵).
 
-## سه پچ آمادهٔ اجرا (اعمال نشده — عمدی)
+## نتیجهٔ راستی‌آزمایی زنده (`site-probe` run `46158517398`, ۳۶ آدرس)
+
+- **۱۵ ردیف فصل + ۱۲ برچسب + ۷ نویسنده: کهنه** — صفحه‌های زنده `index, follow` دارند؛ **هیچ تغییری در `inc/seo.php` لازم نیست**.
+- **`/city-contrib/` به `/blog/` کنونیکال می‌شود** (باگ تأییدشده) و ۷۰ نسخهٔ `?city=` بی‌کنونیکال‌اند.
+- `/policy/`، `/season/spring/page/43/`، `/category/camping-survival/page/7/`: **۴۰۴ تأیید شد**.
+- آرشیو نویسنده **کنونیکال ندارد** (`is_author()` در `sa_seo_canonical()` نیست).
+- سقف ۱۰ annotation گیت‌هاب در اجرای اول ۱۶ آدرس را حذف کرد → `ANNOTATION_CHUNK=6` + تست.
+
+## پچ‌های آمادهٔ اجرا (اعمال نشده — عمدی)
 
 | # | فایل | تغییر | اثر |
 |---|---|---|---|
-| ۱ | `inc/entity-bars.php:509` | شرط ۳۰۱ صفحه‌بندی به `travel_season` و `category` گسترش یابد | ۲۹ ردیف ۴۰۴ + ۱۵ ردیف noindex |
+| ۱ | `inc/entity-bars.php:509` | شرط ۳۰۱ صفحه‌بندی به `travel_season` و `category` گسترش یابد | ۲۶ ردیف ۴۰۴ فصل + ۳ ردیف دسته |
 | ۲ | `inc/guide-hub.php:121` | `is_category()` هم `post_type` را `sa_guide_types()` کند | فهرست خالی دستهٔ ۶۷راهنمایی + ۳ ردیف ۴۰۴ |
-| ۳ | `inc/seo.php:481` | کنونیکال مسیر مجازی بدون `?city` | ۷۰ ردیف تکراری |
+| ۳ | `inc/seo.php:465` | شرط `sa_experience_form` **پیش از** شاخهٔ `is_home` → `home_url('/city-contrib/')` | ۷۰ ردیف تکراری + کنونیکال غلط |
+| ۴ | `inc/seo.php:481` | شاخهٔ `is_author()` با `get_author_posts_url()` + منطق `page/N` | کنونیکال آرشیو نویسنده |
 
 دلیل تعویق: سندباکس PHP ندارد (تست‌ها فقط در CI)، و تصمیم‌های ۳۰۱/noindex سند و مالک دارند.
 

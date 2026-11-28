@@ -20,9 +20,18 @@ crawled-not-indexed=۳۲ · duplicate-canonical=۷۰ · discovered=۱۱۰.
 (`single-city.php:317` و `single-attraction.php:110` با `number_format_i18n`).
 
 **کار انجام‌شده در مخزن:** `tools/ops/probe_urls.py` حالا متای `robots` و `canonical` را می‌خواند و ۱۱ نمونهٔ
-تازه از خانواده‌های همین گزارش را می‌زند؛ گارد `tools/ops/test_probe_urls.py` (۹ تست سبز) به job `guards` در
-`build-gates.yml` افزوده شد. **قدم بعد:** `gh workflow run site-probe.yml` برای راستی‌آزمایی منبع noindex فصل/نویسنده،
-پیش از هر تغییر در `inc/seo.php`.
+تازه از خانواده‌های همین گزارش را می‌زند؛ گارد `tools/ops/test_probe_urls.py` (۱۱ تست سبز) به job `guards` در
+`build-gates.yml` افزوده شد. **در همین نشست اجرا شد:** `site-probe` run `46158517398` (۳۶ آدرس با کد وضعیت + robots + canonical).
+
+**نتیجهٔ راستی‌آزمایی زنده (سه فرض رد شد، دو باگ تأیید شد):**
+- **۱۵ ردیف noindex فصل + ۱۲ برچسب + ۷ نویسنده همه کهنه‌اند** — صفحه‌های زنده `index, follow` دارند.
+  یعنی **هیچ‌کدام نباید در `inc/seo.php` «رفع» شوند** (خطر خراب‌کردن رفتار سالم).
+- **`/city-contrib/` خودش را به `/blog/` کنونیکال می‌کند** (`is_home()` + `page_for_posts` در `inc/seo.php:477-479`)
+  و ۷۰ نسخهٔ `?city=` هیچ کنونیکالی ندارند. پچ درست: شرط `sa_experience_form` **پیش از** شاخهٔ `is_home`.
+- `/policy/` و `/season/spring/page/43/` و `/category/.../page/7/` همه **۴۰۴ تأیید شدند**.
+- آرشیو نویسنده **کنونیکال ندارد** (`is_author()` در `sa_seo_canonical()` نیست) — پچ کوچک بخش ۵.۴.
+- گارد تازه در اجرای `46158353326` با chunk=3 شانزده آدرس آخر را از دست داد (سقف ۱۰ annotation در گیت‌هاب)؛
+  با `ANNOTATION_CHUNK=6` و تست تازه رفع و در اجرای دوم تأیید شد.
 
 **دروازهٔ شهرستان (دادهٔ ۲۴ نوامبر، ۴۸۴ شهر):** ۳۵۴ index / ۱۱۳ no_places / ۱۷ low_depth. از ۸۲ ردیف noindex گوگل:
 ۵ اکنون indexable (کهنه)، ۶۳ `no_places` با ≥۷۰۰ واژه، ۱۲ `low_depth` با ۶۳۷–۶۹۸ واژه. **`bushehr` (مادر خوشهٔ #30)
