@@ -87,7 +87,8 @@ function update_option( $name, $value, $autoload = null ) {
 	$GLOBALS['t']['options'][ $name ] = $value;
 	return true;
 }
-function sa_entities() {
+function get_post_types( $args = array(), $output = 'names' ) {
+	unset( $args, $output );
 	return $GLOBALS['t']['entities'];
 }
 function flush_rewrite_rules( $hard = true ) {
@@ -97,11 +98,12 @@ function flush_rewrite_rules( $hard = true ) {
 	if ( ! empty( $GLOBALS['t']['rebuild_on_flush'] ) ) {
 		$rules = array();
 		foreach ( $GLOBALS['t']['entities'] as $entity ) {
-			if ( empty( $entity['url_base'] ) || ( isset( $entity['status'] ) && 'active' !== $entity['status'] ) ) {
+			if ( empty( $entity->public ) ) {
 				continue;
 			}
-			$base                   = $entity['url_base'];
-			$rules[ $base . '/?$' ] = 'index.php?post_type=' . $base;
+			$base                     = $entity->rewrite['slug'];
+			$rules[ $base . '/?$' ]   = 'index.php?post_type=' . $base;
+			$rules[ $base . '/([^/]+)/?$' ] = 'index.php?' . $base . '=$matches[1]';
 		}
 		$GLOBALS['t']['options']['rewrite_rules'] = $rules;
 	}
@@ -130,12 +132,21 @@ function do_action( $hook ) {
 
 require SA_CHILD_DIR . 'inc/rewrite-heal.php';
 
-// سه موجودیت فعال + یکی غیرفعال که نباید قاعده اش لازم شمرده شود.
+// شکلِ واقعیِ خروجیِ get_post_types( array(), 'objects' ):
+// سه نوع عمومی + یکی غیرعمومی که قاعده نمی‌خواهد.
+function sa_rwh_type( $slug, $public = true, $has_archive = true ) {
+	$o               = new stdClass();
+	$o->public       = $public;
+	$o->has_archive  = $has_archive ? $slug : false;
+	$o->rewrite      = array( 'slug' => $slug, 'with_front' => false );
+	return $o;
+}
+
 $GLOBALS['t']['entities'] = array(
-	'province'      => array( 'status' => 'active', 'url_base' => 'province' ),
-	'city'          => array( 'status' => 'active', 'url_base' => 'city' ),
-	'attraction'    => array( 'status' => 'active', 'url_base' => 'attraction' ),
-	'accommodation' => array( 'status' => 'reserved', 'url_base' => 'accommodation' ),
+	'province'      => sa_rwh_type( 'province' ),
+	'city'          => sa_rwh_type( 'city' ),
+	'attraction'    => sa_rwh_type( 'attraction' ),
+	'accommodation' => sa_rwh_type( 'accommodation', false, false ), // غیرعمومی
 );
 
 $good_rules = array(
@@ -221,14 +232,29 @@ $GLOBALS['t']['options'] = array(); // کهنه
 sa_heal_rewrite_rules();
 sa_rwh_assert( 0 === $GLOBALS['t']['flushes'], 'در حال نصب، دست به قاعده‌ها نمی‌زنیم' );
 
-// ---- 7) entity without url_base is ignored (no PHP notice, no false stale) ----
-$GLOBALS['t']['installing'] = false;
-$GLOBALS['t']['entities']['region'] = array( 'status' => 'active' );
+// ---- 7) نوعِ غیرعمومی (بدون rewrite) قاعده لازم ندارد ----
+$GLOBALS['t']['installing']    = false;
+$GLOBALS['t']['transients']    = array();
+$GLOBALS['t']['rebuild_on_flush'] = true;
+$GLOBALS['t']['entities']['private_thing'] = sa_rwh_type( 'private-thing', false, false );
 $GLOBALS['t']['options'] = array(
 	'permalink_structure' => '/%postname%/',
 	'rewrite_rules'       => $good_rules,
 );
 $GLOBALS['t']['options']['sa_rewrite_fingerprint'] = sa_rewrite_fingerprint();
-sa_rwh_assert( false === sa_rewrite_rules_stale(), 'موجودیت بدون نامک پایه، قاعده نمی‌خواهد' );
+sa_rwh_assert( false === sa_rewrite_rules_stale(), 'نوع غیرعمومی قاعده لازم ندارد' );
+
+// ---- 8) قاعدهٔ آرشیو هست ولی تک‌نوشته نه ⇒ کهنه (باگ واقعی سایت) ----
+$no_single = array(
+	'province/?$'      => 'index.php?post_type=province',
+	'city/?$'          => 'index.php?post_type=city',
+	'attraction/?$'    => 'index.php?post_type=attraction',
+);
+$GLOBALS['t']['options']['rewrite_rules'] = $no_single;
+$GLOBALS['t']['options']['sa_rewrite_fingerprint'] = sa_rewrite_fingerprint();
+sa_rwh_assert(
+	true === sa_rewrite_rules_stale(),
+	'آرشیو باشد ولی تک‌نوشته نباشد ⇒ کهنه (همان ۴۰۴ واقعی سایت: /province/tehran/)'
+);
 
 echo "\nهمهٔ آزمون‌های rewrite-heal قبول شدند.\n";
