@@ -78,6 +78,29 @@ class PathCoverageTests(unittest.TestCase):
         paths = [p for _, p in probe.PATHS]
         self.assertEqual(len(paths), len(set(paths)), "duplicate probe path")
 
+    def test_annotations_fit_the_github_limit(self):
+        """GitHub keeps only 10 annotations per step — the whole table must fit.
+
+        2026-11-28: chunk=3 gave 16 lines and my newest 16 paths were dropped
+        silently, so the robots/canonical evidence for /author/, /ostan/,
+        /city/bushehr-city/ and /city-contrib/?city never reached the run.
+        """
+        import math
+
+        lines = math.ceil(len(probe.PATHS) / probe.ANNOTATION_CHUNK)
+        self.assertLessEqual(
+            lines,
+            probe.ANNOTATION_MAX_LINES,
+            f"{len(probe.PATHS)} paths / {probe.ANNOTATION_CHUNK} per annotation = {lines} lines",
+        )
+        self.assertLessEqual(probe.ANNOTATION_MAX_LINES, 10, "GitHub's per-step cap is 10 annotations")
+
+    def test_annotation_lines_carry_robots_and_canonical(self):
+        """The reader that replaces missing logs must not lose the two tags."""
+        source = (ROOT / "tools/ops/probe_urls.py").read_text(encoding="utf-8")
+        self.assertIn("[robots:", source)
+        self.assertIn("[canon:", source)
+
     def test_probe_is_read_only(self):
         source = (ROOT / "tools/ops/probe_urls.py").read_text(encoding="utf-8")
         for forbidden in ("POST", "PUT", "DELETE", "PATCH", "data=", ".write("):

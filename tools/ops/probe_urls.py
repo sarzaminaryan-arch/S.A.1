@@ -70,6 +70,11 @@ PATHS = [
     ("تکرار city-contrib با ?city", "/city-contrib/?city=%D8%AA%D9%87%D8%B1%D8%A7%D9%86"),
 ]
 
+# چند آدرس در هر annotation؛ باید ANNOTATION_MAX_LINES خط یا کمتر بدهد (تست قفل می‌کند).
+# GitHub به‌ازای هر step فقط ۱۰ annotation نگه می‌دارد، پس ۴۶ آدرس با chunk=6 → ۸ خط.
+ANNOTATION_CHUNK = 6
+ANNOTATION_MAX_LINES = 10
+
 SIGNATURES = [
     (r"critical error|There has been a critical error", "خطای مرگبار PHP (critical error)"),
     (r"Access to this resource on the server is denied", "۴۰۳ سی‌پنل/mod_security"),
@@ -197,7 +202,9 @@ def main(argv=None) -> int:
     # می‌کنیم (هر خط چند آدرس).
     if args.annotations:
         pairs = list(zip(PATHS, rows))
-        chunk = 3
+        # GitHub هر step را به ۱۰ annotation محدود می‌کند؛ در ۲۰۲۶-۱۱-۲۸ با
+        # chunk=3 فقط ۳۰ آدرس اول قابل خواندن بود و ۱۶ آدرس آخر بی‌صدا حذف شد.
+        chunk = ANNOTATION_CHUNK
         for i in range(0, len(pairs), chunk):
             part = pairs[i : i + chunk]
             bits = []
