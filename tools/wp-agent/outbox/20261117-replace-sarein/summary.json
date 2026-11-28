@@ -2,14 +2,16 @@
  {
   "id": 142,
   "slug": "sarein",
-  "words_after": 941,
+  "words_after": 1586,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food"
   ],
   "ok": true,
   "fa_lint": []

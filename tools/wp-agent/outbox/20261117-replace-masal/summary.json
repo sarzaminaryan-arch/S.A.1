@@ -2,14 +2,16 @@
  {
   "id": 466,
   "slug": "masal",
-  "words_after": 998,
+  "words_after": 1701,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food"
   ],
   "ok": true,
   "fa_lint": []
