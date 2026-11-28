@@ -44,7 +44,7 @@
  "sa_access_air": "از فرودگاه رشت با خودرو به غرب گیلان.",
  "sa_map_zoom": "10",
  "sa_schema_contained_in": "https://sarzaminaryan.ir/province/gilan/",
- "sa_schema_sameas": "[\"https://fa.wikipedia.org/wiki/شهرستان_تالش\"]",
+ "sa_schema_sameas": [],
  "sa_cty_rural_districts": "11",
  "sa_cty_poi_recreation": "بازار سوباتان | بافت ییلاق | برای خرید از مغازه‌ها از گذر آبادی بروید، نه از حیاط کلبه‌ها.",
  "sa_cty_poi_keys": "heritage\nnature\nrecreation\noffbeat"
