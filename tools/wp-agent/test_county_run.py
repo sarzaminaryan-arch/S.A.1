@@ -129,11 +129,12 @@ def check_thin_queue() -> None:
     ranks = [r["rank"] for r in rows]
     assert ranks == sorted(ranks), "ترتیب صف باید rank صعودی باشد"
 
-    head = [r["slug"] for r in rows[:16]]
+    head = [r["slug"] for r in rows[:20]]
     assert head == [
         "hamedan", "yazd", "lahijan", "astara", "baneh", "malayer",
         "nahavand", "shahreza", "boyer-ahmad", "talesh", "masal",
-        "sarein", "sirjan", "rafsanjan", "jiroft", "bam",
+        "sarein", "sirjan", "rafsanjan", "jiroft", "bam", "tuyserkan",
+        "asadabad", "kabutarahang", "bahar",
     ], head
 
     # ردیفِ بی‌اندازه در صف نمی‌آید — آستانه با حدس دور زده نمی‌شود
@@ -143,9 +144,13 @@ def check_thin_queue() -> None:
     # `thin --next` اولین ردیفِ «todo» را می‌دهد؛ ردیفی که بستهٔ ساختش آماده است
     # نباید دوباره پیشنهاد شود.
     todo = [r["slug"] for r in rows if r["status"] == "todo"]
-    assert todo and todo[0] == "masal", todo[:3]
-    assert [r["slug"] for r in rows[:10]] == ["hamedan", "yazd", "lahijan", "astara", "baneh", "malayer", "nahavand", "shahreza", "boyer-ahmad", "talesh"], rows[:10]
-    assert all(r["status"] == "done" for r in rows[:10]), rows[:10]
+    assert todo and todo[0] == "golpayegan", todo[:3]
+    assert [r["slug"] for r in rows[:20]] == [
+        "hamedan", "yazd", "lahijan", "astara", "baneh", "malayer", "nahavand",
+        "shahreza", "boyer-ahmad", "talesh", "masal", "sarein", "sirjan",
+        "rafsanjan", "jiroft", "bam", "tuyserkan", "asadabad", "kabutarahang",
+        "bahar"], rows[:20]
+    assert all(r["status"] == "done" for r in rows[:20]), rows[:20]
     doc = (ROOT / "docs/live-site/county-rewrite-queue-2026-11-28.md").read_text(encoding="utf-8")
     assert "hamedan" in doc, "سند صف نامکِ سرِ صف را ندارد"
     assert "۶۹۴" in doc, "واژهٔ همدان در سند نیست"
