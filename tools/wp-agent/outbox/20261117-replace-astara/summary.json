@@ -1,0 +1,20 @@
+[
+ {
+  "id": 463,
+  "slug": "astara",
+  "words_after": 1634,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
