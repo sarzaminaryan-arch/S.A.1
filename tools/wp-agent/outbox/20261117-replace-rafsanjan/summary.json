@@ -1,0 +1,19 @@
+[
+ {
+  "id": 491,
+  "slug": "rafsanjan",
+  "words_after": 1437,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
