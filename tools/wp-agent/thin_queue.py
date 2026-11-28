@@ -46,6 +46,16 @@ STATUS = {
     "shahreza": "done",
     "boyer-ahmad": "done",
     "talesh": "done",
+    "masal": "done",
+    "sarein": "done",
+    "sirjan": "done",
+    "rafsanjan": "done",
+    "jiroft": "done",
+    "bam": "done",
+    "tuyserkan": "done",
+    "asadabad": "done",
+    "kabutarahang": "done",
+    "bahar": "done",
 }
 
 # یادداشت‌هایی که دادهٔ worklist نمی‌داند و باید با چشمِ انسان ثبت شود.
