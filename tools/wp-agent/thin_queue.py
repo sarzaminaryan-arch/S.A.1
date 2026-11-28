@@ -38,6 +38,7 @@ MIN_WORDS = 700
 STATUS = {
     "hamedan": "draft",
     "yazd": "draft",
+    "lahijan": "draft",
 }
 
 # یادداشت‌هایی که دادهٔ worklist نمی‌داند و باید با چشمِ انسان ثبت شود.
