@@ -96,6 +96,7 @@ def probe(url: str) -> dict:
             out["bytes"] = len(body)
             out["sign"] = [label for pat, label in SIGNATURES if re.search(pat, body, re.I)]
             out["title"] = _title(body)
+            out["raw"] = body
     except urllib.error.HTTPError as exc:
         body = exc.read(400_000).decode("utf-8", "replace") if exc.fp else ""
         out["status"] = exc.code
