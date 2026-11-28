@@ -314,7 +314,7 @@ while ( have_posts() ) :
 								<div class="bg-surface p-3 rounded-xl border border-line/80 flex items-center justify-between gap-2 flex-wrap">
 									<dt class="text-muted text-xs font-mono">04 // مختصات و ارتفاع</dt>
 									<dd class="font-bold text-ink text-left">
-										<span class="font-mono text-xs text-petrol"><?php echo esc_html( number_format_i18n( (float) $sa_get( 'lat' ), 4 ) . '° N, ' . number_format_i18n( (float) $sa_get( 'lng' ), 4 ) . '° E' ); ?></span>
+										<span class="font-mono text-xs text-petrol"><?php echo esc_html( function_exists( 'sa_coord_pair_label' ) ? sa_coord_pair_label( $sa_get( 'lat' ), $sa_get( 'lng' ) ) : ( number_format( (float) $sa_get( 'lat' ), 4, '.', '' ) . '° N, ' . number_format( (float) $sa_get( 'lng' ), 4, '.', '' ) . '° E' ) ); ?></span>
 										<?php if ( $sa_get( 'elevation_m' ) ) : ?>
 											<span class="text-xs font-normal text-muted mr-1.5"><?php echo esc_html( '| ارتفاع ' . sa_2026_num( $sa_get( 'elevation_m' ) ) . ' متر' ); ?></span>
 										<?php endif; ?>

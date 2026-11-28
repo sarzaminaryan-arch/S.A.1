@@ -504,17 +504,87 @@ function sa_entity_bars_query( $query ) {
 add_action( 'pre_get_posts', 'sa_entity_bars_query', 20 );
 
 /**
- * Old paginated URLs of those archives (/province/page/2/) → the archive itself.
+ * Old paginated URLs of the directory archives → the archive itself.
+ *
+ * `/province/page/2/` and `/city/page/2/` list nothing extra (both archives are
+ * rendered whole, `posts_per_page = -1`), so a deep page used to answer 404.
+ *
+ * v2.24.26 — the same disease on two more families, found in the 2026-11-28 GSC
+ * coverage report (26 season pages + 3 category pages, all 404):
+ *
+ *   • `/season/{spring,autumn,winter}/page/N/` — a season term holds every
+ *     attraction/city/province whose best-travel-season is that term, so the page
+ *     count moves with every publish and the old deepest page dies;
+ *   • `/category/<slug>/page/N/` — same churn while the guide migration is
+ *     half-done (the category archive lists `post`s, its `term->count` also counts
+ *     `guide`s).
+ *
+ * Only the *missing* pages are 301'd to the first page of the same term — never a
+ * page that answers 200. That distinction matters: `/season/spring/page/12/` is a
+ * real listing (probe: 200, index/follow), so redirecting every paged URL would
+ * trade 26 soft-404s for a dozen broken listings. Deliberately *not* touched: any
+ * other taxonomy (`attraction_type` keeps real pagination) and any archive whose
+ * pages hold content. Crawling stays open; nothing is Disallowed.
  */
 function sa_entity_bars_redirect_paged() {
-	if ( is_paged() && is_post_type_archive( array( 'province', 'city' ) ) ) {
+	$url = sa_entity_bars_paged_redirect_url();
+
+	if ( '' === $url ) {
+		return;
+	}
+	wp_safe_redirect( $url, 301 );
+	exit;
+}
+
+/**
+ * The one-page URL a dead archive page belongs to, or '' when nothing to do.
+ *
+ * Kept side-effect free (no `wp_safe_redirect()`, no `exit`) so the guards can call
+ * it directly: a function that ends in `exit` cannot be asserted on in-process.
+ *
+ * @return string
+ */
+function sa_entity_bars_paged_redirect_url() {
+	if ( ! is_paged() ) {
+		return '';
+	}
+
+	/*
+	 * 1) /province/page/N/ and /city/page/N/ — both archives are rendered whole
+	 * (`posts_per_page = -1`), so *every* page above 1 is empty. Nothing to ask.
+	 */
+	if ( is_post_type_archive( array( 'province', 'city' ) ) ) {
 		$type = get_query_var( 'post_type' );
 		$type = is_array( $type ) ? reset( $type ) : $type;
-		$url  = get_post_type_archive_link( (string) $type );
-		if ( $url ) {
-			wp_safe_redirect( $url, 301 );
-			exit;
+		return (string) get_post_type_archive_link( (string) $type );
+	}
+
+	/*
+	 * 2) Every other archive keeps its real pages. `/season/spring/page/12/` is a
+	 * genuine listing (probe 46158517398: 200, index/follow, self canonical) and
+	 * redirecting it would cost a working page. Only a page WordPress itself has
+	 * already declared missing — the number is past the last page — is redirected,
+	 * and only to the first page of the same term.
+	 */
+	if ( ! function_exists( 'is_404' ) || ! is_404() ) {
+		return '';
+	}
+
+	$term = get_queried_object();
+	if ( $term instanceof WP_Term && 'travel_season' === $term->taxonomy ) {
+		$link = get_term_link( $term );
+		return is_wp_error( $link ) ? '' : (string) $link;
+	}
+
+	$path = (string) get_query_var( 'category_name' );
+	if ( '' !== $path && function_exists( 'get_category_by_path' ) ) {
+		$term = get_category_by_path( $path, true );
+		if ( $term instanceof WP_Term ) {
+			$link = get_term_link( $term );
+			return is_wp_error( $link ) ? '' : (string) $link;
 		}
 	}
+
+	return '';
 }
 add_action( 'template_redirect', 'sa_entity_bars_redirect_paged', 5 );

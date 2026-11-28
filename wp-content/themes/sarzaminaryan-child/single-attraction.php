@@ -107,7 +107,7 @@ while ( have_posts() ) :
 	if ( $sa_coords ) {
 		$sa_add_quick(
 			'مختصات جغرافیایی',
-			number_format_i18n( $sa_coords[0], 4 ) . '° N, ' . number_format_i18n( $sa_coords[1], 4 ) . '° E',
+			function_exists( 'sa_coord_pair_label' ) ? sa_coord_pair_label( $sa_coords[0], $sa_coords[1] ) : ( number_format( (float) $sa_coords[0], 4, '.', '' ) . '° N, ' . number_format( (float) $sa_coords[1], 4, '.', '' ) . '° E' ),
 			false,
 			true
 		);

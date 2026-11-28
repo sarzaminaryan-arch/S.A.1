@@ -133,7 +133,9 @@ if ( '' === $sa_lat && ! empty( $sa_geo['lat'] ) ) {
 if ( '' === $sa_lng && ! empty( $sa_geo['lng'] ) ) {
 	$sa_lng = (string) $sa_geo['lng'];
 }
-$sa_coords_str = ( '' !== $sa_lat && '' !== $sa_lng ) ? ( $sa_lat . '° N, ' . $sa_lng . '° E' ) : '';
+$sa_coords_str = ( '' !== $sa_lat && '' !== $sa_lng )
+	? ( function_exists( 'sa_coord_pair_label' ) ? sa_coord_pair_label( $sa_lat, $sa_lng ) : ( $sa_lat . '° N, ' . $sa_lng . '° E' ) )
+	: '';
 $sa_map_url    = function_exists( 'sa_map_url' ) ? sa_map_url( $sa_id ) : '';
 if ( '' === $sa_map_url && '' !== $sa_lat && '' !== $sa_lng ) {
 	$sa_map_url = 'https://www.google.com/maps?q=' . rawurlencode( $sa_lat . ',' . $sa_lng );

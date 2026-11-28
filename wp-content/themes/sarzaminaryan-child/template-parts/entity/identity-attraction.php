@@ -86,7 +86,9 @@ $sa_safety_val   = sa_cyber_id_read_meta( $sa_id, 'sa_safety_note', $sa_fb_meta 
 
 $sa_lat        = sa_cyber_id_read_meta( $sa_id, 'sa_latitude', $sa_fb_meta );
 $sa_lng        = sa_cyber_id_read_meta( $sa_id, 'sa_longitude', $sa_fb_meta );
-$sa_coords_str = ( '' !== $sa_lat && '' !== $sa_lng ) ? ( $sa_lat . '° N, ' . $sa_lng . '° E' ) : '';
+$sa_coords_str = ( '' !== $sa_lat && '' !== $sa_lng )
+	? ( function_exists( 'sa_coord_pair_label' ) ? sa_coord_pair_label( $sa_lat, $sa_lng ) : ( $sa_lat . '° N, ' . $sa_lng . '° E' ) )
+	: '';
 $sa_map_url    = function_exists( 'sa_map_url' ) ? sa_map_url( $sa_id ) : sa_cyber_id_read_meta( $sa_id, 'sa_google_map_url', $sa_fb_meta );
 if ( '' === $sa_map_url && '' !== $sa_lat && '' !== $sa_lng ) {
 	$sa_map_url = 'https://www.google.com/maps?q=' . rawurlencode( $sa_lat . ',' . $sa_lng );

@@ -55,7 +55,25 @@ PATHS = [
     ("برگهٔ policy (ناموجود)", "/policy/"),
     ("city-contrib (ناموجود)", "/city-contrib/"),
     ("خوراک RSS", "/feed/"),
+    # ---- گروه تشخیصیِ گزارش پوشش ۲۰۲۶-۱۱-۲۸ (GSC Coverage) ----
+    # برای هر خانوادهٔ گزارش‌شده یک نمونه: اگر `noindex` از قالب نیاید، یعنی از
+    # جایی بیرونِ این مخزن می‌آید (تنظیمات وردپرس/افزونه) و نباید در قالب «رفع» شود.
+    ("فصل: بهار (بایگانی)", "/season/spring/"),
+    ("فصل: بهار صفحهٔ ۱۲ (noindex)", "/season/spring/page/12/"),
+    ("فصل: بهار صفحهٔ ۴۳ (۴۰۴)", "/season/spring/page/43/"),
+    ("برچسب: navigation (noindex)", "/tag/navigation/"),
+    ("نویسنده (noindex)", "/author/sarzaminaryan/"),
+    ("دستهٔ کمپینگ صفحهٔ ۷ (۴۰۴)", "/category/camping-survival/page/7/"),
+    ("ostan (۳۰۱ به برگهٔ استان)", "/ostan/tehran/"),
+    ("شهرستان با پسوند -city", "/city/bushehr-city/"),
+    ("شهرستان بورازجان (۳۰۱)", "/city/borazjan/"),
+    ("تکرار city-contrib با ?city", "/city-contrib/?city=%D8%AA%D9%87%D8%B1%D8%A7%D9%86"),
 ]
+
+# چند آدرس در هر annotation؛ باید ANNOTATION_MAX_LINES خط یا کمتر بدهد (تست قفل می‌کند).
+# GitHub به‌ازای هر step فقط ۱۰ annotation نگه می‌دارد، پس ۴۶ آدرس با chunk=6 → ۸ خط.
+ANNOTATION_CHUNK = 6
+ANNOTATION_MAX_LINES = 10
 
 SIGNATURES = [
     (r"critical error|There has been a critical error", "خطای مرگبار PHP (critical error)"),
@@ -65,6 +83,24 @@ SIGNATURES = [
     (r"<title>404|صفحه پیدا نشد|Nothing Found", "قالب ۴۰۴"),
     (r"Fatal error", "Fatal error در خروجی"),
 ]
+
+
+def _robots(html: str) -> str:
+    """متای robots — برای اینکه «noindex از قالب می‌آید یا از بیرونِ مخزن» معلوم شود."""
+    m = re.search(
+        r'<meta[^>]+name=["\']robots["\'][^>]*content=["\']([^"\']*)["\']', html, re.I
+    ) or re.search(
+        r'<meta[^>]+content=["\']([^"\']*)["\'][^>]*name=["\']robots["\']', html, re.I
+    )
+    return re.sub(r"\s+", " ", m.group(1)).strip()[:120] if m else ""
+
+
+def _canonical(html: str) -> str:
+    """نشانی کنونیکال چاپ‌شده در head (تهی = هیچ کنونیکالی چاپ نشده)."""
+    m = re.search(
+        r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)["\']', html, re.I
+    )
+    return m.group(1).strip()[:140] if m else ""
 
 
 def _title(html: str) -> str:
@@ -88,7 +124,17 @@ def probe(url: str) -> dict:
         urllib.request.HTTPSHandler(context=ctx), NoRedirect
     )
     req = urllib.request.Request(url, headers={"User-Agent": "SarzaminProbe/1.0 (+read-only)"})
-    out = {"url": url, "status": None, "location": "", "bytes": 0, "error": "", "sign": [], "title": ""}
+    out = {
+        "url": url,
+        "status": None,
+        "location": "",
+        "bytes": 0,
+        "error": "",
+        "sign": [],
+        "title": "",
+        "robots": "",
+        "canonical": "",
+    }
     try:
         with opener.open(req, timeout=45) as resp:
             body = resp.read(400_000).decode("utf-8", "replace")
@@ -96,6 +142,8 @@ def probe(url: str) -> dict:
             out["bytes"] = len(body)
             out["sign"] = [label for pat, label in SIGNATURES if re.search(pat, body, re.I)]
             out["title"] = _title(body)
+            out["robots"] = _robots(body)
+            out["canonical"] = _canonical(body)
             out["raw"] = body
     except urllib.error.HTTPError as exc:
         body = exc.read(400_000).decode("utf-8", "replace") if exc.fp else ""
@@ -104,6 +152,8 @@ def probe(url: str) -> dict:
         out["bytes"] = len(body)
         out["sign"] = [label for pat, label in SIGNATURES if re.search(pat, body, re.I)]
         out["title"] = _title(body)
+        out["robots"] = _robots(body)
+        out["canonical"] = _canonical(body)
     except Exception as exc:  # noqa: BLE001 - گزارش هر نوع خطای شبکه کافی است
         out["error"] = f"{type(exc).__name__}: {exc}"
     return out
@@ -131,6 +181,10 @@ def main(argv=None) -> int:
             print(f"{'':<26} {'!':<6} {'':>8}  {r['error'][:110]}")
         if r["title"]:
             print(f"{'':<26} {'»':<6} {'':>8}  {r['title']}")
+        if r["robots"]:
+            print(f"{'':<26} {'rob':<6} {'':>8}  {r['robots']}")
+        if r["canonical"]:
+            print(f"{'':<26} {'can':<6} {'':>8}  {r['canonical']}")
         for s in r["sign"]:
             print(f"{'':<26} {'⚠':<6} {'':>8}  {s}")
 
@@ -148,7 +202,9 @@ def main(argv=None) -> int:
     # می‌کنیم (هر خط چند آدرس).
     if args.annotations:
         pairs = list(zip(PATHS, rows))
-        chunk = 3
+        # GitHub هر step را به ۱۰ annotation محدود می‌کند؛ در ۲۰۲۶-۱۱-۲۸ با
+        # chunk=3 فقط ۳۰ آدرس اول قابل خواندن بود و ۱۶ آدرس آخر بی‌صدا حذف شد.
+        chunk = ANNOTATION_CHUNK
         for i in range(0, len(pairs), chunk):
             part = pairs[i : i + chunk]
             bits = []
@@ -156,7 +212,12 @@ def main(argv=None) -> int:
                 code = r["status"] if r["status"] is not None else "ERR"
                 extra = ("/" + ",".join(s.split(" ")[0] for s in r["sign"])) if r["sign"] else ""
                 ttl = f"«{r['title'][:34]}»" if r["title"] else ""
-                bits.append(f"{path}={code}{extra}{ttl}")
+                meta = ""
+                if r["robots"]:
+                    meta += f"[robots:{r['robots'][:40]}]"
+                if r["canonical"]:
+                    meta += f"[canon:{r['canonical'].replace(base, '')[:44] or '/'}]"
+                bits.append(f"{path}={code}{extra}{ttl}{meta}")
             body = " | ".join(bits)
             print(f"::notice title=probe {i // chunk + 1}::{body}")
         print(f"::notice title=probe summary::200:{len(ok)} bad:{len(bad)} of {len(rows)}")
