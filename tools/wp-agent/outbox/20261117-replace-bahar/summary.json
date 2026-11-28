@@ -1,0 +1,19 @@
+[
+ {
+  "id": 1927,
+  "slug": "bahar",
+  "words_after": 1332,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

@@ -1,0 +1,19 @@
+[
+ {
+  "id": 1929,
+  "slug": "tuyserkan",
+  "words_after": 1428,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

@@ -1,0 +1,19 @@
+[
+ {
+  "id": 1930,
+  "slug": "asadabad",
+  "words_after": 1367,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
