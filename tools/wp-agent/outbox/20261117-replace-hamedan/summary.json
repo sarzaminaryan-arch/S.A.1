@@ -2,7 +2,7 @@
  {
   "id": 1923,
   "slug": "hamedan",
-  "words_after": 1515,
+  "words_after": 1952,
   "sections": [
    "intro",
    "map",
@@ -11,7 +11,8 @@
    "economy",
    "stay",
    "modern",
-   "food"
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []
