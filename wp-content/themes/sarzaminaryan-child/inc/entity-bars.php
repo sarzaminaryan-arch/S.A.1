@@ -525,6 +525,14 @@ add_action( 'pre_get_posts', 'sa_entity_bars_query', 20 );
  * trade 26 soft-404s for a dozen broken listings. Deliberately *not* touched: any
  * other taxonomy (`attraction_type` keeps real pagination) and any archive whose
  * pages hold content. Crawling stays open; nothing is Disallowed.
+ *
+ * v2.24.27 — the v2.24.26 gate was `is_paged() && is_404()`, which WordPress makes
+ * impossible: `WP_Query::set_404()` calls `init_query_flags()`, so on a 404 every
+ * archive flag (including `is_paged`) is false, `is_404` is the only true one, and
+ * `get_queried_object()` is null. The live probe after the 2.24.26 install
+ * (run 46164477989) found `/season/spring/page/43/` and
+ * `/category/camping-survival/page/7/` still answering 404. The decision is now
+ * taken from the request path, which a 404 cannot erase.
  */
 function sa_entity_bars_redirect_paged() {
 	$url = sa_entity_bars_paged_redirect_url();
@@ -537,7 +545,110 @@ function sa_entity_bars_redirect_paged() {
 }
 
 /**
- * The one-page URL a dead archive page belongs to, or '' when nothing to do.
+ * The requested path, relative to the home path.
+ *
+ * `REQUEST_URI` survives `set_404()`, unlike the query flags. A subdirectory
+ * install (`/blog/season/spring/page/43/`) is normalised to `/season/spring/page/43/`.
+ *
+ * @return string
+ */
+function sa_request_path() {
+	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : '/';
+	$uri  = '' === $uri ? '/' : $uri;
+	$full = 'http://example.invalid' . ( '/' === $uri[0] ? $uri : '/' . $uri );
+	$path = (string) wp_parse_url( $full, PHP_URL_PATH );
+	$home = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+	$home = ( '' === $home || '/' === $home ) ? '' : rtrim( $home, '/' );
+
+	if ( '' !== $home && 0 === strpos( $path, $home ) ) {
+		$path = substr( $path, strlen( $home ) );
+	}
+	return '' === $path ? '/' : $path;
+}
+
+/**
+ * Split `/season/spring/page/43/` into its parts.
+ *
+ * Pure: no query flags, no globals, no lookups — every family and every near-miss
+ * (`page/1/`, a trailing query string, a nested category, `attraction_type`) can be
+ * asserted directly by the guard.
+ *
+ * @param string $path Request path, with or without a trailing slash.
+ * @return array{family:string,slug:string,page:int}|array{}
+ */
+function sa_paged_404_parts( $path ) {
+	$path = (string) $path;
+	$url  = 'http://example.invalid' . ( '' !== $path && '/' === $path[0] ? $path : '/' . $path );
+	$url  = (string) wp_parse_url( $url, PHP_URL_PATH );
+
+	$segments = array_values( array_filter( explode( '/', $url ), 'strlen' ) );
+	$count    = count( $segments );
+
+	// `/season/spring/page/43/` is the shortest shape we handle: 4 segments.
+	if ( $count < 4 || 'page' !== $segments[ $count - 2 ] || ! ctype_digit( $segments[ $count - 1 ] ) ) {
+		return array();
+	}
+
+	$page = (int) $segments[ $count - 1 ];
+	if ( $page < 2 ) {
+		return array();
+	}
+
+	$family = $segments[0];
+	if ( ! in_array( $family, array( 'season', 'category' ), true ) ) {
+		return array();
+	}
+
+	$slug = implode( '/', array_slice( $segments, 1, $count - 3 ) );
+	if ( '' === $slug ) {
+		return array();
+	}
+
+	return array(
+		'family' => $family,
+		'slug'   => $slug,
+		'page'   => $page,
+	);
+}
+
+/**
+ * The first page of the term a dead archive page belongs to, or ''.
+ *
+ * Side-effect free (no redirect, no `exit`) so the guard can assert on it, and
+ * path-driven so it still works when WordPress has already thrown the request away.
+ *
+ * @param string $path Request path.
+ * @return string
+ */
+function sa_paged_404_redirect_url( $path ) {
+	$parts = sa_paged_404_parts( $path );
+
+	if ( empty( $parts ) ) {
+		return '';
+	}
+
+	if ( 'season' === $parts['family'] ) {
+		// `travel_season` terms are flat: a nested path is not a season archive.
+		if ( false !== strpos( $parts['slug'], '/' ) ) {
+			return '';
+		}
+		$term = get_term_by( 'slug', $parts['slug'], 'travel_season' );
+	} else {
+		// Nested categories resolve through their full path (`/parent/child`).
+		$term = get_category_by_path( '/' . $parts['slug'], true );
+	}
+
+	if ( ! $term instanceof WP_Term ) {
+		return '';
+	}
+
+	$link = get_term_link( $term );
+
+	return is_wp_error( $link ) ? '' : (string) $link;
+}
+
+/**
+ * The URL the current request should be sent to, or '' when nothing to do.
  *
  * Kept side-effect free (no `wp_safe_redirect()`, no `exit`) so the guards can call
  * it directly: a function that ends in `exit` cannot be asserted on in-process.
@@ -545,15 +656,12 @@ function sa_entity_bars_redirect_paged() {
  * @return string
  */
 function sa_entity_bars_paged_redirect_url() {
-	if ( ! is_paged() ) {
-		return '';
-	}
-
 	/*
 	 * 1) /province/page/N/ and /city/page/N/ — both archives are rendered whole
-	 * (`posts_per_page = -1`), so *every* page above 1 is empty. Nothing to ask.
+	 * (`posts_per_page = -1`), so *every* page above 1 is empty. These answer 200
+	 * (an archive object still matches), so `is_paged()` is intact here.
 	 */
-	if ( is_post_type_archive( array( 'province', 'city' ) ) ) {
+	if ( is_post_type_archive( array( 'province', 'city' ) ) && is_paged() ) {
 		$type = get_query_var( 'post_type' );
 		$type = is_array( $type ) ? reset( $type ) : $type;
 		return (string) get_post_type_archive_link( (string) $type );
@@ -563,28 +671,21 @@ function sa_entity_bars_paged_redirect_url() {
 	 * 2) Every other archive keeps its real pages. `/season/spring/page/12/` is a
 	 * genuine listing (probe 46158517398: 200, index/follow, self canonical) and
 	 * redirecting it would cost a working page. Only a page WordPress itself has
-	 * already declared missing — the number is past the last page — is redirected,
-	 * and only to the first page of the same term.
+	 * already declared missing is redirected — and a 404 is exactly that signal.
 	 */
 	if ( ! function_exists( 'is_404' ) || ! is_404() ) {
 		return '';
 	}
 
-	$term = get_queried_object();
-	if ( $term instanceof WP_Term && 'travel_season' === $term->taxonomy ) {
-		$link = get_term_link( $term );
-		return is_wp_error( $link ) ? '' : (string) $link;
-	}
+	/*
+	 * The theme already owns a battle-tested path reader (`inc/redirects.php`,
+	 * used by the /ostan/ → /province/ and /city/borazjan/ → /city/dashtestan/
+	 * 301s, both live-proven on 404 URLs). Reuse it so a subdirectory install and
+	 * an encoded path are handled the same way everywhere; fall back to the local
+	 * reader when that module is not loaded (the guard runs without it).
+	 */
+	$path = function_exists( 'sa_redirect_request_path' ) ? (string) sa_redirect_request_path() : sa_request_path();
 
-	$path = (string) get_query_var( 'category_name' );
-	if ( '' !== $path && function_exists( 'get_category_by_path' ) ) {
-		$term = get_category_by_path( $path, true );
-		if ( $term instanceof WP_Term ) {
-			$link = get_term_link( $term );
-			return is_wp_error( $link ) ? '' : (string) $link;
-		}
-	}
-
-	return '';
+	return sa_paged_404_redirect_url( $path );
 }
 add_action( 'template_redirect', 'sa_entity_bars_redirect_paged', 5 );
