@@ -1,0 +1,81 @@
+{
+ "batch": "20261127-attractions-featured-a",
+ "note": "جاذبه‌های استان‌ها — تصویر شاخص با مجوز آزاد (دستهٔ a)؛ ۴:۳ WebP زیر ۹۹KB در سایت؛ slug در note ثبت شده است.",
+ "imported": [
+  {
+   "place": "روستای سرخ ابیانه نطنز",
+   "id": 5643,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8b1d988d8b3d8aad8a7db8c-d8b3d8b1d8ae-d8a7d8a8db8cd8a7d986d987-d986d8b7d986d8b2-2df4ea.webp"
+  },
+  {
+   "place": "خانه بروجردی‌های کاشان",
+   "id": 5644,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8aed8a7d986d987-d8a8d8b1d988d8acd8b1d8afdb8cd987d8a7db8c-daa9d8a7d8b4d8a7d986-528de2.webp"
+  },
+  {
+   "place": "باغ فین کاشان",
+   "id": 5645,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8a8d8a7d8ba-d981db8cd986-daa9d8a7d8b4d8a7d986-fe549c.webp"
+  },
+  {
+   "place": "کویر مرنجاب کاشان",
+   "id": 5646,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-daa9d988db8cd8b1-d985d8b1d986d8acd8a7d8a8-daa9d8a7d8b4d8a7d986-0b8f80.webp"
+  },
+  {
+   "place": "خانه طباطبایی‌های کاشان",
+   "id": 5647,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8aed8a7d986d987-d8b7d8a8d8a7d8b7d8a8d8a7db8cdb8cd987d8a7db8c-daa9d8a7d8b4d8a7d986-5ca0fa.webp"
+  },
+  {
+   "place": "ارگ شیخ بهایی نجف‌آباد",
+   "id": 5648,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8a7d8b1daaf-d8b4db8cd8ae-d8a8d987d8a7db8cdb8c-d986d8acd981d8a2d8a8d8a7d8af-13725f.webp"
+  },
+  {
+   "place": "چشمه مرزنگو و دشت لاله واژگون خوانسار",
+   "id": 5649,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-da86d8b4d985d987-d985d8b1d8b2d986daafd988-d988-d8afd8b4d8aa-d984d8a7d984d987-d988d8a7da98daafd988d986-d8aed988d8a7d986d8b3d8a7d8b1-870af3.webp"
+  }
+ ],
+ "reused": [],
+ "refused": [],
+ "failed": [
+  {
+   "place": "کاخ عالی‌قاپو اصفهان",
+   "error": "HTTP 400 on /photos/import: {\"code\":\"sa_photo_city\",\"message\":\"\\u0634\\u0647\\u0631\\u0633\\u062a\\u0627\\u0646 \\u0645\\u0642\\u0635\\u062f \\u0645\\u0639\\u062a\\u0628\\u0631 \\u0646\\u06cc\\u0633\\u062a.\",\"data\":{\"status\":400}}"
+  },
+  {
+   "place": "کاخ چهلستون اصفهان",
+   "error": "HTTP 400 on /photos/import: {\"code\":\"sa_photo_city\",\"message\":\"\\u0634\\u0647\\u0631\\u0633\\u062a\\u0627\\u0646 \\u0645\\u0642\\u0635\\u062f \\u0645\\u0639\\u062a\\u0628\\u0631 \\u0646\\u06cc\\u0633\\u062a.\",\"data\":{\"status\":400}}"
+  },
+  {
+   "place": "پل خواجو اصفهان",
+   "error": "HTTP 400 on /photos/import: {\"code\":\"sa_photo_city\",\"message\":\"\\u0634\\u0647\\u0631\\u0633\\u062a\\u0627\\u0646 \\u0645\\u0642\\u0635\\u062f \\u0645\\u0639\\u062a\\u0628\\u0631 \\u0646\\u06cc\\u0633\\u062a.\",\"data\":{\"status\":400}}"
+  },
+  {
+   "place": "منارجنبان اصفهان",
+   "error": "HTTP 400 on /photos/import: {\"code\":\"sa_photo_city\",\"message\":\"\\u0634\\u0647\\u0631\\u0633\\u062a\\u0627\\u0646 \\u0645\\u0642\\u0635\\u062f \\u0645\\u0639\\u062a\\u0628\\u0631 \\u0646\\u06cc\\u0633\\u062a.\",\"data\":{\"status\":400}}"
+  },
+  {
+   "place": "باغ پرندگان و آکواریوم ناژوان اصفهان",
+   "error": "HTTP 400 on /photos/import: {\"code\":\"sa_photo_city\",\"message\":\"\\u0634\\u0647\\u0631\\u0633\\u062a\\u0627\\u0646 \\u0645\\u0642\\u0635\\u062f \\u0645\\u0639\\u062a\\u0628\\u0631 \\u0646\\u06cc\\u0633\\u062a.\",\"data\":{\"status\":400}}"
+  },
+  {
+   "place": "میدان نقش جهان اصفهان",
+   "error": "HTTP 400 on /photos/import: {\"code\":\"sa_photo_city\",\"message\":\"\\u0634\\u0647\\u0631\\u0633\\u062a\\u0627\\u0646 \\u0645\\u0642\\u0635\\u062f \\u0645\\u0639\\u062a\\u0628\\u0631 \\u0646\\u06cc\\u0633\\u062a.\",\"data\":{\"status\":400}}"
+  },
+  {
+   "place": "سی‌وسه‌پل اصفهان",
+   "error": "HTTP 400 on /photos/import: {\"code\":\"sa_photo_city\",\"message\":\"\\u0634\\u0647\\u0631\\u0633\\u062a\\u0627\\u0646 \\u0645\\u0642\\u0635\\u062f \\u0645\\u0639\\u062a\\u0628\\u0631 \\u0646\\u06cc\\u0633\\u062a.\",\"data\":{\"status\":400}}"
+  },
+  {
+   "place": "تپه‌های سیلک کاشان",
+   "error": "HTTP 413 on /photos/import: {\"code\":\"sa_photo_dimensions\",\"message\":\"\\u0627\\u0628\\u0639\\u0627\\u062f \\u062a\\u0635\\u0648\\u06cc\\u0631 \\u0645\\u0646\\u0628\\u0639 \\u0628\\u06cc\\u0634 \\u0627\\u0632 \\u062d\\u062f \\u0628\\u0632\\u0631\\u06af \\u0627\\u0633\\u062a\\u061b \\u0646\\u0633\\u062e\\u0647\\u0654 \\u06a9\\u0648\\u0686\\u06a9\\u200c\\u062a\\u0631 \\u0628\\u062f\\u0647\\u06cc\\u062f.\",\"data\":{\"status\":413}}"
+  },
+  {
+   "place": "کلیسای وانک اصفهان",
+   "error": "HTTP 400 on /photos/import: {\"code\":\"sa_photo_city\",\"message\":\"\\u0634\\u0647\\u0631\\u0633\\u062a\\u0627\\u0646 \\u0645\\u0642\\u0635\\u062f \\u0645\\u0639\\u062a\\u0628\\u0631 \\u0646\\u06cc\\u0633\\u062a.\",\"data\":{\"status\":400}}"
+  }
+ ]
+}
