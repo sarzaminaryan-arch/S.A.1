@@ -145,7 +145,7 @@ def check_thin_queue() -> None:
     todo = [r["slug"] for r in rows if r["status"] == "todo"]
     assert todo and todo[0] == "masal", todo[:3]
     assert [r["slug"] for r in rows[:10]] == ["hamedan", "yazd", "lahijan", "astara", "baneh", "malayer", "nahavand", "shahreza", "boyer-ahmad", "talesh"], rows[:10]
-    assert all(r["status"] == "draft" for r in rows[:10]), rows[:10]
+    assert all(r["status"] == "done" for r in rows[:10]), rows[:10]
     doc = (ROOT / "docs/live-site/county-rewrite-queue-2026-11-28.md").read_text(encoding="utf-8")
     assert "hamedan" in doc, "سند صف نامکِ سرِ صف را ندارد"
     assert "۶۹۴" in doc, "واژهٔ همدان در سند نیست"
