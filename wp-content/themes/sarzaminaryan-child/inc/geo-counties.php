@@ -600,6 +600,22 @@ function sa_county_parse_neighbor( $line ) {
 			$row = sa_county( $name . '-city' );
 		}
 	}
+	if ( null === $row && '' !== $name && function_exists( 'sa_redirect_target_for_path' ) ) {
+		/*
+		 * v2.24.26 — the owner's live page for بوشهر printed «شمال‌شرق: شهرستان borazjan»
+		 * (a Latin slug in Persian prose, and no link) because `borazjan` is a *redirect*
+		 * source: `data/redirects.php` sends `/city/borazjan/` to `/city/dashtestan/`.
+		 * A redirect source is still the right human name for that county, so resolve it
+		 * through the map first and fall back to the raw text only if the map is silent.
+		 */
+		$target = trim( (string) sa_redirect_target_for_path( '/city/' . $name . '/' ), '/' );
+		if ( '' !== $target ) {
+			$target_slug = substr( $target, (int) strrpos( $target, '/' ) + 1 );
+			if ( '' !== $target_slug ) {
+				$row = sa_county( $target_slug );
+			}
+		}
+	}
 	if ( $row ) {
 		return array(
 			'label' => $row['name'],

@@ -128,6 +128,31 @@ function sa_guide_pre_get_posts( $query ) {
 	$archive   = ! empty( $query->is_post_type_archive ) && function_exists( 'sa_guide_type' ) && sa_guide_type() === $requested;
 	$on_hub  = (bool) $query->get( 'sa_guide_search' );
 
+	/*
+	 * v2.24.26 — a guide *category* is part of the section too.
+	 *
+	 * Before the migration the category archives listed the section's ordinary posts.
+	 * After it the guides are `guide`s, so `/category/camping-survival/` kept the hero
+	 * («۶۷ راهنما») and lost the list («موردی برای نمایش نیست»), and its deep pages
+	 * (`/category/…/page/7/`) answered 404 — 3 rows in the 2026-11-28 GSC report.
+	 *
+	 * A category request is *widened*, never re-configured: `post` stays first (the
+	 * owner still publishes ordinary posts in these categories) and the section's own
+	 * types join it. Pagination, status and sticky handling stay exactly as core set
+	 * them, so the number of pages cannot move because of this file. Deep pages that
+	 * are already gone are 301'd to the category root by `sa_entity_bars_redirect_paged()`.
+	 */
+	if ( ! empty( $query->is_category ) && ! $archive && ! $on_hub ) {
+		if ( function_exists( 'sa_guide_has_guides' ) && sa_guide_has_guides() && function_exists( 'sa_guide_types' ) ) {
+			$extra = array_values( array_diff( (array) sa_guide_types(), array( 'post' ) ) );
+			if ( $extra ) {
+				$query->set( 'post_type', array_merge( array( 'post' ), $extra ) );
+			}
+		}
+
+		return;
+	}
+
 	if ( ! $archive && ! $on_hub ) {
 		return;
 	}
