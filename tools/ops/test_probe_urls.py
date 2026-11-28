@@ -113,6 +113,11 @@ class PathCoverageTests(unittest.TestCase):
         html = '<span>29.27° N, 51.2189° E</span><a>شهرستان دشتستان</a>'
         self.assertIn("مختصات چاپ‌شده: 29.27° N, 51.2189° E", probe.marks(html, "/city/dashtestan/"))
         self.assertIn("رقم فارسی در مختصات: 0", probe.marks(html, "/city/dashtestan/"))
+        # «۱۶ شهرستان» در متن نباید هشدار بدهد؛ فقط مختصاتِ فارسی‌رقم باید.
+        noise = '<p>راهنمای ۱۶ شهرستان</p><span>29.27° N, 51.2189° E</span>'
+        self.assertIn("رقم فارسی در مختصات: 0", probe.marks(noise, "/city/dashtestan/"))
+        broken = '<span>۲۹,۲۷۰۰° N, ۵۱,۲۱۸۹° E</span>'
+        self.assertIn("رقم فارسی در مختصات: 2", probe.marks(broken, "/city/dashtestan/"))
         neighbour = probe.marks('<a href="/city/borazjan/">شهرستان دشتستان</a>', "/city/bushehr/")
         self.assertIn("نامک لاتین همسایه (borazjan): 1", neighbour)
         self.assertIn("نام فارسی دشتستان: 1", neighbour)
