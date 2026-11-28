@@ -1,5 +1,35 @@
 # وضعیت فعلی و قدم بعدی (Hot Memory)
 
+## 📊 ۲۰۲۶-۱۱-۲۸ (نشست GSC) — **تحلیل کامل پوشش سرچ‌کنسول؛ ۴۲۹ ردیف، شش گروه**
+
+خروجی Coverage-Drilldown مالک (پوشهٔ Drive؛ شش zip با تاریخ ۲۰۲۶-۱۱-۲۸) کامل تحلیل و در
+`docs/live-site/gsc-coverage-2026-11-28.md` ثبت شد (+ شش CSV تفکیک‌شده در `reports/gsc-2026-11-28/` که
+به‌دلیل `.gitignore` خط ۹ **کامیت نمی‌شود**). اعداد: 404=۴۹ · noindex=۱۴۷ · redirect=۲۱ ·
+crawled-not-indexed=۳۲ · duplicate-canonical=۷۰ · discovered=۱۱۰.
+
+**سه یافتهٔ اصلی که کد را هدف می‌گیرند (هیچ‌کدام در این نشست اعمال نشد — عمدی):**
+1. **صفحه‌بندی فصل/دسته ۳۰۱ نمی‌شود** → ۲۶ ردیف ۴۰۴ فصل + ۳ ردیف دسته. نگهبان موجود
+   (`sa_entity_bars_redirect_paged()`، `inc/entity-bars.php:509`) فقط `province`/`city` را می‌گیرد.
+2. **۷۰ نسخهٔ `?city=` بدون کنونیکال** (`template-parts/2026/experience-modal.php:17-25` + `sa_seo_canonical()` `inc/seo.php:481`).
+   هر ۷۰ ردیف در ۲۲–۲۵ نوامبر خزیده شده‌اند (خزش زنده).
+3. **`lastmod` نامعتبر `-0001-11-30` برای ۱۸ دیدنی** در `wp-sitemap-posts-attraction-1.xml` — و همان ۱۷ ردیف
+   «crawled-not-indexed» ۲۵ نوامبر. تاریخ `post_date` صفر است.
+
+**دو باگ تازهٔ رابط:** دستهٔ کمپینگ «۶۷ راهنما» ولی فهرست خالی (کوئری دسته `post_type=post` است و راهنماها
+`guide` شده‌اند → `inc/guide-hub.php:121` باید `is_category()` را هم بگیرد)؛ و مختصات با جداکنندهٔ اعشارِ فارسی
+(`single-city.php:317` و `single-attraction.php:110` با `number_format_i18n`).
+
+**کار انجام‌شده در مخزن:** `tools/ops/probe_urls.py` حالا متای `robots` و `canonical` را می‌خواند و ۱۱ نمونهٔ
+تازه از خانواده‌های همین گزارش را می‌زند؛ گارد `tools/ops/test_probe_urls.py` (۹ تست سبز) به job `guards` در
+`build-gates.yml` افزوده شد. **قدم بعد:** `gh workflow run site-probe.yml` برای راستی‌آزمایی منبع noindex فصل/نویسنده،
+پیش از هر تغییر در `inc/seo.php`.
+
+**دروازهٔ شهرستان (دادهٔ ۲۴ نوامبر، ۴۸۴ شهر):** ۳۵۴ index / ۱۱۳ no_places / ۱۷ low_depth. از ۸۲ ردیف noindex گوگل:
+۵ اکنون indexable (کهنه)، ۶۳ `no_places` با ≥۷۰۰ واژه، ۱۲ `low_depth` با ۶۳۷–۶۹۸ واژه. **`bushehr` (مادر خوشهٔ #30)
+با ۹۶۷ واژه و ۰ جای دیدنی خودش noindex است.**
+
+---
+
 ## ✅ ۲۰۲۶-۱۱-۲۸ (ساعت ۱۳:۴۵) — **۴۰۴ حل شد؛ سایت تأییدشده سالم**
 
 مالک `2.24.23` را اکسترکت کرد و **خودترمیمیِ rewrite-heal اجرا شد**. تأیید از بیرون:

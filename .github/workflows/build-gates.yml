@@ -105,6 +105,9 @@ jobs:
       - name: 'Site health tool (verdict logic: default vhost vs down vs ok)'
         run: python3 tools/ops/test_site_health.py
 
+      - name: 'Site probe tool (robots/canonical reader + one sample per GSC 2026-11-28 family)'
+        run: python3 tools/ops/test_probe_urls.py
+
       - name: 'Site structure analyzer (تجزیهٔ دامپ: شمارش نوع‌محتوا، بودجهٔ واژه، پوشش متا)'
         run: python3 -m pytest -q tools/ops/test_site_structure.py
 
