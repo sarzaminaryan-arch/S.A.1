@@ -1,0 +1,19 @@
+[
+ {
+  "id": 1923,
+  "slug": "hamedan",
+  "words_after": 1515,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

@@ -63,3 +63,11 @@
 - probe_urls.py: نشانه‌های محتوایی (`MARKS`) + هدرِ کش + حمل‌شان در annotation (لاگِ رانر از سندباکس خواندنی نیست: results-receiver بلاک است). ۱۵ تست.
 - سند مالک: `docs/live-site/gsc-rows-what-changed-2026-11-28.md` (ردیف‌به‌ردیفِ ۴۳۳/۴۲۹).
 
+### 2026-11-28 (ادامه) — صف بازنویسی شهرستان‌های زیر ۷۰۰ + همدان
+- سفارش مالک: «شهرهای زیر ۷۰۰ که مهم هستند را ثبت کن و بذار توی نوبت... لیست مهم‌ها را بنویس و به ترتیب درست کنیم».
+- صف از داده ساخته شد، نه حافظه: `tools/wp-agent/thin_queue.py` + `thin_rewrite_queue.json` (۱۱۷ ردیف، ترتیب = `rank` از `template_worklist.json`)؛ دستور اجرا `county_run.py thin --next` (اکنون `yazd`)؛ تست در `test_county_run.py::check_thin_queue` (wired در build-gates).
+- ۱۶ مهم اول: hamedan, yazd, lahijan, astara, baneh, malayer, nahavand, shahreza, boyer-ahmad, talesh, masal, sarein, sirjan, rafsanjan, jiroft, bam. سند: `docs/live-site/county-rewrite-queue-2026-11-28.md`.
+- ردیف ۱ (همدان) ساخته شد: `replace_src/data/hamedan.json` → outbox `20261117-replace-hamedan`، **۱٬۵۱۵ واژه**، `check_template.py` = 1/1 conform، `fa_lint` = ۰. وضعیت `draft`؛ انتشار منتظر تأیید مالک.
+- **قاعده‌هایی که گیت‌ها تحمیل کردند:** در `map` نامِ همسایه نیاید (چیپ‌ها مالکِ نام‌اند)، `sa_cty_neighbors` باید «slug - جهت» باشد نه نام فارسی، ویکی‌پدیا وقتی منبع رسمی هست ممنوع، و «باید» واژهٔ ممنوع است.
+- `county_run.py start` استانِ جاری را عوض می‌کند و تست خوزستان را می‌شکند: پس وضعیت این صف در `STATUS` داخل `thin_queue.py` نگه داشته می‌شود، نه در `county_run_state.json`.
+- منابع تأییدشده برای «چرا مهم»: یونسکو `list/1716` (هگمتانه، ۱۴۰۳)، `list/1544` (یزد)، `list/1647` (اورامانات)، `list/1208` (بم)، tentative `5210` (جیرفت)، `5189` (کنگاور)، `5204` (ماسوله)، `6552` (درختان کهنسال—ابرکوه).
