@@ -55,3 +55,11 @@
 - دسترسی سندباکس به `release-assets.githubusercontent.com` بسته است؛ دانلود مستقیم/ZIP برای تأیید بایتی ممکن نشد (curl 302 سپس SSL_ERROR_SYSCALL، `gh release download` هم EOF).
 - چرا پیشخوان نسخه را نشان نداده بود: تا زمان انتشار، تازه‌ترین ریلیز 2.24.25 بود که همان نسخهٔ نصب‌شده است. کش: `sa_github_theme_release` (۶ ساعت)؛ دکمهٔ «بررسی هم‌اکنون» در **نمایش ← به‌روزرسان گیت‌هاب** کش را پاک و `update-core.php?force-check=1` را باز می‌کند.
 
+### 2026-11-28 (ادامه) — 2.24.27: ۳۰۱ِ صفحه‌های عمیق در 2.24.26 عمل نمی‌کرد
+- کاوشِ زنده پس از نصبِ 2.24.26 (`46164477989` و بعد `46165093660`/`46165197524`): کنونیکال‌ها، مختصات (`29.27° N, 51.2189°`)، برچسبِ همسایه (`borazjan=0`, `دشتستان=3`) و فهرستِ دسته (۲۰ کارت) ✅ — ولی `/season/spring/page/43/` و `/category/camping-survival/page/7/` هنوز ۴۰۴ با `x-litespeed-cache=hit`.
+- **درسِ کلیدی:** `WP_Query::set_404()` → `init_query_flags()` همهٔ فلگ‌ها را پاک می‌کند؛ `is_paged()` در ۴۰۴ **false** است و `get_queried_object()` null. هر گیتی که به این‌ها تکیه کند روی سایت واقعی کار نمی‌کند. سایت پشت LiteSpeed است.
+- 2.24.27: `sa_paged_404_parts($path)` (خالص) + `sa_paged_404_redirect_url($path)` + `sa_request_path()`؛ دروازه فقط `is_404()` و مسیر از `sa_redirect_request_path()` (همان موتورِ ۳۰۱های زنده). تست: `scaf_404()` حالا مثل هسته فلگ‌ها را پاک می‌کند؛ ۱۲ سناریوی تازه؛ mutation = ۸ fail. همهٔ ۴۰ تست پاس.
+- PR #195 ادغام شد؛ `Release child theme` سبز؛ `sarzaminaryan-child-v2.24.27` منتشر شد: ZIP 27,624,183 بایت، `sha256:cdcf90ce…f559d`.
+- probe_urls.py: نشانه‌های محتوایی (`MARKS`) + هدرِ کش + حمل‌شان در annotation (لاگِ رانر از سندباکس خواندنی نیست: results-receiver بلاک است). ۱۵ تست.
+- سند مالک: `docs/live-site/gsc-rows-what-changed-2026-11-28.md` (ردیف‌به‌ردیفِ ۴۳۳/۴۲۹).
+
