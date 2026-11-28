@@ -101,7 +101,59 @@ def main() -> int:
     assert set(real["counties"]) == {r["slug"] for r in kh}, "خوزستان: یک ردیف برای هر شهرستان"
     assert all(v["status"] in cr.STATUSES for v in real["counties"].values())
     print("county_run: OK — order, one-at-a-time, three witnesses, one province")
+    check_thin_queue()
+
     return 0
+
+
+def check_thin_queue() -> None:
+    """صف بازنویسی شهرستان‌های زیر ۷۰۰ واژه — سفارش ۲۰۲۶-۱۱-۲۸.
+
+    مالک: «شهرهای زیر ۷۰۰ که مهم هستند را ثبت کن و بذار توی نوبت». صف باید از
+    داده ساخته شود (نه از حافظه)، ترتیبش همان اهمیتِ مصوب (rank) باشد، و با
+    تغییر worklist بی‌صدا کهنه نشود.
+    """
+    import thin_queue
+
+    committed = json.loads(thin_queue.QUEUE.read_text(encoding="utf-8"))
+    rebuilt = thin_queue.build()
+    assert committed["rows"] == rebuilt["rows"], "فایل صف با worklist یکی نیست؛ `thin_queue.py build` را بزنید"
+    assert committed["count"] == len(rebuilt["rows"]), committed["count"]
+
+    rows = rebuilt["rows"]
+    assert rows, "صف خالی است"
+    for row in rows:
+        assert row["words"] < thin_queue.MIN_WORDS, row["slug"]
+        assert thin_queue.MIN_WORDS - row["words"] == row["gap"], row["slug"]
+
+    ranks = [r["rank"] for r in rows]
+    assert ranks == sorted(ranks), "ترتیب صف باید rank صعودی باشد"
+
+    head = [r["slug"] for r in rows[:20]]
+    assert head == [
+        "hamedan", "yazd", "lahijan", "astara", "baneh", "malayer",
+        "nahavand", "shahreza", "boyer-ahmad", "talesh", "masal",
+        "sarein", "sirjan", "rafsanjan", "jiroft", "bam", "tuyserkan",
+        "asadabad", "kabutarahang", "bahar",
+    ], head
+
+    # ردیفِ بی‌اندازه در صف نمی‌آید — آستانه با حدس دور زده نمی‌شود
+    probe = thin_queue.load_worklist() + [{"slug": "x", "name": "x", "rank": 1}]
+    assert "x" not in [r["slug"] for r in thin_queue.thin_rows(probe)], "ردیفِ بی‌واژه وارد صف شد"
+
+    # `thin --next` اولین ردیفِ «todo» را می‌دهد؛ ردیفی که بستهٔ ساختش آماده است
+    # نباید دوباره پیشنهاد شود.
+    todo = [r["slug"] for r in rows if r["status"] == "todo"]
+    assert todo and todo[0] == "golpayegan", todo[:3]
+    assert [r["slug"] for r in rows[:20]] == [
+        "hamedan", "yazd", "lahijan", "astara", "baneh", "malayer", "nahavand",
+        "shahreza", "boyer-ahmad", "talesh", "masal", "sarein", "sirjan",
+        "rafsanjan", "jiroft", "bam", "tuyserkan", "asadabad", "kabutarahang",
+        "bahar"], rows[:20]
+    assert all(r["status"] == "done" for r in rows[:20]), rows[:20]
+    doc = (ROOT / "docs/live-site/county-rewrite-queue-2026-11-28.md").read_text(encoding="utf-8")
+    assert "hamedan" in doc, "سند صف نامکِ سرِ صف را ندارد"
+    assert "۶۹۴" in doc, "واژهٔ همدان در سند نیست"
 
 
 if __name__ == "__main__":

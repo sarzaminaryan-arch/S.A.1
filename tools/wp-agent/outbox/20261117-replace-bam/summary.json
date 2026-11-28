@@ -1,0 +1,19 @@
+[
+ {
+  "id": 493,
+  "slug": "bam",
+  "words_after": 1436,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

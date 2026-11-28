@@ -171,8 +171,10 @@ if ( ! $sa_coord_valid( $sa_lat, $sa_lng ) ) {
 	$sa_lng = '';
 }
 $sa_coords_str = ( '' !== $sa_lat && '' !== $sa_lng )
-	? ( rtrim( rtrim( number_format( (float) $sa_lat, 4, '.', '' ), '0' ), '.' ) . '° N, '
-		. rtrim( rtrim( number_format( (float) $sa_lng, 4, '.', '' ), '0' ), '.' ) . '° E' )
+	? ( function_exists( 'sa_coord_pair_label' )
+		? sa_coord_pair_label( $sa_lat, $sa_lng )
+		: ( rtrim( rtrim( number_format( (float) $sa_lat, 4, '.', '' ), '0' ), '.' ) . '° N, '
+			. rtrim( rtrim( number_format( (float) $sa_lng, 4, '.', '' ), '0' ), '.' ) . '° E' ) )
 	: '';
 $sa_map_url = '';
 if ( '' !== $sa_lat && '' !== $sa_lng ) {

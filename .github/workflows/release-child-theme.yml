@@ -153,6 +153,10 @@ jobs:
         shell: bash
         run: php "$THEME_DIR/tests/test-guide-cpt.php"
 
+      - name: 'Run GSC 2026-11-28 regressions (مختصات، صفحه‌های ۴۰۴ فصل/دسته، کنونیکال ثبت تجربه و نویسنده، نام همسایه)'
+        shell: bash
+        run: php "$THEME_DIR/tests/test-seo-coord-archive-fixes.php"
+
       - name: 'Run Persian spelling filter tests (ماه میلادی، نیم‌فاصله، حروف عربی)'
         shell: bash
         run: python3 tools/wp-agent/test_fa_lint.py

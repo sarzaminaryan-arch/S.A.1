@@ -314,7 +314,7 @@ while ( have_posts() ) :
 								<div class="bg-surface p-3 rounded-xl border border-line/80 flex items-center justify-between gap-2 flex-wrap">
 									<dt class="text-muted text-xs font-mono">04 // مختصات و ارتفاع</dt>
 									<dd class="font-bold text-ink text-left">
-										<span class="font-mono text-xs text-petrol"><?php echo esc_html( number_format_i18n( (float) $sa_get( 'lat' ), 4 ) . '° N, ' . number_format_i18n( (float) $sa_get( 'lng' ), 4 ) . '° E' ); ?></span>
+										<span class="font-mono text-xs text-petrol"><?php echo esc_html( function_exists( 'sa_coord_pair_label' ) ? sa_coord_pair_label( $sa_get( 'lat' ), $sa_get( 'lng' ) ) : ( number_format( (float) $sa_get( 'lat' ), 4, '.', '' ) . '° N, ' . number_format( (float) $sa_get( 'lng' ), 4, '.', '' ) . '° E' ) ); ?></span>
 										<?php if ( $sa_get( 'elevation_m' ) ) : ?>
 											<span class="text-xs font-normal text-muted mr-1.5"><?php echo esc_html( '| ارتفاع ' . sa_2026_num( $sa_get( 'elevation_m' ) ) . ' متر' ); ?></span>
 										<?php endif; ?>
@@ -324,10 +324,28 @@ while ( have_posts() ) :
 
 							<?php
 							$sa_divisions = $sa_get( 'divisions' );
-							if ( ! $sa_divisions ) {
+							// `divisions` آرایه‌ای از شمارش‌هاست (بخش/شهر/دهستان/روستا). تا پیش از
+							// این نسخه مستقیم به esc_html می‌رفت؛ esc_html روی آرایه هشدار PHP
+							// چاپ می‌کرد و مسیر مطلق سرور را در صفحهٔ عمومی لو می‌داد.
+							if ( is_array( $sa_divisions ) ) {
+								$sa_parts = array();
+								foreach ( $sa_divisions as $sa_label => $sa_count ) {
+									$sa_count = trim( (string) $sa_count );
+									if ( '' === $sa_count || '0' === $sa_count ) {
+										continue;
+									}
+									$sa_parts[] = $sa_count . ' ' . $sa_label;
+								}
+								$sa_divisions = implode( ' · ', $sa_parts );
+							}
+							$sa_divisions = trim( (string) $sa_divisions );
+							if ( '' === $sa_divisions ) {
 								$sa_divisions = trim( (string) get_post_meta( $sa_id, 'sa_cty_divisions', true ) );
 							}
-							if ( $sa_divisions ) :
+							if ( is_array( $sa_divisions ) ) {
+								$sa_divisions = implode( ' · ', array_map( 'strval', $sa_divisions ) );
+							}
+							if ( '' !== $sa_divisions ) :
 								?>
 								<div class="bg-surface p-3 rounded-xl border border-line/80 flex items-center justify-between gap-2">
 									<dt class="text-muted text-xs font-mono">05 // تقسیمات کشوری</dt>

@@ -1,0 +1,36 @@
+{
+ "note": "جیرفت و بم: ثبت جاذبه در متا و بازبینی گیت ایندکس",
+ "steps": [
+  {
+   "cmd": "update",
+   "id": 492,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-jiroft/jiroft-492.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-jiroft/jiroft-492.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "ثبت جاذبه‌های راستی‌آزمایی‌شدهٔ شهرستان jiroft در sa_cty_poi_* برای عبور از دروازهٔ no_places (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "update",
+   "id": 493,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-bam/bam-493.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-bam/bam-493.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "ثبت جاذبه‌های راستی‌آزمایی‌شدهٔ شهرستان bam در sa_cty_poi_* برای عبور از دروازهٔ no_places (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "cache-purge",
+   "all": true
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/jiroft/?sa_probe=11",
+    "/city/bam/?sa_probe=11"
+   ]
+  },
+  {
+   "cmd": "index-gate",
+   "only": "noindex"
+  }
+ ]
+}

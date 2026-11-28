@@ -463,6 +463,23 @@ function sa_seo_city_fallback_description( $id ) {
  * @return string
  */
 function sa_seo_canonical() {
+	/*
+	 * v2.24.26 — the virtual «ثبت تجربه» route comes first, before `is_home()`.
+	 *
+	 * `/city-contrib/` has no post object, so core parses it as the posts page and
+	 * `is_home()` is true. Three consequences seen live (probe run 46158517398):
+	 *   • its canonical pointed at `/blog/` (the posts page) — the page told Google
+	 *     the wrong original;
+	 *   • every `?city=<name>` variant carried no canonical at all, which is exactly
+	 *     the 70-row «Duplicate without user-selected canonical» bucket of the
+	 *     2026-11-28 GSC report.
+	 * The route is one page for every city, so one canonical wins: the route itself,
+	 * without the prefill parameter. The `?sa_exp=` PRG flash is a redirect after
+	 * POST and never a canonical, so it is unaffected.
+	 */
+	if ( function_exists( 'get_query_var' ) && get_query_var( 'sa_experience_form' ) ) {
+		return home_url( '/city-contrib/' );
+	}
 	if ( is_singular() ) {
 		$custom = get_post_meta( get_queried_object_id(), 'sa_canonical_url', true );
 		if ( $custom ) {
@@ -476,6 +493,11 @@ function sa_seo_canonical() {
 	if ( is_home() ) {
 		$blog = (int) get_option( 'page_for_posts' );
 		$url  = $blog ? get_permalink( $blog ) : home_url( '/' );
+	} elseif ( is_author() ) {
+		// v2.24.26 — an author archive used to fall through to `return ''` and print
+		// no canonical at all (6 of the 7 author rows in the 2026-11-28 GSC report).
+		$author = (int) get_query_var( 'author' );
+		$url    = $author > 0 && function_exists( 'get_author_posts_url' ) ? get_author_posts_url( $author ) : '';
 	} elseif ( is_post_type_archive() ) {
 		$url = get_post_type_archive_link( get_query_var( 'post_type' ) );
 	} elseif ( is_tax() || is_category() || is_tag() ) {

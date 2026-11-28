@@ -196,6 +196,49 @@ function sa_number( $number, $decimals = 0 ) {
 }
 
 /**
+ * Numeric text for a geographic coordinate (v2.24.26).
+ *
+ * Coordinates are LTR technical text, not Persian prose: a Persian decimal
+ * separator (٫) is correct in a memo but it breaks the copy/paste value that a
+ * reader pastes into a map, and the locale separator («,») turns
+ * «29.2700° N, 51.2189° E» into «29,2700° N, 51,2189° E» — the bug the owner
+ * saw on live county pages (2026-11-28). So: ASCII digits, a dot as the decimal
+ * mark, no thousands separator, trailing zeros dropped (29.2700 → 29.27).
+ *
+ * @param int|float|string $value    Coordinate in decimal degrees.
+ * @param int              $decimals Maximum decimals (4 ≈ 11 m).
+ * @return string
+ */
+function sa_coord_text( $value, $decimals = 4 ) {
+	$value = trim( (string) $value );
+	if ( '' === $value || ! is_numeric( $value ) ) {
+		return '';
+	}
+	$text = number_format( (float) $value, max( 0, (int) $decimals ), '.', '' );
+	if ( false !== strpos( $text, '.' ) ) {
+		$text = rtrim( rtrim( $text, '0' ), '.' );
+	}
+	// «-0» از گردکردن می‌آید و در متن جغرافیایی بی‌معناست.
+	return ( '-0' === $text ) ? '0' : $text;
+}
+
+/**
+ * «29.27° N, 51.22° E» — or an empty string when either side is unusable.
+ *
+ * @param int|float|string $lat Latitude.
+ * @param int|float|string $lng Longitude.
+ * @return string
+ */
+function sa_coord_pair_label( $lat, $lng ) {
+	$lat_text = sa_coord_text( $lat );
+	$lng_text = sa_coord_text( $lng );
+	if ( '' === $lat_text || '' === $lng_text ) {
+		return '';
+	}
+	return $lat_text . '° N, ' . $lng_text . '° E';
+}
+
+/**
  * Persian digits enabled in Customizer?
  *
  * @return bool

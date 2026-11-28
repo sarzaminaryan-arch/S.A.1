@@ -1,0 +1,107 @@
+{
+ "note": "ده شهرستان بستهٔ اول: هم‌سطح‌کردن لحن با قاعدهٔ تازه (راهنمای سبک، بی‌خاطره، بی‌ارجاع، بدون ویکی)",
+ "steps": [
+  {
+   "cmd": "ping"
+  },
+  {
+   "cmd": "update",
+   "id": 1923,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-hamedan/hamedan-1923.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-hamedan/hamedan-1923.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "اصلاح لحن اول‌شخص شهرستان hamedan: حذف خاطره‌گویی («رفتم/دیدم») و ارجاع در متن، حفظ لحن راهنما (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "update",
+   "id": 1936,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-yazd/yazd-1936.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-yazd/yazd-1936.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "اصلاح لحن اول‌شخص شهرستان yazd: حذف خاطره‌گویی («رفتم/دیدم») و ارجاع در متن، حفظ لحن راهنما (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "update",
+   "id": 455,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-lahijan/lahijan-455.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-lahijan/lahijan-455.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "اصلاح لحن اول‌شخص شهرستان lahijan: حذف خاطره‌گویی («رفتم/دیدم») و ارجاع در متن، حفظ لحن راهنما (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "update",
+   "id": 463,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-astara/astara-463.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-astara/astara-463.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "اصلاح لحن اول‌شخص شهرستان astara: حذف خاطره‌گویی («رفتم/دیدم») و ارجاع در متن، حفظ لحن راهنما (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "update",
+   "id": 396,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-baneh/baneh-396.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-baneh/baneh-396.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "اصلاح لحن اول‌شخص شهرستان baneh: حذف خاطره‌گویی («رفتم/دیدم») و ارجاع در متن، حفظ لحن راهنما (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "update",
+   "id": 1924,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-malayer/malayer-1924.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-malayer/malayer-1924.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "اصلاح لحن اول‌شخص شهرستان malayer: حذف خاطره‌گویی («رفتم/دیدم») و ارجاع در متن، حفظ لحن راهنما (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "update",
+   "id": 1925,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-nahavand/nahavand-1925.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-nahavand/nahavand-1925.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "اصلاح لحن اول‌شخص شهرستان nahavand: حذف خاطره‌گویی («رفتم/دیدم») و ارجاع در متن، حفظ لحن راهنما (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "update",
+   "id": 164,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-shahreza/shahreza-164.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-shahreza/shahreza-164.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "اصلاح لحن اول‌شخص شهرستان shahreza: حذف خاطره‌گویی («رفتم/دیدم») و ارجاع در متن، حفظ لحن راهنما (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "update",
+   "id": 430,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-boyer-ahmad/boyer-ahmad-430.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-boyer-ahmad/boyer-ahmad-430.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "اصلاح لحن اول‌شخص شهرستان boyer-ahmad: حذف خاطره‌گویی («رفتم/دیدم») و ارجاع در متن، حفظ لحن راهنما (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "update",
+   "id": 454,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-talesh/talesh-454.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-talesh/talesh-454.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "اصلاح لحن اول‌شخص شهرستان talesh: حذف خاطره‌گویی («رفتم/دیدم») و ارجاع در متن، حفظ لحن راهنما (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "cache-purge",
+   "all": true
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/hamedan/?sa_probe=12",
+    "/city/yazd/?sa_probe=12",
+    "/city/lahijan/?sa_probe=12",
+    "/city/astara/?sa_probe=12",
+    "/city/baneh/?sa_probe=12",
+    "/city/malayer/?sa_probe=12",
+    "/city/nahavand/?sa_probe=12",
+    "/city/shahreza/?sa_probe=12",
+    "/city/boyer-ahmad/?sa_probe=12",
+    "/city/talesh/?sa_probe=12"
+   ]
+  }
+ ]
+}
