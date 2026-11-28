@@ -1,0 +1,1536 @@
+{
+  "job": "tools/wp-agent/jobs/20261128-jiroft-bam-poi.json",
+  "started_utc": "2026-11-28T18:28:25+00:00",
+  "note": "جیرفت و بم: ثبت جاذبه در متا و بازبینی گیت ایندکس",
+  "ok": true,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "update",
+      "result": {
+        "id": 492,
+        "backup_id": 5621,
+        "status": "publish",
+        "modified_gmt": "2026-11-28 18:28:28",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [
+            "sa_sources",
+            "sa_cty_best_time",
+            "sa_cty_climate",
+            "sa_cty_language",
+            "sa_cty_livelihood",
+            "sa_cty_divisions",
+            "sa_schema_sameas",
+            "sa_facts_checked",
+            "sa_cty_census_year",
+            "sa_city_slug",
+            "sa_cty_center",
+            "sa_county_name",
+            "sa_city_latitude",
+            "lat",
+            "sa_city_longitude",
+            "lng",
+            "sa_cty_neighbors",
+            "sa_faq",
+            "sa_google_map_url",
+            "sa_seo_title",
+            "sa_seo_description",
+            "sa_og_title",
+            "sa_og_description",
+            "sa_cty_poi_heritage",
+            "sa_cty_poi_nature",
+            "sa_cty_poi_recreation",
+            "sa_cty_poi_offbeat",
+            "sa_cty_poi_keys"
+          ],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "update",
+      "result": {
+        "id": 493,
+        "backup_id": 5622,
+        "status": "publish",
+        "modified_gmt": "2026-11-28 18:28:31",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [
+            "sa_sources",
+            "sa_cty_best_time",
+            "sa_cty_climate",
+            "sa_cty_language",
+            "sa_cty_livelihood",
+            "sa_cty_divisions",
+            "sa_schema_sameas",
+            "sa_facts_checked",
+            "sa_cty_census_year",
+            "sa_city_slug",
+            "sa_cty_center",
+            "sa_county_name",
+            "sa_city_latitude",
+            "lat",
+            "sa_city_longitude",
+            "lng",
+            "sa_cty_neighbors",
+            "sa_faq",
+            "sa_google_map_url",
+            "sa_seo_title",
+            "sa_seo_description",
+            "sa_og_title",
+            "sa_og_description",
+            "sa_cty_poi_heritage",
+            "sa_cty_poi_nature",
+            "sa_cty_poi_recreation",
+            "sa_cty_poi_offbeat",
+            "sa_cty_poi_keys"
+          ],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 3,
+      "cmd": "cache-purge",
+      "result": {
+        "purged": "all"
+      }
+    },
+    {
+      "n": 4,
+      "cmd": "probe",
+      "result": {
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/city/jiroft/?sa_probe=11",
+            "status": 200,
+            "ms": 2554,
+            "location": "",
+            "cache": "miss",
+            "content_type": "text/html; charset=UTF-8",
+            "title": "شهرستان جیرفت؛ راهنمای سفر، جاذبه‌ها و تاریخ کرمان | سرزمین آریان",
+            "robots": "max-image-preview:large, index, follow, max-snippet:-1, max-video-preview:-1",
+            "canonical": "https://sarzaminaryan.ir/city/jiroft/",
+            "desc": "راهنمای سفر به جیرفت؛ تپه‌های کنارصندل، موزهٔ باستان‌شناسی، نخلستان و دلفارد، با نکته‌های واقع‌بینانه دربارهٔ امکانات اقامت و خدمات.",
+            "h1": 1,
+            "og": {
+              "og:locale": "fa_IR",
+              "og:type": "place",
+              "og:site_name": "سرزمین آریان",
+              "og:title": "جیرفت؛ کنارصندل، هلیل‌رود و شهری که تمدنش دیر پیدا شد",
+              "og:description": "راهنمای سفر به جیرفت؛ تپه‌های کنارصندل، موزهٔ باستان‌شناسی، نخلستان و دلفارد، با نکته‌های واقع‌بینانه دربارهٔ امکانات اقامت و خدمات.",
+              "og:url": "https://sarzaminaryan.ir/city/jiroft/",
+              "og:image": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/county-jiroft.webp",
+              "og:image:width": "1200",
+              "og:image:height": "800",
+              "og:image:alt": "جیرفت؛ کنارصندل، هلیل‌رود و شهری که تمدنش دیر پیدا شد",
+              "twitter:card": "summary_large_image",
+              "twitter:title": "جیرفت؛ کنارصندل، هلیل‌رود و شهری که تمدنش دیر پیدا شد"
+            },
+            "county_cover_figures": 0,
+            "county_cover_images": 0,
+            "county_cover_image_srcs": [],
+            "photo_spotlight": 0,
+            "photo_spotlight_credits": 0,
+            "photo_strip_tiles": 0,
+            "photo_strip_credits": 0,
+            "county_gallery": 0,
+            "county_gallery_slides": 0,
+            "county_zoom_frames": 0,
+            "county_accordions": 1,
+            "county_accordions_open": 0,
+            "county_accordion_summaries": 1,
+            "photo_credit_texts": [],
+            "experience_block": 0,
+            "experience_facts": 0,
+            "experience_seasons": 0,
+            "experience_places": 0,
+            "experience_tips": 0,
+            "identity_cells": 0,
+            "identity_fold_buttons": 0,
+            "traveller_h3": 0,
+            "traveller_h4": 0,
+            "traveller_numbered": 0,
+            "jsonld": [
+              "AdministrativeArea",
+              "Answer",
+              "BreadcrumbList",
+              "FAQPage",
+              "GeoCoordinates",
+              "ImageObject",
+              "ListItem",
+              "Organization",
+              "Question",
+              "TouristAttraction",
+              "TouristDestination",
+              "WebSite"
+            ],
+            "jsonld_images": [
+              "https://sarzaminaryan.ir/wp-content/uploads/2026/11/county-jiroft.webp"
+            ],
+            "map_iframes": 2,
+            "map_frame_buttons": 0,
+            "map_coords": true,
+            "og_image_fetch": {
+              "status": 200,
+              "type": "image/webp",
+              "bytes": 20140,
+              "width": 0,
+              "height": 0
+            }
+          },
+          {
+            "url": "https://sarzaminaryan.ir/city/bam/?sa_probe=11",
+            "status": 200,
+            "ms": 1348,
+            "location": "",
+            "cache": "miss",
+            "content_type": "text/html; charset=UTF-8",
+            "title": "شهرستان بم؛ راهنمای سفر، جاذبه‌ها و تاریخ کرمان | سرزمین آریان",
+            "robots": "max-image-preview:large, index, follow, max-snippet:-1, max-video-preview:-1",
+            "canonical": "https://sarzaminaryan.ir/city/bam/",
+            "desc": "راهنمای سفر به بم؛ ارگ تاریخی و منظر فرهنگی، دهبکری و نخلستان، هتل‌ها و کمپ‌ها، و نکته‌های واقع‌بینانه دربارهٔ بازدید و اقامت.",
+            "h1": 1,
+            "og": {
+              "og:locale": "fa_IR",
+              "og:type": "place",
+              "og:site_name": "سرزمین آریان",
+              "og:title": "بم؛ ارگ خشتی، منظر فرهنگی و شهر نخل و قنات",
+              "og:description": "راهنمای سفر به بم؛ ارگ تاریخی و منظر فرهنگی، دهبکری و نخلستان، هتل‌ها و کمپ‌ها، و نکته‌های واقع‌بینانه دربارهٔ بازدید و اقامت.",
+              "og:url": "https://sarzaminaryan.ir/city/bam/",
+              "og:image": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/county-bam.webp",
+              "og:image:width": "1200",
+              "og:image:height": "800",
+              "og:image:alt": "بم؛ ارگ خشتی، منظر فرهنگی و شهر نخل و قنات",
+              "twitter:card": "summary_large_image",
+              "twitter:title": "بم؛ ارگ خشتی، منظر فرهنگی و شهر نخل و قنات"
+            },
+            "county_cover_figures": 0,
+            "county_cover_images": 0,
+            "county_cover_image_srcs": [],
+            "photo_spotlight": 0,
+            "photo_spotlight_credits": 0,
+            "photo_strip_tiles": 0,
+            "photo_strip_credits": 0,
+            "county_gallery": 0,
+            "county_gallery_slides": 0,
+            "county_zoom_frames": 0,
+            "county_accordions": 1,
+            "county_accordions_open": 0,
+            "county_accordion_summaries": 1,
+            "photo_credit_texts": [],
+            "experience_block": 0,
+            "experience_facts": 0,
+            "experience_seasons": 0,
+            "experience_places": 0,
+            "experience_tips": 0,
+            "identity_cells": 0,
+            "identity_fold_buttons": 0,
+            "traveller_h3": 0,
+            "traveller_h4": 0,
+            "traveller_numbered": 0,
+            "jsonld": [
+              "AdministrativeArea",
+              "Answer",
+              "BreadcrumbList",
+              "FAQPage",
+              "GeoCoordinates",
+              "ImageObject",
+              "ListItem",
+              "Organization",
+              "Question",
+              "TouristAttraction",
+              "TouristDestination",
+              "WebSite"
+            ],
+            "jsonld_images": [
+              "https://sarzaminaryan.ir/wp-content/uploads/2026/11/county-bam.webp"
+            ],
+            "map_iframes": 2,
+            "map_frame_buttons": 0,
+            "map_coords": true,
+            "og_image_fetch": {
+              "status": 200,
+              "type": "image/webp",
+              "bytes": 16846,
+              "width": 0,
+              "height": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "cmd": "index-gate",
+      "result": {
+        "theme": "2.24.27",
+        "count": 125,
+        "by_reason": {
+          "no_places": 109,
+          "low_depth": 16
+        },
+        "rows": [
+          {
+            "id": 70,
+            "slug": "gonabad",
+            "title": "شهرستان گناباد",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1391,
+            "places": 0
+          },
+          {
+            "id": 74,
+            "slug": "maneh",
+            "title": "شهرستان مانه",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 681,
+            "places": 0
+          },
+          {
+            "id": 76,
+            "slug": "samalqan",
+            "title": "شهرستان سملقان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 761,
+            "places": 0
+          },
+          {
+            "id": 77,
+            "slug": "raz-jargalan",
+            "title": "شهرستان راز و جرگلان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1131,
+            "places": 0
+          },
+          {
+            "id": 117,
+            "slug": "varzaqan",
+            "title": "شهرستان ورزقان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1219,
+            "places": 0
+          },
+          {
+            "id": 118,
+            "slug": "heris",
+            "title": "شهرستان هریس",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1255,
+            "places": 0
+          },
+          {
+            "id": 119,
+            "slug": "hashtrud",
+            "title": "شهرستان هشترود",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1260,
+            "places": 0
+          },
+          {
+            "id": 120,
+            "slug": "hurand",
+            "title": "شهرستان هوراند",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1238,
+            "places": 0
+          },
+          {
+            "id": 125,
+            "slug": "chaldoran",
+            "title": "شهرستان چالدران",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1247,
+            "places": 0
+          },
+          {
+            "id": 126,
+            "slug": "maku",
+            "title": "شهرستان ماکو",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1188,
+            "places": 0
+          },
+          {
+            "id": 127,
+            "slug": "oshnavieh",
+            "title": "شهرستان اشنویه",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1019,
+            "places": 0
+          },
+          {
+            "id": 130,
+            "slug": "poldasht",
+            "title": "شهرستان پلدشت",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1156,
+            "places": 0
+          },
+          {
+            "id": 132,
+            "slug": "chaypareh",
+            "title": "شهرستان چایپاره",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1161,
+            "places": 0
+          },
+          {
+            "id": 133,
+            "slug": "chaharborj",
+            "title": "شهرستان چهاربرج",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1026,
+            "places": 0
+          },
+          {
+            "id": 140,
+            "slug": "mirabad",
+            "title": "شهرستان میرآباد",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1150,
+            "places": 0
+          },
+          {
+            "id": 144,
+            "slug": "parsabad",
+            "title": "شهرستان پارس‌آباد",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 740,
+            "places": 0
+          },
+          {
+            "id": 149,
+            "slug": "aslanduz",
+            "title": "شهرستان اصلاندوز",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 720,
+            "places": 0
+          },
+          {
+            "id": 152,
+            "slug": "angut",
+            "title": "شهرستان انگوت",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 754,
+            "places": 0
+          },
+          {
+            "id": 165,
+            "slug": "mobarakeh",
+            "title": "شهرستان مبارکه",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 704,
+            "places": 0
+          },
+          {
+            "id": 166,
+            "slug": "borkhar",
+            "title": "شهرستان برخوار",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 767,
+            "places": 0
+          },
+          {
+            "id": 168,
+            "slug": "golpayegan",
+            "title": "شهرستان گلپایگان",
+            "index": false,
+            "reason": "low_depth",
+            "label": "noindex خودکار: متن اصلی کمتر از ۷۰۰ واژه (بازگشت خودکار به ایندکس و نقشهٔ سایت پس از بازنویسی)",
+            "words": 691,
+            "places": 9
+          },
+          {
+            "id": 169,
+            "slug": "tiran-karvan",
+            "title": "شهرستان تیران و کرون",
+            "index": false,
+            "reason": "low_depth",
+            "label": "noindex خودکار: متن اصلی کمتر از ۷۰۰ واژه (بازگشت خودکار به ایندکس و نقشهٔ سایت پس از بازنویسی)",
+            "words": 694,
+            "places": 16
+          },
+          {
+            "id": 170,
+            "slug": "fereydan",
+            "title": "شهرستان فریدن",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 711,
+            "places": 0
+          },
+          {
+            "id": 171,
+            "slug": "ardestan",
+            "title": "شهرستان اردستان",
+            "index": false,
+            "reason": "low_depth",
+            "label": "noindex خودکار: متن اصلی کمتر از ۷۰۰ واژه (بازگشت خودکار به ایندکس و نقشهٔ سایت پس از بازنویسی)",
+            "words": 670,
+            "places": 15
+          },
+          {
+            "id": 174,
+            "slug": "dehaqan",
+            "title": "شهرستان دهاقان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 691,
+            "places": 0
+          },
+          {
+            "id": 176,
+            "slug": "chadegan",
+            "title": "شهرستان چادگان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 679,
+            "places": 0
+          },
+          {
+            "id": 178,
+            "slug": "buin-miandasht",
+            "title": "شهرستان بوئین میاندشت",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 673,
+            "places": 0
+          },
+          {
+            "id": 179,
+            "slug": "kuhpayeh",
+            "title": "شهرستان کوهپایه",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 637,
+            "places": 0
+          },
+          {
+            "id": 180,
+            "slug": "harand",
+            "title": "شهرستان هرند",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 649,
+            "places": 0
+          },
+          {
+            "id": 181,
+            "slug": "meymeh-vazvan",
+            "title": "میمه و وزوان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 800,
+            "places": 0
+          },
+          {
+            "id": 183,
+            "slug": "fardis",
+            "title": "شهرستان فردیس",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 757,
+            "places": 0
+          },
+          {
+            "id": 184,
+            "slug": "savojablogh",
+            "title": "شهرستان ساوجبلاغ",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1028,
+            "places": 0
+          },
+          {
+            "id": 185,
+            "slug": "nazarabad",
+            "title": "شهرستان نظرآباد",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1158,
+            "places": 0
+          },
+          {
+            "id": 186,
+            "slug": "chaharbagh",
+            "title": "شهرستان چهارباغ",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 828,
+            "places": 0
+          },
+          {
+            "id": 187,
+            "slug": "eshtehard",
+            "title": "شهرستان اشتهارد",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 808,
+            "places": 0
+          },
+          {
+            "id": 190,
+            "slug": "mehran",
+            "title": "شهرستان مهران",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 778,
+            "places": 0
+          },
+          {
+            "id": 191,
+            "slug": "dehloran",
+            "title": "شهرستان دهلران",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 726,
+            "places": 0
+          },
+          {
+            "id": 194,
+            "slug": "darreh-shahr",
+            "title": "شهرستان دره‌شهر",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 791,
+            "places": 0
+          },
+          {
+            "id": 195,
+            "slug": "chardavol",
+            "title": "شهرستان چرداول",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 744,
+            "places": 0
+          },
+          {
+            "id": 198,
+            "slug": "chavar",
+            "title": "شهرستان چوار",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 731,
+            "places": 0
+          },
+          {
+            "id": 200,
+            "slug": "sirvan",
+            "title": "شهرستان سیروان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 749,
+            "places": 0
+          },
+          {
+            "id": 201,
+            "slug": "bushehr",
+            "title": "شهر بوشهر",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 967,
+            "places": 0
+          },
+          {
+            "id": 205,
+            "slug": "kangan",
+            "title": "بندر کنگان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 768,
+            "places": 0
+          },
+          {
+            "id": 210,
+            "slug": "deylam",
+            "title": "بندر دیلم",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 809,
+            "places": 0
+          },
+          {
+            "id": 212,
+            "slug": "dashtestan",
+            "title": "شهرستان دشتستان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 773,
+            "places": 0
+          },
+          {
+            "id": 222,
+            "slug": "pardis",
+            "title": "شهرستان پردیس",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 796,
+            "places": 0
+          },
+          {
+            "id": 223,
+            "slug": "pishva",
+            "title": "شهرستان پیشوا",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 802,
+            "places": 0
+          },
+          {
+            "id": 239,
+            "slug": "farrokhshahr",
+            "title": "شهرستان فرخ‌شهر",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 765,
+            "places": 0
+          },
+          {
+            "id": 244,
+            "slug": "nehbandan",
+            "title": "شهرستان نهبندان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1799,
+            "places": 0
+          },
+          {
+            "id": 246,
+            "slug": "darmiyan",
+            "title": "شهرستان درمیان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1912,
+            "places": 0
+          },
+          {
+            "id": 251,
+            "slug": "eshqabad",
+            "title": "شهرستان عشق‌آباد",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1649,
+            "places": 0
+          },
+          {
+            "id": 289,
+            "slug": "karun",
+            "title": "شهرستان کارون",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1559,
+            "places": 0
+          },
+          {
+            "id": 293,
+            "slug": "haftkel",
+            "title": "شهرستان هفتکل",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1831,
+            "places": 0
+          },
+          {
+            "id": 398,
+            "slug": "dehgolan",
+            "title": "شهرستان دهگلان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 752,
+            "places": 0
+          },
+          {
+            "id": 400,
+            "slug": "sarvabad",
+            "title": "شهرستان سروآباد",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 774,
+            "places": 0
+          },
+          {
+            "id": 404,
+            "slug": "marivan",
+            "title": "شهرستان مریوان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 750,
+            "places": 0
+          },
+          {
+            "id": 417,
+            "slug": "eslamabad-e-gharb",
+            "title": "شهرستان اسلام‌آباد غرب",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 758,
+            "places": 0
+          },
+          {
+            "id": 423,
+            "slug": "sahneh",
+            "title": "شهرستان صحنه",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 697,
+            "places": 0
+          },
+          {
+            "id": 425,
+            "slug": "kangavar",
+            "title": "شهرستان کنگاور",
+            "index": false,
+            "reason": "low_depth",
+            "label": "noindex خودکار: متن اصلی کمتر از ۷۰۰ واژه (بازگشت خودکار به ایندکس و نقشهٔ سایت پس از بازنویسی)",
+            "words": 699,
+            "places": 4
+          },
+          {
+            "id": 431,
+            "slug": "kohgiluyeh",
+            "title": "شهرستان کهگیلویه",
+            "index": false,
+            "reason": "low_depth",
+            "label": "noindex خودکار: متن اصلی کمتر از ۷۰۰ واژه (بازگشت خودکار به ایندکس و نقشهٔ سایت پس از بازنویسی)",
+            "words": 632,
+            "places": 4
+          },
+          {
+            "id": 434,
+            "slug": "bahmai",
+            "title": "شهرستان بهمئی",
+            "index": false,
+            "reason": "low_depth",
+            "label": "noindex خودکار: متن اصلی کمتر از ۷۰۰ واژه (بازگشت خودکار به ایندکس و نقشهٔ سایت پس از بازنویسی)",
+            "words": 687,
+            "places": 2
+          },
+          {
+            "id": 446,
+            "slug": "kalaleh",
+            "title": "شهرستان کلاله",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 761,
+            "places": 0
+          },
+          {
+            "id": 447,
+            "slug": "minudasht",
+            "title": "شهرستان مینودشت",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 753,
+            "places": 0
+          },
+          {
+            "id": 449,
+            "slug": "maraveh-tappeh",
+            "title": "شهرستان مراوه‌تپه",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 772,
+            "places": 0
+          },
+          {
+            "id": 451,
+            "slug": "gomishan",
+            "title": "شهرستان گمیشان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 769,
+            "places": 0
+          },
+          {
+            "id": 452,
+            "slug": "bandar-e-gaz",
+            "title": "شهرستان بندر گز",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 780,
+            "places": 0
+          },
+          {
+            "id": 460,
+            "slug": "astaneh-ye-ashrafiyeh",
+            "title": "شهرستان آستانه اشرفیه",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 731,
+            "places": 0
+          },
+          {
+            "id": 464,
+            "slug": "rezvanshahr",
+            "title": "شهرستان رضوانشهر",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 710,
+            "places": 0
+          },
+          {
+            "id": 483,
+            "slug": "salas-e-babajani",
+            "title": "شهرستان ثلاث باباجانی",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 713,
+            "places": 0
+          },
+          {
+            "id": 484,
+            "slug": "gilan-e-gharb",
+            "title": "شهرستان گیلانغرب",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 719,
+            "places": 0
+          },
+          {
+            "id": 485,
+            "slug": "margoun",
+            "title": "شهرستان مارگون",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 723,
+            "places": 0
+          },
+          {
+            "id": 487,
+            "slug": "aqqala",
+            "title": "شهرستان آق‌قلا",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 776,
+            "places": 0
+          },
+          {
+            "id": 494,
+            "slug": "zarand",
+            "title": "شهرستان زرند",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 697,
+            "places": 0
+          },
+          {
+            "id": 495,
+            "slug": "shahr-e-babak",
+            "title": "شهرستان شهربابک",
+            "index": false,
+            "reason": "low_depth",
+            "label": "noindex خودکار: متن اصلی کمتر از ۷۰۰ واژه (بازگشت خودکار به ایندکس و نقشهٔ سایت پس از بازنویسی)",
+            "words": 696,
+            "places": 10
+          },
+          {
+            "id": 497,
+            "slug": "baft",
+            "title": "شهرستان بافت",
+            "index": false,
+            "reason": "low_depth",
+            "label": "noindex خودکار: متن اصلی کمتر از ۷۰۰ واژه (بازگشت خودکار به ایندکس و نقشهٔ سایت پس از بازنویسی)",
+            "words": 697,
+            "places": 14
+          },
+          {
+            "id": 498,
+            "slug": "anbarabad",
+            "title": "شهرستان عنبرآباد",
+            "index": false,
+            "reason": "low_depth",
+            "label": "noindex خودکار: متن اصلی کمتر از ۷۰۰ واژه (بازگشت خودکار به ایندکس و نقشهٔ سایت پس از بازنویسی)",
+            "words": 687,
+            "places": 1
+          },
+          {
+            "id": 499,
+            "slug": "bardsir",
+            "title": "شهرستان بردسیر",
+            "index": false,
+            "reason": "low_depth",
+            "label": "noindex خودکار: متن اصلی کمتر از ۷۰۰ واژه (بازگشت خودکار به ایندکس و نقشهٔ سایت پس از بازنویسی)",
+            "words": 688,
+            "places": 5
+          },
+          {
+            "id": 500,
+            "slug": "qaleh-ganj",
+            "title": "شهرستان قلعه گنج",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 701,
+            "places": 0
+          },
+          {
+            "id": 501,
+            "slug": "fahraj",
+            "title": "شهرستان فهرج",
+            "index": false,
+            "reason": "low_depth",
+            "label": "noindex خودکار: متن اصلی کمتر از ۷۰۰ واژه (بازگشت خودکار به ایندکس و نقشهٔ سایت پس از بازنویسی)",
+            "words": 699,
+            "places": 5
+          },
+          {
+            "id": 502,
+            "slug": "manujan",
+            "title": "شهرستان منوجان",
+            "index": false,
+            "reason": "low_depth",
+            "label": "noindex خودکار: متن اصلی کمتر از ۷۰۰ واژه (بازگشت خودکار به ایندکس و نقشهٔ سایت پس از بازنویسی)",
+            "words": 683,
+            "places": 1
+          },
+          {
+            "id": 503,
+            "slug": "rigan",
+            "title": "شهرستان ریگان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 698,
+            "places": 0
+          },
+          {
+            "id": 505,
+            "slug": "narmashir",
+            "title": "شهرستان نرماشیر",
+            "index": false,
+            "reason": "low_depth",
+            "label": "noindex خودکار: متن اصلی کمتر از ۷۰۰ واژه (بازگشت خودکار به ایندکس و نقشهٔ سایت پس از بازنویسی)",
+            "words": 691,
+            "places": 2
+          },
+          {
+            "id": 506,
+            "slug": "ravar",
+            "title": "شهرستان راور",
+            "index": false,
+            "reason": "low_depth",
+            "label": "noindex خودکار: متن اصلی کمتر از ۷۰۰ واژه (بازگشت خودکار به ایندکس و نقشهٔ سایت پس از بازنویسی)",
+            "words": 681,
+            "places": 13
+          },
+          {
+            "id": 507,
+            "slug": "arzuiyeh",
+            "title": "شهرستان ارزوئیه",
+            "index": false,
+            "reason": "low_depth",
+            "label": "noindex خودکار: متن اصلی کمتر از ۷۰۰ واژه (بازگشت خودکار به ایندکس و نقشهٔ سایت پس از بازنویسی)",
+            "words": 677,
+            "places": 3
+          },
+          {
+            "id": 508,
+            "slug": "anar",
+            "title": "شهرستان انار",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 680,
+            "places": 0
+          },
+          {
+            "id": 509,
+            "slug": "rabor",
+            "title": "شهرستان رابر",
+            "index": false,
+            "reason": "low_depth",
+            "label": "noindex خودکار: متن اصلی کمتر از ۷۰۰ واژه (بازگشت خودکار به ایندکس و نقشهٔ سایت پس از بازنویسی)",
+            "words": 676,
+            "places": 2
+          },
+          {
+            "id": 510,
+            "slug": "faryab",
+            "title": "شهرستان فاریاب",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 674,
+            "places": 0
+          },
+          {
+            "id": 511,
+            "slug": "kuhbanan",
+            "title": "شهرستان کوهبنان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 686,
+            "places": 0
+          },
+          {
+            "id": 513,
+            "slug": "gonbaki",
+            "title": "شهرستان گنبکی",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 694,
+            "places": 0
+          },
+          {
+            "id": 567,
+            "slug": "shazand",
+            "title": "شهرستان شازند",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 814,
+            "places": 0
+          },
+          {
+            "id": 571,
+            "slug": "khondab",
+            "title": "شهرستان خنداب",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 815,
+            "places": 0
+          },
+          {
+            "id": 574,
+            "slug": "farahan",
+            "title": "شهرستان فراهان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 791,
+            "places": 0
+          },
+          {
+            "id": 645,
+            "slug": "bastak",
+            "title": "شهرستان بستک",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 770,
+            "places": 0
+          },
+          {
+            "id": 649,
+            "slug": "bashagard",
+            "title": "شهرستان بشاگرد",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 749,
+            "places": 0
+          },
+          {
+            "id": 1254,
+            "slug": "bakharz",
+            "title": "شهرستان باخرز",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1652,
+            "places": 0
+          },
+          {
+            "id": 1260,
+            "slug": "bardaskan",
+            "title": "شهرستان بردسکن",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1515,
+            "places": 0
+          },
+          {
+            "id": 1263,
+            "slug": "taybad",
+            "title": "شهرستان تایباد",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1532,
+            "places": 0
+          },
+          {
+            "id": 1298,
+            "slug": "dargazin",
+            "title": "شهرستان درگزین",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 715,
+            "places": 0
+          },
+          {
+            "id": 1299,
+            "slug": "torkamanchay",
+            "title": "شهرستان ترکمانچای",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 792,
+            "places": 0
+          },
+          {
+            "id": 1302,
+            "slug": "joghatai",
+            "title": "شهرستان جغتای",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1230,
+            "places": 0
+          },
+          {
+            "id": 1304,
+            "slug": "khalilabad",
+            "title": "شهرستان خلیل‌آباد",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1281,
+            "places": 0
+          },
+          {
+            "id": 1309,
+            "slug": "roshtkhar",
+            "title": "شهرستان رشتخوار",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1228,
+            "places": 0
+          },
+          {
+            "id": 1310,
+            "slug": "zaveh",
+            "title": "شهرستان زاوه",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1207,
+            "places": 0
+          },
+          {
+            "id": 1311,
+            "slug": "sarakhs",
+            "title": "شهرستان سرخس",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1241,
+            "places": 0
+          },
+          {
+            "id": 1313,
+            "slug": "saleh-abad",
+            "title": "شهرستان صالح‌آباد",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1226,
+            "places": 0
+          },
+          {
+            "id": 1314,
+            "slug": "fariman",
+            "title": "شهرستان فریمان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1193,
+            "places": 0
+          },
+          {
+            "id": 1315,
+            "slug": "firuzeh",
+            "title": "شهرستان فیروزه",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1180,
+            "places": 0
+          },
+          {
+            "id": 1316,
+            "slug": "mahvelat",
+            "title": "شهرستان مه‌ولات",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1462,
+            "places": 0
+          },
+          {
+            "id": 1317,
+            "slug": "mian-jolgeh",
+            "title": "شهرستان میان‌جلگه",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1354,
+            "places": 0
+          },
+          {
+            "id": 1318,
+            "slug": "chenaran",
+            "title": "شهرستان چناران",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1419,
+            "places": 0
+          },
+          {
+            "id": 1319,
+            "slug": "kalat",
+            "title": "شهرستان کلات",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1422,
+            "places": 0
+          },
+          {
+            "id": 1321,
+            "slug": "golbahar",
+            "title": "شهرستان گلبهار",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1268,
+            "places": 0
+          },
+          {
+            "id": 1322,
+            "slug": "binalud",
+            "title": "شهرستان بینالود",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 1196,
+            "places": 0
+          },
+          {
+            "id": 1832,
+            "slug": "sowme-eh-sara",
+            "title": "شهرستان صومعه‌سرا",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 728,
+            "places": 0
+          },
+          {
+            "id": 1850,
+            "slug": "kahnuj",
+            "title": "شهرستان کهنوج",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 684,
+            "places": 0
+          },
+          {
+            "id": 1858,
+            "slug": "rudbar-e-jonubi",
+            "title": "شهرستان رودبار جنوب",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 684,
+            "places": 0
+          },
+          {
+            "id": 1860,
+            "slug": "jazmurian",
+            "title": "شهرستان جازموریان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 688,
+            "places": 0
+          },
+          {
+            "id": 1872,
+            "slug": "aliabad",
+            "title": "شهرستان علی‌آباد کتول",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 798,
+            "places": 0
+          },
+          {
+            "id": 1877,
+            "slug": "torkaman",
+            "title": "شهرستان ترکمن",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 765,
+            "places": 0
+          },
+          {
+            "id": 1892,
+            "slug": "hajjiabad",
+            "title": "شهرستان حاجی‌آباد",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 780,
+            "places": 0
+          },
+          {
+            "id": 1916,
+            "slug": "ghorveh",
+            "title": "شهرستان قروه",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 745,
+            "places": 0
+          },
+          {
+            "id": 1928,
+            "slug": "razan",
+            "title": "شهرستان رزن",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 723,
+            "places": 0
+          },
+          {
+            "id": 1938,
+            "slug": "ardakan",
+            "title": "شهرستان اردکان",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 743,
+            "places": 0
+          },
+          {
+            "id": 1945,
+            "slug": "behabad",
+            "title": "شهرستان بهاباد",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 745,
+            "places": 0
+          },
+          {
+            "id": 1946,
+            "slug": "zarach",
+            "title": "شهرستان زارچ",
+            "index": false,
+            "reason": "no_places",
+            "label": "noindex خودکار: هیچ جای دیدنیِ مشخصی (نوشتهٔ دیدنی، فهرست sa_cty_poi_* یا «جاهای دیگر» با نوع دیدنی) ندارد",
+            "words": 744,
+            "places": 0
+          }
+        ]
+      }
+    }
+  ],
+  "finished_utc": "2026-11-28T18:28:50+00:00"
+}
