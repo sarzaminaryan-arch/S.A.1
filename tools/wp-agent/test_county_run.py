@@ -143,9 +143,9 @@ def check_thin_queue() -> None:
     # `thin --next` اولین ردیفِ «todo» را می‌دهد؛ ردیفی که بستهٔ ساختش آماده است
     # نباید دوباره پیشنهاد شود.
     todo = [r["slug"] for r in rows if r["status"] == "todo"]
-    assert todo and todo[0] == "malayer", todo[:3]
-    assert [r["slug"] for r in rows[:5]] == ["hamedan", "yazd", "lahijan", "astara", "baneh"], rows[:5]
-    assert all(r["status"] == "draft" for r in rows[:5]), rows[:5]
+    assert todo and todo[0] == "nahavand", todo[:3]
+    assert [r["slug"] for r in rows[:6]] == ["hamedan", "yazd", "lahijan", "astara", "baneh", "malayer"], rows[:6]
+    assert all(r["status"] == "draft" for r in rows[:6]), rows[:6]
     doc = (ROOT / "docs/live-site/county-rewrite-queue-2026-11-28.md").read_text(encoding="utf-8")
     assert "hamedan" in doc, "سند صف نامکِ سرِ صف را ندارد"
     assert "۶۹۴" in doc, "واژهٔ همدان در سند نیست"

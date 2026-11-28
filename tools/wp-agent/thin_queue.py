@@ -41,6 +41,7 @@ STATUS = {
     "lahijan": "draft",
     "astara": "draft",
     "baneh": "draft",
+    "malayer": "draft",
 }
 
 # یادداشت‌هایی که دادهٔ worklist نمی‌داند و باید با چشمِ انسان ثبت شود.
