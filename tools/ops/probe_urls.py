@@ -284,6 +284,10 @@ def main(argv=None) -> int:
                     meta += f"[robots:{r['robots'][:40]}]"
                 if r["canonical"]:
                     meta += f"[canon:{r['canonical'].replace(base, '')[:44] or '/'}]"
+                if r.get("cache"):
+                    meta += f"[کش:{r['cache'][:26]}]"
+                if r.get("marks"):
+                    meta += "[محتوا:" + "،".join(m.replace(": ", "=")[:34] for m in r["marks"])[:70] + "]"
                 bits.append(f"{path}={code}{extra}{ttl}{meta}")
             body = " | ".join(bits)
             print(f"::notice title=probe {i // chunk + 1}::{body}")
