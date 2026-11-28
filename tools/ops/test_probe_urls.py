@@ -101,6 +101,35 @@ class PathCoverageTests(unittest.TestCase):
         self.assertIn("[robots:", source)
         self.assertIn("[canon:", source)
 
+    def test_marks_prove_content_not_just_status(self):
+        """A 200 with an empty listing must be distinguishable from a real one."""
+        html = '<article class="x"></article><article></article><p>موردی برای نمایش نیست</p>'
+        found = probe.marks(html, "/category/camping-survival/")
+        self.assertIn("کارت فهرست: 2", found)
+        self.assertIn("پیام «موردی نیست»: 1", found)
+
+    def test_marks_read_the_coordinate_and_the_neighbour(self):
+        """The two defects the owner sees first: the «29,2700°» separator and a Latin slug."""
+        html = '<span>29.27° N, 51.2189° E</span><a>شهرستان دشتستان</a>'
+        self.assertIn("مختصات چاپ‌شده: 29.27° N, 51.2189° E", probe.marks(html, "/city/dashtestan/"))
+        self.assertIn("رقم فارسی در مختصات: 0", probe.marks(html, "/city/dashtestan/"))
+        neighbour = probe.marks('<a href="/city/borazjan/">شهرستان دشتستان</a>', "/city/bushehr/")
+        self.assertIn("نامک لاتین همسایه (borazjan): 1", neighbour)
+        self.assertIn("نام فارسی دشتستان: 1", neighbour)
+
+    def test_marks_ignore_the_query_string(self):
+        """`?city=تهران` must not hide the marks of `/city-contrib/`."""
+        self.assertEqual("/city-contrib/", probe._path_of("https://x.ir/city-contrib/?city=a"))
+        self.assertEqual([], probe.marks("<article></article>", "/city-contrib/"), "no marks are declared for that path")
+
+    def test_cache_header_is_reported(self):
+        """A stale 404 from a page cache must be visible, not guessed."""
+        class H:
+            def get(self, key):
+                return "hit" if key == "x-litespeed-cache" else None
+        self.assertIn("x-litespeed-cache=hit", probe.cache_note(H()))
+        self.assertEqual("", probe.cache_note(None))
+
     def test_probe_is_read_only(self):
         source = (ROOT / "tools/ops/probe_urls.py").read_text(encoding="utf-8")
         for forbidden in ("POST", "PUT", "DELETE", "PATCH", "data=", ".write("):

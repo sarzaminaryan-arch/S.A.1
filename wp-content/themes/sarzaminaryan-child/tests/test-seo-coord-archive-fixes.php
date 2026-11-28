@@ -150,8 +150,8 @@ function wp_safe_redirect( $url, $status = 302 ) {
 	$GLOBALS['scaf']['redirect'] = array( (int) $status, $url );
 	return true;
 }
-function wp_parse_url( $url ) {
-	return parse_url( $url ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url
+function wp_parse_url( $url, $component = -1 ) {
+	return parse_url( $url, $component ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url
 }
 function esc_html( $s ) {
 	return htmlspecialchars( (string) $s, ENT_QUOTES, 'UTF-8' );
@@ -226,7 +226,18 @@ unset( $scaf_tag );
  * @return void
  */
 function scaf_404( $flag ) {
-	$GLOBALS['scaf']['cond']['is_404'] = (bool) $flag;
+	$flag = (bool) $flag;
+	if ( $flag ) {
+		/* WP_Query::set_404() -> init_query_flags(): every archive flag is cleared,
+		   `is_404` becomes the only true one, and the queried object is gone. The
+		   v2.24.27 guard forgot this and let a broken gate pass; the live probe
+		   (46164477989) caught it. */
+		foreach ( $GLOBALS['scaf']['tags'] as $scaf_key ) {
+			$GLOBALS['scaf']['cond'][ $scaf_key ] = false;
+		}
+		$GLOBALS['scaf']['term'] = null;
+	}
+	$GLOBALS['scaf']['cond']['is_404'] = $flag;
 }
 
 /**
@@ -271,6 +282,11 @@ function get_category_by_path( $path = '', $full_match = true ) {
 }
 function is_category( $cat = '' ) {
 	return ! empty( $GLOBALS['scaf']['cond']['is_category'] );
+}
+function get_term_by( $field, $value, $taxonomy ) {
+	$terms = isset( $GLOBALS['scaf']['terms'] ) ? (array) $GLOBALS['scaf']['terms'] : array();
+	$key   = $taxonomy . ':' . (string) $value;
+	return isset( $terms[ $key ] ) ? $terms[ $key ] : false;
 }
 
 function is_post_type_archive( $types = '' ) {
@@ -389,51 +405,99 @@ scaf_eq(
 $GLOBALS['scaf']['cond']['is_paged'] = false;
 scaf_eq( '', sa_entity_bars_paged_redirect_url(), 'page 1 of a province archive is left alone' );
 
-/* 2c — a season page that WordPress says is missing (page 43 of 11). */
-scaf_404( false );
-scaf_only( 'is_tax' );
-$GLOBALS['scaf']['cond']['is_paged'] = true;
-$GLOBALS['scaf']['cond']['is_404']   = true;
-$GLOBALS['scaf']['query']            = array( 'travel_season' => 'spring', 'paged' => 43 );
-$GLOBALS['scaf']['term']             = new WP_Term( 'spring', 'travel_season' );
+/* 2c — a season page that WordPress says is missing (page 43 of 11).
+   The 404 state also clears `is_paged` and the queried object, as core does. */
+$GLOBALS['scaf']['terms'] = array( 'travel_season:spring' => new WP_Term( 'spring', 'travel_season' ) );
+$_SERVER['REQUEST_URI']   = '/season/spring/page/43/';
+scaf_404( true );
+scaf_assert( false === is_paged(), 'a 404 really does clear `is_paged` (core set_404)' );
 scaf_eq(
 	'https://sarzaminaryan.ir/travel_season/spring/',
 	sa_entity_bars_paged_redirect_url(),
 	'/season/spring/page/43/ (the live 404) points at /season/spring/'
 );
 
-/* 2d — the live page 12 of the same season must NOT be redirected. */
-$GLOBALS['scaf']['cond']['is_404'] = false;
-$GLOBALS['scaf']['query']          = array( 'travel_season' => 'spring', 'paged' => 12 );
+/* 2d — the live page 12 of the same season answers 200 and must NOT be redirected. */
+scaf_404( false );
+$_SERVER['REQUEST_URI'] = '/season/spring/page/12/';
 scaf_eq( '', sa_entity_bars_paged_redirect_url(), '/season/spring/page/12/ answers 200 and is left alone' );
 
+/* 2d-bis — the same URL, this time 404 (a page that later outlives its listing),
+   still lands on the term: the path decides, not the flags. */
+scaf_404( true );
+scaf_eq(
+	'https://sarzaminaryan.ir/travel_season/spring/',
+	sa_entity_bars_paged_redirect_url(),
+	'a paged season URL that has become a 404 still lands on the term'
+);
+scaf_404( false );
+
 /* 2e — a missing category page (page 7 of 6). */
-scaf_only( 'is_category' );
-$GLOBALS['scaf']['cond']['is_paged'] = true;
-$GLOBALS['scaf']['cond']['is_404']   = true;
-$GLOBALS['scaf']['query']            = array( 'category_name' => 'camping-survival', 'paged' => 7 );
-$GLOBALS['scaf']['term']             = new WP_Term( 'camping-survival', 'category' );
-$GLOBALS['scaf']['categories']       = array( 'camping-survival' => new WP_Term( 'camping-survival', 'category' ) );
+$GLOBALS['scaf']['categories'] = array( '/camping-survival' => new WP_Term( 'camping-survival', 'category' ) );
+$_SERVER['REQUEST_URI']        = '/category/camping-survival/page/7/';
+scaf_404( true );
 scaf_eq(
 	'https://sarzaminaryan.ir/category/camping-survival/',
 	sa_entity_bars_paged_redirect_url(),
 	'/category/camping-survival/page/7/ (the live 404) points at the category'
 );
 
+/* 2e-bis — a nested category resolves through its full path. */
+$GLOBALS['scaf']['categories']['/camping-survival/gear'] = new WP_Term( 'gear', 'category' );
+$_SERVER['REQUEST_URI'] = '/category/camping-survival/gear/page/4/';
+scaf_eq(
+	'https://sarzaminaryan.ir/category/gear/',
+	sa_entity_bars_paged_redirect_url(),
+	'a nested category page resolves through get_category_by_path()'
+);
+
+/* 2e-ter — a query string after the page number changes nothing. */
+$_SERVER['REQUEST_URI'] = '/category/camping-survival/page/7/?utm_source=x';
+scaf_eq(
+	'https://sarzaminaryan.ir/category/camping-survival/',
+	sa_entity_bars_paged_redirect_url(),
+	'the query string is dropped before parsing'
+);
+
+/* 2e-quater — without the trailing slash the same URL still resolves. */
+$_SERVER['REQUEST_URI'] = '/category/camping-survival/page/7';
+scaf_eq(
+	'https://sarzaminaryan.ir/category/camping-survival/',
+	sa_entity_bars_paged_redirect_url(),
+	'a missing trailing slash does not break the match'
+);
+
 /* 2f — a 404 that is not a paged archive is never redirected (keep real 404s). */
-$GLOBALS['scaf']['query'] = array();
+$_SERVER['REQUEST_URI'] = '/this-page-should-be-404-xyz/';
 scaf_eq( '', sa_entity_bars_paged_redirect_url(), 'an ordinary 404 keeps its 404 — no soft redirects' );
 
+$_SERVER['REQUEST_URI'] = '/policy/';
+scaf_eq( '', sa_entity_bars_paged_redirect_url(), '/policy/ keeps its 404 (the real page is /editorial-policy/)' );
+
 /* 2g — a missing page of an unrelated taxonomy keeps its status too. */
-scaf_only( 'is_tax' );
-$GLOBALS['scaf']['term'] = new WP_Term( 'historical', 'attraction_type' );
+$_SERVER['REQUEST_URI'] = '/attraction-type/beach/page/9/';
 scaf_eq( '', sa_entity_bars_paged_redirect_url(), 'attraction_type is not redirected (it has real pages)' );
 
-/* 2h — page 1 of a season is never redirected. */
-$GLOBALS['scaf']['cond']['is_paged'] = false;
-$GLOBALS['scaf']['cond']['is_404']   = false;
-$GLOBALS['scaf']['term']             = new WP_Term( 'spring', 'travel_season' );
-scaf_eq( '', sa_entity_bars_paged_redirect_url(), 'page 1 of a season is not redirected' );
+/* 2h — `page/1/` is never redirected, and neither is an unknown season. */
+$_SERVER['REQUEST_URI'] = '/season/spring/page/1/';
+scaf_eq( '', sa_entity_bars_paged_redirect_url(), 'page/1/ of a season is not redirected' );
+
+$_SERVER['REQUEST_URI'] = '/season/nowhere/page/9/';
+scaf_eq( '', sa_entity_bars_paged_redirect_url(), 'an unknown season term has no target, so the 404 stays' );
+
+/* 2h-bis — the parser itself, with no WordPress state at all. */
+scaf_eq(
+	array( 'family' => 'season', 'slug' => 'spring', 'page' => 43 ),
+	sa_paged_404_parts( '/season/spring/page/43/' ),
+	'the path parser is pure and reads the family, the slug and the page'
+);
+scaf_eq( array(), sa_paged_404_parts( '/season/spring/' ), 'an archive index is not a paged URL' );
+scaf_eq( array(), sa_paged_404_parts( '/season/spring/page/0/' ), 'page zero is not a paged URL' );
+scaf_eq(
+	array( 'family' => 'category', 'slug' => 'a/b', 'page' => 3 ),
+	sa_paged_404_parts( '/category/a/b/page/3/' ),
+	'a nested category keeps its whole slug'
+);
 
 /* 2i — the wrapper sends a 301 and stops the request (the exit is real). */
 $wrapper = scaf_function_body( 'inc/entity-bars.php', 'sa_entity_bars_redirect_paged' );
@@ -442,6 +506,12 @@ scaf_assert( false !== strpos( $wrapper, 'sa_entity_bars_paged_redirect_url()' )
 scaf_assert( false !== strpos( $wrapper, 'wp_safe_redirect( $url, 301 )' ), 'the wrapper redirects permanently' );
 scaf_assert( false !== strpos( $wrapper, 'exit;' ), 'the wrapper stops the request after the redirect' );
 scaf_assert( false === strpos( $wrapper, 'get_queried_object' ), 'the decision logic lives in the pure function, not in the wrapper' );
+$decision = scaf_function_body( 'inc/entity-bars.php', 'sa_entity_bars_paged_redirect_url' );
+scaf_assert( false !== strpos( $decision, 'sa_redirect_request_path' ), 'the 404 branch reuses the theme path reader (the one behind the live /ostan/ 301s)' );
+scaf_assert( false !== strpos( $decision, 'sa_paged_404_redirect_url( $path )' ), 'the 404 branch feeds the path to the pure decision' );
+scaf_assert( false === strpos( $decision, 'get_queried_object' ), 'the 404 branch does not rely on a queried object that set_404() has thrown away' );
+scaf_assert( false === strpos( $decision, "'category_name'" ), 'the 404 branch does not rely on a query var that set_404() has cleared' );
+scaf_assert( false !== strpos( $decision, 'is_404()' ), 'a real 404 is still the gate — healthy pages are never redirected' );
 
 /* =========================================================================
  * 3 — the canonical: /city-contrib/ and the author archive.
@@ -544,8 +614,8 @@ scaf_eq( 'نامک-ناموجود', $unknown['label'], 'an unknown neighbour sti
 
 $functions = (string) file_get_contents( SA_SCAF_DIR . 'functions.php' );
 $style     = (string) file_get_contents( SA_SCAF_DIR . 'style.css' );
-scaf_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.24.26' )" ), 'functions.php carries the fix version' );
-scaf_assert( false !== strpos( $style, 'Version: 2.24.26' ), 'style.css carries the same version' );
+scaf_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.24.27' )" ), 'functions.php carries the fix version' );
+scaf_assert( false !== strpos( $style, 'Version: 2.24.27' ), 'style.css carries the same version' );
 
 if ( $GLOBALS['scaf']['failures'] > 0 ) {
 	fwrite( STDERR, $GLOBALS['scaf']['failures'] . " assertion(s) failed\n" );
