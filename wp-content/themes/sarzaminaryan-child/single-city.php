@@ -324,10 +324,28 @@ while ( have_posts() ) :
 
 							<?php
 							$sa_divisions = $sa_get( 'divisions' );
-							if ( ! $sa_divisions ) {
+							// `divisions` آرایه‌ای از شمارش‌هاست (بخش/شهر/دهستان/روستا). تا پیش از
+							// این نسخه مستقیم به esc_html می‌رفت؛ esc_html روی آرایه هشدار PHP
+							// چاپ می‌کرد و مسیر مطلق سرور را در صفحهٔ عمومی لو می‌داد.
+							if ( is_array( $sa_divisions ) ) {
+								$sa_parts = array();
+								foreach ( $sa_divisions as $sa_label => $sa_count ) {
+									$sa_count = trim( (string) $sa_count );
+									if ( '' === $sa_count || '0' === $sa_count ) {
+										continue;
+									}
+									$sa_parts[] = $sa_count . ' ' . $sa_label;
+								}
+								$sa_divisions = implode( ' · ', $sa_parts );
+							}
+							$sa_divisions = trim( (string) $sa_divisions );
+							if ( '' === $sa_divisions ) {
 								$sa_divisions = trim( (string) get_post_meta( $sa_id, 'sa_cty_divisions', true ) );
 							}
-							if ( $sa_divisions ) :
+							if ( is_array( $sa_divisions ) ) {
+								$sa_divisions = implode( ' · ', array_map( 'strval', $sa_divisions ) );
+							}
+							if ( '' !== $sa_divisions ) :
 								?>
 								<div class="bg-surface p-3 rounded-xl border border-line/80 flex items-center justify-between gap-2">
 									<dt class="text-muted text-xs font-mono">05 // تقسیمات کشوری</dt>
