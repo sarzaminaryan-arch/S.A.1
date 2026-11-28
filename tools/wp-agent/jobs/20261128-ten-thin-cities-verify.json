@@ -1,0 +1,24 @@
+{
+ "note": "بازبینی پس از انتشار ده شهرستان: probe صفحات + گیت ایندکس (فقط noindex)",
+ "steps": [
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/hamedan/?sa_probe=8",
+    "/city/yazd/?sa_probe=8",
+    "/city/lahijan/?sa_probe=8",
+    "/city/astara/?sa_probe=8",
+    "/city/baneh/?sa_probe=8",
+    "/city/malayer/?sa_probe=8",
+    "/city/nahavand/?sa_probe=8",
+    "/city/shahreza/?sa_probe=8",
+    "/city/boyer-ahmad/?sa_probe=8",
+    "/city/talesh/?sa_probe=8"
+   ]
+  },
+  {
+   "cmd": "index-gate",
+   "only": "noindex"
+  }
+ ]
+}
