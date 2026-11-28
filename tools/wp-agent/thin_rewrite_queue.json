@@ -109,7 +109,7 @@
    "words": 674,
    "gap": 26,
    "capital": false,
-   "status": "todo",
+   "status": "draft",
    "note": "سند صف پژوهش می‌گوید ۱۴۰۵/۰۸/۲۷ به ۹۵۷ واژه بازنویسی شد (قالب تمپلیت مستر)؛ واژهٔ ۶۷۴ در worklist از اسنپ‌شات ۱۱-۱۱ است. پیش از اجرا با `county_run.py check boyer-ahmad` راستی‌آزمایی شود."
   },
   {
