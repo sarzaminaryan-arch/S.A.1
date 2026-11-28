@@ -55,3 +55,19 @@
 - دسترسی سندباکس به `release-assets.githubusercontent.com` بسته است؛ دانلود مستقیم/ZIP برای تأیید بایتی ممکن نشد (curl 302 سپس SSL_ERROR_SYSCALL، `gh release download` هم EOF).
 - چرا پیشخوان نسخه را نشان نداده بود: تا زمان انتشار، تازه‌ترین ریلیز 2.24.25 بود که همان نسخهٔ نصب‌شده است. کش: `sa_github_theme_release` (۶ ساعت)؛ دکمهٔ «بررسی هم‌اکنون» در **نمایش ← به‌روزرسان گیت‌هاب** کش را پاک و `update-core.php?force-check=1` را باز می‌کند.
 
+### 2026-11-28 (ادامه) — 2.24.27: ۳۰۱ِ صفحه‌های عمیق در 2.24.26 عمل نمی‌کرد
+- کاوشِ زنده پس از نصبِ 2.24.26 (`46164477989` و بعد `46165093660`/`46165197524`): کنونیکال‌ها، مختصات (`29.27° N, 51.2189°`)، برچسبِ همسایه (`borazjan=0`, `دشتستان=3`) و فهرستِ دسته (۲۰ کارت) ✅ — ولی `/season/spring/page/43/` و `/category/camping-survival/page/7/` هنوز ۴۰۴ با `x-litespeed-cache=hit`.
+- **درسِ کلیدی:** `WP_Query::set_404()` → `init_query_flags()` همهٔ فلگ‌ها را پاک می‌کند؛ `is_paged()` در ۴۰۴ **false** است و `get_queried_object()` null. هر گیتی که به این‌ها تکیه کند روی سایت واقعی کار نمی‌کند. سایت پشت LiteSpeed است.
+- 2.24.27: `sa_paged_404_parts($path)` (خالص) + `sa_paged_404_redirect_url($path)` + `sa_request_path()`؛ دروازه فقط `is_404()` و مسیر از `sa_redirect_request_path()` (همان موتورِ ۳۰۱های زنده). تست: `scaf_404()` حالا مثل هسته فلگ‌ها را پاک می‌کند؛ ۱۲ سناریوی تازه؛ mutation = ۸ fail. همهٔ ۴۰ تست پاس.
+- PR #195 ادغام شد؛ `Release child theme` سبز؛ `sarzaminaryan-child-v2.24.27` منتشر شد: ZIP 27,624,183 بایت، `sha256:cdcf90ce…f559d`.
+- probe_urls.py: نشانه‌های محتوایی (`MARKS`) + هدرِ کش + حمل‌شان در annotation (لاگِ رانر از سندباکس خواندنی نیست: results-receiver بلاک است). ۱۵ تست.
+- سند مالک: `docs/live-site/gsc-rows-what-changed-2026-11-28.md` (ردیف‌به‌ردیفِ ۴۳۳/۴۲۹).
+
+### 2026-11-28 (ادامه) — صف بازنویسی شهرستان‌های زیر ۷۰۰ + همدان
+- سفارش مالک: «شهرهای زیر ۷۰۰ که مهم هستند را ثبت کن و بذار توی نوبت... لیست مهم‌ها را بنویس و به ترتیب درست کنیم».
+- صف از داده ساخته شد، نه حافظه: `tools/wp-agent/thin_queue.py` + `thin_rewrite_queue.json` (۱۱۷ ردیف، ترتیب = `rank` از `template_worklist.json`)؛ دستور اجرا `county_run.py thin --next` (اکنون `yazd`)؛ تست در `test_county_run.py::check_thin_queue` (wired در build-gates).
+- ۱۶ مهم اول: hamedan, yazd, lahijan, astara, baneh, malayer, nahavand, shahreza, boyer-ahmad, talesh, masal, sarein, sirjan, rafsanjan, jiroft, bam. سند: `docs/live-site/county-rewrite-queue-2026-11-28.md`.
+- ردیف ۱ (همدان) ساخته شد: `replace_src/data/hamedan.json` → outbox `20261117-replace-hamedan`، **۱٬۵۱۵ واژه**، `check_template.py` = 1/1 conform، `fa_lint` = ۰. وضعیت `draft`؛ انتشار منتظر تأیید مالک.
+- **قاعده‌هایی که گیت‌ها تحمیل کردند:** در `map` نامِ همسایه نیاید (چیپ‌ها مالکِ نام‌اند)، `sa_cty_neighbors` باید «slug - جهت» باشد نه نام فارسی، ویکی‌پدیا وقتی منبع رسمی هست ممنوع، و «باید» واژهٔ ممنوع است.
+- `county_run.py start` استانِ جاری را عوض می‌کند و تست خوزستان را می‌شکند: پس وضعیت این صف در `STATUS` داخل `thin_queue.py` نگه داشته می‌شود، نه در `county_run_state.json`.
+- منابع تأییدشده برای «چرا مهم»: یونسکو `list/1716` (هگمتانه، ۱۴۰۳)، `list/1544` (یزد)، `list/1647` (اورامانات)، `list/1208` (بم)، tentative `5210` (جیرفت)، `5189` (کنگاور)، `5204` (ماسوله)، `6552` (درختان کهنسال—ابرکوه).

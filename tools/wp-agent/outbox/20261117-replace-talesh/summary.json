@@ -2,14 +2,17 @@
  {
   "id": 454,
   "slug": "talesh",
-  "words_after": 989,
+  "words_after": 1475,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []

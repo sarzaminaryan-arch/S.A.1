@@ -34,6 +34,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import thin_queue
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 
@@ -309,6 +311,33 @@ def cmd_sync(args) -> int:
     return 0
 
 
+def cmd_thin(args) -> int:
+    """صف شهرستان‌های زیر ۷۰۰ واژه (قانون ۲۰۲۶-۱۱-۲۴ و سفارش ۲۰۲۶-۱۱-۲۸).
+
+    ترتیب از `rank` می‌آید، یعنی همان اهمیتِ مصوبِ مالک؛ چیزی شمرده یا حدس زده
+    نمی‌شود. `--next` فقط نامکِ ردیفِ بعدی را چاپ می‌کند تا اسکریپت‌ها و
+    اجراکننده یک پاسخ بگیرند.
+    """
+    data = thin_queue.build()
+    rows = data["rows"]
+    if args.next:
+        for row in rows:
+            if row["status"] == "todo":
+                print(row["slug"])
+                return 0
+        print("صف بازنویسی خالی است", file=sys.stderr)
+        return 1
+    for i, row in enumerate(rows, 1):
+        if args.only and not (args.only == "important" and row["rank"] <= 104):
+            continue
+        cap = " ← مرکز استان" if row["capital"] else ""
+        state = "" if row["status"] == "todo" else f" [{row['status']}]"
+        print(f"{i:>3}. {row['name']} ({row['slug']}) — {row['words']} واژه، "
+              f"کمبود {row['gap']} — {row['province']}{cap}{state}")
+    print(f"جمع: {len(rows)} — ترتیب = rank، آستانه = ۷۰۰ واژه")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -316,6 +345,10 @@ def main(argv: list[str]) -> int:
     sub.add_parser("status").set_defaults(fn=cmd_status)
     sub.add_parser("next").set_defaults(fn=cmd_next)
     sub.add_parser("sync").set_defaults(fn=cmd_sync)
+
+    p = sub.add_parser("thin"); p.add_argument("--next", action="store_true")
+    p.add_argument("--only", choices=("important",), default="")
+    p.set_defaults(fn=cmd_thin)
 
     p = sub.add_parser("start"); p.add_argument("slug"); p.add_argument("--note", default="")
     p.set_defaults(fn=cmd_start)
