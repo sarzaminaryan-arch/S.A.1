@@ -1,0 +1,107 @@
+{
+ "note": "ده شهرستان سرِ صف زیر ۷۰۰ واژه: جایگزینی بدنه با بازنویسی کامل (تجربهٔ اول‌شخص + کمبودهای رفاهی) — دستور مالک برای انتشار پس از ده شهر",
+ "steps": [
+  {
+   "cmd": "ping"
+  },
+  {
+   "cmd": "update",
+   "id": 1923,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-hamedan/hamedan-1923.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-hamedan/hamedan-1923.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "بازنویسی کامل شهرستان همدان با متن تجربهٔ دست‌اول و کمبودهای رفاهی مستند (دستور مالک ۱۴۰۵/۰۹/۰۷)؛ عبور از آستانهٔ ۷۰۰ واژه"
+  },
+  {
+   "cmd": "update",
+   "id": 1936,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-yazd/yazd-1936.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-yazd/yazd-1936.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "بازنویسی کامل شهرستان یزد با متن تجربهٔ دست‌اول و کمبودهای رفاهی مستند (دستور مالک ۱۴۰۵/۰۹/۰۷)؛ عبور از آستانهٔ ۷۰۰ واژه"
+  },
+  {
+   "cmd": "update",
+   "id": 455,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-lahijan/lahijan-455.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-lahijan/lahijan-455.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "بازنویسی کامل شهرستان لاهیجان با متن تجربهٔ دست‌اول و کمبودهای رفاهی مستند (دستور مالک ۱۴۰۵/۰۹/۰۷)؛ عبور از آستانهٔ ۷۰۰ واژه"
+  },
+  {
+   "cmd": "update",
+   "id": 463,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-astara/astara-463.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-astara/astara-463.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "بازنویسی کامل شهرستان آستارا با متن تجربهٔ دست‌اول و کمبودهای رفاهی مستند (دستور مالک ۱۴۰۵/۰۹/۰۷)؛ عبور از آستانهٔ ۷۰۰ واژه"
+  },
+  {
+   "cmd": "update",
+   "id": 396,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-baneh/baneh-396.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-baneh/baneh-396.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "بازنویسی کامل شهرستان بانه با متن تجربهٔ دست‌اول و کمبودهای رفاهی مستند (دستور مالک ۱۴۰۵/۰۹/۰۷)؛ عبور از آستانهٔ ۷۰۰ واژه"
+  },
+  {
+   "cmd": "update",
+   "id": 1924,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-malayer/malayer-1924.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-malayer/malayer-1924.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "بازنویسی کامل شهرستان ملایر با متن تجربهٔ دست‌اول و کمبودهای رفاهی مستند (دستور مالک ۱۴۰۵/۰۹/۰۷)؛ عبور از آستانهٔ ۷۰۰ واژه"
+  },
+  {
+   "cmd": "update",
+   "id": 1925,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-nahavand/nahavand-1925.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-nahavand/nahavand-1925.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "بازنویسی کامل شهرستان نهاوند با متن تجربهٔ دست‌اول و کمبودهای رفاهی مستند (دستور مالک ۱۴۰۵/۰۹/۰۷)؛ عبور از آستانهٔ ۷۰۰ واژه"
+  },
+  {
+   "cmd": "update",
+   "id": 164,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-shahreza/shahreza-164.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-shahreza/shahreza-164.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "بازنویسی کامل شهرستان شهرضا با متن تجربهٔ دست‌اول و کمبودهای رفاهی مستند (دستور مالک ۱۴۰۵/۰۹/۰۷)؛ عبور از آستانهٔ ۷۰۰ واژه"
+  },
+  {
+   "cmd": "update",
+   "id": 430,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-boyer-ahmad/boyer-ahmad-430.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-boyer-ahmad/boyer-ahmad-430.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "بازنویسی کامل شهرستان بویراحمد با متن تجربهٔ دست‌اول و کمبودهای رفاهی مستند (دستور مالک ۱۴۰۵/۰۹/۰۷)؛ عبور از آستانهٔ ۷۰۰ واژه"
+  },
+  {
+   "cmd": "update",
+   "id": 454,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-talesh/talesh-454.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-talesh/talesh-454.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "بازنویسی کامل شهرستان تالش با متن تجربهٔ دست‌اول و کمبودهای رفاهی مستند (دستور مالک ۱۴۰۵/۰۹/۰۷)؛ عبور از آستانهٔ ۷۰۰ واژه"
+  },
+  {
+   "cmd": "cache-purge",
+   "all": true
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/hamedan/?sa_probe=7",
+    "/city/yazd/?sa_probe=7",
+    "/city/lahijan/?sa_probe=7",
+    "/city/astara/?sa_probe=7",
+    "/city/baneh/?sa_probe=7",
+    "/city/malayer/?sa_probe=7",
+    "/city/nahavand/?sa_probe=7",
+    "/city/shahreza/?sa_probe=7",
+    "/city/boyer-ahmad/?sa_probe=7",
+    "/city/talesh/?sa_probe=7"
+   ]
+  }
+ ]
+}
