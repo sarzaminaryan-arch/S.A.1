@@ -1,0 +1,108 @@
+{
+ "note": "ده شهرستان دوم: همسان‌سازی متای og، probe و گیت ایندکس پس از انتشار",
+ "steps": [
+  {
+   "cmd": "update",
+   "id": 466,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-masal/masal-466.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-masal/masal-466.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "همسان‌سازی og_title/og_description با متای سئوی شهرستان masal پس از بازنویسی (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "update",
+   "id": 142,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-sarein/sarein-142.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-sarein/sarein-142.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "همسان‌سازی og_title/og_description با متای سئوی شهرستان sarein پس از بازنویسی (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "update",
+   "id": 490,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-sirjan/sirjan-490.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-sirjan/sirjan-490.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "همسان‌سازی og_title/og_description با متای سئوی شهرستان sirjan پس از بازنویسی (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "update",
+   "id": 491,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-rafsanjan/rafsanjan-491.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-rafsanjan/rafsanjan-491.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "همسان‌سازی og_title/og_description با متای سئوی شهرستان rafsanjan پس از بازنویسی (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "update",
+   "id": 492,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-jiroft/jiroft-492.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-jiroft/jiroft-492.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "همسان‌سازی og_title/og_description با متای سئوی شهرستان jiroft پس از بازنویسی (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "update",
+   "id": 493,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-bam/bam-493.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-bam/bam-493.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "همسان‌سازی og_title/og_description با متای سئوی شهرستان bam پس از بازنویسی (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "update",
+   "id": 1929,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-tuyserkan/tuyserkan-1929.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-tuyserkan/tuyserkan-1929.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "همسان‌سازی og_title/og_description با متای سئوی شهرستان tuyserkan پس از بازنویسی (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "update",
+   "id": 1930,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-asadabad/asadabad-1930.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-asadabad/asadabad-1930.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "همسان‌سازی og_title/og_description با متای سئوی شهرستان asadabad پس از بازنویسی (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "update",
+   "id": 1926,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-kabutarahang/kabutarahang-1926.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-kabutarahang/kabutarahang-1926.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "همسان‌سازی og_title/og_description با متای سئوی شهرستان kabutarahang پس از بازنویسی (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "update",
+   "id": 1927,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-bahar/bahar-1927.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-bahar/bahar-1927.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "همسان‌سازی og_title/og_description با متای سئوی شهرستان bahar پس از بازنویسی (دستور مالک ۱۴۰۵/۰۹/۰۷)"
+  },
+  {
+   "cmd": "cache-purge",
+   "all": true
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/masal/?sa_probe=10",
+    "/city/sarein/?sa_probe=10",
+    "/city/sirjan/?sa_probe=10",
+    "/city/rafsanjan/?sa_probe=10",
+    "/city/jiroft/?sa_probe=10",
+    "/city/bam/?sa_probe=10",
+    "/city/tuyserkan/?sa_probe=10",
+    "/city/asadabad/?sa_probe=10",
+    "/city/kabutarahang/?sa_probe=10",
+    "/city/bahar/?sa_probe=10"
+   ]
+  },
+  {
+   "cmd": "index-gate",
+   "only": "noindex"
+  }
+ ]
+}
