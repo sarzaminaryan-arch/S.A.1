@@ -48,8 +48,8 @@
 	var PLACE_Y  = 416;
 	var FOOT_Y   = 506;
 
-	var NAVY  = '#0d3a63';   /* آبی ناوی نام فارسی */
-	var CYBER = '#3d7ea6';   /* نام انگلیسی و برچسب نوع */
+	var NAVY  = '#2a4262';   /* سرمه‌ای نام فارسی — ۲.۲۵.۰ */
+	var CYBER = '#4e678c';   /* نام انگلیسی و برچسب نوع — ۲.۲۵.۰ */
 
 	function spaced( text ) {
 		return String( text ).toUpperCase().split( '' ).join( ' ' );
@@ -281,7 +281,7 @@
 
 		/* کادر نرم نیمهٔ نقاشی */
 		roundRect( ctx, x, y, w, h, 26 );
-		ctx.strokeStyle = '#e3ecf3';
+		ctx.strokeStyle = '#d8d2c4';
 		ctx.lineWidth = 1.5;
 		ctx.stroke();
 	}
@@ -398,7 +398,7 @@
 		ctx.restore();
 
 		roundRect( ctx, CARD_BOX[ 0 ], CARD_BOX[ 1 ], CARD_BOX[ 2 ], CARD_BOX[ 3 ], 38 );
-		ctx.strokeStyle = '#e7eef4';
+		ctx.strokeStyle = '#d8d2c4';
 		ctx.lineWidth = 1.4;
 		ctx.stroke();
 
@@ -406,14 +406,14 @@
 		paintScene( ctx, kind );
 
 		/* نیمهٔ راست: نام فارسی (ناوی) + نام انگلیسی کوچک‌تر زیر آن */
-		chip( ctx, TEXT_CX, 152, chipText, 18, '#eef4fb', CYBER );
+		chip( ctx, TEXT_CX, 152, chipText, 18, '#f4f0e6', CYBER );
 		faTitle( ctx, data.title || '', TEXT_CX, TITLE_Y, 470 );
 		latinTitle( ctx, data.english || '', TEXT_CX, LATIN_Y, 452 );
 
 		ctx.save();
 		ctx.direction = RTL;
 		ctx.font = '500 22px ' + FONT;
-		ctx.fillStyle = '#4d6b7d';
+		ctx.fillStyle = '#5f6b80';
 		ctx.textAlign = 'center';
 		ctx.textBaseline = 'middle';
 		ctx.fillText( data.location || '', TEXT_CX, PLACE_Y );
@@ -421,7 +421,7 @@
 
 		ctx.save();
 		ctx.font = '500 15px ' + FONT;
-		ctx.fillStyle = '#a9b8c6';
+		ctx.fillStyle = '#b7b2a4';
 		ctx.textAlign = 'center';
 		ctx.textBaseline = 'middle';
 		ctx.fillText( 'sarzaminaryan.ir', TEXT_CX, FOOT_Y );

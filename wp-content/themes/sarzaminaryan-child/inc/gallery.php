@@ -984,7 +984,7 @@ function sa_gallery_admin_page() {
 		<?php if ( ! sa_gallery_can_process_images() ) : ?>
 			<div class="notice notice-error"><p><?php esc_html_e( 'روی این سرور GD/WebP فعال نیست؛ تا فعال نشود تبدیل خودکار گالری انجام نمی‌شود.', 'sarzaminaryan-child' ); ?></p></div>
 		<?php endif; ?>
-		<div class="card" style="max-width:960px;border-radius:16px;border:1px solid #d6dde7;box-shadow:0 12px 32px rgba(1,31,61,.08);">
+		<div class="card" style="max-width:960px;border-radius:16px;border:1px solid #d8d2c4;box-shadow:0 12px 32px rgba(22,35,58,.08);">
 			<h2><?php esc_html_e( 'آپلود گروهی تصویر در آلبوم شهرستان', 'sarzaminaryan-child' ); ?></h2>
 			<p><?php esc_html_e( 'تصاویر JPG/PNG/WebP به‌صورت خودکار به WebP سبک، دارای نشان sarzaminaryan و آماده دانلود تبدیل می‌شوند؛ فایل خام حذف می‌شود.', 'sarzaminaryan-child' ); ?></p>
 			<form method="post" enctype="multipart/form-data">

@@ -31,10 +31,7 @@ if ( 'attraction' === $sa_type ) {
 	// palette with a coprime step, so neighbouring boxes never repeat a color and
 	// the same page always looks the same.
 	$sa_tile_i  = isset( $GLOBALS['sa_tile_accent_i'] ) ? (int) $GLOBALS['sa_tile_accent_i'] : 0;
-	$sa_palette = array(
-		'#c1121f', '#d9480f', '#e8590c', '#b5179e', '#7048e8', '#1864ab',
-		'#0b7285', '#2b8a3e', '#5c940d', '#a95200', '#862e9c', '#c2255c',
-	);
+	$sa_palette = array( '#d83420', '#f03f2b', '#ff6b4a' );
 	$sa_accent = $sa_palette[ ( $sa_tile_i * 5 + 1 ) % count( $sa_palette ) ];
 	$GLOBALS['sa_tile_accent_i'] = $sa_tile_i + 1;
 	$sa_city    = function_exists( 'sa_get_parent' ) ? sa_get_parent( $sa_post->ID, 'city' ) : null;
@@ -82,9 +79,9 @@ $sa_has_media = ( 'attraction' === $sa_type && function_exists( 'sa_attraction_d
 	|| ( function_exists( 'sa_featured_image_available' ) && sa_featured_image_available( $sa_post->ID, 'card' ) );
 
 $sa_card_i      = isset( $GLOBALS['sa_card_accent_i'] ) ? (int) $GLOBALS['sa_card_accent_i'] : 0;
-$sa_card_colors = function_exists( 'sa_bar_colors' ) ? (array) sa_bar_colors() : array( '#18558f' );
+$sa_card_colors = function_exists( 'sa_bar_colors' ) ? (array) sa_bar_colors() : array( '#2a4262' );
 if ( ! $sa_card_colors ) {
-	$sa_card_colors = array( '#18558f' );
+	$sa_card_colors = array( '#2a4262' );
 }
 $sa_card_accent              = $sa_card_colors[ ( $sa_card_i * 3 + 2 ) % count( $sa_card_colors ) ];
 $GLOBALS['sa_card_accent_i'] = $sa_card_i + 1;

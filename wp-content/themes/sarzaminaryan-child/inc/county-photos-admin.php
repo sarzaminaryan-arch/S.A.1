@@ -130,13 +130,13 @@ function sa_photo_admin_box( $post ) {
 		#sa-county-photos .sa-photo-admin__bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:8px 0 12px}
 		#sa-county-photos .sa-photo-admin__table td{vertical-align:top}
 		#sa-county-photos .sa-photo-admin__thumb{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
-		#sa-county-photos .sa-photo-admin__thumb img{width:84px;height:63px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1}
+		#sa-county-photos .sa-photo-admin__thumb img{width:84px;height:63px;object-fit:cover;border-radius:6px;border:1px solid #d8d2c4}
 		#sa-county-photos .sa-photo-admin__pill{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;line-height:1.6;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
 		#sa-county-photos .sa-photo-admin__pill--warn,#sa-county-photos .sa-photo-admin__warn{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;line-height:1.6;background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
 		#sa-county-photos .sa-photo-admin__stack{display:grid;gap:5px}
 		#sa-county-photos .sa-photo-admin__order{display:flex;align-items:center;gap:4px}
 		#sa-county-photos .sa-photo-admin__actions{display:flex;flex-wrap:wrap;gap:5px}
-		#sa-county-photos .sa-photo-admin__status{font-weight:600;color:#0b2545;margin-inline-start:8px}
+		#sa-county-photos .sa-photo-admin__status{font-weight:600;color:#2a4262;margin-inline-start:8px}
 		#sa-county-photos tr.is-hidden-photo{opacity:.62}
 		@media (max-width:960px){#sa-county-photos .sa-photo-admin__wrap{overflow-x:auto}}
 	</style>

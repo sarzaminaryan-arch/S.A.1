@@ -1548,7 +1548,7 @@ function sa_media_restore_page() {
 	.sa-media__card--ok{border-inline-start-color:#00a32a}
 	.sa-media__card--warn{border-inline-start-color:#dba617}
 	.sa-media__card--bad{border-inline-start-color:#d63638}
-	.sa-media__card--neutral{border-inline-start-color:#2271b1}
+	.sa-media__card--neutral{border-inline-start-color:#2a4262}
 	.sa-media code{direction:ltr;display:inline-block}
 	</style>';
 	echo '</div>';

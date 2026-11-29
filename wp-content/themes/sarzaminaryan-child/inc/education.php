@@ -342,9 +342,9 @@ add_filter( 'wp_nav_menu_objects', 'sa_education_menu_item', 20, 2 );
  * @return string HTML ('' = چیزی برای نمایش نیست).
  */
 function sa_education_bars_html( $posts = null, $limit = 0 ) {
-	$colors = function_exists( 'sa_bar_colors' ) ? (array) sa_bar_colors() : array( '#18558f' );
+	$colors = function_exists( 'sa_bar_colors' ) ? (array) sa_bar_colors() : array( '#2a4262' );
 	if ( ! $colors ) {
-		$colors = array( '#18558f' );
+		$colors = array( '#2a4262' );
 	}
 	if ( null === $posts ) {
 		$query = sa_education_latest_query( $limit > 0 ? $limit : 200 );

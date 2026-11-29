@@ -121,16 +121,16 @@
 	};
 
 	var COUNTRY_COLORS = {
-		'ترکیه': '#10b981',
-		'عراق': '#06b6d4',
-		'ارمنستان': '#f59e0b',
-		'جمهوری آذربایجان': '#3b82f6',
-		'ترکمنستان': '#8b5cf6',
-		'افغانستان': '#ec4899',
-		'پاکستان': '#14b8a6'
+		'ترکیه': '#f03f2b',
+		'عراق': '#ff8a66',
+		'ارمنستان': '#f4f0e6',
+		'جمهوری آذربایجان': '#a6b2c5',
+		'ترکمنستان': '#8295b0',
+		'افغانستان': '#4e678c',
+		'پاکستان': '#d83420'
 	};
 
-	var DONUT_COLORS = [ '#00ff9d', '#06b6d4', '#3b82f6', '#f59e0b', '#8b5cf6', '#334155' ];
+	var DONUT_COLORS = [ '#f03f2b', '#ff8a66', '#f4f0e6', '#a6b2c5', '#4e678c', '#1e2f47' ];
 
 	var METRIC_LABEL = {
 		population: 'جمعیت (نفر)',
@@ -519,7 +519,7 @@
 			}
 			path.removeAttribute( 'aria-disabled' );
 			var t = ( metricValue( p, metric ) - min ) / ( max - min );
-			path.style.fill = lerpColor( '#092232', '#059669', t );
+			path.style.fill = lerpColor( '#16233a', '#f03f2b', t );
 			if ( slug === state.mapSel ) {
 				path.classList.add( 'is-sel' );
 			}
@@ -545,7 +545,7 @@
 		var html = '<span class="sa-maplegend__cap">' + esc( METRIC_LABEL[ metric ] ) + ':</span>';
 		for ( var i = 0; i < steps; i++ ) {
 			var v = min + ( ( max - min ) * i ) / ( steps - 1 );
-			html += '<span class="sa-maplegend__step"><span class="swatch" style="background:' + lerpColor( '#092232', '#059669', i / ( steps - 1 ) ) + '"></span>' +
+			html += '<span class="sa-maplegend__step"><span class="swatch" style="background:' + lerpColor( '#16233a', '#f03f2b', i / ( steps - 1 ) ) + '"></span>' +
 				( metric === 'density' ? faN1( v ) : faN( Math.round( v ) ) ) + '</span>';
 		}
 		leg.innerHTML = html;
@@ -962,7 +962,7 @@
 			path.setAttribute( 'aria-label', 'شهرستان ' + c.fa + ' (' + c.en + ')' );
 
 			var t = maxShare > 0 ? ( c.area_share || 1 ) / maxShare : 0.5;
-			path.style.fill = lerpColor( '#071d2c', '#0d4a42', 0.25 + 0.65 * t );
+			path.style.fill = lerpColor( '#101c2e', '#3a5378', 0.25 + 0.65 * t );
 
 			path.addEventListener( 'click', function () {
 				selectCounty( provinceSlug, c.slug, true );
@@ -1386,7 +1386,7 @@
 		}
 		var html = '<div class="border-rows">';
 		DATA.countries.forEach( function ( country ) {
-			var color = COUNTRY_COLORS[ country ] || '#10b981';
+			var color = COUNTRY_COLORS[ country ] || '#f03f2b';
 			var provs = borderProvs.filter( function ( p ) {
 				return p.countries.indexOf( country ) !== -1;
 			} );
@@ -1449,7 +1449,7 @@
 			return H - mB - ( v / yMax ) * ( H - mT - mB );
 		}
 		function dcolor( d ) {
-			return d >= t2 ? '#00ff9d' : d >= t1 ? '#38bdf8' : '#8b5cf6';
+			return d >= t2 ? '#f03f2b' : d >= t1 ? '#ff8a66' : '#a6b2c5';
 		}
 
 		var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="scatter" role="img" aria-label="نمودار پراکندگی مساحت در برابر جمعیت">';
@@ -1475,9 +1475,9 @@
 		svg += '</svg>';
 
 		var legend = '<p class="scatter-legend">' +
-			'<span><span class="swatch" style="background:#8b5cf6"></span> تراکم کمتر</span>' +
-			'<span><span class="swatch" style="background:#38bdf8"></span> تراکم میانه</span>' +
-			'<span><span class="swatch" style="background:#00ff9d"></span> تراکم بالا</span></p>';
+			'<span><span class="swatch" style="background:#a6b2c5"></span> تراکم کمتر</span>' +
+			'<span><span class="swatch" style="background:#ff8a66"></span> تراکم میانه</span>' +
+			'<span><span class="swatch" style="background:#f03f2b"></span> تراکم بالا</span></p>';
 
 		box.innerHTML = svg + legend;
 

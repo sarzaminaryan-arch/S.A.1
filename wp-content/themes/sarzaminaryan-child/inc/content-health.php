@@ -606,7 +606,7 @@ function sa_health_page() {
 	.sa-health__card--ok{border-inline-start-color:#00a32a}
 	.sa-health__card--warn{border-inline-start-color:#dba617}
 	.sa-health__card--bad{border-inline-start-color:#d63638}
-	.sa-health__card--neutral{border-inline-start-color:#2271b1}
+	.sa-health__card--neutral{border-inline-start-color:#2a4262}
 	</style>';
 
 	echo '</div>';

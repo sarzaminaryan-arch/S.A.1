@@ -474,17 +474,17 @@ function sa_og_render_card( array $text, $file ) {
 	if ( ! $im ) {
 		return false;
 	}
-	// پس‌زمینهٔ سرمه‌ای با شیب ملایم (رنگ‌های برند: navy-950 → navy-800).
-	$from = array( 7, 26, 48 );
-	$to   = array( 18, 63, 115 );
+	// پس‌زمینهٔ سرمه‌ای با شیب ملایم (رنگ‌های برند: navy-950 → navy-800 — ۲.۲۵.۰).
+	$from = array( 22, 35, 58 );
+	$to   = array( 42, 66, 98 );
 	for ( $y = 0; $y < $h; $y++ ) {
 		$t = $y / ( $h - 1 );
 		$c = imagecolorallocate( $im, (int) ( $from[0] + ( $to[0] - $from[0] ) * $t ), (int) ( $from[1] + ( $to[1] - $from[1] ) * $t ), (int) ( $from[2] + ( $to[2] - $from[2] ) * $t ) );
 		imageline( $im, 0, $y, $w, $y, $c );
 	}
-	$white  = imagecolorallocate( $im, 255, 255, 255 );
-	$light  = imagecolorallocate( $im, 189, 216, 241 ); // navy-200.
-	$accent = imagecolorallocate( $im, 142, 185, 227 ); // navy-300.
+	$white  = imagecolorallocate( $im, 244, 240, 230 );
+	$light  = imagecolorallocate( $im, 213, 208, 194 ); // cream-200 on navy.
+	$accent = imagecolorallocate( $im, 240, 63, 43 ); // Calabria red — 10%.
 	$pad    = 80;
 	$right  = $w - $pad;
 	$max_w  = $w - 2 * $pad;
@@ -536,7 +536,7 @@ function sa_og_render_card( array $text, $file ) {
 	}
 
 	// پایین: نشانی سایت (راست) و لوگو (چپ).
-	imagefilledrectangle( $im, $pad, $h - 150, $w - $pad, $h - 148, imagecolorallocatealpha( $im, 255, 255, 255, 100 ) );
+	imagefilledrectangle( $im, $pad, $h - 150, $w - $pad, $h - 148, imagecolorallocatealpha( $im, 244, 240, 230, 100 ) );
 	$domain = 'sarzaminaryan.ir';
 	if ( function_exists( 'home_url' ) ) {
 		$host   = wp_parse_url( home_url( '/' ), PHP_URL_HOST );

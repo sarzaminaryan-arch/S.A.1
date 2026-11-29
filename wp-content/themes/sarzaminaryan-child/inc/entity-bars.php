@@ -63,7 +63,7 @@ function sa_iran_provinces() {
  * @return string[]
  */
 function sa_bar_colors() {
-	return array( '#0b2a4a', '#123f73', '#18558f', '#246da8', '#174f82', '#2b6094', '#387aaf', '#0f355f' );
+	return array( '#16233a', '#1e2f47', '#2a4262', '#3a5378', '#4e678c', '#65789a', '#8295b0', '#a6b2c5' );
 }
 
 /**
