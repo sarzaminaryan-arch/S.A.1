@@ -1,0 +1,79 @@
+{
+  "job": "tools/wp-agent/jobs/20261129-naqsh-qeshm-live-replace.json",
+  "started_utc": "2026-11-29T02:41:19+00:00",
+  "note": "جانشینی دو صفحهٔ زندهٔ نقش جهان (۲۳۵۴) و دره ستارگان قشم (۱۵۰۶) با پیش‌نویس‌های بازنویسی‌شده — مالک تأیید کرد (۲۰۲۶-۱۱-۲۹: «هر ۱۲ را پشت سر هم منتشر کن») (انتخاب «جانشینی» برای هر دو). rollback_on_fail هر دو را برمی‌گرداند اگر probe ناسالم باشد.",
+  "ok": false,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.24.28",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-11-29T02:41:20+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "update",
+      "result": {
+        "id": 2354,
+        "backup_id": 5710,
+        "status": "publish",
+        "modified_gmt": "2026-11-29 02:41:23",
+        "changed": {
+          "fields": [
+            "post_content",
+            "post_excerpt"
+          ],
+          "meta": [
+            "sa_city_id",
+            "sa_province_id",
+            "sa_attr_area",
+            "sa_address",
+            "sa_best_time",
+            "sa_visit_duration",
+            "sa_suitable_for",
+            "sa_opening_hours",
+            "sa_ticket_price",
+            "sa_elevation",
+            "sa_attraction_age",
+            "sa_access_level",
+            "sa_latitude",
+            "sa_longitude",
+            "sa_last_verified_date",
+            "sa_seo_title",
+            "sa_seo_description",
+            "sa_og_title",
+            "sa_og_description",
+            "sa_focus_keyword",
+            "sa_faq"
+          ],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 3,
+      "cmd": "update",
+      "error": "HTTP 404 on GET /post/1506: {\"code\":\"sa_agent_not_found\",\"message\":\"\\u0646\\u0648\\u0634\\u062a\\u0647 \\u067e\\u06cc\\u062f\\u0627 \\u0646\\u0634\\u062f \\u06cc\\u0627 \\u0646\\u0648\\u0639\\u0634 \\u0645\\u062c\\u0627\\u0632 \\u0646\\u06cc\\u0633\\u062a.\",\"data\":{\"status\":404}}"
+    }
+  ],
+  "recovery": "manual reconciliation required: write outcome unknown",
+  "finished_utc": "2026-11-29T02:41:24+00:00"
+}
