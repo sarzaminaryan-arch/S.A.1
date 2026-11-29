@@ -97,13 +97,13 @@ rewrite → بازبینی `sa_redirect_target_exists` و به‌روزرسان�
 - فید پراداش (`inc/ready-articles.php`) و تولیدکنندهٔ تصویر (`assets/js/ready-articles.js`) همان ramp را چاپ می‌کنند.
 - کارت‌های پیش‌فرض (`template-parts/card-entity.php`) ۱۲ اکسنت قدیمی از ۶ به ۳ اکسنت قرمز کالابریا تبدیل شد؛ نوارهای موجودیت (`inc/entity-bars.php`) روی ramp سرمه‌ای ۸تایی هستند (تست `test-article-cards.php` به‌روز شد).
 - متای `theme-color` (`inc/seo.php`) = `#2A4262`؛ کارت fallback (`inc/county-fallback-card.php`) و OG card (`inc/og-card.php`) روی سرمه‌ای/قرمز رندِر می‌شوند.
-- نسخه‌ها هم‌زمان: `Version` / `SA_CHILD_VERSION` / `Stable tag` = **2.26.0**.
+- نسخه‌ها هم‌زمان: `Version` / `SA_CHILD_VERSION` / `Stable tag` = **2.27.0**.
 
 ## §4-b) دروازهٔ نصب روی سایت زنده — پشتیبان UpdraftPlus پیش‌نیاز است
 
 **بدون پشتیبان تازه نصب نکنید.** پیش از هر کلیک روی «افزودن قالب / جای‌گزین»:
 
 1. پیشخوان ← **UpdraftPlus** ← «بکاپ تازه» ← شامل فایل‌های قالب فرزند + دیتابیس؛ صبر کنید تا موفق تمام شود و فایل پشتیبان در مقصدی بیرون از سایت (فضای ابری) قابل دانلود باشد.
-2. تگ `sarzaminaryan-child-v2.26.0` و ZIP را از Release GitHub بگیرید (نه از پوشهٔ کاری).
+2. تگ `sarzaminaryan-child-v2.27.0` و ZIP را از Release GitHub بگیرید (نه از پوشهٔ کاری).
 3. اگر هر چیزی بعد از نصب خراب شد: **ROLLBACK.md §۱** — `define( 'SA_2026_DESIGN', false );` در `wp-config.php` یا `wp option update sa_2026_design 0`. سایت بلافاصله دقیقاً به ظاهر ۲.۲۲.۱۴۹ برمی‌گردد و محتوا هم دست‌نخورده می‌ماند.
 4. تأیید پسافت نصب: صفحهٔ اول، یک صفحهٔ شهرستان، یک نمونهٔ «شناسنامه»، `/dashboard/` و `/city-contrib/`؛ سپس `tests/test-design-2026.php` در CI همین کامیت سبز است.

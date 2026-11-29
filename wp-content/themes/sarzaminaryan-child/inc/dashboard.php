@@ -1,6 +1,6 @@
 <?php
 /**
- * داشبورد سایبری و نقشهٔ تعاملی شناسنامهٔ استان‌ها و شهرستان‌های ایران — اسمبل داده و بارگذاری دارایی‌ها.
+ * داشبورد مستقل و نقشهٔ تعاملی شناسنامهٔ استان‌ها و شهرستان‌های ایران — اسمبل داده و بارگذاری دارایی‌ها.
  *
  * منبع داده (فقط‌خواندنی، هیچ نوشتنی در دیتابیس انجام نمی‌شود):
  *  - `data/region-facts.php` — جمعیت/مساحت/مرکز/اقلیم/همسایه‌های داخلی ۳۱ استان
@@ -38,7 +38,7 @@ function sa_dashboard_enabled() {
 }
 
 /**
- * اسمبل مجموعه‌دادهٔ داشبورد سایبری (یک‌بار در هر درخواست).
+ * اسمبل مجموعه‌دادهٔ داشبورد مستقل (یک‌بار در هر درخواست).
  *
  * همهٔ مقادیر مشتق (تراکم، رتبه، مجموع‌ها، شمار شهرستان/جاذبه و تقسیمات سیاسی)
  * از داده‌های رسمی مخزن محاسبه می‌شوند تا هیچ عددی دستی وارد نشود.
@@ -367,14 +367,29 @@ function sa_dashboard_page_url() {
 }
 
 /**
- * بارگذاری دارایی‌های داشبورد سایبری روی صفحه‌ای که قالب داشبورد را دارد.
+ * بارگذاری دارایی‌های داشبورد مستقل روی صفحه‌ای که قالب داشبورد را دارد.
+ *
+ * v2.27.0: داشبورد «مستقل» یعنی مستقل از ظاهر سایت — استایل‌ها/اسکریپت‌های
+ * قالب (parent/child/sa-2026) روی این صفحه عملاً بار نمی‌شوند؛ dashboard.css
+ * خودش همهٔ توکنش را دارد (حتی @font-face یکان را).
  */
 function sa_dashboard_assets() {
 	// v2.22.54: اگر متای قالب برگه پاک شده باشد، اسلاگ dashboard هم کافی است.
 	if ( ! sa_dashboard_enabled() || ! ( is_page_template( 'template-dashboard.php' ) || is_page( 'dashboard' ) ) ) {
 		return;
 	}
-	wp_enqueue_style( 'sa-dashboard', SA_CHILD_URI . 'assets/css/dashboard.css', array( 'sarzaminaryan-child' ), SA_CHILD_VERSION );
+	// داشبورد به ظاهر سایت نیاز ندارد؛ برای سنگینی و نشت سبک‌ها، آن‌ها را بازمی‌کنیم.
+	foreach ( array( 'sarzaminaryan-child', 'sarzaminaryan-style', 'sarzaminaryan-main', 'sarzaminaryan-fonts', 'sa-2026' ) as $sa_handle ) {
+		if ( function_exists( 'wp_dequeue_style' ) ) {
+			wp_dequeue_style( $sa_handle );
+		}
+	}
+	foreach ( array( 'sarzaminaryan-child', 'sarzaminaryan-main', 'sa-2026' ) as $sa_handle ) {
+		if ( function_exists( 'wp_dequeue_script' ) ) {
+			wp_dequeue_script( $sa_handle );
+		}
+	}
+	wp_enqueue_style( 'sa-dashboard', SA_CHILD_URI . 'assets/css/dashboard.css', array(), SA_CHILD_VERSION );
 	wp_enqueue_script( 'sa-map-shapes', SA_CHILD_URI . 'assets/js/iran-provinces-map.js', array(), SA_CHILD_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	wp_enqueue_script( 'sa-county-shapes', SA_CHILD_URI . 'assets/js/iran-counties-map.js', array( 'sa-map-shapes' ), SA_CHILD_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	wp_enqueue_script( 'sa-dashboard', SA_CHILD_URI . 'assets/js/dashboard.js', array( 'sa-map-shapes', 'sa-county-shapes' ), SA_CHILD_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
