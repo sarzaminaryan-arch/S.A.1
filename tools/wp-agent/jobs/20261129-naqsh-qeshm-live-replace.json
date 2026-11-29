@@ -1,0 +1,34 @@
+{
+  "note": "جانشینی دو صفحهٔ زندهٔ نقش جهان (۲۳۵۴) و دره ستارگان قشم (۱۵۰۶) با پیش‌نویس‌های بازنویسی‌شده — مالک تأیید کرد (۲۰۲۶-۱۱-۲۹: «هر ۱۲ را پشت سر هم منتشر کن») (انتخاب «جانشینی» برای هر دو). rollback_on_fail هر دو را برمی‌گرداند اگر probe ناسالم باشد.",
+  "rollback_on_fail": true,
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 2354,
+      "content_file": "tools/wp-agent/outbox/20261129-cohort-attractions/naqsh-e-jahan-square-isfahan.html",
+      "excerpt": "راهنمای کامل میدان نقش جهان اصفهان: تاریخچهٔ صفوی، بناهای چهار طرف میدان (مسجد امام، شیخ لطف‌الله، عالی‌قاپو، سردر قیصریه)، بهترین زمان عکاسی و نکات بازدید.",
+      "meta_file": "tools/wp-agent/outbox/20261129-cohort-attractions/naqsh-e-jahan-square-isfahan.meta.json",
+      "reason": "جانشینی متن صفحهٔ زنده با نسخهٔ تاییدشدهٔ مالک (جایگزینیِ به‌جای کلون)",
+      "owner_approved_live_edit": true
+    },
+    {
+      "cmd": "update",
+      "id": 1506,
+      "content_file": "tools/wp-agent/outbox/20261129-cohort-attractions/qeshm-stars-valley-geopark.html",
+      "excerpt": "راهنمای دره ستارگان قشم: تشکیل زمین‌شناسی، مسیر برکه خلف، بهترین ساعت عکاسی، بلیط، تورها و نکات ایمنی.",
+      "meta_file": "tools/wp-agent/outbox/20261129-cohort-attractions/qeshm-stars-valley-geopark.meta.json",
+      "reason": "جانشینی متن صفحهٔ زنده با نسخهٔ تاییدشدهٔ مالک (جایگزینیِ به‌جای کلون)",
+      "owner_approved_live_edit": true
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/attraction/naqsh-e-jahan-square-isfahan/",
+        "/attraction/qeshm-stars-valley-geopark/"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 ---
-status: draft_local
+status: live_replacement_draft
 ready_to_publish: false
+existing_live_slug: qeshm-stars-valley-geopark
+existing_live_wp_id: 1506
 roadmap:
   province_order: 10
   province_slug: hormozgan
@@ -8,8 +10,8 @@ roadmap:
   cluster_name: قشم
   branch_index: 1
   branch_status_before: live_needs_cluster_audit
-  note: "نسخهٔ زندهٔ این مقاله در سایت منتشر شده است (live: qeshm-stars-valley-geopark)؛ این پیش‌نویس برای ممیزی و یکپارچه‌سازی با خوشه نوشته شده است. مختصات حدودی‌اند."
-slug: qeshm-star-valley
+  note: "جایگزینیِ صفحهٔ زندهٔ ۱۵۰۶ (تأیید مالک): نامک یکسان است؛ مختصات حدودی‌اند."
+slug: qeshm-stars-valley-geopark
 city_slug: qeshm
 sa_city_id: "640"
 sa_province_id: "626"

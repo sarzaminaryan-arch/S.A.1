@@ -1,0 +1,103 @@
+{
+ "note": "دستهٔ انتشار جاذبه‌های ≥۱۲۰۰ واژه (آزمون پیش از انتشار) — عکس‌های مجاز از دسته‌های a و d که برای این مقاله‌ها استفاده می‌شوند؛ slug درهٔ ستارگان پس از جانشینی صفحهٔ زنده به qeshm-stars-valley-geopark تغییر کرد. abyaneh قبلاً import شده (پیوست ۵۶۴۳، تکراری محسوب می‌شود).",
+ "photos": [
+  {
+   "city_id": 155,
+   "place": "روستای سرخ ابیانه نطنز",
+   "kind": "heritage",
+   "alt": "روستای آویانهٔ نطنز؛ بافت پلکانی سرخ‌رنگ",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Village_of_Abyaneh%2C_Iran.jpg",
+   "author": "Bernard Gagnon",
+   "license": "cc-by-sa-4",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Village_of_Abyaneh,_Iran.jpg",
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "abyaneh-red-village-natanz"
+  },
+  {
+   "city_id": 142,
+   "place": "پیست اسکی آلوارس سرعین",
+   "kind": "nature",
+   "alt": "پیست اسکی آلوارس سرعین",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Alvares_Ski_Resort_13970924_07.jpg",
+   "author": "Reza Khanbabaei",
+   "license": "cc-by-4",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Alvares_Ski_Resort_13970924_07.jpg",
+   "note": "وضوح 1050×700؛ تنها تصاویر کامنز",
+   "preserve_thumbnail": false,
+   "slug": "alvarez-ski-resort-sareyn"
+  },
+  {
+   "city_id": 141,
+   "place": "بقعه شیخ صفی‌الدین اردبیلی",
+   "kind": "heritage",
+   "alt": "بقعهٔ شیخ صفی‌الدین اردبیلی",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Sheikh_Safi_Al-Din_Ardabili%27s_Shrine-Ardabil-Iran_%281%29.jpg/1280px-Sheikh_Safi_Al-Din_Ardabili%27s_Shrine-Ardabil-Iran_%281%29.jpg",
+   "author": "Zahra Multimedia",
+   "license": "cc-by-sa-4",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Sheikh_Safi_Al-Din_Ardabili%27s_Shrine-Ardabil-Iran_(1).jpg",
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "sheikh-safi-ardabil"
+  },
+  {
+   "city_id": 358,
+   "place": "مسجد مقدس جمکران",
+   "kind": "heritage",
+   "alt": "مسجد مقدس جمکران قم",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Jamkaran_Mosque_%D9%85%D8%B3%D8%AC%D8%AF_%D8%AC%D9%85%DA%A9%D8%B1%D8%A7%D9%86_%D9%82%D9%85_21.jpg",
+   "author": "Mostafameraji",
+   "license": "cc-by-sa-4",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Jamkaran_Mosque_%D9%85%D8%B3%D8%AC%D8%AF_%D8%AC%D9%85%DA%A9%D8%B1%D8%A7%D9%86_%D9%82%D9%85_21.jpg",
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "jamkaran-mosque-qom"
+  },
+  {
+   "city_id": 640,
+   "place": "جنگل حرا قشم",
+   "kind": "nature",
+   "alt": "جنگل حرا قشم؛ درختان روی آب",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Mangrove_forests_of_Qeshm_13961110_03.jpg",
+   "author": "Davood Marzizadeh (داوود مرزی‌زاده)",
+   "license": "cc-by-4",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Mangrove_forests_of_Qeshm_13961110_03.jpg",
+   "note": "فقط تصاویر 1050×640/700 در کامنز موجود است",
+   "preserve_thumbnail": false,
+   "slug": "hara-forest-qeshm"
+  },
+  {
+   "city_id": 640,
+   "place": "قلعه پرتغالی‌ها قشم",
+   "kind": "heritage",
+   "alt": "قلعهٔ پرتغالی‌های قشم؛ دیوارها",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Portuguese_castle%2C_Qeshm_-_5.jpg/1280px-Portuguese_castle%2C_Qeshm_-_5.jpg",
+   "author": "ImanFakhri",
+   "license": "cc-by-sa-4",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Portuguese_castle,_Qeshm_-_5.jpg",
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "portuguese-castle-qeshm"
+  },
+  {
+   "city_id": 640,
+   "place": "دره ستارگان قشم",
+   "kind": "nature",
+   "alt": "درهٔ ستارگان قشم؛ ستون‌های فرسایشی",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Qeshm_Island_Star_Valley%2C_Iran.jpg",
+   "author": "Qeshmnil",
+   "license": "cc-by-sa-4",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Qeshm_Island_Star_Valley,_Iran.jpg",
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "qeshm-stars-valley-geopark"
+  }
+ ]
+}
