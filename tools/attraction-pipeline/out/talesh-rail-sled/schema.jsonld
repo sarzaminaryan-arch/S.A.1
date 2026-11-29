@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/talesh-rail-sled/#place",
+      "name": "سورتمه ریلی تالش",
+      "url": "https://sarzaminaryan.ir/attraction/talesh-rail-sled/",
+      "description": "راهنمای بازدید از سورتمه ریلی تالش در پارک جنگلی سیاهداران هشتپر: مسیر ۱۰۵۵ متری، سایت گوزن مرال، شرایط سنی، ساعت کار و مسیر دسترسی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#454"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان گیلان، شهرستان تالش، شهر هشتپر، انتهای خیابان جعفر طیار، پارک جنگلی سیاهداران، سورتمه ریلی تالش",
+        "addressCountry": "IR"
+      },
+      "openingHours": "معمولاً همه‌روزه از حدود ۹ صبح تا غروب و در تابستان تا حدود ۲۰ شب؛ در بارندگی شدید یا تعمیرات فنی پیش از حرکت استعلام کن",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.795,
+        "longitude": 48.8875
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/talesh-rail-sled/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "سورتمه ریلی تالش در کجای شهر هشتپر قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "این مجموعه بر فراز تپه‌های غربی شهر تالش (هشتپر)، در انتهای خیابان جعفر طیار و داخل پارک جنگلی سیاهداران واقع شده است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "طول مسیر سورتمه ریلی تالش چقدر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "مسیر ریلی این سورتمه حدود هزار‌وپنجاه‌وپنج متر طول دارد و از بخش بالابر مستقیم و پیچ‌وخم‌های مارپیچ میان درختان جنگل تشکیل شده است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا کودکان خردسال اجازهٔ سوار شدن به سورتمه تالش را دارند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "سوار شدن کودکان زیر پنج سال به دلایل ایمنی مجاز نیست و کودکان بزرگ‌تر نیز تا رسیدن به سن و قد مجاز باید همراه بزرگسال در واگن دونفره بنشینند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "در پارک جنگلی سیاهداران به جز سورتمه چه دیدنی دیگری وجود دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "چشم‌انداز بام تالش به جلگه و دریای خزر، مسیرهای پیاده‌روی زیر درختان بلوط و توسکا و محوطهٔ حفاظت‌شدهٔ نگهداری گوزن مرال ایرانی از بخش‌های دیگر این پارک هستند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا سورتمه ریلی تالش در روزهای بارانی فعال است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "واگن‌ها قابلیت نصب طلق محافظ باران دارند، اما در زمان رگبار شدید، باد تند یا لغزندگی غیرعادی ریل، پذیرش مسافر به شکل موقت متوقف می‌شود."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/gilan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "talesh-rail-sled",
+          "item": "https://sarzaminaryan.ir/attraction/talesh-rail-sled/"
+        }
+      ]
+    }
+  ]
+}
