@@ -9,7 +9,7 @@ roadmap:
   branch_index: 1
   branch_status_before: stub_outbox
   note: "به دستور صریح مالک صرفاً از دیدگاه ساختار مکانی، معماری، رفت‌وآمد، اسکان، رفاهیات، کمبودها، راه‌کارهای مسافران و هشدارهای مهم و بدون هرگونه عبارت تبلیغی، مذهبی یا معنوی تدوین شد."
-featured_image_wp_id: null
+featured_image_wp_id: 5851
 slug: imam-reza-shrine
 city_slug: mashhad
 sa_city_id: "63"

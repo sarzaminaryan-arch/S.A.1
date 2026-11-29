@@ -9,7 +9,7 @@ roadmap:
   branch_index: 2
   branch_status_before: todo
   note: "تصویر شاخص ارسالی مالک (sa-archive) ثبت شد و مقالهٔ بالای ۱۲۰۰ واژه با تمرکز بر ساختار مکانی، رفت‌وآمد، اسکان، کمبودها، راه‌کارها و هشدارهای ایمنی تدوین گردید."
-featured_image_wp_id: null
+featured_image_wp_id: 5850
 slug: avishu-cave-masal
 city_slug: masal
 sa_city_id: "466"

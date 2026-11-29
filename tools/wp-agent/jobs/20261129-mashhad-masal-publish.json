@@ -1,0 +1,140 @@
+{
+  "note": "انتشار ۴ جاذبه (سرزمین موج‌های آبی مشهد، پارک طبیعی هفت‌حوض مشهد، غار آویشو ماسال و مجموعه حرم امام رضا در مشهد) با تصاویر شاخص WebP واردشده (۵۸۴۸ تا ۵۸۵۱) + تکمیل لینک‌سازی ۴لایه (تکمیل ۲۱/۲۱ گیلان و ۱۰/۱۰ خراسان رضوی) + پاک‌سازی کش — دستور صریح مالک ۲۰۲۶-۱۱-۲۹.",
+  "rollback_on_fail": true,
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "water-waves-land",
+      "upsert-slug": true,
+      "title": "سرزمین موج‌های آبی مشهد. پیشگام پارک‌های آبی سرپوشیدهٔ ایران در چهار فصل سال",
+      "excerpt": "راهنمای کامل سرزمین موج‌های آبی مشهد در قاسم‌آباد: معرفی سرسره‌های سقوط آزاد و تورنادو، پارک مجزای بانوان و آقایان، قوانین ورود، ساعت کار و مسیر دسترسی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-mashhad-masal/water-waves-land.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-mashhad-masal/water-waves-land.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "water-waves-land",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "haft-hooz-park",
+      "upsert-slug": true,
+      "title": "پارک طبیعی هفت‌حوض مشهد. حوضچه‌های سنگی هزارساله در دل کوه‌های خلج",
+      "excerpt": "راهنمای کامل بازدید از پارک طبیعی هفت‌حوض در کوه‌های خلج مشهد: نحوه پیدایش هفت حوضچه آهکی، مسیر دسترسی شهرک سیدی، میزان پیاده‌روی و نکات ایمنی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-mashhad-masal/haft-hooz-park.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-mashhad-masal/haft-hooz-park.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "haft-hooz-park",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "avishu-cave-masal",
+      "upsert-slug": true,
+      "title": "غار آویشو ماسال؛ راهنمای ساختار مکانی، رفت‌وآمد، اسکان و هشدارهای ایمنی",
+      "excerpt": "راهنمای میدانی غار آویشو در شاندرمن ماسال: ساختار دهانه و دالان‌ها، مسیر رفت‌وآمد، اسکان نزدیک، نبود امکانات رفاهی، راه‌کارها و هشدارهای ایمنی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-mashhad-masal/avishu-cave-masal.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-mashhad-masal/avishu-cave-masal.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "avishu-cave-masal",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "imam-reza-shrine",
+      "upsert-slug": true,
+      "title": "حرم امام رضا در مشهد. راهنمای ساختار مکانی، رفت‌وآمد، اسکان و هشدارهای سفر",
+      "excerpt": "راهنمای میدانی مجموعه حرم امام رضا در مرکز مشهد: نقشه صحن‌ها و ورودی‌ها، مترو و پارکینگ، مناطق اسکان، امکانات رفاهی، کمبودها و هشدارهای سفر.",
+      "meta-file": "tools/wp-agent/outbox/20261129-mashhad-masal/imam-reza-shrine.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-mashhad-masal/imam-reza-shrine.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "imam-reza-shrine",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "update",
+      "id": 414,
+      "content_file": "tools/wp-agent/outbox/20261123-province-gilan-414/gilan-414.html",
+      "owner_approved_live_edit": true,
+      "reason": "افزودن پیوند ۴لایهٔ غار آویشو ماسال به صفحهٔ استان گیلان و تکمیل ۲۱ از ۲۱ شاخهٔ گیلان (دستور صریح مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 50,
+      "content_file": "tools/wp-agent/outbox/20261123-province-razavi-khorasan-50/razavi-khorasan-50.html",
+      "owner_approved_live_edit": true,
+      "reason": "افزودن پیوندهای متقابل ۴لایهٔ موج‌های آبی، هفت‌حوض و مجموعه مرکزی مشهد به صفحهٔ استان خراسان رضوی و تکمیل ۱۰ از ۱۰ شاخه (دستور صریح مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 5753,
+      "content_file": "tools/wp-agent/outbox/20261129-gilan-wave1/olsablangah-masal.html",
+      "owner_approved_live_edit": true,
+      "reason": "افزودن پیوند متقابل هم‌شهرستان به غار آویشو ماسال در ییلاق اولسبلنگاه ماسال (دستور مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 5828,
+      "content_file": "tools/wp-agent/outbox/20261129-razavi-khorasan/koohsangi-park.html",
+      "owner_approved_live_edit": true,
+      "reason": "افزودن پیوندهای متقابل هم‌شهرستان به پارک طبیعی هفت‌حوض و مجموعه مرکزی مشهد در پارک کوهسنگی (دستور مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 5825,
+      "content_file": "tools/wp-agent/outbox/20261129-razavi-khorasan/ferdowsi-tomb.html",
+      "owner_approved_live_edit": true,
+      "reason": "افزودن پیوندهای متقابل هم‌شهرستان به سرزمین موج‌های آبی و مجموعه مرکزی مشهد در آرامگاه فردوسی (دستور مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        50,
+        63,
+        64,
+        414,
+        466
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/attraction/water-waves-land/",
+        "/attraction/haft-hooz-park/",
+        "/attraction/avishu-cave-masal/",
+        "/attraction/imam-reza-shrine/",
+        "/attraction/olsablangah-masal/",
+        "/attraction/koohsangi-park/",
+        "/attraction/ferdowsi-tomb/",
+        "/city/mashhad/",
+        "/city/masal/",
+        "/province/razavi-khorasan/",
+        "/province/gilan/"
+      ]
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "publish",
+      "per-page": 100
+    }
+  ]
+}
