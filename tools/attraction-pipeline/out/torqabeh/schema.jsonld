@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/torqabeh/#place",
+      "name": "ییلاق طرقبه",
+      "url": "https://sarzaminaryan.ir/attraction/torqabeh/",
+      "description": "راهنمای کامل سفر به ییلاق طرقبه در غرب مشهد: بند گلستان، چالیدره، دره جاغرق، روستای پلکانی کنگ، بازار بعثت، مسیر مترو و بهترین فصل بازدید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#63"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان خراسان رضوی، شهرستان طرقبه شاندیز، ۱۸ کیلومتری غرب مشهد در امتداد بلوار وکیل‌آباد، شهر ییلاقی طرقبه",
+        "addressCountry": "IR"
+      },
+      "openingHours": "ورود به شهر و دره‌های طبیعی طرقبه شبانه‌روزی است؛ بازارهای صنایع‌دستی، چالیدره و رستوران‌ها عمدتاً از ۹ صبح تا پاسی از شب فعال هستند",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 36.3106,
+        "longitude": 59.3736
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/torqabeh/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "فاصلهٔ ییلاق طرقبه تا شهر مشهد چقدر است و چطور با مترو بروم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "طرقبه در حدود هجده کیلومتری غرب مشهد پس از انتهای بلوار وکیل‌آباد قرار دارد. با خط یک قطار شهری مشهد تا ایستگاه پایانی وکیل‌آباد برو و از پایانهٔ مجاور آن با اتوبوس یا تاکسی‌های خطی در پانزده دقیقه به طرقبه برس."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "تفاوت اصلی گردش در طرقبه با شاندیز چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "طرقبه به سبب داشتن بازارهای پررونق صنایع‌دستی، دریاچهٔ تفریحی چالیدره، بستنی و آش محلی و دسترسی به روستای پلکانی کنگ و درهٔ جاغرق تنوع گردشی بیشتری برای پیاده‌روی و خرید دارد، در حالی که شاندیز بیشتر بر باغ‌رستوران‌های بزرگ شیشلیک و محور زشک متمرکز است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "مهم‌ترین دیدنی‌های اطراف طرقبه کدام‌اند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بند تاریخی گلستان از دورهٔ تیموری، مجموعهٔ تفریحی و دریاچهٔ چالیدره، روددرهٔ سرسبز جاغرق، درهٔ ارغوان و روستای تاریخی و پلکانی کنگ مهم‌ترین دیدنی‌های پیرامون طرقبه هستند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "روستای پلکانی کنگ در چه فاصله‌ای از طرقبه قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "روستای کهن کنگ در حدود نوزده کیلومتری غرب شهر طرقبه در دل دره‌های رشته‌کوه بینالود جای گرفته است و جادهٔ آن تا ورودی روستا آسفالت است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "سوغات و خوراکی‌های معروف طرقبه چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "دیزی سنگی، شیشلیک، آش رشته و قوروت خراسانی، بستنی سنتی پرخامه، لواشک و آلوچهٔ باغی، گردو و گیلاس تازه و سبدهای حصیربافی و تابلوفرش از معروف‌ترین سوغات و خوراکی‌های طرقبه هستند."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/razavi-khorasan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "torqabeh",
+          "item": "https://sarzaminaryan.ir/attraction/torqabeh/"
+        }
+      ]
+    }
+  ]
+}

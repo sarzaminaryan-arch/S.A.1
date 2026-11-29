@@ -1,0 +1,13 @@
+{
+  "note": "استان ۲ (خراسان رضوی — ۲۰۲۶-۱۱-۲۹، دستور صریح مالک): واردسازی و بهینه‌سازی WebP برای ۷ جاذبهٔ مشهد (۶۳) و نیشابور (۶۴) با مجوز آزاد ویکی‌انبار پیش از انتشار.",
+  "rollback_on_fail": false,
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "photos-import",
+      "batch": "tools/photos/20261129-razavi-khorasan-photos.json"
+    }
+  ]
+}

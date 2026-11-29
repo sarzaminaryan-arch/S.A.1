@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/khayyam-tomb/#place",
+      "name": "آرامگاه خیام نیشابوری",
+      "url": "https://sarzaminaryan.ir/attraction/khayyam-tomb/",
+      "description": "راهنمای کامل بازدید از آرامگاه خیام نیشابوری: راز معماری برج ۲۲ متری هوشنگ سیحون، کتیبه‌های شکسته نستعلیق، باغ زردآلو، ساعت کار و مسیر دسترسی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#64"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان خراسان رضوی، شهر نیشابور، میدان فضل ابن شاذان، انتهای بلوار عرفان، مجموعهٔ باغ و آرامگاه حکیم عمر خیام نیشابوری",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه از ساعت ۸ صبح تا ۱۸ در پاییز و زمستان و تا ۲۰ در بهار و تابستان؛ در روزهای تعطیل رسمی پیش از حرکت استعلام کن",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 36.1659,
+        "longitude": 58.8221
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/khayyam-tomb/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "آرامگاه خیام نیشابوری در کدام بخش شهر نیشابور قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "این مجموعه در جنوب‌شرق شهر نیشابور، پس از میدان فضل ابن شاذان و در انتهای بلوار عرفان در فاصلهٔ چهار کیلومتری مرکز شهر واقع شده است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چرا بنای آرامگاه خیام دارای ده پایه و سقف مشبک ستاره‌ای است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "هوشنگ سیحون این بنا را بر پایهٔ سه وجه شخصیت خیام طراحی کرد: ده پایه نماد عدد ده و دانش ریاضیات خیام، ستاره‌های درهم‌تنیدهٔ سقف نماد جایگاه او در علم نجوم و تقویم جلالی و کتیبه‌های لوزی‌شکل نماد رباعیات شاعرانهٔ او هستند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آرامگاه خیام چه فاصله‌ای با آرامگاه عطار و کمال‌الملک دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "این دو مجموعه کمتر از دو کیلومتر از هم فاصله دارند و از طریق بلوار سرسبز عرفان در کمتر از پنج دقیقه با خودرو یا بیست دقیقه پیاده‌روی به یکدیگر می‌رسند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "پیش‌بینی مشهور خود خیام دربارهٔ محل مزارش چه بود؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بر اساس روایت نظامی عروضی در کتاب چهارمقاله، خیام گفته بود گور من در موضعی باشد که هر بهار شمال بر من گل افشاند؛ و مزار او در پای دیوار باغ و زیر شاخه‌های درختان شکوفه‌دار زردآلو و گلابی قرار گرفت."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "فاصلهٔ شهر مشهد تا آرامگاه خیام نیشابور چقدر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "فاصلهٔ مشهد تا مجموعهٔ آرامگاه خیام از طریق بزرگراه مشهد به نیشابور حدود صدوبیست‌وپنج کیلومتر است که با خودرو نزدیک به یک ساعت‌وچهل دقیقه طول می‌کشد."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/razavi-khorasan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "khayyam-tomb",
+          "item": "https://sarzaminaryan.ir/attraction/khayyam-tomb/"
+        }
+      ]
+    }
+  ]
+}

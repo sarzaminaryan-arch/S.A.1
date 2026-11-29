@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/shandiz/#place",
+      "name": "ییلاق شاندیز",
+      "url": "https://sarzaminaryan.ir/attraction/shandiz/",
+      "description": "راهنمای کامل سفر به ییلاق شاندیز در غرب مشهد: محور رودخانه‌ای ابرده و زشک، پارک جنگلی، چنار کهنسال، مهارت پخت شیشلیک ثبت ملی و مسیر دسترسی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#63"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان خراسان رضوی، شهرستان طرقبه شاندیز، ۲۰ کیلومتری غرب مشهد از انتهای بلوار وکیل‌آباد، شهر ییلاقی شاندیز",
+        "addressCountry": "IR"
+      },
+      "openingHours": "تردد در شهر شاندیز و روستاهای ابرده و زشک شبانه‌روزی است؛ باغ‌رستوران‌های سنتی عمدتاً از ساعت ۱۱:۳۰ ظهر تا ۲۳ شب یکسره یا در دو نوبت ناهار و شام سرویس می‌دهند",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 36.3958,
+        "longitude": 59.2939
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/shandiz/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "فاصلهٔ ییلاق شاندیز تا مشهد چقدر است و از کدام مسیر باید رفت؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "شاندیز در حدود بیست کیلومتری غرب مشهد پس از انتهای بلوار وکیل‌آباد قرار دارد. از دوراهی انتهای وکیل‌آباد شاخهٔ سمت راست یعنی جادهٔ مشهد به شاندیز را در پیش بگیر تا در بیست دقیقه به ورودی شهر برسی."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چرا شیشلیک شاندیز در سراسر ایران شهرت دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "مهارت سنتی آماده‌سازی و پخت شش دندهٔ راستهٔ گوسفندی تازه روی زغال چوب در شاندیز به عنوان میراث فرهنگی ناملموس ایران ثبت ملی شده است و نسل‌به‌نسل در باغ‌رستوران‌های قدیمی این شهر ادامه یافته است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "روستاهای ابرده و زشک در چه فاصله‌ای از شاندیز هستند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "روستای ابرده حدود چهار کیلومتر و روستای ییلاقی و پرآب زشک حدود پانزده کیلومتر بالاتر از شهر شاندیز در امتداد درهٔ رودخانهٔ زشک قرار گرفته‌اند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا بدون خودروی شخصی هم می‌توان از مشهد به شاندیز رفت؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ با خط یک قطار شهری مشهد تا ایستگاه پایانی وکیل‌آباد برو و از پایانهٔ اتوبوس‌رانی وکیل‌آباد سوار اتوبوس‌های خط شاندیز یا تاکسی‌های خطی مستقر در خروجی ایستگاه شو."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "به جز رستوران‌گردی چه جاذبه‌های طبیعی و تاریخی در شاندیز وجود دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "پارک جنگلی شاندیز، درخت چنار کهنسال محلهٔ سرآسیاب، رباط و موزهٔ مردم‌شناسی ویرانی، سنگ‌نگاره‌های شترسنگ، آرامگاه شیخ حافظ ابردهی و باغات گیلاس و گردوی زشک از دیدنی‌های شاخص این محور هستند."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/razavi-khorasan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "shandiz",
+          "item": "https://sarzaminaryan.ir/attraction/shandiz/"
+        }
+      ]
+    }
+  ]
+}

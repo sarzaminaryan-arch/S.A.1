@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/water-waves-land/#place",
+      "name": "سرزمین موج‌های آبی مشهد",
+      "url": "https://sarzaminaryan.ir/attraction/water-waves-land/",
+      "description": "راهنمای کامل سرزمین موج‌های آبی مشهد در قاسم‌آباد: معرفی سرسره‌های سقوط آزاد و تورنادو، پارک مجزای بانوان و آقایان، قوانین ورود، ساعت کار و مسیر دسترسی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#63"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان خراسان رضوی، شهر مشهد، شهرک غرب (قاسم‌آباد)، بزرگراه امام علی، بلوار اندیشه، نبش اندیشهٔ ۸۳، سرزمین موج‌های آبی مشهد",
+        "addressCountry": "IR"
+      },
+      "openingHours": "معمولاً همه‌روزه از ساعت ۹ یا ۱۰ صبح تا ۲۱ یا ۲۲ شب در دو مجموعهٔ مجزا برای بانوان و آقایان؛ پیش از مراجعه تقویم سانس‌ها و تعمیرات دوره‌ای را بررسی کن",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 36.3653,
+        "longitude": 59.4764
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/water-waves-land/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "آیا بانوان و آقایان می‌توانند هم‌زمان به سرزمین موج‌های آبی مشهد بروند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ با ساخت فاز دوم مجموعه در کنار ساختمان اولیه، دو پارک آبی سرپوشیدهٔ کاملاً مجزا و مستقل برای بانوان و آقایان فعال است و خانواده‌ها می‌توانند در یک ساعت واحد به صورت هم‌زمان پذیرش شوند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "سرزمین موج‌های آبی در کجای مشهد قرار دارد و چطور بروم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "این مجموعه در شمال‌غرب مشهد، منطقهٔ قاسم‌آباد (شهرک غرب)، انتهای بلوار اندیشه و نبش اندیشهٔ ۸۳ واقع شده است و از بزرگراه امام علی دسترسی مستقیم دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا همراه بردن خوراکی و گوشی تلفن همراه به داخل سالن مجاز است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "خیر؛ ورود هرگونه خوراکی، اشیای تیز و گوشی تلفن همراه یا دوربین عکاسی به محوطهٔ استخرها ممنوع است و گوشی‌ها پیش از رختکن در صندوق امانات تحویل داده می‌شوند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "پرداخت هزینهٔ غذا و کافه در داخل پارک آبی چگونه انجام می‌شود؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در بدو ورود یک دستبند الکترونیکی ضدآب برای باز کردن کمد اختصاصی دریافت می‌کنی که با شارژ ریالی آن می‌توانی بدون همراه داشتن پول نقد از فست‌فود، کافی‌شاپ و خدمات ماساژ استفاده کنی و ماندهٔ شارژ را هنگام خروج پس بگیری."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا کودکان خردسال هم بخش بازی مخصوص در سرزمین موج‌های آبی دارند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ بخش کم‌عمق «آکواپلی» با سرسره‌های کوتاه، فواره‌های آبی و کف‌پوش ایمن ویژهٔ کودکان طراحی شده است، اما ورود نوزادان و کودکان زیر چهار سال به دلایل بهداشتی و ایمنی معمولاً مجاز نیست."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/razavi-khorasan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "water-waves-land",
+          "item": "https://sarzaminaryan.ir/attraction/water-waves-land/"
+        }
+      ]
+    }
+  ]
+}

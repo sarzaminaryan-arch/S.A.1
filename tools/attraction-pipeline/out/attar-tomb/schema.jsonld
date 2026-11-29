@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/attar-tomb/#place",
+      "name": "آرامگاه عطار نیشابوری",
+      "url": "https://sarzaminaryan.ir/attraction/attar-tomb/",
+      "description": "راهنمای کامل بازدید از آرامگاه عطار نیشابوری: بقعه هشت‌ضلعی تیموری، هم‌جواری با آرامگاه کمال‌الملک و پرویز مشکاتیان، شادیاخ، ساعت کار و مسیر.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#64"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان خراسان رضوی، شهر نیشابور، بلوار جمهوری اسلامی، خیابان عرفان، باغ و آرامگاه شیخ فریدالدین عطار نیشابوری",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه از ساعت ۸ صبح تا ۱۸ در نیمهٔ دوم سال و تا ۲۰ در بهار و تابستان؛ در روزهای تعطیل رسمی پیش از حرکت استعلام کن",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 36.1669,
+        "longitude": 58.8069
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/attar-tomb/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "بنای کنونی آرامگاه عطار نیشابوری در چه دوره‌ای و به دستور چه کسی ساخته شد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بنای هشت‌ضلعی و گنبد کاشی‌کاری‌شدهٔ آرامگاه عطار در سدهٔ نهم خورشیدی و در روزگار تیموریان به فرمان امیر علیشیر نوایی، وزیر فرهنگ‌پرور سلطان حسین بایقرا، بر مزار او بنا نهاده شد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آرامگاه چه چهره‌های نامدار دیگری در باغ عطار نیشابوری قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در همین باغ و در چند قدمی بقعهٔ عطار، آرامگاه محمد غفاری ملقب به کمال‌الملک نقاش بزرگ معاصر با طراحی هوشنگ سیحون و همچنین مزار استاد پرویز مشکاتیان آهنگساز و نوازندهٔ برجستهٔ سنتور جای گرفته‌اند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "فاصلهٔ آرامگاه عطار تا آرامگاه خیام در نیشابور چقدر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "آرامگاه عطار و آرامگاه خیام هر دو در امتداد خیابان عرفان قرار دارند و فاصلهٔ میان آن‌ها کمتر از دو کیلومتر است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "روز بزرگداشت عطار نیشابوری چه روزی در تقویم ایران است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بیست‌وپنجم فروردین در تقویم رسمی ایران روز ملی بزرگداشت شیخ فریدالدین عطار نیشابوری نام‌گذاری شده است و هر سال آیین‌های شعرخوانی و پژوهش در این باغ برگزار می‌شود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "در نزدیکی باغ آرامگاه عطار چه اثر باستانی دیگری وجود دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "محوطهٔ باستانی و کاوش‌شدهٔ شهر کهن شادیاخ که از محله‌های اشرافی و حکومتی نیشابور پیش از یورش مغول بوده است، در فاصلهٔ چندصد متری باغ عطار قرار دارد."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/razavi-khorasan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "attar-tomb",
+          "item": "https://sarzaminaryan.ir/attraction/attar-tomb/"
+        }
+      ]
+    }
+  ]
+}
