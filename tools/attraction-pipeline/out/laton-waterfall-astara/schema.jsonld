@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/laton-waterfall-astara/#place",
+      "name": "آبشار لاتون",
+      "url": "https://sarzaminaryan.ir/attraction/laton-waterfall-astara/",
+      "description": "راهنمای کامل آبشار لاتون آستارا (بلندترین آبشار ایران با ۱۰۵ متر ارتفاع): مسیر روستای کوته‌کومه، ۶ کیلومتر پیاده‌روی جنگلی، تجهیزات لازم و نکات ایمنی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#463"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان گیلان، شهرستان آستارا، شهر لوندویل، جادهٔ روستای آسیاب‌شمران و کوته‌کومه، مسیر جنگلی آبشار لاتون",
+        "addressCountry": "IR"
+      },
+      "openingHours": "دسترسی طبیعی آزاد است؛ شروع پیاده‌روی صبح زود و بازگشت پیش از تاریکی الزامی است",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.3211,
+        "longitude": 48.7269
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/laton-waterfall-astara/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "آبشار لاتون کجاست و چقدر ارتفاع دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "این آبشار در جنوب شهرستان آستارا و بالادست روستای کوته‌کومه در بخش لوندویل قرار دارد. ارتفاع ریزشگاه اصلی آن حدود ۱۰۵ متر است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "پیاده‌روی از روستای کوته‌کومه تا آبشار لاتون چقدر طول می‌کشد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "مسافت پاکوب جنگلی از کوته‌کومه تا پای آبشار حدود شش کیلومتر است. رفتن سه تا چهار ساعت و برگشتن حدود سه ساعت زمان می‌برد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا با خودروی معمولی می‌توان تا روستای کوته‌کومه رفت؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله، از لوندویل تا روستای کوته‌کومه حدود سیزده کیلومتر جادهٔ روستایی پیش رو داری و خودروی سواری معمولی تا پارکینگ روستا می‌رود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا در مسیر یا کنار آبشار لاتون امکانات رفاهی وجود دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در روستای کوته‌کومه پارکینگ و مغازهٔ کوچک محلی هست و در میانهٔ راه گاهی کلبه‌های چای فصلی فعال می‌شوند. پای خود آبشار هیچ امکانات شهری وجود ندارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا آبشار لاتون برای کودکان خردسال و سالمندان مناسب است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "خیر، به دلیل طول زیاد مسیر، شیب‌های گِلی جنگل و عبور از آبراهه‌ها، این برنامه به توان بدنی کوه‌پیمایی نیاز دارد."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/gilan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "laton-waterfall-astara",
+          "item": "https://sarzaminaryan.ir/attraction/laton-waterfall-astara/"
+        }
+      ]
+    }
+  ]
+}

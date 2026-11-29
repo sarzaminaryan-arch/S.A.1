@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/rudkhan-castle-fuman/#place",
+      "name": "قلعه رودخان",
+      "url": "https://sarzaminaryan.ir/attraction/rudkhan-castle-fuman/",
+      "description": "راهنمای کامل بازدید از قلعه رودخان فومن: مسیر دسترسی، تعداد پله‌ها و زمان صعود جنگلی، تاریخچه ساسانی و سلجوقی، بازارچه سنتی و نکات ایمنی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#462"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان گیلان، شهرستان فومن، حدود ۲۰ کیلومتری جنوب‌غربی شهر فومن، پس از روستاهای گشت و حیدلات، پارک جنگلی و دژ قلعه رودخان",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه از حدود ۸ صبح تا عصر باز است و نیمهٔ دوم سال زودتر بسته می‌شود؛ همان‌روز بپرس",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.0644,
+        "longitude": 49.2392
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/rudkhan-castle-fuman/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "قلعه رودخان در کجای گیلان قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "این دژ تاریخی در حدود ۲۰ کیلومتری جنوب‌غربی شهر فومن و نزدیک ۵۰ کیلومتری رشت بر فراز کوه‌های جنگلی روستای رودخان واقع شده است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "قلعه رودخان چند پله دارد و بالا رفتن چقدر زمان می‌برد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در مسیر گردشگری حدود هزار تا هزاروششصد پلهٔ سنگی و چوبی ساخته شده است. بالا رفتن آرام از این پله‌ها یک تا دو ساعت طول می‌کشد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "قدمت تاریخی قلعه رودخان فومن به چه دوره‌ای می‌رسد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بنیان اولیهٔ دژ به دورهٔ ساسانی نسبت داده می‌شود و در دورهٔ سلجوقیان و فرمانروایان محلی گیلان بازسازی گسترده‌ای داشته است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هزینهٔ بازدید از قلعه رودخان چگونه محاسبه می‌شود؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در پایین کوه ورودی پارکینگ خودرو و در بالای پله‌ها بلیط ورود به دژ دریافت می‌شود. نرخ روز را همان‌روز بپرس و پول نقد هم همراه ببر."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ساعت کاری دروازهٔ قلعه رودخان تا چه زمانی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "گیشهٔ بالای کوه از حدود هشت صبح باز است و عصر بسته می‌شود تا مسافران پیش از تاریکی از پله‌های جنگلی پایین برگردند."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/gilan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "rudkhan-castle-fuman",
+          "item": "https://sarzaminaryan.ir/attraction/rudkhan-castle-fuman/"
+        }
+      ]
+    }
+  ]
+}
