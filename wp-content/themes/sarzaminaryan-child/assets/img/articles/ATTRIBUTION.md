@@ -40,6 +40,7 @@ These sixteen images are referenced by their Wikimedia URLs in `data/ready-artic
 | Masouleh / `panorama` | Far-gh, [MasulehView.JPG](https://commons.wikimedia.org/wiki/File:MasulehView.JPG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Masouleh / `rooftop` | Blondinrikard Fröberg (Göteborg, Sweden), [Masouleh, rooftop village (42207998385)](https://commons.wikimedia.org/wiki/File:Masouleh,_rooftop_village_(42207998385).jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 | Masouleh / `approach` | Mardetanha, [In the way of masuleh](https://commons.wikimedia.org/wiki/File:In_the_way_of_masuleh.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| Anzali / `featured` | Behnam Yousefi / Mehr News Agency, [Anzali Wetland 2025 (12 Mehr)](https://commons.wikimedia.org/wiki/File:Anzali_Wetland_2025_A_Spectacular_View_of_the_Nature_of_Northern_Iran_12_Mehr.jpg) — review_originals artifact in `.github/workflows/photo-import.yml` is the mandatory visual check | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 ## AI-generated drone-view illustrations (v2.20.0 onward)
 

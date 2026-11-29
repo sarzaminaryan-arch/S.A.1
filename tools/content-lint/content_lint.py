@@ -49,7 +49,7 @@ DATE_FA_RE = re.compile(r'[' + PD + r']{1,2}\s+(' + JALALI_MONTHS + r')\s+[' + P
 ISO_DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 
 CATEGORY_LABEL = {
-    'T': 'انطباق با استاندارد', 'M': 'نشانه‌های ماشینی', 'R': 'ربط و حوزه', 'S': 'مرزهای ایمنی',
+    'T': 'انطباق با استاندارد', 'M': 'نشانه‌های ماشینی', 'R': 'ربط و حوزه', 'S': 'مرزهای ایمنی', 'A': 'نشانه‌های نوشتار هوش مصنوعی',
 }
 
 
@@ -222,6 +222,7 @@ class Linter:
         self.check_relevance()
         self.check_safety()
         self.check_status()
+        self.check_ai_patterns()
         return self.findings
 
     # ---- T: بلوک سئو
@@ -724,6 +725,19 @@ class Linter:
             self.add('T00', art.front_span[0], 'مقالهٔ منتشرشده هشدار باز دارد؛ نسخهٔ سایت را هم اصلاح کن', severity='info')
 
 
+    def check_ai_patterns(self):
+        """خانوادهٔ AI — ۲۶ نشانهٔ «نوشتار هوش مصنوعی» (۲۰۲۶-۱۱-۲۸، tools/content-lint/ai_patterns.py)."""
+        try:
+            import ai_patterns as ap
+        except Exception:
+            return
+        # هشدارهای سبک (severity=info) تا گیت --check-ready مقالات «آمادهٔ انتشار» را نشکند؛
+        # مسیر سخت‌گیر برای جاذبه‌ها همان chain.py (مرحلهٔ ۴) است که ai_patterns را مستقیم می‌خواند.
+        for f in ap.scan_file(self.art.path):
+            code = f.get('code', 'AI-??').replace('-', '')
+            self.add(code, max(0, int(f.get('line', 1)) - 1), f.get('message', ''), f.get('excerpt', ''), severity='info')
+
+
 # ----------------------------------------------------------------------------
 # گزارش
 # ----------------------------------------------------------------------------
@@ -740,7 +754,7 @@ def report_text(path: str, art: am.Article, findings: List[Finding], fix_notes: 
         out.append(f'  ✎ اصلاح خودکار: {n}')
     if not findings:
         out.append('  ✔ بدون یافته — از نظر فیلتر، آمادهٔ تصمیم مالک برای انتشار است.')
-    for cat in 'TMRS':
+    for cat in 'TMRSA':
         fs = [f for f in findings if f.category == cat]
         if not fs:
             continue

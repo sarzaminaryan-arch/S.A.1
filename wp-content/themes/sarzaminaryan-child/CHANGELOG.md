@@ -1,3 +1,10 @@
+## 2.24.28 — ثبت تصویر شاخص تالاب انزلی (CC BY 4.0) و هم‌ترازی Stable tag
+
+- `assets/img/articles/ATTRIBUTION.md`: افزودن ردیف تصویر شاخص «تالاب بین‌المللی انزلی» — Behnam Yousefi / Mehr News Agency، [Anzali Wetland 2025 (12 Mehr)](https://commons.wikimedia.org/wiki/File:Anzali_Wetland_2025_A_Spectacular_View_of_the_Nature_of_Northern_Iran_12_Mehr.jpg)، [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). این تصویر از طریق گردش‌کار `photo-import.yml` (فایل کار `tools/photos/20261128-anzali-featured.json`) وارد کتابخانهٔ رسانهٔ محلی می‌شود؛ صفحه از CDN ویکی‌مدیا hotlink نمی‌کند.
+- `readme.txt`: `Stable tag` از ۲.۲۴.۲۲ به **۲.۲۴.۲۸** هم‌تراز شد (Version و SA_CHILD_VERSION هم ۲.۲۴.۲۸).
+- هیچ کد قالب تغییر نکرد؛ فقط مستند attribution و نسخه‌ها.
+- نسخه‌ها هم‌زمان: `Version` / `SA_CHILD_VERSION` / `Stable tag` = **2.24.28**.
+
 ## 2.24.22 — دروازهٔ عمق محتوا: noindex صفحات زیر ۷۰۰ واژه + بازگشت خودکار به ایندکس و نقشهٔ سایت
 
 - `inc/helpers.php`: افزودن قانون جدید `low_depth` به `sa_city_index_decision()` با ثابت `SA_COUNTY_MIN_INDEX_WORDS = 700` (تصمیم نهایی مالک، ۲۰۲۶-۱۱-۲۴ — `docs/live-site/thin-counties-plan-2026-11-24.md`). ترتیب دروازه: `manual` ← `thin_text` (<۳۰۰ واژه) ← `no_places` (بدون جای دیدنیِ راستی‌آزمایی‌شده) ← `low_depth` (<۷۰۰ واژه). صفحهٔ زیر ۷۰۰ واژه با `noindex, follow` خروجی می‌گیرد و خودکار از `wp-sitemap.xml` حذف می‌شود (همان فیلتر قبلی `sa_seo_sitemap_exclude_thin_city` که هر دلیل noindex را پوشش می‌دهد).
