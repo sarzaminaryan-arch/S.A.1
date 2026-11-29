@@ -105,7 +105,7 @@ function sa_province_name_for_post() {
 	return '';
 }
 function sa_bar_colors() {
-	return array( '#18558f', '#0b7285', '#2b8a3e', '#b5179e', '#e8590c', '#1864ab', '#5c940d', '#c1121f' );
+	return array( '#16233a', '#1e2f47', '#2a4262', '#3a5378', '#4e678c', '#65789a', '#8295b0', '#a6b2c5' );
 }
 
 /* Switchable stand-in for inc/featured-images.php. */
@@ -202,7 +202,7 @@ $landing_css = (string) file_get_contents( SA_CHILD_DIR . 'assets/css/landing.cs
 foreach ( array( 'province', 'city', 'attraction', 'education' ) as $path ) {
 	sa_t_assert( false !== strpos( $landing_css, '.sa-landing-path--' . $path ), 'landing path has a stable colour: ' . $path );
 }
-sa_t_assert( false !== strpos( $landing_css, 'var(--sa-ink,#071a30)' ), 'landing uses the footer navy' );
+sa_t_assert( false !== strpos( $landing_css, 'var(--sa-ink,#2a4262)' ), 'landing uses the 60/30/10 navy' );
 sa_t_assert( false !== strpos( $home, "sa_brand_logo_url( 'light', 480 )" ) && false !== strpos( $home, 'sa-landing-story__logo' ), 'landing uses the official light logo' );
 
 

@@ -189,7 +189,7 @@ sa_design_assert( false === strpos( $province_tpl, 'id="cta-heading" class="sa-s
 
 $child_css = sa_design_file( 'assets/css/child.css' );
 sa_design_assert( false !== strpos( $child_css, 'a[href]:not([href=""]):not(.sa-source-box)' ), 'child.css scopes prose underlines strictly to real links with href' );
-sa_design_assert( false !== strpos( $child_css, 'white-space: nowrap' ) && false !== strpos( $child_css, '#E7F5EC' ), 'child.css styles single-line mobile headings with light-green highlight' );
+sa_design_assert( false !== strpos( $child_css, 'white-space: nowrap' ) && false !== strpos( $child_css, '#fce3df' ), 'child.css styles single-line mobile headings with a soft Calabria highlight' );
 
 /* 6 — focused card anchor text with stretched-link hit targets (v2.24.17) */
 sa_design_assert(
