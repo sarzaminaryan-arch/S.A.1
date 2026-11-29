@@ -1,0 +1,117 @@
+{
+  "job": "tools/wp-agent/jobs/20261129-cohort-featured-retry.json",
+  "started_utc": "2026-11-29T03:19:07+00:00",
+  "note": "تکرار تنظیم تصویر شاخص برای ۷ جاذبه (اجرای قبلی روی جمکران 5686 گیر کرد چون trash شده بود — از این فهرست حذف شد). abyaneh 5674 و chaloos 5683 قبلاً تنظیم شدند (backup‌های 5721/5722).",
+  "ok": true,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.24.28",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-11-29T03:19:09+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "featured-photo-set",
+      "result": {
+        "id": 5689,
+        "slug": "heyran-pass-astara",
+        "attachment_id": 5654,
+        "backup_id": 5723,
+        "modified_gmt": "0000-00-00 00:00:00",
+        "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-daafd8b1d8afd986d987-d8addb8cd8b1d8a7d986-d8a2d8b3d8aad8a7d8b1d8a7-933559.webp"
+      }
+    },
+    {
+      "n": 3,
+      "cmd": "featured-photo-set",
+      "result": {
+        "id": 5692,
+        "slug": "anzali-aquarium",
+        "attachment_id": 5650,
+        "backup_id": 5724,
+        "modified_gmt": "0000-00-00 00:00:00",
+        "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8a2daa9d988d8a7d8b1db8cd988d985-d8a7d986d8b2d984db8c-bec045.webp"
+      }
+    },
+    {
+      "n": 4,
+      "cmd": "featured-photo-set",
+      "result": {
+        "id": 5695,
+        "slug": "lahijan-estakhr",
+        "attachment_id": 5655,
+        "backup_id": 5725,
+        "modified_gmt": "0000-00-00 00:00:00",
+        "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8a7d8b3d8aad8aed8b1-d984d8a7d987db8cd8acd8a7d986-7b04ca.webp"
+      }
+    },
+    {
+      "n": 5,
+      "cmd": "featured-photo-set",
+      "result": {
+        "id": 5698,
+        "slug": "sheikh-safi-ardabil",
+        "attachment_id": 5713,
+        "backup_id": 5726,
+        "modified_gmt": "0000-00-00 00:00:00",
+        "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8a8d982d8b9d987-d8b4db8cd8ae-d8b5d981db8cd8a7d984d8afdb8cd986-d8a7d8b1d8afd8a8db8cd984db8c-8ed94c.webp"
+      }
+    },
+    {
+      "n": 6,
+      "cmd": "featured-photo-set",
+      "result": {
+        "id": 5701,
+        "slug": "alvarez-ski-resort-sareyn",
+        "attachment_id": 5712,
+        "backup_id": 5727,
+        "modified_gmt": "0000-00-00 00:00:00",
+        "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d9bedb8cd8b3d8aa-d8a7d8b3daa9db8c-d8a2d984d988d8a7d8b1d8b3-d8b3d8b1d8b9db8cd986-1eae19.webp"
+      }
+    },
+    {
+      "n": 7,
+      "cmd": "featured-photo-set",
+      "result": {
+        "id": 5704,
+        "slug": "hara-forest-qeshm",
+        "attachment_id": 5715,
+        "backup_id": 5728,
+        "modified_gmt": "0000-00-00 00:00:00",
+        "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8acd986daafd984-d8add8b1d8a7-d982d8b4d985-581b60.webp"
+      }
+    },
+    {
+      "n": 8,
+      "cmd": "featured-photo-set",
+      "result": {
+        "id": 5707,
+        "slug": "portuguese-castle-qeshm",
+        "attachment_id": 5716,
+        "backup_id": 5729,
+        "modified_gmt": "0000-00-00 00:00:00",
+        "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d982d984d8b9d987-d9bed8b1d8aad8bad8a7d984db8cd987d8a7-d982d8b4d985-f51aa2.webp"
+      }
+    }
+  ],
+  "finished_utc": "2026-11-29T03:19:41+00:00"
+}
