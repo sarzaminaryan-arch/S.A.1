@@ -215,7 +215,7 @@ $pos59 = strpos( $css59, 'v2.22.59' );
 sa_ci_assert( false !== $pos59, 'css: v2.22.59 badge block exists' );
 $block59 = substr( $css59, (int) $pos59, 1600 );
 sa_ci_assert( false !== strpos( $block59, '.sa-field-fact__label' ), 'css: access-fact titles use the badge geometry (2.22.59)' );
-sa_ci_assert( false !== strpos( $block59, 'rgba(244, 63, 94' ), 'css: access-fact badge halo is vivid red-pink (2.22.59)' );
+sa_ci_assert( false !== strpos( $block59, 'rgba(240, 63, 43' ), 'css: access-fact badge halo is Calabria red (2.25.0)' );
 sa_ci_assert( false !== strpos( $block59, 'color: #111827' ), 'css: access-fact badge text stays black (2.22.59)' );
 
 /* ---- 4f. Bundled seed: Ahvaz + tight fact badges (2.22.60) --------------- */
