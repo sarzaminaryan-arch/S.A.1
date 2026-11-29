@@ -1,0 +1,190 @@
+{
+  "note": "موج ۱ جاذبه‌های گیلان (۱۰ جاذبهٔ جدید با تصویر شاخص مجوزدار واردشده پیش از انتشار — تأیید صریح مالک ۲۰۲۶-۱۱-۲۹): draft (با _thumbnail_id) ← publish-draft ← probe هر ۱۰ نشانی ← list برای تأیید featured_media.",
+  "rollback_on_fail": true,
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "rasht-municipality-square",
+      "upsert-slug": true,
+      "title": "میدان شهرداری رشت؛ برج ساعت، پیاده‌راه فرهنگی و راهنمای بازدید",
+      "excerpt": "راهنمای بازدید از میدان شهرداری رشت: معماری نئوکلاسیک پهلوی اول، برج ساعت ۲۴ متری، مسیر دسترسی بدون خودرو، کافه‌های پیاده‌راه و نکات عکاسی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-gilan-wave1/rasht-municipality-square.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-gilan-wave1/rasht-municipality-square.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "rasht-municipality-square",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "saravan-forest-park-rasht",
+      "upsert-slug": true,
+      "title": "پارک جنگلی سراوان رشت؛ مرداب سبز، موزه روستایی و راهنمای بازدید",
+      "excerpt": "راهنمای بازدید از پارک جنگلی سراوان رشت: مسیر دسترسی در کیلومتر ۱۷ جاده رشت–قزوین، مرداب خزه‌پوش، قایق پدالی، موزه میراث روستایی گیلان و نکات ایمنی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-gilan-wave1/saravan-forest-park-rasht.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-gilan-wave1/saravan-forest-park-rasht.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "saravan-forest-park-rasht",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "saqalaksar-lake-rasht",
+      "upsert-slug": true,
+      "title": "دریاچهٔ سقالکسار رشت؛ مسیر دسترسی، پیاده‌روی و راهنمای بازدید",
+      "excerpt": "راهنمای بازدید از دریاچه سقالکسار در ۱۵ کیلومتری جنوب رشت: مسیر دسترسی از جاده لاکان و جیرده، خانه مغروق در آب، پیاده‌روی دور دریاچه و نکات ایمنی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-gilan-wave1/saqalaksar-lake-rasht.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-gilan-wave1/saqalaksar-lake-rasht.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "saqalaksar-lake-rasht",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "rasht-grand-bazaar",
+      "upsert-slug": true,
+      "title": "بازار بزرگ رشت؛ راستهٔ ماهی‌فروشان، سراهای تاریخی و راهنمای خرید",
+      "excerpt": "راهنمای بازدید و خرید از بازار بزرگ رشت: مسیر دسترسی از میدان شهرداری، راسته ماهی‌فروشان، سبزی‌های محلی، کاروان‌سراهای قاجاری و ساعت کاری.",
+      "meta-file": "tools/wp-agent/outbox/20261129-gilan-wave1/rasht-grand-bazaar.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-gilan-wave1/rasht-grand-bazaar.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "rasht-grand-bazaar",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "anzali-palace-military-museum",
+      "upsert-slug": true,
+      "title": "کاخ میان‌پشته انزلی؛ موزهٔ نظامی، باغ نارنج و راهنمای بازدید",
+      "excerpt": "راهنمای بازدید از کاخ میان‌پشته انزلی (کاخ‌موزه نظامی نیروی دریایی): تاریخچه بنای پهلوی اول، آدرس بین دو پل، مقررات پوشش گیت ورود و موج‌شکن انزلی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-gilan-wave1/anzali-palace-military-museum.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-gilan-wave1/anzali-palace-military-museum.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "anzali-palace-military-museum",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "sheytan-kooh-lahijan",
+      "upsert-slug": true,
+      "title": "شیطان‌کوه لاهیجان؛ مسیر پله‌ها، آبشار، بام سبز و راهنمای بازدید",
+      "excerpt": "راهنمای بازدید از شیطان کوه لاهیجان: مسیر پلکانی از کنار استخر، جاده خودرویی بام سبز، آبشار مصنوعی، باغ‌های چای و نکات ایمنی صعود.",
+      "meta-file": "tools/wp-agent/outbox/20261129-gilan-wave1/sheytan-kooh-lahijan.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-gilan-wave1/sheytan-kooh-lahijan.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "sheytan-kooh-lahijan",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "lahijan-ahrar-cable-car",
+      "upsert-slug": true,
+      "title": "تله‌کابین احرار لاهیجان؛ ایستگاه بام سبز تا تاج‌خروس و راهنمای بازدید",
+      "excerpt": "راهنمای تله کابین احرار لاهیجان در بام سبز: مسیر دسترسی، مشخصات ۳۳ کابین شش‌نفره، ایستگاه قله تاج‌خروس، چشم‌انداز باغ‌های چای و نکات ایمنی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-gilan-wave1/lahijan-ahrar-cable-car.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-gilan-wave1/lahijan-ahrar-cable-car.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "lahijan-ahrar-cable-car",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "olsablangah-masal",
+      "upsert-slug": true,
+      "title": "ییلاق اولسبلنگاه ماسال؛ دریای ابر، کلبه‌های چوبی و راهنمای سفر",
+      "excerpt": "راهنمای سفر به ییلاق اولسبلنگاه ماسال: مسیر کوهستانی از شهر ماسال، تماشای اقیانوس ابر، اقامت در کلبه‌های چوبی، نبود گاز و برق شهری و نکات ایمنی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-gilan-wave1/olsablangah-masal.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-gilan-wave1/olsablangah-masal.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "olsablangah-masal",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "laton-waterfall-astara",
+      "upsert-slug": true,
+      "title": "آبشار لاتون آستارا؛ مسیر کوته‌کومه، کوه‌پیمایی جنگلی و راهنمای بازدید",
+      "excerpt": "راهنمای کامل آبشار لاتون آستارا (بلندترین آبشار ایران با ۱۰۵ متر ارتفاع): مسیر روستای کوته‌کومه، ۶ کیلومتر پیاده‌روی جنگلی، تجهیزات لازم و نکات ایمنی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-gilan-wave1/laton-waterfall-astara.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-gilan-wave1/laton-waterfall-astara.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "laton-waterfall-astara",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "rudkhan-castle-fuman",
+      "upsert-slug": true,
+      "title": "قلعه رودخان فومن؛ دژ هزارپله، مسیر جنگلی و راهنمای بازدید",
+      "excerpt": "راهنمای کامل بازدید از قلعه رودخان فومن: مسیر دسترسی، تعداد پله‌ها و زمان صعود جنگلی، تاریخچه ساسانی و سلجوقی، بازارچه سنتی و نکات ایمنی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-gilan-wave1/rudkhan-castle-fuman.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-gilan-wave1/rudkhan-castle-fuman.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "rudkhan-castle-fuman",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/attraction/rasht-municipality-square/",
+        "/attraction/saravan-forest-park-rasht/",
+        "/attraction/saqalaksar-lake-rasht/",
+        "/attraction/rasht-grand-bazaar/",
+        "/attraction/anzali-palace-military-museum/",
+        "/attraction/sheytan-kooh-lahijan/",
+        "/attraction/lahijan-ahrar-cable-car/",
+        "/attraction/olsablangah-masal/",
+        "/attraction/laton-waterfall-astara/",
+        "/attraction/rudkhan-castle-fuman/"
+      ]
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "publish",
+      "per-page": 100
+    }
+  ]
+}
