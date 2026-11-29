@@ -80,6 +80,8 @@ function get_permalink( $id ) { return 'https://example.test/dashboard/'; }
 function get_the_title( $id = 0 ) { return 'داشبورد'; }
 function wp_enqueue_style( $handle ) { $GLOBALS['t']['enqueued'][] = $handle; return true; }
 function wp_enqueue_script( $handle ) { $GLOBALS['t']['enqueued'][] = $handle; return true; }
+function wp_dequeue_style( $handle ) { $GLOBALS['t']['dequeued_styles'][] = $handle; return true; }
+function wp_dequeue_script( $handle ) { $GLOBALS['t']['dequeued_scripts'][] = $handle; return true; }
 function update_post_meta( $id, $key, $value ) { $GLOBALS['t']['meta'][ $id ][ $key ] = $value; $GLOBALS['t']['updated'][ 'meta:' . $id . ':' . $key ] = $value; return true; }
 function wp_update_post( $args ) { if ( isset( $args['ID'], $args['post_status'] ) ) { $GLOBALS['t']['posts'][ $args['ID'] ]['status'] = $args['post_status']; } return $args['ID']; }
 function wp_insert_post( $args ) { $id = 900; $GLOBALS['t']['posts'][ $id ] = array( 'type' => $args['post_type'], 'slug' => $args['post_name'], 'status' => $args['post_status'] ); return $id; }
@@ -98,6 +100,8 @@ sa_dh_assert( '/parent/page.php' === sa_dashboard_template_include( '/parent/pag
 $GLOBALS['t']['is_page'] = 'dashboard';
 sa_dashboard_assets();
 sa_dh_assert( in_array( 'sa-dashboard', $GLOBALS['t']['enqueued'], true ), 'assets: dashboard assets enqueue on the dashboard slug without meta' );
+sa_dh_assert( isset( $GLOBALS['t']['dequeued_styles'] ) && in_array( 'sa-2026', $GLOBALS['t']['dequeued_styles'], true ) && in_array( 'sarzaminaryan-child', $GLOBALS['t']['dequeued_styles'], true ), 'assets: the site design-system styles are not loaded on the standalone dashboard page' );
+sa_dh_assert( isset( $GLOBALS['t']['dequeued_scripts'] ) && in_array( 'sa-2026', $GLOBALS['t']['dequeued_scripts'], true ), 'assets: the site interaction script is not loaded on the standalone dashboard page' );
 
 /* 3) نشانی داشبورد: برگهٔ منتشرشدهٔ اسلاگ dashboard حتی بدون متای قالب پیدا می‌شود. */
 $GLOBALS['t']['posts'][77] = array( 'type' => 'page', 'slug' => 'dashboard', 'status' => 'publish' );

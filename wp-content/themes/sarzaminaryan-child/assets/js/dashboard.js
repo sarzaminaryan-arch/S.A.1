@@ -1,14 +1,14 @@
 /**
- * Sarzamin Aryan Child — داشبورد سایبری و نقشهٔ تعاملی دومرحله‌ای شناسنامهٔ ایران (v2.19.3).
+ * Sarzamin Aryan Child — داشبورد مستقل «سرزمین آریان» و نقشهٔ تعاملی ایران (دو تم، ارقام فارسی).
  *
- * صفر وابستگی:
- *  - مرحلهٔ ۱ (STAGE 01): نقشهٔ ایران با تقسیمات ۳۱ استان (`window.SA_PROVINCE_SHAPES`) +
- *    نمایش «شناسنامهٔ استان» و ستون‌های تله‌متری در کادر زیر نقشه با لمس/کلیک هر استان +
+ * صفر وابستگی و بدون زنجیره به ظاهر سایت:
+ *  - مرحلهٔ ۱: نقشهٔ ایران با تقسیمات ۳۱ استان (`window.SA_PROVINCE_SHAPES`) +
+ *    «شناسنامهٔ استان» و پنل سریع ملی/استانی با لمس/کلیک هر استان +
  *    دکمهٔ ورود به نقشهٔ شهرستان‌های همان استان.
- *  - مرحلهٔ ۲ (STAGE 02): نقشهٔ اختصاصی استان انتخاب‌شده به تفکیک شهرستان‌ها (`window.SA_COUNTY_SHAPES`)
- *    با نوشته‌های انگلیسی سبز رنگ ریز و خوانا روی نقشه + نمایش «شناسنامهٔ شهرستان» در کادر زیر نقشه
- *    با لمس/کلیک هر شهرستان.
+ *  - مرحلهٔ ۲: نقشهٔ استان به تفکیک شهرستان‌ها (`window.SA_COUNTY_SHAPES`) +
+ *    «شناسنامهٔ شهرستان» با لمس/کلیک هر شهرستان.
  *  - نمودارها و ستون‌های مقایسه‌ای، جدول ماتریسی ۳۱ استان، خروجی CSV و جاذبه‌های شاخص.
+ *  - پوستهٔ دوتمی (تیره/روشن با سوییچ در نوار بالا)؛ موبایل چیدمان دسکتاپ را با زوم متناسب می‌بیند.
  *
  * @package Sarzaminaryan_Child
  */
@@ -51,6 +51,16 @@
 	function byId( id ) {
 		return document.getElementById( id );
 	}
+	function cssVar( name, fallback ) {
+		var v = '';
+		try {
+			v = window.getComputedStyle( document.documentElement ).getPropertyValue( name ) || '';
+		} catch ( e ) {
+			v = '';
+		}
+		v = v.trim();
+		return v || fallback;
+	}
 	function make( tag, cls, html ) {
 		var n = document.createElement( tag );
 		if ( cls ) {
@@ -84,10 +94,14 @@
 	var DENS_RANK = {};
 	var TOTAL_POP = 0;
 	var TOTAL_AREA = 0;
+	var TOTAL_COUNTIES = 0;
+	var TOTAL_ATTR = 0;
 
 	PROVINCES.forEach( function ( p ) {
 		TOTAL_POP += p.population || 0;
 		TOTAL_AREA += p.area || 0;
+		TOTAL_COUNTIES += p.counties || 0;
+		TOTAL_ATTR += p.attractions || 0;
 	} );
 
 	PROVINCES.slice().sort( function ( a, b ) {
@@ -121,16 +135,16 @@
 	};
 
 	var COUNTRY_COLORS = {
-		'ترکیه': '#f03f2b',
-		'عراق': '#f59e0b',
-		'ارمنستان': '#f4f0e6',
-		'جمهوری آذربایجان': '#a6b2c5',
-		'ترکمنستان': '#8295b0',
-		'افغانستان': '#4e678c',
-		'پاکستان': '#d83420'
+		'ترکیه': '#ff8a5c',
+		'عراق': '#ffd166',
+		'ارمنستان': '#f4f0e4',
+		'جمهوری آذربایجان': '#a78bfa',
+		'ترکمنستان': '#2dd4bf',
+		'افغانستان': '#5b8def',
+		'پاکستان': '#f472b6'
 	};
 
-	var DONUT_COLORS = [ '#f03f2b', '#f59e0b', '#f4f0e6', '#a6b2c5', '#4e678c', '#1e2f47' ];
+	var DONUT_COLORS = [ '#ff8a5c', '#ffd166', '#f4f0e4', '#a78bfa', '#2dd4bf', '#5b8def' ];
 
 	var METRIC_LABEL = {
 		population: 'جمعیت (نفر)',
@@ -270,12 +284,16 @@
 			attrs += p.attractions;
 		} );
 
+		function share( part, whole ) {
+			return whole > 0 ? Math.max( 0, Math.min( 100, ( part / whole ) * 100 ) ) : 0;
+		}
+
 		var cards = [
-			{ key: 'provinces', label: 'استان‌های فعال', value: faN( list.length ), unit: 'استان', tip: 'شمار استان‌های داخل فیلتر جاری' },
-			{ key: 'counties', label: 'شهرستان‌های کشور', value: faN( counties ), unit: 'شهرستان', tip: 'مجموع شهرستان‌های استان‌های فیلترشده از فهرست رسمی ۴۸۳تایی' },
-			{ key: 'attractions', label: 'جاذبه‌های شاخص', value: faN( attrs ), unit: 'پرونده', tip: 'گزینش تحریریه؛ ' + faN( readyArticles() ) + ' جاذبه در این فهرست مقالهٔ کامل دارد' },
-			{ key: 'area', label: 'مساحت کل پهنه', value: faN( area ), unit: 'km²', tip: 'مجموع مساحت استان‌های فیلترشده' },
-			{ key: 'population', label: 'جمعیت ثبت‌شده', value: faN( pop ), unit: 'نفر', tip: 'مجموع جمعیت استان‌های فیلترشده؛ مبنا سرشماری ۱۳۹۵' }
+			{ key: 'provinces', label: 'استان‌های فعال', value: faN( list.length ), unit: 'استان', share: share( list.length, PROVINCES.length ), tip: 'شمار استان‌های داخل فیلتر جاری' },
+			{ key: 'counties', label: 'شهرستان‌های کشور', value: faN( counties ), unit: 'شهرستان', share: share( counties, TOTAL_COUNTIES ), tip: 'مجموع شهرستان‌های استان‌های فیلترشده از فهرست رسمی ۴۸۳تایی' },
+			{ key: 'attractions', label: 'جاذبه‌های شاخص', value: faN( attrs ), unit: 'پرونده', share: share( attrs, TOTAL_ATTR ), tip: 'گزینش تحریریه؛ ' + faN( readyArticles() ) + ' جاذبه در این فهرست مقالهٔ کامل دارد' },
+			{ key: 'area', label: 'مساحت کل پهنه', value: faN( area ), unit: 'km²', share: share( area, TOTAL_AREA ), tip: 'مجموع مساحت استان‌های فیلترشده' },
+			{ key: 'population', label: 'جمعیت ثبت‌شده', value: faN( pop ), unit: 'نفر', share: share( pop, TOTAL_POP ), tip: 'مجموع جمعیت استان‌های فیلترشده؛ مبنا سرشماری ۱۳۹۵' }
 		];
 
 		box.innerHTML = '';
@@ -287,6 +305,7 @@
 				'<div class="sa-kpi__body">' +
 					'<span class="sa-kpi__value">' + esc( c.value ) + ( c.unit ? ' <small>' + esc( c.unit ) + '</small>' : '' ) + '</span>' +
 					'<span class="sa-kpi__label">' + esc( c.label ) + '</span>' +
+					'<span class="sa-kpi__share"><span class="sa-kpi__share-track"><span class="sa-kpi__share-fill" style="width:' + c.share.toFixed( 1 ) + '%"></span></span><span class="sa-kpi__share-txt">' + faN1( c.share ) + '٪ از کل کشور</span></span>' +
 				'</div>';
 			bindTip( el, c.tip );
 			box.appendChild( el );
@@ -301,6 +320,7 @@
 			}
 		}
 	}
+
 
 	/* ------------------------------------------------------------------ *
 	 * مرحلهٔ ۱ و ۲ نقشهٔ سایبری (STAGE 01: IRAN -> STAGE 02: COUNTIES)
@@ -503,7 +523,7 @@
 			}
 			path.removeAttribute( 'aria-disabled' );
 			var t = ( metricValue( p, metric ) - min ) / ( max - min );
-			path.style.fill = lerpColor( '#16233a', '#f03f2b', t );
+			path.style.fill = lerpColor( cssVar( '--map-lo', '#24365a' ), cssVar( '--map-hi', '#ff7a59' ), t );
 			if ( slug === state.mapSel ) {
 				path.classList.add( 'is-sel' );
 			}
@@ -529,7 +549,7 @@
 		var html = '<span class="sa-maplegend__cap">' + esc( METRIC_LABEL[ metric ] ) + ':</span>';
 		for ( var i = 0; i < steps; i++ ) {
 			var v = min + ( ( max - min ) * i ) / ( steps - 1 );
-			html += '<span class="sa-maplegend__step"><span class="swatch" style="background:' + lerpColor( '#16233a', '#f03f2b', i / ( steps - 1 ) ) + '"></span>' +
+			html += '<span class="sa-maplegend__step"><span class="swatch" style="background:' + lerpColor( cssVar( '--map-lo', '#24365a' ), cssVar( '--map-hi', '#ff7a59' ), i / ( steps - 1 ) ) + '"></span>' +
 				( metric === 'density' ? faN1( v ) : faN( Math.round( v ) ) ) + '</span>';
 		}
 		leg.innerHTML = html;
@@ -935,7 +955,7 @@
 			path.setAttribute( 'aria-label', 'شهرستان ' + c.fa + ' (' + c.en + ')' );
 
 			var t = maxShare > 0 ? ( c.area_share || 1 ) / maxShare : 0.5;
-			path.style.fill = lerpColor( '#101c2e', '#3a5378', 0.25 + 0.65 * t );
+			path.style.fill = lerpColor( cssVar( '--county-lo', '#1d2a44' ), cssVar( '--county-hi', '#43608f' ), 0.25 + 0.65 * t );
 
 			path.addEventListener( 'click', function () {
 				selectCounty( provinceSlug, c.slug, true );
@@ -1207,7 +1227,7 @@
 		row.setAttribute( 'tabindex', '0' );
 		row.setAttribute( 'role', 'button' );
 		row.innerHTML =
-			'<span class="hbar__name">' + esc( p.name ) + ' <small dir="ltr">' + esc( p.en || '' ) + '</small></span>' +
+			'<span class="hbar__name">' + esc( p.name ) + '</span>' +
 			'<span class="hbar__track" role="presentation"><span class="hbar__fill" style="width:' + pct.toFixed( 2 ) + '%"></span></span>' +
 			'<span class="hbar__val">' + esc( opts.valueText ) + '</span>';
 		if ( opts.tip ) {
@@ -2005,7 +2025,98 @@
 		}, 2600 );
 	}
 
+
+	/* ------------------------------------------------------------------ *
+	 * پوستهٔ مستقل: سوییچ تم، تاریخ/ساعت فارسی، اسکیل دسکتاپ روی موبایل
+	 * ------------------------------------------------------------------ */
+
+	function initChrome() {
+		var root = document.documentElement;
+		var app = byId( 'sa-app' );
+		var toggle = byId( 'sa-theme-toggle' );
+
+		function currentTheme() {
+			return root.getAttribute( 'data-theme' ) === 'light' ? 'light' : 'dark';
+		}
+		function applyTheme( t ) {
+			root.setAttribute( 'data-theme', t );
+			try {
+				window.localStorage.setItem( 'sa-dash-theme', t );
+			} catch ( e ) {}
+			if ( toggle ) {
+				toggle.setAttribute( 'aria-pressed', t === 'dark' ? 'true' : 'false' );
+			}
+		}
+		if ( toggle ) {
+			toggle.setAttribute( 'aria-pressed', currentTheme() === 'dark' ? 'true' : 'false' );
+			toggle.addEventListener( 'click', function () {
+				applyTheme( currentTheme() === 'dark' ? 'light' : 'dark' );
+			} );
+		}
+
+		var weekEl = byId( 'sa-app-week' );
+		var dateEl = byId( 'sa-app-date' );
+		var clockEl = byId( 'sa-app-clock' );
+		var weekFmt = new Intl.DateTimeFormat( 'fa-IR', { weekday: 'long' } );
+		var dateFmt = new Intl.DateTimeFormat( 'fa-IR', { day: 'numeric', month: 'long', year: 'numeric' } );
+		var timeFmt = new Intl.DateTimeFormat( 'fa-IR', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Asia/Tehran' } );
+		function tick() {
+			var now = new Date();
+			try {
+				if ( weekEl ) {
+					weekEl.textContent = weekFmt.format( now );
+				}
+				if ( dateEl ) {
+					dateEl.textContent = dateFmt.format( now );
+				}
+				if ( clockEl ) {
+					clockEl.textContent = timeFmt.format( now );
+				}
+			} catch ( e ) {}
+		}
+		tick();
+		window.setInterval( tick, 1000 );
+
+		var DESIGN_WIDTH = 1560;
+		function fit() {
+			if ( ! app ) {
+				return;
+			}
+			var w = document.documentElement.clientWidth || window.innerWidth;
+			var scale = Math.min( 1, w / DESIGN_WIDTH );
+			if ( 'zoom' in document.body.style ) {
+				app.style.zoom = String( scale );
+			} else {
+				app.style.transform = 'scale(' + scale + ')';
+				app.style.transformOrigin = 'top center';
+				app.style.width = DESIGN_WIDTH + 'px';
+			}
+		}
+		window.addEventListener( 'resize', fit );
+		window.addEventListener( 'orientationchange', fit );
+		fit();
+
+		var topSearch = byId( 'sa-top-search' );
+		var tableSearch = byId( 'sa-t-search' );
+		if ( topSearch && tableSearch ) {
+			topSearch.addEventListener( 'input', function () {
+				tableSearch.value = topSearch.value;
+				tableSearch.dispatchEvent( new Event( 'input', { bubbles: true } ) );
+			} );
+			topSearch.addEventListener( 'keydown', function ( ev ) {
+				if ( ev.key === 'Enter' ) {
+					ev.preventDefault();
+					var table = byId( 'table' );
+					if ( table ) {
+						table.scrollIntoView( { behavior: 'smooth', block: 'start' } );
+					}
+				}
+			} );
+		}
+	}
+
 	function init() {
+		initChrome();
 		var popMin = byId( 'sa-f-pop-min' ), popMax = byId( 'sa-f-pop-max' );
 		var areaMin = byId( 'sa-f-area-min' ), areaMax = byId( 'sa-f-area-max' );
 		popMax.max = String( POP_LIMIT );
