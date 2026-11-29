@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/gisoum-beach-talesh/#place",
+      "name": "ساحل گیسوم",
+      "url": "https://sarzaminaryan.ir/attraction/gisoum-beach-talesh/",
+      "description": "راهنمای سفر به ساحل گیسوم و پارک جنگلی گیسوم تالش: آدرس در جاده رشت به آستارا، تونل سبز هیرکانی، تفریحات دریایی، عوارض ورود و بهترین فصل عکاسی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#454"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان گیلان، شهرستان تالش، بخش اسالم، محور رشت به آستارا، حدود ۱۰ کیلومتر مانده به سه‌راهی اسالم به خلخال، پارک جنگلی و ساحل گیسوم",
+        "addressCountry": "IR"
+      },
+      "openingHours": "دسترسی به جادهٔ جنگلی و ساحل شبانه‌روزی است؛ غرفه‌ها و تفریحات دریایی در ساعت‌های روشنایی روز فعال هستند",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.6913,
+        "longitude": 49.0368
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/gisoum-beach-talesh/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "پارک جنگلی و ساحل گیسوم دقیقاً کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "این مجموعه در محور رشت به آستارا، حدود ۱۵ کیلومتری جنوب شهر هشتپر در شهرستان تالش و ۱۰ کیلومتر پیش از ابتدای جادهٔ اسالم به خلخال قرار دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "طول تونل جنگلی گیسوم تا رسیدن به دریای خزر چقدر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "از گیت ورودی پارک جنگلی در کنار جادهٔ اصلی تا رسیدن به ماسه‌های ساحل دریای خزر حدود سه کیلومتر جادهٔ آسفالت مستقیم در دل درختان سر‌به‌فلک‌کشیده امتداد دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا ورود به جنگل و ساحل گیسوم هزینه دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "پیاده‌روی در ساحل آزاد است، اما برای ورود هر خودرو به محوطهٔ پارک جنگلی عوارض مصوب دریافت می‌شود و تفریحات دریایی نیز بلیت جداگانه دارند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین فصل عکاسی از دالان درختی گیسوم چه زمانی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "اردیبهشت برای دیدن تاج سبز درختان و آبان‌ماه برای تماشای رنگ‌های نارنجی و طلایی برگ‌ریزان پاییزی بهترین زمان‌های عکاسی در ساعت‌های نخست صبح هستند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا امکان شنا در ساحل گیسوم وجود دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در ماه‌های گرم تابستان طرح سالم‌سازی دریا با حضور ناجیان غریق فعال است و شنا فقط در محدودهٔ پرچم‌گذاری‌شده و در هوای آرام دریا مجاز است."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/gilan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "gisoum-beach-talesh",
+          "item": "https://sarzaminaryan.ir/attraction/gisoum-beach-talesh/"
+        }
+      ]
+    }
+  ]
+}

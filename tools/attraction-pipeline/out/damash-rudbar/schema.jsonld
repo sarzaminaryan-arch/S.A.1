@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/damash-rudbar/#place",
+      "name": "روستای داماش",
+      "url": "https://sarzaminaryan.ir/attraction/damash-rudbar/",
+      "description": "راهنمای سفر به روستای داماش رودبار: زمان گل‌دهی سوسن چلچراغ در خرداد و تیر، مسیر آسفالت از لوشان و جیرنده، قوانین حفاظتی اثر طبیعی ملی و اقامت.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#461"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان گیلان، شهرستان رودبار، بخش عمارلو، دهستان جیرنده، حدود ۱۰ کیلومتری جیرنده و ۴۲ کیلومتری لوشان، روستای داماش",
+        "addressCountry": "IR"
+      },
+      "openingHours": "دسترسی به روستا آزاد است؛ بازدید از سایت حفاظت‌شدهٔ سوسن چلچراغ در فصل گل‌دهی زیر نظر محیط‌بانان و در ساعت‌های روز انجام می‌شود",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 36.7569,
+        "longitude": 49.8094
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/damash-rudbar/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "روستای داماش در کجای استان گیلان قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "روستای داماش در بخش عمارلو و دهستان جیرنده از توابع شهرستان رودبار در جنوب استان گیلان و در فاصلهٔ حدود ۴۲ کیلومتری شهر لوشان واقع شده است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین زمان دیدن گل سوسن چلچراغ در داماش چه موقع است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "گل‌دهی سوسن چلچراغ سالانه فقط چند هفته از نیمهٔ دوم خرداد تا نیمهٔ نخست تیرماه طول می‌کشد و در دیگر ماه‌های سال تنها بوتهٔ سبز یا طبیعت ییلاقی روستا دیده می‌شود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا جادهٔ روستای داماش رودبار آسفالت است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله، مسیر کوهستانی لوشان به شهر جیرنده و ادامهٔ آن تا روستای داماش آسفالت است و خودروهای سواری معمولی در هوای مساعد بدون نیاز به آفرود به روستا می‌رسند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چرا سوسن چلچراغ در داماش تحت حفاظت محیط‌زیست است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "سوسن چلچراغ یکی از کمیاب‌ترین گل‌های جهان و تنها گل ثبت‌شده در فهرست آثار طبیعی ملی ایران است، به همین دلیل رویشگاه هفت هکتاری آن حصارکشی شده و چیدن گل جرم محسوب می‌شود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "از روستای داماش به کدام دیدنی‌های نزدیک می‌توان رفت؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "شهر کوهستانی بره‌سر و دریاچه ویستان در فاصلهٔ حدود هشت تا ده کیلومتری داماش قرار دارند و ترکیب هر دو در یک سفر یک‌روزه بسیار رایج است."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/gilan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "damash-rudbar",
+          "item": "https://sarzaminaryan.ir/attraction/damash-rudbar/"
+        }
+      ]
+    }
+  ]
+}

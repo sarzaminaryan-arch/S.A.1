@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/vistan-lake-rudbar/#place",
+      "name": "دریاچه ویستان",
+      "url": "https://sarzaminaryan.ir/attraction/vistan-lake-rudbar/",
+      "description": "راهنمای سفر به دریاچه ویستان بره‌سر در خورگام رودبار: مسیر دسترسی از توتکابن و لوشان، کمپینگ کنار جنگل راش و بلوط، امکانات و نکات ایمنی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#461"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان گیلان، شهرستان رودبار، بخش خورگام، حدود ۲ کیلومتری شهر بره‌سر و ۵۵ کیلومتری شهر رودبار، دریاچه ویستان",
+        "addressCountry": "IR"
+      },
+      "openingHours": "دسترسی به پیرامون دریاچه شبانه‌روزی است، اما تردد ایمن در جادهٔ فرعی خاکی فقط در روشنایی روز توصیه می‌شود",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 36.7775,
+        "longitude": 49.7975
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/vistan-lake-rudbar/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "دریاچه ویستان در کدام شهر گیلان قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "دریاچه ویستان که با نام استخر بره‌سر هم شناخته می‌شود، در بخش خورگام شهرستان رودبار در جنوب استان گیلان و در فاصلهٔ حدود دو کیلومتری شهر کوهستانی بره‌سر قرار گرفته است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چگونه از رشت یا تهران به دریاچه ویستان بره‌سر برویم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "مسافران رشت از طریق رستم‌آباد و توتکابن وارد جادهٔ آسفالت بره‌سر می‌شوند و مسافران تهران و قزوین می‌توانند از لوشان، جیرنده و داماش خود را به بره‌سر برسانند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "وسعت دریاچه ویستان چقدر است و آب آن از کجا تأمین می‌شود؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "پهنهٔ آبی این دریاچه نزدیک به چهار هکتار وسعت دارد و آب شیرین و سرد آن در تمام سال از جوشش چشمه‌های زیرزمینی بستر و رواناب برف کوهستان‌های پیرامون تأمین می‌شود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا شنا کردن در دریاچه ویستان رودبار مجاز است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "خیر، به دلیل عمق زیاد، سرمای شدید لایه‌های زیرین آب، نبود ناجی غریق و گیر افتادن در نیزارها و رسوبات کف، شنا در دریاچه ویستان ممنوع و خطرناک است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا در کنار دریاچه ویستان امکانات رفاهی و فروشگاه وجود دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "امکانات پای دریاچه بسیار محدود است و فروشگاه، نانوایی، قصابی و اقامتگاه‌های بوم‌گردی در شهر نزدیک بره‌سر قرار دارند، بنابراین پیش از ورود به فرعی دریاچه خریدهایت را کامل کن."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/gilan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "vistan-lake-rudbar",
+          "item": "https://sarzaminaryan.ir/attraction/vistan-lake-rudbar/"
+        }
+      ]
+    }
+  ]
+}

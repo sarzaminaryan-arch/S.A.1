@@ -1,0 +1,47 @@
+{
+ "note": "موج ۲ جاذبه‌های گیلان — تصویر شاخص با مجوز آزاد برای ییلاق سوباتان تالش، ساحل و جنگل گیسوم تالش و دریاچه ویستان بره‌سر رودبار (روستای داماش رودبار از پیش با شناسهٔ رسانهٔ ۵۶۵۳ در دستهٔ c وارد شده است).",
+ "photos": [
+  {
+   "city_id": 454,
+   "place": "ییلاق سوباتان",
+   "kind": "nature",
+   "alt": "چمنزار و کلبه‌های ییلاق سوباتان در ارتفاعات تالش",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/%D8%B3%D9%88%D8%A8%D8%A7%D8%AA%D8%A7%D9%86.JPG",
+   "author": "آرش روحی پور",
+   "license": "cc-by-sa-3",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source_page": "https://commons.wikimedia.org/wiki/File:%D8%B3%D9%88%D8%A8%D8%A7%D8%AA%D8%A7%D9%86.JPG",
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": true,
+   "slug": "subatan-talesh"
+  },
+  {
+   "city_id": 454,
+   "place": "ساحل و جنگل گیسوم تالش",
+   "kind": "nature",
+   "alt": "ساحل شنی گیسوم و امواج دریای خزر در شهرستان تالش",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/%D8%B3%D8%A7%D8%AD%D9%84_%DA%AF%DB%8C%D8%B3%D9%88%D9%85_%DA%AF%DB%8C%D9%84%D8%A7%D9%86_Guten_morgen_-_panoramio.jpg",
+   "author": "Hamid Hajihusseini",
+   "license": "cc-by-3",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "source_page": "https://commons.wikimedia.org/wiki/File:%D8%B3%D8%A7%D8%AD%D9%84_%DA%AF%DB%8C%D8%B3%D9%88%D9%85_%DA%AF%DB%8C%D9%84%D8%A7%D9%86_Guten_morgen_-_panoramio.jpg",
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": true,
+   "slug": "gisoum-beach-talesh"
+  },
+  {
+   "city_id": 461,
+   "place": "دریاچه ویستان بره‌سر رودبار",
+   "kind": "nature",
+   "alt": "چشم‌انداز دریاچه ویستان و کوهپایه‌های سرسبز بره‌سر در شهرستان رودبار",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Barehsar_%282%29.jpg",
+   "author": "Manazari",
+   "license": "cc-by-sa-4",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Barehsar_(2).jpg",
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": true,
+   "slug": "vistan-lake-rudbar"
+  }
+ ]
+}

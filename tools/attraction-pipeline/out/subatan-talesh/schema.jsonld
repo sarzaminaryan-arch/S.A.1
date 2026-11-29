@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/subatan-talesh/#place",
+      "name": "ییلاق سوباتان",
+      "url": "https://sarzaminaryan.ir/attraction/subatan-talesh/",
+      "description": "راهنمای سفر به ییلاق سوباتان تالش: مسیر کوهستانی از لیسار و دریاچه نئور، آبشار ورزان، کلبه‌های چوبی، نبود برق و گاز شهری و تجهیزات ضروری.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#454"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان گیلان، شهرستان تالش، بخش کرگانرود، حدود ۲۲ کیلومتری غرب شهر لیسار، ییلاق سوباتان",
+        "addressCountry": "IR"
+      },
+      "openingHours": "دسترسی به مراتع ییلاق شبانه‌روزی است، اما پیمودن جادهٔ کوهستانی فقط در روشنایی روز ایمن است",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.9597,
+        "longitude": 48.665
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/subatan-talesh/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ییلاق سوباتان در کدام بخش از استان گیلان قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "این ییلاق در بخش کرگانرود شهرستان تالش در شمال‌غرب استان گیلان و در فاصلهٔ حدود ۲۲ کیلومتری غرب شهر لیسار و ۳۶ کیلومتری شهر هشتپر جای گرفته است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا با خودروی سواری معمولی می‌توان تا ییلاق سوباتان رفت؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "راندن خودروی سواری معمولی با کف پایین در بخش خاکی و سنگلاخی جادهٔ سوباتان خطر آسیب جدی به زیربندی دارد. مسافران خودروی خود را در تالش یا لیسار پارک می‌کنند و با خودروهای شاسی‌بلند محلی بالا می‌روند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "معنای نام سوباتان در زبان تالشی چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در زبان تالشی واژهٔ سو نام گیاه گلپر است و وتون معنای محل روییدن می‌دهد، بنابراین سووتون یا سوباتان به معنای دشت رویش گلپر است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "وضعیت برق، گاز و آنتن موبایل در ییلاق سوباتان چگونه است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "سوباتان شبکهٔ برق و گاز سراسری شهری ندارد و روشنایی کلبه‌ها با پنل خورشیدی یا موتور برق تأمین می‌شود. آنتن موبایل و اینترنت نیز فقط در برخی بلندی‌ها برقرار است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین فصل بازدید از ییلاق سوباتان چه بازه‌ای است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "از نیمهٔ اردیبهشت تا پایان شهریور بهترین زمان سفر است. در فصل بهار دشت‌ها پر از شقایق و گل‌های کوهی هستند و در تابستان هوای ییلاق خنک و مطبوع می‌ماند."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/gilan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "subatan-talesh",
+          "item": "https://sarzaminaryan.ir/attraction/subatan-talesh/"
+        }
+      ]
+    }
+  ]
+}
