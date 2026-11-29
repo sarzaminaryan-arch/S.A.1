@@ -1,9 +1,16 @@
 {
-  "note": "«anzali-international-wetland-guide» (۲۳۳۱) — جانشینی متن زنده با نسخهٔ بازنویس‌شدهٔ تاییدشدهٔ مالک (۲۰۲۶-۱۱-۲۹: «تایید من را در تمام مراحل داری… شروع کن به انتشار»). قبل از هر تغییر پشتیبان می‌سازد؛ اگر probe بعد از تغییر سالم نباشد، rollback_on_fail نسخهٔ پشتیبان را برمی‌گرداند.",
+  "note": "«anzali-international-wetland-guide» (۲۳۳۱) — انتشار کامل نمونهٔ مرجع با تأیید مالک (۲۰۲۶-۱۱-۲۹: «تایید من را در تمام مراحل داری… شروع کن به انتشار»). ترتیب: تصویر شاخص مجاز (فقط وقتی thumbnail خالی است) ← جانشینی متن زنده با نسخهٔ بازنویس‌شده (پشتیبان قبل از تغییر) ← probe. اگر probe ناسالم باشد، rollback_on_fail هر دو تغییر را برمی‌گرداند.",
   "rollback_on_fail": true,
   "steps": [
     {
       "cmd": "ping"
+    },
+    {
+      "cmd": "featured-photo-set",
+      "id": 2331,
+      "slug": "anzali-international-wetland-guide",
+      "place": "تالاب بین‌المللی انزلی",
+      "batch": "20261128-anzali-featured.json"
     },
     {
       "cmd": "update",
