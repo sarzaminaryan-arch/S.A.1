@@ -1,12 +1,12 @@
 /**
  * Tailwind build for the 2026 refresh of Sarzamin Aryan.
  *
- * The four approved mockups (home / province / county / attraction-treasure)
- * share one utility vocabulary but three different brand palettes. Instead of
- * hard-coding a palette, every brand colour resolves to a CSS custom property
- * triplet (``rgb(var(--sa-x) / <alpha-value>)``) and each page picks its
- * palette through a body class (`sa-palette--home`, `sa-palette--treasure`,
- * default = the teal palette used by province/county).
+ * The whole site shares ONE 60·30·10 palette (owner directive, v2.25.0):
+ * cream #F4F0E6 (60%, surfaces) · navy #2A4262 (30%, ink/borders) · Calabria
+ * red #F03F2B (10%, accents). Every brand colour resolves to a CSS custom
+ * property triplet (``rgb(var(--sa-x) / <alpha-value>)``); the historical body
+ * classes (`sa-palette--home`, `sa-palette--treasure`, default) still exist
+ * and now all resolve to the same tokens.
  *
  * Build:  bash tools/design/2026-refresh/build.sh
  */
