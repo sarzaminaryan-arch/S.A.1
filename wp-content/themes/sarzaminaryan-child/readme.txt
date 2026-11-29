@@ -3,7 +3,7 @@ Contributors: mrlak
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.25.0
+Stable tag: 2.26.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: rtl-language-support, custom-menu, custom-logo, featured-images, translation-ready, accessibility-ready
@@ -37,6 +37,9 @@ Tags: rtl-language-support, custom-menu, custom-logo, featured-images, translati
 3. توکن داخل قالب یا بسته‌های انتشار قرار نمی‌گیرد. هر نصب وردپرس باید توکن دسترسی خودش را تنظیم کند.
 
 == Changelog ==
+
+= 2.26.0 — 1405-09-08 (2026-11-29) =
+* داشبورد فرماندهی: پس‌زمینهٔ سرمه‌ایِ روشن‌تر (#24304C)، گرید ۳۲px پررنگ‌تر، دو اسکن‌لاین قرمز کالابریا بالا→پایین (آهسته و نامنظم؛ در صورت reduce-motion خاموش)، فونت آفلاین «یکان» فقط برای داشبورد، حذف کامل تله‌متری و کدهای انگلیسی (SYS.*/KPI.*/Stage/HUD/نام‌های EN دریاها و استان‌ها) و فارسی‌سازی کامل با ارقام فارسی، خروجی CSV به iran-provinces.csv. + اصلاح‌های پس‌انتشار 2.25.0: توکن --sa-canvas=#FAF9F5 (کامپایل از منبع theme.css)، سایه‌های عمیق‌تر کارت‌ها، تیترهای بخش قرمز بی‌برش، چیپ TOC قرمز، حذف خط اعتبار عکس‌های sa-archive. نسخه‌های Version / SA_CHILD_VERSION / Stable tag هم‌زمان = 2.26.0. نصب فقط پس از پشتیبان تازهٔ UpdraftPlus (OWNER-NOTES §4-b).
 
 = 2.25.0 — 1405-09-08 (2026-11-29) =
 * پالت 60·30·10 در کل سایت: 60٪ کرم #F4F0E6 (سطح‌ها)، 30٪ سرمه‌ای #2A4262 (متن/خطوط/هدر/فوتر/دشبورد تیره)، 10٪ قرمز کالابریا #F03F2B (CTA/نشان؛ هاور #D83420). سه پالت قدیمی یکپارچه شدند؛ «شناسنامه»های province/county/attraction یک ظاهر واحد گرفتند؛ معنایی سبز/قرمز فرم‌ها و legacy/ دستنخورده. نسخه‌های Version / SA_CHILD_VERSION / Stable tag هم‌زمان = 2.25.0. نصب فقط پس از پشتیبان تازهٔ UpdraftPlus (OWNER-NOTES §4-b).

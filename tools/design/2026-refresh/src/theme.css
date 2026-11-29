@@ -39,7 +39,7 @@
     --sa-accent-dark: 216 52 32;   /* #D83420 — hover (AA on cream) */
     --sa-accent-soft: 252 227 223; /* #FCE3DF */
     --sa-surface: 244 240 230;     /* #F4F0E6 cream (60%) — cards & boxes */
-    --sa-canvas: 244 240 230;      /* #F4F0E6 cream (60%) — pages */
+    --sa-canvas: 250 249 245;      /* #FAF9F5 — page canvas, intentionally lighter than surfaces (owner 2026-11-29) */
     --sa-sand: 234 229 216;        /* #EAE5D8 — nested sand */
     --sa-ink: 42 66 98;            /* #2A4262 navy — typography (30%) */
     --sa-muted: 97 109 130;        /* #616D82 */
