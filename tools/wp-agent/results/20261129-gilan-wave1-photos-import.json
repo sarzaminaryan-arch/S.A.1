@@ -1,0 +1,56 @@
+{
+  "job": "tools/wp-agent/jobs/20261129-gilan-wave1-photos-import.json",
+  "started_utc": "2026-11-29T09:55:42+00:00",
+  "note": "موج ۱ جاذبه‌های گیلان (۲۰۲۶-۱۱-۲۹، تأیید صریح مالک): وارد کردن ۲ عکس مجوزدار باقی‌ماندهٔ ویکی‌انبار پیش از انتشار (تله‌کابین احرار لاهیجان از شهرستان ۴۵۵ + ییلاق اولسبلنگاه ماسال از شهرستان ۴۶۶). ۸ عکس دیگر موج ۱ پیش‌تر در بستهٔ 20261127-attractions-featured-c وارد شده‌اند.",
+  "ok": true,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.24.28",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-11-29T09:55:43+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "photos-import",
+      "result": {
+        "batch": "20261129-gilan-wave1-photos",
+        "note": "موج ۱ جاذبه‌های گیلان — تصویر شاخص با مجوز آزاد برای تله‌کابین احرار لاهیجان و ییلاق اولسبلنگاه ماسال (۸ جاذبهٔ دیگر این موج از پیش در دستهٔ c وارد شده‌اند).",
+        "imported": [
+          {
+            "place": "تله‌کابین احرار لاهیجان",
+            "id": 5730,
+            "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8aad984d987daa9d8a7d8a8db8cd986-d8a7d8add8b1d8a7d8b1-d984d8a7d987db8cd8acd8a7d986-be2f7e.webp"
+          },
+          {
+            "place": "ییلاق اولسبلنگاه ماسال",
+            "id": 5731,
+            "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-db8cdb8cd984d8a7d982-d8a7d988d984d8b3d8a8d984d986daafd8a7d987-d985d8a7d8b3d8a7d984-13210c.webp"
+          }
+        ],
+        "reused": [],
+        "refused": [],
+        "failed": []
+      }
+    }
+  ],
+  "finished_utc": "2026-11-29T09:55:50+00:00"
+}
