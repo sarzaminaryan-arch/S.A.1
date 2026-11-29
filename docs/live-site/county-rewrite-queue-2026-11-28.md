@@ -8,6 +8,8 @@
 > ساخته می‌شود و با `python3 tools/wp-agent/thin_queue.py build` بازتولید می‌شود.
 > فایل ماشین‌خوان: `tools/wp-agent/thin_rewrite_queue.json` · دستور اجرا:
 > `python3 tools/wp-agent/county_run.py thin --next`
+>
+> **فهرست اولویت، باند‌بندی و دسته‌های ده‌تایی (A/B/C):** `docs/live-site/thin-counties-priority-2026-11-28.md` (۱۴۰۵/۰۹/۰۷).
 
 ---
 

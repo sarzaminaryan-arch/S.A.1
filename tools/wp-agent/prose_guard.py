@@ -84,6 +84,8 @@ PIPE_ROW_RE = re.compile(r"(?:^|\n)\s*\|[^\n]*\|", re.M)
 LATIN_ALLOWED = {
     "unesco", "osm", "nato", "gps", "cpr", "sos", "usb", "dvd", "pdf", "html",
     "wp", "os", "id", "faq", "seo", "aed", "ii", "iii", "iv", "vi", "vii",
+    # v2 (۲۰۲۶-۱۱-۲۸): سرواژهٔ TL;DR در چیدهٔ پاسخ سریع — نه نامکِ خام و نه واژهٔ فارسیِ شکسته
+    "tl", "dr",
 }
 LATIN_TOKEN_RE = re.compile(r"[A-Za-z][A-Za-z0-9'’\-]*")
 SLUG_TOKEN_RE = re.compile(r"\b[a-z]{2,}(?:-[a-z]{2,})+\b")

@@ -11,8 +11,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Anzali_Aquarium_3574.jpg",
-   "note": "attraction-featured 2026-11-27; slug=anzali-aquarium",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "anzali-aquarium"
   },
   {
    "city_id": 458,
@@ -24,8 +25,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:%DA%A9%D8%A7%D8%AE_%D9%85%DB%8C%D8%A7%D9%86%E2%80%8C%D9%BE%D8%B4%D8%AA%D9%87.jpg",
-   "note": "attraction-featured 2026-11-27; slug=anzali-palace-military-museum",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "anzali-palace-military-museum"
   },
   {
    "city_id": 458,
@@ -37,8 +39,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Anzali_Lagoon,_1999_in_Iran_VB_(2).jpg",
-   "note": "attraction-featured 2026-11-27; slug=anzali-wetland-gilan",
-   "preserve_thumbnail": true
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": true,
+   "slug": "anzali-wetland-gilan"
   },
   {
    "city_id": 461,
@@ -50,8 +53,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:%D8%AF%D8%A7%D9%85%D8%A7%D8%B4.jpg",
-   "note": "attraction-featured 2026-11-27; slug=damash-rudbar",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "damash-rudbar"
   },
   {
    "city_id": 463,
@@ -63,8 +67,9 @@
    "license": "cc-by-4",
    "license_url": "https://creativecommons.org/licenses/by/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:%DA%AF%D8%B1%D8%AF%D9%86%D9%87_%D8%AD%DB%8C%D8%B1%D8%A7%D9%86_2025.jpg",
-   "note": "attraction-featured 2026-11-27; slug=heyran-pass-astara",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "heyran-pass-astara"
   },
   {
    "city_id": 455,
@@ -76,8 +81,9 @@
    "license": "cc-by-sa-2",
    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Estakhr_Lahijan.jpg",
-   "note": "attraction-featured 2026-11-27; slug=lahijan-estakhr",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "lahijan-estakhr"
   },
   {
    "city_id": 463,
@@ -89,8 +95,9 @@
    "license": "cc-by-4",
    "license_url": "https://creativecommons.org/licenses/by/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Laton_Waterfall_2020-05-04_02.jpg",
-   "note": "attraction-featured 2026-11-27; slug=laton-waterfall-astara; فقط تصاویر کم‌کیفیت (1050×700) در Commons موجود است",
-   "preserve_thumbnail": false
+   "note": "فقط تصاویر کم‌کیفیت (1050×700) در کامنز موجود است",
+   "preserve_thumbnail": false,
+   "slug": "laton-waterfall-astara"
   },
   {
    "city_id": 462,
@@ -102,8 +109,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Masuleh_Village.jpg",
-   "note": "attraction-featured 2026-11-27; slug=masouleh-historic-village",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "masouleh-historic-village"
   },
   {
    "city_id": 453,
@@ -115,8 +123,9 @@
    "license": "cc-by-4",
    "license_url": "https://creativecommons.org/licenses/by/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Rasht_Bazaar_2020-06-28_01.jpg",
-   "note": "attraction-featured 2026-11-27; slug=rasht-grand-bazaar; فقط تصاویر 1050×700 در Commons موجود است",
-   "preserve_thumbnail": false
+   "note": "فقط تصاویر 1050×700 در کامنز موجود است",
+   "preserve_thumbnail": false,
+   "slug": "rasht-grand-bazaar"
   },
   {
    "city_id": 453,
@@ -128,8 +137,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Shahrdari_square_rasht.jpg",
-   "note": "attraction-featured 2026-11-27; slug=rasht-municipality-square",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "rasht-municipality-square"
   },
   {
    "city_id": 462,
@@ -141,8 +151,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Ghaleh-Rudkhan_(7).jpg",
-   "note": "attraction-featured 2026-11-27; slug=rudkhan-castle-fuman",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "rudkhan-castle-fuman"
   },
   {
    "city_id": 453,
@@ -154,8 +165,9 @@
    "license": "cc-by-sa-3",
    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Dsc_4259_(247630761).jpeg",
-   "note": "attraction-featured 2026-11-27; slug=saqalaksar-lake-rasht",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "saqalaksar-lake-rasht"
   },
   {
    "city_id": 453,
@@ -167,8 +179,9 @@
    "license": "cc-by-4",
    "license_url": "https://creativecommons.org/licenses/by/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Saravan_forest_park-Dec_2024.jpg",
-   "note": "attraction-featured 2026-11-27; slug=saravan-forest-park-rasht",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "saravan-forest-park-rasht"
   },
   {
    "city_id": 455,
@@ -180,8 +193,9 @@
    "license": "cc-by-sa-3",
    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:%D8%B4%DB%8C%D8%B7%D8%A7%D9%86_%DA%A9%D9%88%D9%87_%D9%84%D8%A7%D9%87%DB%8C%D8%AC%D8%A7%D9%86.JPG",
-   "note": "attraction-featured 2026-11-27; slug=sheytan-kooh-lahijan",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "sheytan-kooh-lahijan"
   },
   {
    "city_id": 182,
@@ -193,8 +207,9 @@
    "license": "cc-by-sa-3",
    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Siamak_sabet_Baraghan013.jpg",
-   "note": "attraction-featured 2026-11-27; slug=baraghan-village-karaj",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "baraghan-village-karaj"
   },
   {
    "city_id": 182,
@@ -206,8 +221,9 @@
    "license": "cc-by-2",
    "license_url": "https://creativecommons.org/licenses/by/2.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Chalus_Road,_Alborz_Province,_Iran_(42356976744).jpg",
-   "note": "attraction-featured 2026-11-27; slug=chaloos-road-karaj-dam",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "chaloos-road-karaj-dam"
   },
   {
    "city_id": 182,
@@ -219,8 +235,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Fateh_Garden_of_Karaj.jpg",
-   "note": "attraction-featured 2026-11-27; slug=jahanshahr-fath-garden-karaj",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "jahanshahr-fath-garden-karaj"
   },
   {
    "city_id": 182,
@@ -232,8 +249,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Pearl_Palace_(2022).jpg",
-   "note": "attraction-featured 2026-11-27; slug=mehrshahr-morvarid-palace-karaj",
-   "preserve_thumbnail": true
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": true,
+   "slug": "mehrshahr-morvarid-palace-karaj"
   }
  ]
 }

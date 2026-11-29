@@ -1,0 +1,114 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/anzali-international-wetland-guide/#place",
+      "name": "تالاب انزلی",
+      "url": "https://sarzaminaryan.ir/attraction/anzali-international-wetland-guide/",
+      "description": "تالاب بین‌المللی انزلی با ۲۰ هزار هکتار پهنه آبی، نیلوفرهای مردابی و بیش از ۱۰۰ گونه پرنده؛ راهنمای مسیر، فصل نیلوفر، قایق‌سواری و پرنده‌نگری.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#458"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "گیلان، بندرانزلی، تالاب انزلی",
+        "addressCountry": "IR"
+      },
+      "openingHours": "قایق‌ها معمولاً صبح تا عصر فعالند؛ ساعت حرکت را همان‌روز از قایق‌سوارها بپرسید",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.4453,
+        "longitude": 49.4168
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/anzali-international-wetland-guide/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "تالاب انزلی کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "گیلان، بندرانزلی، جنوب غربی دریای خزر؛ از رشت حدود ۴۰ دقیقه و از تهران حدود ۴ تا ۵ ساعت."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "وسعت تالاب انزلی چقدر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "حدود ۲۰ هزار هکتار پهنهٔ آبی که با بارش و نوسان سطح خزر تغییر می‌کند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ثبت رامسر چه سالی بود؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تالاب انزلی از نخستین سایت‌های ثبت‌شده در کنوانسیون رامسر است (۱۳۵۴ خورشیدی / ۱۹۷۵ میلادی)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چند گونه پرنده دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بیش از ۱۰۰ گونه پرنده و حدود ۵۰ گونه ماهی در تالاب زندگی می‌کنند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا ورود هزینه دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ هزینهٔ قایق و ورودی را همان‌روز از مبادی تعیین‌شده بپرسید؛ نرخ مصوب گاهی تغییر می‌کند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "می‌شود شنا کرد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "خیر؛ شنا خطرناک و ممنوع است؛ آب کم‌عمق با رسوبات سمی و گیاهان لغزنده دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین نقطهٔ قایق‌سواری کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "اسکلهٔ صیادی طالب‌آباد و غازیان و ایستگاه شهید فلاح از مبادی رسمی‌اند؛ با جلیقهٔ نجات سوار شوید."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/gilan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "anzali-international-wetland-guide",
+          "item": "https://sarzaminaryan.ir/attraction/anzali-international-wetland-guide/"
+        }
+      ]
+    }
+  ]
+}
