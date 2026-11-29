@@ -129,9 +129,12 @@ def load_all_photo_manifests():
         except Exception:
             continue
         for p in d.get('photos', []):
+            # ابتدا کلید مستقل «slug» (پس از پاک‌سازی یادداشت‌ها از لاتین برای فیلتر فارسی)،
+            # وگرنه نشانی slug داخل یادداشت (قالب قدیمی).
             m = re.search(r'slug=([a-z0-9\-]+)', str(p.get('note', '')))
-            if m:
-                out.append({'file': f.name, 'slug': m.group(1), **p})
+            slug = str(p.get('slug') or (m.group(1) if m else '')).strip()
+            if slug:
+                out.append({'file': f.name, 'slug': slug, **p})
     return out
 
 
