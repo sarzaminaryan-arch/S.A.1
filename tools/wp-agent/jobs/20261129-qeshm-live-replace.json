@@ -1,0 +1,32 @@
+{
+  "note": "جایگزینیِ صفحهٔ زندهٔ درهٔ ستارگان قشم (۲۳۲۵) — تلاش قبلی با شناسهٔ قدیمی ۱۵۰۶ (404، بدون نوشتن) شکست خورد؛ این job با شناسهٔ درست. naqsh (۲۳۵۴) در همان اجرا با پشتیبان 5710 جانشین شد و نیازی به تکرار ندارد. rollback_on_fail هر دو تغییر این job را برمی‌گرداند.",
+  "rollback_on_fail": true,
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 2325,
+      "content_file": "tools/wp-agent/outbox/20261129-cohort-attractions/qeshm-stars-valley-geopark.html",
+      "excerpt": "راهنمای دره ستارگان قشم: تشکیل زمین‌شناسی، مسیر برکه خلف، بهترین ساعت عکاسی، بلیط، تورها و نکات ایمنی.",
+      "meta_file": "tools/wp-agent/outbox/20261129-cohort-attractions/qeshm-stars-valley-geopark.meta.json",
+      "reason": "جانشینی متن زندهٔ صفحهٔ درهٔ ستارگان قشم با نسخهٔ تاییدشدهٔ مالک (شناسهٔ درست: ۲۳۲۵؛ slug qeshm-stars-valley-geopark)",
+      "owner_approved_live_edit": true
+    },
+    {
+      "cmd": "featured-photo-set",
+      "id": 2325,
+      "slug": "qeshm-stars-valley-geopark",
+      "place": "دره ستارگان قشم",
+      "batch": "20261129-attractions-featured-cohort.json"
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/attraction/naqsh-e-jahan-square-isfahan/",
+        "/attraction/qeshm-stars-valley-geopark/"
+      ]
+    }
+  ]
+}

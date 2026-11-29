@@ -2,7 +2,7 @@
 status: live_replacement_draft
 ready_to_publish: false
 existing_live_slug: qeshm-stars-valley-geopark
-existing_live_wp_id: 1506
+existing_live_wp_id: 2325
 roadmap:
   province_order: 10
   province_slug: hormozgan
@@ -10,7 +10,7 @@ roadmap:
   cluster_name: قشم
   branch_index: 1
   branch_status_before: live_needs_cluster_audit
-  note: "جایگزینیِ صفحهٔ زندهٔ ۱۵۰۶ (تأیید مالک): نامک یکسان است؛ مختصات حدودی‌اند."
+  note: "جایگزینیِ صفحهٔ زندهٔ ۲۳۲۵ (تأیید مالک): نامک یکسان است؛ مختصات حدودی‌اند."
 slug: qeshm-stars-valley-geopark
 city_slug: qeshm
 sa_city_id: "640"

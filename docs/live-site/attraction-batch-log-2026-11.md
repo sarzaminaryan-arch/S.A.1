@@ -22,6 +22,7 @@
 - «hara-forest-qeshm» (۵۷۰۴)
 - «portuguese-castle-qeshm» (۵۷۰۷)
 
-## ۲۰۲۶-۱۱-۲۹ — بقیهٔ بسته (گام بعدی)
-- جانشینی صفحات زنده: «naqsh-e-jahan-square-isfahan» (۲۳۵۴) و «qeshm-stars-valley-geopark» (۱۵۰۶) (job: 20261129-naqsh-qeshm-live-replace.json، rollback_on_fail)
-- import عکس‌های شاخص مجوزدار (job: 20261129-cohort-photos-import.json)
+## ۲۰۲۶-۱۱-۲۹ — جانشینی صفحات زنده (گام ۱ از ۲)
+- «naqsh-e-jahan-square-isfahan» (۲۳۵۴): جانشین شد ✔ — backup 5710؛ workflow run 46216941588؛ probe اجرا نشد چون گام قشم قبل از probe شکست خورد (GET /post/1506 ← 404 «نوع مجاز نیست»؛ شناسهٔ زندهٔ دره ستارگان قشم ۲۳۲۵ است نه ۱۵۰۶؛ فهرست سیاههٔ اصلی اصلاح شد).
+- «qeshm-stars-valley-geopark» (۲۳۲۵): تکرار با شناسهٔ درست — job: 20261129-qeshm-live-replace.json (rollback_on_fail + تصویر شاخص 5717 + probe هر دو URL).
+- import عکس‌ها: ✔ ok — 5712 آلوارس · 5713 شیخ صفی · 5714 جمکران · 5715 حرا · 5716 قلعه پرتغالی‌ها · 5717 دره ستارگان · reused 5643 ابیانه.
