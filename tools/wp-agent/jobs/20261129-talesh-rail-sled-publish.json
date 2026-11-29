@@ -1,0 +1,78 @@
+{
+  "note": "انتشار سورتمه ریلی تالش با تصویر شاخص ارسالی مالک (پیوست ۵۸۰۶، sa-archive WebP) + تکمیل لینک‌سازی متقابل ۴لایه با استان گیلان (۴۱۴)، سوباتان (۵۷۶۴)، گیسوم (۵۷۶۷) و تله‌کابین احرار لاهیجان (۵۷۵۰) + پاک‌سازی کش شهرستان تالش (۴۵۴) — دستور صریح مالک ۲۰۲۶-۱۱-۲۹.",
+  "rollback_on_fail": true,
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "talesh-rail-sled",
+      "upsert-slug": true,
+      "title": "سورتمه ریلی تالش؛ پیچ‌وخم هیجان در دل جنگل سیاهداران و بام هشتپر",
+      "excerpt": "راهنمای بازدید از سورتمه ریلی تالش در پارک جنگلی سیاهداران هشتپر: مسیر ۱۰۵۵ متری، سایت گوزن مرال، شرایط سنی، ساعت کار و مسیر دسترسی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-gilan-wave2/talesh-rail-sled.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-gilan-wave2/talesh-rail-sled.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "talesh-rail-sled",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "update",
+      "id": 414,
+      "content_file": "tools/wp-agent/outbox/20261123-province-gilan-414/gilan-414.html",
+      "owner_approved_live_edit": true,
+      "reason": "افزودن پیوند یکتای سورتمه ریلی تالش به صفحهٔ استان گیلان (۲۰ جاذبهٔ زنده — تأیید مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 5764,
+      "content_file": "tools/wp-agent/outbox/20261129-gilan-wave2/subatan-talesh.html",
+      "owner_approved_live_edit": true,
+      "reason": "افزودن لینک متقابل هم‌خوشهٔ تالش به سورتمه ریلی تالش در ییلاق سوباتان (تأیید مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 5767,
+      "content_file": "tools/wp-agent/outbox/20261129-gilan-wave2/gisoum-beach-talesh.html",
+      "owner_approved_live_edit": true,
+      "reason": "افزودن لینک متقابل هم‌خوشهٔ تالش به سورتمه ریلی تالش در ساحل و جنگل گیسوم (تأیید مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 5750,
+      "content_file": "tools/wp-agent/outbox/20261129-gilan-wave1/lahijan-ahrar-cable-car.html",
+      "owner_approved_live_edit": true,
+      "reason": "افزودن لینک متقابل تفرجگاه جنگلی به سورتمه ریلی تالش در تله‌کابین احرار لاهیجان (تأیید مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        414,
+        454,
+        455
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/attraction/talesh-rail-sled/",
+        "/city/talesh/",
+        "/province/gilan/",
+        "/attraction/subatan-talesh/",
+        "/attraction/gisoum-beach-talesh/",
+        "/attraction/lahijan-ahrar-cable-car/"
+      ]
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "publish",
+      "per-page": 100
+    }
+  ]
+}
