@@ -1,0 +1,63 @@
+{
+  "job": "tools/wp-agent/jobs/20261129-cohort-featured-set.json",
+  "started_utc": "2026-11-29T02:55:12+00:00",
+  "note": "تنظیم تصویر شاخص مجاز (CC) برای ۱۰ جاذبهٔ تازه‌منتشرشدهٔ موج‌های ۱ و ۲ — پشتیبان خودکار قبل از هر نوشتن؛ در برابر بازنویسی تصویر موجود مقاومت می‌کند. (عالی‌قاپو/چهلستون/میدان نقش جهان: import با شناسهٔ شهرستان اصفهان رد شد و پیوستی نداریم؛ مالک بعداً تعیین تکلیف کند.)",
+  "ok": false,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.24.28",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-11-29T02:55:13+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "featured-photo-set",
+      "result": {
+        "id": 5674,
+        "slug": "abyaneh-red-village-natanz",
+        "attachment_id": 5643,
+        "backup_id": 5721,
+        "modified_gmt": "0000-00-00 00:00:00",
+        "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8b1d988d8b3d8aad8a7db8c-d8b3d8b1d8ae-d8a7d8a8db8cd8a7d986d987-d986d8b7d986d8b2-2df4ea.webp"
+      }
+    },
+    {
+      "n": 3,
+      "cmd": "featured-photo-set",
+      "result": {
+        "id": 5683,
+        "slug": "chaloos-road-karaj-dam",
+        "attachment_id": 5665,
+        "backup_id": 5722,
+        "modified_gmt": "0000-00-00 00:00:00",
+        "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8acd8a7d8afd987-da86d8a7d984d988d8b3-d988-d8b3d8af-daa9d8b1d8ac-fbabac.webp"
+      }
+    },
+    {
+      "n": 4,
+      "cmd": "featured-photo-set",
+      "error": "post 5686 no longer matches published attraction 'jamkaran-mosque-qom'"
+    }
+  ],
+  "recovery": "manual reconciliation required: write outcome unknown",
+  "finished_utc": "2026-11-29T02:55:23+00:00"
+}
