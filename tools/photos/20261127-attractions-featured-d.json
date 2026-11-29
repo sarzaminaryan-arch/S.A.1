@@ -11,8 +11,9 @@
    "license": "cc-by-4",
    "license_url": "https://creativecommons.org/licenses/by/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Alvares_Ski_Resort_13970924_07.jpg",
-   "note": "attraction-featured 2026-11-27; slug=alvarez-ski-resort-sareyn; وضوح 1050×700؛ تنها تصاویر Commons",
-   "preserve_thumbnail": false
+   "note": "وضوح 1050×700؛ تنها تصاویر کامنز",
+   "preserve_thumbnail": false,
+   "slug": "alvarez-ski-resort-sareyn"
   },
   {
    "city_id": 141,
@@ -24,8 +25,9 @@
    "license": "cc-by-sa-3",
    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Fandoghlu,_Namin,_Iran_Panorama.JPG",
-   "note": "attraction-featured 2026-11-27; slug=fandoqlu-forest-ardabil",
-   "preserve_thumbnail": true
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": true,
+   "slug": "fandoqlu-forest-ardabil"
   },
   {
    "city_id": 142,
@@ -37,8 +39,9 @@
    "license": "cc-by-4",
    "license_url": "https://creativecommons.org/licenses/by/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Sarein_Hot_Springs_13970917_02.jpg",
-   "note": "attraction-featured 2026-11-27; slug=sareyn-hot-springs; وضوح 1050×700؛ تنها تصاویر Commons",
-   "preserve_thumbnail": false
+   "note": "وضوح 1050×700؛ تنها تصاویر کامنز",
+   "preserve_thumbnail": false,
+   "slug": "sareyn-hot-springs"
   },
   {
    "city_id": 141,
@@ -50,8 +53,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Sheikh_Safi_Al-Din_Ardabili%27s_Shrine-Ardabil-Iran_(1).jpg",
-   "note": "attraction-featured 2026-11-27; slug=sheikh-safi-ardabil",
-   "preserve_thumbnail": true
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": true,
+   "slug": "sheikh-safi-ardabil"
   },
   {
    "city_id": 141,
@@ -63,8 +67,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Shorabil-Lake-Panorama.jpg",
-   "note": "attraction-featured 2026-11-27; slug=shorabil-lake-ardabil",
-   "preserve_thumbnail": true
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": true,
+   "slug": "shorabil-lake-ardabil"
   },
   {
    "city_id": 358,
@@ -76,8 +81,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:%DA%A9%D8%A7%D8%B1%D9%88%D8%A7%D9%86%D8%B3%D8%B1%D8%A7%DB%8C_%D8%AF%DB%8C%D8%B1_%DA%AF%DA%86%DB%8C%D9%86_%DB%8C%D8%A7_%D9%85%D8%A7%D8%AF%D8%B1%8C_%D8%A8%D8%B2%D8%B1%DA%AF%D8%AA%D8%B1%DB%8C%D9%86_%DA%A9%D8%A7%D8%B1%D9%88%D8%A7%D9%86%D8%B3%D8%B1%D8%A7%DB%8C_%D8%AE%D8%B4%D8%AA%DB%8C_%DA%AF%DA%86%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86_%D8%AF%D8%B1_%D9%85%D8%B1%DA%A9%D8%B2_%D9%BE%D8%A7%D8%B1%DA%A9_%D9%85%D9%84%DB%8C_%DA%A9%D9%88%DB%8C%D8%B1-_%D8%A7%D8%B3%D8%AA%D8%A7%D9%86_%D9%82%D9%85_29.jpg",
-   "note": "attraction-featured 2026-11-27; slug=deyr-gachin-caravansary-qom",
-   "preserve_thumbnail": true
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": true,
+   "slug": "deyr-gachin-caravansary-qom"
   },
   {
    "city_id": 358,
@@ -89,8 +95,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Fatima_Masumeh_Shrine,_Qom,_Iran.jpg",
-   "note": "attraction-featured 2026-11-27; slug=haram-e-masoumeh-qom",
-   "preserve_thumbnail": true
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": true,
+   "slug": "haram-e-masoumeh-qom"
   },
   {
    "city_id": 358,
@@ -102,8 +109,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Jamkaran_Mosque_%D9%85%D8%B3%D8%AC%D8%AF_%D8%AC%D9%85%DA%A9%D8%B1%D8%A7%D9%86_%D9%82%D9%85_21.jpg",
-   "note": "attraction-featured 2026-11-27; slug=jamkaran-mosque-qom",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "jamkaran-mosque-qom"
   },
   {
    "city_id": 640,
@@ -115,8 +123,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:ChahKooh_Valley_-_8.jpg",
-   "note": "attraction-featured 2026-11-27; slug=chahkooh-gorge",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "chahkooh-gorge"
   },
   {
    "city_id": 1885,
@@ -128,8 +137,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:%D8%AD%D9%85%D8%A7%D9%85_%DA%AF%D9%84%D9%87_%D8%AF%D8%A7%D8%B1%DB%8C.jpg",
-   "note": "attraction-featured 2026-11-27; slug=galehdari-bathhouse",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "galehdari-bathhouse"
   },
   {
    "city_id": 640,
@@ -141,8 +151,9 @@
    "license": "cc-by-4",
    "license_url": "https://creativecommons.org/licenses/by/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Mangrove_forests_of_Qeshm_13961110_03.jpg",
-   "note": "attraction-featured 2026-11-27; slug=hara-forest-qeshm; فقط تصاویر 1050×640/700 در Commons موجود است",
-   "preserve_thumbnail": false
+   "note": "فقط تصاویر 1050×640/700 در کامنز موجود است",
+   "preserve_thumbnail": false,
+   "slug": "hara-forest-qeshm"
   },
   {
    "city_id": 640,
@@ -154,8 +165,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Hengam_Island,_Qeshm.jpg",
-   "note": "attraction-featured 2026-11-27; slug=hengam-island",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "hengam-island"
   },
   {
    "city_id": 1885,
@@ -167,8 +179,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Hindu_Temple_-_West_Side.jpg",
-   "note": "attraction-featured 2026-11-27; slug=hindu-temple-bandar-abbas",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "hindu-temple-bandar-abbas"
   },
   {
    "city_id": 640,
@@ -180,8 +193,9 @@
    "license": "cc-by-sa-3",
    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Naaz_Islands_1390_(2).jpg",
-   "note": "attraction-featured 2026-11-27; slug=naaz-islands-qeshm",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "naaz-islands-qeshm"
   },
   {
    "city_id": 640,
@@ -193,8 +207,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Portuguese_castle,_Qeshm_-_5.jpg",
-   "note": "attraction-featured 2026-11-27; slug=portuguese-castle-qeshm",
-   "preserve_thumbnail": true
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": true,
+   "slug": "portuguese-castle-qeshm"
   },
   {
    "city_id": 640,
@@ -206,8 +221,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Qeshm_Island_Star_Valley,_Iran.jpg",
-   "note": "attraction-featured 2026-11-27; slug=qeshm-star-valley",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "qeshm-star-valley"
   },
   {
    "city_id": 1885,
@@ -219,8 +235,9 @@
    "license": "cc-by-sa-4",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "source_page": "https://commons.wikimedia.org/wiki/File:Shahid_Haghani_Wharf_2.jpg",
-   "note": "attraction-featured 2026-11-27; slug=shahid-haqqani-pier-surro-beach",
-   "preserve_thumbnail": false
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "shahid-haqqani-pier-surro-beach"
   }
  ]
 }
