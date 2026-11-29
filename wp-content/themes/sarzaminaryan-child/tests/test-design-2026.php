@@ -189,7 +189,10 @@ sa_design_assert( false === strpos( $province_tpl, 'id="cta-heading" class="sa-s
 
 $child_css = sa_design_file( 'assets/css/child.css' );
 sa_design_assert( false !== strpos( $child_css, 'a[href]:not([href=""]):not(.sa-source-box)' ), 'child.css scopes prose underlines strictly to real links with href' );
-sa_design_assert( false !== strpos( $child_css, 'white-space: nowrap' ) && false !== strpos( $child_css, '#fce3df' ), 'child.css styles single-line mobile headings with a soft Calabria highlight' );
+sa_design_assert( false !== strpos( $child_css, 'white-space: nowrap' ), 'child.css keeps no-wrap on intrinsically single-line UI (subnav/labels)' );
+sa_design_assert( false !== strpos( $child_css, '#f03f2b' ), 'child.css carries the full Calabria red (v2.26.0) for section headings and TOC count chip' );
+$pill = strstr( $child_css, 'body.sa-2026 .sa-2026-prose h2 {' );
+sa_design_assert( false !== $pill && false === strpos( substr( $pill, 0, 600 ), 'text-overflow: ellipsis' ) && false === strpos( substr( $pill, 0, 600 ), 'white-space: nowrap' ), 'section-heading pill never clips heading text (no nowrap/ellipsis — full text, wraps if needed)' );
 
 /* 6 — focused card anchor text with stretched-link hit targets (v2.24.17) */
 sa_design_assert(

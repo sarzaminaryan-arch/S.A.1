@@ -44,9 +44,9 @@
 	--sa-navy-50: #f4f0e6;
 	--sa-light-blue: #e7e3d6;
 	--sa-radius-lg: 16px;
-	--sa-shadow: 0 8px 24px rgba(30, 47, 71, 0.12);
-	--sa-shadow-hover: 0 16px 36px rgba(30, 47, 71, 0.2);
-	--sa-shadow-deep: 0 2px 0 rgba(255, 255, 255, 0.95) inset, 0 2px 0 rgba(30, 47, 71, 0.2), 0 14px 24px -10px rgba(30, 47, 71, 0.34), 0 34px 58px -28px rgba(22, 35, 58, 0.5);
+	--sa-shadow: 0 10px 26px rgba(30, 47, 71, 0.18), 0 2px 7px -1px rgba(30, 47, 71, 0.14);
+	--sa-shadow-hover: 0 20px 42px rgba(30, 47, 71, 0.26), 0 4px 10px -2px rgba(30, 47, 71, 0.18);
+	--sa-shadow-deep: 0 2px 0 rgba(255, 255, 255, 0.95) inset, 0 2px 0 rgba(30, 47, 71, 0.24), 0 17px 28px -10px rgba(30, 47, 71, 0.42), 0 42px 66px -28px rgba(22, 35, 58, 0.56);
 	--sa-surface-2: #ede9dd;
 	/* Override the parent turquoise/terracotta palette across the front end. */
 	--color-primary: var(--sa-navy-800);
@@ -5336,8 +5336,22 @@ small {
 	}
 
 	.sa-toc__link {
-		font-size: .93rem;
-		padding: 7px 8px;
+		font-size: .8rem;
+		line-height: 1.55;
+		gap: 7px;
+		padding: 6px 7px;
+	}
+
+	.sa-toc__num {
+		width: 21px;
+		height: 21px;
+		border-radius: 7px;
+		font-size: .66rem;
+	}
+
+	.sa-toc__count {
+		font-size: .7rem;
+		padding: 3px 9px;
 	}
 
 	.sa-toc__item--l2 {
@@ -7240,9 +7254,9 @@ body.bg-lines::before {
 }
 
 .sa-toc__count {
-	color: #d83420;
-	background: #fce3df;
-	border-color: rgba(240, 63, 43, .28);
+	color: #ffffff;
+	background: #f03f2b;
+	border-color: #d83420;
 }
 
 .sa-toc__list {
@@ -8640,18 +8654,18 @@ body.sa-2026 .sa-2026-prose h2 {
 	display: block;
 	width: fit-content;
 	max-width: 100%;
-	padding: 0.35rem 0.85rem;
+	padding: 0.38rem 0.8rem;
 	border-radius: 0.75rem;
-	background-color: #fce3df;
-	border: 1px solid #e4e0d2;
-	border-bottom-color: #e4e0d2;
-	color: #1e2f47;
-	font-size: clamp(0.9rem, 3.5vw, 1.22rem);
+	background-color: #f03f2b;
+	border: 1px solid #d83420;
+	color: #ffffff;
+	font-size: clamp(1rem, 4vw, 1.22rem);
 	font-weight: 800;
-	line-height: 1.5;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+	line-height: 1.6;
+	/* هرگز تیتر بریده نشود: متن کاملِ تیتر، در صورت نیاز به خط بعد می‌رود (دستور مالک). */
+	white-space: normal;
+	overflow-wrap: break-word;
+	text-wrap: balance;
 }
 
 body.sa-2026 .sa-2026-prose h2 {
