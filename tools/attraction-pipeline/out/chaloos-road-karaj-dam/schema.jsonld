@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/chaloos-road-karaj-dam/#place",
+      "name": "جاده چالوس کرج",
+      "url": "https://sarzaminaryan.ir/attraction/chaloos-road-karaj-dam/",
+      "description": "راهنمای کامل جادهٔ چالوس و سد امیرکبیر (سد کرج): مسیر دسترسی، تنگه‌های آهنگران، شهرستانک، تونل کندوان، بهترین فصل رانندگی و نکات ایمنی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#182"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "البرز، شهرستان کرج، جادهٔ اصلی کرج–چالوس، محدودهٔ سد امیرکبیر و تنگه‌های آهنگران",
+        "addressCountry": "IR"
+      },
+      "openingHours": "جاده تمام‌وقت باز است مگر در شرایط خاص (برف/تونل/accident) — قبل از حرکت پلیس راه را چک کنید",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 36.043,
+        "longitude": 51.039
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/chaloos-road-karaj-dam/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "جادهٔ چالوس از کجا به کجا می‌رسد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "از کرج (البرز) از طریق سد امیرکبیر، تنگه‌های آهنگران و تونل کندوان به چالوس در مازندران می‌رسد؛ حدود ۱۶۰ کیلومتر است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "سد کرج همان سد امیرکبیر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ سد امیرکبیر که به سد کرج هم معروف است، روی رودخانهٔ کرج در حدود ۳۰ کیلومتری شمال کرج ساخته شده و دریاچه‌اش «دریاچهٔ سد کرج» نام دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین زمان سفر در جادهٔ چالوس چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بهار و مهرماه برای طبیعت؛ در تعطیلات نوروز مسیر بسیار شلوغ و رانندگی فرساینده است؛ اواسط هفتهٔ عادی بهترین انتخاب است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا جادهٔ چالوس زمستان‌ها بسته است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "گاهی به‌دلیل برف و بهمن، محور موقتاً مسدود می‌شود؛ قبل از حرکت وضعیت راه را از پلیس راه متناسب با فصل چک کنید."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/alborz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "chaloos-road-karaj-dam",
+          "item": "https://sarzaminaryan.ir/attraction/chaloos-road-karaj-dam/"
+        }
+      ]
+    }
+  ]
+}

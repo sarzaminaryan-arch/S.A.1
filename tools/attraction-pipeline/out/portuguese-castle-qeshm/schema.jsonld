@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/portuguese-castle-qeshm/#place",
+      "name": "قلعه پرتغالی‌ها قشم",
+      "url": "https://sarzaminaryan.ir/attraction/portuguese-castle-qeshm/",
+      "description": "راهنمای قلعهٔ پرتغالی‌ها: تاریخ تصرف قشم، معماری نظامی، مسیر لافت، بهترین ساعت عکاسی و نکات بازدید از ژئوسایت.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#640"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان هرمزگان، جزیرهٔ قشم، شرق لافت؛ تابلوی «قلعهٔ پرتغالی‌ها» در مسیر لافت–دولاب",
+        "addressCountry": "IR"
+      },
+      "openingHours": "محوطه همه‌روزه قابل دیدن؛ فضای داخلی محدود",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 26.95,
+        "longitude": 56.26
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/portuguese-castle-qeshm/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "قلعه پرتغالی‌ها کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "شرق لافت، نزدیک مسیر لافت–دولاب؛ حدود ۴۰ دقیقه از شهر قشم."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چند ساله است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بنای سدهٔ ۱۶ میلادی؛ پس از تصرف قشم توسط پرتغال ساخته شد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "داخل قلعه باز است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "فضای بیرونی همیشه قابل دیدن است؛ داخل محدود یا در حال مرمت است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "با سایر جاذبه‌ها ترکیب کنیم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ چاهکوه و جزایر ناز در همان محور غربی هستند."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/hormozgan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "portuguese-castle-qeshm",
+          "item": "https://sarzaminaryan.ir/attraction/portuguese-castle-qeshm/"
+        }
+      ]
+    }
+  ]
+}

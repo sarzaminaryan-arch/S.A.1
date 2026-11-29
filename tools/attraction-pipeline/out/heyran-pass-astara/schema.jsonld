@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/heyran-pass-astara/#place",
+      "name": "گردنه حیران",
+      "url": "https://sarzaminaryan.ir/attraction/heyran-pass-astara/",
+      "description": "راهنمای گردنهٔ حیران: مسیر دسترسی از آستارا و اردبیل، تله‌کابین حیران، دهکدهٔ گردشگری، سورتمه، کارتینگ و نکات ایمنی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#463"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان گیلان، آستارا، جادهٔ آستارا–اردبیل، ~۳۰ کیلومتری شمال اردبیل و ~۵–۳۰ کیلومتری آستارا، منطقهٔ ونه‌بین",
+        "addressCountry": "IR"
+      },
+      "openingHours": "۲۴ ساعته؛ تله‌کابین ~۸ یا ۹ صبح تا ۸ یا ۱۰ شب",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.25,
+        "longitude": 48.75
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/heyran-pass-astara/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "گردنه حیران کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "مرز بین گیلان و اردبیل؛ جادهٔ آستارا–اردبیل؛ ~۳۰ کیلومتری آستارا و ~۵۰ کیلومتری اردبیل (منطقهٔ ونه‌بین)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "گردنه رایگان است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ عبور از گردنه رایگان است؛ تله‌کابین، سورتمه و کارتینگ هزینهٔ جداگانه دارند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "تله‌کابین حیران چه ساعتی کار می‌کند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "همه‌روزه حدود ۸ یا ۹ صبح تا ۸ یا ۱۰ شب؛ همان‌روز بپرسید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "در زمستان می‌توان رفت؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله ولی جاده برفی و لغزنده است؛ بدون زنجیر چرخ نروید؛ تله‌کابین ممکن است تعطیل باشد."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/gilan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "heyran-pass-astara",
+          "item": "https://sarzaminaryan.ir/attraction/heyran-pass-astara/"
+        }
+      ]
+    }
+  ]
+}

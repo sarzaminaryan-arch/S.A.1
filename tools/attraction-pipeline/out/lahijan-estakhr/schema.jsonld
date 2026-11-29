@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/lahijan-estakhr/#place",
+      "name": "استخر لاهیجان",
+      "url": "https://sarzaminaryan.ir/attraction/lahijan-estakhr/",
+      "description": "راهنمای استخر لاهیجان: مسیر دسترسی، امکانات، پیاده‌روی عصرگاهی، قایق‌سواری و نکات ایمنی در بلوار امام رضا.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#455"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان گیلان، لاهیجان، بلوار امام رضا، پایین شیطان‌کوه",
+        "addressCountry": "IR"
+      },
+      "openingHours": "شبانه‌روزی (بازدید در روشنایی روز امن‌تر است)",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.199,
+        "longitude": 50.005
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/lahijan-estakhr/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "استخر لاهیجان کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "لاهیجان، بلوار امام رضا، پایین شیطان‌کوه؛ نزدیک هتل فجر (مهمانسرای جهانگردی) و هتل ابریشمی لاهیجان."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ورودی دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "خیر؛ رایگان است و همه‌روزه شبانه‌روزی باز است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "قایق‌سواری دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در فصول گرم قایق‌های پدالی کوچکی در استخر فعال‌اند (هزینه جداگانه؛ همان‌روز بپرسید)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "نزدیک‌ترین جاذبه‌ها چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "شیطان‌کوه و آبشار آن، تله‌کابین احرار در دامنهٔ کوه و موزهٔ چای کاشف‌السلطنه."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/gilan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "lahijan-estakhr",
+          "item": "https://sarzaminaryan.ir/attraction/lahijan-estakhr/"
+        }
+      ]
+    }
+  ]
+}

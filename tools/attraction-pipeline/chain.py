@@ -311,10 +311,17 @@ def stage4_lints(article: Path, body: str, rep: Report):
         ai = ai_patterns.scan_file(str(article))
     except Exception as e:  # noqa: BLE001
         ai = [{'code': 'AI-??', 'line': 0, 'message': f'خطای اجرا: {e}'}]
-    # ۴-ج) نگهبان نثر
+    # ۴-ج) نگهبان نثر — روی همان HTML که منتشر می‌شود اجرا می‌شود، نه روی منبع Markdown:
+    # لینک‌های منبع در HTML به <a href> تبدیل می‌شوند و URL دیگر متن نمایان نیست؛
+    # اجرای نگهبان روی Markdown خام، نشانی‌ها را به‌اشتباه «لاتین بی‌جا» گزارش می‌کرد.
     try:
         import prose_guard
-        pg = prose_guard.check(md_to_text(body), name=article.stem)
+        try:
+            import md_to_attraction_html as conv
+            pg_target = conv.convert(article.read_text(encoding='utf-8'))
+        except Exception:  # noqa: BLE001 — اگر تبدیل شکست خورد، همان متن Markdown را می‌سنجیم
+            pg_target = md_to_text(body)
+        pg = prose_guard.check(pg_target, name=article.stem)
     except Exception as e:  # noqa: BLE001
         pg = {'ok': True, 'problems': [f'prose_guard خطا داد: {e}'], 'metrics': {}}
     # ۴-د) پیوندهای داخلی شکستهٔ ساده (بدون شبکه)

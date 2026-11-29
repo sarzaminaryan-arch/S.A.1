@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/sheikh-safi-ardabil/#place",
+      "name": "بقعه شیخ صفی الدین اردبیلی",
+      "url": "https://sarzaminaryan.ir/attraction/sheikh-safi-ardabil/",
+      "description": "راهنمای کامل بقعه شیخ صفی‌الدین: مسیر دسترسی از مرکز شهر اردبیل، بخش‌های چینی‌خانه، جنت‌سرا، حرم‌خانه، تاریخچه صفویه، ساعت و قیمت بازدید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#141"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان اردبیل، اردبیل، خیابان شیخ صفی، میدان عالی‌قاپو، نزدیک ایستگاه راه‌آهن اردبیل (~۴ کیلومتر)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه از حدود ۸ یا ۹ صبح تا ۶ یا ۸ عصر (ساعت دقیق در تعطیلات متغیر است)",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.25,
+        "longitude": 48.3
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/sheikh-safi-ardabil/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "بقعه شیخ صفی‌الدین کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "اردبیل، خیابان شیخ صفی، میدان عالی‌قاپو؛ ~۴ کیلومتری ایستگاه راه‌آهن اردبیل."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ثبت جهانی یونسکو است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ مجموعه شیخ صفی‌الدین اردبیلی در سال ۱۳۸۹ خورشیدی در فهرست میراث جهانی یونسکو ثبت شد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ساعت بازدید چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "همه‌روزه از حدود ۸ یا ۹ صبح تا ۶ یا ۸ عصر؛ ساعت دقیق را همان‌روز بپرسید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چه بخش‌هایی دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "چینی‌خانه، جنت‌سرا، خانقاه، چله‌خانه، شهیدگاه، چراغ‌خانه، حرم‌خانه و مقبرهٔ شاه اسماعیل اول."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/ardabil/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "sheikh-safi-ardabil",
+          "item": "https://sarzaminaryan.ir/attraction/sheikh-safi-ardabil/"
+        }
+      ]
+    }
+  ]
+}

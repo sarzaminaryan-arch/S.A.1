@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/hara-forest-qeshm/#place",
+      "name": "جنگل حرا قشم",
+      "url": "https://sarzaminaryan.ir/attraction/hara-forest-qeshm/",
+      "description": "راهنمای جنگل حرا قشم: دره‌توالی‌های مانگرو، پرنده‌نگری، مسیر قایق از لافت، بهترین فصل، قیمت‌ها و نکات حفاظت محیط‌زیست.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#640"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان هرمزگان، جزیرهٔ قشم، اسکلهٔ لافت یا مرکز اکوسیستم حرا؛ بازدید با قایق",
+        "addressCountry": "IR"
+      },
+      "openingHours": "وابسته به قایق‌ها؛ معمولاً صبح و ظهر",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 26.86,
+        "longitude": 55.7
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/hara-forest-qeshm/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "جنگل حرا کجا است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "شمال قشم در خلیج لافت؛ بازدید فقط با قایق از مرکز اکوسیستم."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین فصل چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "آذر تا فروردین؛ هوا خنک و پرندگان مهاجر بیشترند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "قیمت قایق چقدر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "وابسته به تعداد نفر و طول مسیر؛ متغیر؛ همان‌روز بپرسید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "برای کودکان مناسب است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله با جلیقهٔ نجات و مراقبت؛ قایق‌ها آرام حرکت می‌کنند."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/hormozgan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "hara-forest-qeshm",
+          "item": "https://sarzaminaryan.ir/attraction/hara-forest-qeshm/"
+        }
+      ]
+    }
+  ]
+}
