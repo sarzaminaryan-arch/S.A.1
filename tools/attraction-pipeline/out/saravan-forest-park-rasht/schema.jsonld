@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/saravan-forest-park-rasht/#place",
+      "name": "پارک جنگلی سراوان",
+      "url": "https://sarzaminaryan.ir/attraction/saravan-forest-park-rasht/",
+      "description": "راهنمای بازدید از پارک جنگلی سراوان رشت: مسیر دسترسی در کیلومتر ۱۷ جاده رشت–قزوین، مرداب خزه‌پوش، قایق پدالی، موزه میراث روستایی گیلان و نکات ایمنی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#453"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان گیلان، رشت، کیلومتر ۱۷ آزادراه رشت به قزوین و سه‌راهی جادهٔ فومن، پارک جنگلی سراوان",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه از صبح تا پیش از غروب باز است؛ ساعت دقیق ورودی و موزه را همان‌روز بپرس",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.1436,
+        "longitude": 49.6408
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/saravan-forest-park-rasht/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "پارک جنگلی سراوان دقیقاً کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "این پارک در حدود ۱۷ کیلومتری جنوب رشت، کنار محور رشت به قزوین و نزدیک سه‌راهی جادهٔ فومن قرار گرفته است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هزینهٔ ورودی پارک جنگلی سراوان چقدر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در باجهٔ ورودی برای هر خودرو هزینه دریافت می‌شود و در گزارش‌های ۱۴۰۳ و ۱۴۰۴ ارقام متغیری ثبت شده است. نرخ دقیق را همان‌روز از گیشه بپرس."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چرا سطح مرداب سراوان به رنگ سبز دیده می‌شود؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "سطح آب را لایه‌ای متراکم از خزه‌ها و عدسک‌های آبی پوشانده است. این پوشش ظاهر آبگیر را شبیه یک چمنزار سبز نشان می‌دهد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "موزهٔ میراث روستایی گیلان در کدام بخش پارک قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "این موزهٔ فضای باز در مجاورت فاز دوم پارک جنگلی سراوان قرار دارد. بلیط و ساعت کاری آن جداگانه است و باید همان‌روز بپرسی."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا شنا کردن در مرداب سراوان مجاز است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "خیر، بستر مرداب لجن عمیقی دارد و گیاهان آبزی مانع حرکت پا می‌شوند. بنابراین شنا و ورود به آب کاملاً ممنوع است."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/gilan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "saravan-forest-park-rasht",
+          "item": "https://sarzaminaryan.ir/attraction/saravan-forest-park-rasht/"
+        }
+      ]
+    }
+  ]
+}

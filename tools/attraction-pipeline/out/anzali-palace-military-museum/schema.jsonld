@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/anzali-palace-military-museum/#place",
+      "name": "کاخ میان‌پشته انزلی",
+      "url": "https://sarzaminaryan.ir/attraction/anzali-palace-military-museum/",
+      "description": "راهنمای بازدید از کاخ میان‌پشته انزلی (کاخ‌موزه نظامی نیروی دریایی): تاریخچه بنای پهلوی اول، آدرس بین دو پل، مقررات پوشش گیت ورود و موج‌شکن انزلی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#458"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان گیلان، بندر انزلی، خیابان تکاوران، بین پل انزلی و پل غازیان، محوطهٔ کاخ‌موزهٔ میان‌پشته",
+        "addressCountry": "IR"
+      },
+      "openingHours": "معمولاً صبح و عصر باز است و برخی روزهای رسمی بسته می‌شود؛ ساعت دقیق را همان‌روز بپرس",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.4706,
+        "longitude": 49.4678
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/anzali-palace-military-museum/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "کاخ میان‌پشته انزلی در کجای شهر قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "این کاخ در محلهٔ میان‌پشتهٔ بندر انزلی، در خیابان تکاوران و بین پل انزلی و پل غازیان کنار کانال آبی قرار گرفته است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ساعت کاری و روزهای تعطیل کاخ میان‌پشته انزلی چگونه است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "موزه زیر نظر نیروی دریایی اداره می‌شود و معمولاً صبح و عصر مسافر می‌پذیرد. در شنبه‌ها یا مراسم رسمی ممکن است بسته باشد، پس همان‌روز استعلام کن."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هزینهٔ بلیط کاخ میان‌پشته انزلی چقدر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ورود به کاخ‌موزه بلیط جداگانه دارد و در گزارش‌های ۱۴۰۳ و ۱۴۰۴ ارقام متغیری برای آن ثبت شده است. نرخ دقیق بلیط را همان‌روز از گیشه بپرس."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چه مقرراتی برای ورود به محوطهٔ کاخ میان‌پشته وجود دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "به دلیل نظامی بودن محوطه، رعایت پوشش رسمی و کامل برای بانوان و آقایان الزامی است. همراه داشتن کارت شناسایی معتبر هم توصیه می‌شود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "در نزدیکی کاخ میان‌پشته انزلی چه جاهای دیگری را ببینیم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بلوار ساحلی قدیم، موج‌شکن انزلی، پل تاریخی غازیان و اسکله‌های قایق‌سواری تالاب انزلی در فاصلهٔ کوتاهی از کاخ قرار دارند."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/gilan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "anzali-palace-military-museum",
+          "item": "https://sarzaminaryan.ir/attraction/anzali-palace-military-museum/"
+        }
+      ]
+    }
+  ]
+}

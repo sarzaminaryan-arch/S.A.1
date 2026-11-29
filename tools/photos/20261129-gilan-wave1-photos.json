@@ -1,0 +1,33 @@
+{
+ "note": "موج ۱ جاذبه‌های گیلان — تصویر شاخص با مجوز آزاد برای تله‌کابین احرار لاهیجان و ییلاق اولسبلنگاه ماسال (۸ جاذبهٔ دیگر این موج از پیش در دستهٔ c وارد شده‌اند).",
+ "photos": [
+  {
+   "city_id": 455,
+   "place": "تله‌کابین احرار لاهیجان",
+   "kind": "fun",
+   "alt": "تله‌کابین احرار لاهیجان بر فراز بام سبز و باغ‌های چای",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/%D8%AA%D9%84%D9%87_%DA%A9%D8%A7%D8%A8%DB%8C%D9%86_%D9%84%D8%A7%D9%87%DB%8C%D8%AC%D8%A7%D9%86_-_panoramio.jpg",
+   "author": "Nikpay",
+   "license": "cc-by-3",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "source_page": "https://commons.wikimedia.org/wiki/File:%D8%AA%D9%84%D9%87_%DA%A9%D8%A7%D8%A8%DB%8C%D9%86_%D9%84%D8%A7%D9%87%DB%8C%D8%AC%D8%A7%D9%86_-_panoramio.jpg",
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "lahijan-ahrar-cable-car"
+  },
+  {
+   "city_id": 466,
+   "place": "ییلاق اولسبلنگاه ماسال",
+   "kind": "nature",
+   "alt": "چمنزار و کلبه‌های ییلاق اولسبلنگاه در ارتفاعات ماسال",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/%D8%B7%D8%A8%DB%8C%D8%B9%D8%AA_%D8%B2%DB%8C%D8%A8%D8%A7%DB%8C_%DB%8C%DB%8C%D9%84%D8%A7%D9%82%D8%A7%D8%AA_%D9%85%D8%A7%D8%B3%D8%A7%D9%84.jpg",
+   "author": "Rasool abbasi17",
+   "license": "cc-by-sa-4",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_page": "https://commons.wikimedia.org/wiki/File:%D8%B7%D8%A8%DB%8C%D8%B9%D8%AA_%D8%B2%DB%8C%D8%A8%D8%A7%DB%8C_%DB%8C%DB%8C%D9%84%D8%A7%D9%82%D8%A7%D8%AA_%D9%85%D8%A7%D8%B3%D8%A7%D9%84.jpg",
+   "note": "تصویر شاخص جاذبه",
+   "preserve_thumbnail": false,
+   "slug": "olsablangah-masal"
+  }
+ ]
+}

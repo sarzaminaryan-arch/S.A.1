@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/sheytan-kooh-lahijan/#place",
+      "name": "شیطان کوه لاهیجان",
+      "url": "https://sarzaminaryan.ir/attraction/sheytan-kooh-lahijan/",
+      "description": "راهنمای بازدید از شیطان کوه لاهیجان: مسیر پلکانی از کنار استخر، جاده خودرویی بام سبز، آبشار مصنوعی، باغ‌های چای و نکات ایمنی صعود.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#455"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان گیلان، لاهیجان، میدان خلیج فارس و حاشیهٔ شرقی استخر لاهیجان؛ مسیر سواره از میدان کاشف‌السلطنه و خیابان طلای سبز",
+        "addressCountry": "IR"
+      },
+      "openingHours": "مسیر کوه و بام سبز شبانه‌روزی باز است؛ روشنایی روز و ابتدای شب امن‌تر است",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.1997,
+        "longitude": 50.0156
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/sheytan-kooh-lahijan/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "شیطان‌کوه لاهیجان کجاست و چگونه به بالای آن برویم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "این کوه در شرق لاهیجان و روبه‌روی استخر لاهیجان قرار دارد. هم از پلکان سنگی پای کوه و هم با خودرو از خیابان طلای سبز به بام سبز می‌رسی."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا آبشار شیطان‌کوه لاهیجان طبیعی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "خیر، این آبشار ۲۴ متری دست‌ساز است و آب آن با پمپ به تاج صخره‌ای فرستاده و سرازیر می‌شود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بازدید از شیطان‌کوه لاهیجان چقدر هزینه دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بالا رفتن از پله‌ها و گشتن در بام سبز رایگان است. پارکینگ، شهربازی و تله‌کابین هزینهٔ جدا دارند که باید همان‌روز از گیشه بپرسی."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چند پله از پای کوه تا بام سبز لاهیجان وجود دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بیش از هفتصد پلهٔ سنگی در دامنهٔ کوه ساخته شده است. پیمودن آرام این پله‌ها حدود بیست تا سی دقیقه زمان می‌برد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "نام قدیمی شیطان‌کوه لاهیجان چه بوده است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "این بلندی در پیشینهٔ شهر با نام شاه‌نشین کوه نیز شناخته می‌شد و روایت‌های محلی گوناگونی دربارهٔ نام آن وجود دارد."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/gilan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "sheytan-kooh-lahijan",
+          "item": "https://sarzaminaryan.ir/attraction/sheytan-kooh-lahijan/"
+        }
+      ]
+    }
+  ]
+}

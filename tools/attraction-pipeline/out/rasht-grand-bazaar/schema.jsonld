@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/rasht-grand-bazaar/#place",
+      "name": "بازار بزرگ رشت",
+      "url": "https://sarzaminaryan.ir/attraction/rasht-grand-bazaar/",
+      "description": "راهنمای بازدید و خرید از بازار بزرگ رشت: مسیر دسترسی از میدان شهرداری، راسته ماهی‌فروشان، سبزی‌های محلی، کاروان‌سراهای قاجاری و ساعت کاری.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#453"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان گیلان، رشت، حدفاصل پیاده‌راه میدان شهرداری، خیابان شریعتی، مطهری و سبزه‌میدان",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه حدود ۸ صبح تا ۹ شب فعال است؛ عصر پنجشنبه و جمعه بخشی از حجره‌ها بسته‌اند",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.2775,
+        "longitude": 49.5847
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/rasht-grand-bazaar/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "بازار بزرگ رشت در کجای شهر قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "این بازار در مرکز رشت و در ضلع جنوب‌شرقی پیاده‌راه میدان شهرداری بین خیابان‌های شریعتی، امام خمینی و مطهری گسترده شده است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین ساعت رفتن به بازار بزرگ رشت چه زمانی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ساعت هشت تا یازده صبح بهترین زمان بازدید است. در این ساعت‌ها ماهی صید روز و سبزی‌های تازهٔ روستایی به بازار می‌رسند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "تفاوت معماری بازار بزرگ رشت با بازارهای کویری ایران چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "برخلاف بازارهای طاقی و گنبدی شهرهای کویری، بخش بزرگی از بازار رشت روباز است. تنها برخی راسته‌ها سقف شیروانی یا حلبی دارند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "از بازار بزرگ رشت چه سوغاتی بخریم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "زیتون پرورده، رب انار ترش، ماهی سفید و دودی، پنیر سیاه‌مزگی، چای لاهیجان، کلوچه و سبدهای حصیری از محبوب‌ترین خریدهای بازار هستند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا بازار بزرگ رشت پارکینگ اختصاصی دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "خیر، کوچه‌های بازار باریک و پیاده‌محور هستند. خودرو را در پارکینگ‌های عمومی خیابان‌های اطراف بگذار و پیاده وارد راسته‌ها شو."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/gilan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "rasht-grand-bazaar",
+          "item": "https://sarzaminaryan.ir/attraction/rasht-grand-bazaar/"
+        }
+      ]
+    }
+  ]
+}

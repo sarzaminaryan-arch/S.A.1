@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/olsablangah-masal/#place",
+      "name": "ییلاق اولسبلنگاه",
+      "url": "https://sarzaminaryan.ir/attraction/olsablangah-masal/",
+      "description": "راهنمای سفر به ییلاق اولسبلنگاه ماسال: مسیر کوهستانی از شهر ماسال، تماشای اقیانوس ابر، اقامت در کلبه‌های چوبی، نبود گاز و برق شهری و نکات ایمنی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#466"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان گیلان، شهرستان ماسال، حدود ۲۵ کیلومتری جنوب‌غرب شهر ماسال، جادهٔ کوهستانی ییلاقات ماسال، ییلاق اولسبلنگاه",
+        "addressCountry": "IR"
+      },
+      "openingHours": "دسترسی به ییلاق آزاد است، اما رانندگی در جادهٔ کوهستانی فقط در روشنایی روز امن است",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.2912,
+        "longitude": 48.9488
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/olsablangah-masal/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ییلاق اولسبلنگاه در کجای گیلان قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "این ییلاق در ارتفاعات رشته‌کوه تالش و در حدود ۲۵ کیلومتری جنوب‌غربی ماسال و حدود ۶۵ کیلومتری غرب رشت واقع شده است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "معنای نام اولسبلنگاه در زبان تالشی چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "واژهٔ اولسبلنگاه در زبان تالشی از دو بخش اولس به معنای درخت ممرز و بلنگاه به معنای جایگاه بلند ساخته شده است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا جادهٔ ییلاق اولسبلنگاه ماسال آسفالت است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بخش اصلی جادهٔ کوهستانی از ماسال تا ورودی ییلاق آسفالت اما باریک و پرپیچ‌وخم است. کوچه‌های فرعی داخل مراتع نیز خاکی هستند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "وضعیت برق، آنتن موبایل و سوخت در اولسبلنگاه چگونه است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "شبکهٔ برق و گاز سراسری در ییلاق محدود است و برق کلبه‌ها بیشتر با ژنراتور یا پنل خورشیدی تأمین می‌شود. آنتن موبایل نیز ضعیف است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین فصل سفر به ییلاق اولسبلنگاه چه زمانی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "از اواخر بهار تا پایان شهریور بهترین زمان سفر است. در زمستان برف سنگین و یخ‌زدگی بسیاری از روزها جاده را می‌بندد."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/gilan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "olsablangah-masal",
+          "item": "https://sarzaminaryan.ir/attraction/olsablangah-masal/"
+        }
+      ]
+    }
+  ]
+}
