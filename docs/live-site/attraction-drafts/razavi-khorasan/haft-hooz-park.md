@@ -9,7 +9,7 @@ roadmap:
   branch_index: 7
   branch_status_before: stub_outbox
   note: "تصویر شاخص ارسالی مالک (sa-archive) ثبت شد و مقالهٔ کامل با پوشش ساختار، رفت‌وآمد، اسکان، رفاهیات، کمبودها، راه‌کارها و هشدارها آمادهٔ انتشار است."
-featured_image_wp_id: null
+featured_image_wp_id: 5849
 slug: haft-hooz-park
 city_slug: mashhad
 sa_city_id: "63"
