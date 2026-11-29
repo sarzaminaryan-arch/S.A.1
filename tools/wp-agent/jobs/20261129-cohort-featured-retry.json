@@ -1,0 +1,57 @@
+{
+  "note": "تکرار تنظیم تصویر شاخص برای ۷ جاذبه (اجرای قبلی روی جمکران 5686 گیر کرد چون trash شده بود — از این فهرست حذف شد). abyaneh 5674 و chaloos 5683 قبلاً تنظیم شدند (backup‌های 5721/5722).",
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "featured-photo-set",
+      "id": 5689,
+      "slug": "heyran-pass-astara",
+      "place": "گردنه حیران آستارا",
+      "batch": "20261127-attractions-featured-c.json"
+    },
+    {
+      "cmd": "featured-photo-set",
+      "id": 5692,
+      "slug": "anzali-aquarium",
+      "place": "آکواریوم انزلی",
+      "batch": "20261127-attractions-featured-c.json"
+    },
+    {
+      "cmd": "featured-photo-set",
+      "id": 5695,
+      "slug": "lahijan-estakhr",
+      "place": "استخر لاهیجان",
+      "batch": "20261127-attractions-featured-c.json"
+    },
+    {
+      "cmd": "featured-photo-set",
+      "id": 5698,
+      "slug": "sheikh-safi-ardabil",
+      "place": "بقعه شیخ صفی‌الدین اردبیلی",
+      "batch": "20261129-attractions-featured-cohort.json"
+    },
+    {
+      "cmd": "featured-photo-set",
+      "id": 5701,
+      "slug": "alvarez-ski-resort-sareyn",
+      "place": "پیست اسکی آلوارس سرعین",
+      "batch": "20261129-attractions-featured-cohort.json"
+    },
+    {
+      "cmd": "featured-photo-set",
+      "id": 5704,
+      "slug": "hara-forest-qeshm",
+      "place": "جنگل حرا قشم",
+      "batch": "20261129-attractions-featured-cohort.json"
+    },
+    {
+      "cmd": "featured-photo-set",
+      "id": 5707,
+      "slug": "portuguese-castle-qeshm",
+      "place": "قلعه پرتغالی‌ها قشم",
+      "batch": "20261129-attractions-featured-cohort.json"
+    }
+  ]
+}
