@@ -3,9 +3,9 @@
   "@graph": [
     {
       "@type": "TouristAttraction",
-      "@id": "https://sarzaminaryan.ir/attraction/qeshm-star-valley/#place",
+      "@id": "https://sarzaminaryan.ir/attraction/qeshm-stars-valley-geopark/#place",
       "name": "دره ستارگان قشم",
-      "url": "https://sarzaminaryan.ir/attraction/qeshm-star-valley/",
+      "url": "https://sarzaminaryan.ir/attraction/qeshm-stars-valley-geopark/",
       "description": "راهنمای دره ستارگان قشم: تشکیل زمین‌شناسی، مسیر برکه خلف، بهترین ساعت عکاسی، بلیط، تورها و نکات ایمنی.",
       "containedInPlace": {
         "@type": "AdministrativeArea",
@@ -27,7 +27,7 @@
     },
     {
       "@type": "FAQPage",
-      "@id": "https://sarzaminaryan.ir/attraction/qeshm-star-valley/#faq",
+      "@id": "https://sarzaminaryan.ir/attraction/qeshm-stars-valley-geopark/#faq",
       "mainEntity": [
         {
           "@type": "Question",
@@ -81,8 +81,8 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "qeshm-star-valley",
-          "item": "https://sarzaminaryan.ir/attraction/qeshm-star-valley/"
+          "name": "qeshm-stars-valley-geopark",
+          "item": "https://sarzaminaryan.ir/attraction/qeshm-stars-valley-geopark/"
         }
       ]
     }

@@ -1,0 +1,40 @@
+{
+  "note": "موج ۲ از ۲ (۲ جاذبه باقی‌مانده) — مالک تأیید کرد (۲۰۲۶-۱۱-۲۹: «هر ۱۲ را پشت سر هم منتشر کن»). ترتیب: draft (upsert) ← publish-draft برای هر کدام.",
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "hara-forest-qeshm",
+      "upsert-slug": true,
+      "title": "جنگل حرا قشم؛ جنگل روی آب خلیج فارس",
+      "excerpt": "راهنمای جنگل حرا قشم: دره‌توالی‌های مانگرو، پرنده‌نگری، مسیر قایق از لافت، بهترین فصل، قیمت‌ها و نکات حفاظت محیط‌زیست.",
+      "meta-file": "tools/wp-agent/outbox/20261129-cohort-attractions/hara-forest-qeshm.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-cohort-attractions/hara-forest-qeshm.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "hara-forest-qeshm",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "portuguese-castle-qeshm",
+      "upsert-slug": true,
+      "title": "قلعهٔ پرتغالی‌ها قشم؛ یادگار تصرف پرتغال در خلیج فارس",
+      "excerpt": "راهنمای قلعهٔ پرتغالی‌ها: تاریخ تصرف قشم، معماری نظامی، مسیر لافت، بهترین ساعت عکاسی و نکات بازدید از ژئوسایت.",
+      "meta-file": "tools/wp-agent/outbox/20261129-cohort-attractions/portuguese-castle-qeshm.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-cohort-attractions/portuguese-castle-qeshm.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "portuguese-castle-qeshm",
+      "owner-approved-publish": true
+    }
+  ]
+}

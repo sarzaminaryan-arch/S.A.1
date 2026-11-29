@@ -1,0 +1,168 @@
+{
+  "note": "موج ۱ از ۲ انتشار جاذبه‌های ≥۱۲۰۰ واژه (۱۰ جاذبه) — مالک تأیید کرد (۲۰۲۶-۱۱-۲۹: «هر ۱۲ را پشت سر هم منتشر کن»). ترتیب: draft (upsert) ← publish-draft (owner_approved_publish) برای هر کدام. اگر یک مرحله رد شود، کار همان‌جا می‌ایستد و هیچ‌چیز نیمه‌منتشر نمی‌ماند.",
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "abyaneh-red-village-natanz",
+      "upsert-slug": true,
+      "title": "روستای سرخ ابیانه نطنز؛ معرفی، مسیر دسترسی و راهنمای بازدید",
+      "excerpt": "راهنمای کامل روستای سرخ ابیانه نطنز: خانه‌های خشتی سرخ، معماری بومی ساسانی-قاجاری، مسیر دسترسی از نطنز، بهترین فصل بازدید و نکات سفر.",
+      "meta-file": "tools/wp-agent/outbox/20261129-cohort-attractions/abyaneh-red-village-natanz.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-cohort-attractions/abyaneh-red-village-natanz.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "abyaneh-red-village-natanz",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "ali-qapu-palace-isfahan",
+      "upsert-slug": true,
+      "title": "کاخ عالی‌قاپو اصفهان؛ معرفی، مسیر دسترسی و راهنمای بازدید",
+      "excerpt": "راهنمای کامل کاخ عالی‌قاپو اصفهان: تاریخچهٔ صفوی، اتاق موسیقی با گچ‌بری‌های آکوستیک، ایوان چوگان و منظر میدان، ساعت بازدید و مسیر دسترسی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-cohort-attractions/ali-qapu-palace-isfahan.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-cohort-attractions/ali-qapu-palace-isfahan.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "ali-qapu-palace-isfahan",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "chehel-sotoon-palace-isfahan",
+      "upsert-slug": true,
+      "title": "کاخ چهلستون اصفهان؛ معرفی، مسیر دسترسی و راهنمای بازدید",
+      "excerpt": "راهنمای کامل کاخ چهلستون اصفهان: معماری صفوی شاه عباس دوم، عمارت ۲۰ ستونی و انعکاس در حوض، نقاشی‌های دیواری، موزهٔ کاخ و مسیر دسترسی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-cohort-attractions/chehel-sotoon-palace-isfahan.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-cohort-attractions/chehel-sotoon-palace-isfahan.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "chehel-sotoon-palace-isfahan",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "chaloos-road-karaj-dam",
+      "upsert-slug": true,
+      "title": "جادهٔ چالوس و سد کرج؛ معرفی، مسیر دسترسی و راهنمای بازدید",
+      "excerpt": "راهنمای کامل جادهٔ چالوس و سد امیرکبیر (سد کرج): مسیر دسترسی، تنگه‌های آهنگران، شهرستانک، تونل کندوان، بهترین فصل رانندگی و نکات ایمنی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-cohort-attractions/chaloos-road-karaj-dam.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-cohort-attractions/chaloos-road-karaj-dam.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "chaloos-road-karaj-dam",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "jamkaran-mosque-qom",
+      "upsert-slug": true,
+      "title": "مسجد مقدس جمکران؛ نگین فیروزه‌ای قم",
+      "excerpt": "راهنمای کامل مسجد مقدس جمکران در قم: مسیر دسترسی، ساعت و هزینه (رایگان)، چاه عریضه، آداب زیارت، پارکینگ و نکات شعبانی و شب‌های سه‌شنبه.",
+      "meta-file": "tools/wp-agent/outbox/20261129-cohort-attractions/jamkaran-mosque-qom.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-cohort-attractions/jamkaran-mosque-qom.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "jamkaran-mosque-qom",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "heyran-pass-astara",
+      "upsert-slug": true,
+      "title": "گردنهٔ حیران؛ مرز سبز گیلان و اردبیل",
+      "excerpt": "راهنمای گردنهٔ حیران: مسیر دسترسی از آستارا و اردبیل، تله‌کابین حیران، دهکدهٔ گردشگری، سورتمه، کارتینگ و نکات ایمنی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-cohort-attractions/heyran-pass-astara.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-cohort-attractions/heyran-pass-astara.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "heyran-pass-astara",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "anzali-aquarium",
+      "upsert-slug": true,
+      "title": "آکواریوم فانتستیک انزلی؛ طولانی‌ترین آکواریوم تونلی ایران",
+      "excerpt": "راهنمای آکواریوم فانتستیک انزلی: مسیر دسترسی، ساعت کاری، قیمت بلیط، غذا دادن به ماهی‌ها و نکات بازدید برای خانواده‌ها.",
+      "meta-file": "tools/wp-agent/outbox/20261129-cohort-attractions/anzali-aquarium.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-cohort-attractions/anzali-aquarium.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "anzali-aquarium",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "lahijan-estakhr",
+      "upsert-slug": true,
+      "title": "استخر لاهیجان؛ آینهٔ آرام پای شیطان‌کوه",
+      "excerpt": "راهنمای استخر لاهیجان: مسیر دسترسی، امکانات، پیاده‌روی عصرگاهی، قایق‌سواری و نکات ایمنی در بلوار امام رضا.",
+      "meta-file": "tools/wp-agent/outbox/20261129-cohort-attractions/lahijan-estakhr.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-cohort-attractions/lahijan-estakhr.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "lahijan-estakhr",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "sheikh-safi-ardabil",
+      "upsert-slug": true,
+      "title": "بقعه شیخ صفی‌الدین اردبیلی؛ تنها اثر ثبت جهانی اردبیل",
+      "excerpt": "راهنمای کامل بقعه شیخ صفی‌الدین: مسیر دسترسی از مرکز شهر اردبیل، بخش‌های چینی‌خانه، جنت‌سرا، حرم‌خانه، تاریخچه صفویه، ساعت و قیمت بازدید.",
+      "meta-file": "tools/wp-agent/outbox/20261129-cohort-attractions/sheikh-safi-ardabil.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-cohort-attractions/sheikh-safi-ardabil.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "sheikh-safi-ardabil",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "alvarez-ski-resort-sareyn",
+      "upsert-slug": true,
+      "title": "پیست اسکی آلوارس؛ بزرگ‌ترین پیست اسکی ایران در دامنهٔ سبلان",
+      "excerpt": "راهنمای پیست اسکی آلوارس: مسیر دسترسی از سرعین، تله‌سیژ، امکانات، قیمت‌ها، فصل اسکی و نکات ایمنی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-cohort-attractions/alvarez-ski-resort-sareyn.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-cohort-attractions/alvarez-ski-resort-sareyn.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "alvarez-ski-resort-sareyn",
+      "owner-approved-publish": true
+    }
+  ]
+}
