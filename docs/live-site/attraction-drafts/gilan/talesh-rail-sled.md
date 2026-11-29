@@ -1,6 +1,6 @@
 ---
 status: draft_local
-ready_to_publish: false
+ready_to_publish: true
 roadmap:
   province_order: 9
   province_slug: gilan
@@ -9,7 +9,7 @@ roadmap:
   branch_index: 3
   branch_status_before: todo
   note: "متن ممیزی و بازنویسی شد؛ عکس اختصاصی مالک (sa-archive) در tools/photos/files/talesh-rail-sled.webp ثبت شد."
-featured_image_wp_id: null
+featured_image_wp_id: 5806
 slug: talesh-rail-sled
 city_slug: talesh
 sa_city_id: "454"
