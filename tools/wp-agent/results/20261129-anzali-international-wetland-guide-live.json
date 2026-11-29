@@ -1,0 +1,51 @@
+{
+  "job": "tools/wp-agent/jobs/20261129-anzali-international-wetland-guide-live.json",
+  "started_utc": "2026-11-29T01:00:48+00:00",
+  "note": "«anzali-international-wetland-guide» (۲۳۳۱) — انتشار کامل نمونهٔ مرجع با تأیید مالک (۲۰۲۶-۱۱-۲۹: «تایید من را در تمام مراحل داری… شروع کن به انتشار»). ترتیب: تصویر شاخص مجاز (فقط وقتی thumbnail خالی است) ← جانشینی متن زنده با نسخهٔ بازنویس‌شده (پشتیبان قبل از تغییر) ← probe. اگر probe ناسالم باشد، rollback_on_fail هر دو تغییر را برمی‌گرداند.",
+  "ok": false,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.24.27",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-11-29T01:00:49+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "featured-photo-set",
+      "result": {
+        "id": 2331,
+        "slug": "anzali-international-wetland-guide",
+        "attachment_id": 5670,
+        "backup_id": 5671,
+        "modified_gmt": "2026-11-22 09:33:47",
+        "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8aad8a7d984d8a7d8a8-d8a8db8cd986d8a7d984d985d984d984db8c-d8a7d986d8b2d984db8c-7cdbaa.webp"
+      }
+    },
+    {
+      "n": 3,
+      "cmd": "update",
+      "error": "فیلتر املا/نگارش: FOREIGN: سال میلادی در متن فارسی «۱۹۷۵» → «۱۴۰۵ و مانند آن» — «…ر است (۱۳۵۴ خورشیدی / ۱۹۷۵ میلادی).\u0000\u0000\n\u0000\u0000\u0000چند گون…»"
+    }
+  ],
+  "recovery": "manual reconciliation required: write outcome unknown",
+  "finished_utc": "2026-11-29T01:00:56+00:00"
+}
