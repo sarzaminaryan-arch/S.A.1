@@ -1,6 +1,6 @@
 ---
 status: draft_local
-ready_to_publish: false
+ready_to_publish: true
 roadmap:
   province_order: 9
   province_slug: gilan

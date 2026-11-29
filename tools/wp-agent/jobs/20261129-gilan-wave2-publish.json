@@ -1,0 +1,220 @@
+{
+  "note": "موج ۲ جاذبه‌های گیلان (۴ جاذبهٔ جدید با تصویر شاخص WebP: سوباتان ۴۷۸۵، گیسوم ۵۷۶۲، داماش ۵۶۵۳، ویستان ۵۷۶۳) + تکمیل شبکهٔ لینک‌سازی متقابل ۴لایه روی استان گیلان (۴۱۴) و ۱۴ جاذبهٔ زندهٔ گیلان + پاک‌سازی کش ۸ شهرستان گیلان — با تأیید صریح مالک ۲۰۲۶-۱۱-۲۹.",
+  "rollback_on_fail": true,
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "subatan-talesh",
+      "upsert-slug": true,
+      "title": "ییلاق سوباتان تالش؛ دشت گلپر و کلبه‌های چوبی بر فراز ابرها",
+      "excerpt": "راهنمای سفر به ییلاق سوباتان تالش: مسیر کوهستانی از لیسار و دریاچه نئور، آبشار ورزان، کلبه‌های چوبی، نبود برق و گاز شهری و تجهیزات ضروری.",
+      "meta-file": "tools/wp-agent/outbox/20261129-gilan-wave2/subatan-talesh.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-gilan-wave2/subatan-talesh.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "subatan-talesh",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "gisoum-beach-talesh",
+      "upsert-slug": true,
+      "title": "ساحل و جنگل گیسوم تالش؛ دالان سبز هیرکانی تا امواج خزر",
+      "excerpt": "راهنمای سفر به ساحل گیسوم و پارک جنگلی گیسوم تالش: آدرس در جاده رشت به آستارا، تونل سبز هیرکانی، تفریحات دریایی، عوارض ورود و بهترین فصل عکاسی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-gilan-wave2/gisoum-beach-talesh.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-gilan-wave2/gisoum-beach-talesh.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "gisoum-beach-talesh",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "damash-rudbar",
+      "upsert-slug": true,
+      "title": "روستای داماش رودبار؛ خاستگاه سوسن چلچراغ در بلندی‌های عمارلو",
+      "excerpt": "راهنمای سفر به روستای داماش رودبار: زمان گل‌دهی سوسن چلچراغ در خرداد و تیر، مسیر آسفالت از لوشان و جیرنده، قوانین حفاظتی اثر طبیعی ملی و اقامت.",
+      "meta-file": "tools/wp-agent/outbox/20261129-gilan-wave2/damash-rudbar.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-gilan-wave2/damash-rudbar.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "damash-rudbar",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "vistan-lake-rudbar",
+      "upsert-slug": true,
+      "title": "دریاچه ویستان بره‌سر رودبار؛ آینهٔ آرام خورگام در حلقهٔ جنگل‌های بلوط و راش",
+      "excerpt": "راهنمای سفر به دریاچه ویستان بره‌سر در خورگام رودبار: مسیر دسترسی از توتکابن و لوشان، کمپینگ کنار جنگل راش و بلوط، امکانات و نکات ایمنی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-gilan-wave2/vistan-lake-rudbar.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-gilan-wave2/vistan-lake-rudbar.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "vistan-lake-rudbar",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "update",
+      "id": 414,
+      "content_file": "tools/wp-agent/outbox/20261123-province-gilan-414/gilan-414.html",
+      "owner_approved_live_edit": true,
+      "reason": "تکمیل لینک‌سازی متقابل ۴لایه صفحهٔ استان گیلان به هر ۱۹ جاذبهٔ منتشرشدهٔ گیلان (موج ۱ و موج ۲ — تأیید صریح مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 2331,
+      "content_file": "tools/wp-agent/outbox/20261129-anzali-international-wetland-guide/body.html",
+      "owner_approved_live_edit": true,
+      "reason": "تکمیل لینک‌سازی متقابل ۴لایه (استان گیلان + شهرستان والد + هم‌خوشه‌ها بدون تکرار مقصد) در جاذبهٔ anzali-international-wetland-guide (تأیید مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 5689,
+      "content_file": "tools/wp-agent/outbox/20261129-cohort-attractions/heyran-pass-astara.html",
+      "owner_approved_live_edit": true,
+      "reason": "تکمیل لینک‌سازی متقابل ۴لایه (استان گیلان + شهرستان والد + هم‌خوشه‌ها بدون تکرار مقصد) در جاذبهٔ heyran-pass-astara (تأیید مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 5692,
+      "content_file": "tools/wp-agent/outbox/20261129-cohort-attractions/anzali-aquarium.html",
+      "owner_approved_live_edit": true,
+      "reason": "تکمیل لینک‌سازی متقابل ۴لایه (استان گیلان + شهرستان والد + هم‌خوشه‌ها بدون تکرار مقصد) در جاذبهٔ anzali-aquarium (تأیید مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 5695,
+      "content_file": "tools/wp-agent/outbox/20261129-cohort-attractions/lahijan-estakhr.html",
+      "owner_approved_live_edit": true,
+      "reason": "تکمیل لینک‌سازی متقابل ۴لایه (استان گیلان + شهرستان والد + هم‌خوشه‌ها بدون تکرار مقصد) در جاذبهٔ lahijan-estakhr (تأیید مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 5732,
+      "content_file": "tools/wp-agent/outbox/20261129-gilan-wave1/rasht-municipality-square.html",
+      "owner_approved_live_edit": true,
+      "reason": "تکمیل لینک‌سازی متقابل ۴لایه (استان گیلان + شهرستان والد + هم‌خوشه‌ها بدون تکرار مقصد) در جاذبهٔ rasht-municipality-square (تأیید مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 5735,
+      "content_file": "tools/wp-agent/outbox/20261129-gilan-wave1/saravan-forest-park-rasht.html",
+      "owner_approved_live_edit": true,
+      "reason": "تکمیل لینک‌سازی متقابل ۴لایه (استان گیلان + شهرستان والد + هم‌خوشه‌ها بدون تکرار مقصد) در جاذبهٔ saravan-forest-park-rasht (تأیید مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 5738,
+      "content_file": "tools/wp-agent/outbox/20261129-gilan-wave1/saqalaksar-lake-rasht.html",
+      "owner_approved_live_edit": true,
+      "reason": "تکمیل لینک‌سازی متقابل ۴لایه (استان گیلان + شهرستان والد + هم‌خوشه‌ها بدون تکرار مقصد) در جاذبهٔ saqalaksar-lake-rasht (تأیید مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 5741,
+      "content_file": "tools/wp-agent/outbox/20261129-gilan-wave1/rasht-grand-bazaar.html",
+      "owner_approved_live_edit": true,
+      "reason": "تکمیل لینک‌سازی متقابل ۴لایه (استان گیلان + شهرستان والد + هم‌خوشه‌ها بدون تکرار مقصد) در جاذبهٔ rasht-grand-bazaar (تأیید مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 5744,
+      "content_file": "tools/wp-agent/outbox/20261129-gilan-wave1/anzali-palace-military-museum.html",
+      "owner_approved_live_edit": true,
+      "reason": "تکمیل لینک‌سازی متقابل ۴لایه (استان گیلان + شهرستان والد + هم‌خوشه‌ها بدون تکرار مقصد) در جاذبهٔ anzali-palace-military-museum (تأیید مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 5747,
+      "content_file": "tools/wp-agent/outbox/20261129-gilan-wave1/sheytan-kooh-lahijan.html",
+      "owner_approved_live_edit": true,
+      "reason": "تکمیل لینک‌سازی متقابل ۴لایه (استان گیلان + شهرستان والد + هم‌خوشه‌ها بدون تکرار مقصد) در جاذبهٔ sheytan-kooh-lahijan (تأیید مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 5750,
+      "content_file": "tools/wp-agent/outbox/20261129-gilan-wave1/lahijan-ahrar-cable-car.html",
+      "owner_approved_live_edit": true,
+      "reason": "تکمیل لینک‌سازی متقابل ۴لایه (استان گیلان + شهرستان والد + هم‌خوشه‌ها بدون تکرار مقصد) در جاذبهٔ lahijan-ahrar-cable-car (تأیید مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 5753,
+      "content_file": "tools/wp-agent/outbox/20261129-gilan-wave1/olsablangah-masal.html",
+      "owner_approved_live_edit": true,
+      "reason": "تکمیل لینک‌سازی متقابل ۴لایه (استان گیلان + شهرستان والد + هم‌خوشه‌ها بدون تکرار مقصد) در جاذبهٔ olsablangah-masal (تأیید مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 5756,
+      "content_file": "tools/wp-agent/outbox/20261129-gilan-wave1/laton-waterfall-astara.html",
+      "owner_approved_live_edit": true,
+      "reason": "تکمیل لینک‌سازی متقابل ۴لایه (استان گیلان + شهرستان والد + هم‌خوشه‌ها بدون تکرار مقصد) در جاذبهٔ laton-waterfall-astara (تأیید مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "update",
+      "id": 5759,
+      "content_file": "tools/wp-agent/outbox/20261129-gilan-wave1/rudkhan-castle-fuman.html",
+      "owner_approved_live_edit": true,
+      "reason": "تکمیل لینک‌سازی متقابل ۴لایه (استان گیلان + شهرستان والد + هم‌خوشه‌ها بدون تکرار مقصد) در جاذبهٔ rudkhan-castle-fuman (تأیید مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        414,
+        453,
+        454,
+        455,
+        458,
+        461,
+        462,
+        463,
+        466,
+        2630
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/attraction/subatan-talesh/",
+        "/attraction/gisoum-beach-talesh/",
+        "/attraction/damash-rudbar/",
+        "/attraction/vistan-lake-rudbar/",
+        "/province/gilan/",
+        "/city/talesh/",
+        "/city/rudbar/",
+        "/city/rasht/",
+        "/city/bandar-e-anzali/",
+        "/city/lahijan/",
+        "/city/masal/",
+        "/city/astara/",
+        "/city/fuman/",
+        "/attraction/olsablangah-masal/",
+        "/attraction/heyran-pass-astara/",
+        "/attraction/anzali-international-wetland-guide/"
+      ]
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "publish",
+      "per-page": 100
+    }
+  ]
+}
