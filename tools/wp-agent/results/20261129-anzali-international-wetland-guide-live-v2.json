@@ -1,0 +1,146 @@
+{
+  "job": "tools/wp-agent/jobs/20261129-anzali-international-wetland-guide-live-v2.json",
+  "started_utc": "2026-11-29T01:12:26+00:00",
+  "note": "«anzali-international-wetland-guide» (۲۳۳۱) — مرحلهٔ دوم انتشار (پس از اجرای fea-…-live.json که فقط تصویر شاخص را تنظیم کرد و به‌خاطر فیلتر FOREIGN در همان‌جا متوقف شد؛ هیچ نوشتن متنی انجام نشد). این کار: جانشینی متن زنده با نسخهٔ پاک‌شده (پشتیبان قبل از تغییر) ← probe؛ rollback_on_fail در صورت ناسالم‌بودن صفحه.",
+  "ok": true,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.24.27",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-11-29T01:12:28+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "update",
+      "result": {
+        "id": 2331,
+        "backup_id": 5672,
+        "status": "publish",
+        "modified_gmt": "2026-11-29 01:12:30",
+        "changed": {
+          "fields": [
+            "post_content",
+            "post_excerpt"
+          ],
+          "meta": [
+            "sa_seo_title",
+            "sa_seo_description",
+            "sa_focus_keyword",
+            "sa_address",
+            "sa_best_time",
+            "sa_visit_duration",
+            "sa_opening_hours",
+            "sa_ticket_price",
+            "sa_latitude",
+            "sa_longitude",
+            "sa_faq"
+          ],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 3,
+      "cmd": "probe",
+      "result": {
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/attraction/anzali-international-wetland-guide/",
+            "status": 200,
+            "ms": 1390,
+            "location": "",
+            "cache": "miss",
+            "content_type": "text/html; charset=UTF-8",
+            "title": "تالاب انزلی | راهنمای قایق‌سواری، نیلوفر و پرنده‌نگری",
+            "robots": "max-image-preview:large, index, follow, max-snippet:-1, max-video-preview:-1",
+            "canonical": "https://sarzaminaryan.ir/attraction/anzali-international-wetland-guide/",
+            "desc": "تالاب بین‌المللی انزلی با ۲۰ هزار هکتار پهنه آبی، نیلوفرهای مردابی و بیش از ۱۰۰ گونه پرنده؛ راهنمای مسیر، فصل نیلوفر، قایق‌سواری و پرنده‌نگری.",
+            "h1": 1,
+            "og": {
+              "og:locale": "fa_IR",
+              "og:type": "place",
+              "og:site_name": "سرزمین آریان",
+              "og:title": "تالاب انزلی؛ جنگل شناور روی آب و بهشت پرندگان مهاجر",
+              "og:description": "راهنمای سفر به تالاب انزلی: مسیر دسترسی از رشت و تهران، فصل گل لاله مردابی، بهترین زمان پرنده‌نگری، اسکله‌های قایق‌سواری و نکات محیط‌زیستی.",
+              "og:url": "https://sarzaminaryan.ir/attraction/anzali-international-wetland-guide/",
+              "og:image": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8aad8a7d984d8a7d8a8-d8a8db8cd986d8a7d984d985d984d984db8c-d8a7d986d8b2d984db8c-7cdbaa.webp",
+              "og:image:width": "800",
+              "og:image:height": "600",
+              "og:image:alt": "تالاب انزلی؛ جنگل شناور روی آب و بهشت پرندگان مهاجر",
+              "twitter:card": "summary_large_image",
+              "twitter:title": "تالاب انزلی؛ جنگل شناور روی آب و بهشت پرندگان مهاجر"
+            },
+            "county_cover_figures": 0,
+            "county_cover_images": 0,
+            "county_cover_image_srcs": [],
+            "photo_spotlight": 0,
+            "photo_spotlight_credits": 0,
+            "photo_strip_tiles": 0,
+            "photo_strip_credits": 0,
+            "county_gallery": 0,
+            "county_gallery_slides": 0,
+            "county_zoom_frames": 0,
+            "county_accordions": 1,
+            "county_accordions_open": 0,
+            "county_accordion_summaries": 1,
+            "photo_credit_texts": [],
+            "experience_block": 0,
+            "experience_facts": 0,
+            "experience_seasons": 0,
+            "experience_places": 0,
+            "experience_tips": 0,
+            "identity_cells": 0,
+            "identity_fold_buttons": 0,
+            "traveller_h3": 0,
+            "traveller_h4": 0,
+            "traveller_numbered": 0,
+            "jsonld": [
+              "AdministrativeArea",
+              "BreadcrumbList",
+              "GeoCoordinates",
+              "ImageObject",
+              "ListItem",
+              "Organization",
+              "PostalAddress",
+              "TouristAttraction",
+              "WebSite"
+            ],
+            "jsonld_images": [
+              "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8aad8a7d984d8a7d8a8-d8a8db8cd986d8a7d984d985d984d984db8c-d8a7d986d8b2d984db8c-7cdbaa.webp"
+            ],
+            "map_iframes": 0,
+            "map_frame_buttons": 0,
+            "map_coords": false,
+            "og_image_fetch": {
+              "status": 200,
+              "type": "image/webp",
+              "bytes": 88854,
+              "width": 0,
+              "height": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "finished_utc": "2026-11-29T01:12:34+00:00"
+}
