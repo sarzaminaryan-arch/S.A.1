@@ -1,0 +1,13 @@
+{
+  "note": "واردسازی تصویر شاخص ارسالی مالک (sa-archive، WebP چهار‌به‌سه ۹۴٫۴ کیلوبایت) برای سورتمه ریلی تالش (شهرستان ۴۵۴) پیش از انتشار — با دستور صریح مالک ۲۰۲۶-۱۱-۲۹.",
+  "rollback_on_fail": false,
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "photos-import",
+      "batch": "tools/photos/20261129-talesh-rail-sled-photo.json"
+    }
+  ]
+}
