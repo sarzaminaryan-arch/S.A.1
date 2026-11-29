@@ -43,3 +43,22 @@
 - **جمکران:** مالک خودش پست 5686 را trash کرد چون نمی‌خواهد «مکان مذهبی تبلیغ بشه تو سایت» — انتشار مجدد یا بازگردانی انجام نمی‌شود؛ پیوست 5714 بدون تخصیص می‌ماند.
 - **اصفهان trio** (ali-qapu 5677، chehel-sotoon 5680، naqsh 2354): بدون پیوست تصویری می‌مانند (مالک: «نادیده بگیر»)؛ import با city_id=153 در /photos/import رد شد.
 - «سایر مکان‌های مذهبی»: مالک هنوز تصمیم نگرفته؛ هیچ اتصاف اضافی لمس نشد (از جمله sheikh-safi-ardabil 5698 که فقط تصویر شاخصش تنظیم شده است).
+
+## ۲۰۲۶-۱۱-۲۹ — موج ۱ جاذبه‌های گیلان (۱۰ جاذبهٔ جدید با تصویر شاخص مجوزدار پیش از انتشار)
+- **تأیید مالک (`approve_all_10`):** وارد کردن ۲ عکس آزاد جدید از ویکی‌انبار پیش از انتشار، انتشار هر ۱۰ جاذبهٔ موج ۱ گیلان با تصویر شاخص اختصاصی، و نگه‌داشتن `avishu-cave-masal` تا پیدا شدن عکس با مجوز آزاد (شمارهٔ ۱۰ موج به `rudkhan-castle-fuman` رسید).
+- **گام ۱ — وارد کردن عکس‌های مجوزدار جدید** (`tools/photos/20261129-gilan-wave1-photos.json` ← کار `tools/wp-agent/jobs/20261129-gilan-wave1-photos-import.json`، PR `#218`، اجرای `46249763616`، نتیجه: `tools/photos/results/20261129-gilan-wave1-photos.json`):
+  - `lahijan-ahrar-cable-car` («تله‌کابین احرار لاهیجان»، شهرستان `455`) ← پیوست **`5730`** (`CC BY 3.0`، عکاس `Nikpay`)
+  - `olsablangah-masal` («ییلاق اولسبلنگاه ماسال»، شهرستان `466`) ← پیوست **`5731`** (`CC BY-SA 4.0`، عکاس `Rasool abbasi17`)
+  - `refused: []` · `failed: []` (۸ تصویر دیگر از پیش در بستهٔ تمیز `20261127-attractions-featured-c` وارد شده بودند: `5651, 5656, 5658, 5659, 5660, 5661, 5662, 5663`).
+- **گام ۲ — انتشار زندهٔ هر ۱۰ جاذبه با `_thumbnail_id` متصل در پیش‌نویس** (بستهٔ `tools/wp-agent/outbox/20261129-gilan-wave1/`، کار `tools/wp-agent/jobs/20261129-gilan-wave1-publish.json`، PR `#219`، اجرای `46250801665`، نتیجه: `tools/wp-agent/results/20261129-gilan-wave1-publish.json`، `ok: true`):
+  1. `rasht-municipality-square` — پست **`5732`** · پشتیبان `5733` · تصویر شاخص `5659` · probe `200` (`index, follow`, WebP `27.5 KB`)
+  2. `saravan-forest-park-rasht` — پست **`5735`** · پشتیبان `5736` · تصویر شاخص `5662` · probe `200` (`index, follow`, WebP `97.5 KB`)
+  3. `saqalaksar-lake-rasht` — پست **`5738`** · پشتیبان `5739` · تصویر شاخص `5661` · probe `200` (`index, follow`, WebP `37.2 KB`)
+  4. `rasht-grand-bazaar` — پست **`5741`** · پشتیبان `5742` · تصویر شاخص `5658` · probe `200` (`index, follow`, WebP `88.3 KB`)
+  5. `anzali-palace-military-museum` — پست **`5744`** · پشتیبان `5745` · تصویر شاخص `5651` · probe `200` (`index, follow`, WebP `99.0 KB`)
+  6. `sheytan-kooh-lahijan` — پست **`5747`** · پشتیبان `5748` · تصویر شاخص `5663` · probe `200` (`index, follow`, WebP `87.7 KB`)
+  7. `lahijan-ahrar-cable-car` — پست **`5750`** · پشتیبان `5751` · تصویر شاخص `5730` · probe `200` (`index, follow`, WebP `25.5 KB`)
+  8. `olsablangah-masal` — پست **`5753`** · پشتیبان `5754` · تصویر شاخص `5731` · probe `200` (`index, follow`, WebP `61.4 KB`)
+  9. `laton-waterfall-astara` — پست **`5756`** · پشتیبان `5757` · تصویر شاخص `5656` · probe `200` (`index, follow`, WebP `96.1 KB`)
+  10. `rudkhan-castle-fuman` — پست **`5759`** · پشتیبان `5760` · تصویر شاخص `5660` · probe `200` (`index, follow`, WebP `91.1 KB`)
+- **وضعیت کل گیلان پس از موج ۱:** ۱۵ جاذبهٔ گیلان روی سایت زنده است (`2331, 5689, 5692, 5695` + صفحهٔ قدیمی `masouleh` + ده پست `5732..5759`)؛ کل جاذبه‌های منتشرشدهٔ سایت به **`77`** رسید. از پیش‌نویس‌های گیلان `avishu-cave-masal` به‌علت نبود عکس آزاد متوقف است و ۵ پیش‌نویس دیگر (`subatan-talesh`, `gisoum-beach-talesh`, `talesh-rail-sled`, `damash-rudbar`, `vistan-lake-rudbar`) برای موج ۲ گیلان آماده‌اند.
