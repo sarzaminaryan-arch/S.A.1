@@ -9,7 +9,7 @@ roadmap:
   branch_index: 1
   branch_status_before: stub_outbox
   note: "بازنویسی کامل بالای ۱۲۰۰ واژه از استاب قدیمی با عکس آزاد ویکی‌انبار (Ninara, CC BY 2.0)."
-featured_image_wp_id: null
+featured_image_wp_id: 5822
 slug: khayyam-tomb
 city_slug: neyshabur
 sa_city_id: "64"

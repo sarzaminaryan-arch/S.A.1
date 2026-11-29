@@ -1,0 +1,158 @@
+{
+  "note": "انتشار ۷ جاذبهٔ استان ۲ (خراسان رضوی — مشهد ۶۳ و نیشابور ۶۴) با تصاویر شاخص WebP واردشده (۵۸۱۸ تا ۵۸۲۴) + تکمیل لینک‌سازی ۴لایه با صفحهٔ استان خراسان رضوی (۵۰) + پاک‌سازی کش [50, 63, 64] — دستور صریح مالک ۲۰۲۶-۱۱-۲۹.",
+  "rollback_on_fail": true,
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "ferdowsi-tomb",
+      "upsert-slug": true,
+      "title": "آرامگاه فردوسی در توس. مکعب سپید شاهنامه و باغ فرهنگ ایران در شمال‌غرب مشهد",
+      "excerpt": "راهنمای کامل بازدید از آرامگاه فردوسی در شهر توس مشهد: معماری کریم طاهرزاده بهزاد و هوشنگ سیحون، موزه توس، مزار شجریان و اخوان ثالث، ساعت کار و مسیر.",
+      "meta-file": "tools/wp-agent/outbox/20261129-razavi-khorasan/ferdowsi-tomb.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-razavi-khorasan/ferdowsi-tomb.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "ferdowsi-tomb",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "koohsangi-park",
+      "upsert-slug": true,
+      "title": "پارک کوهسنگی مشهد. پیوند صخره‌های گرانیتی، حوض فیروزه‌ای و بام دید شهر",
+      "excerpt": "راهنمای کامل بازدید از پارک کوهسنگی مشهد: صخره‌های گرانیتی، بام دید شهر، موزه بزرگ خراسان، مسیر مترو ایستگاه کوهسنگی، ساعت کار و نکات بازدید.",
+      "meta-file": "tools/wp-agent/outbox/20261129-razavi-khorasan/koohsangi-park.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-razavi-khorasan/koohsangi-park.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "koohsangi-park",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "torqabeh",
+      "upsert-slug": true,
+      "title": "ییلاق طرقبه. باغ‌دره‌های خنک بینالود، بند گلستان و روستای پلکانی کنگ در غرب مشهد",
+      "excerpt": "راهنمای کامل سفر به ییلاق طرقبه در غرب مشهد: بند گلستان، چالیدره، دره جاغرق، روستای پلکانی کنگ، بازار بعثت، مسیر مترو و بهترین فصل بازدید.",
+      "meta-file": "tools/wp-agent/outbox/20261129-razavi-khorasan/torqabeh.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-razavi-khorasan/torqabeh.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "torqabeh",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "shandiz",
+      "upsert-slug": true,
+      "title": "ییلاق شاندیز. روددره‌های خنک ابرده و زشک و خاستگاه شیشلیک ایران در غرب مشهد",
+      "excerpt": "راهنمای کامل سفر به ییلاق شاندیز در غرب مشهد: محور رودخانه‌ای ابرده و زشک، پارک جنگلی، چنار کهنسال، مهارت پخت شیشلیک ثبت ملی و مسیر دسترسی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-razavi-khorasan/shandiz.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-razavi-khorasan/shandiz.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "shandiz",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "khayyam-tomb",
+      "upsert-slug": true,
+      "title": "آرامگاه خیام نیشابوری. هندسهٔ ستاره‌ها و رباعی بر فراز باغ شکوفه‌های نیشابور",
+      "excerpt": "راهنمای کامل بازدید از آرامگاه خیام نیشابوری: راز معماری برج ۲۲ متری هوشنگ سیحون، کتیبه‌های شکسته نستعلیق، باغ زردآلو، ساعت کار و مسیر دسترسی.",
+      "meta-file": "tools/wp-agent/outbox/20261129-razavi-khorasan/khayyam-tomb.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-razavi-khorasan/khayyam-tomb.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "khayyam-tomb",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "attar-tomb",
+      "upsert-slug": true,
+      "title": "آرامگاه عطار نیشابوری. گنبد فیروزه‌ای سرایندهٔ منطق‌الطیر در همسایگی کمال‌الملک",
+      "excerpt": "راهنمای کامل بازدید از آرامگاه عطار نیشابوری: بقعه هشت‌ضلعی تیموری، هم‌جواری با آرامگاه کمال‌الملک و پرویز مشکاتیان، شادیاخ، ساعت کار و مسیر.",
+      "meta-file": "tools/wp-agent/outbox/20261129-razavi-khorasan/attar-tomb.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-razavi-khorasan/attar-tomb.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "attar-tomb",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "draft",
+      "type": "attraction",
+      "slug": "wooden-village-neyshabur",
+      "upsert-slug": true,
+      "title": "دهکده چوبین نیشابور. مسجد تمام‌چوبی ضدزلزله و روستای احیاشده در دشت خراسان",
+      "excerpt": "راهنمای کامل بازدید از دهکده چوبین نیشابور در روستای محمدآباد آقازاده: مسجد تمام‌چوبی مقاوم تا ۸ ریشتر اثر مهندس حمید مجتهدی، مسیر دسترسی و ساعت کار.",
+      "meta-file": "tools/wp-agent/outbox/20261129-razavi-khorasan/wooden-village-neyshabur.meta.json",
+      "content-file": "tools/wp-agent/outbox/20261129-razavi-khorasan/wooden-village-neyshabur.html"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "attraction",
+      "slug": "wooden-village-neyshabur",
+      "owner-approved-publish": true
+    },
+    {
+      "cmd": "update",
+      "id": 50,
+      "content_file": "tools/wp-agent/outbox/20261123-province-razavi-khorasan-50/razavi-khorasan-50.html",
+      "owner_approved_live_edit": true,
+      "reason": "افزودن پیوندهای متقابل ۴لایه به ۷ جاذبهٔ تازهٔ مشهد و نیشابور و ۲ شهرستان قطب در صفحهٔ استان خراسان رضوی (تأیید مالک ۱۴۰۵/۰۹/۰۸)"
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        50,
+        63,
+        64
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/attraction/ferdowsi-tomb/",
+        "/attraction/koohsangi-park/",
+        "/attraction/torqabeh/",
+        "/attraction/shandiz/",
+        "/attraction/khayyam-tomb/",
+        "/attraction/attar-tomb/",
+        "/attraction/wooden-village-neyshabur/",
+        "/attraction/qasem-anvar-shrine/",
+        "/city/mashhad/",
+        "/city/neyshabur/",
+        "/province/razavi-khorasan/"
+      ]
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "publish",
+      "per-page": 100
+    }
+  ]
+}

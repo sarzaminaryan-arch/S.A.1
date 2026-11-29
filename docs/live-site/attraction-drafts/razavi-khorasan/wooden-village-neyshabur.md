@@ -9,7 +9,7 @@ roadmap:
   branch_index: 3
   branch_status_before: stub_outbox
   note: "بازنویسی کامل بالای ۱۲۰۰ واژه از استاب قدیمی با عکس آزاد ویکی‌انبار (آرمین, CC0 1.0)."
-featured_image_wp_id: null
+featured_image_wp_id: 5824
 slug: wooden-village-neyshabur
 city_slug: neyshabur
 sa_city_id: "64"
