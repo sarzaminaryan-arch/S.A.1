@@ -1,0 +1,54 @@
+{
+  "job": "tools/wp-agent/jobs/20261129-talesh-rail-sled-photo-import.json",
+  "started_utc": "2026-11-29T12:46:47+00:00",
+  "note": "واردسازی تصویر شاخص ارسالی مالک (sa-archive، WebP چهار‌به‌سه ۹۴٫۴ کیلوبایت) برای سورتمه ریلی تالش (شهرستان ۴۵۴) پیش از انتشار — با دستور صریح مالک ۲۰۲۶-۱۱-۲۹.",
+  "ok": true,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.24.28",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-11-29T12:46:48+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "photos-import",
+      "result": {
+        "batch": "20261129-talesh-rail-sled-photo",
+        "note": "پروندهٔ ارسالی مالک (۲۰۲۶-۱۱-۲۹): نمای هوایی سورتمه ریلی تالش در پارک جنگلی سیاهداران هشتپر با کد مجوز sa-archive («بایگانی سرزمین آریان — ارسالی مالک»)، کادر چهار‌به‌سه WebP زیر ۱۰۰ کیلوبایت (۹۴٬۴۴۶ بایت).",
+        "imported": [
+          {
+            "place": "سورتمه ریلی تالش",
+            "id": 5806,
+            "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8b3d988d8b1d8aad985d987-d8b1db8cd984db8c-d8aad8a7d984d8b4-876620.webp",
+            "owner_file": "tools/photos/files/talesh-rail-sled.webp",
+            "bytes_sent": 94446,
+            "mime_sent": "image/webp"
+          }
+        ],
+        "reused": [],
+        "refused": [],
+        "failed": []
+      }
+    }
+  ],
+  "finished_utc": "2026-11-29T12:46:51+00:00"
+}
