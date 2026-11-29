@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/koohsangi-park/#place",
+      "name": "پارک کوهسنگی مشهد",
+      "url": "https://sarzaminaryan.ir/attraction/koohsangi-park/",
+      "description": "راهنمای کامل بازدید از پارک کوهسنگی مشهد: صخره‌های گرانیتی، بام دید شهر، موزه بزرگ خراسان، مسیر مترو ایستگاه کوهسنگی، ساعت کار و نکات بازدید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#63"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان خراسان رضوی، شهر مشهد، منطقهٔ ۸، انتهای خیابان کوهسنگی، بوستان کوهسنگی مشهد",
+        "addressCountry": "IR"
+      },
+      "openingHours": "محوطهٔ بوستان کوهسنگی به صورت شبانه‌روزی باز است؛ موزهٔ بزرگ خراسان و بخش‌های تفریحی ساعت کاری اداری و عصرگاهی جداگانه دارند",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 36.2797,
+        "longitude": 59.5642
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/koohsangi-park/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "چطور با مترو به پارک کوهسنگی مشهد بروم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "با خط دو قطار شهری مشهد به سمت انتهای جنوبی خط حرکت کن و در ایستگاه پایانی کوهسنگی پیاده شو که دقیقاً در نزدیکی ورودی اصلی بوستان قرار دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا ورود به پارک کوهسنگی مشهد هزینه دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ورود پیاده به محوطهٔ بوستان کوهسنگی در تمام شبانه‌روز رایگان است و تنها استفاده از پارکینگ خودرو، شهربازی و بازدید از موزهٔ بزرگ خراسان مستلزم پرداخت هزینه است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "موزهٔ بزرگ خراسان در کدام بخش پارک کوهسنگی قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ساختمان دوازده‌طبقهٔ موزهٔ بزرگ خراسان با معماری الهام‌گرفته از عمارت خورشید کلات در بخش شرقی مجموعهٔ کوهسنگی واقع شده است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چرا این بوستان به نام کوهسنگی شهرت یافته است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "به سبب قرار گرفتن بوستان در میان دو تودهٔ صخره‌ای کله‌قندی از جنس سنگ گرانیت سخت که دنبالهٔ رشته‌کوه بینالود در جنوب‌غرب شهر مشهد هستند، این نام بر آن مانده است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین ساعت بازدید از پارک کوهسنگی در فصل تابستان چه زمانی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در تابستان از یک ساعت پیش از غروب آفتاب تا نیمه‌شب بهترین زمان است، زیرا گرمای سنگ‌های گرانیتی فروکش می‌کند و نورپردازی حوض بزرگ و نمای شبانهٔ شهر روشن می‌شود."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/razavi-khorasan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "koohsangi-park",
+          "item": "https://sarzaminaryan.ir/attraction/koohsangi-park/"
+        }
+      ]
+    }
+  ]
+}

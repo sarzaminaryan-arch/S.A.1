@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/haft-hooz-park/#place",
+      "name": "پارک طبیعی هفت‌حوض",
+      "url": "https://sarzaminaryan.ir/attraction/haft-hooz-park/",
+      "description": "راهنمای کامل بازدید از پارک طبیعی هفت‌حوض در کوه‌های خلج مشهد: نحوه پیدایش هفت حوضچه آهکی، مسیر دسترسی شهرک سیدی، میزان پیاده‌روی و نکات ایمنی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#63"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان خراسان رضوی، ۷ کیلومتری جنوب‌شرق مشهد، انتهای شهرک سیدی (کوی قائم)، جادهٔ خلج، بوستان طبیعی هفت‌حوض مشهد",
+        "addressCountry": "IR"
+      },
+      "openingHours": "دسترسی به بوستان طبیعی و مسیر کوه‌پیمایی شبانه‌روزی است، اما بازدید فقط در روشنایی روز از طلوع تا پیش از غروب آفتاب توصیه می‌شود",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 36.2089,
+        "longitude": 59.6478
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/haft-hooz-park/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "پارک طبیعی هفت‌حوض مشهد کجاست و چقدر با شهر فاصله دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "این بوستان طبیعی در هفت کیلومتری جنوب‌شرق مشهد، پس از شهرک سیدی و در میانهٔ کوه‌های خلج واقع شده است و از مرکز شهر حدود سی دقیقه با خودرو تا پارکینگ ورودی راه است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چرا این منطقه به هفت‌حوض شهرت پیدا کرده است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "به سبب وجود هفت حوضچهٔ سنگی و طبیعی پشت‌سرهم که طی هزاران سال بر اثر انحلال سنگ‌های آهکی و ریزش آب باران و سیلاب‌های فصلی در کف دره تراشیده شده‌اند و آب از حوضچهٔ بالایی به پایینی سرازیر می‌شود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "برای رسیدن به حوضچه‌های هفت‌حوض چقدر پیاده‌روی لازم است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "پس از پارک کردن خودرو در انتهای جادهٔ آسفالت بوستان کمر مقبوله و ورودی هفت‌حوض، حدود دو کیلومتر پیاده‌روی ملایم تا نیمه‌سنگین (نزدیک به سی تا چهل‌وپنج دقیقه) در مسیر مال‌رو و سنگی دره تا رسیدن به حوضچه‌های اصلی در پیش داری."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "در چه فصلی حوضچه‌های هفت‌حوض مشهد پرآب هستند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "جریان آب هفت‌حوض فصلی و وابسته به بارندگی است؛ از اواخر زمستان تا نیمهٔ اردیبهشت پس از بارش‌های بهاری حوضچه‌ها پرآب و سرریز هستند و در تابستان خشک و کم‌آب می‌شوند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا پارک طبیعی هفت‌حوض برای ویلچر یا کالسکه مناسب است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "محوطهٔ استراحتگاهی ابتدای ورودی آسفالت است، اما مسیر دوکیلومتری داخل تنگه تا خود حوضچه‌های سنگی ناهموار و صخره‌ای است و برای ویلچر، کالسکه و سالمندان کم‌توان مناسب نیست."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/razavi-khorasan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "haft-hooz-park",
+          "item": "https://sarzaminaryan.ir/attraction/haft-hooz-park/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/ferdowsi-tomb/#place",
+      "name": "آرامگاه فردوسی",
+      "url": "https://sarzaminaryan.ir/attraction/ferdowsi-tomb/",
+      "description": "راهنمای کامل بازدید از آرامگاه فردوسی در شهر توس مشهد: معماری کریم طاهرزاده بهزاد و هوشنگ سیحون، موزه توس، مزار شجریان و اخوان ثالث، ساعت کار و مسیر.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#63"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان خراسان رضوی، ۲۰ کیلومتری شمال‌غرب مشهد، بزرگراه مشهد به قوچان، سه‌راهی فردوسی، انتهای بلوار بهارستان، آرامگاه حکیم ابوالقاسم فردوسی",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه از ساعت ۸ یا ۹ صبح تا ۱۷ در پاییز و زمستان و تا ۱۹ یا ۲۰ در بهار و تابستان؛ در روزهای تعطیل رسمی پیش از حرکت استعلام کن",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 36.4861,
+        "longitude": 59.5175
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/ferdowsi-tomb/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "فاصلهٔ آرامگاه فردوسی در توس تا مرکز شهر مشهد چقدر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "این مجموعه در شهر تاریخی توس و در فاصلهٔ حدود بیست کیلومتری شمال‌غرب مشهد قرار دارد و طی مسیر با خودرو حدود سی تا چهل دقیقه زمان می‌برد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "معمار بنای کنونی آرامگاه فردوسی چه کسی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "طرح اولیهٔ بنا اثر کریم طاهرزاده بهزاد با نظارت اجرایی حسین لرزاده در سال ۱۳۱۳ خورشیدی ساخته شد و در سال ۱۳۴۷ خورشیدی هوشنگ سیحون آن را با زیربنایی مقاوم و تالار زیرین مزار بازطراحی و بازسازی کرد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا آرامگاه محمدرضا شجریان و مهدی اخوان ثالث در همین مجموعه قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ مزار مهدی اخوان ثالث شاعر معاصر خراسانی و آرامگاه استاد محمدرضا شجریان خسرو آواز ایران در محوطهٔ باغ آرامگاه فردوسی جای گرفته‌اند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "در موزهٔ توس کنار آرامگاه فردوسی چه اشیایی نمایش داده می‌شود؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در چهار بخش موزهٔ توس سفالینه‌ها و سکه‌های مکشوفه از دشت توس، سازوبرگ‌های رزمی ایران کهن، نسخه‌های خطی شاهنامه و تابلوهای نقاشی قهوه‌خانه‌ای به نمایش گذاشته شده‌اند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چطور با حمل‌ونقل عمومی از مشهد به آرامگاه فردوسی بروم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "با خط یک یا دو قطار شهری مشهد تا پایانهٔ غدیر یا میدان فردوسی برو و از پایانهٔ اتوبوس‌رانی فردوسی سوار اتوبوس‌های خط ۲۰۲ به مقصد شهر توس و بلوار بهارستان شو."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/razavi-khorasan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ferdowsi-tomb",
+          "item": "https://sarzaminaryan.ir/attraction/ferdowsi-tomb/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/wooden-village-neyshabur/#place",
+      "name": "دهکده چوبین نیشابور",
+      "url": "https://sarzaminaryan.ir/attraction/wooden-village-neyshabur/",
+      "description": "راهنمای کامل بازدید از دهکده چوبین نیشابور در روستای محمدآباد آقازاده: مسجد تمام‌چوبی مقاوم تا ۸ ریشتر اثر مهندس حمید مجتهدی، مسیر دسترسی و ساعت کار.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#64"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان خراسان رضوی، شهرستان نیشابور، ۱۵ کیلومتری جنوب‌شرق نیشابور، انتهای بلوار شهدا، جادهٔ تقی‌آباد، روستای محمدآباد آقازاده، دهکده چوبین نیشابور",
+        "addressCountry": "IR"
+      },
+      "openingHours": "معمولاً همه‌روزه از حدود ۸ یا ۹ صبح تا غروب و در بهار و تابستان تا حدود ۲۰ یا ۲۱ شب؛ پیش از حرکت در روزهای غیرتعطیل زمستانی استعلام کن",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 36.1206,
+        "longitude": 58.8842
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/wooden-village-neyshabur/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "دهکده چوبین نیشابور در کجا قرار دارد و فاصله‌اش با شهر چقدر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "این مجموعه در روستای محمدآباد آقازاده در حدود پانزده کیلومتری جنوب‌شرق شهر نیشابور واقع شده است و از مرکز شهر حدود بیست دقیقه با خودرو فاصله دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "طراح و سازندهٔ دهکده و مسجد چوبی نیشابور چه کسی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "مهندس حمید مجتهدی، دانش‌آموختهٔ مهندسی عمران و از نوادگان آخوند ملا محمدکاظم خراسانی، برای احیای ملک متروک پدری خود این مجموعهٔ تمام‌چوبی را بر پایهٔ اصول مهندسی زلزله طراحی و اجرا کرد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "مسجد چوبی نیشابور چگونه در برابر زلزله و موریانه مقاوم شده است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "مسجد چوبی به شکل کشتی وارونه با اتصال قاب‌های سبک چوبی طراحی شده تا زمین‌لرزه‌ای تا قدرت هشت ریشتر را تحمل کند و برای جلوگیری از نفوذ موریانه در خاک منطقه نیز چوب‌ها با مواد عایق و اشباع ویژه محافظت شده‌اند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "به جز مسجد چوبی چه بناهای دیگری در دهکده چوبین وجود دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "کتابخانه و موزهٔ دوطبقهٔ چوبی، خانهٔ چوبی مهندس مجتهدی، رستوران و چای‌خانهٔ چوبی، نانوایی سنتی، فروشگاه صنایع‌دستی، آلاچیق‌ها و ۲۰۰ هکتار مزرعه و باغ پیرامونی بخش‌های دیگر این مجموعه هستند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "در ساخت مسجد و بناهای دهکده چوبین از چه درختانی استفاده شده است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "چوب درختان بومی و پرورشی منطقه همچون کاج، سپیدار، زبان‌گنجشک، گردو، توت و گیلاس به تفکیک مقاومت و نقش تزئینی در اسکلت، دیواره‌ها، محراب و کتیبه‌های مجموعه به کار رفته‌اند."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/razavi-khorasan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "wooden-village-neyshabur",
+          "item": "https://sarzaminaryan.ir/attraction/wooden-village-neyshabur/"
+        }
+      ]
+    }
+  ]
+}
