@@ -3,7 +3,7 @@ Contributors: mrlak
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.24.28
+Stable tag: 2.25.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: rtl-language-support, custom-menu, custom-logo, featured-images, translation-ready, accessibility-ready
@@ -37,6 +37,9 @@ Tags: rtl-language-support, custom-menu, custom-logo, featured-images, translati
 3. توکن داخل قالب یا بسته‌های انتشار قرار نمی‌گیرد. هر نصب وردپرس باید توکن دسترسی خودش را تنظیم کند.
 
 == Changelog ==
+
+= 2.25.0 — 1405-09-08 (2026-11-29) =
+* پالت 60·30·10 در کل سایت: 60٪ کرم #F4F0E6 (سطح‌ها)، 30٪ سرمه‌ای #2A4262 (متن/خطوط/هدر/فوتر/دشبورد تیره)، 10٪ قرمز کالابریا #F03F2B (CTA/نشان؛ هاور #D83420). سه پالت قدیمی یکپارچه شدند؛ «شناسنامه»های province/county/attraction یک ظاهر واحد گرفتند؛ معنایی سبز/قرمز فرم‌ها و legacy/ دستنخورده. نسخه‌های Version / SA_CHILD_VERSION / Stable tag هم‌زمان = 2.25.0. نصب فقط پس از پشتیبان تازهٔ UpdraftPlus (OWNER-NOTES §4-b).
 
 = 2.22.109 — 1405-08-26 (2026-11-17) =
 * قاعده‌های ظاهری صفحهٔ اول به `.sa-home` محدود شد تا هدر و فوتر قالب مادر دست‌نخورده بمانند.

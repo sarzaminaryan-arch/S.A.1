@@ -10,12 +10,18 @@
 
 | فایل مرجع (Drive) | نسخهٔ محلی | صفحهٔ سایت | پالت |
 | --- | --- | --- | --- |
-| `صفحه اول.md` | `html/home.html` | صفحهٔ اول (`front-page.php`) | نفتی `#0F5257` + اُخرایی `#C47A2B` + کاغذی `#F8F6F1` |
+| `صفحه اول.md` | `html/home.html` | صفحهٔ اول (`front-page.php`) | نفتی `#0F5257` + اُخرایی `#C47A2B` + کاغذی `#F8F6F1` *(۲.۲۵.۰ به پالت ۶۰·۳۰·۱۰ بازچینش شد)* |
 | `صفحه استان.md` | `html/province.html` | استان (`single-province.php`) | فیروزه‌ای `#0F4C5C` + مسی `#C87D32` + کرم `#FAF9F6` |
 | `شهرستان.md` | `html/county.html` | شهرستان (`single-city.php`) | فیروزه‌ای `#0F4C5C` + مسی `#C87D32` + کرم `#FAF9F6` |
 | `گنجینه دیدنی های ایران.md` | `html/treasure.html` | دیدنی (`single-attraction.php`) | جنگلی `#14533C` + گِلی `#C86D2D` + کرم `#FAF9F6` |
 
 ## انتشار
+
+**جدید — نسخهٔ ۲.۲۵.۰ (۲۰۲۶-۱۱-۲۹ / ۱۴۰۵-۰۹-۰۸):** پالت ۶۰·۳۰·۱۰ در **کل سایت**
+(کرم `#F4F0E6` / سرمه‌ای `#2A4262` / قرمز کالابریا `#F03F2B`؛ هاور `#D83420`) —
+دستور مالک؛ سه پالت بالا دیگر در CSS نیستند و هر سطح سایت روی یک پالت واحد رندر
+می‌شود. جزئیات و نگاشت رنگ: [`OWNER-NOTES.md`](OWNER-NOTES.md) §۴؛ دروازهٔ نصب پس
+از پشتیبان UpdraftPlus: §۴-b. بازگشت فوری همچنان سوئیچ `sa_2026_design` (ROLLBACK §۱).
 
 نسخهٔ منتشرشده: [`sarzaminaryan-child-v2.23.4`](https://github.com/sarzaminaryan-arch/S.A.1/releases/tag/sarzaminaryan-child-v2.23.4)
 (ZIP + SHA-256).

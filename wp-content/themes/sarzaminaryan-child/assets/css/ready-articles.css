@@ -1,9 +1,9 @@
 /* «مقالات آمادهٔ دیدنی‌ها» — admin screen (سرزمین آریان → مقالات آمادهٔ دیدنی‌ها). */
 
 .sa-ready {
-	--sa-navy: #011f3d;
-	--sa-green: #0f5132;
-	--sa-gold: #9b6a16;
+	--sa-navy: #2a4262;
+	--sa-green: #2a4262;
+	--sa-gold: #d83420;
 }
 
 .sa-ready__lead {
@@ -28,7 +28,7 @@
 }
 
 .sa-ready__dot--draft {
-	background: #f0b849;
+	background: #f03f2b;
 }
 
 .sa-ready__dot--published {
@@ -71,7 +71,7 @@
 }
 
 .sa-ready__badge--pending {
-	background: #e0e7ff;
+	background: #e4e0d2;
 	color: #3730a3;
 }
 
@@ -138,7 +138,7 @@
 
 .sa-ready__gate summary {
 	cursor: pointer;
-	color: #9b6a16;
+	color: #d83420;
 }
 
 .sa-ready__gate--blocking summary {

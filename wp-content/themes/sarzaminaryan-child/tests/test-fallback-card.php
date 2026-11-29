@@ -187,8 +187,8 @@ $sa_fc_svg = sa_fallback_card_svg( $sa_fc_a );
 sa_fc_assert( 0 === strpos( $sa_fc_svg, '<?xml' ), 'the card starts with an XML declaration' );
 sa_fc_assert( false !== strpos( $sa_fc_svg, '<svg' ) && false !== strpos( $sa_fc_svg, '</svg>' ), 'the card is an SVG document' );
 sa_fc_assert( false !== strpos( $sa_fc_svg, 'width="1200"' ) && false !== strpos( $sa_fc_svg, 'height="630"' ), 'the card is 1200x630 (og:image size)' );
-sa_fc_assert( false !== strpos( $sa_fc_svg, '#0b2a4a' ) || false !== strpos( $sa_fc_svg, '#123f73' ), 'the card uses the site navy' );
-sa_fc_assert( false !== strpos( $sa_fc_svg, '#f6c453' ), 'the card uses the site amber accent' );
+sa_fc_assert( false !== strpos( $sa_fc_svg, '#2a4262' ) || false !== strpos( $sa_fc_svg, '#16233a' ), 'the card uses the 60/30/10 navy' );
+sa_fc_assert( false !== strpos( $sa_fc_svg, '#f03f2b' ), 'the card uses the Calabria red accent' );
 sa_fc_assert( false !== strpos( $sa_fc_svg, 'direction="rtl"' ), 'the card sets right-to-left direction' );
 sa_fc_assert( false !== strpos( $sa_fc_svg, 'aria-label' ), 'the card carries an aria-label' );
 

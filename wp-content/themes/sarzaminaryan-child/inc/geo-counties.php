@@ -985,7 +985,7 @@ function sa_county_coverage_screen() {
 		echo '<td>' . esc_html( sa_fa_digits( $c['missing'] ) ) . '</td>';
 		echo '<td><div class="sa-bar"><span style="width:' . esc_attr( $pct ) . '%"></span></div> ' . esc_html( sa_fa_digits( $pct ) ) . '٪</td>';
 		$dpct = isset( $c['data'] ) ? (int) $c['data'] : 0;
-		echo '<td><div class="sa-bar"><span style="width:' . esc_attr( $dpct ) . '%;background:#2271b1"></span></div> ' . esc_html( sa_fa_digits( $dpct ) ) . '٪</td>';
+		echo '<td><div class="sa-bar"><span style="width:' . esc_attr( $dpct ) . '%;background:#2a4262"></span></div> ' . esc_html( sa_fa_digits( $dpct ) ) . '٪</td>';
 		echo '<td>';
 		if ( $c['missing'] && current_user_can( 'publish_posts' ) ) {
 			echo '<form method="post" style="margin:0">';
@@ -1016,6 +1016,6 @@ function sa_county_coverage_screen() {
 	if ( function_exists( 'sa_county_import_screen' ) ) {
 		sa_county_import_screen();
 	}
-	echo '<style>.sa-bar{display:inline-block;width:120px;height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;vertical-align:middle}.sa-bar span{display:block;height:100%;background:#16a34a}.sa-coverage details{margin:.4rem 0}</style>';
+	echo '<style>.sa-bar{display:inline-block;width:120px;height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;vertical-align:middle}.sa-bar span{display:block;height:100%;background:#2a4262}.sa-coverage details{margin:.4rem 0}</style>';
 	echo '</div>';
 }

@@ -258,11 +258,11 @@ function sa_ready_articles_assets( $hook ) {
 			'nonce'   => wp_create_nonce( 'wp_rest' ),
 			'size'    => array( 'w' => 1200, 'h' => 600 ),
 			'palette' => array(
-				'navy'  => '#011f3d',
-				'green' => '#0f5132',
-				'gold'  => '#9b6a16',
-				'mint'  => '#e8f6ee',
-				'line'  => '#dbe7f0',
+				'navy'  => '#2a4262',
+				'green' => '#3a5378',
+				'gold'  => '#f03f2b',
+				'mint'  => '#ede9dd',
+				'line'  => '#d8d2c4',
 			),
 			'i18n'    => array(
 				'working'  => 'در حال ساخت کارت آبرنگی ۱۲۰۰×۶۰۰…',

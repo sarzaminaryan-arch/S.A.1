@@ -180,20 +180,20 @@ function sa_fallback_card_svg( array $parts ) {
 	foreach ( $lines as $i => $line ) {
 		$y     = $start + ( $i * $npml );
 		$size  = ( 0 === $i ) ? 56 : 48;
-		$text .= '<text x="1110" y="' . $y . '" text-anchor="end" font-size="' . $size . '" font-weight="700" fill="#f7fbff">' . $esc( $line ) . '</text>' . "\n";
+		$text .= '<text x="1110" y="' . $y . '" text-anchor="end" font-size="' . $size . '" font-weight="700" fill="#f4f0e6">' . $esc( $line ) . '</text>' . "\n";
 	}
 	$svg = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
 		. '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="' . $height . '" viewBox="0 0 1200 ' . $height . '" role="img" aria-label="' . $esc( $parts['title'] ) . '">' . "\n"
 		. '<defs><linearGradient id="saBg" x1="0" y1="0" x2="1" y2="1">'
-		. '<stop offset="0" stop-color="#0b2a4a"/><stop offset="0.55" stop-color="#123f73"/><stop offset="1" stop-color="#18558f"/>'
+		. '<stop offset="0" stop-color="#16233a"/><stop offset="0.55" stop-color="#2a4262"/><stop offset="1" stop-color="#3a5378"/>'
 		. '</linearGradient></defs>' . "\n"
 		. '<rect width="1200" height="' . $height . '" rx="0" fill="url(#saBg)"/>' . "\n"
 		. '<g font-family="Vazirmatn, Tahoma, DejaVu Sans, sans-serif" direction="rtl">' . "\n"
-		. '<rect x="1110" y="150" width="90" height="8" rx="4" fill="#f6c453"/>' . "\n"
-		. '<text x="1110" y="205" text-anchor="end" font-size="34" fill="#f6c453">' . $esc( $parts['kicker'] ) . '</text>' . "\n"
+		. '<rect x="1110" y="150" width="90" height="8" rx="4" fill="#f03f2b"/>' . "\n"
+		. '<text x="1110" y="205" text-anchor="end" font-size="34" fill="#f03f2b">' . $esc( $parts['kicker'] ) . '</text>' . "\n"
 		. $text
-		. '<text x="1110" y="560" text-anchor="end" font-size="32" fill="#bdd8f1">' . $esc( $parts['place'] ) . '</text>' . "\n"
-		. '<text x="1110" y="600" text-anchor="end" font-size="26" fill="#8eb9e3">سرزمین آریان</text>' . "\n"
+		. '<text x="1110" y="560" text-anchor="end" font-size="32" fill="#d5d0c2">' . $esc( $parts['place'] ) . '</text>' . "\n"
+		. '<text x="1110" y="600" text-anchor="end" font-size="26" fill="#b7b2a4">سرزمین آریان</text>' . "\n"
 		. '</g>' . "\n"
 		. '</svg>' . "\n";
 	return $svg;
