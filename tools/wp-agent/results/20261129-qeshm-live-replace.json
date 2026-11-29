@@ -1,0 +1,241 @@
+{
+  "job": "tools/wp-agent/jobs/20261129-qeshm-live-replace.json",
+  "started_utc": "2026-11-29T02:54:30+00:00",
+  "note": "جایگزینیِ صفحهٔ زندهٔ درهٔ ستارگان قشم (۲۳۲۵) — تلاش قبلی با شناسهٔ قدیمی ۱۵۰۶ (404، بدون نوشتن) شکست خورد؛ این job با شناسهٔ درست. naqsh (۲۳۵۴) در همان اجرا با پشتیبان 5710 جانشین شد و نیازی به تکرار ندارد. rollback_on_fail هر دو تغییر این job را برمی‌گرداند.",
+  "ok": true,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.24.28",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-11-29T02:54:32+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "update",
+      "result": {
+        "id": 2325,
+        "backup_id": 5718,
+        "status": "publish",
+        "modified_gmt": "2026-11-29 02:54:34",
+        "changed": {
+          "fields": [
+            "post_content",
+            "post_excerpt"
+          ],
+          "meta": [
+            "sa_city_id",
+            "sa_province_id",
+            "sa_attr_area",
+            "sa_address",
+            "sa_best_time",
+            "sa_visit_duration",
+            "sa_suitable_for",
+            "sa_opening_hours",
+            "sa_ticket_price",
+            "sa_elevation",
+            "sa_attraction_age",
+            "sa_access_level",
+            "sa_latitude",
+            "sa_longitude",
+            "sa_last_verified_date",
+            "sa_seo_title",
+            "sa_seo_description",
+            "sa_og_title",
+            "sa_og_description",
+            "sa_focus_keyword",
+            "sa_faq"
+          ],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 3,
+      "cmd": "featured-photo-set",
+      "result": {
+        "id": 2325,
+        "slug": "qeshm-stars-valley-geopark",
+        "attachment_id": 5717,
+        "backup_id": 5720,
+        "modified_gmt": "2026-11-29 02:54:34",
+        "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8afd8b1d987-d8b3d8aad8a7d8b1daafd8a7d986-d982d8b4d985-78569f.webp"
+      }
+    },
+    {
+      "n": 4,
+      "cmd": "probe",
+      "result": {
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/attraction/naqsh-e-jahan-square-isfahan/",
+            "status": 200,
+            "ms": 1161,
+            "location": "",
+            "cache": "miss",
+            "content_type": "text/html; charset=UTF-8",
+            "title": "میدان نقش جهان اصفهان؛ معرفی، مسیر، ساعت بازدید و جاذبه‌ها",
+            "robots": "max-image-preview:large, index, follow, max-snippet:-1, max-video-preview:-1",
+            "canonical": "https://sarzaminaryan.ir/attraction/naqsh-e-jahan-square-isfahan/",
+            "desc": "راهنمای کامل میدان نقش جهان اصفهان: تاریخچهٔ صفوی، بناهای چهار طرف میدان (مسجد امام، شیخ لطف‌الله، عالی‌قاپو، سردر قیصریه)، بهترین زمان عکاسی و نکات",
+            "h1": 1,
+            "og": {
+              "og:locale": "fa_IR",
+              "og:type": "place",
+              "og:site_name": "سرزمین آریان",
+              "og:title": "میدان نقش جهان اصفهان؛ معرفی، مسیر، ساعت بازدید و جاذبه‌ها",
+              "og:description": "راهنمای کامل میدان نقش جهان اصفهان: تاریخچهٔ صفوی، بناهای چهار طرف میدان، بهترین زمان عکاسی و نکات بازدید.",
+              "og:url": "https://sarzaminaryan.ir/attraction/naqsh-e-jahan-square-isfahan/",
+              "og:image": "https://sarzaminaryan.ir/wp-content/uploads/sa-og/attraction-2354-dc8667b233.jpg",
+              "og:image:width": "1200",
+              "og:image:height": "630",
+              "og:image:type": "image/jpeg",
+              "og:image:alt": "میدان نقش جهان اصفهان؛ معرفی، مسیر، ساعت بازدید و جاذبه‌ها",
+              "twitter:card": "summary_large_image",
+              "twitter:title": "میدان نقش جهان اصفهان؛ معرفی، مسیر، ساعت بازدید و جاذبه‌ها"
+            },
+            "county_cover_figures": 0,
+            "county_cover_images": 0,
+            "county_cover_image_srcs": [],
+            "photo_spotlight": 0,
+            "photo_spotlight_credits": 0,
+            "photo_strip_tiles": 0,
+            "photo_strip_credits": 0,
+            "county_gallery": 0,
+            "county_gallery_slides": 0,
+            "county_zoom_frames": 0,
+            "county_accordions": 1,
+            "county_accordions_open": 0,
+            "county_accordion_summaries": 1,
+            "photo_credit_texts": [],
+            "experience_block": 0,
+            "experience_facts": 0,
+            "experience_seasons": 0,
+            "experience_places": 0,
+            "experience_tips": 0,
+            "identity_cells": 0,
+            "identity_fold_buttons": 0,
+            "traveller_h3": 0,
+            "traveller_h4": 0,
+            "traveller_numbered": 0,
+            "jsonld": [
+              "BreadcrumbList",
+              "GeoCoordinates",
+              "ImageObject",
+              "ListItem",
+              "Organization",
+              "PostalAddress",
+              "TouristAttraction",
+              "WebSite"
+            ],
+            "jsonld_images": [],
+            "map_iframes": 0,
+            "map_frame_buttons": 0,
+            "map_coords": false,
+            "og_image_fetch": {
+              "status": 200,
+              "type": "image/jpeg",
+              "bytes": 41262,
+              "width": 1200,
+              "height": 630
+            }
+          },
+          {
+            "url": "https://sarzaminaryan.ir/attraction/qeshm-stars-valley-geopark/",
+            "status": 200,
+            "ms": 1260,
+            "location": "",
+            "cache": "miss",
+            "content_type": "text/html; charset=UTF-8",
+            "title": "دره ستارگان قشم؛ مجسمه‌های فرسایش زمین",
+            "robots": "max-image-preview:large, index, follow, max-snippet:-1, max-video-preview:-1",
+            "canonical": "https://sarzaminaryan.ir/attraction/qeshm-stars-valley-geopark/",
+            "desc": "راهنمای دره ستارگان قشم: تشکیل زمین‌شناسی، مسیر برکه خلف، بهترین ساعت عکاسی، بلیط، تورها و نکات ایمنی.",
+            "h1": 1,
+            "og": {
+              "og:locale": "fa_IR",
+              "og:type": "place",
+              "og:site_name": "سرزمین آریان",
+              "og:title": "دره ستارگان قشم",
+              "og:description": "دره ستارگان: مسیر دسترسی و نکات عکاسی.",
+              "og:url": "https://sarzaminaryan.ir/attraction/qeshm-stars-valley-geopark/",
+              "og:image": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8afd8b1d987-d8b3d8aad8a7d8b1daafd8a7d986-d982d8b4d985-78569f.webp",
+              "og:image:width": "800",
+              "og:image:height": "600",
+              "og:image:alt": "دره ستارگان قشم",
+              "twitter:card": "summary_large_image",
+              "twitter:title": "دره ستارگان قشم"
+            },
+            "county_cover_figures": 0,
+            "county_cover_images": 0,
+            "county_cover_image_srcs": [],
+            "photo_spotlight": 0,
+            "photo_spotlight_credits": 0,
+            "photo_strip_tiles": 0,
+            "photo_strip_credits": 0,
+            "county_gallery": 0,
+            "county_gallery_slides": 0,
+            "county_zoom_frames": 0,
+            "county_accordions": 1,
+            "county_accordions_open": 0,
+            "county_accordion_summaries": 1,
+            "photo_credit_texts": [],
+            "experience_block": 0,
+            "experience_facts": 0,
+            "experience_seasons": 0,
+            "experience_places": 0,
+            "experience_tips": 0,
+            "identity_cells": 0,
+            "identity_fold_buttons": 0,
+            "traveller_h3": 0,
+            "traveller_h4": 0,
+            "traveller_numbered": 0,
+            "jsonld": [
+              "AdministrativeArea",
+              "BreadcrumbList",
+              "GeoCoordinates",
+              "ImageObject",
+              "ListItem",
+              "Organization",
+              "PostalAddress",
+              "TouristAttraction",
+              "WebSite"
+            ],
+            "jsonld_images": [
+              "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8afd8b1d987-d8b3d8aad8a7d8b1daafd8a7d986-d982d8b4d985-78569f.webp"
+            ],
+            "map_iframes": 0,
+            "map_frame_buttons": 0,
+            "map_coords": false,
+            "og_image_fetch": {
+              "status": 200,
+              "type": "image/webp",
+              "bytes": 83100,
+              "width": 0,
+              "height": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "finished_utc": "2026-11-29T02:54:43+00:00"
+}
