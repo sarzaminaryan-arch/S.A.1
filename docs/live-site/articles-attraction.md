@@ -30,7 +30,7 @@
 | پاسارگاد | pasargadae | 520 | — | matched_identical | missing_featured_image,thin_content(<800) | https://sarzaminaryan.ir/attraction/pasargadae/ |
 | تخت جمشید | persepolis-takht-jamshid | 1302 | — | matched_identical | missing_featured_image | https://sarzaminaryan.ir/attraction/persepolis-takht-jamshid/ |
 | آرامگاه شاه قاسم انوار | qasem-anvar-shrine | 1304 | — | matched_different | missing_featured_image,differs_from_repo | https://sarzaminaryan.ir/attraction/qasem-anvar-shrine/ |
-| درهٔ ستارگان قشم | qeshm-stars-valley-geopark | 1506 | — | matched_different | missing_featured_image,differs_from_repo | https://sarzaminaryan.ir/attraction/qeshm-stars-valley-geopark/ |
+| درهٔ ستارگان قشم | qeshm-stars-valley-geopark | 2325 | — | matched_different | missing_featured_image,differs_from_repo | https://sarzaminaryan.ir/attraction/qeshm-stars-valley-geopark/ |
 | کویر ریگ جن | rig-e-jenn-desert | 1257 | — | matched_different | missing_featured_image,differs_from_repo | https://sarzaminaryan.ir/attraction/rig-e-jenn-desert/ |
 | روستای سرآقا سید | sar-agha-seyed-village | 1306 | — | matched_different | missing_featured_image,differs_from_repo | https://sarzaminaryan.ir/attraction/sar-agha-seyed-village/ |
 | حرم شاهچراغ | shah-cheragh | 438 | — | matched_identical | missing_featured_image,thin_content(<800) | https://sarzaminaryan.ir/attraction/shah-cheragh/ |
