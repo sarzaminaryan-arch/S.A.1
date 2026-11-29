@@ -1,0 +1,45 @@
+{
+ "batch": "20261129-attractions-featured-cohort",
+ "note": "دستهٔ انتشار جاذبه‌های ≥۱۲۰۰ واژه (آزمون پیش از انتشار) — عکس‌های مجاز از دسته‌های a و d که برای این مقاله‌ها استفاده می‌شوند؛ slug درهٔ ستارگان پس از جانشینی صفحهٔ زنده به qeshm-stars-valley-geopark تغییر کرد. abyaneh قبلاً import شده (پیوست ۵۶۴۳، تکراری محسوب می‌شود).",
+ "imported": [
+  {
+   "place": "پیست اسکی آلوارس سرعین",
+   "id": 5712,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d9bedb8cd8b3d8aa-d8a7d8b3daa9db8c-d8a2d984d988d8a7d8b1d8b3-d8b3d8b1d8b9db8cd986-1eae19.webp"
+  },
+  {
+   "place": "بقعه شیخ صفی‌الدین اردبیلی",
+   "id": 5713,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8a8d982d8b9d987-d8b4db8cd8ae-d8b5d981db8cd8a7d984d8afdb8cd986-d8a7d8b1d8afd8a8db8cd984db8c-8ed94c.webp"
+  },
+  {
+   "place": "مسجد مقدس جمکران",
+   "id": 5714,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d985d8b3d8acd8af-d985d982d8afd8b3-d8acd985daa9d8b1d8a7d986-d539e6.webp"
+  },
+  {
+   "place": "جنگل حرا قشم",
+   "id": 5715,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8acd986daafd984-d8add8b1d8a7-d982d8b4d985-581b60.webp"
+  },
+  {
+   "place": "قلعه پرتغالی‌ها قشم",
+   "id": 5716,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d982d984d8b9d987-d9bed8b1d8aad8bad8a7d984db8cd987d8a7-d982d8b4d985-f51aa2.webp"
+  },
+  {
+   "place": "دره ستارگان قشم",
+   "id": 5717,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8afd8b1d987-d8b3d8aad8a7d8b1daafd8a7d986-d982d8b4d985-78569f.webp"
+  }
+ ],
+ "reused": [
+  {
+   "place": "روستای سرخ ابیانه نطنز",
+   "id": 5643,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8b1d988d8b3d8aad8a7db8c-d8b3d8b1d8ae-d8a7d8a8db8cd8a7d986d987-d986d8b7d986d8b2-2df4ea.webp"
+  }
+ ],
+ "refused": [],
+ "failed": []
+}
