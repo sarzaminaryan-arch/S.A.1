@@ -1,0 +1,73 @@
+{
+  "note": "Read-only diagnostics for the 12 cohort attractions (owner-approved publish 2026-11-29): public probe status + bridge GET for each post. No writes.",
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/attraction/abyaneh-red-village-natanz/",
+        "/attraction/ali-qapu-palace-isfahan/",
+        "/attraction/chehel-sotoon-palace-isfahan/",
+        "/attraction/chaloos-road-karaj-dam/",
+        "/attraction/jamkaran-mosque-qom/",
+        "/attraction/heyran-pass-astara/",
+        "/attraction/anzali-aquarium/",
+        "/attraction/lahijan-estakhr/",
+        "/attraction/sheikh-safi-ardabil/",
+        "/attraction/alvarez-ski-resort-sareyn/",
+        "/attraction/hara-forest-qeshm/",
+        "/attraction/portuguese-castle-qeshm/"
+      ]
+    },
+    {
+      "cmd": "get",
+      "id": 5674
+    },
+    {
+      "cmd": "get",
+      "id": 5677
+    },
+    {
+      "cmd": "get",
+      "id": 5680
+    },
+    {
+      "cmd": "get",
+      "id": 5683
+    },
+    {
+      "cmd": "get",
+      "id": 5686
+    },
+    {
+      "cmd": "get",
+      "id": 5689
+    },
+    {
+      "cmd": "get",
+      "id": 5692
+    },
+    {
+      "cmd": "get",
+      "id": 5695
+    },
+    {
+      "cmd": "get",
+      "id": 5698
+    },
+    {
+      "cmd": "get",
+      "id": 5701
+    },
+    {
+      "cmd": "get",
+      "id": 5704
+    },
+    {
+      "cmd": "get",
+      "id": 5707
+    }
+  ]
+}
