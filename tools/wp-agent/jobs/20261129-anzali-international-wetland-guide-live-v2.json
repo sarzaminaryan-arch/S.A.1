@@ -1,0 +1,24 @@
+{
+  "note": "«anzali-international-wetland-guide» (۲۳۳۱) — مرحلهٔ دوم انتشار (پس از اجرای fea-…-live.json که فقط تصویر شاخص را تنظیم کرد و به‌خاطر فیلتر FOREIGN در همان‌جا متوقف شد؛ هیچ نوشتن متنی انجام نشد). این کار: جانشینی متن زنده با نسخهٔ پاک‌شده (پشتیبان قبل از تغییر) ← probe؛ rollback_on_fail در صورت ناسالم‌بودن صفحه.",
+  "rollback_on_fail": true,
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 2331,
+      "content_file": "tools/wp-agent/outbox/20261129-anzali-international-wetland-guide/body.html",
+      "excerpt": "راهنمای کامل بازدید از تالاب بین‌المللی انزلی: پهنه‌های تالاب، بهترین فصل نیلوفر و پرنده‌نگری، قایق‌سواری از طالب‌آباد و غازیان، نکات ایمنی و برنامهٔ پیشنهادی دو روزه.",
+      "meta_file": "tools/wp-agent/outbox/20261129-anzali-international-wetland-guide/meta.json",
+      "reason": "بازنویسی کامل مقالهٔ تالاب انزلی با نسخهٔ تاییدشدهٔ مالک (جانشینی متنِ منتشرشده)",
+      "owner_approved_live_edit": true
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/attraction/anzali-international-wetland-guide/"
+      ]
+    }
+  ]
+}
