@@ -26,3 +26,10 @@
 - «naqsh-e-jahan-square-isfahan» (۲۳۵۴): جانشین شد ✔ — backup 5710؛ workflow run 46216941588؛ probe اجرا نشد چون گام قشم قبل از probe شکست خورد (GET /post/1506 ← 404 «نوع مجاز نیست»؛ شناسهٔ زندهٔ دره ستارگان قشم ۲۳۲۵ است نه ۱۵۰۶؛ فهرست سیاههٔ اصلی اصلاح شد).
 - «qeshm-stars-valley-geopark» (۲۳۲۵): تکرار با شناسهٔ درست — job: 20261129-qeshm-live-replace.json (rollback_on_fail + تصویر شاخص 5717 + probe هر دو URL).
 - import عکس‌ها: ✔ ok — 5712 آلوارس · 5713 شیخ صفی · 5714 جمکران · 5715 حرا · 5716 قلعه پرتغالی‌ها · 5717 دره ستارگان · reused 5643 ابیانه.
+
+## ۲۰۲۶-۱۱-۲۹ — وضعیت نهایی بسته (پس از تشخیص)
+- جانشینی‌های زنده (job 20261129-qeshm-live-replace.json، run 46217909937): «qeshm-stars-valley-geopark» ۲۳۲۵ ✔ — backup 5718 (متن) و 5720 (تصویر شاخص 5717)؛ probe هر دو URL: naqsh 200 با عنوان جدید · qeshm-stars-valley-geopark 200 با عنوان جدید. (ناقش ۲۳۵۴ در run 46216941588 با backup 5710 جانشین و امروز probe 200 تأیید شد.)
+- تصویر شاخص تنظیم‌شده: abyaneh 5674 ← 5643 (backup 5721) · chaloos 5683 ← 5665 (backup 5722) · qeshm 2325 ← 5717 (backup 5720).
+- تشخیص (job 20261129-cohort-diagnose.json، run 46218905699): 11/۱۲ جاذبه probe 200 و status publish ✔؛ **jamkaran-mosque-qom 5686: پست trash شده** (modified 02:29:18؛ slug «jamkaran-mosque-qom__trashed»)؛ 404 عمومی. انتشار مجدد نیازمند تصمیم مالک است؛ پیوست 5714 بدون تخصیص ماند.
+- تصویر شاخص باقی‌مانده (۷ جاذبه): job 20261129-cohort-featured-retry.json.
+- اصفهان trio (ali-qapu 5677، chehel-sotoon 5680، naqsh 2354): import عکسی با city_id=153 رد شد («شهرستان نامعتبر») — بدون پیوست مانده‌اند؛ نیازمند شناسهٔ صحیح شهرستان اصفهان (یا آپلود دستی مالک).
