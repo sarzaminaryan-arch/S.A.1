@@ -317,6 +317,12 @@ function sa_2026_attachment_credit_caption( $attachment_id ) {
 
 	if ( function_exists( 'sa_photo_credit' ) ) {
 		$credit = sa_photo_credit( $attachment_id );
+		// مالک (۲۰۲۶-۱۱-۲۹): زیر عکس‌های شاخصی که خود مالک می‌فرستد (`sa-archive`)
+		// هیچ خط اعتباری چاپ نشود — «هرچه خلوت‌تر بهتر». این پرونده‌ها مجوز
+		// کریتیوکامنز ندارند و برای سایت رایگان‌اند؛ خط اعتبار چیزی اضافه نمی‌کند.
+		if ( isset( $credit['license'] ) && 'sa-archive' === (string) $credit['license'] ) {
+			return '';
+		}
 		if ( ! empty( $credit['author'] ) ) {
 			$author = (string) $credit['author'];
 			$label  = ! empty( $credit['license_label'] ) ? (string) $credit['license_label'] : '';
@@ -331,6 +337,13 @@ function sa_2026_attachment_credit_caption( $attachment_id ) {
 	}
 
 	if ( function_exists( 'wp_get_attachment_caption' ) ) {
+		// اگر مجوز «ارسالی مالک» باشد، کپشن خام پیوست هم زیر عکس چاپ نمی‌شود.
+		if ( function_exists( 'sa_photo_credit' ) ) {
+			$raw_credit = sa_photo_credit( $attachment_id );
+			if ( isset( $raw_credit['license'] ) && 'sa-archive' === (string) $raw_credit['license'] ) {
+				return '';
+			}
+		}
 		$raw_caption = trim( wp_strip_all_tags( (string) wp_get_attachment_caption( $attachment_id ) ) );
 		if ( '' !== $raw_caption ) {
 			return '<figcaption class="sa-license-credit">' . esc_html( $raw_caption ) . '</figcaption>';

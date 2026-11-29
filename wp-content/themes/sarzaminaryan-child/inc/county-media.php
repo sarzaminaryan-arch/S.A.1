@@ -647,6 +647,11 @@ function sa_photo_credit_line( $attachment_id, $class = 'sa-photo__credit' ) {
 	if ( '' === $credit['author'] ) {
 		return '';
 	}
+	// مالک (۲۰۲۶-۱۱-۲۹): زیر عکس‌های «ارسالی مالک» (sa-archive) — که برای سایت
+	// رایگان‌اند — خط اعتبار چاپ نمی‌شود؛ گالری‌ها هم باید «خلوت» بمانند.
+	if ( isset( $credit['license'] ) && 'sa-archive' === (string) $credit['license'] ) {
+		return '';
+	}
 	$href  = '' !== $credit['license_url'] ? $credit['license_url'] : $credit['source'];
 	$rel   = '' !== $credit['license_url'] ? 'license nofollow noopener' : 'nofollow noopener';
 	$title = trim( 'عکس: ' . $credit['author'] . ( '' !== $credit['license_label'] ? ' · ' . $credit['license_label'] : '' ) );

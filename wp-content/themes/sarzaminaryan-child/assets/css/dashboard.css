@@ -1,47 +1,62 @@
 /**
- * داشبورد سایبری و نقشهٔ تعاملی دومرحله‌ای شناسنامهٔ ایران (v2.19.3).
+ * داشبورد ایران — نقشهٔ تعاملی دومرحله‌ای شناسنامهٔ استان‌ها و شهرستان‌های ایران.
  *
- * هویت بصری: فضای سایبری و تکنولوژیک تیره (Dark Cyber-Tech Command Center)
- * با نوشته‌ها و تله‌متری کرمی (#F4F0E6) روی سرمه‌ای عمیق و نئون سالمون (#FF6B4A)، نقشهٔ مرحلهٔ ۱ (۳۱ استان)
- * و مرحلهٔ ۲ (شهرستان‌ها با نام انگلیسی ریز و خوانا) + کادر جدول‌بندی‌شدهٔ «شناسنامه».
+ * هویت بصری: فرماندهی سرمه‌ایِ روشن‌تر (Lighter Navy Command) با گرید پس‌زمینه و
+ * دو اسکن‌لاین قرمز کالابریا (#F03F2B) که از بالا به پایین حرکت می‌کنند (یکی آهسته و
+ * یکنواخت، دیگری نامنظم و با سرعت متفاوت). متن فارسی با فونت «یکان»؛ بدون تله‌متری
+ * انگلیسی تکراری. پالت: سرمه‌ای + کهربایی‌طلایی (#F59E0B) + قرمز کالابریا (#F03F2B)
+ * روی کرمِ گرم (#F5F2E9) برای نوشته‌ها.
  *
  * @package Sarzaminaryan_Child
  */
+
+/* ================== فونت یکان (فقط همین صفحه، آفلاین) ================== */
+@font-face {
+	font-family: 'Yekan';
+	src: url('../fonts/yekan/yekan.woff2') format('woff2'),
+	     url('../fonts/yekan/yekan.woff') format('woff'),
+	     url('../fonts/yekan/yekan.ttf') format('truetype');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
 
 /* ================== توکن‌های فضای سایبری تیره ================== */
 
 .sa-dash,
 .sa-cyber-dash {
-	--d-bg: #0f1b2e;
-	--d-bg-grid: rgba(244, 240, 230, 0.05);
-	--d-surface: #131f33;
-	--d-surface2: #16243a;
-	--d-surface3: #223350;
-	--d-ink: #f4f0e6;
-	--d-ink-soft: #b7b2a4;
-	--d-line: rgba(244, 240, 230, 0.14);
-	--d-line-strong: rgba(255, 107, 74, 0.55);
-	--d-green: #f4f0e6;
-	--d-green-mid: #e4dfcf;
-	--d-green-deep: #b7b2a4;
-	--d-turq: #ff6b4a;
-	--d-cyan: #ff9a76;
+	--d-bg: #24304c;
+	--d-bg-grid: rgba(245, 242, 233, 0.11);
+	--d-surface: #2d3a58;
+	--d-surface2: #364366;
+	--d-surface3: #414f78;
+	--d-ink: #f5f2e9;
+	--d-ink-soft: #cfc9b8;
+	--d-line: rgba(245, 242, 233, 0.18);
+	--d-line-strong: rgba(240, 63, 43, 0.6);
+	--d-green: #f5f2e9;
+	--d-green-mid: #e6e2d2;
+	--d-green-deep: #cfc9b8;
+	--d-turq: #f03f2b;
+	--d-cyan: #fbbf24;
 	--d-gold: #f59e0b;
-	--d-orange: #ff8a66;
+	--d-orange: #f59e0b;
 	--d-red: #f03f2b;
-	--d-track: #1b2b44;
-	--d-mono: "JetBrains Mono", "Fira Code", Consolas, "Liberation Mono", Menlo, monospace;
-	--d-focus: 0 0 0 3px rgba(255, 107, 74, 0.40);
-	--d-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 107, 74, 0.18);
+	--d-track: #1e2742;
+	--d-mono: 'Yekan', Vazirmatn, Tahoma, Arial, sans-serif;
+	--d-focus: 0 0 0 3px rgba(240, 63, 43, 0.45);
+	--d-shadow: 0 18px 42px rgba(6, 10, 20, 0.5), inset 0 1px 0 rgba(240, 63, 43, 0.2);
 
+	position: relative;
+	overflow: clip;
 	background-color: var(--d-bg);
 	background-image:
 		linear-gradient(to right, var(--d-bg-grid) 1px, transparent 1px),
 		linear-gradient(to bottom, var(--d-bg-grid) 1px, transparent 1px),
-		radial-gradient(circle at 50% 0%, rgba(255, 107, 74, 0.12), transparent 58%);
+		radial-gradient(circle at 50% 0%, rgba(240, 63, 43, 0.14), transparent 58%);
 	background-size: 32px 32px, 32px 32px, 100% 100%;
 	color: var(--d-ink);
-	font-family: Vazirmatn, "Segoe UI", Tahoma, Arial, sans-serif;
+	font-family: 'Yekan', Vazirmatn, "Segoe UI", Tahoma, Arial, sans-serif;
 	line-height: 1.8;
 	padding: 0 0 64px;
 }
@@ -89,8 +104,8 @@
 	margin-bottom: 24px;
 	background:
 		radial-gradient(900px 320px at 80% 10%, rgba(244, 240, 230, 0.14), transparent 65%),
-		radial-gradient(700px 280px at 15% 85%, rgba(255, 107, 74, 0.14), transparent 60%),
-		linear-gradient(180deg, #0f1b2e 0%, #131f33 100%);
+		radial-gradient(700px 280px at 15% 85%, rgba(240, 63, 43, 0.14), transparent 60%),
+		linear-gradient(180deg, #24304C 0%, #2D3A58 100%);
 	border-bottom: 1px solid var(--d-line-strong);
 	box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
 }
@@ -102,13 +117,12 @@
 	gap: 10px;
 	padding: 7px 14px;
 	margin-bottom: 18px;
-	background: rgba(15, 27, 46, 0.88);
+	background: rgba(36, 48, 76, 0.88);
 	border: 1px solid rgba(244, 240, 230, 0.32);
 	border-radius: 8px;
 	font-family: var(--d-mono);
 	font-size: 0.74rem;
 	font-weight: 700;
-	letter-spacing: 0.07em;
 	color: var(--d-green);
 }
 
@@ -158,15 +172,6 @@
 	font-weight: 800;
 }
 
-.sa-dash__eyebrow-en {
-	font-family: var(--d-mono);
-	font-size: 0.76rem;
-	font-weight: 800;
-	letter-spacing: 0.08em;
-	color: var(--d-green);
-	text-shadow: 0 0 12px rgba(244, 240, 230, 0.35);
-}
-
 .sa-dash__title {
 	margin: 0 0 10px;
 	font-size: clamp(1.4rem, 2.7vw, 2.05rem);
@@ -194,7 +199,7 @@
 
 .sa-cyber-mini-stat {
 	padding: 11px 14px;
-	background: rgba(19, 31, 51, 0.88);
+	background: rgba(45, 58, 88, 0.88);
 	border: 1px solid rgba(244, 240, 230, 0.28);
 	border-left: 3px solid var(--d-green);
 	border-radius: 8px;
@@ -208,7 +213,6 @@
 	font-size: 0.68rem;
 	font-weight: 700;
 	color: var(--d-green);
-	letter-spacing: 0.04em;
 }
 
 .sa-cyber-mini-stat__val {
@@ -221,9 +225,8 @@
 
 .sa-cyber-mini-stat__sub {
 	font-family: var(--d-mono);
-	font-size: 0.65rem;
-	color: #5f6b80;
-	letter-spacing: 0.06em;
+	font-size: 0.72rem;
+	color: var(--d-ink-soft);
 }
 
 .sa-dash__subnav {
@@ -271,7 +274,7 @@
 
 .sa-cyber-stage-sec {
 	margin-top: 6px;
-	background: linear-gradient(180deg, rgba(19, 31, 51, 0.96) 0%, rgba(19, 31, 51, 0.98) 100%);
+	background: linear-gradient(180deg, rgba(45, 58, 88, 0.96) 0%, rgba(45, 58, 88, 0.98) 100%);
 	border: 1px solid var(--d-line-strong);
 	border-radius: 14px;
 	padding: 18px;
@@ -312,14 +315,6 @@
 	transition: all 0.18s ease;
 }
 
-.sa-cyber-stage-tab__code {
-	font-family: var(--d-mono);
-	font-size: 0.72rem;
-	font-weight: 800;
-	letter-spacing: 0.07em;
-	color: var(--d-green);
-}
-
 .sa-cyber-stage-tab__title {
 	font-size: 0.92rem;
 	font-weight: 800;
@@ -332,7 +327,7 @@
 }
 
 .sa-cyber-stage-tab.is-active {
-	background: linear-gradient(135deg, rgba(244, 240, 230, 0.18) 0%, rgba(255, 107, 74, 0.16) 100%);
+	background: linear-gradient(135deg, rgba(244, 240, 230, 0.18) 0%, rgba(240, 63, 43, 0.16) 100%);
 	border-color: var(--d-green);
 	box-shadow: 0 0 20px rgba(244, 240, 230, 0.22), inset 0 0 12px rgba(244, 240, 230, 0.08);
 }
@@ -372,7 +367,7 @@
 	gap: 10px;
 	margin: 14px 0;
 	padding: 10px 14px;
-	background: rgba(15, 27, 46, 0.9);
+	background: rgba(36, 48, 76, 0.9);
 	border: 1px solid rgba(244, 240, 230, 0.28);
 	border-right: 4px solid var(--d-green);
 	border-radius: 8px;
@@ -389,7 +384,6 @@
 	font-size: 0.72rem;
 	font-weight: 800;
 	color: var(--d-green);
-	letter-spacing: 0.05em;
 }
 
 .sa-cyber-stage-hint strong {
@@ -408,7 +402,7 @@
 .sa-cyber-mapbox {
 	position: relative;
 	background:
-		radial-gradient(circle at 50% 45%, rgba(255, 107, 74, 0.12), rgba(15, 27, 46, 0.96) 75%);
+		radial-gradient(circle at 50% 45%, rgba(240, 63, 43, 0.12), rgba(36, 48, 76, 0.96) 75%);
 	border: 1px solid rgba(244, 240, 230, 0.35);
 	border-radius: 12px;
 	padding: 12px;
@@ -424,18 +418,17 @@
 	gap: 8px;
 	padding: 6px 10px;
 	margin-bottom: 8px;
-	background: rgba(13, 25, 41, 0.88);
+	background: rgba(54, 67, 102, 0.88);
 	border: 1px solid rgba(244, 240, 230, 0.24);
 	border-radius: 6px;
 	font-family: var(--d-mono);
 	font-size: 0.7rem;
 	font-weight: 700;
 	color: var(--d-green);
-	letter-spacing: 0.05em;
 }
 
 .sa-cyber-map-hud__right {
-	color: #ff9a76;
+	color: #fbbf24;
 }
 
 .sa-mapsvg.sa-cyber-svg {
@@ -452,19 +445,11 @@
 	vector-effect: non-scaling-stroke;
 }
 
-.sa-cyber-sea-en {
-	font-family: var(--d-mono);
-	font-size: 11px;
-	font-weight: 800;
-	fill: rgba(255, 154, 118, 0.65);
-	letter-spacing: 0.14em;
-}
-
 .sa-cyber-sea-fa {
-	font-family: Vazirmatn, Tahoma, sans-serif;
-	font-size: 10px;
+	font-family: 'Yekan', Vazirmatn, Tahoma, sans-serif;
+	font-size: 11px;
 	font-weight: 700;
-	fill: rgba(255, 154, 118, 0.48);
+	fill: rgba(251, 191, 36, 0.48);
 }
 
 /* استان‌ها در نقشهٔ مرحلهٔ ۱ */
@@ -478,7 +463,7 @@
 
 .sa-cyber-provinces-layer path:hover,
 .sa-cyber-provinces-layer path:focus {
-	fill: #ff6b4a !important;
+	fill: #f03f2b !important;
 	stroke: #f4f0e6;
 	stroke-width: 2;
 	filter: drop-shadow(0 0 8px rgba(244, 240, 230, 0.55));
@@ -493,7 +478,7 @@
 }
 
 .sa-cyber-provinces-layer path.is-out {
-	fill: #131f33 !important;
+	fill: #2D3A58 !important;
 	stroke: rgba(183, 178, 164, 0.2);
 	opacity: 0.45;
 }
@@ -505,20 +490,8 @@
 
 .sa-prov-label__dot {
 	fill: #f4f0e6;
-	stroke: #0f1b2e;
+	stroke: #24304C;
 	stroke-width: 0.8;
-}
-
-.sa-prov-label__en {
-	font-family: var(--d-mono);
-	font-size: 8.2px;
-	font-weight: 800;
-	fill: #f4f0e6;
-	paint-order: stroke fill;
-	stroke: #0f1b2e;
-	stroke-width: 2.4px;
-	stroke-linejoin: round;
-	letter-spacing: 0.03em;
 }
 
 .sa-prov-label__fa {
@@ -527,14 +500,9 @@
 	font-weight: 700;
 	fill: #d8d2c4;
 	paint-order: stroke fill;
-	stroke: #0f1b2e;
+	stroke: #24304C;
 	stroke-width: 2.4px;
 	stroke-linejoin: round;
-}
-
-.sa-prov-label.is-sel .sa-prov-label__en {
-	fill: #ffffff;
-	font-size: 9.5px;
 }
 
 .sa-prov-label.is-sel .sa-prov-label__dot {
@@ -572,7 +540,7 @@
 /* ================== ستون کناری تله‌متری استان (STAGE 1 QUICK PANEL) ================== */
 
 .sa-cyber-quickpanel {
-	background: rgba(19, 31, 51, 0.94);
+	background: rgba(45, 58, 88, 0.94);
 	border: 1px solid rgba(244, 240, 230, 0.35);
 	border-radius: 12px;
 	padding: 16px;
@@ -655,7 +623,6 @@
 	font-size: 0.7rem;
 	font-weight: 800;
 	color: #f4f0e6;
-	letter-spacing: 0.05em;
 }
 
 .sa-cyber-qp__bars {
@@ -688,7 +655,7 @@
 
 .sa-cyber-bar-track {
 	height: 8px;
-	background: #16243a;
+	background: #364366;
 	border: 1px solid rgba(244, 240, 230, 0.24);
 	border-radius: 99px;
 	overflow: hidden;
@@ -697,7 +664,7 @@
 .sa-cyber-bar-track span {
 	display: block;
 	height: 100%;
-	background: linear-gradient(90deg, #ff6b4a 0%, #f4f0e6 100%);
+	background: linear-gradient(90deg, #f03f2b 0%, #f4f0e6 100%);
 	border-radius: 99px;
 	box-shadow: 0 0 10px rgba(244, 240, 230, 0.5);
 }
@@ -720,18 +687,17 @@
 	gap: 12px;
 	margin-top: 14px;
 	padding: 12px 16px;
-	background: rgba(15, 27, 46, 0.94);
+	background: rgba(36, 48, 76, 0.94);
 	border: 1px solid rgba(244, 240, 230, 0.4);
 	border-radius: 10px;
 }
 
 .sa-cyber-stage2-bar__code {
 	display: block;
-	font-family: var(--d-mono);
-	font-size: 0.72rem;
+	font-family: 'Yekan', Vazirmatn, Tahoma, sans-serif;
+	font-size: 0.9rem;
 	font-weight: 800;
-	color: var(--d-green);
-	letter-spacing: 0.06em;
+	color: var(--d-ink-soft);
 }
 
 .sa-cyber-stage2-bar__h3 {
@@ -817,7 +783,7 @@
 
 .sa-cyber-counties-layer path:hover,
 .sa-cyber-counties-layer path:focus {
-	fill: #ff6b4a !important;
+	fill: #f03f2b !important;
 	stroke: #f4f0e6;
 	stroke-width: 2.1;
 	filter: drop-shadow(0 0 8px rgba(244, 240, 230, 0.6));
@@ -838,18 +804,17 @@
 
 .sa-county-label__dot {
 	fill: #f4f0e6;
-	stroke: #0f1b2e;
+	stroke: #24304C;
 	stroke-width: 0.18px;
 }
 
 .sa-county-label__en {
-	font-family: var(--d-mono);
+	font-family: 'Yekan', Vazirmatn, Tahoma, sans-serif;
 	font-weight: 800;
 	fill: #f4f0e6;
 	paint-order: stroke fill;
-	stroke: #0f1b2e;
+	stroke: #24304C;
 	stroke-linejoin: round;
-	letter-spacing: 0.015em;
 }
 
 .sa-county-label.is-sel .sa-county-label__en {
@@ -867,7 +832,7 @@
 	gap: 6px;
 	margin-top: 10px;
 	padding: 10px 12px;
-	background: rgba(15, 27, 46, 0.92);
+	background: rgba(36, 48, 76, 0.92);
 	border: 1px solid rgba(244, 240, 230, 0.26);
 	border-radius: 10px;
 }
@@ -892,7 +857,7 @@
 .sa-cyber-strip-btn__idx {
 	font-family: var(--d-mono);
 	font-size: 0.66rem;
-	color: #ff9a76;
+	color: #fbbf24;
 }
 
 .sa-cyber-strip-btn__en {
@@ -917,7 +882,7 @@
 }
 
 .sa-cyber-idcard {
-	background: linear-gradient(180deg, #131f33 0%, #0f1b2e 100%);
+	background: linear-gradient(180deg, #2D3A58 0%, #24304C 100%);
 	border: 1.5px solid rgba(244, 240, 230, 0.55);
 	border-radius: 12px;
 	overflow: hidden;
@@ -925,8 +890,8 @@
 }
 
 .sa-cyber-idcard--county {
-	border-color: rgba(255, 154, 118, 0.65);
-	box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 24px rgba(255, 154, 118, 0.14);
+	border-color: rgba(251, 191, 36, 0.65);
+	box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 24px rgba(251, 191, 36, 0.14);
 }
 
 .sa-cyber-idcard__head {
@@ -936,13 +901,13 @@
 	align-items: center;
 	gap: 12px;
 	padding: 14px 18px;
-	background: linear-gradient(90deg, rgba(244, 240, 230, 0.14) 0%, rgba(255, 107, 74, 0.08) 100%);
+	background: linear-gradient(90deg, rgba(244, 240, 230, 0.14) 0%, rgba(240, 63, 43, 0.08) 100%);
 	border-bottom: 1.5px solid rgba(244, 240, 230, 0.4);
 }
 
 .sa-cyber-idcard--county .sa-cyber-idcard__head {
-	background: linear-gradient(90deg, rgba(255, 154, 118, 0.16) 0%, rgba(244, 240, 230, 0.1) 100%);
-	border-bottom-color: rgba(255, 154, 118, 0.45);
+	background: linear-gradient(90deg, rgba(251, 191, 36, 0.16) 0%, rgba(244, 240, 230, 0.1) 100%);
+	border-bottom-color: rgba(251, 191, 36, 0.45);
 }
 
 .sa-cyber-idcard__titles {
@@ -955,15 +920,15 @@
 .sa-cyber-idcard__badge {
 	padding: 3px 10px;
 	background: #f4f0e6;
-	color: #0f1b2e;
+	color: #24304C;
 	border-radius: 5px;
 	font-size: 0.76rem;
 	font-weight: 900;
 }
 
 .sa-cyber-idcard__badge--county {
-	background: #ff9a76;
-	color: #0f1b2e;
+	background: #fbbf24;
+	color: #24304C;
 }
 
 .sa-cyber-idcard__h3 {
@@ -977,14 +942,6 @@
 	font-size: 0.85rem;
 	font-weight: 700;
 	color: #b7b2a4;
-}
-
-.sa-cyber-idcard__en {
-	font-family: var(--d-mono);
-	font-size: 0.74rem;
-	font-weight: 800;
-	color: var(--d-green);
-	letter-spacing: 0.06em;
 }
 
 .sa-cyber-idcard__actions {
@@ -1041,7 +998,7 @@
 }
 
 .sa-cyber-idcard__cell {
-	background: #131f33;
+	background: #2D3A58;
 	padding: 11px 13px;
 	display: flex;
 	flex-direction: column;
@@ -1051,15 +1008,7 @@
 
 .sa-cyber-idcard__cell--wide {
 	grid-column: 1 / -1;
-	background: #0f1b2e;
-}
-
-.sa-cyber-idcard__k {
-	font-family: var(--d-mono);
-	font-size: 0.65rem;
-	font-weight: 800;
-	color: var(--d-green);
-	letter-spacing: 0.05em;
+	background: #24304C;
 }
 
 .sa-cyber-idcard__lbl {
@@ -1079,7 +1028,7 @@
 .sa-cyber-idcard__val small {
 	font-size: 0.74rem;
 	font-weight: 700;
-	color: #ff9a76;
+	color: #fbbf24;
 }
 
 .sa-cyber-idcard__val--en {
@@ -1118,8 +1067,8 @@
 }
 
 .sa-cyber-id-chip--attr {
-	border-color: #ff9a76;
-	color: #ff9a76;
+	border-color: #fbbf24;
+	color: #fbbf24;
 }
 
 .sa-cyber-county-pill {
@@ -1179,14 +1128,6 @@
 	color: var(--d-green);
 }
 
-.sa-cyber-sec-code {
-	font-family: var(--d-mono);
-	font-size: 0.72rem;
-	font-weight: 800;
-	color: var(--d-green);
-	letter-spacing: 0.06em;
-}
-
 .sa-filters {
 	margin-top: 24px;
 	background: var(--d-surface);
@@ -1237,7 +1178,7 @@
 	padding: 8px 11px;
 	border: 1px solid rgba(244, 240, 230, 0.32);
 	border-radius: 8px;
-	background: #0f1b2e;
+	background: #24304C;
 	color: #f4f0e6;
 	font: inherit;
 	font-size: 0.84rem;
@@ -1304,13 +1245,6 @@
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-}
-
-.sa-kpi__code {
-	font-family: var(--d-mono);
-	font-size: 0.68rem;
-	font-weight: 800;
-	color: var(--d-green);
 }
 
 .sa-kpi__icon {
@@ -1392,13 +1326,6 @@
 	font-size: 0.78rem;
 }
 
-.sa-panel__tag {
-	font-family: var(--d-mono);
-	font-size: 0.68rem;
-	font-weight: 800;
-	color: var(--d-green);
-}
-
 .hbar {
 	display: grid;
 	grid-template-columns: 165px 1fr 105px;
@@ -1438,7 +1365,7 @@
 .hbar__fill {
 	display: block;
 	height: 100%;
-	background: linear-gradient(90deg, #ff6b4a, #e4dfcf);
+	background: linear-gradient(90deg, #f03f2b, #e4dfcf);
 	border-radius: 99px;
 }
 
@@ -1574,7 +1501,7 @@
 
 .scatter circle {
 	cursor: pointer;
-	stroke: #0f1b2e;
+	stroke: #24304C;
 	stroke-width: 1.5;
 }
 
@@ -1630,7 +1557,7 @@
 }
 
 .sa-table thead th {
-	background: #0f1b2e;
+	background: #24304C;
 	color: var(--d-green);
 	font-weight: 800;
 }
@@ -1687,9 +1614,9 @@
 }
 
 .sa-t-btn--id {
-	background: rgba(255, 107, 74, 0.16);
-	border: 1px solid #ff6b4a;
-	color: #ff9a76;
+	background: rgba(240, 63, 43, 0.16);
+	border: 1px solid #f03f2b;
+	color: #fbbf24;
 }
 
 .sa-t-btn--counties {
@@ -1742,7 +1669,7 @@
 
 .sa-pager__btn.is-current {
 	background: var(--d-green);
-	color: #0f1b2e;
+	color: #24304C;
 	border-color: var(--d-green);
 }
 
@@ -1757,13 +1684,13 @@
 	padding: 10px 14px;
 	border: 1px solid rgba(244, 240, 230, 0.28);
 	border-radius: 10px;
-	background: linear-gradient(90deg, rgba(244, 240, 230, 0.10), rgba(15, 27, 46, 0.35));
+	background: linear-gradient(90deg, rgba(244, 240, 230, 0.10), rgba(36, 48, 76, 0.35));
 	font-size: 0.82rem;
 	color: #f4f0e6;
 }
 
 .sa-attr-coverage__num {
-	font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+	font-family: 'Yekan', Vazirmatn, Tahoma, sans-serif;
 	font-size: 1.15rem;
 	font-weight: 700;
 	color: var(--d-green);
@@ -1780,7 +1707,7 @@
 	display: grid;
 	place-items: center;
 	background: var(--d-green);
-	color: #131f33;
+	color: #2D3A58;
 	font-weight: 700;
 }
 
@@ -1894,7 +1821,7 @@ a.sa-acard__tick.is-ready:focus-visible {
 	position: fixed;
 	z-index: 9999;
 	max-width: 320px;
-	background: #0f1b2e;
+	background: #24304C;
 	color: var(--d-green);
 	border: 1px solid var(--d-green);
 	padding: 6px 11px;
@@ -1910,7 +1837,7 @@ a.sa-acard__tick.is-ready:focus-visible {
 	bottom: 20px;
 	left: 20px;
 	z-index: 9999;
-	background: #131f33;
+	background: #2D3A58;
 	border: 1px solid var(--d-green);
 	color: var(--d-green);
 	padding: 10px 16px;
@@ -1959,5 +1886,58 @@ a.sa-acard__tick.is-ready:focus-visible {
 	}
 	.donut-wrap {
 		grid-template-columns: 1fr;
+	}
+}
+
+/* ================== اسکن‌لاین‌های قرمز (بالا → پایین) ================== */
+.sa-dash__scan {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: -3%;
+	height: 3px;
+	z-index: 40;
+	pointer-events: none;
+	background: linear-gradient(90deg, transparent 0%, rgba(240, 63, 43, 0.25) 8%, #ff7a5c 32%, #f03f2b 50%, #ff7a5c 68%, rgba(240, 63, 43, 0.25) 92%, transparent 100%);
+	box-shadow: 0 0 12px 2px rgba(240, 63, 43, 0.55), 0 0 44px 9px rgba(240, 63, 43, 0.28);
+	opacity: 0.85;
+	will-change: top;
+}
+
+/* خط اول: آهسته و یکنواخت */
+.sa-dash__scan--slow {
+	animation: sa-scan-drift 14s linear infinite;
+}
+
+/* خط دوم: نامنظم — با ترمزهای ریز، شتاب متفاوت و سرعت بالاتر */
+.sa-dash__scan--erratic {
+	height: 2px;
+	opacity: 0.7;
+	animation: sa-scan-erratic 9s ease-in-out infinite;
+}
+
+@keyframes sa-scan-drift {
+	from { top: -3%; }
+	to { top: 103%; }
+}
+
+@keyframes sa-scan-erratic {
+	0%   { top: -3%; }
+	7%   { top: 5%; }
+	14%  { top: 5.5%; }   /* ترمز کوتاه */
+	26%  { top: 23%; }
+	33%  { top: 25%; }
+	47%  { top: 48%; }
+	54%  { top: 48.5%; }  /* ترمز ریز */
+	67%  { top: 71%; }
+	75%  { top: 75%; }
+	87%  { top: 93%; }
+	94%  { top: 103%; }
+	100% { top: 103%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sa-dash__scan {
+		display: none;
 	}
 }

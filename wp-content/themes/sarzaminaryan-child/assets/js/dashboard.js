@@ -122,7 +122,7 @@
 
 	var COUNTRY_COLORS = {
 		'ترکیه': '#f03f2b',
-		'عراق': '#ff8a66',
+		'عراق': '#f59e0b',
 		'ارمنستان': '#f4f0e6',
 		'جمهوری آذربایجان': '#a6b2c5',
 		'ترکمنستان': '#8295b0',
@@ -130,7 +130,7 @@
 		'پاکستان': '#d83420'
 	};
 
-	var DONUT_COLORS = [ '#f03f2b', '#ff8a66', '#f4f0e6', '#a6b2c5', '#4e678c', '#1e2f47' ];
+	var DONUT_COLORS = [ '#f03f2b', '#f59e0b', '#f4f0e6', '#a6b2c5', '#4e678c', '#1e2f47' ];
 
 	var METRIC_LABEL = {
 		population: 'جمعیت (نفر)',
@@ -221,17 +221,17 @@
 
 	function scopeText( list ) {
 		if ( list.length === PROVINCES.length ) {
-			return 'STATUS: ALL 31 PROVINCES ACTIVE // نمایش همهٔ ۳۱ استان کشور';
+			return 'نمایش همهٔ ۳۱ استان کشور';
 		}
 		if ( ! list.length ) {
-			return 'STATUS: ZERO MATCH // هیچ استانی با فیلترهای فعلی یافت نشد';
+			return 'هیچ استانی با فیلترهای فعلی یافت نشد';
 		}
-		return 'FILTER ACTIVE: ' + list.length + '/31 // نمایش ' + faN( list.length ) + ' استان از ' + faN( PROVINCES.length ) + ' استان';
+		return 'نمایش ' + faN( list.length ) + ' استان از ' + faN( PROVINCES.length ) + ' استان';
 	}
 
 	function emptyHTML( msg ) {
 		return '<div class="sa-empty" role="status"><p>' + esc( msg ) + '</p>' +
-			'<button type="button" class="sa-btn sa-btn--ghost sa-empty__reset">بازنشانی فیلترها (RESET)</button></div>';
+			'<button type="button" class="sa-btn sa-btn--ghost sa-empty__reset">بازنشانی فیلترها</button></div>';
 	}
 	function bindEmptyResets( root ) {
 		root.querySelectorAll( '.sa-empty__reset' ).forEach( function ( b ) {
@@ -271,11 +271,11 @@
 		} );
 
 		var cards = [
-			{ key: 'provinces', code: 'KPI.01 // PROVINCES', label: 'استان‌های فعال', value: faN( list.length ), unit: 'استان', tip: 'شمار استان‌های داخل فیلتر جاری' },
-			{ key: 'counties', code: 'KPI.02 // COUNTIES', label: 'شهرستان‌های کشور', value: faN( counties ), unit: 'شهرستان', tip: 'مجموع شهرستان‌های استان‌های فیلترشده از فهرست رسمی ۴۸۳تایی' },
-			{ key: 'attractions', code: 'KPI.03 // SITES', label: 'جاذبه‌های شاخص', value: faN( attrs ), unit: 'پرونده', tip: 'گزینش تحریریه؛ ' + faN( readyArticles() ) + ' جاذبه در این فهرست مقالهٔ کامل دارد' },
-			{ key: 'area', code: 'KPI.04 // AREA_KM2', label: 'مساحت کل پهنه', value: faN( area ), unit: 'km²', tip: 'مجموع مساحت استان‌های فیلترشده' },
-			{ key: 'population', code: 'KPI.05 // POPULATION', label: 'جمعیت ثبت‌شده', value: faN( pop ), unit: 'نفر', tip: 'مجموع جمعیت استان‌های فیلترشده؛ مبنا سرشماری ۱۳۹۵' }
+			{ key: 'provinces', label: 'استان‌های فعال', value: faN( list.length ), unit: 'استان', tip: 'شمار استان‌های داخل فیلتر جاری' },
+			{ key: 'counties', label: 'شهرستان‌های کشور', value: faN( counties ), unit: 'شهرستان', tip: 'مجموع شهرستان‌های استان‌های فیلترشده از فهرست رسمی ۴۸۳تایی' },
+			{ key: 'attractions', label: 'جاذبه‌های شاخص', value: faN( attrs ), unit: 'پرونده', tip: 'گزینش تحریریه؛ ' + faN( readyArticles() ) + ' جاذبه در این فهرست مقالهٔ کامل دارد' },
+			{ key: 'area', label: 'مساحت کل پهنه', value: faN( area ), unit: 'km²', tip: 'مجموع مساحت استان‌های فیلترشده' },
+			{ key: 'population', label: 'جمعیت ثبت‌شده', value: faN( pop ), unit: 'نفر', tip: 'مجموع جمعیت استان‌های فیلترشده؛ مبنا سرشماری ۱۳۹۵' }
 		];
 
 		box.innerHTML = '';
@@ -283,7 +283,7 @@
 			var el = make( 'article', 'sa-kpi sa-kpi--' + c.key );
 			el.setAttribute( 'tabindex', '0' );
 			el.innerHTML =
-				'<div class="sa-kpi__top" dir="ltr"><span class="sa-kpi__code">' + esc( c.code ) + '</span><span class="sa-kpi__icon">' + KPI_ICONS[ c.key ] + '</span></div>' +
+				'<div class="sa-kpi__top"><span class="sa-kpi__icon">' + KPI_ICONS[ c.key ] + '</span></div>' +
 				'<div class="sa-kpi__body">' +
 					'<span class="sa-kpi__value">' + esc( c.value ) + ( c.unit ? ' <small>' + esc( c.unit ) + '</small>' : '' ) + '</span>' +
 					'<span class="sa-kpi__label">' + esc( c.label ) + '</span>' +
@@ -295,9 +295,9 @@
 		var note = byId( 'sa-kpi-note' );
 		if ( note ) {
 			if ( list.length === PROVINCES.length ) {
-				note.textContent = 'SYS.NOTE // مجموع جمعیت ۳۱ استان برابر رقم رسمی سرشماری ۱۳۹۵ (۷۹٬۹۲۶٬۲۷۰ نفر) و مساحت رسمی کشور ۱٬۶۴۸٬۱۹۵ کیلومتر مربع است.';
+				note.textContent = 'مجموع جمعیت ۳۱ استان برابر رقم رسمی سرشماری ۱۳۹۵ (۷۹٬۹۲۶٬۲۷۰ نفر) و مساحت رسمی کشور ۱٬۶۴۸٬۱۹۵ کیلومتر مربع است.';
 			} else {
-				note.textContent = 'SYS.NOTE // شاخص‌ها بر اساس فیلترهای فعال شما به‌روز شده‌اند.';
+				note.textContent = 'شاخص‌ها بر اساس فیلترهای فعال شما به‌روز شده‌اند.';
 			}
 		}
 	}
@@ -374,30 +374,22 @@
 
 		// برچسب پهنه‌های آبی ایران
 		var seas = [
-			{ x: 375, y: 120, en: 'CASPIAN SEA', fa: 'دریای خزر (مازندران)' },
-			{ x: 390, y: 695, en: 'PERSIAN GULF', fa: 'خلیج همیشه فارس' },
-			{ x: 705, y: 780, en: 'SEA OF OMAN', fa: 'دریای عمان' }
+			{ x: 375, y: 120, fa: 'دریای خزر' },
+			{ x: 390, y: 695, fa: 'خلیج همیشه فارس' },
+			{ x: 705, y: 780, fa: 'دریای عمان' }
 		];
 		var seaG = document.createElementNS( ns, 'g' );
 		seaG.setAttribute( 'class', 'sa-cyber-sea-labels' );
 		seaG.setAttribute( 'aria-hidden', 'true' );
-		seas.forEach( function ( s ) {
-			var tEn = document.createElementNS( ns, 'text' );
-			tEn.setAttribute( 'x', s.x );
-			tEn.setAttribute( 'y', s.y );
-			tEn.setAttribute( 'text-anchor', 'middle' );
-			tEn.setAttribute( 'class', 'sa-cyber-sea-en' );
-			tEn.textContent = s.en;
-			seaG.appendChild( tEn );
-
-			var tFa = document.createElementNS( ns, 'text' );
-			tFa.setAttribute( 'x', s.x );
-			tFa.setAttribute( 'y', s.y + 16 );
-			tFa.setAttribute( 'text-anchor', 'middle' );
-			tFa.setAttribute( 'class', 'sa-cyber-sea-fa' );
-			tFa.textContent = s.fa;
-			seaG.appendChild( tFa );
-		} );
+	seas.forEach( function ( s ) {
+		var tFa = document.createElementNS( ns, 'text' );
+		tFa.setAttribute( 'x', s.x );
+		tFa.setAttribute( 'y', s.y );
+		tFa.setAttribute( 'text-anchor', 'middle' );
+		tFa.setAttribute( 'class', 'sa-cyber-sea-fa' );
+		tFa.textContent = s.fa;
+		seaG.appendChild( tFa );
+	} );
 		mapSvg.appendChild( seaG );
 
 		var pathsG = document.createElementNS( ns, 'g' );
@@ -431,13 +423,13 @@
 			path.addEventListener( 'pointerenter', function ( ev ) {
 				var pp = PROV_BY_SLUG[ s.slug ];
 				if ( pp ) {
-					showTip( s.fa + ' [' + s.en.toUpperCase() + '] — جمعیت: ' + faN( pp.population ) + ' نفر · شهرستان‌ها: ' + faN( pp.counties ), ev.clientX, ev.clientY );
+					showTip( s.fa + ' — جمعیت: ' + faN( pp.population ) + ' نفر · شهرستان‌ها: ' + faN( pp.counties ), ev.clientX, ev.clientY );
 				}
 			} );
 			path.addEventListener( 'pointermove', function ( ev ) {
 				var pp = PROV_BY_SLUG[ s.slug ];
 				if ( pp ) {
-					showTip( s.fa + ' [' + s.en.toUpperCase() + '] — جمعیت: ' + faN( pp.population ) + ' نفر · شهرستان‌ها: ' + faN( pp.counties ), ev.clientX, ev.clientY );
+					showTip( s.fa + ' — جمعیت: ' + faN( pp.population ) + ' نفر · شهرستان‌ها: ' + faN( pp.counties ), ev.clientX, ev.clientY );
 				}
 			} );
 			path.addEventListener( 'pointerleave', hideTip );
@@ -457,17 +449,9 @@
 				dot.setAttribute( 'class', 'sa-prov-label__dot' );
 				lg.appendChild( dot );
 
-				var txtEn = document.createElementNS( ns, 'text' );
-				txtEn.setAttribute( 'x', s.lx );
-				txtEn.setAttribute( 'y', s.ly - 4 );
-				txtEn.setAttribute( 'text-anchor', 'middle' );
-				txtEn.setAttribute( 'class', 'sa-prov-label__en' );
-				txtEn.textContent = s.en;
-				lg.appendChild( txtEn );
-
 				var txtFa = document.createElementNS( ns, 'text' );
 				txtFa.setAttribute( 'x', s.lx );
-				txtFa.setAttribute( 'y', s.ly + 9 );
+				txtFa.setAttribute( 'y', s.ly + 3 );
 				txtFa.setAttribute( 'text-anchor', 'middle' );
 				txtFa.setAttribute( 'class', 'sa-prov-label__fa' );
 				txtFa.textContent = s.fa;
@@ -482,8 +466,8 @@
 
 		box.innerHTML = '';
 		var hudTop = make( 'div', 'sa-cyber-map-hud',
-			'<span class="sa-cyber-map-hud__left" dir="ltr">RADAR.GRID // IRAN-31 PROVINCES · LCC PROJECTION</span>' +
-			'<span class="sa-cyber-map-hud__right" dir="ltr">CLICK 1: PROVINCE ID · CLICK 2: COUNTY MAP</span>'
+			'<span class="sa-cyber-map-hud__left">۳۱ استان · تصویر مخروطی LCC</span>' +
+			'<span class="sa-cyber-map-hud__right">کلیک: انتخاب استان · کلیک دوم: نقشهٔ شهرستان‌ها</span>'
 		);
 		box.appendChild( hudTop );
 		box.appendChild( mapSvg );
@@ -617,33 +601,33 @@
 		var cntBarW = Math.max( 4, Math.round( ( p.counties / MAX_COUNTIES ) * 100 ) );
 
 		box.innerHTML =
-			'<div class="sa-cyber-qp__head" dir="ltr">' +
-				'<span class="sa-cyber-qp__code">TARGET // ' + esc( s.code || 'IR' ) + ' · ' + esc( ( p.en || p.slug ).toUpperCase() ) + '</span>' +
-				'<span class="sa-cyber-qp__rank">POP #' + faN( POP_RANK[ p.slug ] ) + '</span>' +
+			'<div class="sa-cyber-qp__head">' +
+				'<span class="sa-cyber-qp__code">استان ' + esc( p.name ) + '</span>' +
+				'<span class="sa-cyber-qp__rank">رتبهٔ جمعیت: ' + faN( POP_RANK[ p.slug ] ) + '</span>' +
 			'</div>' +
 			'<h3 class="sa-mapinfo__name">' +
 				'<span>استان ' + esc( p.name ) + '</span>' +
-				'<small dir="ltr">' + esc( p.en ) + ' Province</small>' +
+				'<small dir="ltr">' + esc( p.en ) + '</small>' +
 			'</h3>' +
 			'<button type="button" class="sa-cyber-drill-btn" id="sa-qp-drill-btn">' +
 				'<span class="sa-cyber-drill-btn__main">ورود به نقشهٔ شهرستان‌های ' + esc( p.name ) + ' ←</span>' +
-				'<span class="sa-cyber-drill-btn__sub" dir="ltr">ENTER STAGE 02 // ' + esc( cData ? cData.counties.length : p.counties ) + ' COUNTIES MAP (EN)</span>' +
+				'<span class="sa-cyber-drill-btn__sub">' + faN( cData ? cData.counties.length : p.counties ) + ' شهرستان — ورود به نقشه</span>' +
 			'</button>' +
 			'<div class="sa-cyber-qp__bars">' +
 				'<div class="sa-cyber-bar-item">' +
-					'<div class="sa-cyber-bar-item__top"><span dir="ltr">POPULATION_INDEX</span><strong>' + faN( p.population ) + ' نفر (' + faN1( popPct ) + '٪ کشور)</strong></div>' +
+					'<div class="sa-cyber-bar-item__top"><span>شاخص جمعیت</span><strong>' + faN( p.population ) + ' نفر (' + faN1( popPct ) + '٪ کشور)</strong></div>' +
 					'<div class="sa-cyber-bar-track"><span style="width:' + popBarW + '%"></span></div>' +
 				'</div>' +
 				'<div class="sa-cyber-bar-item">' +
-					'<div class="sa-cyber-bar-item__top"><span dir="ltr">AREA_INDEX (KM²)</span><strong>' + faN( p.area ) + ' km² (' + faN1( areaPct ) + '٪ کشور)</strong></div>' +
+					'<div class="sa-cyber-bar-item__top"><span>شاخص مساحت (km²)</span><strong>' + faN( p.area ) + ' km² (' + faN1( areaPct ) + '٪ کشور)</strong></div>' +
 					'<div class="sa-cyber-bar-track"><span style="width:' + areaBarW + '%"></span></div>' +
 				'</div>' +
 				'<div class="sa-cyber-bar-item">' +
-					'<div class="sa-cyber-bar-item__top"><span dir="ltr">DENSITY_INDEX</span><strong>' + faN1( p.density ) + ' نفر/km² (رتبهٔ ' + faN( DENS_RANK[ p.slug ] ) + ')</strong></div>' +
+					'<div class="sa-cyber-bar-item__top"><span>شاخص تراکم</span><strong>' + faN1( p.density ) + ' نفر/km² (رتبهٔ ' + faN( DENS_RANK[ p.slug ] ) + ')</strong></div>' +
 					'<div class="sa-cyber-bar-track"><span style="width:' + densBarW + '%"></span></div>' +
 				'</div>' +
 				'<div class="sa-cyber-bar-item">' +
-					'<div class="sa-cyber-bar-item__top"><span dir="ltr">COUNTY_DIVISIONS</span><strong>' + faN( p.counties ) + ' شهرستان · ' + faN( p.city_count || 0 ) + ' شهر</strong></div>' +
+					'<div class="sa-cyber-bar-item__top"><span>تقسیمات کشوری</span><strong>' + faN( p.counties ) + ' شهرستان · ' + faN( p.city_count || 0 ) + ' شهر</strong></div>' +
 					'<div class="sa-cyber-bar-track"><span style="width:' + cntBarW + '%"></span></div>' +
 				'</div>' +
 			'</div>' +
@@ -716,65 +700,54 @@
 					'<div class="sa-cyber-idcard__titles">' +
 						'<span class="sa-cyber-idcard__badge">شناسنامهٔ استان</span>' +
 						'<h3 class="sa-cyber-idcard__h3">استان ' + esc( p.name ) + '</h3>' +
-						'<span class="sa-cyber-idcard__en" dir="ltr">PROVINCE IDENTITY // ' + esc( ( p.en || p.slug ).toUpperCase() ) + ' [' + esc( s.code || 'IR' ) + ']</span>' +
 					'</div>' +
 					'<div class="sa-cyber-idcard__actions">' +
 						'<button type="button" class="sa-cyber-action-btn sa-cyber-action-btn--primary" id="sa-card-drill-btn">' +
 							'<span>نقشهٔ شهرستان‌های ' + esc( p.name ) + ' (مرحلهٔ ۲) ←</span>' +
-							'<small dir="ltr">OPEN COUNTY MAP // ' + esc( cData ? cData.counties.length : p.counties ) + ' COUNTIES</small>' +
+							'<small>' + faN( cData ? cData.counties.length : p.counties ) + ' شهرستان — ورود به مرحلهٔ ۲</small>' +
 						'</button>' +
 						( p.url ? '<a class="sa-cyber-action-btn sa-cyber-action-btn--ghost" href="' + esc( p.url ) + '">صفحهٔ کامل استان ↗</a>' : '' ) +
 					'</div>' +
 				'</header>' +
 				'<div class="sa-cyber-idcard__grid" role="table" aria-label="جدول اطلاعات شناسنامه استان">' +
 					'<div class="sa-cyber-idcard__cell" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">01 // PROVINCE NAME (EN)</span>' +
 						'<span class="sa-cyber-idcard__lbl">نام انگلیسی و کد ایزو</span>' +
 						'<strong class="sa-cyber-idcard__val sa-cyber-idcard__val--en" dir="ltr">' + esc( p.en || '—' ) + ' (' + esc( s.code || 'IR' ) + ')</strong>' +
 					'</div>' +
 					'<div class="sa-cyber-idcard__cell" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">02 // CAPITAL CITY</span>' +
 						'<span class="sa-cyber-idcard__lbl">مرکز استان</span>' +
 						'<strong class="sa-cyber-idcard__val">' + esc( p.capital ) + ' <small dir="ltr">(' + esc( capEn ) + ')</small></strong>' +
 					'</div>' +
 					'<div class="sa-cyber-idcard__cell" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">03 // POPULATION (CENSUS)</span>' +
 						'<span class="sa-cyber-idcard__lbl">جمعیت استان (رتبهٔ #' + faN( popRank ) + ' کشور)</span>' +
 						'<strong class="sa-cyber-idcard__val">' + faN( p.population ) + ' نفر' + ( p.household_count ? ' <small>(' + faN( p.household_count ) + ' خانوار)</small>' : '' ) + '</strong>' +
 					'</div>' +
 					'<div class="sa-cyber-idcard__cell" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">04 // TOTAL AREA &amp; DENSITY</span>' +
 						'<span class="sa-cyber-idcard__lbl">مساحت کل (رتبهٔ #' + faN( areaRank ) + ') و تراکم</span>' +
 						'<strong class="sa-cyber-idcard__val">' + faN( p.area ) + ' km² <small>· تراکم: ' + faN1( p.density ) + ' نفر/km²</small></strong>' +
 					'</div>' +
 					'<div class="sa-cyber-idcard__cell" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">05 // POLITICAL DIVISIONS</span>' +
 						'<span class="sa-cyber-idcard__lbl">تقسیمات سیاسی (شهرستان و بخش)</span>' +
 						'<strong class="sa-cyber-idcard__val">' + divisionsText + '</strong>' +
 					'</div>' +
 					'<div class="sa-cyber-idcard__cell" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">06 // CITIES &amp; SETTLEMENTS</span>' +
 						'<span class="sa-cyber-idcard__lbl">شهرها، دهستان‌ها و آبادی‌ها</span>' +
 						'<strong class="sa-cyber-idcard__val">' + citiesText + '</strong>' +
 					'</div>' +
 					'<div class="sa-cyber-idcard__cell" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">07 // DOMINANT CLIMATE</span>' +
 						'<span class="sa-cyber-idcard__lbl">اقلیم غالب</span>' +
 						'<strong class="sa-cyber-idcard__val">' + esc( p.climate || 'نیازمند بازبینی' ) + '</strong>' +
 					'</div>' +
 					'<div class="sa-cyber-idcard__cell" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">08 // CAPITAL COORDINATES</span>' +
 						'<span class="sa-cyber-idcard__lbl">مختصات جغرافیایی مرکز استان</span>' +
 						'<strong class="sa-cyber-idcard__val sa-cyber-idcard__val--en" dir="ltr">' + esc( capCoord ) + '</strong>' +
 					'</div>' +
 					'<div class="sa-cyber-idcard__cell sa-cyber-idcard__cell--wide" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">09 // NEIGHBORING PROVINCES &amp; BORDERS</span>' +
 						'<span class="sa-cyber-idcard__lbl">همسایگان استانی و مرزهای پیرامونی</span>' +
 						'<div class="sa-cyber-idcard__chips">' + neighborsHtml + '</div>' +
 					'</div>' +
 					( countyChipsHtml ?
 					'<div class="sa-cyber-idcard__cell sa-cyber-idcard__cell--wide" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">10 // COUNTIES DIRECT DRILL-DOWN (CLICK ANY COUNTY TO OPEN STAGE 02)</span>' +
 						'<span class="sa-cyber-idcard__lbl">فهرست شهرستان‌های استان ' + esc( p.name ) + ' (با لمس هر شهرستان، نقشهٔ مرحلهٔ ۲ و شناسنامهٔ همان شهرستان باز می‌شود)</span>' +
 						'<div class="sa-cyber-idcard__counties">' + countyChipsHtml + '</div>' +
 					'</div>' : '' ) +
@@ -865,7 +838,7 @@
 		var codeEl = byId( 'sa-stage2-code' );
 		var headEl = byId( 'sa-stage2-heading' );
 		if ( codeEl ) {
-			codeEl.textContent = 'STAGE 02 // ' + ( p.en || provinceSlug ).toUpperCase() + ' COUNTY DIVISIONS (' + ( cData ? cData.counties.length : p.counties ) + ' COUNTIES)';
+			codeEl.textContent = 'شهرستان‌های استان ' + p.name + ' — ' + faN( cData ? cData.counties.length : p.counties ) + ' شهرستان';
 		}
 		if ( headEl ) {
 			headEl.textContent = 'نقشهٔ شهرستان‌های استان ' + p.name + ' (' + ( p.en || '' ) + ')';
@@ -1014,8 +987,8 @@
 
 		box.innerHTML = '';
 		var hudTop = make( 'div', 'sa-cyber-map-hud sa-cyber-map-hud--county',
-			'<span class="sa-cyber-map-hud__left" dir="ltr">COUNTY.GRID // ' + esc( ( p ? p.en : provinceSlug ).toUpperCase() ) + ' · ' + cData.counties.length + ' SECTORS</span>' +
-			'<span class="sa-cyber-map-hud__right" dir="ltr">TOUCH ANY COUNTY FOR IDENTITY CARD ↓</span>'
+			'<span class="sa-cyber-map-hud__left">' + faN( cData.counties.length ) + ' شهرستان · استان ' + esc( p.name ) + '</span>' +
+			'<span class="sa-cyber-map-hud__right">لمس هر شهرستان: شناسنامه</span>'
 		);
 		box.appendChild( hudTop );
 		box.appendChild( countySvg );
@@ -1165,62 +1138,51 @@
 					'<div class="sa-cyber-idcard__titles">' +
 						'<span class="sa-cyber-idcard__badge sa-cyber-idcard__badge--county">شناسنامهٔ شهرستان</span>' +
 						'<h3 class="sa-cyber-idcard__h3">شهرستان ' + esc( c.fa ) + ' <small>— استان ' + esc( p.name ) + '</small></h3>' +
-						'<span class="sa-cyber-idcard__en" dir="ltr">COUNTY IDENTITY // ' + esc( c.en.toUpperCase() ) + ' COUNTY · ' + esc( ( p.en || '' ).toUpperCase() ) + '</span>' +
 					'</div>' +
 					'<div class="sa-cyber-idcard__actions">' +
-						( countyUrl ? '<a class="sa-cyber-action-btn sa-cyber-action-btn--primary" href="' + esc( countyUrl ) + '"><span>مشاهدهٔ دانشنامهٔ کامل شهرستان ' + esc( c.fa ) + ' ↗</span><small dir="ltr">OPEN FULL COUNTY ARTICLE</small></a>' : '' ) +
+						( countyUrl ? '<a class="sa-cyber-action-btn sa-cyber-action-btn--primary" href="' + esc( countyUrl ) + '"><span>مشاهدهٔ دانشنامهٔ کامل شهرستان ' + esc( c.fa ) + ' ↗</span></a>' : '' ) +
 						( p.url ? '<a class="sa-cyber-action-btn sa-cyber-action-btn--ghost" href="' + esc( p.url ) + '">صفحهٔ استان ' + esc( p.name ) + ' ↗</a>' : '' ) +
 					'</div>' +
 				'</header>' +
 				'<div class="sa-cyber-idcard__grid" role="table" aria-label="جدول اطلاعات شناسنامه شهرستان">' +
 					'<div class="sa-cyber-idcard__cell" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">01 // COUNTY NAME (EN)</span>' +
 						'<span class="sa-cyber-idcard__lbl">نام انگلیسی شهرستان</span>' +
 						'<strong class="sa-cyber-idcard__val sa-cyber-idcard__val--en" dir="ltr">' + esc( c.en ) + ' County</strong>' +
 					'</div>' +
 					'<div class="sa-cyber-idcard__cell" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">02 // PARENT PROVINCE</span>' +
 						'<span class="sa-cyber-idcard__lbl">استان متبوع</span>' +
 						'<strong class="sa-cyber-idcard__val">استان ' + esc( p.name ) + ' <small dir="ltr">(' + esc( p.en ) + ')</small></strong>' +
 					'</div>' +
 					'<div class="sa-cyber-idcard__cell" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">03 // ADMINISTRATIVE CENTER</span>' +
 						'<span class="sa-cyber-idcard__lbl">مرکز شهرستان</span>' +
 						'<strong class="sa-cyber-idcard__val">شهر ' + esc( c.center_fa ) + ' <small dir="ltr">(' + esc( c.center_en ) + ')</small></strong>' +
 					'</div>' +
 					'<div class="sa-cyber-idcard__cell" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">04 // GEO COORDINATES</span>' +
 						'<span class="sa-cyber-idcard__lbl">مختصات جغرافیایی مرکز شهرستان</span>' +
 						'<strong class="sa-cyber-idcard__val sa-cyber-idcard__val--en" dir="ltr">' + c.lat.toFixed( 4 ) + '° N, ' + c.lng.toFixed( 4 ) + '° E</strong>' +
 					'</div>' +
 					'<div class="sa-cyber-idcard__cell" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">05 // PROVINCE SECTOR</span>' +
 						'<span class="sa-cyber-idcard__lbl">موقعیت نسبی در استان</span>' +
 						'<strong class="sa-cyber-idcard__val">' + esc( c.pos_fa ) + ' <small dir="ltr">(' + esc( c.pos_en ) + ')</small></strong>' +
 					'</div>' +
 					'<div class="sa-cyber-idcard__cell" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">06 // DISTANCE TO PROVINCE CAPITAL</span>' +
 						'<span class="sa-cyber-idcard__lbl">فاصلهٔ هوایی تا مرکز استان (' + esc( p.capital ) + ')</span>' +
 						'<strong class="sa-cyber-idcard__val">' + esc( distText ) + '</strong>' +
 					'</div>' +
 					'<div class="sa-cyber-idcard__cell" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">07 // AREA SHARE IN PROVINCE</span>' +
 						'<span class="sa-cyber-idcard__lbl">سهم پهنه‌ای در نقشهٔ استان ' + esc( p.name ) + '</span>' +
 						'<strong class="sa-cyber-idcard__val">' + faN1( c.area_share ) + '٪ از پهنهٔ استان <small dir="ltr">(' + esc( c.srcId ) + ')</small></strong>' +
 					'</div>' +
 					'<div class="sa-cyber-idcard__cell" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">08 // REGIONAL CLIMATE</span>' +
 						'<span class="sa-cyber-idcard__lbl">اقلیم پهنهٔ استانی</span>' +
 						'<strong class="sa-cyber-idcard__val">' + esc( p.climate || 'نیازمند بازبینی' ) + '</strong>' +
 					'</div>' +
 					'<div class="sa-cyber-idcard__cell sa-cyber-idcard__cell--wide" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">09 // ADJACENT COUNTIES IN ' + esc( ( p.en || '' ).toUpperCase() ) + ' (CLICK TO SWITCH COUNTY)</span>' +
 						'<span class="sa-cyber-idcard__lbl">شهرستان‌های هم‌مرز و همجوار در استان ' + esc( p.name ) + ' (با کلیک روی هر همسایه، شناسنامهٔ آن نمایش داده می‌شود)</span>' +
 						'<div class="sa-cyber-idcard__counties">' + neighHtml + '</div>' +
 					'</div>' +
 					( attrsHtml ?
 					'<div class="sa-cyber-idcard__cell sa-cyber-idcard__cell--wide" role="cell">' +
-						'<span class="sa-cyber-idcard__k" dir="ltr">10 // FEATURED HERITAGE &amp; NATURAL SITES</span>' +
 						'<span class="sa-cyber-idcard__lbl">جاذبه‌های شاخص ثبت‌شده در این شهرستان</span>' +
 						'<div class="sa-cyber-idcard__chips">' + attrsHtml + '</div>' +
 					'</div>' : '' ) +
@@ -1282,7 +1244,7 @@
 			var row = hbarRow( p, p.population, max, {
 				cls: cls,
 				valueText: faN( p.population ),
-				tip: p.name + ' (' + p.en + ') — رتبهٔ ' + faN( i + 1 ) + ' جمعیت: ' + faN( p.population ) + ' نفر'
+				tip: p.name + ' — رتبهٔ ' + faN( i + 1 ) + ' جمعیت: ' + faN( p.population ) + ' نفر'
 			} );
 			box.appendChild( row );
 		} );
@@ -1308,7 +1270,7 @@
 		} );
 		if ( rest.length ) {
 			segs.push( {
-				name: 'سایر استان‌ها (OTHER)',
+				name: 'سایر استان‌ها',
 				value: rest.reduce( function ( s, p ) {
 					return s + p.area;
 				}, 0 ),
@@ -1332,7 +1294,7 @@
 			offset += frac * C;
 		} );
 		svg += '<text x="' + CX + '" y="' + ( CY - 6 ) + '" text-anchor="middle" class="donut__num">' + faN( total ) + '</text>' +
-			'<text x="' + CX + '" y="' + ( CY + 14 ) + '" text-anchor="middle" class="donut__cap">KM² TOTAL</text></svg>';
+			'<text x="' + CX + '" y="' + ( CY + 14 ) + '" text-anchor="middle" class="donut__cap">کل km²</text></svg>';
 
 		var legend = '<ul class="donut-legend">';
 		segs.forEach( function ( s, i ) {
@@ -1365,7 +1327,7 @@
 			var row = hbarRow( p, p.counties, max, {
 				cls: p.counties === max ? 'is-gold' : '',
 				valueText: faN( p.counties ),
-				tip: p.name + ' (' + p.en + '): ' + faN( p.counties ) + ' شهرستان'
+				tip: p.name + ': ' + faN( p.counties ) + ' شهرستان'
 			} );
 			box.appendChild( row );
 		} );
@@ -1449,7 +1411,7 @@
 			return H - mB - ( v / yMax ) * ( H - mT - mB );
 		}
 		function dcolor( d ) {
-			return d >= t2 ? '#f03f2b' : d >= t1 ? '#ff8a66' : '#a6b2c5';
+			return d >= t2 ? '#f03f2b' : d >= t1 ? '#f59e0b' : '#a6b2c5';
 		}
 
 		var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="scatter" role="img" aria-label="نمودار پراکندگی مساحت در برابر جمعیت">';
@@ -1464,8 +1426,8 @@
 			svg += '<line x1="' + x( v ) + '" x2="' + x( v ) + '" y1="' + mT + '" y2="' + ( H - mB ) + '" class="grid"/>' +
 				'<text x="' + x( v ) + '" y="' + ( H - mB + 20 ) + '" text-anchor="middle" class="tick">' + faN( v ) + '</text>';
 		}
-		svg += '<text x="' + ( ( W - mL + mR ) / 2 ) + '" y="' + ( H - 6 ) + '" text-anchor="middle" class="axis-label">AREA (KM²) // مساحت</text>' +
-			'<text x="16" y="' + ( ( H - mB + mT ) / 2 ) + '" text-anchor="middle" class="axis-label" transform="rotate(-90 16 ' + ( ( H - mB + mT ) / 2 ) + ')">POPULATION // جمعیت</text>';
+		svg += '<text x="' + ( ( W - mL + mR ) / 2 ) + '" y="' + ( H - 6 ) + '" text-anchor="middle" class="axis-label">مساحت (km²)</text>' +
+			'<text x="16" y="' + ( ( H - mB + mT ) / 2 ) + '" text-anchor="middle" class="axis-label" transform="rotate(-90 16 ' + ( ( H - mB + mT ) / 2 ) + ')">جمعیت</text>';
 
 		list.forEach( function ( p ) {
 			var cx = x( p.area ).toFixed( 1 ), cy = y( p.population ).toFixed( 1 );
@@ -1515,7 +1477,7 @@
 			var row = hbarRow( p, p.density || 0, max, {
 				cls: i < 3 ? 'is-top is-top-' + ( i + 1 ) : '',
 				valueText: faN1( p.density ),
-				tip: p.name + ' (' + p.en + '): ' + faN1( p.density ) + ' نفر بر کیلومتر مربع'
+				tip: p.name + ': ' + faN1( p.density ) + ' نفر بر کیلومتر مربع'
 			} );
 			box.appendChild( row );
 		} );
@@ -1691,7 +1653,7 @@
 		var blob = new Blob( [ '\uFEFF' + lines.join( '\r\n' ) ], { type: 'text/csv;charset=utf-8;' } );
 		var a = document.createElement( 'a' );
 		a.href = URL.createObjectURL( blob );
-		a.download = 'iran-provinces-telemetry.csv';
+		a.download = 'iran-provinces.csv';
 		document.body.appendChild( a );
 		a.click();
 		a.remove();
