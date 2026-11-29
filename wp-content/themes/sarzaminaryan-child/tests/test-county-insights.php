@@ -514,7 +514,7 @@ $block58 = substr( $css58, (int) $pos58, 2000 );
 sa_ci_assert( false !== strpos( $block58, '.sa-field-fact__label' ), 'css: access-fact titles styled as labels (2.22.58)' );
 sa_ci_assert( false !== strpos( $block58, 'rgba(214, 69, 69' ), 'css: access-fact labels are soft translucent red (2.22.58)' );
 sa_ci_assert( false !== strpos( $block58, '.sa-field-place__kind' ), 'css: place-kind labels styled (2.22.58)' );
-sa_ci_assert( false !== strpos( $block58, 'rgba(16, 54, 120' ), 'css: place-kind labels are soft translucent dark blue (2.22.58)' );
+sa_ci_assert( false !== strpos( $block58, 'rgba(42, 66, 98' ), 'css: place-kind labels are soft translucent 60/30/10 navy (2.25.0)' );
 
 
 /* ---- 4m. کامل بودن و پاکی هر ۵۰ رکورد قالب (2.22.82) -------------------- */
