@@ -1,0 +1,38 @@
+{
+ "batch": "20261129-mashhad-masal-photos",
+ "note": "دستهٔ تصاویر شاخص ارسالی مالک (sa-archive، کادر چهار‌به‌سه WebP زیر ۱۰۰ کیلوبایت) برای سرزمین موج‌های آبی مشهد، پارک طبیعی هفت‌حوض مشهد و غار آویشو ماسال + بهینه‌سازی WebP تصویر آزاد ویکی‌انبار برای مجموعه حرم امام رضا در مشهد — ۲۰۲۶-۱۱-۲۹.",
+ "imported": [
+  {
+   "place": "سرزمین موج‌های آبی مشهد",
+   "id": 5848,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8b3d8b1d8b2d985db8cd986-d985d988d8acd987d8a7db8c-d8a2d8a8db8c-d985d8b4d987d8af-b3e3eb.webp",
+   "owner_file": "tools/photos/files/water-waves-land.webp",
+   "bytes_sent": 95396,
+   "mime_sent": "image/webp"
+  },
+  {
+   "place": "پارک طبیعی هفت‌حوض مشهد",
+   "id": 5849,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d9bed8a7d8b1daa9-d8b7d8a8db8cd8b9db8c-d987d981d8aad8add988d8b6-d985d8b4d987d8af-d0070e.webp",
+   "owner_file": "tools/photos/files/haft-hooz-park.webp",
+   "bytes_sent": 93720,
+   "mime_sent": "image/webp"
+  },
+  {
+   "place": "غار آویشو ماسال",
+   "id": 5850,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8bad8a7d8b1-d8a2d988db8cd8b4d988-d985d8a7d8b3d8a7d984-a9f448.webp",
+   "owner_file": "tools/photos/files/avishu-cave-masal.webp",
+   "bytes_sent": 95354,
+   "mime_sent": "image/webp"
+  },
+  {
+   "place": "مجموعه حرم امام رضا در مرکز مشهد",
+   "id": 5851,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d985d8acd985d988d8b9d987-d8add8b1d985-d8a7d985d8a7d985-d8b1d8b6d8a7-d8afd8b1-d985d8b1daa9d8b2-d985d8b4d987d8af-631a48.webp"
+  }
+ ],
+ "reused": [],
+ "refused": [],
+ "failed": []
+}
