@@ -1,0 +1,25 @@
+{
+ "batch": "20261129-gilan-wave2-photos",
+ "note": "موج ۲ جاذبه‌های گیلان — تصویر شاخص با مجوز آزاد برای ییلاق سوباتان تالش، ساحل و جنگل گیسوم تالش و دریاچه ویستان بره‌سر رودبار (روستای داماش رودبار از پیش با شناسهٔ رسانهٔ ۵۶۵۳ در دستهٔ c وارد شده است).",
+ "imported": [
+  {
+   "place": "ساحل و جنگل گیسوم تالش",
+   "id": 5762,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8b3d8a7d8add984-d988-d8acd986daafd984-daafdb8cd8b3d988d985-d8aad8a7d984d8b4-bb2d5d.webp"
+  },
+  {
+   "place": "دریاچه ویستان بره‌سر رودبار",
+   "id": 5763,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8afd8b1db8cd8a7da86d987-d988db8cd8b3d8aad8a7d986-d8a8d8b1d987d8b3d8b1-d8b1d988d8afd8a8d8a7d8b1-985fc9.webp"
+  }
+ ],
+ "reused": [
+  {
+   "place": "ییلاق سوباتان",
+   "id": 4785,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-db8cdb8cd984d8a7d982-d8b3d988d8a8d8a7d8aad8a7d986-c88131-scaled.webp"
+  }
+ ],
+ "refused": [],
+ "failed": []
+}

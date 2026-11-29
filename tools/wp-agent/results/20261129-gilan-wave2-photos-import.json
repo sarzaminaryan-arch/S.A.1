@@ -1,0 +1,62 @@
+{
+  "job": "tools/wp-agent/jobs/20261129-gilan-wave2-photos-import.json",
+  "started_utc": "2026-11-29T11:59:59+00:00",
+  "note": "موج ۲ جاذبه‌های گیلان (۲۰۲۶-۱۱-۲۹، تأیید صریح مالک): واردسازی و بهینه‌سازی WebP برای ۳ عکس مجوزدار ویکی‌انبار پیش از انتشار (ییلاق سوباتان تالش ۴۵۴، ساحل و جنگل گیسوم تالش ۴۵۴، دریاچه ویستان بره‌سر رودبار ۴۶۱؛ روستای داماش رودبار از پیش شناسهٔ ۵۶۵۳ دارد).",
+  "ok": true,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.24.28",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-11-29T12:00:00+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "photos-import",
+      "result": {
+        "batch": "20261129-gilan-wave2-photos",
+        "note": "موج ۲ جاذبه‌های گیلان — تصویر شاخص با مجوز آزاد برای ییلاق سوباتان تالش، ساحل و جنگل گیسوم تالش و دریاچه ویستان بره‌سر رودبار (روستای داماش رودبار از پیش با شناسهٔ رسانهٔ ۵۶۵۳ در دستهٔ c وارد شده است).",
+        "imported": [
+          {
+            "place": "ساحل و جنگل گیسوم تالش",
+            "id": 5762,
+            "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8b3d8a7d8add984-d988-d8acd986daafd984-daafdb8cd8b3d988d985-d8aad8a7d984d8b4-bb2d5d.webp"
+          },
+          {
+            "place": "دریاچه ویستان بره‌سر رودبار",
+            "id": 5763,
+            "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8afd8b1db8cd8a7da86d987-d988db8cd8b3d8aad8a7d986-d8a8d8b1d987d8b3d8b1-d8b1d988d8afd8a8d8a7d8b1-985fc9.webp"
+          }
+        ],
+        "reused": [
+          {
+            "place": "ییلاق سوباتان",
+            "id": 4785,
+            "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-db8cdb8cd984d8a7d982-d8b3d988d8a8d8a7d8aad8a7d986-c88131-scaled.webp"
+          }
+        ],
+        "refused": [],
+        "failed": []
+      }
+    }
+  ],
+  "finished_utc": "2026-11-29T12:00:16+00:00"
+}
