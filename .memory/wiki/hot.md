@@ -1,5 +1,17 @@
 # وضعیت فعلی و قدم بعدی (Hot Memory)
 
+## 🔥 ۲۰۲۶-۱۱-۲۹ (قالب فرزند ۲.۲۵.۰ — پالت ۶۰·۳۰·۱۰ در کل سایت) — در انتظار مرج و تگ
+
+- **درخواست مالک:** اعمال پالت «صفحهٔ اول» روی **کل سایت** و مرج کار نشست قبلی. کار نشست قبل (۲٫۲۵٫۰) در مخزن موجود نبود؛ از صفر با همین برنامه بازپیاده‌سازی شد و در PR همین نشست می‌رود.
+- **پالت واحد:** ۶۰٪ کرم `#F4F0E6` (سطح‌ها) · ۳۰٪ سرمه‌ای `#2A4262` (متن/خطوط/هدر/فوتر/دشبورد تیرهٔ کرمی‌تله‌متری + نئون سالمون `#FF6B4A`) · ۱۰٪ قرمز کالابریا `#F03F2B` (CTA/نشان/هایلایت؛ هاور `#D83420`؛ نرم `#FCE3DF`).
+- **پیمایش شد:** هر شش استایل قالب (`child.css`, `landing.css`, `gallery.css`, `city-contrib.css`, `dashboard.css`, `ready-articles.css`)، `sa-2026.css` (ساخت دوباره از `theme.css`)، `assets/js/dashboard.js` (COUNTRY_COLORS/DONUT_COLORS/lerpColor/scatter)، `assets/js/ready-articles.js`، «شناسنامه»های province/county/attraction (یک ظاهر واحد)، رنگ‌های درون PHP (`entity-bars`, `og-card`, `county-fallback-card`, `seo.php` theme-color، `geo-counties`, `gallery.php`, `admin.php`, `county-photos-admin.php`, `education.php`, `content-health.php`, `media-restore.php`, `ready-articles.php`, `card-entity.php`).
+- **عمداً دست‌نخورده:** معنایی سبز/قرمز فرم‌ها، چیپ‌های «در انتظار» کهربایی «شهر من»، وضعیت‌های هستهٔ وردپرس، و `legacy/`.
+- **اسناد:** CHANGELOG ریشه + قالب (`## 2.25.0`) · `OWNER-NOTES.md` **§۴** (جدول نگاشت) و **§۴-b** (دروازهٔ نصب پس از پشتیبان UpdraftPlus) · `docs/design/2026-11-refresh/README.md` · `readme.txt` (`= 2.25.0 =`).
+- **نسخه‌ها:** `Version` / `SA_CHILD_VERSION` / `Stable tag` = **2.25.0**؛ گاردهای رنگ (`test-article-cards`, `test-design-2026`, `test-fallback-card`, `test-seo-coord-archive-fixes`) به نسخه و پالت جدید هم‌تراز شدند.
+- **هیچ نصب زنده‌ای انجام نشد.** نصب فقط پس از پشتیبان تازهٔ UpdraftPlus و از تگ `sarzaminaryan-child-v2.25.0`؛ بازگشت فوری با سوئیچ `sa_2026_design` (ROLLBACK §۱).
+
+---
+
 ## 🔥 ۲۰۲۶-۱۱-۲۹ (تکمیل ۱۰۰٪ شاخه‌های گیلان `21/21` و خراسان رضوی `10/10`: واردسازی ۴ عکس WebP + انتشار ۴ جاذبهٔ ماسال و مشهد) — **کل جاذبه‌های زندهٔ سایت: ۹۳**
 
 - **گام ۱ — واردسازی ۴ عکس WebP زیر ۱۰۰ کیلوبایت پیش از انتشار (`photo-first`):** مانیفست `tools/photos/20261129-mashhad-masal-photos.json` (۳ عکس اختصاصی مالک `sa-archive` در `tools/photos/files/` + ۱ عکس آزاد ویکی‌انبار `CC BY-SA 3.0`) در اجرای `46274954529` (PR `#230`) با `refused: []` و `failed: []` وارد وردپرس شد: **`5848`** سرزمین موج‌های آبی مشهد، **`5849`** پارک طبیعی هفت‌حوض مشهد، **`5850`** غار آویشو ماسال و **`5851`** حرم امام رضا در مشهد.
