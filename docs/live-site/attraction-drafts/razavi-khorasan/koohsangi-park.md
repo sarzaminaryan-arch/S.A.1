@@ -9,7 +9,7 @@ roadmap:
   branch_index: 3
   branch_status_before: stub_outbox
   note: "بازنویسی کامل بالای ۱۲۰۰ واژه از استاب قدیمی با عکس آزاد ویکی‌انبار (Parthsbod K.A. Hakhamaneshian, CC BY-SA 3.0)."
-featured_image_wp_id: null
+featured_image_wp_id: 5819
 slug: koohsangi-park
 city_slug: mashhad
 sa_city_id: "63"

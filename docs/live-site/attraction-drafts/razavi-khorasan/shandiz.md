@@ -9,7 +9,7 @@ roadmap:
   branch_index: 5
   branch_status_before: stub_outbox
   note: "بازنویسی کامل بالای ۱۲۰۰ واژه از استاب قدیمی با عکس آزاد ویکی‌انبار (سجاد چابکی, CC BY-SA 4.0)."
-featured_image_wp_id: null
+featured_image_wp_id: 5821
 slug: shandiz
 city_slug: mashhad
 sa_city_id: "63"

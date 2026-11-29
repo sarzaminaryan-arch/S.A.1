@@ -9,7 +9,7 @@ roadmap:
   branch_index: 2
   branch_status_before: stub_outbox
   note: "بازنویسی کامل بالای ۱۲۰۰ واژه از استاب قدیمی با عکس آزاد ویکی‌انبار (Amirhosseinchaharyari, CC BY 3.0)."
-featured_image_wp_id: null
+featured_image_wp_id: 5823
 slug: attar-tomb
 city_slug: neyshabur
 sa_city_id: "64"

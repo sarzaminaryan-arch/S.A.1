@@ -9,7 +9,7 @@ roadmap:
   branch_index: 4
   branch_status_before: stub_outbox
   note: "بازنویسی کامل بالای ۱۲۰۰ واژه از استاب قدیمی با عکس آزاد ویکی‌انبار (سید محمود جوادی, CC BY 3.0)."
-featured_image_wp_id: null
+featured_image_wp_id: 5820
 slug: torqabeh
 city_slug: mashhad
 sa_city_id: "63"
