@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/jamkaran-mosque-qom/#place",
+      "name": "مسجد جمکران",
+      "url": "https://sarzaminaryan.ir/attraction/jamkaran-mosque-qom/",
+      "description": "راهنمای کامل مسجد مقدس جمکران در قم: مسیر دسترسی، ساعت و هزینه (رایگان)، چاه عریضه، آداب زیارت، پارکینگ و نکات شعبانی و شب‌های سه‌شنبه.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#358"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان قم، ۶ کیلومتری جنوب‌شرق شهر قم، روستای جمکران، انتهای بلوار پیامبر اعظم",
+        "addressCountry": "IR"
+      },
+      "openingHours": "۲۴ ساعته؛ همه‌روزه",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 34.589,
+        "longitude": 50.93
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/jamkaran-mosque-qom/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "زیارت مسجد جمکران رایگان است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ ورود و زیارت در مسجد مقدس جمکران کاملاً رایگان و تمام‌وقت (۲۴ ساعته) است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چاه عریضه در مسجد جمکران چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "چاهی در محوطهٔ مسجد که بنا بر روایات شیعه، عریضه‌ها (نامه‌ها)ی حاجات را خطاب به امام زمان (عج) در آن می‌اندازند؛ امروز با طراحی ایوان و حفاظ بازدیدی در دسترس قرار دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین زمان زیارت مسجد جمکران چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "شب‌های سه‌شنبه و شب‌های چهارشنبه (مخصوصاً شب‌های قدر و مناسبت‌های مهدوی) بسیار شلوغ است؛ اگر خلوت می‌خواهید، نیمه‌روزهای عادی یا صبح‌های زود بروید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "مسجد جمکران کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "۶ کیلومتری جنوب‌شرق شهر قم، روستای جمکران، انتهای بلوار پیامبر اعظم؛ با تاکسی و اتوبوس از قم قابل دسترسی است و پارکینگ بزرگ رایگان دارد."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/qom/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "jamkaran-mosque-qom",
+          "item": "https://sarzaminaryan.ir/attraction/jamkaran-mosque-qom/"
+        }
+      ]
+    }
+  ]
+}

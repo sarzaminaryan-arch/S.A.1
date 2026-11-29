@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/ali-qapu-palace-isfahan/#place",
+      "name": "کاخ عالی‌قاپو اصفهان",
+      "url": "https://sarzaminaryan.ir/attraction/ali-qapu-palace-isfahan/",
+      "description": "راهنمای کامل کاخ عالی‌قاپو اصفهان: تاریخچهٔ صفوی، اتاق موسیقی با گچ‌بری‌های آکوستیک، ایوان چوگان و منظر میدان، ساعت بازدید و مسیر دسترسی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#153"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "اصفهان، میدان امام (نقش جهان)، ضلع غربی",
+        "addressCountry": "IR"
+      },
+      "openingHours": "هر روز به‌جز تعطیلات خاص؛ ساعت بازدید متغیر — ساعت بازدید را از خود مجموعه بپرسید",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 32.6597,
+        "longitude": 51.6759
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/ali-qapu-palace-isfahan/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "عالی‌قاپو یعنی چه؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "از دو جزء ساخته شده: «عالی» به معنای والا/بلند و «قاپو» به ترکی یعنی در/دروازه؛ یعنی «دروازهٔ والا» — سردر بزرگ کاخ سلطنتی صفوی."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "کاخ عالی‌قاپو چند طبقه است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "شش طبقه دارد که ایوان ستون‌دار اصلی در طبقهٔ فوقانی و اتاق‌های پذیرایی و موسیقی در طبقات میانی قرار دارند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "اتاق موسیقی عالی‌قاپو چرا معروف است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "دیوارهای گچی آن با حفره‌هایی به شکل ظرف و ستاره آکنده‌اند که طنین و آکوستیک طبیعی و چشمگیری می‌سازند؛ محل برگزاری کنسرت‌های کوچک دربار صفوی."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا بلیت عالی‌قاپو جداگانه است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ ورود به میدان رایگان است ولی برای ورود به کاخ باید بلیت جداگانه تهیه کنید."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/isfahan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ali-qapu-palace-isfahan",
+          "item": "https://sarzaminaryan.ir/attraction/ali-qapu-palace-isfahan/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/anzali-aquarium/#place",
+      "name": "آکواریوم انزلی",
+      "url": "https://sarzaminaryan.ir/attraction/anzali-aquarium/",
+      "description": "راهنمای آکواریوم فانتستیک انزلی: مسیر دسترسی، ساعت کاری، قیمت بلیط، غذا دادن به ماهی‌ها و نکات بازدید برای خانواده‌ها.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#458"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان گیلان، بندر انزلی، منطقهٔ آزاد انزلی، فاز تجارت و گردشگری، جنب مجتمع ونوس و باغ پرندگان",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه ~۱۰ صبح تا ۱۰ شب (شروع رسمی برخی ورودی‌ها ۱۲ ظهر؛ همان‌روز بپرسید)",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.41,
+        "longitude": 49.36
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/anzali-aquarium/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "آکواریوم انزلی کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "منطقهٔ آزاد انزلی، فاز تجارت و گردشگری؛ جنب مجتمع ونوس و باغ پرندگان."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "قیمت بلیط چقدر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "مدام تغییر می‌کند؛ در منابع اخیراً از ~۳۵۰ تا ۴۰۰ هزار تومان برای هر نفر آمده؛ همان‌روز بپرسید؛ پارکینگ و کارت‌خوان دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ساعت کاری چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "همه‌روزه از ~۱۰ صبح تا ۱۰ شب؛ شروع رسمی ورودی‌ها در بعضی روزها ۱۲ ظهر اعلام شده؛ همان‌روز بپرسید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "مناسب بچه‌ها هست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ طولانی‌ترین آکواریوم تونلی ایران است؛ امکان غذا دادن به ماهی‌ها (هزینهٔ جدا) با ساعت‌های مشخص؛ رستوران گرندشف در بالاترین طبقه."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/gilan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "anzali-aquarium",
+          "item": "https://sarzaminaryan.ir/attraction/anzali-aquarium/"
+        }
+      ]
+    }
+  ]
+}

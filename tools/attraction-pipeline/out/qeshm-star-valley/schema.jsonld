@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/qeshm-star-valley/#place",
+      "name": "دره ستارگان قشم",
+      "url": "https://sarzaminaryan.ir/attraction/qeshm-star-valley/",
+      "description": "راهنمای دره ستارگان قشم: تشکیل زمین‌شناسی، مسیر برکه خلف، بهترین ساعت عکاسی، بلیط، تورها و نکات ایمنی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#640"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان هرمزگان، جزیرهٔ قشم، جنوب غربی، روستای برکه خلف؛ تابلوی دره ستارگان",
+        "addressCountry": "IR"
+      },
+      "openingHours": "محوطه همه‌روزه باز است؛ غروب‌ها شلوغ می‌شود",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 26.83,
+        "longitude": 56.29
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/qeshm-star-valley/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "دره ستارگان کجا است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "جنوب غربی قشم، نزدیک روستای برکه خلف؛ حدود ۱ ساعت از شهر قشم."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چرا به این شکل درآمده؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "فرسایش آب و باد روی رسوبات ماسه سنگی و گل‌سنگی میلیون‌ها سال طول کشیده است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بلیط دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ محوطه بلیط دارد و متغیر است؛ همان‌روز بپرسید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "غروب برویم یا صبح؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "غروب؛ نور ضدنور، سیلوئت‌های سنگی چشمگیر می‌شوند."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/hormozgan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "qeshm-star-valley",
+          "item": "https://sarzaminaryan.ir/attraction/qeshm-star-valley/"
+        }
+      ]
+    }
+  ]
+}

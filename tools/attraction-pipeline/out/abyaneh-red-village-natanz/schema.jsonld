@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/abyaneh-red-village-natanz/#place",
+      "name": "روستای ابیانه نطنز",
+      "url": "https://sarzaminaryan.ir/attraction/abyaneh-red-village-natanz/",
+      "description": "راهنمای کامل روستای سرخ ابیانه نطنز: خانه‌های خشتی سرخ، معماری بومی ساسانی-قاجاری، مسیر دسترسی از نطنز، بهترین فصل بازدید و نکات سفر.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#155"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "اصفهان، شهرستان نطنز، دهستان ابیانه، روستای سرخ ابیانه",
+        "addressCountry": "IR"
+      },
+      "openingHours": "فضای باز و همیشه قابل بازدید؛ امکانات گردشگری محدود",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-29",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 33.587,
+        "longitude": 51.587
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/abyaneh-red-village-natanz/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "چرا ابیانه را سرخ می‌نامند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "به‌خاطر خانه‌های خشتی با خاک رس سرخ محلی که در نور خورشید رنگ درخشان می‌گیرند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین فصل بازدید ابیانه چه زمانی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بهار و اوایل پاییز؛ زمستان‌ها برف سنگین مسیر را می‌بندد و تابستان گرم و خشک است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا اقامت در ابیانه ممکن است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ چند اقامتگاه بوم‌گردی کوچک در روستا و واحدهای اجاره‌ای وجود دارد؛ از پیش هماهنگ کنید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ابیانه چقدر از نطنز فاصله دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در رشته‌کوه کرکس، در فاصله‌ای کوتاه (حدود ۳۰–۴۰ دقیقه رانندگی) از نطنز."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/isfahan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "abyaneh-red-village-natanz",
+          "item": "https://sarzaminaryan.ir/attraction/abyaneh-red-village-natanz/"
+        }
+      ]
+    }
+  ]
+}
