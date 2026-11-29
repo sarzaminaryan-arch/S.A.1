@@ -33,3 +33,8 @@
 - تشخیص (job 20261129-cohort-diagnose.json، run 46218905699): 11/۱۲ جاذبه probe 200 و status publish ✔؛ **jamkaran-mosque-qom 5686: پست trash شده** (modified 02:29:18؛ slug «jamkaran-mosque-qom__trashed»)؛ 404 عمومی. انتشار مجدد نیازمند تصمیم مالک است؛ پیوست 5714 بدون تخصیص ماند.
 - تصویر شاخص باقی‌مانده (۷ جاذبه): job 20261129-cohort-featured-retry.json.
 - اصفهان trio (ali-qapu 5677، chehel-sotoon 5680، naqsh 2354): import عکسی با city_id=153 رد شد («شهرستان نامعتبر») — بدون پیوست مانده‌اند؛ نیازمند شناسهٔ صحیح شهرستان اصفهان (یا آپلود دستی مالک).
+
+## ۲۰۲۶-۱۱-۲۹ — تصویر شاخص، بخش پایانی (run 46219789801)
+- 7 جاذبه تنظیم شد ✔ (backup‌ها 5723–5729): heyran 5689 ← 5654 · anzali-aquarium 5692 ← 5650 · lahijan 5695 ← 5655 · sheikh-safi 5698 ← 5713 · alvarez 5701 ← 5712 · hara 5704 ← 5715 · portuguese-castle 5707 ← 5716.
+- جمع تنظیم‌شده: ۳ (موج قبلی: 5674/5683/2325) + این ۷ = ۱۰ جاذبهٔ تازه + صفحهٔ زندهٔ قشم.
+- بازمانده: jamkaran 5686 (trash — نیازمند تصمیم مالک) · اصفهان trio (ali-qapu 5677، chehel-sotoon 5680، naqsh 2354 — بدون پیوست؛ city_id 153 نامعتبر شناخته شد).
