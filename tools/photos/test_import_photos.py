@@ -168,4 +168,105 @@ if kazerun.is_file():
     assert len(data) <= ip.MAX_WEBP_BYTES, f"the owner's aerial is {len(data)} bytes"
     assert ip.sniff_mime(data) == "image/webp", ip.sniff_mime(data)
 
+# Targeted in-place replacement: exact post + featured attachment + gallery key are
+# re-read before write, and the old media bytes/source manifest are staged for rollback.
+import tempfile
+
+old_bytes = b"RIFF" + b"0000" + b"WEBP" + (b"x" * 2048)
+replacement = {
+    "snapshot_existing_owner_attachments": True,
+    "photos": [{
+        "city_id": 213, "place": "دربند تهران", "file": "tools/photos/files/owner-20261130/darband-darakeh.webp",
+        "expected_attachment_id": 5538, "expected_featured_id": 5538,
+        "attraction_id": 5480, "attraction_slug": "darband-darakeh",
+    }],
+}
+class _ReplacementClient:
+    def __init__(self, featured=5538):
+        self.featured = featured
+        self.posts = []
+    def get(self, path):
+        if path.startswith("/posts?"):
+            return {"items": [{"id": 5480, "status": "publish", "featured_media": self.featured}]}
+        if path.startswith("/photos?"):
+            return {"photos": [{"id": 5538, "city_id": 213, "place": "دربند تهران",
+                                "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/old.webp"}]}
+        raise AssertionError(path)
+    def post(self, path, body):
+        self.posts.append((path, body))
+        return {"id": 5538, "reused": True}
+
+with tempfile.TemporaryDirectory() as tmp:
+    client = _ReplacementClient()
+    backups = ip.snapshot_owner_replacements(
+        replacement, client, "https://sarzaminaryan.ir", Path(tmp),
+        download=lambda url, site: old_bytes,
+    )
+    assert set(backups) == {5538}
+    assert (Path(tmp) / "5538-before.webp").read_bytes() == old_bytes
+    assert backups[5538]["source_record"]["license"] == "cc-by-3"
+    assert (Path(tmp) / "index.json").is_file(), "backup artifact index is written before the mutation"
+    assert ip.restore_owner_replacements(backups, client) == []
+    restore_path, restore_body = client.posts[-1]
+    assert restore_path == "/photos/upload" and restore_body["place"] == "دربند تهران"
+    assert restore_body["license"] == "cc-by-3" and restore_body["mime"] == "image/webp"
+
+try:
+    ip.snapshot_owner_replacements(
+        replacement, _ReplacementClient(featured=99), "https://sarzaminaryan.ir",
+        Path(tempfile.mkdtemp()), download=lambda url, site: (_ for _ in ()).throw(AssertionError("must not download")),
+    )
+    raise AssertionError("a stale featured-media ID must stop before backup/write")
+except ValueError as err:
+    assert "changed" in str(err)
+
+# The whole 11-image manifest must resolve to the exact current post/media keys before a write.
+owner_batch = HERE / "20261130-owner-featured-replacements.json"
+if owner_batch.is_file():
+    full_batch = json.loads(owner_batch.read_text(encoding="utf-8"))
+    for photo in full_batch["photos"]:
+        owner_path, error = ip.owner_file(photo)
+        assert not error, error
+        payload = owner_path.read_bytes()
+        assert ip.sniff_mime(payload) == "image/webp"
+        assert len(payload) < ip.MAX_WEBP_BYTES, (owner_path, len(payload))
+    class _AllReplacementClient:
+        def __init__(self):
+            self.purged = []
+        def get(self, path):
+            from urllib.parse import parse_qs, urlsplit
+            query = parse_qs(urlsplit(path).query)
+            if path.startswith("/posts?"):
+                slug = query["slug"][0]
+                photo = next(p for p in full_batch["photos"] if p["attraction_slug"] == slug)
+                return {"items": [{"id": photo["attraction_id"], "status": "publish",
+                                   "featured_media": photo["expected_featured_id"],
+                                   "link": f"https://sarzaminaryan.ir/attraction/{slug}/"}]}
+            if path.startswith("/photos?"):
+                city = int(query["city_id"][0])
+                return {"photos": [{"id": p["expected_attachment_id"], "city_id": city,
+                                     "place": p["place"], "url": f"https://sarzaminaryan.ir/wp-content/uploads/old-{p['expected_attachment_id']}.webp",
+                                     "source": "https://commons.wikimedia.org/wiki/File:old.jpg"}
+                                    for p in full_batch["photos"] if int(p["city_id"]) == city]}
+            raise AssertionError(path)
+        def post(self, path, body):
+            if path == "/cache-purge":
+                self.purged.extend(body["ids"])
+                return {"purged": "posts", "ids": body["ids"]}
+            return {"id": 5538, "reused": True, "url": "https://sarzaminaryan.ir/wp-content/uploads/new.webp"}
+    all_client = _AllReplacementClient()
+    with tempfile.TemporaryDirectory() as tmp:
+        all_backups = ip.snapshot_owner_replacements(
+            full_batch, all_client, "https://sarzaminaryan.ir", Path(tmp),
+            download=lambda url, site: old_bytes,
+        )
+        assert len(all_backups) == 11
+        media_rows = [{"id": p["expected_attachment_id"], "url": f"https://sarzaminaryan.ir/wp-content/uploads/new-{p['expected_attachment_id']}.webp"}
+                      for p in full_batch["photos"]]
+        full_report = {"reused": media_rows}
+        from unittest.mock import patch
+        with patch.object(ip, "_public_image_probe", side_effect=lambda page, image, site: {"url": page, "status": 200, "image_url": image, "title": "ok"}):
+            probes = ip.verify_owner_replacements(full_batch, all_client, "https://sarzaminaryan.ir", full_report, all_backups)
+        assert len(probes) == 11 and len(all_client.purged) == 11
+
 print("ALL TESTS PASSED")
