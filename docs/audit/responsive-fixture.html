@@ -60,9 +60,82 @@
 	<span>scrollWidth: <b id="fx-sw">—</b></span>
 	<span id="fx-verdict">…</span>
 	<span id="fx-culprit"></span>
+	<span id="fx-ticker">…</span>
 </div>
 
 <a class="skip-link" href="#primary">پرش به محتوا</a>
+
+<!-- ===== PROVINCE TICKER (inc/ticker.php → template-parts/ticker/provinces.php) ===== -->
+<div class="province-ticker" role="marquee" aria-label="استان‌های ایران">
+	<div class="province-ticker__track">
+		<ul class="province-ticker__list" role="list">
+			<li class="province-ticker__item"><span>آذربایجان شرقی</span></li>
+			<li class="province-ticker__item"><span>آذربایجان غربی</span></li>
+			<li class="province-ticker__item"><span>اردبیل</span></li>
+			<li class="province-ticker__item"><span>اصفهان</span></li>
+			<li class="province-ticker__item"><span>البرز</span></li>
+			<li class="province-ticker__item"><span>ایلام</span></li>
+			<li class="province-ticker__item"><span>بوشهر</span></li>
+			<li class="province-ticker__item"><span>تهران</span></li>
+			<li class="province-ticker__item"><span>چهارمحال و بختیاری</span></li>
+			<li class="province-ticker__item"><span>خراسان جنوبی</span></li>
+			<li class="province-ticker__item"><span>خراسان رضوی</span></li>
+			<li class="province-ticker__item"><span>خراسان شمالی</span></li>
+			<li class="province-ticker__item"><span>خوزستان</span></li>
+			<li class="province-ticker__item"><span>زنجان</span></li>
+			<li class="province-ticker__item"><span>سمنان</span></li>
+			<li class="province-ticker__item"><span>سیستان و بلوچستان</span></li>
+			<li class="province-ticker__item"><span>فارس</span></li>
+			<li class="province-ticker__item"><span>قزوین</span></li>
+			<li class="province-ticker__item"><span>قم</span></li>
+			<li class="province-ticker__item"><span>کردستان</span></li>
+			<li class="province-ticker__item"><span>کرمان</span></li>
+			<li class="province-ticker__item"><span>کرمانشاه</span></li>
+			<li class="province-ticker__item"><span>کهگیلویه و بویراحمد</span></li>
+			<li class="province-ticker__item"><span>گلستان</span></li>
+			<li class="province-ticker__item"><span>گیلان</span></li>
+			<li class="province-ticker__item"><span>لرستان</span></li>
+			<li class="province-ticker__item"><span>مازندران</span></li>
+			<li class="province-ticker__item"><span>مرکزی</span></li>
+			<li class="province-ticker__item"><span>هرمزگان</span></li>
+			<li class="province-ticker__item"><span>همدان</span></li>
+			<li class="province-ticker__item"><span>یزد</span></li>
+		</ul>
+		<ul class="province-ticker__list" role="list" aria-hidden="true">
+			<li class="province-ticker__item"><span>آذربایجان شرقی</span></li>
+			<li class="province-ticker__item"><span>آذربایجان غربی</span></li>
+			<li class="province-ticker__item"><span>اردبیل</span></li>
+			<li class="province-ticker__item"><span>اصفهان</span></li>
+			<li class="province-ticker__item"><span>البرز</span></li>
+			<li class="province-ticker__item"><span>ایلام</span></li>
+			<li class="province-ticker__item"><span>بوشهر</span></li>
+			<li class="province-ticker__item"><span>تهران</span></li>
+			<li class="province-ticker__item"><span>چهارمحال و بختیاری</span></li>
+			<li class="province-ticker__item"><span>خراسان جنوبی</span></li>
+			<li class="province-ticker__item"><span>خراسان رضوی</span></li>
+			<li class="province-ticker__item"><span>خراسان شمالی</span></li>
+			<li class="province-ticker__item"><span>خوزستان</span></li>
+			<li class="province-ticker__item"><span>زنجان</span></li>
+			<li class="province-ticker__item"><span>سمنان</span></li>
+			<li class="province-ticker__item"><span>سیستان و بلوچستان</span></li>
+			<li class="province-ticker__item"><span>فارس</span></li>
+			<li class="province-ticker__item"><span>قزوین</span></li>
+			<li class="province-ticker__item"><span>قم</span></li>
+			<li class="province-ticker__item"><span>کردستان</span></li>
+			<li class="province-ticker__item"><span>کرمان</span></li>
+			<li class="province-ticker__item"><span>کرمانشاه</span></li>
+			<li class="province-ticker__item"><span>کهگیلویه و بویراحمد</span></li>
+			<li class="province-ticker__item"><span>گلستان</span></li>
+			<li class="province-ticker__item"><span>گیلان</span></li>
+			<li class="province-ticker__item"><span>لرستان</span></li>
+			<li class="province-ticker__item"><span>مازندران</span></li>
+			<li class="province-ticker__item"><span>مرکزی</span></li>
+			<li class="province-ticker__item"><span>هرمزگان</span></li>
+			<li class="province-ticker__item"><span>همدان</span></li>
+			<li class="province-ticker__item"><span>یزد</span></li>
+		</ul>
+	</div>
+</div>
 
 <!-- ===== HEADER (mirrors header.php) ===== -->
 <header class="sa-site-header sticky top-0 z-50 bg-surface/95 backdrop-blur-md border-b border-line">
@@ -284,9 +357,29 @@
 			? 'گسترده‌ترین عنصر: ' + worst.tagName.toLowerCase() + (worst.className ? '.' + String(worst.className).split(' ').slice(0, 2).join('.') : '') + ' (+' + Math.round(worstRight) + 'px)'
 			: '';
 	}
+
+	/* Ticker self-check: direction, seamless width and duplication. */
+	function tickerReport() {
+		var bar = document.querySelector('.province-ticker');
+		if (!bar) { return; }
+		var track = bar.querySelector('.province-ticker__track');
+		var lists = bar.querySelectorAll('.province-ticker__list');
+		var w = window.innerWidth;
+		var trackW = track ? track.scrollWidth : 0;
+		var halves = lists.length;
+		var perCopy = lists.length ? lists[0].querySelectorAll('.province-ticker__item').length : 0;
+		var hiddenCopy = lists.length > 1 && lists[1].getAttribute('aria-hidden') === 'true';
+		var covered = trackW / 2 >= w;
+		var out = document.getElementById('fx-ticker');
+		out.textContent = 'تیکر: ' + halves + ' نسخه × ' + perCopy + ' نام · عرض ترک ' + Math.round(trackW) +
+			'px · نیمهٔ متحرک ' + (covered ? '≥ عرض صفحه ✔' : 'کوچک‌تر از صفحه ✘') +
+			' · نسخهٔ دوم ' + (hiddenCopy ? 'پنهان از screen reader ✔' : 'قابل خواندن ✘');
+		out.className = covered && hiddenCopy && perCopy === 31 && halves === 2 ? 'ok' : 'bad';
+	}
 	window.addEventListener('resize', report);
-	window.addEventListener('load', report);
+	window.addEventListener('load', function () { report(); tickerReport(); });
 	report();
+	tickerReport();
 })();
 </script>
 </body>
