@@ -9579,3 +9579,266 @@ body.admin-bar .province-ticker {
 		display: none !important;
 	}
 }
+
+/* ==========================================================================
+   v2.28.0 — MOTION & VISUAL POLISH (Phase 5.2)
+   --------------------------------------------------------------------------
+   همهٔ پویانمایی‌ها فقط transform/opacity هستند (بدون layout، بدون CLS)،
+   با مدت ۱۵۰–۴۰۰ms و easing یکسان، و همه زیر @media (prefers-reduced-motion)
+   خاموش می‌شوند. محتوا هرگز پنهان نمی‌ماند: قاعدهٔ «ظاهرِ پیش‌فرض» بدون JS هم
+   کامل کار می‌کند (sr.no-js / نبودِ کلاس .sa-reveal-ready).
+   ========================================================================== */
+
+:root {
+	--motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--motion-fast: 150ms;
+	--motion-base: 220ms;
+	--motion-slow: 340ms;
+	--link-underline-thickness: 1px;
+	--link-underline-offset: 0.22em;
+}
+
+/* --- ۵.۲.۱ ظاهر شدن با اسکرول (CSS scroll-driven، با فالبکِ JS) --------------
+   اگر مرورگر animation-timeline: view() را بشناسد، بدون یک بایت JS کار می‌کند.
+   در غیر این صورت motion.js کلاس .sa-reveal-ready را روی <html> می‌گذارد و
+   IntersectionObserver سبک همان کار را می‌کند. اگر JS نباشد، هیچ کلاسی
+   اضافه نمی‌شود و کارت‌ها از همان اول کامل دیده می‌شوند. */
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.sa-reveal {
+			animation: sa-reveal-up both linear;
+			animation-timeline: view();
+			animation-range: entry 0% cover 22%;
+		}
+	}
+
+	/* فالبکِ JS: فقط وقتی motion.js واقعاً کلاس را گذاشته باشد */
+	.sa-reveal-ready .sa-reveal:not(.sa-reveal--in) {
+		opacity: 0;
+		transform: translate3d(0, 14px, 0);
+	}
+
+	.sa-reveal-ready .sa-reveal {
+		transition: opacity var(--motion-slow) var(--motion-ease),
+			transform var(--motion-slow) var(--motion-ease);
+	}
+
+	.sa-reveal-ready .sa-reveal.sa-reveal--in {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes sa-reveal-up {
+	from {
+		opacity: 0;
+		transform: translate3d(0, 16px, 0);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* --- ۵.۲.۲ بالا آمدنِ نرمِ کارت‌ها روی هاور -------------------------------- */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+	.sa-card-linked,
+	.sa-county-box,
+	.sa-faq-item,
+	.sa-province-card,
+	.sa-2026 .group.bg-surface.rounded-2xl {
+		transition: transform var(--motion-base) var(--motion-ease),
+			box-shadow var(--motion-base) var(--motion-ease),
+			border-color var(--motion-base) var(--motion-ease);
+	}
+
+	.sa-card-linked:hover,
+	.sa-card-linked:focus-within,
+	.sa-county-box:hover,
+	.sa-province-card:hover,
+	.sa-2026 .group.bg-surface.rounded-2xl:hover {
+		transform: translate3d(0, -4px, 0);
+		box-shadow: 0 18px 34px -18px rgba(15, 23, 42, 0.35), 0 4px 10px -6px rgba(15, 23, 42, 0.18);
+	}
+
+	.sa-card-linked:active {
+		transform: translate3d(0, -1px, 0);
+	}
+}
+
+/* --- ۵.۲.۳ دکمه‌ها: گذارِ رنگِ نرم + بازخوردِ فشردن ------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+	.sa-2026 a,
+	.sa-2026 button,
+	.sa-2026 summary {
+		transition: color var(--motion-fast) var(--motion-ease),
+			background-color var(--motion-fast) var(--motion-ease),
+			border-color var(--motion-fast) var(--motion-ease),
+			box-shadow var(--motion-fast) var(--motion-ease),
+			transform var(--motion-fast) var(--motion-ease);
+	}
+
+	.sa-2026 button:active:not([disabled]),
+	.sa-2026 .sa-btn:active {
+		transform: scale(0.985);
+	}
+}
+
+/* --- ۵.۲.۴ زیرخطِ متحرک برای پیوندهای متنی -------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+	.sa-2026-prose a[href]:not([href=""]):not(.sa-source-box):not(.sa-stretched-link),
+	.site-footer a[href]:not([href=""]),
+	.sa-hf-foot a[href]:not([href=""]) {
+		text-decoration: underline;
+		text-decoration-thickness: var(--link-underline-thickness);
+		text-underline-offset: var(--link-underline-offset);
+		text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+		transition: text-decoration-color var(--motion-fast) var(--motion-ease),
+			color var(--motion-fast) var(--motion-ease);
+	}
+
+	.sa-2026-prose a[href]:not([href=""]):not(.sa-source-box):not(.sa-stretched-link):hover,
+	.site-footer a[href]:not([href=""]):hover,
+	.sa-hf-foot a[href]:not([href=""]):hover {
+		text-decoration-color: currentColor;
+	}
+}
+
+/* --- ۵.۲.۵ تصویر: زومِ بسیار ملایم داخلِ قابِ بریده ------------------------ */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+	.sa-card-linked .overflow-hidden img,
+	.sa-card-linked img.group-hover\:scale-105,
+	.sa-2026 .group .overflow-hidden > img {
+		transition: transform var(--motion-slow) var(--motion-ease),
+			filter var(--motion-slow) var(--motion-ease);
+	}
+
+	.sa-card-linked:hover .overflow-hidden img,
+	.sa-2026 .group:hover .overflow-hidden > img {
+		transform: scale(1.035);
+	}
+}
+
+/* --- ۵.۲.۶ نوار خواندن (single) — از سمت راست در RTL ----------------------- */
+.sa-reading-progress {
+	position: fixed;
+	inset-block-start: 0;
+	inset-inline: 0;
+	z-index: 70;
+	block-size: 3px;
+	background: transparent;
+	pointer-events: none;
+	transform: scaleY(1);
+}
+
+.sa-reading-progress__bar {
+	display: block;
+	block-size: 100%;
+	inline-size: 100%;
+	background: linear-gradient(90deg,
+		rgb(var(--sa-accent, 194 65 12) / 0.85),
+		rgb(var(--sa-brand, 30 47 71) / 0.9));
+	transform: scaleX(0);
+	transform-origin: right center; /* RTL: از راست رشد می‌کند */
+	will-change: transform;
+}
+
+/* اگر JS نباشد نوار دیده نمی‌شود (نه اینکه نصفه/غلط بماند) */
+html:not(.sa-motion-ready) .sa-reading-progress {
+	display: none;
+}
+
+/* --- ۵.۲.۷ بازگشت به بالا -------------------------------------------------- */
+.sa-to-top {
+	position: fixed;
+	inset-block-end: max(1rem, env(safe-area-inset-bottom));
+	inset-inline-end: max(1rem, env(safe-area-inset-right));
+	z-index: 80;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: var(--tap-min);
+	block-size: var(--tap-min);
+	border: 1px solid rgb(var(--sa-line, 216 210 196));
+	border-radius: 999px;
+	background: rgb(var(--sa-surface, 255 255 255));
+	color: rgb(var(--sa-brand, 30 47 71));
+	box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.5);
+	cursor: pointer;
+	opacity: 0;
+	transform: translate3d(0, 10px, 0);
+	visibility: hidden;
+	transition: opacity var(--motion-base) var(--motion-ease),
+		transform var(--motion-base) var(--motion-ease),
+		visibility 0s linear var(--motion-base);
+}
+
+.sa-to-top.is-visible {
+	opacity: 1;
+	transform: none;
+	visibility: visible;
+	transition-delay: 0s;
+}
+
+.sa-to-top:hover {
+	background: rgb(var(--sa-brand, 30 47 71));
+	color: #fff;
+}
+
+.sa-to-top:active {
+	transform: scale(0.97);
+}
+
+@media print {
+	.sa-to-top,
+	.sa-reading-progress {
+		display: none !important;
+	}
+}
+
+/* --- ۵.۲.۸ کلاس‌های هدر هنگامِ اسکرول ------------------------------------- */
+.sa-site-header {
+	transition: box-shadow var(--motion-base) var(--motion-ease),
+		border-color var(--motion-base) var(--motion-ease);
+}
+
+.sa-site-header.is-scrolled {
+	box-shadow: 0 10px 30px -22px rgba(15, 23, 42, 0.55);
+	border-bottom-color: rgb(var(--sa-line, 216 210 196));
+}
+
+/* --- ۵.۲.۹ محوِ کوتاهِ ورودِ محتوا (بدون پرشِ محتوای نامرئی) ---------------- */
+@media (prefers-reduced-motion: no-preference) {
+	html.sa-motion-ready .sa-2026 main#primary {
+		animation: sa-page-in var(--motion-slow) var(--motion-ease) 1 both;
+	}
+}
+
+@keyframes sa-page-in {
+	from {
+		opacity: 0.001;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+/* --- ۵.۲.۱۰ منو/دراپ‌داون: باز و بسته شدنِ نرم ----------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+	#sa-mobile-nav:not(.hidden),
+	#sa-hf-search:not(.hidden) {
+		animation: sa-drop-in var(--motion-base) var(--motion-ease) 1 both;
+		transform-origin: top center;
+	}
+}
+
+@keyframes sa-drop-in {
+	from {
+		opacity: 0;
+		transform: translate3d(0, -6px, 0) scaleY(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
