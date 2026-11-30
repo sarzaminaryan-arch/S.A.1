@@ -206,10 +206,7 @@
 		mapMetric: 'population',
 		mapSel: 'tehran',
 		countySel: '',
-		countyZoom: 1,
-		attrCat: 'all',
-		attrArticle: 'all',
-		attrSort: 'name'
+		countyZoom: 1
 	};
 
 	var POP_LIMIT = MAX_POP;
@@ -1680,101 +1677,6 @@
 	}
 
 	/* ------------------------------------------------------------------ *
-	 * جاذبه‌ها
-	 * ------------------------------------------------------------------ */
-
-	var CAT_ICONS = {
-		historical: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 21h16M5 21v-8h14v8M7 13V9.5M12 13V9.5M17 13V9.5M4 9.5h16L12 3z"/></svg>',
-		natural: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 20l6-11 4 6.5L16 10l5 10z"/><circle cx="8.5" cy="5.5" r="1.8"/></svg>',
-		religious: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3c2.8 2 4.5 4 4.5 6.5V12h-9V9.5C7.5 7 9.2 5 12 3zM5 21v-7h14v7M9.5 21v-3.5a2.5 2.5 0 015 0V21"/></svg>',
-		cultural: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21h18M4 8h16M6 8v10M10 8v10M14 8v10M18 8v10M12 3L4 8h16z"/></svg>'
-	};
-
-	function renderAttractions() {
-		var grid = byId( 'sa-attr-grid' );
-		if ( ! grid ) {
-			return;
-		}
-		var list = ( DATA.attractions || [] ).slice();
-		if ( state.province !== 'all' ) {
-			list = list.filter( function ( a ) {
-				return a.province === state.province;
-			} );
-		}
-		if ( state.attrCat !== 'all' ) {
-			list = list.filter( function ( a ) {
-				return a.cat === state.attrCat;
-			} );
-		}
-		if ( state.attrArticle === 'ready' ) {
-			list = list.filter( function ( a ) {
-				return !! a.has_article;
-			} );
-		} else if ( state.attrArticle === 'missing' ) {
-			list = list.filter( function ( a ) {
-				return ! a.has_article;
-			} );
-		}
-		list.sort( function ( a, b ) {
-			if ( state.attrSort === 'name' ) {
-				return faSort( a.name, b.name );
-			}
-			var pa = PROV_BY_SLUG[ a.province ], pb = PROV_BY_SLUG[ b.province ];
-			if ( state.attrSort === 'province' ) {
-				return faSort( pa ? pa.name : '', pb ? pb.name : '' ) || faSort( a.name, b.name );
-			}
-			if ( state.attrSort === 'county' ) {
-				return faSort( a.county, b.county ) || faSort( a.name, b.name );
-			}
-			return faSort( CAT_LABEL[ a.cat ], CAT_LABEL[ b.cat ] ) || faSort( a.name, b.name );
-		} );
-
-		if ( ! list.length ) {
-			grid.innerHTML = emptyHTML( 'برای این استان یا دسته، جاذبه‌ای در گزینش تحریریه نیست.' );
-			bindEmptyResets( grid );
-			return;
-		}
-
-		var ready = 0;
-		DATA.attractions.forEach( function ( a ) {
-			if ( a.has_article ) {
-				ready++;
-			}
-		} );
-		var coverage = byId( 'sa-attr-coverage' );
-		if ( coverage ) {
-			coverage.innerHTML =
-				'<span class="sa-attr-coverage__num">' + faN( ready ) + '</span>' +
-				'<span class="sa-attr-coverage__label">جاذبه از ' + faN( DATA.attractions.length ) + ' جاذبهٔ شاخص، مقالهٔ کامل دارد</span>' +
-				'<span class="sa-attr-coverage__tick" aria-hidden="true">✓</span>';
-		}
-
-		grid.innerHTML = list.map( function ( a ) {
-			var p = PROV_BY_SLUG[ a.province ];
-			var tick = a.has_article
-				? ( a.article_url
-					? '<a class="sa-acard__tick is-ready" href="' + esc( a.article_url ) + '">✓ <span>مقالهٔ کامل</span></a>'
-					: '<span class="sa-acard__tick is-ready" title="مقالهٔ کامل در قالب آماده است">✓ <span>مقالهٔ کامل</span></span>' )
-				: '<span class="sa-acard__tick is-todo">در نوبت نوشتن</span>';
-			return '<article class="sa-acard sa-acard--' + esc( a.cat ) + ( a.has_article ? ' is-ready' : '' ) + '">' +
-				'<div class="sa-acard__media" aria-hidden="true">' + ( CAT_ICONS[ a.cat ] || '' ) + '</div>' +
-				'<div class="sa-acard__body">' +
-					'<h3>' + esc( a.name ) + '</h3>' +
-					tick +
-					'<p class="sa-acard__loc">' +
-						'<span>' + esc( p ? p.name : a.province ) + '</span> · <span>شهرستان ' + esc( a.county ) + '</span>' +
-					'</p>' +
-					'<p class="sa-acard__meta">' +
-						'<span class="pill">' + esc( CAT_LABEL[ a.cat ] || a.cat ) + '</span>' +
-						( a.badge ? ' <span class="pill pill--gold">★ ' + esc( a.badge ) + '</span>' : '' ) +
-					'</p>' +
-					( a.note ? '<p class="sa-acard__note">' + esc( a.note ) + '</p>' : '' ) +
-				'</div>' +
-			'</article>';
-		} ).join( '' );
-	}
-
-	/* ------------------------------------------------------------------ *
 	 * کنترل‌ها و راه‌اندازی
 	 * ------------------------------------------------------------------ */
 
@@ -1816,15 +1718,9 @@
 		}
 		renderMapInfo();
 		renderProvinceIdentityCard( state.mapSel );
-		renderAttractions();
 	}
 
 	function resetFilters() {
-		state.attrArticle = 'all';
-		var aArticle = byId( 'sa-a-article' );
-		if ( aArticle ) {
-			aArticle.value = 'all';
-		}
 		state.province = 'all';
 		state.popMin = 0;
 		state.popMax = POP_LIMIT;
@@ -1993,21 +1889,6 @@
 			} );
 		}
 
-		byId( 'sa-a-cat' ).addEventListener( 'change', function ( e ) {
-			state.attrCat = e.target.value;
-			renderAttractions();
-		} );
-		byId( 'sa-a-sort' ).addEventListener( 'change', function ( e ) {
-			state.attrSort = e.target.value;
-			renderAttractions();
-		} );
-		var aArticleSel = byId( 'sa-a-article' );
-		if ( aArticleSel ) {
-			aArticleSel.addEventListener( 'change', function ( e ) {
-				state.attrArticle = e.target.value;
-				renderAttractions();
-			} );
-		}
 	}
 
 	var toastEl = null;

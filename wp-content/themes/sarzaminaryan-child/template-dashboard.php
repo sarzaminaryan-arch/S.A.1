@@ -102,7 +102,6 @@ $sa_dash_title = get_the_title() ? get_the_title() : 'داشبورد جامع گ
 				<a href="#kpis">شاخص‌های کلیدی</a>
 				<a href="#charts">نمودارها</a>
 				<a href="#table">جدول استان‌ها</a>
-				<a href="#attractions">جاذبه‌های شاخص</a>
 			</nav>
 		</div>
 		<aside class="sa-datecard" aria-label="تاریخ و ساعت">
@@ -238,7 +237,7 @@ $sa_dash_title = get_the_title() ? get_the_title() : 'داشبورد جامع گ
 					<button type="button" class="sa-btn sa-btn--ghost" id="sa-f-reset">بازنشانی</button>
 				</div>
 			</div>
-			<p class="sa-filters__note">فیلترها روی شاخص‌های کلیدی، نمودارها، جدول ماتریسی، نقشه و جاذبه‌ها به‌صورت هم‌زمان اعمال می‌شوند.</p>
+			<p class="sa-filters__note">فیلترها روی شاخص‌های کلیدی، نمودارها، جدول ماتریسی و نقشه به‌صورت هم‌زمان اعمال می‌شوند.</p>
 		</section>
 
 		<!-- ============ شاخص‌های کلیدی (کارت‌های گرادیانی) ============ -->
@@ -339,45 +338,6 @@ $sa_dash_title = get_the_title() ? get_the_title() : 'داشبورد جامع گ
 				</table>
 			</div>
 			<nav class="sa-pager" id="sa-pager" aria-label="صفحه‌بندی جدول"></nav>
-		</section>
-
-		<!-- ============ جاذبه‌ها ============ -->
-		<section id="attractions" class="sa-dash__sec" aria-label="جاذبه‌های گردشگری">
-			<div class="sa-sec-head">
-				<h2 class="sa-dash__h2">جاذبه‌های شاخص گردشگری</h2>
-			</div>
-			<div class="sa-attr-coverage" id="sa-attr-coverage" dir="auto"><div class="sa-sk sa-sk--line"></div></div>
-			<div class="sa-table-tools">
-				<div class="sa-field">
-					<label for="sa-a-cat">دسته</label>
-					<select id="sa-a-cat">
-						<option value="all">همهٔ دسته‌ها</option>
-						<option value="historical">تاریخی و معماری</option>
-						<option value="natural">طبیعی</option>
-						<option value="religious">مذهبی و زیارتی</option>
-						<option value="cultural">فرهنگی و موزه‌ای</option>
-					</select>
-				</div>
-				<div class="sa-field">
-					<label for="sa-a-article">وضعیت مقاله</label>
-					<select id="sa-a-article">
-						<option value="all">همهٔ جاذبه‌ها</option>
-						<option value="ready">✓ دارای مقالهٔ کامل</option>
-						<option value="missing">بدون مقاله (در نوبت نوشتن)</option>
-					</select>
-				</div>
-				<div class="sa-field">
-					<label for="sa-a-sort">مرتب‌سازی</label>
-					<select id="sa-a-sort">
-						<option value="name">نام (الفبا)</option>
-						<option value="province">استان</option>
-						<option value="county">شهرستان</option>
-						<option value="cat">دسته</option>
-					</select>
-				</div>
-				<p class="sa-table-tools__hint">فهرست جاذبه‌های شاخص به تفکیک استان و شهرستان؛ تیک سبز یعنی مقالهٔ کامل آن جاذبه آماده است.</p>
-			</div>
-			<div class="sa-attr-grid" id="sa-attr-grid"><div class="sa-sk sa-sk--tall"></div></div>
 		</section>
 
 		<!-- ============ منابع و شفاف‌سازی داده ============ -->

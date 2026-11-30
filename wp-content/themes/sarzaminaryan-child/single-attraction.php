@@ -54,9 +54,20 @@ while ( have_posts() ) :
 	// Owner brief: a stable public code in the POI-<COUNTY>-<NNN> shape.
 	$sa_short     = function_exists( 'sa_2026_poi_code' ) ? sa_2026_poi_code( $sa_id ) : 'POI-' . $sa_id;
 	$sa_cover     = sa_2026_cover( $sa_id, 'large' );
-	$sa_hero      = function_exists( 'sa_2026_hero_media' )
-		? sa_2026_hero_media( $sa_id, true, get_the_title() . ( $sa_city ? ' در ' . get_the_title( $sa_city ) : '' ) )
-		: array( 'url' => $sa_cover, 'width' => 1200, 'height' => 750, 'alt' => get_the_title(), 'credit_html' => '' );
+	/*
+	 * v2.30.0 (دستور مالک): تصویر شاخص دیدنی همه‌جا کامل باز است — از جمله
+	 * همان بالای صفحهٔ مقاله. پیش از این هیرو با `sa_2026_hero_media()` ساخته
+	 * می‌شد که کلیدِ نمایش تصویر شاخص را نمی‌پرسید و در نهایت به عکس عمومیِ
+	 * سایت می‌افتاد؛ حالا هیرو مستقیم از خودِ تصویر شاخص می‌آید و اگر آن نبود،
+	 * همان مسیر قبلی (اولین عکس بدنه) دوباره امتحان می‌شود.
+	 */
+	$sa_hero      = sa_attraction_hero_media( $sa_id );
+	if ( empty( $sa_hero['url'] ) && function_exists( 'sa_2026_hero_media' ) ) {
+		$sa_hero = sa_2026_hero_media( $sa_id, true, get_the_title() . ( $sa_city ? ' در ' . get_the_title( $sa_city ) : '' ) );
+	}
+	if ( empty( $sa_hero['url'] ) ) {
+		$sa_hero = array( 'url' => $sa_cover, 'width' => 1200, 'height' => 750, 'alt' => get_the_title(), 'credit_html' => '' );
+	}
 
 	// Build unified Quick Visit Info Grid rows (immediately below the Hero section).
 	$sa_quick_rows = array();
@@ -326,6 +337,16 @@ while ( have_posts() ) :
 				</div>
 			</section>
 		<?php endif; ?>
+
+		<?php
+		/*
+		 * v2.30.0 (دستور مالک): چهار دیدنی تصادفی آخر هر مقالهٔ دیدنی؛
+		 * مواردی که همین صفحه نشان داده (همین مقاله + کارت‌های «نزدیک») حذف
+		 * می‌شوند تا کارت تکراری دیده نشود.
+		 */
+		$sa_rand_exclude = array_merge( array( $sa_id ), array_map( 'intval', wp_list_pluck( $sa_nearby, 'ID' ) ) );
+		get_template_part( 'template-parts/attraction/random', null, array( 'exclude' => $sa_rand_exclude ) );
+		?>
 
 		<section aria-labelledby="cta-heading" class="bg-brand-forest text-white rounded-3xl p-6 sm:p-10 shadow-2xs relative overflow-hidden">
 			<div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-white/5 pointer-events-none"></div>

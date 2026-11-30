@@ -579,3 +579,55 @@ function sa_county_featured_figure( $post_id = 0, $size = 'sa-county-cover' ) {
 	}
 	return '<figure class="sa-county-cover">' . $image . '</figure>';
 }
+
+/**
+ * تصویر شاخصِ «دیدنی» برای هیروی بالای صفحهٔ خودش (v2.30.0).
+ *
+ * فقط همین‌جا از `sa_get_featured_image()` استفاده می‌شود تا تصویر حتی وقتی
+ * کلید سراسری خاموش است هم بیاید (دیدنی‌ها کلید مستقل دارند). اگر تصویری
+ * نبود، آرایهٔ خالی برمی‌گردد و قالب مسیر قبلیِ خودش را می‌رود.
+ *
+ * @param int    $post_id شناسهٔ نوشته (۰ = نوشتهٔ جاری).
+ * @param string $size    اندازهٔ تصویر.
+ * @return array{url:string,width:int,height:int,alt:string,credit_html:string}
+ */
+function sa_attraction_hero_media( $post_id = 0, $size = 'full' ) {
+	$empty  = array(
+		'url'         => '',
+		'width'       => 0,
+		'height'      => 0,
+		'alt'         => '',
+		'credit_html' => '',
+	);
+	$post_id = $post_id ? absint( $post_id ) : (int) get_the_ID();
+
+	if ( ! $post_id || ! sa_featured_image_is_attraction( $post_id ) || ! sa_attraction_images_visible() ) {
+		return $empty;
+	}
+
+	$attachment_id = (int) get_post_thumbnail_id( $post_id );
+	if ( ! $attachment_id || ! sa_featured_image_available( $post_id, sa_attraction_image_context() ) ) {
+		return $empty;
+	}
+
+	$src = function_exists( 'wp_get_attachment_image_src' ) ? wp_get_attachment_image_src( $attachment_id, $size ) : false;
+	if ( ! is_array( $src ) || empty( $src[0] ) ) {
+		$src = wp_get_attachment_image_src( $attachment_id, 'large' );
+	}
+	if ( ! is_array( $src ) || empty( $src[0] ) ) {
+		return $empty;
+	}
+
+	$alt = trim( (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) );
+	if ( '' === $alt ) {
+		$alt = trim( wp_strip_all_tags( (string) get_the_title( $post_id ) ) );
+	}
+
+	return array(
+		'url'         => (string) $src[0],
+		'width'       => ! empty( $src[1] ) ? (int) $src[1] : 1200,
+		'height'      => ! empty( $src[2] ) ? (int) $src[2] : 750,
+		'alt'         => $alt,
+		'credit_html' => function_exists( 'sa_2026_attachment_credit_caption' ) ? (string) sa_2026_attachment_credit_caption( $attachment_id ) : '',
+	);
+}
