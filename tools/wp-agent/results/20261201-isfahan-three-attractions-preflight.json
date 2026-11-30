@@ -1,0 +1,319 @@
+{
+  "job": "tools/wp-agent/jobs/20261201-isfahan-three-attractions-preflight.json",
+  "started_utc": "2026-11-30T12:47:52+00:00",
+  "note": "پیش‌پرواز فقط‌خواندنی برای انتشار سه پیش‌نویس اصفهان همراه تصاویر ارسالی مالک: بررسی نامک‌های موجود، شناسهٔ شهرها، رکوردهای عکس و پاسخ عمومی پیش از هر نوشتن.",
+  "ok": true,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.27.0",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-11-30T12:47:53+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "list",
+      "result": {
+        "total": 1,
+        "pages": 0,
+        "items": [
+          {
+            "id": 3429,
+            "type": "city",
+            "status": "publish",
+            "slug": "isfahan-city",
+            "title": "شهرستان اصفهان",
+            "modified_gmt": "2026-11-16 22:19:56",
+            "link": "https://sarzaminaryan.ir/city/isfahan-city/",
+            "words": 1988,
+            "featured_media": 3958,
+            "featured_media_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "cmd": "list",
+      "result": {
+        "total": 1,
+        "pages": 0,
+        "items": [
+          {
+            "id": 160,
+            "type": "city",
+            "status": "publish",
+            "slug": "najafabad",
+            "title": "شهرستان نجف‌آباد",
+            "modified_gmt": "2026-11-17 22:43:22",
+            "link": "https://sarzaminaryan.ir/city/najafabad/",
+            "words": 925,
+            "featured_media": 3980,
+            "featured_media_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "cmd": "list",
+      "result": {
+        "total": 1,
+        "pages": 0,
+        "items": [
+          {
+            "id": 175,
+            "type": "city",
+            "status": "publish",
+            "slug": "khansar",
+            "title": "شهرستان خوانسار",
+            "modified_gmt": "2026-10-24 01:25:48",
+            "link": "https://sarzaminaryan.ir/city/khansar/",
+            "words": 710,
+            "featured_media": 3964,
+            "featured_media_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "cmd": "list",
+      "result": {
+        "total": 0,
+        "pages": 0,
+        "items": []
+      }
+    },
+    {
+      "n": 6,
+      "cmd": "list",
+      "result": {
+        "total": 0,
+        "pages": 0,
+        "items": []
+      }
+    },
+    {
+      "n": 7,
+      "cmd": "list",
+      "result": {
+        "total": 0,
+        "pages": 0,
+        "items": []
+      }
+    },
+    {
+      "n": 8,
+      "cmd": "photos",
+      "result": {
+        "count": 0,
+        "total": 0,
+        "page": 1,
+        "pages": 1,
+        "max_bytes": 99000,
+        "over_100kb": 0,
+        "non_webp": 0,
+        "per_city": [],
+        "photos": []
+      }
+    },
+    {
+      "n": 9,
+      "cmd": "photos",
+      "result": {
+        "count": 4,
+        "total": 4,
+        "page": 1,
+        "pages": 1,
+        "max_bytes": 99000,
+        "over_100kb": 0,
+        "non_webp": 0,
+        "per_city": {
+          "160": 4
+        },
+        "photos": [
+          {
+            "id": 4702,
+            "city_id": 160,
+            "place": "کبوترخانهٔ شیخ بهایی (خارون)",
+            "overlay": "کبوترخانهٔ شیخ بهایی",
+            "kind": "heritage",
+            "author": "Mehdi kazemi",
+            "license": "cc-by-sa-4",
+            "license_label": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Sheikhbahaei_fort.jpg",
+            "retrieved": "2026-11-17",
+            "mime": "image/webp",
+            "bytes": 39380,
+            "width": 800,
+            "height": 600,
+            "lead": false,
+            "hidden": false,
+            "order": 0,
+            "publishable": true,
+            "visible": true,
+            "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-daa9d8a8d988d8aad8b1d8aed8a7d986d987d994-d8b4db8cd8ae-d8a8d987d8a7db8cdb8c-d8aed8a7d8b1d988d986-5d5912-scaled.webp"
+          },
+          {
+            "id": 4703,
+            "city_id": 160,
+            "place": "عصارخانهٔ زمانیان",
+            "overlay": "عصارخانهٔ زمانیان",
+            "kind": "heritage",
+            "author": "MajidRezaeiMirghaed",
+            "license": "cc-by-sa-4",
+            "license_label": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:%D8%B9%D8%B5%D8%A7%D8%B1%D8%AE%D8%A7%D9%86%D9%87_%D8%B2%D9%85%D8%A7%D9%86%DB%8C%D8%A7%D9%86_%D9%86%D8%AC%D9%81_%D8%A2%D8%A8%D8%A7%D8%AF-%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86.jpg",
+            "retrieved": "2026-11-17",
+            "mime": "image/webp",
+            "bytes": 61256,
+            "width": 800,
+            "height": 600,
+            "lead": false,
+            "hidden": false,
+            "order": 0,
+            "publishable": true,
+            "visible": true,
+            "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8b9d8b5d8a7d8b1d8aed8a7d986d987d994-d8b2d985d8a7d986db8cd8a7d986-a73d2d-scaled.webp"
+          },
+          {
+            "id": 4704,
+            "city_id": 160,
+            "place": "مسجد بازار نجف‌آباد",
+            "overlay": "مسجد بازار نجف‌آباد",
+            "kind": "heritage",
+            "author": "MajidRezaeiMirghaed",
+            "license": "cc-by-sa-4",
+            "license_label": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%B3%D8%AC%D8%AF_%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1_%D9%86%D8%AC%D9%81_%D8%A2%D8%A8%D8%A7%D8%AF.jpg",
+            "retrieved": "2026-11-17",
+            "mime": "image/webp",
+            "bytes": 43940,
+            "width": 800,
+            "height": 600,
+            "lead": false,
+            "hidden": false,
+            "order": 0,
+            "publishable": true,
+            "visible": true,
+            "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d985d8b3d8acd8af-d8a8d8a7d8b2d8a7d8b1-d986d8acd981d8a2d8a8d8a7d8af-81f618-scaled.webp"
+          },
+          {
+            "id": 5648,
+            "city_id": 160,
+            "place": "ارگ شیخ بهایی نجف‌آباد",
+            "overlay": "ارگ شیخ بهایی نجف‌آباد",
+            "kind": "heritage",
+            "author": "Mrhojati",
+            "license": "cc-by-sa-4",
+            "license_label": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Sheikh_Bahai_Citadel_at_night_20170925-2.jpg",
+            "retrieved": "2026-11-28",
+            "mime": "image/webp",
+            "bytes": 22666,
+            "width": 800,
+            "height": 600,
+            "lead": false,
+            "hidden": false,
+            "order": 0,
+            "publishable": true,
+            "visible": true,
+            "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8a7d8b1daaf-d8b4db8cd8ae-d8a8d987d8a7db8cdb8c-d986d8acd981d8a2d8a8d8a7d8af-13725f.webp"
+          }
+        ]
+      }
+    },
+    {
+      "n": 10,
+      "cmd": "photos",
+      "result": {
+        "count": 1,
+        "total": 1,
+        "page": 1,
+        "pages": 1,
+        "max_bytes": 99000,
+        "over_100kb": 0,
+        "non_webp": 0,
+        "per_city": {
+          "175": 1
+        },
+        "photos": [
+          {
+            "id": 5649,
+            "city_id": 175,
+            "place": "چشمه مرزنگو و دشت لاله واژگون خوانسار",
+            "overlay": "چشمه مرزنگو و دشت لاله واژگون خوانسار",
+            "kind": "nature",
+            "author": "Zohreh Mohebbizadeh",
+            "license": "cc-by-sa-4",
+            "license_label": "CC BY-SA 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%B3%D8%AC%D8%AF_%D8%AC%D8%A7%D9%85%D8%B9_%D8%AE%D9%88%D8%A7%D9%86%D8%B3%D8%A7%D8%B1_%D9%88%DA%A9%D9%88%D9%87_%D9%87%D8%A7%DB%8C_%D8%AE%D9%88%D8%A7%D9%86%D8%B3%D8%A7%D8%B1.jpg",
+            "retrieved": "2026-11-28",
+            "mime": "image/webp",
+            "bytes": 48938,
+            "width": 800,
+            "height": 600,
+            "lead": false,
+            "hidden": false,
+            "order": 0,
+            "publishable": true,
+            "visible": true,
+            "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-da86d8b4d985d987-d985d8b1d8b2d986daafd988-d988-d8afd8b4d8aa-d984d8a7d984d987-d988d8a7da98daafd988d986-d8aed988d8a7d986d8b3d8a7d8b1-870af3.webp"
+          }
+        ]
+      }
+    },
+    {
+      "n": 11,
+      "cmd": "probe",
+      "result": {
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/attraction/najvan-bird-garden-aquarium-isfahan/",
+            "status": 404,
+            "ms": 1270,
+            "location": "",
+            "cache": "miss",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "url": "https://sarzaminaryan.ir/attraction/arg-e-sheikh-bahaei-najafabad/",
+            "status": 404,
+            "ms": 1286,
+            "location": "",
+            "cache": "miss",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "url": "https://sarzaminaryan.ir/attraction/khansar-springs-fritillary-plain/",
+            "status": 404,
+            "ms": 1264,
+            "location": "",
+            "cache": "miss",
+            "content_type": "text/html; charset=UTF-8"
+          }
+        ]
+      }
+    }
+  ],
+  "finished_utc": "2026-11-30T12:48:08+00:00"
+}
