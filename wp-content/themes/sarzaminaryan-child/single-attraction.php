@@ -304,7 +304,7 @@ while ( have_posts() ) :
 
 				<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 					<?php foreach ( $sa_nearby as $sa_post ) : ?>
-						<article class="sa-card-linked group bg-surface rounded-2xl border border-line overflow-hidden hover:border-brand-forest hover:shadow-sm transition-all flex flex-col">
+						<article class="sa-card-linked sa-reveal group bg-surface rounded-2xl border border-line overflow-hidden hover:border-brand-forest hover:shadow-sm transition-all flex flex-col">
 							<div class="aspect-[16/10] overflow-hidden bg-canvas">
 								<img
 									src="<?php echo esc_url( sa_2026_cover( $sa_post->ID, 'medium' ) ); ?>"

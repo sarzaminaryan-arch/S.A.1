@@ -220,7 +220,7 @@ while ( have_posts() ) :
 						<article
 							data-sa-county-card
 							data-sa-county-name="<?php echo esc_attr( $sa_county['title'] ); ?>"
-							class="sa-card-linked group bg-surface rounded-2xl border border-line p-4 hover:border-petrol hover:shadow-sm transition-all flex flex-col justify-between">
+							class="sa-card-linked sa-reveal group bg-surface rounded-2xl border border-line p-4 hover:border-petrol hover:shadow-sm transition-all flex flex-col justify-between">
 							<div class="space-y-2">
 								<h3 class="text-base font-extrabold text-ink group-hover:text-petrol transition-colors">
 									<a href="<?php echo esc_url( $sa_county['url'] ); ?>" data-sa-relation class="sa-stretched-link"><?php echo esc_html( $sa_county['title'] ); ?></a>

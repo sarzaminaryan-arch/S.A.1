@@ -294,7 +294,7 @@ foreach ( get_posts(
 		<?php if ( $sa_provinces ) : ?>
 			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 				<?php foreach ( $sa_provinces as $sa_province ) : ?>
-					<article class="sa-card-linked group bg-surface rounded-2xl border border-line overflow-hidden hover:border-petrol hover:shadow-card transition-all flex flex-col">
+					<article class="sa-card-linked sa-reveal group bg-surface rounded-2xl border border-line overflow-hidden hover:border-petrol hover:shadow-card transition-all flex flex-col">
 						<div class="aspect-[16/10] overflow-hidden bg-sand">
 							<?php
 							echo function_exists( 'sa_2026_cover_markup' )
@@ -330,7 +330,7 @@ foreach ( get_posts(
 		<?php if ( $sa_latest ) : ?>
 			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
 				<?php foreach ( $sa_latest as $sa_post ) : ?>
-					<article class="sa-card-linked group bg-surface rounded-2xl border border-line p-5 hover:border-petrol hover:shadow-card transition-all flex flex-col justify-between space-y-4">
+					<article class="sa-card-linked sa-reveal group bg-surface rounded-2xl border border-line p-5 hover:border-petrol hover:shadow-card transition-all flex flex-col justify-between space-y-4">
 						<div class="space-y-2">
 							<?php
 							$sa_badge = function_exists( 'sa_type_badge' ) ? wp_strip_all_tags( (string) sa_type_badge( get_post_type( $sa_post ) ) ) : '';
