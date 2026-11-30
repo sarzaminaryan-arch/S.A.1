@@ -9222,3 +9222,46 @@ td {
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 100%), 1fr));
 	}
 }
+
+/* ==========================================================================
+   v2.28.0 — PARENT-THEME NEUTRALISATION (audit §4)
+   --------------------------------------------------------------------------
+   قالب والد فقط خوانده می‌شود؛ رفتارهایش از همین‌جا خنثی می‌شوند.
+   ========================================================================== */
+
+/* ۴.۲ منوی موبایلِ والد (main.css:437) هنوز یک پنلِ absolute می‌سازد که در
+   قالب ۱۴۰۵ هیچ‌جا رندر نمی‌شود (هدرِ تازه منوی خودش را دارد). اگر روزی
+   قالب قدیمی برگردد، همین قاعده ناپدید می‌شود چون به .sa-2026 محدود است. */
+body.sa-2026 .site-header .main-navigation,
+body.sa-2026 .site-header .menu-toggle {
+	display: none;
+}
+
+/* ۴.۱ اسکرولِ نرمِ والد (main.css:38) فقط وقتی که کاربر مخالفت نکرده باشد. */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+/* ---- منوی کشویی: باز/بسته‌شدنِ نرم با transform/opacity --------------------
+   قاعدهٔ قبلی در assets/js/child.js با تزریقِ <style> در زمان اجرا ساخته
+   می‌شد؛ حالا استاتیک و کش‌شدنی است (audit 2.8). */
+.main-navigation li.is-open > .sub-menu {
+	display: flex;
+	position: static;
+	box-shadow: none;
+	border: 0;
+	padding-inline-start: 1rem;
+}
+
+.sub-menu {
+	transform-origin: top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.sub-menu {
+		transition: opacity var(--dur-base) var(--ease-out-soft),
+			transform var(--dur-base) var(--ease-out-soft);
+	}
+}
