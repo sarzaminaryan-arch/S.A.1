@@ -1,3 +1,12 @@
+# به‌روزرسانی لاگ — ۲۰۲۶-۱۱-۳۰ — تهران v6
+
+- job فقط‌خواندنی `20261201-tehran-v6-county-diff-preflight.json` در run `46447486496` موفق و نتیجه در `tools/wp-agent/results/20261201-tehran-v6-county-diff-preflight.json` ثبت شد: اسلامشهر `219` و پاکدشت `221` publish، probe هر دو 200؛ live متن‌ها با v6 تفاوت داشتند (0.2691 و 0.1543 similarity). thumbnail فعلی 4462 و 4468؛ مجوز/manifest در این اجرا تأیید نشد.
+- job دو جایگزینی `tools/wp-agent/jobs/20261201-tehran-v6-county-updates.json` اضافه شد. PR #252 merge شد، SHA `948acb7799b9a610e55464cca562802902b65e08`; Build gates `46449071265` موفق. Probe PR skipped.
+- **Dispatch نوشتنی intentionally انجام نشد**: `.agent/RULES.md` صریحاً hosted runner بدون state/journal پایدار را fail-closed می‌کند؛ DEC-20261130-02 این مانع را لغو نکرد. GitHub API برای خواندن repository variable دسترسی نداد (403). هیچ write یا rollback اجرا نشد. تصمیم نهایی فعلاً safe-lock است.
+- محلی: قالب شهرستان 8/8، fa_lint بسته v6: 56 فایل/0 مورد؛ test_wp_agent_jobs و test_job_state_recovery سبز؛ diff-check سبز. شمارنده `done` تغییر ندارد.
+
+---
+
 # نشست ۲۰۲۶-۱۱-۳۰ (سوم، پایان) — تأیید کامل مالک برای انتشار؛ handoff برای نشست بعد
 
 - مالک پس از دریافت گزارش PR #247 (ادغام‌شده `17c3f4e`) نوشت: «مرج کن و پیام برای نشست بعد رو اماده کن و بفرست که اجازه کامل داره موارد بدون مشکل رو منتشر کنه، تایید من رو کامل داره»
