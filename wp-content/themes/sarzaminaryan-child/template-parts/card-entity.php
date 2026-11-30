@@ -75,8 +75,14 @@ $sa_meta          = sa_card_meta( $sa_post->ID );
  * فضای بیشتر برای عنوان و چکیدهٔ بلند نشان داده می‌شوند. رنگ تأکید کارت از
  * همان پالت نوارها می‌آید و در هاور و کلیک دیده می‌شود.
  */
-$sa_has_media = ( 'attraction' === $sa_type && function_exists( 'sa_attraction_diagram_markup' ) )
-	|| ( function_exists( 'sa_featured_image_available' ) && sa_featured_image_available( $sa_post->ID, 'card' ) );
+/*
+ * v2.30.0 (دستور مالک): برای «دیدنی»ها اول عکس واقعی می‌آید و کارتِ تصویری
+ * (diagram) فقط جای‌گزین می‌شود. پیش از این همیشه diagram برنده بود و عکس
+ * شاخص هیچ‌وقت روی کارت‌ها دیده نمی‌شد.
+ */
+$sa_card_photo = function_exists( 'sa_featured_image_available' ) && sa_featured_image_available( $sa_post->ID, 'card' );
+$sa_has_media  = $sa_card_photo
+	|| ( 'attraction' === $sa_type && function_exists( 'sa_attraction_diagram_markup' ) );
 
 $sa_card_i      = isset( $GLOBALS['sa_card_accent_i'] ) ? (int) $GLOBALS['sa_card_accent_i'] : 0;
 $sa_card_colors = function_exists( 'sa_bar_colors' ) ? (array) sa_bar_colors() : array( '#2a4262' );
@@ -89,10 +95,10 @@ $GLOBALS['sa_card_accent_i'] = $sa_card_i + 1;
 <article class="sa-card sa-card--<?php echo esc_attr( $sa_type ); ?><?php echo $sa_has_media ? '' : ' sa-card--textonly'; ?>"<?php echo $sa_has_media ? '' : ' style="--c:' . esc_attr( $sa_card_accent ) . '"'; ?>>
 	<?php if ( $sa_has_media ) : ?>
 	<a class="sa-card__media" href="<?php echo esc_url( get_permalink( $sa_post ) ); ?>" tabindex="-1" aria-hidden="true">
-		<?php if ( 'attraction' === $sa_type && function_exists( 'sa_attraction_diagram_markup' ) ) : ?>
-			<?php echo sa_attraction_diagram_markup( $sa_post->ID, 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-		<?php elseif ( function_exists( 'sa_featured_image_available' ) && sa_featured_image_available( $sa_post->ID, 'card' ) ) : ?>
+		<?php if ( $sa_card_photo ) : ?>
 			<?php echo get_the_post_thumbnail( $sa_post, 'sarzaminaryan-card', array( 'loading' => 'lazy' ) ); ?>
+		<?php elseif ( 'attraction' === $sa_type && function_exists( 'sa_attraction_diagram_markup' ) ) : ?>
+			<?php echo sa_attraction_diagram_markup( $sa_post->ID, 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<?php else : ?>
 			<span class="sa-card__placeholder"><?php echo esc_html( mb_substr( $sa_display_title, 0, 1 ) ); ?></span>
 		<?php endif; ?>

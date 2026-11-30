@@ -5,14 +5,15 @@
  *
  * Run with: php wp-content/themes/sarzaminaryan-child/tests/test-featured-images.php
  *
- * Covers the owner's rules: featured images are hidden by default (and are never
- * shown when their file is not on the server), posts still render without them,
+ * Covers the owner's rules: featured images for ordinary posts are hidden by
+ * default (and are never shown when their file is not on the server);
+ * attraction covers are on everywhere since v2.30.0; posts still render without them,
  * and an in-content image whose file is gone becomes a calm text box — while the
  * editor, the REST API and anything stored in the database stay untouched.
  *
- * v2.18.16 — «دیدنی‌ها» از قاعدهٔ سراسری جدا شدند: تصویر شاخص هر دیدنی فقط
- * داخل بدنهٔ همان مقاله دیده می‌شود و در کارت‌ها، آرشیو، هیرو و صفحهٔ اصلی
- * پنهان می‌ماند، حتی اگر کلید سراسری روشن شود.
+ * v2.30.0 (دستور مالک) — «دیدنی‌ها» کاملاً آزاد شدند: تصویر شاخص هر دیدنی در
+ * کارت، آرشیو، صفحهٔ اصلی، هیرو و بدنهٔ مقاله دیده می‌شود و پیش‌فرض کلید
+ * مستقلشان روشن است؛ فقط همان کلید می‌تواند خاموششان کند.
  *
  * @package Sarzaminaryan_Child
  */
@@ -219,31 +220,37 @@ sa_t_assert( '<img>' === sa_featured_image_guard( '<img>' ), 'healthy thumbnails
 $GLOBALS['t']['current'] = 0;
 
 /* ---------------------------------------------------------------------------
- * 2b) «دیدنی‌ها»: تصاویر شاخص به‌طور کامل مخفی به صورت پیش‌فرض (v2.19.1).
+ * 2b) «دیدنی‌ها»: تصاویر شاخص از v2.30.0 همه‌جا روشن‌اند (دستور مالک)؛
+ *     کلید مستقل «sa_show_attraction_image» تنها راه خاموش‌کردن آن‌هاست.
  * ------------------------------------------------------------------------- */
 $GLOBALS['t']['posts'][40] = array( 'thumb' => 400, 'type' => 'attraction', 'slug' => 'custom-attraction-test' );
 $GLOBALS['t']['attached'][400] = array( 'missing' => false );
 $GLOBALS['t']['meta'][400] = array( '_wp_attachment_image_alt' => 'کارت تصویر شاخص آبشار بیشه' );
 $GLOBALS['t']['mods']['sa_show_featured_images'] = false; // کلید سراسری خاموش است.
 
-sa_t_assert( false === sa_attraction_images_visible(), 'attraction covers are hidden by default in v2.19.1' );
+/* v2.30.0 (owner order): attraction covers are ON by default and allowed everywhere. */
+sa_t_assert( true === sa_attraction_images_visible(), 'attraction covers are on by default in v2.30.0' );
 sa_t_assert( true === sa_featured_image_is_attraction( 40 ), 'the attraction post is recognised' );
-sa_t_assert( false === sa_featured_image_available( 40, 'attraction-content' ), 'the attraction cover is hidden inside its own article by default' );
-sa_t_assert( false === sa_featured_image_available( 40, 'card' ), 'the attraction cover never shows on list cards' );
-sa_t_assert( false === sa_featured_image_available( 40, 'hero' ), 'the attraction cover never shows in the page hero/identity card' );
-sa_t_assert( false === sa_featured_image_available( 40 ), 'the attraction cover is not available without the article context' );
-sa_t_assert( '' === sa_attraction_featured_figure( 40 ), 'no attraction figure is printed by default' );
+sa_t_assert( true === sa_featured_image_available( 40, 'attraction-content' ), 'the attraction cover shows inside its own article' );
+sa_t_assert( true === sa_featured_image_available( 40, 'card' ), 'the attraction cover shows on list cards (v2.30.0)' );
+sa_t_assert( true === sa_featured_image_available( 40, 'hero' ), 'the attraction cover shows in the page hero/identity card (v2.30.0)' );
+sa_t_assert( true === sa_featured_image_available( 40 ), 'the attraction cover no longer needs a special context' );
+sa_t_assert( '' !== sa_attraction_featured_figure( 40 ), 'the in-article figure is printed by default' );
 
-/* Opt-in test when sa_show_attraction_image is explicitly enabled for a custom attraction. */
-$GLOBALS['t']['mods']['sa_show_attraction_image'] = true;
-sa_t_assert( true === sa_attraction_images_visible(), 'the attraction key can be toggled in tests' );
-sa_t_assert( true === sa_featured_image_available( 40, 'attraction-content' ), 'the attraction cover is available when explicitly enabled' );
+/* The dedicated switch still turns all of them off at once. */
+$GLOBALS['t']['mods']['sa_show_attraction_image'] = false;
+sa_t_assert( false === sa_attraction_images_visible(), 'the attraction key can still be turned off' );
+sa_t_assert( false === sa_featured_image_available( 40, 'attraction-content' ), 'the switch hides the in-article cover' );
+sa_t_assert( false === sa_featured_image_available( 40, 'card' ), 'the switch hides the card cover' );
+sa_t_assert( false === sa_featured_image_available( 40, 'hero' ), 'the switch hides the hero cover' );
+sa_t_assert( '' === sa_attraction_featured_figure( 40 ), 'the switch removes the in-article figure' );
 
+/* The global switch no longer governs attractions: the two decisions are independent. */
 $GLOBALS['t']['mods']['sa_show_featured_images'] = true;
-sa_t_assert( false === sa_featured_image_available( 40, 'card' ), 'the global switch still keeps attraction covers off the cards' );
-sa_t_assert( false === sa_featured_image_available( 40, 'hero' ), 'the global switch still keeps attraction covers out of the hero' );
-sa_t_assert( true === sa_featured_image_available( 40, 'attraction-content' ), 'the article context stays the only allowed place' );
+$GLOBALS['t']['mods']['sa_show_attraction_image'] = true;
+sa_t_assert( true === sa_featured_image_available( 40, 'card' ), 'attraction covers stay on even if the global switch changes' );
 $GLOBALS['t']['mods']['sa_show_featured_images'] = false;
+sa_t_assert( true === sa_featured_image_available( 40, 'card' ), 'the global switch left at off does not blank attraction cards any more' );
 
 $GLOBALS['t']['attached'][400]['missing'] = true;
 sa_t_assert( false === sa_featured_image_available( 40, 'attraction-content' ), 'a deleted cover file is not printed inside the article either' );
@@ -258,14 +265,14 @@ $GLOBALS['t']['mods']['sa_show_attraction_image'] = true;
 
 /* نگهبان: بیرون از بدنهٔ مقاله پنهان، از درون بدنه مجاز (در صورت فعال‌سازی). */
 $GLOBALS['t']['current'] = 40;
-sa_t_assert( '' === sa_featured_image_guard( '<img>', 40 ), 'outside the article body the attraction cover is removed' );
-$GLOBALS['sa_featured_image_render_context'] = 'attraction-content';
-sa_t_assert( '<img>' === sa_featured_image_guard( '<img>', 40 ), 'inside the article body the attraction cover passes the guard' );
-unset( $GLOBALS['sa_featured_image_render_context'] );
-sa_t_assert( '' === sa_featured_image_guard( '<img>', 40 ), 'the guard hides it again once the article body is done' );
+$GLOBALS['t']['mods']['sa_show_attraction_image'] = true;
+sa_t_assert( '<img>' === sa_featured_image_guard( '<img>', 40 ), 'v2.30.0: the attraction cover passes the guard everywhere' );
+$GLOBALS['t']['mods']['sa_show_attraction_image'] = false;
+sa_t_assert( '' === sa_featured_image_guard( '<img>', 40 ), 'the attraction switch still removes it' );
+$GLOBALS['t']['mods']['sa_show_attraction_image'] = true;
 $GLOBALS['t']['mods']['sa_show_featured_images'] = true;
-sa_t_assert( '<img>' === sa_featured_image_guard( '<img>', 5 ), 'another post follows the global switch, not the attraction rule' );
-sa_t_assert( '' === sa_featured_image_guard( '<img>', 40 ), 'the attraction cover stays hidden outside the article even with the global switch on' );
+sa_t_assert( '<img>' === sa_featured_image_guard( '<img>', 5 ), 'another post follows the global switch' );
+sa_t_assert( '<img>' === sa_featured_image_guard( '<img>', 40 ), 'the attraction cover is independent of the global switch' );
 $GLOBALS['t']['mods']['sa_show_featured_images'] = false;
 
 /* شکلِ نهایی: شکلِ مقالهٔ دیدنی. */
@@ -443,8 +450,11 @@ if ( false !== $template ) {
  * 3) The helper used by the templates.
  * ------------------------------------------------------------------------- */
 sa_t_assert( '' !== sa_get_featured_image( 'sa-hero', array(), 5 ), 'the helper prints the image when everything checks out' );
-sa_t_assert( '' === sa_get_featured_image( 'sa-attraction-cover', array(), 40 ), 'the helper refuses an attraction cover outside the article context' );
-sa_t_assert( '' !== sa_get_featured_image( 'sa-attraction-cover', array(), 40, 'attraction-content' ), 'the helper prints it for the article context' );
+sa_t_assert( '' !== sa_get_featured_image( 'sa-attraction-cover', array(), 40 ), 'v2.30.0: the helper prints an attraction cover in any context' );
+sa_t_assert( '' !== sa_get_featured_image( 'sa-attraction-cover', array(), 40, 'attraction-content' ), 'the helper still prints it for the article context' );
+$GLOBALS['t']['mods']['sa_show_attraction_image'] = false;
+sa_t_assert( '' === sa_get_featured_image( 'sa-attraction-cover', array(), 40 ), 'the attraction switch still blanks it' );
+$GLOBALS['t']['mods']['sa_show_attraction_image'] = true;
 sa_t_assert( '' === sa_get_featured_image( 'sa-hero', array(), 6 ), 'the helper prints nothing for a post without a thumbnail' );
 
 /* ---------------------------------------------------------------------------
@@ -501,4 +511,4 @@ sa_t_assert( false === sa_content_image_missing( SA_FEAT_ALT_URL ), 'a surviving
 @rmdir( $GLOBALS['t']['tmp'] . '/2026' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 @rmdir( $GLOBALS['t']['tmp'] ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 
-echo "PASS: featured images (hidden by default, attraction cover first in the article, province cover on top of its own page, missing files never shown, in-content placeholder)\n";
+echo "PASS: featured images (attraction covers everywhere since v2.30.0, province cover on top of its own page, missing files never shown, in-content placeholder)\n";
