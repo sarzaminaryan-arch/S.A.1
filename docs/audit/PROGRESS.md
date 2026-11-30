@@ -141,6 +141,12 @@ Measured here: all 11 stylesheets parse (postcss), `motion.js`/`child.js`/`sa-20
 
 ---
 
-## Phase 6 — Final verification & delivery
+## Phase 6 — Final verification & delivery ✅ DONE
 
-Status: ⬜ not started
+* `docs/audit/FINAL-REPORT.md` written (files changed, overflow culprits, autonomous decisions, verification matrix, needs-human-review, rollback, visible changes).
+* Verification in this environment: **243/243** PHP files lint clean · **37 theme tests pass, 0 fail** (5 unrunnable only because the sandbox PHP lacks `mbstring`, identical to the pre-change baseline) · 11/11 stylesheets parse (postcss) · `motion.js`/`child.js`/`sa-2026.js` parse · parent/plugin/core diff **empty**.
+* **Not measurable here:** `scrollWidth` at the 8 widths and Lighthouse before/after — no working browser (Chromium present but `libnss3`/`libnspr4` missing, mirrors blocked). Delivered instead: `docs/audit/responsive-fixture.html` (real CSS, live overflow readout, ticker self-check) + the owner measurement sheet in the final report. No Lighthouse number is claimed anywhere.
+* PR opened from `audit/responsive-cleanup` into `main` with the summary. Nothing merged; `main` untouched.
+
+### Session summary
+28 commits · 62 files · +2 701 / −119 · tag `pre-audit-snapshot` · child theme 2.27.0 → 2.28.0 · 2 new CI gates.
