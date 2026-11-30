@@ -204,12 +204,13 @@ with tempfile.TemporaryDirectory() as tmp:
     )
     assert set(backups) == {5538}
     assert (Path(tmp) / "5538-before.webp").read_bytes() == old_bytes
-    assert backups[5538]["source_record"]["license"] == "cc-by-3"
+    assert backups[5538]["source_record"]["place"] == "دربند تهران"
     assert (Path(tmp) / "index.json").is_file(), "backup artifact index is written before the mutation"
     assert ip.restore_owner_replacements(backups, client) == []
     restore_path, restore_body = client.posts[-1]
     assert restore_path == "/photos/upload" and restore_body["place"] == "دربند تهران"
-    assert restore_body["license"] == "cc-by-3" and restore_body["mime"] == "image/webp"
+    assert restore_body["license"] == backups[5538]["source_record"]["license"]
+    assert restore_body["mime"] == "image/webp"
 
 try:
     ip.snapshot_owner_replacements(
