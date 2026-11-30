@@ -1,5 +1,5 @@
 ---
-status: draft_local
+status: live_replacement_draft
 ready_to_publish: false
 roadmap:
   province_order: 3
@@ -9,8 +9,10 @@ roadmap:
   branch_index: 4
   branch_status_before: todo
 slug: chehel-sotoon-palace-isfahan
-city_slug: isfahan
-sa_city_id: "153"
+existing_live_wp_id: 5680
+existing_live_slug: chehel-sotoon-palace-isfahan
+city_slug: isfahan-city
+sa_city_id: "3429"
 sa_province_id: "35"
 sa_attraction_type: historical
 sa_attr_area: "شرقِ چهارباغ، در باغ چهلستون — شمال شرق میدان نقش جهان"
@@ -97,7 +99,7 @@ sa_faq:
 - [سی‌وسه‌پل](/attraction/si-o-se-pol/) — انتهای چهارباغ، حدود ۱۰ تا ۱۵ دقیقه پیاده‌روی جنوب.
 - [کلیسای وانک](/attraction/vank-cathedral/) — محلهٔ جلفا، با تاکسی حدود ۱۰ دقیقه.
 
-برای برنامهٔ کامل سفر، [راهنمای شهرستان اصفهان](/city/isfahan/) را ببینید.
+برای برنامهٔ کامل سفر، [راهنمای شهرستان اصفهان](/city/isfahan-city/) را ببینید.
 
 ## نکات تکمیلی برای بازدید آگاهانه
 

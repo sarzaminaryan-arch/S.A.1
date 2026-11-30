@@ -65,6 +65,10 @@ jobs:
         run: python3 tools/wp-agent/test_county_run.py
       - name: Memory protocol and 100-cluster roadmap guard
         run: python3 tools/wp-agent/test_memory_protocol.py
+      - name: Attraction frontmatter schema regression
+        run: |
+          python3 -m pip install --disable-pip-version-check -r tools/attraction-pipeline/requirements.txt
+          python3 tools/attraction-pipeline/test_chain.py
       - name: Cluster master-template audit and 4-layer link guard
         run: python3 tools/wp-agent/test_cluster_ops.py
       - name: Reciprocal county link counts and rendered destination checks

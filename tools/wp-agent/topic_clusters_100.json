@@ -138,8 +138,8 @@
     {
       "rank": 3,
       "name": "اصفهان",
-      "city_slug": "isfahan",
-      "city_wp_id": 153,
+      "city_slug": "isfahan-city",
+      "city_wp_id": 3429,
       "province": "isfahan",
       "hub_status": "todo",
       "hub_note": "",

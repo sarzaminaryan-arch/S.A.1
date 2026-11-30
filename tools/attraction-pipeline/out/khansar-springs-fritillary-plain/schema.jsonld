@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/khansar-springs-fritillary-plain/#place",
+      "name": "دشت لاله‌های واژگون خوانسار",
+      "url": "https://sarzaminaryan.ir/attraction/khansar-springs-fritillary-plain/",
+      "description": "راهنمای کامل چشمهٔ مرزنگو و دشت لاله‌های واژگون خوانسار: مسیر دسترسی، بهترین زمان شکوفه‌دهی (فروردین–اردیبهشت)، نکات طبیعت‌گردی و نکات ایمنی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#175"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "اصفهان، شهرستان خوانسار، محدودهٔ چشمهٔ مرزنگو و دشت اطراف شهر",
+        "addressCountry": "IR"
+      },
+      "openingHours": "فضای باز طبیعی — تمام‌وقت",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 33.2283,
+        "longitude": 50.3339
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/khansar-springs-fritillary-plain/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "بهترین زمان دیدن لاله‌های واژگون خوانسار چه زمانی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "معمولاً فروردین تا اردیبهشت؛ بسته به دمای هوا ممکن است زودتر یا دیرتر باشد؛ پیش از حرکت وضعیت شکوفه را از منابع محلی بپرسید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چشمهٔ مرزنگو کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در حاشیهٔ شهر خوانسار در غرب استان اصفهان؛ با چند دقیقه رانندگی یا پیاده‌روی از شهر قابل دسترسی است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا چیدن لاله‌های واژگون مجاز است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "خیر؛ گونهٔ محافظت‌شدهٔ طبیعت ایران است؛ چیدن گل‌ها تخریب طبیعت و ممنوع است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا خوانسار امکانات اقامت دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "شهر خوانسار چند مهمان‌پذیر و اقامتگاه کوچک دارد؛ برای دشت واژگون کمپینگ با تجهیزات کامل لازم است."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/isfahan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "khansar-springs-fritillary-plain",
+          "item": "https://sarzaminaryan.ir/attraction/khansar-springs-fritillary-plain/"
+        }
+      ]
+    }
+  ]
+}

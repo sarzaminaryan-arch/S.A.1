@@ -1,5 +1,5 @@
 ---
-status: draft_local
+status: live_replacement_draft
 ready_to_publish: false
 roadmap:
   province_order: 3
@@ -10,6 +10,8 @@ roadmap:
   branch_status_before: todo
   note: "مختصات حدودی؛ پیش از انتشار ممیزی میدانی الزامی است."
 slug: abyaneh-red-village-natanz
+existing_live_wp_id: 5674
+existing_live_slug: abyaneh-red-village-natanz
 city_slug: natanz
 sa_city_id: "155"
 sa_province_id: "35"

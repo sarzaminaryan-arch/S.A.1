@@ -1,0 +1,80 @@
+{
+  "note": "اصفهان — آمادهٔ واردسازی عکس‌های اختصاصی پیش از انتشار؛ هنوز اجرا نشده. هر مورد باید در وردپرس به WebP چهاربه‌سه زیر ۱۰۰ کیلوبایت بهینه شود.",
+  "photos": [
+    {
+      "city_id": 3429,
+      "place": "میدان نقش جهان اصفهان",
+      "kind": "heritage",
+      "alt": "میدان نقش‌جهان اصفهان از سردر قیصریه",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Naghsh-e_Jahan_Square.jpg",
+      "author": "Arosha-photo (Reza Sobhani)",
+      "license": "cc-by-sa-4",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Naghsh-e_Jahan_Square.jpg",
+      "note": "دستهٔ عکس اصفهان؛ نسخهٔ منبع حفظ شود و پیش از انتشار به وب‌پی چهاربه‌سهٔ زیر ۱۰۰ کیلوبایت بهینه شود.",
+      "preserve_thumbnail": true,
+      "slug": "naqsh-e-jahan-square-isfahan",
+      "preoptimize": true
+    },
+    {
+      "city_id": 3429,
+      "place": "کاخ عالی‌قاپو اصفهان",
+      "kind": "heritage",
+      "alt": "کاخ عالی‌قاپی اصفهان از میدان نقش‌جهان",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Palacio_Aali_Qapu%2C_Isfah%C3%A1n%2C_Ir%C3%A1n%2C_2016-09-20%2C_DD_60.jpg/1280px-Palacio_Aali_Qapu%2C_Isfah%C3%A1n%2C_Ir%C3%A1n%2C_2016-09-20%2C_DD_60.jpg",
+      "author": "Diego Delso",
+      "license": "cc-by-sa-4",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Palacio_Aali_Qapu,_Isfah%C3%A1n,_Ir%C3%A1n,_2016-09-20,_DD_60.jpg",
+      "note": "دستهٔ عکس اصفهان؛ نسخهٔ منبع حفظ شود و پیش از انتشار به وب‌پی چهاربه‌سهٔ زیر ۱۰۰ کیلوبایت بهینه شود.",
+      "preserve_thumbnail": true,
+      "slug": "ali-qapu-palace-isfahan",
+      "preoptimize": true
+    },
+    {
+      "city_id": 3429,
+      "place": "کاخ چهلستون اصفهان",
+      "kind": "heritage",
+      "alt": "کاخ چهل‌ستون اصفهان؛ ایوان و استخر",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Chehel_Sotoun_Palace%2C_Isfahan%2C_Iran_%2853788680140%29.jpg",
+      "author": "Ninara",
+      "license": "cc-by-2",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chehel_Sotoun_Palace,_Isfahan,_Iran_(53788680140).jpg",
+      "note": "دستهٔ عکس اصفهان؛ نسخهٔ منبع حفظ شود و پیش از انتشار به وب‌پی چهاربه‌سهٔ زیر ۱۰۰ کیلوبایت بهینه شود.",
+      "preserve_thumbnail": true,
+      "slug": "chehel-sotoon-palace-isfahan",
+      "preoptimize": true
+    },
+    {
+      "city_id": 3429,
+      "place": "منارجنبان اصفهان",
+      "kind": "heritage",
+      "alt": "منارجنبان اصفهان؛ ایوان و دو منارهٔ متحرک",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/%D9%85%D9%86%D8%A7%D8%B1_%D9%85%D9%86%D8%A7%D8%B1_%D8%AC%D9%86%D8%A8%D8%A7%D9%86.jpg",
+      "author": "Mohammad Eajazi (Soorsheen)",
+      "license": "cc-by-sa-4",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:%D9%85%D9%86%D8%A7%D8%B1_%D9%85%D9%86%D8%A7%D8%B1_%D8%AC%D9%86%D8%A8%D8%A7%D9%86.jpg",
+      "note": "دستهٔ عکس اصفهان؛ نسخهٔ منبع حفظ شود و پیش از انتشار به وب‌پی چهاربه‌سهٔ زیر ۱۰۰ کیلوبایت بهینه شود.",
+      "preserve_thumbnail": true,
+      "slug": "menar-jonban-isfahan",
+      "preoptimize": true
+    },
+    {
+      "city_id": 154,
+      "place": "تپه‌های سیلک کاشان",
+      "kind": "heritage",
+      "alt": "تپه سیلک کاشان؛ نمای عریض محوطهٔ باستانی",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Tepe_Sialk%2C_Kashan%2C_Ir%C3%A1n%2C_2016-09-19%2C_DD_24.jpg",
+      "author": "Diego Delso",
+      "license": "cc-by-sa-4",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tepe_Sialk,_Kashan,_Ir%C3%A1n,_2016-09-19,_DD_24.jpg",
+      "note": "دستهٔ عکس اصفهان؛ نسخهٔ منبع حفظ شود و پیش از انتشار به وب‌پی چهاربه‌سهٔ زیر ۱۰۰ کیلوبایت بهینه شود.",
+      "preserve_thumbnail": true,
+      "slug": "tepe-sialk-kashan",
+      "preoptimize": true
+    }
+  ]
+}

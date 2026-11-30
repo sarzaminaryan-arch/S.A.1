@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/najvan-bird-garden-aquarium-isfahan/#place",
+      "name": "باغ پرندگان و آکواریوم ناژوان اصفهان",
+      "url": "https://sarzaminaryan.ir/attraction/najvan-bird-garden-aquarium-isfahan/",
+      "description": "راهنمای کامل باغ پرندگان و آکواریوم ناژوان اصفهان: مسیر دسترسی، ساعات کار و بلیت بخش‌ها، پارک جنگلی ناژوان، نکات بازدید با کودکان و بهترین زمان.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#3429"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "اصفهان، غرب شهر، پارک جنگلی ناژوان (حاشیهٔ زاینده‌رود)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "پارک به‌طور کلی در تمام روز باز است؛ ساعات بخش‌های داخلی (باغ پرندگان، آکواریوم) متفاوت — ساعت بازدید را از خود مجموعه بپرسید",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 32.615,
+        "longitude": 51.59
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/najvan-bird-garden-aquarium-isfahan/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ورود به پارک ناژوان چقدر هزینه دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ورود به خود پارک جنگلی رایگان است؛ هر بخش داخلی (باغ پرندگان، آکواریوم، باغ خزندگان) بلیت جداگانه دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا باغ پرندگان ناژوان برای کودکان مناسب است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ یکی از بهترین گزینه‌های خانوادگی اصفهان است؛ مسیرهای کوتاه و پرندگان در شیشهٔ نزدیک."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین ساعت بازدید ناژوان چه زمانی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "صبح زود (۷ تا ۹ صبح) هم خلوت‌تر است هم هوا مطبوع‌تر؛ برای پیک‌نیک و پیاده‌روی ایده‌آل."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آکواریوم ناژوان چه دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ماهیان تزیینی، ماهیان بومی ایران و گونه‌های دریایی در آکواریوم‌های بزرگ؛ بلیت جداگانه دارد."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/isfahan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "najvan-bird-garden-aquarium-isfahan",
+          "item": "https://sarzaminaryan.ir/attraction/najvan-bird-garden-aquarium-isfahan/"
+        }
+      ]
+    }
+  ]
+}
