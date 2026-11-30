@@ -1,6 +1,7 @@
 # گزارش پیش‌نویس‌های منتشرنشدهٔ مخزن، مقایسه با سایت زنده و موانع انتشار — ۳۰ نوامبر ۲۰۲۶
 
 > شاخهٔ کاری: `arena/ba3939d7-s-a-1` (پایهٔ `22c7e09` = `main`). **هیچ نوشتن زنده‌ای در این نشست انجام نشد.**
+> **به‌روزرسانی ۲۰۲۶-۱۱-۳۰ (پس از تحویل گزارش، PR #247 ادغام شد):** مالک تأیید کامل انتشار موارد «بدون مشکل» را داد — «مرج کن و پیام برای نشست بعد رو اماده کن و بفرست که اجازه کامل داره موارد بدون مشکل رو منتشر کنه، تایید من رو کامل داره». محدودهٔ عملیاتی، فهرست موج‌ها و مستثناهای این تأیید در `docs/live-site/NEXT-SESSION-PROMPT-2026-11-30.md` و `.memory/wiki/decisions.md` (`DEC-20261130-01/02`) ثبت شده است؛ بندهای «تصمیم مالک لازم است» §۵ فقط برای موارد مستثنا (اماکن مذهبی، batch7، ابهام‌های راستی‌آزمایی‌نشده) معتبرند.
 > منابع «زنده»: نقشهٔ سایت وردپرس (`wp-sitemap-posts-attraction-1.xml`، `…-city-1.xml`، `…-province-1.xml`؛ رونوشت در `docs/live-site/briefs/live-sitemap-*-2026-11-30.txt`)، بازکردن مستقیم چند صفحه با `fetch_page`، و **job فقط‌خواندنی پل ایجنت** `tools/wp-agent/jobs/20261201-isfahan-three-attractions-preflight.json` که در همین نشست از `main` اجرا شد (run `46422022637`، `ok: true`؛ نتیجه در `tools/wp-agent/results/20261201-isfahan-three-attractions-preflight.json`).
 > منابع «مخزن»: `docs/live-site/attraction-drafts/`، `tools/wp-agent/outbox/`، `tools/wp-agent/jobs|results/`، `docs/live-site/attraction-batch-log-2026-11.md`، `.memory/wiki/*`، و اجرای تازهٔ `tools/attraction-pipeline/chain.py` روی **۹۳ پیش‌نویس** (گزارش‌های `tools/attraction-pipeline/out/<slug>/readiness.md`).
 
