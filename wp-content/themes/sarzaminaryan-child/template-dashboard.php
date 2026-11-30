@@ -26,7 +26,7 @@ if ( ! function_exists( 'sa_dashboard_enabled' ) || ! sa_dashboard_enabled() ) {
 	<?php wp_head(); ?>
 </head>
 <body class="sa-dash-standalone">
-	<main id="primary" class="site-main" dir="rtl" style="padding:3rem 1.5rem;font-family:'Yekan',Vazirmatn,Tahoma,sans-serif;background:#0c1424;color:#f4f0e4;min-height:100vh">
+	<main id="primary" class="site-main" dir="rtl" style="padding:3rem 1.5rem;font-family:'Yekan',Vazirmatn,Tahoma,sans-serif;background:#0c1424;color:#f4f0e4;min-height:100vh;min-height:100dvh" tabindex="-1">
 		<p>داشبورد در حال حاضر غیرفعال است.</p>
 	</main>
 	<?php wp_footer(); ?>

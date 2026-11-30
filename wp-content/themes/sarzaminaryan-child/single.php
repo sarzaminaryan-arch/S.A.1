@@ -13,21 +13,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 
 if ( sa_is_entity() ) {
-	echo '<main id="primary" class="site-main sa-main--entity">';
+	echo '<main id="primary" class="site-main sa-main--entity" tabindex="-1"> tabindex=\"-1\"';
 	while ( have_posts() ) {
 		the_post();
 		get_template_part( 'template-parts/entity/single' );
 	}
 	echo '</main>';
 } elseif ( is_singular( 'post' ) ) {
-	echo '<main id="primary" class="site-main container sa-main--post">';
+	echo '<main id="primary" class="site-main container sa-main--post" tabindex="-1"> tabindex=\"-1\"';
 	while ( have_posts() ) {
 		the_post();
 		get_template_part( 'template-parts/content-single', 'post' );
 	}
 	echo '</main>';
 } else {
-	echo '<main id="primary" class="site-main container sa-archive">';
+	echo '<main id="primary" class="site-main container sa-archive" tabindex="-1"> tabindex=\"-1\"';
 	get_template_part( 'template-parts/content', 'none' );
 	echo '</main>';
 }

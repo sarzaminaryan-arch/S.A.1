@@ -79,7 +79,7 @@ foreach ( get_posts(
 }
 ?>
 
-<main id="primary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-14">
+<main id="primary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-14" tabindex="-1">
 
 	<section aria-labelledby="hero-heading" class="w-full">
 		<div class="w-full bg-surface rounded-3xl border border-line p-6 sm:p-8 lg:p-10 shadow-card flex flex-col justify-between space-y-6 relative">

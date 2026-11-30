@@ -126,7 +126,7 @@ while ( have_posts() ) :
 		</div>
 	</div>
 
-	<main id="primary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-12">
+	<main id="primary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-12" tabindex="-1">
 
 		<section id="identity-section" aria-labelledby="county-title" class="scroll-mt-32 bg-surface rounded-3xl border border-line p-6 sm:p-8 lg:p-10 shadow-sm relative overflow-hidden">
 			<div class="absolute -left-20 -top-20 w-72 h-72 rounded-full bg-petrolSoft/60 pointer-events-none"></div>

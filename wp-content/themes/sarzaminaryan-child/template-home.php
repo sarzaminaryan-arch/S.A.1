@@ -30,7 +30,7 @@ $sa_home_attractions = in_array( 'attraction', $sa_home_types, true ) ? get_post
 	'no_found_rows' => true,
 ) ) : array();
 ?>
-<main id="primary" class="sa-landing" dir="rtl">
+<main id="primary" class="sa-landing" dir="rtl" tabindex="-1">
 	<section class="sa-landing-hero" aria-labelledby="sa-landing-title">
 		<div class="sa-landing-hero__image" aria-hidden="true"></div>
 		<div class="sa-landing-wrap sa-landing-hero__inner">

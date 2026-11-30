@@ -153,7 +153,7 @@ while ( have_posts() ) :
 		</div>
 	</div>
 
-	<main id="primary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
+	<main id="primary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10" tabindex="-1">
 
 		<section aria-labelledby="poi-title" class="bg-surface rounded-3xl border border-line p-6 sm:p-8 lg:p-10 shadow-2xs space-y-8 relative overflow-hidden">
 			<div class="absolute -left-24 -top-24 w-80 h-80 rounded-full bg-brand-forestSoft/60 pointer-events-none"></div>

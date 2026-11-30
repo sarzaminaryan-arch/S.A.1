@@ -47,7 +47,7 @@ $sa_cat_map   = array(
 );
 ?>
 
-<main id="primary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
+<main id="primary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10" tabindex="-1">
 
 	<nav aria-label="مسیر صفحه" class="flex items-center justify-between gap-3 text-[11px] sm:text-xs text-muted border-b border-line pb-3">
 		<ol class="flex items-center gap-1.5 flex-wrap">

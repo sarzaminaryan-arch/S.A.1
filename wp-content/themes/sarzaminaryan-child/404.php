@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 ?>
-<main id="primary" class="site-main container sa-404">
+<main id="primary" class="site-main container sa-404" tabindex="-1">
 	<section class="error-404 not-found">
 		<p class="sa-404__code" aria-hidden="true">۴۰۴</p>
 		<h1 class="page-title">این صفحه پیدا نشد</h1>
