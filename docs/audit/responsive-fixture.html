@@ -370,10 +370,14 @@
 		var perCopy = lists.length ? lists[0].querySelectorAll('.province-ticker__item').length : 0;
 		var hiddenCopy = lists.length > 1 && lists[1].getAttribute('aria-hidden') === 'true';
 		var covered = trackW / 2 >= w;
+		var shift = track ? getComputedStyle(track).getPropertyValue('--ticker-shift').trim() : '';
+		var masked = bar && getComputedStyle(bar).maskImage && getComputedStyle(bar).maskImage !== 'none';
 		var out = document.getElementById('fx-ticker');
 		out.textContent = 'تیکر: ' + halves + ' نسخه × ' + perCopy + ' نام · عرض ترک ' + Math.round(trackW) +
 			'px · نیمهٔ متحرک ' + (covered ? '≥ عرض صفحه ✔' : 'کوچک‌تر از صفحه ✘') +
-			' · نسخهٔ دوم ' + (hiddenCopy ? 'پنهان از screen reader ✔' : 'قابل خواندن ✘');
+			' · نسخهٔ دوم ' + (hiddenCopy ? 'پنهان از screen reader ✔' : 'قابل خواندن ✘') +
+			' · شیفتِ اندازه‌گیری‌شده: ' + (shift || 'CSS -50% (بدون JS)') +
+			' · محوِ لبه: ' + (masked ? 'دارد ✘' : 'ندارد ✔');
 		out.className = covered && hiddenCopy && perCopy === 31 && halves === 2 ? 'ok' : 'bad';
 	}
 	window.addEventListener('resize', report);
