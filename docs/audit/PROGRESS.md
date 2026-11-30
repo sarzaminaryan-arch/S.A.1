@@ -86,9 +86,30 @@ Verified after every commit: 238/238 PHP files lint clean; theme test suite iden
 
 ---
 
-## Phase 4 — Responsive implementation
+## Phase 4 — Responsive implementation ✅ DONE
 
-Status: ⬜ not started
+| Commit | What |
+|---|---|
+| `fe78d68` + `910b61b` | **The four real overflow causes**: intrinsic identity matrices, `min-width:520px` table rule removed (in the rule itself, not only by override), Gutenberg tables scroll instead of clipping, `overflow-wrap` on table cells + nowrap labels, map iframe at 16/9 |
+| `a14151d` | Parent mobile-menu panel neutralised (`body.sa-2026`), parent smooth scroll overridden for reduced motion |
+| `3b1339b` | Runtime `<style>` injection for submenus → static CSS in `child.css` |
+| `6c310ba` | Header / comments / pagination / forms / galleries / embeds at 320–640 px + `@container` card rules |
+| `9230bb4` | `docs/audit/responsive-fixture.html` — real markup + real CSS, live overflow readout and the widest offending element |
+| `439151a` | `tests/test-responsive-overflow.php` wired into `build-gates.yml` |
+
+Foundation (Phase 3 commit `66e5522`) already carried: box-sizing, `-webkit-text-size-adjust`,
+`overflow-x: clip` safety net on `body`, media caps, `min-width:0`, overflow-wrap strategy,
+`pre/code` wrapping, Persian typography (no letter-spacing/text-transform, 1.85/1.4 line-height,
+`text-wrap: pretty/balance`), fluid `clamp()` tokens with a rem component, logical properties only,
+fluid containers, `100dvh`, 44 px touch targets, 16 px form fields, reduced-motion kill-switch.
+
+Breakpoint policy applied: every new rule uses only `30/40/48/64/80rem`. The 21 legacy queries in
+`child.css` were intentionally **not** renumbered (200-line churn, zero visual gain); they are
+documented in `AUDIT §9` with the mapping, so the next refactor is mechanical.
+
+Verification available in this environment: CSS parses (postcss, all 11 stylesheets), 239 PHP files
+lint clean, 36/36 runnable theme tests pass (incl. the new overflow guard), and the fixture page
+reports overflow for the owner's browser pass.
 
 ---
 
