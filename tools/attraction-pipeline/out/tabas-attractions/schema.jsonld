@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/tabas-attractions/#place",
+      "name": "جاهای دیدنی طبس",
+      "url": "https://sarzaminaryan.ir/attraction/tabas-attractions/",
+      "description": "راهنمای کامل جاهای دیدنی طبس؛ باغ گلشن، بازار، کاریزها، روستاهای کویری و مسیرهای گردشگری؛ بهترین زمان سفر و نکات ضروری.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#242"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "خراسان جنوبی، طبس",
+        "addressCountry": "IR"
+      },
+      "openingHours": "هر جاذبه جداگانه است؛ همان‌روز از هر مکان بپرسید",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/south-khorasan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "tabas-attractions",
+          "item": "https://sarzaminaryan.ir/attraction/tabas-attractions/"
+        }
+      ]
+    }
+  ]
+}

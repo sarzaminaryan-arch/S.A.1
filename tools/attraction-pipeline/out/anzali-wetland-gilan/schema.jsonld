@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/anzali-wetland-gilan/#place",
+      "name": "تالاب انزلی",
+      "url": "https://sarzaminaryan.ir/attraction/anzali-wetland-gilan/",
+      "description": "راهنمای تالاب بین‌المللی انزلی: مسیر دسترسی، قیمت قایق‌سواری، فصل نیلوفرها، لایروبی و کمبودهای تالاب و نکات پرنده‌نگری.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#458"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان گیلان، بندر انزلی، تالاب انزلی (ایستگاه‌های قایق‌سواری در حاشیهٔ شهر)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه از صبح تا غروب (قایق‌ها در ساعات روز فعال‌اند)",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.39,
+        "longitude": 49.45
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/anzali-wetland-gilan/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "تالاب انزلی کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "استان گیلان، بندر انزلی؛ در جنوب شهر و در مسیر رودخانهٔ سفیدرود و پیربازار کارون؛ ایستگاه‌های قایق‌سواری در ورودی شهر انزلی."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "قایق‌سواری چقدر هزینه دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نرخ مصوب ندارد؛ هزینهٔ هر قایق (نه هر نفر) متغیر است (در منابع از ~۱۵۰ هزار تومان تا بیشتر)؛ همان‌روز بپرسید و چانه بزنید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین وقت نیلوفرها چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تابستان (تیر تا مرداد)؛ نیلوفرهای آبی تمام سطح تالاب را می‌پوشانند؛ پاییز کم‌آب و زیبا ولی بارانی است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "تالاب ثبت جهانی/بین‌المللی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ تالاب انزلی در فهرست **رامسر** (کنوانسیون بین‌المللی تالاب‌ها) و جزء تالاب‌های مهم بین‌المللی ثبت شده است."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/gilan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "anzali-wetland-gilan",
+          "item": "https://sarzaminaryan.ir/attraction/anzali-wetland-gilan/"
+        }
+      ]
+    }
+  ]
+}

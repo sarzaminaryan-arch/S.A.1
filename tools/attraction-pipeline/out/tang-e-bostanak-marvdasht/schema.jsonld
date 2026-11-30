@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/tang-e-bostanak-marvdasht/#place",
+      "name": "تنگ بستانک مرودشت",
+      "url": "https://sarzaminaryan.ir/attraction/tang-e-bostanak-marvdasht/",
+      "description": "راهنمای کامل تنگ بستانک (بهشت گمشده) مرودشت: جنگل‌های بلوط و بنه، رودخانهٔ خنک، مسیر دسترسی از شیراز، بهترین فصل و نکات کمپینگ و پیاده‌روی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#324"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "فارس، شهرستان مرودشت، تنگ بستانک (بهشت گمشده) — جادهٔ مرودشت به کامفیروز",
+        "addressCountry": "IR"
+      },
+      "openingHours": "فضای باز طبیعی — تمام‌وقت؛ در زمستان مسیر ممکن است بسته باشد",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.13,
+        "longitude": 52.35
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/tang-e-bostanak-marvdasht/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "تنگ بستانک کجا قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در شمال‌غرب شهرستان مرودشت، در دامنه‌های زاگرس مرکزی؛ از شیراز حدود ۱ تا ۱٫۵ ساعت و از مرودشت حدود ۴۵ دقیقه فاصله دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چرا به آن «بهشت گمشده» می‌گویند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "به‌خاطر ترکیب چشمه‌های خنک، رودخانهٔ دائمی، پوشش جنگلی بلوط و بنه و صخره‌های بلند؛ درهٔ سرسبزی که میان کوهستان خشک فارس پدید آمده است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا مسیر خودرو تا داخل دره می‌شود؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تا ورودی دره بله؛ ادامهٔ مسیر داخل دره خاکی و سنگی است؛ در زمستان و پربارش ممکن است بسته باشد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین فصل تنگ بستانک چه زمانی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "اردیبهشت و خرداد؛ آب پررودخانه، هوا خنک و جنگل سرسبز است؛ پاییز هم دیدنی است ولی آب کمتر است."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/fars/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "tang-e-bostanak-marvdasht",
+          "item": "https://sarzaminaryan.ir/attraction/tang-e-bostanak-marvdasht/"
+        }
+      ]
+    }
+  ]
+}

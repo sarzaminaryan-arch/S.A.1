@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/boroujerdi-house-kashan/#place",
+      "name": "خانه بروجردی‌های کاشان",
+      "url": "https://sarzaminaryan.ir/attraction/boroujerdi-house-kashan/",
+      "description": "راهنمای کامل خانه بروجردی‌های کاشان: معماری قاجاری، بادگیرها، گچ‌بری‌های طنبی و نقاشی‌ها، تاریخچهٔ ساخت و مسیر دسترسی در بافت تاریخی شهر.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#154"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "کاشان، خیابان علوی (شهید بهشتی)، محلهٔ سلطان‌امیر احمد، خانهٔ بروجردی‌ها",
+        "addressCountry": "IR"
+      },
+      "openingHours": "هر روز؛ ساعت بازدید متغیر — ساعت بازدید را از خود مجموعه بپرسید",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 33.972,
+        "longitude": 51.454
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/boroujerdi-house-kashan/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "خانهٔ بروجردی‌ها چه زمانی ساخته شد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در دورهٔ ناصرالدین‌شاه قاجار، حدود ۱۸۸۰ میلادی (حدود ۱۲۶۰ هجری قمری)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چه کسی آن را ساخت؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "دو برادر تاجر بروجردی برای سکونت خانوادگی؛ معمار آن «علی مریم» کاشی است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین بخش خانهٔ بروجردی‌ها چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بادگیرهای بلند، گچ‌بری‌های زیر گنبد و نقاشی‌های دیواری تالار مرکزی."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا نزدیک خانهٔ طباطبایی‌هاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ هر دو در بافت تاریخی سلطان‌امیر احمد کاشان و در چند قدمی هم‌اند."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/isfahan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "boroujerdi-house-kashan",
+          "item": "https://sarzaminaryan.ir/attraction/boroujerdi-house-kashan/"
+        }
+      ]
+    }
+  ]
+}

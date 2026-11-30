@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/nasir-ol-molk-mosque-shiraz/#place",
+      "name": "مسجد نصیرالملک شیراز",
+      "url": "https://sarzaminaryan.ir/attraction/nasir-ol-molk-mosque-shiraz/",
+      "description": "راهنمای کامل مسجد نصیرالملک شیراز: مسجد صورتی با پنجره‌های رنگی قاجاری، مسیر دسترسی، بهترین ساعت برای بازی نور و رنگ، و نکات بازدید محترمانه.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#323"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "فارس، شیراز، خیابان لطفعلی‌خان زند، محلهٔ گود عربان، مسجد نصیرالملک",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه؛ ساعات بازدید متغیر فصلی — ساعت بازدید را از خود مجموعه بپرسید",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 29.608,
+        "longitude": 52.548
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/nasir-ol-molk-mosque-shiraz/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "مسجد نصیرالملک کجا قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در محلهٔ گود عربان شیراز، خیابان لطفعلی‌خان زند، نزدیک میدان شاه‌چراغ؛ حدود ۱۰ دقیقه از ارگ کریم‌خان فاصله دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چرا نصیرالملک را «مسجد صورتی» می‌نامند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "کاشی‌کاری‌های غالب بنا با طیف صورتی و رز است؛ ترکیب کاشی هفت‌رنگ با شیشه‌های رنگی، نور را به صورت رنگ‌های زنده روی فرش‌ها و دیوارها می‌ریزد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین زمان عکاسی در نصیرالملک چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "صبح بین ۷ تا ۱۰ که آفتاب از پنجره‌های شرقی وارد می‌شود؛ پاییز و زمستان نور رنگی روی فرش‌ها بهتر دیده می‌شود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا مسجد نصیرالملک فعال مذهبی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ مسجد محل برگزاری نماز و آیین‌های مذهبی است؛ در اوقات نماز و تعطیلات مذهبی بازدید عمومی محدود یا تعطیل است؛ احترام واجب است."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/fars/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "nasir-ol-molk-mosque-shiraz",
+          "item": "https://sarzaminaryan.ir/attraction/nasir-ol-molk-mosque-shiraz/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/nigah-valley-dorud/#place",
+      "name": "دره نیگاه دورود",
+      "url": "https://sarzaminaryan.ir/attraction/nigah-valley-dorud/",
+      "description": "دره نیگاه دورود؛ دره‌ای سرسبز با آبشار، چشمه و بلوط‌زار در لرستان؛ راهنمای مسیر، بهترین زمان و نکات ایمنی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#516"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "لرستان، دورود، درهٔ نیگاه",
+        "addressCountry": "IR"
+      },
+      "openingHours": "فضای باز؛ مسیر پیاده‌روی کوتاه",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/lorestan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "nigah-valley-dorud",
+          "item": "https://sarzaminaryan.ir/attraction/nigah-valley-dorud/"
+        }
+      ]
+    }
+  ]
+}

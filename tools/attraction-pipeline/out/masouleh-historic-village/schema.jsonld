@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/masouleh-historic-village/#place",
+      "name": "ماسوله",
+      "url": "https://sarzaminaryan.ir/attraction/masouleh-historic-village/",
+      "description": "راهنمای روستای تاریخی ماسوله: مسیر دسترسی از رشت و فومن، معماری پلکانی، ثبت آثار ملی، اقامت در هتل‌های ماسوله، پارکینگ و نکات بازدید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#462"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان گیلان، فومن، ~۶۰ کیلومتری رشت، ~۳۵ کیلومتری فومن، روستای ماسوله",
+        "addressCountry": "IR"
+      },
+      "openingHours": "ورود به روستا رایگان؛ بیشتر مغازه‌ها ۸ صبح تا غروب فعالند",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.17,
+        "longitude": 48.98
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/masouleh-historic-village/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ماسوله کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "استان گیلان، فومن، ~۶۰ کیلومتری رشت، ~۳۵ کیلومتری فومن، روستای ماسوله."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ثبت ملی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ ماسوله با شماره ۱۰۹۰ در ۳۰ مرداد ۱۳۵۴ در فهرست آثار ملی ایران ثبت شده است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ورودی دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ ورودی جداگانه (قیمت متغیر)؛ پارکینگ جداگانه در پایین روستاست."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین وقت بازدید چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بهار و تابستان؛ تعطیلات بسیار شلوغ است؛ وسط هفته بروید."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/gilan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "masouleh-historic-village",
+          "item": "https://sarzaminaryan.ir/attraction/masouleh-historic-village/"
+        }
+      ]
+    }
+  ]
+}

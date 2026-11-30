@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/kandovan-rock-village-tabriz/#place",
+      "name": "روستای کندوان",
+      "url": "https://sarzaminaryan.ir/attraction/kandovan-rock-village-tabriz/",
+      "description": "راهنمای روستای کندوان: کران‌های صخره‌ای، ثبت جهانی UNWTO (۱۴۰۲)، هتل صخره‌ای لاله، عسل طبیعی، مسیر از تبریز و انتقادات مردم دربارهٔ خدمات.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#100"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "آذربایجان شرقی، شهرستان اسکو، روستای کندوان",
+        "addressCountry": "IR"
+      },
+      "openingHours": "روستای زنده؛ دسترسی روزانه؛ ورودی/عوارض ممکن است دریافت شود — همان‌روز از ورودی بپرسید",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.7614,
+        "longitude": 46.1801
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/kandovan-rock-village-tabriz/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "کندوان کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "حدود ۵۰ کیلومتری جنوب‌غرب تبریز، در شهرستان اسکو؛ حدود یک ساعت با خودرو."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا کندوان ثبت جهانی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ در ۱۴۰۲ خورشیدی به‌عنوان نخستین روستای ایران در فهرست بهترین روستاهای جهانی گردشگری سازمان جهانی گردشگری (UNWTO) ثبت شد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "کندوان چه امکاناتی دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "هتل صخره‌ای لاله کندوان (سومین هتل صخره‌ای جهان)، اقامتگاه‌های بوم‌گردی، رستوران‌های محلی، مغازه‌های عسل و صنایع‌دستی؛ ولی امکانات رفاهی و بهداشتی روستا محدود و مورد انتقاد مردم است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا کندوان روستای زنده است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ کندوان موزه نیست؛ حدود ۱۵۰ نفر (برخی منابع تا ۲۰۰ نفر) هنوز در خانه‌های صخره‌ای زندگی می‌کنند."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/east-azerbaijan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "kandovan-rock-village-tabriz",
+          "item": "https://sarzaminaryan.ir/attraction/kandovan-rock-village-tabriz/"
+        }
+      ]
+    }
+  ]
+}

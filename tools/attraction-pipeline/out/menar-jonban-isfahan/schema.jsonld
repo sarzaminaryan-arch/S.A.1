@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/menar-jonban-isfahan/#place",
+      "name": "منارجنبان اصفهان",
+      "url": "https://sarzaminaryan.ir/attraction/menar-jonban-isfahan/",
+      "description": "راهنمای کامل منارجنبان اصفهان: تاریخچهٔ ایلخانی، مناره‌های نوسانی و فیزیک سازه، مسیر دسترسی از جادهٔ آتشگاه، بهترین زمان بازدید و نکات ایمنی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#3429"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "اصفهان، غرب شهر، جادهٔ آتشگاه (در مسیر تپهٔ آتشگاه تاریخی)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "ساعات بازدید محدود و متغیر؛ ساعت بازدید را از خود مجموعه بپرسید",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 32.6812,
+        "longitude": 51.593
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/menar-jonban-isfahan/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "چرا منارجنبان تکان می‌خورد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "به‌دلیل استفاده از مصالح سبک و نسبت ارتفاع به مقطع در دو منارهٔ دوقلوی آرامگاه؛ تکان یکی به دیگری منتقل می‌شود و هر دو می‌لرزند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "منارجنبان چه زمانی ساخته شد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در دورهٔ ایلخانی، حدود ۷۳۰–۷۳۱ هجری قمری، روی آرامگاه عارف عمو عبدالله."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا هنوز می‌شود مناره‌ها را تکان داد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "خیر؛ برای حفاظت بنا، تکان‌دادن مناره‌ها توسط عموم ممنوع است و نمایش تکان معمولاً با نظارت متولی مجموعه اجرا می‌شود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "منارجنبان کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "غرب اصفهان، در جادهٔ آتشگاه، حدود ۶ کیلومتر بیرون مرکز شهر؛ معمولاً با تپهٔ آتشگاه در یک برنامه دیده می‌شود."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/isfahan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "menar-jonban-isfahan",
+          "item": "https://sarzaminaryan.ir/attraction/menar-jonban-isfahan/"
+        }
+      ]
+    }
+  ]
+}

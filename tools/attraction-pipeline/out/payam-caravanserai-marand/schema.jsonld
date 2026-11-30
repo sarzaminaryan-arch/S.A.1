@@ -1,0 +1,82 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/payam-caravanserai-marand/#place",
+      "name": "کاروانسرای پیام مرند",
+      "url": "https://sarzaminaryan.ir/attraction/payam-caravanserai-marand/",
+      "description": "راهنمای کاروانسرای شاه‌عباسی پیام (یام) مرند: تاریخچه، معماری چهارایوانی، مسیر، ساعت بازدید و برنامهٔ تبدیل به هتل.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#102"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "آذربایجان شرقی، مرند، روستای پیام (یام)، ۱۳ کیلومتری جادهٔ مرند–تبریز",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه حدود ۱۰ تا ۱۸ (در بعضی منابع آزاد اعلام شده) — همان‌روز بپرسید",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.45,
+        "longitude": 45.71
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/payam-caravanserai-marand/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "کاروانسرای پیام مرند کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "۱۳ کیلومتری جادهٔ مرند–تبریز، روستای پیام (یام)، حدود ۵۴ کیلومتری تبریز."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هزینهٔ بازدید چند است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بیشتر منابع ورود را رایگان اعلام کرده‌اند؛ ساعت بازدید معمولاً ۱۰ تا ۱۸ است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "کاروانسرای پیام در چه دوره‌ای ساخته شد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "به‌طور عمده دورهٔ صفوی با ریشه‌های مغول؛ از مهم‌ترین تأسیسات بین‌راهی جادهٔ ابریشم."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/east-azerbaijan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "payam-caravanserai-marand",
+          "item": "https://sarzaminaryan.ir/attraction/payam-caravanserai-marand/"
+        }
+      ]
+    }
+  ]
+}

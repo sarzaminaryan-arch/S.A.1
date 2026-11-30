@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/abadan-surt-garapt-church/#place",
+      "name": "کلیسای سورت گاراپت آبادان",
+      "url": "https://sarzaminaryan.ir/attraction/abadan-surt-garapt-church/",
+      "description": "راهنمای کلیسای سورت گاراپت مقدس آبادان: تاریخچهٔ پهلوی، مسیر دسترسی، نمای بیرونی، رابطهٔ کلیسا با مسجد بهبهانی‌ها و نکات بازدید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#269"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان خوزستان، آبادان، ابتدای خیابان زند، جنب مسجد بهبهانی‌ها، حیاط مدرسهٔ ادب",
+        "addressCountry": "IR"
+      },
+      "openingHours": "در حال حاضر فقط نمای بیرونی قابل بازدید است؛ داخل مسدود است (سال ۱۴۰۰ به بعد)",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.341,
+        "longitude": 48.297
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/abadan-surt-garapt-church/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "کلیسای سورت گاراپت آبادان کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "آبادان، ابتدای خیابان زند، جنب مسجد بهبهانی‌ها؛ داخل حیاط مدرسهٔ ادب؛ بنای سفید رنگ کلیسا از در ورودی مدرسه پیداست."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "کلیسای سورت گاراپت در چه سالی ساخته شد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در سال ۱۳۳۶ خورشیدی در دورهٔ پهلوی بنا شد؛ امروز یکی از سه کلیسای تاریخی آبادان است که دوتای دیگر تخریب شده‌اند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا می‌توان وارد کلیسا شد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در حال حاضر (از سال ۱۴۰۰ به بعد) امکان بازدید از فضای داخلی وجود ندارد؛ ولی می‌توانید هر ساعتی از روز از نمای بیرونی بازدید کنید؛ ورود رایگان است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "مدت بازدید چقدر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "حدود نیم ساعت تا یک ساعت؛ با درناتریپ یا تورهای آبادان می‌توانید ترکیب کنید."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/khuzestan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "abadan-surt-garapt-church",
+          "item": "https://sarzaminaryan.ir/attraction/abadan-surt-garapt-church/"
+        }
+      ]
+    }
+  ]
+}

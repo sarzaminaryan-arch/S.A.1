@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/jahanshahr-fath-garden-karaj/#place",
+      "name": "جهان‌شهر کرج",
+      "url": "https://sarzaminaryan.ir/attraction/jahanshahr-fath-garden-karaj/",
+      "description": "راهنمای کامل باغ فاتح و محلهٔ جهان‌شهر کرج: تاریخچهٔ باغ‌شهر کرج، باغ‌های تاریخی شمال شهر، بافت مدرن و قدیمی، مسیر دسترسی و نکات پیاده‌روی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#182"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "البرز، شهرستان کرج، محلهٔ جهان‌شهر (خیابان‌های پلدختر، مهرداد و اطراف)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "فضای باز شهری — تمام‌وقت",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 35.82,
+        "longitude": 51.01
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/jahanshahr-fath-garden-karaj/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "جهان‌شهر کرج چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "محله‌ای بزرگ و مدرن در شمال کرج که از دههٔ ۱۳۴۰ خورشیدی با الگوی شهرک مسکونی-باغی توسعه یافت و امروز یکی از بهترین محله‌های مسکونی شهر است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "باغ فاتح کجا قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نام «باغ فاتح» در منابع محلی به یکی از باغ‌های قدیمی کرج (در محدودهٔ جهان‌شهر/مهرشهر) اطلاق می‌شود؛ آدرس دقیق و مالکیت آن از میراث البرز بپرسید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "کرج چرا به باغ‌شهر معروف بود؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تا پیش از توسعهٔ صنعتی دهه‌های ۳۰ تا ۵۰، کرج سرزمین باغ‌های میوه (به‌ویژه بادام و زردآلو) بود؛ خشکبار کرج در کل ایران شناخته‌شده بود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا بازدید از باغ فاتح هزینه دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "اگر محوطهٔ باز باشد، ورود رایگان است؛ در صورت اختلاف مالکیت یا مرمت، ورود ممکن است محدود شود؛ از میراث استان بپرسید."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/alborz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "jahanshahr-fath-garden-karaj",
+          "item": "https://sarzaminaryan.ir/attraction/jahanshahr-fath-garden-karaj/"
+        }
+      ]
+    }
+  ]
+}

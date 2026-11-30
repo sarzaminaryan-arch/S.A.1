@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/sareyn-hot-springs/#place",
+      "name": "چشمه آبگرم سرعین",
+      "url": "https://sarzaminaryan.ir/attraction/sareyn-hot-springs/",
+      "description": "راهنمای چشمه‌های آب‌گرم سرعین: آدرس مجتمع‌های ایرانیان، سبلان، ۹ چشمه و پهنلو، قیمت‌ها، خواص درمانی و هتل‌های آب‌درمانی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#142"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان اردبیل، سرعین، میدان ولیعصر تا خیابان‌های اطراف؛ بیش از ۲۰ مجتمع آب‌درمانی در سطح شهر",
+        "addressCountry": "IR"
+      },
+      "openingHours": "اکثر مجتمع‌ها همه‌روزه ۸ صبح تا ۲۴ شب (بعضی تا ۱ بامداد)",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.15,
+        "longitude": 48.05
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/sareyn-hot-springs/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "چشمه‌های آب‌گرم سرعین کجاند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "استان اردبیل، شهر سرعین، ~۲۵ کیلومتری غرب اردبیل؛ بیش از ۲۰ مجتمع در سراسر شهر پراکنده‌اند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "قیمت بلیط چقدر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "هر مجتمع جداگانه و متغیر است؛ در منابع اخیراً از ~۱۵ تا ۱۵۵ هزار تومان گزارش شده؛ همان‌روز بپرسید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "خواص درمانی دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ آب‌های گوگردی و بی‌کربنات برای تسکین درد مفاصل، پوست و عضلات مفید شمرده می‌شوند؛ با پزشک مشورت کنید اگر بیماری خاصی دارید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "کدام مجتمع بهترین است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "مجتمع‌های ایرانیان، سبلان، ۹ چشمه و پهنلو از شناخته‌شده‌ترین‌ها هستند؛ ۹ چشمه برای بانوان صبح و آقایان شب فعال است."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/ardabil/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "sareyn-hot-springs",
+          "item": "https://sarzaminaryan.ir/attraction/sareyn-hot-springs/"
+        }
+      ]
+    }
+  ]
+}

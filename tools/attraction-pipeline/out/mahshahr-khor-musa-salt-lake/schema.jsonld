@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/mahshahr-khor-musa-salt-lake/#place",
+      "name": "خور موسی ماهشهر",
+      "url": "https://sarzaminaryan.ir/attraction/mahshahr-khor-musa-salt-lake/",
+      "description": "راهنمای خور موسی و دریاچه نمک ماهشهر: دلفین‌های گوژپشت، فلامینگوها، تفریحات ساحلی، آلاچیق و نکات بازدید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#278"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان خوزستان، بند ماهشهر، جنوب شهر؛ خور موسی و دریاچهٔ نمک (۲۱ کیلومتری بندر ماهشهر)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "۲۴ ساعته (اسکله و تفرجگاه در روز؛ شب‌ها خلوت)",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.35,
+        "longitude": 49.19
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/mahshahr-khor-musa-salt-lake/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "خور موسی ماهشهر کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "جنوب بندر ماهشهر؛ خور (دریاچهٔ کم‌عمق از دریا) که به خلیج فارس باز می‌شود؛ جزایر بکر و گونه‌های جانوری فراوان دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "دریاچهٔ نمک ماهشهر چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "دریاچهٔ جدا شده از خلیج فارس که توسط صنایع پتروشیمی مدیریت می‌شود؛ با امکانات تفریحی (قایق، جت اسکی، والیبال ساحلی)؛ در ۲۱ کیلومتری بندر ماهشهر؛ حدود ۱۰ هزار هکتار مساحت."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین زمان بازدید چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بهار و پاییز؛ زمستان آفتابی؛ تابستان بسیار گرم و شرجی است؛ نوروز بسیار شلوغ است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "پرندگان خور موسی کدامند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "فلامینگو، کفچه‌نوک، اگرت ساحلی، سلیم خرچنگ‌خوار، پرستوی دریایی و دلفین گوژپشت (گونهٔ در معرض خطر)؛ کشتی تفریحی خورپیما در نوروز فعال است."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/khuzestan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "mahshahr-khor-musa-salt-lake",
+          "item": "https://sarzaminaryan.ir/attraction/mahshahr-khor-musa-salt-lake/"
+        }
+      ]
+    }
+  ]
+}

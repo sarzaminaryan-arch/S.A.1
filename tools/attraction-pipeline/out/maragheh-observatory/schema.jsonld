@@ -1,0 +1,82 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/maragheh-observatory/#place",
+      "name": "رصدخانه مراغه",
+      "url": "https://sarzaminaryan.ir/attraction/maragheh-observatory/",
+      "description": "راهنمای رصدخانه مراغه: خواجه نصیرالدین طوسی و هلاکوخان، زیج ایلخانی، مرمت ورجاوند، مسیر، بلیت و نظرات مردم.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#101"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "آذربایجان شرقی، مراغه، خیابان رصدخانه (نزدیکی روستاهای طالب‌خان و حاجی‌گرد)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه ۹ تا ۱۷ (برخی منابع تا ۱۸) — قبل از رفتن بپرسید؛ نمایشگاه ابزارآلات قدیم ۸:۳۰ تا ۱۳:۳۰ و ۱۶ تا ۱۸",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.417,
+        "longitude": 46.243
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/maragheh-observatory/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "رصدخانه مراغه را چه کسی ساخت؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "خواجه نصیرالدین طوسی به‌فرمان هلاکوخان مغول؛ ساخت آن حدود ۱۳ سال طول کشید و در ۶۵۷ قمری (۱۲۵۹ میلادی) به بهره‌برداری رسید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا رصدخانه مراغه بازسازی شده است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بخش‌هایی از بنا در دهه ۱۳۵۰ به‌همت دکتر پرویز ورجاوند مرمت شد و گنبدی سفید برای محافظت بنا روی آن ساخته شد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ساعت بازدید رصدخانه مراغه چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "معمولاً همه‌روزه از ۹ تا ۱۷؛ نمایشگاه ابزارآلات قدیم در کنار آن ۸:۳۰ تا ۱۳:۳۰ و ۱۶ تا ۱۸ پذیراست."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/east-azerbaijan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "maragheh-observatory",
+          "item": "https://sarzaminaryan.ir/attraction/maragheh-observatory/"
+        }
+      ]
+    }
+  ]
+}

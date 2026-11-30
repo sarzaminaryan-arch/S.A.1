@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/azgan-wetland-dorud/#place",
+      "name": "تالاب ازگن دورود",
+      "url": "https://sarzaminaryan.ir/attraction/azgan-wetland-dorud/",
+      "description": "راهنمای تالاب ازگن دورود یا قارون؛ موقعیت، مسیر جادهٔ پیرعبدالله و ایستگاه چم‌چید، تغییرات فصلی آب و نکات ایمنی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#516"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "لرستان، دورود، دامنهٔ کوه قارون",
+        "addressCountry": "IR"
+      },
+      "openingHours": "فضای باز طبیعی؛ شب‌مانی بدون امکانات ممنوع نیست ولی با احتیاط",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/lorestan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "azgan-wetland-dorud",
+          "item": "https://sarzaminaryan.ir/attraction/azgan-wetland-dorud/"
+        }
+      ]
+    }
+  ]
+}

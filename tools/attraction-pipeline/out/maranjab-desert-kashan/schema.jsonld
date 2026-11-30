@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/maranjab-desert-kashan/#place",
+      "name": "کویر مرنجاب کاشان",
+      "url": "https://sarzaminaryan.ir/attraction/maranjab-desert-kashan/",
+      "description": "راهنمای کامل کویر مرنجاب کاشان: تلماسه‌های بلند، کاروانسرای صفوی، نمک‌زار حوض سلطان، مسیر دسترسی، بهترین فصل و نکات ایمنی کویرنوردی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#154"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "کاشان/آران و بیدگل، شمال محدودهٔ شهری، تلماسه‌های مرنجاب (کویر نمک)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "فضای باز طبیعی — شب‌مانی با هماهنگی بومی/تعاونی توصیه می‌شود",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 34.052,
+        "longitude": 51.441
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/maranjab-desert-kashan/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "کویر مرنجاب از کجا برویم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "مسیر اصلی از کاشان یا آران و بیدگل به سمت شمال آغاز می‌شود؛ جادهٔ آسفالته تا کاروانسرای مرنجاب ادامه دارد و فراتر از آن مسیر خاکی است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین فصل سفر به مرنجاب چه زمانی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "اواخر پاییز تا اوایل بهار؛ هوا معتدل است. تابستان کشنده است و سفر روزانهٔ کویر بدون آمادگی ممنوع است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا خودروی معمول به کاروانسرای مرنجاب می‌رسد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تا کاروانسرا جادهٔ خاکی تثبیت‌شده ولی سخت در روزهای بارانی دارد؛ بازدید از تلماسه‌های داخلی به دو دیفرانسیل و راهنمای محلی نیاز دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا شب‌مانی در مرنجاب امکان‌پذیر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ کمپینگ و اقامتگاه‌های بومی/تعاونی موجود است؛ شب‌های کویر سرد و آسمان بسیار صاف است."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/isfahan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "maranjab-desert-kashan",
+          "item": "https://sarzaminaryan.ir/attraction/maranjab-desert-kashan/"
+        }
+      ]
+    }
+  ]
+}

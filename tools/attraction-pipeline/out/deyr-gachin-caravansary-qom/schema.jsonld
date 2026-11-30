@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/deyr-gachin-caravansary-qom/#place",
+      "name": "کاروانسرای دیر گچین",
+      "url": "https://sarzaminaryan.ir/attraction/deyr-gachin-caravansary-qom/",
+      "description": "راهنمای کامل کاروانسرای دیر گچین: تاریخ ساسانی، مسیر دسترسی از قم، ساعت بازدید، نظرات مردم، اقامت شبانه و نکات سفر به کویر.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#358"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان قم، آزادراه قم–گرمسار، کیلومتر ~۷۰، بعد از روستای چشمه‌شور، نزدیک روستای علی‌آباد",
+        "addressCountry": "IR"
+      },
+      "openingHours": "معمولاً همه‌روزه حدود ۹ تا ۲۰ (در منابع؛ پیش از رفتن تماس بگیرید)",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 34.96,
+        "longitude": 52.35
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/deyr-gachin-caravansary-qom/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "کاروانسرای دیر گچین کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "استان قم، آزادراه قم–گرمسار، حدود کیلومتر ۷۰، بعد از روستای چشمه‌شور و نزدیک روستای علی‌آباد؛ در محدودهٔ پارک ملی کویر قرار دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "کاروانسرای دیر گچین متعلق به چه دوره‌ای است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بنای کاروانسرا ساسانی و طبق باور محلی به دورهٔ اردشیر بابکان منتسب است؛ در دوره‌های سلجوقی، صفوی و قاجار مرمت و بازسازی شده است؛ این اثر در ۱ مهر ۱۳۸۲ با شمارهٔ ۱۰۴۰۸ در فهرست آثار ملی ثبت شد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا می‌توان در دیر گچین اقامت کرد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ بنا بر گزارش‌های مردمی و سایت‌های گردشگری، امکان اقامت شبانه و رصد ستاره در کاروانسرا وجود دارد؛ ولی پذیرش حدود ۱۰ تا ۲۰ نفر است و باید از قبل هماهنگ کنید (تلفن ۰۹۱۲۱۵۱۲۲۱۳)؛ یک نظر قدیمی از هزینهٔ اسکان جداگانه خبر داده است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ساعت بازدید دیر گچین چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در منابع حدود ۹ صبح تا ۲۰ شب اعلام شده است؛ ولی در بعضی نظرات از بسته‌بودن مجموعه گلایه شده؛ حتماً پیش از رفتن تماس بگیرید."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/qom/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "deyr-gachin-caravansary-qom",
+          "item": "https://sarzaminaryan.ir/attraction/deyr-gachin-caravansary-qom/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/ahvaz-abdulhamid-market/#place",
+      "name": "بازار عبدالحمید اهواز",
+      "url": "https://sarzaminaryan.ir/attraction/ahvaz-abdulhamid-market/",
+      "description": "راهنمای بازار عبدالحمید اهواز: تاریخچهٔ قاجاری، مسیر دسترسی، ساعت کاری، و خیابان لشکرآباد (بازار فلافل) با قیمت‌های محلی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#271"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان خوزستان، اهواز، خیابان نظامی، بین خیابان‌های نادری و امام‌خمینی (بازار عبدالحمید)؛ خیابان لشکرآباد، ساحل غربی کارون روبه‌روی دانشگاه شهید چمران",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه حدود ۸ صبح تا ۱۲ شب (بیشتر حجره‌ها ۹ صبح تا ۹ شب)؛ در ایام سوگواری تعطیل",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 31.319,
+        "longitude": 48.67
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/ahvaz-abdulhamid-market/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "بازار عبدالحمید اهواز کجا واقع شده است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "خیابان نظامی، بین خیابان‌های نادری و امام‌خمینی؛ در مرکز شهر اهواز و نزدیک ساحل غربی کارون و بازار سنتی لشکرآباد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بازار عبدالحمید چه قدمتی دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "به دورهٔ قاجار بازمی‌گردد و قدیمی‌ترین بازار اهواز است؛ در سال ۱۳۸۲ خورشیدی در فهرست آثار ملی ایران ثبت شد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "لشکرآباد چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "خیابان و بازار لشکرآباد در ساحل غربی کارون روبه‌روی دانشگاه شهید چمران، معروفی‌ترین بازار فلافل اهواز است؛ در دو سوی خیابان چیزی جز فلافل‌فروشی دیده نمی‌شود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین وقت خرید چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "صبح‌های میانی هفته خلوت‌ترین است؛ عصرها، شب‌ها و روزهای تعطیل بسیار شلوغ است؛ در نوروز از ساعات اولیه بروید."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/khuzestan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ahvaz-abdulhamid-market",
+          "item": "https://sarzaminaryan.ir/attraction/ahvaz-abdulhamid-market/"
+        }
+      ]
+    }
+  ]
+}

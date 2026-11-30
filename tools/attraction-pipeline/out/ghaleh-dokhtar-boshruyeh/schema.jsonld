@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/ghaleh-dokhtar-boshruyeh/#place",
+      "name": "قلعه دختر بشرویه",
+      "url": "https://sarzaminaryan.ir/attraction/ghaleh-dokhtar-boshruyeh/",
+      "description": "قلعه دختر بشرویه؛ دژ تاریخی بر فراز تپه‌ای مشرف به شهر بشرویه، نماد اقتدار محلی در خراسان جنوبی؛ راهنمای مسیر، تاریخ و نکات ایمنی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#244"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "خراسان جنوبی، بشرویه، قلعهٔ دختر",
+        "addressCountry": "IR"
+      },
+      "openingHours": "فضای باز؛ مسیر کوهستانی لازم است",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/south-khorasan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ghaleh-dokhtar-boshruyeh",
+          "item": "https://sarzaminaryan.ir/attraction/ghaleh-dokhtar-boshruyeh/"
+        }
+      ]
+    }
+  ]
+}

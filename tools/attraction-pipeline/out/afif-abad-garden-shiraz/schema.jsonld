@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/afif-abad-garden-shiraz/#place",
+      "name": "باغ عفیف‌آباد شیراز",
+      "url": "https://sarzaminaryan.ir/attraction/afif-abad-garden-shiraz/",
+      "description": "راهنمای کامل باغ عفیف‌آباد شیراز: باغ قاجاری ثبت‌شدهٔ یونسکو (پروندهٔ باغ ایرانی)، عمارت دوطبقه، موزهٔ نظامی، مسیر دسترسی و نکات بازدید خانوادگی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#323"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "فارس، شیراز، بلوار عفیف‌آباد، باغ عفیف‌آباد (باغ نظامی)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه؛ ساعات بازدید متغیر فصلی — ساعت بازدید را از خود مجموعه بپرسید",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 29.585,
+        "longitude": 52.605
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/afif-abad-garden-shiraz/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "باغ عفیف‌آباد کجا قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در جنوب‌شرق شیراز، انتهای بلوار عفیف‌آباد؛ از مرکز شهر حدود ۱۵ تا ۲۰ دقیقه با تاکسی فاصله دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا باغ عفیف‌آباد ثبت یونسکو است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ باغ عفیف‌آباد یکی از ۹ باغ ایرانی ثبت‌شده در پروندهٔ جهانی «باغ ایرانی» یونسکو در سال ۱۳۹۰ خورشیدی است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "موزهٔ نظامی چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "عمارت اصلی باغ پس از انقلاب به موزهٔ نظامی تبدیل شد و مجموعه‌ای از سلاح‌ها و اشیای نظامی تاریخی ایران را نمایش می‌دهد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا باغ برای خانواده مناسب است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ محوطهٔ باغ برای قدم‌زدن و پیک‌نیک خانوادگی عالی است؛ موزهٔ نظامی هم برای بچه‌ها جذاب است."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/fars/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "afif-abad-garden-shiraz",
+          "item": "https://sarzaminaryan.ir/attraction/afif-abad-garden-shiraz/"
+        }
+      ]
+    }
+  ]
+}

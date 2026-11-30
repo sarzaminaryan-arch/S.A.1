@@ -9,7 +9,7 @@
 ## 🟢 مرحلهٔ ۲ — تصویر شاخص (حداقل یک عکس مجوزدار)
 
 مانیفست «tools/photos/files/talesh-rail-sled.webp» ← سورتمه ریلی تالش
-عکاس: سرزمین آریان · مجوز: sa-archive · 
+عکاس: سرزمین آریان · مجوز: sa-archive ·
 
 ## 🟢 مرحلهٔ ۳ — اسکیما (TouristAttraction + FAQPage)
 

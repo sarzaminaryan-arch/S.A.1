@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/dezful-towbiroun-valley/#place",
+      "name": "دره توبیرون دزفول",
+      "url": "https://sarzaminaryan.ir/attraction/dezful-towbiroun-valley/",
+      "description": "راهنمای دره توبیرون دزفول: مسیر دسترسی، پیاده‌روی ۵ ساعته، بهترین فصل، امکانات (تقریباً صفر) و نکات ایمنی و همراه با بلد محلی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#282"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان خوزستان، شهرستان دزفول، بخش سردشت، درهٔ توبیرون (مسیر از روستای دربند و جنگل تُل زنگ)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "۲۴ ساعته (ولی رفت و برگشت در روز الزامی است)",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 32.47,
+        "longitude": 48.79
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/dezful-towbiroun-valley/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "دره توبیرون دزفول کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "استان خوزستان، شهرستان دزفول، بخش سردشت؛ پس از روستای دربند و جنگل تُل زنگ؛ در بستر رودخانهٔ کرخه قرار دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چطور به دره توبیرون برسم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "با خودرو تا روستای دربند/جنگل تُل زنگ (مسیر کوهستانی ناهموار)؛ سپس حدود ۴ تا ۵ ساعت پیاده‌روی در بستر رودخانه؛ با بلد محلی یا تور معتبر بروید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا امکانات دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تقریباً صفر؛ هیچ بوفه، سرویس، آنتن یا کمکی نیست؛ آب، غذا، کفش کوهنوردی، کمک‌های اولیه و GPS همراه داشته باشید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین فصل چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "زمستان و بهار؛ تابستان دزفول بالای ۴۵ درجه است؛ در باران شدید سیلاب خطر جدی است و اصلاً نروید."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/khuzestan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "dezful-towbiroun-valley",
+          "item": "https://sarzaminaryan.ir/attraction/dezful-towbiroun-valley/"
+        }
+      ]
+    }
+  ]
+}

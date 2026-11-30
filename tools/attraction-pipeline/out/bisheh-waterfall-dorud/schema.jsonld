@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/bisheh-waterfall-dorud/#place",
+      "name": "آبشار بیشه دورود",
+      "url": "https://sarzaminaryan.ir/attraction/bisheh-waterfall-dorud/",
+      "description": "آبشار بیشه در نزدیکی دورود، کنار روستای بیشه و ایستگاه راه‌آهن؛ ترکیب آبشار چندشاخه، جنگل بلوط و مسیر ریلی زاگرس.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#516"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "لرستان، دورود، نزدیکی روستای بیشه",
+        "addressCountry": "IR"
+      },
+      "openingHours": "فضای باز؛ دسترسی پیاده لازم است",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/lorestan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "bisheh-waterfall-dorud",
+          "item": "https://sarzaminaryan.ir/attraction/bisheh-waterfall-dorud/"
+        }
+      ]
+    }
+  ]
+}

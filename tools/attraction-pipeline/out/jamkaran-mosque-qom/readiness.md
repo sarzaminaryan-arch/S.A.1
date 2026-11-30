@@ -1,6 +1,6 @@
 # گزارش آمادگی — jamkaran-mosque-qom
 
-تاریخ: 2026-11-29
+تاریخ: 2026-11-30
 
 ## 🟡 مرحلهٔ ۱ — خوانش و اعتبارسنجی پرونده
 
@@ -9,7 +9,7 @@
 
 ## 🟢 مرحلهٔ ۲ — تصویر شاخص (حداقل یک عکس مجوزدار)
 
-مانیفست «20261127-attractions-featured-d.json» ← مسجد مقدس جمکران
+مانیفست «20261129-attractions-featured-cohort.json» ← مسجد مقدس جمکران
 عکاس: Mostafameraji · مجوز: cc-by-sa-4 · https://creativecommons.org/licenses/by-sa/4.0
 
 ## 🟢 مرحلهٔ ۳ — اسکیما (TouristAttraction + FAQPage)

@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/hengam-island/#place",
+      "name": "جزیره هنگام قشم",
+      "url": "https://sarzaminaryan.ir/attraction/hengam-island/",
+      "description": "راهنمای تور هنگام: تماشای دلفین‌ها، اسنورکل، بازار ماهی زنان محلی، قایق از لافت، قیمت تور و نکات حفاظت محیط‌زیست.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#640"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان هرمزگان، جزیرهٔ قشم ← تور از اسکلهٔ لافت؛ حدود ۴۵ دقیقه قایق",
+        "addressCountry": "IR"
+      },
+      "openingHours": "وابسته به تورها؛ صبح رفت و ظهر/عصر برگشت",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 26.7,
+        "longitude": 55.9
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/hengam-island/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "هنگام کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "جنوب شرقی قشم؛ با تور یک‌روزه از اسکلهٔ لافت حدود ۴۵ دقیقه."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا دلفین می‌بینیم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "معمولاً صبح‌ها گله‌های دلفین پوزه‌بطری دیده می‌شوند؛ تضمینی نیست."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "قیمت تور چقدر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "وابسته به خدمات (نهار، اسنورکل)؛ متغیر؛ همان‌روز بپرسید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "برای کودکان مناسب است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله بالای ۴ سال با جلیقهٔ نجات؛ ساحل آرام است."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/hormozgan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "hengam-island",
+          "item": "https://sarzaminaryan.ir/attraction/hengam-island/"
+        }
+      ]
+    }
+  ]
+}

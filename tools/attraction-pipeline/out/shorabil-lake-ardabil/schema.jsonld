@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/shorabil-lake-ardabil/#place",
+      "name": "دریاچه شورابیل",
+      "url": "https://sarzaminaryan.ir/attraction/shorabil-lake-ardabil/",
+      "description": "راهنمای دریاچهٔ شورابیل: مسیر دسترسی، امکانات (قایق، دوچرخه، زیپ‌لاین، شهربازی)، پارک میراث و صفویه، قیمت‌ها و نکات زیست‌محیطی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#141"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان اردبیل، اردبیل، جنوب شهر، بلوار شورابیل؛ پارک میراث و پارک صفویه در مجاورت",
+        "addressCountry": "IR"
+      },
+      "openingHours": "محوطه همه‌روزه باز است؛ امکانات تفریحی معمولاً ۸ صبح تا ۲۴ شب",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.22,
+        "longitude": 48.32
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/shorabil-lake-ardabil/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "دریاچهٔ شورابیل کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "اردبیل، جنوب شهر، بلوار شورابیل؛ نزدیک پارک میراث و پارک صفویه."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "تنها دریاچهٔ طبیعی درون‌شهری ایران است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ شورابیل تنها دریاچهٔ طبیعی واقع در داخل بافت شهری ایران است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ورودی دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ورود به محوطه رایگان است؛ قایق، دوچرخه و شهربازی جداگانه و متغیر."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چه امکاناتی دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "قایق‌رانی، پیست دوچرخه و دویدن، زیپ‌لاین، شهربازی، باغ‌وحش کوچک، رستوران‌های وسط دریاچه، هتل‌ها و پارک‌های اطراف."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/ardabil/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "shorabil-lake-ardabil",
+          "item": "https://sarzaminaryan.ir/attraction/shorabil-lake-ardabil/"
+        }
+      ]
+    }
+  ]
+}

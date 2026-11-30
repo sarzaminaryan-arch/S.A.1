@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/tepe-sialk-kashan/#place",
+      "name": "تپه‌های سیلک کاشان",
+      "url": "https://sarzaminaryan.ir/attraction/tepe-sialk-kashan/",
+      "description": "راهنمای کامل تپه‌های سیلک کاشان: کهن‌ترین سکونتگاه فلات ایران، زیگورات عیلامی، کاوش‌های رومن گیرشمن و یافته‌های موزه‌ای، مسیر و نکات بازدید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#154"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "کاشان، جادهٔ سیلک (انتهای خیابان امیرالمومنین)، تپه‌های تاریخی سیلک",
+        "addressCountry": "IR"
+      },
+      "openingHours": "ساعات بازدید محدود — ساعت بازدید را از خود مجموعه بپرسید",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 33.9665,
+        "longitude": 51.4278
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/tepe-sialk-kashan/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "تپه‌های سیلک چقدر قدمت دارند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "حدود ۷٬۰۰۰ تا ۸٬۰۰۰ سال؛ از کهن‌ترین سکونتگاه‌های دائمی فلات ایران."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "زیگورات سیلک چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نیمه‌های یک معبد عیلامی پله‌دار از خشت که در نوک تپهٔ شمالی قرار دارد؛ بقایای آن پیداست."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چه کسی سیلک را کاوش کرد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "رومن گیرشمن (هیئت فرانسوی) در سال‌های ۱۳۱۲ تا ۱۳۱۶ خورشیدی؛ یافته‌های اصلی به لوور و موزهٔ ملی ایران منتقل شدند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "تپه‌ها در کجا قرار دارند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "جنوب‌غرب کاشان، حدود ۲–۳ کیلومتری مرکز شهر، در انتهای خیابان امیرالمومنین."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/isfahan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "tepe-sialk-kashan",
+          "item": "https://sarzaminaryan.ir/attraction/tepe-sialk-kashan/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/el-goli-park-tabriz/#place",
+      "name": "پارک ائل‌گلی تبریز",
+      "url": "https://sarzaminaryan.ir/attraction/el-goli-park-tabriz/",
+      "description": "راهنمای کامل پارک ائل‌گلی (شاه‌گلی) تبریز: دریاچه، عمارت هشت‌ضلعی قاجاری، قایق‌سواری، رستوران عمارت، طرح بازآفرینی ۱۴۰۵ و نظرات مردم.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#100"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "تبریز، بزرگراه ائل‌گلی، پارک ائل‌گلی (شاه‌گلی)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "شبانه‌روزی و رایگان",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.0655,
+        "longitude": 46.3747
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/el-goli-park-tabriz/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "پارک ائل‌گلی رایگان است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ ورود به پارک رایگان و شبانه‌روزی است؛ فقط امکانات تفریحی مثل قایق یا سورتمه هزینهٔ جداگانه دارند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین ساعت دیدار از ائل‌گلی چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "غروب و شب برای نورپردازی عمارت و دریاچه؛ اگر شلوغی نمی‌خواهید، روزهای عادی هفته صبح یا عصر زود بروید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا رستوران داخل عمارت باز است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ عمارت ائل‌گلی به رستوران تبدیل شده و پذیرای حدود ۵۰۰ نفر است؛ کیفیت و قیمت آن طبق نظر مردم متفاوت ارزیابی شده است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ائل‌گلی با مترو قابل دسترسی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ خط ۱ مترو تبریز ایستگاه ائل‌گلی دارد؛ از آنجا پیاده یا با تاکسی چند دقیقه تا ورودی پارک فاصله است."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/east-azerbaijan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "el-goli-park-tabriz",
+          "item": "https://sarzaminaryan.ir/attraction/el-goli-park-tabriz/"
+        }
+      ]
+    }
+  ]
+}

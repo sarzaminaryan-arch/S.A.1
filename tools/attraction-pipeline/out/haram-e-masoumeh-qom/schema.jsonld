@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/haram-e-masoumeh-qom/#place",
+      "name": "حرم حضرت معصومه",
+      "url": "https://sarzaminaryan.ir/attraction/haram-e-masoumeh-qom/",
+      "description": "راهنمای کامل حرم حضرت معصومه (س) در قم: مسیر دسترسی، ساعت و هزینه (رایگان)، امکانات صحن‌ها، زیارت مسجد بالاسر، موزه و نکات عملی بازدید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#358"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان قم، شهر قم، مرکز شهر (میدان آستانه / بلوار زائر)، حرم حضرت معصومه (س)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "۲۴ ساعته؛ همه‌روزه (در ایام خاص ممکن است محدودیت موقت باشد)",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 34.641,
+        "longitude": 50.876
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/haram-e-masoumeh-qom/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "زیارت حرم حضرت معصومه (س) رایگان است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ ورود به حرم و همهٔ صحن‌ها و بارگاه مطهر کاملاً رایگان است و ساعتی برای بازدید تعیین نشده؛ تمام‌وقت (۲۴ ساعته) باز است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "حرم حضرت معصومه (س) کجای قم قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در مرکز شهر قم (میدان آستانه، نزدیک بلوار زائر و خیابان ارم)؛ از پایانهٔ قم و ایستگاه‌های مرکزی مترو و اتوبوس با فاصلهٔ کوتاه پیاده یا با تاکسی در دسترس است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا غیرمسلمانان هم می‌توانند از حرم بازدید کنند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ اما رعایت پوشش اسلامی (حجاب) برای همهٔ بانوان و رعایت ادب زیارت الزامی است؛ بهترین زمان برای بازدید، ساعات غیر نماز جماعت است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "در حرم چه امکاناتی هست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "سرویس بهداشتی، امانت‌داری اشیای قیمتی، پارکینگ رایگان، ماشین برقی حمل‌ونقل زائران، مهمان‌سرا، درمانگاه و اورژانس، داروخانه، فروشگاه، رواق کودک و نوجوانان، غذای تبرکی، اتاق مشاوره و اتاق عقد؛ مسجد بالاسر، مسجد طباطبایی و مسجد مطهری نیز در مجموعه قرار دارند."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/qom/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "haram-e-masoumeh-qom",
+          "item": "https://sarzaminaryan.ir/attraction/haram-e-masoumeh-qom/"
+        }
+      ]
+    }
+  ]
+}

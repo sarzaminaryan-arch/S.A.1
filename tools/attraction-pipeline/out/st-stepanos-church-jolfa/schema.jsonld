@@ -1,0 +1,82 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/st-stepanos-church-jolfa/#place",
+      "name": "کلیسای سنت استپانوس",
+      "url": "https://sarzaminaryan.ir/attraction/st-stepanos-church-jolfa/",
+      "description": "راهنمای کلیسای سنت استپانوس (کلیسای خرابه) در جلفا: میراث جهانی یونسکو، معماری ارمنی، مسیر، بلیت و نظرات مردم.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#105"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "آذربایجان شرقی، جلفا، جادهٔ جلفا–ارمنستان، درهٔ ارس (کلیسای سنت استپانوس مقدس)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه ۹ تا ۱۹؛ در زمستان ۹ تا ۱۷ — همان‌روز بپرسید؛ یکی از بازدیدکنندگان گزارش بسته شدن زودتر داده است",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.98,
+        "longitude": 45.58
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/st-stepanos-church-jolfa/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "کلیسای سنت استپانوس کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "حدود ۱۷ کیلومتری غرب جلفا، در درهٔ رود ارس نزدیک مرز ارمنستان."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا کلیسای سنت استپانوس ثبت جهانی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ در فهرست میراث جهانی یونسکو (به‌همراه قره‌کلیسا) ثبت شده است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ساعت بازدید چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "معمولاً ۹ تا ۱۹؛ در زمستان ۹ تا ۱۷؛ یکی از بازدیدکنندگان خبر بسته شدن زودتر از ساعت اعلام‌شده را داده است — حتماً زودتر بروید."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/east-azerbaijan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "st-stepanos-church-jolfa",
+          "item": "https://sarzaminaryan.ir/attraction/st-stepanos-church-jolfa/"
+        }
+      ]
+    }
+  ]
+}

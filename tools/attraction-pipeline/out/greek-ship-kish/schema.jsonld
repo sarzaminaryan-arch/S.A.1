@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/greek-ship-kish/#place",
+      "name": "کشتی یونانی کیش",
+      "url": "https://sarzaminaryan.ir/attraction/greek-ship-kish/",
+      "description": "راهنمای بازدید از کشتی یونانی کیش: مسیر دسترسی، بهترین ساعت عکاسی، چرا این کشتی به‌گل نشست، امکانات اطراف و نکات ایمنی ساحلی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان هرمزگان، جزیرهٔ کیش، جادهٔ ساحلی غرب، مجاور آب‌انبار پارک ساحلی",
+        "addressCountry": "IR"
+      },
+      "openingHours": "محوطهٔ ساحلی همه‌روزه و رایگان",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 26.5285,
+        "longitude": 53.9578
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/greek-ship-kish/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "کشتی یونانی کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "غرب جزیرهٔ کیش، کنار جادهٔ ساحلی غربی؛ با تاکسی یا خودروی شخصی ۱۵–۲۰ دقیقه تا بازارها."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چرا کشتی یونانی به‌گل نشست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بنا بر روایت رایج، در دههٔ ۱۳۴۰ خورشیدی در طوفان به‌گل نشست و خدمه‌اش نجات یافتند؛ بقایای کشتی هنوز روی صخره‌هاست."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هزینهٔ بازدید چقدر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ورود به محوطه رایگان است؛ هزینه‌ای به‌جز پارکینگ احتمالی ندارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین زمان عکاسی کی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "۳۰ دقیقه قبل از غروب؛ نور طلایی روی بدنهٔ کشتی می‌افتد و سیلوئت می‌سازد."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/hormozgan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "greek-ship-kish",
+          "item": "https://sarzaminaryan.ir/attraction/greek-ship-kish/"
+        }
+      ]
+    }
+  ]
+}

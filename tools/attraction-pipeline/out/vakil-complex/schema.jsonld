@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/vakil-complex/#place",
+      "name": "مجموعه وکیل شیراز",
+      "url": "https://sarzaminaryan.ir/attraction/vakil-complex/",
+      "description": "راهنمای مجموعه وکیل شیراز: بازار زندیه، مسجد وکیل و حمام وکیل؛ معماری، مسیر دسترسی و نکات بازدید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#326"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "فارس، شیراز، بازار وکیل",
+        "addressCountry": "IR"
+      },
+      "openingHours": "بازار تمام وقت؛ مسجد و حمام ساعت بازدید دارند؛ همان‌روز بپرسید",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/fars/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "vakil-complex",
+          "item": "https://sarzaminaryan.ir/attraction/vakil-complex/"
+        }
+      ]
+    }
+  ]
+}
