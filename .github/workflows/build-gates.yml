@@ -94,6 +94,9 @@ jobs:
       - name: Responsive overflow guards (320px-2560px causes, v2.28.0 audit)
         run: php wp-content/themes/sarzaminaryan-child/tests/test-responsive-overflow.php
 
+      - name: 'Province ticker (31 names, one array, no links, CSS-only RTL loop)'
+        run: php wp-content/themes/sarzaminaryan-child/tests/test-province-ticker.php
+
       - name: Changed county detection regression tests
         run: python3 tools/wp-agent/test_changed_counties.py
 
