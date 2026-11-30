@@ -10009,3 +10009,231 @@ html:not(.sa-motion-ready) .sa-reading-progress {
 		transform: none;
 	}
 }
+
+/* ==========================================================================
+   v2.31.0 — سطحِ روشن‌تر و سفیدتر در کل سایت + سایهٔ عمیق برای کادرها
+   --------------------------------------------------------------------------
+   دستور مالک: «زمینه کلاً سفیدتر و روشن‌تر بشه، و کادرها سایهٔ عمیق داشته باشند».
+   منبعِ رنگ در sa-2026.css تعریف شده (compiled) و child.css بعد از آن می‌آید،
+   پس همان توکن‌ها این‌جا بازتعریف می‌شوند؛ نه یک قاعده‌ی جدید برای هر عنصر.
+     • canvas 250 249 245 → 255 255 255   (پس‌زمینهٔ صفحه کاملاً سفید)
+     • surface 244 240 230 → 255 255 255  (کارت‌ها هم سفید می‌شوند)
+     • line 226 232 240 → 232 226 214     (مرزِ نرم‌تر و گرم‌تر روی سفید)
+   برای این‌که کارت‌های سفید روی کاغذِ سفید «شناور» نمانند، سایهٔ عمیقِ نرم
+   اضافه می‌شود: ۰ ۱۸px ۴۰px با آلفای کم (نه سیاهِ سخت).
+   ========================================================================== */
+
+:root {
+	--sa-canvas: 255 255 255;
+	--sa-surface: 255 255 255;
+	--sa-line: 232 226 214;
+	--sa-shadow-deep-soft: 0 18px 40px -18px rgb(22 35 58 / 0.18), 0 4px 12px -6px rgb(22 35 58 / 0.10);
+	--sa-shadow-deep-hover: 0 26px 56px -20px rgb(22 35 58 / 0.24), 0 6px 16px -8px rgb(22 35 58 / 0.12);
+}
+
+/* کارت‌های شاخص ۲۰۲۶ (کلاس‌های Tailwind قالب) — همان سایه، عمیق‌تر و نرم‌تر */
+.shadow-card {
+	--tw-shadow: var(--sa-shadow-deep-soft);
+	--tw-shadow-colored: var(--sa-shadow-deep-soft);
+}
+
+.sa-card-linked:hover,
+.sa-card-linked:focus-within {
+	box-shadow: var(--sa-shadow-deep-hover) !important;
+}
+
+/* ==========================================================================
+   جست‌وجو در دانشنامه — ردیف‌های مینیمال، فقط نام تیتر، زیر هم
+   ========================================================================== */
+
+.sa-search-panel {
+	padding: 0.9rem;
+	border: 1px solid var(--color-border, #e8e2d6);
+	border-radius: 1.15rem;
+	background: #fff;
+	box-shadow: var(--sa-shadow-deep-soft);
+}
+
+.sa-search-panel__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	margin-block-end: 0.55rem;
+}
+
+.sa-search-panel__title {
+	font-size: 0.8rem;
+	font-weight: 800;
+	color: var(--sa-navy-800, #2a4262);
+}
+
+.sa-search-panel__count {
+	font-size: 0.72rem;
+	color: #6b7280;
+	font-variant-numeric: tabular-nums;
+}
+
+.sa-search-results {
+	display: grid;
+	grid-template-columns: 1fr; /* دستور مالک: زیر هم، نه دو ستون */
+	gap: 0.45rem;
+	max-block-size: 22rem;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding-inline-end: 0.15rem;
+}
+
+.sa-search-result {
+	display: block;
+	padding: 0.7rem 0.85rem;
+	border: 1px solid #ece7dc;
+	border-radius: 0.8rem;
+	background: #fff;
+	color: var(--sa-navy-900, #1e2f47);
+	text-decoration: none;
+	line-height: 1.5;
+	box-shadow: 0 10px 24px -18px rgb(22 35 58 / 0.35);
+	transition: transform var(--motion-fast, 150ms) var(--motion-ease, ease), box-shadow var(--motion-fast, 150ms) var(--motion-ease, ease), border-color var(--motion-fast, 150ms) var(--motion-ease, ease);
+}
+
+.sa-search-result:hover,
+.sa-search-result:focus-visible {
+	border-color: var(--sa-navy-300, #c9c4b4);
+	box-shadow: 0 16px 32px -20px rgb(22 35 58 / 0.42);
+	transform: translateY(-1px);
+}
+
+.sa-search-result__title {
+	display: block;
+	font-size: 0.83rem;
+	font-weight: 700;
+	overflow-wrap: break-word;
+}
+
+.sa-search-result__empty {
+	margin: 0;
+	padding: 0.6rem 0.2rem;
+	font-size: 0.78rem;
+	color: #6b7280;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sa-search-result:hover,
+	.sa-search-result:focus-visible {
+		transform: none;
+	}
+}
+
+/* ==========================================================================
+   صفحهٔ اول — «محبوب‌ترین گنجینه‌ها» و «مقالات اخیر» (تیتروار)
+   ========================================================================== */
+
+/* پنج ستون در دسکتاپ؛ همان شبکهٔ ذاتیِ بقیهٔ صفحه، بدون عرض ثابت */
+.sa-pop-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+	gap: 1rem;
+}
+
+.sa-pop-grid > * {
+	min-inline-size: 0;
+}
+
+/* مقالات اخیر: فقط تیتر، بدون تصویر، ده ردیف زیر هم */
+.sa-recent {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 0.4rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sa-recent__item {
+	min-inline-size: 0;
+}
+
+.sa-recent__link {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.7rem 0.9rem;
+	border: 1px solid #ece7dc;
+	border-radius: 0.8rem;
+	background: #fff;
+	text-decoration: none;
+	box-shadow: 0 10px 24px -20px rgb(22 35 58 / 0.3);
+	transition: border-color var(--motion-fast, 150ms) var(--motion-ease, ease), box-shadow var(--motion-fast, 150ms) var(--motion-ease, ease), transform var(--motion-fast, 150ms) var(--motion-ease, ease);
+}
+
+.sa-recent__link:hover,
+.sa-recent__link:focus-visible {
+	border-color: var(--sa-navy-300, #c9c4b4);
+	box-shadow: 0 16px 32px -22px rgb(22 35 58 / 0.4);
+	transform: translateY(-1px);
+}
+
+.sa-recent__title {
+	font-size: 0.9rem;
+	font-weight: 700;
+	line-height: 1.6;
+	color: var(--sa-navy-900, #1e2f47);
+	overflow-wrap: break-word;
+	min-inline-size: 0;
+}
+
+.sa-recent__date {
+	flex: 0 0 auto;
+	font-size: 0.72rem;
+	color: #6b7280;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.sa-view-all {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-block-size: 2.75rem;
+	padding-inline: 0.9rem;
+	padding-block: 0.5rem;
+	border: 1px solid var(--sa-navy-300, #c9c4b4);
+	border-radius: 0.75rem;
+	font-size: 0.8rem;
+	font-weight: 800;
+	color: var(--sa-navy-800, #2a4262);
+	text-decoration: none;
+	background: #fff;
+	box-shadow: 0 10px 24px -18px rgb(22 35 58 / 0.3);
+	transition: background-color var(--motion-fast, 150ms) var(--motion-ease, ease), border-color var(--motion-fast, 150ms) var(--motion-ease, ease);
+}
+
+.sa-view-all:hover,
+.sa-view-all:focus-visible {
+	background: var(--color-surface, #f4f0e6);
+	border-color: var(--sa-navy-800, #2a4262);
+}
+
+@media (max-width: 40rem) {
+	.sa-recent__link {
+		padding: 0.6rem 0.7rem;
+		gap: 0.5rem;
+	}
+
+	.sa-recent__title {
+		font-size: 0.85rem;
+	}
+
+	.sa-search-results {
+		max-block-size: 17rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sa-recent__link:hover,
+	.sa-recent__link:focus-visible {
+		transform: none;
+	}
+}

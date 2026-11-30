@@ -23,7 +23,14 @@ get_header();
 
 $sa_stats     = sa_2026_site_stats();
 $sa_provinces = sa_2026_provinces( 8 );
-$sa_latest    = sa_2026_latest( 6 );
+/*
+ * v2.31.0 (دستور مالک): «محبوب‌ترین گنجینه‌های دیدنی ایران» جای «استان‌های شاخص»
+ * را می‌گیرد (پنج مورد)، و «مقالات اخیر» ده تیتر بدون تصویر است.
+ * ترتیب «محبوبیت» از فهرست تحریریهٔ data/attractions.php می‌آید — سایت ابزار
+ * آماری ندارد و ساختنِ عدد بازدید ممنوع است (قاعدهٔ «دادهٔ نساخته»).
+ */
+$sa_popular   = function_exists( 'sa_home_popular_treasures' ) ? sa_home_popular_treasures( 5 ) : array();
+$sa_recent    = function_exists( 'sa_home_recent_articles' ) ? sa_home_recent_articles( 10 ) : array();
 $sa_archive_p = function_exists( 'sa_archive_url' ) ? sa_archive_url( 'province' ) : home_url( '/provinces/' );
 $sa_archive_c = function_exists( 'sa_archive_url' ) ? sa_archive_url( 'city' ) : home_url( '/cities/' );
 $sa_archive_a = function_exists( 'sa_archive_url' ) ? sa_archive_url( 'attraction' ) : home_url( '/attractions/' );
@@ -129,12 +136,12 @@ foreach ( get_posts(
 					<?php endforeach; ?>
 				</div>
 
-				<div class="bg-canvas rounded-2xl border border-line p-4 space-y-3">
-					<div class="flex items-center justify-between text-xs">
-						<span class="font-bold text-petrol" data-sa-search-heading>پیشنهادهای پرجستجو و سریع</span>
-						<span class="text-muted font-mono" data-sa-search-count><?php echo esc_html( sa_2026_num( 6 ) . ' مورد' ); ?></span>
+				<div class="sa-search-panel space-y-3">
+					<div class="sa-search-panel__head">
+						<span class="sa-search-panel__title" data-sa-search-heading>پیشنهادهای پرجستجو و سریع</span>
+						<span class="sa-search-panel__count" data-sa-search-count><?php echo esc_html( sa_2026_num( 6 ) . ' مورد' ); ?></span>
 					</div>
-					<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" data-sa-search-results></div>
+					<div class="sa-search-results" data-sa-search-results></div>
 				</div>
 			</div>
 		</div>
@@ -285,74 +292,67 @@ foreach ( get_posts(
 		<div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
 			<div>
 				<span class="text-xs font-bold text-ochreDark uppercase tracking-wider">منتخب‌های دانشنامه</span>
-				<h2 id="spotlight-heading" class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">استان‌های شاخص برای شروع کاوش</h2>
-				<p class="text-sm text-muted mt-1">هر استان با شناسنامه جغرافیایی، شهرستان‌ها و دیدنی‌های شاخص.</p>
+				<h2 id="spotlight-heading" class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">محبوب‌ترین گنجینه‌های دیدنی ایران</h2>
+				<p class="text-sm text-muted mt-1">پنج دیدنیِ شاخص برای شروع؛ از میراث جهانی تا طبیعتِ خالص.</p>
 			</div>
-			<a href="<?php echo esc_url( $sa_archive_p ); ?>" class="text-xs font-bold text-petrol hover:underline shrink-0">مشاهده همه استان‌ها ←</a>
+			<a href="<?php echo esc_url( $sa_archive_a ); ?>" class="text-xs font-bold text-petrol hover:underline shrink-0">مشاهده همه دیدنی‌ها ←</a>
 		</div>
 
-		<?php if ( $sa_provinces ) : ?>
-			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-				<?php foreach ( $sa_provinces as $sa_province ) : ?>
+		<?php if ( $sa_popular ) : ?>
+			<div class="sa-pop-grid">
+				<?php foreach ( $sa_popular as $sa_item ) : ?>
 					<article class="sa-card-linked sa-reveal group bg-surface rounded-2xl border border-line overflow-hidden hover:border-petrol hover:shadow-card transition-all flex flex-col">
 						<div class="aspect-[16/10] overflow-hidden bg-sand">
-							<?php
-							echo function_exists( 'sa_2026_cover_markup' )
-								? sa_2026_cover_markup( $sa_province['id'], 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300', $sa_province['title'] ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-								: '';
-							?>
+							<?php if ( ! empty( $sa_item['cover'] ) ) : ?>
+								<img src="<?php echo esc_url( $sa_item['cover'] ); ?>" alt="<?php echo esc_attr( $sa_item['title'] ); ?>" width="640" height="400" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">
+							<?php endif; ?>
 						</div>
 						<div class="p-4 space-y-1.5">
 							<strong class="block text-base font-extrabold text-ink group-hover:text-petrol transition-colors">
-								<a href="<?php echo esc_url( $sa_province['url'] ); ?>" class="sa-stretched-link"><?php echo esc_html( $sa_province['title'] ); ?></a>
+								<a href="<?php echo esc_url( $sa_item['url'] ); ?>" class="sa-stretched-link"><?php echo esc_html( $sa_item['title'] ); ?></a>
 							</strong>
-							<?php if ( $sa_province['counties'] ) : ?>
-								<span class="block text-[11px] text-muted"><?php echo esc_html( sa_2026_num( $sa_province['counties'] ) . ' شهرستان' ); ?></span>
+							<?php if ( '' !== $sa_item['county'] ) : ?>
+								<span class="block text-[11px] text-muted"><?php echo esc_html( $sa_item['county'] ); ?></span>
 							<?php endif; ?>
-							<span aria-hidden="true" class="inline-flex items-center gap-1 text-[11px] font-bold text-ochreDark pt-1">راهنمای استان <span aria-hidden="true">←</span></span>
+							<?php if ( '' !== $sa_item['badge'] ) : ?>
+								<span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-md bg-ochre/15 text-ochreDark"><?php echo esc_html( $sa_item['badge'] ); ?></span>
+							<?php endif; ?>
 						</div>
 					</article>
 				<?php endforeach; ?>
 			</div>
 		<?php else : ?>
-			<p class="text-sm text-muted bg-surface border border-line rounded-2xl p-5">فهرست استان‌ها در حال آماده‌سازی است.</p>
+			<p class="text-sm text-muted bg-surface border border-line rounded-2xl p-5">فهرست گنجینه‌های دیدنی در حال آماده‌سازی است.</p>
 		<?php endif; ?>
 	</section>
 
-	<section id="latest-section" aria-labelledby="latest-heading" class="space-y-6 scroll-mt-24">
+	<section id="latest-section" aria-labelledby="latest-heading" class="space-y-5 scroll-mt-24">
 		<div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
 			<div>
 				<span class="text-xs font-bold text-ochreDark uppercase tracking-wider">تازه‌ترین‌ها</span>
-				<h2 id="latest-heading" class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">تازه‌ترین به‌روزرسانی‌های دانشنامه</h2>
+				<h2 id="latest-heading" class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">مقالات اخیر دانشنامه</h2>
+				<p class="text-sm text-muted mt-1">ده مقالهٔ آخر، به‌ترتیب آخرین به‌روزرسانی.</p>
 			</div>
 		</div>
 
-		<?php if ( $sa_latest ) : ?>
-			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-				<?php foreach ( $sa_latest as $sa_post ) : ?>
-					<article class="sa-card-linked sa-reveal group bg-surface rounded-2xl border border-line p-5 hover:border-petrol hover:shadow-card transition-all flex flex-col justify-between space-y-4">
-						<div class="space-y-2">
-							<?php
-							$sa_badge = function_exists( 'sa_type_badge' ) ? wp_strip_all_tags( (string) sa_type_badge( get_post_type( $sa_post ) ) ) : '';
-							if ( '' === trim( $sa_badge ) ) {
-								$sa_type_object = get_post_type_object( get_post_type( $sa_post ) );
-								$sa_badge       = $sa_type_object ? $sa_type_object->labels->singular_name : '';
-							}
-							?>
-							<span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-lg bg-petrolSoft text-petrol">
-								<?php echo esc_html( $sa_badge ); ?>
-							</span>
-							<h3 class="text-base font-extrabold text-ink group-hover:text-petrol transition-colors">
-								<a href="<?php echo esc_url( get_permalink( $sa_post ) ); ?>" class="sa-stretched-link"><?php echo esc_html( get_the_title( $sa_post ) ); ?></a>
-							</h3>
-							<p class="text-xs text-muted leading-relaxed line-clamp-3"><?php echo esc_html( wp_trim_words( wp_strip_all_tags( $sa_post->post_content ), 24, '…' ) ); ?></p>
-						</div>
-						<div class="pt-3 border-t border-line/80 flex items-center justify-between text-[11px] text-muted">
-							<span><?php echo esc_html( get_the_date( '', $sa_post ) ); ?></span>
-							<span aria-hidden="true" class="font-bold text-petrol">مشاهده ←</span>
-						</div>
-					</article>
+		<?php if ( $sa_recent ) : ?>
+			<ul class="sa-recent" role="list">
+				<?php foreach ( $sa_recent as $sa_post ) : ?>
+					<li class="sa-recent__item">
+						<a class="sa-recent__link" href="<?php echo esc_url( get_permalink( $sa_post ) ); ?>">
+							<span class="sa-recent__title"><?php echo esc_html( get_the_title( $sa_post ) ); ?></span>
+							<span class="sa-recent__date"><?php echo esc_html( function_exists( 'sa_home_updated_label' ) ? sa_home_updated_label( $sa_post ) : '' ); ?></span>
+						</a>
+					</li>
 				<?php endforeach; ?>
+			</ul>
+
+			<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+				<p class="text-[11px] text-muted m-0">ترتیب: تازه‌ترین به‌روزرسانی اول (بالاترین تاریخ در فهرست).</p>
+				<a href="<?php echo esc_url( $sa_archive_a ); ?>" class="sa-view-all">
+					<span>دیدن همهٔ مقالات</span>
+					<span aria-hidden="true">←</span>
+				</a>
 			</div>
 		<?php else : ?>
 			<p class="text-sm text-muted bg-surface border border-line rounded-2xl p-5">هنوز مطلبی منتشر نشده است.</p>
