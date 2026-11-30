@@ -1,10 +1,10 @@
-# ادامهٔ نشست ۲۰۲۶-۱۱-۳۰ — شمارش رودمپ و بررسی دروازه‌های ادغام
+# ادامهٔ نشست ۲۰۲۶-۱۱-۳۰ — شمارنده‌ها و ادغام PR #245
 
 - شمارش مستقیم: `topic_clusters_100.json` = ۶ خوشه done، ۲ in_progress، ۹۲ todo؛ شاخه‌ها ۱۸ done، ۲۲ موجود زنده نیازمند ممیزی، ۱۹۹ todo. `thin_rewrite_queue.json` = ۲۰ done از ۱۱۷، ۹۷ باقی‌مانده. کاتالوگ جاذبهٔ ۲۸ نوامبر = ۵۷ زنده، ۹۹ پیش‌نویس تازه، ۵۷ پیش‌نویس جایگزین.
-- PRهای #242، #243، #244 به‌طور مستقل در main ادغام شده‌اند. تغییرات بعدی در working tree هنوز PR یا merge نشده‌اند.
-- تست محلی با `.venv`: ۲۳ pytest پاس؛ `test_chain`, `test_fa_lint`, `test_prose_guard`, `test_county_template`, `test_county_run`, `test_memory_protocol`, `test_cluster_ops`, `test_changed_counties`, `test_wp_agent_jobs`, `test_ci_coverage`, `test_workflow_safety`, `test_build_gate`, recovery/reconciliation tests، `test_import_photos`, py_compile و `git diff --check` پاس. تلاش اولیه با پایتون سیستم به‌علت فقدان pytest و PyYAML شکست خورد؛ سپس محیط محلی مجزا نصب شد. PHP در محیط محلی موجود نیست؛ CI رسمی هنوز باید اجرا و ۱۰۰٪ سبز شود.
-- هیچ عملیات زندهٔ وردپرس، انتشار، عکس-import، push یا merge جدیدی در این مرحله انجام نشد.
-- paired rewrite county+attraction برای اصفهان/خوانسار/نجف‌آباد هنوز تکمیل نشده؛ این بدهی در hot/roadmap ثبت شد. شمارنده‌ها حفظ شدند.
+- PRهای #242–#244 قبلاً ادغام شده بودند؛ PR #245 (`Prepare Isfahan attraction preflight and correct city links`) نیز در ۲۰۲۶-۱۱-۳۰ ادغام شد، merge commit `72429dddf71c9cd56db673aed3bed938acc36696`. Build gates، Protect Critical Files و county build پاس شدند؛ Site probe عمداً skipped ماند. شاخهٔ فعال با main همگام و پاک است.
+- تست محلی با `.venv`: ۲۳ pytest پاس؛ تست‌های attraction chain، Farsi lint، prose, county template/run، memory/cluster, wp-agent jobs/safety/recovery/reconciliation, photo import، py_compile و `git diff --check` پاس. PHP در محیط محلی موجود نبود؛ CI کامل گیت‌هاب سبز شد به‌جز Site probe که skipped بود.
+- هیچ عملیات زندهٔ وردپرس، انتشار، عکس-import یا probe انجام نشد.
+- paired rewrite county+attraction برای اصفهان/خوانسار/نجف‌آباد هنوز تکمیل نشده؛ این بدهی در hot/roadmap ثبت شد و شمارنده‌ها حفظ شدند.
 
 ---
 
