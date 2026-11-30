@@ -61,9 +61,13 @@
 
 ---
 
-## Phase 2 — Full audit
+## Phase 2 — Full audit ✅ DONE
 
-Status: ⏳ in progress (report → `docs/audit/AUDIT.md`)
+Report: `docs/audit/AUDIT.md` (8 sections, 4 critical / 18 important / 12 nice-to-have, every item with `file:line`).
+
+Key numbers: 238 PHP files linted (0 syntax errors), 40 theme tests executed (35 pass / 5 blocked by the sandbox's missing `mbstring`, pre-existing), 21 distinct breakpoints catalogued, 0 unescaped template echoes, 0 `100vw`, 0 fixed-px layout containers, 4 overflow culprits that actually break the layout (cyber grid, `min-width:520px` tables, clipped Gutenberg tables, unstyled grid at 320px).
+
+Decision logged: `child.css` (8 777 lines) is the largest structural debt; splitting it is out of scope for a "responsive cleanup" and is listed under *Needs human review* with a concrete extraction plan.
 
 ---
 
