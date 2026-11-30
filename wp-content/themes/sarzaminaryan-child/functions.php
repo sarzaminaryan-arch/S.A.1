@@ -27,6 +27,8 @@ if ( ! defined( 'SA_ENABLE_ACCOMMODATION' ) ) {
 $sa_child_includes = array(
 	'inc/entities-config.php',   // generated from data-model.yaml
 	'inc/helpers.php',
+	'inc/provinces.php', // v2.28.0: فهرست یکتای ۳۱ استان (منبعِ واحدِ نوار بالای سایت)
+	'inc/ticker.php', // v2.28.0: نوار خبری استان‌ها بالای هدر (wp_body_open)
 	'inc/system-diagnostics.php', // نگهبانِ REST (جلوگیری از خطای ۵۰۰ کالبکِ خصوصی) + گزارشِ تعارضِ نسخه
 	'inc/setup.php',
 	'inc/post-types.php',
