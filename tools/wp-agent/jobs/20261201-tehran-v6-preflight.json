@@ -1,0 +1,257 @@
+{
+  "note": "پیش‌پرواز فقط‌خواندنی v6 تهران: فهرست و شناسهٔ صفحات خوشه، تصاویر موجود، پاسخ عمومی همهٔ URLها و خواندن پست ۵۴۹۸ برای تطبیق ویرایش دستی مالک. هیچ تغییری انجام نمی‌دهد.",
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "list",
+      "type": "city",
+      "status": "any",
+      "slug": "tehran",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "city",
+      "status": "any",
+      "slug": "eslamshahr",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "city",
+      "status": "any",
+      "slug": "shahriar",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "city",
+      "status": "any",
+      "slug": "pakdasht",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "city",
+      "status": "any",
+      "slug": "varamin",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "city",
+      "status": "any",
+      "slug": "damavand",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "city",
+      "status": "any",
+      "slug": "firuzkuh",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "city",
+      "status": "any",
+      "slug": "shemiranat",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "province",
+      "status": "any",
+      "slug": "tehran",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "any",
+      "slug": "milad-tower",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "any",
+      "slug": "golestan-palace",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "any",
+      "slug": "saadabad-complex",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "any",
+      "slug": "tabiat-bridge",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "any",
+      "slug": "darband-darakeh",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "any",
+      "slug": "tehran-grand-bazaar",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "any",
+      "slug": "azadi-tower",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "any",
+      "slug": "chitgar-lake",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "any",
+      "slug": "tochal-ski-resort",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "any",
+      "slug": "dizin-ski-resort",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "any",
+      "slug": "shemshak-ski-resort",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "any",
+      "slug": "afjeh-carrot-plain",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "any",
+      "slug": "tar-havir-lakes",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "any",
+      "slug": "abali-ski-resort",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "any",
+      "slug": "tangeh-vashi",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "any",
+      "slug": "veresk-bridge",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "any",
+      "slug": "varamin-jameh-mosque",
+      "per-page": 10
+    },
+    {
+      "cmd": "list",
+      "type": "attraction",
+      "status": "any",
+      "slug": "joughin-mound-shahriar",
+      "per-page": 10
+    },
+    {
+      "cmd": "photos",
+      "city_id": 213
+    },
+    {
+      "cmd": "photos",
+      "city_id": 215
+    },
+    {
+      "cmd": "photos",
+      "city_id": 216
+    },
+    {
+      "cmd": "photos",
+      "city_id": 217
+    },
+    {
+      "cmd": "photos",
+      "city_id": 218
+    },
+    {
+      "cmd": "photos",
+      "city_id": 225
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/province/tehran/",
+        "/city/tehran/",
+        "/city/eslamshahr/",
+        "/city/shahriar/",
+        "/city/pakdasht/",
+        "/city/varamin/",
+        "/city/damavand/",
+        "/city/firuzkuh/",
+        "/city/shemiranat/",
+        "/attraction/milad-tower/",
+        "/attraction/golestan-palace/",
+        "/attraction/saadabad-complex/",
+        "/attraction/tabiat-bridge/",
+        "/attraction/darband-darakeh/",
+        "/attraction/tehran-grand-bazaar/",
+        "/attraction/azadi-tower/",
+        "/attraction/chitgar-lake/",
+        "/attraction/tochal-ski-resort/",
+        "/attraction/dizin-ski-resort/",
+        "/attraction/shemshak-ski-resort/",
+        "/attraction/afjeh-carrot-plain/",
+        "/attraction/tar-havir-lakes/",
+        "/attraction/abali-ski-resort/",
+        "/attraction/tangeh-vashi/",
+        "/attraction/veresk-bridge/",
+        "/attraction/varamin-jameh-mosque/",
+        "/attraction/joughin-mound-shahriar/"
+      ]
+    },
+    {
+      "cmd": "get",
+      "id": 5498
+    }
+  ]
+}
