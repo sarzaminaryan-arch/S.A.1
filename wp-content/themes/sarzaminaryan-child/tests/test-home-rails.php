@@ -7,13 +7,15 @@
  * Owner order:
  *   1. «محبوب‌ترین گنجینه‌های دیدنی ایران» replaces the featured-provinces rail
  *      and shows exactly five items;
- *   2. «مقالات اخیر» = ten items, title only (no image), stacked in one column;
+ *   2. «مقالات اخیر» = ten equal pastel cards (v2.32.0): the article category
+ *      sits in the card corner in brand red, the date is gone, the title keeps
+ *      its font size and wraps to two lines inside a same-height card;
  *   3. «دیدن همهٔ مقالات» sits under that list and the ordering is visible
  *      (newest update first, stated in the UI);
  *   4. popularity is NOT an invented statistic: the order comes from the
  *      editorial list in data/attractions.php and only published posts render;
- *   5. the encyclopedia search renders one minimal, title-only row per result,
- *      in white cards with a deep shadow, stacked (not a two-column grid);
+ *   5. the encyclopedia search is a small dropdown under the hero field: no
+ *      «فیلتر سریع» chips, no always-open panel, and one title-only row per hit;
  *   6. the site surfaces are whitened from the child theme, not the compiled
  *      stylesheet.
  *
@@ -153,7 +155,9 @@ foreach ( $GLOBALS['hr']['queries'] as $query ) {
 hr_assert( null !== $recent_args, 'the recent rail asks for ten posts ordered by modification date' );
 hr_assert( 'DESC' === $recent_args['order'], 'the ordering is newest first' );
 
-/* 4 — the template: five-card rail, title-only list, view-all link after it. */
+$css = (string) file_get_contents( SA_CHILD_DIR . 'assets/css/child.css' );
+
+/* 4 — the template: five-card rail, pastel card grid, view-all link after it. */
 $tpl = (string) file_get_contents( SA_CHILD_DIR . 'front-page.php' );
 hr_assert( false !== strpos( $tpl, 'محبوب‌ترین گنجینه‌های دیدنی ایران' ), 'the rail is titled «محبوب‌ترین گنجینه‌های دیدنی ایران»' );
 hr_assert( false === strpos( $tpl, 'استان‌های شاخص برای شروع کاوش' ), 'the featured-provinces title is gone' );
@@ -165,19 +169,42 @@ $recent_pos   = strpos( $tpl, 'class="sa-recent"' );
 $viewall_pos  = strpos( $tpl, 'دیدن همهٔ مقالات' );
 hr_assert( false !== $recent_pos && false !== $viewall_pos && $recent_pos < $viewall_pos, 'the view-all link sits under the list' );
 hr_assert( $latest_start < $recent_pos, 'the recent rail renders inside its own section' );
-hr_assert( false === strpos( substr( $tpl, $recent_pos, 1200 ), '<img' ), 'the recent rail renders no image at all' );
+hr_assert( false === strpos( substr( $tpl, $recent_pos, 2000 ), '<img' ), 'the recent rail renders no image at all' );
 hr_assert( false !== strpos( $tpl, 'ترتیب: تازه‌ترین به‌روزرسانی اول' ), 'the ordering is stated in the UI' );
+
+/* 4b — v2.32.0 owner order: the date is replaced by the article category in red. */
+$recent_block = substr( $tpl, $recent_pos, 3000 );
+hr_assert( false === strpos( $recent_block, 'sa-recent__date' ) && false === strpos( $recent_block, 'sa_home_updated_label' ), 'the date label is gone from the recent cards' );
+hr_assert( false !== strpos( $recent_block, 'sa-recent__kind' ), 'the card corner carries the article category (sa-recent__kind)' );
+hr_assert( false !== strpos( $recent_block, 'sa_type_badge' ), 'the category comes from the real post type, not a made-up label' );
+$recent_pos = strpos( $tpl, '$sa_tone_cycle = array(' );
+hr_assert( false !== $recent_pos && 4 === preg_match_all( "~'sa-recent--(?:sky|rose|mint|amber)'~", substr( $tpl, $recent_pos, 500 ) ), 'the rail cycles four pastel tones from the palette' );
+hr_assert( (bool) preg_match( '~\$sa_tone\s*=\s*\$sa_tone_cycle\[~s', $recent_block ), 'each card gets its tone from the cycle, so neighbours never collide' );
+hr_assert( (bool) preg_match( '~\.sa-recent__kind\s*\{[^}]*color:\s*rgb\(var\(--sa-accent\)\)~s', $css, $m ), 'the category is printed in the brand red' );
+hr_assert( (bool) preg_match( '~\.sa-recent__title\s*\{[^}]*font-size:\s*0\.9rem~s', $css ), 'the title font size is unchanged (0.9rem)' );
+hr_assert( (bool) preg_match( '~\.sa-recent__title\s*\{[^}]*line-clamp:\s*2~s', $css ), 'a long title wraps to two lines instead of stretching the card' );
+hr_assert( (bool) preg_match( '~\.sa-recent__link\s*\{[^}]*min-block-size~s', $css ), 'every recent card has the same minimum height' );
+
+/* 4c — «فیلتر سریع» and the always-open suggestion panel were deleted. */
+hr_assert( false === strpos( $tpl, 'فیلتر سریع' ), 'the «فیلتر سریع» section is deleted from the home page' );
+hr_assert( false === strpos( $tpl, 'data-sa-search-chip' ), 'the quick-filter chips are gone' );
+hr_assert( false === strpos( $tpl, 'sa-search-panel' ), 'the always-open suggestion panel is gone too' );
+
+/* 4d — the dashboard card is deeper, not pink. */
+hr_assert( false !== strpos( $tpl, 'sa-dashcard' ), 'the dashboard card carries the deeper-surface hook' );
+hr_assert( false === strpos( $tpl, '>>' ) && false === strpos( $tpl, '<<' ), 'no doubled angle brackets from the inline SVG icons' );
+hr_assert( (bool) preg_match( '~\.sa-dashcard\s*\{[^}]*#101c2c~s', $css ), 'the dashboard surface is a darker petrol, not a pink card' );
 
 /* 5 — search: one minimal row per result, stacked, title only. */
 $js = (string) file_get_contents( SA_CHILD_DIR . 'assets/js/sa-2026.js' );
-hr_assert( false !== strpos( $js, "row.className = 'sa-search-result'" ), 'each result is a minimal row' );
-hr_assert( false !== strpos( $js, "title.textContent = item.title" ), 'the row shows the title through textContent (no HTML injection)' );
+hr_assert( false !== strpos( $js, "row.className = 'sa-hsearch__row'" ), 'each hit is one minimal dropdown row' );
+hr_assert( false !== strpos( $js, 'title.textContent = item.title' ), 'the row shows the title through textContent (no HTML injection)' );
 hr_assert( false === strpos( $js, "' + item.kind" ) && false === strpos( $js, 'item.kind +' ), 'the section label is no longer printed inside the row' );
-hr_assert( false !== strpos( $js, "results.appendChild(row)" ), 'rows are appended one by one' );
+hr_assert( false !== strpos( $js, 'list.hidden = true' ), 'the dropdown starts hidden instead of filling the hero' );
+hr_assert( false === strpos( $js, 'data-sa-search-chip' ), 'no quick-filter code is left in the script' );
 
-$css = (string) file_get_contents( SA_CHILD_DIR . 'assets/css/child.css' );
-hr_assert( (bool) preg_match( '~\.sa-search-results\s*\{[^}]*grid-template-columns:\s*1fr~s', $css ), 'results are stacked in one column' );
-hr_assert( (bool) preg_match( '~\.sa-search-result\s*\{[^}]*background:\s*#fff~s', $css ), 'each result is a white card' );
+hr_assert( (bool) preg_match( '~\.sa-hsearch\s*\{[^}]*position:\s*absolute~s', $css ), 'the results float in a dropdown under the field' );
+hr_assert( (bool) preg_match( '~\.sa-hsearch__row\s*\{[^}]*color:~s', $css ), 'the dropdown rows are styled' );
 hr_assert( false !== strpos( $css, '--sa-shadow-deep-soft' ), 'the deep soft shadow token exists' );
 
 /* 6 — surfaces are whitened from the child theme. */
@@ -185,4 +212,4 @@ hr_assert( (bool) preg_match( '~:root\s*\{[^}]*--sa-canvas:\s*255 255 255~s', $c
 hr_assert( (bool) preg_match( '~:root\s*\{[^}]*--sa-surface:\s*255 255 255~s', $css ), 'the card surface is white too' );
 hr_assert( (bool) preg_match( '~@media \(max-width: 40rem\) \{[^}]*\.sa-recent__link~s', $css ), 'the recent list keeps a phone layout' );
 
-echo "PASS: home rails (five popular treasures from the editorial order, ten title-only recent articles, visible ordering, view-all, minimal stacked search, whiter surfaces)\n";
+echo "PASS: home rails (five popular treasures, ten equal pastel recent cards with the category in red, no date, visible ordering, view-all, dropdown search, no quick filter, deeper dashboard, whiter surfaces)\n";

@@ -15,10 +15,11 @@
  *     section archive URLs and the sitemap link.
  *  3. The Organization schema node carries alternateName "Sarzamin Aryan"
  *     and a Persian description (AI-4).
- *  4. The header brand link has an accessible name (aria-label) and is a
- *     wordmark only since v2.24.11 (the cropped teal logo tile is gone for
- *     good), so no lazy-load plugin can defer a brand image that no longer
- *     exists; the official lockup lives in the footer and the schema.
+ *  4. The header brand link has an accessible name (aria-label). Since v2.24.11
+ *     the cropped teal tile is gone; v2.32.0 brings the OFFICIAL lockup back
+ *     (owner order: «همون لوگو رو بیار هدر»), so the only brand image allowed is
+ *     the bundled `sa_brand_logo()` asset — never a redrawn or cropped logo, and
+ *     it keeps decoding="async" (no lazy-load that could hide the header).
  *  5. In-text links are underlined (CSS lock) so they are distinguishable
  *     without colour alone (P5 accessibility follow-up), while buttons,
  *     chips, entity bars and TOC links keep their own affordances.
@@ -121,7 +122,9 @@ sa_ai_assert( isset( $org['logo']['url'] ) && false !== strpos( $org['logo']['ur
 
 $header = (string) file_get_contents( $theme_dir . '/header.php' );
 sa_ai_assert( false !== strpos( $header, 'class="sa-hf-brand" href="<?php echo esc_url( home_url( \'/\' ) ); ?>" rel="home" aria-label="' ), 'header: brand link carries an aria-label (discernible name without visible text)' );
-sa_ai_assert( false === strpos( $header, '<img' ), 'header: wordmark only — no logo image left to lazy-load (v2.24.11)' );
+sa_ai_assert( false !== strpos( $header, 'sa_brand_logo( \'dark\', 600 )' ), 'header: the brand image is the bundled sa_brand_logo() asset (v2.32.0 owner order)' );
+sa_ai_assert( false === strpos( $header, 'wp_get_attachment_image' ) && false === strpos( $header, 'logo-light' ) && false === strpos( $header, 'logo-icon' ), 'header: no cropped tile and no second logo variant' );
+sa_ai_assert( false !== strpos( $header, 'decoding="async"' ) && false === strpos( $header, 'loading="lazy"' ), 'header: the brand image is not lazy-loaded' );
 sa_ai_assert( false !== strpos( $header, '<span class="sa-hf-brand__text' ), 'header: the brand text itself carries the name' );
 
 /* v2.24.12 — owner request: a search icon in the top-left corner of the header. */

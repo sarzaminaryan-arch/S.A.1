@@ -210,8 +210,8 @@ $front_tpl = sa_design_file( 'front-page.php' );
 /*
  * v2.31.0: the featured-provinces rail became the popular-treasures rail, so the
  * page now carries ONE stretched-link card grid (treasures). The latest rail is
- * deliberately a title-only list (owner order), and every row is a single link —
- * which the second assertion pins instead of a card anchor.
+ * deliberately a card grid where each whole card is one link (owner order for
+ * v2.32.0), so it needs no stretched anchor — the second assertion pins that.
  */
 sa_design_assert(
 	false !== strpos( $front_tpl, 'class="sa-card-linked' )

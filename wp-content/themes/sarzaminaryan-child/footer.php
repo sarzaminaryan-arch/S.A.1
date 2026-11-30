@@ -106,7 +106,7 @@ $sa_year       = function_exists( 'sa_jalali_year' ) ? sa_jalali_year() : '۱۴�
 
 		<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
 			<p>© <?php echo esc_html( $sa_year ); ?> <?php echo esc_html( $sa_brand ); ?> — تمامی حقوق محفوظ است.</p>
-			<p>ایران را دوباره کشف کن؛ هر گوشه، داستانی تازه.</p>
+			<p>دانشنامه سفر و شناخت ایران زمین؛ هر گوشه، داستانی تازه.</p>
 		</div>
 	</div>
 </footer>
