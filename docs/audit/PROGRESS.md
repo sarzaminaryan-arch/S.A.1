@@ -148,5 +148,34 @@ Measured here: all 11 stylesheets parse (postcss), `motion.js`/`child.js`/`sa-20
 * **Not measurable here:** `scrollWidth` at the 8 widths and Lighthouse before/after — no working browser (Chromium present but `libnss3`/`libnspr4` missing, mirrors blocked). Delivered instead: `docs/audit/responsive-fixture.html` (real CSS, live overflow readout, ticker self-check) + the owner measurement sheet in the final report. No Lighthouse number is claimed anywhere.
 * PR opened from `audit/responsive-cleanup` into `main` with the summary. Nothing merged; `main` untouched.
 
+## Post-review round — owner feedback on the live site (v2.30.0) ✅ DONE
+
+Four owner reports, each in its own commit:
+
+| Commit | Report | Fix |
+|---|---|---|
+| ticker | «بعد از یزد باید آذربایجان بیاید و همین‌طور بچرخد، جای خالی نباشد» | the `-50%` keyframe assumed both copies are exactly half the track; `assets/js/ticker.js` now measures copy #1 and writes `--ticker-shift`, so the last frame equals the first pixel for pixel. CSS fallback `calc(-100% / var(--ticker-copies))` |
+| ticker | «دو طرفش را سفید نکن» | the `mask-image` edge fade is gone; the bar is painted edge to edge |
+| featured images | attraction covers must show everywhere | `sa_show_attraction_image` defaults to **on**, the "article body only" context gate is removed, the card paints the real photo before the decorative diagram, and the global switch no longer governs attractions |
+| random block | four random attractions at the end of every article, small thumb + title and four rows on mobile | `template-parts/attraction/random.php` + `tests/test-random-attractions.php` + ~200 lines of CSS with a `≤40rem` one-column rule |
+| dashboard | the attractions list at the end of the dashboard must go | the section, its filters, `renderAttractions`, `CAT_ICONS`, the listeners, the three `state` keys, 1.6 KB of dead CSS and the nav pill all removed; KPI/table/filter note untouched |
+
+Found and fixed on the way: `--sa-brand-dark`, `--sa-accent`, `--sa-line`, `--sa-surface`, `--sa-canvas`, `--sa-muted` were **never defined**, so the ticker rendered in the fallback turquoise `rgb(21 94 117)` instead of the navy palette. They are now defined once at the top of `child.css`, and the duplicate `--sa-ink` was consolidated.
+
+Verification after the round: **38 pass / 0 fail** (5 unrunnable: `mbstring` missing in this sandbox), 244/244 PHP files lint clean, 7/7 stylesheets parse, 5/5 JS files parse.
+
 ### Session summary
 28 commits · 62 files · +2 701 / −119 · tag `pre-audit-snapshot` · child theme 2.27.0 → 2.28.0 · 2 new CI gates.
+
+## Round 2 verification (v2.30.0)
+
+| Check | Result |
+|---|---|
+| Theme test suite (stderr-visible runner) | **38 pass / 0 fail**; 5 unrunnable (`mbstring` absent in this sandbox) |
+| PHP lint | 244/244 clean |
+| Stylesheets (postcss) | 7/7 parse |
+| JS parse (`new Function`) | 5/5 — `ticker`, `motion`, `child`, `dashboard`, `sa-2026` |
+| Dashboard orphan check | every `byId()` target either exists in `template-dashboard.php` or is injected by the script itself; **no dangling reference after the section was deleted** |
+| Parent/plugin/core diff | still empty |
+
+Not measurable here (no working browser): the visual loop at 8 widths. The fixture page now prints the measured `--ticker-shift`, whether an edge mask is present, and the ticker coverage verdict for the current viewport.
