@@ -24,14 +24,14 @@ $sa_tagline = 'دانشنامه سفر و شناخت ایران';
 $sa_nav     = function_exists( 'sa_2026_nav_items' ) ? sa_2026_nav_items() : array();
 $sa_cta     = function_exists( 'sa_2026_experience_cta' ) ? sa_2026_experience_cta() : array( 'label' => 'ثبت تجربه', 'url' => '#' );
 ?><!doctype html>
-<html <?php language_attributes(); ?> class="scroll-smooth">
+<html <?php language_attributes(); ?>>
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<?php wp_head(); ?>
 </head>
 
-<body <?php body_class( 'bg-canvas text-ink font-sans antialiased selection:bg-petrol selection:text-white overflow-x-clip' ); ?>>
+<body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
 <a class="skip-link screen-reader-text" href="#primary">پرش به محتوا</a>
