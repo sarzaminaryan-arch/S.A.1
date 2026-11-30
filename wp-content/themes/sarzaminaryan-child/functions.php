@@ -156,6 +156,20 @@ function sa_child_assets() {
 		array( 'in_footer' => true, 'strategy' => 'defer' )
 	);
 
+	/*
+	 * v2.28.0 — visual polish (reveal, reading progress, back-to-top, sticky
+	 * header shadow). Deferred, dependency-free, and every effect inside it
+	 * returns early when `prefers-reduced-motion: reduce` is set, so the file
+	 * is never a reason for the page to feel heavier.
+	 */
+	wp_enqueue_script(
+		'sarzaminaryan-motion',
+		SA_CHILD_URI . 'assets/js/motion.js',
+		array(),
+		sa_child_asset_version( 'assets/js/motion.js' ),
+		array( 'in_footer' => true, 'strategy' => 'defer' )
+	);
+
 	// 2026 refresh: the front page now uses the 2026 template (assets/css/sa-2026.css),
 	// so the legacy landing stylesheet only loads where the old page template is used.
 	$sa_legacy_design = function_exists( 'sa_2026_design_enabled' ) && ! sa_2026_design_enabled();
