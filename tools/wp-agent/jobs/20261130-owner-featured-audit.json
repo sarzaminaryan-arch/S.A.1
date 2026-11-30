@@ -1,0 +1,17 @@
+{
+  "note": "پیش‌پرواز فقط‌خواندنی برای ۱۱ تصویر ارسالی: واکشی پست‌ها با نامک دقیق، بررسی وضعیت انتشار، شناسهٔ تصویر شاخص و زمان آخرین ویرایش پیش از هر تغییر.",
+  "steps": [
+    {"cmd": "ping"},
+    {"cmd": "list", "type": "attraction", "slug": "darband-darakeh", "per-page": 1},
+    {"cmd": "list", "type": "attraction", "slug": "saravan-forest-park-rasht", "per-page": 1},
+    {"cmd": "list", "type": "attraction", "slug": "lahijan-ahrar-cable-car", "per-page": 1},
+    {"cmd": "list", "type": "attraction", "slug": "damash-rudbar", "per-page": 1},
+    {"cmd": "list", "type": "attraction", "slug": "shemshak-ski-resort", "per-page": 1},
+    {"cmd": "list", "type": "attraction", "slug": "anzali-international-wetland-guide", "per-page": 1},
+    {"cmd": "list", "type": "attraction", "slug": "tehran-grand-bazaar", "per-page": 1},
+    {"cmd": "list", "type": "attraction", "slug": "anzali-aquarium", "per-page": 1},
+    {"cmd": "list", "type": "attraction", "slug": "ferdowsi-tomb", "per-page": 1},
+    {"cmd": "list", "type": "attraction", "slug": "koohsangi-park", "per-page": 1},
+    {"cmd": "list", "type": "attraction", "slug": "imam-reza-shrine", "per-page": 1}
+  ]
+}
