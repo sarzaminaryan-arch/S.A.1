@@ -1,0 +1,214 @@
+{
+ "batch": "20261130-owner-featured-replacements",
+ "note": "جایگزینی کم‌هزینهٔ ۱۱ تصویر شاخص: همان شناسهٔ پیوست موجود به‌روزرسانی می‌شود؛ پیش از هر نوشتن، تصویر و شناسنامهٔ قبلی در اسنپ‌شات خصوصی runner ذخیره می‌شود.",
+ "imported": [],
+ "reused": [
+  {
+   "place": "دربند تهران",
+   "id": 5538,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8afd8b1d8a8d986d8af-d8aad987d8b1d8a7d986-d86d9c-r20261130103836.webp",
+   "reused": true,
+   "owner_file": "tools/photos/files/owner-20261130/darband-darakeh.webp",
+   "bytes_sent": 96650,
+   "mime_sent": "image/webp",
+   "bytes": 96650,
+   "mime": "image/webp",
+   "width": 628,
+   "height": 471
+  },
+  {
+   "place": "پارک جنگلی سراوان رشت",
+   "id": 5662,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d9bed8a7d8b1daa9-d8acd986daafd984db8c-d8b3d8b1d8a7d988d8a7d986-d8b1d8b4d8aa-54c6f0-r20261130103837.webp",
+   "reused": true,
+   "owner_file": "tools/photos/files/owner-20261130/saravan-forest-park.webp",
+   "bytes_sent": 95558,
+   "mime_sent": "image/webp",
+   "bytes": 95558,
+   "mime": "image/webp",
+   "width": 720,
+   "height": 540
+  },
+  {
+   "place": "تله‌کابین احرار لاهیجان",
+   "id": 5730,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8aad984d987daa9d8a7d8a8db8cd986-d8a7d8add8b1d8a7d8b1-d984d8a7d987db8cd8acd8a7d986-be2f7e-r20261130103839.webp",
+   "reused": true,
+   "owner_file": "tools/photos/files/owner-20261130/lahijan-ahrar-cable-car.webp",
+   "bytes_sent": 95922,
+   "mime_sent": "image/webp",
+   "bytes": 95922,
+   "mime": "image/webp",
+   "width": 640,
+   "height": 480
+  },
+  {
+   "place": "روستای داماش رودبار",
+   "id": 5653,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8b1d988d8b3d8aad8a7db8c-d8afd8a7d985d8a7d8b4-d8b1d988d8afd8a8d8a7d8b1-8eaa15-r20261130103840.webp",
+   "reused": true,
+   "owner_file": "tools/photos/files/owner-20261130/damash-rudbar.webp",
+   "bytes_sent": 79110,
+   "mime_sent": "image/webp",
+   "bytes": 79110,
+   "mime": "image/webp",
+   "width": 800,
+   "height": 600
+  },
+  {
+   "place": "شمشک و پیست اسکی",
+   "id": 5544,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8b4d985d8b4daa9-d988-d9bedb8cd8b3d8aa-d8a7d8b3daa9db8c-29c81a-r20261130103841.webp",
+   "reused": true,
+   "owner_file": "tools/photos/files/owner-20261130/shemshak-ski-resort.webp",
+   "bytes_sent": 95722,
+   "mime_sent": "image/webp",
+   "bytes": 95722,
+   "mime": "image/webp",
+   "width": 800,
+   "height": 600
+  },
+  {
+   "place": "تالاب بین‌المللی انزلی",
+   "id": 5670,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8aad8a7d984d8a7d8a8-d8a8db8cd986d8a7d984d985d984d984db8c-d8a7d986d8b2d984db8c-7cdbaa-r20261130103843.webp",
+   "reused": true,
+   "owner_file": "tools/photos/files/owner-20261130/anzali-wetland.webp",
+   "bytes_sent": 95646,
+   "mime_sent": "image/webp",
+   "bytes": 95646,
+   "mime": "image/webp",
+   "width": 800,
+   "height": 600
+  },
+  {
+   "place": "بازار بزرگ تهران",
+   "id": 5539,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8a8d8a7d8b2d8a7d8b1-d8a8d8b2d8b1daaf-d8aad987d8b1d8a7d986-e0a7f2-r20261130103844.webp",
+   "reused": true,
+   "owner_file": "tools/photos/files/owner-20261130/tehran-grand-bazaar.webp",
+   "bytes_sent": 91596,
+   "mime_sent": "image/webp",
+   "bytes": 91596,
+   "mime": "image/webp",
+   "width": 640,
+   "height": 480
+  },
+  {
+   "place": "آکواریوم انزلی",
+   "id": 5650,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8a2daa9d988d8a7d8b1db8cd988d985-d8a7d986d8b2d984db8c-bec045-r20261130103846.webp",
+   "reused": true,
+   "owner_file": "tools/photos/files/owner-20261130/anzali-aquarium.webp",
+   "bytes_sent": 97228,
+   "mime_sent": "image/webp",
+   "bytes": 97228,
+   "mime": "image/webp",
+   "width": 800,
+   "height": 600
+  },
+  {
+   "place": "آرامگاه فردوسی توس",
+   "id": 5818,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d8a2d8b1d8a7d985daafd8a7d987-d981d8b1d8afd988d8b3db8c-d8aad988d8b3-303c2c-r20261130103847.webp",
+   "reused": true,
+   "owner_file": "tools/photos/files/owner-20261130/ferdowsi-tomb.webp",
+   "bytes_sent": 95694,
+   "mime_sent": "image/webp",
+   "bytes": 95694,
+   "mime": "image/webp",
+   "width": 800,
+   "height": 600
+  },
+  {
+   "place": "پارک کوهسنگی مشهد",
+   "id": 5819,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d9bed8a7d8b1daa9-daa9d988d987d8b3d986daafdb8c-d985d8b4d987d8af-22c4bb-r20261130103849.webp",
+   "reused": true,
+   "owner_file": "tools/photos/files/owner-20261130/koohsangi-park.webp",
+   "bytes_sent": 92744,
+   "mime_sent": "image/webp",
+   "bytes": 92744,
+   "mime": "image/webp",
+   "width": 640,
+   "height": 480
+  },
+  {
+   "place": "مجموعه حرم امام رضا در مرکز مشهد",
+   "id": 5851,
+   "url": "https://sarzaminaryan.ir/wp-content/uploads/2026/11/sa-photo-d985d8acd985d988d8b9d987-d8add8b1d985-d8a7d985d8a7d985-d8b1d8b6d8a7-d8afd8b1-d985d8b1daa9d8b2-d985d8b4d987d8af-631a48-r20261130103850.webp",
+   "reused": true,
+   "owner_file": "tools/photos/files/owner-20261130/imam-reza-shrine.webp",
+   "bytes_sent": 87318,
+   "mime_sent": "image/webp",
+   "bytes": 87318,
+   "mime": "image/webp",
+   "width": 720,
+   "height": 540
+  }
+ ],
+ "refused": [],
+ "failed": [],
+ "replacement_backups": [
+  {
+   "attachment_id": 5538,
+   "file": "5538-before.webp",
+   "old_bytes": 86242
+  },
+  {
+   "attachment_id": 5539,
+   "file": "5539-before.webp",
+   "old_bytes": 92668
+  },
+  {
+   "attachment_id": 5544,
+   "file": "5544-before.webp",
+   "old_bytes": 79732
+  },
+  {
+   "attachment_id": 5650,
+   "file": "5650-before.webp",
+   "old_bytes": 37558
+  },
+  {
+   "attachment_id": 5653,
+   "file": "5653-before.webp",
+   "old_bytes": 76250
+  },
+  {
+   "attachment_id": 5662,
+   "file": "5662-before.webp",
+   "old_bytes": 97462
+  },
+  {
+   "attachment_id": 5670,
+   "file": "5670-before.webp",
+   "old_bytes": 88854
+  },
+  {
+   "attachment_id": 5730,
+   "file": "5730-before.webp",
+   "old_bytes": 25490
+  },
+  {
+   "attachment_id": 5818,
+   "file": "5818-before.webp",
+   "old_bytes": 90560
+  },
+  {
+   "attachment_id": 5819,
+   "file": "5819-before.webp",
+   "old_bytes": 64866
+  },
+  {
+   "attachment_id": 5851,
+   "file": "5851-before.webp",
+   "old_bytes": 59286
+  }
+ ],
+ "replacement_rollback": {
+  "attempted": 0,
+  "restored": 0,
+  "errors": []
+ }
+}
