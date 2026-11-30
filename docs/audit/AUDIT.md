@@ -47,7 +47,7 @@ Legend: 🔴 Critical · 🟠 Important · 🟡 Nice-to-have · ✅ fixed in thi
 | 3.1 | `assets/js/counter-buttons.js` (1 337 B) — **provably unreferenced**: no `wp_enqueue_script`, no `counter-buttons` string anywhere in PHP/JS/CSS except its own `counter-btn` selectors in `child.css`. | 🟠 | ✅ **deleted in its own commit** |
 | 3.2 | `.sa-home .sa-stats .counter-btn*` CSS block (`child.css:6060-6190`, ≈130 lines) styles markup that **no template renders** (`.sa-stats`/`.counter-btn` appear in no PHP file). | 🟡 | ⚠️ left in place — the 2026 home page may reintroduce the stat counters with those hooks; removing 130 lines of styling is reversible-but-noisy. Listed under "Needs human review". |
 | 3.3 | Missing ABSPATH guards in 22 PHP files (`inc/county-map.php`, `inc/county-media.php`, `inc/featured-images.php`, `inc/internal-links.php`, `inc/redirects.php`, `inc/guide-cpt.php`, `inc/county-sections*.php`, `inc/system-diagnostics.php`, `data/redirects.php`, all 12 `inc/city-contrib/includes/*.php`). These files only *define* functions/classes, so direct access is harmless today — but it is one refactor away from an information leak. | 🟠 | ✅ one-line guard added to each |
-| 3.4 | Redundant `!important` (9 occurrences, `child.css`): 6 are legitimately fighting inline styles from the block editor, 3 (`#5669`, `#6421`, `#8263`) are not. | 🟡 | ✅ the 3 unjustified ones removed; the other 6 documented |
+| 3.4 | `!important` (9 occurrences, `child.css`) — **re-checked one by one, all 9 are load-bearing**: `#1056`/`#3232`/`#8263` beat a `display:flex` state rule of equal specificity that appears later in the file; `#5669`/`#6421` beat `.sa-cyber-grid__cell:nth-child(even)` (specificity 0,2,0 vs 0,1,0); `#6987`/`#7168`/`#7171`/`#7172` beat `sa-2026.css` (loaded after `child.css`). **Nothing removed — deleting any of them would visibly break a design.** Recorded so the next refactor does not "clean" them blindly. | 🟡 | ✅ verified, kept |
 | 3.5 | Commented-out CSS blocks: none (`/* … */` blocks are all documentation of *why*, in Persian/English, and were kept — they are the project's decision log). | — | ✅ verified |
 | 3.6 | `yekan.ttf` + `yekan.woff` next to `yekan.woff2` (`assets/fonts/yekan/`, 3 files) — the `@font-face` in `dashboard.css:12` lists all three; every browser that runs this dashboard supports `woff2`. | 🟡 | ⚠️ `woff`/`ttf` fallbacks kept (Safari < 10 / old Android); listed for human review, ~1 MB |
 | 3.7 | Unused image files: none found — `assets/img/**` is referenced through `sa_2026_cover`, `sa_brand_logo_url()` and article templates. | — | ✅ verified |
@@ -143,6 +143,6 @@ Legacy queries in `child.css` were **not** renumbered (that would be a 200-line 
 |---|---|---|
 | 🔴 Critical | 4 | 1.3 (`overflow-x-clip` masking), 8.1 (cyber grid), 8.2 (`min-width:520px` tables), 8.5 (clipped Gutenberg tables) |
 | 🟠 Important | 18 | 1.6, 2.1, 2.3, 3.1, 3.3, 4.2, 5.4, 6.1, 6.6, 7.3, 7.4, 7.7, 7.8, 8.3, 8.4, 8.6, 8.7, 8.10, 8.12 |
-| 🟡 Nice-to-have | 12 | 2.2, 2.6, 2.7, 2.8, 3.2, 3.4, 3.6, 5.2, 6.5, 8.8, 8.9, 8.11, 8.13 |
+| 🟡 Nice-to-have | 12 | 2.2, 2.6, 2.7, 2.8, 3.2, 3.4 ✅verified-kept, 3.6, 5.2, 6.5, 8.8, 8.9, 8.11, 8.13 |
 
 Everything marked 🔴/🟠 is fixed in Phase 3/4 with its own commit. Items that cannot be fixed from the child theme, or that need an owner decision, are in the final report under **Needs human review**.

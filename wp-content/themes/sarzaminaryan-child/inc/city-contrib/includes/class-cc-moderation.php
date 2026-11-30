@@ -1,5 +1,8 @@
 <?php
-if (!defined('ABSPATH')) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CC_Moderation {
  public static function init(){add_action('add_meta_boxes',array(__CLASS__,'box'));add_action('save_post_cc_submission',array(__CLASS__,'save'),10,2);add_filter('manage_cc_submission_posts_columns',array(__CLASS__,'columns'));add_action('manage_cc_submission_posts_custom_column',array(__CLASS__,'column'),10,2);}
  public static function columns($c){$c['cc_review']='بررسی';return $c;}

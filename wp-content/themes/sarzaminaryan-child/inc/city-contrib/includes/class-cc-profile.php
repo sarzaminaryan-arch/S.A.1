@@ -1,5 +1,8 @@
 <?php
-if (!defined('ABSPATH')) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CC_Profile {
  public static function init(){add_shortcode('cc_my_submissions',array(__CLASS__,'shortcode'));add_shortcode('cc_leaderboard',array(__CLASS__,'leaderboard_shortcode'));}
  /* بارگذاری اسکریپت و تنظیمات این صفحه‌ها از نسخهٔ ۲٫۱۱ در CC_Plugin::assets انجام می‌شود تا هر دو شورت‌کد کار کنند. */

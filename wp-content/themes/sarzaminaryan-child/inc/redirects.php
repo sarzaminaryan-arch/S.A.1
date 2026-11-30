@@ -19,6 +19,10 @@
  *
  * @return string مسیرِ خواندنی یا رشتهٔ خالی.
  */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 function sa_redirect_data_file() {
 	$candidates = array();
 	if ( defined( 'SA_CHILD_DIR' ) ) {

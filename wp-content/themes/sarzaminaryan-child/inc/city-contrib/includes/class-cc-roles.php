@@ -1,5 +1,8 @@
 <?php
-if (!defined('ABSPATH')) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CC_Roles {
  public static function init(){add_action('pre_get_posts',array(__CLASS__,'scope_admin_list')); add_action('init',array(__CLASS__,'ensure'));add_action('show_user_profile',array(__CLASS__,'field'));add_action('edit_user_profile',array(__CLASS__,'field'));add_action('personal_options_update',array(__CLASS__,'save'));add_action('edit_user_profile_update',array(__CLASS__,'save'));}
  public static function ensure(){if(!get_role('cc_city_moderator'))add_role('cc_city_moderator','ناظر شهر',array('read'=>true,'edit_posts'=>true,'edit_cc_submissions'=>true));$admin=get_role('administrator');if($admin&&!$admin->has_cap('edit_cc_submissions'))$admin->add_cap('edit_cc_submissions');}

@@ -1,5 +1,8 @@
 <?php
-if (!defined('ABSPATH')) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CC_Dashboard {
  public static function init(){add_action('admin_menu',array(__CLASS__,'menu'));add_action('admin_enqueue_scripts',array(__CLASS__,'assets'));}
  public static function pending_count(){$q=new WP_Query(array('post_type'=>'cc_submission','post_status'=>'pending','posts_per_page'=>1,'no_found_rows'=>false,'fields'=>'ids'));return (int)$q->found_posts;}
