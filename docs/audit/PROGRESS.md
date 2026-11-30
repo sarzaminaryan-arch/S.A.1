@@ -113,9 +113,31 @@ reports overflow for the owner's browser pass.
 
 ---
 
-## Phase 5 — Motion & visual polish
+## Phase 5 — Motion & visual polish ✅ DONE
 
-Status: ⬜ not started
+### 5.1 Province ticker (3 commits)
+
+| Commit | What |
+|---|---|
+| `459f066` | `inc/provinces.php` (31 names, one array, source of truth) + `inc/ticker.php` (`wp_body_open`, priority 1, one render, context guard, filter) + `template-parts/ticker/provinces.php` (`role=marquee`, Persian label, dual copy, second copy `aria-hidden`, no links, `esc_html()`) + include registration |
+| `e42702f` | CSS: 2.25rem bar, palette colour, masked edges, `direction:ltr` track + `direction:rtl` items, `translate3d(0 → -50%)` linear infinite, `--ticker-duration` 75s/60s, reserved height, hover/focus pause, reduced-motion static + scrollable, print hidden |
+| `f2868d3` + `743de7d`-equivalent (`ci`) | `tests/test-province-ticker.php` — verifies 31 names **character-for-character** against the owner's list, dual copy, hidden copy, zero `<a href>`, escaping, hook, context guard and every CSS contract; wired into `build-gates.yml` |
+
+RTL reasoning recorded in the template header: the track is LTR so `translateX` keeps its sign, each item is RTL so the Persian text renders correctly; the visible result is right-to-left travel with names entering at the right edge.
+
+Wide screens: one copy of the 31 names is ≈2 400 px, so the animated half always exceeds 2560 px; `copies` arg + `repeat()` in the template keeps the contract true if the list ever shrinks.
+
+### 5.2 Visual effects (3 commits)
+
+| Commit | What |
+|---|---|
+| `712e402` | CSS: scroll reveal (`animation-timeline: view()` inside `@supports`, JS fallback gated on `html.sa-reveal-ready`), card hover lift `-4px` + soft shadow, colour/underline transitions on links & buttons, `:active` press, subtle image zoom inside `overflow:hidden`, reading-progress bar (`scaleX`, `transform-origin: right`), back-to-top (44×44, Persian label, hidden until JS), sticky-header shadow class, 0.001 opacity page fade-in (no invisible content), menu/dropdown open animation |
+| `210dc95` | `assets/js/motion.js` (vanilla, deferred, no deps, `filemtime` versioned): reveal IntersectionObserver, reading progress, back-to-top, header shadow. Passive + rAF-throttled listeners; returns immediately under `prefers-reduced-motion: reduce` |
+| `18f1916` | `.sa-reveal` applied to the card grids (home, attraction, city, province). Class-only change |
+
+Motion rules respected: transform/opacity only, 150–340 ms, one `cubic-bezier(.2,.7,.2,1)` token, no libraries, no CLS (heights reserved), nothing hidden without JS, and a global reduced-motion kill-switch.
+
+Measured here: all 11 stylesheets parse (postcss), `motion.js`/`child.js`/`sa-2026.js` parse (Node `new Function`), 243 PHP files lint clean, 38/38 runnable theme tests pass (2 new). **Lighthouse numbers are not claimed** — no browser in this sandbox; the owner's measurement sheet is in the final report.
 
 ---
 
