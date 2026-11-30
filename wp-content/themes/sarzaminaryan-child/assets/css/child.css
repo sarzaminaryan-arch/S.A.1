@@ -9063,3 +9063,162 @@ main#primary:focus {
 		scroll-behavior: auto !important;
 	}
 }
+
+/* ==========================================================================
+   v2.28.0 — RESPONSIVE FIXES (real overflow causes, audit §8)
+   --------------------------------------------------------------------------
+   هر قاعده اینجا یک «علتِ» مشخصِ سرریز/شکستن را برمی‌دارد؛ شمارهٔ بندِ گزارش
+   ممیزی در بالای هر بلوک آمده است (docs/audit/AUDIT.md).
+   ========================================================================== */
+
+/* --- ۸.۱ ماتریسِ «سایبری» شناسنامه -----------------------------------------
+   قبلاً همیشه ۴/۳/۲ ستون بود؛ در ۳۲۰px هر ستون ~۷۸px می‌شد و واژه‌های بلندِ
+   فارسی («چهارمحال و بختیاری») از قاب بیرون می‌زدند. حالا ستون‌ها ذاتی‌اند:
+   هر خانه حداقل ۹rem عرض دارد و اگر جا نشد، خودش به سطر بعد می‌رود. */
+.sa-cyber-grid--province,
+.sa-cyber-grid--county,
+.sa-cyber-grid--attraction-top,
+.sa-cyber-grid--attraction-specs,
+.sa-cyber-grid--attraction-footer {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+
+/* برچسب/کدِ داخل خانه‌ها هرگز قاب را پهن نکند. */
+.sa-cyber-grid__cell,
+.sa-cyber-grid__label,
+.sa-cyber-grid__value,
+.sa-cyber-id__subtable-code {
+	min-width: 0;
+	overflow-wrap: break-word;
+}
+
+/* --- ۸.۲ جدول‌ها: هیچ جدولی صفحه را پهن نکند --------------------------------
+   min-width:520px برداشته شد. جدولِ بدنه به‌اندازهٔ محتوا (سقف: عرض ستون)
+   باز می‌شود و اگر واقعاً پهن بود، همان .sa-table-scroll افقی می‌شود.
+   ⚠️ display:block روی table عمداً استفاده نشده چون قاب/گردیِ جدول‌های
+   بلوکی را می‌شکند؛ به‌جایش قاب‌ها اسکرول می‌کنند. */
+.sa-table-scroll {
+	overflow-x: auto;
+	max-width: 100%;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: thin;
+	overscroll-behavior-inline: contain;
+}
+
+.sa-entity__layout .entry-content table {
+	min-width: 0;
+	max-width: 100%;
+}
+
+table {
+	border-collapse: collapse;
+	max-width: 100%;
+}
+
+th,
+td {
+	overflow-wrap: anywhere;
+	vertical-align: top;
+}
+
+/* جدول‌های بلوکیِ گوتنبرگ: قابِ خودشان باید اسکرول کند، نه اینکه با
+   overflow:hidden بریده شوند (که در sa-2026.css اتفاق می‌افتاد). */
+.entry-content figure.wp-block-table,
+.sa-2026-prose figure.wp-block-table,
+.wp-block-table {
+	max-width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.entry-content figure.wp-block-table > table,
+.sa-2026-prose figure.wp-block-table > table {
+	min-width: 0;
+}
+
+/* .sa-2026-prose table در sa-2026.css «overflow: hidden» دارد و گردیِ قاب را
+   از خودِ جدول می‌گرفت؛ همان ظاهر، ولی این‌بار از قابِ اسکرول. */
+.sa-2026-prose table {
+	overflow: visible;
+	border-radius: 0;
+}
+
+.sa-2026-prose .sa-table-scroll,
+.sa-2026-prose figure.wp-block-table {
+	border: 1px solid rgb(var(--sa-line, 226 232 240));
+	border-radius: 0.75rem;
+}
+
+.sa-2026-prose .sa-table-scroll > table,
+.sa-2026-prose figure.wp-block-table > table {
+	border: 0;
+	border-radius: 0;
+}
+
+/* --- ۸.۴ متنِ بدونِ شکست: هیچ‌جا صفحه را پهن نکند --------------------------- */
+.sa-hf-text,
+.sa-hf-text .site-title,
+.sa-hf-text .sa-hf-slogan,
+.sa-ref,
+.sa-provinces__name,
+.sa-section__more,
+.sa-hf-foot--mini .sa-hf-foot__links a,
+.sa-hf-foot--mini .sa-footer__contact a {
+	min-width: 0;
+	max-width: 100%;
+	overflow-wrap: break-word;
+}
+
+.sa-brand,
+.sa-hf-brand,
+.site-branding,
+.sa-provinces__item,
+.sa-hf-foot--mini li {
+	min-width: 0;
+}
+
+/* --- ۸.۶ ردیفِ جست‌وجوی هیرو ------------------------------------------------ */
+.sa-2026 [data-sa-search-form] input[type="search"],
+.sa-2026 [data-sa-search-form] input[type="text"] {
+	min-width: 0;
+	width: 100%;
+}
+
+/* --- ۸.۷ نقشهٔ شهرستان: نسبتِ ثابت از اولین رنگ‌آمیزی، بدون پرش -------------- */
+.sa-map__embed {
+	aspect-ratio: 16 / 9;
+	min-height: 0;
+	max-height: none;
+	width: 100%;
+}
+
+.sa-map__frame {
+	width: 100%;
+	height: 100%;
+	border: 0;
+	display: block;
+}
+
+/* --- ۸.۱۱ ظرفِ کوئری: کارت‌ها به عرضِ *ستون* واکنش می‌دهند، نه صفحه ---------- */
+.sa-card-linked,
+.sa-cyber-grid,
+.sa-county-box,
+.sa-faq-section,
+.sa-toc,
+.sa-province-profile {
+	container-type: inline-size;
+}
+
+@media (max-width: 40rem) {
+	.sa-2026 main {
+		padding-inline: max(var(--space-sm), env(safe-area-inset-left), env(safe-area-inset-right));
+	}
+}
+
+/* --- ۸.۱۴ نوارهای باریک در ۳۲۰px: باکس‌هایی که دو-سه ستونِ ثابت داشتند
+   حالا یک‌ستونه می‌شوند تا هرگز خانهٔ ۷۰px نسازند. */
+@media (max-width: 30rem) {
+	body.sa-2026 .sa-cyber-grid--attraction-footer {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 100%), 1fr));
+	}
+}
