@@ -1,0 +1,11 @@
+{
+  "note": "فقط‌خواندنی: خواندن کامل صفحات زندهٔ اسلامشهر ۲۱۹ و پاکدشت ۲۲۱ برای مقایسهٔ محتوای v6 ویرایش‌شده با وضعیت کنونی پیش از هر جایگزینی؛ همراه list و probe. هیچ تغییری انجام نمی‌دهد.",
+  "steps": [
+    {"cmd": "ping"},
+    {"cmd": "list", "type": "city", "status": "any", "slug": "eslamshahr", "per-page": 10},
+    {"cmd": "list", "type": "city", "status": "any", "slug": "pakdasht", "per-page": 10},
+    {"cmd": "probe", "url": ["/city/eslamshahr/", "/city/pakdasht/"]},
+    {"cmd": "get", "id": 219},
+    {"cmd": "get", "id": 221}
+  ]
+}
