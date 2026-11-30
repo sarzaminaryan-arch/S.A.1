@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/mehrshahr-morvarid-palace-karaj/#place",
+      "name": "کاخ مروارید کرج",
+      "url": "https://sarzaminaryan.ir/attraction/mehrshahr-morvarid-palace-karaj/",
+      "description": "راهنمای کامل کاخ مروارید مهرشهر کرج: اقامتگاه سلطنتی دورهٔ پهلوی دوم، معماری صدف‌گونه، تاریخچه و تبدیل به مجموعۀ فرهنگی، مسیر و نکات بازدید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#182"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "البرز، شهرستان کرج، مهرشهر (کوه مهر)، محدودهٔ باغ‌های سلطنتی سابق",
+        "addressCountry": "IR"
+      },
+      "openingHours": "ساعات بازدید متغیر و فصلی؛ ساعت بازدید را از خود مجموعه بپرسید",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 35.82,
+        "longitude": 51.06
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/mehrshahr-morvarid-palace-karaj/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "کاخ مروارید چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "اقامتگاه تشریفاتی و سلطنتی دورهٔ پهلوی دوم در مهرشهر کرج با فرم معماری الهام‌گرفته از صدف مروارید؛ پس از انقلاب به مجموعهٔ فرهنگی-تاریخی تبدیل شد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "کاخ مروارید کجا قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در مهرشهر کرج، شمال‌شرق شهر، در محدودهٔ باغ‌های کوه مهر؛ حدود ۲۰ تا ۳۰ دقیقه از مرکز کرج فاصله دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا بازدید از کاخ مروارید آزاد است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بازدید در چارچوب برنامه‌های فرهنگی مجموعه انجام می‌شود؛ ساعات و شرایط بازدید متغیر است و پیش از رفتن بپرسید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چرا «مروارید» نامیده شد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "طراحی ساختمان با فرم‌های گرد و صدف‌گونه الهام‌گرفته از مروارید انجام شد؛ نام مجموعه به همین فرم معماری اشاره دارد."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/alborz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "mehrshahr-morvarid-palace-karaj",
+          "item": "https://sarzaminaryan.ir/attraction/mehrshahr-morvarid-palace-karaj/"
+        }
+      ]
+    }
+  ]
+}

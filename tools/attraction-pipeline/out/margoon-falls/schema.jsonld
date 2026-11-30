@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/margoon-falls/#place",
+      "name": "آبشار مارگون",
+      "url": "https://sarzaminaryan.ir/attraction/margoon-falls/",
+      "description": "آبشار مارگون در سپیدان فارس؛ یکی از بلندترین آبشارهای ایران با ریزش هزاران چشمه از ارتفاع؛ راهنمای مسیر، بهترین زمان و نکات بازدید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#333"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "فارس، سپیدان، آبشار مارگون",
+        "addressCountry": "IR"
+      },
+      "openingHours": "فضای باز؛ پیاده‌روی کوتاه لازم است",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/fars/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "margoon-falls",
+          "item": "https://sarzaminaryan.ir/attraction/margoon-falls/"
+        }
+      ]
+    }
+  ]
+}

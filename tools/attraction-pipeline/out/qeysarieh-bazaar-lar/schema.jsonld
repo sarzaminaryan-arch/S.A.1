@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/qeysarieh-bazaar-lar/#place",
+      "name": "بازار قیصریه لار",
+      "url": "https://sarzaminaryan.ir/attraction/qeysarieh-bazaar-lar/",
+      "description": "راهنمای کامل بازار قیصریهٔ لار: بافت تاریخی لار قدیم، قیصریه و مسیرهای کاروانی، مسیر دسترسی از شیراز و بندرعباس و نکات بازدید و خرید سوغات محلی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#327"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "فارس، شهرستان لارستان، شهر لار، بازار قیصریه (لار قدیم)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "فضای بازار؛ مغازه‌ها صبح تا عصر؛ بازار بزرگ روزهای تعطیل خلوت‌تر است",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 27.68,
+        "longitude": 54.33
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/qeysarieh-bazaar-lar/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "بازار قیصریه لار کجا قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در مرکز شهر لار (لارستان)، در بافت تاریخی لار قدیم؛ از شیراز حدود ۳ تا ۴ ساعت و از بندرعباس حدود ۴ تا ۵ ساعت فاصله دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "قیصریه چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "قیصریه به دروازهٔ اصلی یا سردر بازار مرکزی گفته می‌شود؛ در لار، بازار قیصریه مهم‌ترین ورودی بازار تاریخی شهر است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بازار لار چه دوره‌ای است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بازار لار از دورهٔ صفوی به بعد شکل گرفت و در دوره‌های بعد توسعه یافت؛ جزئیات دقیق تاریخ ساخت از میراث لارستان بپرسید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین زمان بازدید چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "صبح و عصر؛ بهار و پاییز؛ ظهر تابستان بسیار گرم است و بازار خلوت‌تر است."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/fars/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "qeysarieh-bazaar-lar",
+          "item": "https://sarzaminaryan.ir/attraction/qeysarieh-bazaar-lar/"
+        }
+      ]
+    }
+  ]
+}

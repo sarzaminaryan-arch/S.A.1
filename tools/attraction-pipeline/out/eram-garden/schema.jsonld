@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/eram-garden/#place",
+      "name": "باغ ارم شیراز",
+      "url": "https://sarzaminaryan.ir/attraction/eram-garden/",
+      "description": "راهنمای باغ ارم شیراز: عمارت قاجاری، باغ ایرانی ثبت جهانی یونسکو، حوض و نارنجستان، مسیر دسترسی و نکات بازدید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#326"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "فارس، شیراز، بلوار ارم",
+        "addressCountry": "IR"
+      },
+      "openingHours": "ساعت بازدید متغیر است؛ همان‌روز از گیشه بپرسید",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/fars/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "eram-garden",
+          "item": "https://sarzaminaryan.ir/attraction/eram-garden/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/saadiyeh-shiraz/#place",
+      "name": "سعدیه شیراز",
+      "url": "https://sarzaminaryan.ir/attraction/saadiyeh-shiraz/",
+      "description": "راهنمای کامل سعدیه شیراز: تاریخچهٔ آرامگاه سعدی شیرازی، مسیر دسترسی، بهترین فصل و ساعت بازدید، مقایسه با حافظیه و نکات بازدید آرام.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#323"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "فارس، شیراز، خیابان بوستان (سعدی)، مجموعهٔ سعدیه",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه؛ ساعات بازدید متغیر فصلی — ساعت بازدید را از خود مجموعه بپرسید",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 29.588,
+        "longitude": 52.585
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/saadiyeh-shiraz/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "سعدیه کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در مرکز–شرق شیراز، خیابان بوستان (سعدی)؛ حدود ۱۰ تا ۱۵ دقیقه از ارگ کریم‌خان و حافظیه فاصله دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بنای کنونی سعدیه از کی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بازسازی کنونی آرامگاه در دورهٔ پهلوی اول و با نظارت انجمن آثار ملی انجام شد؛ پیش‌تر محوطه یادبود و خانقاهی پیرامون مزار سعدی بوده است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا سعدیه با حافظیه فرق دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ سعدیه آرامگاه سعدی (نویسندهٔ گلستان و بوستان) است؛ حافظیه آرامگاه حافظ. هر دو در شیراز و در نیم‌روز جدا از هم بهترین تجربه را دارند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا در سعدیه آب رکنی پیدا می‌شود؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "آب روکنی یا «آب رکنی» از چشمه‌ای در همان محوطه جاری است و در ادبیات سعدی نیز ذکر شده؛ هر سال در آستانهٔ شیخ‌سعدی آیین‌های ویژه‌ای در مجموعه برگزار می‌شود."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/fars/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "saadiyeh-shiraz",
+          "item": "https://sarzaminaryan.ir/attraction/saadiyeh-shiraz/"
+        }
+      ]
+    }
+  ]
+}

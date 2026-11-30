@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/kish-dolphin-park-bird-garden/#place",
+      "name": "پارک دلفین‌ها کیش",
+      "url": "https://sarzaminaryan.ir/attraction/kish-dolphin-park-bird-garden/",
+      "description": "راهنمای پارک دلفین‌ها و باغ پرندگان کیش: ساعت نمایش، بلیط، باغ پرندگان، پارک پرندگان و خزندگان، مسیر دسترسی و نکات اخلاقی با حیوانات.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان هرمزگان، جزیرهٔ کیش، جادهٔ ساحلی شرق، مجموعه",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه تقریباً ۹ تا غروب؛ زمان نمایش‌ها متغیر است؛ همان‌روز تأیید بگیرید",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 26.542,
+        "longitude": 54.02
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/kish-dolphin-park-bird-garden/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "پارک دلفین‌ها کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "شرق جزیرهٔ کیش، کنار جادهٔ ساحلی شرق؛ تابلوها از میدان‌ها مشخص است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بلیط جداست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ بلیط نمایش دلفین و باغ پرندگان معمولاً جداگانه است؛ همان‌روز بپرسید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "با کودک چند ساله مناسب است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "از ۲–۳ سال به بالا؛ نمایش‌ها صدای بلند دارند؛ برای نوزادان جای خلوت انتخاب کنید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "زمان نمایش مدام تغییر می‌کند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ با توجه به فصل و روزهای پررفت‌وآمد تغییر می‌کند؛ صبح‌ها زودتر برسید."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/hormozgan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "kish-dolphin-park-bird-garden",
+          "item": "https://sarzaminaryan.ir/attraction/kish-dolphin-park-bird-garden/"
+        }
+      ]
+    }
+  ]
+}

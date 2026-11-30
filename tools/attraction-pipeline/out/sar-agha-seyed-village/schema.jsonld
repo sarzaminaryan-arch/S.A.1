@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/sar-agha-seyed-village/#place",
+      "name": "روستای سرآقا سید",
+      "url": "https://sarzaminaryan.ir/attraction/sar-agha-seyed-village/",
+      "description": "راهنمای روستای سرآقا سید در کوهرنگ؛ بافت خشتی و سنگی تاریخی، منار جنبان، مسیر دسترسی و نکات بازدید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#657"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "چهارمحال و بختیاری، کوهرنگ، روستای سرآقا سید",
+        "addressCountry": "IR"
+      },
+      "openingHours": "فضای باز؛ مسیر کوهستانی لازم است",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/chaharmahal-bakhtiari/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "sar-agha-seyed-village",
+          "item": "https://sarzaminaryan.ir/attraction/sar-agha-seyed-village/"
+        }
+      ]
+    }
+  ]
+}

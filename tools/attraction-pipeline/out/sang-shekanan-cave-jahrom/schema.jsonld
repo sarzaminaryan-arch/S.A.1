@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/sang-shekanan-cave-jahrom/#place",
+      "name": "غار سنگ‌شکنان جهرم",
+      "url": "https://sarzaminaryan.ir/attraction/sang-shekanan-cave-jahrom/",
+      "description": "راهنمای کامل غار سنگ‌شکنان جهرم: موقعیت و مسیر دسترسی از جهرم، نکات ایمنی غارنوردی، بهترین فصل و تجهیزات لازم و توصیه‌های بازدید از این غار طبیعی فارس.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#326"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "فارس، شهرستان جهرم، غار سنگ‌شکنان — دامنه‌های کوهستانی شمال شهر",
+        "addressCountry": "IR"
+      },
+      "openingHours": "فضای طبیعی — روزانه؛ بازدید در نور روز توصیه می‌شود",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 28.64,
+        "longitude": 52.89
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/sang-shekanan-cave-jahrom/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "غار سنگ‌شکنان جهرم کجا قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در کوهستان شمال شهرستان جهرم؛ از مرکز شهر حدود ۲۰ تا ۴۰ دقیقه با خودرو و سپس پیاده‌روی کوهستانی فاصله دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا بازدید از غار بی‌خطر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "با تجهیزات مناسب (چراغ قوه، کفش مناسب، کلاه ایمنی) و همراهی راهنمای محلی بله؛ بدون تجهیزات و تنها هرگز وارد غار نشوید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "نام «سنگ‌شکنان» از کجا آمده است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "طبق منابع محلی، این نام به کاربری تاریخی کوه برای استخراج سنگ (سنگ‌شکنی) یا شکل خاص صخره‌ها اشاره دارد؛ جزئیات دقیق از میراث جهرم بپرسید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین فصل چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بهار و پاییز؛ تابستان‌ها داخل غار خنک است ولی مسیر پیاده‌روی آفتاب‌گیر است؛ زمستان مسیر لغزنده و سرد است."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/fars/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "sang-shekanan-cave-jahrom",
+          "item": "https://sarzaminaryan.ir/attraction/sang-shekanan-cave-jahrom/"
+        }
+      ]
+    }
+  ]
+}

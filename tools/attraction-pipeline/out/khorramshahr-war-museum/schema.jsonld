@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/khorramshahr-war-museum/#place",
+      "name": "موزه جنگ خرمشهر",
+      "url": "https://sarzaminaryan.ir/attraction/khorramshahr-war-museum/",
+      "description": "راهنمای موزهٔ جنگ خرمشهر: آثار جنگ تحمیلی، کتابخانهٔ ۳۰۰۰ جلدی، راهنمای تخصصی، ساعت کاری و نکات بازدید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#281"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان خوزستان، خرمشهر، میدان امام، موزهٔ جنگ خرمشهر (محلهٔ ناصریه)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه حدود ۸ صبح تا ۱۲ ظهر و بعدازظهرها (بیشتر منابع: ۸ تا ۱۲ و ۱۶ تا ۲۰؛ همان‌روز بپرسید)",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.428,
+        "longitude": 48.17
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/khorramshahr-war-museum/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "موزهٔ جنگ خرمشهر کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "خرمشهر، میدان امام، محلهٔ ناصریه؛ در مرکز شهر؛ نزدیک مسجد جامع خرمشهر."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ساعت بازدید چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بیشتر منابع ساعت ۸ صبح تا ۱۲ ظهر و بعدازظهرها را اعلام کرده‌اند؛ همان‌روز بپرسید؛ بازدیدکنندگان از بسته‌بودن در ایام تعطیل گلایه دارند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چه چیزی در موزه هست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "آثار باقی‌مانده از جنگ، دست‌نوشته‌های شهدا، کتابخانهٔ ۳۰۰۰ جلدی، بخش چندرسانه‌ای، راهنمای تخصصی و فروشگاه یادبود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ورودی دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله، ورودی اندک یا رایگان (نمادین)؛ همان‌روز از گیشه بپرسید."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/khuzestan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "khorramshahr-war-museum",
+          "item": "https://sarzaminaryan.ir/attraction/khorramshahr-war-museum/"
+        }
+      ]
+    }
+  ]
+}

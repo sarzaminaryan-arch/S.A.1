@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/khorramshahr-shalamcheh-border/#place",
+      "name": "مرز شلمچه",
+      "url": "https://sarzaminaryan.ir/attraction/khorramshahr-shalamcheh-border/",
+      "description": "راهنمای مرز شلمچه: مسیر دسترسی، یادمان، گذرنامه، امکانات و نکات بازدید از بزرگ‌ترین نماد پایداری ایران در دفاع مقدس.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#281"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان خوزستان، خرمشهر، جادهٔ خرمشهر–شلمچه؛ حدود ۱۵ کیلومتری غرب شهر",
+        "addressCountry": "IR"
+      },
+      "openingHours": "یادمان و گذرگاه مرزی همه‌روزه؛ کنترل گذرنامه در ساعات رسمی",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.43,
+        "longitude": 48.08
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/khorramshahr-shalamcheh-border/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "مرز شلمچه کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "استان خوزستان، خرمشهر، حدود ۱۵ کیلومتری غرب شهر؛ جادهٔ خرمشهر–شلمچه؛ یادمان و گذرگاه مرزی بین ایران و عراق است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا بازدید از یادمان شلمچه رایگان است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ بازدید از یادمان و محوطهٔ یادبود رایگان است؛ برای عبور به عراق (بصره) باید گذرنامه داشته باشید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین زمان بازدید چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بهار و پاییز؛ در نوروز و سالگرد آزادسازی خرمشهر (۳ خرداد) و اربعین جمعیت زیاد است؛ بهار خنک‌ترین فصل است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چه امکاناتی دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "یادمان، ماکت سنگرهای نونی‌شکل، موزهٔ دفاع مقدس، نمازخانه، آب آشامیدنی، سرویس بهداشتی، پارکینگ، موکب‌ها؛ در اربعین ۷۰ موکب فعال‌اند."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/khuzestan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "khorramshahr-shalamcheh-border",
+          "item": "https://sarzaminaryan.ir/attraction/khorramshahr-shalamcheh-border/"
+        }
+      ]
+    }
+  ]
+}

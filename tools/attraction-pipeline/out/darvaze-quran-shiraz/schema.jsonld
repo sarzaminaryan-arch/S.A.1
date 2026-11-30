@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/darvaze-quran-shiraz/#place",
+      "name": "دروازه قرآن شیراز",
+      "url": "https://sarzaminaryan.ir/attraction/darvaze-quran-shiraz/",
+      "description": "راهنمای کامل دروازه قرآن شیراز: تاریخچهٔ دیلمی و کریمخان زند، مسیر دسترسی، بهترین ساعت عکاسی غروب، ارتباط با حافظیه و نکات بازدید کوتاه.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#323"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "فارس، شیراز، بلوار هفت‌تنان–دروازه قرآن، ورودی شمال‌شرقی شهر",
+        "addressCountry": "IR"
+      },
+      "openingHours": "فضای باز شهری — تمام‌وقت",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 29.626,
+        "longitude": 52.566
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/darvaze-quran-shiraz/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "دروازه قرآن کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در ورودی شمال‌شرقی شیراز، بر بلوار دروازه قرآن؛ از حافظیه حدود ۱۰ دقیقه با تاکسی یا ۲۰ دقیقه پیاده فاصله دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چرا به این نام نامیده شد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در بالای سردر، قرآنی قرار داشت که مسافران برای سلامت سفر از زیر آن عبور می‌کردند؛ نسخهٔ کریمخان زند بعدها به گنجینهٔ شاه‌چراغ منتقل شد (طبق منابع محلی)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "دروازه قرآن از چه دوره‌ای است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ساختار نخستین آن به دورهٔ عضدالدوله دیلمی (~۳۶۵ هجری) بازمی‌گردد و در دورهٔ کریمخان زند بازسازی شد؛ امروز یک یادمان نمادین شهری است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین زمان عکاسی چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "غروب و شب؛ نورپردازی سردر و نمای کوه چهل‌مقام در پس‌زمینه بهترین قاب را می‌سازند."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/fars/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "darvaze-quran-shiraz",
+          "item": "https://sarzaminaryan.ir/attraction/darvaze-quran-shiraz/"
+        }
+      ]
+    }
+  ]
+}

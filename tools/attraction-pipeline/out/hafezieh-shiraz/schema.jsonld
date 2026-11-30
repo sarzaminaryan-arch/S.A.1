@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/hafezieh-shiraz/#place",
+      "name": "حافظیه شیراز",
+      "url": "https://sarzaminaryan.ir/attraction/hafezieh-shiraz/",
+      "description": "راهنمای کامل حافظیه شیراز: تاریخچهٔ آرامگاه خواجه شمس‌الدین محمد حافظ، راهنمای مسیر دسترسی، بهترین ساعت و فصل بازدید و نکات عکاسی و احترام.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#323"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "فارس، شیراز، بلوار هفت‌تنان، مجموعهٔ حافظیه",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه؛ ساعات بازدید متغیر فصلی — ساعت بازدید را از خود مجموعه بپرسید",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 29.62,
+        "longitude": 52.558
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/hafezieh-shiraz/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "حافظیه کجا قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در شمال شیراز، بلوار هفت‌تنان، در محوطهٔ گورستان تاریخی مصلی (قدمگاه حافظ)؛ حدود ۱۵ تا ۲۰ دقیقه از مرکز شهر فاصله دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بنای کنونی حافظیه از کی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بر شالودهٔ یادبودهای قدیمی، آرامگاه کنونی در دورهٔ پهلوی اول (دههٔ ۱۳۱۰ خورشیدی) با مشارکت انجمن آثار ملی و معماران مدرن‌سازی (از جمله آندره گدار) ساخته شد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین زمان بازدید از حافظیه چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بهار و پاییز؛ صبح زود یا هنگام غروب برای نور ملایم. شب‌های پربارش آذر و دی معمولاً در دسترس بازدیدکنندگان است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیین فال گرفتن در حافظیه چگونه است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ایستادن کنار آرامگاه و زمزمهٔ نیت، سپس باز کردن دیوان حافظ؛ انجام این آیین رسمی و شایعی است — با احترام و بدون شعاردهی برای دیگران."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/fars/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "hafezieh-shiraz",
+          "item": "https://sarzaminaryan.ir/attraction/hafezieh-shiraz/"
+        }
+      ]
+    }
+  ]
+}

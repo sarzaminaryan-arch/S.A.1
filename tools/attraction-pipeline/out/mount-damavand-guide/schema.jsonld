@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/mount-damavand-guide/#place",
+      "name": "قله دماوند",
+      "url": "https://sarzaminaryan.ir/attraction/mount-damavand-guide/",
+      "description": "راهنمای قلهٔ دماوند؛ بلندترین قلهٔ ایران با ۵۶۱۰ متر؛ مسیرهای صعود، تجهیزات، بهترین زمان، نکات ایمنی و برنامهٔ پیشنهادی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#630"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "مازندران، دماوند، بلندترین قلهٔ ایران",
+        "addressCountry": "IR"
+      },
+      "openingHours": "فضای باز؛ کوهنوردی فصلی",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/mazandaran/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "mount-damavand-guide",
+          "item": "https://sarzaminaryan.ir/attraction/mount-damavand-guide/"
+        }
+      ]
+    }
+  ]
+}

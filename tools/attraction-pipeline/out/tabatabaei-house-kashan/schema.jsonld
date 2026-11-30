@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/tabatabaei-house-kashan/#place",
+      "name": "خانه طباطبایی‌های کاشان",
+      "url": "https://sarzaminaryan.ir/attraction/tabatabaei-house-kashan/",
+      "description": "راهنمای کامل خانه طباطبایی‌های کاشان (عروس خانه‌های ایران): معماری قاجاری، حوض‌خانه، نقاشی‌ها و آیینه‌کاری‌ها، مسیر دسترسی در بافت تاریخی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#154"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "کاشان، خیابان علوی (شهید بهشتی)، محلهٔ سلطان‌امیر احمد، خانهٔ طباطبایی‌ها",
+        "addressCountry": "IR"
+      },
+      "openingHours": "هر روز؛ ساعت بازدید متغیر — ساعت بازدید را از خود مجموعه بپرسید",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 33.973,
+        "longitude": 51.4515
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/tabatabaei-house-kashan/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "چرا خانهٔ طباطبایی را عروس خانه‌های ایران می‌نامند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "به‌خاطر ظرافت بی‌مانند تزیینات: آیینه‌کاری، گچ‌بری و نقاشی‌های دیواری در همهٔ تالارها و اتاق‌ها."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چه کسی آن را ساخت؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "حاج سید جعفر طباطبایی (تاجر فرش و نساجی) در حدود ۱۸۸۰ میلادی."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چند حیاط دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "سه حیاط (بیرونی، اندرونی و خدمه) با بخش‌های مجزا برای مهمان، خانواده و خدمتکاران."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "نزدیک خانهٔ بروجردی‌هاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ در همان بافت تاریخی سلطان‌امیر احمد و در چند قدمی."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/isfahan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "tabatabaei-house-kashan",
+          "item": "https://sarzaminaryan.ir/attraction/tabatabaei-house-kashan/"
+        }
+      ]
+    }
+  ]
+}

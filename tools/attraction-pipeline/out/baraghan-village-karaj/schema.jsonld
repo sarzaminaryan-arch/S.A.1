@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/baraghan-village-karaj/#place",
+      "name": "روستای برغان کرج",
+      "url": "https://sarzaminaryan.ir/attraction/baraghan-village-karaj/",
+      "description": "راهنمای کامل روستای برغان کرج: روستای تاریخی-ییلاقی دهستان برغان، آسیاب آبی، بافت خانه‌های کهن کوهستانی، باغ‌های سیب، مسیر دسترسی و نکات سفر.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#182"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "البرز، شهرستان کرج، دهستان برغان، روستای برغان (در مسیر کردان/جادهٔ چالوس)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "فضای باز و روستا — تمام‌وقت",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 36.01,
+        "longitude": 51.07
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/baraghan-village-karaj/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "روستای برغان کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در دامنهٔ جنوبی البرز مرکزی، در دهستان برغان از توابع شهرستان کرج؛ در مسیر کردان و جادهٔ چالوس، حدود ۳۰ تا ۴۵ دقیقه از مرکز شهر کرج."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آسیاب آبی برغان چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "آسیاب‌های آبی تاریخی که روزگاری گندم از دره‌های بالاتر را آرد می‌کردند؛ سازه‌های سنگی-چوبی کنار رودخانهٔ برغان؛ از شاخص‌ترین آثار باقی‌ماندهٔ روستاست."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چه چیزی برغان را مشهور کرده است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بافت تاریخی خانه‌های سنگی-آجری، آسیاب‌های آبی، باغ‌های سیب و موقعیتش به‌عنوان ییلاق نزدیک کرج و تهران."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین فصل سفر به برغان چه زمانی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بهار برای گل‌گشت، تابستان برای فرار از گرمای شهر و مهرماه برای برگ‌ریزان باغ‌های سیب."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/alborz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "baraghan-village-karaj",
+          "item": "https://sarzaminaryan.ir/attraction/baraghan-village-karaj/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/tabriz-grand-bazaar/#place",
+      "name": "بازار بزرگ تبریز",
+      "url": "https://sarzaminaryan.ir/attraction/tabriz-grand-bazaar/",
+      "description": "راهنمای بازار بزرگ تبریز: میراث جهانی یونسکو (۱۳۸۹)، تیمچه مظفریه، فرش تبریز، مسیر، ساعت کار و نظرات مردم.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#100"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "تبریز، بازار بزرگ تبریز (ورودی اصلی از خیابان جمهوری اسلامی)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "معمولاً حدود ۱۰ تا ۱۷؛ جمعه‌ها تعطیل؛ بعضی راسته‌ها تا عصر بازند — ساعت دقیق را همان‌روز بپرسید",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.0788,
+        "longitude": 46.297
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/tabriz-grand-bazaar/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "بازار تبریز ساعت چند باز است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "معمولاً از حدود ساعت ۱۰ صبح تا ۱۷ باز است و جمعه‌ها تعطیل؛ بعضی راسته‌ها تا عصر باز می‌مانند؛ ساعت دقیق هر راسته متفاوت است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بازار تبریز ثبت جهانی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ در ۱۳۸۹ خورشیدی در فهرست میراث جهانی یونسکو ثبت شد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "از بازار تبریز چه بخریم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "فرش تبریز، صنایع‌دستی، خشکبار، شیرینی قرابیه و آجیل؛ تیمچه مظفریه مرکز فرش‌فروشان است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بازار تبریز چقدر وقت می‌برد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "برای دیدن کامل راسته‌ها دست‌کم نیم‌روز وقت بگذارید."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/east-azerbaijan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "tabriz-grand-bazaar",
+          "item": "https://sarzaminaryan.ir/attraction/tabriz-grand-bazaar/"
+        }
+      ]
+    }
+  ]
+}

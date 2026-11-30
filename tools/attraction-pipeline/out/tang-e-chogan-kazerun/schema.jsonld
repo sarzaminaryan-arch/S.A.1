@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/tang-e-chogan-kazerun/#place",
+      "name": "تنگ چوگان کازرون",
+      "url": "https://sarzaminaryan.ir/attraction/tang-e-chogan-kazerun/",
+      "description": "راهنمای کامل تنگ چوگان کازرون: تنگهٔ رودخانهٔ شاپور، نقش‌برجسته‌های ساسانی (پیروزی شاپور اول بر والرین)، مسیر دسترسی از کازرون و ارتباط با بیشاپور.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#325"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "فارس، شهرستان کازرون، تنگ چوگان — در مسیر شهر باستانی بیشاپور",
+        "addressCountry": "IR"
+      },
+      "openingHours": "فضای باز محوطه — روزانه؛ بهترین دید در نور روز",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 29.77,
+        "longitude": 51.59
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/tang-e-chogan-kazerun/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "تنگ چوگان کجا قرار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در شمال شهرستان کازرون، در مسیر شهر باستانی بیشاپور؛ از مرکز کازرون حدود ۲۰ تا ۳۰ دقیقه با خودرو فاصله دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "تنگ چوگان چه آثاری دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "چند نقش‌برجستهٔ ساسانی روی صخره‌های دو طرف تنگه، از جمله بزرگ‌ترین سنگ‌تراشی صخره‌ای ایران (پیروزی شاپور اول بر امپراتور والرین)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا تنگ چوگان با بیشاپور یکی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "خیر؛ تنگ چوگان درهٔ رودخانهٔ شاپور و مجاور بیشاپور است؛ بیشاپور شهر ساسانی است؛ این دو را معمولاً در یک بازدید ترکیب می‌کنند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین ساعت بازدید چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "صبح زود؛ نور مایل نقش‌برجسته‌ها را بهتر نشان می‌دهد و هوا هنوز خنک است."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/fars/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "tang-e-chogan-kazerun",
+          "item": "https://sarzaminaryan.ir/attraction/tang-e-chogan-kazerun/"
+        }
+      ]
+    }
+  ]
+}

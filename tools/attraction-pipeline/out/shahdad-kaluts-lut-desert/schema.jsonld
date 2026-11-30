@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/shahdad-kaluts-lut-desert/#place",
+      "name": "کلوت‌های شهداد",
+      "url": "https://sarzaminaryan.ir/attraction/shahdad-kaluts-lut-desert/",
+      "description": "کلوت‌های شهداد؛ بزرگ‌ترین شهر گلی طبیعی جهان در کرمان؛ راهنمای مسیر، بهترین زمان، شب‌مانی و نکات ایمنی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#479"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "کرمان، شهداد، کلوت‌های شهداد",
+        "addressCountry": "IR"
+      },
+      "openingHours": "فضای باز؛ با خودرو آفرود یا تور",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/kerman/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "shahdad-kaluts-lut-desert",
+          "item": "https://sarzaminaryan.ir/attraction/shahdad-kaluts-lut-desert/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/naaz-islands-qeshm/#place",
+      "name": "جزایر ناز قشم",
+      "url": "https://sarzaminaryan.ir/attraction/naaz-islands-qeshm/",
+      "description": "راهنمای جزایر ناز قشم: جزر و مد، مسیر پیاده روی روی شن‌ها، شنا و اسنورکل، بهترین ساعت عکاسی و نکات ایمنی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#640"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان هرمزگان، جزیرهٔ قشم ← شرق لافت؛ چند دقیقه پیاده از ساحل",
+        "addressCountry": "IR"
+      },
+      "openingHours": "محوطه همه‌روزه باز است؛ فقط در جزر روی شن‌ها راه بروید",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 26.85,
+        "longitude": 56.24
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/naaz-islands-qeshm/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "جزایر ناز کجا هستند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "شرق لافت، چند دقیقه پیاده از ساحل؛ دو تپهٔ کوچکی که در جزر به خشکی متصل می‌شوند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چرا به آن‌ها ناز می‌گویند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "چون شبیه جزایر کوچک ناز و کم‌ارتفاع سر از آب درآورده‌اند؛ نام محلی است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "در مد برویم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "خیر؛ در مد، آب بالا می‌آید و بازگشت با مشکل مواجه می‌شود؛ فقط در جزر بروید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "شنا مجاز است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله در آب‌های کم‌عمق اطراف؛ مراقب جریان‌های تند باشید."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/hormozgan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "naaz-islands-qeshm",
+          "item": "https://sarzaminaryan.ir/attraction/naaz-islands-qeshm/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/shah-cheragh/#place",
+      "name": "حرم شاهچراغ شیراز",
+      "url": "https://sarzaminaryan.ir/attraction/shah-cheragh/",
+      "description": "حرم شاهچراغ شیراز؛ آرامگاه احمد بن موسی، کاشی‌کاری فیروزه‌ای و آینه‌کاری خیره‌کننده؛ راهنمای زیارت، مسیر و نکات بازدید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#326"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "فارس، شیراز، حرم شاهچراغ",
+        "addressCountry": "IR"
+      },
+      "openingHours": "حرم تمام وقت باز است؛ ساعت بازدید داخلی موزه‌ها متغیر است",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/fars/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "shah-cheragh",
+          "item": "https://sarzaminaryan.ir/attraction/shah-cheragh/"
+        }
+      ]
+    }
+  ]
+}

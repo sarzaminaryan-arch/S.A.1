@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/fandoqlu-forest-ardabil/#place",
+      "name": "جنگل فندقلو اردبیل",
+      "url": "https://sarzaminaryan.ir/attraction/fandoqlu-forest-ardabil/",
+      "description": "راهنمای جنگل فندقلو نمین: مسیر دسترسی از اردبیل و نمین، اسب‌سواری، تله‌کابین حیران، کمپینگ و نکات زیست‌محیطی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#141"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان اردبیل، شهرستان نمین، جادهٔ اردبیل–آستارا، روستای دودران (دوقدران)، پارک جنگلی فندقلو",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه دسترسی آزاد؛ امکانات در ساعات روز فعالند",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.35,
+        "longitude": 48.55
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/fandoqlu-forest-ardabil/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "جنگل فندقلو کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "استان اردبیل، شهرستان نمین، جادهٔ اردبیل–آستارا؛ ~۳۰ کیلومتری اردبیل."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چرا «فندقلو»؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "چون **فندق وحشی** در جنگل فراوان است؛ در پاییز فندق تازه قابل چیدن است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ورودی دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ورود به جنگل رایگان است؛ پارکینگ جداگانه؛ امکانات تفریحی جداگانه."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا امکانات کمپینگ دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ محوطهٔ کمپینگ، آلاچیق‌های چوبی، چشمهٔ آب‌سرد، سوپرمارکت و اقامتگاه‌های بوم‌گردی."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/ardabil/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "fandoqlu-forest-ardabil",
+          "item": "https://sarzaminaryan.ir/attraction/fandoqlu-forest-ardabil/"
+        }
+      ]
+    }
+  ]
+}

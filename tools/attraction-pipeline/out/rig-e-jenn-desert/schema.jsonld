@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/rig-e-jenn-desert/#place",
+      "name": "کویر ریگ جن",
+      "url": "https://sarzaminaryan.ir/attraction/rig-e-jenn-desert/",
+      "description": "کویر ریگ جن؛ بزرگ‌ترین تپه‌های ماسه‌ای ایران در سمنان؛ راهنمای مسیر، تورهای کویرگردی، بهترین زمان و نکات ایمنی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#686"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "سمنان، گرمسار، کویر ریگ جن",
+        "addressCountry": "IR"
+      },
+      "openingHours": "با تور و مجوز محیط‌زیست",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/semnan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "rig-e-jenn-desert",
+          "item": "https://sarzaminaryan.ir/attraction/rig-e-jenn-desert/"
+        }
+      ]
+    }
+  ]
+}

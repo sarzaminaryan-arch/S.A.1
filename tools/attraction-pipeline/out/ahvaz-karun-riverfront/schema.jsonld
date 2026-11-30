@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/ahvaz-karun-riverfront/#place",
+      "name": "ساحلی اهواز",
+      "url": "https://sarzaminaryan.ir/attraction/ahvaz-karun-riverfront/",
+      "description": "راهنمای ساحل رودخانهٔ کارون در اهواز: مسیر پیاده‌روی، پارک ساحلی، پل‌ها، آلاچیق، رستوران و نکات عکاسی و ایمنی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#271"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان خوزستان، اهواز، بلوار ساحلی شرقی و غربی رودخانهٔ کارون",
+        "addressCountry": "IR"
+      },
+      "openingHours": "۲۴ ساعته (فضای عمومی)",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 31.321,
+        "longitude": 48.668
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/ahvaz-karun-riverfront/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ساحلی اهواز کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در امتداد رودخانهٔ کارون از پل سفید تا پل جزیره و پارک لاله؛ در هر دو سمت شرقی و غربی کارون بلوار و پارک ساحلی ساخته شده است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین وقت پیاده‌روی در ساحلی اهواز چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "غروب و شب‌های بهار و پاییز؛ در تابستان فقط پس از غروب آفتاب بروید؛ نورپردازی کارون در شب وجههٔ ویژه‌ای دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا ساحلی اهواز امکانات دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ نیمکت، آلاچیق، فضای پیک‌نیک، رستوران و کافه‌های ساحلی، سرویس بهداشتی در نقاط اصلی و پارکینگ محدود در حاشیهٔ بلوار هست."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "کارون در همهٔ سال پرآب است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "متأسفانه در سال‌های اخیر در برخی فصول آب کارون کاهش داشته؛ قبل از رفتن وضعیت آب را از محلی‌ها یا تصاویر زنده همان‌روز ببینید."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/khuzestan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ahvaz-karun-riverfront",
+          "item": "https://sarzaminaryan.ir/attraction/ahvaz-karun-riverfront/"
+        }
+      ]
+    }
+  ]
+}

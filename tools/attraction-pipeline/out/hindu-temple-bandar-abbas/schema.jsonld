@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/hindu-temple-bandar-abbas/#place",
+      "name": "معبد هندوها بندرعباس",
+      "url": "https://sarzaminaryan.ir/attraction/hindu-temple-bandar-abbas/",
+      "description": "راهنمای معبد هندوها: تاریخچهٔ جامعهٔ هندی بندرعباس، معماری اندرونی، مسیر دسترسی، آداب بازدید و نکات عکاسی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#1885"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان هرمزگان، بندرعباس، بلوار امام خمینی (ره)، نزدیکی بازار قدیم",
+        "addressCountry": "IR"
+      },
+      "openingHours": "محوطه بیرونی همه‌روزه قابل دیدن است؛ بازدید داخلی وابسته به برنامهٔ میراث",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 27.184,
+        "longitude": 56.283
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/hindu-temple-bandar-abbas/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "معبد هندوها کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بندرعباس، بلوار امام خمینی، نزدیکی بازار قدیم؛ تاکسی‌های «محلهٔ هندوها» شما را می‌رسانند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چند ساله است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بنای اواخر دوره قاجار؛ حدود ۱۸۸۸ میلادی (حدود ۱۳۰ سال)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ورودی دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "محوطهٔ بیرونی رایگان است؛ بازدید داخل اگر باز باشد یا تور میراث فرهنگی باشد هزینهٔ جدا دارد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "برای چه کسانی جذاب است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "علاقه‌مندان به معماری مذهبی، عکاسی و تاریخ تجارت هند-ایران."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/hormozgan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "hindu-temple-bandar-abbas",
+          "item": "https://sarzaminaryan.ir/attraction/hindu-temple-bandar-abbas/"
+        }
+      ]
+    }
+  ]
+}

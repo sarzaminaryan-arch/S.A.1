@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/kariz-underground-city-kish/#place",
+      "name": "شهر زیرزمینی کاریز",
+      "url": "https://sarzaminaryan.ir/attraction/kariz-underground-city-kish/",
+      "description": "راهنمای کاریز کیش: قدمت قنات، سالن‌های مرجانی، موزه و گالری، بلیط، مسیر دسترسی و نکات بازدید زیرزمینی.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان هرمزگان، جزیرهٔ کیش، میدان امیر کبیر، بلوار فردوسی، مجموعه کاریز",
+        "addressCountry": "IR"
+      },
+      "openingHours": "تقریباً همه‌روزه؛ صبح تا شب (مدام تغییر می‌کند؛ همان‌روز تأیید بگیرید)",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 26.519,
+        "longitude": 53.998
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/kariz-underground-city-kish/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "کاریز چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "مجموعهٔ زیرزمینی کیش با سالن‌هایی با سقف مرجانی و قنات کهن؛ حدود ۱۶ متر زیر سطح زمین ساخته شده است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "قدمت کاریز چقدر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "هستهٔ آن به قنات باستانی و دورهٔ هخامنشی تا ساسانی برمی‌گردد (حدود ۲۵۰۰ سال)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بلیط دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ ورودی مجموعه بلیط دارد و قیمت‌ها متغیرند؛ همان‌روز بپرسید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "تابستان برویم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ زیر زمین همیشه خنک است و فرار خوبی از گرمای کیش است."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/hormozgan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "kariz-underground-city-kish",
+          "item": "https://sarzaminaryan.ir/attraction/kariz-underground-city-kish/"
+        }
+      ]
+    }
+  ]
+}

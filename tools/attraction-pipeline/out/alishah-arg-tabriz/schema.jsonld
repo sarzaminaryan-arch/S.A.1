@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/alishah-arg-tabriz/#place",
+      "name": "ارگ علیشاه تبریز",
+      "url": "https://sarzaminaryan.ir/attraction/alishah-arg-tabriz/",
+      "description": "راهنمای ارگ علیشاه تبریز: مسجد آغاز قرن ۸ قمری به‌دست تاج‌الدین علیشاه وزیر غازان‌خان، مسیر، ساعت بازدید، رایگان و نکات بازدید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#100"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "تبریز، خیابان امام خمینی، ضلع جنوبی خیابان امام، کوچه ارگ (سازهٔ ارگ علیشاه)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه ۹:۳۰ تا قبل از غروب آفتاب",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.0743,
+        "longitude": 46.3005
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/alishah-arg-tabriz/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ارگ علیشاه کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تبریز، خیابان امام خمینی، ضلع جنوبی خیابان امام، کوچه ارگ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ورودی ارگ علیشاه رایگان است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ ورود رایگان و همه‌روزه از ۹:۳۰ تا قبل از غروب آفتاب امکان‌پذیر است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ارگ علیشاه چه دوره‌ای است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "قرن ۸ هجری قمری؛ مسجدی که به‌فرمان تاج‌الدین علیشاه وزیر اعظم غازان‌خان ساخته شد."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چرا به آن ارگ می‌گویند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بعدها بخش‌های بازماندهٔ مسجد به‌عنوان مقر حکومتی و دژ شهر استفاده شد و نام ارگ گرفت."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/east-azerbaijan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "alishah-arg-tabriz",
+          "item": "https://sarzaminaryan.ir/attraction/alishah-arg-tabriz/"
+        }
+      ]
+    }
+  ]
+}

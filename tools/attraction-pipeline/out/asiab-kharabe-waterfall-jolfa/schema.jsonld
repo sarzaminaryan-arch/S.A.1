@@ -1,0 +1,82 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/asiab-kharabe-waterfall-jolfa/#place",
+      "name": "آبشار آسیاب خرابه",
+      "url": "https://sarzaminaryan.ir/attraction/asiab-kharabe-waterfall-jolfa/",
+      "description": "راهنمای آبشار آسیاب خرابه جلفا: دسترسی از تبریز و جلفا، امکانات (آلاچیق، باربیکیو، پارکینگ، بوفه)، نظرات مردم و بهترین فصل بازدید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#105"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "آذربایجان شرقی، جلفا، جادهٔ آسیاب خرابه (حدود ۸ کیلومتر فرعی پس از جادهٔ اصلی)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "دسترسی آزاد؛ بهترین بازدید روزانه",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.8583,
+        "longitude": 45.8568
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/asiab-kharabe-waterfall-jolfa/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "آبشار آسیاب خرابه کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "حدود ۳۰ کیلومتری شرق جلفا، نزدیک روستای منجن‌آباد؛ ۲۰ کیلومتر آسفالت + ۷–۸ کیلومتر جادهٔ خاکی."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "فاصله از تبریز چقدر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "حدود ۱۴۰ تا ۱۶۶ کیلومتر بسته به مسیر (حدود ۲ تا ۲٫۵ ساعت)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چه امکاناتی دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "سرویس بهداشتی، پارکینگ، آلاچیق، باربیکیو، بوفه و دکهٔ اغذیه‌فروشی و مهمان‌سرا/رستوران در نزدیکی آن."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/east-azerbaijan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "asiab-kharabe-waterfall-jolfa",
+          "item": "https://sarzaminaryan.ir/attraction/asiab-kharabe-waterfall-jolfa/"
+        }
+      ]
+    }
+  ]
+}

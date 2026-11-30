@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/bagh-golshan-tabas/#place",
+      "name": "باغ گلشن طبس",
+      "url": "https://sarzaminaryan.ir/attraction/bagh-golshan-tabas/",
+      "description": "باغ گلشن طبس؛ باغی نزدیک هفت هکتار با پلان مربع، عمارت سردر دوطبقه و حوض سه‌فواره، ثبت ملی ۱۳۵۵. تاریخچه، معماری، آدرس و نکات بازدید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#242"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "خراسان جنوبی، طبس، نزدیک میدان امام خمینی",
+        "addressCountry": "IR"
+      },
+      "openingHours": "ساعات بازدید متغیر است؛ ساعت را همان‌روز از گیشه بپرسید",
+      "isAccessibleForFree": false,
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/south-khorasan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "bagh-golshan-tabas",
+          "item": "https://sarzaminaryan.ir/attraction/bagh-golshan-tabas/"
+        }
+      ]
+    }
+  ]
+}

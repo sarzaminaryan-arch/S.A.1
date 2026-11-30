@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/abadan-tah-lenji-market/#place",
+      "name": "بازار ته لنجی آبادان",
+      "url": "https://sarzaminaryan.ir/attraction/abadan-tah-lenji-market/",
+      "description": "راهنمای بازار ته لنجی آبادان: آدرس، ساعت کار، نقد مردم، کالای وارداتی بدون گمرک، مسجد رنگونی‌ها در نزدیکی و نکات خرید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#269"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "استان خوزستان، آبادان، خیابان کارگر، خیابان رازی، بازار ته لنجی (نزدیک منطقهٔ آزاد اروند)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "همه‌روزه از عصر تا نیمه‌شب (بیشتر مغازه‌ها از عصر باز می‌شوند)",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.339,
+        "longitude": 48.303
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/abadan-tah-lenji-market/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "بازار ته لنجی آبادان کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "آبادان، خیابان کارگر، خیابان رازی؛ در محدودهٔ منطقهٔ آزاد اروند و نزدیک اروندرود و مسجد رنگونی‌ها."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بازار ته لنجی چه می‌فروشد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "کالاهای وارداتی بدون گمرک (چینی، غیراصل و مارک‌های غیر اصل): پوشاک، پارچه، لوازم‌التحریر، خوراکی، ادویه، کیف و کفش؛ بیشتر کالاها ارزان‌تر از سطح شهرند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "بهترین وقت بازار چیست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "عصرها تا نیمه‌شب؛ مغازه‌ها از عصر باز می‌شوند و شب‌ها بسیار شلوغ می‌شود؛ صبح‌ها خلوت‌تر است."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا ارزان است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله، معمولاً؛ ولی با افزایش قیمت ارز، گرانی به این بازار هم رسیده؛ قیمت را بپرسید و چانه بزنید؛ «ته لنجی» یعنی کالای بدون گمرک، نه لزوماً اصل."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/khuzestan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "abadan-tah-lenji-market",
+          "item": "https://sarzaminaryan.ir/attraction/abadan-tah-lenji-market/"
+        }
+      ]
+    }
+  ]
+}
