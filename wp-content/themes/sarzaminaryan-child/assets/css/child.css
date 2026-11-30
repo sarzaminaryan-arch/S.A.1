@@ -9415,3 +9415,167 @@ body.sa-2026 .site-header .menu-toggle {
 		line-height: 1.5;
 	}
 }
+
+/* ==========================================================================
+   v2.28.0 — PROVINCE TICKER (نوار خبری استان‌های ایران)
+   --------------------------------------------------------------------------
+   نوار باریکِ بالای هدر، مثل تیکرِ شبکه‌های خبری: فقط نام استان‌ها، بدون
+   پیوند، حرکتِ یکنواخت از راست به چپ، حلقهٔ بی‌درز.
+   • move: فقط transform (بدون layout، بدون JS) → بدون جابه‌جایی محتوا (CLS=0)
+   • RTL: ترک direction:ltr است تا علامتِ translateX درست بماند و هر آیتم
+     direction:rtl تا متن فارسی درست خوانده شود؛ در نتیجه حرکت به چپ = ورود
+     از لبهٔ راست.
+   • ارتفاع از پیش رزرو شده (۲.۲۵rem) → هیچ جهشِ چیدمانی.
+   ========================================================================== */
+
+.province-ticker {
+	--ticker-duration: 75s;
+	--ticker-height: 2.25rem;
+	--ticker-bg: rgb(var(--sa-brand-dark, 21 94 117));
+	--ticker-ink: #ffffff;
+	--ticker-ink-soft: rgba(255, 255, 255, 0.62);
+	--ticker-sep: rgba(255, 255, 255, 0.34);
+
+	position: relative;
+	z-index: 60; /* بالاتر از هدرِ چسبان (z-50) ولی زیر ادمین‌بار */
+	display: flex;
+	align-items: center;
+	block-size: var(--ticker-height);
+	min-block-size: var(--ticker-height);
+	max-block-size: var(--ticker-height);
+	overflow: hidden;
+	background: var(--ticker-bg);
+	color: var(--ticker-ink);
+	font-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0;
+	text-transform: none;
+	/* محوِ نرمِ لبه‌ها (RTL/LTR یکسان) */
+	-webkit-mask-image: linear-gradient(90deg, transparent 0, #000 2.5rem, #000 calc(100% - 2.5rem), transparent 100%);
+	mask-image: linear-gradient(90deg, transparent 0, #000 2.5rem, #000 calc(100% - 2.5rem), transparent 100%);
+}
+
+/* روبانِ تزئینیِ نازک زیر نوار، هم‌رنگ پالت سایت */
+.province-ticker::after {
+	content: "";
+	position: absolute;
+	inset-block-end: 0;
+	inset-inline: 0;
+	block-size: 2px;
+	background: linear-gradient(90deg, rgba(var(--sa-accent, 194 65 12), 0.9), transparent 55%);
+	opacity: 0.55;
+	pointer-events: none;
+}
+
+.province-ticker__track {
+	display: flex;
+	align-items: center;
+	flex-wrap: nowrap;
+	inline-size: max-content;
+	min-inline-size: max-content;
+	direction: ltr;
+	will-change: transform;
+	animation: sa-ticker-slide var(--ticker-duration) linear infinite;
+}
+
+.province-ticker__list {
+	display: flex;
+	align-items: center;
+	flex-wrap: nowrap;
+	gap: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	direction: ltr;
+}
+
+.province-ticker__item {
+	display: inline-flex;
+	align-items: center;
+	direction: rtl;
+	unicode-bidi: isolate;
+	white-space: nowrap;
+	padding-inline: 0.9rem;
+}
+
+/* جداکنندهٔ کوچکِ تزئینی بین نام‌ها (فقط برای چشم) */
+.province-ticker__item::after {
+	content: "";
+	display: inline-block;
+	inline-size: 4px;
+	block-size: 4px;
+	margin-inline-start: 1.15rem;
+	border-radius: 50%;
+	background: var(--ticker-sep);
+	transform: rotate(45deg);
+	flex: 0 0 auto;
+}
+
+/* حرکتِ یکنواخت: نصفِ عرضِ ترک (کپی دوم دقیقاً جای کپی اول را می‌گیرد) */
+@keyframes sa-ticker-slide {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+	to {
+		transform: translate3d(-50%, 0, 0);
+	}
+}
+
+/* توقف روی هاور و فوکوس (خواندنِ راحت) */
+.province-ticker:hover .province-ticker__track,
+.province-ticker:focus-within .province-ticker__track {
+	animation-play-state: paused;
+}
+
+/* در حالتِ کاهش حرکت: بی‌حرکت ولی خوانا و قابلِ اسکرول */
+@media (prefers-reduced-motion: reduce) {
+	.province-ticker {
+		overflow-x: auto;
+		overflow-y: hidden;
+		scrollbar-width: thin;
+		overscroll-behavior-inline: contain;
+		-webkit-mask-image: none;
+		mask-image: none;
+	}
+
+	.province-ticker__track {
+		animation: none;
+		will-change: auto;
+	}
+
+	/* کپیِ دوم در حالت ساکن لازم نیست */
+	.province-ticker__list[aria-hidden="true"] {
+		display: none;
+	}
+}
+
+/* موبایل: کمی جمع‌وجورتر، همان ارتفاع (بدون جهش) */
+@media (max-width: 40rem) {
+	.province-ticker {
+		--ticker-height: 2rem;
+		--ticker-duration: 60s;
+		font-size: 0.75rem;
+	}
+
+	.province-ticker__item {
+		padding-inline: 0.65rem;
+	}
+
+	.province-ticker__item::after {
+		margin-inline-start: 0.8rem;
+	}
+}
+
+/* ادمین‌بارِ وردپرس: نوار زیرِ آن شروع شود، نه پشتش (۳۲px دسکتاپ، ۴۶px موبایل) */
+body.admin-bar .province-ticker {
+	position: relative;
+	inset-block-start: auto;
+}
+
+/* چاپ: نوار لازم نیست */
+@media print {
+	.province-ticker {
+		display: none !important;
+	}
+}
