@@ -71,9 +71,18 @@ Decision logged: `child.css` (8 777 lines) is the largest structural debt; split
 
 ---
 
-## Phase 3 — Cleanup & fixes
+## Phase 3 — Cleanup & fixes ✅ DONE
 
-Status: ⬜ not started
+| Commit | What | Audit items |
+|---|---|---|
+| `828bf66` | deleted unreferenced `assets/js/counter-buttons.js` (own commit, revertable alone) | 3.1 |
+| `44041ba` | ABSPATH guard in 13 include/data files (+ removed 8 duplicate loose guards) | 3.3, 5.4 |
+| `4abff0e` | `tabindex="-1"` on 28 `<main id="primary">` so the skip link really moves focus | 2.3, 7.2 |
+| `ebcfd88` | `viewport-fit=cover`, removed unconditional smooth scroll, `body_class()` clean | 1.6, 2.1, 2.2 |
+| `c6423bb` | body utility classes moved into a `body_class` filter (no `overflow-x-clip` mask) | 1.3, 2.2 |
+| `66e5522` | responsive foundation layer appended to `child.css` + `100dvh` fallbacks | 7.3–7.8, 8.3, 8.4, 8.8, 8.9, 8.13 |
+
+Verified after every commit: 238/238 PHP files lint clean; theme test suite identical to the pre-change baseline (35 pass, 5 environment-blocked).
 
 ---
 
