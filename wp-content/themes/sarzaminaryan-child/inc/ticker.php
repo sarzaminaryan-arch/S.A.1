@@ -47,6 +47,38 @@ function sa_province_ticker_enabled() {
 }
 
 /**
+ * Enqueue the tiny loop helper (measured shift, pause off-screen, cleanup).
+ *
+ * The ticker is fully readable and moving with CSS alone; this script exists
+ * only to replace the CSS `-50%` guess with the measured width of one list, so
+ * the loop cannot hitch on a fractional pixel or a differing copy.
+ *
+ * @return void
+ */
+function sa_province_ticker_assets() {
+	if ( ! sa_province_ticker_enabled() ) {
+		return;
+	}
+
+	$path = SA_CHILD_DIR . 'assets/js/ticker.js';
+	if ( ! file_exists( $path ) ) {
+		return;
+	}
+
+	wp_enqueue_script(
+		'sarzaminaryan-ticker',
+		SA_CHILD_URI . 'assets/js/ticker.js',
+		array(),
+		(string) filemtime( $path ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'sa_province_ticker_assets', 20 );
+
+/**
  * Print the province ticker right after `<body>` opens.
  *
  * @return void

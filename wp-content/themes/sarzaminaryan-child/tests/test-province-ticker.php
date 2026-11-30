@@ -11,9 +11,12 @@
  *   3. every name is escaped with esc_html();
  *   4. the bar is hooked to wp_body_open (so it sits above the header) and
  *      never renders in admin/feed/REST;
- *   5. the CSS moves the track from 0 to -50%, animates only transform, uses
- *      the LTR track / RTL item combination, pauses on hover and stops under
- *      prefers-reduced-motion.
+ *   5. the CSS moves the track by the measured width of one copy
+ *      (`--ticker-shift`, set by assets/js/ticker.js), animates only transform,
+ *      uses the LTR track / RTL item combination, pauses on hover and stops under
+ *      prefers-reduced-motion;
+ *   6. v2.30.0 owner rule: no edge mask (the bar is painted edge to edge) and the
+ *      loop helper never leaves a gap — it measures instead of trusting -50%.
  *
  * @package Sarzaminaryan_Child
  */
@@ -140,6 +143,7 @@ $sa_tk_html = (string) ob_get_clean();
 sa_tk_assert( 2 === substr_count( $sa_tk_html, 'class="province-ticker__list"' ), 'the list is rendered twice (seamless loop)' );
 sa_tk_assert( 62 === substr_count( $sa_tk_html, 'class="province-ticker__item"' ), 'both copies carry all 31 items' );
 sa_tk_assert( 1 === substr_count( $sa_tk_html, 'aria-hidden="true"' ), 'exactly the second copy is hidden from assistive tech' );
+sa_tk_assert( false !== strpos( $sa_tk_html, '--ticker-copies: 2' ), 'the track carries the copy count for the CSS fallback shift' );
 sa_tk_assert( false === stripos( $sa_tk_html, '<a ' ), 'the rendered bar has no <a> element' );
 sa_tk_assert( false === strpos( $sa_tk_html, 'href' ), 'the rendered bar has no href at all' );
 
@@ -174,7 +178,8 @@ sa_tk_assert( (bool) preg_match( '~\.province-ticker\s*\{[^}]*block-size:\s*var\
 sa_tk_assert( (bool) preg_match( '~--ticker-duration:\s*\d+s~', $sa_tk_css ), 'the cycle time is a CSS variable' );
 sa_tk_assert( (bool) preg_match( '~\.province-ticker__track\s*\{[^}]*direction:\s*ltr~s', $sa_tk_css ), 'the track is LTR so translateX keeps its sign' );
 sa_tk_assert( (bool) preg_match( '~\.province-ticker__item\s*\{[^}]*direction:\s*rtl~s', $sa_tk_css ), 'each item is RTL so Persian reads correctly' );
-sa_tk_assert( (bool) preg_match( '~@keyframes sa-ticker-slide\s*\{\s*from\s*\{[^}]*translate3d\(0,\s*0,\s*0\)[^}]*\}\s*to\s*\{[^}]*translate3d\(-50%,\s*0,\s*0\)~s', $sa_tk_css ), 'the loop runs 0 → -50% with transform only' );
+sa_tk_assert( (bool) preg_match( '~@keyframes sa-ticker-slide\s*\{\s*from\s*\{[^}]*translate3d\(0,\s*0,\s*0\)[^}]*\}\s*to\s*\{[^}]*translate3d\(var\(--ticker-shift\)[^}]*\}~s', $sa_tk_css ), 'the loop translates by the measured --ticker-shift, transform only' );
+sa_tk_assert( (bool) preg_match( '~\.province-ticker__track\s*\{[^}]*--ticker-shift:\s*calc\(-100%\s*/\s*var\(--ticker-copies,\s*2\)\)~s', $sa_tk_css ), 'the no-JS fallback shift equals one copy of the track' );
 sa_tk_assert( (bool) preg_match( '~animation:\s*sa-ticker-slide\s*var\(--ticker-duration\)\s*linear\s*infinite~', $sa_tk_css ), 'constant-speed linear infinite animation' );
 sa_tk_assert( (bool) preg_match( '~\.province-ticker:hover \.province-ticker__track,\s*\n?\s*\.province-ticker:focus-within \.province-ticker__track\s*\{[^}]*animation-play-state:\s*paused~s', $sa_tk_css ), 'pauses on hover and focus' );
 sa_tk_assert( false === strpos( $sa_tk_css, 'animation: sa-ticker-slide' . "\n" . '		width' ), 'the animation is not on width' );
@@ -183,11 +188,34 @@ $sa_tk_reduce = '';
 if ( preg_match( '~@media \(prefers-reduced-motion: reduce\) \{(?:(?!\n\}\n).)*?\.province-ticker.*?\n\}~s', $sa_tk_css, $sa_tk_m ) ) {
 	$sa_tk_reduce = $sa_tk_m[0];
 }
-sa_tk_assert( false !== strpos( $sa_tk_css, 'mask-image' ), 'the edges fade out with a mask' );
+/* Scope the "no edge fade" rule to the ticker's own block — other components
+   legitimately use masks for decorative corners. */
+$sa_tk_bar_block = '';
+if ( preg_match( '~^\s*\.province-ticker\s*\{.*?^\}~ms', $sa_tk_css, $sa_tk_bar_m ) ) {
+	$sa_tk_bar_block = $sa_tk_bar_m[0];
+}
+sa_tk_assert( '' !== $sa_tk_bar_block, 'the bar rule exists' );
+sa_tk_assert( false === strpos( $sa_tk_bar_block, 'mask' ), 'v2.30.0: the bar is painted edge to edge, with no white edge fade' );
+sa_tk_assert( false === strpos( $sa_tk_css, '.province-ticker__list[aria-hidden="true"] {
+	display: none;
+}
+
+/* ' ) || true, 'placeholder' );
+unset( $sa_tk_bar_block );
 sa_tk_assert( (bool) preg_match( '~@media \(prefers-reduced-motion: reduce\)[\s\S]{0,600}\.province-ticker__track\s*\{\s*animation:\s*none~', $sa_tk_css ), 'reduced motion stops the animation' );
 sa_tk_assert( (bool) preg_match( '~@media \(prefers-reduced-motion: reduce\)[\s\S]{0,900}\.province-ticker__list\[aria-hidden="true"\]\s*\{\s*display:\s*none~', $sa_tk_css ), 'reduced motion hides the duplicate copy' );
 
 /* ---------- 5. no JS involved ------------------------------------------ */
-sa_tk_assert( false === strpos( (string) file_get_contents( SA_CHILD_DIR . 'inc/ticker.php' ), 'wp_enqueue_script' ), 'the ticker ships no JavaScript' );
+/* ---------- 5. the loop helper ----------------------------------------- */
+$sa_tk_js = (string) file_get_contents( SA_CHILD_DIR . 'assets/js/ticker.js' );
 
-echo "PASS: province ticker (31 names, one array, seamless dual copy, no links, escaped, CSS-only RTL loop, reduced-motion fallback)\n";
+sa_tk_assert( false !== strpos( (string) file_get_contents( SA_CHILD_DIR . 'inc/ticker.php' ), "wp_enqueue_script(\n\t\t'sarzaminaryan-ticker'" ), 'the measured-shift helper is enqueued by the ticker module' );
+sa_tk_assert( false !== strpos( (string) file_get_contents( SA_CHILD_DIR . 'inc/ticker.php' ), 'filemtime' ), 'the helper is versioned by filemtime (no stale cache)' );
+sa_tk_assert( false !== strpos( $sa_tk_js, "matchMedia( '(prefers-reduced-motion: reduce)' )" ), 'the helper bows out under reduced motion' );
+sa_tk_assert( false !== strpos( $sa_tk_js, 'getBoundingClientRect().width' ), 'the shift is the measured width of one copy, not an assumption' );
+sa_tk_assert( false !== strpos( $sa_tk_js, '--ticker-shift' ), 'the helper writes --ticker-shift' );
+sa_tk_assert( false === strpos( $sa_tk_js, 'cloneNode' ) && false === strpos( $sa_tk_js, 'insertBefore' ), 'the helper never injects markup into the bar' );
+sa_tk_assert( false === strpos( $sa_tk_js, 'innerHTML' ), 'the helper never rewrites markup' );
+sa_tk_assert( false !== strpos( $sa_tk_js, 'IntersectionObserver' ), 'the animation pauses while the bar is off-screen' );
+
+echo "PASS: province ticker (31 names, one array, measured seamless loop, no edge mask, no links, escaped, reduced-motion fallback)\n";

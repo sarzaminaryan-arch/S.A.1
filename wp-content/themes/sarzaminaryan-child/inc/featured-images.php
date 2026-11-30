@@ -12,10 +12,10 @@
  *    نمایش داده نمی‌شود (قالب به فایل زندهٔ روی سرور نگاه می‌کند، نه فقط به
  *    شناسهٔ پیوست).
  *
- *    v2.18.16 — «دیدنی‌ها» از همین قاعده جدا شدند: تصویر شاخص هر دیدنی فقط
- *    داخل بدنهٔ همان مقاله نشان داده می‌شود (کلید مستقل
- *    «sa_show_attraction_image»، پیش‌فرض روشن) و در هیچ محل دیگری — کارت‌های
- *    فهرست، آرشیو، صفحهٔ اصلی، شناسنامهٔ بالای صفحه — دیده نمی‌شود.
+ *    v2.30.0 (دستور مالک) — «دیدنی‌ها» از این قاعده کاملاً بیرون آمدند: تصویر
+ *    شاخص هر دیدنی همه‌جا نمایش داده می‌شود (کارت، آرشیو، صفحهٔ اصلی، هیرو و
+ *    بدنهٔ همان مقاله) و پیش‌فرضِ کلید مستقلشان روشن است. دلیل: نقطهٔ قوت
+ *    دیدنی‌ها همان عکس است و پیش‌فرضِ خاموش، سایت را بی‌تصویر می‌کرد.
  *    v2.22.70 — «استان‌ها» هم قاعدهٔ جدا گرفتند (درخواست مالک): تصویر شاخص هر
  *    استان فقط در صفحهٔ خودِ همان استان، اول صفحه و بالای «شناسنامهٔ استان»
  *    نمایش داده می‌شود (کلید مستقل «sa_show_province_image»، پیش‌فرض روشن) و
@@ -66,9 +66,10 @@ function sa_featured_images_visible( $context = '' ) {
  * @return bool
  */
 function sa_attraction_images_visible() {
-	$show = (bool) get_theme_mod( 'sa_show_attraction_image', false );
+	// v2.30.0 (دستور مالک): پیش‌فرض روشن — تصویر شاخص دیدنی‌ها همه‌جا دیده شود.
+	$show = (bool) get_theme_mod( 'sa_show_attraction_image', true );
 	/**
-	 * نمایش تصویر شاخص «دیدنی‌ها» داخل مقاله (پیش‌فرض خاموش — v2.19.1).
+	 * نمایش تصویر شاخص «دیدنی‌ها» (پیش‌فرض روشن — v2.30.0).
 	 *
 	 * @param bool $show وضعیت.
 	 */
@@ -234,9 +235,13 @@ function sa_featured_image_available( $post_id = 0, $context = '' ) {
 		return false;
 	}
 	if ( sa_featured_image_is_attraction( $post_id ) ) {
-		// v2.18.16 — دیدنی‌ها: فقط داخل بدنهٔ مقاله، با کلید مستقل خودشان؛
-		// کارت‌های فهرست، آرشیو، صفحهٔ اصلی و شناسنامه تصویر شاخص نمی‌گیرند.
-		if ( sa_attraction_image_context() !== $context || ! sa_attraction_images_visible() ) {
+		/*
+		 * v2.30.0 (دستور مالک): تصویر شاخص دیدنی همه‌جا آزاد است — کارت، آرشیو،
+		 * صفحهٔ اصلی، هیرو و بدنهٔ مقاله. کلید مستقل «sa_show_attraction_image»
+		 * (پیش‌فرض روشن) می‌تواند همه را یک‌جا خاموش کند؛ کلید سراسری دیگر روی
+		 * دیدنی‌ها اعمال نمی‌شود تا روشن‌کردن عکس‌ها یک تصمیم مستقل بماند.
+		 */
+		if ( ! sa_attraction_images_visible() ) {
 			return false;
 		}
 	} elseif ( sa_featured_image_is_province( $post_id ) ) {
@@ -288,9 +293,9 @@ function sa_featured_image_guard( $html, $post_id = 0 ) {
 	}
 	$sa_render_context = isset( $GLOBALS['sa_featured_image_render_context'] ) ? (string) $GLOBALS['sa_featured_image_render_context'] : '';
 	if ( $post_id && sa_featured_image_is_attraction( $post_id ) ) {
-		// v2.18.16 — تصویر شاخص دیدنی فقط وقتی مجاز است که همان قالبِ مقاله
-		// آن را در بدنه می‌کشد؛ هر جای دیگر (کارت، آرشیو، هیرو، ابزارک) پنهان است.
-		if ( sa_attraction_image_context() !== $sa_render_context || ! sa_attraction_images_visible() ) {
+		// v2.30.0 — دیدنی‌ها از قاعدهٔ «فقط داخل بدنه» بیرون آمدند؛ تنها کلید
+		// مستقلشان می‌تواند خاموششان کند (دستور مالک).
+		if ( ! sa_attraction_images_visible() ) {
 			return '';
 		}
 	} elseif ( $post_id && sa_featured_image_is_province( $post_id ) ) {
@@ -573,4 +578,56 @@ function sa_county_featured_figure( $post_id = 0, $size = 'sa-county-cover' ) {
 		return '';
 	}
 	return '<figure class="sa-county-cover">' . $image . '</figure>';
+}
+
+/**
+ * تصویر شاخصِ «دیدنی» برای هیروی بالای صفحهٔ خودش (v2.30.0).
+ *
+ * فقط همین‌جا از `sa_get_featured_image()` استفاده می‌شود تا تصویر حتی وقتی
+ * کلید سراسری خاموش است هم بیاید (دیدنی‌ها کلید مستقل دارند). اگر تصویری
+ * نبود، آرایهٔ خالی برمی‌گردد و قالب مسیر قبلیِ خودش را می‌رود.
+ *
+ * @param int    $post_id شناسهٔ نوشته (۰ = نوشتهٔ جاری).
+ * @param string $size    اندازهٔ تصویر.
+ * @return array{url:string,width:int,height:int,alt:string,credit_html:string}
+ */
+function sa_attraction_hero_media( $post_id = 0, $size = 'full' ) {
+	$empty  = array(
+		'url'         => '',
+		'width'       => 0,
+		'height'      => 0,
+		'alt'         => '',
+		'credit_html' => '',
+	);
+	$post_id = $post_id ? absint( $post_id ) : (int) get_the_ID();
+
+	if ( ! $post_id || ! sa_featured_image_is_attraction( $post_id ) || ! sa_attraction_images_visible() ) {
+		return $empty;
+	}
+
+	$attachment_id = (int) get_post_thumbnail_id( $post_id );
+	if ( ! $attachment_id || ! sa_featured_image_available( $post_id, sa_attraction_image_context() ) ) {
+		return $empty;
+	}
+
+	$src = function_exists( 'wp_get_attachment_image_src' ) ? wp_get_attachment_image_src( $attachment_id, $size ) : false;
+	if ( ! is_array( $src ) || empty( $src[0] ) ) {
+		$src = wp_get_attachment_image_src( $attachment_id, 'large' );
+	}
+	if ( ! is_array( $src ) || empty( $src[0] ) ) {
+		return $empty;
+	}
+
+	$alt = trim( (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) );
+	if ( '' === $alt ) {
+		$alt = trim( wp_strip_all_tags( (string) get_the_title( $post_id ) ) );
+	}
+
+	return array(
+		'url'         => (string) $src[0],
+		'width'       => ! empty( $src[1] ) ? (int) $src[1] : 1200,
+		'height'      => ! empty( $src[2] ) ? (int) $src[2] : 750,
+		'alt'         => $alt,
+		'credit_html' => function_exists( 'sa_2026_attachment_credit_caption' ) ? (string) sa_2026_attachment_credit_caption( $attachment_id ) : '',
+	);
 }
