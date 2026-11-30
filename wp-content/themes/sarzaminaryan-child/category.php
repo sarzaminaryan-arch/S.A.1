@@ -22,7 +22,7 @@ if ( function_exists( 'sa_2026_render_legacy' ) && sa_2026_render_legacy( 'categ
 get_header();
 
 if ( function_exists( 'sa_2026_design_enabled' ) && ! sa_2026_design_enabled() ) {
-	echo '<main id="primary" class="site-main container sa-archive" tabindex="-1"> tabindex=\"-1\"';
+	echo '<main id="primary" class="site-main container sa-archive" tabindex="-1">';
 	if ( have_posts() ) {
 		get_template_part( 'template-parts/archive', 'entities' );
 	} else {
