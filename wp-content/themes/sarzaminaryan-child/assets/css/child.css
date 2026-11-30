@@ -9451,9 +9451,8 @@ body.sa-2026 .site-header .menu-toggle {
 	line-height: 1;
 	letter-spacing: 0;
 	text-transform: none;
-	/* محوِ نرمِ لبه‌ها (RTL/LTR یکسان) */
-	-webkit-mask-image: linear-gradient(90deg, transparent 0, #000 2.5rem, #000 calc(100% - 2.5rem), transparent 100%);
-	mask-image: linear-gradient(90deg, transparent 0, #000 2.5rem, #000 calc(100% - 2.5rem), transparent 100%);
+	/* v2.30.0 (دستور مالک): بدون ماسکِ محوِ لبه‌ها — دو طرفِ نوار کامل رنگی است.
+	   نوار از لبه تا لبه پر است؛ نام‌ها از لبهٔ راست وارد و به لبهٔ چپ خارج می‌شوند. */
 }
 
 /* روبانِ تزئینیِ نازک زیر نوار، هم‌رنگ پالت سایت */
@@ -9469,12 +9468,15 @@ body.sa-2026 .site-header .menu-toggle {
 }
 
 .province-ticker__track {
+	--ticker-shift: calc(-100% / var(--ticker-copies, 2));
+
 	display: flex;
 	align-items: center;
 	flex-wrap: nowrap;
 	inline-size: max-content;
 	min-inline-size: max-content;
 	direction: ltr;
+	/* فقط موقع رندر شدن به لایهٔ جداگانه می‌رود؛ نه همیشه. */
 	will-change: transform;
 	animation: sa-ticker-slide var(--ticker-duration) linear infinite;
 }
@@ -9499,7 +9501,9 @@ body.sa-2026 .site-header .menu-toggle {
 	padding-inline: 0.9rem;
 }
 
-/* جداکنندهٔ کوچکِ تزئینی بین نام‌ها (فقط برای چشم) */
+/* جداکنندهٔ کوچکِ تزئینی بین نام‌ها (فقط برای چشم).
+   همهٔ آیتم‌ها — از جمله آخرین نامِ هر نسخه — همین جداکننده را دارند، پس فاصلهٔ
+   محل اتصال «یزد ← آذربایجان» با فاصلهٔ بقیهٔ نام‌ها یکی است. */
 .province-ticker__item::after {
 	content: "";
 	display: inline-block;
@@ -9512,13 +9516,16 @@ body.sa-2026 .site-header .menu-toggle {
 	flex: 0 0 auto;
 }
 
-/* حرکتِ یکنواخت: نصفِ عرضِ ترک (کپی دوم دقیقاً جای کپی اول را می‌گیرد) */
+
+/* حرکتِ یکنواخت: به‌اندازهٔ عرضِ دقیقِ یک نسخه.
+   `--ticker-shift` را ticker.js از عرض واقعی لیست اول می‌گذارد (عدد صحیح پیکسل)؛
+   اگر JS نباشد، همان `-100% / copies` می‌ماند که برای نسخه‌های یکسان هم بی‌درز است. */
 @keyframes sa-ticker-slide {
 	from {
 		transform: translate3d(0, 0, 0);
 	}
 	to {
-		transform: translate3d(-50%, 0, 0);
+		transform: translate3d(var(--ticker-shift), 0, 0);
 	}
 }
 
@@ -9535,8 +9542,6 @@ body.sa-2026 .site-header .menu-toggle {
 		overflow-y: hidden;
 		scrollbar-width: thin;
 		overscroll-behavior-inline: contain;
-		-webkit-mask-image: none;
-		mask-image: none;
 	}
 
 	.province-ticker__track {
