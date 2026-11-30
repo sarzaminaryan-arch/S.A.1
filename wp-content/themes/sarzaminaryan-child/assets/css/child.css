@@ -657,7 +657,12 @@
 
 .sa-entity__layout .entry-content table {
 	width: 100%;
-	min-width: 520px;
+	/* v2.28.0 (audit 8.2): min-width:520px here forced the whole RTL document
+	   wider than a phone whenever a body table was not inside a scroller.
+	   Tables now size to their content, capped at the text column, and scroll
+	   inside .sa-table-scroll when they are genuinely wide. */
+	min-width: 0;
+	max-width: 100%;
 	border-collapse: collapse;
 	border-radius: var(--sa-radius-lg);
 	overflow: hidden;
@@ -5619,14 +5624,14 @@ small {
 	background: var(--cyber-cell-border);
 }
 
-/* Model 1: Province 4-Column Macro Matrix */
-.sa-cyber-grid--province {
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-/* Model 2: County 3-Column Administrative Matrix */
+/* Model 1: Province / Model 2: County — intrinsic column count.
+   v2.28.0 (responsive audit 8.1): these were repeat(4, …) and repeat(3, …)
+   with no breakpoint, so at 320px every identity cell was ~78px wide and long
+   Persian words escaped the card. auto-fit + minmax(min(100%, 9rem)) keeps
+   the same 4-up/3-up look on desktop and steps down by itself on phones. */
+.sa-cyber-grid--province,
 .sa-cyber-grid--county {
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
 }
 
 .sa-cyber-grid--county .sa-cyber-grid__cell--wide {
@@ -5637,17 +5642,11 @@ small {
 	grid-column: 1 / -1;
 }
 
-/* Model 3: Attraction 2-Tier Telemetry Matrix */
-.sa-cyber-grid--attraction-top {
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.sa-cyber-grid--attraction-specs {
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
+/* Model 3: Attraction 2-Tier Telemetry Matrix — same intrinsic rule. */
+.sa-cyber-grid--attraction-top,
+.sa-cyber-grid--attraction-specs,
 .sa-cyber-grid--attraction-footer {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
 }
 
 /* Individual Table Cells */
@@ -6258,7 +6257,8 @@ body.bg-lines::before {
 	background: transparent;
 }
 
-/* A bare content table has min-width:520px; never let its grid item widen the page. */
+/* Content tables used to force min-width:520px; keep the grid item at
+   min-width:0 so nothing inside it can widen the page (audit 8.2). */
 .profile-page .sa-entity__layout {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
