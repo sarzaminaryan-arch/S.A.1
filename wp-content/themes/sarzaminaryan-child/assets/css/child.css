@@ -5970,7 +5970,8 @@ small {
 body {
 	position: relative;
 	isolation: isolate;
-	min-height: 100vh;
+	min-height: 100vh; /* fallback */
+	min-height: 100dvh;
 	color: var(--text);
 	background-color: var(--bg);
 	background-image: none;
@@ -6221,7 +6222,8 @@ body.bg-lines::before {
 	--profile-link-halo: rgba(240, 63, 43, 0.28);
 	position: relative;
 	isolation: isolate;
-	min-height: 100vh;
+	min-height: 100vh; /* fallback */
+	min-height: 100dvh;
 	direction: rtl;
 	color: var(--navy-900);
 	background-color: var(--bg-reading);
@@ -8775,3 +8777,289 @@ body.sa-2026 .sa-map__frame {
 	border: 0;
 }
 
+
+/* ==========================================================================
+   v2.28.0 — FOUNDATION (responsive audit 2026-11-30)
+   --------------------------------------------------------------------------
+   یک لایهٔ پایه که پیش از هر تغییرِ ظاهری، *علتِ* سرریزِ افقی و رفتارِ RTL را
+   درست می‌کند. همهٔ قواعد با ویژگی‌های منطقی (Logical Properties) نوشته
+   شده‌اند تا در RTL و LTR یکسان کار کنند. هیچ رنگ/چیدمانِ تازه‌ای اینجا
+   ساخته نمی‌شود؛ فقط قواعدِ امنِ «هیچ‌چیز از صفحه بیرون نزند».
+   -------------------------------------------------------------------------- */
+
+/* 1) توکن‌های فاصله/اندازهٔ سیال. هر اندازه یک جزء rem دارد تا اگر کاربر
+      فونت مرورگر را بزرگ کند، متن هم بزرگ شود (هیچ vw تنها). */
+:root {
+	--space-xs: clamp(0.25rem, 0.22rem + 0.15vw, 0.375rem);
+	--space-sm: clamp(0.5rem, 0.45rem + 0.25vw, 0.75rem);
+	--space-md: clamp(0.75rem, 0.68rem + 0.35vw, 1.125rem);
+	--space-lg: clamp(1.25rem, 1.1rem + 0.75vw, 2rem);
+	--space-xl: clamp(2rem, 1.7rem + 1.5vw, 3.5rem);
+
+	--font-body: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
+	--font-small: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);
+	--font-h2: clamp(1.25rem, 1.15rem + 0.5vw, 1.625rem);
+	--font-h1: clamp(1.5rem, 1.3rem + 1vw, 2.25rem);
+
+	/* نقاطِ شکستِ مستندشده — همهٔ قواعدِ تازه فقط از همین‌ها استفاده می‌کنند. */
+	--bp-sm: 30rem;   /* 480px */
+	--bp-md: 40rem;   /* 640px — سوییچ اصلی موبایل/دسکتاپ */
+	--bp-lg: 48rem;   /* 768px */
+	--bp-xl: 64rem;   /* 1024px */
+	--bp-2xl: 80rem;  /* 1280px */
+
+	--ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--dur-fast: 150ms;
+	--dur-base: 220ms;
+	--dur-slow: 340ms;
+
+	/* حداقلِ ۴۴px برای هدفِ لمس (WCAG 2.5.8). */
+	--tap-min: 2.75rem;
+}
+
+/* 2) جایگزینِ overflow-x-clipِ داخلِ body_class: فقط یک تورِ ایمنی، نه راه‌حل.
+      علت‌های واقعی در بخش‌های ۸ و «RESPONSIVE FIXES» برطرف شده‌اند. */
+body {
+	overflow-x: clip;
+	overflow-wrap: break-word;
+}
+
+/* 3) رسانه‌ها هرگز از قاب بیرون نزنند. */
+img,
+video,
+canvas,
+iframe,
+embed,
+object {
+	max-width: 100%;
+}
+
+img,
+video,
+iframe,
+embed,
+object {
+	height: auto;
+}
+
+/* آیکون‌های SVG درون‌خطی ابعادشان را از کلاس‌های h-/w- می‌گیرند و باید همان‌طور
+   بمانند؛ فقط یک سقفِ ایمنی می‌گیرند. */
+svg {
+	max-width: 100%;
+}
+
+/* نقشه/ویدئوی درون‌متنی: نسبتِ ثابت، بدون پرشِ چیدمان. */
+.sa-map__embed,
+.entry-content iframe,
+.sa-2026-prose iframe,
+.wp-block-embed__wrapper {
+	aspect-ratio: 16 / 9;
+}
+
+/* 4) فرزندانِ flex/grid که می‌توانند سرریز کنند. */
+.sa-2026 main,
+.sa-2026 .grid > *,
+.sa-2026 .flex > *,
+.sa-2026 .sa-cyber-grid > * {
+	min-width: 0;
+}
+
+/* 5) متنِ بلندِ فارسی و URL‌های بلند. «anywhere» فقط در جاهای لازم. */
+.sa-2026-prose,
+.sa-2026-prose p,
+.sa-2026-prose li {
+	overflow-wrap: break-word;
+}
+
+.sa-2026-prose a,
+.sa-2026-prose td,
+.sa-2026-prose th,
+.sa-2026-prose code,
+.sa-footnotes__item {
+	overflow-wrap: anywhere;
+}
+
+pre,
+code,
+kbd,
+samp {
+	white-space: pre-wrap;
+	overflow-x: auto;
+	max-width: 100%;
+}
+
+/* 6) تایپوگرافیِ فارسی: بدون letter-spacing و بدون text-transform روی متن فارسی. */
+.sa-2026-prose,
+.sa-2026-prose p,
+.sa-2026-prose li,
+.sa-2026-prose h1,
+.sa-2026-prose h2,
+.sa-2026-prose h3,
+.sa-2026-prose h4 {
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.sa-2026-prose p {
+	line-height: 1.85;
+	text-wrap: pretty;
+}
+
+.sa-2026-prose h1,
+.sa-2026-prose h2,
+.sa-2026-prose h3,
+h1,
+h2,
+h3 {
+	line-height: 1.4;
+	text-wrap: balance;
+}
+
+/* 7) اسکرولِ نرم فقط وقتی کاربر مخالفت نکرده باشد. والد این را بی‌قید می‌دهد. */
+@media (prefers-reduced-motion: no-preference) {
+	html:focus-within {
+		scroll-behavior: smooth;
+	}
+}
+
+/* 8) پرش به محتوا: لینک باید دیده شود و فوکوس واقعاً جابه‌جا شود. */
+.skip-link {
+	position: fixed;
+	inset-block-start: 0.5rem;
+	inset-inline-start: 0.5rem;
+	z-index: 100000;
+	padding: 0.75rem 1.125rem;
+	border-radius: 0.75rem;
+	background: var(--color-primary, #1e2f47);
+	color: #fff;
+	font-size: 0.9375rem;
+	font-weight: 700;
+	text-decoration: none;
+	transform: translateY(-200%);
+	transition: transform var(--dur-fast) var(--ease-out-soft);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+	transform: translateY(0);
+	color: #fff;
+	text-decoration: none;
+	box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85), 0 12px 26px rgba(15, 23, 42, 0.35);
+}
+
+/* خودِ ناحیهٔ محتوا هم قابلِ فوکوس است تا کلیدِ Tab از سرِ صفحه شروع کند. */
+main#primary:focus {
+	outline: none;
+}
+
+/* 9) هدفِ لمس ۴۴×۴۴ برای کنترل‌های هدر (۴۰px بودند). */
+.sa-hf-searchbtn,
+.sa-site-header [data-sa-toggle-nav] {
+	min-width: var(--tap-min);
+	min-height: var(--tap-min);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* 10) حلقهٔ فوکوسِ قابلِ‌دیدن برای کنترل‌هایی که Tailwind دورشان را حذف کرده بود. */
+.sa-hf-searchbtn:focus-visible,
+.sa-site-header [data-sa-toggle-nav]:focus-visible,
+.sa-hf-search__submit:focus-visible,
+.sa-hf-search__input:focus-visible,
+.sa-2026 a:focus-visible,
+.sa-2026 button:focus-visible,
+.sa-2026 summary:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+	border-radius: 0.5rem;
+}
+
+.sa-hf-searchbtn:focus-visible,
+.sa-site-header [data-sa-toggle-nav]:focus-visible {
+	outline: 2px solid var(--sa-brand, #1e2f47);
+	outline-offset: 2px;
+}
+
+/* 11) فرم‌های کوچک: زیر ۱۶px، iOS صحفه را زوم می‌کند و صفحه سرریز می‌شود. */
+@media (max-width: 40rem) {
+	.sa-2026 input:not([type="checkbox"]):not([type="radio"]),
+	.sa-2026 select,
+	.sa-2026 textarea,
+	.sa-hf-search__input {
+		font-size: 1rem;
+		max-width: 100%;
+	}
+
+	.sa-2026 input,
+	.sa-2026 select,
+	.sa-2026 textarea {
+		font-family: inherit;
+	}
+}
+
+/* 12) پنل جستجوی هدر: در عرضِ کم، دکمه زیرِ فیلد برود، نه بیرونِ قاب. */
+.sa-hf-search__form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.sa-hf-search__input {
+	flex: 1 1 12rem;
+	min-width: 0;
+}
+
+.sa-hf-search__submit {
+	flex: 0 1 auto;
+	min-height: var(--tap-min);
+}
+
+@media (max-width: 25rem) {
+	.sa-hf-search__submit {
+		flex: 1 1 100%;
+	}
+}
+
+/* 13) نوارِ ردیفِ دکمه‌های هیرو صفحهٔ اول: زیر ۴۰۰px دکمه تمام‌عرض شود
+       تا متنِ پنج‌کلمه‌ایِ «جست‌وجو در دانشنامه» صفحه را پهن نکند. */
+.sa-2026 form[data-sa-search-form] > div {
+	flex-wrap: wrap;
+}
+
+@media (max-width: 25rem) {
+	.sa-2026 form[data-sa-search-form] button[type="submit"] {
+		flex: 1 1 100%;
+		width: 100%;
+	}
+}
+
+/* 14) نوارهای مینیمال/زیرمنو: اسکرولِ افقیِ درونی، بدون دزدیِ سوایپِ عمودی. */
+.sa-subnav__list,
+.sa-provinces,
+[class*="overflow-x-auto"] {
+	overscroll-behavior-inline: contain;
+	scrollbar-width: thin;
+}
+
+/* 15) متنِ ریزِ خاکستری روی سطحِ روشن: کنتراستِ AA برای اندازه‌های زیر ۱۸px. */
+.sa-2026 .text-muted,
+.sa-2026 .sa-license-credit,
+.sa-2026 .sa-photo__credit,
+.sa-2026 .sa-census-note,
+.footer .text-muted,
+.site-footer .text-muted {
+	color: #55607a;
+}
+
+/* 16) اگر مرورگر از prefers-reduced-motion پشتیبانی می‌کند: هر پویانمایی خاموش. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+		scroll-behavior: auto !important;
+	}
+}
