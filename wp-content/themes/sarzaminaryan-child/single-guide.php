@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-echo '<main id="primary" class="site-main container sa-main--post">';
+echo '<main id="primary" class="site-main container sa-main--post" tabindex="-1">';
 while ( have_posts() ) {
 	the_post();
 	get_template_part( 'template-parts/content-single', 'post' );

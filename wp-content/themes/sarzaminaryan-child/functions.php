@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.27.0' );
+define( 'SA_CHILD_VERSION', '2.29.0' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
 define( 'SA_MODEL_VERSION', '1.3' );
@@ -27,6 +27,8 @@ if ( ! defined( 'SA_ENABLE_ACCOMMODATION' ) ) {
 $sa_child_includes = array(
 	'inc/entities-config.php',   // generated from data-model.yaml
 	'inc/helpers.php',
+	'inc/provinces.php', // v2.28.0: فهرست یکتای ۳۱ استان (منبعِ واحدِ نوار بالای سایت)
+	'inc/ticker.php', // v2.28.0: نوار خبری استان‌ها بالای هدر (wp_body_open)
 	'inc/system-diagnostics.php', // نگهبانِ REST (جلوگیری از خطای ۵۰۰ کالبکِ خصوصی) + گزارشِ تعارضِ نسخه
 	'inc/setup.php',
 	'inc/post-types.php',
@@ -151,6 +153,20 @@ function sa_child_assets() {
 		SA_CHILD_URI . 'assets/js/child.js',
 		array( 'sarzaminaryan-main' ),
 		sa_child_asset_version( 'assets/js/child.js' ),
+		array( 'in_footer' => true, 'strategy' => 'defer' )
+	);
+
+	/*
+	 * v2.28.0 — visual polish (reveal, reading progress, back-to-top, sticky
+	 * header shadow). Deferred, dependency-free, and every effect inside it
+	 * returns early when `prefers-reduced-motion: reduce` is set, so the file
+	 * is never a reason for the page to feel heavier.
+	 */
+	wp_enqueue_script(
+		'sarzaminaryan-motion',
+		SA_CHILD_URI . 'assets/js/motion.js',
+		array(),
+		sa_child_asset_version( 'assets/js/motion.js' ),
 		array( 'in_footer' => true, 'strategy' => 'defer' )
 	);
 

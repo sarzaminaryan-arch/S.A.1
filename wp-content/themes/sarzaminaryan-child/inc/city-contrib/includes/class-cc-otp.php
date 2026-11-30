@@ -1,5 +1,8 @@
 <?php
-if (!defined('ABSPATH')) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CC_OTP {
  public static function init(){add_action('rest_api_init',array(__CLASS__,'routes'));}
  public static function routes(){register_rest_route('cc/v1','/auth/request',array('methods'=>'POST','callback'=>array(__CLASS__,'request'),'permission_callback'=>'__return_true'));register_rest_route('cc/v1','/auth/verify',array('methods'=>'POST','callback'=>array(__CLASS__,'verify'),'permission_callback'=>'__return_true'));}

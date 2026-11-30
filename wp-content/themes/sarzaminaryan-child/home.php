@@ -23,7 +23,7 @@ if ( '' === trim( (string) $sa_blog_title ) ) {
 ?>
 
 <div class="container site-content">
-<main id="primary" class="site-main">
+<main id="primary" class="site-main" tabindex="-1">
 
 	<header class="sa-archive__head">
 		<h1 class="sa-archive__title"><?php echo esc_html( $sa_blog_title ); ?></h1>

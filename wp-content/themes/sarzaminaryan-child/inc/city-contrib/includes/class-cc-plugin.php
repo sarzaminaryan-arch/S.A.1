@@ -1,5 +1,8 @@
 <?php
-if (!defined('ABSPATH')) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 final class CC_Plugin {
  const DB_VERSION='2.11.0';
  public static function boot(){

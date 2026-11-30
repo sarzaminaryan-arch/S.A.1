@@ -104,7 +104,8 @@ body.sa-dash-standalone {
 	position: relative;
 	max-width: 1560px;
 	margin: 0 auto;
-	min-height: 100vh;
+	min-height: 100vh; /* fallback */
+	min-height: 100dvh;
 	background:
 		radial-gradient(1100px 520px at 88% -10%, var(--orb-blue), transparent 60%),
 		radial-gradient(900px 480px at 6% 4%, var(--orb-coral), transparent 58%),

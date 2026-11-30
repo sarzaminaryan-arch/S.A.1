@@ -88,6 +88,30 @@ function sa_2026_palette() {
 }
 
 /**
+ * Body classes that used to be a literal string in `header.php`.
+ *
+ * They lived in `body_class( 'bg-canvas text-ink … overflow-x-clip' )`, which
+ * shadowed every other `body_class` filter (including the palette class right
+ * below) and hid horizontal overflow instead of fixing it. They are now a
+ * filter, in one place, without the overflow mask.
+ *
+ * @param string[] $classes Body classes.
+ * @return string[]
+ */
+function sa_2026_body_utility_class( $classes ) {
+	if ( ! sa_2026_design_enabled() ) {
+		return $classes;
+	}
+
+	foreach ( array( 'bg-canvas', 'text-ink', 'font-sans', 'antialiased' ) as $sa_utility ) {
+		$classes[] = $sa_utility;
+	}
+
+	return array_values( array_unique( $classes ) );
+}
+add_filter( 'body_class', 'sa_2026_body_utility_class', 5 );
+
+/**
  * Attach the palette + design-system classes to <body>.
  *
  * @param string[] $classes Body classes.

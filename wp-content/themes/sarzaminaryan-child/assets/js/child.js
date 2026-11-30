@@ -26,9 +26,9 @@
 		} );
 	} );
 
-	var style = document.createElement( 'style' );
-	style.textContent = '.main-navigation li.is-open > .sub-menu{display:flex;position:static;box-shadow:none;border:0;padding-inline-start:1rem}';
-	document.head.appendChild( style );
+	// The open-submenu rule used to be injected here as a <style> element on
+	// every page load; it is a static rule in assets/css/child.css now
+	// (responsive audit 2026-11-30, finding 2.8).
 
 	/**
 	 * v2.3.0 — روی موبایل پنل منو و پنل جست‌وجو هر دو از زیر هدر باز می‌شوند.

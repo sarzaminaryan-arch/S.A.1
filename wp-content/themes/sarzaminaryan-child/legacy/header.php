@@ -19,7 +19,7 @@ $sa_slogan = get_theme_mod( 'sa_home_slogan', 'چو ایران نباشد، تن
 <html <?php language_attributes(); ?>>
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<?php wp_head(); ?>
 </head>
 

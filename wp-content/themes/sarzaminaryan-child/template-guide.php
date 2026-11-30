@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 
 if ( function_exists( 'sa_2026_design_enabled' ) && ! sa_2026_design_enabled() ) {
-	echo '<main id="primary" class="site-main container sa-archive">';
+	echo '<main id="primary" class="site-main container sa-archive" tabindex="-1">';
 	echo '<header class="sa-archive__head"><h1 class="sa-archive__title">آموزش سفر</h1></header>';
 	if ( have_posts() ) {
 		echo '<ul class="sa-archive__list">';

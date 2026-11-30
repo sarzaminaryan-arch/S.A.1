@@ -657,7 +657,12 @@
 
 .sa-entity__layout .entry-content table {
 	width: 100%;
-	min-width: 520px;
+	/* v2.28.0 (audit 8.2): min-width:520px here forced the whole RTL document
+	   wider than a phone whenever a body table was not inside a scroller.
+	   Tables now size to their content, capped at the text column, and scroll
+	   inside .sa-table-scroll when they are genuinely wide. */
+	min-width: 0;
+	max-width: 100%;
 	border-collapse: collapse;
 	border-radius: var(--sa-radius-lg);
 	overflow: hidden;
@@ -5619,14 +5624,14 @@ small {
 	background: var(--cyber-cell-border);
 }
 
-/* Model 1: Province 4-Column Macro Matrix */
-.sa-cyber-grid--province {
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-/* Model 2: County 3-Column Administrative Matrix */
+/* Model 1: Province / Model 2: County — intrinsic column count.
+   v2.28.0 (responsive audit 8.1): these were repeat(4, …) and repeat(3, …)
+   with no breakpoint, so at 320px every identity cell was ~78px wide and long
+   Persian words escaped the card. auto-fit + minmax(min(100%, 9rem)) keeps
+   the same 4-up/3-up look on desktop and steps down by itself on phones. */
+.sa-cyber-grid--province,
 .sa-cyber-grid--county {
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
 }
 
 .sa-cyber-grid--county .sa-cyber-grid__cell--wide {
@@ -5637,17 +5642,11 @@ small {
 	grid-column: 1 / -1;
 }
 
-/* Model 3: Attraction 2-Tier Telemetry Matrix */
-.sa-cyber-grid--attraction-top {
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.sa-cyber-grid--attraction-specs {
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
+/* Model 3: Attraction 2-Tier Telemetry Matrix — same intrinsic rule. */
+.sa-cyber-grid--attraction-top,
+.sa-cyber-grid--attraction-specs,
 .sa-cyber-grid--attraction-footer {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
 }
 
 /* Individual Table Cells */
@@ -5970,7 +5969,8 @@ small {
 body {
 	position: relative;
 	isolation: isolate;
-	min-height: 100vh;
+	min-height: 100vh; /* fallback */
+	min-height: 100dvh;
 	color: var(--text);
 	background-color: var(--bg);
 	background-image: none;
@@ -6221,7 +6221,8 @@ body.bg-lines::before {
 	--profile-link-halo: rgba(240, 63, 43, 0.28);
 	position: relative;
 	isolation: isolate;
-	min-height: 100vh;
+	min-height: 100vh; /* fallback */
+	min-height: 100dvh;
 	direction: rtl;
 	color: var(--navy-900);
 	background-color: var(--bg-reading);
@@ -6256,7 +6257,8 @@ body.bg-lines::before {
 	background: transparent;
 }
 
-/* A bare content table has min-width:520px; never let its grid item widen the page. */
+/* Content tables used to force min-width:520px; keep the grid item at
+   min-width:0 so nothing inside it can widen the page (audit 8.2). */
 .profile-page .sa-entity__layout {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -8775,3 +8777,1068 @@ body.sa-2026 .sa-map__frame {
 	border: 0;
 }
 
+
+/* ==========================================================================
+   v2.28.0 — FOUNDATION (responsive audit 2026-11-30)
+   --------------------------------------------------------------------------
+   یک لایهٔ پایه که پیش از هر تغییرِ ظاهری، *علتِ* سرریزِ افقی و رفتارِ RTL را
+   درست می‌کند. همهٔ قواعد با ویژگی‌های منطقی (Logical Properties) نوشته
+   شده‌اند تا در RTL و LTR یکسان کار کنند. هیچ رنگ/چیدمانِ تازه‌ای اینجا
+   ساخته نمی‌شود؛ فقط قواعدِ امنِ «هیچ‌چیز از صفحه بیرون نزند».
+   -------------------------------------------------------------------------- */
+
+/* 1) توکن‌های فاصله/اندازهٔ سیال. هر اندازه یک جزء rem دارد تا اگر کاربر
+      فونت مرورگر را بزرگ کند، متن هم بزرگ شود (هیچ vw تنها). */
+:root {
+	--space-xs: clamp(0.25rem, 0.22rem + 0.15vw, 0.375rem);
+	--space-sm: clamp(0.5rem, 0.45rem + 0.25vw, 0.75rem);
+	--space-md: clamp(0.75rem, 0.68rem + 0.35vw, 1.125rem);
+	--space-lg: clamp(1.25rem, 1.1rem + 0.75vw, 2rem);
+	--space-xl: clamp(2rem, 1.7rem + 1.5vw, 3.5rem);
+
+	--font-body: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
+	--font-small: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);
+	--font-h2: clamp(1.25rem, 1.15rem + 0.5vw, 1.625rem);
+	--font-h1: clamp(1.5rem, 1.3rem + 1vw, 2.25rem);
+
+	/* نقاطِ شکستِ مستندشده — همهٔ قواعدِ تازه فقط از همین‌ها استفاده می‌کنند. */
+	--bp-sm: 30rem;   /* 480px */
+	--bp-md: 40rem;   /* 640px — سوییچ اصلی موبایل/دسکتاپ */
+	--bp-lg: 48rem;   /* 768px */
+	--bp-xl: 64rem;   /* 1024px */
+	--bp-2xl: 80rem;  /* 1280px */
+
+	--ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--dur-fast: 150ms;
+	--dur-base: 220ms;
+	--dur-slow: 340ms;
+
+	/* حداقلِ ۴۴px برای هدفِ لمس (WCAG 2.5.8). */
+	--tap-min: 2.75rem;
+}
+
+/* 2) جایگزینِ overflow-x-clipِ داخلِ body_class: فقط یک تورِ ایمنی، نه راه‌حل.
+      علت‌های واقعی در بخش‌های ۸ و «RESPONSIVE FIXES» برطرف شده‌اند. */
+body {
+	overflow-x: clip;
+	overflow-wrap: break-word;
+}
+
+/* 3) رسانه‌ها هرگز از قاب بیرون نزنند. */
+img,
+video,
+canvas,
+iframe,
+embed,
+object {
+	max-width: 100%;
+}
+
+img,
+video,
+iframe,
+embed,
+object {
+	height: auto;
+}
+
+/* آیکون‌های SVG درون‌خطی ابعادشان را از کلاس‌های h-/w- می‌گیرند و باید همان‌طور
+   بمانند؛ فقط یک سقفِ ایمنی می‌گیرند. */
+svg {
+	max-width: 100%;
+}
+
+/* نقشه/ویدئوی درون‌متنی: نسبتِ ثابت، بدون پرشِ چیدمان. */
+.sa-map__embed,
+.entry-content iframe,
+.sa-2026-prose iframe,
+.wp-block-embed__wrapper {
+	aspect-ratio: 16 / 9;
+}
+
+/* 4) فرزندانِ flex/grid که می‌توانند سرریز کنند. */
+.sa-2026 main,
+.sa-2026 .grid > *,
+.sa-2026 .flex > *,
+.sa-2026 .sa-cyber-grid > * {
+	min-width: 0;
+}
+
+/* 5) متنِ بلندِ فارسی و URL‌های بلند. «anywhere» فقط در جاهای لازم. */
+.sa-2026-prose,
+.sa-2026-prose p,
+.sa-2026-prose li {
+	overflow-wrap: break-word;
+}
+
+.sa-2026-prose a,
+.sa-2026-prose td,
+.sa-2026-prose th,
+.sa-2026-prose code,
+.sa-footnotes__item {
+	overflow-wrap: anywhere;
+}
+
+pre,
+code,
+kbd,
+samp {
+	white-space: pre-wrap;
+	overflow-x: auto;
+	max-width: 100%;
+}
+
+/* 6) تایپوگرافیِ فارسی: بدون letter-spacing و بدون text-transform روی متن فارسی. */
+.sa-2026-prose,
+.sa-2026-prose p,
+.sa-2026-prose li,
+.sa-2026-prose h1,
+.sa-2026-prose h2,
+.sa-2026-prose h3,
+.sa-2026-prose h4 {
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.sa-2026-prose p {
+	line-height: 1.85;
+	text-wrap: pretty;
+}
+
+.sa-2026-prose h1,
+.sa-2026-prose h2,
+.sa-2026-prose h3,
+h1,
+h2,
+h3 {
+	line-height: 1.4;
+	text-wrap: balance;
+}
+
+/* 7) اسکرولِ نرم فقط وقتی کاربر مخالفت نکرده باشد. والد این را بی‌قید می‌دهد. */
+@media (prefers-reduced-motion: no-preference) {
+	html:focus-within {
+		scroll-behavior: smooth;
+	}
+}
+
+/* 8) پرش به محتوا: لینک باید دیده شود و فوکوس واقعاً جابه‌جا شود. */
+.skip-link {
+	position: fixed;
+	inset-block-start: 0.5rem;
+	inset-inline-start: 0.5rem;
+	z-index: 100000;
+	padding: 0.75rem 1.125rem;
+	border-radius: 0.75rem;
+	background: var(--color-primary, #1e2f47);
+	color: #fff;
+	font-size: 0.9375rem;
+	font-weight: 700;
+	text-decoration: none;
+	transform: translateY(-200%);
+	transition: transform var(--dur-fast) var(--ease-out-soft);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+	transform: translateY(0);
+	color: #fff;
+	text-decoration: none;
+	box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85), 0 12px 26px rgba(15, 23, 42, 0.35);
+}
+
+/* خودِ ناحیهٔ محتوا هم قابلِ فوکوس است تا کلیدِ Tab از سرِ صفحه شروع کند. */
+main#primary:focus {
+	outline: none;
+}
+
+/* 9) هدفِ لمس ۴۴×۴۴ برای کنترل‌های هدر (۴۰px بودند). */
+.sa-hf-searchbtn,
+.sa-site-header [data-sa-toggle-nav] {
+	min-width: var(--tap-min);
+	min-height: var(--tap-min);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* 10) حلقهٔ فوکوسِ قابلِ‌دیدن برای کنترل‌هایی که Tailwind دورشان را حذف کرده بود. */
+.sa-hf-searchbtn:focus-visible,
+.sa-site-header [data-sa-toggle-nav]:focus-visible,
+.sa-hf-search__submit:focus-visible,
+.sa-hf-search__input:focus-visible,
+.sa-2026 a:focus-visible,
+.sa-2026 button:focus-visible,
+.sa-2026 summary:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+	border-radius: 0.5rem;
+}
+
+.sa-hf-searchbtn:focus-visible,
+.sa-site-header [data-sa-toggle-nav]:focus-visible {
+	outline: 2px solid var(--sa-brand, #1e2f47);
+	outline-offset: 2px;
+}
+
+/* 11) فرم‌های کوچک: زیر ۱۶px، iOS صحفه را زوم می‌کند و صفحه سرریز می‌شود. */
+@media (max-width: 40rem) {
+	.sa-2026 input:not([type="checkbox"]):not([type="radio"]),
+	.sa-2026 select,
+	.sa-2026 textarea,
+	.sa-hf-search__input {
+		font-size: 1rem;
+		max-width: 100%;
+	}
+
+	.sa-2026 input,
+	.sa-2026 select,
+	.sa-2026 textarea {
+		font-family: inherit;
+	}
+}
+
+/* 12) پنل جستجوی هدر: در عرضِ کم، دکمه زیرِ فیلد برود، نه بیرونِ قاب. */
+.sa-hf-search__form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.sa-hf-search__input {
+	flex: 1 1 12rem;
+	min-width: 0;
+}
+
+.sa-hf-search__submit {
+	flex: 0 1 auto;
+	min-height: var(--tap-min);
+}
+
+@media (max-width: 25rem) {
+	.sa-hf-search__submit {
+		flex: 1 1 100%;
+	}
+}
+
+/* 13) نوارِ ردیفِ دکمه‌های هیرو صفحهٔ اول: زیر ۴۰۰px دکمه تمام‌عرض شود
+       تا متنِ پنج‌کلمه‌ایِ «جست‌وجو در دانشنامه» صفحه را پهن نکند. */
+.sa-2026 form[data-sa-search-form] > div {
+	flex-wrap: wrap;
+}
+
+@media (max-width: 25rem) {
+	.sa-2026 form[data-sa-search-form] button[type="submit"] {
+		flex: 1 1 100%;
+		width: 100%;
+	}
+}
+
+/* 14) نوارهای مینیمال/زیرمنو: اسکرولِ افقیِ درونی، بدون دزدیِ سوایپِ عمودی. */
+.sa-subnav__list,
+.sa-provinces,
+[class*="overflow-x-auto"] {
+	overscroll-behavior-inline: contain;
+	scrollbar-width: thin;
+}
+
+/* 15) متنِ ریزِ خاکستری روی سطحِ روشن: کنتراستِ AA برای اندازه‌های زیر ۱۸px. */
+.sa-2026 .text-muted,
+.sa-2026 .sa-license-credit,
+.sa-2026 .sa-photo__credit,
+.sa-2026 .sa-census-note,
+.footer .text-muted,
+.site-footer .text-muted {
+	color: #55607a;
+}
+
+/* 16) اگر مرورگر از prefers-reduced-motion پشتیبانی می‌کند: هر پویانمایی خاموش. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* ==========================================================================
+   v2.28.0 — RESPONSIVE FIXES (real overflow causes, audit §8)
+   --------------------------------------------------------------------------
+   هر قاعده اینجا یک «علتِ» مشخصِ سرریز/شکستن را برمی‌دارد؛ شمارهٔ بندِ گزارش
+   ممیزی در بالای هر بلوک آمده است (docs/audit/AUDIT.md).
+   ========================================================================== */
+
+/* --- ۸.۱ ماتریسِ «سایبری» شناسنامه -----------------------------------------
+   قبلاً همیشه ۴/۳/۲ ستون بود؛ در ۳۲۰px هر ستون ~۷۸px می‌شد و واژه‌های بلندِ
+   فارسی («چهارمحال و بختیاری») از قاب بیرون می‌زدند. حالا ستون‌ها ذاتی‌اند:
+   هر خانه حداقل ۹rem عرض دارد و اگر جا نشد، خودش به سطر بعد می‌رود. */
+.sa-cyber-grid--province,
+.sa-cyber-grid--county,
+.sa-cyber-grid--attraction-top,
+.sa-cyber-grid--attraction-specs,
+.sa-cyber-grid--attraction-footer {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+
+/* برچسب/کدِ داخل خانه‌ها هرگز قاب را پهن نکند. */
+.sa-cyber-grid__cell,
+.sa-cyber-grid__label,
+.sa-cyber-grid__value,
+.sa-cyber-id__subtable-code {
+	min-width: 0;
+	overflow-wrap: break-word;
+}
+
+/* --- ۸.۲ جدول‌ها: هیچ جدولی صفحه را پهن نکند --------------------------------
+   min-width:520px برداشته شد. جدولِ بدنه به‌اندازهٔ محتوا (سقف: عرض ستون)
+   باز می‌شود و اگر واقعاً پهن بود، همان .sa-table-scroll افقی می‌شود.
+   ⚠️ display:block روی table عمداً استفاده نشده چون قاب/گردیِ جدول‌های
+   بلوکی را می‌شکند؛ به‌جایش قاب‌ها اسکرول می‌کنند. */
+.sa-table-scroll {
+	overflow-x: auto;
+	max-width: 100%;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: thin;
+	overscroll-behavior-inline: contain;
+}
+
+.sa-entity__layout .entry-content table {
+	min-width: 0;
+	max-width: 100%;
+}
+
+table {
+	border-collapse: collapse;
+	max-width: 100%;
+}
+
+th,
+td {
+	overflow-wrap: anywhere;
+	vertical-align: top;
+}
+
+/* جدول‌های بلوکیِ گوتنبرگ: قابِ خودشان باید اسکرول کند، نه اینکه با
+   overflow:hidden بریده شوند (که در sa-2026.css اتفاق می‌افتاد). */
+.entry-content figure.wp-block-table,
+.sa-2026-prose figure.wp-block-table,
+.wp-block-table {
+	max-width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.entry-content figure.wp-block-table > table,
+.sa-2026-prose figure.wp-block-table > table {
+	min-width: 0;
+}
+
+/* .sa-2026-prose table در sa-2026.css «overflow: hidden» دارد و گردیِ قاب را
+   از خودِ جدول می‌گرفت؛ همان ظاهر، ولی این‌بار از قابِ اسکرول. */
+.sa-2026-prose table {
+	overflow: visible;
+	border-radius: 0;
+}
+
+.sa-2026-prose .sa-table-scroll,
+.sa-2026-prose figure.wp-block-table {
+	border: 1px solid rgb(var(--sa-line, 226 232 240));
+	border-radius: 0.75rem;
+}
+
+.sa-2026-prose .sa-table-scroll > table,
+.sa-2026-prose figure.wp-block-table > table {
+	border: 0;
+	border-radius: 0;
+}
+
+/* --- ۸.۴ متنِ بدونِ شکست: هیچ‌جا صفحه را پهن نکند --------------------------- */
+.sa-hf-text,
+.sa-hf-text .site-title,
+.sa-hf-text .sa-hf-slogan,
+.sa-ref,
+.sa-provinces__name,
+.sa-section__more,
+.sa-hf-foot--mini .sa-hf-foot__links a,
+.sa-hf-foot--mini .sa-footer__contact a {
+	min-width: 0;
+	max-width: 100%;
+	overflow-wrap: break-word;
+}
+
+.sa-brand,
+.sa-hf-brand,
+.site-branding,
+.sa-provinces__item,
+.sa-hf-foot--mini li {
+	min-width: 0;
+}
+
+/* --- ۸.۶ ردیفِ جست‌وجوی هیرو ------------------------------------------------ */
+.sa-2026 [data-sa-search-form] input[type="search"],
+.sa-2026 [data-sa-search-form] input[type="text"] {
+	min-width: 0;
+	width: 100%;
+}
+
+/* --- ۸.۷ نقشهٔ شهرستان: نسبتِ ثابت از اولین رنگ‌آمیزی، بدون پرش -------------- */
+.sa-map__embed {
+	aspect-ratio: 16 / 9;
+	min-height: 0;
+	max-height: none;
+	width: 100%;
+}
+
+.sa-map__frame {
+	width: 100%;
+	height: 100%;
+	border: 0;
+	display: block;
+}
+
+/* --- ۸.۱۱ ظرفِ کوئری: کارت‌ها به عرضِ *ستون* واکنش می‌دهند، نه صفحه ---------- */
+.sa-card-linked,
+.sa-cyber-grid,
+.sa-county-box,
+.sa-faq-section,
+.sa-toc,
+.sa-province-profile {
+	container-type: inline-size;
+}
+
+@media (max-width: 40rem) {
+	.sa-2026 main {
+		padding-inline: max(var(--space-sm), env(safe-area-inset-left), env(safe-area-inset-right));
+	}
+}
+
+/* --- ۸.۱۴ نوارهای باریک در ۳۲۰px: باکس‌هایی که دو-سه ستونِ ثابت داشتند
+   حالا یک‌ستونه می‌شوند تا هرگز خانهٔ ۷۰px نسازند. */
+@media (max-width: 30rem) {
+	body.sa-2026 .sa-cyber-grid--attraction-footer {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 100%), 1fr));
+	}
+}
+
+/* ==========================================================================
+   v2.28.0 — PARENT-THEME NEUTRALISATION (audit §4)
+   --------------------------------------------------------------------------
+   قالب والد فقط خوانده می‌شود؛ رفتارهایش از همین‌جا خنثی می‌شوند.
+   ========================================================================== */
+
+/* ۴.۲ منوی موبایلِ والد (main.css:437) هنوز یک پنلِ absolute می‌سازد که در
+   قالب ۱۴۰۵ هیچ‌جا رندر نمی‌شود (هدرِ تازه منوی خودش را دارد). اگر روزی
+   قالب قدیمی برگردد، همین قاعده ناپدید می‌شود چون به .sa-2026 محدود است. */
+body.sa-2026 .site-header .main-navigation,
+body.sa-2026 .site-header .menu-toggle {
+	display: none;
+}
+
+/* ۴.۱ اسکرولِ نرمِ والد (main.css:38) فقط وقتی که کاربر مخالفت نکرده باشد. */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+/* ---- منوی کشویی: باز/بسته‌شدنِ نرم با transform/opacity --------------------
+   قاعدهٔ قبلی در assets/js/child.js با تزریقِ <style> در زمان اجرا ساخته
+   می‌شد؛ حالا استاتیک و کش‌شدنی است (audit 2.8). */
+.main-navigation li.is-open > .sub-menu {
+	display: flex;
+	position: static;
+	box-shadow: none;
+	border: 0;
+	padding-inline-start: 1rem;
+}
+
+.sub-menu {
+	transform-origin: top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.sub-menu {
+		transition: opacity var(--dur-base) var(--ease-out-soft),
+			transform var(--dur-base) var(--ease-out-soft);
+	}
+}
+
+/* ==========================================================================
+   v2.28.0 — COMPONENTS ON SMALL SCREENS (audit §8.12)
+   --------------------------------------------------------------------------
+   هدر/ناوبری، دیدگاه‌ها، صفحه‌بندی، فرم‌ها، گالری و امبدها در باریک‌ترین
+   عرض‌ها (۳۲۰px) هم باید کامل جا شوند. همهٔ قواعد با ویژگی منطقی و بدونِ
+   تغییرِ ظاهرِ دسکتاپ.
+   ========================================================================== */
+
+/* --- هدر: برند و اکشن‌ها در ۳۲۰px روی هم نیفتند ---------------------------- */
+@media (max-width: 30rem) {
+	.sa-site-header > div:first-child {
+		padding-inline: max(0.65rem, env(safe-area-inset-left), env(safe-area-inset-right));
+		gap: 0.5rem;
+	}
+
+	.sa-hf-brand {
+		min-width: 0;
+		flex: 1 1 auto;
+	}
+
+	.sa-hf-brand__text {
+		min-width: 0;
+	}
+
+	.sa-hf-brand .sa-hf-brand__text strong,
+	.sa-hf-brand .sa-hf-brand__text span {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		max-width: 100%;
+	}
+}
+
+/* --- دیدگاه‌ها: تودرتوییِ پاسخ‌ها در موبایل خطِ اضافه نسازد ------------------ */
+@media (max-width: 40rem) {
+	.sa-comments .children {
+		margin-inline-start: 0.5rem;
+		padding-inline-start: 0.5rem;
+	}
+
+	.sa-comments .comment-body {
+		padding: 0.6rem 0.7rem;
+	}
+
+	.sa-comments .comment-author img {
+		width: 24px;
+		height: 24px;
+	}
+}
+
+/* --- صفحه‌بندی: در ۳۲۰px دو ردیف شود، نه یک ردیفِ پهن ---------------------- */
+@media (max-width: 30rem) {
+	.sa-pagination .nav-links,
+	.navigation.pagination .nav-links,
+	.page-links {
+		flex-wrap: wrap;
+		gap: 0.3rem;
+	}
+
+	.sa-pagination .page-numbers,
+	.navigation.pagination .page-numbers {
+		min-width: 2.25rem;
+		min-height: 2.25rem;
+		padding: 0.35rem 0.5rem;
+		font-size: 0.75rem;
+	}
+}
+
+/* --- فرم‌ها: هیچ فیلدی از قاب بیرون نزند و دکمه تمام‌عرضِ راحت باشد ---------- */
+.sa-2026 input,
+.sa-2026 select,
+.sa-2026 textarea {
+	max-width: 100%;
+}
+
+@media (max-width: 40rem) {
+	.sa-2026 form .submit,
+	.sa-2026 form button[type="submit"],
+	.sa-comments__submit,
+	.sa-contact__submit,
+	.sa-exp-form button[type="submit"] {
+		min-height: var(--tap-min);
+	}
+
+	.sa-contact__form,
+	.sa-exp-form,
+	.sa-comments .comment-form {
+		display: grid;
+		gap: 0.65rem;
+	}
+
+	.sa-contact__form > *,
+	.sa-exp-form > * {
+		min-width: 0;
+	}
+}
+
+/* --- گالری آلبومی: نوارِ بندانگشتی هرگز صفحه را پهن نکند -------------------- */
+.sa-gallery__thumbs,
+.sa-album__thumbs,
+.sa-gallery__strip {
+	max-width: 100%;
+	overflow-x: auto;
+	overscroll-behavior-inline: contain;
+	scrollbar-width: thin;
+}
+
+/* --- امبدها (یوتیوب/آپارات/اینستاگرام) با نسبت ثابت ------------------------ */
+.wp-block-embed,
+.wp-block-embed__wrapper,
+.sa-embed {
+	max-width: 100%;
+}
+
+.wp-block-embed__wrapper iframe,
+.sa-embed iframe {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	height: auto;
+}
+
+/* --- تصاویر درون‌متنی: هرگز پهن‌تر از ستون متن ----------------------------- */
+.sa-2026-prose img,
+.sa-2026-prose video,
+.sa-2026-prose figure img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* --- جدول‌های افزونه‌ای/سازنده‌های دیگر (اگر روزی اضافه شد) ------------------ */
+.table-responsive,
+.sa-table-wrap {
+	max-width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+/* --- کارت‌ها با کوئریِ ظرف: در ستون‌های باریک، تصویر و متن روی هم ------------- */
+@container (max-width: 15rem) {
+	.sa-card-linked .sa-stretched-link {
+		overflow-wrap: anywhere;
+	}
+
+	.sa-card-linked h2,
+	.sa-card-linked h3 {
+		font-size: 0.8125rem;
+		line-height: 1.5;
+	}
+}
+
+/* ==========================================================================
+   v2.28.0 — PROVINCE TICKER (نوار خبری استان‌های ایران)
+   --------------------------------------------------------------------------
+   نوار باریکِ بالای هدر، مثل تیکرِ شبکه‌های خبری: فقط نام استان‌ها، بدون
+   پیوند، حرکتِ یکنواخت از راست به چپ، حلقهٔ بی‌درز.
+   • move: فقط transform (بدون layout، بدون JS) → بدون جابه‌جایی محتوا (CLS=0)
+   • RTL: ترک direction:ltr است تا علامتِ translateX درست بماند و هر آیتم
+     direction:rtl تا متن فارسی درست خوانده شود؛ در نتیجه حرکت به چپ = ورود
+     از لبهٔ راست.
+   • ارتفاع از پیش رزرو شده (۲.۲۵rem) → هیچ جهشِ چیدمانی.
+   ========================================================================== */
+
+.province-ticker {
+	--ticker-duration: 75s;
+	--ticker-height: 2.25rem;
+	--ticker-bg: rgb(var(--sa-brand-dark, 21 94 117));
+	--ticker-ink: #ffffff;
+	--ticker-ink-soft: rgba(255, 255, 255, 0.62);
+	--ticker-sep: rgba(255, 255, 255, 0.34);
+
+	position: relative;
+	z-index: 60; /* بالاتر از هدرِ چسبان (z-50) ولی زیر ادمین‌بار */
+	display: flex;
+	align-items: center;
+	block-size: var(--ticker-height);
+	min-block-size: var(--ticker-height);
+	max-block-size: var(--ticker-height);
+	overflow: hidden;
+	background: var(--ticker-bg);
+	color: var(--ticker-ink);
+	font-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0;
+	text-transform: none;
+	/* محوِ نرمِ لبه‌ها (RTL/LTR یکسان) */
+	-webkit-mask-image: linear-gradient(90deg, transparent 0, #000 2.5rem, #000 calc(100% - 2.5rem), transparent 100%);
+	mask-image: linear-gradient(90deg, transparent 0, #000 2.5rem, #000 calc(100% - 2.5rem), transparent 100%);
+}
+
+/* روبانِ تزئینیِ نازک زیر نوار، هم‌رنگ پالت سایت */
+.province-ticker::after {
+	content: "";
+	position: absolute;
+	inset-block-end: 0;
+	inset-inline: 0;
+	block-size: 2px;
+	background: linear-gradient(90deg, rgba(var(--sa-accent, 194 65 12), 0.9), transparent 55%);
+	opacity: 0.55;
+	pointer-events: none;
+}
+
+.province-ticker__track {
+	display: flex;
+	align-items: center;
+	flex-wrap: nowrap;
+	inline-size: max-content;
+	min-inline-size: max-content;
+	direction: ltr;
+	will-change: transform;
+	animation: sa-ticker-slide var(--ticker-duration) linear infinite;
+}
+
+.province-ticker__list {
+	display: flex;
+	align-items: center;
+	flex-wrap: nowrap;
+	gap: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	direction: ltr;
+}
+
+.province-ticker__item {
+	display: inline-flex;
+	align-items: center;
+	direction: rtl;
+	unicode-bidi: isolate;
+	white-space: nowrap;
+	padding-inline: 0.9rem;
+}
+
+/* جداکنندهٔ کوچکِ تزئینی بین نام‌ها (فقط برای چشم) */
+.province-ticker__item::after {
+	content: "";
+	display: inline-block;
+	inline-size: 4px;
+	block-size: 4px;
+	margin-inline-start: 1.15rem;
+	border-radius: 50%;
+	background: var(--ticker-sep);
+	transform: rotate(45deg);
+	flex: 0 0 auto;
+}
+
+/* حرکتِ یکنواخت: نصفِ عرضِ ترک (کپی دوم دقیقاً جای کپی اول را می‌گیرد) */
+@keyframes sa-ticker-slide {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+	to {
+		transform: translate3d(-50%, 0, 0);
+	}
+}
+
+/* توقف روی هاور و فوکوس (خواندنِ راحت) */
+.province-ticker:hover .province-ticker__track,
+.province-ticker:focus-within .province-ticker__track {
+	animation-play-state: paused;
+}
+
+/* در حالتِ کاهش حرکت: بی‌حرکت ولی خوانا و قابلِ اسکرول */
+@media (prefers-reduced-motion: reduce) {
+	.province-ticker {
+		overflow-x: auto;
+		overflow-y: hidden;
+		scrollbar-width: thin;
+		overscroll-behavior-inline: contain;
+		-webkit-mask-image: none;
+		mask-image: none;
+	}
+
+	.province-ticker__track {
+		animation: none;
+		will-change: auto;
+	}
+
+	/* کپیِ دوم در حالت ساکن لازم نیست */
+	.province-ticker__list[aria-hidden="true"] {
+		display: none;
+	}
+}
+
+/* موبایل: کمی جمع‌وجورتر، همان ارتفاع (بدون جهش) */
+@media (max-width: 40rem) {
+	.province-ticker {
+		--ticker-height: 2rem;
+		--ticker-duration: 60s;
+		font-size: 0.75rem;
+	}
+
+	.province-ticker__item {
+		padding-inline: 0.65rem;
+	}
+
+	.province-ticker__item::after {
+		margin-inline-start: 0.8rem;
+	}
+}
+
+/* ادمین‌بارِ وردپرس: نوار زیرِ آن شروع شود، نه پشتش (۳۲px دسکتاپ، ۴۶px موبایل) */
+body.admin-bar .province-ticker {
+	position: relative;
+	inset-block-start: auto;
+}
+
+/* چاپ: نوار لازم نیست */
+@media print {
+	.province-ticker {
+		display: none !important;
+	}
+}
+
+/* ==========================================================================
+   v2.28.0 — MOTION & VISUAL POLISH (Phase 5.2)
+   --------------------------------------------------------------------------
+   همهٔ پویانمایی‌ها فقط transform/opacity هستند (بدون layout، بدون CLS)،
+   با مدت ۱۵۰–۴۰۰ms و easing یکسان، و همه زیر @media (prefers-reduced-motion)
+   خاموش می‌شوند. محتوا هرگز پنهان نمی‌ماند: قاعدهٔ «ظاهرِ پیش‌فرض» بدون JS هم
+   کامل کار می‌کند (sr.no-js / نبودِ کلاس .sa-reveal-ready).
+   ========================================================================== */
+
+:root {
+	--motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--motion-fast: 150ms;
+	--motion-base: 220ms;
+	--motion-slow: 340ms;
+	--link-underline-thickness: 1px;
+	--link-underline-offset: 0.22em;
+}
+
+/* --- ۵.۲.۱ ظاهر شدن با اسکرول (CSS scroll-driven، با فالبکِ JS) --------------
+   اگر مرورگر animation-timeline: view() را بشناسد، بدون یک بایت JS کار می‌کند.
+   در غیر این صورت motion.js کلاس .sa-reveal-ready را روی <html> می‌گذارد و
+   IntersectionObserver سبک همان کار را می‌کند. اگر JS نباشد، هیچ کلاسی
+   اضافه نمی‌شود و کارت‌ها از همان اول کامل دیده می‌شوند. */
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.sa-reveal {
+			animation: sa-reveal-up both linear;
+			animation-timeline: view();
+			animation-range: entry 0% cover 22%;
+		}
+	}
+
+	/* فالبکِ JS: فقط وقتی motion.js واقعاً کلاس را گذاشته باشد */
+	.sa-reveal-ready .sa-reveal:not(.sa-reveal--in) {
+		opacity: 0;
+		transform: translate3d(0, 14px, 0);
+	}
+
+	.sa-reveal-ready .sa-reveal {
+		transition: opacity var(--motion-slow) var(--motion-ease),
+			transform var(--motion-slow) var(--motion-ease);
+	}
+
+	.sa-reveal-ready .sa-reveal.sa-reveal--in {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes sa-reveal-up {
+	from {
+		opacity: 0;
+		transform: translate3d(0, 16px, 0);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* --- ۵.۲.۲ بالا آمدنِ نرمِ کارت‌ها روی هاور -------------------------------- */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+	.sa-card-linked,
+	.sa-county-box,
+	.sa-faq-item,
+	.sa-province-card,
+	.sa-2026 .group.bg-surface.rounded-2xl {
+		transition: transform var(--motion-base) var(--motion-ease),
+			box-shadow var(--motion-base) var(--motion-ease),
+			border-color var(--motion-base) var(--motion-ease);
+	}
+
+	.sa-card-linked:hover,
+	.sa-card-linked:focus-within,
+	.sa-county-box:hover,
+	.sa-province-card:hover,
+	.sa-2026 .group.bg-surface.rounded-2xl:hover {
+		transform: translate3d(0, -4px, 0);
+		box-shadow: 0 18px 34px -18px rgba(15, 23, 42, 0.35), 0 4px 10px -6px rgba(15, 23, 42, 0.18);
+	}
+
+	.sa-card-linked:active {
+		transform: translate3d(0, -1px, 0);
+	}
+}
+
+/* --- ۵.۲.۳ دکمه‌ها: گذارِ رنگِ نرم + بازخوردِ فشردن ------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+	.sa-2026 a,
+	.sa-2026 button,
+	.sa-2026 summary {
+		transition: color var(--motion-fast) var(--motion-ease),
+			background-color var(--motion-fast) var(--motion-ease),
+			border-color var(--motion-fast) var(--motion-ease),
+			box-shadow var(--motion-fast) var(--motion-ease),
+			transform var(--motion-fast) var(--motion-ease);
+	}
+
+	.sa-2026 button:active:not([disabled]),
+	.sa-2026 .sa-btn:active {
+		transform: scale(0.985);
+	}
+}
+
+/* --- ۵.۲.۴ زیرخطِ متحرک برای پیوندهای متنی -------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+	.sa-2026-prose a[href]:not([href=""]):not(.sa-source-box):not(.sa-stretched-link),
+	.site-footer a[href]:not([href=""]),
+	.sa-hf-foot a[href]:not([href=""]) {
+		text-decoration: underline;
+		text-decoration-thickness: var(--link-underline-thickness);
+		text-underline-offset: var(--link-underline-offset);
+		text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+		transition: text-decoration-color var(--motion-fast) var(--motion-ease),
+			color var(--motion-fast) var(--motion-ease);
+	}
+
+	.sa-2026-prose a[href]:not([href=""]):not(.sa-source-box):not(.sa-stretched-link):hover,
+	.site-footer a[href]:not([href=""]):hover,
+	.sa-hf-foot a[href]:not([href=""]):hover {
+		text-decoration-color: currentColor;
+	}
+}
+
+/* --- ۵.۲.۵ تصویر: زومِ بسیار ملایم داخلِ قابِ بریده ------------------------ */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+	.sa-card-linked .overflow-hidden img,
+	.sa-card-linked img.group-hover\:scale-105,
+	.sa-2026 .group .overflow-hidden > img {
+		transition: transform var(--motion-slow) var(--motion-ease),
+			filter var(--motion-slow) var(--motion-ease);
+	}
+
+	.sa-card-linked:hover .overflow-hidden img,
+	.sa-2026 .group:hover .overflow-hidden > img {
+		transform: scale(1.035);
+	}
+}
+
+/* --- ۵.۲.۶ نوار خواندن (single) — از سمت راست در RTL ----------------------- */
+.sa-reading-progress {
+	position: fixed;
+	inset-block-start: 0;
+	inset-inline: 0;
+	z-index: 70;
+	block-size: 3px;
+	background: transparent;
+	pointer-events: none;
+	transform: scaleY(1);
+}
+
+.sa-reading-progress__bar {
+	display: block;
+	block-size: 100%;
+	inline-size: 100%;
+	background: linear-gradient(90deg,
+		rgb(var(--sa-accent, 194 65 12) / 0.85),
+		rgb(var(--sa-brand, 30 47 71) / 0.9));
+	transform: scaleX(0);
+	transform-origin: right center; /* RTL: از راست رشد می‌کند */
+	will-change: transform;
+}
+
+/* اگر JS نباشد نوار دیده نمی‌شود (نه اینکه نصفه/غلط بماند) */
+html:not(.sa-motion-ready) .sa-reading-progress {
+	display: none;
+}
+
+/* --- ۵.۲.۷ بازگشت به بالا -------------------------------------------------- */
+.sa-to-top {
+	position: fixed;
+	inset-block-end: max(1rem, env(safe-area-inset-bottom));
+	inset-inline-end: max(1rem, env(safe-area-inset-right));
+	z-index: 80;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: var(--tap-min);
+	block-size: var(--tap-min);
+	border: 1px solid rgb(var(--sa-line, 216 210 196));
+	border-radius: 999px;
+	background: rgb(var(--sa-surface, 255 255 255));
+	color: rgb(var(--sa-brand, 30 47 71));
+	box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.5);
+	cursor: pointer;
+	opacity: 0;
+	transform: translate3d(0, 10px, 0);
+	visibility: hidden;
+	transition: opacity var(--motion-base) var(--motion-ease),
+		transform var(--motion-base) var(--motion-ease),
+		visibility 0s linear var(--motion-base);
+}
+
+.sa-to-top.is-visible {
+	opacity: 1;
+	transform: none;
+	visibility: visible;
+	transition-delay: 0s;
+}
+
+.sa-to-top:hover {
+	background: rgb(var(--sa-brand, 30 47 71));
+	color: #fff;
+}
+
+.sa-to-top:active {
+	transform: scale(0.97);
+}
+
+@media print {
+	.sa-to-top,
+	.sa-reading-progress {
+		display: none !important;
+	}
+}
+
+/* --- ۵.۲.۸ کلاس‌های هدر هنگامِ اسکرول ------------------------------------- */
+.sa-site-header {
+	transition: box-shadow var(--motion-base) var(--motion-ease),
+		border-color var(--motion-base) var(--motion-ease);
+}
+
+.sa-site-header.is-scrolled {
+	box-shadow: 0 10px 30px -22px rgba(15, 23, 42, 0.55);
+	border-bottom-color: rgb(var(--sa-line, 216 210 196));
+}
+
+/* --- ۵.۲.۹ محوِ کوتاهِ ورودِ محتوا (بدون پرشِ محتوای نامرئی) ---------------- */
+@media (prefers-reduced-motion: no-preference) {
+	html.sa-motion-ready .sa-2026 main#primary {
+		animation: sa-page-in var(--motion-slow) var(--motion-ease) 1 both;
+	}
+}
+
+@keyframes sa-page-in {
+	from {
+		opacity: 0.001;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+/* --- ۵.۲.۱۰ منو/دراپ‌داون: باز و بسته شدنِ نرم ----------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+	#sa-mobile-nav:not(.hidden),
+	#sa-hf-search:not(.hidden) {
+		animation: sa-drop-in var(--motion-base) var(--motion-ease) 1 both;
+		transform-origin: top center;
+	}
+}
+
+@keyframes sa-drop-in {
+	from {
+		opacity: 0;
+		transform: translate3d(0, -6px, 0) scaleY(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}

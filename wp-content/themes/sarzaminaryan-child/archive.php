@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-echo '<main id="primary" class="site-main container sa-archive">';
+echo '<main id="primary" class="site-main container sa-archive" tabindex="-1">';
 
 if ( have_posts() ) {
 	get_template_part( 'template-parts/archive', 'entities' );

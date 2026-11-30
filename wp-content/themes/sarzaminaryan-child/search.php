@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 ?>
-<main id="primary" class="site-main container sa-archive sa-search">
+<main id="primary" class="site-main container sa-archive sa-search" tabindex="-1">
 	<header class="sa-archive__head">
 		<h1 class="sa-archive__title">نتایج جست‌وجو برای: «<?php echo esc_html( get_search_query() ); ?>»</h1>
 		<?php global $wp_query; ?>

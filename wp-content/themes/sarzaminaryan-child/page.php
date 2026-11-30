@@ -33,7 +33,7 @@ if ( function_exists( 'sa_experience_is_form_request' ) && sa_experience_is_form
 }
 ?>
 
-<main id="primary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
+<main id="primary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10" tabindex="-1">
 
 	<?php
 	while ( have_posts() ) :

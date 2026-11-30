@@ -1,5 +1,8 @@
 <?php
-if (!defined('ABSPATH')) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CC_Gamification {
  public static function init(){}
  public static function award_badges($user){global $wpdb;$total=self::total($user);$count=(int)$wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$wpdb->prefix}cc_points_log WHERE user_id=%d",$user));$rules=array("first_contribution"=>($count>=1),"active_local"=>($total>=100),"local_guide"=>($total>=400),"city_ambassador"=>($total>=1000));foreach($rules as $key=>$ok){if($ok&&!$wpdb->get_var($wpdb->prepare("SELECT id FROM {$wpdb->prefix}cc_badges_users WHERE user_id=%d AND badge_key=%s",$user,$key)))$wpdb->insert($wpdb->prefix."cc_badges_users",array("user_id"=>$user,"badge_key"=>$key,"awarded_at"=>current_time("mysql")),array("%d","%s","%s"));}}

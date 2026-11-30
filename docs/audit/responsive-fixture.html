@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="fa-IR" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>آزمون واکنش‌گرایی — سرزمین آریان (۲.۲۸.۰)</title>
+<!--
+  Responsive fixture — 2026-11-30 audit.
+  The audit sandbox had no browser, so this page reproduces the exact markup
+  and the exact stylesheets that the child theme ships. Open it directly in a
+  browser (file://) and it will load the real CSS from the theme folder.
+
+  Usage:
+    1. open this file in Chrome/Edge/Firefox,
+    2. DevTools → Toggle device toolbar → pick 320 / 375 / 414 / 768 / 1024 /
+       1366 / 1920 / 2560 (portrait + landscape),
+    3. at every width run in the console:
+         document.documentElement.scrollWidth <= window.innerWidth
+       → it must print `true` at every width.
+    4. the red box at the top reports overflow live, plus the widest offender.
+-->
+<style>
+	/* Only the harness chrome lives here; all site rules come from the theme. */
+	.fixture-bar {
+		position: sticky;
+		inset-block-start: 0;
+		z-index: 99999;
+		display: flex;
+		flex-wrap: wrap;
+		gap: .5rem 1rem;
+		align-items: center;
+		padding: .5rem .75rem;
+		font: 600 12px/1.5 ui-monospace, Menlo, monospace;
+		background: #0f172a;
+		color: #e2e8f0;
+	}
+	.fixture-bar b { color: #fbbf24; }
+	.fixture-bar .ok { color: #4ade80; }
+	.fixture-bar .bad { color: #f87171; }
+	.fixture-block { margin-block: 2rem; }
+	.fixture-label {
+		font: 700 11px/1.4 ui-monospace, monospace;
+		letter-spacing: 0;
+		color: #64748b;
+		margin-block-end: .5rem;
+	}
+</style>
+<!-- real theme styles, in the same order WordPress prints them -->
+<link rel="stylesheet" href="../../wp-content/themes/sarzaminaryan/assets/css/fonts.css">
+<link rel="stylesheet" href="../../wp-content/themes/sarzaminaryan/assets/css/main.css">
+<link rel="stylesheet" href="../../wp-content/themes/sarzaminaryan/assets/css/main-rtl.css">
+<link rel="stylesheet" href="../../wp-content/themes/sarzaminaryan-child/assets/css/child.css">
+<link rel="stylesheet" href="../../wp-content/themes/sarzaminaryan-child/assets/css/sa-2026.css">
+</head>
+
+<body class="bg-canvas text-ink font-sans antialiased sa-2026 sa-palette--teal bg-dots">
+
+<div class="fixture-bar" role="status">
+	<span>عرض: <b id="fx-w">—</b></span>
+	<span>scrollWidth: <b id="fx-sw">—</b></span>
+	<span id="fx-verdict">…</span>
+	<span id="fx-culprit"></span>
+	<span id="fx-ticker">…</span>
+</div>
+
+<a class="skip-link" href="#primary">پرش به محتوا</a>
+
+<!-- ===== PROVINCE TICKER (inc/ticker.php → template-parts/ticker/provinces.php) ===== -->
+<div class="province-ticker" role="marquee" aria-label="استان‌های ایران">
+	<div class="province-ticker__track">
+		<ul class="province-ticker__list" role="list">
+			<li class="province-ticker__item"><span>آذربایجان شرقی</span></li>
+			<li class="province-ticker__item"><span>آذربایجان غربی</span></li>
+			<li class="province-ticker__item"><span>اردبیل</span></li>
+			<li class="province-ticker__item"><span>اصفهان</span></li>
+			<li class="province-ticker__item"><span>البرز</span></li>
+			<li class="province-ticker__item"><span>ایلام</span></li>
+			<li class="province-ticker__item"><span>بوشهر</span></li>
+			<li class="province-ticker__item"><span>تهران</span></li>
+			<li class="province-ticker__item"><span>چهارمحال و بختیاری</span></li>
+			<li class="province-ticker__item"><span>خراسان جنوبی</span></li>
+			<li class="province-ticker__item"><span>خراسان رضوی</span></li>
+			<li class="province-ticker__item"><span>خراسان شمالی</span></li>
+			<li class="province-ticker__item"><span>خوزستان</span></li>
+			<li class="province-ticker__item"><span>زنجان</span></li>
+			<li class="province-ticker__item"><span>سمنان</span></li>
+			<li class="province-ticker__item"><span>سیستان و بلوچستان</span></li>
+			<li class="province-ticker__item"><span>فارس</span></li>
+			<li class="province-ticker__item"><span>قزوین</span></li>
+			<li class="province-ticker__item"><span>قم</span></li>
+			<li class="province-ticker__item"><span>کردستان</span></li>
+			<li class="province-ticker__item"><span>کرمان</span></li>
+			<li class="province-ticker__item"><span>کرمانشاه</span></li>
+			<li class="province-ticker__item"><span>کهگیلویه و بویراحمد</span></li>
+			<li class="province-ticker__item"><span>گلستان</span></li>
+			<li class="province-ticker__item"><span>گیلان</span></li>
+			<li class="province-ticker__item"><span>لرستان</span></li>
+			<li class="province-ticker__item"><span>مازندران</span></li>
+			<li class="province-ticker__item"><span>مرکزی</span></li>
+			<li class="province-ticker__item"><span>هرمزگان</span></li>
+			<li class="province-ticker__item"><span>همدان</span></li>
+			<li class="province-ticker__item"><span>یزد</span></li>
+		</ul>
+		<ul class="province-ticker__list" role="list" aria-hidden="true">
+			<li class="province-ticker__item"><span>آذربایجان شرقی</span></li>
+			<li class="province-ticker__item"><span>آذربایجان غربی</span></li>
+			<li class="province-ticker__item"><span>اردبیل</span></li>
+			<li class="province-ticker__item"><span>اصفهان</span></li>
+			<li class="province-ticker__item"><span>البرز</span></li>
+			<li class="province-ticker__item"><span>ایلام</span></li>
+			<li class="province-ticker__item"><span>بوشهر</span></li>
+			<li class="province-ticker__item"><span>تهران</span></li>
+			<li class="province-ticker__item"><span>چهارمحال و بختیاری</span></li>
+			<li class="province-ticker__item"><span>خراسان جنوبی</span></li>
+			<li class="province-ticker__item"><span>خراسان رضوی</span></li>
+			<li class="province-ticker__item"><span>خراسان شمالی</span></li>
+			<li class="province-ticker__item"><span>خوزستان</span></li>
+			<li class="province-ticker__item"><span>زنجان</span></li>
+			<li class="province-ticker__item"><span>سمنان</span></li>
+			<li class="province-ticker__item"><span>سیستان و بلوچستان</span></li>
+			<li class="province-ticker__item"><span>فارس</span></li>
+			<li class="province-ticker__item"><span>قزوین</span></li>
+			<li class="province-ticker__item"><span>قم</span></li>
+			<li class="province-ticker__item"><span>کردستان</span></li>
+			<li class="province-ticker__item"><span>کرمان</span></li>
+			<li class="province-ticker__item"><span>کرمانشاه</span></li>
+			<li class="province-ticker__item"><span>کهگیلویه و بویراحمد</span></li>
+			<li class="province-ticker__item"><span>گلستان</span></li>
+			<li class="province-ticker__item"><span>گیلان</span></li>
+			<li class="province-ticker__item"><span>لرستان</span></li>
+			<li class="province-ticker__item"><span>مازندران</span></li>
+			<li class="province-ticker__item"><span>مرکزی</span></li>
+			<li class="province-ticker__item"><span>هرمزگان</span></li>
+			<li class="province-ticker__item"><span>همدان</span></li>
+			<li class="province-ticker__item"><span>یزد</span></li>
+		</ul>
+	</div>
+</div>
+
+<!-- ===== HEADER (mirrors header.php) ===== -->
+<header class="sa-site-header sticky top-0 z-50 bg-surface/95 backdrop-blur-md border-b border-line">
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+		<a class="sa-hf-brand" href="#" aria-label="سرزمین آریان — دانشنامه سفر و شناخت ایران">
+			<span class="sa-hf-brand__text block">
+				<strong>سرزمین آریان</strong>
+				<span>دانشنامه سفر و شناخت ایران</span>
+			</span>
+		</a>
+		<nav aria-label="منوی اصلی" class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
+			<a href="#" class="text-petrol font-bold border-b-2 border-ochre py-2">استان‌ها</a>
+			<a href="#" class="hover:text-petrol transition-colors py-2">شهرستان‌ها</a>
+			<a href="#" class="hover:text-petrol transition-colors py-2">دیدنی‌ها</a>
+			<a href="#" class="hover:text-petrol transition-colors py-2">آموزش سفر</a>
+		</nav>
+		<div class="flex items-center gap-2">
+			<button type="button" class="hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold bg-ochreSoft text-ochre hover:bg-ochre hover:text-white border border-ochre/30 px-3.5 py-2 rounded-xl transition-colors">ثبت تجربه</button>
+			<button type="button" class="lg:hidden w-10 h-10 rounded-xl border border-line bg-surface text-petrol flex items-center justify-center" data-sa-toggle-nav aria-controls="sa-mobile-nav" aria-expanded="false">
+				<span class="screen-reader-text">منو</span>
+				<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
+			</button>
+			<button type="button" class="sa-hf-searchbtn" data-sa-hsearch-toggle aria-controls="sa-hf-search" aria-expanded="false" aria-label="جست‌وجو در سرزمین آریان">
+				<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+			</button>
+		</div>
+	</div>
+	<div id="sa-hf-search" class="sa-hf-search" data-sa-hsearch-panel>
+		<form role="search" method="get" action="#" class="sa-hf-search__form">
+			<label class="screen-reader-text" for="sa-hf-search-input">جست‌وجو در سرزمین آریان</label>
+			<input id="sa-hf-search-input" class="sa-hf-search__input" type="search" name="s" placeholder="استان، شهرستان یا دیدنی…">
+			<button type="submit" class="sa-hf-search__submit">
+				<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/></svg>
+				<span>جست‌وجو</span>
+			</button>
+		</form>
+	</div>
+</header>
+
+<main id="primary" tabindex="-1" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-14">
+
+	<!-- ===== HERO SEARCH (front-page.php) ===== -->
+	<section aria-labelledby="hero-heading" class="w-full fixture-block">
+		<div class="fixture-label">۱ — هیرو + جست‌وجوی فوری (front-page.php)</div>
+		<div class="w-full bg-surface rounded-3xl border border-line p-6 sm:p-8 lg:p-10 shadow-card flex flex-col justify-between space-y-6 relative">
+			<div class="space-y-4">
+				<h1 id="hero-heading" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink leading-[1.2]">ایران را دوباره کشف کن.</h1>
+				<p class="text-muted text-sm sm:text-base leading-relaxed max-w-2xl">در <strong class="text-ink font-bold">سرزمین آریان</strong>، هر استان، شهرستان و دیدنی با داده‌های دقیق جغرافیایی، اقلیم فصلی، رتبه‌بندی مقصدها و روایت میدانی مسافرها کنار هم آمده تا سفری آگاهانه و ماندگار بسازید.</p>
+			</div>
+			<form role="search" method="get" action="#" class="relative" data-sa-search-form>
+				<label for="hero-search-input" class="sr-only">جست‌وجوی استان، شهرستان، دیدنی یا راهنمای سفر</label>
+				<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-canvas p-2 rounded-2xl border border-line">
+					<span class="relative flex-1 flex items-center">
+						<input id="hero-search-input" type="search" name="s" placeholder="نام استان، شهرستان، دیدنی یا موضوع را بنویسید (مثلاً: تبریز، شیراز، کاشان، کویر…)" class="w-full bg-transparent px-3 py-2.5 text-sm sm:text-base text-ink focus:outline-none">
+					</span>
+					<button type="submit" class="px-5 py-3 rounded-xl bg-petrol hover:bg-petrolDark text-white text-sm font-bold transition-colors shrink-0 shadow-xs">جست‌وجو در دانشنامه</button>
+				</div>
+			</form>
+		</div>
+	</section>
+
+	<!-- ===== IDENTITY MATRIX (was the worst 320px overflow) ===== -->
+	<section class="fixture-block">
+		<div class="fixture-label">۲ — ماتریس شناسنامهٔ استان (audit 8.1) — واژه‌های بلند فارسی</div>
+		<div class="sa-cyber-grid sa-cyber-grid--province">
+			<div class="sa-cyber-grid__cell"><span class="sa-cyber-grid__code">PRV-27</span><span class="sa-cyber-grid__label">استان</span><span class="sa-cyber-grid__value">چهارمحال و بختیاری</span></div>
+			<div class="sa-cyber-grid__cell"><span class="sa-cyber-grid__code">PRV-11</span><span class="sa-cyber-grid__label">مرکز</span><span class="sa-cyber-grid__value">سیستان و بلوچستان</span></div>
+			<div class="sa-cyber-grid__cell sa-cyber-grid__cell--safety"><span class="sa-cyber-grid__code">POP</span><span class="sa-cyber-grid__label">جمعیت ۱۳۹۵</span><span class="sa-cyber-grid__value">۱٬۹۸۳٬۹۴۸ نفر</span></div>
+			<div class="sa-cyber-grid__cell"><span class="sa-cyber-grid__code">GEO</span><span class="sa-cyber-grid__label">مختصات</span><span class="sa-cyber-grid__value">۳۲٫۳۲۵۶° شمالی، ۵۰٫۸۵۹۱° شرقی</span></div>
+			<div class="sa-cyber-grid__cell"><span class="sa-cyber-grid__code">URL</span><span class="sa-cyber-grid__label">نشانی</span><span class="sa-cyber-grid__value">https://sarzaminaryan.ir/province/chaharmahal-and-bakhtiari/</span></div>
+			<div class="sa-cyber-grid__cell"><span class="sa-cyber-grid__code">ALT</span><span class="sa-cyber-grid__label">ارتفاع</span><span class="sa-cyber-grid__value">۲٬۰۶۱ متر</span></div>
+			<div class="sa-cyber-grid__cell"><span class="sa-cyber-grid__code">CLM</span><span class="sa-cyber-grid__label">اقلیم</span><span class="sa-cyber-grid__value">کوهستانیِ سرد</span></div>
+			<div class="sa-cyber-grid__cell"><span class="sa-cyber-grid__code">CNT</span><span class="sa-cyber-grid__label">شهرستان</span><span class="sa-cyber-grid__value">۱۰ شهرستان</span></div>
+		</div>
+	</section>
+
+	<!-- ===== TABLES ===== -->
+	<section class="fixture-block">
+		<div class="fixture-label">۳ — جدول بدنه: خام، بلوکی و با URL بلند (audit 8.2 / 8.5)</div>
+		<div class="sa-2026-prose">
+			<h2>مشخصات فنی و منابع</h2>
+			<p>این جدول عمداً پهن است: هفت ستون با نشانی‌های کامل و متن فارسی بلند.</p>
+			<div class="sa-table-scroll" role="region" aria-label="جدول با پیمایش افقی" tabindex="0">
+				<table>
+					<thead><tr><th>نام مکان</th><th>شهرستان</th><th>دسته</th><th>مجوز</th><th>منبع</th><th>نشانی کامل</th><th>یادداشت</th></tr></thead>
+					<tbody>
+						<tr><td>ارگ شیخ بهایی</td><td>نجف‌آباد</td><td>تاریخی</td><td>CC BY-SA 4.0</td><td>ویکی‌پدیا</td><td>https://commons.wikimedia.org/wiki/File:Najafabad_sheikh_bahai_castle_2019_photo_full_resolution.jpg</td><td>کبوترخانهٔ خارون، تصویر روزانه</td></tr>
+						<tr><td>چشمه مرزنگو</td><td>خوانسار</td><td>طبیعی</td><td>CC BY 4.0</td><td>مهر</td><td>https://www.mehrnews.com/news/1234567</td><td>دشت لاله‌های واژگون</td></tr>
+						<tr><td>باغ پرندگان</td><td>اصفهان</td><td>تفریحی</td><td>—</td><td>تحریریه</td><td>https://sarzaminaryan.ir/attraction/najavan-bird-garden/</td><td>ناژوان، کنار رودخانه</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<figure class="wp-block-table"><table><thead><tr><th>ستون یک</th><th>ستون دو</th><th>ستون سه</th><th>ستون چهار</th><th>ستون پنج</th></tr></thead><tbody><tr><td>محتوا</td><td>محتوا</td><td>محتوا</td><td>محتوا</td><td>محتوا</td></tr></tbody></table></figure>
+			<p>پاراگراف بعد از جدول با یک نشانی خیلی بلند: https://sarzaminaryan.ir/city/kohgiluyeh-and-buyer-ahmad/dasht-e-arjan/ و متن ادامه دارد تا ببینیم شکستنِ خط درست کار می‌کند.</p>
+			<pre><code>{"slug":"chaharmahal-and-bakhtiari","counties":["ardal","borujen","farsan","kuhrang","lordegan","samаn","shahrekord"]}</code></pre>
+		</div>
+	</section>
+
+	<!-- ===== MEDIA / IFRAME ===== -->
+	<section class="fixture-block">
+		<div class="fixture-label">۴ — نقشهٔ iframe با نسبت ثابت و تصویر بزرگ (audit 8.7)</div>
+		<div class="sa-map__embed"><iframe class="sa-map__frame" title="نقشهٔ موقعیت نمونه" loading="lazy" src="about:blank"></iframe></div>
+		<div class="aspect-[16/10] overflow-hidden rounded-2xl bg-slate-100 mt-4">
+			<img src="../../wp-content/themes/sarzaminaryan-child/assets/img/articles/naqsh-e-jahan/01-square-panorama.webp" alt="نمونهٔ تصویر شاخص" width="1600" height="1000" class="w-full h-full object-cover">
+		</div>
+	</section>
+
+	<!-- ===== CARDS ===== -->
+	<section class="fixture-block">
+		<div class="fixture-label">۵ — کارت‌های دیدنی (شبکهٔ ذاتی + container query)</div>
+		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+			<article class="sa-card-linked group bg-surface rounded-2xl border border-line overflow-hidden hover:border-brand-forest hover:shadow-sm transition-all flex flex-col">
+				<div class="aspect-[16/10] overflow-hidden bg-canvas"><div style="width:100%;height:100%;background:#dbeafe"></div></div>
+				<div class="p-4 space-y-1 flex-1">
+					<h3 class="text-sm font-extrabold text-ink"><a href="#" class="sa-stretched-link">سی‌وسه‌پل و پل خواجو</a></h3>
+					<p class="text-xs text-muted leading-relaxed">اصفهان، زاینده‌رود، دورهٔ صفوی</p>
+				</div>
+			</article>
+			<article class="sa-card-linked group bg-surface rounded-2xl border border-line overflow-hidden hover:border-brand-forest hover:shadow-sm transition-all flex flex-col">
+				<div class="aspect-[16/10] overflow-hidden bg-canvas"><div style="width:100%;height:100%;background:#fee2e2"></div></div>
+				<div class="p-4 space-y-1 flex-1">
+					<h3 class="text-sm font-extrabold text-ink"><a href="#" class="sa-stretched-link">تخت جمشید</a></h3>
+					<p class="text-xs text-muted leading-relaxed">مرودشت، فارس، هخامنشیان</p>
+				</div>
+			</article>
+			<article class="sa-card-linked group bg-surface rounded-2xl border border-line overflow-hidden hover:border-brand-forest hover:shadow-sm transition-all flex flex-col">
+				<div class="aspect-[16/10] overflow-hidden bg-canvas"><div style="width:100%;height:100%;background:#dcfce7"></div></div>
+				<div class="p-4 space-y-1 flex-1">
+					<h3 class="text-sm font-extrabold text-ink"><a href="#" class="sa-stretched-link">قلعهٔ رودخان</a></h3>
+					<p class="text-xs text-muted leading-relaxed">فومن، گیلان، دورهٔ سلجوقی</p>
+				</div>
+			</article>
+			<article class="sa-card-linked group bg-surface rounded-2xl border border-line overflow-hidden hover:border-brand-forest hover:shadow-sm transition-all flex flex-col">
+				<div class="aspect-[16/10] overflow-hidden bg-canvas"><div style="width:100%;height:100%;background:#fef3c7"></div></div>
+				<div class="p-4 space-y-1 flex-1">
+					<h3 class="text-sm font-extrabold text-ink"><a href="#" class="sa-stretched-link">کویر مصر و شهداد</a></h3>
+					<p class="text-xs text-muted leading-relaxed">کرمان، لوت، کلوت‌ها</p>
+				</div>
+			</article>
+		</div>
+	</section>
+
+	<!-- ===== FORM ===== -->
+	<section class="fixture-block">
+		<div class="fixture-label">۶ — فرم (۱۶px تا iOS زوم نکند)</div>
+		<form class="grid gap-3 max-w-md">
+			<label class="text-xs font-bold text-ink" for="f1">نام و نام خانوادگی</label>
+			<input id="f1" class="border border-line rounded-xl px-3 py-2 bg-white" type="text" value="محمدرضا لک">
+			<label class="text-xs font-bold text-ink" for="f2">ایمیل</label>
+			<input id="f2" class="border border-line rounded-xl px-3 py-2 bg-white" type="email" dir="ltr" value="name@example.com">
+			<label class="text-xs font-bold text-ink" for="f3">تجربهٔ سفر</label>
+			<textarea id="f3" rows="3" class="border border-line rounded-xl px-3 py-2 bg-white">دو شب در اقامتگاه بومی روستای سرفراز بودیم…</textarea>
+			<button type="button" class="justify-self-start px-5 py-3 rounded-xl bg-petrol text-white text-sm font-bold">ارسال تجربه</button>
+		</form>
+	</section>
+
+</main>
+
+<footer class="bg-surface border-t border-line mt-12">
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+		<div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-line">
+			<div class="md:col-span-5 space-y-3">
+				<div class="flex items-center gap-2.5">
+					<span class="text-[11px] font-bold text-ochreDark">دانشنامه سفر و شناخت ایران</span>
+				</div>
+				<p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md">دانشنامه سفر و شناخت ایران؛ مرجع معرفی استان‌ها، شهرستان‌ها و جاذبه‌های گردشگری با تکیه بر داده‌های دقیق جغرافیایی و تجربه واقعی مسافرها.</p>
+			</div>
+			<div class="md:col-span-4 space-y-2.5">
+				<h2 class="text-xs font-bold text-ink">کاوش در دانشنامه</h2>
+				<ul class="grid grid-cols-2 gap-2 text-xs sm:text-sm text-slate-600">
+					<li><a href="#" class="hover:text-petrol">استان‌ها</a></li><li><a href="#" class="hover:text-petrol">شهرستان‌ها</a></li>
+					<li><a href="#" class="hover:text-petrol">دیدنی‌ها</a></li><li><a href="#" class="hover:text-petrol">آموزش سفر</a></li>
+				</ul>
+			</div>
+			<div class="md:col-span-3 space-y-2.5">
+				<h2 class="text-xs font-bold text-ink">اعتماد و ارتباط</h2>
+				<ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+					<li><a href="#" class="hover:text-petrol">درباره ما</a></li>
+					<li><a href="#" class="hover:text-petrol">تماس با تحریریه</a></li>
+					<li><a href="#" class="hover:text-petrol">ثبت تجربه و مشارکت</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
+			<p>© ۱۴۰۵ سرزمین آریان — تمامی حقوق محفوظ است.</p>
+			<p>ایران را دوباره کشف کن؛ هر گوشه، داستانی تازه.</p>
+		</div>
+	</div>
+</footer>
+
+<script>
+/* Live overflow reporter: prints the verdict and names the widest offender. */
+(function () {
+	function report() {
+		var doc = document.documentElement;
+		var w = window.innerWidth;
+		var sw = doc.scrollWidth;
+		document.getElementById('fx-w').textContent = w + 'px';
+		document.getElementById('fx-sw').textContent = sw + 'px';
+		var verdict = document.getElementById('fx-verdict');
+		var culprit = document.getElementById('fx-culprit');
+		if (sw <= w) {
+			verdict.textContent = '✔ بدون سرریز افقی';
+			verdict.className = 'ok';
+			culprit.textContent = '';
+			return;
+		}
+		verdict.textContent = '✘ سرریز ' + (sw - w) + 'px';
+		verdict.className = 'bad';
+		var worst = null, worstRight = 0;
+		document.querySelectorAll('body *').forEach(function (el) {
+			var r = el.getBoundingClientRect();
+			if (r.right > w + 1 && r.width > 0) {
+				var over = r.right - w;
+				if (over > worstRight) { worstRight = over; worst = el; }
+			}
+		});
+		culprit.textContent = worst
+			? 'گسترده‌ترین عنصر: ' + worst.tagName.toLowerCase() + (worst.className ? '.' + String(worst.className).split(' ').slice(0, 2).join('.') : '') + ' (+' + Math.round(worstRight) + 'px)'
+			: '';
+	}
+
+	/* Ticker self-check: direction, seamless width and duplication. */
+	function tickerReport() {
+		var bar = document.querySelector('.province-ticker');
+		if (!bar) { return; }
+		var track = bar.querySelector('.province-ticker__track');
+		var lists = bar.querySelectorAll('.province-ticker__list');
+		var w = window.innerWidth;
+		var trackW = track ? track.scrollWidth : 0;
+		var halves = lists.length;
+		var perCopy = lists.length ? lists[0].querySelectorAll('.province-ticker__item').length : 0;
+		var hiddenCopy = lists.length > 1 && lists[1].getAttribute('aria-hidden') === 'true';
+		var covered = trackW / 2 >= w;
+		var out = document.getElementById('fx-ticker');
+		out.textContent = 'تیکر: ' + halves + ' نسخه × ' + perCopy + ' نام · عرض ترک ' + Math.round(trackW) +
+			'px · نیمهٔ متحرک ' + (covered ? '≥ عرض صفحه ✔' : 'کوچک‌تر از صفحه ✘') +
+			' · نسخهٔ دوم ' + (hiddenCopy ? 'پنهان از screen reader ✔' : 'قابل خواندن ✘');
+		out.className = covered && hiddenCopy && perCopy === 31 && halves === 2 ? 'ok' : 'bad';
+	}
+	window.addEventListener('resize', report);
+	window.addEventListener('load', function () { report(); tickerReport(); });
+	report();
+	tickerReport();
+})();
+</script>
+</body>
+</html>

@@ -1,4 +1,8 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CC_Contrib {
  public static function init(){add_action('admin_post_cc_review_submission',array(__CLASS__,'review')); add_action('admin_post_nopriv_cc_review_submission',array(__CLASS__,'review'));}
  /* نما (markup) مشارکت از نسخهٔ ۲٫۱۱ به CC_UI::contrib_block منتقل شد و درجای درست صفحهٔ شهر

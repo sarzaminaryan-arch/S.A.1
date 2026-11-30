@@ -126,7 +126,7 @@ while ( have_posts() ) :
 		</div>
 	</div>
 
-	<main id="primary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-12">
+	<main id="primary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-12" tabindex="-1">
 
 		<section id="identity-section" aria-labelledby="county-title" class="scroll-mt-32 bg-surface rounded-3xl border border-line p-6 sm:p-8 lg:p-10 shadow-sm relative overflow-hidden">
 			<div class="absolute -left-20 -top-20 w-72 h-72 rounded-full bg-petrolSoft/60 pointer-events-none"></div>
@@ -717,7 +717,7 @@ while ( have_posts() ) :
 
 				<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 					<?php foreach ( $sa_siblings as $sa_sibling ) : ?>
-						<article class="sa-card-linked group bg-surface rounded-2xl border border-line p-4 hover:border-petrol hover:shadow-sm transition-all">
+						<article class="sa-card-linked sa-reveal group bg-surface rounded-2xl border border-line p-4 hover:border-petrol hover:shadow-sm transition-all">
 							<h3 class="text-base font-extrabold text-ink group-hover:text-petrol transition-colors">
 								<a href="<?php echo esc_url( $sa_sibling['url'] ); ?>" data-sa-relation class="sa-stretched-link"><?php echo esc_html( $sa_sibling['label'] ); ?></a>
 							</h3>

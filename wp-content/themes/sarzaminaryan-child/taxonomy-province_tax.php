@@ -19,7 +19,7 @@ if ( $sa_hub && ! is_paged() ) {
 
 get_header();
 ?>
-<main id="primary" class="site-main container sa-archive sa-archive--province-term">
+<main id="primary" class="site-main container sa-archive sa-archive--province-term" tabindex="-1">
 	<header class="sa-archive__head">
 		<h1 class="sa-archive__title">استان <?php echo esc_html( $sa_term->name ); ?></h1>
 		<?php if ( $sa_term->description ) : ?>
