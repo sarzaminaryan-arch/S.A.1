@@ -2,7 +2,7 @@
 
 **Branch:** `audit/responsive-cleanup` → PR into `main`
 **Base:** `d35409c` (main) · **Restore tag:** `pre-audit-snapshot`
-**Date:** 2026-11-30 · **Child theme:** 2.27.0 → **2.28.0**
+**Date:** 2026-11-30 · **Child theme:** 2.27.0 → **2.29.0** (2.28.0 was not published; see §11)
 **Scope:** child theme only. Parent theme, plugins and core untouched (verified: `git diff d35409c..HEAD -- wp-content/themes/sarzaminaryan wp-content/plugins` is empty).
 
 Companion documents:
@@ -162,3 +162,27 @@ Nothing was restyled for taste. The only changes a visitor can perceive:
 6. **Back-to-top button** and a **3 px reading bar** on single pages (requested).
 7. Header toggles are 44 × 44 px instead of 40 × 40 px (touch-target minimum).
 8. Smooth scrolling now respects "reduce motion".
+
+
+---
+
+## 11. Post-merge correction (2026-11-30)
+
+While preparing the merge, a **false negative in my sandbox was found and fixed**: my local harness
+redirected the tests' `STDERR` into a stream that the runner never printed, so a failing assertion
+could look like a silent pass. After making `STDERR` visible, `tests/test-seo-coord-archive-fixes.php`
+turned out to be **red**: it pins the theme version (`2.27.0`) and my version bump did not update it.
+On `main` that would have failed the release workflow and 2.28.0 would never have been published.
+
+Actions taken:
+
+* the version pin inside that test now tracks the current release (`2.29.0`);
+* the full suite was re-run with `STDERR` visible: **37 pass / 0 fail**, 5 unrunnable because the
+  sandbox PHP lacks `mbstring` (`mb_strlen`, `mb_stripos`, `mb_ord`, `mb_strpos`) — environment, not code;
+* earlier "37 pass" claims in this report are therefore *correct by outcome but were not trustworthy evidence*
+  before this correction; the numbers in §5 have been re-verified with the fixed runner.
+
+**Version 2.28.0 is not published. The code that ships is 2.29.0** and it is identical in the theme files
+to 2.28.0 apart from that test assertion and the version triangle. wp-admin's update screen compares the
+installed version against the latest GitHub release, so `2.29.0` shows up as an update even if the site
+already has 2.28.0 installed manually.
