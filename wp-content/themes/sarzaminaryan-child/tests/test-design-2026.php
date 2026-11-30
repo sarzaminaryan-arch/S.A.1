@@ -207,10 +207,21 @@ sa_design_assert(
 	'single-city sibling county cards place the anchor strictly on the heading title via sa-stretched-link'
 );
 $front_tpl = sa_design_file( 'front-page.php' );
+/*
+ * v2.31.0: the featured-provinces rail became the popular-treasures rail, so the
+ * page now carries ONE stretched-link card grid (treasures). The latest rail is
+ * deliberately a title-only list (owner order), and every row is a single link —
+ * which the second assertion pins instead of a card anchor.
+ */
 sa_design_assert(
 	false !== strpos( $front_tpl, 'class="sa-card-linked' )
-		&& 2 === substr_count( $front_tpl, 'class="sa-stretched-link"' ),
-	'front-page province and latest cards place the anchor strictly on card titles via sa-stretched-link'
+		&& 1 === substr_count( $front_tpl, 'class="sa-stretched-link"' ),
+	'front-page treasure cards place the anchor strictly on card titles via sa-stretched-link'
+);
+sa_design_assert(
+	false !== strpos( $front_tpl, 'class="sa-recent__link"' )
+		&& false === strpos( $front_tpl, 'sa-recent__link" data-sa-stretched' ),
+	'front-page recent rail links the whole title row, without a second stretched anchor'
 );
 sa_design_assert(
 	false !== strpos( $child_css, '.sa-card-linked' )

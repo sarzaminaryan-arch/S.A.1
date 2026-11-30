@@ -185,24 +185,27 @@
 				return query === '' || normalize(item.title).indexOf(query) !== -1;
 			});
 
+			/*
+			 * v2.31.0 (دستور مالک): هر نتیجه یک ردیفِ مینیمال و تمیز است؛ فقط نامِ
+			 * تیتر، بدون برچسبِ بخش، بدون تصویر، در کادرهای سفید با سایهٔ عمیق و
+			 * زیر هم (نه دو ستون). ساختِ DOM با createElement انجام می‌شود و متن با
+			 * textContent نوشته می‌شود تا هیچ رشتهٔ کاربری به HTML تفسیر نشود.
+			 */
 			results.innerHTML = '';
 			list.slice(0, MAX).forEach(function (item) {
-				var link = document.createElement('a');
-				link.href = item.url;
-				link.className =
-					'flex items-center justify-between gap-2 bg-surface hover:bg-petrolSoft border border-line hover:border-petrol/40 rounded-xl px-3 py-2.5 transition-colors';
-				link.innerHTML =
-					'<span class="text-xs sm:text-sm font-bold text-ink">' +
-					item.title.replace(/[&<>"']/g, '') +
-					'</span><span class="text-[11px] text-muted shrink-0">' +
-					item.kind +
-					'</span>';
-				results.appendChild(link);
+				var row = document.createElement('a');
+				row.href = item.url;
+				row.className = 'sa-search-result';
+				var title = document.createElement('span');
+				title.className = 'sa-search-result__title';
+				title.textContent = item.title;
+				row.appendChild(title);
+				results.appendChild(row);
 			});
 
 			if (!list.length) {
 				var empty = document.createElement('p');
-				empty.className = 'text-xs text-muted col-span-full';
+				empty.className = 'sa-search-result__empty';
 				empty.textContent = 'نتیجه‌ای پیدا نشد؛ عبارت دیگری را امتحان کنید.';
 				results.appendChild(empty);
 			}
