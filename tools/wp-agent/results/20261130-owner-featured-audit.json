@@ -1,0 +1,275 @@
+{
+  "job": "tools/wp-agent/jobs/20261130-owner-featured-audit.json",
+  "started_utc": "2026-11-30T10:18:25+00:00",
+  "note": "پیش‌پرواز فقط‌خواندنی برای ۱۱ تصویر ارسالی: واکشی پست‌ها با نامک دقیق، بررسی وضعیت انتشار، شناسهٔ تصویر شاخص و زمان آخرین ویرایش پیش از هر تغییر.",
+  "ok": true,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.27.0",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-11-30T10:18:26+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "list",
+      "result": {
+        "total": 1,
+        "pages": 0,
+        "items": [
+          {
+            "id": 5480,
+            "type": "attraction",
+            "status": "publish",
+            "slug": "darband-darakeh",
+            "title": "دربند و درکه تهران",
+            "modified_gmt": "0000-00-00 00:00:00",
+            "link": "https://sarzaminaryan.ir/attraction/darband-darakeh/",
+            "words": 1067,
+            "featured_media": 5538,
+            "featured_media_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "cmd": "list",
+      "result": {
+        "total": 1,
+        "pages": 0,
+        "items": [
+          {
+            "id": 5735,
+            "type": "attraction",
+            "status": "publish",
+            "slug": "saravan-forest-park-rasht",
+            "title": "پارک جنگلی سراوان رشت؛ مرداب سبز، موزه روستایی و راهنمای بازدید",
+            "modified_gmt": "2026-11-29 12:16:19",
+            "link": "https://sarzaminaryan.ir/attraction/saravan-forest-park-rasht/",
+            "words": 1426,
+            "featured_media": 5662,
+            "featured_media_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "cmd": "list",
+      "result": {
+        "total": 1,
+        "pages": 0,
+        "items": [
+          {
+            "id": 5750,
+            "type": "attraction",
+            "status": "publish",
+            "slug": "lahijan-ahrar-cable-car",
+            "title": "تله‌کابین احرار لاهیجان؛ ایستگاه بام سبز تا تاج‌خروس و راهنمای بازدید",
+            "modified_gmt": "2026-11-29 12:58:32",
+            "link": "https://sarzaminaryan.ir/attraction/lahijan-ahrar-cable-car/",
+            "words": 1404,
+            "featured_media": 5730,
+            "featured_media_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "cmd": "list",
+      "result": {
+        "total": 1,
+        "pages": 0,
+        "items": [
+          {
+            "id": 5770,
+            "type": "attraction",
+            "status": "publish",
+            "slug": "damash-rudbar",
+            "title": "روستای داماش رودبار؛ خاستگاه سوسن چلچراغ در بلندی‌های عمارلو",
+            "modified_gmt": "0000-00-00 00:00:00",
+            "link": "https://sarzaminaryan.ir/attraction/damash-rudbar/",
+            "words": 1478,
+            "featured_media": 5653,
+            "featured_media_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "cmd": "list",
+      "result": {
+        "total": 1,
+        "pages": 0,
+        "items": [
+          {
+            "id": 5498,
+            "type": "attraction",
+            "status": "publish",
+            "slug": "shemshak-ski-resort",
+            "title": "پیست اسکی شمشک",
+            "modified_gmt": "2026-11-28 23:08:34",
+            "link": "https://sarzaminaryan.ir/attraction/shemshak-ski-resort/",
+            "words": 922,
+            "featured_media": 5544,
+            "featured_media_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "cmd": "list",
+      "result": {
+        "total": 1,
+        "pages": 0,
+        "items": [
+          {
+            "id": 2331,
+            "type": "attraction",
+            "status": "publish",
+            "slug": "anzali-international-wetland-guide",
+            "title": "تالاب بین‌المللی انزلی",
+            "modified_gmt": "2026-11-29 12:16:07",
+            "link": "https://sarzaminaryan.ir/attraction/anzali-international-wetland-guide/",
+            "words": 1339,
+            "featured_media": 5670,
+            "featured_media_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "cmd": "list",
+      "result": {
+        "total": 1,
+        "pages": 0,
+        "items": [
+          {
+            "id": 5483,
+            "type": "attraction",
+            "status": "publish",
+            "slug": "tehran-grand-bazaar",
+            "title": "بازار بزرگ تهران",
+            "modified_gmt": "0000-00-00 00:00:00",
+            "link": "https://sarzaminaryan.ir/attraction/tehran-grand-bazaar/",
+            "words": 1137,
+            "featured_media": 5539,
+            "featured_media_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "cmd": "list",
+      "result": {
+        "total": 1,
+        "pages": 0,
+        "items": [
+          {
+            "id": 5692,
+            "type": "attraction",
+            "status": "publish",
+            "slug": "anzali-aquarium",
+            "title": "آکواریوم فانتستیک انزلی؛ طولانی‌ترین آکواریوم تونلی ایران",
+            "modified_gmt": "2026-11-29 12:16:11",
+            "link": "https://sarzaminaryan.ir/attraction/anzali-aquarium/",
+            "words": 1243,
+            "featured_media": 5650,
+            "featured_media_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "n": 10,
+      "cmd": "list",
+      "result": {
+        "total": 1,
+        "pages": 0,
+        "items": [
+          {
+            "id": 5825,
+            "type": "attraction",
+            "status": "publish",
+            "slug": "ferdowsi-tomb",
+            "title": "آرامگاه فردوسی در توس. مکعب سپید شاهنامه و باغ فرهنگ ایران در شمال‌غرب مشهد",
+            "modified_gmt": "2026-11-29 15:19:20",
+            "link": "https://sarzaminaryan.ir/attraction/ferdowsi-tomb/",
+            "words": 1779,
+            "featured_media": 5818,
+            "featured_media_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "n": 11,
+      "cmd": "list",
+      "result": {
+        "total": 1,
+        "pages": 0,
+        "items": [
+          {
+            "id": 5828,
+            "type": "attraction",
+            "status": "publish",
+            "slug": "koohsangi-park",
+            "title": "پارک کوهسنگی مشهد. پیوند صخره‌های گرانیتی، حوض فیروزه‌ای و بام دید شهر",
+            "modified_gmt": "2026-11-29 15:19:17",
+            "link": "https://sarzaminaryan.ir/attraction/koohsangi-park/",
+            "words": 1571,
+            "featured_media": 5819,
+            "featured_media_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "n": 12,
+      "cmd": "list",
+      "result": {
+        "total": 1,
+        "pages": 0,
+        "items": [
+          {
+            "id": 5861,
+            "type": "attraction",
+            "status": "publish",
+            "slug": "imam-reza-shrine",
+            "title": "حرم امام رضا در مشهد. راهنمای ساختار فضایی، رفت‌وآمد، اسکان، امکانات و هشدارهای کاربردی برای مسافران",
+            "modified_gmt": "0000-00-00 00:00:00",
+            "link": "https://sarzaminaryan.ir/attraction/imam-reza-shrine/",
+            "words": 2247,
+            "featured_media": 5851,
+            "featured_media_missing": false
+          }
+        ]
+      }
+    }
+  ],
+  "finished_utc": "2026-11-30T10:18:36+00:00"
+}
