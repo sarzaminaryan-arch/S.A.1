@@ -121,7 +121,7 @@ class MemoryAndClusterRoadmapTests(unittest.TestCase):
                          ("مشهد", "mashhad", 63, 7, 2))
         self.assertEqual((first[3]["name"], first[3]["city_slug"], first[3]["city_wp_id"],
                           first[3]["branch_count"], first[3]["province_order"]),
-                         ("اصفهان", "isfahan", 153, 7, 3))
+                         ("اصفهان", "isfahan-city", 3429, 7, 3))
         queue = data["province_execution_order"]
         self.assertEqual([(p["province_order"], p["province_slug"], p["province_wp_id"],
                            p["hub_count"], p["branch_count"]) for p in queue[:3]],

@@ -1,5 +1,5 @@
 ---
-status: draft_local
+status: live_replacement_draft
 ready_to_publish: false
 roadmap:
   province_order: 3
@@ -8,9 +8,9 @@ roadmap:
   cluster_name: کاشان
   branch_index: 1
   branch_status_before: live_needs_cluster_audit
-  existing_live_slug: fin-garden
-  existing_live_wp_id: 2356
 slug: fin-garden
+existing_live_wp_id: 2356
+existing_live_slug: fin-garden
 city_slug: kashan
 sa_city_id: "154"
 sa_province_id: "35"

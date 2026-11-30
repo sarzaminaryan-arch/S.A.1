@@ -10,8 +10,8 @@ roadmap:
   branch_status_before: todo
   note: "مختصات حدودی؛ پیش از انتشار ممیزی میدانی الزامی است."
 slug: menar-jonban-isfahan
-city_slug: isfahan
-sa_city_id: "153"
+city_slug: isfahan-city
+sa_city_id: "3429"
 sa_province_id: "35"
 sa_attraction_type: historical
 sa_attr_area: "غرب اصفهان — جادهٔ آتشگاه، حدود ۶ کیلومتری مرکز شهر"
@@ -96,7 +96,7 @@ sa_faq:
 - [سی‌وسه‌پل](/attraction/si-o-se-pol/) — برای ادامهٔ بعدازظهر در مرکز شهر.
 - [کلیسای وانک](/attraction/vank-cathedral/) — جلفا، در مسیر بازگشت به شهر.
 
-برای برنامهٔ کامل سفر، [راهنمای شهرستان اصفهان](/city/isfahan/) را ببینید.
+برای برنامهٔ کامل سفر، [راهنمای شهرستان اصفهان](/city/isfahan-city/) را ببینید.
 
 ## نکات تکمیلی برای بازدید آگاهانه
 

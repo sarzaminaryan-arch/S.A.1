@@ -89,7 +89,7 @@ def parse_frontmatter(raw: str):
         fm = yaml.safe_load(fm_raw) or {}
     except Exception:
         fm = {}
-        for m in re.finditer(r'^([A-Za-z_][\w]*):\s*(.*)$', fm_raw, re.M):
+        for m in re.finditer(r'^([A-Za-z_][\w]*):[ \t]*(.*)$', fm_raw, re.M):
             fm[m.group(1)] = m.group(2).strip().strip('"')
     return fm, body
 
@@ -139,7 +139,9 @@ def load_all_photo_manifests():
 
 
 def find_manifest_for(slug: str):
-    return [p for p in load_all_photo_manifests() if p['slug'] == slug]
+    """Prefer the latest dated manifest when an owner replaces a prior photo source."""
+    matches = [p for p in load_all_photo_manifests() if p['slug'] == slug]
+    return sorted(matches, key=lambda p: p.get('file', ''), reverse=True)
 
 
 def competitor_drafts(slug: str):
@@ -234,7 +236,9 @@ def stage3_schema(article: Path, fm: dict, body: str, rep: Report):
     slug = str(fm.get('slug') or article.stem)
     url = f'https://sarzaminaryan.ir/attraction/{slug}/'
     # آینهٔ TouristAttraction قالب (inc/schema.php)
-    province_slug = fm.get('province_slug') or (fm.get('roadmap') or {}).get('province_slug') or ''
+    roadmap = fm.get('roadmap')
+    roadmap_slug = roadmap.get('province_slug') if isinstance(roadmap, dict) else ''
+    province_slug = fm.get('province_slug') or roadmap_slug or ''
     node = {
         '@type': 'TouristAttraction',
         '@id': url + '#place',

@@ -2,8 +2,6 @@
 # متادیتای سئو و انتشار — شاخهٔ جاذبه (استان اصفهان · استان ۳ در رودمپ)
 status: live_replacement_draft
 ready_to_publish: false
-existing_live_slug: naqsh-e-jahan-square-isfahan
-existing_live_wp_id: 2354
 roadmap:
   province_order: 3
   province_slug: isfahan
@@ -12,8 +10,10 @@ roadmap:
   branch_index: 1
   branch_status_before: live_needs_cluster_audit
 slug: naqsh-e-jahan-square-isfahan
-city_slug: isfahan
-sa_city_id: "153"
+existing_live_wp_id: 2354
+existing_live_slug: naqsh-e-jahan-square-isfahan
+city_slug: isfahan-city
+sa_city_id: "3429"
 sa_province_id: "35"
 sa_attraction_type: historical
 sa_attr_area: "مرکز اصفهان · میدان نقش جهان، هستهٔ صفوی شهر"
@@ -107,7 +107,7 @@ sa_faq:
 - [کلیسای وانک](/attraction/vank-cathedral/) — محلهٔ جلفا، جنوب زاینده‌رود؛ با چند دقیقه تاکسی.
 - [سی‌وسه‌پل](/attraction/si-o-se-pol/) و [پل خواجو](/attraction/khaju-bridge/) — پیاده یا با تاکسی؛ بهترین دیدار صبح زود یا شب.
 
-برای برنامه‌ریزی کامل سفر، [راهنمای شهرستان اصفهان](/city/isfahan/) و [استان اصفهان](/province/isfahan/) را ببینید.
+برای برنامه‌ریزی کامل سفر، [راهنمای شهرستان اصفهان](/city/isfahan-city/) و [استان اصفهان](/province/isfahan/) را ببینید.
 
 ## نکات تکمیلی برای بازدید آگاهانه
 

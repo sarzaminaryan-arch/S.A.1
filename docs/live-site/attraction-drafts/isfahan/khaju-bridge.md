@@ -1,5 +1,5 @@
 ---
-status: draft_local
+status: live_replacement_draft
 ready_to_publish: false
 roadmap:
   province_order: 3
@@ -8,12 +8,12 @@ roadmap:
   cluster_name: اصفهان
   branch_index: 2
   branch_status_before: live_needs_cluster_audit
-  existing_live_slug: khaju-bridge
-  existing_live_wp_id: 3331
   note: "دومین URL زندهٔ همان شاخهٔ «سی‌وسه‌پل و پل خواجو»؛ هیچ URL زنده‌ای حذف نمی‌شود؛ هر دو به استاندارد کامل ارتقا می‌یابند و به هم لینک می‌شوند."
 slug: khaju-bridge
-city_slug: isfahan
-sa_city_id: "153"
+existing_live_wp_id: 3331
+existing_live_slug: khaju-bridge
+city_slug: isfahan-city
+sa_city_id: "3429"
 sa_province_id: "35"
 sa_attraction_type: historical
 sa_attr_area: "شرق مرکز اصفهان · زاینده‌رود، مقابل محلهٔ خواجو"
@@ -94,7 +94,7 @@ sa_faq:
 - [میدان نقش جهان اصفهان](/attraction/naqsh-e-jahan-square-isfahan/) — حدود ۱۵ دقیقه تاکسی یا ۳۰ دقیقه پیاده.
 - [کلیسای وانک](/attraction/vank-cathedral/) — محلهٔ جلفا، با تاکسی ۵ دقیقه.
 
-برای برنامهٔ کامل سفر، [راهنمای شهرستان اصفهان](/city/isfahan/) را ببینید.
+برای برنامهٔ کامل سفر، [راهنمای شهرستان اصفهان](/city/isfahan-city/) را ببینید.
 
 ## نکات تکمیلی برای بازدید آگاهانه
 

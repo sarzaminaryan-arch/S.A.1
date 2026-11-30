@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TouristAttraction",
+      "@id": "https://sarzaminaryan.ir/attraction/arg-e-sheikh-bahaei-najafabad/#place",
+      "name": "ارگ شیخ بهایی نجف‌آباد",
+      "url": "https://sarzaminaryan.ir/attraction/arg-e-sheikh-bahaei-najafabad/",
+      "description": "راهنمای کامل ارگ شیخ بهایی (کبوترخانهٔ خارون) نجف‌آباد: تاریخچهٔ صفوی، معماری کبوترخانه و طراحی نجف‌آباد، مسیر دسترسی و نکات بازدید.",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "county#160"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "نجف‌آباد، حومهٔ شهر — محدودهٔ روستای خارون (کبوترخانهٔ خارون / ارگ شیخ بهایی)",
+        "addressCountry": "IR"
+      },
+      "openingHours": "محوطهٔ باز — فضای باز بدون ساعت کار مشخص",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-11-30",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 32.63,
+        "longitude": 51.38
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sarzaminaryan.ir/attraction/arg-e-sheikh-bahaei-najafabad/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ارگ شیخ بهایی کجاست؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در حاشیهٔ شهر نجف‌آباد — معروف به کبوترخانهٔ خارون؛ همراه با کبوترخانهٔ صفا از آثار شاخص شهرستان."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ارگ شیخ بهایی چه بنایی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "یک کبوترخانهٔ تاریخی بزرگ؛ بخشی از شبکهٔ پرورش کبوتر برای کود کشاورزان در دورهٔ صفوی."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "وضعیت ثبت ملی آن چگونه است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "شمارهٔ دقیق ثبت و قدمت مستند باید پیش از انتشار از اداره‌کل میراث فرهنگی استان اصفهان بپرسید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا نجف‌آباد شهر برنامه‌ریزی‌شدهٔ صفوی است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله؛ نجف‌آباد در آغاز سدهٔ ۱۱ هجری قمری به دستور شاه عباس یکم و با مهندسی شیخ بهایی با الگوی چهارباغ برپا شد."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "خانه",
+          "item": "https://sarzaminaryan.ir/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "استان",
+          "item": "https://sarzaminaryan.ir/province/isfahan/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "arg-e-sheikh-bahaei-najafabad",
+          "item": "https://sarzaminaryan.ir/attraction/arg-e-sheikh-bahaei-najafabad/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "note": "پیش‌پرواز فقط‌خواندنی برای انتشار سه پیش‌نویس اصفهان همراه تصاویر ارسالی مالک: بررسی نامک‌های موجود، شناسهٔ شهرها، رکوردهای عکس و پاسخ عمومی پیش از هر نوشتن.",
+  "steps": [
+    {"cmd": "ping"},
+    {"cmd": "list", "type": "city", "status": "any", "slug": "isfahan-city", "per-page": 10},
+    {"cmd": "list", "type": "city", "status": "any", "slug": "najafabad", "per-page": 10},
+    {"cmd": "list", "type": "city", "status": "any", "slug": "khansar", "per-page": 10},
+    {"cmd": "list", "type": "attraction", "status": "any", "slug": "najvan-bird-garden-aquarium-isfahan", "per-page": 10},
+    {"cmd": "list", "type": "attraction", "status": "any", "slug": "arg-e-sheikh-bahaei-najafabad", "per-page": 10},
+    {"cmd": "list", "type": "attraction", "status": "any", "slug": "khansar-springs-fritillary-plain", "per-page": 10},
+    {"cmd": "photos", "city_id": 3429},
+    {"cmd": "photos", "city_id": 160},
+    {"cmd": "photos", "city_id": 175},
+    {"cmd": "probe", "url": [
+      "/attraction/najvan-bird-garden-aquarium-isfahan/",
+      "/attraction/arg-e-sheikh-bahaei-najafabad/",
+      "/attraction/khansar-springs-fritillary-plain/"
+    ]}
+  ]
+}

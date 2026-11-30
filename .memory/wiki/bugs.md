@@ -1,5 +1,17 @@
 # ثبت باگ‌ها و راه‌حل‌ها (Bugs & Root Causes)
 
+[BUG-20261130-01] زنجیرهٔ جاذبه با مقدار roadmap غیرنگاشت crash می‌کرد
+
+· وضعیت: اصلاح محلی در این شاخه؛ CI هنوز اجرا نشده است.
+· علائم: `chain.py` در مرحلهٔ اسکیما روی `(fm.get('roadmap') or {}).get(...)` با `AttributeError` متوقف می‌شد؛ parser اختیاری frontmatter می‌تواند `roadmap` را رشته بدهد.
+· علت ریشه‌ای: فرض بدون type-check دربارهٔ مقدار nested YAML در `stage3_schema` و استفاده از `\s*` در fallback parser که می‌توانست از مرز خط بگذرد.
+· راه‌حل: type-check برای roadmap و محدودکردن whitespace parser به space/tab؛ وابستگی PyYAML برای تست schema در `tools/attraction-pipeline/requirements.txt` ثبت و regression test به build-gates افزوده شد.
+· فایل‌ها: `tools/attraction-pipeline/chain.py`, `test_chain.py`, `requirements.txt`, `.github/workflows/build-gates.yml`.
+· آزمون محلی: `test_chain.py` با PyYAML پاس شد. کل زنجیرهٔ محتوا هنوز برای انتشار قرمز است؛ این اصلاح فقط crash parser را رفع می‌کند.
+· تاریخ: ۲۰۲۶-۱۱-۳۰
+
+---
+
 > **قانون ضد تکرار:** هرگز راه‌حلی که یک بار شکست خورده را بدون دلیل جدید تکرار نکن. پیش از هر اصلاح، این فایل را چک کن.
 
 ---

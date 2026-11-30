@@ -1,0 +1,41 @@
+{
+  "note": "تصاویر ارسالی مالک برای سه پیش‌نویس جاذبهٔ اصفهان؛ فایل‌ها بهینه شده‌اند و با مجوز داخلی sa-archive (ارسالی مالک) ثبت می‌شوند.",
+  "photos": [
+    {
+      "city_id": 3429,
+      "place": "باغ پرندگان و آکواریوم ناژوان اصفهان",
+      "kind": "nature",
+      "file": "tools/photos/files/owner-20261201-isfahan/najvan-bird-garden-aquarium-isfahan.webp",
+      "author": "سرزمین آریان",
+      "license": "sa-archive",
+      "alt": "تصویر کلاژی از باغ پرندگان، ورودی آکواریوم و تابلوی دریاچه در ناژوان اصفهان؛ عنوان فارسی و انگلیسی و نوشته‌های راهنما روی خود تصویر دیده می‌شوند.",
+      "note": "تصویر ارسالی مالک برای پیش‌نویس باغ پرندگان و آکواریوم ناژوان اصفهان؛ خود تصویر کلاژی است و عنوان فارسی/انگلیسی و نوشته‌های راهنما روی آن قرار دارد.",
+      "slug": "najvan-bird-garden-aquarium-isfahan",
+      "preoptimize": false
+    },
+    {
+      "city_id": 160,
+      "place": "ارگ شیخ بهایی نجف‌آباد",
+      "kind": "heritage",
+      "file": "tools/photos/files/owner-20261201-isfahan/arg-e-sheikh-bahaei-najafabad.webp",
+      "author": "سرزمین آریان",
+      "license": "sa-archive",
+      "alt": "نمای هوایی مجموعهٔ موسوم به ارگ شیخ بهایی در نجف‌آباد، شامل محوطهٔ مرکزی، برج‌ها و دیوارهای پیرامونی.",
+      "note": "تصویر ارسالی مالک و منتسب به ارگ شیخ بهایی نجف‌آباد؛ انتساب مکانی عکس با شاهد مستقل بررسی نشده است.",
+      "slug": "arg-e-sheikh-bahaei-najafabad",
+      "preoptimize": false
+    },
+    {
+      "city_id": 175,
+      "place": "چشمه مرزنگو و دشت لاله واژگون خوانسار",
+      "kind": "nature",
+      "file": "tools/photos/files/owner-20261201-isfahan/khansar-springs-fritillary-plain.webp",
+      "author": "سرزمین آریان",
+      "license": "sa-archive",
+      "alt": "تصویر کلاژی از آبشار پلکانی و لاله‌های واژگون در فضای کوهستانی خوانسار؛ دو نما در یک قاب ترکیب شده‌اند.",
+      "note": "تصویر ارسالی مالک برای پیش‌نویس جاذبهٔ خوانسار؛ تصویر ترکیبی است و انتساب هر دو نما به موقعیت دقیق در شاهد مستقل بررسی نشده است.",
+      "slug": "khansar-springs-fritillary-plain",
+      "preoptimize": false
+    }
+  ]
+}
