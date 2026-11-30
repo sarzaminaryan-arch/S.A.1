@@ -9265,3 +9265,153 @@ body.sa-2026 .site-header .menu-toggle {
 			transform var(--dur-base) var(--ease-out-soft);
 	}
 }
+
+/* ==========================================================================
+   v2.28.0 — COMPONENTS ON SMALL SCREENS (audit §8.12)
+   --------------------------------------------------------------------------
+   هدر/ناوبری، دیدگاه‌ها، صفحه‌بندی، فرم‌ها، گالری و امبدها در باریک‌ترین
+   عرض‌ها (۳۲۰px) هم باید کامل جا شوند. همهٔ قواعد با ویژگی منطقی و بدونِ
+   تغییرِ ظاهرِ دسکتاپ.
+   ========================================================================== */
+
+/* --- هدر: برند و اکشن‌ها در ۳۲۰px روی هم نیفتند ---------------------------- */
+@media (max-width: 30rem) {
+	.sa-site-header > div:first-child {
+		padding-inline: max(0.65rem, env(safe-area-inset-left), env(safe-area-inset-right));
+		gap: 0.5rem;
+	}
+
+	.sa-hf-brand {
+		min-width: 0;
+		flex: 1 1 auto;
+	}
+
+	.sa-hf-brand__text {
+		min-width: 0;
+	}
+
+	.sa-hf-brand .sa-hf-brand__text strong,
+	.sa-hf-brand .sa-hf-brand__text span {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		max-width: 100%;
+	}
+}
+
+/* --- دیدگاه‌ها: تودرتوییِ پاسخ‌ها در موبایل خطِ اضافه نسازد ------------------ */
+@media (max-width: 40rem) {
+	.sa-comments .children {
+		margin-inline-start: 0.5rem;
+		padding-inline-start: 0.5rem;
+	}
+
+	.sa-comments .comment-body {
+		padding: 0.6rem 0.7rem;
+	}
+
+	.sa-comments .comment-author img {
+		width: 24px;
+		height: 24px;
+	}
+}
+
+/* --- صفحه‌بندی: در ۳۲۰px دو ردیف شود، نه یک ردیفِ پهن ---------------------- */
+@media (max-width: 30rem) {
+	.sa-pagination .nav-links,
+	.navigation.pagination .nav-links,
+	.page-links {
+		flex-wrap: wrap;
+		gap: 0.3rem;
+	}
+
+	.sa-pagination .page-numbers,
+	.navigation.pagination .page-numbers {
+		min-width: 2.25rem;
+		min-height: 2.25rem;
+		padding: 0.35rem 0.5rem;
+		font-size: 0.75rem;
+	}
+}
+
+/* --- فرم‌ها: هیچ فیلدی از قاب بیرون نزند و دکمه تمام‌عرضِ راحت باشد ---------- */
+.sa-2026 input,
+.sa-2026 select,
+.sa-2026 textarea {
+	max-width: 100%;
+}
+
+@media (max-width: 40rem) {
+	.sa-2026 form .submit,
+	.sa-2026 form button[type="submit"],
+	.sa-comments__submit,
+	.sa-contact__submit,
+	.sa-exp-form button[type="submit"] {
+		min-height: var(--tap-min);
+	}
+
+	.sa-contact__form,
+	.sa-exp-form,
+	.sa-comments .comment-form {
+		display: grid;
+		gap: 0.65rem;
+	}
+
+	.sa-contact__form > *,
+	.sa-exp-form > * {
+		min-width: 0;
+	}
+}
+
+/* --- گالری آلبومی: نوارِ بندانگشتی هرگز صفحه را پهن نکند -------------------- */
+.sa-gallery__thumbs,
+.sa-album__thumbs,
+.sa-gallery__strip {
+	max-width: 100%;
+	overflow-x: auto;
+	overscroll-behavior-inline: contain;
+	scrollbar-width: thin;
+}
+
+/* --- امبدها (یوتیوب/آپارات/اینستاگرام) با نسبت ثابت ------------------------ */
+.wp-block-embed,
+.wp-block-embed__wrapper,
+.sa-embed {
+	max-width: 100%;
+}
+
+.wp-block-embed__wrapper iframe,
+.sa-embed iframe {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	height: auto;
+}
+
+/* --- تصاویر درون‌متنی: هرگز پهن‌تر از ستون متن ----------------------------- */
+.sa-2026-prose img,
+.sa-2026-prose video,
+.sa-2026-prose figure img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* --- جدول‌های افزونه‌ای/سازنده‌های دیگر (اگر روزی اضافه شد) ------------------ */
+.table-responsive,
+.sa-table-wrap {
+	max-width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+/* --- کارت‌ها با کوئریِ ظرف: در ستون‌های باریک، تصویر و متن روی هم ------------- */
+@container (max-width: 15rem) {
+	.sa-card-linked .sa-stretched-link {
+		overflow-wrap: anywhere;
+	}
+
+	.sa-card-linked h2,
+	.sa-card-linked h3 {
+		font-size: 0.8125rem;
+		line-height: 1.5;
+	}
+}
