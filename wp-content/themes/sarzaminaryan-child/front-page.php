@@ -97,7 +97,7 @@ foreach ( get_posts(
 				</div>
 
 				<h1 id="hero-heading" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight leading-[1.2]">
-					ایران را دوباره کشف کن.
+					دانشنامه سفر و شناخت ایران زمین
 				</h1>
 
 				<p class="text-muted text-sm sm:text-base leading-relaxed max-w-2xl">
@@ -124,33 +124,13 @@ foreach ( get_posts(
 					</div>
 				</form>
 
-				<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="group" aria-label="فیلتر سریع بخش‌ها">
-					<span class="text-xs text-muted font-semibold shrink-0 ml-1">فیلتر سریع:</span>
-					<button type="button" data-sa-search-chip="all" class="search-chip is-active shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-petrol text-white transition-colors">همه بخش‌ها</button>
-					<?php
-					foreach ( array( 'استان‌ها', 'شهرستان‌ها', 'گنجینه دیدنی‌ها' ) as $sa_chip ) :
-						?>
-						<button type="button" data-sa-search-chip="<?php echo esc_attr( $sa_chip ); ?>" class="search-chip shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-sand hover:bg-petrolSoft text-ink hover:text-petrol border border-line transition-colors">
-							<?php echo esc_html( $sa_chip ); ?>
-						</button>
-					<?php endforeach; ?>
-				</div>
-
-				<div class="sa-search-panel space-y-3">
-					<div class="sa-search-panel__head">
-						<span class="sa-search-panel__title" data-sa-search-heading>پیشنهادهای پرجستجو و سریع</span>
-						<span class="sa-search-panel__count" data-sa-search-count><?php echo esc_html( sa_2026_num( 6 ) . ' مورد' ); ?></span>
-					</div>
-					<div class="sa-search-results" data-sa-search-results></div>
-				</div>
-			</div>
 		</div>
 
 	</section>
 
 	<section id="dashboard-section" aria-labelledby="dashboard-heading" class="scroll-mt-24">
-		<div class="bg-petrol text-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-floating relative overflow-hidden grid-pattern">
-			<div class="absolute -left-20 -bottom-24 w-64 h-64 rounded-full bg-ochre/20 blur-2xl pointer-events-none"></div>
+		<div class="sa-dashcard bg-petrol text-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-floating relative overflow-hidden grid-pattern">
+			<div class="absolute -left-20 -bottom-24 w-64 h-64 rounded-full bg-white/5 blur-2xl pointer-events-none"></div>
 
 			<div class="relative z-10 space-y-6">
 				<div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-4">
@@ -201,91 +181,74 @@ foreach ( get_posts(
 		</div>
 	</section>
 
-	<section id="pillars-section" aria-labelledby="pillars-heading" class="space-y-6 scroll-mt-24">
+	<section id="pillars-section" aria-labelledby="pillars-heading" class="space-y-5 scroll-mt-24">
 		<div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
 			<div>
 				<span class="text-xs font-bold text-ochreDark uppercase tracking-wider">معماری دانشنامه</span>
-				<h2 id="pillars-heading" class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">چهار مسیر اصلی کاوش در سرزمین آریان</h2>
-				<p class="text-sm text-muted mt-1">از شناخت کلان استان‌ها و جزئیات شهرستان‌ها تا گنجینه دیدنی‌ها و آموزش عملی سفر.</p>
+				<h2 id="pillars-heading" class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">چهار مسیر اصلی کاوش</h2>
 			</div>
 		</div>
 
-		<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-			<?php
-			$sa_pillars = array(
-				array(
-					'no'    => '۰۱',
-					'title' => 'استان‌های ایران',
-					'sub'   => 'پهنه‌های جغرافیایی و اقلیمی',
-					'head'  => 'شناخت استان‌ها، همسایه‌ها و مسیرهای پیشنهادی سفر',
-					'text'  => 'بررسی جامع هر استان همراه با شناسنامه جغرافیایی، فهرست شهرستان‌ها، بهترین فصل سفر و ارتباط با استان‌های هم‌جوار.',
-					'chip'  => 'bg-petrolSoft text-petrol',
-					'url'   => $sa_archive_p,
-					'cta'   => 'کاوش در فهرست استان‌های ایران',
-					'count' => sa_2026_num( max( 31, sa_2026_count( 'province' ) ) ) . ' استان',
-				),
-				array(
-					'no'    => '۰۲',
-					'title' => 'شهرستان‌ها',
-					'sub'   => 'شناسنامه، آب‌وهوا و وضعیت میدانی',
-					'head'  => 'راهنمای کاربردی هر شهرستان برای سفر واقعی',
-					'text'  => 'داده‌های جمعیتی و جغرافیایی، وضعیت جاده و پارکینگ، تجربهٔ مسافرها و جاذبه‌های شاخص هر شهرستان در یک صفحه.',
-					'chip'  => 'bg-ochreSoft text-ochreDark',
-					'url'   => $sa_archive_c,
-					'cta'   => 'کاوش در فهرست شهرستان‌ها',
-					'count' => sa_2026_num( function_exists( 'sa_counties' ) ? count( sa_counties() ) : 0 ) . ' شهرستان',
-				),
-				array(
-					'no'    => '۰۳',
-					'title' => 'گنجینه دیدنی‌ها',
-					'sub'   => 'میراث جهانی، ملی و طبیعی',
-					'head'  => 'روایت دیدنی‌ها با شناسنامه بازدید و مسیر دسترسی',
-					'text'  => 'هر دیدنی با شناسنامه مکان، ساعت بازدید، مسیر دسترسی، نکات میدانی و دیدنی‌های نزدیک معرفی می‌شود.',
-					'chip'  => 'bg-emerald-50 text-emerald-700',
-					'url'   => $sa_archive_a,
-					'cta'   => 'کاوش در گنجینه دیدنی‌ها',
-					'count' => sa_2026_num( sa_2026_count( 'attraction' ) ) . ' دیدنی',
-				),
-				array(
-					'no'    => '۰۴',
-					'title' => 'آموزش سفر',
-					'sub'   => 'راهنمای عملی و تجربهٔ میدانی',
-					'head'  => 'آموزش سفر، کمپینگ و مهارت‌های جاده',
-					'text'  => 'راهنماهای کاربردی برای برنامه‌ریزی، بسته‌بندی، کمپینگ ایمن و سفر جاده‌ای در ایران.',
-					'chip'  => 'bg-sand text-ochreDark',
-					'url'   => $sa_guide,
-					'cta'   => 'ورود به آموزش سفر',
-					'count' => sa_2026_num( function_exists( 'sa_guide_count' ) ? sa_guide_count() : sa_2026_count( 'post' ) ) . ' راهنما',
-				),
-			);
-			foreach ( $sa_pillars as $sa_pillar ) :
-				?>
-				<article class="bg-surface rounded-3xl border border-line p-6 sm:p-7 shadow-card hover:border-petrol/50 transition-all flex flex-col justify-between space-y-5">
-					<div class="space-y-3">
-						<div class="flex items-center justify-between gap-2">
-							<span class="font-mono text-xs font-extrabold px-3 py-1 rounded-xl <?php echo esc_attr( $sa_pillar['chip'] ); ?>">
-								<?php echo esc_html( $sa_pillar['no'] . ' / ' . $sa_pillar['title'] ); ?>
-							</span>
-							<span class="text-xs text-muted font-medium"><?php echo esc_html( $sa_pillar['sub'] ); ?></span>
-						</div>
-						<h3 class="text-xl font-extrabold text-ink"><?php echo esc_html( $sa_pillar['head'] ); ?></h3>
-						<p class="text-sm text-muted leading-relaxed"><?php echo esc_html( $sa_pillar['text'] ); ?></p>
-					</div>
-
-					<div class="space-y-4 pt-3 border-t border-line/80">
-						<div class="flex flex-wrap items-center gap-2 text-xs">
-							<span class="text-muted font-semibold ml-1">در دانشنامه:</span>
-							<span class="px-2.5 py-1 rounded-lg bg-canvas text-petrol font-semibold border border-line"><?php echo esc_html( $sa_pillar['count'] ); ?></span>
-						</div>
-						<a href="<?php echo esc_url( $sa_pillar['url'] ); ?>"
-							class="w-full inline-flex items-center justify-between px-4 py-3 rounded-2xl bg-canvas hover:bg-petrol text-petrol hover:text-white border border-line text-xs sm:text-sm font-bold transition-colors">
-							<span><?php echo esc_html( $sa_pillar['cta'] ); ?></span>
-							<span aria-hidden="true">←</span>
-						</a>
-					</div>
-				</article>
+		<?php
+		/*
+		 * v2.32.0 (دستور مالک): چهار کادر جمع‌وجور و مینیمال، هر کدام یک رنگ
+		 * پاستیلی از پالت، به بلندیِ نیمهٔ کادرهای قبلی، و کلِ کادر یک لینک است.
+		 * توضیحاتِ ضروریِ هر مسیر از خودِ کادر بیرون آمد و در کادرِ یادداشتِ
+		 * زیرِ «معماری دانشنامه» آمده تا کادرها تمیز بمانند.
+		 */
+		$sa_pillars = array(
+			array(
+				'title' => 'استان‌های ایران',
+				'text'  => 'شناسنامه، همسایه‌ها و فصل سفر',
+				'url'   => $sa_archive_p,
+				'tone'  => 'sa-tile--navy',
+				'icon'  => '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
+			),
+			array(
+				'title' => 'شهرستان‌ها',
+				'text'  => 'جاده، آب‌وهوا و تجربهٔ میدانی',
+				'url'   => $sa_archive_c,
+				'tone'  => 'sa-tile--rose',
+				'icon'  => '<rect x="3" y="9" width="7" height="12" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/><path d="M6 13h1M6 17h1M17 7h1M17 11h1"/>',
+			),
+			array(
+				'title' => 'جاذبه‌های گردشگری',
+				'text'  => 'میراث جهانی، ملی و طبیعی',
+				'url'   => $sa_archive_a,
+				'tone'  => 'sa-tile--amber',
+				'icon'  => '<path d="M12 3l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>',
+			),
+			array(
+				'title' => 'آموزش و مهارت در طبیعت و جاده',
+				'text'  => 'کمپینگ ایمن و سفر جاده‌ای',
+				'url'   => $sa_guide,
+				'tone'  => 'sa-tile--mint',
+				'icon'  => '<path d="M4 20l8-14 8 14z"/><path d="M8 20l4-7 4 7"/>',
+			),
+		);
+		?>
+		<ul class="sa-tiles" role="list">
+			<?php foreach ( $sa_pillars as $sa_pillar ) : ?>
+				<li class="sa-tiles__item">
+					<a class="sa-tile <?php echo esc_attr( $sa_pillar['tone'] ); ?>" href="<?php echo esc_url( $sa_pillar['url'] ); ?>">
+						<span class="sa-tile__icon" aria-hidden="true">
+							<svg fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><?php echo $sa_pillar['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static paths, no user input. ?></svg>
+						</span>
+						<span class="sa-tile__title"><?php echo esc_html( $sa_pillar['title'] ); ?></span>
+						<span class="sa-tile__text"><?php echo esc_html( $sa_pillar['text'] ); ?></span>
+						<span class="sa-tile__go" aria-hidden="true">←</span>
+					</a>
+				</li>
 			<?php endforeach; ?>
-		</div>
+		</ul>
+
+		<p class="sa-pillars-note">
+			<strong>راهنمای مسیرها:</strong>
+			<strong>استان‌ها</strong> شناسنامهٔ جغرافیایی، فهرست شهرستان‌ها، همسایه‌ها و بهترین فصل سفر را می‌دهد؛
+			<strong>شهرستان‌ها</strong> وضعیت جاده و پارکینگ، تجربهٔ مسافرها و جاذبه‌های شاخص همان شهرستان را؛
+			<strong>جاذبه‌های گردشگری</strong> هر دیدنی را با ساعت بازدید، مسیر دسترسی و دیدنی‌های نزدیک معرفی می‌کند؛ و
+			<strong>آموزش و مهارت در طبیعت و جاده</strong> راهنمای برنامه‌ریزی، بسته‌بندی، کمپینگ ایمن و سفر جاده‌ای است.
+		</p>
 	</section>
 
 	<section id="spotlight-section" aria-labelledby="spotlight-heading" class="space-y-6 scroll-mt-24">
@@ -331,17 +294,38 @@ foreach ( get_posts(
 			<div>
 				<span class="text-xs font-bold text-ochreDark uppercase tracking-wider">تازه‌ترین‌ها</span>
 				<h2 id="latest-heading" class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">مقالات اخیر دانشنامه</h2>
-				<p class="text-sm text-muted mt-1">ده مقالهٔ آخر، به‌ترتیب آخرین به‌روزرسانی.</p>
+				<p class="text-sm text-muted mt-1">ده مقالهٔ آخر در کادرهای هم‌اندازه، به‌ترتیب آخرین به‌روزرسانی؛ دستهٔ هر مقاله با قرمز در گوشهٔ کادر.</p>
 			</div>
 		</div>
 
 		<?php if ( $sa_recent ) : ?>
+			<?php
+			/*
+			 * v2.32.0 (دستور مالک): ده کادر هم‌اندازه در یک شبکهٔ مرتب — تیتر کوتاه یا
+			 * دوسطری، کادر یکسان می‌ماند (گرید کشیده + عنوان با ارتفاع ثابت و
+			 * line-clamp). زمینهٔ پاستیلیِ شفاف، سایهٔ عمیق، و به‌جای تاریخ، دستهٔ
+			 * مقاله با قرمزِ پالت در گوشهٔ کادر نوشته می‌شود.
+			 */
+			$sa_tone_cycle = array( 'sa-recent--sky', 'sa-recent--rose', 'sa-recent--mint', 'sa-recent--amber' );
+			?>
 			<ul class="sa-recent" role="list">
-				<?php foreach ( $sa_recent as $sa_post ) : ?>
-					<li class="sa-recent__item">
+				<?php foreach ( array_values( $sa_recent ) as $sa_i => $sa_post ) : ?>
+					<?php
+					$sa_kind = '';
+					if ( function_exists( 'sa_type_badge' ) ) {
+						$sa_kind = trim( wp_strip_all_tags( (string) sa_type_badge( get_post_type( $sa_post ) ) ) );
+					}
+					if ( '' === $sa_kind ) {
+						$sa_type_object = get_post_type_object( get_post_type( $sa_post ) );
+						$sa_kind        = $sa_type_object ? $sa_type_object->labels->singular_name : 'مقاله';
+					}
+					$sa_tone = $sa_tone_cycle[ $sa_i % count( $sa_tone_cycle ) ];
+					?>
+					<li class="sa-recent__item <?php echo esc_attr( $sa_tone ); ?>">
 						<a class="sa-recent__link" href="<?php echo esc_url( get_permalink( $sa_post ) ); ?>">
+							<span class="sa-recent__kind"><?php echo esc_html( $sa_kind ); ?></span>
 							<span class="sa-recent__title"><?php echo esc_html( get_the_title( $sa_post ) ); ?></span>
-							<span class="sa-recent__date"><?php echo esc_html( function_exists( 'sa_home_updated_label' ) ? sa_home_updated_label( $sa_post ) : '' ); ?></span>
+							<span class="sa-recent__go" aria-hidden="true">←</span>
 						</a>
 					</li>
 				<?php endforeach; ?>

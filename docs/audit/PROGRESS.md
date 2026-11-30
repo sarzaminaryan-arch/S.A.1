@@ -179,3 +179,27 @@ Verification after the round: **38 pass / 0 fail** (5 unrunnable: `mbstring` mis
 | Parent/plugin/core diff | still empty |
 
 Not measurable here (no working browser): the visual loop at 8 widths. The fixture page now prints the measured `--ticker-shift`, whether an edge mask is present, and the ticker coverage verdict for the current viewport.
+
+## Owner round v2.32.0 (2026-11-30) ✅ DONE
+
+Owner request (with a mobile screenshot of the search page): header logo + blinking red dot + red name, new tagline, delete «فیلتر سریع», darker dashboard card, four compact pastel pillar cards, ten equal pastel recent cards with the category in red instead of the date.
+
+| # | Owner words | What shipped | Where |
+|---|---|---|---|
+| 1 | «همون لوگو رو بیار هدر بذار گوشه بالا سمت راست… یک نقطه یا کره قرمز… چشمک زن باشه حتما» | the brand anchor is the first child of the header row (top-right in RTL); `sa_brand_logo('dark', 600)` (the footer asset, no redraw) + `.sa-hf-brand__dot` red, `aria-hidden`, `sa-brand-blink` keyframes, stopped under `prefers-reduced-motion`; brand name in palette red | `header.php`, `child.css` |
+| 2 | «ایران را دوباره کشف کن رو تغییر بده به دانشنامه سفر و شناخت ایران زمین» | new tagline in the header, in the hero `h1` and in the footer; the old slogan no longer exists anywhere in the theme | `header.php`, `front-page.php`, `footer.php` |
+| 3 | «بخشی به نام فیلتر سریع… همراه با جدول زیرش کامل حذف شود» | the chip group and the always-open suggestion panel are gone; the index feeds a hidden dropdown (`role=combobox`, Esc / ↑ / ↓, no HTML injection) so the hero ends right under the search field | `front-page.php`, `sa-2026.js`, `child.css` |
+| 4 | «کادر آبی… بهتره تیره‌تر بشه» | `.sa-dashcard` = deep petrol `#101c2c` gradient with the grid pattern rebuilt into the background layers; the warm blur blob became `bg-white/5` so nothing reads pink | `front-page.php`, `child.css` |
+| 5 | «چهار کادر… جمع‌وجور، مینیمال، ارتفاع نصف، کل کادر لینک» | `.sa-tiles` grid (2-up phones, 4-up desktop), `min-block-size: 4.9rem` (≈ half of the old tall cards), one anchor per card, pastel tones `navy/rose/amber/mint`, icon + title + one-line sub; both descriptions moved to the single `.sa-pillars-note` box under the «معماری دانشنامه» heading | `front-page.php`, `child.css` |
+| 6 | «ده تا کادر برابر… پاستیلی شفاف، سایه عمیق، فونت ثابت، حذف تاریخ، دسته با قرمز گوشه» | `.sa-recent` grid of equal `min-block-size` cards, transparent pastel tints, deep soft shadow, title font size unchanged (`0.9rem`, `0.85rem` on phones), `line-clamp: 2`, and `sa-recent__kind` = `sa_type_badge()` label in `rgb(var(--sa-accent))` in the card corner; date removed | `front-page.php`, `child.css` |
+
+Decisions logged (no owner question asked, per standing order):
+
+* «صورتی/تیره‌تر» was read as **darker**, not pink — the card stays in the petrol family (`#101c2c`) so white text keeps its contrast; a pink dashboard would have broken the 60·30·10 palette.
+* The four card labels follow the live nav labels (`sa_2026_nav_items()`): استان‌ها / شهرستان‌ها / جاذبه‌های گردشگری / آموزش و مهارت در طبیعت و جاده.
+* The «فیلتر سریع» row was deleted together with the panel it filtered. The type filter was the only consumer of `data-sa-search-chip`; leaving the panel would have kept the page long. The search index, the `/` shortcut and the header search are untouched.
+* The recent card category uses the real post-type label (`sa_entity_label()`), never an invented taxonomy: a card can show «استان»، «شهرستان»، «دیدنی»، «مقاله».
+
+Verification in this environment: php-wasm (PHP 8.3) runner over all tracked files → **40 PASS / 0 FAIL / 5 ERR** (the five `mbstring`-dependent tests, identical to the v2.31.0 baseline) · `php-parser` AST lint over all 245 theme PHP files: 0 syntax errors · `node --check assets/js/sa-2026.js` OK · brace balance of all touched stylesheets 0 · Persian lint (`fa_lint.scan`, spacing on) clean for every new visible string. Not measurable here: real rendering/Lighthouse (no browser in the sandbox).
+
+Rollback: reinstall the `sarzaminaryan-child-v2.31.0.zip` release, or `git revert -m 1 <merge>` of this round's merge commit.

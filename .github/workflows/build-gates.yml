@@ -100,8 +100,11 @@ jobs:
       - name: 'Four random attractions at the end of each article (pool order, exclusions, mobile rows)'
         run: php wp-content/themes/sarzaminaryan-child/tests/test-random-attractions.php
 
-      - name: 'Home rails (five popular treasures, ten title-only recent articles, minimal search, white surfaces)'
+      - name: 'Home rails (five popular treasures, ten equal pastel recent cards, dropdown search, white surfaces)'
         run: php wp-content/themes/sarzaminaryan-child/tests/test-home-rails.php
+
+      - name: 'v2.32.0 home + header brand (logo, blinking red dot, compact pastel tiles, red category corner)'
+        run: php wp-content/themes/sarzaminaryan-child/tests/test-home-v232.php
 
       - name: Changed county detection regression tests
         run: python3 tools/wp-agent/test_changed_counties.py

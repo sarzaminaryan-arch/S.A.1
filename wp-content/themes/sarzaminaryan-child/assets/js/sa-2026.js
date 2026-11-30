@@ -153,13 +153,20 @@
 	}
 
 	/* ------------------------------------------------------------------ */
-	/* Home instant search                                                 */
+	/* Home instant search (v2.32.0: dropdown under the hero field)         */
 	/* ------------------------------------------------------------------ */
+	/*
+	 * Malek 2026-11-30: «فیلتر سریع» and the always-open suggestion panel below
+	 * the hero search box were deleted. The index now feeds a compact dropdown
+	 * that only appears while the field is focused or has text, so the top of
+	 * the page ends right under the search field. Same index, same links, same
+	 * keyboard behaviour (Esc closes, ↓/↑ move, Enter follows the highlight).
+	 */
 	function initHomeSearch() {
+		var form = $('[data-sa-search-form]');
 		var input = $('[data-sa-search-input]');
-		var results = $('[data-sa-search-results]');
 		var indexNode = $('#sa-search-index');
-		if (!input || !results || !indexNode) {
+		if (!form || !input || !indexNode) {
 			return;
 		}
 
@@ -170,70 +177,134 @@
 			index = [];
 		}
 
-		var heading = $('[data-sa-search-heading]');
-		var counter = $('[data-sa-search-count]');
-		var chips = $$('[data-sa-search-chip]');
-		var activeChip = 'all';
 		var MAX = 6;
+		var list = document.createElement('div');
+		list.className = 'sa-hsearch';
+		list.setAttribute('role', 'listbox');
+		list.id = 'sa-hsearch-list';
+		list.hidden = true;
+		form.appendChild(list);
+		input.setAttribute('autocomplete', 'off');
+		input.setAttribute('role', 'combobox');
+		input.setAttribute('aria-autocomplete', 'list');
+		input.setAttribute('aria-controls', 'sa-hsearch-list');
+		input.setAttribute('aria-expanded', 'false');
 
-		function render() {
+		var rows = [];
+		var active = -1;
+
+		function matches() {
 			var query = normalize(input.value);
-			var list = index.filter(function (item) {
-				if (activeChip !== 'all' && item.kind !== activeChip) {
-					return false;
-				}
-				return query === '' || normalize(item.title).indexOf(query) !== -1;
-			});
-
-			/*
-			 * v2.31.0 (دستور مالک): هر نتیجه یک ردیفِ مینیمال و تمیز است؛ فقط نامِ
-			 * تیتر، بدون برچسبِ بخش، بدون تصویر، در کادرهای سفید با سایهٔ عمیق و
-			 * زیر هم (نه دو ستون). ساختِ DOM با createElement انجام می‌شود و متن با
-			 * textContent نوشته می‌شود تا هیچ رشتهٔ کاربری به HTML تفسیر نشود.
-			 */
-			results.innerHTML = '';
-			list.slice(0, MAX).forEach(function (item) {
-				var row = document.createElement('a');
-				row.href = item.url;
-				row.className = 'sa-search-result';
-				var title = document.createElement('span');
-				title.className = 'sa-search-result__title';
-				title.textContent = item.title;
-				row.appendChild(title);
-				results.appendChild(row);
-			});
-
-			if (!list.length) {
-				var empty = document.createElement('p');
-				empty.className = 'sa-search-result__empty';
-				empty.textContent = 'نتیجه‌ای پیدا نشد؛ عبارت دیگری را امتحان کنید.';
-				results.appendChild(empty);
-			}
-
-			if (heading) {
-				heading.textContent = query === '' ? 'پیشنهادهای پرجستجو و سریع' : 'نتایج جست‌وجو';
-			}
-			if (counter) {
-				counter.textContent = list.length.toLocaleString('fa-IR') + ' مورد';
-			}
+			return index
+				.filter(function (item) {
+					return query === '' || normalize(item.title).indexOf(query) !== -1;
+				})
+				.slice(0, MAX);
 		}
 
-		input.addEventListener('input', render);
-		input.addEventListener('focus', render);
-		chips.forEach(function (chip) {
-			chip.addEventListener('click', function () {
-				activeChip = chip.getAttribute('data-sa-search-chip') || 'all';
-				chips.forEach(function (other) {
-					other.classList.remove('is-active', 'bg-petrol', 'text-white', 'font-bold');
-					other.classList.add('bg-sand', 'text-ink', 'border', 'border-line');
-				});
-				chip.classList.add('is-active', 'bg-petrol', 'text-white', 'font-bold');
-				chip.classList.remove('bg-sand', 'text-ink', 'border', 'border-line');
-				render();
+		function setActive(next) {
+			if (rows.length === 0) {
+				return;
+			}
+			active = (next + rows.length) % rows.length;
+			rows.forEach(function (row, position) {
+				var isActive = position === active;
+				row.classList.toggle('is-active', isActive);
+				row.setAttribute('aria-selected', isActive ? 'true' : 'false');
 			});
+		}
+
+		function close() {
+			list.hidden = true;
+			input.setAttribute('aria-expanded', 'false');
+			input.removeAttribute('aria-activedescendant');
+			active = -1;
+		}
+
+		function render() {
+			/* DOM is built with createElement + textContent: no user string is ever
+			   parsed as HTML. */
+			list.textContent = '';
+			rows = [];
+			active = -1;
+
+			var found = matches();
+			if (!found.length) {
+				var empty = document.createElement('p');
+				empty.className = 'sa-hsearch__empty';
+				empty.textContent = 'نتیجه‌ای پیدا نشد؛ عبارت دیگری را امتحان کنید.';
+				list.appendChild(empty);
+				list.hidden = false;
+				input.setAttribute('aria-expanded', 'true');
+				return;
+			}
+
+			found.forEach(function (item, position) {
+				var row = document.createElement('a');
+				row.href = item.url;
+				row.className = 'sa-hsearch__row';
+				row.id = 'sa-hsearch-row-' + position;
+				row.setAttribute('role', 'option');
+				row.setAttribute('aria-selected', 'false');
+				var title = document.createElement('span');
+				title.className = 'sa-hsearch__title';
+				title.textContent = item.title;
+				row.appendChild(title);
+				list.appendChild(row);
+				rows.push(row);
+			});
+
+			list.hidden = false;
+			input.setAttribute('aria-expanded', 'true');
+		}
+
+		input.addEventListener('focus', render);
+		input.addEventListener('input', render);
+
+		input.addEventListener('keydown', function (event) {
+			if (event.key === 'Escape') {
+				close();
+				return;
+			}
+			if (event.key === 'Enter' && active >= 0 && rows[active]) {
+				event.preventDefault();
+				window.location.href = rows[active].href;
+				return;
+			}
+			if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+				if (list.hidden) {
+					render();
+				}
+				event.preventDefault();
+				setActive(active + (event.key === 'ArrowDown' ? 1 : -1));
+				if (rows[active]) {
+					input.setAttribute('aria-activedescendant', rows[active].id);
+				}
+			}
 		});
 
-		render();
+		list.addEventListener('mousedown', function (event) {
+			/* Keep the field focused while a row is being clicked. */
+			if (event.target.closest('a')) {
+				event.preventDefault();
+				window.location.href = event.target.closest('a').href;
+			}
+		});
+
+		document.addEventListener('click', function (event) {
+			if (!form.contains(event.target)) {
+				close();
+			}
+		});
+
+		input.addEventListener('blur', function () {
+			/* Let a click on a row land before the dropdown disappears. */
+			window.setTimeout(function () {
+				if (!form.contains(document.activeElement)) {
+					close();
+				}
+			}, 120);
+		});
 	}
 
 	/* ------------------------------------------------------------------ */

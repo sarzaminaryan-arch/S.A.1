@@ -19,8 +19,15 @@ if ( function_exists( 'sa_2026_render_legacy' ) && sa_2026_render_legacy( 'heade
 	return;
 }
 
-$sa_brand   = function_exists( 'sa_brand_name' ) ? sa_brand_name() : get_bloginfo( 'name' );
-$sa_tagline = 'دانشنامه سفر و شناخت ایران';
+$sa_brand = function_exists( 'sa_brand_name' ) ? sa_brand_name() : get_bloginfo( 'name' );
+/*
+ * v2.32.0 (دستور مالک): تگ‌لاین هدر «دانشنامه سفر و شناخت ایران زمین» است و
+ * لوگوی رسمی فوتر (لاک‌آپ تیره روی سطح روشن) هم به هدر آمده — با همان نقطهٔ
+ * قرمزِ چشمک‌زن و نامِ «سرزمین آریان» جلوی آن. لوگو از همان تابعِ سئو می‌آید؛
+ * هیچ لوگویی بازکشیده نمی‌شود (قاعدهٔ برند).
+ */
+$sa_tagline = 'دانشنامه سفر و شناخت ایران زمین';
+$sa_logo    = function_exists( 'sa_brand_logo' ) ? sa_brand_logo( 'dark', 600 ) : array( 'url' => '', 'width' => 72, 'height' => 30 );
 $sa_nav     = function_exists( 'sa_2026_nav_items' ) ? sa_2026_nav_items() : array();
 $sa_cta     = function_exists( 'sa_2026_experience_cta' ) ? sa_2026_experience_cta() : array( 'label' => 'ثبت تجربه', 'url' => '#' );
 ?><!doctype html>
@@ -40,15 +47,16 @@ $sa_cta     = function_exists( 'sa_2026_experience_cta' ) ? sa_2026_experience_c
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
 
 		<a class="sa-hf-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( $sa_brand . ' — ' . $sa_tagline ); ?>">
-			<?php
-			/*
-			 * Owner 2026-11-22: «لوگوی ناقص سبز را از تمام صفحات بردار، لوگوی فوتر کافی است.»
-			 * The teal 40×40 tile was already gone from the front page; the cropped map mark
-			 * inside it read as a broken logo on every other page, so the header now carries
-			 * the wordmark only. The official lockup still ships in the footer and in the
-			 * Organization schema — never a redrawn logo.
-			 */
-			?>
+			<?php if ( '' !== $sa_logo['url'] ) : ?>
+				<img
+					class="sa-hf-brand__logo"
+					src="<?php echo esc_url( $sa_logo['url'] ); ?>"
+					alt=""
+					width="<?php echo (int) round( $sa_logo['width'] / 8 ); ?>"
+					height="<?php echo (int) round( $sa_logo['height'] / 8 ); ?>"
+					decoding="async">
+			<?php endif; ?>
+			<span class="sa-hf-brand__dot" aria-hidden="true"></span>
 			<span class="sa-hf-brand__text block">
 				<strong><?php echo esc_html( $sa_brand ); ?></strong>
 				<span><?php echo esc_html( $sa_tagline ); ?></span>

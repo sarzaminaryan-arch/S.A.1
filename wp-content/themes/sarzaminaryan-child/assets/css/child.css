@@ -10043,86 +10043,62 @@ html:not(.sa-motion-ready) .sa-reading-progress {
 }
 
 /* ==========================================================================
-   جست‌وجو در دانشنامه — ردیف‌های مینیمال، فقط نام تیتر، زیر هم
-   ========================================================================== */
+   جست‌وجوی درون‌صفحه‌ای هیرو (v2.32.0) — کشوییِ کوچک زیرِ کادر جست‌وجو
+   ==========================================================================
+   «فیلتر سریع» و پنلِ همیشه‌بازِ پیشنهادها با دستور مالک (2026-11-30) حذف
+   شدند. فهرست حالا فقط هنگامِ تمرکز/تایپ باز می‌شود و صفحهٔ اصلی بلافاصله
+   زیرِ کادر جست‌وجو تمام می‌شود. */
 
-.sa-search-panel {
-	padding: 0.9rem;
-	border: 1px solid var(--color-border, #e8e2d6);
-	border-radius: 1.15rem;
+.sa-hsearch {
+	position: absolute;
+	inset-inline: 0;
+	top: calc(100% + 0.4rem);
+	z-index: 30;
+	max-block-size: 17rem;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 0.4rem;
+	border: 1px solid rgb(22 35 58 / 0.1);
+	border-radius: 1rem;
 	background: #fff;
 	box-shadow: var(--sa-shadow-deep-soft);
 }
 
-.sa-search-panel__head {
+.sa-hsearch[hidden] {
+	display: none;
+}
+
+.sa-hsearch__row {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 0.5rem;
-	margin-block-end: 0.55rem;
-}
-
-.sa-search-panel__title {
-	font-size: 0.8rem;
-	font-weight: 800;
-	color: var(--sa-navy-800, #2a4262);
-}
-
-.sa-search-panel__count {
-	font-size: 0.72rem;
-	color: #6b7280;
-	font-variant-numeric: tabular-nums;
-}
-
-.sa-search-results {
-	display: grid;
-	grid-template-columns: 1fr; /* دستور مالک: زیر هم، نه دو ستون */
-	gap: 0.45rem;
-	max-block-size: 22rem;
-	overflow-y: auto;
-	overscroll-behavior: contain;
-	padding-inline-end: 0.15rem;
-}
-
-.sa-search-result {
-	display: block;
-	padding: 0.7rem 0.85rem;
-	border: 1px solid #ece7dc;
-	border-radius: 0.8rem;
-	background: #fff;
-	color: var(--sa-navy-900, #1e2f47);
-	text-decoration: none;
-	line-height: 1.5;
-	box-shadow: 0 10px 24px -18px rgb(22 35 58 / 0.35);
-	transition: transform var(--motion-fast, 150ms) var(--motion-ease, ease), box-shadow var(--motion-fast, 150ms) var(--motion-ease, ease), border-color var(--motion-fast, 150ms) var(--motion-ease, ease);
-}
-
-.sa-search-result:hover,
-.sa-search-result:focus-visible {
-	border-color: var(--sa-navy-300, #c9c4b4);
-	box-shadow: 0 16px 32px -20px rgb(22 35 58 / 0.42);
-	transform: translateY(-1px);
-}
-
-.sa-search-result__title {
-	display: block;
+	gap: 0.6rem;
+	padding: 0.55rem 0.7rem;
+	border-radius: 0.7rem;
 	font-size: 0.83rem;
 	font-weight: 700;
+	line-height: 1.5;
+	color: var(--sa-navy-900, #1e2f47);
+	text-decoration: none;
+}
+
+.sa-hsearch__row:hover,
+.sa-hsearch__row:focus-visible,
+.sa-hsearch__row.is-active {
+	background: rgb(220 234 245 / 0.75);
+	color: rgb(var(--sa-brand));
+	outline: none;
+}
+
+.sa-hsearch__title {
 	overflow-wrap: break-word;
 }
 
-.sa-search-result__empty {
+.sa-hsearch__empty {
 	margin: 0;
-	padding: 0.6rem 0.2rem;
+	padding: 0.55rem 0.7rem;
 	font-size: 0.78rem;
 	color: #6b7280;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.sa-search-result:hover,
-	.sa-search-result:focus-visible {
-		transform: none;
-	}
 }
 
 /* ==========================================================================
@@ -10140,11 +10116,13 @@ html:not(.sa-motion-ready) .sa-reading-progress {
 	min-inline-size: 0;
 }
 
-/* مقالات اخیر: فقط تیتر، بدون تصویر، ده ردیف زیر هم */
+/* مقالات اخیر (v2.32.0): ده کادر هم‌اندازه، زمینهٔ پاستیلیِ شفاف، سایهٔ عمیق،
+   دستهٔ مقاله با قرمزِ پالت در گوشهٔ کادر (تاریخ حذف شد). اندازهٔ فونتِ تیتر
+   طبق دستور مالک دست‌نخورده مانده است. */
 .sa-recent {
 	display: grid;
-	grid-template-columns: 1fr;
-	gap: 0.4rem;
+	grid-template-columns: repeat(1, minmax(0, 1fr));
+	gap: 0.75rem;
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -10152,30 +10130,90 @@ html:not(.sa-motion-ready) .sa-reading-progress {
 
 .sa-recent__item {
 	min-inline-size: 0;
+	display: flex;
 }
 
 .sa-recent__link {
-	display: flex;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: 0.75rem;
-	padding: 0.7rem 0.9rem;
-	border: 1px solid #ece7dc;
-	border-radius: 0.8rem;
-	background: #fff;
+	display: grid;
+	grid-template-columns: 1fr auto;
+	grid-template-areas:
+		"kind go"
+		"title title";
+	align-content: space-between;
+	row-gap: 0.5rem;
+	inline-size: 100%;
+	min-block-size: 6.6rem;
+	padding: 0.85rem 1rem 0.95rem;
+	border: 1px solid rgb(22 35 58 / 0.07);
+	border-radius: 1rem;
+	background: rgb(223 234 245 / 0.62);
 	text-decoration: none;
-	box-shadow: 0 10px 24px -20px rgb(22 35 58 / 0.3);
-	transition: border-color var(--motion-fast, 150ms) var(--motion-ease, ease), box-shadow var(--motion-fast, 150ms) var(--motion-ease, ease), transform var(--motion-fast, 150ms) var(--motion-ease, ease);
+	box-shadow:
+		0 24px 44px -30px rgb(16 28 44 / 0.55),
+		0 2px 6px -4px rgb(16 28 44 / 0.18);
+	transition: box-shadow var(--motion-fast, 150ms) var(--motion-ease, ease), transform var(--motion-fast, 150ms) var(--motion-ease, ease), border-color var(--motion-fast, 150ms) var(--motion-ease, ease);
+}
+
+/* چهار رنگ پاستیلیِ پالت؛ فقط زمینه و حاشیهٔ ریز عوض می‌شود */
+.sa-recent--sky .sa-recent__link {
+	background: rgb(220 234 245 / 0.64);
+}
+
+.sa-recent--rose .sa-recent__link {
+	background: rgb(247 227 224 / 0.66);
+}
+
+.sa-recent--mint .sa-recent__link {
+	background: rgb(224 239 232 / 0.64);
+}
+
+.sa-recent--amber .sa-recent__link {
+	background: rgb(245 236 214 / 0.66);
 }
 
 .sa-recent__link:hover,
 .sa-recent__link:focus-visible {
-	border-color: var(--sa-navy-300, #c9c4b4);
-	box-shadow: 0 16px 32px -22px rgb(22 35 58 / 0.4);
-	transform: translateY(-1px);
+	border-color: rgb(var(--sa-brand) / 0.35);
+	box-shadow:
+		0 30px 52px -30px rgb(16 28 44 / 0.62),
+		0 3px 8px -4px rgb(16 28 44 / 0.22);
+	transform: translateY(-2px);
+}
+
+/* گوشهٔ کادر: دستهٔ مقاله با قرمزِ برند (به‌جای تاریخ) */
+.sa-recent__kind {
+	grid-area: kind;
+	justify-self: start;
+	align-self: center;
+	font-size: 0.68rem;
+	font-weight: 800;
+	line-height: 1;
+	color: rgb(var(--sa-accent));
+	background: rgb(255 255 255 / 0.7);
+	border-radius: 999px;
+	padding: 0.25rem 0.5rem;
+	max-inline-size: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sa-recent__go {
+	grid-area: go;
+	justify-self: end;
+	align-self: center;
+	font-size: 0.9rem;
+	font-weight: 800;
+	color: rgb(var(--sa-brand) / 0.55);
 }
 
 .sa-recent__title {
+	grid-area: title;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
 	font-size: 0.9rem;
 	font-weight: 700;
 	line-height: 1.6;
@@ -10184,12 +10222,21 @@ html:not(.sa-motion-ready) .sa-reading-progress {
 	min-inline-size: 0;
 }
 
-.sa-recent__date {
-	flex: 0 0 auto;
-	font-size: 0.72rem;
-	color: #6b7280;
-	font-variant-numeric: tabular-nums;
-	white-space: nowrap;
+@media (min-width: 40rem) {
+	.sa-recent {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 64rem) {
+	.sa-recent {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 0.85rem;
+	}
+
+	.sa-recent__link {
+		min-block-size: 7.2rem;
+	}
 }
 
 .sa-view-all {
@@ -10217,23 +10264,309 @@ html:not(.sa-motion-ready) .sa-reading-progress {
 }
 
 @media (max-width: 40rem) {
+	.sa-recent {
+		gap: 0.6rem;
+	}
+}
+
+@media (max-width: 40rem) {
 	.sa-recent__link {
-		padding: 0.6rem 0.7rem;
-		gap: 0.5rem;
+		min-block-size: 6rem;
+		padding: 0.7rem 0.8rem 0.8rem;
+		row-gap: 0.4rem;
 	}
 
 	.sa-recent__title {
 		font-size: 0.85rem;
 	}
 
-	.sa-search-results {
-		max-block-size: 17rem;
+	.sa-hsearch {
+		max-block-size: 14rem;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.sa-recent__link:hover,
 	.sa-recent__link:focus-visible {
+		transform: none;
+	}
+}
+
+/* ==========================================================================
+   v2.32.0 — دستورهای مالک: برندِ هدر (لوگو + نقطهٔ قرمز چشمک‌زن)، کادر تیره‌ترِ
+   شاخص‌ها، چهار کادر جمع‌وجورِ پاستیلی، و کادرِ یادداشتِ «معماری دانشنامه».
+   ========================================================================== */
+
+/* --- ۱) برند در هدر: راست‌ترین گوشهٔ بالای صفحه --------------------------- */
+
+.sa-hf-brand {
+	gap: 0.6rem;
+}
+
+.sa-hf-brand__logo {
+	display: block;
+	block-size: 2rem;
+	inline-size: auto;
+	max-inline-size: 8rem;
+	object-fit: contain;
+	flex: none;
+}
+
+/* کرهٔ/نقطهٔ قرمز کنارِ لوگو؛ چشمک‌زن و بدون نقشِ معنایی برای صفحه‌خوان‌ها */
+.sa-hf-brand__dot {
+	display: inline-block;
+	flex: none;
+	inline-size: 0.6rem;
+	block-size: 0.6rem;
+	border-radius: 999px;
+	background: rgb(var(--sa-accent));
+	box-shadow: 0 0 0 3px rgb(var(--sa-accent) / 0.16);
+	animation: sa-brand-blink 1.6s ease-in-out infinite;
+}
+
+@keyframes sa-brand-blink {
+	0%,
+	100% {
+		opacity: 1;
+		box-shadow: 0 0 0 3px rgb(var(--sa-accent) / 0.18);
+	}
+
+	50% {
+		opacity: 0.25;
+		box-shadow: 0 0 0 5px rgb(var(--sa-accent) / 0.1);
+	}
+}
+
+/* نامِ برند با قرمزِ پالت، طبق دستور مالک */
+.sa-hf-brand .sa-hf-brand__text strong {
+	color: rgb(var(--sa-accent));
+	font-size: 1.0625rem;
+	line-height: 1.15;
+}
+
+.sa-hf-brand .sa-hf-brand__text span {
+	color: rgb(var(--sa-brand) / 0.75);
+	font-size: 10.5px;
+	line-height: 1.5;
+}
+
+.sa-hf-brand:hover .sa-hf-brand__text strong,
+.sa-hf-brand:focus-visible .sa-hf-brand__text strong {
+	color: rgb(var(--sa-accent-dark));
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sa-hf-brand__dot {
+		animation: none;
+	}
+}
+
+@media (max-width: 40rem) {
+	/*
+	 * در موبایل لوگو + نقطه + نام + منو + دکمه‌ها روی هم می‌افتند؛ پس لوگو کوچک‌تر
+	 * می‌شود، نام کوتاه‌تر و تگلاین پنهان (همان الگوی ellipsis که از قبل بود) تا
+	 * عرضِ هدر هرگز از ویوپورت بیشتر نشود.
+	 */
+	.sa-hf-brand__logo {
+		block-size: 1.45rem;
+		max-inline-size: 4.5rem;
+	}
+
+	.sa-hf-brand__dot {
+		inline-size: 0.5rem;
+		block-size: 0.5rem;
+	}
+
+	.sa-hf-brand .sa-hf-brand__text strong {
+		font-size: 0.9rem;
+	}
+
+	.sa-hf-brand .sa-hf-brand__text span {
+		display: none;
+	}
+}
+
+/* --- ۲) کادر شاخص‌های صفحهٔ اصلی: پترولیِ تیره‌تر (نه صورتی) ------------- */
+
+/*
+ * تیره‌تر از پترولیِ پیشین (#2a4262) اما همان خانوادهٔ رنگی — نه صورتی. شبکهٔ
+ * ریزِ `.grid-pattern` هم دست‌نخورده در لایه‌های پس‌زمینه نگه داشته شده است.
+ */
+.sa-dashcard {
+	background-color: #101c2c;
+	background-image:
+		linear-gradient(90deg, hsl(0deg 0% 100% / 5%) 1px, transparent 0),
+		linear-gradient(180deg, hsl(0deg 0% 100% / 5%) 1px, transparent 0),
+		radial-gradient(120% 140% at 100% 0%, rgb(58 83 120 / 50%) 0%, rgb(16 28 44 / 0%) 62%),
+		linear-gradient(160deg, #1a2c44 0%, #101c2c 58%, #0b1523 100%);
+	background-size: 24px 24px, 24px 24px, auto, auto;
+}
+
+/* --- ۳) چهار کادر جمع‌وجور و پاستیلیِ «معماری دانشنامه» ------------------- */
+
+.sa-tiles {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.7rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sa-tiles__item {
+	min-inline-size: 0;
+	display: flex;
+}
+
+.sa-tile {
+	position: relative;
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	grid-template-areas:
+		"icon title go"
+		"icon text go";
+	align-items: center;
+	column-gap: 0.55rem;
+	inline-size: 100%;
+	/* ارتفاعِ ثابت: هر چهار کادر بی‌اعتنا به بلندیِ تیتر یک‌اندازه می‌مانند و
+	   حدود نصفِ کادرهای بلندِ پیشین‌اند. */
+	block-size: 4.9rem;
+	min-block-size: 4.9rem;
+	padding: 0.6rem 0.8rem;
+	border: 1px solid rgb(22 35 58 / 0.06);
+	border-radius: 1rem;
+	text-decoration: none;
+	color: var(--sa-navy-900, #1e2f47);
+	box-shadow:
+		0 18px 34px -30px rgb(16 28 44 / 0.5),
+		0 1px 3px -2px rgb(16 28 44 / 0.15);
+	transition: transform var(--motion-fast, 150ms) var(--motion-ease, ease), box-shadow var(--motion-fast, 150ms) var(--motion-ease, ease), border-color var(--motion-fast, 150ms) var(--motion-ease, ease);
+}
+
+.sa-tile:hover,
+.sa-tile:focus-visible {
+	transform: translateY(-2px);
+	border-color: rgb(var(--sa-brand) / 0.28);
+	box-shadow:
+		0 24px 42px -30px rgb(16 28 44 / 0.55),
+		0 2px 6px -3px rgb(16 28 44 / 0.2);
+}
+
+.sa-tile:focus-visible {
+	outline: 2px solid rgb(var(--sa-brand));
+	outline-offset: 2px;
+}
+
+.sa-tile__icon {
+	grid-area: icon;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 1.9rem;
+	block-size: 1.9rem;
+	border-radius: 0.65rem;
+	background: rgb(255 255 255 / 0.6);
+	color: rgb(var(--sa-brand));
+}
+
+.sa-tile__icon svg {
+	inline-size: 1rem;
+	block-size: 1rem;
+}
+
+.sa-tile__title {
+	grid-area: title;
+	font-size: 0.86rem;
+	font-weight: 800;
+	line-height: 1.45;
+	overflow-wrap: break-word;
+	/* تیترِ بلند («آموزش و مهارت در طبیعت و جاده») حداکثر دو خط؛ متنِ کامل برای
+	   صفحه‌خوان‌ها می‌ماند چون فقط از نظر بصری بریده می‌شود. */
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
+}
+
+.sa-tile__text {
+	grid-area: text;
+	font-size: 0.7rem;
+	line-height: 1.5;
+	color: rgb(var(--sa-brand) / 0.78);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* در موبایل زیرنویس حذف می‌شود تا کادر نصف‌قد و یک‌اندازه بماند */
+@media (max-width: 40rem) {
+	.sa-tile__text {
+		display: none;
+	}
+}
+
+.sa-tile__go {
+	grid-area: go;
+	font-size: 0.85rem;
+	font-weight: 800;
+	color: rgb(var(--sa-brand) / 0.45);
+}
+
+/* چهار رنگِ پاستیلیِ پالت؛ همه شفاف و روشن */
+.sa-tile--navy {
+	background: rgb(220 234 245 / 0.72);
+}
+
+.sa-tile--rose {
+	background: rgb(247 227 224 / 0.72);
+}
+
+.sa-tile--amber {
+	background: rgb(245 236 214 / 0.74);
+}
+
+.sa-tile--mint {
+	background: rgb(224 239 232 / 0.72);
+}
+
+/* کادرِ یادداشت: توضیحاتِ ضروری زیرِ عنوانِ «معماری دانشنامه» */
+.sa-pillars-note {
+	margin: 0;
+	padding: 0.9rem 1rem;
+	border: 1px dashed rgb(var(--sa-brand) / 0.22);
+	border-radius: 1rem;
+	background: rgb(255 255 255 / 0.72);
+	font-size: 0.78rem;
+	line-height: 2;
+	color: rgb(var(--sa-ink) / 0.82);
+}
+
+.sa-pillars-note strong {
+	color: rgb(var(--sa-brand));
+	font-weight: 800;
+}
+
+@media (min-width: 64rem) {
+	.sa-tiles {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.8rem;
+	}
+
+	.sa-tile {
+		block-size: 5.6rem;
+		min-block-size: 5.6rem;
+		padding: 0.75rem 0.9rem;
+	}
+
+	.sa-tile__title {
+		font-size: 0.9rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sa-tile:hover,
+	.sa-tile:focus-visible {
 		transform: none;
 	}
 }
