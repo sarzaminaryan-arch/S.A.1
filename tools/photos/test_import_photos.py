@@ -224,6 +224,8 @@ except ValueError as err:
 owner_batch = HERE / "20261130-owner-featured-replacements.json"
 if owner_batch.is_file():
     full_batch = json.loads(owner_batch.read_text(encoding="utf-8"))
+    assert full_batch.get("snapshot_existing_owner_attachments") is True
+    assert full_batch.get("verify_public_replacements") is True
     for photo in full_batch["photos"]:
         owner_path, error = ip.owner_file(photo)
         assert not error, error
