@@ -1,0 +1,25 @@
+{
+  "note": "استمرار همان جایگزینی تأییدشده: پاک‌کردن فقط کش ۱۱ صفحه و پراب وضعیت عمومی و og:image پس از جایگزینی شناسه‌های رسانهٔ موجود.",
+  "steps": [
+    {
+      "cmd": "cache-purge",
+      "id": [5480, 5735, 5750, 5770, 5498, 2331, 5483, 5692, 5825, 5828, 5861]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/attraction/darband-darakeh/",
+        "/attraction/saravan-forest-park-rasht/",
+        "/attraction/lahijan-ahrar-cable-car/",
+        "/attraction/damash-rudbar/",
+        "/attraction/shemshak-ski-resort/",
+        "/attraction/anzali-international-wetland-guide/",
+        "/attraction/tehran-grand-bazaar/",
+        "/attraction/anzali-aquarium/",
+        "/attraction/ferdowsi-tomb/",
+        "/attraction/koohsangi-park/",
+        "/attraction/imam-reza-shrine/"
+      ]
+    }
+  ]
+}

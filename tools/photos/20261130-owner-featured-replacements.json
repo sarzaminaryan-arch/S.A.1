@@ -1,6 +1,7 @@
 {
   "note": "جایگزینی کم‌هزینهٔ ۱۱ تصویر شاخص: همان شناسهٔ پیوست موجود به‌روزرسانی می‌شود؛ پیش از هر نوشتن، تصویر و شناسنامهٔ قبلی در اسنپ‌شات خصوصی runner ذخیره می‌شود.",
   "snapshot_existing_owner_attachments": true,
+  "verify_public_replacements": true,
   "photos": [
     {
       "city_id": 213,
