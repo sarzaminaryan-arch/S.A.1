@@ -81,6 +81,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import re
 import sys
 import urllib.parse
 from pathlib import Path
@@ -232,6 +233,224 @@ def optimized_owner_bytes(photo: dict, data: bytes) -> bytes:
     if photo.get("preoptimize") is False:
         return data
     return optimize_to_webp(data)
+
+
+def _latest_source_record(attachment_id: int, city_id: int, place: str) -> tuple[dict, str]:
+    """Latest tracked manifest entry for an existing attachment, needed for exact recovery."""
+    matches: list[tuple[str, dict, str]] = []
+    for receipt_path in sorted(RESULT_DIR.glob("*.json"), reverse=True):
+        try:
+            receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        batch_name = str(receipt.get("batch") or receipt_path.stem)
+        if receipt.get("failed") or receipt.get("refused"):
+            continue
+        if not any(int(row.get("id") or 0) == attachment_id and row.get("place") == place
+                   for row in receipt.get("imported", []) + receipt.get("reused", [])):
+            continue
+        manifest_path = ROOT / "tools" / "photos" / f"{batch_name}.json"
+        if not manifest_path.is_file():
+            continue
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        for source in manifest.get("photos", []):
+            if (int(source.get("city_id") or 0) == city_id
+                    and str(source.get("place") or "") == place):
+                matches.append((receipt_path.name, source, batch_name))
+    if not matches:
+        raise ValueError(f"no tracked source manifest for attachment {attachment_id} / {place!r}")
+    _, source_record, batch_name = max(matches, key=lambda item: item[0])
+    return dict(source_record), batch_name
+
+
+def _download_existing_media(url: str, site_url: str) -> bytes:
+    """Fetch only an attachment on this WordPress origin, with a strict small-file cap."""
+    import urllib.request
+
+    requested, origin = urllib.parse.urlsplit(url), urllib.parse.urlsplit(site_url)
+    if (requested.scheme != "https" or not requested.hostname
+            or requested.hostname.lower() != (origin.hostname or "").lower()
+            or requested.port != origin.port or requested.username or requested.password):
+        raise ValueError("existing attachment URL is not HTTPS on the configured site origin")
+    req = urllib.request.Request(url, headers={"User-Agent": "sa-photo-replacement-backup/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as response:
+        final = urllib.parse.urlsplit(response.geturl())
+        if (final.scheme != "https" or (final.hostname or "").lower() != (origin.hostname or "").lower()
+                or final.port != origin.port):
+            raise ValueError("existing attachment redirected outside the configured site origin")
+        data = response.read(MAX_BYTES + 1)
+    if len(data) < 2_000 or len(data) > MAX_BYTES or not sniff_mime(data):
+        raise ValueError(f"existing attachment is not a supported image under {MAX_BYTES} bytes")
+    return data
+
+
+def snapshot_owner_replacements(
+    batch: dict,
+    client,
+    site_url: str,
+    backup_dir: Path | None = None,
+    download=_download_existing_media,
+) -> dict[int, dict]:
+    """Verify live post/media identity and save old bytes + source metadata before in-place swaps.
+
+    This path is opt-in (`snapshot_existing_owner_attachments`) and fail-closed. It is for
+    replacing the file of an existing gallery attachment by the same city/place key, so the
+    post's featured-media ID remains stable. The runner uploads `backup/agent/` as a private
+    short-retention artifact after the job; a partial batch is restored before returning.
+    """
+    photos = [photo for photo in batch.get("photos", []) if str(photo.get("file") or "").strip()]
+    if not batch.get("snapshot_existing_owner_attachments"):
+        return {}
+    if not photos:
+        raise ValueError("replacement snapshot requested but the batch has no owner files")
+    for photo in photos:
+        for key in ("expected_attachment_id", "attraction_id", "attraction_slug", "expected_featured_id"):
+            if not photo.get(key):
+                raise ValueError(f"replacement preflight is missing {key} for {photo.get('place')!r}")
+        if int(photo["expected_attachment_id"]) != int(photo["expected_featured_id"]):
+            raise ValueError(f"featured-media and attachment IDs differ for {photo.get('place')!r}")
+
+    # Re-read each exact attraction immediately before writing; stale or replaced targets stop the batch.
+    for photo in photos:
+        query = urllib.parse.urlencode({"type": "attraction", "slug": photo["attraction_slug"], "per_page": 1})
+        found = client.get(f"/posts?{query}").get("items", [])
+        if len(found) != 1:
+            raise ValueError(f"expected exactly one live post for {photo['attraction_slug']!r}")
+        current = found[0]
+        if (int(current.get("id") or 0) != int(photo["attraction_id"])
+                or current.get("status") != "publish"
+                or int(current.get("featured_media") or 0) != int(photo["expected_featured_id"])):
+            raise ValueError(f"live post/featured attachment changed for {photo['attraction_slug']!r}")
+
+    city_rows: dict[int, list[dict]] = {}
+    for photo in photos:
+        city_id = int(photo["city_id"])
+        if city_id not in city_rows:
+            query = urllib.parse.urlencode({"city_id": city_id, "per_page": 500})
+            city_rows[city_id] = client.get(f"/photos?{query}").get("photos", [])
+
+    directory = backup_dir or (ROOT / "backup" / "agent" / "photos" / Path(str(batch.get("batch_name") or "owner-replacement")).stem)
+    directory.mkdir(parents=True, exist_ok=True)
+    backups: dict[int, dict] = {}
+    index: list[dict] = []
+    for photo in photos:
+        attachment_id = int(photo["expected_attachment_id"])
+        matches = [row for row in city_rows[int(photo["city_id"])]
+                   if int(row.get("id") or 0) == attachment_id
+                   and int(row.get("city_id") or 0) == int(photo["city_id"])
+                   and row.get("place") == photo.get("place")]
+        if len(matches) != 1:
+            raise ValueError(f"exact existing media key not found for {photo.get('place')!r} ({attachment_id})")
+        media = matches[0]
+        source_record, source_batch = _latest_source_record(attachment_id, int(photo["city_id"]), str(photo["place"]))
+        data = download(str(media.get("url") or ""), site_url)
+        backup_path = directory / f"{attachment_id}-before.webp"
+        backup_path.write_bytes(data)
+        item = {"photo": photo, "media": media, "source_record": source_record,
+                "source_batch": source_batch, "backup_path": backup_path}
+        backups[attachment_id] = item
+        index.append({"attachment_id": attachment_id, "attraction_id": int(photo["attraction_id"]),
+                      "attraction_slug": str(photo["attraction_slug"]), "city_id": int(photo["city_id"]),
+                      "place": str(photo["place"]), "old_url": str(media.get("url") or ""),
+                      "old_bytes": len(data), "old_mime": sniff_mime(data),
+                      "source_batch": source_batch, "source_record": source_record,
+                      "backup_file": backup_path.name})
+    (directory / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return backups
+
+
+def _owner_upload_body(photo: dict, data: bytes, filename: str) -> dict:
+    shared = ("city_id", "place", "kind", "alt", "note", "points", "highlight", "tag",
+              "overlay", "area", "author", "license", "license_url", "source_page")
+    body = {key: photo.get(key) for key in shared + ("order", "lead", "origin_url")}
+    body.update({"file_base64": base64.b64encode(data).decode(), "filename": filename, "mime": sniff_mime(data)})
+    return {key: value for key, value in body.items() if value is not None}
+
+
+def restore_owner_replacements(backups: dict[int, dict], client) -> list[dict]:
+    """Restore every attachment in a snapshotted batch after any ambiguous/partial write."""
+    failures = []
+    for attachment_id, item in sorted(backups.items()):
+        try:
+            data = item["backup_path"].read_bytes()
+            old = dict(item["source_record"])
+            old["origin_url"] = str(item["media"].get("source") or old.get("url") or "")
+            out = client.post("/photos/upload", _owner_upload_body(old, data, item["backup_path"].name))
+            if int(out.get("id") or 0) != attachment_id or not out.get("reused"):
+                raise ValueError(f"restored a different attachment: {out.get('id')}")
+            item["restore_url"] = str(out.get("url") or "")
+        except (Exception, SystemExit) as err:
+            failures.append({"attachment_id": attachment_id, "error": str(err)[:400]})
+    return failures
+
+
+def _public_image_probe(page_url: str, image_url: str, site_url: str) -> dict:
+    """Require a healthy attraction page whose HTML points at the newly stored image."""
+    import time
+    import urllib.request
+
+    page, origin = urllib.parse.urlsplit(page_url), urllib.parse.urlsplit(site_url)
+    if (page.scheme != "https" or (page.hostname or "").lower() != (origin.hostname or "").lower()
+            or page.port != origin.port):
+        raise ValueError("attraction probe URL is not on the configured HTTPS site")
+    query = urllib.parse.parse_qsl(page.query, keep_blank_values=True)
+    query.append(("sa_photo_probe", str(int(time.time()))))
+    request_url = urllib.parse.urlunsplit(page._replace(query=urllib.parse.urlencode(query)))
+    req = urllib.request.Request(request_url, headers={"User-Agent": "sa-photo-replacement-probe/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as response:
+        status = int(response.status)
+        final = urllib.parse.urlsplit(response.geturl())
+        html = response.read(2 * 1024 * 1024).decode("utf-8", errors="replace")
+    if status != 200:
+        raise ValueError(f"public page returned HTTP {status}: {page_url}")
+    if (final.scheme != "https" or (final.hostname or "").lower() != (origin.hostname or "").lower()):
+        raise ValueError("attraction probe redirected outside the configured site")
+    image_name = Path(urllib.parse.urlsplit(image_url).path).name
+    if not image_name or image_name not in html:
+        raise ValueError(f"public HTML does not reference the new image {image_name!r}")
+    title_match = re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.IGNORECASE | re.DOTALL)
+    title = re.sub(r"\s+", " ", title_match.group(1)).strip() if title_match else ""
+    if not title:
+        raise ValueError(f"public page has no HTML title: {page_url}")
+    return {"url": page_url, "status": status, "title": title, "image_url": image_url}
+
+
+def verify_owner_replacements(batch: dict, client, site_url: str, report: dict, backups: dict[int, dict]) -> list[dict]:
+    """Purge only target page caches, then verify each visible page; restore on failure."""
+    photos = batch.get("photos", [])
+    posts = []
+    ids = []
+    urls = {}
+    for photo in photos:
+        query = urllib.parse.urlencode({"type": "attraction", "slug": photo["attraction_slug"], "per_page": 1})
+        rows = client.get(f"/posts?{query}").get("items", [])
+        if len(rows) != 1:
+            raise ValueError(f"post disappeared after image replacement: {photo['attraction_slug']}")
+        post = rows[0]
+        if (int(post.get("id") or 0) != int(photo["attraction_id"])
+                or post.get("status") != "publish"
+                or int(post.get("featured_media") or 0) != int(photo["expected_featured_id"])):
+            raise ValueError(f"featured attachment changed for {photo['attraction_slug']}")
+        rows = [row for row in report["reused"] if int(row.get("id") or 0) == int(photo["expected_attachment_id"])]
+        if len(rows) != 1 or not rows[0].get("url"):
+            raise ValueError(f"new media URL missing for {photo['attraction_slug']}")
+        ids.append(int(post["id"]))
+        posts.append(post)
+        urls[int(photo["expected_attachment_id"])] = str(rows[0]["url"])
+
+    purge = client.post("/cache-purge", {"ids": ids})
+    purged = {int(value) for value in purge.get("ids", [])}
+    if purged != set(ids):
+        raise ValueError("LiteSpeed did not confirm purging every target page")
+    probes = []
+    for post, photo in zip(posts, photos):
+        probes.append(_public_image_probe(
+            str(post.get("link") or ""), urls[int(photo["expected_attachment_id"])], site_url
+        ))
+    return probes
 
 
 COMMONS_THUMB_WIDTH = 800
@@ -456,8 +675,79 @@ def main(argv: list[str]) -> int:
         return 1
 
     photos = batch.get("photos", [])
+    backups: dict[int, dict] = {}
+    if batch.get("snapshot_existing_owner_attachments"):
+        try:
+            backups = snapshot_owner_replacements(
+                batch, client, site,
+                backup_dir=ROOT / "backup" / "agent" / "photos" / name,
+            )
+            report["replacement_backups"] = [
+                {"attachment_id": att_id, "file": item["backup_path"].name,
+                 "old_bytes": len(item["backup_path"].read_bytes())}
+                for att_id, item in sorted(backups.items())
+            ]
+        except Exception as err:
+            report["refused"].append({"place": "replacement preflight", "problems": [str(err)[:500]]})
+            write_report(name, report)
+            print("replacement preflight/backup failed; nothing was sent", file=sys.stderr)
+            return 1
+
     try:
-        _send_all(photos, client, report)
+        try:
+            _send_all(photos, client, report)
+        except (Exception, SystemExit) as err:
+            report["failed"].append({"place": "replacement upload", "error": str(err)[:500]})
+        if backups:
+            expected = {int(photo["expected_attachment_id"]) for photo in photos}
+            actual = {int(row.get("id") or 0) for row in report["reused"]}
+            invalid = [row for row in report["reused"]
+                       if int(row.get("bytes") or 0) >= MAX_WEBP_BYTES
+                       or row.get("mime") != "image/webp"
+                       or int(row.get("width") or 0) > TARGET_W
+                       or int(row.get("height") or 0) > TARGET_H]
+            if actual != expected or report["imported"] or invalid:
+                report["failed"].append({
+                    "place": "replacement verification",
+                    "error": "not every existing attachment was reused unchanged by ID as a small WebP",
+                    "expected_ids": sorted(expected), "reused_ids": sorted(actual),
+                    "invalid": invalid,
+                })
+            if not report["failed"] and batch.get("verify_public_replacements"):
+                try:
+                    report["public_probe"] = verify_owner_replacements(batch, client, site, report, backups)
+                except (Exception, SystemExit) as err:
+                    report["failed"].append({"place": "public replacement probe", "error": str(err)[:500]})
+            if report["failed"] or report["refused"]:
+                rollback_errors = restore_owner_replacements(backups, client)
+                rollback_probe = []
+                if not rollback_errors:
+                    try:
+                        post_ids = [int(photo["attraction_id"]) for photo in photos]
+                        purge = client.post("/cache-purge", {"ids": post_ids})
+                        if {int(value) for value in purge.get("ids", [])} != set(post_ids):
+                            raise ValueError("cache purge did not confirm all pages after restoration")
+                        for photo in photos:
+                            rows = client.get(f"/posts?{urllib.parse.urlencode({'type': 'attraction', 'slug': photo['attraction_slug'], 'per_page': 1})}").get("items", [])
+                            if len(rows) != 1:
+                                raise ValueError(f"post missing during rollback probe: {photo['attraction_slug']}")
+                            item = backups[int(photo["expected_attachment_id"])]
+                            rollback_probe.append(_public_image_probe(
+                                str(rows[0].get("link") or ""), str(item.get("restore_url") or ""), site
+                            ))
+                    except (Exception, SystemExit) as err:
+                        rollback_errors.append({"attachment_id": 0, "error": str(err)[:400]})
+                report["replacement_rollback"] = {
+                    "attempted": len(backups), "restored": len(backups) - len(rollback_errors),
+                    "errors": rollback_errors, "public_probe": rollback_probe,
+                }
+                if rollback_errors:
+                    report["failed"].append({
+                        "place": "replacement rollback",
+                        "error": "restoration or its public verification failed; inspect the private runner artifact immediately",
+                    })
+            else:
+                report["replacement_rollback"] = {"attempted": 0, "restored": 0, "errors": []}
     finally:
         # هر خروجی (تایم‌اوت، خطای شبکه، Ctrl-C) گزارش را می‌نویسد.
         write_report(name, report)
@@ -465,23 +755,21 @@ def main(argv: list[str]) -> int:
         f"imported {len(report['imported'])}, reused {len(report['reused'])}, "
         f"failed {len(report['failed'])}, refused {len(report['refused'])}"
     )
-    return 0 if not report["failed"] else 1
+    return 0 if not report["failed"] and not report["refused"] else 1
 
 
 def _send_all(photos: list, client: "Client", report: dict) -> None:
+    shared = ("city_id", "place", "kind", "alt", "note", "points",
+              "highlight", "tag", "overlay", "area", "author", "license",
+              "license_url", "source_page")
     for photo in photos:
-        shared = ("city_id", "place", "kind", "alt", "note", "points",
-                  "highlight", "tag", "overlay", "area", "author", "license",
-                  "license_url", "source_page")
         if str(photo.get("file") or "").strip():
             path, _ = owner_file(photo)
             data = optimized_owner_bytes(photo, path.read_bytes())
-            body = {k: photo.get(k) for k in shared + ("order", "lead")}
-            body["file_base64"] = base64.b64encode(data).decode()
             # نام فایل با پسوند واقعی بایت‌های ارسالی هم‌خوان می‌شود؛ سایت هم
             # پیش از ذخیره همان سنجه را دوباره انجام می‌دهد.
-            body["filename"] = f"{path.stem}.webp" if sniff_mime(data) == "image/webp" else path.name
-            body["mime"] = sniff_mime(data)
+            filename = f"{path.stem}.webp" if sniff_mime(data) == "image/webp" else path.name
+            body = _owner_upload_body(photo, data, filename)
             endpoint = "/photos/upload"
         else:
             body = {k: photo.get(k) for k in shared + ("url",)}
@@ -496,13 +784,25 @@ def _send_all(photos: list, client: "Client", report: dict) -> None:
             out = client.post(endpoint, body)
         except SystemExit as err:  # پیام دقیق سرور در خروجی می‌ماند
             report["failed"].append({"place": photo.get("place"), "error": str(err)[:400]})
+            if photo.get("expected_attachment_id"):
+                break  # replacement batches stop at the first uncertain write
             continue
-        row = {"place": photo.get("place"), "id": out.get("id"), "url": out.get("url")}
+        row = {"place": photo.get("place"), "id": out.get("id"), "url": out.get("url"),
+               "reused": bool(out.get("reused"))}
         if endpoint == "/photos/upload":
-            row["owner_file"] = str(photo.get("file"))
-            row["bytes_sent"] = len(data)
-            row["mime_sent"] = sniff_mime(data)
+            row.update({"owner_file": str(photo.get("file")), "bytes_sent": len(data),
+                        "mime_sent": sniff_mime(data), "bytes": int(out.get("bytes") or 0),
+                        "mime": out.get("mime", ""), "width": int(out.get("width") or 0),
+                        "height": int(out.get("height") or 0)})
         (report["reused"] if out.get("reused") else report["imported"]).append(row)
+        if photo.get("expected_attachment_id") and (
+                not out.get("reused") or int(out.get("id") or 0) != int(photo["expected_attachment_id"])):
+            report["failed"].append({
+                "place": photo.get("place"), "error": "replacement endpoint did not reuse the expected attachment ID",
+                "expected_attachment_id": int(photo["expected_attachment_id"]),
+                "actual_attachment_id": int(out.get("id") or 0),
+            })
+            break
 
 
 if __name__ == "__main__":
