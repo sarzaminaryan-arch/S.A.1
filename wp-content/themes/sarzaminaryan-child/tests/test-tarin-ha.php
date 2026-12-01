@@ -211,7 +211,7 @@ sa_th_assert( false !== strpos( $tpl, 'th-filter--era' ), '12h: the era filter i
  * «بوشهر، البرز، اردبیل عدد دارند اما چیزی نشان نمی‌دهند».
  */
 sa_th_assert( false !== strpos( $tpl, 'th-county-link' ), '12i: every card exposes its county as its own row' );
-sa_th_assert( false !== strpos( $module, "$person['county_url']" ), '12j: the county link is resolved, not hand-written' );
+sa_th_assert( false !== strpos( $module, "['county_url']" ), '12j: the county link is resolved, not hand-written' );
 sa_th_assert( false !== strpos( $tpl, "p.querySelectorAll( '.th-card' )" ), '12k: the era filter walks every card, not only era-tagged ones (Boushehr/Alborz/Ardabil bug)' );
 sa_th_assert( false !== strpos( $css, '.th-prov[hidden]' ), '12l: a province emptied by a filter is actually hidden' );
 sa_th_assert( (int) preg_match_all( "/'theme'\s*=>\s*'football'/u", $module ) >= 60, '12m: the football generation is present' );
