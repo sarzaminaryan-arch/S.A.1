@@ -54,6 +54,7 @@ function sa_maybe_upgrade() {
 		sa_create_default_pages(); // برگه‌های از دست رفته (از جمله حریم خصوصی) را می‌سازد و قالب v2 را به «خانه» می‌بندد.
 		sa_home_v2_setup();
 		sa_dashboard_repair();
+		sa_tarin_ha_repair();
 		sa_gate_policy_migrate();
 		update_option( 'sa_child_version', SA_CHILD_VERSION, false );
 		update_option( 'sa_flush_rewrite', 1, false );
@@ -95,6 +96,7 @@ function sa_create_default_pages() {
 		'home'      => array( 'title' => 'خانه', 'status' => 'publish', 'content' => '' ),
 		'blog'      => array( 'title' => 'وبلاگ', 'status' => 'publish', 'content' => '' ),
 		'dashboard' => array( 'title' => 'داشبورد جامع گردشگری ایران', 'status' => 'publish', 'content' => '' ),
+		'tarin-ha'  => array( 'title' => 'ترین‌های سرزمین آریان', 'status' => 'publish', 'content' => '' ),
 		'about'     => array( 'title' => 'درباره ما', 'status' => 'draft', 'content' => "<!-- wp:paragraph -->\n<p>سرزمین آریان دانشنامه‌ی سفر ایران است. این متن را با معرفی واقعی تیم، هدف سایت و سیاست تحریریه جایگزین کنید (برای E-E-A-T مهم است).</p>\n<!-- /wp:paragraph -->" ),
 		'contact'   => array( 'title' => 'تماس با ما', 'status' => 'draft', 'content' => "<!-- wp:paragraph -->\n<p>برای ارتباط با تحریریهٔ سرزمین آریان، ثبت اصلاحات جغرافیایی، ارسال روایت و عکس محلی یا پیشنهاد همکاری، از فرم زیر یا نشانی ایمیل رسمی سایت استفاده کنید.</p>\n<!-- /wp:paragraph -->" ),
 		'privacy'   => array( 'title' => 'حریم خصوصی', 'status' => 'draft', 'content' => "<!-- wp:paragraph -->\n<p>سیاست حفظ حریم خصوصی سایت (کوکی‌ها، آمار، اطلاعات تماس) را اینجا بنویسید.</p>\n<!-- /wp:paragraph -->" ),
@@ -145,6 +147,19 @@ function sa_create_default_pages() {
 			wp_update_post(
 				array(
 					'ID'          => (int) $ids['dashboard'],
+					'post_status' => 'publish',
+				)
+			);
+		}
+	}
+
+	// صفحهٔ «ترین‌های سرزمین آریان» (v2.33.0) — تمام‌قالبی مثل داشبورد؛ قالب را می‌بندیم و منتشر نگه می‌داریم.
+	if ( ! empty( $ids['tarin-ha'] ) && get_post( $ids['tarin-ha'] ) ) {
+		update_post_meta( (int) $ids['tarin-ha'], '_wp_page_template', 'template-tarin-ha.php' );
+		if ( 'publish' !== get_post_status( $ids['tarin-ha'] ) ) {
+			wp_update_post(
+				array(
+					'ID'          => (int) $ids['tarin-ha'],
 					'post_status' => 'publish',
 				)
 			);
@@ -312,3 +327,60 @@ add_action(
 		echo '<div class="notice notice-success is-dismissible"><p><strong>قالب سرزمین آریان فعال شد.</strong> ۳۱ استان و واژگان ثابت ساخته شدند، صفحه‌های خانه/وبلاگ/درباره/تماس ایجاد شدند و منوها تنظیم شدند. ادامه: <a href="' . esc_url( admin_url( 'admin.php?page=sarzaminaryan' ) ) . '">داشبورد محتوا</a> · <a href="' . esc_url( admin_url( 'customize.php?autofocus[panel]=sa_panel' ) ) . '">تنظیمات قالب</a> · <a href="' . esc_url( admin_url( 'options-general.php' ) ) . '">زبان/منطقه زمانی (fa_IR, Asia/Tehran)</a></p></div>';
 	}
 );
+
+/**
+ * v2.33.0 — تعمیر/ساخت خودکار برگهٔ «ترین‌های سرزمین آریان».
+ *
+ * مثل `sa_dashboard_repair()`: در هر ارتقای قالب، برگه را پیدا می‌کند (اول با
+ * اسلاگ، بعد با شناسهٔ ثبت‌شده) و اگر نبود می‌سازد؛ بعد قالب و وضعیت انتشار را
+ * برمی‌گرداند. این تابع باعث می‌شود صفحه روی سایتِ از قبل نصب‌شده هم ظاهر شود،
+ * نه فقط روی نصب تازه.
+ *
+ * @return void
+ */
+function sa_tarin_ha_repair() {
+	$ids  = (array) get_option( 'sa_default_pages', array() );
+	$page = get_page_by_path( 'tarin-ha' );
+	$id   = 0;
+
+	if ( $page && 'page' === $page->post_type ) {
+		$id = (int) $page->ID;
+	} elseif ( ! empty( $ids['tarin-ha'] ) ) {
+		$known = get_post( (int) $ids['tarin-ha'] );
+		if ( $known && 'page' === $known->post_type ) {
+			$id = (int) $known->ID;
+		}
+	}
+
+	if ( ! $id ) {
+		$new = wp_insert_post(
+			array(
+				'post_type'    => 'page',
+				'post_title'   => 'ترین‌های سرزمین آریان',
+				'post_name'    => 'tarin-ha',
+				'post_status'  => 'publish',
+				'post_content' => '',
+			)
+		);
+		if ( $new && ! is_wp_error( $new ) ) {
+			$id = (int) $new;
+		}
+	}
+
+	if ( ! $id ) {
+		return;
+	}
+
+	$ids['tarin-ha'] = $id;
+	update_option( 'sa_default_pages', $ids, false );
+	update_post_meta( $id, '_wp_page_template', 'template-tarin-ha.php' );
+
+	if ( 'publish' !== get_post_status( $id ) ) {
+		wp_update_post(
+			array(
+				'ID'          => $id,
+				'post_status' => 'publish',
+			)
+		);
+	}
+}

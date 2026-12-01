@@ -110,6 +110,9 @@ jobs:
       - name: 'v2.32.0 home + header brand (logo, blinking red dot, compact pastel tiles, red category corner)'
         run: php wp-content/themes/sarzaminaryan-child/tests/test-home-v232.php
 
+      - name: 'ترین‌های سرزمین آریان (card contract: no empty fields, linked birthplace, boxed source, whole-card responsive)'
+        run: php wp-content/themes/sarzaminaryan-child/tests/test-tarin-ha.php
+
       - name: Changed county detection regression tests
         run: python3 tools/wp-agent/test_changed_counties.py
 
