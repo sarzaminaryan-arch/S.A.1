@@ -1,0 +1,17 @@
+[
+ {
+  "id": 1946,
+  "slug": "zarach",
+  "words_after": 1289,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
