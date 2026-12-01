@@ -1,0 +1,1344 @@
+{
+  "schema_version": "1.0",
+  "title": "بانک سؤال حدس شهر ایران",
+  "updated": "2026-12-01",
+  "scope_note": "هر سؤال یک رکورد است. «definition» دقیقاً می‌گوید منظور از «شهر» چیست؛ «sources» منبع خوانده‌شده است؛ «status» یعنی verified، conflicted یا template_only. سؤالی که status آن template_only است نباید منتشر شود. شمارهٔ قالب در فهرست ۶۲ قالبی docs/content/iran-city-quiz-templates.md تعریف شده است.",
+  "answer_types": {
+    "city": "نام یک شهر ایران",
+    "natural_site": "محدودهٔ طبیعی (استثنای مستند برای سؤال‌های رکورد سطح زمین)",
+    "group": "چند شهر در یک پاسخ (برای سؤال‌های چندپاسخی)"
+  },
+  "status_values": {
+    "verified": "دست‌کم یک منبع خوانده‌شده، عدد و سال روشن، تعریف محدوده مشخص",
+    "conflicted": "منابع با هم اختلاف دارند؛ انتشار فقط با ذکر اختلاف یا حذف سؤال",
+    "template_only": "قالب آماده است ولی دادهٔ راستی‌آزمایی‌شده ندارد؛ منتشر نشود"
+  },
+  "groups": [
+    {
+      "id": "record",
+      "title": "رکوردها و «ترین»ها",
+      "template_range": "۱ تا ۱۴"
+    },
+    {
+      "id": "clue",
+      "title": "معمای سرنخی، این کدام شهر است",
+      "template_range": "۱۵ تا ۲۰"
+    },
+    {
+      "id": "map",
+      "title": "نقشه و موقعیت‌یابی",
+      "template_range": "۲۱ تا ۳۰"
+    },
+    {
+      "id": "image",
+      "title": "عکس و ویدیو",
+      "template_range": "۳۱ تا ۳۸"
+    },
+    {
+      "id": "choice",
+      "title": "گزینه‌ای، مقایسه‌ای و منطقی",
+      "template_range": "۳۹ تا ۴۶"
+    },
+    {
+      "id": "data",
+      "title": "نمودار و دادهٔ پنهان",
+      "template_range": "۴۷ تا ۵۱"
+    },
+    {
+      "id": "game",
+      "title": "بازی امتیازی و تعاملی",
+      "template_range": "۵۲ تا ۵۷"
+    },
+    {
+      "id": "word",
+      "title": "کلمه، معما و صدا",
+      "template_range": "۵۸ تا ۶۲"
+    }
+  ],
+  "cards": [
+    {
+      "id": "K-001",
+      "group": "record",
+      "template_no": 1,
+      "question_type": "بیشترین",
+      "prompt": "کدام شهر ایران بیشترین بارش سالانه را ثبت کرده است؟",
+      "answer": "بندرانزلی",
+      "answer_type": "city",
+      "definition": "بارش میانگین سالانه در ایستگاه هواشناسی؛ نه بارش یک سال خاص و نه محدودهٔ شهرستان.",
+      "metric": "بارش میانگین سالانه (میلی‌متر)",
+      "year": "میانگین سال‌های ۱۳۷۰ تا ۱۳۹۴",
+      "sources": [
+        {
+          "publisher": "Atmosphere (MDPI)",
+          "title": "Modeling the Spatial and Temporal Variability of Precipitation in Northwest Iran",
+          "url": "https://doi.org/10.3390/atmos8120254",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "میانگین ایستگاه بندرانزلی ۱۶۶۲ میلی‌متر، بیشترین میانگین در میان ایستگاه‌های شمال غرب؛ رشت، آستارا و سردشت در رده‌های بعدی."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "عدد مطلق سالانه به منبع و دورهٔ آماری وابسته است؛ در کاروسل بازهٔ آماری را بنویسید و از «رکورد مطلق» پرهیز کنید."
+    },
+    {
+      "id": "K-002",
+      "group": "record",
+      "template_no": 1,
+      "question_type": "بیشترین",
+      "prompt": "مرتفع‌ترین شهر ایران از نظر ارتفاع از سطح دریا کدام است؟",
+      "answer": "فریدونشهر",
+      "answer_type": "city",
+      "definition": "ارتفاع مرکز محدودهٔ شهری؛ نه بلندترین آبادی و نه بلندترین قلهٔ شهرستان.",
+      "metric": "ارتفاع از سطح دریا (متر)",
+      "year": "دادهٔ مرجع جغرافیایی؛ سال مشخص ندارد",
+      "sources": [
+        {
+          "publisher": "ویکی‌پدیا (انگلیسی)",
+          "title": "Fereydunshahr",
+          "url": "https://en.wikipedia.org/wiki/Fereydunshahr",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "ارتفاع حدود ۲۴۹۰ متر و توصیف آن به‌عنوان بلندترین شهر ایران؛ در برخی منابع محلی ۲۵۳۰ متر آمده است."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 3,
+      "note": "اختلاف ۲۴۹۰ و ۲۵۳۰ متر را در پاسخ بنویسید؛ رقم را «حدود ۲۵۰۰ متر» بگویید."
+    },
+    {
+      "id": "K-003",
+      "group": "record",
+      "template_no": 2,
+      "question_type": "کمترین",
+      "prompt": "کدام شهر ایران پایین‌تر از سطح دریاهای آزاد قرار دارد؟",
+      "answer": "بندرانزلی",
+      "answer_type": "city",
+      "definition": "ارتفاع متوسط محدودهٔ شهری نسبت به سطح دریاهای آزاد.",
+      "metric": "ارتفاع از سطح دریا (متر، منفی)",
+      "year": "دادهٔ ارتفاعی؛ سال مشخص ندارد",
+      "sources": [
+        {
+          "publisher": "مجموعهٔ دادهٔ ارتفاع شهرها",
+          "title": "Elevation of towns in Iran",
+          "url": "https://www.altitude-maps.com/country/98,Iran/",
+          "accessed": "2026-12-01",
+          "status": "conflicted",
+          "note": "این فهرست بندرانزلی را ۲۲ متر و چند شهر مازندران و گلستان را ۲۶ متر زیر سطح دریا می‌دهد؛ منابع دیگر ۲۰ تا ۲۸ متر برای انزلی می‌گویند."
+        }
+      ],
+      "status": "template_only",
+      "difficulty": 3,
+      "note": "پاسخ ایمن برای انتشار: «شهرهای ساحل خزر پایین‌تر از سطح دریاهای آزاد هستند»؛ ادعای «پایین‌ترین شهر» بدون یک منبع یکسان منتشر نشود."
+    },
+    {
+      "id": "K-004",
+      "group": "record",
+      "template_no": 11,
+      "question_type": "رکورد ثبت‌شده",
+      "prompt": "بالاترین دمای هوای ثبت‌شدهٔ ایران در کدام شهر اندازه‌گیری شد؟",
+      "answer": "اهواز",
+      "answer_type": "city",
+      "definition": "دمای هوا در ایستگاه هواشناسی؛ نه دمای سطح زمین و نه شاخص گرما.",
+      "metric": "دمای هوا (درجهٔ سلسیوس)",
+      "year": "۱۳۹۶ (تیر ۱۳۹۶)",
+      "sources": [
+        {
+          "publisher": "واشینگتن پست",
+          "title": "Iranian city soars to record 129 degrees",
+          "url": "https://theiranproject.com/blog/2017/06/30/iranian-city-soars-record-129-degrees-near-hottest-earth-modern-measurements",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "۵۳٫۷ درجه در اهواز; کارشناس هواشناسی فرانسه آن را رکورد ملی ایران خواند."
+        },
+        {
+          "publisher": "Tehran Times",
+          "title": "Temperature rises across Iran, Ahvaz hits record high",
+          "url": "https://www.tehrantimes.com/news/425877/Temperature-rises-across-Iran-Ahvaz-hits-record-high",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "رکورد ۵۳ درجه برای اهواز در بازهٔ ده‌ماهه ذکر شده است."
+        },
+        {
+          "publisher": "PlantMaps",
+          "title": "Iran record high and low temperatures",
+          "url": "https://www.plantmaps.com/en/ir/climate/extremes/c/iran-record-high-low-temperatures",
+          "accessed": "2026-12-01",
+          "status": "conflicted",
+          "note": "آبادان ۵۳ درجه در ماه پنجم ۲۰۲۲ و اهواز ۵۳ درجه در ۲۰۱۷ را ثبت می‌کند."
+        }
+      ],
+      "status": "conflicted",
+      "difficulty": 3,
+      "note": "دو منبع ۵۳ یا ۵۳٫۷ درجه و رقیب آبادان را نشان می‌دهند؛ برای انتشار یا اختلاف را بنویسید یا سؤال را با واژهٔ «یکی از رکوردداران» مطرح کنید."
+    },
+    {
+      "id": "K-005",
+      "group": "record",
+      "template_no": 11,
+      "question_type": "رکورد ثبت‌شده",
+      "prompt": "بالاترین دمای سطح زمین در ایران با دادهٔ ماهواره‌ای در کجا اندازه‌گیری شد؟",
+      "answer": "دشت لوت",
+      "answer_type": "natural_site",
+      "definition": "دمای پوستهٔ زمین با سنجندهٔ ماهواره‌ای؛ دمای هوا نیست و پاسخ یک شهر هم نیست.",
+      "metric": "دمای سطح زمین (درجهٔ سلسیوس)",
+      "year": "۱۳۸۴ برای ۷۰٫۷ درجه",
+      "sources": [
+        {
+          "publisher": "Learn Persian Online",
+          "title": "Dasht-e Lut: Iran's Lut Desert and the Hottest Land on Earth",
+          "url": "https://www.learnpersianonline.com/iran/places/lut-desert/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "۷۰٫۷ درجه با سنجندهٔ مودیس در ۲۰۰۵ و ۸۰٫۸ درجه در تحلیل تازه‌تر."
+        },
+        {
+          "publisher": "UNESCO World Heritage Centre",
+          "title": "Lut Desert",
+          "url": "https://whc.unesco.org/en/list/1505/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "ثبت در فهرست میراث جهانی در ۲۰۱۶ میلادی."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "این کارت عمداً پاسخ شهر ندارد و برای آموزش تفاوت «دمای سطح زمین» و «دمای هوا» است؛ در کاروسل همین تفاوت را بنویسید."
+    },
+    {
+      "id": "K-006",
+      "group": "record",
+      "template_no": 1,
+      "question_type": "بیشترین",
+      "prompt": "پرجمعیت‌ترین شهر ایران در سرشماری ۱۳۹۵ کدام بود؟",
+      "answer": "تهران",
+      "answer_type": "city",
+      "definition": "جمعیت محدودهٔ شهر (نه شهرستان و نه منطقهٔ کلان‌شهری).",
+      "metric": "جمعیت",
+      "year": "۱۳۹۵",
+      "sources": [
+        {
+          "publisher": "City Population",
+          "title": "Iran: Provinces, Major Cities & Towns",
+          "url": "https://www.citypopulation.de/en/iran/cities/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "تهران ۸٬۶۹۳٬۷۰۶ نفر در سرشماری سپتامبر ۲۰۱۶."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 1,
+      "note": "عدد کامل فقط در جدول داده؛ در کاروسل «حدود ۸٫۷ میلیون» بنویسید."
+    },
+    {
+      "id": "K-007",
+      "group": "record",
+      "template_no": 10,
+      "question_type": "رتبهٔ دقیق",
+      "prompt": "شهر اهواز در سرشماری ۱۳۹۵ رتبهٔ چندم پرجمعیت‌ترین شهرهای ایران را داشت؟",
+      "answer": "هشتم",
+      "answer_type": "city",
+      "definition": "رتبه بر پایهٔ جمعیت محدودهٔ شهر.",
+      "metric": "جمعیت",
+      "year": "۱۳۹۵",
+      "sources": [
+        {
+          "publisher": "ویکی‌پدیا (انگلیسی)",
+          "title": "List of largest cities of Iran",
+          "url": "https://en.wikipedia.org/wiki/List_of_largest_cities_of_Iran",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "اهواز ۱٬۱۸۴٬۷۸۸ نفر و رتبهٔ هشتم؛ قم با ۱٬۲۰۱٬۱۵۸ نفر هفتم است."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 3,
+      "note": "فاصلهٔ قم و اهواز حدود ۱۶ هزار نفر است؛ سؤال را با «رتبهٔ هشتم» مطرح کنید نه «کدام شهر جمعیت بیشتری دارد»."
+    },
+    {
+      "id": "K-008",
+      "group": "record",
+      "template_no": 10,
+      "question_type": "رتبهٔ دقیق",
+      "prompt": "کدام شهر در سرشماری ۱۳۹۵ رتبهٔ چهارم پرجمعیت‌ترین شهرهای ایران را داشت؟",
+      "answer": "کرج",
+      "answer_type": "city",
+      "definition": "رتبه بر پایهٔ جمعیت محدودهٔ شهر.",
+      "metric": "جمعیت",
+      "year": "۱۳۹۵",
+      "sources": [
+        {
+          "publisher": "ویکی‌پدیا (انگلیسی)",
+          "title": "Template:Largest cities of Iran",
+          "url": "https://en.wikipedia.org/wiki/Template:Largest_cities_of_Iran",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "کرج ۱٬۵۹۲٬۴۹۲؛ شیراز ۱٬۵۶۵٬۵۷۲؛ تبریز ۱٬۵۵۸٬۶۹۳."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "سه شهر چهارم تا ششم کمتر از ۳۵ هزار نفر فاصله دارند؛ در توضیح پاسخ همین نزدیکی را بگویید."
+    },
+    {
+      "id": "K-009",
+      "group": "record",
+      "template_no": 9,
+      "question_type": "نزدیک‌ترین",
+      "prompt": "کدام شهر ساحلی ایران نزدیک‌ترین بندر به تنگهٔ هرمز است؟",
+      "answer": "بندرعباس",
+      "answer_type": "city",
+      "definition": "بندر تجاری در محدودهٔ شهر؛ فاصله بر پایهٔ موقعیت بندر شهید رجایی.",
+      "metric": "موقعیت نسبت به تنگه",
+      "year": "دادهٔ جغرافیایی؛ سال مشخص ندارد",
+      "sources": [
+        {
+          "publisher": "راهنمای حمل‌ونقل بندرها",
+          "title": "Main Ports in Iran for International Shipments",
+          "url": "https://rasta-nik.com/main-ports-in-iran/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "بندر شهید رجایی در کرانهٔ شمالی تنگهٔ هرمز و بزرگ‌ترین بندر کانتینری ایران است."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "چابهار با هدف دورزدن تنگه ساخته شده است؛ همین تقابل دو گزینهٔ خوب برای کاروسل بسازد."
+    },
+    {
+      "id": "K-010",
+      "group": "record",
+      "template_no": 7,
+      "question_type": "اولین",
+      "prompt": "کدام شهر ایران نخستین بار به شبکهٔ شهرهای خلاق یونسکو در زمینهٔ خوراک‌شناسی پیوست؟",
+      "answer": "رشت",
+      "answer_type": "city",
+      "definition": "عضویت شهرداری همان شهر در شبکهٔ شهرهای خلاق؛ نه ثبت یک غذا.",
+      "metric": "عضویت در شبکهٔ شهرهای خلاق یونسکو",
+      "year": "۱۳۹۴",
+      "sources": [
+        {
+          "publisher": "شهرداری رشت (صفحهٔ رسمی شهر خلاق خوراک‌شناسی)",
+          "title": "Rasht, City of Gastronomy",
+          "url": "https://rasht.ir/page-Gastronomy/en/49/form/pId9217",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "پیوستن رشت به شبکهٔ شهرهای خلاق در ۲۰۱۵ میلادی."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "برخی منابع گردشگری رشت را «دومین شهر آسیا» می‌نامند؛ این رتبه در منبع رسمی نیامده و منتشر نشود."
+    },
+    {
+      "id": "K-011",
+      "group": "record",
+      "template_no": 12,
+      "question_type": "مرتب‌کردن",
+      "prompt": "این چهار شهر را از پرجمعیت‌ترین به کم‌جمعیت‌ترین مرتب کن: اصفهان، کرج، تبریز، اهواز.",
+      "answer": "اصفهان، کرج، تبریز، اهواز",
+      "answer_type": "group",
+      "definition": "جمعیت محدودهٔ شهر در سرشماری ۱۳۹۵.",
+      "metric": "جمعیت",
+      "year": "۱۳۹۵",
+      "sources": [
+        {
+          "publisher": "City Population",
+          "title": "Iran: Provinces, Major Cities & Towns",
+          "url": "https://www.citypopulation.de/en/iran/cities/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "اصفهان ۱٬۹۶۱٬۲۶۰؛ کرج ۱٬۵۹۲٬۴۹۲؛ تبریز ۱٬۵۵۸٬۶۹۳؛ اهواز ۱٬۱۸۴٬۷۸۸."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "کرج و تبریز و شیراز با هم اختلاف کمی دارند؛ در کارنامهٔ پاسخ همین را بنویسید."
+    },
+    {
+      "id": "K-012",
+      "group": "record",
+      "template_no": 7,
+      "question_type": "اولین",
+      "prompt": "نخستین شبکهٔ قطار شهری ایران در کدام شهر به کار افتاد؟",
+      "answer": "تهران",
+      "answer_type": "city",
+      "definition": "بهره‌برداری تجاری خط یک مترو در محدودهٔ شهر.",
+      "metric": "سال آغاز بهره‌برداری مترو",
+      "year": "۱۳۷۸",
+      "sources": [
+        {
+          "publisher": "ویکی‌پدیا (انگلیسی)",
+          "title": "Transport in Iran",
+          "url": "https://en.wikipedia.org/wiki/Transport_in_Iran",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "متروی تهران با هفت خط و حدود ۲۰۰ کیلومتر مسیر، قدیمی‌ترین شبکهٔ ریلی درون‌شهری کشور است."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 1,
+      "note": "طول شبکه با گذشت زمان تغییر می‌کند؛ در کاروسل تاریخ آغاز را محور بگذارید نه طول."
+    },
+    {
+      "id": "K-013",
+      "group": "record",
+      "template_no": 8,
+      "question_type": "دومین یا سومین",
+      "prompt": "منابع گردشگری و خبری، اصفهان را پنجمین شهر ایران با شبکهٔ ریلی شهری می‌نامند. پیش از آن چهار شهر دیگر خط قطار شهری داشتند. کدام شهر در این فهرست دوم است؟",
+      "answer": "مشهد",
+      "answer_type": "city",
+      "definition": "سال آغاز بهره‌برداری تجاری خط مترو در محدودهٔ شهر.",
+      "metric": "سال آغاز بهره‌برداری مترو",
+      "year": "دههٔ ۱۳۸۰",
+      "sources": [
+        {
+          "publisher": "Railway Pro / International Railway Journal",
+          "title": "Isfahan inaugurates first metro line",
+          "url": "https://www.railwaypro.com/wp/isfahan-inaugurates-first-metro-line/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "اصفهان پنجمین شهر ایران با شبکهٔ ریلی شهری نامیده شده است."
+        },
+        {
+          "publisher": "ویکی‌پدیا (انگلیسی)",
+          "title": "Transport in Iran",
+          "url": "https://en.wikipedia.org/wiki/Transport_in_Iran",
+          "accessed": "2026-12-01",
+          "status": "template_only",
+          "note": "فهرست کامل و تاریخ‌دار آغاز بهره‌برداری چهار شهر نخست را ندارد."
+        }
+      ],
+      "status": "template_only",
+      "difficulty": 3,
+      "note": "این ترتیب (تهران، مشهد، شیراز، تبریز) در منابع یک جدول سال رسمی ندارد. تا آمدن جدول، انتشار ممنوع؛ پس از آن وضعیت کارت را به «راستی‌آزمایی‌شده» تغییر دهید."
+    },
+    {
+      "id": "C-001",
+      "group": "clue",
+      "template_no": 15,
+      "question_type": "سه سرنخ پله‌ای",
+      "prompt": "سرنخ یک: بیشترین باران سالانه در میان شهرهای شمال غرب کشور در ایستگاه این شهر ثبت شده است. سرنخ دو: این شهر تنها بندر ایران در ساحل خزر است. سرنخ سه: در کنار آن تالابی است که پرندگان مهاجر در آن زمستان می‌گذرانند. کدام شهر؟",
+      "answer": "بندرانزلی",
+      "answer_type": "city",
+      "definition": "محدودهٔ شهری بندرانزلی.",
+      "metric": "ترکیب بارش، بندر و تالاب",
+      "year": "میانگین سال‌های ۱۳۷۰ تا ۱۳۹۴",
+      "sources": [
+        {
+          "publisher": "Atmosphere (MDPI)",
+          "title": "Modeling the Spatial and Temporal Variability of Precipitation in Northwest Iran",
+          "url": "https://doi.org/10.3390/atmos8120254",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "بیشترین میانگین بارش ایستگاهی شمال غرب، بندرانزلی."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "سرنخ سوم به تالاب انزلی اشاره دارد؛ واژهٔ «تنها بندر» را با قید «بندر تجاری اصلی خزر» بنویسید."
+    },
+    {
+      "id": "C-002",
+      "group": "clue",
+      "template_no": 17,
+      "question_type": "سه واقعیت از سه حوزه",
+      "prompt": "این شهر را از سه سرنخ پیدا کن. معماری: بلندترین بادگیر ایران با حدود ۳۴ متر ارتفاع در باغ دولت‌آباد همین‌جاست. میراث: بافت تاریخی همین شهر در سال ۱۳۹۶ در فهرست میراث جهانی ثبت شد. اقلیم: قنات، ستون اصلی آب این شهر کویری است.",
+      "answer": "یزد",
+      "answer_type": "city",
+      "definition": "شهر یزد و بافت تاریخی ثبت‌شده.",
+      "metric": "ارتفاع بادگیر و سال ثبت میراث",
+      "year": "۱۳۹۶ برای ثبت بافت تاریخی",
+      "sources": [
+        {
+          "publisher": "Persian Heritage",
+          "title": "Persian Gardens: Chahar Bagh and the 9 UNESCO sites",
+          "url": "https://persianheritage.org/persian-gardens",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "بادگیر باغ دولت‌آباد ۳۳٫۸ متر، بلندترین بادگیر ایران."
+        },
+        {
+          "publisher": "UNESCO World Heritage Centre",
+          "title": "Historic City of Yazd",
+          "url": "https://whc.unesco.org/en/list/1544/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "ثبت در ۲۰۱۷ میلادی."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "ارتفاع بادگیر را «حدود ۳۴ متر» بنویسید، نه رقم اعشاری."
+    },
+    {
+      "id": "C-003",
+      "group": "clue",
+      "template_no": 18,
+      "question_type": "معمای عددی",
+      "prompt": "این شهر در غرب استان اصفهان، حدود ۱۵۰ کیلومتر دورتر از مرکز استان، قرار دارد و ارتفاعش حدود ۲۵۰۰ متر است. نامش چیست؟",
+      "answer": "فریدونشهر",
+      "answer_type": "city",
+      "definition": "محدودهٔ شهری فریدونشهر.",
+      "metric": "فاصله و ارتفاع",
+      "year": "دادهٔ مرجع جغرافیایی",
+      "sources": [
+        {
+          "publisher": "ویکی‌پدیا (انگلیسی)",
+          "title": "Fereydunshahr",
+          "url": "https://en.wikipedia.org/wiki/Fereydunshahr",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "حدود ۱۵۰ کیلومتر غرب اصفهان و ارتفاع ۲۴۹۰ متر."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 3,
+      "note": "این کارت با کارت مرتفع‌ترین شهر جفت است؛ در کاروسل یکی از دو سرنخ را حذف کنید تا حدس سخت‌تر شود."
+    },
+    {
+      "id": "C-004",
+      "group": "clue",
+      "template_no": 19,
+      "question_type": "سرنخ معکوس",
+      "prompt": "این شهر رکورد گرم‌ترین هوای ثبت‌شدهٔ ایران را در تیر ۱۳۹۶ داشت و رود کارون از میانش می‌گذرد. نامش چیست؟",
+      "answer": "اهواز",
+      "answer_type": "city",
+      "definition": "محدودهٔ شهری اهواز.",
+      "metric": "دمای هوا و موقعیت رودخانه",
+      "year": "۱۳۹۶",
+      "sources": [
+        {
+          "publisher": "Tehran Times",
+          "title": "Temperature rises across Iran, Ahvaz hits record high",
+          "url": "https://www.tehrantimes.com/news/425877/Temperature-rises-across-Iran-Ahvaz-hits-record-high",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "دمای ۵۳ درجه و موقعیت اهواز در کنار کارون."
+        }
+      ],
+      "status": "conflicted",
+      "difficulty": 2,
+      "note": "منبع دیگر ۵۳٫۷ درجه می‌دهد؛ در پاسخ «۵۳ تا ۵۳٫۷ درجه» بنویسید و اختلاف منابع را پنهان نکنید."
+    },
+    {
+      "id": "C-005",
+      "group": "clue",
+      "template_no": 15,
+      "question_type": "سه سرنخ پله‌ای",
+      "prompt": "سرنخ یک: این شهر در استان خوزستان است و رود گرگر از کنارش می‌گذرد. سرنخ دو: سازه‌های آبی تاریخی آن در سال ۱۳۸۸ در فهرست میراث جهانی ثبت شد. سرنخ سه: آسیاب‌ها و پل‌بندهای سنگی آن نمونهٔ مهندسی آبی دورهٔ ساسانی دانسته می‌شود. کدام شهر؟",
+      "answer": "شوشتر",
+      "answer_type": "city",
+      "definition": "شهر شوشتر و سازه‌های آبی تاریخی آن.",
+      "metric": "سال ثبت میراث",
+      "year": "۱۳۸۸",
+      "sources": [
+        {
+          "publisher": "UNESCO World Heritage Centre",
+          "title": "Shushtar Historical Hydraulic System",
+          "url": "https://whc.unesco.org/en/list/1315/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "ثبت در ۲۰۰۹ میلادی."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "این کارت با خوشهٔ خوزستان رودمپ هم‌راستاست و می‌تواند به مقالهٔ شهرستان شوشتر لینک شود."
+    },
+    {
+      "id": "C-006",
+      "group": "clue",
+      "template_no": 16,
+      "question_type": "از عمومی به اختصاصی",
+      "prompt": "سرنخ یک: این شهر مرکز استان است. سرنخ دو: بیش از یک میلیون نفر جمعیت دارد. سرنخ سه: خوراک محلی‌اش در شبکهٔ شهرهای خلاق یونسکو ثبت شده است. کدام شهر؟",
+      "answer": "رشت",
+      "answer_type": "city",
+      "definition": "محدودهٔ شهری رشت.",
+      "metric": "جمعیت و عضویت یونسکو",
+      "year": "۱۳۹۵ برای جمعیت و ۱۳۹۴ برای یونسکو",
+      "sources": [
+        {
+          "publisher": "شهرداری رشت (صفحهٔ رسمی شهر خلاق خوراک‌شناسی)",
+          "title": "Rasht, City of Gastronomy",
+          "url": "https://rasht.ir/page-Gastronomy/en/49/form/pId9217",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "عضویت رشت در شبکهٔ شهرهای خلاق خوراک‌شناسی یونسکو در ۲۰۱۵ میلادی."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "سرنخ دوم بازنویسی شد؛ نسخهٔ قبلی «بیش از یک میلیون نفر» با داده نمی‌خواند و اصلاح شد."
+    },
+    {
+      "id": "C-007",
+      "group": "clue",
+      "template_no": 20,
+      "question_type": "حدس پس از هر سرنخ",
+      "prompt": "سرنخ یک: در جنوب شرقی ایران و در کرانهٔ دریای عمان است. سرنخ دو: تنها بندر ایران با دسترسی مستقیم به اقیانوس هند است. سرنخ سه: توسعهٔ آن برای دورزدن تنگهٔ هرمز اهمیت دارد. کدام شهر؟",
+      "answer": "چابهار",
+      "answer_type": "city",
+      "definition": "محدودهٔ شهری چابهار و بندر آن.",
+      "metric": "موقعیت بندر",
+      "year": "دادهٔ جغرافیایی؛ سال مشخص ندارد",
+      "sources": [
+        {
+          "publisher": "ویکی‌پدیا (انگلیسی)",
+          "title": "Chabahar Port",
+          "url": "https://en.wikipedia.org/wiki/Chabahar_Port",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "تنها بندر اقیانوسی ایران در کرانهٔ دریای عمان."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 1,
+      "note": "از طرح‌های آیندهٔ بندر و ظرفیت‌های اعلام‌شده برای سال‌های بعد ننویسید؛ فقط وضعیت امروز منتشر شود."
+    },
+    {
+      "id": "C-008",
+      "group": "clue",
+      "template_no": 17,
+      "question_type": "سه واقعیت از سه حوزه",
+      "prompt": "این شهر را از سه سرنخ پیدا کن. حمل‌ونقل: بزرگ‌ترین بندر کانتینری ایران در همین شهر است. جغرافیا: در کرانهٔ شمالی تنگهٔ هرمز قرار دارد. جزیره‌ها: بزرگ‌ترین جزیرهٔ خلیج فارس در نزدیکی آن است.",
+      "answer": "بندرعباس",
+      "answer_type": "city",
+      "definition": "محدودهٔ شهری بندرعباس.",
+      "metric": "موقعیت بندری",
+      "year": "دادهٔ جغرافیایی؛ سال مشخص ندارد",
+      "sources": [
+        {
+          "publisher": "راهنمای حمل‌ونقل بندرها",
+          "title": "Main Ports in Iran for International Shipments",
+          "url": "https://rasta-nik.com/main-ports-in-iran/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "بندر شهید رجایی، بزرگ‌ترین بندر کانتینری ایران در کرانهٔ تنگهٔ هرمز."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "مساحت جزیرهٔ قشم را با عدد منتشر نکنید؛ منابع اختلاف زیاد دارند."
+    },
+    {
+      "id": "C-009",
+      "group": "clue",
+      "template_no": 15,
+      "question_type": "سه سرنخ پله‌ای",
+      "prompt": "سرنخ یک: میدان نقش‌جهان در این شهر است و از سال ۱۳۵۸ در فهرست میراث جهانی ثبت شده. سرنخ دو: خط یک قطار شهری آن در سال ۱۳۹۴ به مسافران خدمات داد. سرنخ سه: زاینده‌رود از حاشیهٔ آن می‌گذرد. کدام شهر؟",
+      "answer": "اصفهان",
+      "answer_type": "city",
+      "definition": "محدودهٔ شهری اصفهان.",
+      "metric": "سال ثبت میراث و سال آغاز مترو",
+      "year": "۱۳۵۸ و ۱۳۹۴",
+      "sources": [
+        {
+          "publisher": "UNESCO World Heritage Centre",
+          "title": "Meidan Emam, Esfahan",
+          "url": "https://whc.unesco.org/en/list/115/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "ثبت در ۱۹۷۹ میلادی."
+        },
+        {
+          "publisher": "International Railway Journal",
+          "title": "Isfahan inaugurates first metro line",
+          "url": "https://www.railwaypro.com/wp/isfahan-inaugurates-first-metro-line/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "افتتاح خط یک در اکتبر ۲۰۱۵ با ۱۱ کیلومتر و ۱۰ ایستگاه."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "طول خط در منابع ۱۱ تا ۲۰٫۲ کیلومتر است چون فازها جدا افتتاح شده‌اند؛ در کاروسل «۱۱ کیلومتر در گام نخست» بنویسید."
+    },
+    {
+      "id": "C-010",
+      "group": "clue",
+      "template_no": 18,
+      "question_type": "معمای عددی",
+      "prompt": "جمعیت این شهر در سرشماری ۱۳۹۵ حدود سه میلیون نفر بود، در شمال شرقی ایران قرار دارد و دومین شهر پرجمعیت کشور است. نامش چیست؟",
+      "answer": "مشهد",
+      "answer_type": "city",
+      "definition": "محدودهٔ شهر مشهد.",
+      "metric": "جمعیت و رتبه",
+      "year": "۱۳۹۵",
+      "sources": [
+        {
+          "publisher": "City Population",
+          "title": "Iran: Provinces, Major Cities & Towns",
+          "url": "https://www.citypopulation.de/en/iran/cities/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "مشهد ۳٬۰۰۱٬۱۸۴ نفر در سرشماری ۲۰۱۶."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 1,
+      "note": "در این کارت به مکان مذهبی پرداخته نشود؛ تمرکز روی دادهٔ جمعیت و موقعیت است."
+    },
+    {
+      "id": "C-011",
+      "group": "clue",
+      "template_no": 17,
+      "question_type": "سه واقعیت از سه حوزه",
+      "prompt": "این شهر را از سه سرنخ پیدا کن. باستان‌شناسی: تپهٔ هگمتانه در همین شهر است و در سال ۱۴۰۳ در فهرست میراث جهانی ثبت شد. جغرافیا: در غرب ایران و در دامنهٔ الوند قرار دارد. نقشه: مرکز استانی است که به «پایتخت تاریخ و تمدن ایران» شناخته می‌شود.",
+      "answer": "همدان",
+      "answer_type": "city",
+      "definition": "محدودهٔ شهری همدان.",
+      "metric": "سال ثبت میراث",
+      "year": "۱۴۰۳",
+      "sources": [
+        {
+          "publisher": "UNESCO World Heritage Centre",
+          "title": "Hegmataneh",
+          "url": "https://whc.unesco.org/en/list/1716/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "ثبت در ۲۰۲۴ میلادی."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "لقب «پایتخت تاریخ و تمدن» شعار گردشگری است؛ آن را به‌عنوان لقب رایج بنویسید، نه ویژگی رسمی."
+    },
+    {
+      "id": "M-001",
+      "group": "map",
+      "template_no": 22,
+      "question_type": "مختصات",
+      "prompt": "مختصات ۳۲٫۶۵ درجهٔ شمالی و ۵۱٫۶۷ درجهٔ شرقی به کدام شهر ایران نزدیک‌تر است؟",
+      "answer": "اصفهان",
+      "answer_type": "city",
+      "definition": "مرکز محدودهٔ شهری؛ مختصات اعشاری درجه.",
+      "metric": "مختصات جغرافیایی",
+      "year": "دادهٔ مرجع جغرافیایی",
+      "sources": [
+        {
+          "publisher": "Geodatos",
+          "title": "Isfahan geographic coordinates",
+          "url": "https://www.geodatos.net/en/coordinates/iran/isfahan",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "۳۲٫۶۵۲۵ شمالی و ۵۱٫۶۷۴۶ شرقی."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "در کاروسل مختصات را با دو رقم اعشار بدهید و گزینه‌های دور از هم بگذارید."
+    },
+    {
+      "id": "M-002",
+      "group": "map",
+      "template_no": 27,
+      "question_type": "جهت‌یابی",
+      "prompt": "کدام شهر جنوبی‌تر است: بندرعباس یا بوشهر؟",
+      "answer": "بندرعباس",
+      "answer_type": "city",
+      "definition": "عرض جغرافیایی مرکز شهر.",
+      "metric": "عرض جغرافیایی",
+      "year": "دادهٔ مرجع جغرافیایی",
+      "sources": [
+        {
+          "publisher": "ویکی‌پدیا (انگلیسی)",
+          "title": "Transport in Iran",
+          "url": "https://en.wikipedia.org/wiki/Transport_in_Iran",
+          "accessed": "2026-12-01",
+          "status": "template_only",
+          "note": "این منبع عرض جغرافیایی بندرعباس و بوشهر را با هم نمی‌دهد."
+        }
+      ],
+      "status": "template_only",
+      "difficulty": 2,
+      "note": "این کارت در نسخهٔ اول منبع نادرست داشت و اکنون فقط قالب است؛ برای انتشار از یک پایگاه مختصات واحد برای هر دو شهر استفاده کنید."
+    },
+    {
+      "id": "M-003",
+      "group": "map",
+      "template_no": 26,
+      "question_type": "نزدیک‌ترین به یک عارضه",
+      "prompt": "کدام شهر به تنگهٔ هرمز نزدیک‌تر است؟",
+      "answer": "بندرعباس",
+      "answer_type": "city",
+      "definition": "فاصلهٔ محدودهٔ شهری یا بندر اصلی آن تا تنگه.",
+      "metric": "فاصله از عارضهٔ جغرافیایی",
+      "year": "دادهٔ جغرافیایی",
+      "sources": [
+        {
+          "publisher": "راهنمای حمل‌ونقل بندرها",
+          "title": "Main Ports in Iran for International Shipments",
+          "url": "https://rasta-nik.com/main-ports-in-iran/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "بندر شهید رجایی در کرانهٔ شمالی تنگهٔ هرمز است و چابهار بیرون از خلیج فارس."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 1,
+      "note": "فاصله را با کیلومتر ننویسید مگر عدد مستند داشته باشید؛ همین مقایسه کافی است."
+    },
+    {
+      "id": "M-004",
+      "group": "map",
+      "template_no": 29,
+      "question_type": "فاصلهٔ بین دو نقطه",
+      "prompt": "کدام شهر حدود ۱۵۰ کیلومتر با اصفهان فاصله دارد و در غرب آن است؟",
+      "answer": "فریدونشهر",
+      "answer_type": "city",
+      "definition": "فاصلهٔ جاده‌ای تقریبی بین دو مرکز شهر.",
+      "metric": "فاصله (کیلومتر)",
+      "year": "دادهٔ مرجع جغرافیایی",
+      "sources": [
+        {
+          "publisher": "ویکی‌پدیا (انگلیسی)",
+          "title": "Fereydunshahr",
+          "url": "https://en.wikipedia.org/wiki/Fereydunshahr",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "حدود ۱۵۰ کیلومتر غرب اصفهان."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "«حدود» را حذف نکنید؛ فاصلهٔ هوایی و جاده‌ای یکی نیست."
+    },
+    {
+      "id": "M-005",
+      "group": "map",
+      "template_no": 28,
+      "question_type": "معمای مسیر",
+      "prompt": "از تهران با قطار به سمت جنوب شرقی می‌رویم و پس از گذشتن از حاشیهٔ کویر به شهری می‌رسیم که بافت تاریخی‌اش در سال ۱۳۹۶ در فهرست میراث جهانی ثبت شد. به کدام شهر رسیده‌ایم؟",
+      "answer": "یزد",
+      "answer_type": "city",
+      "definition": "شهری که مسیر ریلی تهران به آن می‌رسد.",
+      "metric": "مسیر و سال ثبت میراث",
+      "year": "۱۳۹۶",
+      "sources": [
+        {
+          "publisher": "UNESCO World Heritage Centre",
+          "title": "Historic City of Yazd",
+          "url": "https://whc.unesco.org/en/list/1544/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "ثبت بافت تاریخی یزد در ۲۰۱۷ میلادی."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "نام خط ریلی و ساعت حرکت را ننویسید؛ فقط سمت و سرنخ میراث کافی است."
+    },
+    {
+      "id": "M-006",
+      "group": "map",
+      "template_no": 21,
+      "question_type": "جای نقطه روی نقشه",
+      "prompt": "کدام شهر بزرگ‌ترین شهر ایرانی در کرانهٔ دریای خزر است؟",
+      "answer": "رشت",
+      "answer_type": "city",
+      "definition": "جمعیت محدودهٔ شهر؛ شهرهای کرانهٔ خزر و نه همهٔ استان‌های شمالی.",
+      "metric": "جمعیت",
+      "year": "۱۳۹۵",
+      "sources": [
+        {
+          "publisher": "Shali Travel",
+          "title": "Rasht",
+          "url": "https://shalitravel.com/st_location/rasht/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "رشت با ۶۷۹٬۹۹۵ نفر در سال ۲۰۱۶ پرجمعیت‌ترین شهر شمال ایران و بزرگ‌ترین شهر ساحل خزر."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "رشت حدود ۲۴ کیلومتر از خط ساحل فاصله دارد؛ عبارت «کرانهٔ خزر» را برای شهر بندرانزلی و شهرهای ساحلی به کار ببرید و اینجا «شمال ایران» بنویسید."
+    },
+    {
+      "id": "M-007",
+      "group": "map",
+      "template_no": 40,
+      "question_type": "دو گزینه‌ای",
+      "prompt": "کدام شهر بلندتر است: تهران یا اصفهان؟",
+      "answer": "اصفهان",
+      "answer_type": "city",
+      "definition": "ارتفاع متوسط محدودهٔ شهری از سطح دریا.",
+      "metric": "ارتفاع (متر)",
+      "year": "دادهٔ مرجع جغرافیایی",
+      "sources": [
+        {
+          "publisher": "Geodatos",
+          "title": "Isfahan geographic coordinates",
+          "url": "https://www.geodatos.net/en/coordinates/iran/isfahan",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "اصفهان حدود ۱۵۷۸ متر و تهران در منابع رایج حدود ۱۲۰۰ متر ذکر می‌شود."
+        }
+      ],
+      "status": "conflicted",
+      "difficulty": 2,
+      "note": "ارتفاع تهران در منابع ۱۱۰۰ تا ۱۸۰۰ متر است چون شهر شیب زیاد دارد؛ اگر انتشار می‌کنید، «در محدودهٔ مرکز شهر» را بنویسید."
+    },
+    {
+      "id": "M-008",
+      "group": "map",
+      "template_no": 25,
+      "question_type": "شکل محدوده",
+      "prompt": "طرح محدودهٔ شهری که مانند یک نوار باریک در دامنهٔ کوه کشیده شده و از سه طرف به ارتفاعات محدود است، به کدام شهر نزدیک‌تر است؟",
+      "answer": "—",
+      "answer_type": "city",
+      "definition": "مرز رسمی محدودهٔ شهری از یک منبع یکسان.",
+      "metric": "شکل محدوده",
+      "year": "—",
+      "sources": [],
+      "status": "template_only",
+      "difficulty": 4,
+      "note": "این قالب فقط با مرز رسمی از یک منبع واحد کار می‌کند. در این بانک نمونهٔ راستی‌آزمایی‌شده ندارد و برای انتشار باید مرز و مجوز استفاده سنجیده شود."
+    },
+    {
+      "id": "I-001",
+      "group": "image",
+      "template_no": 31,
+      "question_type": "تشخیص از صحنهٔ خیابان",
+      "prompt": "این خیابان و ساختمان‌های اطرافش در کدام شهر است؟",
+      "answer": "—",
+      "answer_type": "city",
+      "definition": "مکان عکس با فرادادهٔ خود عکس و تطبیق نشانه‌های دیدنی سنجیده می‌شود.",
+      "metric": "—",
+      "year": "—",
+      "sources": [],
+      "status": "template_only",
+      "difficulty": 3,
+      "note": "قالب آماده است ولی عکس مجوزدار با مکان سنجیده‌شده ندارد. سیاست تصویر مخزن رعایت شود؛ عکس دیگران کپی نشود."
+    },
+    {
+      "id": "I-002",
+      "group": "image",
+      "template_no": 32,
+      "question_type": "عکس زوم‌شده",
+      "prompt": "این جزئیات کوچک از کدام بنای شناخته‌شده است و آن بنا در کدام شهر قرار دارد؟",
+      "answer": "—",
+      "answer_type": "city",
+      "definition": "بنا و شهر با منبع میراث سنجیده می‌شود.",
+      "metric": "—",
+      "year": "—",
+      "sources": [],
+      "status": "template_only",
+      "difficulty": 3,
+      "note": "برای انتشار از عکس خودمان یا با مجوز استفاده شود؛ نام عکاس و مجوز در فهرست فرادادهٔ عکس ثبت شود."
+    },
+    {
+      "id": "I-003",
+      "group": "image",
+      "template_no": 38,
+      "question_type": "تصویر ماهواره‌ای",
+      "prompt": "در این تصویر ماهواره‌ای، شکل ساحل و بافت شهر مربوط به کدام شهر است؟",
+      "answer": "—",
+      "answer_type": "city",
+      "definition": "تصویر با تاریخ و منبع تصویر ثبت شود.",
+      "metric": "—",
+      "year": "—",
+      "sources": [],
+      "status": "template_only",
+      "difficulty": 4,
+      "note": "تصویر ماهواره‌ای مجوز و شرط انتساب دارد؛ پیش از انتشار شرایط سرویس تصویر سنجیده شود."
+    },
+    {
+      "id": "O-001",
+      "group": "choice",
+      "template_no": 39,
+      "question_type": "چهارگزینه‌ای",
+      "prompt": "باغ فین، یکی از باغ‌های ایرانی ثبت‌شده در فهرست میراث جهانی، در کدام شهر است؟ الف) کاشان، ب) یزد، ج) شیراز، د) کرمان.",
+      "answer": "کاشان",
+      "answer_type": "city",
+      "definition": "شهری که باغ فین در محدودهٔ آن است.",
+      "metric": "سال ثبت میراث",
+      "year": "۱۳۹۰",
+      "sources": [
+        {
+          "publisher": "UNESCO World Heritage Centre",
+          "title": "The Persian Garden",
+          "url": "https://whc.unesco.org/en/list/1372/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "ثبت مجموعهٔ نُه باغ در ۲۰۱۱ میلادی؛ باغ فین در کاشان."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 1,
+      "note": "گزینه‌ها هر چهار شهر واقعاً باغ ایرانی دارند؛ همین کار را سخت می‌کند و پاسخ باید سال ثبت را هم بگوید."
+    },
+    {
+      "id": "O-002",
+      "group": "choice",
+      "template_no": 42,
+      "question_type": "دو حقیقت و یک دروغ",
+      "prompt": "سه جمله دربارهٔ یک شهر آمده است؛ کدام نادرست است و شهر کدام است؟ یک) بلندترین بادگیر ایران در باغ دولت‌آباد آن است. دو) بافت تاریخی‌اش در سال ۱۳۹۶ ثبت جهانی شد. سه) این شهر مرکز استان کرمان است.",
+      "answer": "جملهٔ سه نادرست است؛ شهر یزد است و مرکز استان یزد.",
+      "answer_type": "city",
+      "definition": "شهر یزد.",
+      "metric": "بادگیر و سال ثبت میراث",
+      "year": "۱۳۹۶",
+      "sources": [
+        {
+          "publisher": "UNESCO World Heritage Centre",
+          "title": "Historic City of Yazd",
+          "url": "https://whc.unesco.org/en/list/1544/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "ثبت یزد در ۲۰۱۷ و مرکز استان بودن یزد."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "جملهٔ دروغ باید یک خطای ساده و قابل بررسی باشد، نه ادعای مبهم."
+    },
+    {
+      "id": "O-003",
+      "group": "choice",
+      "template_no": 41,
+      "question_type": "یکی متفاوت است",
+      "prompt": "سه شهر از این چهار شهر باغ ایرانی ثبت‌شده در فهرست میراث جهانی دارند. کدام یک باغ ثبت‌شده ندارد؟ کاشان، شیراز، یزد، اهواز.",
+      "answer": "اهواز",
+      "answer_type": "city",
+      "definition": "شهرهایی که یکی از نُه باغ ثبت‌شده در محدودهٔ آن‌ها است.",
+      "metric": "عضویت در پروندهٔ باغ ایرانی",
+      "year": "۱۳۹۰",
+      "sources": [
+        {
+          "publisher": "UNESCO World Heritage Centre",
+          "title": "The Persian Garden",
+          "url": "https://whc.unesco.org/en/list/1372/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "باغ فین کاشان، باغ ارم شیراز، باغ دولت‌آباد یزد و باغ پهلوان‌پور مهریز در فهرست‌اند."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "یزد یک باغ ثبت‌شده دارد و مهریز هم در استان یزد است؛ در پاسخ این تفاوت را روشن کنید."
+    },
+    {
+      "id": "O-004",
+      "group": "choice",
+      "template_no": 43,
+      "question_type": "درست یا نادرست",
+      "prompt": "این ادعا درست است؟ «پرباران‌ترین شهر ایران رشت است.» پاسخ درست را با تعریف و منبع بگو.",
+      "answer": "نادرست است؛ بر پایهٔ میانگین بارش ایستگاهی، بندرانزلی بالاتر از رشت است و رشت در رده‌های بعد قرار می‌گیرد.",
+      "answer_type": "city",
+      "definition": "بارش میانگین سالانه در ایستگاه هواشناسی.",
+      "metric": "بارش سالانه",
+      "year": "میانگین سال‌های ۱۳۷۰ تا ۱۳۹۴",
+      "sources": [
+        {
+          "publisher": "Atmosphere (MDPI)",
+          "title": "Modeling the Spatial and Temporal Variability of Precipitation in Northwest Iran",
+          "url": "https://doi.org/10.3390/atmos8120254",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "انزالی ۱۶۶۲ میلی‌متر و رشت از ایستگاه‌های پربارش بعدی."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 3,
+      "note": "پاسخ «رایج اما نادقیق» بهترین محتوای این قالب است؛ حتماً بازهٔ آماری را بنویسید."
+    },
+    {
+      "id": "O-005",
+      "group": "choice",
+      "template_no": 45,
+      "question_type": "ترتیب‌چینی",
+      "prompt": "این سه شهر را از بلندترین به پایین‌ترین مرتب کن: تهران، اصفهان، فریدونشهر.",
+      "answer": "فریدونشهر، اصفهان، تهران",
+      "answer_type": "group",
+      "definition": "ارتفاع متوسط محدودهٔ شهری.",
+      "metric": "ارتفاع (متر)",
+      "year": "دادهٔ مرجع جغرافیایی",
+      "sources": [
+        {
+          "publisher": "ویکی‌پدیا (انگلیسی)",
+          "title": "Fereydunshahr",
+          "url": "https://en.wikipedia.org/wiki/Fereydunshahr",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "فریدونشهر ۲۴۹۰ متر؛ اصفهان ۱۵۷۸ متر؛ تهران در منابع رایج حدود ۱۲۰۰ متر."
+        }
+      ],
+      "status": "conflicted",
+      "difficulty": 2,
+      "note": "اختلاف ارتفاع تهران را با بازه بنویسید؛ ترتیب در هر حالت یکی است."
+    },
+    {
+      "id": "O-006",
+      "group": "choice",
+      "template_no": 44,
+      "question_type": "وصل‌کردنی",
+      "prompt": "سه ویژگی را به سه شهر وصل کن: الف) نخستین خط قطار شهری پس از تهران، ب) شهر خلاق خوراک‌شناسی یونسکو، ج) میزبان تپهٔ هگمتانه. شهرها: همدان، رشت، اصفهان.",
+      "answer": "مورد ب رشت و مورد ج همدان؛ مورد جواب الف (اصفهان) تا آمدن جدول سال رسمی در کاروسل نیاید.",
+      "answer_type": "group",
+      "definition": "هر ویژگی با سال ثبت‌شده در منبع سنجیده شود.",
+      "metric": "ترکیب سه منبع",
+      "year": "۱۳۹۴، ۱۳۹۰، ۱۴۰۳",
+      "sources": [
+        {
+          "publisher": "شهرداری رشت (صفحهٔ رسمی شهر خلاق خوراک‌شناسی)",
+          "title": "Rasht, City of Gastronomy",
+          "url": "https://rasht.ir/page-Gastronomy/en/49/form/pId9217",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "عضویت رشت در شبکهٔ شهرهای خلاق خوراک‌شناسی یونسکو در ۲۰۱۵ میلادی."
+        },
+        {
+          "publisher": "UNESCO World Heritage Centre",
+          "title": "Hegmataneh",
+          "url": "https://whc.unesco.org/en/list/1716/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "ثبت هگمتانه در ۲۰۲۴ میلادی."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 3,
+      "note": "مورد الف به اصفهان اشاره دارد ولی جدول سال رسمی ندارد؛ در کاروسل فقط دو جفت اول منتشر شود."
+    },
+    {
+      "id": "D-001",
+      "group": "data",
+      "template_no": 47,
+      "question_type": "نمودار بدون اسم",
+      "prompt": "نمودار ستونی جمعیت چهار شهر در ۱۳۹۵ این اعداد را دارد: ۸٬۶۹۴٬۰۰۰، ۳٬۰۰۱٬۰۰۰، ۱٬۹۶۱٬۰۰۰ و ۱٬۱۸۵٬۰۰۰. ستون سوم مربوط به کدام شهر است؟",
+      "answer": "اصفهان",
+      "answer_type": "city",
+      "definition": "جمعیت محدودهٔ شهر؛ اعداد به نزدیک‌ترین هزار نفر گرد شده‌اند.",
+      "metric": "جمعیت",
+      "year": "۱۳۹۵",
+      "sources": [
+        {
+          "publisher": "City Population",
+          "title": "Iran: Provinces, Major Cities & Towns",
+          "url": "https://www.citypopulation.de/en/iran/cities/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "تهران، مشهد، اصفهان و اهواز با همین ارقام."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "گرد کردن به هزار نفر در متن کاروسل هم رعایت شود."
+    },
+    {
+      "id": "D-002",
+      "group": "data",
+      "template_no": 48,
+      "question_type": "عددها به‌جای نام",
+      "prompt": "کدام عدد به جمعیت تبریز در سرشماری ۱۳۹۵ نزدیک‌تر است؟ ۱٬۱۸۵٬۰۰۰ یا ۱٬۵۵۹٬۰۰۰ یا ۱٬۹۶۱٬۰۰۰",
+      "answer": "۱٬۵۵۹٬۰۰۰",
+      "answer_type": "city",
+      "definition": "جمعیت محدودهٔ شهر، گردشده به هزار نفر.",
+      "metric": "جمعیت",
+      "year": "۱۳۹۵",
+      "sources": [
+        {
+          "publisher": "ویکی‌پدیا (انگلیسی)",
+          "title": "Template:Largest cities of Iran",
+          "url": "https://en.wikipedia.org/wiki/Template:Largest_cities_of_Iran",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "تبریز ۱٬۵۵۸٬۶۹۳ نفر."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 1,
+      "note": "هر سه عدد واقعی‌اند و به سه شهر دیگر تعلق دارند؛ در پاسخ بگویید هر کدام از کدام شهر است."
+    },
+    {
+      "id": "D-003",
+      "group": "data",
+      "template_no": 51,
+      "question_type": "حدس عدد و شهر",
+      "prompt": "به نظرت جمعیت مشهد در سرشماری ۱۳۹۵ چند نفر بود؟ سپس بگو این عدد برای کدام رتبه در کشور کافی بود.",
+      "answer": "حدود سه میلیون نفر و رتبهٔ دوم",
+      "answer_type": "city",
+      "definition": "جمعیت محدودهٔ شهر در سرشماری ۱۳۹۵.",
+      "metric": "جمعیت",
+      "year": "۱۳۹۵",
+      "sources": [
+        {
+          "publisher": "City Population",
+          "title": "Iran: Provinces, Major Cities & Towns",
+          "url": "https://www.citypopulation.de/en/iran/cities/",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "۳٬۰۰۱٬۱۸۴ نفر و رتبهٔ دوم پس از تهران."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 1,
+      "note": "این کارت برای رأی‌گیری در استوری خوب است؛ بازهٔ پاسخ درست را حدود ۲٫۸ تا ۳٫۲ میلیون بگذارید."
+    },
+    {
+      "id": "D-004",
+      "group": "data",
+      "template_no": 49,
+      "question_type": "نقشهٔ رنگی",
+      "prompt": "در نقشه‌ای که استان‌ها را بر پایهٔ بارش سالانه رنگ کرده‌اند، تیره‌ترین رنگ به کدام استان می‌رسد؟",
+      "answer": "گیلان",
+      "answer_type": "city",
+      "definition": "بارش میانگین سالانه در ایستگاه‌های استان.",
+      "metric": "بارش سالانه",
+      "year": "میانگین سال‌های ۱۳۷۰ تا ۱۳۹۴",
+      "sources": [
+        {
+          "publisher": "Atmosphere (MDPI)",
+          "title": "Modeling the Spatial and Temporal Variability of Precipitation in Northwest Iran",
+          "url": "https://doi.org/10.3390/atmos8120254",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "بیشترین بارش ایستگاهی این پژوهش در بندرانزلی در استان گیلان است."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "این پژوهش فقط شمال غرب را پوشش می‌دهد؛ برای نقشهٔ سراسری، منبعی با پوشش ملی لازم است و تا آن زمان عنوان سؤال را به شمال غرب محدود کنید."
+    },
+    {
+      "id": "G-001",
+      "group": "game",
+      "template_no": 53,
+      "question_type": "امتیاز بر اساس فاصله",
+      "prompt": "روی نقشه یک نقطه بگذار؛ امتیاز بر پایهٔ فاصلهٔ نقطه از مرکز محدودهٔ شهری پاسخ حساب می‌شود.",
+      "answer": "—",
+      "answer_type": "city",
+      "definition": "مرکز محدودهٔ شهری از یک پایگاه مختصات واحد (مثلاً مرکز اداری شهر).",
+      "metric": "فاصله (کیلومتر)",
+      "year": "—",
+      "sources": [],
+      "status": "template_only",
+      "difficulty": 3,
+      "note": "برای پیاده‌سازی: یک مجموعهٔ مختصات ثابت با منبع مشخص، فرمول امتیاز خطی و سقف امتیاز در سند بازی نوشته شود؛ بدون این‌ها بازی قابل تکرار نیست."
+    },
+    {
+      "id": "G-002",
+      "group": "game",
+      "template_no": 54,
+      "question_type": "چالش پنج‌ثانیه‌ای",
+      "prompt": "نقشه یا عکس را پنج ثانیه نشان بده، پنهان کن و نام شهر را بخواه.",
+      "answer": "—",
+      "answer_type": "city",
+      "definition": "شهر با تصویر مجوزدار و مکان تأییدشده.",
+      "metric": "—",
+      "year": "—",
+      "sources": [],
+      "status": "template_only",
+      "difficulty": 2,
+      "note": "برای دسترس‌پذیری، تایمر باید قابل توقف باشد و پاسخ متنی هم منتشر شود."
+    },
+    {
+      "id": "G-003",
+      "group": "game",
+      "template_no": 55,
+      "question_type": "چالش روزانه",
+      "prompt": "هر روز یک شهر ناشناس با سه سرنخ منتشر کن و امتیاز پاسخ درست را با تاریخ همان روز ثبت کن.",
+      "answer": "—",
+      "answer_type": "city",
+      "definition": "شهر با دادهٔ مستند همان روز.",
+      "metric": "—",
+      "year": "—",
+      "sources": [],
+      "status": "template_only",
+      "difficulty": 2,
+      "note": "برای روزانه، فهرست ۳۰ کارت راستی‌آزمایی‌شده لازم است و هر کارت باید تاریخ انتشار و منبع خودش را داشته باشد."
+    },
+    {
+      "id": "W-001",
+      "group": "word",
+      "template_no": 58,
+      "question_type": "ایموجی",
+      "prompt": "این سه نماد به کدام شهر اشاره دارند؟ باران فراوان، برنج و ماهی.",
+      "answer": "رشت",
+      "answer_type": "city",
+      "definition": "شهری با بارش بالا و خوراک برنج‌محور که در شبکهٔ شهرهای خلاق ثبت شده است.",
+      "metric": "بارش و خوراک",
+      "year": "۱۳۹۴",
+      "sources": [
+        {
+          "publisher": "شهرداری رشت (صفحهٔ رسمی شهر خلاق خوراک‌شناسی)",
+          "title": "Rasht, City of Gastronomy",
+          "url": "https://rasht.ir/page-Gastronomy/en/49/form/pId9217",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "عضویت رشت در شبکهٔ شهرهای خلاق خوراک‌شناسی."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 1,
+      "note": "نمادها باید به ویژگی مستند وصل باشند؛ از کلیشهٔ قومی پرهیز شود."
+    },
+    {
+      "id": "W-002",
+      "group": "word",
+      "template_no": 59,
+      "question_type": "حروف به‌هم‌ریخته",
+      "prompt": "حروف این نام به‌هم ریخته است: ز، د، ی. نخست نام شهر را پیدا کن، بعد بگو بادگیر بلند باغ دولت‌آباد در کدام محلهٔ آن است.",
+      "answer": "یزد",
+      "answer_type": "city",
+      "definition": "شهر یزد.",
+      "metric": "—",
+      "year": "۱۳۹۶",
+      "sources": [
+        {
+          "publisher": "Persian Heritage",
+          "title": "Persian Gardens: Chahar Bagh and the 9 UNESCO sites",
+          "url": "https://persianheritage.org/persian-gardens",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "بادگیر باغ دولت‌آباد ۳۳٫۸ متر."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 1,
+      "note": "بخش دوم سؤال (نام محله) در این بانک پاسخ مستند ندارد؛ در کاروسل فقط بخش نام شهر منتشر شود."
+    },
+    {
+      "id": "W-003",
+      "group": "word",
+      "template_no": 60,
+      "question_type": "جای خالی",
+      "prompt": "شهر «ـــــــ» در استان اصفهان است، حدود ۲۵۰۰ متر ارتفاع دارد و بلندترین شهر ایران شناخته می‌شود.",
+      "answer": "فریدونشهر",
+      "answer_type": "city",
+      "definition": "محدودهٔ شهری فریدونشهر.",
+      "metric": "ارتفاع",
+      "year": "دادهٔ مرجع جغرافیایی",
+      "sources": [
+        {
+          "publisher": "ویکی‌پدیا (انگلیسی)",
+          "title": "Fereydunshahr",
+          "url": "https://en.wikipedia.org/wiki/Fereydunshahr",
+          "accessed": "2026-12-01",
+          "status": "verified",
+          "note": "ارتفاع ۲۴۹۰ متر در استان اصفهان."
+        }
+      ],
+      "status": "verified",
+      "difficulty": 2,
+      "note": "«شناخته می‌شود» بهتر از «تنها بلندترین» است، چون منابع محلی ارتفاع دیگری می‌دهند."
+    },
+    {
+      "id": "W-004",
+      "group": "word",
+      "template_no": 62,
+      "question_type": "تشخیص از صدا",
+      "prompt": "این صدا متعلق به کدام شهر است؟ صدای محیط یک ایستگاه یا خیابان را پخش کن.",
+      "answer": "—",
+      "answer_type": "city",
+      "definition": "صدای ضبط‌شده در همان مکان با تاریخ و ضبط‌کنندهٔ مشخص.",
+      "metric": "—",
+      "year": "—",
+      "sources": [],
+      "status": "template_only",
+      "difficulty": 4,
+      "note": "بدون صدای مجوزدار و مکان تأییدشده منتشر نشود؛ صداهای عمومی شهری در شهرهای مختلف شبیه‌اند و کلیشه می‌سازند."
+    }
+  ]
+}
