@@ -1,0 +1,17 @@
+{
+  "note": "2.34.1: کارت ورودی صفحهٔ اول HTML معتبر شد (div + پیوند کشیده). پراب / و /dashboard/ و /tarin-ha/. برگشت خودکار به 2.34.0.",
+  "steps": [
+    { "cmd": "ping" },
+    {
+      "cmd": "theme-update",
+      "expected_version": "2.34.1",
+      "wait_for_release": 300,
+      "owner_approved_theme_update": true,
+      "allow_without_backup": true,
+      "probe": ["/", "/dashboard/", "/tarin-ha/"],
+      "rollback_to": "2.34.0"
+    },
+    { "cmd": "probe", "url": ["/", "/tarin-ha/"] },
+    { "cmd": "cache-purge", "all": true }
+  ]
+}
