@@ -34,7 +34,7 @@ foreach ( $sa_th_grouped as $sa_th_cities ) {
 get_header();
 ?>
 
-<main id="primary" class="sa-tarin-wrap">
+<main id="primary" class="sa-tarin-wrap" tabindex="-1">
 
 	<header class="th-head">
 		<h1><?php echo esc_html( $sa_th_title ); ?></h1>

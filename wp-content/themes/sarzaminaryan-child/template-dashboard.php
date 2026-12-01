@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! function_exists( 'sa_dashboard_enabled' ) || ! sa_dashboard_enabled() ) {
 	get_header();
 	?>
-	<main id="primary" class="site-main" style="padding:3rem 1.5rem;max-width:900px;margin:0 auto">
+	<main id="primary" class="site-main" tabindex="-1" style="padding:3rem 1.5rem;max-width:900px;margin:0 auto">
 		<p>داشبورد در حال حاضر غیرفعال است.</p>
 	</main>
 	<?php
@@ -35,7 +35,7 @@ $sa_dash_title = get_the_title() ? get_the_title() : 'داشبورد جامع گ
 
 get_header();
 ?>
-<main id="primary" class="sa-dash-page">
+<main id="primary" class="sa-dash-page" tabindex="-1">
 <div class="sa-app-viewport" id="sa-app-viewport">
 <div class="sa-app" id="sa-app">
 
