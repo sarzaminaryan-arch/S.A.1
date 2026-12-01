@@ -1,0 +1,17 @@
+{
+  "note": "2.36.0: نسل سینما پیش و پس از انقلاب — ۱۰۶ چهره، ۲۲ استان، ۳۹ شهرستان، فیلتر دوره. پراب / و /tarin-ha/ و /dashboard/ و شهرستان‌های تازه (khoy, lahijan, babolsar). برگشت خودکار به 2.35.0.",
+  "steps": [
+    { "cmd": "ping" },
+    {
+      "cmd": "theme-update",
+      "expected_version": "2.36.0",
+      "wait_for_release": 300,
+      "owner_approved_theme_update": true,
+      "allow_without_backup": true,
+      "probe": ["/", "/tarin-ha/", "/dashboard/", "/city/khoy/", "/city/lahijan/"],
+      "rollback_to": "2.35.0"
+    },
+    { "cmd": "probe", "url": ["/tarin-ha/", "/"] },
+    { "cmd": "cache-purge", "all": true }
+  ]
+}
