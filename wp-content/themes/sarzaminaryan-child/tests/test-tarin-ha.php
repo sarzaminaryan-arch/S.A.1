@@ -68,8 +68,13 @@ sa_th_assert( false === strpos( $tpl, 'منبع:' ), '1e: no Persian «منبع:
 sa_th_assert( false === strpos( $tpl, 'th-src__name' ), '1f: no Persian source name is printed anywhere' );
 
 /* 2 & 3 — living vs deceased. The fixture data must cover both cases. */
-sa_th_assert( false !== strpos( $module, "'died'       => ''," ) || false !== strpos( $module, "'died'       => ''" ), '2a: a living person exists in the dataset (empty died)' );
-sa_th_assert( preg_match( "/'died'\s*=>\s*'۱۳[۰-۹]{2}'/u", $module ) === 1, '3a: a deceased person exists with a death year' );
+/*
+ * 2a — living people exist. v2.35.0: the array is generated, so keys are not
+ * hand-aligned any more; match the pattern, not the padding.
+ */
+sa_th_assert( (int) preg_match_all( "/'died'\s*=>\s*'',/u", $module ) >= 50, '2a: living people exist in the dataset (empty died)' );
+// 3a — a death year exists in either century we now carry (تختی ۱۳۴۶ … حبیبی ۱۴۰۴).
+sa_th_assert( preg_match_all( "/'died'\s*=>\s*'۱[۳۴][۰-۹]{2}'/u", $module ) >= 3, '3a: deceased people exist with a death year' );
 sa_th_assert( false !== strpos( $tpl, "' – '" ), '3b: deceased cards join the two years with « – »' );
 
 /* 4 — city slugs come from the county table, never hand-written. */
