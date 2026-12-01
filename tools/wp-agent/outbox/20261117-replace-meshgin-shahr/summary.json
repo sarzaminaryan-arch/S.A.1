@@ -1,0 +1,17 @@
+[
+ {
+  "id": 143,
+  "slug": "meshgin-shahr",
+  "words_after": 1264,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

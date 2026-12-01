@@ -1,0 +1,17 @@
+[
+ {
+  "id": 649,
+  "slug": "bashagard",
+  "words_after": 1231,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

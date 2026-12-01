@@ -1,0 +1,17 @@
+[
+ {
+  "id": 207,
+  "slug": "jam",
+  "words_after": 1262,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

@@ -1,0 +1,17 @@
+[
+ {
+  "id": 643,
+  "slug": "rudan",
+  "words_after": 1184,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

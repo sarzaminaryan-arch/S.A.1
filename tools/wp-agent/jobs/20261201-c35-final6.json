@@ -1,0 +1,72 @@
+{
+ "note": "شش شهرستان آخر از دور ۳۵تایی: مشگین‌شهر و پارس‌آباد (اردبیل)، جم (بوشهر)، بشاگرد و رودان (هرمزگان)، چرام (کهگیلویه و بویراحمد). با این شش، دور ۳۵ شهرستان کامل می‌شود.",
+ "steps": [
+  {
+   "cmd": "ping"
+  },
+  {
+   "cmd": "update",
+   "id": 143,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-meshgin-shahr/meshgin-shahr-143.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-meshgin-shahr/meshgin-shahr-143.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "مشگین‌شهر: ۱۸۱٬۵۱۶ نفر، بزرگ‌ترین مساحت اردبیل، ۱۰ چشمهٔ آب گرم، پل معلق ۳۶۵ متری، و تنها ۹ درخواست سرمایه‌گذاری از ۲۱ درخواست که به قرارداد رسید."
+  },
+  {
+   "cmd": "update",
+   "id": 144,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-parsabad/parsabad-144.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-parsabad/parsabad-144.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "پارس‌آباد مغان: ۱۴۵٬۰۹۵ نفر، ارتفاع ۳۲ متر، انبار غلهٔ آذربایجان، کارخانهٔ آبمیوهٔ مغانه، و ۲۸ هزار هکتار اراضی که فقط نیمش آب گرفت."
+  },
+  {
+   "cmd": "update",
+   "id": 207,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-jam/jam-207.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-jam/jam-207.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "جم بوشهر: ۷۰٬۰۵۱ نفر، پالایشگاه فجر با ۲۷ درصد گاز کشور و ۴ هزار شاغل، شهرک ۲۰ هزار نفری، آب پالایشگاه از منابع شهرستان، و پروندهٔ باز خصوصی‌سازی."
+  },
+  {
+   "cmd": "update",
+   "id": 649,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-bashagard/bashagard-649.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-bashagard/bashagard-649.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "بشاگرد هرمزگان: ۳۵٬۰۸۵ نفر و کاهش پنج هزار نفری از ۱۳۹۰، تراکم چهار نفر در کیلومتر مربع، ۹۰ درصد زمین نامناسب کشاورزی، بیش از ۳۰ روستای کم‌آب و بیشترین کپرنشینی استان."
+  },
+  {
+   "cmd": "update",
+   "id": 643,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-rudan/rudan-643.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-rudan/rudan-643.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "رودان هرمزگان: ۱۲۴٬۵۲۲ نفر، نام قدیم رودکان، نخل و خرمای مرداسنگ، عارضهٔ خشکیدگی خوشه با خسارت تا ۸۵ درصد، و افت شدید آب زیرزمینی در ۵۰۰ چاه."
+  },
+  {
+   "cmd": "update",
+   "id": 435,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-choram/choram-435.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-choram/choram-435.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "چرام کهگیلویه و بویراحمد: ۳۳٬۵۴۳ نفر، ۹۰ درصد منابع طبیعی، چشمه بلقیس، و آب‌رسانی سد کوثر که بعد از ۵۲ ماه فقط ۳۲ درصد پیشرفت داشت."
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/meshgin-shahr/",
+    "/city/parsabad/",
+    "/city/jam/",
+    "/city/bashagard/",
+    "/city/rudan/",
+    "/city/choram/",
+    "/tarin-ha/"
+   ]
+  },
+  {
+   "cmd": "cache-purge",
+   "all": true
+  }
+ ]
+}
