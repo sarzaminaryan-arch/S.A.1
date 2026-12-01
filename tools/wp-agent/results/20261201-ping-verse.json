@@ -1,0 +1,33 @@
+{
+  "job": "tools/wp-agent/jobs/20261201-ping-verse.json",
+  "started_utc": "2026-12-01T13:20:07+00:00",
+  "note": "پرسش نسخهٔ نصب‌شده پس از 503 گمراه‌کنندهٔ حالت تعمیر.",
+  "ok": true,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.34.1",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-12-01T13:20:08+00:00"
+      }
+    }
+  ],
+  "finished_utc": "2026-12-01T13:20:09+00:00"
+}
