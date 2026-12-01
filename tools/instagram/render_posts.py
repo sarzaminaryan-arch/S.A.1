@@ -3,6 +3,8 @@
 
 طراحی: گرید محو، متن بولد، کلمات کلیدی نارنجی، لوگوی برند در فوتر.
 """
+import records_iran
+
 import arabic_reshaper
 from bidi.algorithm import get_display
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -36,6 +38,14 @@ KEYWORDS = [
     'خلاف', 'خوراک', 'شهر خلاق', 'جمعیت', 'ثبت جهانی', 'ثبت‌جهانی', 'پاسخ', 'بلندترین',
     'بافت تاریخی', 'بافت‌تاریخی', 'مهاجر', 'بندر', 'رکورد', 'داده‌ها', 'داده', 'جغرافیا',
     'میراث‌جهانی', 'ثبت‌جهانی', 'شهر خلاق', 'قطار شهری',
+    # رکوردها و داده‌های ثبت احوال
+    'سیستان و بلوچستان', 'سیستان', 'بلوچستان', 'خراسان رضوی', 'خوزستان', 'کردستان',
+    'گیلان', 'هرمزگان', 'ایلام', 'قم', 'البرز', 'فارس', 'تهران',
+    'ثبت احوال', 'طلاق', 'ازدواج', 'تولد', 'فوت', 'مرگ', 'باروری', 'جمعیت',
+    'کم‌باران‌ترین', 'پرباران‌ترین', 'خشکسالی', 'پرجمعیت‌ترین', 'کم‌جمعیت‌ترین',
+    'شهرنشینی', 'شهرستان', 'امید به زندگی', 'میانگین سن', 'نام‌ها', 'نام دختر',
+    'نام پسر', 'زابل', 'شهداد', 'یاسوج', 'سماور', 'بستنی', 'پناه', 'امیرعلی',
+    'ماهلین', 'شاهان', 'رایان', 'مهرسام', 'دما', 'درجه', 'در هزار', 'سال',
 ]
 
 
@@ -46,6 +56,7 @@ def _norm(text):
 
 KEYWORD_SET = {_norm(k) for k in KEYWORDS}
 KEYWORD_SET = {k for k in KEYWORD_SET if k}
+PUNCT_ONLY = re.compile(r'^[،؛:.,!?»«"\'()\-–—]+$')
 
 
 def fa(t):
@@ -80,11 +91,13 @@ def chunks_of(text):
     """متن را به تکه‌ها می‌شکند؛ عبارت کلیدی چندکلمه‌ای یک تکهٔ به‌هم‌پیوسته می‌ماند.
 
     این کار لازم است تا «میراث جهانی» یک واحد رنگی شود، بی‌آنکه فاصله‌اش از بین برود.
+    نکته: جای‌نگهدار به علائم چسبیده («سیستان و بلوچستان،») نباید تکه‌تکه شود؛
+    وگرنه جای‌نگهدارِ بازیابی‌نشده به‌صورت رقم روی اسلاید چاپ می‌شود.
     """
     placeholders = {}
     out = text
     for index, phrase in enumerate(MULTIWORD):
-        pattern = re.escape(phrase).replace('\ ', '[\s\u200c]+')
+        pattern = re.escape(phrase).replace('\\ ', '[\\s\\u200c]+')
         key = f'\x00{index}\x00'
 
         def repl(match, key=key):
@@ -94,8 +107,12 @@ def chunks_of(text):
         out = re.sub(pattern, repl, out)
 
     chunks = []
-    for part in out.split():
-        chunks.append(placeholders.get(part, part))
+    for raw in re.findall(r'\x00\d+\x00|[^\s\x00]+', out):
+        piece = placeholders.get(raw, raw)
+        if PUNCT_ONLY.match(piece) and chunks:
+            chunks[-1] += piece          # «،» و «:» به واژهٔ قبلی می‌چسبند
+        else:
+            chunks.append(piece)
     return chunks
 
 
@@ -425,6 +442,52 @@ def slide_fact(post, idx, total, style):
     return finish(img, idx, total, post['kicker'], dark)
 
 
+def slide_records(post, idx, total, style):
+    """اسلاید «از بقیهٔ ایران»: سه رکورد کشوری که پاسخ این پست را لو نمی‌دهند."""
+    items = post.get('records') or []
+    dark = style != 'cream'
+    img = grid_bg(NAVY if dark else CREAM, seed=idx * 11 + 53, dark=dark)
+    d = header_footer(img, idx, total, post['kicker'], dark=dark)
+    fg = WHITE if dark else NAVY
+    sub = SUB_DARK if dark else SUB_LIGHT
+
+    y = 210
+    d.text((W - 64, y), fa('رکوردهای ایران'), font=font(42), fill=ORANGE, anchor='ra')
+    y += 70
+    y = draw_paragraph(d, W - 64, y, 'کمترین‌ها و بیشترین‌های کشور', fg,
+                       start=50, min_size=36, spacing=12, max_lines=1, dark=dark)
+    y += 10
+    y = draw_paragraph(d, W - 64, y, 'این‌ها جواب این پست نیستند؛ رکوردهای واقعی از جای دیگر ایران‌اند.',
+                       sub, start=32, min_size=24, spacing=8, max_lines=2, dark=dark)
+    y += 26
+
+    cards = items[:3]
+    gap = 20
+    card_h = int(min(180, (1116 - y - gap * (len(cards) - 1)) / max(len(cards), 1)))
+    for i, rec in enumerate(cards):
+        card_top = y
+        card_img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        cd = ImageDraw.Draw(card_img)
+        cd.rounded_rectangle([64, card_top, W - 64, card_top + card_h], radius=26,
+                             fill=(255, 255, 255, 18) if dark else (255, 255, 255, 170),
+                             outline=(*ORANGE_FOR[dark], 120), width=3)
+        img = Image.alpha_composite(img.convert('RGBA'), card_img).convert('RGB')
+        d = ImageDraw.Draw(img)
+
+        d.text((104, card_top + 20), str(i + 1), font=font(38), fill=ORANGE_FOR[dark], anchor='la')
+        y2 = draw_paragraph(d, W - 104, card_top + 20, rec['text'], fg, start=38,
+                            min_size=26, spacing=6, max_lines=2, dark=dark, max_w=W - 250)
+        draw_paragraph(d, W - 104, card_top + card_h - 52, rec['source'], sub,
+                       start=26, min_size=18, spacing=4, max_lines=1, dark=dark,
+                       max_w=W - 250)
+        y = card_top + card_h + gap
+
+    # منبع مشترک، پایین صفحه
+    d.text((W - 64, 1140), fa('منبع‌ها: ثبت احوال، مرکز رصد جمعیت، وزارت نیرو'),
+           font=font(26), fill=sub, anchor='ra')
+    return finish(img, idx, total, post['kicker'], dark)
+
+
 def slide_cta(post, idx, total, style):
     img = grid_bg(NAVY, seed=idx * 3 + 41, dark=True)
     d = header_footer(img, idx, total, post['kicker'], dark=True)
@@ -456,7 +519,9 @@ def _latin_fit(draw, text, max_w, start=42, min_size=20):
 
 def render_post(post, outdir):
     os.makedirs(outdir, exist_ok=True)
-    total = 2 + len(post['clues']) + 2
+    if not post.get('records'):
+        post['records'] = records_iran.pick(post, 3)
+    total = 2 + len(post['clues']) + 2 + (1 if post.get('records') else 0)
     style = post.get('style', 'navy')
     imgs = [slide_cover(post, 1, total, style)]
     n = 2
@@ -465,6 +530,8 @@ def render_post(post, outdir):
         n += 1
     imgs.append(slide_answer(post, n, total, style)); n += 1
     imgs.append(slide_fact(post, n, total, style)); n += 1
+    if post.get('records'):
+        imgs.append(slide_records(post, n, total, style)); n += 1
     imgs.append(slide_cta(post, n, total, style))
     for i, im in enumerate(imgs, 1):
         im.save(os.path.join(outdir, f'slide-{i:02d}.jpg'), quality=92)

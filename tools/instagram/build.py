@@ -12,6 +12,7 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 os.chdir(REPO)
 
+import captions  # noqa: E402
 import posts_data  # noqa: E402
 import render_posts  # noqa: E402
 import render_story  # noqa: E402
@@ -21,10 +22,9 @@ def main():
     for post in posts_data.POSTS:
         out = os.path.join('tools/instagram/output', post['folder'])
         count = render_posts.render_post(post, out)
-        with open(os.path.join(out, 'caption.txt'), 'w', encoding='utf-8') as handle:
-            handle.write(post['caption'].rstrip() + '\n')
+        captions.write(out, post)
         render_story.make_story(post, os.path.join(out, 'story-cover.jpg'))
-        print(f"{post['folder']}: {count} اسلاید + استوری + کپشن")
+        print(f"{post['folder']}: {count} اسلاید + استوری + کپشن + کامنت اول")
     print('آماده است.')
     return 0
 

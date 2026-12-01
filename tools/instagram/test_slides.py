@@ -15,7 +15,10 @@ import posts_data  # noqa: E402
 import render_posts  # noqa: E402
 
 SKIP_KEYS = {
-    'caption',      # متن اینستاگرام است، روی تصویر نمی‌رود
+    'caption',        # متن اینستاگرام است، روی تصویر نمی‌رود
+    'first_comment',  # متن اینستاگرام است، روی تصویر نمی‌رود
+    'records_offset', # عدد داخلی
+    'records_exclude',
     'cta_url',      # لاتین است و با قلم Bold رسم می‌شود
     'style',        # مقدار داخلی navy/cream
     'folder',       # نام پوشه
@@ -84,12 +87,25 @@ def main():
             if os.path.exists(story) and Image.open(story).size != (1080, 1920):
                 problems.append((name, 'story-cover', 'اندازه', Image.open(story).size, 'باید ۱۰۸۰×۱۹۲۰ باشد'))
 
+    # پاسخ نباید در کپشن باشد؛ فقط در اسلاید پنجم و کامنت اول
+    import captions
+    for post in posts_data.POSTS:
+        text = captions.caption(post)
+        answer = post['answer']
+        names = {answer} | {w for w in answer.split() if len(w) > 2}
+        names |= {str(x) for x in post.get('answer_aliases') or []}
+        for name in names:
+            if name and name in text:
+                problems.append((post['folder'], 'caption', name, '—', 'پاسخ در کپشن لو رفته'))
+        if not post.get('first_comment'):
+            problems.append((post['folder'], 'first_comment', '—', '—', 'کامنت اول خالی است'))
+
     if problems:
         print(f'FAIL — {len(problems)} نویسهٔ بدون گلیف:')
         for row in problems:
             print('  ', ' | '.join(str(x) for x in row))
         return 1
-    print(f'OK — همهٔ نویسه‌های {len(posts_data.POSTS)} پست در قلم‌ها موجودند.')
+    print(f"OK — {len(posts_data.POSTS)} پست: گلیف‌ها کامل، کپشن‌ها بی‌پاسخ، کامنت اول موجود.")
     return 0
 
 
