@@ -76,33 +76,42 @@ def measure(draw, text, fnt):
 MULTIWORD = sorted([k for k in KEYWORDS if ' ' in _norm(k)], key=len, reverse=True)
 
 
-def merge_keywords(text):
-    """کلمه‌های کلیدی چندبخشی را با نیم‌فاصله به هم می‌چسباند تا یک واحد رنگی شوند."""
+def chunks_of(text):
+    """متن را به تکه‌ها می‌شکند؛ عبارت کلیدی چندکلمه‌ای یک تکهٔ به‌هم‌پیوسته می‌ماند.
+
+    این کار لازم است تا «میراث جهانی» یک واحد رنگی شود، بی‌آنکه فاصله‌اش از بین برود.
+    """
+    placeholders = {}
     out = text
-    for phrase in MULTIWORD:
+    for index, phrase in enumerate(MULTIWORD):
         pattern = re.escape(phrase).replace('\ ', '[\s\u200c]+')
-        out = re.sub(pattern, lambda m: m.group(0).replace(' ', '\u200c'), out)
-    # «علامت - علامت» را به نیم‌فاصله بدل می‌کنیم تا bidi خط تیره را وسط کلمه نگذارد
-    out = re.sub(r'(?<=[\u0600-\u06FF])[\s]*[\-–—][\s]*(?=[\u0600-\u06FF])', ' \u2013 ', out)
-    return out
+        key = f'\x00{index}\x00'
+
+        def repl(match, key=key):
+            placeholders[key] = match.group(0)
+            return key
+
+        out = re.sub(pattern, repl, out)
+
+    chunks = []
+    for part in out.split():
+        chunks.append(placeholders.get(part, part))
+    return chunks
 
 
 def layout(draw, text, max_w, fnt):
-    """متن را به سطرهایی می‌شکند که هر سطر در max_w جا شود.
-
-    کلمه‌های کلیدی هرگز بین دو سطر نمی‌شکنند تا رنگ نارنجی یک‌تکه بماند.
-    """
-    words = text.split()
-    lines, cur = [], []
-    for w in words:
-        trial = ' '.join(cur + [w])
-        fits = measure(draw, trial, fnt) <= max_w
-        # کلمهٔ کلیدی اگر تنها هم جا نشود، کوچک‌ترش نمی‌کنیم؛ اجازه می‌دهیم سرریز نشود
-        if fits or not cur:
-            cur.append(w)
+    """متن را به سطرهایی می‌شکند که هر سطر در max_w جا شود."""
+    lines, cur, cur_w = [], [], 0.0
+    space = draw.textlength(' ', font=fnt)
+    for chunk in chunks_of(text):
+        w = draw.textlength(fa(chunk), font=fnt)
+        add = w if not cur else w + space
+        if not cur or cur_w + add <= max_w:
+            cur.append(chunk)
+            cur_w += add
         else:
             lines.append(cur)
-            cur = [w]
+            cur, cur_w = [chunk], w
     if cur:
         lines.append(cur)
     return lines
@@ -110,12 +119,15 @@ def layout(draw, text, max_w, fnt):
 
 def fit_lines(draw, text, max_w, start, min_size, spacing, max_lines=6):
     """بزرگ‌ترین قلمی که متن را در max_lines سطر و عرض max_w جا کند."""
-    text = merge_keywords(text)
     size = start
     while size > min_size:
         fnt = font(size)
         lines = layout(draw, text, max_w, fnt)
-        over = any(measure(draw, ' '.join(l), fnt) > max_w for l in lines)
+        over = any(
+            sum(draw.textlength(fa(c), font=fnt) for c in line)
+            + draw.textlength(' ', font=fnt) * (len(line) - 1) > max_w
+            for line in lines
+        )
         if not over and len(lines) <= max_lines:
             return fnt, lines, spacing
         size -= 2
@@ -123,32 +135,33 @@ def fit_lines(draw, text, max_w, start, min_size, spacing, max_lines=6):
     return fnt, layout(draw, text, max_w, fnt), spacing
 
 
-def draw_words(draw, x_right, y, words, fnt, base_fill, keyword_fill, spacing, align='right'):
-    """یک سطر را کلمه‌به‌کلمه می‌کشد تا کلمات کلیدی رنگ دیگری بگیرند (راست‌چین)."""
+def draw_chunks(draw, x_right, y, chunks, fnt, base_fill, keyword_fill):
+    """یک سطر را از راست به چپ و تکه‌به‌تکه می‌کشد؛ واژهٔ نخست فارسی راست‌ترین است."""
     space = draw.textlength(' ', font=fnt)
-    widths = [draw.textlength(fa(w), font=fnt) for w in words]
-    total = sum(widths) + space * (len(words) - 1)
-    x = x_right - total if align == 'right' else x_right
-    for w, wd in zip(words, widths):
-        fill = keyword_fill if is_keyword(w) else base_fill
-        draw.text((x, y), fa(w), font=fnt, fill=fill)
-        x += wd + space
-    return total
+    x = x_right
+    for chunk in chunks:
+        value = fa(chunk)
+        w = draw.textlength(value, font=fnt)
+        x -= w
+        fill = keyword_fill if is_keyword(chunk) else base_fill
+        draw.text((x, y), value, font=fnt, fill=fill)
+        x -= space
+    return x_right - x - space
 
 
 def draw_paragraph(draw, x_right, y, text, fill, start=46, min_size=30, spacing=16,
                    max_w=None, max_lines=6, keyword_fill=None, center=False, dark=True):
-    """پاراگراف راست‌چین با برجسته‌سازی کلمات کلیدی."""
+    """پاراگراف راست‌چین با برجسته‌سازی کلمات کلیدی، با ترتیب صحیح فارسی."""
     max_w = max_w or (x_right - 70)
     if keyword_fill is None:
         keyword_fill = ORANGE_FOR[dark]
-    text = merge_keywords(text)
+
     fnt, lines, sp = fit_lines(draw, text, max_w, start, min_size, spacing, max_lines)
+    space = draw.textlength(' ', font=fnt)
     for line in lines:
-        line_w = sum(draw.textlength(fa(w), font=fnt) for w in line) + \
-                 draw.textlength(' ', font=fnt) * (len(line) - 1)
-        x = (W - line_w) / 2 if center else x_right - line_w
-        draw_words(draw, x + line_w, y, line, fnt, fill, keyword_fill, sp)
+        line_w = sum(draw.textlength(fa(c), font=fnt) for c in line) + space * (len(line) - 1)
+        right = (W + line_w) / 2 if center else x_right
+        draw_chunks(draw, right, y, line, fnt, fill, keyword_fill)
         y += fnt.size + sp
     return y
 
