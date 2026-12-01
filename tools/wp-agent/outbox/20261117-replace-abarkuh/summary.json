@@ -1,0 +1,17 @@
+[
+ {
+  "id": 1940,
+  "slug": "abarkuh",
+  "words_after": 1268,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
