@@ -1,0 +1,17 @@
+[
+ {
+  "id": 239,
+  "slug": "farrokhshahr",
+  "words_after": 1325,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
