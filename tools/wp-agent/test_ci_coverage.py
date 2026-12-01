@@ -21,6 +21,13 @@ class CICoverageTests(unittest.TestCase):
                      'test_prose_guard.py'):
             self.assertIn(f'python3 tools/wp-agent/{test}', workflow)
 
+    def test_build_gates_run_question_bank_guard(self):
+        # ۲۰۲۶-۱۲-۰۱: بانک سؤال «حدس شهر» بدون گارد منبع‌داری به ادعای بی‌سند
+        # تبدیل می‌شود؛ گارد و هم‌خوانی سند باید در CI باشد، نه فقط روی لپ‌تاپ.
+        workflow = (ROOT / '.github/workflows/build-gates.yml').read_text()
+        self.assertIn('python3 tools/question-bank/test_question_bank.py', workflow)
+        self.assertIn('python3 tools/question-bank/validate_bank.py --check-doc', workflow)
+
 
 if __name__ == '__main__':
     unittest.main()

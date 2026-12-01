@@ -96,3 +96,14 @@ build/
 
 # Python venv used for local test runs (never committed)
 .venv/
+
+# خروجی تصویری اینستاگرام (آرتیفکت تولیدی، در گیت نگهداری نمی‌شود)
+# تصاویر تولیدشده سنگین‌اند؛ روی گوگل‌درایو نگهداری می‌شوند.
+tools/instagram/output/
+tools/instagram/__pycache__/
+# پیش‌نمایش‌های موقت رندر
+tools/instagram/_preview_*.png
+
+# کش موقت و پیش‌نمایش
+tools/instagram/_places.json
+tools/instagram/_preview_*.png
