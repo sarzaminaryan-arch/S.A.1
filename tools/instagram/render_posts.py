@@ -357,7 +357,7 @@ def slide_cover(post, idx, total, style):
     ghost_map(img, dark, width=470, center_y=900, alpha=30)
 
     d = ImageDraw.Draw(img)
-    d.text((W // 2, H - 268), fa('ورق بزن تا پاسخ را ببینی'), font=font(38), fill=sub, anchor='ma')
+    d.text((W // 2, H - 268), fa(post.get('swipe_text', 'ورق بزن تا پاسخ را ببینی')), font=font(38), fill=sub, anchor='ma')
     return finish(img, idx, total, post['kicker'], dark)
 
 
@@ -510,6 +510,49 @@ def slide_cta(post, idx, total, style):
     return finish(img, idx, total, post['kicker'], True)
 
 
+def slide_source(post, idx, total, style):
+    """کادر آخر: سلب مسئولیت + نام منبع. عدد را قطعی اعلام نمی‌کنیم."""
+    dark = style != 'cream'
+    img = grid_bg(NAVY_D if dark else CREAM, seed=idx * 13 + 71, dark=dark)
+    d = header_footer(img, idx, total, post['kicker'], dark=dark)
+    fg = WHITE if dark else NAVY
+    sub = SUB_DARK if dark else SUB_LIGHT
+
+    y = 210
+    d.text((W - 64, y), fa('پیش از باور کردن'), font=font(40), fill=ORANGE, anchor='ra')
+    y += 92
+    y = draw_paragraph(d, W - 64, y, post.get('cover_title', ''), fg, start=52,
+                       min_size=36, spacing=14, max_lines=2, dark=dark)
+    y += 26
+
+    # جعبهٔ هشدار
+    box = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(box)
+    bd.rounded_rectangle([64, y, W - 64, y + 404], radius=30,
+                         fill=(232, 138, 38, 30) if dark else (255, 255, 255, 200),
+                         outline=(*ORANGE, 190), width=4)
+    img = Image.alpha_composite(img.convert('RGBA'), box).convert('RGB')
+    d = ImageDraw.Draw(img)
+
+    d.text((W - 104, y + 30), fa('سلب مسئولیت'), font=font(34), fill=ORANGE, anchor='ra')
+    yy = draw_paragraph(d, W - 104, y + 92, post.get('disclaimer', ''), fg,
+                        start=40, min_size=28, spacing=14, max_lines=6, dark=dark)
+
+    # منبع، زیر جعبه
+    yy = max(yy + 28, y + 424)
+    d.text((W - 64, yy), fa('منبع'), font=font(32), fill=ORANGE, anchor='ra')
+    yy = draw_paragraph(d, W - 64, yy + 54, post.get('source_name', ''), sub,
+                        start=34, min_size=24, spacing=10, max_lines=3, dark=dark)
+
+    # دعوت به سایت، پایین
+    by = min(max(yy + 60, 980), 1060)
+    d.rounded_rectangle([64, by, W - 64, by + 150], radius=26, fill=ORANGE)
+    d.text((W - 100, by + 26), fa('همهٔ «ترین»ها در سایت'), font=font(34), fill=WHITE, anchor='ra')
+    d.text((W - 100, by + 82), post['cta_url'], font=_latin_fit(d, post['cta_url'], W - 240, 36),
+           fill=WHITE, anchor='ra')
+    return finish(img, idx, total, post['kicker'], dark)
+
+
 def _latin_fit(draw, text, max_w, start=42, min_size=20):
     size = start
     while size > min_size and draw.textlength(text, font=font(size)) > max_w:
@@ -532,7 +575,10 @@ def render_post(post, outdir):
     imgs.append(slide_fact(post, n, total, style)); n += 1
     if post.get('records'):
         imgs.append(slide_records(post, n, total, style)); n += 1
-    imgs.append(slide_cta(post, n, total, style))
+    if post.get('disclaimer'):
+        imgs.append(slide_source(post, n, total, style))
+    else:
+        imgs.append(slide_cta(post, n, total, style))
     for i, im in enumerate(imgs, 1):
         im.save(os.path.join(outdir, f'slide-{i:02d}.jpg'), quality=92)
     return len(imgs)
