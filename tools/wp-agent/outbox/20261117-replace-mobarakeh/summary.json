@@ -1,0 +1,17 @@
+[
+ {
+  "id": 165,
+  "slug": "mobarakeh",
+  "words_after": 1435,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

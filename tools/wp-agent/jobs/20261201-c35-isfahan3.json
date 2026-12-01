@@ -1,0 +1,45 @@
+{
+ "note": "اصفهان (۲) و چهارمحال (۱): مبارکه، جرقویه، فرخ‌شهر.",
+ "steps": [
+  {
+   "cmd": "ping"
+  },
+  {
+   "cmd": "update",
+   "id": 165,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-mobarakeh/mobarakeh-165.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-mobarakeh/mobarakeh-165.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "مبارکه: فولاد مبارکه و ۳۰۰ تا ۳۵۰ هزار شغل زنجیره، باغ‌های میوهٔ از دست رفته، حوضچه‌های اسیدی، پساب زرین‌شهر، و ۹۲ هزار میلیارد تومان تخلف در گزارش مجلس."
+  },
+  {
+   "cmd": "update",
+   "id": 172,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-jarqavieh/jarqavieh-172.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-jarqavieh/jarqavieh-172.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "جرقویه: ۳۷٬۶۰۷ نفری در شرق اصفهان و حاشیهٔ گاوخونی. پنبهٔ درجه‌یک و صیفی با آب قنات، قالی‌بافی و سبزی خشک‌کنی، و قنات‌های کم‌آب."
+  },
+  {
+   "cmd": "update",
+   "id": 239,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-farrokhshahr/farrokhshahr-239.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-farrokhshahr/farrokhshahr-239.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "فرخ‌شهر: بیش از ۱۲۰ شاعر، آصف قهفرخی، کتیبهٔ شاه عباس دوم بر گردنهٔ رخ، کاروانسرای قرن سوم، و قالی بختیاری."
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/mobarakeh/",
+    "/city/jarqavieh/",
+    "/city/farrokhshahr/",
+    "/tarin-ha/"
+   ]
+  },
+  {
+   "cmd": "cache-purge",
+   "all": true
+  }
+ ]
+}
