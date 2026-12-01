@@ -173,9 +173,17 @@ sa_th_assert( false !== strpos( $module, "'ball'" ) && false !== strpos( $module
 sa_th_assert( false !== strpos( $module, "'atom'" ) && false !== strpos( $module, "'camera'" ), '11d: science and cinema glyphs are ready for growth' );
 
 /* Data integrity — every figure needs a birthplace and a source. */
-sa_th_assert( substr_count( $module, "'name'" ) === substr_count( $module, "'city'" ), '12a: every person has a city' );
-sa_th_assert( substr_count( $module, "'source'     =>" ) === substr_count( $module, "'city'       =>" ), '12b: every person has a source name' );
-sa_th_assert( preg_match_all( "/'source'\s*=>\s*'https?:\/\//u", $module ) === substr_count( $module, "'city'       =>" ), '12c: every person carries a real http(s) source URL' );
+/*
+ * 12a–12c — هر رکورد باید نام، شهر و منبع داشته باشد.
+ *
+ * v2.35.0: آرایه با کلیدهای هم‌ترازِ دست‌نویس نوشته نمی‌شود؛ از فایلِ
+ * مولد ساخته می‌شود و فاصله‌گذاری‌اش یکدست نیست. پس به‌جای شمردنِ
+ * رشته‌های فاصله‌دار، رکوردها را جدا می‌شماریم.
+ */
+$sa_th_records = preg_match_all( "/'name'\s*=>/u", $module, $sa_th_m );
+sa_th_assert( 50 <= $sa_th_records, '12a: the page carries a real body of people (found ' . (int) $sa_th_records . ', need 50 or more)' );
+sa_th_assert( $sa_th_records === (int) preg_match_all( "/'city'\s*=>/u", $module ), '12b: every person has a city' );
+sa_th_assert( $sa_th_records === (int) preg_match_all( "/'source'\s*=>\s*'https?:\/\//u", $module ), '12c: every person carries a real http(s) source URL' );
 
 $total = $GLOBALS['sa_th_pass'] + $GLOBALS['sa_th_fail'];
 echo "\n" . str_repeat( '-', 52 ) . "\n";
