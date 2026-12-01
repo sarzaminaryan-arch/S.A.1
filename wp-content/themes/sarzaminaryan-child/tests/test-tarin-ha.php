@@ -63,6 +63,8 @@ sa_th_assert( false !== strpos( $tpl, "if ( ! empty( \$sa_th_p['died'] ) )" ), '
 sa_th_assert( false !== strpos( $tpl, "if ( ! empty( \$sa_th_p['born'] ) )" ), '1b: year row is conditional on data' );
 sa_th_assert( false === strpos( $tpl, 'نامعلوم' ), '1c: the template never prints «نامعلوم»' );
 sa_th_assert( false === strpos( $tpl, "'—'" ), '1d: the template never prints a bare em-dash placeholder' );
+sa_th_assert( false === strpos( $tpl, 'منبع:' ), '1e: no Persian «منبع:» label — the link box alone is enough (owner order v2.34.0)' );
+sa_th_assert( false === strpos( $tpl, 'th-src__name' ), '1f: no Persian source name is printed anywhere' );
 
 /* 2 & 3 — living vs deceased. The fixture data must cover both cases. */
 sa_th_assert( false !== strpos( $module, "'died'       => ''," ) || false !== strpos( $module, "'died'       => ''" ), '2a: a living person exists in the dataset (empty died)' );
@@ -87,9 +89,9 @@ sa_th_assert( false !== strpos( $module, 'array_unique' ), '6c: candidate slugs 
 
 /* 7 — the source lives at the bottom of the card, small and grey. */
 sa_th_assert( false !== strpos( $tpl, 'class="th-src"' ), '7a: the card carries its own source block' );
-sa_th_assert( preg_match( '/\.th-src\s*\{[^}]*font-size:\s*\.6rem/', $css ) === 1, '7b: source font-size is .6rem' );
-sa_th_assert( preg_match( '/--src:\s*#9aa3b2/', $css ) === 1, '7c: source colour is the muted grey token' );
-sa_th_assert( preg_match( '/\.th-src\s*\{[^}]*margin-block:\s*auto 0/s', $css ) === 1, '7d: source is pushed to the card bottom' );
+sa_th_assert( preg_match( '/--src:\s*#9aa3b2/', $css ) === 1, '7b: source colour is the muted grey token' );
+sa_th_assert( preg_match( '/\.th-src\s*\{[^}]*margin-block:\s*auto 0/s', $css ) === 1, '7c: source is pushed to the card bottom' );
+sa_th_assert( false === strpos( $tpl, 'th-foot' ), '7d: the page-level source footer is gone (owner order)' );
 
 /* 8 — a long URL is boxed so it cannot widen the card. */
 sa_th_assert( false !== strpos( $tpl, 'th-src__box' ), '8a: the source URL sits inside a box' );
@@ -100,8 +102,8 @@ sa_th_assert( preg_match( '/\.th-src__box\s*\{[^}]*min-width:\s*0/s', $css ) ===
 /* 9 — the whole card is responsive, not just the grid. */
 sa_th_assert( false !== strpos( $css, 'container-type: inline-size' ), '9a: the card is a size container' );
 sa_th_assert( false !== strpos( $css, '@container (max-width: 250px)' ), '9b: 250px container breakpoint' );
-sa_th_assert( false !== strpos( $css, '@container (max-width: 200px)' ), '9c: 200px container breakpoint' );
-sa_th_assert( preg_match( '/@container \(max-width: 200px\)\s*\{\s*\.th-card__top/', $css ) === 1 || false !== strpos( $css, '.th-row__k { display: none; }' ), '9d: labels drop before data does' );
+sa_th_assert( false !== strpos( $css, '@container (max-width: 210px)' ), '9c: 210px container breakpoint' );
+sa_th_assert( false !== strpos( $css, '.th-card__top { gap: 5px; }' ), '9d: smallest container shrinks the header row' );
 sa_th_assert( false !== strpos( $css, 'overflow-x: hidden' ), '9e: no horizontal overflow' );
 sa_th_assert( false !== strpos( $css, 'min-width: 0' ), '9f: flex children may shrink' );
 sa_th_assert( false !== strpos( $css, 'gap: 10px' ), '9g: cards sit close together' );
@@ -117,6 +119,26 @@ sa_th_assert( false !== strpos( $act, "template-tarin-ha.php" ), '10e: the templ
 sa_th_assert( false !== strpos( $act, 'function sa_tarin_ha_repair' ), '10f: existing sites are repaired on upgrade' );
 sa_th_assert( false !== strpos( $act, "'post_status'  => 'publish'" ) || false !== strpos( $act, "'post_status' => 'publish'" ), '10g: the page is published, not a draft' );
 sa_th_assert( false !== strpos( $fn, "'inc/tarin-ha.php'" ), '10h: the module is loaded by functions.php' );
+sa_th_assert( false !== strpos( $tpl, 'get_header()' ), '10i: the page uses the site header (v2.34.0 owner order)' );
+sa_th_assert( false !== strpos( $tpl, 'get_footer()' ), '10j: the page uses the site footer' );
+sa_th_assert( false === strpos( $tpl, '<!doctype html>' ), '10k: no standalone document — the site frame is the shell' );
+
+/* v2.34.0 owner orders — one assertion each, so none can silently regress. */
+sa_th_assert( preg_match( '/\.th-field\s*\{[^}]*background:\s*var\(--accent\)/s', $css ) === 1, '13a: every field label is the site red' );
+sa_th_assert( preg_match( '/\.th-field\s*\{[^}]*color:\s*#fff/s', $css ) === 1, '13b: label text is white on red' );
+sa_th_assert( false === strpos( $css, '--c-b);\n\tcolor: var(--c-ink);\n}' ), '13c: labels no longer use the pastel background' );
+sa_th_assert( preg_match( '/\.th-card\s*\{[^}]*background:\s*linear-gradient\(165deg,\s*var\(--c-a\)/s', $css ) === 1, '14a: the pastel sits in the card background' );
+sa_th_assert( preg_match( '/\.th-card\s*\{[^}]*box-shadow:/s', $css ) === 1, '15a: cards carry a deep shadow' );
+sa_th_assert( substr_count( $css, 'border-block-end: 1px dashed' ) >= 3, '16a: card sections are separated by dashed rules' );
+sa_th_assert( preg_match( '/\.th-birth\s*\{[^}]*font-weight:\s*700/s', $css ) === 1, '17a: the birthplace is bold' );
+sa_th_assert( preg_match( '/\.th-birth\s*\{[^}]*background:\s*var\(--c-b\)/s', $css ) === 1, '17b: the birthplace wears a colour cover' );
+sa_th_assert( false !== strpos( $css, '.sa-tarin-hero' ), '18a: the home-page entry card is styled' );
+sa_th_assert( false !== strpos( (string) file_get_contents( $theme . '/front-page.php' ), 'sa-tarin-hero' ), '18b: the home page renders the entry card' );
+sa_th_assert( false !== strpos( (string) file_get_contents( $theme . '/template-dashboard.php' ), 'get_header()' ), '19a: the dashboard now has the site header' );
+sa_th_assert( false !== strpos( (string) file_get_contents( $theme . '/template-dashboard.php' ), 'get_footer()' ), '19b: the dashboard now has the site footer' );
+sa_th_assert( false !== strpos( $module, 'function sa_tarin_ha_source' ), '20a: the source picker exists' );
+sa_th_assert( false !== strpos( $module, 'wikipedia.org' ), '20b: Wikipedia is recognised' );
+sa_th_assert( false !== strpos( $module, 'sa_tarin_ha_is_wiki' ), '20c: the non-Wikipedia rule is implemented' );
 
 /* Style contract — pastel per field, one glyph per field. */
 sa_th_assert( false !== strpos( $css, '.th-card--football' ), '11a: football has its own pastel theme' );

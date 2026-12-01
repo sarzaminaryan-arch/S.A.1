@@ -1169,3 +1169,50 @@ body.sa-dash-standalone {
 .sa-empty__reset { margin-top: 2px; }
 
 .sa-t-prov { font-size: 0.66rem; color: var(--faint); display: block; }
+
+/* ============================================================
+ * v2.34.0 — داشبورد قاب‌شده (هدر و فوتر سایت)
+ *
+ * دستور مالک: داشبورد مثل بقیهٔ صفحه‌ها هدر و فوترِ سایت را داشته باشد.
+ * در این حالت:
+ *   • پس‌زمینهٔ تیرهٔ تمام‌صفحه به خودِ پوستهٔ داشبورد محدود می‌شود،
+ *   • ارتفاع ۱۰۰vh به ارتفاع محتوایی تبدیل می‌شود (هدر بالای آن است)،
+ *   • هدر/فوتر سایت روی سطح روشن می‌نشینند، نه روی تیره.
+ * ============================================================ */
+body.sa-dash--framed {
+	background: var(--sa-canvas, #fff) !important;
+	color: var(--sa-ink, #1e2f47);
+}
+
+body.sa-dash--framed .sa-app-viewport {
+	max-width: 100%;
+	padding-block: clamp(18px, 2.6vw, 34px);
+	padding-inline: clamp(10px, 2vw, 26px);
+	background: var(--sa-canvas, #fff);
+}
+
+body.sa-dash--framed .sa-app {
+	min-height: 0;
+	border-radius: 22px;
+	overflow: hidden;
+	box-shadow:
+		0 2px 6px -1px rgba(16, 28, 44, .18),
+		0 18px 40px -18px rgba(16, 28, 44, .42);
+}
+
+/* هدر و فوتر سایت روی سطح روشنِ قالب می‌مانند */
+body.sa-dash--framed .sa-topbar,
+body.sa-dash--framed .sa-appfoot {
+	/* داخل پوستهٔ تیره‌اند، پس رنگ خودشان را نگه می‌دارند */
+}
+
+/* هدر چسبانِ سایت بالای داشبورد بماند و روی پوستهٔ تیره نیفتد */
+body.sa-dash--framed .sa-site-header {
+	position: sticky;
+	z-index: 60;
+}
+
+/* فوتر سایت پس از پوستهٔ داشبورد، بدون فاصلهٔ اضافی */
+body.sa-dash--framed > footer {
+	margin-block-start: 0;
+}
