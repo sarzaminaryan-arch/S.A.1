@@ -200,17 +200,21 @@ def main() -> int:
 
     people = load_people_from_php()
     print(f"\n== چهره‌ها ==")
-    check(len(people) == 2, f"دو کارت تعریف شده ({len(people)})")
+    # 2.35.0: صفحه از ۲ کارت نمونه به یک بانک واقعی رسید. این آزمون دیگر
+    # عدد «۲» را نمی‌سنجد؛ نمونه‌های بنیان‌گذار را می‌سنجد و کفِ اندازهٔ بانک را.
+    check(len(people) >= 85, f"بانک چهره‌ها پر است ({len(people)})")
 
     names = [p["name"] for p in people]
-    check("علیرضا بیرانوند" in names, "کارت ۱: بیرانوند")
-    check("غلامرضا تختی" in names, "کارت ۲: تختی")
+    check("علیرضا بیرانوند" in names, "چهرهٔ بنیان‌گذار: بیرانوند")
+    check("غلامرضا تختی" in names, "چهرهٔ بنیان‌گذار: تختی")
 
     by_name = {p["name"]: p for p in people}
 
     print("\n== اسلاگ‌ها از فهرست رسمی ==")
+    # از 2.35.0 هر رکورد دو میدان دارد: `city` زادگاهِ واقعی است (ممکن است
+    # روستا یا محله باشد) و `county` شهرستانِ رسمی. اسلاگ از `county` می‌آید.
     for p in people:
-        city = p["city"]
+        city = p.get("county") or p["city"]
         prov = p["province"]
         check(city in counties, f"{p['name']} → شهرستان «{city}» در فهرست رسمی", counties.get(city, "نیست"))
         check(prov in provinces, f"{p['name']} → استان «{prov}» در فهرست رسمی", provinces.get(prov, "نیست"))

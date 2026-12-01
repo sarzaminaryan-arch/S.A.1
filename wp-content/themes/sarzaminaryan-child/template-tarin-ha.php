@@ -43,6 +43,21 @@ get_header();
 		</p>
 
 		<?php if ( $sa_th_count > 0 ) : ?>
+		<?php
+		/*
+		 * v2.36.0 — فیلتر دوره (دستور مالک: «سینما قبل انقلاب و بعد انقلاب»).
+		 * مرز، سال ۱۳۵۷ است. هر چهره با `data-era` برچسب می‌خورد و فقط
+		 * سینما دو دوره دارد؛ بقیهٔ حوزه‌ها یک دوره.
+		 */
+		$sa_th_eras = array( 'all' => 'همه', 'pre' => 'پیش از انقلاب', 'post' => 'پس از انقلاب' );
+		?>
+		<div class="th-filter th-filter--era" role="group" aria-label="فیلتر دوره">
+			<span class="th-filter__label">دوره:</span>
+			<?php foreach ( $sa_th_eras as $sa_th_ek => $sa_th_el ) : ?>
+			<button type="button" class="th-chip th-chip--era" aria-pressed="<?php echo 'all' === $sa_th_ek ? 'true' : 'false'; ?>" data-era="<?php echo esc_attr( $sa_th_ek ); ?>"><?php echo esc_html( $sa_th_el ); ?></button>
+			<?php endforeach; ?>
+		</div>
+
 		<div class="th-filter" role="group" aria-label="فیلتر استان">
 			<span class="th-filter__label">استان:</span>
 			<button type="button" class="th-chip" aria-pressed="true" data-prov="all">همه</button>
@@ -94,7 +109,7 @@ get_header();
 
 					<?php foreach ( $sa_th_people as $sa_th_p ) : ?>
 						<?php $sa_th_src = function_exists( 'sa_tarin_ha_source' ) ? sa_tarin_ha_source( $sa_th_p ) : ( $sa_th_p['source'] ?? '' ); ?>
-					<article class="th-card th-card--<?php echo esc_attr( $sa_th_p['theme'] ); ?>">
+					<article class="th-card th-card--<?php echo esc_attr( $sa_th_p['theme'] ); ?>" <?php echo ! empty( $sa_th_p['era'] ) ? ' data-era="' . esc_attr( $sa_th_p['era'] ) . '"' : ''; ?>>
 						<span class="th-card__glyph" aria-hidden="true">
 							<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.4">
 								<?php
@@ -163,20 +178,65 @@ get_header();
 
 <script>
 ( function () {
-	var chips = document.querySelectorAll( '.th-chip' );
-	var provs = document.querySelectorAll( '.th-prov' );
-	if ( ! chips.length ) {
+	var provChips = document.querySelectorAll( '.th-chip[data-prov]' );
+	var eraChips  = document.querySelectorAll( '.th-chip[data-era]' );
+	var provs     = document.querySelectorAll( '.th-prov' );
+	var cards     = document.querySelectorAll( '.th-card[data-era]' );
+	if ( ! provChips.length && ! eraChips.length ) {
 		return;
 	}
-	Array.prototype.forEach.call( chips, function ( chip ) {
+
+	var wantProv = 'all';
+	var wantEra  = 'all';
+
+	/*
+	 * v2.36.0 — دو فیلتر با هم کار می‌کنند: استان و دوره.
+	 * کارت وقتی می‌ماند که هر دو شرط برقرار باشد.
+	 */
+	function apply() {
+		Array.prototype.forEach.call( provs, function ( p ) {
+			var okProv = ( wantProv === 'all' || p.getAttribute( 'data-prov' ) === wantProv );
+			var shown  = 0;
+			if ( okProv ) {
+				Array.prototype.forEach.call( p.querySelectorAll( '.th-card[data-era]' ), function ( c ) {
+					var cardEra = c.getAttribute( 'data-era' );
+					// حوزه‌های غیرسینمایی عصر ندارند؛ با هر فیلتری می‌مانند.
+					var okEra = ( wantEra === 'all' || ! cardEra || cardEra === wantEra );
+					c.hidden = ! okEra;
+					if ( okEra ) {
+						shown++;
+					}
+				} );
+				// بخش شهرستان بی‌کارت را هم پنهان کن.
+				Array.prototype.forEach.call( p.querySelectorAll( '.th-county' ), function ( k ) {
+					k.hidden = ! k.querySelector( '.th-card[data-era]:not([hidden])' );
+				} );
+			} else {
+				shown = 0;
+			}
+			p.hidden = ! shown;
+		} );
+	}
+
+	function setPressed( group, active ) {
+		Array.prototype.forEach.call( group, function ( c ) {
+			c.setAttribute( 'aria-pressed', String( c === active ) );
+		} );
+	}
+
+	Array.prototype.forEach.call( provChips, function ( chip ) {
 		chip.addEventListener( 'click', function () {
-			var want = chip.getAttribute( 'data-prov' );
-			Array.prototype.forEach.call( chips, function ( c ) {
-				c.setAttribute( 'aria-pressed', String( c === chip ) );
-			} );
-			Array.prototype.forEach.call( provs, function ( p ) {
-				p.hidden = ! ( want === 'all' || p.getAttribute( 'data-prov' ) === want );
-			} );
+			setPressed( provChips, chip );
+			wantProv = chip.getAttribute( 'data-prov' );
+			apply();
+		} );
+	} );
+
+	Array.prototype.forEach.call( eraChips, function ( chip ) {
+		chip.addEventListener( 'click', function () {
+			setPressed( eraChips, chip );
+			wantEra = chip.getAttribute( 'data-era' );
+			apply();
 		} );
 	} );
 } )();
