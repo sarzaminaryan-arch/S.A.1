@@ -1,0 +1,39 @@
+{
+  "job": "tools/wp-agent/jobs/20261201-tarin-ha-v2341.json",
+  "started_utc": "2026-12-01T13:14:38+00:00",
+  "note": "2.34.1: کارت ورودی صفحهٔ اول HTML معتبر شد (div + پیوند کشیده). پراب / و /dashboard/ و /tarin-ha/. برگشت خودکار به 2.34.0.",
+  "ok": false,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.34.0",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-12-01T13:14:38+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "theme-update",
+      "error": "HTTP 503 on POST /theme-update: \n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width\">\n    <link rel=\"icon\" href=\"https://sarzaminaryan.ir/wp-content/uploads/2026/11/cropped-logo-sa-origin-32x32.webp\">\n    <link rel=\"stylesheet\" href=\"https://sarzaminaryan.ir/wp-content/maintenance/assets/styles.css?1795831634\">\n    <script src=\"https://sarzaminaryan.ir/wp-content/maintenance/assets/timer.js?1795831634\"></script>\n    <title>Scheduled Maintenance</title>\n    <style>body {background-image: url(\"https://sarzaminaryan.ir/wp-content/maintenance/assets/images/bg.jpg?1795831634\");}</style>\n</head>\n\n<body>\n\n    <div class=\"container\">\n\n    <header class=\"header\">\n        <h1>The website is undergoing scheduled maintenance.</h1>\n        <h2>Sorry for the inconve"
+    }
+  ],
+  "recovery": "manual reconciliation required: write outcome unknown",
+  "finished_utc": "2026-12-01T13:14:51+00:00"
+}
