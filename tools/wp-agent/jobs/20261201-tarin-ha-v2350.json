@@ -1,0 +1,17 @@
+{
+  "note": "2.35.0: ترین‌ها از ۲ به ۸۵ چهره، ۲۱ استان، ۳۲ شهرستان. حوزهٔ تازهٔ دیاسپورا، سال فوت ۶ نفر، تصحیح فروهر به شیراز. پراب / و /tarin-ha/ و /dashboard/ و یک شهرستان. برگشت خودکار به 2.34.1.",
+  "steps": [
+    { "cmd": "ping" },
+    {
+      "cmd": "theme-update",
+      "expected_version": "2.35.0",
+      "wait_for_release": 300,
+      "owner_approved_theme_update": true,
+      "allow_without_backup": true,
+      "probe": ["/", "/tarin-ha/", "/dashboard/", "/city/tehran/"],
+      "rollback_to": "2.34.1"
+    },
+    { "cmd": "probe", "url": ["/tarin-ha/", "/"] },
+    { "cmd": "cache-purge", "all": true }
+  ]
+}
