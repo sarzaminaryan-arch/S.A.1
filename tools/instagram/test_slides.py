@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""نگهبان کیفیت اسلایدها: هر نویسهٔ متن اسلاید باید در قلم مربوطه گلیف داشته باشد.
+
+اجرا: python3 tools/instagram/test_slides.py
+اگر نویسه‌ای گلیف نداشته باشد، روی تصویر مربع خالی (توفو) می‌افتد — همان باگ رایج.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from fontTools.ttLib import TTFont  # noqa: E402
+
+import posts_data  # noqa: E402
+import render_posts  # noqa: E402
+
+SKIP_KEYS = {
+    'caption',      # متن اینستاگرام است، روی تصویر نمی‌رود
+    'cta_url',      # لاتین است و با قلم Bold رسم می‌شود
+    'style',        # مقدار داخلی navy/cream
+    'folder',       # نام پوشه
+    'kicker',       # «حدس بزن این کدام شهر است؟» — قلم Bold
+}
+
+
+def coverage(path):
+    f = TTFont(path)
+    chars = set()
+    for table in f['cmap'].tables:
+        chars |= set(table.cmap.keys())
+    return chars
+
+
+def slide_strings(post):
+    for key, value in post.items():
+        if key in SKIP_KEYS:
+            continue
+        if isinstance(value, str):
+            yield f'{key}', value
+        elif isinstance(value, dict):
+            for k, v in value.items():
+                yield f'{key}.{k}', str(v)
+        elif isinstance(value, list):
+            for item in value:
+                if isinstance(item, dict):
+                    for k, v in item.items():
+                        yield f'{key}.{k}', str(v)
+
+
+def main():
+    bold = coverage(render_posts.FONT_BOLD)
+    body = coverage(render_posts.FONT_BODY)
+    problems = []
+    for index, post in enumerate(posts_data.POSTS, 1):
+        for where, text in slide_strings(post):
+            for ch in text:
+                if ch.isspace():
+                    continue
+                if ord(ch) not in bold:
+                    problems.append((post['folder'], where, ch, hex(ord(ch)), 'Bold'))
+                if ord(ch) not in body:
+                    problems.append((post['folder'], where, ch, hex(ord(ch)), 'Yekan'))
+    # آدرس و شمارهٔ اسلاید روی تصویر لاتین‌اند
+    for ch in 'sarzaminaryan.ir':
+        if ord(ch) not in bold:
+            problems.append(('footer', 'sarzaminaryan.ir', ch, hex(ord(ch)), 'Bold'))
+    for ch in '0123456789 /':
+        if ord(ch) not in bold:
+            problems.append(('counter', 'idx / total', ch, hex(ord(ch)), 'Bold'))
+
+    if problems:
+        print(f'FAIL — {len(problems)} نویسهٔ بدون گلیف:')
+        for row in problems:
+            print('  ', ' | '.join(str(x) for x in row))
+        return 1
+    print(f'OK — همهٔ نویسه‌های {len(posts_data.POSTS)} پست در قلم‌ها موجودند.')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
