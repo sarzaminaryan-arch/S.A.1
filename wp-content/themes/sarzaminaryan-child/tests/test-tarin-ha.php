@@ -186,7 +186,7 @@ sa_th_assert( false !== strpos( $module, "'atom'" ) && false !== strpos( $module
  * رشته‌های فاصله‌دار، رکوردها را جدا می‌شماریم.
  */
 $sa_th_records = preg_match_all( "/'name'\s*=>/u", $module, $sa_th_m );
-sa_th_assert( 100 <= $sa_th_records, '12a: the page carries a real body of people (found ' . (int) $sa_th_records . ', need 100 or more — v2.36.0 added the cinema generation)' );
+sa_th_assert( 130 <= $sa_th_records, '12a: the page carries a real body of people (found ' . (int) $sa_th_records . ', need 130 or more — v2.37.0 added football and modern cinema)' );
 sa_th_assert( $sa_th_records === (int) preg_match_all( "/'city'\s*=>/u", $module ), '12b: every person has a city' );
 sa_th_assert( $sa_th_records === (int) preg_match_all( "/'source'\s*=>\s*'https?:\/\//u", $module ), '12c: every person carries a real http(s) source URL' );
 
@@ -198,10 +198,23 @@ sa_th_assert( $sa_th_records === (int) preg_match_all( "/'source'\s*=>\s*'https?
  * باید در داده باشند و هر کارت سینما یک زادگاه داشته باشد.
  */
 sa_th_assert( (int) preg_match_all( "/'theme'\s*=>\s*'cinema'/u", $module ) >= 35, '12d: the cinema generation is present' );
-sa_th_assert( (int) preg_match_all( "/'era'\s*=>\s*'pre'/u", $module ) >= 15, '12e: pre-revolution cinema figures are represented' );
+sa_th_assert( (int) preg_match_all( "/'era'\s*=>\s*'pre'/u", $module ) >= 15, '12e: pre-revolution cinema figures are represented (v2.37.0)' );
 sa_th_assert( (int) preg_match_all( "/'era'\s*=>\s*'post'/u", $module ) >= 15, '12f: post-revolution cinema figures are represented' );
 sa_th_assert( false !== strpos( $tpl, 'data-era' ), '12g: cards carry their era so the filter can work' );
 sa_th_assert( false !== strpos( $tpl, 'th-filter--era' ), '12h: the era filter is rendered above the grid' );
+
+
+/*
+ * 12i–12l — v2.37.0: پیوند دوگانه و باگ فیلتر.
+ *
+ * دستور مالک: «لینک‌هایشان را متصل کن هم به استان و هم شهرستان» و
+ * «بوشهر، البرز، اردبیل عدد دارند اما چیزی نشان نمی‌دهند».
+ */
+sa_th_assert( false !== strpos( $tpl, 'th-county-link' ), '12i: every card exposes its county as its own row' );
+sa_th_assert( false !== strpos( $module, "$person['county_url']" ), '12j: the county link is resolved, not hand-written' );
+sa_th_assert( false !== strpos( $tpl, "p.querySelectorAll( '.th-card' )" ), '12k: the era filter walks every card, not only era-tagged ones (Boushehr/Alborz/Ardabil bug)' );
+sa_th_assert( false !== strpos( $css, '.th-prov[hidden]' ), '12l: a province emptied by a filter is actually hidden' );
+sa_th_assert( (int) preg_match_all( "/'theme'\s*=>\s*'football'/u", $module ) >= 60, '12m: the football generation is present' );
 
 $total = $GLOBALS['sa_th_pass'] + $GLOBALS['sa_th_fail'];
 echo "\n" . str_repeat( '-', 52 ) . "\n";
