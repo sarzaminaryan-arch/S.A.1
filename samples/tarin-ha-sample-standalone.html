@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ترین‌های سرزمین آریان — نمونه</title>
+<style>
+/* ================= فونت ================= */
+/* فونت سایت — همان فایل‌های واقعی قالب، نه CDN */
+@font-face{
+  font-family:'Vazirmatn';
+  src:url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight:400;font-display:swap;
+}
+@font-face{
+  font-family:'Vazirmatn';
+  src:url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+  font-weight:700;font-display:swap;
+}
+
+/* ================= توکن‌ها ================= */
+:root{
+  --paper:#f4f0e6;
+  --paper-2:#eae5d7;
+  --card:#fffdf7;
+  --navy:#2a4262;
+  --navy-d:#1e2f47;
+  --muted:#7c879a;
+  --src:#9aa3b2;        /* طوسی منابع — کم‌رنگ‌تر */
+  --line:rgba(42,66,98,.10);
+  --radius:18px;
+  --accent:#f03f2b;
+
+  /* پاستیل هر حوزه */
+  --fo-a:#e8f3e6; --fo-b:#bfe0b8; --fo-ink:#3f6b39;   /* فوتبال — سبز چمن */
+  --ko-a:#f6ece0; --ko-b:#e6cfae; --ko-ink:#7a5530;   /* کشتی — خاک تشک */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Vazirmatn',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  background:var(--paper);
+  color:var(--navy-d);
+  line-height:1.75;
+  padding:clamp(14px,3vw,40px) clamp(12px,3vw,32px) 0;
+  font-feature-settings:"ss02";
+  overflow-x:hidden;      /* هیچ‌چیز از صفحه بیرون نزند */
+}
+a{color:inherit;text-decoration:none}
+
+/* ================= سرصفحه ================= */
+.th-head{max-width:1340px;margin:0 auto clamp(18px,3vw,32px)}
+.th-head h1{font-size:clamp(1.35rem,4vw,2.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.35}
+.th-head h1::after{content:'';display:block;width:64px;height:3px;background:var(--accent);border-radius:2px;margin-top:10px}
+.th-lead{color:var(--muted);font-size:clamp(.78rem,2vw,.95rem);margin-top:12px;max-width:62ch}
+
+/* ================= فیلتر ================= */
+.th-filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.th-filter__label{font-size:.78rem;color:var(--muted);margin-inline-end:2px}
+.th-chip{
+  font:inherit;font-size:clamp(.7rem,1.8vw,.82rem);
+  padding:.4em 1em;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:#fff;color:var(--navy);
+  transition:background .18s,color .18s,border-color .18s,transform .18s;
+}
+.th-chip:hover{transform:translateY(-1px)}
+.th-chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.th-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ================= گروه استان / شهرستان ================= */
+.th-wrap{max-width:1340px;margin:0 auto}
+.th-prov{margin-top:clamp(20px,3vw,34px)}
+.th-prov__h{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  font-size:clamp(.92rem,2.2vw,1.1rem);font-weight:700;margin-bottom:14px;
+}
+.th-prov__h a{color:var(--navy);border-bottom:2px solid rgba(240,63,43,.35)}
+.th-prov__h a:hover{border-bottom-color:var(--accent)}
+.th-count{font-size:.72rem;font-weight:400;color:var(--muted)}
+
+.th-county{margin-bottom:16px}
+.th-county__h{
+  font-size:clamp(.73rem,1.9vw,.82rem);color:var(--muted);
+  display:flex;align-items:center;gap:8px;margin-bottom:8px;
+}
+.th-county__h::after{content:'';flex:1;height:1px;background:var(--line)}
+
+/* ================= گرید ================= */
+.th-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));
+  gap:10px;               /* فاصله کم */
+  align-items:start;
+}
+
+/* ================= کارت ================= */
+.th-card{
+  container-type:inline-size;
+  position:relative;overflow:hidden;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:14px 15px 12px;
+  display:flex;flex-direction:column;gap:9px;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  isolation:isolate;
+  min-width:0;            /* گرید را نشکند */
+}
+.th-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px -14px rgba(30,47,71,.4)}
+
+/* نماد زمینه — خیلی محو */
+.th-card__glyph{
+  position:absolute;inset-block-start:-14px;inset-inline-start:-10px;
+  width:110px;height:110px;opacity:.10;z-index:-1;pointer-events:none;
+}
+.th-card__glyph svg{width:100%;height:100%;display:block}
+
+/* رنگ پاستیل حوزه */
+.th-card--fo{--c-a:var(--fo-a);--c-b:var(--fo-b);--c-ink:var(--fo-ink)}
+.th-card--ko{--c-a:var(--ko-a);--c-b:var(--ko-b);--c-ink:var(--ko-ink)}
+.th-card::before{
+  content:'';position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(150deg,var(--c-a) 0%,transparent 62%);
+}
+.th-card::after{
+  content:'';position:absolute;inset-block-start:0;inset-inline:0;
+  height:3px;background:linear-gradient(90deg,var(--c-b),transparent);
+}
+
+/* سرِ کارت */
+.th-card__top{display:flex;align-items:flex-start;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.th-name{font-size:clamp(.95rem,2.4vw,1.05rem);font-weight:700;line-height:1.4;color:var(--navy-d);overflow-wrap:anywhere;min-width:0}
+.th-field{
+  flex:0 0 auto;font-size:.63rem;font-weight:700;
+  padding:.22em .7em;border-radius:999px;white-space:nowrap;
+  background:var(--c-b);color:var(--c-ink);
+}
+
+/* سطرهای داده — هر کدام شرطی */
+.th-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:.78rem;color:var(--muted);min-width:0}
+.th-row__k{font-size:.66rem;color:var(--src);flex:0 0 auto}
+.th-years{
+  font-variant-numeric:tabular-nums;font-weight:700;color:var(--c-ink);
+  letter-spacing:.01em;white-space:nowrap;
+}
+.th-birth{
+  font-weight:700;font-size:.88rem;color:var(--navy);
+  border-bottom:2px solid rgba(240,63,43,.45);padding-bottom:1px;
+  overflow-wrap:anywhere;min-width:0;
+}
+.th-birth:hover{color:#d83420;border-bottom-color:var(--accent)}
+.th-prov-link{color:var(--navy);opacity:.75;border-bottom:1px dotted rgba(42,66,98,.4);overflow-wrap:anywhere}
+.th-prov-link:hover{opacity:1}
+.th-sep{color:var(--src);font-size:.7rem}
+
+/* «ترین» */
+.th-honor{font-size:.79rem;line-height:1.6;color:var(--navy-d);overflow-wrap:anywhere}
+.th-honor b{color:var(--c-ink);font-weight:700}
+
+/* ================= منبع — خیلی ریز، طوسی، پایین کارت ================= */
+.th-src{
+  margin-top:auto;padding-top:8px;
+  border-top:1px dashed rgba(42,66,98,.10);
+  font-size:.6rem;line-height:1.5;color:var(--src);
+  display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;
+  min-width:0;
+}
+.th-src__k{flex:0 0 auto}
+.th-src__name{color:var(--muted);flex:0 1 auto;overflow-wrap:anywhere;min-width:0}
+
+/* باکس لینک — تا لینک بلند ظاهر کارت را خراب نکند */
+.th-src__box{
+  display:block;
+  flex:1 1 100%;
+  min-width:0;max-width:100%;
+  padding:2px 6px;
+  background:rgba(42,66,98,.035);
+  border:1px solid rgba(42,66,98,.07);
+  border-radius:6px;
+  font-size:.55rem;
+  line-height:1.45;
+  overflow:hidden;
+}
+.th-src__box a{
+  display:block;
+  color:var(--src);
+  text-decoration:underline;
+  text-underline-offset:2px;
+  text-decoration-color:rgba(154,163,178,.5);
+  /* لینک بلند می‌شکند، نه اینکه از باکس بیرون بزند */
+  overflow-wrap:anywhere;
+  word-break:break-all;
+}
+.th-src__box a:hover{color:var(--navy);text-decoration-color:var(--accent)}
+
+/* ================= فوتر صفحه ================= */
+.th-foot{max-width:1340px;margin:clamp(36px,6vw,64px) auto 0;padding:18px 0 30px;border-top:1px solid var(--line)}
+.th-foot h2{font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:8px;letter-spacing:.02em}
+.th-foot ol{list-style:none;display:flex;flex-direction:column;gap:4px}
+.th-foot li{font-size:.6rem;line-height:1.6;color:var(--src);overflow-wrap:anywhere;word-break:break-word}
+.th-foot a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* ================= ریسپانسیو — کل کارت، نه فقط گرید ================= */
+@container (max-width:250px){
+  .th-card{padding:12px 12px 10px;gap:8px}
+  .th-name{font-size:.9rem}
+  .th-field{font-size:.58rem;padding:.18em .55em}
+  .th-honor{font-size:.74rem}
+  .th-birth{font-size:.82rem}
+  .th-row{font-size:.74rem}
+  .th-src{font-size:.56rem}
+  .th-src__box{font-size:.52rem}
+}
+@container (max-width:200px){
+  .th-card__top{gap:5px}
+  .th-name{font-size:.84rem}
+  .th-honor{font-size:.7rem;line-height:1.55}
+  .th-row__k{display:none}   /* برچسب حذف، خودِ داده می‌ماند */
+  .th-src{font-size:.53rem}
+}
+@media (max-width:420px){
+  .th-grid{grid-template-columns:1fr;gap:9px}
+  .th-card__glyph{width:88px;height:88px;opacity:.09}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="th-head">
+  <h1>ترین‌های سرزمین آریان</h1>
+  <p class="th-lead">چهره‌های نامدار ایران، به تفکیک استان و شهرستان. هر کارت یک شناسنامهٔ کوتاه است — زادگاه، سال تولد، و آن یک چیزی که او را «ترین» کرد.</p>
+
+  <div class="th-filter" role="group" aria-label="فیلتر استان">
+    <span class="th-filter__label">استان:</span>
+    <button class="th-chip" aria-pressed="true" data-prov="all">همه</button>
+    <button class="th-chip" aria-pressed="false" data-prov="لرستان">لرستان</button>
+    <button class="th-chip" aria-pressed="false" data-prov="تهران">تهران</button>
+  </div>
+</header>
+
+<main class="th-wrap" id="th-wrap">
+
+  <!-- ===== استان لرستان ===== -->
+  <section class="th-prov" data-prov="لرستان">
+    <h2 class="th-prov__h">
+      <a href="/province/lorestan/">لرستان</a>
+      <span class="th-count">۱ چهره</span>
+    </h2>
+
+    <div class="th-county">
+      <h3 class="th-county__h">شهرستان خرم‌آباد</h3>
+      <div class="th-grid">
+
+        <article class="th-card th-card--fo">
+          <span class="th-card__glyph" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.4" style="color:#3f6b39">
+              <circle cx="50" cy="50" r="34"/>
+              <path d="M50 30l14 10-5 17H41l-5-17z" fill="currentColor" fill-opacity=".55" stroke="none"/>
+              <path d="M50 16v14M84 50H70M16 50h14M50 84V70"/>
+            </svg>
+          </span>
+
+          <div class="th-card__top">
+            <h4 class="th-name">علیرضا بیرانوند</h4>
+            <span class="th-field">فوتبال</span>
+          </div>
+
+          <p class="th-honor">
+            <b>اولین دروازه‌بان تاریخ آسیا</b> که مرد سال فوتبال قاره شد — پس از ۲۲ سال برای ایران.
+          </p>
+
+          <div class="th-row">
+            <span class="th-row__k">زادگاه</span>
+            <a class="th-birth" href="/city/khorramabad/">خرم‌آباد</a>
+            <span class="th-sep">·</span>
+            <a class="th-prov-link" href="/province/lorestan/">لرستان</a>
+          </div>
+
+          <div class="th-row">
+            <span class="th-row__k">تولد</span>
+            <span class="th-years">۱۳۷۱</span>
+          </div>
+
+          <p class="th-src">
+            <span class="th-src__k">منبع:</span>
+            <span class="th-src__name">ورزش سه</span>
+            <span class="th-src__box"><a href="https://www.varzesh3.ir/news/2445437/">www.varzesh3.ir/news/2445437</a></span>
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== استان تهران ===== -->
+  <section class="th-prov" data-prov="تهران">
+    <h2 class="th-prov__h">
+      <a href="/province/tehran/">تهران</a>
+      <span class="th-count">۱ چهره</span>
+    </h2>
+
+    <div class="th-county">
+      <h3 class="th-county__h">شهرستان تهران</h3>
+      <div class="th-grid">
+
+        <article class="th-card th-card--ko">
+          <span class="th-card__glyph" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.4" style="color:#7a5530">
+              <circle cx="50" cy="58" r="24"/>
+              <path d="M38 38L26 12M62 38l12-26" stroke-linecap="round"/>
+              <path d="M50 46l4.5 9.5 10 1.2-7.4 7 1.9 10-9-5-9 5 1.9-10-7.4-7 10-1.2z" fill="currentColor" fill-opacity=".5" stroke="none"/>
+            </svg>
+          </span>
+
+          <div class="th-card__top">
+            <h4 class="th-name">غلامرضا تختی</h4>
+            <span class="th-field">کشتی آزاد</span>
+          </div>
+
+          <p class="th-honor">
+            جهان‌پهلوان — <b>دومین طلای المپیک</b> تاریخ ایران و تنها کشتی‌گیر ایرانی که هم طلا و هم نقرهٔ المپیک دارد.
+          </p>
+
+          <div class="th-row">
+            <span class="th-row__k">زادگاه</span>
+            <a class="th-birth" href="/city/tehran/">تهران</a>
+            <span class="th-sep">·</span>
+            <a class="th-prov-link" href="/province/tehran/">تهران</a>
+          </div>
+
+          <div class="th-row">
+            <span class="th-row__k">تولد و فوت</span>
+            <span class="th-years">۱۳۰۹ – ۱۳۴۶</span>
+          </div>
+
+          <p class="th-src">
+            <span class="th-src__k">احتمالاً</span>
+            <span class="th-src__name">ویکی‌پدیا</span>
+            <span class="th-src__box"><a href="https://fa.wikipedia.org/wiki/غلامرضا_تختی">fa.wikipedia.org/wiki/غلامرضا_تختی</a></span>
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="th-foot">
+  <h2>منابع</h2>
+  <ol>
+    <li>۱. ورزش سه، «رسمی: علیرضا بیرانوند مرد سال فوتبال آسیا شد» — <a href="https://www.varzesh3.ir/news/2445437/">varzesh3.ir/news/2445437</a></li>
+    <li>۲. ویکی‌پدیا فارسی، «غلامرضا تختی» — <a href="https://fa.wikipedia.org/wiki/غلامرضا_تختی">fa.wikipedia.org/wiki/غلامرضا_تختی</a></li>
+  </ol>
+</footer>
+
+<script>
+(function(){
+  var chips = document.querySelectorAll('.th-chip');
+  var provs = document.querySelectorAll('.th-prov');
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      var want = c.dataset.prov;
+      chips.forEach(function(x){ x.setAttribute('aria-pressed', String(x === c)); });
+      provs.forEach(function(p){
+        p.hidden = !(want === 'all' || p.dataset.prov === want);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
