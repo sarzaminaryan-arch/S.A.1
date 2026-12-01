@@ -1,0 +1,17 @@
+[
+ {
+  "id": 399,
+  "slug": "divandarreh",
+  "words_after": 1355,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

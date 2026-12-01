@@ -1,0 +1,17 @@
+[
+ {
+  "id": 398,
+  "slug": "dehgolan",
+  "words_after": 1369,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
