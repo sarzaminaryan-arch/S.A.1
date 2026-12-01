@@ -228,7 +228,7 @@ sa_th_assert( (int) preg_match_all( "/'theme'\s*=>\s*'football'/u", $module ) >=
  * و پسوند را نادیده بگیرد، گیت قرمز می‌شود.
  */
 sa_th_assert( false !== strpos( $module, "'-city' === substr" ), '12n: the `-city` suffix is handled when resolving a county link' );
-sa_th_assert( false !== strpos( $module, "'-city' === substr( $post_name, -5 )" ), '12o: the suffix is stripped, not assumed (tehran-city -> tehran)' );
+sa_th_assert( false !== strpos( $module, "'-city' === substr( \$post_name, -5 )" ), '12o: the -city suffix is stripped by a five-character substr, not assumed' );
 $sa_th_city_pairs = (int) preg_match_all( "/'slug' => '([^']*-city|[^']*-county)'/u", $sa_th_counties, $sa_th_cm );
 sa_th_assert( $sa_th_city_pairs >= 10, '12p: the ten same-name-as-province counties are registered with a suffix (found ' . $sa_th_city_pairs . ')' );
 
