@@ -1,0 +1,60 @@
+{
+ "note": "سه شهرستان یزد در قالب رسمی ۷ بخشی، بدون ویکی‌پدیا و بدون دامنهٔ ممنوعه.",
+ "steps": [
+  {
+   "cmd": "ping"
+  },
+  {
+   "cmd": "update",
+   "id": 1945,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-behabad/behabad-1945.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-behabad/behabad-1945.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "بهاباد: ۶۸۹ → ۱۲۶۷ واژه. سرسبزترین گوشهٔ یزد و معدن چادرملو که آب منطقه را می‌برد؛ رودخانهٔ شور، آسفیج، موزهٔ سنگ و فسیل."
+  },
+  {
+   "cmd": "update",
+   "id": 1946,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-zarach/zarach-1946.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-zarach/zarach-1946.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "زارچ: ۶۹۰ → ۱۲۸۹ واژه. قنات هفتاد کیلومتری، آب‌انبار هفت‌بادگیر، شهرستانی که تازه شد و گلایه از خدمات که هنوز در یزد است."
+  },
+  {
+   "cmd": "update",
+   "id": 1943,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-khatam/khatam-1943.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-khatam/khatam-1943.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "خاتم: ۶۹۱ → ۱۴۳۰ واژه. نزدیک ۱۷ هزار هکتار پسته و ۵۵ ترمینال، کنار هشدار فرماندار دربارهٔ آب و خطر نابودی کشاورزی."
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/behabad/"
+   ]
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/zarach/"
+   ]
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/khatam/"
+   ]
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/tarin-ha/"
+   ]
+  },
+  {
+   "cmd": "cache-purge",
+   "all": true
+  }
+ ]
+}

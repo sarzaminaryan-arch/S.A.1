@@ -1,0 +1,17 @@
+[
+ {
+  "id": 1943,
+  "slug": "khatam",
+  "words_after": 1430,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

@@ -1,0 +1,17 @@
+[
+ {
+  "id": 1945,
+  "slug": "behabad",
+  "words_after": 1267,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
