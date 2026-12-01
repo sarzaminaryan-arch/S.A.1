@@ -98,9 +98,44 @@ def probe(slug: str, retries: int = 2) -> tuple[str, str]:
     return "unknown", "exhausted"
 
 
+def load_live_statuses(csv_path: str | None) -> dict[str, str]:
+    """نامک → وضعیت، از خروجی «مقالات زنده» پنل وردپرس (CSV).
+
+    این مرجعِ قطعی است: وضعیتِ خودِ ردیف در دیتابیس، نه استنباط از HTTP.
+    ستون‌ها: کلید، شناسه وردپرس، نوع، نامک، عنوان، وضعیت، انتشار، ...
+    """
+    import csv as _csv
+
+    if not csv_path:
+        return {}
+    out: dict[str, str] = {}
+    with open(csv_path, encoding="utf-8") as fh:
+        for row in _csv.DictReader(fh):
+            if (row.get("نوع") or "").strip() != "city":
+                continue
+            slug = (row.get("نامک") or "").strip()
+            status = (row.get("وضعیت") or "").strip()
+            if slug and status:
+                out[slug] = status
+    return out
+
+
+def canonical(slug: str) -> str:
+    """پسوند تمایز را برمی‌دارد — قاعدهٔ `docs/county-slug-convention.md`."""
+    for suffix in ("-city", "-county"):
+        if slug.endswith(suffix):
+            return slug[: -len(suffix)]
+    return slug
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument(
+        "--live-csv",
+        metavar="PATH",
+        help="خروجی «مقالات زنده» پنل وردپرس — مرجع قطعی وضعیت، بدون تماس با سایت",
+    )
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args(argv)
 
@@ -110,10 +145,21 @@ def main(argv: list[str]) -> int:
         return 1
     print(f"سنجش {len(rows)} شهرستان روی {BASE} …")
 
+    live = load_live_statuses(args.live_csv)
     results: dict[str, tuple[str, str]] = {}
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for row, res in zip(rows, pool.map(lambda r: probe(r["slug"]), rows)):
-            results[row["slug"]] = res
+    if live:
+        print(f"مرجع: خروجی پنل ({len(live)} شهرستان) — بدون تماس با سایت.")
+        by_canon = {canonical(k): v for k, v in live.items()}
+        for row in rows:
+            hit = live.get(row["slug"]) or by_canon.get(canonical(row["slug"]))
+            if hit:
+                results[row["slug"]] = ("published" if hit == "publish" else hit, "export")
+            else:
+                results[row["slug"]] = ("unknown", "not-in-export")
+    else:
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            for row, res in zip(rows, pool.map(lambda r: probe(r["slug"]), rows)):
+                results[row["slug"]] = res
 
     counts = {"published": 0, "redirect": 0, "missing": 0, "unknown": 0}
     for slug, (st, _) in results.items():
