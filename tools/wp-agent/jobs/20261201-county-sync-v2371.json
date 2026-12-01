@@ -1,0 +1,36 @@
+{
+ "note": "2.37.1: همگام‌سازی شهرستان‌ها (۴۸۳/۴۸۳ منتشرشده) + قاعدهٔ نامک -city در اسناد. لینک شهرستان روی کارت‌های ترین‌ها از fallback به لینک مستقیم تغییر می‌کند. probe / و /tarin-ha/ و /dashboard/ و /province/bushehr/ و /city/tehran/ و /city/bushehr-county/. fallback به 2.37.0.",
+ "steps": [
+  {
+   "cmd": "ping"
+  },
+  {
+   "cmd": "theme-update",
+   "expected_version": "2.37.1",
+   "wait_for_release": 300,
+   "owner_approved_theme_update": true,
+   "allow_without_backup": true,
+   "probe": [
+    "/",
+    "/tarin-ha/",
+    "/dashboard/",
+    "/province/bushehr/",
+    "/city/tehran/",
+    "/city/bushehr-county/"
+   ],
+   "rollback_to": "2.37.0"
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/tarin-ha/",
+    "/city/tehran/",
+    "/city/"
+   ]
+  },
+  {
+   "cmd": "cache-purge",
+   "all": true
+  }
+ ]
+}
