@@ -1,0 +1,46 @@
+{
+ "note": "گمیشان و آق‌قلا: دو شهرستان سیل‌زدهٔ گلستان در قالب رسمی ۷ بخشی.",
+ "steps": [
+  {
+   "cmd": "ping"
+  },
+  {
+   "cmd": "update",
+   "id": 451,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-gomishan/gomishan-451.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-gomishan/gomishan-451.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "گمیشان: ۶۹۸ → ۱۳۲۸ واژه. ترکمن‌های خزر، تالاب بین‌المللی، ماهی و قالی، و روایت سیل ۱۳۹۸ که شهر را تا دو متر زیر آب برد."
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/gomishan/"
+   ]
+  },
+  {
+   "cmd": "update",
+   "id": 487,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-aqqala/aqqala-487.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-aqqala/aqqala-487.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "آق‌قلا: ۶۹۹ → ۱۳۶۸ واژه. دشت گندم و کلزا در کانون سیلاب گرگان‌رود؛ دبی ۶۶۶ متر مکعب، دو سوم شهر زیر آب، کانال انحرافی نیمه‌ساخته."
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/aqqala/"
+   ]
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/tarin-ha/"
+   ]
+  },
+  {
+   "cmd": "cache-purge",
+   "all": true
+  }
+ ]
+}
