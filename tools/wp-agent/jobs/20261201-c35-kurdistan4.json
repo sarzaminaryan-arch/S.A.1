@@ -1,0 +1,55 @@
+{
+ "note": "کردستان: چهار شهرستان باقی‌مانده (دیواندره، دهگلان، قروه، کامیاران).",
+ "steps": [
+  {
+   "cmd": "ping"
+  },
+  {
+   "cmd": "update",
+   "id": 399,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-divandarreh/divandarreh-399.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-divandarreh/divandarreh-399.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دیواندره: غار سه‌طبقهٔ کرفتو با کتیبهٔ یونانی معبد هراکلس در فرایند ثبت جهانی، دشت گندم و دام اوباتو و سارال، علی‌آباد کرفتو با ۳۰ ناشنوا از ۲۰۰ نفر، و نزدیک ۳۰ درصد بی‌سوادی."
+  },
+  {
+   "cmd": "update",
+   "id": 398,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-dehgolan/dehgolan-398.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-dehgolan/dehgolan-398.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دهگلان: دشت لیلاخ بزرگ‌ترین دشت حاصلخیز کردستان، ۱۳ هزار بهره‌بردار کشاورزی، گندم و سیب‌زمینی، سد سورهال و سنگ‌سیاه، و گنبد شیدا در کوه شمالی."
+  },
+  {
+   "cmd": "update",
+   "id": 1916,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-ghorveh/ghorveh-1916.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-ghorveh/ghorveh-1916.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "قروه: ۱۴۰ هزار نفر، ۱۸ هزار بهره‌بردار کشاورزی، رکورد ۱۳ تن گندم آبی در هکتار، پل صفوی فرهادآباد، و بیمارستانی با ۱۳۴ تخت فعال از ۱۷۶."
+  },
+  {
+   "cmd": "update",
+   "id": 403,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-kamyaran/kamyaran-403.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-kamyaran/kamyaran-403.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "کامیاران: پالنگان پلکانی، ۱۳۰ بنای تاریخی و ۷۴ اثر ثبت ملی، بزرگ‌ترین مجتمع قزل‌آلای کشور با ۵۶۴ تن، و توت‌فرنگی ژاورود."
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/divandarreh/",
+    "/city/dehgolan/",
+    "/city/ghorveh/",
+    "/city/kamyaran/",
+    "/tarin-ha/",
+    "/city/sanandaj/"
+   ]
+  },
+  {
+   "cmd": "cache-purge",
+   "all": true
+  }
+ ]
+}

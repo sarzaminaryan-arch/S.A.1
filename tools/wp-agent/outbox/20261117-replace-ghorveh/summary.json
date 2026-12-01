@@ -1,0 +1,17 @@
+[
+ {
+  "id": 1916,
+  "slug": "ghorveh",
+  "words_after": 1274,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

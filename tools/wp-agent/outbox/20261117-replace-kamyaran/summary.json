@@ -1,0 +1,17 @@
+[
+ {
+  "id": 403,
+  "slug": "kamyaran",
+  "words_after": 1251,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
