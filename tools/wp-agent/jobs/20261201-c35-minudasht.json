@@ -1,0 +1,27 @@
+{
+ "note": "مینودشت، پنجمین شهرستان گلستان. باگ نگهبان نثر (شمارهٔ پانویس در آغاز جمله) رفع شد.",
+ "steps": [
+  {
+   "cmd": "ping"
+  },
+  {
+   "cmd": "update",
+   "id": 447,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-minudasht/minudasht-447.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-minudasht/minudasht-447.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "مینودشت: ۶۹۱ → ۱۲۰۶ واژه. آبشار لوه، پارک ملی گلستان و موزه‌های حیات وحش، عسل جنگلی، کمبود اقامتگاه و تغییر کاربری زمین کشاورزی."
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/minudasht/",
+    "/tarin-ha/"
+   ]
+  },
+  {
+   "cmd": "cache-purge",
+   "all": true
+  }
+ ]
+}

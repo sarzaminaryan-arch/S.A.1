@@ -174,8 +174,14 @@ def check_banned(*texts: str | None, fa: bool = True) -> None:
     # بود ولی نثر نبود (جملهٔ تکراری، الگوی ماشینی، متن پیش‌نویس، نویسهٔ غیرفارسی) و
     # روی سایت منتشر شد. این گیت همان کلاس خطا را پیش از نوشتن می‌گیرد.
     from prose_guard import check as prose_check
+    import re as _re
     for t in texts:
-        result = prose_check(t or "")
+        # ارجاع‌های پانویس پیش از سنجش برداشته می‌شوند. تگ `<sup class="sa-cite">`
+        # حذف می‌شود ولی شماره‌اش می‌ماند و به آغاز جمله می‌چسبد («2 1»)، آن‌وقت
+        # نگهبان نثر آن را «الگوی ماشینی» می‌خواند — خطایی که ساختهٔ خودِ ابزار است،
+        # نه متن. `replace_src/check_template.py` هم همین کار را می‌کند.
+        plain = _re.sub(r'<sup class="sa-cite">.*?</sup>', "", t or "", flags=_re.S)
+        result = prose_check(plain)
         if not result["ok"]:
             raise AgentError("نگهبان نثر: " + " | ".join(result["problems"][:4]))
 
