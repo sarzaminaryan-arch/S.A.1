@@ -236,7 +236,13 @@ def check_html(path: Path) -> list[str]:
     # نگهبان نثر: جملهٔ تکراری/نیمه‌تکرار، الگوی ماشینی، متن پیش‌نویس، نویسهٔ غیرفارسی.
     # این گیت با ۲ آذر ۱۴۰۵ (۲۰۲۶-۱۱-۲۳) اضافه شد، چون متنِ فارسیِ بی‌غلطِ شغل ۱۳ از
     # همهٔ دروازه‌های موجود رد شد و روی سایت رفت.
-    problems += [f"prose: {line}" for line in prose_check(html)["problems"]]
+    #
+    # ارجاع‌های پانویس (`<sup class="sa-cite">`) پیش از سنجش حذف می‌شوند. چرا: تگ‌ها
+    # برداشته می‌شوند ولی شماره‌هایشان می‌مانند و «2 1» یا «5 3» به آغاز جمله
+    # می‌چسبد؛ آن‌وقت `_repeat_openers` یک الگوی ماشینی می‌بیند که ساختهٔ خودِ ابزار
+    # است، نه متن. این با خط ۲۰۴ همین فایل یکسان رفتار می‌کند.
+    prose_html = re.sub(r'<sup class="sa-cite">.*?</sup>', "", html, flags=re.S)
+    problems += [f"prose: {line}" for line in prose_check(prose_html)["problems"]]
     # v2.22.87 boundary rule: the map section tells the geography; the neighbour
     # NAMES belong to the identity-card chips. 3+ names repeated = the old drift.
     map_html = section_slice(html, "map")

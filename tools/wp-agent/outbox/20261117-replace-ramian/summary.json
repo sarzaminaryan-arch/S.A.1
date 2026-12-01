@@ -1,0 +1,17 @@
+[
+ {
+  "id": 445,
+  "slug": "ramian",
+  "words_after": 1198,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

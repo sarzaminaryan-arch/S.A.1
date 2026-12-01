@@ -1,0 +1,17 @@
+[
+ {
+  "id": 449,
+  "slug": "maraveh-tappeh",
+  "words_after": 1317,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

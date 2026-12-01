@@ -1,0 +1,88 @@
+{
+ "note": "پنج شهرستان دیگر گلستان، قالب ۷ بخشی، اسلاگ همسایه از counties.php.",
+ "steps": [
+  {
+   "cmd": "ping"
+  },
+  {
+   "cmd": "update",
+   "id": 449,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-maraveh-tappeh/maraveh-tappeh-449.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-maraveh-tappeh/maraveh-tappeh-449.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "مراوه‌تپه: ۶۹۷ → ۱۳۱۷ واژه. شرقی‌ترین گلستان، زادگاه مختومقلی، گوسفند دالاق، و محرومیت گلیداغ با ۵۲ روستای بی‌بانک و ۵۰ درصد روستاهای تانکری."
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/maraveh-tappeh/"
+   ]
+  },
+  {
+   "cmd": "update",
+   "id": 446,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-kalaleh/kalaleh-446.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-kalaleh/kalaleh-446.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "کلاله: ۶۹۷ → ۱۲۱۰ واژه. دروازهٔ پارک ملی گلستان، ابریشم، هم‌زیستی ۶۰ درصد سنی و ۴۰ درصد شیعه، و افت نوغان‌داری."
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/kalaleh/"
+   ]
+  },
+  {
+   "cmd": "update",
+   "id": 445,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-ramian/ramian-445.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-ramian/ramian-445.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "رامیان: ۶۸۶ → ۱۱۹۸ واژه. گل بیضی با عمق ۸۰ متر، قلعهٔ اشکانی روی قلهٔ ۲۴۳۰ متری، و ذخیره‌گاه سرخدار که برای قلیان و تخته نرد قطع می‌شود."
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/ramian/"
+   ]
+  },
+  {
+   "cmd": "update",
+   "id": 444,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-azadshahr/azadshahr-444.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-azadshahr/azadshahr-444.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "آزادشهر: ۶۸۶ → ۱۱۳۳ واژه. چهارراه تهران–مشهد، زیتون هزارساله، و گلایه از ترافیکی که فقط می‌گذرد."
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/azadshahr/"
+   ]
+  },
+  {
+   "cmd": "update",
+   "id": 447,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-minudasht/minudasht-447.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-minudasht/minudasht-447.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "مینودشت: ۶۹۱ → ۱۲۰۶ واژه. آبشار لوه، پارک ملی گلستان و موزه‌های حیات وحش، عسل جنگلی، و کمبود اقامتگاه."
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/minudasht/"
+   ]
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/tarin-ha/"
+   ]
+  },
+  {
+   "cmd": "cache-purge",
+   "all": true
+  }
+ ]
+}
