@@ -1,0 +1,17 @@
+[
+ {
+  "id": 451,
+  "slug": "gomishan",
+  "words_after": 1328,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
