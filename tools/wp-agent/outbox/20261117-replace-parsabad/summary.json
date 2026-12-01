@@ -1,0 +1,17 @@
+[
+ {
+  "id": 144,
+  "slug": "parsabad",
+  "words_after": 1307,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

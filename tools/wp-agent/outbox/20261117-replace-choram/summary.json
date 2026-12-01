@@ -1,0 +1,17 @@
+[
+ {
+  "id": 435,
+  "slug": "choram",
+  "words_after": 1235,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
