@@ -98,4 +98,8 @@ build/
 .venv/
 
 # خروجی تصویری اینستاگرام (آرتیفکت تولیدی، در گیت نگهداری نمی‌شود)
+# تصاویر تولیدشده سنگین‌اند؛ روی گوگل‌درایو نگهداری می‌شوند.
 tools/instagram/output/
+tools/instagram/__pycache__/
+# پیش‌نمایش‌های موقت رندر
+tools/instagram/_preview_*.png
