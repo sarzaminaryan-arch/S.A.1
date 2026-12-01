@@ -1,0 +1,17 @@
+[
+ {
+  "id": 231,
+  "slug": "saman",
+  "words_after": 1244,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
