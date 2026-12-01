@@ -147,6 +147,28 @@ get_header();
 							<?php endif; ?>
 						</div>
 
+						<?php
+						/*
+						 * v2.37.0 — دستور مالک: «لینک‌هایشان را متصل کن هم به استان و هم
+						 * شهرستان». زادگاه روی کارت نامِ واقعی است (جاجرود، بندرآزلی،
+						 * گنبد کاووس) و همیشه صفحهٔ شهرستان ندارد؛ پس یک سطر مستقل
+						 * «شهرستان» می‌گذاریم که همیشه به صفحهٔ شهرستان وصل شود اگر
+						 * منتشر شده باشد، و اگر نبود به استان.
+						 */
+						$sa_th_county = ! empty( $sa_th_p['county_name'] ) ? $sa_th_p['county_name'] : '';
+						$sa_th_cty_url = ! empty( $sa_th_p['county_url'] ) ? $sa_th_p['county_url'] : ( ! empty( $sa_th_p['prov_url'] ) ? $sa_th_p['prov_url'] : '' );
+						?>
+						<?php if ( '' !== $sa_th_county ) : ?>
+						<div class="th-row th-row--county">
+							<span class="th-county-label">شهرستان</span>
+							<?php if ( '' !== $sa_th_cty_url ) : ?>
+								<a class="th-county-link" href="<?php echo esc_url( $sa_th_cty_url ); ?>"><?php echo esc_html( $sa_th_county ); ?></a>
+							<?php else : ?>
+								<span class="th-county-link th-county-link--plain"><?php echo esc_html( $sa_th_county ); ?></span>
+							<?php endif; ?>
+						</div>
+						<?php endif; ?>
+
 						<?php if ( ! empty( $sa_th_p['born'] ) ) : ?>
 						<div class="th-row">
 							<?php if ( ! empty( $sa_th_p['died'] ) ) : ?>
@@ -198,7 +220,15 @@ get_header();
 			var okProv = ( wantProv === 'all' || p.getAttribute( 'data-prov' ) === wantProv );
 			var shown  = 0;
 			if ( okProv ) {
-				Array.prototype.forEach.call( p.querySelectorAll( '.th-card[data-era]' ), function ( c ) {
+				/*
+				 * v2.36.1 — باگ: قبلاً فقط `.th-card[data-era]` پیمایش می‌شد و
+				 * شمارش از همان می‌آمد. کارت‌های بدون عصر (فوتبال، کشتی،
+				 * دیاسپورا) هیچ‌وقت شمرده نمی‌شدند، پس استانی که بازیگر سینما
+				 * نداشت — بوشهر، البرز، اردبیل — صفر می‌شد و پنهان می‌رفت،
+				 * درحالی‌که عددش روی چیپ استان می‌ماند. حالا همهٔ کارت‌ها
+				 * پیمایش می‌شوند و شرط عصر فقط روی کارت‌داران اعمال می‌شود.
+				 */
+				Array.prototype.forEach.call( p.querySelectorAll( '.th-card' ), function ( c ) {
 					var cardEra = c.getAttribute( 'data-era' );
 					// حوزه‌های غیرسینمایی عصر ندارند؛ با هر فیلتری می‌مانند.
 					var okEra = ( wantEra === 'all' || ! cardEra || cardEra === wantEra );
@@ -209,7 +239,7 @@ get_header();
 				} );
 				// بخش شهرستان بی‌کارت را هم پنهان کن.
 				Array.prototype.forEach.call( p.querySelectorAll( '.th-county' ), function ( k ) {
-					k.hidden = ! k.querySelector( '.th-card[data-era]:not([hidden])' );
+					k.hidden = ! k.querySelector( '.th-card:not([hidden])' );
 				} );
 			} else {
 				shown = 0;

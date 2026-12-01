@@ -126,9 +126,15 @@
 	border-color: var(--ci-ink, #6d4470);
 	color: #fff;
 }
-/* کارت‌هایی که فیلتر دوره پنهانشان کرده نباید فاصله بگیرند. */
-.th-card[hidden] { display: none !important; }
-.th-county[hidden] { display: none !important; }
+/*
+ * v2.36.1 — هرچه فیلتر پنهان کرده باید واقعاً پنهان بماند.
+ * `[hidden]` را هر قاعدهٔ `display` دیگری باطل می‌کند؛ پس صریح می‌نویسیم.
+ * استان هم در فهرست است: باگِ «عدد هست، کارت نیست» در بوشهر/البرز/اردبیل
+ * از همین‌جا می‌آمد که بخش استان صفر شمرده می‌شد ولی پنهان نمی‌شد.
+ */
+.th-card[hidden],
+.th-county[hidden],
+.th-prov[hidden] { display: none !important; }
 
 
 /* ================= گروه استان / شهرستان ================= */
@@ -336,6 +342,32 @@ a.th-prov-link:hover { opacity: 1; border-block-end-color: var(--accent); }
 .th-prov-link--plain { cursor: default; }
 
 .th-sep { color: var(--src); font-size: .72rem; }
+
+/*
+ * v2.37.0 — سطر شهرستان روی کارت.
+ * «زادگاه» نامِ واقعی است و ممکن است روستا یا محله باشد؛ سطر شهرستان
+ * مرجعِ رسمی است و همیشه به صفحهٔ شهرستان (یا استان) وصل می‌شود.
+ */
+.th-row--county {
+	gap: .4em;
+	align-items: baseline;
+	margin-block-start: .12rem;
+}
+.th-county-label {
+	font-size: .69rem;
+	color: var(--src);
+	letter-spacing: .01em;
+	white-space: nowrap;
+}
+.th-county-link {
+	font-size: .77rem;
+	font-weight: 600;
+	color: var(--navy);
+	border-block-end: 1px dotted rgba(42, 66, 98, .34);
+	overflow-wrap: anywhere;
+}
+a.th-county-link:hover { border-block-end-color: var(--accent); }
+.th-county-link--plain { cursor: default; opacity: .82; }
 
 /* «ترین» */
 .th-honor {
