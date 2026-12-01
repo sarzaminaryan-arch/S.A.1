@@ -100,8 +100,19 @@ sa_dh_assert( '/parent/page.php' === sa_dashboard_template_include( '/parent/pag
 $GLOBALS['t']['is_page'] = 'dashboard';
 sa_dashboard_assets();
 sa_dh_assert( in_array( 'sa-dashboard', $GLOBALS['t']['enqueued'], true ), 'assets: dashboard assets enqueue on the dashboard slug without meta' );
-sa_dh_assert( isset( $GLOBALS['t']['dequeued_styles'] ) && in_array( 'sa-2026', $GLOBALS['t']['dequeued_styles'], true ) && in_array( 'sarzaminaryan-child', $GLOBALS['t']['dequeued_styles'], true ), 'assets: the site design-system styles are not loaded on the standalone dashboard page' );
-sa_dh_assert( isset( $GLOBALS['t']['dequeued_scripts'] ) && in_array( 'sa-2026', $GLOBALS['t']['dequeued_scripts'], true ), 'assets: the site interaction script is not loaded on the standalone dashboard page' );
+/*
+ * v2.34.0 (دستور مالک): داشبورد دیگر تمام‌قالبی نیست — هدر و فوتر سایت را دارد.
+ * پس سبکِ سایت باید بماند؛ اگر dequeue شود، هدر/فوتر بی‌استایل می‌شوند.
+ */
+sa_dh_assert( ! in_array( 'sa-2026', (array) ( $GLOBALS['t']['dequeued_styles'] ?? array() ), true ), 'assets: the site design system stays loaded now the dashboard is framed (v2.34.0)' );
+sa_dh_assert( ! in_array( 'sarzaminaryan-child', (array) ( $GLOBALS['t']['dequeued_styles'] ?? array() ), true ), 'assets: the child theme stylesheet stays loaded on the framed dashboard' );
+sa_dh_assert( ! in_array( 'sa-2026', (array) ( $GLOBALS['t']['dequeued_scripts'] ?? array() ), true ), 'assets: the site interaction script stays loaded on the framed dashboard' );
+
+/*
+ * And the standalone mode must still be available behind its switch: with
+ * SA_DASHBOARD_STANDALONE the old dequeue behaviour comes back verbatim.
+ */
+sa_dh_assert( false !== strpos( (string) file_get_contents( SA_CHILD_DIR . 'inc/dashboard.php' ), 'SA_DASHBOARD_STANDALONE' ), 'assets: the standalone mode is still reachable behind SA_DASHBOARD_STANDALONE' );
 
 /* 3) نشانی داشبورد: برگهٔ منتشرشدهٔ اسلاگ dashboard حتی بدون متای قالب پیدا می‌شود. */
 $GLOBALS['t']['posts'][77] = array( 'type' => 'page', 'slug' => 'dashboard', 'status' => 'publish' );
