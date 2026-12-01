@@ -68,8 +68,13 @@ sa_th_assert( false === strpos( $tpl, 'منبع:' ), '1e: no Persian «منبع:
 sa_th_assert( false === strpos( $tpl, 'th-src__name' ), '1f: no Persian source name is printed anywhere' );
 
 /* 2 & 3 — living vs deceased. The fixture data must cover both cases. */
-sa_th_assert( false !== strpos( $module, "'died'       => ''," ) || false !== strpos( $module, "'died'       => ''" ), '2a: a living person exists in the dataset (empty died)' );
-sa_th_assert( preg_match( "/'died'\s*=>\s*'۱۳[۰-۹]{2}'/u", $module ) === 1, '3a: a deceased person exists with a death year' );
+/*
+ * 2a — living people exist. v2.35.0: the array is generated, so keys are not
+ * hand-aligned any more; match the pattern, not the padding.
+ */
+sa_th_assert( (int) preg_match_all( "/'died'\s*=>\s*'',/u", $module ) >= 50, '2a: living people exist in the dataset (empty died)' );
+// 3a — a death year exists in either century we now carry (تختی ۱۳۴۶ … حبیبی ۱۴۰۴).
+sa_th_assert( preg_match_all( "/'died'\s*=>\s*'۱[۳۴][۰-۹]{2}'/u", $module ) >= 3, '3a: deceased people exist with a death year' );
 sa_th_assert( false !== strpos( $tpl, "' – '" ), '3b: deceased cards join the two years with « – »' );
 
 /* 4 — city slugs come from the county table, never hand-written. */
@@ -173,9 +178,17 @@ sa_th_assert( false !== strpos( $module, "'ball'" ) && false !== strpos( $module
 sa_th_assert( false !== strpos( $module, "'atom'" ) && false !== strpos( $module, "'camera'" ), '11d: science and cinema glyphs are ready for growth' );
 
 /* Data integrity — every figure needs a birthplace and a source. */
-sa_th_assert( substr_count( $module, "'name'" ) === substr_count( $module, "'city'" ), '12a: every person has a city' );
-sa_th_assert( substr_count( $module, "'source'     =>" ) === substr_count( $module, "'city'       =>" ), '12b: every person has a source name' );
-sa_th_assert( preg_match_all( "/'source'\s*=>\s*'https?:\/\//u", $module ) === substr_count( $module, "'city'       =>" ), '12c: every person carries a real http(s) source URL' );
+/*
+ * 12a–12c — هر رکورد باید نام، شهر و منبع داشته باشد.
+ *
+ * v2.35.0: آرایه با کلیدهای هم‌ترازِ دست‌نویس نوشته نمی‌شود؛ از فایلِ
+ * مولد ساخته می‌شود و فاصله‌گذاری‌اش یکدست نیست. پس به‌جای شمردنِ
+ * رشته‌های فاصله‌دار، رکوردها را جدا می‌شماریم.
+ */
+$sa_th_records = preg_match_all( "/'name'\s*=>/u", $module, $sa_th_m );
+sa_th_assert( 50 <= $sa_th_records, '12a: the page carries a real body of people (found ' . (int) $sa_th_records . ', need 50 or more)' );
+sa_th_assert( $sa_th_records === (int) preg_match_all( "/'city'\s*=>/u", $module ), '12b: every person has a city' );
+sa_th_assert( $sa_th_records === (int) preg_match_all( "/'source'\s*=>\s*'https?:\/\//u", $module ), '12c: every person carries a real http(s) source URL' );
 
 $total = $GLOBALS['sa_th_pass'] + $GLOBALS['sa_th_fail'];
 echo "\n" . str_repeat( '-', 52 ) . "\n";
