@@ -1,0 +1,45 @@
+{
+ "note": "میمه و وزوان (اصفهان) + اسلام‌آباد غرب و قصر شیرین (کرمانشاه). با این دو، هر ۱۴ شهرستان کرمانشاه کامل می‌شود.",
+ "steps": [
+  {
+   "cmd": "ping"
+  },
+  {
+   "cmd": "update",
+   "id": 181,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-meymeh-vazvan/meymeh-vazvan-181.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-meymeh-vazvan/meymeh-vazvan-181.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "میمه و وزوان: تازه‌ترین شهرستان ایران (مهر ۱۴۰۵)، ۲۳٬۰۵۷ نفر، معدن طلای موته، ۱۱۲ قنات قدیمی و قنات‌های خشک‌شده."
+  },
+  {
+   "cmd": "update",
+   "id": 417,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-eslamabad-e-gharb/eslamabad-e-gharb-417.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-eslamabad-e-gharb/eslamabad-e-gharb-417.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "اسلام‌آباد غرب: زلزلهٔ ۱۳۹۶ با ۲۳ کشته و ۹۷۴ مصدوم، ۴۱۰ خانوار بدون تسهیلات، ۸۶۰ واحد مسکن مهر تحویل‌نشده، و فروریختن ساختمان‌های نوساز."
+  },
+  {
+   "cmd": "update",
+   "id": 424,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-qasr-e-shirin/qasr-e-shirin-424.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-qasr-e-shirin/qasr-e-shirin-424.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "قصر شیرین: ۱۸٬۴۷۳ نفر و پنج هزار کمتر از ۱۳۵۵، ۱۸۶ کیلومتر مرز و خسروی و پرویزخان، نفت‌شهر خالی از سکنه با ۲۰ هزار بشکه، و باغ نخل و مرکبات."
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/meymeh-vazvan/",
+    "/city/eslamabad-e-gharb/",
+    "/city/qasr-e-shirin/",
+    "/tarin-ha/"
+   ]
+  },
+  {
+   "cmd": "cache-purge",
+   "all": true
+  }
+ ]
+}

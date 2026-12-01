@@ -1,0 +1,17 @@
+[
+ {
+  "id": 417,
+  "slug": "eslamabad-e-gharb",
+  "words_after": 1214,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

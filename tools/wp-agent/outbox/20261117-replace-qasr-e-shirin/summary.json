@@ -1,0 +1,17 @@
+[
+ {
+  "id": 424,
+  "slug": "qasr-e-shirin",
+  "words_after": 1412,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
