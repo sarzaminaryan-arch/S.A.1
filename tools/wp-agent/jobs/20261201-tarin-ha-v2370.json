@@ -1,0 +1,17 @@
+{
+  "note": "2.37.0: رفع باگ فیلتر استان‌های بی‌سینما (بوشهر/البرز/اردبیل) + ۳۰ چهرهٔ فوتبال و سینما → ۱۳۶ کارت، ۲۳ استان. سطر شهرستان روی هر کارت. پراب / و /tarin-ha/ و /dashboard/ و /province/bushehr/ و /city/bushehr-county/. برگشت خودکار به 2.36.0.",
+  "steps": [
+    { "cmd": "ping" },
+    {
+      "cmd": "theme-update",
+      "expected_version": "2.37.0",
+      "wait_for_release": 300,
+      "owner_approved_theme_update": true,
+      "allow_without_backup": true,
+      "probe": ["/", "/tarin-ha/", "/dashboard/", "/province/bushehr/", "/province/ardabil/"],
+      "rollback_to": "2.36.0"
+    },
+    { "cmd": "probe", "url": ["/tarin-ha/", "/"] },
+    { "cmd": "cache-purge", "all": true }
+  ]
+}
