@@ -1,0 +1,13 @@
+{
+ "note": "بافق (۱۹۴۱): ۶۸۷ → ۱۵۴۷ واژه، قالب رسمی ۷ بخشی، صفر ویکی‌پدیا. محور: معدن، نبود گاز شهری، جادهٔ نیمه‌دوخطه، آلودگی.",
+ "steps": [
+  {"cmd": "ping"},
+  {"cmd": "update", "id": 1941,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-bafq/bafq-1941.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-bafq/bafq-1941.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "بازنویسی بافق در قالب رسمی هفت بخشی: ۶۸۷ به ۱۵۴۷ واژه. معدن و نبود گاز شهری و جادهٔ نیمه‌دوخطه و آلودگی، کنار بومگردی و آثار تاریخی و سوغات. منابع استانی و رسمی، بدون ویکی‌پدیا."},
+  {"cmd": "probe", "url": ["/city/bafq/", "/tarin-ha/"]},
+  {"cmd": "cache-purge", "all": true}
+ ]
+}
