@@ -66,6 +66,28 @@ git rm tools/wp-agent/results/<old>.json
 
 منابع: مرکز آمار ایران، ایرنا، تابناک، بی‌بی‌سی فارسی، باشگاه خبرنگاران جوان، آبفای یزد، یزد نیوز.
 
+
+## تلهٔ سوم — اسلاگ همسایه را حدس نزن
+
+`check_template.py` فهرست `neighbors_text` را با `data/counties.php` تطبیق می‌دهد:
+
+> `neighbour slugs the theme does not know: ['bandar-torkaman', 'gonbad']`
+
+من دو اسلاگ را حدس زده بودم و هر دو غلط بودند. اسلاگ واقعی را همیشه از خود فایل بردار:
+
+```bash
+grep "province' => 'golestan'" wp-content/themes/sarzaminaryan-child/data/counties.php
+```
+
+**اسلاگ گلستان:** `azadshahr, aqqala, torkaman, ramian, aliabad, maraveh-tappeh, minudasht, kordkuy, kalaleh, galikash, gorgan, bandar-e-gaz, gomishan, gonbad-e-kavus`
+
+نکتهٔ دوم: من `check_template.py` را روی **یک** پوشه اجرا می‌کردم و پاس می‌شد؛ ولی build-gates روی کامیت main همهٔ فایل‌های تغییریافته را با هم چک می‌کند و همان تابع را با نسخهٔ کامل اجرا می‌کند. **همیشه پیش از push، هر دو پوشه را با هم بده:**
+
+```bash
+python3 tools/wp-agent/replace_src/check_template.py \
+  tools/wp-agent/outbox/20261117-replace-<a> tools/wp-agent/outbox/20261117-replace-<b>
+```
+
 ## الگو برای ۳۴ شهرستان بعدی
 
 1. `replace_src/data/<slug>.json` بساز — `id`, `slug`, `name`, `tagline`, `neighbors_text`, `lat`, `lng`, شش بخش `intro/map/history/people/economy/stay` + لیست‌های `people_list`/`economy_list`/`stay_list`، `sources`، `meta`.
