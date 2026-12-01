@@ -189,8 +189,7 @@ function sa_tarin_ha_people() {
 			'born'       => '۱۳۷۱',
 			'died'       => '',
 			'honor'      => '<b>اولین دروازه‌بان تاریخ آسیا</b> که مرد سال فوتبال قاره شد — و تنها ایرانیِ این عنوان پس از ۲۲ سال.',
-			'source'     => 'ورزش سه',
-			'source_url' => 'https://www.varzesh3.ir/',
+			'source'     => 'https://www.varzesh3.ir/',
 			'certainty'  => '',
 		),
 		array(
@@ -202,8 +201,9 @@ function sa_tarin_ha_people() {
 			'born'       => '۱۳۰۹',
 			'died'       => '۱۳۴۶',
 			'honor'      => 'جهان‌پهلوان — <b>تنها کشتی‌گیر ایرانی</b> که هم طلای المپیک دارد و هم نقرهٔ آن.',
-			'source'     => 'ویکی‌پدیای فارسی',
-			'source_url' => 'https://fa.wikipedia.org/wiki/غلامرضا_تختی',
+			// دو منبع: ویکی‌پدیا کنار گذاشته می‌شود، منبع غیر‌ویکی می‌ماند.
+			'source'     => 'https://fa.wikipedia.org/wiki/غلامرضا_تختی',
+			'source_alt' => 'https://www.irna.ir/',
 			'certainty'  => '',
 		),
 	);
@@ -284,3 +284,141 @@ function sa_tarin_ha_host( $url ) {
 	$path = is_string( $path ) ? rtrim( $path, '/' ) : '';
 	return $host . $path;
 }
+
+/**
+ * آیا این نشانی ویکی‌پدیا است؟
+ *
+ * @param string $url نشانی.
+ * @return bool
+ */
+function sa_tarin_ha_is_wiki( $url ) {
+	$host = (string) wp_parse_url( (string) $url, PHP_URL_HOST );
+	return false !== strpos( strtolower( $host ), 'wikipedia.org' );
+}
+
+/**
+ * نشانی منبعِ برگزیده برای یک چهره.
+ *
+ * قاعدهٔ مالک: «اگر دو منبع که یک خبر را تأیید کردند، یکی را نام ببر» و
+ * «ویکی‌پدیا فقط وقتی که تنها منبع است». پس اگر منبع دومی هست و یکی از آن دو
+ * ویکی‌پدیاست، غیرِویکی برنده است.
+ *
+ * @param array $person رکورد چهره.
+ * @return string نشانی منبع یا رشتهٔ خالی.
+ */
+function sa_tarin_ha_source( $person ) {
+	$first  = isset( $person['source'] ) ? trim( (string) $person['source'] ) : '';
+	$second = isset( $person['source_alt'] ) ? trim( (string) $person['source_alt'] ) : '';
+
+	if ( '' === $first && '' === $second ) {
+		return '';
+	}
+	if ( '' === $second ) {
+		return $first; // تنها یک منبع؛ اگر ویکی‌پدیا باشد، همان می‌ماند.
+	}
+	if ( '' === $first ) {
+		return $second;
+	}
+	// هر دو موجود: غیرِویکی را بردار.
+	if ( sa_tarin_ha_is_wiki( $first ) && ! sa_tarin_ha_is_wiki( $second ) ) {
+		return $second;
+	}
+	return $first;
+}
+
+/**
+ * نشانی صفحهٔ «ترین‌های سرزمین آریان» — فقط اگر منتشر شده باشد.
+ *
+ * @return string نشانی کامل یا رشتهٔ خالی.
+ */
+function sa_tarin_ha_page_url() {
+	$ids = (array) get_option( 'sa_default_pages', array() );
+	$candidates = array();
+
+	if ( ! empty( $ids['tarin-ha'] ) ) {
+		$candidates[] = (int) $ids['tarin-ha'];
+	}
+	$page = get_page_by_path( 'tarin-ha' );
+	if ( $page ) {
+		$candidates[] = (int) $page->ID;
+	}
+
+	foreach ( $candidates as $id ) {
+		$post = get_post( $id );
+		if ( $post && 'page' === $post->post_type && 'publish' === $post->post_status ) {
+			return (string) get_permalink( $post );
+		}
+	}
+	return '';
+}
+
+/**
+ * شمار کل چهره‌ها.
+ *
+ * @return int
+ */
+function sa_tarin_ha_total() {
+	$data = sa_tarin_ha_grouped();
+	$n    = 0;
+	foreach ( $data['grouped'] as $cities ) {
+		foreach ( $cities as $list ) {
+			$n += count( $list );
+		}
+	}
+	return $n;
+}
+
+/**
+ * چند چهره برای پیش‌نمایشِ کادر ورودی صفحهٔ اول.
+ *
+ * از هر حوزه یک نفر، تا پیش‌نمایش رنگارنگ شود و همه‌اش فوتبال نباشد.
+ *
+ * @param int $limit تعداد.
+ * @return array<int,array<string,string>>
+ */
+function sa_tarin_ha_home_preview( $limit = 3 ) {
+	$data  = sa_tarin_ha_grouped();
+	$picks = array();
+	$seen  = array();
+
+	foreach ( $data['grouped'] as $cities ) {
+		foreach ( $cities as $list ) {
+			foreach ( $list as $person ) {
+				$theme = isset( $person['theme'] ) ? (string) $person['theme'] : '';
+				if ( isset( $seen[ $theme ] ) ) {
+					continue;
+				}
+				$seen[ $theme ] = true;
+				$picks[]        = $person;
+				if ( count( $picks ) >= (int) $limit ) {
+					return $picks;
+				}
+			}
+		}
+	}
+	return $picks;
+}
+
+/**
+ * بارگذاری CSS صفحهٔ «ترین‌ها» و کادر ورودیِ صفحهٔ اول.
+ *
+ * v2.34.0: صفحه از هدر و فوتر سایت استفاده می‌کند، پس استایل قالب سرِ جایش
+ * می‌ماند؛ فقط فایل خودمان اضافه می‌شود.
+ */
+function sa_tarin_ha_assets() {
+	if ( ! sa_tarin_ha_enabled() ) {
+		return;
+	}
+	$is_tarin = is_page_template( 'template-tarin-ha.php' ) || is_page( 'tarin-ha' );
+	$is_front = is_front_page() || is_home();
+
+	if ( ! $is_tarin && ! $is_front ) {
+		return;
+	}
+
+	$css = get_stylesheet_directory() . '/assets/css/tarin-ha.css';
+	$ver = is_readable( $css ) ? (string) filemtime( $css ) : SA_CHILD_VERSION;
+
+	wp_enqueue_style( 'sa-tarin-ha', get_stylesheet_directory_uri() . '/assets/css/tarin-ha.css', array(), $ver );
+}
+add_action( 'wp_enqueue_scripts', 'sa_tarin_ha_assets', 26 );

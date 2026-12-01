@@ -45,6 +45,13 @@ $sa_contrib   = sa_2026_contrib_url();
  * published, never to a guessed URL.
  */
 $sa_dash = function_exists( 'sa_dashboard_page_url' ) ? sa_dashboard_page_url() : '';
+/*
+ * v2.34.0 (دستور مالک): ورودیِ مستقیم و پیش‌نمایش‌دارِ «ترین‌های سرزمین آریان»
+ * در صفحهٔ اول، بالای داشبورد. نشانی از خودِ برگه می‌آید، نه حدس؛ اگر برگه
+ * منتشر نشده باشد، کادر ساخته نمی‌شود.
+ */
+$sa_tarin = function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : '';
+$sa_tarin_preview = function_exists( 'sa_tarin_ha_home_preview' ) ? sa_tarin_ha_home_preview( 3 ) : array();
 $sa_dash_provinces = function_exists( 'sa_2026_count' ) ? (int) sa_2026_count( 'province' ) : 0;
 $sa_dash_counties  = function_exists( 'sa_counties' ) ? count( (array) sa_counties() ) : 0;
 
@@ -127,6 +134,48 @@ foreach ( get_posts(
 		</div>
 
 	</section>
+
+	<?php if ( '' !== $sa_tarin ) : ?>
+	<section id="tarin-section" aria-labelledby="tarin-heading" class="scroll-mt-24">
+		<a class="sa-tarin-hero" href="<?php echo esc_url( $sa_tarin ); ?>">
+			<span class="sa-tarin-hero__glyph" aria-hidden="true">
+				<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.2">
+					<circle cx="50" cy="50" r="33"/>
+					<path d="M50 31l14 10-5 17H41l-5-17z" fill="currentColor" fill-opacity=".5" stroke="none"/>
+					<path d="M50 17v14M83 50H69M17 50h14M50 83V69"/>
+				</svg>
+			</span>
+
+			<span class="sa-tarin-hero__label">شناسنامهٔ چهره‌ها</span>
+			<h2 id="tarin-heading" class="sa-tarin-hero__title">ترین‌های سرزمین آریان</h2>
+			<p class="sa-tarin-hero__lead">
+				چهره‌های نامدار ایران، استان به استان و شهرستان به شهرستان. هر کارت یک شناسنامهٔ کوتاه است: زادگاهِ لینک‌شده، سال تولد، و آن یک چیزی که او را «ترین» کرد.
+			</p>
+
+			<?php if ( ! empty( $sa_tarin_preview ) ) : ?>
+			<span class="sa-tarin-hero__preview" aria-hidden="true">
+				<?php foreach ( $sa_tarin_preview as $sa_tp ) : ?>
+				<span class="sa-tarin-mini sa-tarin-mini--<?php echo esc_attr( $sa_tp['theme'] ); ?>">
+					<span class="sa-tarin-mini__name"><?php echo esc_html( $sa_tp['name'] ); ?></span>
+					<span class="sa-tarin-mini__city"><?php echo esc_html( $sa_tp['city'] ); ?></span>
+				</span>
+				<?php endforeach; ?>
+			</span>
+			<?php endif; ?>
+
+			<span class="sa-tarin-hero__meta">
+				<li><?php echo esc_html( function_exists( 'sa_tarin_ha_fa_num' ) ? sa_tarin_ha_fa_num( (string) ( function_exists( 'sa_tarin_ha_total' ) ? sa_tarin_ha_total() : 0 ) ) : '۰' ); ?> چهره</li>
+				<li>گروه‌بندی استانی</li>
+				<li>کارت شناسنامه</li>
+			</span>
+
+			<span class="sa-tarin-hero__cta">
+				ورود به «ترین‌ها»
+				<span aria-hidden="true">←</span>
+			</span>
+		</a>
+	</section>
+	<?php endif; ?>
 
 	<section id="dashboard-section" aria-labelledby="dashboard-heading" class="scroll-mt-24">
 		<div class="sa-dashcard bg-petrol text-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-floating relative overflow-hidden grid-pattern">

@@ -378,15 +378,26 @@ function sa_dashboard_assets() {
 	if ( ! sa_dashboard_enabled() || ! ( is_page_template( 'template-dashboard.php' ) || is_page( 'dashboard' ) ) ) {
 		return;
 	}
-	// داشبورد به ظاهر سایت نیاز ندارد؛ برای سنگینی و نشت سبک‌ها، آن‌ها را بازمی‌کنیم.
-	foreach ( array( 'sarzaminaryan-child', 'sarzaminaryan-style', 'sarzaminaryan-main', 'sarzaminaryan-fonts', 'sa-2026' ) as $sa_handle ) {
-		if ( function_exists( 'wp_dequeue_style' ) ) {
-			wp_dequeue_style( $sa_handle );
+	/*
+	 * v2.34.0 (دستور مالک): داشبورد دیگر تمام‌قالبی نیست — هدر و فوتر سایت را
+	 * دارد. پس سبکِ سایت را دیگر بازنمی‌کنیم؛ اگر برش داریم، هدر/فوتر بی‌استایل
+	 * می‌مانند. کلاس `sa-dash--framed` روی <body> می‌گوید پوستهٔ مستقل داخلِ
+	 * <main> است و نباید تمام‌صفحه بشود.
+	 *
+	 * حالت قبلی با ثابت `SA_DASHBOARD_STANDALONE` هنوز در دسترس است.
+	 */
+	$sa_standalone = defined( 'SA_DASHBOARD_STANDALONE' ) ? (bool) SA_DASHBOARD_STANDALONE : false;
+
+	if ( $sa_standalone ) {
+		foreach ( array( 'sarzaminaryan-child', 'sarzaminaryan-style', 'sarzaminaryan-main', 'sarzaminaryan-fonts', 'sa-2026' ) as $sa_handle ) {
+			if ( function_exists( 'wp_dequeue_style' ) ) {
+				wp_dequeue_style( $sa_handle );
+			}
 		}
-	}
-	foreach ( array( 'sarzaminaryan-child', 'sarzaminaryan-main', 'sa-2026' ) as $sa_handle ) {
-		if ( function_exists( 'wp_dequeue_script' ) ) {
-			wp_dequeue_script( $sa_handle );
+		foreach ( array( 'sarzaminaryan-child', 'sarzaminaryan-main', 'sa-2026' ) as $sa_handle ) {
+			if ( function_exists( 'wp_dequeue_script' ) ) {
+				wp_dequeue_script( $sa_handle );
+			}
 		}
 	}
 	wp_enqueue_style( 'sa-dashboard', SA_CHILD_URI . 'assets/css/dashboard.css', array(), SA_CHILD_VERSION );

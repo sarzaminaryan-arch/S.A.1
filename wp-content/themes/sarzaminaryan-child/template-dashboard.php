@@ -3,9 +3,13 @@
  * Template Name: داشبورد جامع گردشگری ایران
  * Template Post Type: page
  *
- * داشبورد مستقل «سرزمین آریان» — بدون هیچ وابستگی به ظاهر سایت (هدر/فوتر سایت حذف
- * شده‌اند). پوستهٔ اختصاصی با دو تم روشن/تیره، کارت‌های گرادیانی پاستلی و عمق
- * سه‌بعدی (الهام از داشبوردهای مدرن HR)، ارقام فارسی و دادهٔ ملی.
+ * داشبورد «سرزمین آریان» — پوستهٔ اختصاصی با دو تم روشن/تیره، کارت‌های گرادیانی
+ * پاستلی و عمق سه‌بعدی (الهام از داشبوردهای مدرن HR)، ارقام فارسی و دادهٔ ملی.
+ *
+ * v2.34.0 (دستور مالک): صفحه دیگر تمام‌قالبی نیست — هدر و فوتر خودِ سایت را
+ * دارد. پوستهٔ داشبورد داخل <main> می‌نشیند و همان wrapper های قبلی را نگه
+ * می‌دارد تا dashboard.js دست‌نخورده کار کند. حالت تمام‌قالبیِ قدیمی با ثابت
+ * `SA_DASHBOARD_STANDALONE` در دسترس است.
  *
  * @package Sarzaminaryan_Child
  */
@@ -15,52 +19,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! function_exists( 'sa_dashboard_enabled' ) || ! sa_dashboard_enabled() ) {
+	get_header();
 	?>
-<!doctype html>
-<html lang="fa" dir="rtl" data-theme="dark">
-<head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="theme-color" content="#0c1424">
-	<title><?php echo esc_html( get_the_title() ? get_the_title() : 'داشبورد جامع گردشگری ایران' ); ?></title>
-	<?php wp_head(); ?>
-</head>
-<body class="sa-dash-standalone">
-	<main id="primary" class="site-main" dir="rtl" style="padding:3rem 1.5rem;font-family:'Yekan',Vazirmatn,Tahoma,sans-serif;background:#0c1424;color:#f4f0e4;min-height:100vh;min-height:100dvh" tabindex="-1">
+	<main id="primary" class="site-main" tabindex="-1" style="padding:3rem 1.5rem;max-width:900px;margin:0 auto">
 		<p>داشبورد در حال حاضر غیرفعال است.</p>
 	</main>
-	<?php wp_footer(); ?>
-</body>
-</html>
 	<?php
+	get_footer();
 	return;
 }
 
 $sa_dash_data = sa_dashboard_dataset();
 $sa_dash_json = wp_json_encode( $sa_dash_data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP );
 $sa_dash_title = get_the_title() ? get_the_title() : 'داشبورد جامع گردشگری ایران';
+
+get_header();
 ?>
-<!doctype html>
-<html lang="fa" dir="rtl" data-theme="dark">
-<head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="theme-color" content="#0c1424">
-	<title><?php echo esc_html( $sa_dash_title ); ?> — سرزمین آریان</title>
-	<meta name="description" content="نقشهٔ تعاملی دومرحله‌ای ایران: ۳۱ استان، ۴۸۳ شهرستان، جمعیت و مساحت رسمی ۱۳۹۵، جاذبه‌های شاخص و شناسنامهٔ کامل استان‌ها و شهرستان‌ها.">
-	<script>
-		( function () {
-			try {
-				var t = window.localStorage.getItem( 'sa-dash-theme' );
-				if ( t === 'light' || t === 'dark' ) {
-					document.documentElement.setAttribute( 'data-theme', t );
-				}
-			} catch ( e ) {}
-		} )();
-	</script>
-	<?php wp_head(); ?>
-</head>
-<body class="sa-dash-standalone">
+<main id="primary" class="sa-dash-page" tabindex="-1">
 <div class="sa-app-viewport" id="sa-app-viewport">
 <div class="sa-app" id="sa-app">
 
@@ -362,6 +337,6 @@ $sa_dash_title = get_the_title() ? get_the_title() : 'داشبورد جامع گ
 </div>
 </div>
 <script type="application/json" id="sa-dash-data"><?php echo $sa_dash_json; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode ?></script>
-<?php wp_footer(); ?>
-</body>
-</html>
+</main>
+<?php
+get_footer();

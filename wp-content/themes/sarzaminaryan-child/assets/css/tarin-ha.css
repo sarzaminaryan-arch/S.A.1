@@ -1,15 +1,23 @@
 /**
  * ترین‌های سرزمین آریان — استایل کارت شناسنامه.
  *
- * قاعدهٔ مالک: ریسپانسیو یعنی کل کارت، نه فقط گرید. نام، اعداد، لینک شهر،
- * منبع و باکس لینک همه باید در ۳۲۰px هم بشکنند و خوانده شوند.
+ * بازنگری سوم (۲.۳۴.۰) بر پایهٔ دستورهای مالک:
+ *   • رنگ پاستیلی در «زمینه»ی کارت — نه فقط یک نوار باریک گوشه.
+ *   • هر بخش کارت با یک خط تیره از بخش بعد جدا می‌شود.
+ *   • سایهٔ عمیق دور کارت‌ها.
+ *   • هیچ متن فارسی در بخش منبع — فقط باکس لینک.
+ *   • همهٔ برچسب‌های گوشه (فوتبال، کشتی آزاد…) قرمزِ سایت.
+ *   • زادگاه بولد و با کاورِ رنگی.
+ *   • صفحه هدر و فوترِ خودِ سایت را دارد.
+ *
+ * قاعدهٔ مالک هنوز پابرجاست: ریسپانسیو یعنی کل کارت، نه فقط گرید.
  *
  * @package Sarzaminaryan_Child
- * @since   2.33.0
+ * @since   2.34.0
  */
 
-/* ================= توکن‌ها ================= */
-.sa-tarin {
+/* ================= توکن‌ها — هم‌خانوادهٔ پالت سایت ================= */
+.sa-tarin-wrap {
 	--paper: #f4f0e6;
 	--card: #fffdf7;
 	--navy: #2a4262;
@@ -18,48 +26,34 @@
 	--src: #9aa3b2;
 	--line: rgba(42, 66, 98, .10);
 	--radius: 18px;
-	--accent: #f03f2b;
+	--accent: #f03f2b;          /* قرمز کالابریا — قرمز سایت */
+	--accent-d: #d83420;
 
-	/* پاستیل هر حوزه */
+	/* پاستیل هر حوزه — زمینهٔ کارت */
 	--fo-a: #e8f3e6; --fo-b: #bfe0b8; --fo-ink: #3f6b39;
 	--ko-a: #f6ece0; --ko-b: #e6cfae; --ko-ink: #7a5530;
 	--ci-a: #f4eaf4; --ci-b: #ddc6dd; --ci-ink: #6d4470;
 	--sc-a: #e6eff6; --sc-b: #bfd6e8; --sc-ink: #2f5878;
 	--li-a: #f7f0e4; --li-b: #e4d3b0; --li-ink: #6f5a2c;
 
-	margin: 0;
+	max-width: 1340px;
+	margin: 0 auto;
+	padding: clamp(20px, 3vw, 44px) clamp(12px, 3vw, 32px) clamp(30px, 5vw, 60px);
 	font-family: Vazirmatn, system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
-	background: var(--paper);
 	color: var(--navy-d);
 	line-height: 1.75;
-	padding: clamp(14px, 3vw, 40px) clamp(12px, 3vw, 32px) 0;
 	overflow-x: hidden;
 	font-feature-settings: "ss02";
 }
 
-.sa-tarin *,
-.sa-tarin *::before,
-.sa-tarin *::after { box-sizing: border-box; }
+.sa-tarin-wrap *,
+.sa-tarin-wrap *::before,
+.sa-tarin-wrap *::after { box-sizing: border-box; }
 
-.sa-tarin a { color: inherit; text-decoration: none; }
-
-/* ================= پرش دسترس‌پذیری ================= */
-.sa-tarin__skip {
-	position: absolute;
-	inset-block-start: -100px;
-	inset-inline-start: 8px;
-	z-index: 50;
-	background: var(--navy);
-	color: #fff;
-	padding: .6em 1.2em;
-	border-radius: 8px;
-	font-size: .85rem;
-	transition: inset-block-start .2s;
-}
-.sa-tarin__skip:focus { inset-block-start: 8px; }
+.sa-tarin-wrap a { text-decoration: none; }
 
 /* ================= سرصفحه ================= */
-.th-head { max-width: 1340px; margin: 0 auto clamp(18px, 3vw, 32px); }
+.th-head { margin: 0 0 clamp(18px, 3vw, 32px); }
 
 .th-head h1 {
 	font-size: clamp(1.35rem, 4vw, 2.4rem);
@@ -67,6 +61,7 @@
 	letter-spacing: -.02em;
 	line-height: 1.35;
 	margin: 0;
+	color: var(--navy-d);
 }
 .th-head h1::after {
 	content: '';
@@ -109,17 +104,13 @@
 	gap: .45em;
 	transition: background .18s, color .18s, border-color .18s, transform .18s;
 }
-.th-chip:hover { transform: translateY(-1px); }
+.th-chip:hover { transform: translateY(-1px); border-color: rgba(240, 63, 43, .35); }
 .th-chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
 .th-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.th-chip__n {
-	font-size: .85em;
-	opacity: .6;
-	font-variant-numeric: tabular-nums;
-}
+.th-chip__n { font-size: .85em; opacity: .6; font-variant-numeric: tabular-nums; }
 
 /* ================= گروه استان / شهرستان ================= */
-.th-wrap { max-width: 1340px; margin: 0 auto; }
+.th-wrap { max-width: 100%; }
 .th-empty { color: var(--muted); font-size: .9rem; }
 
 .th-prov { margin-block-start: clamp(20px, 3vw, 34px); }
@@ -141,14 +132,14 @@
 .th-prov__plain { color: var(--navy); }
 .th-count { font-size: .72rem; font-weight: 400; color: var(--muted); }
 
-.th-county { margin-block-end: 16px; }
+.th-county { margin-block-end: 18px; }
 .th-county__h {
 	font-size: clamp(.73rem, 1.9vw, .82rem);
 	color: var(--muted);
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	margin-block: 0 8px;
+	margin-block: 0 10px;
 	font-weight: 400;
 }
 .th-county__h::after {
@@ -161,9 +152,9 @@
 /* ================= گرید ================= */
 .th-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 268px), 1fr));
-	gap: 10px;
-	align-items: start;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 272px), 1fr));
+	gap: 12px;                 /* فاصلهٔ کم */
+	align-items: stretch;
 }
 
 /* ================= کارت ================= */
@@ -171,68 +162,76 @@
 	container-type: inline-size;
 	position: relative;
 	overflow: hidden;
-	background: var(--card);
-	border: 1px solid var(--line);
+	border: 1px solid rgba(42, 66, 98, .08);
 	border-radius: var(--radius);
-	padding: 14px 15px 12px;
+	padding: 15px 16px 13px;
 	display: flex;
 	flex-direction: column;
-	gap: 9px;
+	gap: 0;                    /* فاصله را خط‌های تیره می‌سازند */
 	transition: transform .2s, box-shadow .2s, border-color .2s;
 	isolation: isolate;
 	min-width: 0;
+
+	/* پاستیل در «زمینه»ی کارت */
+	background: linear-gradient(165deg, var(--c-a) 0%, var(--card) 74%);
+
+	/* سایهٔ عمیق دور کارت */
+	box-shadow:
+		0 2px 4px -1px rgba(30, 47, 71, .10),
+		0 14px 30px -14px rgba(30, 47, 71, .34),
+		0 30px 60px -34px rgba(30, 47, 71, .28);
 }
 .th-card:hover {
-	transform: translateY(-2px);
-	box-shadow: 0 10px 26px -14px rgba(30, 47, 71, .4);
+	transform: translateY(-3px);
+	box-shadow:
+		0 3px 6px -1px rgba(30, 47, 71, .12),
+		0 20px 40px -16px rgba(30, 47, 71, .42),
+		0 40px 80px -40px rgba(30, 47, 71, .34);
 }
 
 /* نماد زمینه — خیلی محو */
 .th-card__glyph {
 	position: absolute;
-	inset-block-start: -14px;
-	inset-inline-start: -10px;
-	width: 110px;
-	height: 110px;
-	opacity: .10;
+	inset-block-start: -16px;
+	inset-inline-start: -12px;
+	width: 118px;
+	height: 118px;
+	opacity: .13;
 	z-index: -1;
 	pointer-events: none;
+	color: var(--c-glyph);
 }
 .th-card__glyph svg { width: 100%; height: 100%; display: block; }
 
 /* رنگ پاستیل حوزه */
-.th-card--football    { --c-a: var(--fo-a); --c-b: var(--fo-b); --c-ink: var(--fo-ink); --c-glyph: #3f6b39; }
-.th-card--wrestling   { --c-a: var(--ko-a); --c-b: var(--ko-b); --c-ink: var(--ko-ink); --c-glyph: #7a5530; }
-.th-card--cinema      { --c-a: var(--ci-a); --c-b: var(--ci-b); --c-ink: var(--ci-ink); --c-glyph: #6d4470; }
-.th-card--science     { --c-a: var(--sc-a); --c-b: var(--sc-b); --c-ink: var(--sc-ink); --c-glyph: #2f5878; }
-.th-card--literature  { --c-a: var(--li-a); --c-b: var(--li-b); --c-ink: var(--li-ink); --c-glyph: #6f5a2c; }
+.th-card--football   { --c-a: var(--fo-a); --c-b: var(--fo-b); --c-ink: var(--fo-ink); --c-glyph: #3f6b39; }
+.th-card--wrestling  { --c-a: var(--ko-a); --c-b: var(--ko-b); --c-ink: var(--ko-ink); --c-glyph: #7a5530; }
+.th-card--cinema     { --c-a: var(--ci-a); --c-b: var(--ci-b); --c-ink: var(--ci-ink); --c-glyph: #6d4470; }
+.th-card--science    { --c-a: var(--sc-a); --c-b: var(--sc-b); --c-ink: var(--sc-ink); --c-glyph: #2f5878; }
+.th-card--literature { --c-a: var(--li-a); --c-b: var(--li-b); --c-ink: var(--li-ink); --c-glyph: #6f5a2c; }
 
-.th-card::before {
-	content: '';
-	position: absolute;
-	inset: 0;
-	z-index: -2;
-	background: linear-gradient(150deg, var(--c-a) 0%, transparent 62%);
-}
+/* نوار نازک بالای کارت — همان پاستیل، پررنگ‌تر */
 .th-card::after {
 	content: '';
 	position: absolute;
 	inset-block-start: 0;
 	inset-inline: 0;
 	height: 3px;
-	background: linear-gradient(90deg, var(--c-b), transparent);
+	background: linear-gradient(90deg, var(--c-b), transparent 78%);
 }
 
-/* سرِ کارت */
+/* ================= بخش‌های کارت — هر بخش با خط تیره ================= */
 .th-card__top {
 	display: flex;
 	align-items: flex-start;
 	gap: 8px;
 	justify-content: space-between;
 	flex-wrap: wrap;
+	padding-block-end: 9px;
+	border-block-end: 1px dashed rgba(42, 66, 98, .16);
 }
 .th-name {
-	font-size: clamp(.95rem, 2.4vw, 1.05rem);
+	font-size: clamp(.98rem, 2.4vw, 1.08rem);
 	font-weight: 700;
 	line-height: 1.4;
 	color: var(--navy-d);
@@ -240,18 +239,22 @@
 	min-width: 0;
 	margin: 0;
 }
+
+/* برچسب گوشه — همه قرمزِ سایت */
 .th-field {
 	flex: 0 0 auto;
 	font-size: .63rem;
 	font-weight: 700;
-	padding: .22em .7em;
+	padding: .24em .72em;
 	border-radius: 999px;
 	white-space: nowrap;
-	background: var(--c-b);
-	color: var(--c-ink);
+	background: var(--accent);
+	color: #fff;
+	letter-spacing: .01em;
+	box-shadow: 0 2px 6px -2px rgba(240, 63, 43, .55);
 }
 
-/* سطرهای داده — هر کدام شرطی */
+/* سطرهای داده */
 .th-row {
 	display: flex;
 	flex-wrap: wrap;
@@ -260,84 +263,87 @@
 	font-size: .78rem;
 	color: var(--muted);
 	min-width: 0;
+	padding-block: 8px;
+	border-block-end: 1px dashed rgba(42, 66, 98, .16);
 }
+.th-row--birth { gap: 5px 7px; }
 .th-row__k { font-size: .66rem; color: var(--src); flex: 0 0 auto; }
 
+/* سال‌ها — بدون برچسب، فقط عدد */
 .th-years {
 	font-variant-numeric: tabular-nums;
 	font-weight: 700;
 	color: var(--c-ink);
 	letter-spacing: .01em;
 	white-space: nowrap;
+	font-size: .84rem;
 }
 
+/* زادگاه — بولد و با کاورِ رنگی */
 .th-birth {
+	display: inline-block;
+	font-size: .84rem;
 	font-weight: 700;
-	font-size: .88rem;
-	color: var(--navy);
-	border-block-end: 2px solid rgba(240, 63, 43, .45);
-	padding-block-end: 1px;
+	line-height: 1.5;
+	padding: .1em .55em;
+	border-radius: 7px;
+	color: var(--navy-d);
+	background: var(--c-b);
+	/* کاور رنگی: نوار پایینی قرمز سایت */
+	box-shadow: inset 0 -2px 0 0 var(--accent);
 	overflow-wrap: anywhere;
 	min-width: 0;
+	transition: background .18s, color .18s;
 }
-a.th-birth:hover { color: #d83420; border-block-end-color: var(--accent); }
+a.th-birth:hover {
+	background: var(--accent);
+	color: #fff;
+	box-shadow: inset 0 -2px 0 0 var(--accent-d);
+}
+.th-birth--plain { cursor: default; }
 
 .th-prov-link {
 	color: var(--navy);
-	opacity: .75;
-	border-block-end: 1px dotted rgba(42, 66, 98, .4);
+	opacity: .78;
+	border-block-end: 1px dotted rgba(42, 66, 98, .42);
 	overflow-wrap: anywhere;
+	font-size: .79rem;
 }
-a.th-prov-link:hover { opacity: 1; }
-.th-prov-link--plain, .th-birth--plain { cursor: default; }
+a.th-prov-link:hover { opacity: 1; border-block-end-color: var(--accent); }
+.th-prov-link--plain { cursor: default; }
 
-.th-sep { color: var(--src); font-size: .7rem; }
+.th-sep { color: var(--src); font-size: .72rem; }
 
 /* «ترین» */
 .th-honor {
 	font-size: .79rem;
-	line-height: 1.6;
+	line-height: 1.65;
 	color: var(--navy-d);
 	overflow-wrap: anywhere;
 	margin: 0;
+	padding-block: 9px;
+	border-block-end: 1px dashed rgba(42, 66, 98, .16);
 }
 .th-honor b { color: var(--c-ink); font-weight: 700; }
 
-/* ================= منبع — خیلی ریز، طوسی، پایین کارت ================= */
+/* ================= منبع — فقط باکس لینک، بدون هیچ متن فارسی ================= */
 .th-src {
 	margin-block: auto 0;
 	margin-inline: 0;
-	padding-block-start: 8px;
-	border-block-start: 1px dashed rgba(42, 66, 98, .10);
+	padding-block-start: 9px;
 	font-size: .6rem;
-	line-height: 1.5;
-	color: var(--src);
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 3px 5px;
+	line-height: 1.45;
 	min-width: 0;
 }
-.th-src__k { flex: 0 0 auto; }
-.th-src__name {
-	color: var(--muted);
-	flex: 0 1 auto;
-	overflow-wrap: anywhere;
-	min-width: 0;
-}
-
-/* باکس لینک — تا لینک بلند ظاهر کارت را خراب نکند */
 .th-src__box {
 	display: block;
-	flex: 1 1 100%;
+	width: 100%;
 	min-width: 0;
 	max-width: 100%;
-	padding: 2px 6px;
-	background: rgba(42, 66, 98, .035);
-	border: 1px solid rgba(42, 66, 98, .07);
-	border-radius: 6px;
-	font-size: .55rem;
-	line-height: 1.45;
+	padding: 3px 7px;
+	background: rgba(42, 66, 98, .045);
+	border: 1px solid rgba(42, 66, 98, .09);
+	border-radius: 7px;
 	overflow: hidden;
 }
 .th-src__box a {
@@ -345,77 +351,184 @@ a.th-prov-link:hover { opacity: 1; }
 	color: var(--src);
 	text-decoration: underline;
 	text-underline-offset: 2px;
-	text-decoration-color: rgba(154, 163, 178, .5);
+	text-decoration-color: rgba(154, 163, 178, .55);
 	overflow-wrap: anywhere;
 	word-break: break-all;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	direction: ltr;
+	text-align: left;
+	font-size: .58rem;
 }
 .th-src__box a:hover { color: var(--navy); text-decoration-color: var(--accent); }
 
-/* ================= فوتر صفحه ================= */
-.th-foot {
-	max-width: 1340px;
-	margin: clamp(36px, 6vw, 64px) auto 0;
-	padding: 18px 0 30px;
-	border-block-start: 1px solid var(--line);
-}
-.th-foot h2 {
-	font-size: .72rem;
-	font-weight: 700;
-	color: var(--muted);
-	margin-block: 0 8px;
-	letter-spacing: .02em;
-}
-.th-foot ol {
-	list-style: none;
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-	margin: 0;
-	padding: 0;
-}
-.th-foot li {
-	font-size: .6rem;
-	line-height: 1.6;
-	color: var(--src);
-	overflow-wrap: anywhere;
-	word-break: break-word;
-}
-.th-foot a {
-	color: inherit;
-	text-decoration: underline;
-	text-underline-offset: 2px;
-}
-
 /* ================= ریسپانسیو — کل کارت، نه فقط گرید ================= */
 @container (max-width: 250px) {
-	.th-card { padding: 12px 12px 10px; gap: 8px; }
-	.th-name { font-size: .9rem; }
-	.th-field { font-size: .58rem; padding: .18em .55em; }
-	.th-honor { font-size: .74rem; }
-	.th-birth { font-size: .82rem; }
-	.th-row { font-size: .74rem; }
-	.th-src { font-size: .56rem; }
-	.th-src__box { font-size: .52rem; }
+	.th-card { padding: 13px 13px 11px; border-radius: 15px; }
+	.th-name { font-size: .92rem; }
+	.th-field { font-size: .58rem; padding: .2em .58em; }
+	.th-honor { font-size: .74rem; line-height: 1.6; }
+	.th-birth { font-size: .79rem; }
+	.th-prov-link { font-size: .74rem; }
+	.th-years { font-size: .79rem; }
+	.th-src__box a { font-size: .54rem; }
 }
 
-@container (max-width: 200px) {
+@container (max-width: 210px) {
 	.th-card__top { gap: 5px; }
-	.th-name { font-size: .84rem; }
-	.th-honor { font-size: .7rem; line-height: 1.55; }
-	.th-row__k { display: none; }   /* برچسب حذف، خودِ داده می‌ماند */
-	.th-src { font-size: .53rem; }
+	.th-name { font-size: .86rem; }
+	.th-honor { font-size: .71rem; line-height: 1.55; }
+	.th-birth { font-size: .75rem; padding: .08em .42em; }
+	.th-src__box a { font-size: .5rem; }
 }
 
-@media (max-width: 420px) {
-	.th-grid { grid-template-columns: 1fr; gap: 9px; }
-	.th-card__glyph { width: 88px; height: 88px; opacity: .09; }
+@media (max-width: 480px) {
+	.th-grid { grid-template-columns: 1fr; gap: 11px; }
+	.th-card__glyph { width: 96px; height: 96px; opacity: .11; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.sa-tarin *,
-	.sa-tarin *::before,
-	.sa-tarin *::after {
+	.sa-tarin-wrap *,
+	.sa-tarin-wrap *::before,
+	.sa-tarin-wrap *::after {
 		transition: none !important;
 		animation: none !important;
 	}
+}
+
+/* ================= کارت ورودی صفحهٔ اول ================= */
+.sa-tarin-hero {
+	display: block;
+	position: relative;
+	overflow: hidden;
+	border-radius: 22px;
+	padding: clamp(18px, 2.6vw, 28px);
+	text-decoration: none;
+	color: var(--navy-d);
+	background:
+		radial-gradient(120% 120% at 100% 0%, #e8f3e6 0%, transparent 55%),
+		radial-gradient(120% 120% at 0% 100%, #f6ece0 0%, transparent 55%),
+		#fffdf7;
+	border: 1px solid rgba(42, 66, 98, .10);
+	box-shadow:
+		0 2px 5px -1px rgba(30, 47, 71, .09),
+		0 16px 34px -16px rgba(30, 47, 71, .3),
+		0 34px 66px -38px rgba(30, 47, 71, .26);
+	transition: transform .22s, box-shadow .22s;
+	isolation: isolate;
+}
+.sa-tarin-hero:hover {
+	transform: translateY(-3px);
+	box-shadow:
+		0 3px 7px -1px rgba(30, 47, 71, .12),
+		0 22px 44px -18px rgba(30, 47, 71, .38),
+		0 46px 86px -42px rgba(30, 47, 71, .3);
+}
+.sa-tarin-hero__label {
+	display: inline-block;
+	font-size: .62rem;
+	font-weight: 700;
+	letter-spacing: .04em;
+	padding: .24em .78em;
+	border-radius: 999px;
+	background: #f03f2b;
+	color: #fff;
+	box-shadow: 0 2px 6px -2px rgba(240, 63, 43, .55);
+}
+.sa-tarin-hero__title {
+	font-size: clamp(1.05rem, 2.6vw, 1.5rem);
+	font-weight: 700;
+	margin-block: 10px 6px;
+	line-height: 1.4;
+}
+.sa-tarin-hero__lead {
+	font-size: clamp(.76rem, 1.8vw, .88rem);
+	color: var(--muted);
+	margin: 0;
+	line-height: 1.7;
+	max-width: 56ch;
+}
+.sa-tarin-hero__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-block-start: 14px;
+	list-style: none;
+	padding: 0;
+}
+.sa-tarin-hero__meta li {
+	font-size: .68rem;
+	font-weight: 600;
+	padding: .3em .8em;
+	border-radius: 999px;
+	background: rgba(42, 66, 98, .07);
+	color: var(--navy);
+}
+.sa-tarin-hero__cta {
+	display: inline-flex;
+	align-items: center;
+	gap: .5em;
+	margin-block-start: 16px;
+	font-size: .82rem;
+	font-weight: 700;
+	color: #fff;
+	background: #f03f2b;
+	padding: .52em 1.1em;
+	border-radius: 10px;
+	box-shadow: 0 4px 12px -4px rgba(240, 63, 43, .6);
+}
+.sa-tarin-hero__cta span[aria-hidden] { transition: transform .22s; }
+.sa-tarin-hero:hover .sa-tarin-hero__cta span[aria-hidden] { transform: translateX(-4px); }
+.sa-tarin-hero__glyph {
+	position: absolute;
+	inset-block-start: -26px;
+	inset-inline-start: -24px;
+	width: clamp(120px, 22vw, 190px);
+	height: clamp(120px, 22vw, 190px);
+	opacity: .12;
+	z-index: -1;
+	pointer-events: none;
+	color: #3f6b39;
+}
+.sa-tarin-hero__glyph svg { width: 100%; height: 100%; display: block; }
+
+/* سه کارت کوچک پیش‌نمایش داخل کادر ورودی */
+.sa-tarin-hero__preview {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+	margin-block-start: 16px;
+}
+.sa-tarin-mini {
+	border-radius: 12px;
+	padding: 9px 10px;
+	min-width: 0;
+	border: 1px solid rgba(42, 66, 98, .07);
+	box-shadow: 0 6px 14px -8px rgba(30, 47, 71, .35);
+}
+.sa-tarin-mini__name {
+	display: block;
+	font-size: .72rem;
+	font-weight: 700;
+	color: var(--navy-d);
+	overflow-wrap: anywhere;
+	line-height: 1.35;
+}
+.sa-tarin-mini__city {
+	display: inline-block;
+	font-size: .62rem;
+	font-weight: 700;
+	margin-block-start: 5px;
+	padding: .06em .4em;
+	border-radius: 5px;
+	background: var(--m-b);
+	color: var(--navy);
+	box-shadow: inset 0 -1.5px 0 0 #f03f2b;
+}
+.sa-tarin-mini--fo { --m-b: #bfe0b8; background: linear-gradient(165deg, #e8f3e6, #fffdf7 80%); }
+.sa-tarin-mini--ko { --m-b: #e6cfae; background: linear-gradient(165deg, #f6ece0, #fffdf7 80%); }
+.sa-tarin-mini--ci { --m-b: #ddc6dd; background: linear-gradient(165deg, #f4eaf4, #fffdf7 80%); }
+
+@media (max-width: 480px) {
+	.sa-tarin-hero__preview { grid-template-columns: 1fr; gap: 6px; }
+	.sa-tarin-mini { padding: 7px 9px; }
 }
