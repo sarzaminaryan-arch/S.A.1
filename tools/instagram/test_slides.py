@@ -68,6 +68,22 @@ def main():
         if ord(ch) not in bold:
             problems.append(('counter', 'idx / total', ch, hex(ord(ch)), 'Bold'))
 
+    # اندازهٔ خروجی‌ها هم باید استاندارد باشد
+    from PIL import Image
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'output')
+    if os.path.isdir(base):
+        for name in sorted(os.listdir(base)):
+            folder = os.path.join(base, name)
+            if not os.path.isdir(folder):
+                continue
+            for slide in range(1, 8):
+                path = os.path.join(folder, f'slide-{slide:02d}.jpg')
+                if os.path.exists(path) and Image.open(path).size != (1080, 1350):
+                    problems.append((name, f'slide-{slide:02d}', 'اندازه', Image.open(path).size, 'باید ۱۰۸۰×۱۳۵۰ باشد'))
+            story = os.path.join(folder, 'story-cover.jpg')
+            if os.path.exists(story) and Image.open(story).size != (1080, 1920):
+                problems.append((name, 'story-cover', 'اندازه', Image.open(story).size, 'باید ۱۰۸۰×۱۹۲۰ باشد'))
+
     if problems:
         print(f'FAIL — {len(problems)} نویسهٔ بدون گلیف:')
         for row in problems:

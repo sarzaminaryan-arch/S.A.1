@@ -1,291 +1,458 @@
 #!/usr/bin/env python3
-"""رندر کاروسل اینستاگرام سرزمین آریاییان — PIL، سایز ۱۰۸۰×۱۳۵۰ (۴:۵)."""
+"""رندر کاروسل اینستاگرام سرزمین آریان — PIL، ۱۰۸۰×۱۳۵۰.
+
+طراحی: گرید محو، متن بولد، کلمات کلیدی نارنجی، لوگوی برند در فوتر.
+"""
 import arabic_reshaper
 from bidi.algorithm import get_display
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-import random, textwrap, os
+import random, os, re, unicodedata
 
 W, H = 1080, 1350
 NAVY = (42, 66, 98)
 NAVY_D = (30, 47, 71)
 RED = (240, 63, 43)
+ORANGE = (232, 138, 38)        # کلمات کلیدی روی زمینهٔ تیره (کنتراست ۳٫۹)
+ORANGE_DEEP = (196, 106, 20)   # کلمات کلیدی روی زمینهٔ کرم (کنتراست ۳٫۴)
+ORANGE_FOR = {True: ORANGE, False: ORANGE_DEEP}
+GREEN = (46, 158, 122)    # جایگزین سبز
 CREAM = (244, 240, 230)
-CREAM_D = (237, 233, 221)
-GREY = (95, 107, 128)
+GREY = (120, 130, 145)
 WHITE = (255, 255, 255)
+SUB_DARK = (206, 216, 230)
+SUB_LIGHT = (92, 104, 122)
 
 FONT_BOLD = 'wp-content/themes/sarzaminaryan-child/assets/fonts/og/Vazirmatn-Bold.ttf'
 FONT_BODY = 'wp-content/themes/sarzaminaryan-child/assets/fonts/yekan/yekan.ttf'
+LOGO_LIGHT = 'wp-content/themes/sarzaminaryan-child/assets/img/logo-light-960.webp'   # برای زمینهٔ تیره
+LOGO_DARK = 'wp-content/themes/sarzaminaryan-child/assets/img/logo-dark-1200.webp'    # برای زمینهٔ روشن
+
+# کلمه‌هایی که در متن‌ها نارنجی می‌شوند (ریشه + مشتقات با نویسه‌های بی‌اثر)
+KEYWORDS = [
+    'پرباران‌ترین', 'بارش', 'میلی‌متر', 'رشت', 'بندرانزلی', 'خزر', 'تالاب',
+    'بادگیر', 'قنات', 'کویر', 'یزد', 'دولت‌آباد', 'میراث جهانی', 'یونسکو',
+    'مرتفع‌ترین', 'ارتفاع', 'متر', 'فریدون‌شهر', 'اصفهان', 'نقش‌جهان', 'زاینده‌رود',
+    'مترو', 'قطار شهری', 'شوشتر', 'گرگر', 'ساسانی', 'آبی', 'مهندسی',
+    'خلاف', 'خوراک', 'شهر خلاق', 'جمعیت', 'ثبت جهانی', 'ثبت‌جهانی', 'پاسخ', 'بلندترین',
+    'بافت تاریخی', 'بافت‌تاریخی', 'مهاجر', 'بندر', 'رکورد', 'داده‌ها', 'داده', 'جغرافیا',
+    'میراث‌جهانی', 'ثبت‌جهانی', 'شهر خلاق', 'قطار شهری',
+]
+
+
+def _norm(text):
+    """حذف نویسه‌های بی‌اثر (نیم‌فاصله، علائم) برای تطبیق کلمات کلیدی."""
+    return re.sub('[\u200c\u200f\u200e\u0640،؛:.,!?«»"\'()\-–—]', '', text).strip()
+
+
+KEYWORD_SET = {_norm(k) for k in KEYWORDS}
+KEYWORD_SET = {k for k in KEYWORD_SET if k}
+
 
 def fa(t):
     return get_display(arabic_reshaper.reshape(t))
 
+
 def font(size, bold=True):
+    # همهٔ متن‌ها بولد می‌شوند به‌جز جایی که صریحاً سطح دوم خواسته شود
     return ImageFont.truetype(FONT_BOLD if bold else FONT_BODY, size)
 
-def wrap_fa(text, max_chars):
-    """شکستن متن فارسی بر اساس کلمه (قبل از reshape)."""
+
+def is_keyword(word):
+    clean = _norm(word)
+    if not clean:
+        return False
+    if clean in KEYWORD_SET:
+        return True
+    # مشتقات کوتاه: «متروی» از «مترو»، «بارش‌ها» از «بارش»
+    return any(clean.startswith(k) and len(clean) - len(k) <= 2 for k in KEYWORD_SET if len(k) > 2)
+
+
+# ---------- شکستن خط بر اساس عرض واقعی ----------
+
+def measure(draw, text, fnt):
+    return draw.textlength(fa(text), font=fnt)
+
+
+MULTIWORD = sorted([k for k in KEYWORDS if ' ' in _norm(k)], key=len, reverse=True)
+
+
+def merge_keywords(text):
+    """کلمه‌های کلیدی چندبخشی را با نیم‌فاصله به هم می‌چسباند تا یک واحد رنگی شوند."""
+    out = text
+    for phrase in MULTIWORD:
+        pattern = re.escape(phrase).replace('\ ', '[\s\u200c]+')
+        out = re.sub(pattern, lambda m: m.group(0).replace(' ', '\u200c'), out)
+    # «علامت - علامت» را به نیم‌فاصله بدل می‌کنیم تا bidi خط تیره را وسط کلمه نگذارد
+    out = re.sub(r'(?<=[\u0600-\u06FF])[\s]*[\-–—][\s]*(?=[\u0600-\u06FF])', ' \u2013 ', out)
+    return out
+
+
+def layout(draw, text, max_w, fnt):
+    """متن را به سطرهایی می‌شکند که هر سطر در max_w جا شود.
+
+    کلمه‌های کلیدی هرگز بین دو سطر نمی‌شکنند تا رنگ نارنجی یک‌تکه بماند.
+    """
     words = text.split()
-    lines, cur = [], ''
+    lines, cur = [], []
     for w in words:
-        t = (cur + ' ' + w).strip()
-        if len(t) <= max_chars:
-            cur = t
+        trial = ' '.join(cur + [w])
+        fits = measure(draw, trial, fnt) <= max_w
+        # کلمهٔ کلیدی اگر تنها هم جا نشود، کوچک‌ترش نمی‌کنیم؛ اجازه می‌دهیم سرریز نشود
+        if fits or not cur:
+            cur.append(w)
         else:
-            if cur:
-                lines.append(cur)
-            cur = w
+            lines.append(cur)
+            cur = [w]
     if cur:
         lines.append(cur)
     return lines
 
 
-def fit_font(draw, text, max_w, start=40, min_size=22, bold=False):
-    """کوچک‌ترین قلمی که متن فارسی reshape‌شده را در عرض max_w جا می‌دهد."""
-    if not text:
-        return font(start, bold=bold)
+def fit_lines(draw, text, max_w, start, min_size, spacing, max_lines=6):
+    """بزرگ‌ترین قلمی که متن را در max_lines سطر و عرض max_w جا کند."""
+    text = merge_keywords(text)
     size = start
-    v = fa(text)
     while size > min_size:
-        f = font(size, bold=bold)
-        if draw.textlength(v, font=f) <= max_w:
-            return f
+        fnt = font(size)
+        lines = layout(draw, text, max_w, fnt)
+        over = any(measure(draw, ' '.join(l), fnt) > max_w for l in lines)
+        if not over and len(lines) <= max_lines:
+            return fnt, lines, spacing
         size -= 2
-    return font(min_size, bold=bold)
+    fnt = font(min_size)
+    return fnt, layout(draw, text, max_w, fnt), spacing
 
 
-def _latin_fit(draw, text, max_w, start=44, min_size=20):
-    """قلم خودتنظیم برای متن لاتین (بدون reshape)."""
+def draw_words(draw, x_right, y, words, fnt, base_fill, keyword_fill, spacing, align='right'):
+    """یک سطر را کلمه‌به‌کلمه می‌کشد تا کلمات کلیدی رنگ دیگری بگیرند (راست‌چین)."""
+    space = draw.textlength(' ', font=fnt)
+    widths = [draw.textlength(fa(w), font=fnt) for w in words]
+    total = sum(widths) + space * (len(words) - 1)
+    x = x_right - total if align == 'right' else x_right
+    for w, wd in zip(words, widths):
+        fill = keyword_fill if is_keyword(w) else base_fill
+        draw.text((x, y), fa(w), font=fnt, fill=fill)
+        x += wd + space
+    return total
+
+
+def draw_paragraph(draw, x_right, y, text, fill, start=46, min_size=30, spacing=16,
+                   max_w=None, max_lines=6, keyword_fill=None, center=False, dark=True):
+    """پاراگراف راست‌چین با برجسته‌سازی کلمات کلیدی."""
+    max_w = max_w or (x_right - 70)
+    if keyword_fill is None:
+        keyword_fill = ORANGE_FOR[dark]
+    text = merge_keywords(text)
+    fnt, lines, sp = fit_lines(draw, text, max_w, start, min_size, spacing, max_lines)
+    for line in lines:
+        line_w = sum(draw.textlength(fa(w), font=fnt) for w in line) + \
+                 draw.textlength(' ', font=fnt) * (len(line) - 1)
+        x = (W - line_w) / 2 if center else x_right - line_w
+        draw_words(draw, x + line_w, y, line, fnt, fill, keyword_fill, sp)
+        y += fnt.size + sp
+    return y
+
+
+# ---------- پس‌زمینه ----------
+
+def grid_bg(base, seed=7, dark=True, size=None):
+    """گرید بسیار محو + ذرات کم‌رنگ + هالهٔ نارنجی گوشه."""
+    bw, bh = size or (W, H)
+    img = Image.new('RGB', (bw, bh), base)
+    overlay = Image.new('RGBA', (bw, bh), (0, 0, 0, 0))
+    d = ImageDraw.Draw(overlay)
+    rnd = random.Random(seed)
+
+    step = 108
+    grid_col = (255, 255, 255, 12) if dark else (42, 66, 98, 16)
+    dot_col = (255, 255, 255, 26) if dark else (42, 66, 98, 34)
+
+    for x in range(0, bw, step):
+        d.line([(x, 0), (x, bh)], fill=grid_col, width=1)
+    for y in range(0, bh, step):
+        d.line([(0, y), (bw, y)], fill=grid_col, width=1)
+    for x in range(step, bw, step):
+        for y in range(step, bh, step):
+            d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=dot_col)
+
+    # ذرات کم و محو
+    for _ in range(34):
+        x, y = rnd.randint(0, bw), rnd.randint(0, bh)
+        r = rnd.randint(2, 5)
+        a = rnd.randint(16, 44)
+        d.ellipse([x - r, y - r, x + r, y + r],
+                  fill=(255, 255, 255, a) if dark else (240, 63, 43, a))
+
+    img = Image.alpha_composite(img.convert('RGBA'), overlay)
+
+    # هالهٔ نارنجی ملایم گوشهٔ بالا-چپ
+    glow = Image.new('RGBA', (bw, bh), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse([-300, -340, 460, 260], fill=(232, 138, 38, 46))
+    glow = glow.filter(ImageFilter.GaussianBlur(120))
+    img = Image.alpha_composite(img, glow)
+    return img.convert('RGB')
+
+
+# ---------- لوگو ----------
+
+_LOGO_CACHE = {}
+
+
+def paste_logo(img, dark, width=250, margin_right=64, bottom=44):
+    """لوگوی برند را پایین-راست می‌گذارد (نسخهٔ سفید روی تیره، مشکی روی روشن)."""
+    path = LOGO_LIGHT if dark else LOGO_DARK
+    if path not in _LOGO_CACHE:
+        _LOGO_CACHE[path] = Image.open(path).convert('RGBA')
+    logo = _LOGO_CACHE[path]
+    ratio = width / logo.width
+    logo = logo.resize((width, int(logo.height * ratio)), Image.LANCZOS)
+    x = W - margin_right - logo.width
+    y = H - bottom - logo.height
+    img.paste(logo, (x, y), logo)
+    return img
+
+
+def header_footer(img, idx, total, kicker, dark=False):
+    """بالا: کیکر نارنجی + خط؛ پایین: نشانگر اسلاید، لوگو و آدرس."""
+    d = ImageDraw.Draw(img)
+    sub = SUB_DARK if dark else SUB_LIGHT
+
+    d.text((W - 64, 58), fa(kicker), font=font(36), fill=ORANGE, anchor='ra')
+    d.rectangle([W - 64 - 168, 116, W - 64, 123], fill=ORANGE)
+
+    d.text((64, H - 92), f'{idx} / {total}', font=font(34), fill=sub, anchor='la')
+    d.text((64, H - 48), 'sarzaminaryan.ir', font=font(30), fill=sub, anchor='la')
+    return d
+
+
+def finish(img, idx, total, kicker, dark):
+    """فوتر مشترک: لوگو + شمارهٔ اسلاید + آدرس."""
+    header_footer(img, idx, total, kicker, dark=dark)
+    paste_logo(img, dark)
+    return img
+
+
+
+
+def base_rgb(img, dark):
+    """رنگ زمینه را از گوشهٔ سمت چپ-پایین نمونه می‌گیرد تا نوار محافظ هم‌رنگ شود."""
+    return img.getpixel((6, H - 6))[:3]
+
+
+def ghost_map(img, dark, width=660, center_y=1060, alpha=30):
+    """سایهٔ کم‌رنگ نقشهٔ ایران در پس‌زمینه (از همین لوگو استخراج می‌شود)."""
+    path = LOGO_LIGHT if dark else LOGO_DARK
+    if path not in _LOGO_CACHE:
+        _LOGO_CACHE[path] = Image.open(path).convert('RGBA')
+    logo = _LOGO_CACHE[path]
+    crop = logo.crop((0, 0, int(logo.width * 0.47), logo.height))
+    ratio = width / crop.width
+    crop = crop.resize((width, int(crop.height * ratio)), Image.LANCZOS)
+    color = (255, 255, 255) if dark else (42, 66, 98)
+    tint = Image.new('RGBA', crop.size, color + (0,))
+    tint.putalpha(crop.getchannel('A').point(lambda v: v * alpha // 255))
+    x = (W - crop.width) // 2
+    y = center_y - crop.height // 2
+    img.paste(tint, (x, y), tint)
+    return img
+
+
+
+def lower_card(img, dark, title, items, top=880):
+    """کارت پایین اسلاید: عنوان کوچک + فهرست سه‌گانه، برای پر کردن فضای خالی."""
+    if not items:
+        return img
+    d = ImageDraw.Draw(img)
+    accent = ORANGE_FOR[dark]
+    fg = WHITE if dark else NAVY
+    sub = SUB_DARK if dark else SUB_LIGHT
+
+    card_img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    cd = ImageDraw.Draw(card_img)
+    height = 96 + 62 * len(items)
+    cd.rounded_rectangle([64, top, W - 64, top + height], radius=28,
+                         fill=(255, 255, 255, 18) if dark else (255, 255, 255, 150),
+                         outline=(*accent, 110), width=3)
+    img = Image.alpha_composite(img.convert('RGBA'), card_img).convert('RGB')
+    d = ImageDraw.Draw(img)
+
+    d.text((W - 104, top + 26), fa(title), font=font(34), fill=accent, anchor='ra')
+    y = top + 92
+    for item in items[:3]:
+        d.ellipse([W - 112, y + 16, W - 100, y + 28], fill=accent)
+        d.text((W - 132, y), fa(item), font=font(34), fill=fg if dark else fg, anchor='ra')
+        y += 62
+    return img
+
+
+# ---------- اسلایدها ----------
+
+def slide_cover(post, idx, total, style):
+    dark = style != 'cream'
+    img = grid_bg(NAVY if style == 'navy' else (NAVY_D if dark else CREAM), seed=idx * 13 + 1, dark=dark)
+    d = header_footer(img, idx, total, post['kicker'], dark=dark)
+    fg = WHITE if dark else NAVY
+    sub = SUB_DARK if dark else GREY
+
+    y = 220
+    y = draw_paragraph(d, W - 64, y, post['cover_title'], fg, start=94, min_size=56,
+                       spacing=18, max_lines=4, dark=dark)
+    y += 26
+    y = draw_paragraph(d, W - 64, y, post['cover_sub'], sub, start=44, min_size=30,
+                       spacing=14, max_lines=3, dark=dark)
+    y += 58
+
+    # باکس سؤال
+    d.rounded_rectangle([64, y, W - 64, y + 176], radius=30, fill=(232, 138, 38) if dark else NAVY)
+    d.text((W - 104, y + 40), fa('سؤال امروز'), font=font(38), fill=WHITE, anchor='ra')
+    d.text((W - 104, y + 98), fa(post['question']), font=font(48), fill=WHITE, anchor='ra')
+
+    # چیپ‌های «معما» برای پر کردن فضای میانی و ایجاد ریتم
+    tags = post.get('tags') or []
+    if tags:
+        ty = y + 236
+        cx = W - 64
+        for tag in tags[:3]:
+            label = fa(tag)
+            tw = d.textlength(label, font=font(32)) + 60
+            if cx - tw < 64:
+                break
+            d.rounded_rectangle([cx - tw, ty, cx, ty + 64], radius=32,
+                                outline=ORANGE_FOR[dark], width=3)
+            d.text((cx - 30, ty + 16), label, font=font(32), fill=ORANGE_FOR[dark], anchor='ra')
+            cx -= tw + 16
+
+    # نقشهٔ کم‌رنگ ایران، فقط در فضای خالی میانی-پایین (پشت هیچ متنی نمی‌رود)
+    ghost_map(img, dark, width=470, center_y=900, alpha=30)
+
+    d = ImageDraw.Draw(img)
+    d.text((W // 2, H - 268), fa('ورق بزن تا پاسخ را ببینی'), font=font(38), fill=sub, anchor='ma')
+    return finish(img, idx, total, post['kicker'], dark)
+
+
+def slide_clue(post, idx, total, clue, style):
+    dark = style != 'cream'
+    img = grid_bg(NAVY if style == 'navy' else (NAVY_D if dark else CREAM), seed=idx * 7 + 11, dark=dark)
+    d = header_footer(img, idx, total, post['kicker'], dark=dark)
+    fg = WHITE if dark else NAVY
+    sub = SUB_DARK if dark else SUB_LIGHT
+
+    y = 236
+    d.text((W - 64, y), fa(clue['label']), font=font(42), fill=ORANGE, anchor='ra')
+    y += 104
+    y = draw_paragraph(d, W - 64, y, clue['title'], fg, start=78, min_size=46,
+                       spacing=16, max_lines=4, dark=dark)
+    y += 34
+    y = draw_paragraph(d, W - 64, y, clue['body'], sub, start=46, min_size=30,
+                       spacing=18, max_lines=5, dark=dark)
+    if y < 860:
+        img = lower_card(img, dark, 'کلیدواژه‌های این سرنخ', post.get('tags', []), top=900)
+    return finish(img, idx, total, post['kicker'], dark)
+
+
+def slide_answer(post, idx, total, style):
+    dark = True
+    img = grid_bg(NAVY, seed=idx * 5 + 21, dark=True)
+    d = header_footer(img, idx, total, post['kicker'], dark=True)
+
+    y = 226
+    d.text((W - 64, y), fa('پاسخ'), font=font(42), fill=ORANGE, anchor='ra')
+    y += 108
+    y = draw_paragraph(d, W - 64, y, post['answer'], WHITE, start=126, min_size=66,
+                       spacing=12, max_lines=2)
+    y += 26
+    y = draw_paragraph(d, W - 64, y, post['answer_sub'], SUB_DARK, start=46, min_size=30,
+                       spacing=16, max_lines=4)
+
+    # کارت عدد کلیدی
+    if post.get('stat_value'):
+        cy = max(y + 74, 690)
+        cy = min(cy, H - 500)
+        card = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        cd = ImageDraw.Draw(card)
+        cd.rounded_rectangle([64, cy, W - 64, cy + 372], radius=32,
+                             fill=(255, 255, 255, 24), outline=(232, 138, 38, 150), width=3)
+        img = Image.alpha_composite(img.convert('RGBA'), card).convert('RGB')
+        d = ImageDraw.Draw(img)
+        d.text((W // 2, cy + 34), fa(post['stat_value']), font=font(122), fill=ORANGE, anchor='ma')
+        y2 = draw_paragraph(d, W - 110, cy + 196, post['stat_unit'], WHITE, start=42,
+                            min_size=26, spacing=10, max_lines=2)
+        draw_paragraph(d, W - 110, max(y2 + 16, cy + 262), post['stat_note'], SUB_DARK,
+                       start=32, min_size=22, spacing=8, max_lines=3)
+    return finish(img, idx, total, post['kicker'], dark)
+
+
+def slide_fact(post, idx, total, style):
+    dark = style != 'cream'
+    img = grid_bg(NAVY_D if dark else CREAM, seed=idx * 9 + 31, dark=dark)
+    d = header_footer(img, idx, total, post['kicker'], dark=dark)
+    fg = WHITE if dark else NAVY
+    sub = SUB_DARK if dark else SUB_LIGHT
+
+    y = 226
+    d.text((W - 64, y), fa('نکتهٔ داده‌ای'), font=font(42), fill=ORANGE, anchor='ra')
+    y += 104
+    y = draw_paragraph(d, W - 64, y, post['fact_title'], fg, start=72, min_size=44,
+                       spacing=16, max_lines=3, dark=dark)
+    y += 28
+    y = draw_paragraph(d, W - 64, y, post['fact_body'], sub, start=46, min_size=28,
+                       spacing=16, max_lines=6, dark=dark)
+    y += 40
+
+    # باکس منبع
+    box_h = 168
+    if y + box_h < H - 210:
+        d.rounded_rectangle([64, y, W - 64, y + box_h], radius=26, outline=ORANGE, width=4)
+        d.text((W - 104, y + 26), fa('منبع'), font=font(36), fill=ORANGE, anchor='ra')
+        draw_paragraph(d, W - 104, y + 78, post['source'], fg, start=36, min_size=22,
+                       spacing=8, max_lines=2, dark=dark)
+        if y + box_h < 1000:
+            img = lower_card(img, dark, 'یادآوری', post.get('reminders', []), top=y + box_h + 46)
+    return finish(img, idx, total, post['kicker'], dark)
+
+
+def slide_cta(post, idx, total, style):
+    img = grid_bg(NAVY, seed=idx * 3 + 41, dark=True)
+    d = header_footer(img, idx, total, post['kicker'], dark=True)
+
+    y = 280
+    y = draw_paragraph(d, W - 64, y, post['cta_title'], WHITE, start=82, min_size=48,
+                       spacing=18, max_lines=3)
+    y += 28
+    y = draw_paragraph(d, W - 64, y, post['cta_body'], SUB_DARK, start=46, min_size=30,
+                       spacing=16, max_lines=3)
+    y += 54
+
+    d.rounded_rectangle([64, y, W - 64, y + 178], radius=30, fill=ORANGE)
+    d.text((W - 104, y + 38), fa('ادامهٔ مطلب در سایت'), font=font(40), fill=WHITE, anchor='ra')
+    d.text((W - 104, y + 100), post['cta_url'], font=_latin_fit(d, post['cta_url'], W - 260, 42),
+           fill=WHITE, anchor='ra')
+
+    d.text((W // 2, y + 250), fa('ذخیره کن و برای دوستت بفرست'), font=font(40),
+           fill=SUB_DARK, anchor='ma')
+    return finish(img, idx, total, post['kicker'], True)
+
+
+def _latin_fit(draw, text, max_w, start=42, min_size=20):
     size = start
     while size > min_size and draw.textlength(text, font=font(size)) > max_w:
         size -= 2
     return font(size)
 
 
-def wrap_fa_fit(draw, text, max_w, start=46, min_size=30, bold=False, spacing=14):
-    """چندخطی با قلم خودتنظیم بر اساس عرض واقعی پیکسل."""
-    size = start
-    while size > min_size:
-        f = font(size, bold=bold)
-        lines, cur = [], ''
-        for w in text.split():
-            t = (cur + ' ' + w).strip()
-            if draw.textlength(fa(t), font=f) <= max_w:
-                cur = t
-            else:
-                if cur:
-                    lines.append(cur)
-                cur = w
-        if cur:
-            lines.append(cur)
-        over = any(draw.textlength(fa(l), font=f) > max_w for l in lines)
-        max_lines = 6
-        if not over and len(lines) <= max_lines and (size <= start // 2 or len(lines) <= 4):
-            return f, lines, spacing
-        size -= 2
-    f = font(min_size, bold=bold)
-    lines, cur = [], ''
-    for w in text.split():
-        t = (cur + ' ' + w).strip()
-        if draw.textlength(fa(t), font=f) <= max_w:
-            cur = t
-        else:
-            if cur:
-                lines.append(cur)
-            cur = w
-    if cur:
-        lines.append(cur)
-    return f, lines, spacing
-
-
-def draw_rtl_fit(draw, xy, text, fill, start=46, min_size=28, bold=False, max_w=None, spacing=14):
-    """متن راست‌چین با قلم خودتنظیم تا هرگز از عرض کادر بیرون نزند."""
-    x, y = xy
-    max_w = max_w or (x - 70)
-    f, lines, sp = wrap_fa_fit(draw, text, max_w, start=start, min_size=min_size, bold=bold, spacing=spacing)
-    for ln in lines:
-        draw.text((x, y), fa(ln), font=f, fill=fill, anchor='ra')
-        y += f.size + sp
-    return y
-
-def draw_rtl(draw, xy, text, fnt, fill, anchor='ra', spacing=14, max_w=None, max_chars=None):
-    """متن راست‌چین با شکستن خودکار. xy = گوشهٔ راست بالا."""
-    x, y = xy
-    if max_chars:
-        lines = wrap_fa(text, max_chars)
-    else:
-        lines = [text]
-    for ln in lines:
-        v = fa(ln)
-        draw.text((x, y), v, font=fnt, fill=fill, anchor=anchor)
-        y += fnt.size + spacing
-    return y
-
-def grid_bg(base, seed=7, light=True):
-    img = Image.new('RGB', (W, H), base)
-    d = ImageDraw.Draw(img, 'RGBA')
-    rnd = random.Random(seed)
-    step = 90
-    grid_col = (255, 255, 255, 26) if light else (42, 66, 98, 40)
-    for x in range(0, W, step):
-        d.line([(x, 0), (x, H)], fill=grid_col, width=2)
-    for y in range(0, H, step):
-        d.line([(0, y), (W, y)], fill=grid_col, width=2)
-    # نقاط تقاطع
-    for x in range(step, W, step):
-        for y in range(step, H, step):
-            d.ellipse([x-4, y-4, x+4, y+4], fill=(255, 255, 255, 70) if light else (42, 66, 98, 90))
-    # ذرات تصادفی
-    for _ in range(70):
-        x, y = rnd.randint(0, W), rnd.randint(0, H)
-        r = rnd.randint(2, 6)
-        a = rnd.randint(40, 130)
-        d.ellipse([x-r, y-r, x+r, y+r], fill=(255, 255, 255, a) if light else (240, 63, 43, a))
-    # هالهٔ قرمز گوشهٔ بالا
-    glow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-    gd.ellipse([-260, -320, 420, 240], fill=(240, 63, 43, 70))
-    glow = glow.filter(ImageFilter.GaussianBlur(90))
-    img = Image.alpha_composite(img.convert('RGBA'), glow).convert('RGB')
-    return img
-
-def header_footer(img, idx, total, kicker, dark=False):
-    d = ImageDraw.Draw(img)
-    fg = WHITE if dark else NAVY
-    sub = GREY if dark else (120, 130, 145)
-    # کیکر بالا
-    d.text((W-70, 60), fa(kicker), font=font(34), fill=RED, anchor='ra')
-    # خط قرمز زیر کیکر
-    d.rectangle([W-70-180, 118, W-70, 126], fill=RED)
-    # فوتر
-    d.text((W-70, H-110), fa('سرزمین آریاییان'), font=font(36), fill=fg, anchor='ra')
-    d.text((70, H-110), f'{idx} / {total}', font=font(36, bold=False), fill=sub, anchor='la')
-    d.text((W//2, H-52), 'sarzaminaryan.ir', font=font(30, bold=True), fill=sub, anchor='ma')
-    return d
-
-def slide_cover(post, idx, total, style):
-    if style == 'navy':
-        img = grid_bg(NAVY, seed=idx*13+1, light=True)
-        dark = True
-    elif style == 'cream':
-        img = grid_bg(CREAM, seed=idx*13+2, light=False)
-        dark = False
-    else:
-        img = grid_bg(NAVY_D, seed=idx*13+3, light=True)
-        dark = True
-    d = header_footer(img, idx, total, post['kicker'], dark=dark)
-    fg = WHITE if dark else NAVY
-    sub = (200, 210, 225) if dark else GREY
-    y = 240
-    y = draw_rtl_fit(d, (W-70, y), post['cover_title'], fg, start=92, min_size=54)
-    y += 30
-    y = draw_rtl_fit(d, (W-70, y), post['cover_sub'], sub, start=44, min_size=30, bold=False)
-    y += 60
-    # باکس سؤال
-    box = [70, y, W-70, y+170]
-    d.rounded_rectangle(box, radius=28, fill=RED if dark else NAVY)
-    d.text((W-110, y+42), fa('سؤال امروز'), font=font(40), fill=WHITE, anchor='ra')
-    d.text((W-110, y+98), fa(post['question']), font=font(48), fill=WHITE, anchor='ra')
-    # راهنما پایین
-    d.text((W//2, H-230), fa('ورق بزن و جواب را پیدا کن'), font=font(40, bold=False), fill=sub, anchor='ma')
-    return img
-
-def slide_clue(post, idx, total, clue, style):
-    if style == 'cream':
-        img = grid_bg(CREAM, seed=idx*7+11, light=False)
-        dark = False
-    else:
-        img = grid_bg(NAVY if idx % 2 else NAVY_D, seed=idx*7+11, light=True)
-        dark = True
-    d = header_footer(img, idx, total, post['kicker'], dark=dark)
-    fg = WHITE if dark else NAVY
-    sub = (200, 210, 225) if dark else GREY
-    y = 230
-    d.text((W-70, y), fa(clue['label']), font=font(44), fill=RED, anchor='ra')
-    y += 110
-    y = draw_rtl_fit(d, (W-70, y), clue['title'], fg, start=76, min_size=44)
-    y += 30
-    y = draw_rtl_fit(d, (W-70, y), clue['body'], sub, start=46, min_size=30, bold=False, spacing=18)
-    return img
-
-def slide_answer(post, idx, total, style):
-    img = grid_bg(NAVY, seed=idx*5+21, light=True)
-    d = header_footer(img, idx, total, post['kicker'], dark=True)
-    y = 250
-    d.text((W-70, y), fa('پاسخ'), font=font(44), fill=RED, anchor='ra')
-    y += 110
-    y = draw_rtl_fit(d, (W-70, y), post['answer'], WHITE, start=120, min_size=64)
-    y += 30
-    y = draw_rtl_fit(d, (W-70, y), post['answer_sub'], (200, 210, 225), start=46, min_size=30, bold=False, spacing=18)
-    # کارت عدد کلیدی — روی لایهٔ شفاف تا آلفا حفظ شود
-    if post.get('stat_value'):
-        cy = max(y + 80, 700)
-        cy = min(cy, H - 480)
-        overlay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-        od = ImageDraw.Draw(overlay)
-        od.rounded_rectangle([70, cy, W-70, cy+360], radius=30, fill=(255, 255, 255, 22),
-                             outline=(255, 255, 255, 70), width=3)
-        img = Image.alpha_composite(img.convert('RGBA'), overlay).convert('RGB')
-        d = ImageDraw.Draw(img)
-        # عدد بزرگ، وسط‌چین بالای کارت
-        d.text((W//2, cy+34), fa(post['stat_value']), font=font(120), fill=RED, anchor='ma')
-        # برچسب، وسط‌چین
-        y2 = draw_rtl_fit(d, (W-120, cy+186), post['stat_unit'], WHITE, start=42, min_size=26, spacing=10)
-        y2 = max(y2, cy+250)
-        draw_rtl_fit(d, (W-120, y2), post['stat_note'], (200, 210, 225), start=32, min_size=22,
-                     bold=False, spacing=8)
-    return img
-
-def slide_fact(post, idx, total, style):
-    if style == 'cream':
-        img = grid_bg(CREAM, seed=idx*9+31, light=False)
-        dark = False
-    else:
-        img = grid_bg(NAVY_D, seed=idx*9+31, light=True)
-        dark = True
-    d = header_footer(img, idx, total, post['kicker'], dark=dark)
-    fg = WHITE if dark else NAVY
-    sub = (200, 210, 225) if dark else GREY
-    y = 230
-    d.text((W-70, y), fa('نکتهٔ داده‌ای'), font=font(44), fill=RED, anchor='ra')
-    y += 110
-    y = draw_rtl_fit(d, (W-70, y), post['fact_title'], fg, start=70, min_size=42)
-    y += 25
-    y = draw_rtl_fit(d, (W-70, y), post['fact_body'], sub, start=46, min_size=28, bold=False, spacing=16)
-    y += 30
-    # باکس منبع
-    d.rounded_rectangle([70, y, W-70, y+150], radius=24, outline=RED, width=4)
-    d.text((W-110, y+28), fa('منبع'), font=font(38), fill=RED, anchor='ra')
-    d.text((W-110, y+82), fa(post['source']), font=fit_font(d, post['source'], W-220, start=40, min_size=24), fill=fg, anchor='ra')
-    return img
-
-def slide_cta(post, idx, total, style):
-    img = grid_bg(NAVY, seed=idx*3+41, light=True)
-    d = header_footer(img, idx, total, post['kicker'], dark=True)
-    y = 280
-    y = draw_rtl_fit(d, (W-70, y), post['cta_title'], WHITE, start=80, min_size=48)
-    y += 30
-    y = draw_rtl_fit(d, (W-70, y), post['cta_body'], (200, 210, 225), start=46, min_size=30, bold=False, spacing=16)
-    y += 50
-    d.rounded_rectangle([70, y, W-70, y+170], radius=28, fill=RED)
-    d.text((W-110, y+40), fa('ادامهٔ مطلب در سایت'), font=font(42), fill=WHITE, anchor='ra')
-    d.text((W-110, y+100), post['cta_url'], font=_latin_fit(d, post['cta_url'], W-260, 44), fill=WHITE, anchor='ra')
-    d.text((W//2, y+260), fa('ذخیره کن و برای دوستت بفرست'), font=font(42, bold=False), fill=(200, 210, 225), anchor='ma')
-    return img
-
 def render_post(post, outdir):
     os.makedirs(outdir, exist_ok=True)
-    total = 2 + len(post['clues']) + 2  # cover + clues + answer + fact + cta
-    # ترتیب: کاور، سرنخ‌ها، پاسخ، نکته، دعوت
-    imgs = []
-    imgs.append(slide_cover(post, 1, total, post.get('style', 'navy')))
+    total = 2 + len(post['clues']) + 2
+    style = post.get('style', 'navy')
+    imgs = [slide_cover(post, 1, total, style)]
     n = 2
-    for c in post['clues']:
-        imgs.append(slide_clue(post, n, total, c, post.get('style', 'navy')))
+    for clue in post['clues']:
+        imgs.append(slide_clue(post, n, total, clue, style))
         n += 1
-    imgs.append(slide_answer(post, n, total, post.get('style', 'navy'))); n += 1
-    imgs.append(slide_fact(post, n, total, post.get('style', 'navy'))); n += 1
-    imgs.append(slide_cta(post, n, total, post.get('style', 'navy')))
+    imgs.append(slide_answer(post, n, total, style)); n += 1
+    imgs.append(slide_fact(post, n, total, style)); n += 1
+    imgs.append(slide_cta(post, n, total, style))
     for i, im in enumerate(imgs, 1):
         im.save(os.path.join(outdir, f'slide-{i:02d}.jpg'), quality=92)
     return len(imgs)
