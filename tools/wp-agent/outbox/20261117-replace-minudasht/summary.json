@@ -1,0 +1,17 @@
+[
+ {
+  "id": 447,
+  "slug": "minudasht",
+  "words_after": 1206,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
