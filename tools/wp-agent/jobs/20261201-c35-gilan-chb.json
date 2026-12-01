@@ -1,0 +1,36 @@
+{
+ "note": "گیلان (آستانه اشرفیه) و چهارمحال (سامان).",
+ "steps": [
+  {
+   "cmd": "ping"
+  },
+  {
+   "cmd": "update",
+   "id": 460,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-astaneh-ye-ashrafiyeh/astaneh-ye-ashrafiyeh-460.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-astaneh-ye-ashrafiyeh/astaneh-ye-ashrafiyeh-460.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "آستانه اشرفیه: ۲۳٬۵۷۰ هکتار شالیزار و ۱۱۲ هزار تن شلتوک، کاهش ۵۶ درصدی آورد سفیدرود، کشاورزان بدهکار به دلال، بندر کیاشهر و کیوی."
+  },
+  {
+   "cmd": "update",
+   "id": 231,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-saman/saman-231.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-saman/saman-231.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "سامان: ۱۳ درصد بادام ایران با بادام محب و مامایی و صادرات هند، پل صفوی زمان‌خان، رفتینگ زاینده‌رود، شاعران دهقان و عمان سامانی."
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/astaneh-ye-ashrafiyeh/",
+    "/city/saman/",
+    "/tarin-ha/"
+   ]
+  },
+  {
+   "cmd": "cache-purge",
+   "all": true
+  }
+ ]
+}
