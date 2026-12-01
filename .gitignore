@@ -103,3 +103,7 @@ tools/instagram/output/
 tools/instagram/__pycache__/
 # پیش‌نمایش‌های موقت رندر
 tools/instagram/_preview_*.png
+
+# کش موقت و پیش‌نمایش
+tools/instagram/_places.json
+tools/instagram/_preview_*.png
