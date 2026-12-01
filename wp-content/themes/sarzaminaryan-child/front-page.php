@@ -137,7 +137,8 @@ foreach ( get_posts(
 
 	<?php if ( '' !== $sa_tarin ) : ?>
 	<section id="tarin-section" aria-labelledby="tarin-heading" class="scroll-mt-24">
-		<a class="sa-tarin-hero" href="<?php echo esc_url( $sa_tarin ); ?>">
+		<?php /* کارت به‌صورت بلوک معتبر است؛ کل کارت با پیوند «کشیده‌شده» کلیک‌پذیر می‌شود. */ ?>
+		<div class="sa-tarin-hero">
 			<span class="sa-tarin-hero__glyph" aria-hidden="true">
 				<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.2">
 					<circle cx="50" cy="50" r="33"/>
@@ -153,27 +154,27 @@ foreach ( get_posts(
 			</p>
 
 			<?php if ( ! empty( $sa_tarin_preview ) ) : ?>
-			<span class="sa-tarin-hero__preview" aria-hidden="true">
+			<div class="sa-tarin-hero__preview" aria-hidden="true">
 				<?php foreach ( $sa_tarin_preview as $sa_tp ) : ?>
 				<span class="sa-tarin-mini sa-tarin-mini--<?php echo esc_attr( $sa_tp['theme'] ); ?>">
 					<span class="sa-tarin-mini__name"><?php echo esc_html( $sa_tp['name'] ); ?></span>
 					<span class="sa-tarin-mini__city"><?php echo esc_html( $sa_tp['city'] ); ?></span>
 				</span>
 				<?php endforeach; ?>
-			</span>
+			</div>
 			<?php endif; ?>
 
-			<span class="sa-tarin-hero__meta">
+			<ul class="sa-tarin-hero__meta">
 				<li><?php echo esc_html( function_exists( 'sa_tarin_ha_fa_num' ) ? sa_tarin_ha_fa_num( (string) ( function_exists( 'sa_tarin_ha_total' ) ? sa_tarin_ha_total() : 0 ) ) : '۰' ); ?> چهره</li>
 				<li>گروه‌بندی استانی</li>
 				<li>کارت شناسنامه</li>
-			</span>
+			</ul>
 
-			<span class="sa-tarin-hero__cta">
+			<a class="sa-tarin-hero__cta sa-tarin-hero__link" href="<?php echo esc_url( $sa_tarin ); ?>">
 				ورود به «ترین‌ها»
 				<span aria-hidden="true">←</span>
-			</span>
-		</a>
+			</a>
+		</div>
 	</section>
 	<?php endif; ?>
 
