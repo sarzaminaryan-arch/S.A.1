@@ -1,0 +1,64 @@
+{
+ "note": "ایلام: پنج شهرستان باقی‌مانده (دهلران، چرداول، سیروان، بدره، چوار). با این پنج، هر ۱۲ شهرستان ایلام منتشر می‌شوند.",
+ "steps": [
+  {
+   "cmd": "ping"
+  },
+  {
+   "cmd": "update",
+   "id": 191,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-dehloran/dehloran-191.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-dehloran/dehloran-191.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دهلران: ۵۹۷۰۰ نفر، بزرگ‌ترین شهرستان ایلام و گرم‌ترین شهر ایران. چشمهٔ قیر، میدان نفتی و فلرهای دانان، قطعی آب روستاهای موسیان، ۲۲۰ کیلومتر مرز."
+  },
+  {
+   "cmd": "update",
+   "id": 195,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-chardavol/chardavol-195.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-chardavol/chardavol-195.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "چرداول: ۱۸۵ اثر تاریخی ثبت‌شده، شهر ساسانی سیروان، تنگهٔ شمشه، قطب نخست برنج محلی غرب کشور، و پروژهٔ نیمه‌کارهٔ بام سرابله."
+  },
+  {
+   "cmd": "update",
+   "id": 200,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-sirvan/sirvan-200.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-sirvan/sirvan-200.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "سیروان: کم‌جمعیت‌ترین شهرستان ایلام با ۱۴۴۰۴ نفر. شهر ساسانی ماسبذان ثبت ۴۱۶۵، تل شیروان ثبت ۴ با شمارهٔ ۴، بدون کاوش و بدون راه دسترسی."
+  },
+  {
+   "cmd": "update",
+   "id": 196,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-badreh/badreh-196.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-badreh/badreh-196.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "بدره: ۸۰ درصد جنگل بلوط، قلهٔ ورزرین ۳۲۰۰ متر، دریاچهٔ سد سیمره در هندمینی، ۷۲ درصد روستانشین، شهرستان از ۱۳۹۲."
+  },
+  {
+   "cmd": "update",
+   "id": 198,
+   "content_file": "tools/wp-agent/outbox/20261117-replace-chavar/chavar-198.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-chavar/chavar-198.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "چوار: صنعتی‌ترین شهرستان ایلام با کمتر از ۳۰ درصد نیروی بومی، آب شرب از چشمه، بالاترین فقر و بیکاری استان، و طبیعت بکر شره‌زول."
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/dehloran/",
+    "/city/chardavol/",
+    "/city/sirvan/",
+    "/city/badreh/",
+    "/city/chavar/",
+    "/tarin-ha/",
+    "/city/ilam-city/"
+   ]
+  },
+  {
+   "cmd": "cache-purge",
+   "all": true
+  }
+ ]
+}

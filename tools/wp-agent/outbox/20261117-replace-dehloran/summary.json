@@ -1,0 +1,17 @@
+[
+ {
+  "id": 191,
+  "slug": "dehloran",
+  "words_after": 1452,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

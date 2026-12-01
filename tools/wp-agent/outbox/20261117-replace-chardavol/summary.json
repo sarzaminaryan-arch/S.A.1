@@ -1,0 +1,17 @@
+[
+ {
+  "id": 195,
+  "slug": "chardavol",
+  "words_after": 1318,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
