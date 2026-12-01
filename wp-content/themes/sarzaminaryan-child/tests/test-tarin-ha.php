@@ -74,7 +74,7 @@ sa_th_assert( false === strpos( $tpl, 'th-src__name' ), '1f: no Persian source n
  */
 sa_th_assert( (int) preg_match_all( "/'died'\s*=>\s*'',/u", $module ) >= 50, '2a: living people exist in the dataset (empty died)' );
 // 3a — a death year exists in either century we now carry (تختی ۱۳۴۶ … حبیبی ۱۴۰۴).
-sa_th_assert( preg_match_all( "/'died'\s*=>\s*'۱[۳۴][۰-۹]{2}'/u", $module ) >= 3, '3a: deceased people exist with a death year' );
+sa_th_assert( preg_match_all( "/'died'\s*=>\s*'۱[۳۴][۰-۹]{2}'/u", $module ) >= 15, '3a: deceased people exist with a death year (v2.36.0: floor 15)' );
 sa_th_assert( false !== strpos( $tpl, "' – '" ), '3b: deceased cards join the two years with « – »' );
 
 /* 4 — city slugs come from the county table, never hand-written. */
@@ -186,9 +186,22 @@ sa_th_assert( false !== strpos( $module, "'atom'" ) && false !== strpos( $module
  * رشته‌های فاصله‌دار، رکوردها را جدا می‌شماریم.
  */
 $sa_th_records = preg_match_all( "/'name'\s*=>/u", $module, $sa_th_m );
-sa_th_assert( 50 <= $sa_th_records, '12a: the page carries a real body of people (found ' . (int) $sa_th_records . ', need 50 or more)' );
+sa_th_assert( 100 <= $sa_th_records, '12a: the page carries a real body of people (found ' . (int) $sa_th_records . ', need 100 or more — v2.36.0 added the cinema generation)' );
 sa_th_assert( $sa_th_records === (int) preg_match_all( "/'city'\s*=>/u", $module ), '12b: every person has a city' );
 sa_th_assert( $sa_th_records === (int) preg_match_all( "/'source'\s*=>\s*'https?:\/\//u", $module ), '12c: every person carries a real http(s) source URL' );
+
+
+/*
+ * 12d–12f — نسلِ سینما (v2.36.0).
+ *
+ * دستور مالک: «چهره‌های معروف سینما قبل انقلاب و بعد انقلاب». پس هر دو دوره
+ * باید در داده باشند و هر کارت سینما یک زادگاه داشته باشد.
+ */
+sa_th_assert( (int) preg_match_all( "/'theme'\s*=>\s*'cinema'/u", $module ) >= 35, '12d: the cinema generation is present' );
+sa_th_assert( (int) preg_match_all( "/'era'\s*=>\s*'pre'/u", $module ) >= 15, '12e: pre-revolution cinema figures are represented' );
+sa_th_assert( (int) preg_match_all( "/'era'\s*=>\s*'post'/u", $module ) >= 15, '12f: post-revolution cinema figures are represented' );
+sa_th_assert( false !== strpos( $tpl, 'data-era' ), '12g: cards carry their era so the filter can work' );
+sa_th_assert( false !== strpos( $tpl, 'th-filter--era' ), '12h: the era filter is rendered above the grid' );
 
 $total = $GLOBALS['sa_th_pass'] + $GLOBALS['sa_th_fail'];
 echo "\n" . str_repeat( '-', 52 ) . "\n";
