@@ -1,0 +1,17 @@
+[
+ {
+  "id": 198,
+  "slug": "chavar",
+  "words_after": 1335,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

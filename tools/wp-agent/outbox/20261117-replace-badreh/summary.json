@@ -1,0 +1,17 @@
+[
+ {
+  "id": 196,
+  "slug": "badreh",
+  "words_after": 1368,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

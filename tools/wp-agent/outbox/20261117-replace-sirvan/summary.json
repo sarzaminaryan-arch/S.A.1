@@ -1,0 +1,17 @@
+[
+ {
+  "id": 200,
+  "slug": "sirvan",
+  "words_after": 1419,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
