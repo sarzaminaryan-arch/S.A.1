@@ -1,0 +1,20 @@
+{
+  "note": "نصب قالب 2.34.0: ترین‌ها با هدر/فوتر سایت، داشبورد قاب‌شده، کارت ورودی صفحهٔ اول، برچسب‌های قرمز، زادگاه بولد، منبع بدون متن فارسی. پراب / و /dashboard/ و /tarin-ha/ و یک شهرستان. برگشت خودکار به 2.33.0.",
+  "steps": [
+    { "cmd": "ping" },
+    {
+      "cmd": "theme-update",
+      "expected_version": "2.34.0",
+      "wait_for_release": 300,
+      "owner_approved_theme_update": true,
+      "allow_without_backup": true,
+      "probe": ["/", "/dashboard/", "/tarin-ha/", "/city/khorramabad/", "/province/lorestan/"],
+      "rollback_to": "2.33.0"
+    },
+    {
+      "cmd": "probe",
+      "url": ["/tarin-ha/", "/dashboard/", "/"]
+    },
+    { "cmd": "cache-purge", "all": true }
+  ]
+}
