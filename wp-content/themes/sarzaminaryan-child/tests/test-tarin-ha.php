@@ -149,7 +149,7 @@ sa_th_assert( false !== strpos( $module, "'atom'" ) && false !== strpos( $module
 /* Data integrity — every figure needs a birthplace and a source. */
 sa_th_assert( substr_count( $module, "'name'" ) === substr_count( $module, "'city'" ), '12a: every person has a city' );
 sa_th_assert( substr_count( $module, "'source'     =>" ) === substr_count( $module, "'city'       =>" ), '12b: every person has a source name' );
-sa_th_assert( substr_count( $module, "'source_url' =>" ) === substr_count( $module, "'city'       =>" ), '12c: every person has a source link' );
+sa_th_assert( preg_match_all( "/'source'\s*=>\s*'https?:\/\//u", $module ) === substr_count( $module, "'city'       =>" ), '12c: every person carries a real http(s) source URL' );
 
 $total = $GLOBALS['sa_th_pass'] + $GLOBALS['sa_th_fail'];
 echo "\n" . str_repeat( '-', 52 ) . "\n";
