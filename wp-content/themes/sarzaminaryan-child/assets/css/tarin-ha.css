@@ -416,7 +416,8 @@ a.th-prov-link:hover { opacity: 1; border-block-end-color: var(--accent); }
 	transition: transform .22s, box-shadow .22s;
 	isolation: isolate;
 }
-.sa-tarin-hero:hover {
+.sa-tarin-hero:hover,
+.sa-tarin-hero:focus-within {
 	transform: translateY(-3px);
 	box-shadow:
 		0 3px 7px -1px rgba(30, 47, 71, .12),
@@ -477,7 +478,8 @@ a.th-prov-link:hover { opacity: 1; border-block-end-color: var(--accent); }
 	box-shadow: 0 4px 12px -4px rgba(240, 63, 43, .6);
 }
 .sa-tarin-hero__cta span[aria-hidden] { transition: transform .22s; }
-.sa-tarin-hero:hover .sa-tarin-hero__cta span[aria-hidden] { transform: translateX(-4px); }
+.sa-tarin-hero:hover .sa-tarin-hero__cta span[aria-hidden],
+.sa-tarin-hero:focus-within .sa-tarin-hero__cta span[aria-hidden] { transform: translateX(-4px); }
 .sa-tarin-hero__glyph {
 	position: absolute;
 	inset-block-start: -26px;
@@ -531,4 +533,33 @@ a.th-prov-link:hover { opacity: 1; border-block-end-color: var(--accent); }
 @media (max-width: 480px) {
 	.sa-tarin-hero__preview { grid-template-columns: 1fr; gap: 6px; }
 	.sa-tarin-mini { padding: 7px 9px; }
+}
+
+/* --------------------------------------------------------------------------
+ * v2.34.1 — کارت ورودی با HTML معتبر
+ *
+ * پیش‌تر کل کارت یک <a> بود و داخلش <h2>/<p>/<li> داشت. <a> نمی‌تواند
+ * چنین عناصری را در خود جای دهد (مدل محتوای «phrasing»). مرورگرها
+ * خودشان ترمیم می‌کنند و نتیجه‌اش ساختار غیرقابل‌پیش‌بینی است.
+ *
+ * حالا کارت یک <div> است و پیوند با شبه‌عنصر روی کل کارت کشیده می‌شود:
+ * همان تجربهٔ «هر جای کارت کلیک = ورود به ترین‌ها»، ولی HTML معتبر و
+ * فقط یک لینک در ترتیب تب.
+ * -------------------------------------------------------------------------- */
+.sa-tarin-hero__link {
+	position: relative;
+	z-index: 2;
+}
+
+.sa-tarin-hero__link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: inherit;
+}
+
+.sa-tarin-hero__link:focus-visible {
+	outline: 2px solid var(--navy);
+	outline-offset: 3px;
 }

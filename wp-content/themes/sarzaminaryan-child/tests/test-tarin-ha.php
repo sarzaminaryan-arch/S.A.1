@@ -57,6 +57,7 @@ $tpl    = (string) file_get_contents( $theme . '/template-tarin-ha.php' );
 $css    = (string) file_get_contents( $theme . '/assets/css/tarin-ha.css' );
 $act    = (string) file_get_contents( $theme . '/inc/activation.php' );
 $fn     = (string) file_get_contents( $theme . '/functions.php' );
+$front  = (string) file_get_contents( $theme . '/front-page.php' );
 
 /* 1 — the golden rule: every optional row is guarded by a non-empty check. */
 sa_th_assert( false !== strpos( $tpl, "if ( ! empty( \$sa_th_p['died'] ) )" ), '1a: death row is conditional on data, not always printed' );
@@ -133,6 +134,31 @@ sa_th_assert( substr_count( $css, 'border-block-end: 1px dashed' ) >= 3, '16a: c
 sa_th_assert( preg_match( '/\.th-birth\s*\{[^}]*font-weight:\s*700/s', $css ) === 1, '17a: the birthplace is bold' );
 sa_th_assert( preg_match( '/\.th-birth\s*\{[^}]*background:\s*var\(--c-b\)/s', $css ) === 1, '17b: the birthplace wears a colour cover' );
 sa_th_assert( false !== strpos( $css, '.sa-tarin-hero' ), '18a: the home-page entry card is styled' );
+
+/*
+ * 18c–18e — HTML validity of the home-page hero (v2.34.1).
+ *
+ * The first cut wrapped the whole card in one <a> and put <h2>, <p> and <li>
+ * inside it. <a> only accepts phrasing content, so that markup is invalid and
+ * every browser repairs it differently. The card is now a <div> and the link
+ * is stretched across it with ::after — same click target, valid markup,
+ * still exactly one link in the tab order.
+ */
+$sa_th_hero_start = strpos( $front, 'id="tarin-section"' );
+$sa_th_hero_end   = false !== $sa_th_hero_start ? strpos( $front, '</section>', $sa_th_hero_start ) : false;
+$sa_th_hero       = ( false !== $sa_th_hero_start && false !== $sa_th_hero_end )
+	? substr( $front, $sa_th_hero_start, $sa_th_hero_end - $sa_th_hero_start )
+	: '';
+
+sa_th_assert( '' !== $sa_th_hero, '18c: the home-page hero section is present' );
+sa_th_assert(
+	(bool) preg_match( '~<a\b[^>]*class="[^"]*sa-tarin-hero__link~', $sa_th_hero ),
+	'18d: the hero link is a small anchor of its own, not a wrapper around the whole card'
+);
+sa_th_assert(
+	(bool) preg_match( '~\.sa-tarin-hero__link::after\s*\{[^}]*position:\s*absolute~s', $css ),
+	'18e: the hero link is stretched over the card so the whole card stays clickable'
+);
 sa_th_assert( false !== strpos( (string) file_get_contents( $theme . '/front-page.php' ), 'sa-tarin-hero' ), '18b: the home page renders the entry card' );
 sa_th_assert( false !== strpos( (string) file_get_contents( $theme . '/template-dashboard.php' ), 'get_header()' ), '19a: the dashboard now has the site header' );
 sa_th_assert( false !== strpos( (string) file_get_contents( $theme . '/template-dashboard.php' ), 'get_footer()' ), '19b: the dashboard now has the site footer' );
