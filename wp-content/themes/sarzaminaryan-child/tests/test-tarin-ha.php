@@ -58,6 +58,8 @@ $css    = (string) file_get_contents( $theme . '/assets/css/tarin-ha.css' );
 $act    = (string) file_get_contents( $theme . '/inc/activation.php' );
 $fn     = (string) file_get_contents( $theme . '/functions.php' );
 $front  = (string) file_get_contents( $theme . '/front-page.php' );
+// v2.37.1 — ثبت زیرساخت نامکِ `-city`/`-county` (سند: docs/county-slug-convention.md).
+$sa_th_counties = (string) file_get_contents( $theme . '/data/counties.php' );
 
 /* 1 — the golden rule: every optional row is guarded by a non-empty check. */
 sa_th_assert( false !== strpos( $tpl, "if ( ! empty( \$sa_th_p['died'] ) )" ), '1a: death row is conditional on data, not always printed' );
@@ -215,6 +217,20 @@ sa_th_assert( false !== strpos( $module, "['county_url']" ), '12j: the county li
 sa_th_assert( false !== strpos( $tpl, "p.querySelectorAll( '.th-card' )" ), '12k: the era filter walks every card, not only era-tagged ones (Boushehr/Alborz/Ardabil bug)' );
 sa_th_assert( false !== strpos( $css, '.th-prov[hidden]' ), '12l: a province emptied by a filter is actually hidden' );
 sa_th_assert( (int) preg_match_all( "/'theme'\s*=>\s*'football'/u", $module ) >= 60, '12m: the football generation is present' );
+
+
+/*
+ * 12n–12p — قاعدهٔ نامکِ `-city` (v2.37.1).
+ *
+ * دستور مالک: «شهرهایی که پسوند سیتی دارند برای تمایز با نام استان هستند…
+ * این موضوع را ثبت کن در اسناد که وقتی قصد آمارگیری دارند متوجه شوند.»
+ * این ادعاها همان دام را در کد قفل می‌کنند: اگر روزی کسی تطبیق خام بنویسد
+ * و پسوند را نادیده بگیرد، گیت قرمز می‌شود.
+ */
+sa_th_assert( false !== strpos( $module, "'-city' === substr" ), '12n: the `-city` suffix is handled when resolving a county link' );
+sa_th_assert( false !== strpos( $module, "'-city' === substr( $post_name, -5 )" ), '12o: the suffix is stripped, not assumed (tehran-city -> tehran)' );
+$sa_th_city_pairs = (int) preg_match_all( "/'slug' => '([^']*-city|[^']*-county)'/u", $sa_th_counties, $sa_th_cm );
+sa_th_assert( $sa_th_city_pairs >= 10, '12p: the ten same-name-as-province counties are registered with a suffix (found ' . $sa_th_city_pairs . ')' );
 
 $total = $GLOBALS['sa_th_pass'] + $GLOBALS['sa_th_fail'];
 echo "\n" . str_repeat( '-', 52 ) . "\n";

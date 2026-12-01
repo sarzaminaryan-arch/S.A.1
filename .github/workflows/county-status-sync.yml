@@ -1,0 +1,60 @@
+name: County status sync (live truth from the runner)
+
+# چرا این گردش‌کار: سندباکس توسعه به IPهای ایرانی دسترسی ندارد، پس نمی‌تواند
+# بگوید یک شهرستان واقعاً منتشر شده یا نه. `data/counties.php` از ۱۴۰۵/۰۷/۱۰
+# منجمد مانده و ۲۸۸ شهرستان را «empty» می‌داند در حالی که سایت زنده کامل است.
+# این گردش‌کار فقط GET می‌زند، فایل را بازنویسی می‌کند و نتیجه را نشان می‌دهد.
+#
+# ⚠️ نقشهٔ سایت مرجع شمارش نیست: وردپرس حداکثر ۲۰۰۰ نشانی در هر بخش می‌گذارد
+# و مبدأهای تغییرمسیر را حذف می‌کند. تنها مرجع، GET زندهٔ خودِ صفحه است.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'فقط گزارش، بدون بازنویسی فایل'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Probe every county against the live site
+        run: |
+          set -euo pipefail
+          python3 tools/ops/sync_county_status.py ${{ inputs.dry_run && '--dry-run' || '' }} | tee sync.txt
+
+      - name: Show the summary
+        if: always()
+        run: |
+          {
+            echo '## وضعیت شهرستان‌ها از سایت زنده'
+            echo '```'
+            tail -40 sync.txt 2>/dev/null || echo 'خروجی تولید نشد'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit the refreshed registry
+        if: ${{ !inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- wp-content/themes/sarzaminaryan-child/data/counties.php; then
+            echo "تغییری نبود."
+            exit 0
+          fi
+          git config user.name  'county-sync[bot]'
+          git config user.email 'county-sync@users.noreply.github.com'
+          git add wp-content/themes/sarzaminaryan-child/data/counties.php
+          git commit -m 'chore(counties): وضعیت شهرستان‌ها با سایت زنده همگام شد'
+          git push
