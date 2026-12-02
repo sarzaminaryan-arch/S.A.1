@@ -85,8 +85,8 @@ jobs:
           # raw log blob is unreachable from the sandbox.
           run_shown() {
             local name="$1"; shift
-            local out rc
-            out="$( "$@" 2>&1 )"; rc=$?
+            local out="" rc=0
+            out="$( "$@" 2>&1 )" || rc=$?
             printf '%s\n' "$out"
             if [ "$rc" -ne 0 ]; then
               printf '::error title=%s::%s\n' "$name" "$( printf '%s' "$out" | tail -c 3000 | tr '\n' ' ' )"
@@ -114,8 +114,8 @@ jobs:
         run: |
           run_shown() {
             local name="$1"; shift
-            local out rc
-            out="$( "$@" 2>&1 )"; rc=$?
+            local out="" rc=0
+            out="$( "$@" 2>&1 )" || rc=$?
             printf '%s\n' "$out"
             if [ "$rc" -ne 0 ]; then
               printf '::error title=%s::%s\n' "$name" "$( printf '%s' "$out" | tail -c 3000 | tr '\n' ' ' )"
