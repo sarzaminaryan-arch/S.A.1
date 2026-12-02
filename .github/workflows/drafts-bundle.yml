@@ -16,6 +16,11 @@ on:
         description: "مسیر فایل‌های HTML تولیدشده، هر خط یکی (مثلاً tools/wp-agent/outbox/.../x-1.html)"
         required: true
         type: string
+      release_tag:
+        description: "برچسب Release (اختیاری؛ پیش‌فرض drafts-<wave>). اگر برچسب قبلی immutable باشد، نسخهٔ تازه بدهید."
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -53,7 +58,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -o pipefail
-          TAG="drafts-${{ inputs.wave }}"
+          TAG="${{ inputs.release_tag }}"
+          [ -n "$TAG" ] || TAG="drafts-${{ inputs.wave }}"
           ERR=/tmp/gh-err.txt
           : > "$ERR"
           # حذف نسخهٔ قدیمیِ دارایی با --clobber انجام می‌شود؛ Release حذف نمی‌شود.
