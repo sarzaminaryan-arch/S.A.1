@@ -62,17 +62,20 @@ jobs:
           [ -n "$TAG" ] || TAG="drafts-${{ inputs.wave }}"
           ERR=/tmp/gh-err.txt
           : > "$ERR"
-          # حذف نسخهٔ قدیمیِ دارایی با --clobber انجام می‌شود؛ Release حذف نمی‌شود.
-          if ! gh release view "$TAG" >/dev/null 2>"$ERR"; then
-            echo "release وجود ندارد → ساخت"
-            if ! gh release create "$TAG" \
-              --target "${GITHUB_SHA}" \
-              --title "پیش‌نویس‌های ${{ inputs.wave }}" \
-              --notes "بستهٔ پیش‌نویس قابل ایمپورت (WXR + HTML + متا). همهٔ موارد با وضعیت draft هستند و هیچ نوشتنی روی سایت زنده انجام نشده است." \
-              2>"$ERR"; then
-              echo "::error::ساخت Release ناموفق: $(tail -3 "$ERR" | tr '\n' ' ')"
-              exit 1
-            fi
+          # انتشارِ «تغییرناپذیر» (immutable) است: پس ابتدا Release پیش‌نویس ساخته
+          # می‌شود، دارایی بارگذاری می‌شود و در پایان پیش‌نویس منتشر می‌شود.
+          if gh release view "$TAG" >/dev/null 2>"$ERR"; then
+            echo "::error::Release «$TAG» از قبل وجود دارد و تغییرناپذیر است؛ برای اجرای تازه release_tag تازه بدهید."
+            exit 1
+          fi
+          if ! gh release create "$TAG" \
+            --draft \
+            --target "${GITHUB_SHA}" \
+            --title "پیش‌نویس‌های ${{ inputs.wave }}" \
+            --notes "بستهٔ پیش‌نویس قابل ایمپورت (WXR + HTML + متا). همهٔ موارد با وضعیت draft هستند و هیچ نوشتنی روی سایت زنده انجام نشده است." \
+            2>"$ERR"; then
+            echo "::error::ساخت Release ناموفق: $(tail -3 "$ERR" | tr '\n' ' ')"
+            exit 1
           fi
           ok=0
           for i in 1 2 3; do
@@ -85,5 +88,9 @@ jobs:
             echo "::error::بارگذاری ZIP ناموفق: $(tail -5 "$ERR" | tr '\n' ' ')"
             exit 1
           fi
-          gh release view "$TAG" --json assets --jq '.assets[] | "- " + .name + " (" + (.size|tostring) + " بایت)"' >> "$GITHUB_STEP_SUMMARY" || true
-          echo "::notice::دارایی با موفقیت منتشر شد: $TAG"
+          if ! gh release edit "$TAG" --draft=false 2>"$ERR"; then
+            echo "::error::انتشار Release ناموفق: $(tail -3 "$ERR" | tr '\n' ' ')"
+            exit 1
+          fi
+          gh release view "$TAG" --json assets --jq '.assets[] | "- " + .name + " (" + (.size|tostring) + " بایت) → " + .url' >> "$GITHUB_STEP_SUMMARY" || true
+          echo "::notice::دارایی منتشر شد: $TAG"
