@@ -2,6 +2,7 @@
 
 > **سری جدید اینفوگرافیک‌های موضوعی سرزمین آریان** — طراحی‌شده با موتور جدید **High-Gloss Liquid Glass 3D** (`render_infographic_3d.py`)، صرفاً بر پایهٔ داده‌های مستند موجود در `iran_stats_bank.py`، `databank.py` و `people.py` با درج برند رسمی سرزمین آریان و آدرس `sarzaminaryan.ir`.
 >
+> - **سند جامع کپشن‌ها و فهرست (Google Docs):** [باز کردن سند کپشن‌ها](https://docs.google.com/document/d/1pM_ICR6GAhNXD30RKnVPxbiqWfME7z6A9QijJymONFg/edit)
 > - **پوشهٔ اصلی در گوگل‌درایو (`اینفوگرافیک سه‌بعدی موضوعی (۳۶ موضوع)`):** [باز کردن در گوگل‌درایو](https://drive.google.com/drive/folders/13ayRFy6RUFNS-T4M60IBRe2EU2uG6mSH)
 > - **کاورهای مربع گرید (`1080×1080`):** [باز کردن پوشه](https://drive.google.com/drive/folders/15aPIagirqU8LmnVKSleHrIdA9CQHHM10)
 > - **استوری‌های اختصاصی (`1080×1920`):** [باز کردن پوشه](https://drive.google.com/drive/folders/1dYEzSMRVxYWJKT62X3avzKBezBNq0ezM)
@@ -9,44 +10,44 @@
 
 ## جدول جامع ۳۶ اینفوگرافیک موضوعی
 
-| # | عنوان فایل / موضوع | دسته | الگوی ۳بعدی | منبع و سال | لینک زندهٔ سایت |
-|---|---|---|---|---|---|
-| 1 | `۰۱ - پرجمعیت‌ترین استان‌های ایران` | جمعیت ایران | میله‌های سه‌بعدی (Bars 3D) | مرکز آمار ایران (برآورد ۱۴۰۵) | https://sarzaminaryan.ir/province/tehran/ |
-| 2 | `۰۲ - پرجمعیت‌ترین شهرهای ایران پس از تهران` | شهرهای ایران | میله‌های سه‌بعدی (Bars 3D) | مرکز آمار ایران (سرشماری رسمی) (۱۳۹۵) | https://sarzaminaryan.ir/city/mashhad/ |
-| 3 | `۰۳ - بیشترین و کمترین شهرنشینی در ایران` | جمعیت ایران | دو برج مقایسه‌ای (Duel 3D) | مرکز آمار ایران (برآورد ۱۴۰۵) | https://sarzaminaryan.ir/province/qom/ |
-| 4 | `۰۴ - شکاف نرخ باروری در استان‌های ایران` | جمعیت و خانواده | دو برج مقایسه‌ای (Duel 3D) | ستاد ملی جمعیت (۱۴۰۵) | https://sarzaminaryan.ir/province/gilan/ |
-| 5 | `۰۵ - بیشترین نرخ تولد در استان‌های ایران` | ثبت احوال | میله‌های سه‌بعدی (Bars 3D) | سازمان ثبت احوال (مرکز رصد جمعیت) (یک‌ساله تا شهریور ۱۴۰۵) | https://sarzaminaryan.ir/province/sistan-baluchestan/ |
-| 6 | `۰۶ - کمترین نرخ تولد در استان‌های ایران` | ثبت احوال | میله‌های سه‌بعدی (Bars 3D) | سازمان ثبت احوال (شهریور ۱۴۰۵) | https://sarzaminaryan.ir/province/gilan/ |
-| 7 | `۰۷ - بیشترین نرخ ازدواج در استان‌های ایران` | ثبت احوال | میله‌های سه‌بعدی (Bars 3D) | سازمان ثبت احوال (بازنشر آمارفکت) (۱۴۰۳) | https://sarzaminaryan.ir/province/kurdistan/ |
-| 8 | `۰۸ - بیشترین نرخ طلاق در استان‌های ایران` | ثبت احوال | میله‌های سه‌بعدی (Bars 3D) | سازمان ثبت احوال (شهریور ۱۴۰۵) | https://sarzaminaryan.ir/province/razavi-khorasan/ |
-| 9 | `۰۹ - نسبت طلاق به ازدواج در استان‌های ایران` | جامعه و خانواده | دو برج مقایسه‌ای (Duel 3D) | معاونت امور زنان (بازنشر آگاه) (۱۴۰۳) | https://sarzaminaryan.ir/province/mazandaran/ |
-| 10 | `۱۰ - شکاف ۲۰ ساله میانگین سن فوت در ایران` | سلامت و جمعیت | سکوی سه‌بعدی (Podium 3D) | سازمان ثبت احوال (۱۴۰۲) | https://sarzaminaryan.ir/province/gilan/ |
-| 11 | `۱۱ - بزرگ‌ترین اقتصادهای استانی ایران (GDP)` | اقتصاد ایران | سکوی سه‌بعدی (Podium 3D) | آمار تولید ناخالص داخلی استانی (خبر جدید) (۱۴۰۲) | https://sarzaminaryan.ir/province/tehran/ |
-| 12 | `۱۲ - بیشترین و کمترین درآمد سالانه خانوار شهری` | اقتصاد خانوار | دو برج مقایسه‌ای (Duel 3D) | مرکز آمار ایران (بازنشر برنا) (۱۴۰۳) | https://sarzaminaryan.ir/province/ilam/ |
-| 13 | `۱۳ - بیشترین و کمترین هزینه زندگی شهری در ایران` | اقتصاد خانوار | دو برج مقایسه‌ای (Duel 3D) | مرکز آمار ایران (بازنشر برنا) (۱۴۰۳) | https://sarzaminaryan.ir/province/semnan/ |
-| 14 | `۱۴ - بالاترین نرخ بیکاری استانی در ایران` | بازار کار | سکوی سه‌بعدی (Podium 3D) | مرکز آمار ایران (بازنشر جهان صنعت) (تابستان ۱۴۰۳) | https://sarzaminaryan.ir/province/kermanshah/ |
-| 15 | `۱۵ - شکاف مشارکت اقتصادی زنان در استان‌های ایران` | بازار کار | دو برج مقایسه‌ای (Duel 3D) | مرکز آمار ایران (بازنشر توسعه ایرانی) (تابستان ۱۴۰۳) | https://sarzaminaryan.ir/province/zanjan/ |
-| 16 | `۱۶ - بالاترین نرخ تورم نقطه‌به‌نقطه استانی` | اقتصاد ایران | میله‌های سه‌بعدی (Bars 3D) | مرکز آمار ایران (دی ۱۴۰۳) | https://sarzaminaryan.ir/province/semnan/ |
-| 17 | `۱۷ - شکاف نابرابری هزینه شهری (ضریب جینی)` | اقتصاد و عدالت | دو برج مقایسه‌ای (Duel 3D) | مرکز آمار ایران (بازنشر شرق) (۱۴۰۳) | https://sarzaminaryan.ir/province/kerman/ |
-| 18 | `۱۸ - قطب‌های اول صادرات غیرنفتی ایران` | تجارت خارجی | میله‌های سه‌بعدی (Bars 3D) | گمرک ایران (بازنشر آفتاب‌نیوز) (۷ ماهه ۱۴۰۳) | https://sarzaminaryan.ir/province/bushehr/ |
-| 19 | `۱۹ - دروازه‌های اول واردات ایران` | تجارت خارجی | میله‌های سه‌بعدی (Bars 3D) | گمرک ایران (بازنشر آفتاب‌نیوز) (۷ ماهه ۱۴۰۳) | https://sarzaminaryan.ir/province/hormozgan/ |
-| 20 | `۲۰ - رتبه‌بندی نرخ فرونشست در دشت‌های ایران` | محیط‌زیست و زمین | میله‌های سه‌بعدی (Bars 3D) | سازمان زمین‌شناسی (بازنشر مرکز تحقیقات راه و مسکن) (گزارش تا ۱۳۸۷) | https://sarzaminaryan.ir/city/rafsanjan/ |
-| 21 | `۲۱ - بیشترین شهرهای درگیر پهنه فرونشست` | محیط‌زیست و زمین | ستون‌های عمودی (Tiers 3D) | مرکز تحقیقات راه، مسکن و شهرسازی (۱۴۰۳) | https://sarzaminaryan.ir/province/isfahan/ |
-| 22 | `۲۲ - میانگین بارش ایران در برابر میانگین جهان` | اقلیم و بارش | دو برج مقایسه‌ای (Duel 3D) | گزارش بارش کشوری (وزارت نیرو / تسنیم) (میانگین بلندمدت) | https://sarzaminaryan.ir/city/bandar-e-anzali/ |
-| 23 | `۲۳ - بیشترین و کمترین مصرف آب شهری در ایران` | آب و انرژی | دو برج مقایسه‌ای (Duel 3D) | وزارت نیرو (بازنشر عصر ایران) (۱۴۰۲) | https://sarzaminaryan.ir/province/hormozgan/ |
-| 24 | `۲۴ - قطب‌های برق خورشیدی ایران` | انرژی پاک | سکوی سه‌بعدی (Podium 3D) | ساتبا (سازمان انرژی‌های تجدیدپذیر) (اردیبهشت ۱۴۰۴) | https://sarzaminaryan.ir/province/kerman/ |
-| 25 | `۲۵ - ذخیره ۵ سد تأمین‌کننده آب تهران` | آب و زیرساخت | ستون‌های عمودی (Tiers 3D) | شرکت مدیریت منابع آب ایران (۲۴ آبان ۱۴۰۵) | https://sarzaminaryan.ir/province/alborz/ |
-| 26 | `۲۶ - شلوغ‌ترین متروهای ایران` | حمل‌ونقل شهری | میله‌های سه‌بعدی (Bars 3D) | سازمان شهرداری‌ها و شرکت‌های مترو (گزارش‌های ۱۳۹۷ تا ۱۴۰۴) | https://sarzaminaryan.ir/city/tehran/ |
-| 27 | `۲۷ - بیشترین مالکیت خودرو در استان‌های ایران` | حمل‌ونقل و خانوار | میله‌های سه‌بعدی (Bars 3D) | مرکز آمار ایران (جدول استانی مالکیت خودرو) | https://sarzaminaryan.ir/province/yazd/ |
-| 28 | `۲۸ - پوشش زیرساخت آب، گاز و فاضلاب در ایران` | زیرساخت کشور | ستون‌های عمودی (Tiers 3D) | وزارت نیرو، آبفا و شرکت ملی گاز ایران (گزارش‌های ۱۳۹۷ تا ۱۴۰۴) | https://sarzaminaryan.ir/ |
-| 29 | `۲۹ - رتبه‌بندی استان‌های ایران در میراث جهانی یونسکو` | میراث جهانی | میله‌های سه‌بعدی (Bars 3D) | فهرست میراث جهانی یونسکو (تا ۱۴۰۴ (۳۰ اثر ثبت‌شده)) | https://sarzaminaryan.ir/province/kerman/ |
-| 30 | `۳۰ - پُرآبشارترین استان‌های ایران` | طبیعت ایران | میله‌های سه‌بعدی (Bars 3D) | گزارش تجمیعی آبشارهای ثبت‌شدهٔ ایران (فهرست ثبت ملی) | https://sarzaminaryan.ir/province/chaharmahal-bakhtiari/ |
-| 31 | `۳۱ - بام‌های ایران: مرتفع‌ترین شهرهای ایران` | جغرافیای ایران | سکوی سه‌بعدی (Podium 3D) | داده‌های ارتفاعی جغرافیایی ایران (مرجع جغرافیایی) | https://sarzaminaryan.ir/city/fereydunshahr/ |
-| 32 | `۳۲ - افتخارآفرین‌ترین استان‌های ایران در المپیک` | ورزش و افتخار | سکوی سه‌بعدی (Podium 3D) | آمار رسمی ادوار المپیک ایران (تا المپیک پاریس ۲۰۲۴) | https://sarzaminaryan.ir/province/mazandaran/ |
-| 33 | `۳۳ - قهرمانان اهدای مستمر خون در ایران` | سلامت و همبستگی | سکوی سه‌بعدی (Podium 3D) | سازمان انتقال خون ایران (۱۰ ماهه ۱۴۰۳) | https://sarzaminaryan.ir/province/semnan/ |
-| 34 | `۳۴ - شکاف کتابخانه‌های عمومی در ایران` | فرهنگ و آموزش | دو برج مقایسه‌ای (Duel 3D) | نهاد کتابخانه‌های عمومی کشور (اردیبهشت ۱۴۰۳) | https://sarzaminaryan.ir/province/qom/ |
-| 35 | `۳۵ - قطب‌های تولید برنج در ایران` | کشاورزی ایران | سکوی سه‌بعدی (Podium 3D) | گزارش‌های تجمیعی کشاورزی ایران (آمار استانی برنج) | https://sarzaminaryan.ir/province/mazandaran/ |
-| 36 | `۳۶ - پرچهره‌ترین شهرهای ایران (ورزش و سینما)` | چهره‌های ایران | میله‌های سه‌بعدی (Bars 3D) | بانک مستند چهره‌های سرزمین آریان (فوتبال، کشتی، سینما) (۹۸ چهره در ۳۶ شهر) | https://sarzaminaryan.ir/city/abadan/ |
+| # | عنوان فایل / موضوع | دسته | الگوی ۳بعدی | منبع و سال | فایل در گوگل‌درایو | لینک زندهٔ سایت |
+|---|---|---|---|---|---|---|
+| 1 | `۰۱ - پرجمعیت‌ترین استان‌های ایران` | جمعیت ایران | میله‌های سه‌بعدی (Bars 3D) | مرکز آمار ایران (برآورد ۱۴۰۵) | [مشاهده](https://drive.google.com/file/d/1qhOIZTNmAUy03H8Iae2Q-Y_bPQzxrzRu/view) | https://sarzaminaryan.ir/province/tehran/ |
+| 2 | `۰۲ - پرجمعیت‌ترین شهرهای ایران پس از تهران` | شهرهای ایران | میله‌های سه‌بعدی (Bars 3D) | مرکز آمار ایران (سرشماری رسمی) (۱۳۹۵) | [مشاهده](https://drive.google.com/file/d/1C4sp6OGbJZsyAaR3qGT-itixd205kbq-/view) | https://sarzaminaryan.ir/city/mashhad/ |
+| 3 | `۰۳ - بیشترین و کمترین شهرنشینی در ایران` | جمعیت ایران | دو برج مقایسه‌ای (Duel 3D) | مرکز آمار ایران (برآورد ۱۴۰۵) | [مشاهده](https://drive.google.com/file/d/1H35uK-jSzP0ykAK_C3Meg8ARtsGJ0Z_Y/view) | https://sarzaminaryan.ir/province/qom/ |
+| 4 | `۰۴ - شکاف نرخ باروری در استان‌های ایران` | جمعیت و خانواده | دو برج مقایسه‌ای (Duel 3D) | ستاد ملی جمعیت (۱۴۰۵) | [مشاهده](https://drive.google.com/file/d/1DumOB1R1C1JSRNf8wi6J2lp6Gy_b1U2N/view) | https://sarzaminaryan.ir/province/gilan/ |
+| 5 | `۰۵ - بیشترین نرخ تولد در استان‌های ایران` | ثبت احوال | میله‌های سه‌بعدی (Bars 3D) | سازمان ثبت احوال (مرکز رصد جمعیت) (یک‌ساله تا شهریور ۱۴۰۵) | [مشاهده](https://drive.google.com/file/d/1Rdjaz94wywp5DMGmvY49muWna7yDm20S/view) | https://sarzaminaryan.ir/province/sistan-baluchestan/ |
+| 6 | `۰۶ - کمترین نرخ تولد در استان‌های ایران` | ثبت احوال | میله‌های سه‌بعدی (Bars 3D) | سازمان ثبت احوال (شهریور ۱۴۰۵) | [مشاهده](https://drive.google.com/file/d/1STNOSi3VZmn0NrrDYCpbZGNzecz0p35B/view) | https://sarzaminaryan.ir/province/gilan/ |
+| 7 | `۰۷ - بیشترین نرخ ازدواج در استان‌های ایران` | ثبت احوال | میله‌های سه‌بعدی (Bars 3D) | سازمان ثبت احوال (بازنشر آمارفکت) (۱۴۰۳) | [مشاهده](https://drive.google.com/file/d/1gDZ8k5MnDqCIp24EWNpP1lw6sIXrKx7N/view) | https://sarzaminaryan.ir/province/kurdistan/ |
+| 8 | `۰۸ - بیشترین نرخ طلاق در استان‌های ایران` | ثبت احوال | میله‌های سه‌بعدی (Bars 3D) | سازمان ثبت احوال (شهریور ۱۴۰۵) | [مشاهده](https://drive.google.com/file/d/1ZYpqCegzCKZs0-IaSdlbqp0aihaJT0l3/view) | https://sarzaminaryan.ir/province/razavi-khorasan/ |
+| 9 | `۰۹ - نسبت طلاق به ازدواج در استان‌های ایران` | جامعه و خانواده | دو برج مقایسه‌ای (Duel 3D) | معاونت امور زنان (بازنشر آگاه) (۱۴۰۳) | [مشاهده](https://drive.google.com/file/d/1VS5sWXs-8DT5fkhXGCgvfASuSJ32iBN0/view) | https://sarzaminaryan.ir/province/mazandaran/ |
+| 10 | `۱۰ - شکاف ۲۰ ساله میانگین سن فوت در ایران` | سلامت و جمعیت | سکوی سه‌بعدی (Podium 3D) | سازمان ثبت احوال (۱۴۰۲) | [مشاهده](https://drive.google.com/file/d/16dNQNpBQzo-2iAgk_odAxvAGzdyRk8QA/view) | https://sarzaminaryan.ir/province/gilan/ |
+| 11 | `۱۱ - بزرگ‌ترین اقتصادهای استانی ایران (GDP)` | اقتصاد ایران | سکوی سه‌بعدی (Podium 3D) | آمار تولید ناخالص داخلی استانی (خبر جدید) (۱۴۰۲) | [مشاهده](https://drive.google.com/file/d/1_o3do0xKQBheLhCGhp88TGUSHWJ4la_5/view) | https://sarzaminaryan.ir/province/tehran/ |
+| 12 | `۱۲ - بیشترین و کمترین درآمد سالانه خانوار شهری` | اقتصاد خانوار | دو برج مقایسه‌ای (Duel 3D) | مرکز آمار ایران (بازنشر برنا) (۱۴۰۳) | [مشاهده](https://drive.google.com/file/d/1_GslpP5ojQ4XTG7beakLYUTqup9yN8Jq/view) | https://sarzaminaryan.ir/province/ilam/ |
+| 13 | `۱۳ - بیشترین و کمترین هزینه زندگی شهری در ایران` | اقتصاد خانوار | دو برج مقایسه‌ای (Duel 3D) | مرکز آمار ایران (بازنشر برنا) (۱۴۰۳) | [مشاهده](https://drive.google.com/file/d/1AHrx93N1snPPbXRNo0qgyjL1BtNWnsRP/view) | https://sarzaminaryan.ir/province/semnan/ |
+| 14 | `۱۴ - بالاترین نرخ بیکاری استانی در ایران` | بازار کار | سکوی سه‌بعدی (Podium 3D) | مرکز آمار ایران (بازنشر جهان صنعت) (تابستان ۱۴۰۳) | [مشاهده](https://drive.google.com/file/d/19hS-oqeM36JbeJBXd5e7EX9PnAy0dn0k/view) | https://sarzaminaryan.ir/province/kermanshah/ |
+| 15 | `۱۵ - شکاف مشارکت اقتصادی زنان در استان‌های ایران` | بازار کار | دو برج مقایسه‌ای (Duel 3D) | مرکز آمار ایران (بازنشر توسعه ایرانی) (تابستان ۱۴۰۳) | [مشاهده](https://drive.google.com/file/d/1aSY4MGqFW4fE5HWh4kOoa8X8DYg-wWSd/view) | https://sarzaminaryan.ir/province/zanjan/ |
+| 16 | `۱۶ - بالاترین نرخ تورم نقطه‌به‌نقطه استانی` | اقتصاد ایران | میله‌های سه‌بعدی (Bars 3D) | مرکز آمار ایران (دی ۱۴۰۳) | [مشاهده](https://drive.google.com/file/d/1gFNZ8xbzfuzTUKSD9by2Ov_aamk4y9Cf/view) | https://sarzaminaryan.ir/province/semnan/ |
+| 17 | `۱۷ - شکاف نابرابری هزینه شهری (ضریب جینی)` | اقتصاد و عدالت | دو برج مقایسه‌ای (Duel 3D) | مرکز آمار ایران (بازنشر شرق) (۱۴۰۳) | [مشاهده](https://drive.google.com/file/d/1Z7A4gpg9-b2OPk4roxnAMZCpMropuoeC/view) | https://sarzaminaryan.ir/province/kerman/ |
+| 18 | `۱۸ - قطب‌های اول صادرات غیرنفتی ایران` | تجارت خارجی | میله‌های سه‌بعدی (Bars 3D) | گمرک ایران (بازنشر آفتاب‌نیوز) (۷ ماهه ۱۴۰۳) | [مشاهده](https://drive.google.com/file/d/1UyLNB76an73g7KC73gqFsX-GQ6B-bVMQ/view) | https://sarzaminaryan.ir/province/bushehr/ |
+| 19 | `۱۹ - دروازه‌های اول واردات ایران` | تجارت خارجی | میله‌های سه‌بعدی (Bars 3D) | گمرک ایران (بازنشر آفتاب‌نیوز) (۷ ماهه ۱۴۰۳) | [مشاهده](https://drive.google.com/file/d/1Nn76ujewDrBMQfvSFEprZ03ErNZN9BMv/view) | https://sarzaminaryan.ir/province/hormozgan/ |
+| 20 | `۲۰ - رتبه‌بندی نرخ فرونشست در دشت‌های ایران` | محیط‌زیست و زمین | میله‌های سه‌بعدی (Bars 3D) | سازمان زمین‌شناسی (بازنشر مرکز تحقیقات راه و مسکن) (گزارش تا ۱۳۸۷) | [مشاهده](https://drive.google.com/file/d/1VZB7M1PJuTQjx1tF2bcMUCEgzRtX0Llc/view) | https://sarzaminaryan.ir/city/rafsanjan/ |
+| 21 | `۲۱ - بیشترین شهرهای درگیر پهنه فرونشست` | محیط‌زیست و زمین | ستون‌های عمودی (Tiers 3D) | مرکز تحقیقات راه، مسکن و شهرسازی (۱۴۰۳) | [مشاهده](https://drive.google.com/file/d/115J5w6gjSGir5ln5nu9aNisegQYoU5pQ/view) | https://sarzaminaryan.ir/province/isfahan/ |
+| 22 | `۲۲ - میانگین بارش ایران در برابر میانگین جهان` | اقلیم و بارش | دو برج مقایسه‌ای (Duel 3D) | گزارش بارش کشوری (وزارت نیرو / تسنیم) (میانگین بلندمدت) | [مشاهده](https://drive.google.com/file/d/1z64obU9XFHMc0wYjDyPYADAsBboKf7bH/view) | https://sarzaminaryan.ir/city/bandar-e-anzali/ |
+| 23 | `۲۳ - بیشترین و کمترین مصرف آب شهری در ایران` | آب و انرژی | دو برج مقایسه‌ای (Duel 3D) | وزارت نیرو (بازنشر عصر ایران) (۱۴۰۲) | [مشاهده](https://drive.google.com/file/d/1MhNZhq7l1VSNewsG1bPHkOpARCSyddkV/view) | https://sarzaminaryan.ir/province/hormozgan/ |
+| 24 | `۲۴ - قطب‌های برق خورشیدی ایران` | انرژی پاک | سکوی سه‌بعدی (Podium 3D) | ساتبا (سازمان انرژی‌های تجدیدپذیر) (اردیبهشت ۱۴۰۴) | [مشاهده](https://drive.google.com/file/d/1kPlkegCj702P2yiMlbXvNN-b3qZzvNKI/view) | https://sarzaminaryan.ir/province/kerman/ |
+| 25 | `۲۵ - ذخیره ۵ سد تأمین‌کننده آب تهران` | آب و زیرساخت | ستون‌های عمودی (Tiers 3D) | شرکت مدیریت منابع آب ایران (۲۴ آبان ۱۴۰۵) | [مشاهده](https://drive.google.com/file/d/1mvoPKtydpEcbNGRK4xxbCU9sAsMdYOHP/view) | https://sarzaminaryan.ir/province/alborz/ |
+| 26 | `۲۶ - شلوغ‌ترین متروهای ایران` | حمل‌ونقل شهری | میله‌های سه‌بعدی (Bars 3D) | سازمان شهرداری‌ها و شرکت‌های مترو (گزارش‌های ۱۳۹۷ تا ۱۴۰۴) | [مشاهده](https://drive.google.com/file/d/14ljY2kdDKBS6X03F3fN762fOEu407wUy/view) | https://sarzaminaryan.ir/city/tehran/ |
+| 27 | `۲۷ - بیشترین مالکیت خودرو در استان‌های ایران` | حمل‌ونقل و خانوار | میله‌های سه‌بعدی (Bars 3D) | مرکز آمار ایران (جدول استانی مالکیت خودرو) | [مشاهده](https://drive.google.com/file/d/1FG58RY3EW4PsNBBHEGgddwOC_BhjbHwn/view) | https://sarzaminaryan.ir/province/yazd/ |
+| 28 | `۲۸ - پوشش زیرساخت آب، گاز و فاضلاب در ایران` | زیرساخت کشور | ستون‌های عمودی (Tiers 3D) | وزارت نیرو، آبفا و شرکت ملی گاز ایران (گزارش‌های ۱۳۹۷ تا ۱۴۰۴) | [مشاهده](https://drive.google.com/file/d/1snXNRbo0a3LTiiQ6iSlzgqKjzMRhvXoD/view) | https://sarzaminaryan.ir/ |
+| 29 | `۲۹ - رتبه‌بندی استان‌های ایران در میراث جهانی یونسکو` | میراث جهانی | میله‌های سه‌بعدی (Bars 3D) | فهرست میراث جهانی یونسکو (تا ۱۴۰۴ (۳۰ اثر ثبت‌شده)) | [مشاهده](https://drive.google.com/file/d/1Mjlb2u_aV5dSe7HM5R7CVrSYICsgDhyW/view) | https://sarzaminaryan.ir/province/kerman/ |
+| 30 | `۳۰ - پُرآبشارترین استان‌های ایران` | طبیعت ایران | میله‌های سه‌بعدی (Bars 3D) | گزارش تجمیعی آبشارهای ثبت‌شدهٔ ایران (فهرست ثبت ملی) | [مشاهده](https://drive.google.com/file/d/1kmAfSn9zQIj5iu4DgqRUewwQQT9-DMcw/view) | https://sarzaminaryan.ir/province/chaharmahal-bakhtiari/ |
+| 31 | `۳۱ - بام‌های ایران: مرتفع‌ترین شهرهای ایران` | جغرافیای ایران | سکوی سه‌بعدی (Podium 3D) | داده‌های ارتفاعی جغرافیایی ایران (مرجع جغرافیایی) | [مشاهده](https://drive.google.com/file/d/1bweDlMZ7szcvjlCSGOD-lLQaGtVholJV/view) | https://sarzaminaryan.ir/city/fereydunshahr/ |
+| 32 | `۳۲ - افتخارآفرین‌ترین استان‌های ایران در المپیک` | ورزش و افتخار | سکوی سه‌بعدی (Podium 3D) | آمار رسمی ادوار المپیک ایران (تا المپیک پاریس ۲۰۲۴) | [مشاهده](https://drive.google.com/file/d/1-Do7iDsx9DbdAd_yrFt9u7WlPOviPc8c/view) | https://sarzaminaryan.ir/province/mazandaran/ |
+| 33 | `۳۳ - قهرمانان اهدای مستمر خون در ایران` | سلامت و همبستگی | سکوی سه‌بعدی (Podium 3D) | سازمان انتقال خون ایران (۱۰ ماهه ۱۴۰۳) | [مشاهده](https://drive.google.com/file/d/1e8um5ym5a7usAVt3S3d464NqMdeuq4rm/view) | https://sarzaminaryan.ir/province/semnan/ |
+| 34 | `۳۴ - شکاف کتابخانه‌های عمومی در ایران` | فرهنگ و آموزش | دو برج مقایسه‌ای (Duel 3D) | نهاد کتابخانه‌های عمومی کشور (اردیبهشت ۱۴۰۳) | [مشاهده](https://drive.google.com/file/d/13aCu4SvcdMKJSIk2vELwGxNqxgLcu9LG/view) | https://sarzaminaryan.ir/province/qom/ |
+| 35 | `۳۵ - قطب‌های تولید برنج در ایران` | کشاورزی ایران | سکوی سه‌بعدی (Podium 3D) | گزارش‌های تجمیعی کشاورزی ایران (آمار استانی برنج) | [مشاهده](https://drive.google.com/file/d/1L11-cXvOyS6b06y0_QmJa1TL0Rc9EMYU/view) | https://sarzaminaryan.ir/province/mazandaran/ |
+| 36 | `۳۶ - پرچهره‌ترین شهرهای ایران (ورزش و سینما)` | چهره‌های ایران | میله‌های سه‌بعدی (Bars 3D) | بانک مستند چهره‌های سرزمین آریان (فوتبال، کشتی، سینما) (۹۸ چهره در ۳۶ شهر) | [مشاهده](https://drive.google.com/file/d/1FbvOCMsuEIL8aKg2G2fOgp_NWIAJfr19/view) | https://sarzaminaryan.ir/city/abadan/ |
 
 ---
 
@@ -55,6 +56,7 @@
 ### 1. ۰۱ - پرجمعیت‌ترین استان‌های ایران
 
 - **دسته:** جمعیت ایران · **الگو:** میله‌های سه‌بعدی (Bars 3D) · **منبع:** مرکز آمار ایران (برآورد ۱۴۰۵)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1qhOIZTNmAUy03H8Iae2Q-Y_bPQzxrzRu/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/tehran/
 
 ```text
@@ -79,6 +81,7 @@
 ### 2. ۰۲ - پرجمعیت‌ترین شهرهای ایران پس از تهران
 
 - **دسته:** شهرهای ایران · **الگو:** میله‌های سه‌بعدی (Bars 3D) · **منبع:** مرکز آمار ایران (سرشماری رسمی) (۱۳۹۵)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1C4sp6OGbJZsyAaR3qGT-itixd205kbq-/view
 - **لینک سایت:** https://sarzaminaryan.ir/city/mashhad/
 
 ```text
@@ -103,6 +106,7 @@
 ### 3. ۰۳ - بیشترین و کمترین شهرنشینی در ایران
 
 - **دسته:** جمعیت ایران · **الگو:** دو برج مقایسه‌ای (Duel 3D) · **منبع:** مرکز آمار ایران (برآورد ۱۴۰۵)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1H35uK-jSzP0ykAK_C3Meg8ARtsGJ0Z_Y/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/qom/
 
 ```text
@@ -127,6 +131,7 @@
 ### 4. ۰۴ - شکاف نرخ باروری در استان‌های ایران
 
 - **دسته:** جمعیت و خانواده · **الگو:** دو برج مقایسه‌ای (Duel 3D) · **منبع:** ستاد ملی جمعیت (۱۴۰۵)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1DumOB1R1C1JSRNf8wi6J2lp6Gy_b1U2N/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/gilan/
 
 ```text
@@ -151,6 +156,7 @@
 ### 5. ۰۵ - بیشترین نرخ تولد در استان‌های ایران
 
 - **دسته:** ثبت احوال · **الگو:** میله‌های سه‌بعدی (Bars 3D) · **منبع:** سازمان ثبت احوال (مرکز رصد جمعیت) (یک‌ساله تا شهریور ۱۴۰۵)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1Rdjaz94wywp5DMGmvY49muWna7yDm20S/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/sistan-baluchestan/
 
 ```text
@@ -175,6 +181,7 @@
 ### 6. ۰۶ - کمترین نرخ تولد در استان‌های ایران
 
 - **دسته:** ثبت احوال · **الگو:** میله‌های سه‌بعدی (Bars 3D) · **منبع:** سازمان ثبت احوال (شهریور ۱۴۰۵)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1STNOSi3VZmn0NrrDYCpbZGNzecz0p35B/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/gilan/
 
 ```text
@@ -199,6 +206,7 @@
 ### 7. ۰۷ - بیشترین نرخ ازدواج در استان‌های ایران
 
 - **دسته:** ثبت احوال · **الگو:** میله‌های سه‌بعدی (Bars 3D) · **منبع:** سازمان ثبت احوال (بازنشر آمارفکت) (۱۴۰۳)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1gDZ8k5MnDqCIp24EWNpP1lw6sIXrKx7N/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/kurdistan/
 
 ```text
@@ -223,6 +231,7 @@
 ### 8. ۰۸ - بیشترین نرخ طلاق در استان‌های ایران
 
 - **دسته:** ثبت احوال · **الگو:** میله‌های سه‌بعدی (Bars 3D) · **منبع:** سازمان ثبت احوال (شهریور ۱۴۰۵)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1ZYpqCegzCKZs0-IaSdlbqp0aihaJT0l3/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/razavi-khorasan/
 
 ```text
@@ -247,6 +256,7 @@
 ### 9. ۰۹ - نسبت طلاق به ازدواج در استان‌های ایران
 
 - **دسته:** جامعه و خانواده · **الگو:** دو برج مقایسه‌ای (Duel 3D) · **منبع:** معاونت امور زنان (بازنشر آگاه) (۱۴۰۳)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1VS5sWXs-8DT5fkhXGCgvfASuSJ32iBN0/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/mazandaran/
 
 ```text
@@ -271,6 +281,7 @@
 ### 10. ۱۰ - شکاف ۲۰ ساله میانگین سن فوت در ایران
 
 - **دسته:** سلامت و جمعیت · **الگو:** سکوی سه‌بعدی (Podium 3D) · **منبع:** سازمان ثبت احوال (۱۴۰۲)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/16dNQNpBQzo-2iAgk_odAxvAGzdyRk8QA/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/gilan/
 
 ```text
@@ -295,6 +306,7 @@
 ### 11. ۱۱ - بزرگ‌ترین اقتصادهای استانی ایران (GDP)
 
 - **دسته:** اقتصاد ایران · **الگو:** سکوی سه‌بعدی (Podium 3D) · **منبع:** آمار تولید ناخالص داخلی استانی (خبر جدید) (۱۴۰۲)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1_o3do0xKQBheLhCGhp88TGUSHWJ4la_5/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/tehran/
 
 ```text
@@ -319,6 +331,7 @@
 ### 12. ۱۲ - بیشترین و کمترین درآمد سالانه خانوار شهری
 
 - **دسته:** اقتصاد خانوار · **الگو:** دو برج مقایسه‌ای (Duel 3D) · **منبع:** مرکز آمار ایران (بازنشر برنا) (۱۴۰۳)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1_GslpP5ojQ4XTG7beakLYUTqup9yN8Jq/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/ilam/
 
 ```text
@@ -343,6 +356,7 @@
 ### 13. ۱۳ - بیشترین و کمترین هزینه زندگی شهری در ایران
 
 - **دسته:** اقتصاد خانوار · **الگو:** دو برج مقایسه‌ای (Duel 3D) · **منبع:** مرکز آمار ایران (بازنشر برنا) (۱۴۰۳)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1AHrx93N1snPPbXRNo0qgyjL1BtNWnsRP/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/semnan/
 
 ```text
@@ -367,6 +381,7 @@
 ### 14. ۱۴ - بالاترین نرخ بیکاری استانی در ایران
 
 - **دسته:** بازار کار · **الگو:** سکوی سه‌بعدی (Podium 3D) · **منبع:** مرکز آمار ایران (بازنشر جهان صنعت) (تابستان ۱۴۰۳)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/19hS-oqeM36JbeJBXd5e7EX9PnAy0dn0k/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/kermanshah/
 
 ```text
@@ -391,6 +406,7 @@
 ### 15. ۱۵ - شکاف مشارکت اقتصادی زنان در استان‌های ایران
 
 - **دسته:** بازار کار · **الگو:** دو برج مقایسه‌ای (Duel 3D) · **منبع:** مرکز آمار ایران (بازنشر توسعه ایرانی) (تابستان ۱۴۰۳)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1aSY4MGqFW4fE5HWh4kOoa8X8DYg-wWSd/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/zanjan/
 
 ```text
@@ -415,6 +431,7 @@
 ### 16. ۱۶ - بالاترین نرخ تورم نقطه‌به‌نقطه استانی
 
 - **دسته:** اقتصاد ایران · **الگو:** میله‌های سه‌بعدی (Bars 3D) · **منبع:** مرکز آمار ایران (دی ۱۴۰۳)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1gFNZ8xbzfuzTUKSD9by2Ov_aamk4y9Cf/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/semnan/
 
 ```text
@@ -439,6 +456,7 @@
 ### 17. ۱۷ - شکاف نابرابری هزینه شهری (ضریب جینی)
 
 - **دسته:** اقتصاد و عدالت · **الگو:** دو برج مقایسه‌ای (Duel 3D) · **منبع:** مرکز آمار ایران (بازنشر شرق) (۱۴۰۳)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1Z7A4gpg9-b2OPk4roxnAMZCpMropuoeC/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/kerman/
 
 ```text
@@ -463,6 +481,7 @@
 ### 18. ۱۸ - قطب‌های اول صادرات غیرنفتی ایران
 
 - **دسته:** تجارت خارجی · **الگو:** میله‌های سه‌بعدی (Bars 3D) · **منبع:** گمرک ایران (بازنشر آفتاب‌نیوز) (۷ ماهه ۱۴۰۳)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1UyLNB76an73g7KC73gqFsX-GQ6B-bVMQ/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/bushehr/
 
 ```text
@@ -487,6 +506,7 @@
 ### 19. ۱۹ - دروازه‌های اول واردات ایران
 
 - **دسته:** تجارت خارجی · **الگو:** میله‌های سه‌بعدی (Bars 3D) · **منبع:** گمرک ایران (بازنشر آفتاب‌نیوز) (۷ ماهه ۱۴۰۳)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1Nn76ujewDrBMQfvSFEprZ03ErNZN9BMv/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/hormozgan/
 
 ```text
@@ -511,6 +531,7 @@
 ### 20. ۲۰ - رتبه‌بندی نرخ فرونشست در دشت‌های ایران
 
 - **دسته:** محیط‌زیست و زمین · **الگو:** میله‌های سه‌بعدی (Bars 3D) · **منبع:** سازمان زمین‌شناسی (بازنشر مرکز تحقیقات راه و مسکن) (گزارش تا ۱۳۸۷)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1VZB7M1PJuTQjx1tF2bcMUCEgzRtX0Llc/view
 - **لینک سایت:** https://sarzaminaryan.ir/city/rafsanjan/
 
 ```text
@@ -535,6 +556,7 @@
 ### 21. ۲۱ - بیشترین شهرهای درگیر پهنه فرونشست
 
 - **دسته:** محیط‌زیست و زمین · **الگو:** ستون‌های عمودی (Tiers 3D) · **منبع:** مرکز تحقیقات راه، مسکن و شهرسازی (۱۴۰۳)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/115J5w6gjSGir5ln5nu9aNisegQYoU5pQ/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/isfahan/
 
 ```text
@@ -559,6 +581,7 @@
 ### 22. ۲۲ - میانگین بارش ایران در برابر میانگین جهان
 
 - **دسته:** اقلیم و بارش · **الگو:** دو برج مقایسه‌ای (Duel 3D) · **منبع:** گزارش بارش کشوری (وزارت نیرو / تسنیم) (میانگین بلندمدت)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1z64obU9XFHMc0wYjDyPYADAsBboKf7bH/view
 - **لینک سایت:** https://sarzaminaryan.ir/city/bandar-e-anzali/
 
 ```text
@@ -583,6 +606,7 @@
 ### 23. ۲۳ - بیشترین و کمترین مصرف آب شهری در ایران
 
 - **دسته:** آب و انرژی · **الگو:** دو برج مقایسه‌ای (Duel 3D) · **منبع:** وزارت نیرو (بازنشر عصر ایران) (۱۴۰۲)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1MhNZhq7l1VSNewsG1bPHkOpARCSyddkV/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/hormozgan/
 
 ```text
@@ -607,6 +631,7 @@
 ### 24. ۲۴ - قطب‌های برق خورشیدی ایران
 
 - **دسته:** انرژی پاک · **الگو:** سکوی سه‌بعدی (Podium 3D) · **منبع:** ساتبا (سازمان انرژی‌های تجدیدپذیر) (اردیبهشت ۱۴۰۴)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1kPlkegCj702P2yiMlbXvNN-b3qZzvNKI/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/kerman/
 
 ```text
@@ -631,6 +656,7 @@
 ### 25. ۲۵ - ذخیره ۵ سد تأمین‌کننده آب تهران
 
 - **دسته:** آب و زیرساخت · **الگو:** ستون‌های عمودی (Tiers 3D) · **منبع:** شرکت مدیریت منابع آب ایران (۲۴ آبان ۱۴۰۵)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1mvoPKtydpEcbNGRK4xxbCU9sAsMdYOHP/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/alborz/
 
 ```text
@@ -655,6 +681,7 @@
 ### 26. ۲۶ - شلوغ‌ترین متروهای ایران
 
 - **دسته:** حمل‌ونقل شهری · **الگو:** میله‌های سه‌بعدی (Bars 3D) · **منبع:** سازمان شهرداری‌ها و شرکت‌های مترو (گزارش‌های ۱۳۹۷ تا ۱۴۰۴)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/14ljY2kdDKBS6X03F3fN762fOEu407wUy/view
 - **لینک سایت:** https://sarzaminaryan.ir/city/tehran/
 
 ```text
@@ -679,6 +706,7 @@
 ### 27. ۲۷ - بیشترین مالکیت خودرو در استان‌های ایران
 
 - **دسته:** حمل‌ونقل و خانوار · **الگو:** میله‌های سه‌بعدی (Bars 3D) · **منبع:** مرکز آمار ایران (جدول استانی مالکیت خودرو)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1FG58RY3EW4PsNBBHEGgddwOC_BhjbHwn/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/yazd/
 
 ```text
@@ -703,6 +731,7 @@
 ### 28. ۲۸ - پوشش زیرساخت آب، گاز و فاضلاب در ایران
 
 - **دسته:** زیرساخت کشور · **الگو:** ستون‌های عمودی (Tiers 3D) · **منبع:** وزارت نیرو، آبفا و شرکت ملی گاز ایران (گزارش‌های ۱۳۹۷ تا ۱۴۰۴)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1snXNRbo0a3LTiiQ6iSlzgqKjzMRhvXoD/view
 - **لینک سایت:** https://sarzaminaryan.ir/
 
 ```text
@@ -727,6 +756,7 @@
 ### 29. ۲۹ - رتبه‌بندی استان‌های ایران در میراث جهانی یونسکو
 
 - **دسته:** میراث جهانی · **الگو:** میله‌های سه‌بعدی (Bars 3D) · **منبع:** فهرست میراث جهانی یونسکو (تا ۱۴۰۴ (۳۰ اثر ثبت‌شده))
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1Mjlb2u_aV5dSe7HM5R7CVrSYICsgDhyW/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/kerman/
 
 ```text
@@ -751,6 +781,7 @@
 ### 30. ۳۰ - پُرآبشارترین استان‌های ایران
 
 - **دسته:** طبیعت ایران · **الگو:** میله‌های سه‌بعدی (Bars 3D) · **منبع:** گزارش تجمیعی آبشارهای ثبت‌شدهٔ ایران (فهرست ثبت ملی)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1kmAfSn9zQIj5iu4DgqRUewwQQT9-DMcw/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/chaharmahal-bakhtiari/
 
 ```text
@@ -775,6 +806,7 @@
 ### 31. ۳۱ - بام‌های ایران: مرتفع‌ترین شهرهای ایران
 
 - **دسته:** جغرافیای ایران · **الگو:** سکوی سه‌بعدی (Podium 3D) · **منبع:** داده‌های ارتفاعی جغرافیایی ایران (مرجع جغرافیایی)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1bweDlMZ7szcvjlCSGOD-lLQaGtVholJV/view
 - **لینک سایت:** https://sarzaminaryan.ir/city/fereydunshahr/
 
 ```text
@@ -799,6 +831,7 @@
 ### 32. ۳۲ - افتخارآفرین‌ترین استان‌های ایران در المپیک
 
 - **دسته:** ورزش و افتخار · **الگو:** سکوی سه‌بعدی (Podium 3D) · **منبع:** آمار رسمی ادوار المپیک ایران (تا المپیک پاریس ۲۰۲۴)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1-Do7iDsx9DbdAd_yrFt9u7WlPOviPc8c/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/mazandaran/
 
 ```text
@@ -823,6 +856,7 @@
 ### 33. ۳۳ - قهرمانان اهدای مستمر خون در ایران
 
 - **دسته:** سلامت و همبستگی · **الگو:** سکوی سه‌بعدی (Podium 3D) · **منبع:** سازمان انتقال خون ایران (۱۰ ماهه ۱۴۰۳)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1e8um5ym5a7usAVt3S3d464NqMdeuq4rm/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/semnan/
 
 ```text
@@ -847,6 +881,7 @@
 ### 34. ۳۴ - شکاف کتابخانه‌های عمومی در ایران
 
 - **دسته:** فرهنگ و آموزش · **الگو:** دو برج مقایسه‌ای (Duel 3D) · **منبع:** نهاد کتابخانه‌های عمومی کشور (اردیبهشت ۱۴۰۳)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/13aCu4SvcdMKJSIk2vELwGxNqxgLcu9LG/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/qom/
 
 ```text
@@ -871,6 +906,7 @@
 ### 35. ۳۵ - قطب‌های تولید برنج در ایران
 
 - **دسته:** کشاورزی ایران · **الگو:** سکوی سه‌بعدی (Podium 3D) · **منبع:** گزارش‌های تجمیعی کشاورزی ایران (آمار استانی برنج)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1L11-cXvOyS6b06y0_QmJa1TL0Rc9EMYU/view
 - **لینک سایت:** https://sarzaminaryan.ir/province/mazandaran/
 
 ```text
@@ -895,6 +931,7 @@
 ### 36. ۳۶ - پرچهره‌ترین شهرهای ایران (ورزش و سینما)
 
 - **دسته:** چهره‌های ایران · **الگو:** میله‌های سه‌بعدی (Bars 3D) · **منبع:** بانک مستند چهره‌های سرزمین آریان (فوتبال، کشتی، سینما) (۹۸ چهره در ۳۶ شهر)
+- **تصویر اصلی در گوگل‌درایو:** https://drive.google.com/file/d/1FbvOCMsuEIL8aKg2G2fOgp_NWIAJfr19/view
 - **لینک سایت:** https://sarzaminaryan.ir/city/abadan/
 
 ```text

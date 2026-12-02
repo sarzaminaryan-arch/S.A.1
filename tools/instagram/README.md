@@ -16,7 +16,7 @@
 
 مرجع قوانین محتوایی: [`RULES.md`](RULES.md) · بانک منابع: [`SOURCES.md`](SOURCES.md) · تقویم: [`content-calendar-30day.md`](content-calendar-30day.md)
 
-**سری جدید ۳۶ اینفوگرافیک مینیمال و سه‌بعدی با شیشه‌ای براق: [`INFOGRAPHICS-3D-INDEX.md`](INFOGRAPHICS-3D-INDEX.md)** — ۳۶ اینفوگرافیک تک‌تصویری (`1080×1350`) موضوع‌محور از داده‌های مستند ایران در ۴ الگوی سه‌بعدی (`podium3d`، `bars3d`، `duel3d`، `tiers3d`) با برند رسمی و نام وبسایت `sarzaminaryan.ir` · پوشهٔ مستقیم در [گوگل‌درایو](https://drive.google.com/drive/folders/13ayRFy6RUFNS-T4M60IBRe2EU2uG6mSH).
+**سری جدید ۳۶ اینفوگرافیک مینیمال و سه‌بعدی با شیشه‌ای براق: [`INFOGRAPHICS-3D-INDEX.md`](INFOGRAPHICS-3D-INDEX.md)** — ۳۶ اینفوگرافیک تک‌تصویری (`1080×1350`) موضوع‌محور از داده‌های مستند ایران در ۴ الگوی سه‌بعدی (`podium3d`، `bars3d`، `duel3d`، `tiers3d`) با برند رسمی و نام وبسایت `sarzaminaryan.ir` · [پوشهٔ گوگل‌درایو](https://drive.google.com/drive/folders/13ayRFy6RUFNS-T4M60IBRe2EU2uG6mSH) · [سند جامع کپشن‌ها](https://docs.google.com/document/d/1pM_ICR6GAhNXD30RKnVPxbiqWfME7z6A9QijJymONFg/edit).
 
 **فهرست جامع ۳۳ پست آماده (پوشش ۳۱/۳۱ استان ایران): [`INSTAGRAM-33-POSTS-INDEX.md`](INSTAGRAM-33-POSTS-INDEX.md)** — جدول کامل هر ۳۳ پست (۲۰ کاروسل ۷ اسلایدی + ۱۳ تک‌عکسی اینفوگرافیک) با لینک مستقیم پوشهٔ هر پست در [گوگل‌درایو (`اینستاگرام`)](https://drive.google.com/drive/folders/1kEaqWC9Z0CiFnGuP48pAaKlgtBv7-5sI) و لینک زندهٔ `sarzaminaryan.ir`.
 
