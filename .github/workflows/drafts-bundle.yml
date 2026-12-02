@@ -16,6 +16,11 @@ on:
         description: "مسیر فایل‌های HTML تولیدشده، هر خط یکی (مثلاً tools/wp-agent/outbox/.../x-1.html)"
         required: true
         type: string
+      release_tag:
+        description: "برچسب Release (اختیاری؛ پیش‌فرض drafts-<wave>). اگر برچسب قبلی immutable باشد، نسخهٔ تازه بدهید."
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -52,14 +57,40 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="drafts-${{ inputs.wave }}"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "release exists → upload با --clobber"
-            gh release upload "$TAG" dist/*.zip --clobber
-          else
-            gh release create "$TAG" dist/*.zip \
-              --title "پیش‌نویس‌های ${{ inputs.wave }}" \
-              --notes "بستهٔ پیش‌نویس قابل ایمپورت (WXR + HTML + متا). همهٔ موارد با وضعیت draft هستند و هیچ نوشتنی روی سایت زنده انجام نشده است."
+          set -o pipefail
+          TAG="${{ inputs.release_tag }}"
+          [ -n "$TAG" ] || TAG="drafts-${{ inputs.wave }}"
+          ERR=/tmp/gh-err.txt
+          : > "$ERR"
+          # انتشارِ «تغییرناپذیر» (immutable) است: پس ابتدا Release پیش‌نویس ساخته
+          # می‌شود، دارایی بارگذاری می‌شود و در پایان پیش‌نویس منتشر می‌شود.
+          if gh release view "$TAG" >/dev/null 2>"$ERR"; then
+            echo "::error::Release «$TAG» از قبل وجود دارد و تغییرناپذیر است؛ برای اجرای تازه release_tag تازه بدهید."
+            exit 1
           fi
-          echo "### لینک دانلود" >> "$GITHUB_STEP_SUMMARY"
-          gh release view "$TAG" --json assets --jq '.assets[] | "- " + .name + " → " + .url' >> "$GITHUB_STEP_SUMMARY"
+          if ! gh release create "$TAG" \
+            --draft \
+            --target "${GITHUB_SHA}" \
+            --title "پیش‌نویس‌های ${{ inputs.wave }}" \
+            --notes "بستهٔ پیش‌نویس قابل ایمپورت (WXR + HTML + متا). همهٔ موارد با وضعیت draft هستند و هیچ نوشتنی روی سایت زنده انجام نشده است." \
+            2>"$ERR"; then
+            echo "::error::ساخت Release ناموفق: $(tail -3 "$ERR" | tr '\n' ' ')"
+            exit 1
+          fi
+          ok=0
+          for i in 1 2 3; do
+            echo "تلاش $i برای بارگذاری دارایی"
+            if gh release upload "$TAG" dist/*.zip --clobber 2>"$ERR"; then ok=1; break; fi
+            echo "خطای تلاش $i: $(tail -3 "$ERR" | tr '\n' ' ')"
+            sleep 5
+          done
+          if [ "$ok" -ne 1 ]; then
+            echo "::error::بارگذاری ZIP ناموفق: $(tail -5 "$ERR" | tr '\n' ' ')"
+            exit 1
+          fi
+          if ! gh release edit "$TAG" --draft=false 2>"$ERR"; then
+            echo "::error::انتشار Release ناموفق: $(tail -3 "$ERR" | tr '\n' ' ')"
+            exit 1
+          fi
+          gh release view "$TAG" --json assets --jq '.assets[] | "- " + .name + " (" + (.size|tostring) + " بایت) → " + .url' >> "$GITHUB_STEP_SUMMARY" || true
+          echo "::notice::دارایی منتشر شد: $TAG"

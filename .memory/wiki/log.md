@@ -1,3 +1,10 @@
+## 2026-12-02 (night) — A3 delivered; Release immutability fixed
+
+- تشخیص علت واقعی خرابی Release: مخزن immutable releases دارد؛ `gh release delete --cleanup-tag` + `create` همیشه شکست می‌خورد و بارگذاری روی Release منتشرشده ۴۲۲ می‌دهد.
+- `drafts-bundle.yml`: ورودی اختیاری `release_tag`؛ الگوی draft → upload → publish؛ تلاش مجدد ۳ بار؛ ثبت خطا با `::error::`.
+- تحویل نهایی: `drafts-a3-v3` / `sarzaminaryan-drafts-a3.zip` (۱۶۲٬۰۲۸ بایت، run 46963175371). بازسازی محلی تأیید کرد: ۱۰ item، «شهرستان …» ×۱۰، ۳۴۸ متا.
+- `drafts-a2-sample-v2` با عنوان‌های درست دوباره ساخته شد.
+
 - **۲۰۲۶-۱۲-۰۲ (۱۴۰۵/۰۹/۱۱): موج A3 به‌صورت پیش‌نویس.** ده شهرستان (اردکان، خمام، رودسر، اشکذر، لنگرود، فامنین، املش، پاوه، سیاهکل، دالاهو) با قالب هفت‌بخشی نوشته شد؛ ۱۲٬۲۲۹ واژه، ۱۰/۱۰ سبز در `check_template.py`. بستهٔ `drafts-a3` (run `46960107900`) روی Release گیت‌هاب. رفع باگ: عنوان WXR از نامک به «شهرستان <name>» تغییر کرد. هیچ تماسی با سایت زنده انجام نشد.
 - **۲۰۲۶-۱۲-۰۲ (۱۴۰۵/۰۹/۱۲):** اولین بستهٔ پیش‌نویس با مسیر تازه: Release `drafts-a2-sample` (run `46949634317`) — WXR ۱٫۲ با دو `draft` + HTML/متا/JSON. قفل `wp-agent.yml` و تست‌های `test_draft_bundle.py`/`test_live_write_policy.py` در PR #316 merge شد (`8a93317`). نکتهٔ عملیاتی: از ~۱۸:۵۹ UTC pushها workflow run نمی‌سازند؛ `gh workflow run build-gates.yml --ref <branch>` راه درست ساختن گیت است.
 - **۲۰۲۶-۱۲-۰۲ (۱۴۰۵/۰۹/۱۲): تغییر سیاست — توقف کامل نوشتن زنده.** به دستور مالک، از این پس فقط پیش‌نویس تحویل می‌شود: `build_draft_bundle.py` (WXR ۱٫۲ با وضعیت `draft` + HTML/متا در ZIP) و گردش‌کار `drafts-bundle.yml` برای انتشار ZIP به‌صورت Release گیت‌هاب. `wp-agent.yml` با ورودی اجباری `live_write_ack` قفل شد (پیش‌فرض: توقف)، به‌همراه تست `test_live_write_policy.py` در Build gates. دلیل: حادثهٔ «Too many connections» (۱۰۴۰) روی هاست اشتراکی در ۱۹:۲۶ UTC، حدود ۵۵ دقیقه پس از آخرین تماس موفق ما (۱۸:۳۱ UTC)؛ سایت خودبه‌خود برگشت. تحلیل: `docs/live-site/no-live-writes-policy-2026-12-02.md`.
