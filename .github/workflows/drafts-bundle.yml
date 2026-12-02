@@ -53,9 +53,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="drafts-${{ inputs.wave }}"
-          gh release delete "$TAG" --yes --cleanup-tag >/dev/null 2>&1 || true
-          gh release create "$TAG" dist/*.zip \
-            --title "پیش‌نویس‌های ${{ inputs.wave }}" \
-            --notes "بستهٔ پیش‌نویس قابل ایمپورت (WXR + HTML + متا). همهٔ موارد با وضعیت draft هستند و هیچ نوشتنی روی سایت زنده انجام نشده است." | tee /tmp/release.txt
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "release exists → upload با --clobber"
+            gh release upload "$TAG" dist/*.zip --clobber
+          else
+            gh release create "$TAG" dist/*.zip \
+              --title "پیش‌نویس‌های ${{ inputs.wave }}" \
+              --notes "بستهٔ پیش‌نویس قابل ایمپورت (WXR + HTML + متا). همهٔ موارد با وضعیت draft هستند و هیچ نوشتنی روی سایت زنده انجام نشده است."
+          fi
           echo "### لینک دانلود" >> "$GITHUB_STEP_SUMMARY"
           gh release view "$TAG" --json assets --jq '.assets[] | "- " + .name + " → " + .url' >> "$GITHUB_STEP_SUMMARY"
