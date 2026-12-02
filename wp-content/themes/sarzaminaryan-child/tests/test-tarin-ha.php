@@ -140,33 +140,33 @@ sa_th_assert( preg_match( '/\.th-card\s*\{[^}]*box-shadow:/s', $css ) === 1, '15
 sa_th_assert( substr_count( $css, 'border-block-end: 1px dashed' ) >= 3, '16a: card sections are separated by dashed rules' );
 sa_th_assert( preg_match( '/\.th-birth\s*\{[^}]*font-weight:\s*700/s', $css ) === 1, '17a: the birthplace is bold' );
 sa_th_assert( preg_match( '/\.th-birth\s*\{[^}]*background:\s*var\(--c-b\)/s', $css ) === 1, '17b: the birthplace wears a colour cover' );
-sa_th_assert( false !== strpos( $css, '.sa-tarin-hero' ), '18a: the home-page entry card is styled' );
-
 /*
- * 18c–18e — HTML validity of the home-page hero (v2.34.1).
+ * 18a–18h — v2.38.0 (owner order 2026-12-02): the home-page entry card is gone.
  *
- * The first cut wrapped the whole card in one <a> and put <h2>, <p> and <li>
- * inside it. <a> only accepts phrasing content, so that markup is invalid and
- * every browser repairs it differently. The card is now a <div> and the link
- * is stretched across it with ::after — same click target, valid markup,
- * still exactly one link in the tab order.
+ * The owner took a mobile screenshot of the front page and asked for the
+ * «شناسنامهٔ چهره‌ها» card to be removed; the entry survives as ONE red link
+ * inside the navy dashboard card, under «ورود به داشبورد تعاملی», in place of
+ * «یا کاوش در فهرست استان‌ها» (which stays only as a fallback for when the
+ * tarin page is not published). The hero markup and its CSS block were removed
+ * and tarin-ha.css is no longer enqueued on the front page.
  */
-$sa_th_hero_start = strpos( $front, 'id="tarin-section"' );
-$sa_th_hero_end   = false !== $sa_th_hero_start ? strpos( $front, '</section>', $sa_th_hero_start ) : false;
-$sa_th_hero       = ( false !== $sa_th_hero_start && false !== $sa_th_hero_end )
-	? substr( $front, $sa_th_hero_start, $sa_th_hero_end - $sa_th_hero_start )
+$sa_th_dash_start = strpos( $front, 'id="dashboard-section"' );
+$sa_th_dash_end   = false !== $sa_th_dash_start ? strpos( $front, '</section>', $sa_th_dash_start ) : false;
+$sa_th_dash       = ( false !== $sa_th_dash_start && false !== $sa_th_dash_end )
+	? substr( $front, $sa_th_dash_start, $sa_th_dash_end - $sa_th_dash_start )
 	: '';
+$sa_th_btn_pos    = strpos( $sa_th_dash, 'ورود به داشبورد تعاملی' );
+$sa_th_link_pos   = strpos( $sa_th_dash, 'sa-dashcard__tarin' );
 
-sa_th_assert( '' !== $sa_th_hero, '18c: the home-page hero section is present' );
-sa_th_assert(
-	(bool) preg_match( '~<a\b[^>]*class="[^"]*sa-tarin-hero__link~', $sa_th_hero ),
-	'18d: the hero link is a small anchor of its own, not a wrapper around the whole card'
-);
-sa_th_assert(
-	(bool) preg_match( '~\.sa-tarin-hero__link::after\s*\{[^}]*position:\s*absolute~s', $css ),
-	'18e: the hero link is stretched over the card so the whole card stays clickable'
-);
-sa_th_assert( false !== strpos( (string) file_get_contents( $theme . '/front-page.php' ), 'sa-tarin-hero' ), '18b: the home page renders the entry card' );
+sa_th_assert( false === strpos( $front, 'id="tarin-section"' ), '18a: the home page no longer renders the entry card' );
+sa_th_assert( false === strpos( $front, 'sa-tarin-hero' ), '18b: no hero markup or class is left in the home page' );
+sa_th_assert( false !== strpos( $front, 'sa_tarin_ha_page_url' ), '18c: the link target still comes from the page itself, never a guessed URL' );
+sa_th_assert( '' !== $sa_th_dash && false !== $sa_th_link_pos && false !== strpos( $sa_th_dash, 'href="<?php echo esc_url( $sa_tarin ); ?>"' ), '18d: the dashboard card carries the tarin link (sa-dashcard__tarin) to $sa_tarin' );
+sa_th_assert( false !== $sa_th_link_pos && (bool) preg_match( '~class="sa-dashcard__tarin[^"]*\btext-ochre\b~', $sa_th_dash ), '18e: the tarin link is red (text-ochre = the site accent)' );
+sa_th_assert( false !== $sa_th_btn_pos && false !== $sa_th_link_pos && $sa_th_btn_pos < $sa_th_link_pos, '18f: the tarin link sits under the dashboard button' );
+sa_th_assert( false !== strpos( $sa_th_dash, 'یا کاوش در فهرست استان‌ها' ) && false !== strpos( $front, 'if ( \'\' !== $sa_tarin ) :' ), '18g: «کاوش در فهرست استان‌ها» survives only as the fallback when the tarin page is missing' );
+sa_th_assert( false === strpos( $css, '.sa-tarin-hero' ), '18h: the dead hero CSS block was removed from tarin-ha.css' );
+sa_th_assert( false === strpos( $module, 'is_front_page()' ), '18i: tarin-ha.css is no longer enqueued on the front page' );
 sa_th_assert( false !== strpos( (string) file_get_contents( $theme . '/template-dashboard.php' ), 'get_header()' ), '19a: the dashboard now has the site header' );
 sa_th_assert( false !== strpos( (string) file_get_contents( $theme . '/template-dashboard.php' ), 'get_footer()' ), '19b: the dashboard now has the site footer' );
 sa_th_assert( false !== strpos( $module, 'function sa_tarin_ha_source' ), '20a: the source picker exists' );

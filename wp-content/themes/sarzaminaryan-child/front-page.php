@@ -46,12 +46,13 @@ $sa_contrib   = sa_2026_contrib_url();
  */
 $sa_dash = function_exists( 'sa_dashboard_page_url' ) ? sa_dashboard_page_url() : '';
 /*
- * v2.34.0 (دستور مالک): ورودیِ مستقیم و پیش‌نمایش‌دارِ «ترین‌های سرزمین آریان»
- * در صفحهٔ اول، بالای داشبورد. نشانی از خودِ برگه می‌آید، نه حدس؛ اگر برگه
- * منتشر نشده باشد، کادر ساخته نمی‌شود.
+ * v2.34.0: کارت ورودیِ «ترین‌های سرزمین آریان» بالای داشبورد ساخته می‌شد.
+ * v2.38.0 (دستور مالک، ۲ دسامبر ۲۰۲۶): آن کادر از صفحهٔ اول حذف شد و «شناسنامهٔ
+ * چهره‌ها» فقط به‌صورت یک لینک قرمز زیر دکمهٔ «ورود به داشبورد تعاملی» (جای
+ * «یا کاوش در فهرست استان‌ها») می‌آید. نشانی از خودِ برگه می‌آید؛ اگر برگه
+ * منتشر نشده باشد، لینک چاپ نمی‌شود.
  */
-$sa_tarin = function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : '';
-$sa_tarin_preview = function_exists( 'sa_tarin_ha_home_preview' ) ? sa_tarin_ha_home_preview( 3 ) : array();
+$sa_tarin         = function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : '';
 $sa_dash_provinces = function_exists( 'sa_2026_count' ) ? (int) sa_2026_count( 'province' ) : 0;
 $sa_dash_counties  = function_exists( 'sa_counties' ) ? count( (array) sa_counties() ) : 0;
 
@@ -135,49 +136,6 @@ foreach ( get_posts(
 
 	</section>
 
-	<?php if ( '' !== $sa_tarin ) : ?>
-	<section id="tarin-section" aria-labelledby="tarin-heading" class="scroll-mt-24">
-		<?php /* کارت به‌صورت بلوک معتبر است؛ کل کارت با پیوند «کشیده‌شده» کلیک‌پذیر می‌شود. */ ?>
-		<div class="sa-tarin-hero">
-			<span class="sa-tarin-hero__glyph" aria-hidden="true">
-				<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.2">
-					<circle cx="50" cy="50" r="33"/>
-					<path d="M50 31l14 10-5 17H41l-5-17z" fill="currentColor" fill-opacity=".5" stroke="none"/>
-					<path d="M50 17v14M83 50H69M17 50h14M50 83V69"/>
-				</svg>
-			</span>
-
-			<span class="sa-tarin-hero__label">شناسنامهٔ چهره‌ها</span>
-			<h2 id="tarin-heading" class="sa-tarin-hero__title">ترین‌های سرزمین آریان</h2>
-			<p class="sa-tarin-hero__lead">
-				چهره‌های نامدار ایران، استان به استان و شهرستان به شهرستان. هر کارت یک شناسنامهٔ کوتاه است: زادگاهِ لینک‌شده، سال تولد، و آن یک چیزی که او را «ترین» کرد.
-			</p>
-
-			<?php if ( ! empty( $sa_tarin_preview ) ) : ?>
-			<div class="sa-tarin-hero__preview" aria-hidden="true">
-				<?php foreach ( $sa_tarin_preview as $sa_tp ) : ?>
-				<span class="sa-tarin-mini sa-tarin-mini--<?php echo esc_attr( $sa_tp['theme'] ); ?>">
-					<span class="sa-tarin-mini__name"><?php echo esc_html( $sa_tp['name'] ); ?></span>
-					<span class="sa-tarin-mini__city"><?php echo esc_html( $sa_tp['city'] ); ?></span>
-				</span>
-				<?php endforeach; ?>
-			</div>
-			<?php endif; ?>
-
-			<ul class="sa-tarin-hero__meta">
-				<li><?php echo esc_html( function_exists( 'sa_tarin_ha_fa_num' ) ? sa_tarin_ha_fa_num( (string) ( function_exists( 'sa_tarin_ha_total' ) ? sa_tarin_ha_total() : 0 ) ) : '۰' ); ?> چهره</li>
-				<li>گروه‌بندی استانی</li>
-				<li>کارت شناسنامه</li>
-			</ul>
-
-			<a class="sa-tarin-hero__cta sa-tarin-hero__link" href="<?php echo esc_url( $sa_tarin ); ?>">
-				ورود به «ترین‌ها»
-				<span aria-hidden="true">←</span>
-			</a>
-		</div>
-	</section>
-	<?php endif; ?>
-
 	<section id="dashboard-section" aria-labelledby="dashboard-heading" class="scroll-mt-24">
 		<div class="sa-dashcard bg-petrol text-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-floating relative overflow-hidden grid-pattern">
 			<div class="absolute -left-20 -bottom-24 w-64 h-64 rounded-full bg-white/5 blur-2xl pointer-events-none"></div>
@@ -221,11 +179,26 @@ foreach ( get_posts(
 								<span>ورود به داشبورد تعاملی</span>
 								<span aria-hidden="true">←</span>
 							</a>
-						<?php endif; ?>
-						<a href="<?php echo esc_url( $sa_archive_p ); ?>" class="block text-center text-xs font-semibold text-white/85 hover:text-white hover:underline">
-							یا کاوش در فهرست استان‌ها
-						</a>
-					</div>
+								<?php endif; ?>
+								<?php
+								/*
+								 * v2.38.0 (دستور مالک، ۲ دسامبر ۲۰۲۶): «شناسنامهٔ چهره‌ها» به‌جای کادر
+								 * بزرگ، فقط یک لینک قرمز زیر دکمهٔ داشبورد است؛ جای «یا کاوش در فهرست
+								 * استان‌ها» را گرفت (فهرست استان‌ها از کادر «استان‌های ایران» پایین‌تر
+								 * در دسترس است). فقط وقتی برگهٔ «ترین‌ها» واقعاً منتشر باشد.
+								 */
+								if ( '' !== $sa_tarin ) :
+									?>
+									<a href="<?php echo esc_url( $sa_tarin ); ?>" class="sa-dashcard__tarin block text-center text-sm font-bold text-ochre hover:text-white hover:underline">
+										ترین‌های سرزمین آریان؛ شناسنامهٔ چهره‌ها
+										<span aria-hidden="true">←</span>
+									</a>
+								<?php else : ?>
+									<a href="<?php echo esc_url( $sa_archive_p ); ?>" class="block text-center text-xs font-semibold text-white/85 hover:text-white hover:underline">
+										یا کاوش در فهرست استان‌ها
+									</a>
+								<?php endif; ?>
+							</div>
 				</div>
 			</div>
 		</div>
@@ -344,7 +317,14 @@ foreach ( get_posts(
 			<div>
 				<span class="text-xs font-bold text-ochreDark uppercase tracking-wider">تازه‌ترین‌ها</span>
 				<h2 id="latest-heading" class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">مقالات اخیر دانشنامه</h2>
-				<p class="text-sm text-muted mt-1">ده مقالهٔ آخر در کادرهای هم‌اندازه، به‌ترتیب آخرین به‌روزرسانی؛ دستهٔ هر مقاله با قرمز در گوشهٔ کادر.</p>
+				<?php
+				/*
+				 * v2.38.0 (دستور مالک، ۲ دسامبر ۲۰۲۶): دو یادداشتِ چیدمانِ این بخش از رابط
+				 * حذف شد — توضیحِ «کادرهای هم‌اندازه / دستهٔ قرمز» زیر تیتر و یادداشتِ «ترتیبِ
+				 * به‌روزرسانی» زیر فهرست. این‌ها یادداشتِ طراحی‌اند، نه متن برای خواننده؛
+				 * خودِ ترتیب (modified DESC) و کارت‌ها بی‌تغییر ماند.
+				 */
+				?>
 			</div>
 		</div>
 
@@ -381,8 +361,7 @@ foreach ( get_posts(
 				<?php endforeach; ?>
 			</ul>
 
-			<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
-				<p class="text-[11px] text-muted m-0">ترتیب: تازه‌ترین به‌روزرسانی اول (بالاترین تاریخ در فهرست).</p>
+			<div class="flex flex-col sm:flex-row sm:items-center sm:justify-end gap-2 pt-1">
 				<a href="<?php echo esc_url( $sa_archive_a ); ?>" class="sa-view-all">
 					<span>دیدن همهٔ مقالات</span>
 					<span aria-hidden="true">←</span>

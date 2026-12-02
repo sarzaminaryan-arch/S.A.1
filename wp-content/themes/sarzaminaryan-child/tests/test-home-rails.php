@@ -170,7 +170,9 @@ $viewall_pos  = strpos( $tpl, 'دیدن همهٔ مقالات' );
 hr_assert( false !== $recent_pos && false !== $viewall_pos && $recent_pos < $viewall_pos, 'the view-all link sits under the list' );
 hr_assert( $latest_start < $recent_pos, 'the recent rail renders inside its own section' );
 hr_assert( false === strpos( substr( $tpl, $recent_pos, 2000 ), '<img' ), 'the recent rail renders no image at all' );
-hr_assert( false !== strpos( $tpl, 'ترتیب: تازه‌ترین به‌روزرسانی اول' ), 'the ordering is stated in the UI' );
+hr_assert( false === strpos( $tpl, 'ترتیب: تازه‌ترین به‌روزرسانی اول' ), 'v2.38.0 (owner order 2026-12-02): the ordering note is no longer printed — it described the layout to the reader, not content' );
+hr_assert( false === strpos( $tpl, 'ده مقالهٔ آخر در کادرهای هم‌اندازه' ), 'v2.38.0 (owner order 2026-12-02): the layout description under «مقالات اخیر دانشنامه» is gone' );
+hr_assert( false !== strpos( $tpl, 'مقالات اخیر دانشنامه' ), 'the section heading itself stays' );
 
 /* 4b — v2.32.0 owner order: the date is replaced by the article category in red. */
 $recent_block = substr( $tpl, $recent_pos, 3000 );
