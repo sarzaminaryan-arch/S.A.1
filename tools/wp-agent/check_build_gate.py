@@ -21,16 +21,39 @@ def gate_state(data, sha):
     return 'success' if latest.get('conclusion') == 'success' else 'failure'
 
 
-def main():
-    sha, repo = os.environ['GATE_SHA'], os.environ['GATE_REPOSITORY']
-    endpoint = f"repos/{repo}/actions/workflows/build-gates.yml/runs?" + urlencode(
-        {'head_sha': sha, 'event': 'push', 'branch': 'main', 'per_page': 100})
-    try:
+PAGES = 5  # 500 recent runs — far more than any window in which a gate run can age out
+
+
+def fetch_runs(repo: str) -> dict:
+    """Recent build-gate runs, newest first, fetched a page at a time.
+
+    چرا فیلتر سرور استفاده نمی‌شود (۲۰۲۶-۱۲-۰۲): فیلترهای `head_sha`/`event`/`branch`
+    این نقطهٔ پایانی، نتیجهٔ کهنه یا خالی برمی‌گرداندند؛ برای کامیت سبزِ `main` صفر
+    ردیف دادند در حالی که خودِ همان run از مسیر workflow قابل خواندن بود. این باعث
+    می‌شد دروازه همیشه «waiting» بماند و انتشار بی‌دلیل قفل شود. اکنون همهٔ runهای
+    اخیر گرفته و پالایش دقیق (همان sha، push، شاخهٔ main) در `gate_state` انجام می‌شود؛
+    شرط سخت‌گیرانه هیچ تغییری نکرده، فقط راه دیدنِ شاهدِ موجود باز شده است.
+    """
+    runs: list = []
+    for page in range(1, PAGES + 1):
+        endpoint = f"repos/{repo}/actions/workflows/build-gates.yml/runs?" + urlencode(
+            {'per_page': 100, 'page': page})
         proc = subprocess.run(['gh', 'api', endpoint], text=True, capture_output=True)
         if proc.returncode:
-            print('Build gate API request failed; production is blocked.', file=sys.stderr)
-            return 1
-        state = gate_state(json.loads(proc.stdout), sha)
+            raise OSError('gh api failed')
+        chunk = json.loads(proc.stdout).get('workflow_runs')
+        if not isinstance(chunk, list):
+            raise ValueError('missing workflow_runs')
+        runs.extend(chunk)
+        if len(chunk) < 100:
+            break
+    return {'workflow_runs': runs}
+
+
+def main():
+    sha, repo = os.environ['GATE_SHA'], os.environ['GATE_REPOSITORY']
+    try:
+        state = gate_state(fetch_runs(repo), sha)
     except (OSError, ValueError, TypeError, AttributeError) as exc:
         print(f'Cannot verify build gate: {exc}', file=sys.stderr)
         return 1
