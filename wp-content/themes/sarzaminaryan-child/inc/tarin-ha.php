@@ -2299,19 +2299,21 @@ function sa_tarin_ha_home_preview( $limit = 3 ) {
 }
 
 /**
- * بارگذاری CSS صفحهٔ «ترین‌ها» و کادر ورودیِ صفحهٔ اول.
+ * بارگذاری CSS صفحهٔ «ترین‌ها».
  *
  * v2.34.0: صفحه از هدر و فوتر سایت استفاده می‌کند، پس استایل قالب سرِ جایش
- * می‌ماند؛ فقط فایل خودمان اضافه می‌شود.
+ * می‌ماند؛ فقط فایل خودمان اضافه می‌شود. کادر ورودیِ صفحهٔ اول هم از همین فایل
+ * استایل می‌گرفت.
+ * v2.38.0 (دستور مالک، ۲ دسامبر ۲۰۲۶): آن کادر از صفحهٔ اول حذف شد و فقط یک
+ * لینک قرمز در کارت داشبورد ماند (با کلاس‌های Tailwind کامپایل‌شده در sa-2026.css)،
+ * پس استایلِ «ترین‌ها» دیگر روی صفحهٔ اول بارگذاری نمی‌شود و بلوکِ `.sa-tarin-hero`
+ * از CSS برداشته شد.
  */
 function sa_tarin_ha_assets() {
 	if ( ! sa_tarin_ha_enabled() ) {
 		return;
 	}
-	$is_tarin = is_page_template( 'template-tarin-ha.php' ) || is_page( 'tarin-ha' );
-	$is_front = is_front_page() || is_home();
-
-	if ( ! $is_tarin && ! $is_front ) {
+	if ( ! is_page_template( 'template-tarin-ha.php' ) && ! is_page( 'tarin-ha' ) ) {
 		return;
 	}
 

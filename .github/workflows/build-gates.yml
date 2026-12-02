@@ -175,6 +175,10 @@ jobs:
         run: |
           php wp-content/plugins/sa-editorial-fix/tests/test-engine.php
 
+      - name: One-time refs/tables fix plugin engine (footnote markers, external links, tables → lists)
+        run: |
+          php wp-content/plugins/sa-refs-tables-fix/tests/test-engine.php
+
   build:
     name: Build county pages changed in this push (artifact, no site contact)
     needs: guards
