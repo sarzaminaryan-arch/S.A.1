@@ -297,14 +297,130 @@ def census(rec: dict) -> dict:
 
     prov = ((rec.get('terms') or {}).get('province_tax') or {})
     prov_name = list(prov.values())[0] if isinstance(prov, dict) and prov else (rec.get('relations') or {}).get('province_title', '')
+    sel = selected_filter(rec)
     return {
         'slug': rec.get('slug'), 'title': rec.get('title'), 'wp_id': rec.get('wp_id'),
+        'selected': sel,
         'province': prov_name, 'family': fam, 'markers': markers(content),
         'h2': h2, 'h2_n': len(h2), 'words_gate': words, 'words_audit': rec.get('word_count'),
         'words_per_h2': round(per_section), 'date_published': rec.get('date_published'),
         'date_modified': rec.get('date_modified'), 'sources': src, 'faq_n': faq_n,
         'defects': defects,
     }
+
+
+# -- فیلتر «تمپلیت منتخب» (شش بخش اجباری + بخش‌های اختیاریِ شرطی) ---------------
+# تیترهای ثابت رجیستری (v3). intro = «{name}؛ {tagline}».
+SELECTED_TITLES = {
+    'map': 'شهرستان {n} کجاست؟ موقعیت، جغرافیا و همسایه‌ها',
+    'history': 'تاریخچه، پیشینه و میراث تاریخی {n}',
+    'people': 'مردم، زبان، فرهنگ و هنرهای بومی',
+    'economy': 'اقتصاد، مشاغل و محصولات شاخص {n}',
+    'stay': 'راهنمای سفر به {n}؛ مسیرها، اقامت و نکات ایمنی',
+    'modern': '{n} امروز؛ زیرساخت، تحولات و چهرهٔ معاصر',
+    'food': 'غذاها و سوغات {n}',
+    'notables': 'آنچه در {n} می‌بینید و تجربه می‌کنید',
+}
+# کف/سقف واژهٔ هر بخش (سند v3). اجباری‌ها سخت‌سنجیده می‌شوند، اختیاری‌ها نرم.
+WORD_MIN = {'intro': 150, 'map': 200, 'history': 240, 'people': 200, 'economy': 200, 'stay': 260}
+WORD_MIN_OPTIONAL = {'modern': 300, 'food': 120}
+RETIRED_MARKERS = ('climate', 'sights', 'tips', 'card', 'request')
+MARK_RE = re.compile(r'<!--\s*(/?)sa:sec:([a-z_]+)\s*-->')
+
+
+def marked_sections(content: str) -> tuple[list[tuple[str, str | None, int, bool]], list[str]]:
+    """[(id, h2_text, words, closed)] به ترتیب سند + H2های بیرون از نشانگرها."""
+    toks = [(m.group(2), m.group(1) == '/', m.start(), m.end()) for m in MARK_RE.finditer(content or '')]
+    h2s = [(m.start(), re.sub(r'<[^>]+>', '', m.group(1)).strip())
+           for m in re.finditer(r'<h2[^>]*>(.*?)</h2>', content or '', re.S)]
+    out: list[tuple[str, str | None, int, bool]] = []
+    covered: list[tuple[int, int]] = []
+    for i, (sid, is_close, _st, en) in enumerate(toks):
+        if is_close:
+            continue
+        j = next((k for k in range(i + 1, len(toks)) if toks[k][0] == sid and toks[k][1]), None)
+        if j is None:
+            out.append((sid, None, 0, False))
+            continue
+        body = content[en:toks[j][2]]
+        h2in = [t for (p, t) in h2s if en <= p < toks[j][2]]
+        out.append((sid, h2in[0] if h2in else None, gate_words(body), True))
+        covered.append((en, toks[j][2]))
+    outside = [t for (p, t) in h2s if not any(a <= p < b for a, b in covered)]
+    return out, outside
+
+
+def selected_title_ok(sid: str, h2: str | None, name: str) -> bool:
+    if not h2:
+        return False
+    h2 = re.sub(r'\s+', ' ', h2)
+    if sid == 'intro':
+        return h2.startswith(name + '؛') or h2.startswith('شهرستان ' + name + '؛')
+    return h2 == SELECTED_TITLES[sid].format(n=name)
+
+
+def selected_filter(rec: dict) -> dict:
+    """تمپلیت منتخب: شش بخش اجباریِ نشانگی‌دار به ترتیب + اختیاری‌ها؛ بدون بخش بازنشسته.
+
+    status: pass | minor | rebuild. minor = ایراد بخش‌به‌بخش/متایی که بدون بازنویسی
+    کل صفحه رفع می‌شود (تیتر، کف واژهٔ یک بخش، sameAs، منابع، مختصات، FAQ، زبان).
+    """
+    content = rec.get('content') or ''
+    meta = rec.get('meta') or {}
+    name = (rec.get('title') or '').replace('شهرستان ', '').strip()
+    secs, outside = marked_sections(content)
+    ids = [s[0] for s in secs]
+    if not ids:
+        return {'status': 'rebuild', 'reasons': ['no_markers'], 'minor': {}}
+    reasons = [f'retired_marker:{m}' for m in RETIRED_MARKERS if m in ids]
+    missing = [x for x in REQUIRED if x not in ids]
+    if missing:
+        reasons.append('missing:' + ','.join(missing))
+    if not all(s[3] for s in secs):
+        reasons.append('unclosed_marker')
+    if reasons:
+        return {'status': 'rebuild', 'reasons': reasons, 'minor': {}}
+    minor: dict = {}
+    order = [x for x in ids if x in REQUIRED]
+    if order != list(REQUIRED):
+        minor['order'] = order
+    bad = [s[0] for s in secs if s[0] in SELECTED_TITLES and not selected_title_ok(s[0], s[1], name)]
+    intro_ok = any(s[0] == 'intro' and selected_title_ok('intro', s[1], name) for s in secs)
+    if bad or not intro_ok:
+        minor['titles'] = bad + ([] if intro_ok else ['intro'])
+    if outside:
+        minor['extra_h2'] = outside[:3]
+    low = [(s[0], s[2]) for s in secs if s[0] in WORD_MIN and s[2] < WORD_MIN[s[0]]]
+    if low:
+        minor['section_below_min'] = low
+    low_opt = [(s[0], s[2]) for s in secs if s[0] in WORD_MIN_OPTIONAL and s[2] < WORD_MIN_OPTIONAL[s[0]]]
+    text = strip_html(content)
+    ph = [p for p in PLACEHOLDERS if p in text]
+    if ph:
+        minor['placeholders'] = ph
+    if 'باید' in text:
+        minor['bayad'] = text.count('باید')
+    if dup_word(text):
+        minor['dup_word'] = 1
+    if any(h.get('level') == 1 for h in (rec.get('headings') or [])):
+        minor['h1_body'] = 1
+    if '```' in content:
+        minor['code_fence'] = 1
+    if re.search(r'<table|wp:table', content):
+        minor['tables'] = 1
+    st = sources_stats(meta.get('sa_sources'))
+    if st['rendered_domains'] < 2:
+        minor['sources'] = st['rendered_domains']
+    if faq_count(rec) < 3:
+        minor['faq'] = faq_count(rec)
+    if not coords_ok(meta):
+        minor['coords'] = 1
+    if not sameas_ok(meta.get('sa_schema_sameas')):
+        minor['sameas'] = 1
+    optional = [x for x in ids if x not in REQUIRED]
+    return {'status': 'minor' if minor else 'pass', 'reasons': [], 'minor': minor,
+            'optional': optional, 'optional_below_min': low_opt,
+            'section_words': {s[0]: s[2] for s in secs}}
 
 
 FAMILY_LABEL = OrderedDict([
@@ -359,6 +475,15 @@ def has(d: dict, key: str) -> bool:
 def summarize(rows: list[dict]) -> dict:
     fams = Counter(r['family'] for r in rows)
     out: dict = {'total': len(rows), 'families': {}}
+    sel = {'status': Counter(r['selected']['status'] for r in rows), 'minor': Counter(), 'by_family': {}}
+    for r in rows:
+        for k in r['selected']['minor']:
+            sel['minor'][k] += 1
+        fam_ = r['family']
+        sel['by_family'].setdefault(fam_, Counter())[r['selected']['status']] += 1
+    sel['status'] = dict(sel['status']); sel['minor'] = dict(sel['minor'])
+    sel['by_family'] = {k: dict(v) for k, v in sel['by_family'].items()}
+    out['selected'] = sel
     for fam in list(FAMILY_LABEL) + [f for f in fams if f not in FAMILY_LABEL]:
         sub = [r for r in rows if r['family'] == fam]
         if not sub:
@@ -422,6 +547,13 @@ def to_markdown(summary: dict, rows: list[dict], generated_at: str) -> str:
         if s['missing_top']:
             L.append(f"**{fam}:** " + '، '.join(f'{k} ({fa(v)})' for k, v in s['missing_top']))
             L.append('')
+    L.append('## ۵. فیلتر «تمپلیت منتخب» (شش بخش اجباری نشانگی‌دار + اختیاری‌های شرطی)\n')
+    sel = summary.get('selected', {})
+    st = sel.get('status', {})
+    L.append(f"- عبور کامل: **{fa(st.get('pass', 0))}** · ایراد کوچک (رفع بخش‌به‌بخش): **{fa(st.get('minor', 0))}** · باید از فیلتر عبور کند (ساخت کامل): **{fa(st.get('rebuild', 0))}**")
+    L.append('- ایرادهای کوچک (شمار صفحه): ' + '، '.join(f"{k} {fa(v)}" for k, v in sorted(sel.get('minor', {}).items(), key=lambda kv: -kv[1])))
+    L.append('- به تفکیک خانواده: ' + '؛ '.join(f"{f}: " + '/'.join(f"{k} {fa(v)}" for k, v in sorted(c.items())) for f, c in sel.get('by_family', {}).items()))
+    L.append('')
     return '\n'.join(L)
 
 
