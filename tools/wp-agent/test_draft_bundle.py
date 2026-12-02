@@ -74,6 +74,9 @@ class DraftBundleTest(unittest.TestCase):
             meta = tmp / "demo-999.meta.json"
             meta.write_text(json.dumps({"sa_city_slug": "demo", "sa_seo_description": "x"}, ensure_ascii=False), encoding="utf-8")
             (tmp / "demo-999.html").write_text("<h1>نمونه</h1><p>متن</p>", encoding="utf-8")
+            source_root = tmp / "data"
+            source_root.mkdir()
+            (source_root / "demo.json").write_text(json.dumps({"id": 999, "slug": "demo", "name": "نمونه"}, ensure_ascii=False), encoding="utf-8")
             out = tmp / "out"
             res = subprocess.run(
                 [
@@ -81,7 +84,7 @@ class DraftBundleTest(unittest.TestCase):
                     str(ROOT / "tools" / "wp-agent" / "build_draft_bundle.py"),
                     "--wave", "t",
                     "--page", str(tmp / "demo-999.html"),
-                    "--out", str(out),
+                    "--out", str(out), "--source-root", str(source_root),
                 ],
                 capture_output=True,
                 text=True,

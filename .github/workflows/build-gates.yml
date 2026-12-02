@@ -45,7 +45,7 @@ jobs:
         run: python3 -m pytest -q
 
       - name: PHP runtime for the theme guards
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends php-cli php-sqlite3 php-mbstring php-xml
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends php-cli php-sqlite3 php-mbstring php-xml php-zip
 
       - name: Byte-compile every tool
         run: |
@@ -67,6 +67,8 @@ jobs:
         run: python3 tools/wp-agent/test_memory_protocol.py
       - name: Draft bundle (WXR import ZIP — drafts only, no site contact)
         run: python3 tools/wp-agent/test_draft_bundle.py
+      - name: Draft ZIP importer regression (offline)
+        run: php wp-content/themes/sarzaminaryan-child/tests/test-draft-zip-import.php
       - name: Live-write policy lock (no publishing without explicit owner approval)
         run: python3 tools/wp-agent/test_live_write_policy.py
       - name: City-guess question bank (source-first cards, doc sync)
