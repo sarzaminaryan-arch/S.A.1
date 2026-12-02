@@ -19,7 +19,7 @@ import os
 import re
 import arabic_reshaper
 from bidi.algorithm import get_display
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 W, H = 1080, 1350
 GRID_W, GRID_H = 1080, 1080
@@ -184,6 +184,8 @@ def draw_paragraph(draw, x_right, y, text, fill, max_w, start=44, min_size=24,
             w = draw.textlength(val, font=fnt)
             x -= w
             col = kw_fill if (kw_fill and _is_kw(ch, kw_norm)) else fill
+            # سایهٔ بسیار ظریف پشت متن برای خوانایی عالی روی شیشهٔ واقعی
+            draw.text((x, y + 2), val, font=fnt, fill=(4, 10, 22, 165))
             draw.text((x, y), val, font=fnt, fill=col)
             x -= space
         y += int(fnt.size * 1.18) + spacing
@@ -222,62 +224,108 @@ def _load_logo():
 
 
 def make_canvas(bg_path, accent, card_rect=(56, 136, 1024, 1142), size=(W, H)):
-    """ساخت پس‌زمینهٔ سینمایی + ویگنت + پنل شیشه‌ای مات + گرید ظریف + سایهٔ نقشه ایران."""
+    """ساخت پس‌زمینهٔ سینمایی + ویگنت + پنل شیشه‌ای واقعی (True Glassmorphism) با انعکاس نور و سایهٔ سه‌بعدی."""
     cw, ch = size
     if bg_path and os.path.exists(bg_path):
         base = _cover_resize(Image.open(bg_path).convert('RGB'), cw, ch)
     else:
         base = Image.new('RGB', (cw, ch), NAVY_DEEP)
 
-    # ویگنت نرم بالا و پایین برای خوانایی بی‌نقص هدر و فوتر
+    # ویگنت نرم فقط بالا و پایین (تا تصویر اصلی در وسط زنده و درخشان پشت شیشه پیدا باشد)
     scrim = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
     sd = ImageDraw.Draw(scrim)
-    for y in range(0, 260):
-        a = int(175 * (1 - y / 260) ** 1.3)
-        sd.line([(0, y), (cw, y)], fill=(8, 16, 30, a))
-    for y in range(ch - 320, ch):
-        t = (y - (ch - 320)) / 320
-        a = int(215 * (t ** 1.25))
-        sd.line([(0, y), (cw, y)], fill=(8, 16, 30, a))
-    # تیره کردن بسیار ملایم کل تصویر
-    sd.rectangle([0, 0, cw, ch], fill=(10, 20, 38, 52))
+    for y in range(0, 220):
+        a = int(165 * (1 - y / 220) ** 1.35)
+        sd.line([(0, y), (cw, y)], fill=(6, 14, 28, a))
+    for y in range(ch - 270, ch):
+        t = (y - (ch - 270)) / 270
+        a = int(205 * (t ** 1.25))
+        sd.line([(0, y), (cw, y)], fill=(6, 14, 28, a))
     img = Image.alpha_composite(base.convert('RGBA'), scrim)
 
     if card_rect is not None:
         x0, y0, x1, y1 = card_rect
-        # بلور واقعی پشت پنل (Frosted Glass)
-        crop = img.crop((x0, y0, x1, y1)).filter(ImageFilter.GaussianBlur(radius=14))
-        mask = Image.new('L', (x1 - x0, y1 - y0), 0)
-        ImageDraw.Draw(mask).rounded_rectangle([0, 0, x1 - x0, y1 - y0], radius=34, fill=255)
-        img.paste(crop, (x0, y0), mask)
+        pw, ph = x1 - x0, y1 - y0
+        rad = 36
 
-        # لایهٔ شیشه‌ای سرمه‌ای + گرید محو + حاشیهٔ طلایی
-        panel = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
-        pd = ImageDraw.Draw(panel)
-        pd.rounded_rectangle([x0, y0, x1, y1], radius=34, fill=(14, 27, 48, 214))
+        # ۱. سایهٔ نرم سه‌بعدی پشت پنل شیشه‌ای تا حس شناور بودن روی تصویر ایجاد شود
+        shadow = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+        ImageDraw.Draw(shadow).rounded_rectangle(
+            [x0 + 4, y0 + 16, x1 + 4, y1 + 22], radius=rad + 4, fill=(3, 8, 18, 140)
+        )
+        shadow = shadow.filter(ImageFilter.GaussianBlur(radius=24))
+        img = Image.alpha_composite(img, shadow)
 
-        # گرید بسیار محو درون پنل
-        step = 88
-        for gx in range(x0 + step, x1, step):
-            pd.line([(gx, y0 + 24), (gx, y1 - 24)], fill=(255, 255, 255, 10), width=1)
-        for gy in range(y0 + step, y1, step):
-            pd.line([(x0 + 24, gy), (x1 - 24, gy)], fill=(255, 255, 255, 10), width=1)
+        # ۲. مات‌شدگی واقعی شیشه روی تصویر زنده (با تقویت ملایم رنگ تا نور غروب/دریا از پشت شیشه بتابد)
+        vivid_crop = base.crop((x0, y0, x1, y1))
+        vivid_crop = ImageEnhance.Color(vivid_crop).enhance(1.28)
+        vivid_crop = ImageEnhance.Brightness(vivid_crop).enhance(1.04)
+        frosted = vivid_crop.filter(ImageFilter.GaussianBlur(radius=22)).convert('RGBA')
 
-        # سایهٔ بسیار محو نقشه ایران گوشهٔ پایین-چپ پنل
+        # ۳. لایهٔ شیشه‌ای نیمه‌شفاف با گرادیان عمودی + انعکاس مورب نور (Specular Glass Sheen)
+        glass_tint = Image.new('RGBA', (pw, ph), (0, 0, 0, 0))
+        gd = ImageDraw.Draw(glass_tint)
+        for gy in range(ph):
+            t = gy / max(ph - 1, 1)
+            # بالا کمی روشن‌تر و شیشه‌ای‌تر، پایین کمی عمیق‌تر برای خوانایی
+            a = int(112 + 46 * (t ** 0.9))
+            gd.line([(0, gy), (pw, gy)], fill=(10, 22, 42, a))
+
+        # بازتاب نور مورب روی شیشه (Diagonal Specular Reflection)
+        sheen = Image.new('RGBA', (pw, ph), (0, 0, 0, 0))
+        shd = ImageDraw.Draw(sheen)
+        shd.polygon([(0, 0), (int(pw * 0.68), 0), (int(pw * 0.24), int(ph * 0.56)), (0, int(ph * 0.36))],
+                    fill=(255, 255, 255, 34))
+        shd.polygon([(int(pw * 0.78), 0), (pw, 0), (int(pw * 0.58), int(ph * 0.42)), (int(pw * 0.46), int(ph * 0.42))],
+                    fill=(255, 255, 255, 20))
+        # درخشش بسیار نرم لبه بالایی شیشه
+        for gy in range(0, 72):
+            a = int(34 * (1 - gy / 72) ** 1.8)
+            shd.line([(0, gy), (pw, gy)], fill=(255, 255, 255, a))
+        sheen = sheen.filter(ImageFilter.GaussianBlur(radius=26))
+
+        glass_pane = Image.alpha_composite(frosted, glass_tint)
+        glass_pane = Image.alpha_composite(glass_pane, sheen)
+
+        # ۴. سایهٔ بسیار لطیف نقشه ایران و گرید بسیار ظریف درون شیشه
+        deco = Image.new('RGBA', (pw, ph), (0, 0, 0, 0))
+        dd = ImageDraw.Draw(deco)
+        step = 96
+        for gx in range(step, pw, step):
+            dd.line([(gx, 24), (gx, ph - 24)], fill=(255, 255, 255, 11), width=1)
+        for gy in range(step, ph, step):
+            dd.line([(24, gy), (pw - 24, gy)], fill=(255, 255, 255, 11), width=1)
+
         logo = _load_logo()
         map_crop = logo.crop((0, 0, int(logo.width * 0.47), logo.height))
-        mw = 360
+        mw = 340
         mh = int(map_crop.height * (mw / map_crop.width))
         map_crop = map_crop.resize((mw, mh), Image.LANCZOS)
         tint = Image.new('RGBA', (mw, mh), (255, 255, 255, 0))
-        tint.putalpha(map_crop.getchannel('A').point(lambda v: v * 16 // 255))
-        panel.paste(tint, (x0 + 26, y1 - mh - 24), tint)
+        tint.putalpha(map_crop.getchannel('A').point(lambda v: v * 15 // 255))
+        deco.paste(tint, (24, ph - mh - 20), tint)
+        glass_pane = Image.alpha_composite(glass_pane, deco)
 
-        # حاشیهٔ ظریف + نوار تأکید بالای پنل
-        pd.rounded_rectangle([x0, y0, x1, y1], radius=34, outline=(*accent, 175), width=3)
-        pd.rounded_rectangle([x1 - 210, y0 + 2, x1 - 44, y0 + 10], radius=4, fill=(*accent, 255))
+        # ۵. اعمال ماسک گوشه‌گرد و الصاق پنل شیشه‌ای روی تصویر
+        mask = Image.new('L', (pw, ph), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, pw, ph], radius=rad, fill=255)
+        img.paste(glass_pane, (x0, y0), mask)
 
-        img = Image.alpha_composite(img, panel)
+        # ۶. لبهٔ دوتایی شیشه‌ای (Inner White Specular Rim + Subtle Accent Bevel)
+        rim = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+        rd = ImageDraw.Draw(rim)
+        # قاب بیرونی ظریف با رنگ تأکید
+        rd.rounded_rectangle([x0, y0, x1, y1], radius=rad, outline=(*accent, 115), width=2)
+        # حاشیهٔ درخشنده سفید شیشه (Glass Specular Edge)
+        rd.rounded_rectangle([x0 + 2, y0 + 2, x1 - 2, y1 - 2], radius=rad - 2,
+                             outline=(255, 255, 255, 115), width=2)
+        # خط درخشش تیز روی لبه بالایی شیشه (Top Rim Light)
+        rd.line([(x0 + rad + 12, y0 + 3), (x1 - rad - 12, y0 + 3)], fill=(255, 255, 255, 195), width=2)
+        # خط درخشش ظریف روی لبه چپ شیشه
+        rd.line([(x0 + 3, y0 + rad + 12), (x0 + 3, y0 + int(ph * 0.48))], fill=(255, 255, 255, 130), width=2)
+        # نوار تأکید رنگی کوتاه بالای پنل
+        rd.rounded_rectangle([x1 - 210, y0 + 3, x1 - 48, y0 + 10], radius=4, fill=(*accent, 245))
+        img = Image.alpha_composite(img, rim)
 
     return img
 
@@ -434,7 +482,7 @@ def slide_clue(post, clue, clue_num, clue_total, bg_path, idx, total):
         cy = min(cy, 856)
         ch = 228
         d.rounded_rectangle([112, cy, x_r, cy + ch], radius=28,
-                            fill=(24, 43, 74, 225), outline=(*accent, 175), width=3)
+                            fill=(12, 26, 50, 138), outline=(255, 255, 255, 95), width=2)
         # برچسب بالا
         d.text((x_r - 36, cy + 28), fa(hl['label']), font=font(28), fill=soft, anchor='ra')
         # عدد/عبارت کلیدی وسط
@@ -472,12 +520,22 @@ def slide_answer(post, bg_path, idx, total):
     y = draw_paragraph(d, x_r, y, post['answer_sub'], soft, max_w,
                        start=40, min_size=28, spacing=10, max_lines=2)
 
-    # کارت عدد کلیدی درخشان
-    cy = max(y + 38, 560)
-    cy = min(cy, 620)
-    ch = 390
+    # کارت عدد کلیدی درخشان (ارتفاع پویا متناسب با خطوط stat_note تا هیچ متنی از کادر نزند بیرون)
+    note_size = 28
+    while note_size > 21:
+        _nf = font(note_size)
+        _nl = _layout_lines(d, post['stat_note'], max_w - 80, _nf, [])
+        if len(_nl) <= 3:
+            break
+        note_size -= 2
+    _nf = font(note_size)
+    _nl = _layout_lines(d, post['stat_note'], max_w - 80, _nf, [])
+    note_h = len(_nl) * (int(note_size * 1.38) + 8)
+    ch = max(390, 290 + note_h + 26)
+    cy = max(y + 28, 530)
+    cy = min(cy, 1044 - ch)
     d.rounded_rectangle([112, cy, x_r, cy + ch], radius=32,
-                        fill=(22, 41, 70, 232), outline=(*accent, 225), width=4)
+                        fill=(12, 26, 50, 148), outline=(255, 255, 255, 115), width=2)
     # نوار تزئینی بالای کارت عدد
     d.rounded_rectangle([W // 2 - 110, cy + 16, W // 2 + 110, cy + 23], radius=4, fill=(*accent, 255))
 
@@ -493,7 +551,7 @@ def slide_answer(post, bg_path, idx, total):
                    start=28, min_size=21, spacing=8, max_lines=3, center_x=W // 2)
 
     # نشان اطمینان پایین پنل
-    d.text((W // 2, 1076), fa('منبع و سال دقیق آمار در برگهٔ آخر درج شده است'),
+    d.text((W // 2, 1084), fa('منبع و سال دقیق آمار در برگهٔ آخر درج شده است'),
            font=font(26), fill=MUTED_TEXT, anchor='mm')
 
     img = Image.alpha_composite(img, ov)
@@ -538,8 +596,8 @@ def slide_ranking(post, chart, bg_path, idx, total):
     for i, r in enumerate(rows):
         ry = y_start + i * (row_h + gap)
         highlight = bool(r.get('highlight'))
-        box_fill = (*accent, 42) if highlight else (24, 42, 72, 185)
-        box_out = (*accent, 230) if highlight else (255, 255, 255, 36)
+        box_fill = (*accent, 52) if highlight else (14, 28, 52, 128)
+        box_out = (*accent, 235) if highlight else (255, 255, 255, 78)
         d.rounded_rectangle([112, ry, x_r, ry + row_h], radius=20,
                             fill=box_fill, outline=box_out, width=3 if highlight else 2)
 
@@ -623,9 +681,9 @@ def slide_vs(post, vs, bg_path, idx, total):
     ufnt = _fit_fa_single(d, r_data['unit'], card_w - 36, start=26, min_size=18)
     d.text((rx_mid, cy + 296), fa(r_data['unit']), font=ufnt, fill=CREAM, anchor='mm')
 
-    # کارت چپ (مقایسه آبی سرد)
+    # کارت چپ (مقایسه شیشه‌ای سرد)
     l_data = vs['left']
-    d.rounded_rectangle(left_box, radius=28, fill=(24, 44, 76, 215), outline=(140, 170, 210, 140), width=3)
+    d.rounded_rectangle(left_box, radius=28, fill=(14, 28, 52, 132), outline=(255, 255, 255, 95), width=2)
     lx_mid = (left_box[0] + left_box[2]) // 2
     d.text((lx_mid, cy + 44), fa(l_data['tag']), font=font(26), fill=SUB_TEXT, anchor='mm')
     nfnt2 = _fit_fa_single(d, l_data['place'], card_w - 36, start=44, min_size=26)
@@ -680,7 +738,7 @@ def slide_final(post, bg_path, idx, total):
     # جعبه ۱: سال و دورهٔ آمار
     box1_h = 112
     d.rounded_rectangle([112, y, x_r, y + box1_h], radius=22,
-                        fill=(24, 44, 76, 225), outline=(*accent, 190), width=2)
+                        fill=(14, 28, 52, 138), outline=(255, 255, 255, 92), width=2)
     d.text((x_r - 28, y + 20), fa('سال و دورهٔ آمار'), font=font(24), fill=soft, anchor='ra')
     yfnt = _fit_fa_single(d, post['data_year'], max_w - 56, start=34, min_size=22)
     d.text((x_r - 28, y + 60), fa(post['data_year']), font=yfnt, fill=WHITE, anchor='ra')
@@ -689,7 +747,7 @@ def slide_final(post, bg_path, idx, total):
     # جعبه ۲: منبع دقیق آمار
     box2_h = 152
     d.rounded_rectangle([112, y, x_r, y + box2_h], radius=22,
-                        fill=(24, 44, 76, 225), outline=(*accent, 190), width=2)
+                        fill=(14, 28, 52, 138), outline=(255, 255, 255, 92), width=2)
     d.text((x_r - 28, y + 20), fa('منبع آمار و مرجع بررسی'), font=font(24), fill=soft, anchor='ra')
     draw_paragraph(d, x_r - 28, y + 58, post['data_source'], WHITE, max_w - 56,
                    start=29, min_size=21, spacing=8, max_lines=3)
@@ -794,7 +852,7 @@ def render_single_post(post, bg_path, out_path):
                fill=CREAM, anchor='mm')
 
         l_data = vs['left']
-        d.rounded_rectangle(left_box, radius=26, fill=(24, 44, 76, 220), outline=(140, 170, 210, 150), width=3)
+        d.rounded_rectangle(left_box, radius=26, fill=(14, 28, 52, 132), outline=(255, 255, 255, 95), width=2)
         lx_mid = (left_box[0] + left_box[2]) // 2
         d.text((lx_mid, cy + 34), fa(l_data['tag']), font=font(24), fill=SUB_TEXT, anchor='mm')
         d.text((lx_mid, cy + 84), fa(l_data['place']),
@@ -836,8 +894,8 @@ def render_single_post(post, bg_path, out_path):
             last_row_bottom = ry + row_h
             hl = bool(r.get('highlight'))
             d.rounded_rectangle([112, ry, x_r, ry + row_h], radius=18,
-                                fill=(*accent, 44) if hl else (24, 42, 72, 190),
-                                outline=(*accent, 230) if hl else (255, 255, 255, 36),
+                                fill=(*accent, 54) if hl else (14, 28, 52, 128),
+                                outline=(*accent, 235) if hl else (255, 255, 255, 78),
                                 width=3 if hl else 2)
             rank_txt = str(r.get('rank', to_fa_digits(i + 1)))
             mcol = medal_by_rank.get(rank_txt, (74, 102, 138))
@@ -868,7 +926,7 @@ def render_single_post(post, bg_path, out_path):
 
     # نوار شناسنامهٔ سال + منبع + لینک سایت پایین پنل شیشه‌ای
     d.rounded_rectangle([112, sy, x_r, 1122], radius=20,
-                        fill=(18, 34, 60, 238), outline=(*accent, 180), width=2)
+                        fill=(12, 24, 46, 158), outline=(255, 255, 255, 90), width=2)
     src_line = f"سال: {post['data_year']}  ·  منبع: {post['data_source']}"
     d.text((x_r - 24, sy + 24), fa(src_line),
            font=_fit_fa_single(d, src_line, max_w - 48, start=22, min_size=15),

@@ -210,10 +210,12 @@ dict(city='دورود', province='لرستان',
 python3 tools/instagram/build.py              # شش پست اصلی (V1)
 python3 tools/instagram/build_v2.py           # هشت پست کاروسل موج اول (V2)
 python3 tools/instagram/build_wave2.py        # ده پست موج دوم (۵ تک‌عکسی + ۵ کاروسل + استوری + کاور مربع) + کاور مربع موج اول
+python3 tools/instagram/build_wave3.py        # هشت پست موج سوم (۴ تک‌عکسی + ۴ کاروسل + استوری + کاور مربع، رندر شیشه‌ای واقعی)
 python3 tools/instagram/pilot.py              # پست آزمایشی مدل تازه
 python3 tools/instagram/test_slides.py        # نگهبان گلیف + لو نرفتن پاسخ (V1)
 python3 tools/instagram/test_v2.py            # نگهبان گلیف + لو نرفتن پاسخ + سال/منبع (V2)
 python3 tools/instagram/test_wave2.py         # نگهبان موج دوم (۳ تا ۴ هشتگ + ابعاد پست/استوری/مربع)
+python3 tools/instagram/test_wave3.py         # نگهبان موج سوم (۳ تا ۴ هشتگ + عدم لو رفتن پاسخ + لینک‌های زنده سایت)
 python3 tools/instagram/iran_stats_bank.py    # بازسازی IRAN-STATS-PROVINCES-CITIES.md
 python3 tools/instagram/test_iran_stats_bank.py # نگهبان بانک جامع ۳۱ استان و شهرها
 python3 tools/instagram/databank.py           # بازسازی DATABANK.md
@@ -223,9 +225,9 @@ python3 tools/instagram/people.py             # بازسازی PEOPLE-TITLES.md
 python3 tools/instagram/test_people.py        # نگهبان بانک چهره‌ها
 ```
 
-### موتور نسل دوم (`render_v2.py` + `posts_stats_v2.py` + `posts_wave2.py`)
+### موتور نسل دوم با شیشه‌ای واقعی (`render_v2.py` + `posts_stats_v2.py` + `posts_wave2.py` + `posts_wave3.py`)
 
-نسخهٔ V2 هم **کاروسل ۷ اسلایدی** و هم **پست تک‌عکسی اینفوگرافیک** (`single-post.jpg`) تولید می‌کند، و برای همهٔ پست‌ها:
+نسخهٔ V2 (مجهز به **True Liquid Glassmorphism**: سایهٔ سه‌بعدی معلق، محوشدگی زندهٔ پس‌زمینه با تقویت رنگ، لایهٔ نیمه‌شفاف شیشه‌ای، انعکاس نور مورب، لبهٔ دوگانهٔ درخشان و سایهٔ ظریف پشت متن) هم **کاروسل ۷ اسلایدی** و هم **پست تک‌عکسی اینفوگرافیک** (`single-post.jpg`) تولید می‌کند، و برای همهٔ پست‌ها:
 - **استوری اختصاصی (`story.jpg`, ۱۰۸۰×۱۹۲۰)**
 - **کاور مربع فرم صفحه پروفایل (`grid-square.jpg`, ۱۰۸۰×۱۰۸۰)**
 - **کپشن استاندارد با حداکثر ۳ تا ۴ هشتگ** + کامنت اول آماده می‌سازد.
