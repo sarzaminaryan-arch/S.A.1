@@ -77,3 +77,8 @@ Stage Wikipedia sources: 0 (target 0; maximum 1)
 - `summary.json` — خلاصهٔ بیلد.
 
 دادهٔ منبع هر صفحه: `tools/wp-agent/replace_src/data/<slug>.json`.
+
+## یادداشت انتشار (به‌روزرسانی همین روز)
+
+- مسیر انتشار همان مسیر مصوب است: PR سبز → merge به `main` → dispatch دستی `wp-agent.yml` از `main` → کار فقط‌خواندنی پیش‌پرواز → کار به‌روزرسانی با `--owner-approved-live-edit`.
+- در نخستین تلاش، دروازهٔ `check_build_gate.py` به‌دلیل خرابی فیلترهای سرورِ API (نتیجهٔ خالی برای `head_sha` در حالی که خودِ run سبز بود) انتشار را بست و هیچ نوشتنی رخ نداد. اصلاح: خواندن صفحه‌به‌صفحه و پالایش دقیق محلی با همان شرط سخت‌گیرانه (همان sha، push، main، success).
