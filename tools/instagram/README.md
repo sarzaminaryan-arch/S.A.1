@@ -211,11 +211,13 @@ python3 tools/instagram/build.py              # شش پست اصلی (V1)
 python3 tools/instagram/build_v2.py           # هشت پست کاروسل موج اول (V2)
 python3 tools/instagram/build_wave2.py        # ده پست موج دوم (۵ تک‌عکسی + ۵ کاروسل + استوری + کاور مربع) + کاور مربع موج اول
 python3 tools/instagram/build_wave3.py        # هشت پست موج سوم (۴ تک‌عکسی + ۴ کاروسل + استوری + کاور مربع، رندر شیشه‌ای واقعی)
+python3 tools/instagram/build_wave4.py        # هفت پست موج چهارم (۴ تک‌عکسی + ۳ کاروسل؛ تکمیل پوشش ۱۰۰٪ هر ۳۱ استان ایران)
 python3 tools/instagram/pilot.py              # پست آزمایشی مدل تازه
 python3 tools/instagram/test_slides.py        # نگهبان گلیف + لو نرفتن پاسخ (V1)
 python3 tools/instagram/test_v2.py            # نگهبان گلیف + لو نرفتن پاسخ + سال/منبع (V2)
 python3 tools/instagram/test_wave2.py         # نگهبان موج دوم (۳ تا ۴ هشتگ + ابعاد پست/استوری/مربع)
 python3 tools/instagram/test_wave3.py         # نگهبان موج سوم (۳ تا ۴ هشتگ + عدم لو رفتن پاسخ + لینک‌های زنده سایت)
+python3 tools/instagram/test_wave4.py         # نگهبان موج چهارم + تأیید پوشش کامل ۳۳ پست / ۳۱ استان ایران
 python3 tools/instagram/iran_stats_bank.py    # بازسازی IRAN-STATS-PROVINCES-CITIES.md
 python3 tools/instagram/test_iran_stats_bank.py # نگهبان بانک جامع ۳۱ استان و شهرها
 python3 tools/instagram/databank.py           # بازسازی DATABANK.md
