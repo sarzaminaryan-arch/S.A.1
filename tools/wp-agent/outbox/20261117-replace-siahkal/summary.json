@@ -1,0 +1,19 @@
+[
+ {
+  "id": 468,
+  "slug": "siahkal",
+  "words_after": 1205,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

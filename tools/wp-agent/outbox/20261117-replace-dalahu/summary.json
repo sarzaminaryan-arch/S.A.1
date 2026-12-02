@@ -1,0 +1,19 @@
+[
+ {
+  "id": 429,
+  "slug": "dalahu",
+  "words_after": 1268,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
