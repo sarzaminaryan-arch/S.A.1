@@ -1,0 +1,49 @@
+{
+  "note": "نوشتن موج A2: جایگزینی صفحهٔ فهرج (۵۰۱) و بهمئی (۴۳۴) با نسخهٔ v3 پس از پیش‌پرواز فقط‌خواندنی run 46935399932 و با پشتیبان خودکار؛ بازگشت خودکار در صورت خطا.",
+  "rollback_on_fail": true,
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "get",
+      "id": 501
+    },
+    {
+      "cmd": "update",
+      "id": 501,
+      "content-file": "tools/wp-agent/outbox/20261117-replace-fahraj/fahraj-501.html",
+      "meta-file": "tools/wp-agent/outbox/20261117-replace-fahraj/fahraj-501.meta.json",
+      "owner-approved-live-edit": true,
+      "expected-modified-gmt": "2026-12-02 12:50:00",
+      "reason": "بازنویسی موج A2 با تأیید مالک (۲۰۲۶-۱۲-۰۲)؛ پیش‌پرواز 46935399932 و پشتیبان خودکار"
+    },
+    {
+      "cmd": "get",
+      "id": 434
+    },
+    {
+      "cmd": "update",
+      "id": 434,
+      "content-file": "tools/wp-agent/outbox/20261117-replace-bahmai/bahmai-434.html",
+      "meta-file": "tools/wp-agent/outbox/20261117-replace-bahmai/bahmai-434.meta.json",
+      "owner-approved-live-edit": true,
+      "expected-modified-gmt": "2026-12-02 12:49:44",
+      "reason": "بازنویسی موج A2 با تأیید مالک (۲۰۲۶-۱۲-۰۲)؛ پیش‌پرواز 46935399932 و پشتیبان خودکار"
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        501,
+        434
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/fahraj/",
+        "/city/bahmai/"
+      ]
+    }
+  ]
+}
