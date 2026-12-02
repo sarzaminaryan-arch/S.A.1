@@ -37,7 +37,25 @@ WXR_VERSION = "1.2"
 TITLE_SUFFIX = " | سرزمین آریان"
 
 
-def read_page(html_path: Path) -> dict:
+def page_title(html: str, slug: str, source_root: str) -> str:
+    """عنوان صفحه: H1 داخل HTML، وگرنه «شهرستان <name>» از فایل منبع، وگرنه نامک."""
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
+    if m:
+        text = re.sub(r"<[^>]+>", "", m.group(1)).strip()
+        if text:
+            return re.sub(r"\s+", " ", text)
+    src = ROOT / source_root / f"{slug}.json"
+    if src.exists():
+        try:
+            name = json.loads(src.read_text(encoding="utf-8")).get("name")
+            if name:
+                return f"شهرستان {name}"
+        except Exception:
+            pass
+    return slug
+
+
+def read_page(html_path: Path, source_root: str = "tools/wp-agent/replace_src/data") -> dict:
     """HTML + متا را از یک صفحهٔ تولیدشده بخوان."""
     html_path = html_path.resolve()
     meta_path = html_path.with_name(html_path.stem + ".meta.json")
@@ -49,9 +67,7 @@ def read_page(html_path: Path) -> dict:
     slug = meta.get("sa_city_slug") or html_path.stem.rsplit("-", 1)[0]
     m = re.search(r"-(\d+)$", html_path.stem)
     post_id = int(m.group(1)) if m else 0
-    m = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
-    title = re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else slug
-    title = re.sub(r"\s+", " ", title)
+    title = page_title(html, slug, source_root)
 
     return {
         "slug": slug,
@@ -181,7 +197,7 @@ def main() -> int:
                     help="ریشهٔ JSON منبع برای کپی داخل بسته")
     args = ap.parse_args()
 
-    pages = [read_page(Path(p)) for p in args.page]
+    pages = [read_page(Path(p), args.source_root) for p in args.page]
     now = datetime.now(timezone.utc)
     out_dir = (ROOT / args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
