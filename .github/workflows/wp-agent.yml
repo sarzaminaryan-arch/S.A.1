@@ -20,6 +20,11 @@ name: WP agent (direct WordPress — drafts only, backup first)
 
 # Production credentials must not be used on unreviewed branch pushes or schedules.
 # Dispatch only from main after the job has been reviewed and merged.
+#
+# ⛔ POLICY 2026-12-02 (owner directive): no live writes. Content ships as an
+# importable draft bundle (.github/workflows/drafts-bundle.yml → WXR ZIP release).
+# This workflow stays only as an emergency path and refuses to run unless the
+# dispatcher explicitly selects the approval input below.
 on:
   workflow_dispatch:
     inputs:
@@ -27,6 +32,14 @@ on:
         description: "Reviewed job on main (tools/wp-agent/jobs/<name>.json)"
         required: true
         type: string
+      live_write_ack:
+        description: "دستور مالک ۱۴۰۵/۰۹/۱۲: نوشتن زنده ممنوع است. برای استفادهٔ اضطراری، گزینهٔ تأیید صریح را انتخاب کنید."
+        required: true
+        type: choice
+        default: no-live-writes-policy
+        options:
+          - no-live-writes-policy
+          - owner-explicit-approval
 
 permissions:
   contents: write
@@ -42,6 +55,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - name: Live-write policy gate (owner directive 2026-12-02)
+        if: ${{ inputs.live_write_ack != 'owner-explicit-approval' }}
+        run: |
+          echo "::error::دستور مالک (۱۴۰۵/۰۹/۱۲): هیچ نوشتن زنده‌ای روی سایت مجاز نیست. محتوا به شکل بستهٔ پیش‌نویس (drafts-bundle) تحویل می‌شود."
+          exit 1
+
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}

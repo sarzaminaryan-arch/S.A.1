@@ -65,6 +65,10 @@ jobs:
         run: python3 tools/wp-agent/test_county_run.py
       - name: Memory protocol and 100-cluster roadmap guard
         run: python3 tools/wp-agent/test_memory_protocol.py
+      - name: Draft bundle (WXR import ZIP — drafts only, no site contact)
+        run: python3 tools/wp-agent/test_draft_bundle.py
+      - name: Live-write policy lock (no publishing without explicit owner approval)
+        run: python3 tools/wp-agent/test_live_write_policy.py
       - name: City-guess question bank (source-first cards, doc sync)
         run: |
           python3 tools/question-bank/test_question_bank.py
