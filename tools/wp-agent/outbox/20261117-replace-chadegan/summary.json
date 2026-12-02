@@ -1,0 +1,19 @@
+[
+ {
+  "id": 176,
+  "slug": "chadegan",
+  "words_after": 1201,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

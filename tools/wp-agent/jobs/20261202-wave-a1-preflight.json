@@ -1,0 +1,31 @@
+{
+  "note": "پیش‌پرواز فقط‌خواندنی موج A1 (۱۲ شهرستان). هیچ نوشتنی در این کار نیست: احراز دسترسی، یافتن شناسهٔ زندهٔ هر صفحهٔ city، خواندن modified_gmt و وضعیت، و probe عمومی ۱۲ نشانی. خروجی این کار مبنای ساخت کار دوم (به‌روزرسانی) است.",
+  "steps": [
+    {"cmd": "ping"},
+    {"cmd": "list", "type": "city", "status": "any", "slug": "zarand", "per-page": 10},
+    {"cmd": "get", "id": 494},
+    {"cmd": "list", "type": "city", "status": "any", "slug": "kahnuj", "per-page": 10},
+    {"cmd": "get", "id": 1850},
+    {"cmd": "list", "type": "city", "status": "any", "slug": "sahneh", "per-page": 10},
+    {"cmd": "get", "id": 423},
+    {"cmd": "list", "type": "city", "status": "any", "slug": "rigan", "per-page": 10},
+    {"cmd": "get", "id": 503},
+    {"cmd": "list", "type": "city", "status": "any", "slug": "rudbar-e-jonubi", "per-page": 10},
+    {"cmd": "get", "id": 1858},
+    {"cmd": "list", "type": "city", "status": "any", "slug": "jazmurian", "per-page": 10},
+    {"cmd": "get", "id": 1860},
+    {"cmd": "list", "type": "city", "status": "any", "slug": "dehaqan", "per-page": 10},
+    {"cmd": "get", "id": 174},
+    {"cmd": "list", "type": "city", "status": "any", "slug": "faryab", "per-page": 10},
+    {"cmd": "get", "id": 510},
+    {"cmd": "list", "type": "city", "status": "any", "slug": "chadegan", "per-page": 10},
+    {"cmd": "get", "id": 176},
+    {"cmd": "list", "type": "city", "status": "any", "slug": "kuhpayeh", "per-page": 10},
+    {"cmd": "get", "id": 179},
+    {"cmd": "list", "type": "city", "status": "any", "slug": "gonbaki", "per-page": 10},
+    {"cmd": "get", "id": 513},
+    {"cmd": "list", "type": "city", "status": "any", "slug": "kuhbanan", "per-page": 10},
+    {"cmd": "get", "id": 511},
+    {"cmd": "probe", "url": ["/city/zarand/", "/city/kahnuj/", "/city/sahneh/", "/city/rigan/", "/city/rudbar-e-jonubi/", "/city/jazmurian/", "/city/dehaqan/", "/city/faryab/", "/city/chadegan/", "/city/kuhpayeh/", "/city/gonbaki/", "/city/kuhbanan/"]}
+  ]
+}

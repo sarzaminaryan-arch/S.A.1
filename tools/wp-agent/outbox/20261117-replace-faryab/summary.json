@@ -1,0 +1,19 @@
+[
+ {
+  "id": 510,
+  "slug": "faryab",
+  "words_after": 1220,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

@@ -1,0 +1,19 @@
+[
+ {
+  "id": 511,
+  "slug": "kuhbanan",
+  "words_after": 1217,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

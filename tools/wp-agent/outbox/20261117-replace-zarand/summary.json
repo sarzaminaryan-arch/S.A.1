@@ -1,0 +1,19 @@
+[
+ {
+  "id": 494,
+  "slug": "zarand",
+  "words_after": 1468,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
