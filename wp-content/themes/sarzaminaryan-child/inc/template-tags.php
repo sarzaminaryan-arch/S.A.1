@@ -381,6 +381,30 @@ function sa_get_sources( $post_id ) {
 }
 
 /**
+ * نامِ دومِ یک منبع برای نمایشِ کنارِ «عنوان صفحه» (v2.39.0 — تمپلیت منتخب شهرستان،
+ * دستور مالک: «لینک مرتب باشه، اسم صفحه نه اسم سایت»). متنِ لینک همیشه عنوان صفحه است؛
+ * این تابع فقط می‌گوید بعد از آن چه نامی کم‌رنگ بیاید.
+ *
+ * ترتیب: ستون «سازمان» در sa_sources ← نام شناخته‌شدهٔ رسانه (نقشهٔ دامنه‌ها) ← دامنه.
+ *
+ * @param array  $src  رکورد منبع (title/org/url/date).
+ * @param string $host دامنه بدون www.
+ * @return array {label: string, is_host: bool}
+ */
+function sa_source_secondary_label( $src, $host ) {
+	$org = isset( $src['org'] ) ? trim( (string) $src['org'] ) : '';
+	$url = isset( $src['url'] ) ? (string) $src['url'] : '';
+	if ( '' !== $org && $org !== $url && strtolower( $org ) !== strtolower( $host ) && false === strpos( $org, '://' ) ) {
+		return array( 'label' => $org, 'is_host' => false );
+	}
+	$label = function_exists( 'sa_citation_source_label' ) ? (string) sa_citation_source_label( $host ) : $host;
+	if ( '' === $label || strtolower( $label ) === $host ) {
+		return array( 'label' => $host, 'is_host' => true );
+	}
+	return array( 'label' => $label, 'is_host' => false );
+}
+
+/**
  * زیرمجموعهٔ منابعِ دامنه-تنها (فقط https://example.com/ بدون مسیر).
  * برای گزارش سلامت — ویرایشگر باید لینک دقیق صفحه را جایگزین کند.
  *
@@ -641,13 +665,22 @@ function sa_sources_section( $post_id ) {
 	}
 	echo '<section class="sa-sources" id="sources"><h2>منابع</h2><ol class="sa-sources__list">';
 	foreach ( $sources as $src ) {
+		$title = trim( (string) $src['title'] );
 		echo '<li>';
 		if ( $src['url'] ) {
 			$host = strtolower( (string) wp_parse_url( $src['url'], PHP_URL_HOST ) );
 			$host = preg_replace( '/^www\./', '', $host );
-			echo '<a href="' . esc_url( $src['url'] ) . '" rel="' . esc_attr( sa_source_rel( $src['url'] ) ) . '" target="_blank">' . esc_html( $host ) . '</a>';
+			// v2.39.0 (تمپلیت منتخب شهرستان): متنِ لینک «عنوان همان صفحه» است، نه نام سایت؛
+			// دامنه فقط کم‌رنگ بعد از عنوان. صفحهٔ بی‌عنوان شکل قدیمی (دامنه = لینک) را می‌گیرد.
+			if ( '' !== $title && $title !== $src['url'] && $host !== strtolower( $title ) ) {
+			$sec = sa_source_secondary_label( $src, $host );
+				echo '<a href="' . esc_url( $src['url'] ) . '" rel="' . esc_attr( sa_source_rel( $src['url'] ) ) . '" target="_blank" dir="auto">' . esc_html( $title ) . '</a>'
+				. ' <span class="sa-sources__sep" aria-hidden="true">—</span> <span class="sa-footnotes__host" dir="' . ( $sec['is_host'] ? 'ltr' : 'rtl' ) . '">' . esc_html( $sec['label'] ) . '</span>';
+			} else {
+				echo '<a href="' . esc_url( $src['url'] ) . '" rel="' . esc_attr( sa_source_rel( $src['url'] ) ) . '" target="_blank" dir="ltr">' . esc_html( $host ) . '</a>';
+			}
 		} else {
-			echo esc_html( $src['title'] );
+			echo esc_html( $title );
 		}
 		echo '</li>';
 	}

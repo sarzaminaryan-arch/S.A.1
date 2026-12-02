@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.38.1' );
+define( 'SA_CHILD_VERSION', '2.39.0' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
 define( 'SA_MODEL_VERSION', '1.3' );
@@ -75,6 +75,7 @@ $sa_child_includes = array(
 	'inc/tarin-ha.php', // v2.33.0: «ترین‌های سرزمین آریان» — کارت شناسنامهٔ چهره‌ها به تفکیک استان و شهرستان
 	'inc/ready-articles.php', // مقالات آمادهٔ دیدنی‌ها — درج فقط پیش‌نویس + کارت سفید تصویر شاخص
 	'inc/media-restore.php', // v2.15.0: گزارش و بازگردانی فایل‌های تصویریِ گمشدهٔ پوشهٔ رسانه (منبع/قالب/پشتیبان)
+	'inc/county-import.php', // v2.39.0: ورود مقالات شهرستان از ZIP (تمپلیت منتخب) — بازنویسی روی همان اسلاگ، انتشار/پیش‌نویس، تکی/گروهی
 	'inc/city-contrib.php', // مشارکت مردمی «شهر من» — داخلی قالب، بدون نیاز به افزونه
 	'inc/contact-form.php', // فرم تماس داخلی قالب (ارسال به ایمیل تماس سایت)
 	'inc/social-publish.php', // انتشار خودکار در تلگرام و اینستاگرام — داخلی قالب، بدون افزونه
