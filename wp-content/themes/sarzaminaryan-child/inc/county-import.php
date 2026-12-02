@@ -30,7 +30,7 @@
  *
  * پیش از هر نوشتن، یک پشتیبان از پست قبلی با ساز‌وکار پل ایجنت ساخته می‌شود
  * (sa_agent_snapshot_post + sa_agent_create_backup؛ در نبودِ آن‌ها یک رکورد سبک
- * در متای `_sa_county_import_prev`).
+ * در متای `_sa_county_zip_prev`).
  *
  * @package Sarzaminaryan_Child
  */
@@ -40,7 +40,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** تمپلیت: بخش‌های اجباری به ترتیب + تیتر دقیق (آینهٔ docs/live-site/county-selected-template.md). */
-function sa_county_import_required_sections() {
+function sa_county_zip_required_sections() {
 	return array(
 		'intro'   => null, // تیتر آزاد: «{نام}؛ توصیف کوتاه»
 		'map'     => 'شهرستان {n} کجاست؟ موقعیت، جغرافیا و همسایه‌ها',
@@ -53,7 +53,7 @@ function sa_county_import_required_sections() {
 }
 
 /** بخش‌های اختیاری (هرگز تیتر خالی) و تیترشان. */
-function sa_county_import_optional_sections() {
+function sa_county_zip_optional_sections() {
 	return array(
 		'food'     => 'غذاها و سوغات {n}',
 		'notables' => 'آنچه در {n} می‌بینید و تجربه می‌کنید',
@@ -61,7 +61,7 @@ function sa_county_import_optional_sections() {
 }
 
 /** کف واژهٔ هر بخش اجباری؛ modern آزاد است (فقط دست‌کم یک پاراگراف کامل). */
-function sa_county_import_word_floors() {
+function sa_county_zip_word_floors() {
 	return array(
 		'intro'   => 150,
 		'map'     => 200,
@@ -74,7 +74,7 @@ function sa_county_import_word_floors() {
 }
 
 /** کلیدهای متایی که هرگز از ZIP نوشته نمی‌شوند (ساختاری/محافظت‌شده). */
-function sa_county_import_protected_meta() {
+function sa_county_zip_protected_meta() {
 	return array( 'sa_city_slug', 'sa_province_id', 'sa_schema_contained_in', 'sa_city_id', '_thumbnail_id', '_edit_lock', '_edit_last' );
 }
 
@@ -84,7 +84,7 @@ function sa_county_import_protected_meta() {
  * @param string $html HTML.
  * @return string متن ساده.
  */
-function sa_county_import_plain( $html ) {
+function sa_county_zip_plain( $html ) {
 	$t = preg_replace( '/<!--.*?-->/s', ' ', (string) $html );
 	$t = preg_replace( '/<[^>]+>/', ' ', (string) $t );
 	$t = str_replace( array( '&nbsp;', '&amp;', '&lt;', '&gt;', '&quot;', '&#8217;', '&zwnj;' ), array( ' ', '&', '<', '>', '"', '’', '‌' ), (string) $t );
@@ -97,7 +97,7 @@ function sa_county_import_plain( $html ) {
  * @param string $text متن ساده.
  * @return int
  */
-function sa_county_import_words( $text ) {
+function sa_county_zip_words( $text ) {
 	return (int) preg_match_all( '/[^\W\d_]+/u', (string) $text );
 }
 
@@ -108,7 +108,7 @@ function sa_county_import_words( $text ) {
  * @param string $key  شناسهٔ بخش.
  * @return string HTML درونی بخش ('' اگر نیست).
  */
-function sa_county_import_section( $html, $key ) {
+function sa_county_zip_section( $html, $key ) {
 	$m = array();
 	if ( preg_match( '/<!--\s*sa:sec:' . preg_quote( $key, '/' ) . '\s*-->(.*?)<!--\s*\/sa:sec:' . preg_quote( $key, '/' ) . '\s*-->/s', (string) $html, $m ) ) {
 		return $m[1];
@@ -122,7 +122,7 @@ function sa_county_import_section( $html, $key ) {
  * @param string $url نشانی.
  * @return string
  */
-function sa_county_import_host( $url ) {
+function sa_county_zip_host( $url ) {
 	$host = strtolower( (string) wp_parse_url( (string) $url, PHP_URL_HOST ) );
 	return (string) preg_replace( '/^www\./', '', $host );
 }
@@ -133,7 +133,7 @@ function sa_county_import_host( $url ) {
  * @param string $raw متن خام.
  * @return array[] {title, org, url, date}
  */
-function sa_county_import_parse_sources( $raw ) {
+function sa_county_zip_parse_sources( $raw ) {
 	$public = preg_split( '/^\s*-{3,}.*$/mu', (string) $raw, 2 );
 	$lines  = preg_split( '/\r\n|\r|\n/', isset( $public[0] ) ? $public[0] : '' );
 	$out    = array();
@@ -167,21 +167,21 @@ function sa_county_import_parse_sources( $raw ) {
  * @param string $dir پوشه.
  * @return array|WP_Error
  */
-function sa_county_import_read_dir( $dir ) {
+function sa_county_zip_read_dir( $dir ) {
 	$path = trailingslashit( (string) $dir ) . 'article.json';
 	if ( ! is_readable( $path ) ) {
-		return new WP_Error( 'sa_county_import_no_json', 'article.json در ZIP نیست.' );
+		return new WP_Error( 'sa_county_zip_no_json', 'article.json در ZIP نیست.' );
 	}
 	$json = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- فایل موقتِ بارگذاری‌شده.
 	$data = is_string( $json ) ? json_decode( $json, true ) : null;
 	if ( ! is_array( $data ) ) {
-		return new WP_Error( 'sa_county_import_bad_json', 'article.json درست نیست (JSON نامعتبر).' );
+		return new WP_Error( 'sa_county_zip_bad_json', 'article.json درست نیست (JSON نامعتبر).' );
 	}
 	$html_file = trailingslashit( (string) $dir ) . 'content.html';
 	if ( empty( $data['content_html'] ) && is_readable( $html_file ) ) {
 		$data['content_html'] = (string) file_get_contents( $html_file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 	}
-	return sa_county_import_normalize( $data );
+	return sa_county_zip_normalize( $data );
 }
 
 /**
@@ -190,7 +190,7 @@ function sa_county_import_read_dir( $dir ) {
  * @param array $data JSON خام.
  * @return array|WP_Error
  */
-function sa_county_import_normalize( $data ) {
+function sa_county_zip_normalize( $data ) {
 	$a = array(
 		'slug'    => isset( $data['slug'] ) ? trim( (string) $data['slug'] ) : '',
 		'title'   => isset( $data['title'] ) ? trim( (string) $data['title'] ) : '',
@@ -248,7 +248,7 @@ function sa_county_import_normalize( $data ) {
  * @param array $a مقالهٔ نرمال‌شده.
  * @return array فهرست خطاها (پارسی، با محل)؛ خالی = قبول.
  */
-function sa_county_import_validate( $a ) {
+function sa_county_zip_validate( $a ) {
 	$problems = array();
 	if ( ! preg_match( '/^[a-z0-9]+(?:-[a-z0-9]+)*$/', (string) $a['slug'] ) ) {
 		$problems[] = 'اسلاگ: «' . $a['slug'] . '» معتبر نیست (حروف کوچک لاتین و خط تیره).';
@@ -265,8 +265,8 @@ function sa_county_import_validate( $a ) {
 	}
 
 	// ۱) نشانگرها: بخش‌های اجباری، یک جفت سالم، ترتیب، بدون بازنشسته.
-	$required = sa_county_import_required_sections();
-	$optional = sa_county_import_optional_sections();
+	$required = sa_county_zip_required_sections();
+	$optional = sa_county_zip_optional_sections();
 	preg_match_all( '/<!--\s*sa:sec:([a-z_]+)\s*-->/', $html, $om, PREG_OFFSET_CAPTURE );
 	$opens    = array();
 	$open_pos = array();
@@ -315,7 +315,7 @@ function sa_county_import_validate( $a ) {
 	foreach ( $hm[0] as $i => $full ) {
 		$level = (int) $hm[1][ $i ][0];
 		$pos   = (int) $hm[0][ $i ][1];
-		$text  = trim( (string) preg_replace( '/\s+/u', ' ', sa_county_import_plain( $hm[2][ $i ][0] ) ) );
+		$text  = trim( (string) preg_replace( '/\s+/u', ' ', sa_county_zip_plain( $hm[2][ $i ][0] ) ) );
 		$in    = null;
 		foreach ( $marker_spans as $span ) {
 			if ( $pos > $span[1] && $pos < $span[2] ) {
@@ -350,7 +350,7 @@ function sa_county_import_validate( $a ) {
 		}
 	}
 	foreach ( array_keys( $required ) as $key ) {
-		$sec = sa_county_import_section( $html, $key );
+		$sec = sa_county_zip_section( $html, $key );
 		if ( '' === $sec ) {
 			continue;
 		}
@@ -364,12 +364,12 @@ function sa_county_import_validate( $a ) {
 
 	// ۳) کف واژه.
 	$total = 0;
-	foreach ( sa_county_import_word_floors() as $key => $floor ) {
-		$sec = sa_county_import_section( $html, $key );
+	foreach ( sa_county_zip_word_floors() as $key => $floor ) {
+		$sec = sa_county_zip_section( $html, $key );
 		if ( '' === $sec ) {
 			continue;
 		}
-		$w = sa_county_import_words( sa_county_import_plain( $sec ) );
+		$w = sa_county_zip_words( sa_county_zip_plain( $sec ) );
 		if ( 'modern' !== $key ) {
 			$total += $w;
 		}
@@ -397,7 +397,7 @@ function sa_county_import_validate( $a ) {
 	}
 
 	// ۵) زبان: واژه‌های ممنوع، جای‌نگهدار، حرف عربی.
-	$plain = sa_county_import_plain( $html );
+	$plain = sa_county_zip_plain( $html );
 	foreach ( array( 'باید', 'راستش', 'به‌زودی', 'در حال ساخت', 'کلنگ', 'اسرائیل', 'اسراییل', 'منبع معتبر', 'فاقد منبع', 'بدون منبع', 'تأیید نمی‌شود', 'تایید نمی‌شود', 'بررسی بیشتر', 'بازبینی', 'منبعی یافت' ) as $bad ) {
 		if ( false !== strpos( $plain, $bad ) ) {
 			$problems[] = 'زبان · بدنه: واژهٔ ممنوع «' . $bad . '».';
@@ -415,7 +415,7 @@ function sa_county_import_validate( $a ) {
 	}
 
 	// ۶) منابع: ۲ تا ۳ خط، عنوانِ صفحه، ≥ ۲ دامنه، ویکی ≤ ۱، بدون گوگل‌مپ/دامنهٔ ممنوع.
-	$sources = sa_county_import_parse_sources( isset( $a['meta']['sa_sources'] ) ? $a['meta']['sa_sources'] : '' );
+	$sources = sa_county_zip_parse_sources( isset( $a['meta']['sa_sources'] ) ? $a['meta']['sa_sources'] : '' );
 	if ( ! $sources ) {
 		$problems[] = 'منابع · sa_sources: هیچ خط منبعی نیست — ۲ یا ۳ منبع دقیق لازم است.';
 	} else {
@@ -426,7 +426,7 @@ function sa_county_import_validate( $a ) {
 				$problems[] = $where . ': نشانی ندارد.';
 				continue;
 			}
-			$host = sa_county_import_host( $s['url'] );
+			$host = sa_county_zip_host( $s['url'] );
 			$google = in_array( $host, array( 'google.com', 'maps.google.com', 'goo.gl', 'maps.app.goo.gl' ), true );
 			if ( $google || ( function_exists( 'sa_is_forbidden_source_url' ) && sa_is_forbidden_source_url( $s['url'] ) ) ) {
 				$problems[] = $where . ': دامنهٔ ممنوع قالب: ' . $host . '.';
@@ -452,14 +452,14 @@ function sa_county_import_validate( $a ) {
 		}
 		$hosts = array();
 		foreach ( $rendered as $s ) {
-			$hosts[] = sa_county_import_host( $s['url'] );
+			$hosts[] = sa_county_zip_host( $s['url'] );
 		}
 		if ( count( array_unique( $hosts ) ) < 2 ) {
 			$problems[] = 'منابع · sa_sources: کمتر از دو دامنهٔ مستقل.';
 		}
 		$wiki = 0;
 		foreach ( $rendered as $s ) {
-			if ( false !== strpos( sa_county_import_host( $s['url'] ), 'wikipedia.org' ) ) {
+			if ( false !== strpos( sa_county_zip_host( $s['url'] ), 'wikipedia.org' ) ) {
 				$wiki++;
 			}
 		}
@@ -500,7 +500,7 @@ function sa_county_import_validate( $a ) {
  * @param string $slug اسلاگ.
  * @return WP_Post|null
  */
-function sa_county_import_find_post( $slug ) {
+function sa_county_zip_find_post( $slug ) {
 	$posts = get_posts( array(
 		'post_type'      => 'city',
 		'name'           => $slug,
@@ -531,10 +531,10 @@ function sa_county_import_find_post( $slug ) {
  * @param string $status publish|draft.
  * @return array|WP_Error خلاصهٔ نتیجه.
  */
-function sa_county_import_apply( $a, $status ) {
-	$post = sa_county_import_find_post( $a['slug'] );
+function sa_county_zip_apply( $a, $status ) {
+	$post = sa_county_zip_find_post( $a['slug'] );
 	if ( ! $post ) {
-		return new WP_Error( 'sa_county_import_no_post', 'اسلاگ «' . $a['slug'] . '» در شهرستان‌های قالب نیست — بازنویسی فقط روی همان اسلاگ قبلی؛ نوشتهٔ تازه ساخته نمی‌شود.' );
+		return new WP_Error( 'sa_county_zip_no_post', 'اسلاگ «' . $a['slug'] . '» در شهرستان‌های قالب نیست — بازنویسی فقط روی همان اسلاگ قبلی؛ نوشتهٔ تازه ساخته نمی‌شود.' );
 	}
 	$post_id = (int) $post->ID;
 
@@ -548,7 +548,7 @@ function sa_county_import_apply( $a, $status ) {
 			}
 		}
 	} else {
-		update_post_meta( $post_id, '_sa_county_import_prev', array(
+		update_post_meta( $post_id, '_sa_county_zip_prev', array(
 			'title'   => $post->post_title,
 			'content' => $post->post_content,
 			'excerpt' => $post->post_excerpt,
@@ -571,7 +571,7 @@ function sa_county_import_apply( $a, $status ) {
 		return $saved;
 	}
 
-	$protected = sa_county_import_protected_meta();
+	$protected = sa_county_zip_protected_meta();
 	$written   = 0;
 	foreach ( $a['meta'] as $key => $value ) {
 		$key = (string) $key;
@@ -600,7 +600,7 @@ function sa_county_import_apply( $a, $status ) {
 	return array(
 		'post_id' => $post_id,
 		'status'  => $status,
-		'words'   => sa_county_import_words( sa_county_import_plain( $a['content'] ) ),
+		'words'   => sa_county_zip_words( sa_county_zip_plain( $a['content'] ) ),
 		'meta'    => $written,
 		'link'    => get_edit_post_link( $post_id, 'raw' ),
 		'view'    => get_permalink( $post_id ),
@@ -614,7 +614,7 @@ function sa_county_import_apply( $a, $status ) {
  * @param string $status publish|draft.
  * @return array[] ردیف‌های نتیجه.
  */
-function sa_county_import_process_files( $files, $status ) {
+function sa_county_zip_process_files( $files, $status ) {
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	$results = array();
 	$list    = array();
@@ -639,7 +639,7 @@ function sa_county_import_process_files( $files, $status ) {
 	foreach ( $list as $file ) {
 		$row = array( 'file' => (string) $file['name'], 'ok' => false, 'slug' => '', 'messages' => array() );
 		if ( ! empty( $file['error'] ) || empty( $file['tmp_name'] ) ) {
-			$row['messages'][] = 'بارگذاری ناقص ماند (خطای ' . sa_county_import_digits( (string) $file['error'] ) . ').';
+			$row['messages'][] = 'بارگذاری ناقص ماند (خطای ' . sa_county_zip_digits( (string) $file['error'] ) . ').';
 			$results[] = $row;
 			continue;
 		}
@@ -651,7 +651,7 @@ function sa_county_import_process_files( $files, $status ) {
 		}
 		$tmp = '';
 		if ( ! empty( $base['basedir'] ) ) {
-			$tmp = trailingslashit( $base['basedir'] ) . 'sa-county-import-tmp/' . wp_generate_password( 12, false, false );
+			$tmp = trailingslashit( $base['basedir'] ) . 'sa-county-zip-tmp/' . wp_generate_password( 12, false, false );
 			wp_mkdir_p( $tmp );
 		}
 		if ( '' === $tmp || ! is_dir( $tmp ) ) {
@@ -664,34 +664,34 @@ function sa_county_import_process_files( $files, $status ) {
 		@unlink( $uploaded['file'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
 		if ( is_wp_error( $unzip ) ) {
 			$row['messages'][] = 'بازکردن ZIP ممکن نشد: ' . $unzip->get_error_message();
-			sa_county_import_rmdir( $tmp );
+			sa_county_zip_rmdir( $tmp );
 			$results[] = $row;
 			continue;
 		}
-		$article = sa_county_import_read_dir( sa_county_import_article_dir( $tmp ) );
+		$article = sa_county_zip_read_dir( sa_county_zip_article_dir( $tmp ) );
 		if ( is_wp_error( $article ) ) {
 			$row['messages'][] = $article->get_error_message();
-			sa_county_import_rmdir( $tmp );
+			sa_county_zip_rmdir( $tmp );
 			$results[] = $row;
 			continue;
 		}
 		$row['slug'] = $article['slug'];
-		$problems    = sa_county_import_validate( $article );
+		$problems    = sa_county_zip_validate( $article );
 		if ( $problems ) {
 			$row['messages'] = $problems;
-			sa_county_import_rmdir( $tmp );
+			sa_county_zip_rmdir( $tmp );
 			$results[] = $row;
 			continue;
 		}
-		$post = sa_county_import_find_post( $article['slug'] );
+		$post = sa_county_zip_find_post( $article['slug'] );
 		if ( ! $post ) {
 			$row['messages'][] = 'اسلاگ «' . $article['slug'] . '» در شهرستان‌های قالب نیست — نوشتهٔ تازه ساخته نمی‌شود.';
-			sa_county_import_rmdir( $tmp );
+			sa_county_zip_rmdir( $tmp );
 			$results[] = $row;
 			continue;
 		}
-		$applied = sa_county_import_apply( $article, $status );
-		sa_county_import_rmdir( $tmp );
+		$applied = sa_county_zip_apply( $article, $status );
+		sa_county_zip_rmdir( $tmp );
 		if ( is_wp_error( $applied ) ) {
 			$row['messages'][] = $applied->get_error_message();
 			$results[] = $row;
@@ -699,12 +699,12 @@ function sa_county_import_process_files( $files, $status ) {
 		}
 		$row['ok']      = true;
 		$row['result']  = $applied;
-		$row['messages'][] = 'قبول — ' . ( 'publish' === $status ? 'منتشر شد' : 'پیش‌نویس شد' ) . ' روی پست ' . sa_county_import_digits( (string) $applied['post_id'] ) . ' (' . sa_county_import_digits( (string) $applied['words'] ) . ' واژه، ' . sa_county_import_digits( (string) $applied['meta'] ) . ' متا).';
+		$row['messages'][] = 'قبول — ' . ( 'publish' === $status ? 'منتشر شد' : 'پیش‌نویس شد' ) . ' روی پست ' . sa_county_zip_digits( (string) $applied['post_id'] ) . ' (' . sa_county_zip_digits( (string) $applied['words'] ) . ' واژه، ' . sa_county_zip_digits( (string) $applied['meta'] ) . ' متا).';
 		$results[] = $row;
 	}
 	// پاک‌سازی پوشهٔ موقتِ والد اگر خالی ماند.
-	if ( ! empty( $base['basedir'] ) && is_dir( trailingslashit( $base['basedir'] ) . 'sa-county-import-tmp' ) ) {
-		@rmdir( trailingslashit( $base['basedir'] ) . 'sa-county-import-tmp' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
+	if ( ! empty( $base['basedir'] ) && is_dir( trailingslashit( $base['basedir'] ) . 'sa-county-zip-tmp' ) ) {
+		@rmdir( trailingslashit( $base['basedir'] ) . 'sa-county-zip-tmp' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
 	}
 	return $results;
 }
@@ -715,7 +715,7 @@ function sa_county_import_process_files( $files, $status ) {
  * @param string $tmp پوشهٔ موقت.
  * @return string
  */
-function sa_county_import_article_dir( $tmp ) {
+function sa_county_zip_article_dir( $tmp ) {
 	$entries = array_diff( scandir( $tmp ), array( '.', '..' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_scandir
 	if ( 1 === count( $entries ) ) {
 		$only = trailingslashit( (string) $tmp ) . reset( $entries );
@@ -731,15 +731,15 @@ function sa_county_import_article_dir( $tmp ) {
  *
  * @param string $dir پوشه.
  */
-function sa_county_import_rmdir( $dir ) {
+function sa_county_zip_rmdir( $dir ) {
 	$dir = (string) $dir;
-	if ( '' === $dir || ! is_dir( $dir ) || false === strpos( $dir, 'sa-county-import-tmp' ) ) {
+	if ( '' === $dir || ! is_dir( $dir ) || false === strpos( $dir, 'sa-county-zip-tmp' ) ) {
 		return;
 	}
 	foreach ( array_diff( scandir( $dir ), array( '.', '..' ) ) as $e ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_scandir
 		$p = trailingslashit( $dir ) . $e;
 		if ( is_dir( $p ) ) {
-			sa_county_import_rmdir( $p );
+			sa_county_zip_rmdir( $p );
 		} else {
 			@unlink( $p ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
 		}
@@ -753,45 +753,45 @@ function sa_county_import_rmdir( $dir ) {
  * @param string $v مقدار.
  * @return string
  */
-function sa_county_import_digits( $v ) {
+function sa_county_zip_digits( $v ) {
 	return function_exists( 'sa_fa_digits' ) ? sa_fa_digits( $v ) : strtr( (string) $v, array( '0' => '۰', '1' => '۱', '2' => '۲', '3' => '۳', '4' => '۴', '5' => '۵', '6' => '۶', '7' => '۷', '8' => '۸', '9' => '۹' ) );
 }
 
 /**
  * منوی پیشخوان: سرزمین آریان → ورود مقالات شهرستان (ZIP).
  */
-function sa_county_import_menu() {
-	add_submenu_page( 'sarzaminaryan', 'ورود مقالات شهرستان (ZIP)', 'ورود مقالات شهرستان (ZIP)', 'edit_posts', 'sa-county-import', 'sa_county_import_render' );
+function sa_county_zip_menu() {
+	add_submenu_page( 'sarzaminaryan', 'ورود مقالات شهرستان (ZIP)', 'ورود مقالات شهرستان (ZIP)', 'edit_posts', 'sa-county-zip', 'sa_county_zip_render' );
 }
-add_action( 'admin_menu', 'sa_county_import_menu', 20 );
+add_action( 'admin_menu', 'sa_county_zip_menu', 20 );
 
 /**
  * صفحهٔ ورود ZIP.
  */
-function sa_county_import_render() {
+function sa_county_zip_render() {
 	if ( ! current_user_can( 'edit_posts' ) ) {
 		wp_die( esc_html( 'برای دیدن این صفحه دسترسی کافی ندارید.' ) );
 	}
 	$can_publish = current_user_can( 'publish_posts' );
 	$results     = null;
 	$status      = 'draft';
-	if ( isset( $_POST['sa_county_import_submit'] ) && check_admin_referer( 'sa_county_import', 'sa_county_nonce' ) ) {
-		$status = ( $can_publish && ! empty( $_POST['sa_county_import_status'] ) && 'publish' === sanitize_key( wp_unslash( $_POST['sa_county_import_status'] ) ) ) ? 'publish' : 'draft'; // phpcs:ignore WordPress.Security.NonceVerification.NonceVerified -- بررسی شد.
+	if ( isset( $_POST['sa_county_zip_submit'] ) && check_admin_referer( 'sa_county_import', 'sa_county_nonce' ) ) {
+		$status = ( $can_publish && ! empty( $_POST['sa_county_zip_status'] ) && 'publish' === sanitize_key( wp_unslash( $_POST['sa_county_zip_status'] ) ) ) ? 'publish' : 'draft'; // phpcs:ignore WordPress.Security.NonceVerification.NonceVerified -- بررسی شد.
 		if ( empty( $_FILES['sa_county_zips'] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- وردپرس خودش پاک‌سازی می‌کند.
 			$results = array( array( 'file' => '', 'ok' => false, 'slug' => '', 'messages' => array( 'هیچ فایلی انتخاب نشده است.' ) ) );
 		} else {
-			$results = sa_county_import_process_files( $_FILES['sa_county_zips'], $status ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			$results = sa_county_zip_process_files( $_FILES['sa_county_zips'], $status ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		}
 	}
 	?>
-	<div class="wrap sa-county-import">
+	<div class="wrap sa-county-zip">
 		<h1>ورود مقالات شهرستان (ZIP) — تمپلیت منتخب شهرستان</h1>
 		<p class="description">
 			هر ZIP = یک شهرستان (<code>article.json</code> + <code>content.html</code>). مقاله فقط وقتی نوشته می‌شود که همهٔ قواعد تمپلیت منتخب را بگذراند
 			(هفت بخش با نشانگر، تیترهای دقیق، بدون عدد ریز و جدول، منابع ۲ تا ۳ خط با «اسم صفحه»، پرسش ≥ ۳، سئو، مختصات).
 			بازنویسی همیشه روی <strong>همان اسلاگ قبلی</strong>؛ نوشتهٔ تازه ساخته نمی‌شود؛ تصویر شاخص دست نمی‌خورد؛ پیش از نوشتن پشتیبان گرفته می‌شود.
 		</p>
-		<form method="post" enctype="multipart/form-data" class="sa-county-import__form">
+		<form method="post" enctype="multipart/form-data" class="sa-county-zip__form">
 			<?php wp_nonce_field( 'sa_county_import', 'sa_county_nonce' ); ?>
 			<table class="form-table" role="presentation">
 				<tr>
@@ -804,13 +804,13 @@ function sa_county_import_render() {
 				<tr>
 					<th scope="row">وضعیت پس از ورود</th>
 					<td>
-						<label><input type="radio" name="sa_county_import_status" value="draft" <?php checked( 'draft' === $status ); ?> /> پیش‌نویس</label><br />
-						<label><input type="radio" name="sa_county_import_status" value="publish" <?php checked( $can_publish && 'publish' === $status ); ?> <?php disabled( ! $can_publish ); ?> /> انتشار مستقیم<?php echo $can_publish ? '' : ' (دسترسی انتشار ندارید)'; ?></label>
+						<label><input type="radio" name="sa_county_zip_status" value="draft" <?php checked( 'draft' === $status ); ?> /> پیش‌نویس</label><br />
+						<label><input type="radio" name="sa_county_zip_status" value="publish" <?php checked( $can_publish && 'publish' === $status ); ?> <?php disabled( ! $can_publish ); ?> /> انتشار مستقیم<?php echo $can_publish ? '' : ' (دسترسی انتشار ندارید)'; ?></label>
 					</td>
 				</tr>
 			</table>
 			<p>
-				<button type="submit" name="sa_county_import_submit" value="1" class="button button-primary">ورود مقالات</button>
+				<button type="submit" name="sa_county_zip_submit" value="1" class="button button-primary">ورود مقالات</button>
 			</p>
 		</form>
 		<?php if ( null !== $results ) : ?>

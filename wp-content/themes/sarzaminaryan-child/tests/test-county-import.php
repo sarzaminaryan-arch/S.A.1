@@ -63,7 +63,7 @@ $inc       = (string) file_get_contents( $theme_dir . '/inc/county-import.php' )
 /* ---- a correct article, built the way the exporter builds it ------------------- */
 $name   = 'تست‌آباد';
 $titles = array();
-foreach ( sa_county_import_required_sections() as $key => $t ) {
+foreach ( sa_county_zip_required_sections() as $key => $t ) {
 	$titles[ $key ] = null === $t ? $name . '؛ شهر آزمایشی' : str_replace( '{n}', $name, $t );
 }
 $filler = function ( $n ) {
@@ -98,12 +98,12 @@ $good = array(
 	'meta'    => array( 'lat' => '35.0', 'lng' => '51.0', 'sa_cty_climate' => 'معتدل' ),
 );
 
-$article  = sa_county_import_normalize( $good );
+$article  = sa_county_zip_normalize( $good );
 sa_ci_assert( ! is_wp_error( $article ), 'normalize returns an article' );
 sa_ci_assert( 'testville' === $article['slug'], 'slug kept' );
 sa_ci_assert( false !== strpos( $article['meta']['sa_sources'], 'نقشهٔ راه توسعهٔ شهرستان تست‌آباد منتشر شد | خبرگزاری برنا | https://borna.news/fa/news/1' ), 'sources become sa_sources pipe lines' );
 sa_ci_assert( 'شهرستان تست‌آباد | راهنمای سفر' === $article['meta']['sa_seo_title'], 'seo block becomes sa_seo_title' );
-$problems = sa_county_import_validate( $article );
+$problems = sa_county_zip_validate( $article );
 sa_ci_assert( array() === $problems, 'a correct article passes the importer gate: ' . implode( ' | ', $problems ) );
 echo "ok  a correct article passes\n";
 
@@ -111,7 +111,7 @@ echo "ok  a correct article passes\n";
 $variant = function ( $mutate ) use ( $good ) {
 	$data = $good;
 	$mutate( $data );
-	return sa_county_import_validate( sa_county_import_normalize( $data ) );
+	return sa_county_zip_validate( sa_county_zip_normalize( $data ) );
 };
 $expect = function ( $problems, $needle, $label ) {
 	foreach ( $problems as $p ) {
@@ -199,7 +199,7 @@ sa_ci_assert( array() === $free, 'modern has no ceiling: ' . implode( ' | ', $fr
 echo "ok  the research section has no word ceiling\n";
 
 // protected keys are never imported; the featured image is never touched
-foreach ( sa_county_import_protected_meta() as $k ) {
+foreach ( sa_county_zip_protected_meta() as $k ) {
 	sa_ci_assert( in_array( $k, array( 'sa_city_slug', 'sa_province_id', 'sa_schema_contained_in', 'sa_city_id', '_thumbnail_id', '_edit_lock', '_edit_last' ), true ), 'protected key list' );
 }
 sa_ci_assert( false !== strpos( $inc, "'_' === \$key[0]" ), 'meta keys starting with underscore are skipped' );
