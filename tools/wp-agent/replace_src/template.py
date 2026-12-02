@@ -5,8 +5,10 @@ THE PAGE (top to bottom), registered once so every county looks the same:
   2. تجربهٔ مسافرها (theme block, from data/county-experiences.php):
      کادرهای اطلاعات ← فصل‌ها (کادرهای رنگی) ← جاهای دیدنی [شهرستان] ← نکته‌ها
      ← مردمِ این‌جا. No intro description under the title (owner, 2.22.86).
-  3. THE ARTICLE BODY — the seven sections this module writes, in this order:
-     intro, map, history, people, economy, stay, notables.
+  3. THE ARTICLE BODY — the sections this module writes, in this order:
+     intro, map, history, people, economy, stay, modern (required since the
+     selected template of ۲ آذر ۱۴۰۵ — the research section, free word count),
+     then the optional food / notables.
      climate and sights live in the theme block now (seasons cards and
      «جاهای دیدنی»), so new pages carry NEITHER body section (owner, 2.22.86).
      The body «چند نکتهٔ کوچک» (tips) section is retired for new pages too:
@@ -175,7 +177,7 @@ def render_notables(page: Page, title: str, paragraphs) -> None:
 
 
 def render_modern(page: Page, title: str, blocks) -> None:
-    """امروزِ شهرستان — the Information-Gain section of the v3 body.
+    """امروزِ شهرستان — the Information-Gain section (selected template, free length).
 
     `blocks` is a list of ("heading", [paragraphs]) pairs: A. زیرساخت،
     B. توسعهٔ شهری، C. اقتصاد و زندگی عمومی، D. نقد و کمبودها. A block with no
@@ -246,17 +248,20 @@ SECTIONS = (
     {"id": "stay", "title": "راهنمای سفر به {name}؛ مسیرها، اقامت و نکات ایمنی",
      "pattern": r"راه رسیدن|جای ماندن|چطور برسیم|راه و ارتباط|راهنمای سفر|مسیرها|نکات ایمنی",
      "render": render_stay},
-    # v3 (۲ آذر ۱۴۰۵): دو بخش تازه، و یکی بازنشسته.
-    #  • `modern` — «امروز؛ زیرساخت، تحولات و چهرهٔ معاصر»: تنها بخشی از پرامپت
-    #    مستر مالک که در قالب قبلی جایی نداشت (Information Gain: جاده و بای‌پس،
+    # «تمپلیت منتخب شهرستان» (docs/live-site/county-selected-template.md): `modern`
+    #    اجباری با واژهٔ آزاد؛ این‌جا فقط نگارهٔ آن است.
+    #  • `modern` — «امروز؛ زیرساخت، تحولات و چهرهٔ معاصر»: بخشی که در قالب‌های
+    #    حذف‌شدهٔ قبلی جایی نداشت (Information Gain: جاده و بای‌پس،
     #    راه‌آهن و فرودگاه، پروژه‌های شهری و صنعتی، و نقد مستند کمبودها).
     #  • `food` — «غذاها و سوغات»: خوراک و ره‌آورد، که نه در بدنه بود و نه بلوک
     #    قالب؛ جایش در «نکته‌های عملی» بلوک تجربه هم نبود.
     # دیدنی‌ها (attractions) عمداً بخش بدنه نمی‌گیرند: قالب خودش «جاهای دیدنی
     # [شهرستان]» را از seed می‌کشد و افزودن بخش دوم، همان تکرار ممنوع است.
+    # تمپلیت منتخب شهرستان (دستور مالک ۲ آذر ۱۴۰۵): بخش پژوهش «امروزِ شهرستان»
+    # اجباری است و واژه‌اش آزاد (بدون کف و سقف) — قلب ارزش افزودهٔ مقاله.
     {"id": "modern", "title": "{name} امروز؛ زیرساخت، تحولات و چهرهٔ معاصر",
      "pattern": r"امروز|تحولات|چهرهٔ معاصر|زیرساخت|سال‌های اخیر|توسعه",
-     "render": render_modern, "optional": True},
+     "render": render_modern},
     {"id": "food", "title": "غذاها و سوغات {name}",
      "pattern": r"غذا|سوغات|خوراک|آشپزی|ره‌آورد",
      "render": render_food, "optional": True},
@@ -269,32 +274,35 @@ SECTIONS = (
      "pattern": r"یک درخواست داریم", "render": render_request, "removed": True},
 )
 
-REQUIRED_IDS = ("intro", "map", "history", "people", "economy", "stay")
+# تمپلیت منتخب شهرستان (۲ آذر ۱۴۰۵): هفت بخش اجباری؛ `modern` (پژوهشِ امروزِ
+# شهرستان) از این فهرست بیرون نیست — صفحهٔ بدون آن «ناقص» است، نه «کوتاه».
+REQUIRED_IDS = ("intro", "map", "history", "people", "economy", "stay", "modern")
 
-# Optional sections (۲ آذر ۱۴۰۵): a section the page may honestly lack. The
-# registry keeps them so `remove`/`replace` reaches them, the guard tolerates
-# their absence, and the builder never writes an empty heading. `notables` is
-# the pre-v3 catch-all (features + food + stay in one block); a page rebuilt
-# for v3 uses `modern` + `food` instead and keeps `notables` only when the
-# county has verified sights worth naming beyond the theme's own block.
-OPTIONAL_IDS = ("modern", "food", "notables")
+# Optional sections: a section the page may honestly lack. The registry keeps
+# them so `remove`/`replace` reaches them, the guard tolerates their absence,
+# and the builder never writes an empty heading. `notables` is the pre-v3
+# catch-all (features + food + stay in one block); a page rebuilt for the
+# selected template uses `modern` + `food` instead and keeps `notables` only
+# when the county has verified sights worth naming beyond the theme's block.
+OPTIONAL_IDS = ("food", "notables")
 
-# v3 body budget (words, per section) — the owner prompt's own numbers, kept
-# here so the guard and the writers share one scale. A section below `min` is
-# reported; a section above `max` is a note, not a failure (verified content
-# always wins over a budget).
+# Body budget (words, per section) — the owner prompt's own numbers, kept here
+# so the guard and the writers share one scale. A section far below `min` is
+# reported; a section above `max` is never a failure (verified content always
+# wins over a budget). `modern` is deliberately ABSENT: the owner freed its
+# word count (۲ آذر ۱۴۰۵) — write the research fully, no floor, no ceiling.
 WORD_BUDGET = {
     "intro": (150, 220),
     "map": (200, 320),
     "history": (240, 380),
     "people": (200, 320),
     "economy": (200, 320),
-    "modern": (300, 450),
     "food": (120, 260),
     "stay": (260, 420),
 }
-TOTAL_MIN = 1500
-TOTAL_MAX = 2400
+# کفِ بدنهٔ اجباری = مجموع کفِ شش بخش (بدون modern، که آزاد است).
+TOTAL_MIN = 1250
+TOTAL_MAX = None
 
 # What a county file must carry before its page can be complete (owner
 # 2026-11-17): a map section without coordinates is an empty promise — the
@@ -396,8 +404,8 @@ class Template:
         )
 
     def finish(self) -> Page:
-        """Master shape (owner orders 2026-11-15 evening, 2.22.86):
-        required = the seven-section body minus optional notables;
+        """Master shape (owner orders 2026-11-15 evening, 2.22.86; selected
+        template ۲ آذر ۱۴۰۵): required = six sections + `modern`;
         legacy (climate/sights), retired (tips — owner 2026-11-16) and
         removed (card/request) must not be written on a new page."""
         banned = [s["id"] for s in SECTIONS

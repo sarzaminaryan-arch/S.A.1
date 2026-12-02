@@ -5,8 +5,9 @@
 خروجی: JSON هر صفحه (خانوادهٔ قالب + ایرادها) + جدول خلاصهٔ مارک‌داون.
 
 خانواده‌ها (از رجیستری `replace_src/template.py` و سند
-`docs/live-site/county-master-template-v3.md`):
-  v3        — تمپلیت اصلی فعلی: نشانگرهای sa:sec شش بخش اجباری + `modern`/`food`
+`docs/live-site/county-selected-template.md` — تنها تمپلیت؛ خانواده‌های v2/v3 فقط برای
+طبقه‌بندی صفحه‌های قدیمیِ پیش از آن‌اند):
+  v3        — خانوادهٔ قدیمی: نشانگرهای sa:sec شش بخش اجباری + `modern`/`food`
   v2        — شش‌بخشی (تا ۲۸ آبان ۱۴۰۵): intro/map/history/people/economy/stay (± notables)
   legacy-m  — ده‌بخشی پیش از 2.22.86 با نشانگر (climate/sights/tips در بدنه)
   L1        — بدون نشانگر، بدنهٔ ۱۴تیتری («معرفی شهرستان»، «مشخصات کلی»، «حقایق جالب»…)
@@ -309,8 +310,22 @@ def census(rec: dict) -> dict:
     }
 
 
-# -- فیلتر «تمپلیت منتخب» (شش بخش اجباری + بخش‌های اختیاریِ شرطی) ---------------
-# تیترهای ثابت رجیستری (v3). intro = «{name}؛ {tagline}».
+# -- فیلتر «تمپلیت منتخب» — تعریفِ واحد از selected_template_filter.py ---------------
+# از ۲ آذر ۱۴۰۵ قواعدِ تمپلیت منتخب (هفت بخش اجباری شامل `modern`، کف واژه، منابع ۲–۳)
+# فقط در یک جاست: tools/wp-agent/selected_template_filter.py. این‌جا همان ثابت‌ها خوانده
+# می‌شوند تا سرشماری و فیلتر هرگز از هم دور نشوند.
+try:
+    import selected_template_filter as _stf  # noqa: E402
+    SEL_REQUIRED = tuple(_stf.REQUIRED)
+    SEL_WORD_MIN = dict(_stf.WORD_MIN)
+    SEL_TOTAL_MIN = int(_stf.TOTAL_MIN)
+    SEL_SOURCES_MIN, SEL_SOURCES_MAX = int(_stf.SOURCES_MIN), int(_stf.SOURCES_MAX)
+except Exception:  # pragma: no cover - fallback keeps the census runnable standalone
+    SEL_REQUIRED = REQUIRED + ('modern',)
+    SEL_WORD_MIN = dict(WORD_MIN)
+    SEL_TOTAL_MIN = 1250
+    SEL_SOURCES_MIN, SEL_SOURCES_MAX = 2, 3
+# تیترهای ثابت رجیستری. intro = «{name}؛ {tagline}».
 SELECTED_TITLES = {
     'map': 'شهرستان {n} کجاست؟ موقعیت، جغرافیا و همسایه‌ها',
     'history': 'تاریخچه، پیشینه و میراث تاریخی {n}',
@@ -321,9 +336,9 @@ SELECTED_TITLES = {
     'food': 'غذاها و سوغات {n}',
     'notables': 'آنچه در {n} می‌بینید و تجربه می‌کنید',
 }
-# کف/سقف واژهٔ هر بخش (سند v3). اجباری‌ها سخت‌سنجیده می‌شوند، اختیاری‌ها نرم.
+# کف واژهٔ هر بخش؛ modern آزاد است (دستور مالک ۲ آذر ۱۴۰۵)، food نرم.
 WORD_MIN = {'intro': 150, 'map': 200, 'history': 240, 'people': 200, 'economy': 200, 'stay': 260}
-WORD_MIN_OPTIONAL = {'modern': 300, 'food': 120}
+WORD_MIN_OPTIONAL = {'food': 120}
 RETIRED_MARKERS = ('climate', 'sights', 'tips', 'card', 'request')
 MARK_RE = re.compile(r'<!--\s*(/?)sa:sec:([a-z_]+)\s*-->')
 
@@ -360,10 +375,12 @@ def selected_title_ok(sid: str, h2: str | None, name: str) -> bool:
 
 
 def selected_filter(rec: dict) -> dict:
-    """تمپلیت منتخب: شش بخش اجباریِ نشانگی‌دار به ترتیب + اختیاری‌ها؛ بدون بخش بازنشسته.
+    """تمپلیت منتخب (نسخهٔ ۲): هفت بخش اجباریِ نشانگی‌دار به ترتیب (با `modern`) + اختیاری‌ها.
 
-    status: pass | minor | rebuild. minor = ایراد بخش‌به‌بخش/متایی که بدون بازنویسی
-    کل صفحه رفع می‌شود (تیتر، کف واژهٔ یک بخش، sameAs، منابع، مختصات، FAQ، زبان).
+    status: pass | minor | rebuild. rebuild = ساختار غلط (بدون نشانگر / بخش اجباری غایب /
+    نشانگر بازنشسته یا بسته‌نشده) → بازنویسی کامل. minor = ایراد بخش‌به‌بخش/متایی
+    (تیتر، کف واژه، sameAs، منابع، مختصات، FAQ، زبان). تعریفِ قواعد:
+    docs/live-site/county-selected-template.md §۸ (= selected_template_filter.py).
     """
     content = rec.get('content') or ''
     meta = rec.get('meta') or {}
@@ -373,7 +390,7 @@ def selected_filter(rec: dict) -> dict:
     if not ids:
         return {'status': 'rebuild', 'reasons': ['no_markers'], 'minor': {}}
     reasons = [f'retired_marker:{m}' for m in RETIRED_MARKERS if m in ids]
-    missing = [x for x in REQUIRED if x not in ids]
+    missing = [x for x in SEL_REQUIRED if x not in ids]
     if missing:
         reasons.append('missing:' + ','.join(missing))
     if not all(s[3] for s in secs):
@@ -381,8 +398,8 @@ def selected_filter(rec: dict) -> dict:
     if reasons:
         return {'status': 'rebuild', 'reasons': reasons, 'minor': {}}
     minor: dict = {}
-    order = [x for x in ids if x in REQUIRED]
-    if order != list(REQUIRED):
+    order = [x for x in ids if x in SEL_REQUIRED]
+    if order != list(SEL_REQUIRED):
         minor['order'] = order
     bad = [s[0] for s in secs if s[0] in SELECTED_TITLES and not selected_title_ok(s[0], s[1], name)]
     intro_ok = any(s[0] == 'intro' and selected_title_ok('intro', s[1], name) for s in secs)
@@ -390,9 +407,14 @@ def selected_filter(rec: dict) -> dict:
         minor['titles'] = bad + ([] if intro_ok else ['intro'])
     if outside:
         minor['extra_h2'] = outside[:3]
-    low = [(s[0], s[2]) for s in secs if s[0] in WORD_MIN and s[2] < WORD_MIN[s[0]]]
+    low = [(s[0], s[2]) for s in secs if s[0] in SEL_WORD_MIN and s[2] < SEL_WORD_MIN[s[0]]]
     if low:
         minor['section_below_min'] = low
+    total = sum(s[2] for s in secs if s[0] in SEL_WORD_MIN)
+    if total < SEL_TOTAL_MIN:
+        minor['total_below_min'] = total
+    if any(s[0] == 'modern' and s[2] < 20 for s in secs):
+        minor['modern_stub'] = 1
     low_opt = [(s[0], s[2]) for s in secs if s[0] in WORD_MIN_OPTIONAL and s[2] < WORD_MIN_OPTIONAL[s[0]]]
     text = strip_html(content)
     ph = [p for p in PLACEHOLDERS if p in text]
@@ -409,15 +431,17 @@ def selected_filter(rec: dict) -> dict:
     if re.search(r'<table|wp:table', content):
         minor['tables'] = 1
     st = sources_stats(meta.get('sa_sources'))
-    if st['rendered_domains'] < 2:
+    if st['rendered_domains'] < SEL_SOURCES_MIN:
         minor['sources'] = st['rendered_domains']
+    if st.get('rendered', 0) > SEL_SOURCES_MAX:
+        minor['sources_over_max'] = st.get('rendered')
     if faq_count(rec) < 3:
         minor['faq'] = faq_count(rec)
     if not coords_ok(meta):
         minor['coords'] = 1
     if not sameas_ok(meta.get('sa_schema_sameas')):
         minor['sameas'] = 1
-    optional = [x for x in ids if x not in REQUIRED]
+    optional = [x for x in ids if x not in SEL_REQUIRED]
     return {'status': 'minor' if minor else 'pass', 'reasons': [], 'minor': minor,
             'optional': optional, 'optional_below_min': low_opt,
             'section_words': {s[0]: s[2] for s in secs}}
@@ -547,7 +571,7 @@ def to_markdown(summary: dict, rows: list[dict], generated_at: str) -> str:
         if s['missing_top']:
             L.append(f"**{fam}:** " + '، '.join(f'{k} ({fa(v)})' for k, v in s['missing_top']))
             L.append('')
-    L.append('## ۵. فیلتر «تمپلیت منتخب» (شش بخش اجباری نشانگی‌دار + اختیاری‌های شرطی)\n')
+    L.append('## ۵. فیلتر «تمپلیت منتخب» (هفت بخش اجباری نشانگی‌دار شامل `modern` + اختیاری‌ها — تعریف: `county-selected-template.md` §۸)\n')
     sel = summary.get('selected', {})
     st = sel.get('status', {})
     L.append(f"- عبور کامل: **{fa(st.get('pass', 0))}** · ایراد کوچک (رفع بخش‌به‌بخش): **{fa(st.get('minor', 0))}** · باید از فیلتر عبور کند (ساخت کامل): **{fa(st.get('rebuild', 0))}**")

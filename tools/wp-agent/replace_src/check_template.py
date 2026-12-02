@@ -71,8 +71,10 @@ ORDER = order_patterns()
 REMOVED = ("card", "request")          # still in the registry, never on a new page
 LEGACY = ("climate", "sights")         # pre-2.22.86 body sections; order-checked when present
 RETIRED = ("tips",)                    # owner-retired body section (2026-11-16): new pages must not carry it
-REQUIRED = ("intro", "map", "history", "people", "economy", "stay")
-OPTIONAL = ("modern", "food", "notables")  # supported, never demanded (never an empty heading)
+# تمپلیت منتخب شهرستان (۲ آذر ۱۴۰۵): `modern` (پژوهشِ امروزِ شهرستان) اجباری است؛
+# food/notables اختیاری‌اند (هرگز تیتر خالی). تنها مرجع: docs/live-site/county-selected-template.md
+REQUIRED = ("intro", "map", "history", "people", "economy", "stay", "modern")
+OPTIONAL = ("food", "notables")            # supported, never demanded (never an empty heading)
 V3 = ("modern", "food")                    # sections of the 2026-11-23 rewrite model
 ORDER = tuple((label, rx) for label, rx in ORDER if label not in REMOVED)
 REMOVED_PATTERNS = tuple((label, rx) for label, rx in order_patterns() if label in REMOVED)
@@ -302,19 +304,19 @@ def section_words(html: str, key: str) -> int:
 
 
 def check_budget(html: str) -> list[str]:
-    """Per-section word budget — **v3 pages only** (owner prompt, 2026-11-23).
+    """Per-section word budget — selected template (`county-selected-template.md`).
 
-    Scoped deliberately: the 52 pages rebuilt on the v2 template (six sections,
-    no `modern`) are published and conforming under their own model, and a
-    budget written for v3 must not retroactively fail them. A page counts as
-    v3 when it carries the `modern` section — the one section that only the v3
-    builder writes.
+    `modern` is REQUIRED by the selected template; a page that still lacks it is
+    already a REQUIRED failure elsewhere, so the budget check is skipped for it
+    (it is an old-shape page awaiting rewrite on the same slug).
 
     A section far under its floor means the page is a skeleton with a heading;
     that is reported so the rewrite is finished, never padded with filler. Over
     the ceiling is not an error — verified content always wins over a budget.
     """
     problems = []
+    # `modern` is required since ۲ آذر ۱۴۰۵ (its absence is a REQUIRED failure);
+    # a page that still lacks it is judged by the old shape only.
     if MARK_OPEN.format("modern") not in html:
         return problems
     for key, (low, _high) in WORD_BUDGET.items():
@@ -323,8 +325,8 @@ def check_budget(html: str) -> list[str]:
             problems.append(f"section «{key}» is only {n} words (budget {low}–{_high})")
     total = sum(section_words(html, k) for k in WORD_BUDGET)
     if total and total < TOTAL_MIN * 0.6:
-        problems.append(f"body is {total} words; the v3 model expects about "
-                        f"{TOTAL_MIN}–{TOTAL_MAX} verified words")
+        problems.append(f"body is {total} words; the selected template expects about "
+                        f"at least {TOTAL_MIN} verified words (modern is free)")
     return problems
 
 
