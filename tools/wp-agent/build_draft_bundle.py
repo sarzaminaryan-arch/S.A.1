@@ -68,6 +68,18 @@ def read_page(html_path: Path, source_root: str = "tools/wp-agent/replace_src/da
     m = re.search(r"-(\d+)$", html_path.stem)
     post_id = int(m.group(1)) if m else 0
     title = page_title(html, slug, source_root)
+    src_path = ROOT / source_root / f"{slug}.json"
+    if not src_path.exists():
+        raise SystemExit(f"JSON منبع برای ورود ZIP لازم است: {src_path}")
+    try:
+        source = json.loads(src_path.read_text(encoding="utf-8"))
+    except (ValueError, OSError) as exc:
+        raise SystemExit(f"JSON منبع معتبر نیست: {src_path}: {exc}") from exc
+    if source.get("review_status") or "غیرقابل درون‌ریزی" in html:
+        raise SystemExit(f"مقاله قرنطینه و غیرقابل بسته‌بندی است: {slug}")
+    if (source.get("slug") != slug or str(source.get("id")) != str(post_id)
+            or not isinstance(source.get("name"), str) or not source["name"].strip()):
+        raise SystemExit(f"نام، نامک یا شناسهٔ JSON با خروجی همخوان نیست: {slug}")
 
     return {
         "slug": slug,
@@ -169,10 +181,12 @@ def readme(pages: list[dict], wave: str) -> str:
 
 ## چطور وارد کنم؟
 
-1. در پیشخوان: **ابزارها → درون‌ریزی → WordPress** (اگر نصب نیست: «اکنون نصب کنید»).
-2. فایل `wxr/drafts-{wave}.xml` را انتخاب و «بارگذاری فایل و درون‌ریزی» را بزنید.
-3. صفحه‌ها با وضعیت **پیش‌نویس** ساخته می‌شوند؛ نامک تکراری، خودکار پسوند `-2` می‌گیرد و به صفحهٔ زنده دست نمی‌زند.
-4. پیش‌نویس را باز کنید، با صفحهٔ فعلی مقایسه کنید، و در صورت تأیید محتوا را جایگزین کنید.
+1. پس از نصب نسخهٔ قالب دارای درون‌ریز ZIP، در پیشخوان **سرزمین آریان ← درون‌ریزی ZIP پیش‌نویس** را باز کنید.
+2. خودِ فایل ZIP را انتخاب و دکمهٔ «وارد کردن به‌صورت پیش‌نویس» را بزنید؛ حداکثر ۳۰ شهرستان در هر بسته.
+3. نتیجهٔ هر ردیف را بررسی کنید. پیش‌نویس جداگانه ساخته می‌شود و صفحهٔ زنده تغییر نمی‌کند؛ ورود تکراریِ همان نسخه رد می‌شود.
+4. پیش‌نویس و متا را با صفحهٔ فعلی مقایسه کنید؛ جایگزینی صفحهٔ اصلی با پشتیبان و بازبینی دستی مالک انجام می‌شود. منتشر کردن پیش‌نویس جداگانه جایگزین صفحهٔ اصلی نیست و می‌تواند صفحهٔ تکراری بسازد.
+
+> اگر از درون‌ریز استاندارد وردپرس استفاده می‌کنید، فایل XML داخل پوشهٔ `wxr` را پس از استخراج انتخاب کنید، نه خود ZIP.
 
 > فیلدهای سفارشی (`sa_cty_*`، `sa_faq`، `sa_sources`، مختصات و …) همراه همین فایل منتقل می‌شوند.
 
@@ -184,7 +198,7 @@ def readme(pages: list[dict], wave: str) -> str:
 
 ## بررسی پیش از تحویل
 
-`check_template.py` روی هر دو صفحه سبز است و شمار واژه بالای ۷۰۰ است؛ جزئیات در `summary.json` هر پوشه.
+پیش از ساخت بسته، گاردهای قالب، املا، نثر و سئو و بازبینی منابع و وضعیت صفحه جداگانه اجرا و ثبت می‌شوند؛ ساخت ZIP به‌تنهایی گواه تأیید نیست.
 """
 
 
