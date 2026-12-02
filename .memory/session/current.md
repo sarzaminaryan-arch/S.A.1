@@ -58,3 +58,4 @@
 - job فقط‌خواندنی `tools/wp-agent/jobs/20261201-isfahan-three-attractions-preflight.json` **اجرا نشده**. در checkout `.env` نیست؛ workflow فقط `main` را می‌پذیرد و job روی شاخهٔ فعال است؛ طبق `.agent/RULES.md` runner بدون storage/journal پایدار اجازهٔ تماس production ندارد. هیچ bridge request، ping، list، photos، probe یا نوشتنی رخ نداده؛ وضعیت live نامعلوم است.
 - انتشار سه مقاله و ثبت عکس در WordPress انجام نشده است. گام بعد: پژوهش مستقل مکان عکس‌ها و ادعاهای حساس، تکمیل کیفیت متن‌ها؛ سپس فراهم‌کردن runner پایدار و اجرای مجاز job فقط‌خواندنی از `main`. فقط پس از سه بررسی روشن و موفق، انتشار طبق مجوز قبلی و راستی‌آزمایی زنده.
 - PR #305 باز شد؛ Build gates سبز؛ Release `refs-tables-fix-v1.0.0` آماده. merge با مالک.
+- **پایان نشست:** #305 و #306 merge شد؛ ریلیز `sarzaminaryan-child-v2.38.0` و `refs-tables-fix-v1.0.0` منتشر شد؛ لینک‌های دانلود در `hot.md`. نصب روی سایت با مالک.
