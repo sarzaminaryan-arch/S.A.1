@@ -129,9 +129,9 @@ $GLOBALS['hr']['posts'] = $fixtures;
 
 require SA_CHILD_DIR . 'inc/home-sections.php';
 
-/* 1 — five popular treasures, in the editorial order. */
-$popular = sa_home_popular_treasures( 5 );
-hr_assert( 5 === count( $popular ), 'exactly five popular treasures are returned' );
+/* 1 — six popular treasures (owner order 2026-12-02; five until v2.38.0), in the editorial order. */
+$popular = sa_home_popular_treasures( 6 );
+hr_assert( 6 === count( $popular ), 'exactly six popular treasures are returned' );
 hr_assert( $popular[0]['title'] === $seed[0]['name'], 'the first treasure follows the editorial order, not a random one' );
 hr_assert( $popular[1]['title'] === $seed[1]['name'], 'the second treasure follows the editorial order too' );
 hr_assert( 'https://example.test/' . $seed[0]['slug'] . '/' === $popular[0]['url'], 'each treasure links to its own page' );
@@ -157,11 +157,13 @@ hr_assert( 'DESC' === $recent_args['order'], 'the ordering is newest first' );
 
 $css = (string) file_get_contents( SA_CHILD_DIR . 'assets/css/child.css' );
 
-/* 4 — the template: five-card rail, pastel card grid, view-all link after it. */
+/* 4 — the template: six-card rail (3×2 on wide screens), pastel card grid, view-all link after it. */
 $tpl = (string) file_get_contents( SA_CHILD_DIR . 'front-page.php' );
 hr_assert( false !== strpos( $tpl, 'محبوب‌ترین گنجینه‌های دیدنی ایران' ), 'the rail is titled «محبوب‌ترین گنجینه‌های دیدنی ایران»' );
 hr_assert( false === strpos( $tpl, 'استان‌های شاخص برای شروع کاوش' ), 'the featured-provinces title is gone' );
-hr_assert( false !== strpos( $tpl, 'sa_home_popular_treasures( 5 )' ), 'the home page asks for five treasures' );
+hr_assert( false !== strpos( $tpl, 'sa_home_popular_treasures( 6 )' ), 'the home page asks for six treasures' );
+hr_assert( false !== strpos( $tpl, 'شش دیدنیِ شاخص برای شروع' ) && false === strpos( $tpl, 'پنج دیدنیِ شاخص' ), 'v2.38.1: the subtitle says six, not five' );
+hr_assert( (bool) preg_match( '~@media \(min-width: 64rem\) \{\s*\.sa-pop-grid\s*\{\s*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\)~s', $css ), 'v2.38.1: six treasures line up 3×2 on wide screens (not 4+2)' );
 hr_assert( false !== strpos( $tpl, 'sa_home_recent_articles( 10 )' ), 'the home page asks for ten recent articles' );
 
 $latest_start = strpos( $tpl, 'id="latest-section"' );

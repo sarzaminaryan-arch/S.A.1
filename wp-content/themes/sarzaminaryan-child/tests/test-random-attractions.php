@@ -14,7 +14,8 @@
  *      title carries the name), lazy loading, and links to each attraction;
  *   5. it is rendered on single-attraction.php after the story/nearby content and
  *      before the closing CTA, exactly once;
- *   6. mobile layout is CSS-only: one column at ≤ 40rem.
+ *   6. mobile layout is CSS-only: one column at ≤ 40rem; 2×2 above it, four
+ *      columns only from 72rem (v2.38.1).
  *
  * @package Sarzaminaryan_Child
  */
@@ -221,5 +222,13 @@ $css = (string) file_get_contents( SA_CHILD_DIR . 'assets/css/child.css' );
 ra_assert( (bool) preg_match( '~@media \(max-width: 40rem\) \{[^}]*\.sa-rand__list\s*\{\s*grid-template-columns:\s*1fr~s', $css ), 'mobile: the four cards stack in one column' );
 ra_assert( (bool) preg_match( '~\.sa-rand__link\s*\{[^}]*display:\s*flex[^}]*align-items:\s*center~s', $css ), 'the small thumb sits beside the title' );
 ra_assert( false !== strpos( $css, '.sa-rand__thumb' ) && false !== strpos( $css, 'inline-size: 4.25rem' ), 'mobile uses a small thumbnail' );
+
+/* 6b — v2.38.1 (owner order 2026-12-02, Firefox Android «desktop site» ≈ 980px):
+   auto-fit with a 13rem floor built four ~220px columns there and the card text
+   collapsed to one word per line. Now: two columns by default (2×2), four only
+   from 72rem, one column under 40rem (unchanged). */
+ra_assert( (bool) preg_match( '~\.sa-rand__list\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)~s', $css ), 'tablet / desktop-mode-on-phone: the four cards sit 2×2' );
+ra_assert( false === strpos( $css, 'repeat(auto-fit, minmax(min(100%, 13rem), 1fr))' ), 'the 13rem auto-fit floor that produced four cramped columns is gone' );
+ra_assert( (bool) preg_match( '~@media \(min-width: 72rem\)\s*\{\s*\.sa-rand__list\s*\{\s*grid-template-columns:\s*repeat\(4, minmax\(0, 1fr\)\)~s', $css ), 'wide screens: four columns only when there is room (≥ 72rem)' );
 
 echo "PASS: four random attractions (county → province → country pool, exclusions, lazy thumbs, mobile one-column rows)\n";

@@ -25,11 +25,11 @@ $sa_stats     = sa_2026_site_stats();
 $sa_provinces = sa_2026_provinces( 8 );
 /*
  * v2.31.0 (دستور مالک): «محبوب‌ترین گنجینه‌های دیدنی ایران» جای «استان‌های شاخص»
- * را می‌گیرد (پنج مورد)، و «مقالات اخیر» ده تیتر بدون تصویر است.
+ * را می‌گیرد (از v2.38.1 شش مورد؛ پیش‌تر پنج)، و «مقالات اخیر» ده تیتر بدون تصویر است.
  * ترتیب «محبوبیت» از فهرست تحریریهٔ data/attractions.php می‌آید — سایت ابزار
  * آماری ندارد و ساختنِ عدد بازدید ممنوع است (قاعدهٔ «دادهٔ نساخته»).
  */
-$sa_popular   = function_exists( 'sa_home_popular_treasures' ) ? sa_home_popular_treasures( 5 ) : array();
+$sa_popular   = function_exists( 'sa_home_popular_treasures' ) ? sa_home_popular_treasures( 6 ) : array();
 $sa_recent    = function_exists( 'sa_home_recent_articles' ) ? sa_home_recent_articles( 10 ) : array();
 $sa_archive_p = function_exists( 'sa_archive_url' ) ? sa_archive_url( 'province' ) : home_url( '/provinces/' );
 $sa_archive_c = function_exists( 'sa_archive_url' ) ? sa_archive_url( 'city' ) : home_url( '/cities/' );
@@ -186,10 +186,13 @@ foreach ( get_posts(
 								 * بزرگ، فقط یک لینک قرمز زیر دکمهٔ داشبورد است؛ جای «یا کاوش در فهرست
 								 * استان‌ها» را گرفت (فهرست استان‌ها از کادر «استان‌های ایران» پایین‌تر
 								 * در دسترس است). فقط وقتی برگهٔ «ترین‌ها» واقعاً منتشر باشد.
+								 * v2.38.1 (دستور مالک): مثل دکمهٔ بالایی داخل کادر — کادر سفید، فونت قرمز
+								 * (text-ochre)، سایهٔ عمیقِ سه‌بعدی (قاعدهٔ `.sa-dashcard__tarin` در child.css؛
+								 * کلاس‌های چیدمان همان‌اند که دکمهٔ بالایی دارد).
 								 */
 								if ( '' !== $sa_tarin ) :
 									?>
-									<a href="<?php echo esc_url( $sa_tarin ); ?>" class="sa-dashcard__tarin block text-center text-sm font-bold text-ochre hover:text-white hover:underline">
+									<a href="<?php echo esc_url( $sa_tarin ); ?>" class="sa-dashcard__tarin flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-white text-ochre text-sm font-bold">
 										ترین‌های سرزمین آریان؛ شناسنامهٔ چهره‌ها
 										<span aria-hidden="true">←</span>
 									</a>
@@ -279,7 +282,7 @@ foreach ( get_posts(
 			<div>
 				<span class="text-xs font-bold text-ochreDark uppercase tracking-wider">منتخب‌های دانشنامه</span>
 				<h2 id="spotlight-heading" class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">محبوب‌ترین گنجینه‌های دیدنی ایران</h2>
-				<p class="text-sm text-muted mt-1">پنج دیدنیِ شاخص برای شروع؛ از میراث جهانی تا طبیعتِ خالص.</p>
+				<p class="text-sm text-muted mt-1">شش دیدنیِ شاخص برای شروع؛ از میراث جهانی تا طبیعتِ خالص.</p>
 			</div>
 			<a href="<?php echo esc_url( $sa_archive_a ); ?>" class="text-xs font-bold text-petrol hover:underline shrink-0">مشاهده همه دیدنی‌ها ←</a>
 		</div>

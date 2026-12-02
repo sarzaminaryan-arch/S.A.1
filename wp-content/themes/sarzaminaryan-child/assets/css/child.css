@@ -9901,11 +9901,21 @@ html:not(.sa-motion-ready) .sa-reading-progress {
 
 .sa-rand__list {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 0.75rem;
 	margin: 0;
 	padding: 0;
 	list-style: none;
+}
+
+/* v2.38.1 (دستور مالک، ۲ دسامبر ۲۰۲۶ — «حالت دسکتاپِ» مرورگر موبایل): auto-fit با
+   کفِ 13rem در بازهٔ ~۸۸۰–۱۱۵۰px چهار ستونِ ~۲۲۰px می‌ساخت؛ با تصویر ۵rem و نشانِ
+   «دیدنی»، متنِ کارت یک‌کلمه‌در‌خط می‌شد. حالا پایه دو ستونِ ۲×۲ است و چهار ستون فقط
+   وقتی واقعاً جا هست (≥ 72rem). زیر 40rem همان یک ستونِ بلوکِ موبایل می‌ماند. */
+@media (min-width: 72rem) {
+	.sa-rand__list {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
 }
 
 .sa-rand__item {
@@ -9981,8 +9991,7 @@ html:not(.sa-motion-ready) .sa-reading-progress {
 }
 
 /* موبایل (دستور مالک): تصویر کوچک کنار تیتر، چهار مورد زیر هم — یک ستون.
-   همین حالا هم auto-fit زیر ۱۳rem یک ستون می‌شود؛ این بلوک چیدمان را قفل
-   می‌کند تا با تغییر عرض کارت‌ها هرگز دو ستونِ تنگ نسازد. */
+   (v2.38.1: در ۶۴۰–۱۱۵۱px دو ستونِ ۲×۲ و بالاتر چهار ستون؛ این بلوک فقط موبایل است.) */
 @media (max-width: 40rem) {
 	.sa-rand__list {
 		grid-template-columns: 1fr;
@@ -10110,6 +10119,14 @@ html:not(.sa-motion-ready) .sa-reading-progress {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 	gap: 1rem;
+}
+
+/* v2.38.1 (دستور مالک): شش گنجینهٔ محبوب — در عرض‌های بزرگ ۳×۲ هم‌تراز، نه ۴+۲.
+   زیر 64rem همان auto-fit (موبایل: یک ستون؛ تبلت/«حالت دسکتاپِ» موبایل: ۲ یا ۳). */
+@media (min-width: 64rem) {
+	.sa-pop-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
 }
 
 .sa-pop-grid > * {
@@ -10400,6 +10417,66 @@ html:not(.sa-motion-ready) .sa-reading-progress {
 		radial-gradient(120% 140% at 100% 0%, rgb(58 83 120 / 50%) 0%, rgb(16 28 44 / 0%) 62%),
 		linear-gradient(160deg, #1a2c44 0%, #101c2c 58%, #0b1523 100%);
 	background-size: 24px 24px, 24px 24px, auto, auto;
+}
+
+/*
+ * v2.38.1 (دستور مالک، ۲ دسامبر ۲۰۲۶): لینکِ «ترین‌های سرزمین آریان» زیر دکمهٔ
+ * داشبورد — مثل دکمهٔ بالایی داخل کادر، اما کادر **سفید**، فونت **قرمز** و **سایهٔ
+ * عمیق** برای حسِ سه‌بعدی. لبهٔ پایینیِ روشن (inset) ضخامتِ دکمه را نشان می‌دهد و
+ * با فشرده‌شدن، دکمه «فرو می‌رود». چیدمان (flex/w-full/px/py/rounded) از کلاس‌های
+ * Tailwindِ همین نشانه‌گذاری می‌آید؛ رنگ و سایه اینجا قفل شده تا روی زمینهٔ تیرهٔ
+ * کارت همیشه خوانا بماند.
+ */
+.sa-dashcard__tarin {
+	background-color: #fff;
+	color: rgb(var(--sa-accent));
+	border: 1px solid rgb(255 255 255 / 0.9);
+	box-shadow:
+		0 -3px 0 rgb(203 213 229 / 0.95) inset,
+		0 1px 0 #fff inset,
+		0 18px 30px -10px rgb(0 0 0 / 0.6),
+		0 8px 14px -6px rgb(0 0 0 / 0.45),
+		0 42px 66px -28px rgb(0 0 0 / 0.5);
+	transition:
+		transform var(--motion-fast, 150ms) var(--motion-ease),
+		box-shadow var(--motion-fast, 150ms) var(--motion-ease),
+		color var(--motion-fast, 150ms) var(--motion-ease);
+}
+
+.sa-dashcard__tarin:hover,
+.sa-dashcard__tarin:focus-visible {
+	color: rgb(var(--sa-accent-dark, 216 52 32));
+	text-decoration: none;
+	transform: translateY(-2px);
+	box-shadow:
+		0 -3px 0 rgb(203 213 229 / 0.95) inset,
+		0 1px 0 #fff inset,
+		0 24px 36px -10px rgb(0 0 0 / 0.65),
+		0 10px 18px -6px rgb(0 0 0 / 0.5),
+		0 48px 72px -28px rgb(0 0 0 / 0.55);
+}
+
+.sa-dashcard__tarin:focus-visible {
+	outline: 2px solid rgb(var(--sa-accent) / 0.7);
+	outline-offset: 3px;
+}
+
+.sa-dashcard__tarin:active {
+	transform: translateY(1px);
+	box-shadow:
+		0 -1px 0 rgb(203 213 229 / 0.95) inset,
+		0 1px 0 #fff inset,
+		0 8px 14px -8px rgb(0 0 0 / 0.55),
+		0 18px 28px -14px rgb(0 0 0 / 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sa-dashcard__tarin,
+	.sa-dashcard__tarin:hover,
+	.sa-dashcard__tarin:active {
+		transition: none;
+		transform: none;
+	}
 }
 
 /* --- ۳) چهار کادر جمع‌وجور و پاستیلیِ «معماری دانشنامه» ------------------- */
