@@ -167,6 +167,20 @@ sa_th_assert( false !== $sa_th_btn_pos && false !== $sa_th_link_pos && $sa_th_bt
 sa_th_assert( false !== strpos( $sa_th_dash, 'یا کاوش در فهرست استان‌ها' ) && false !== strpos( $front, 'if ( \'\' !== $sa_tarin ) :' ), '18g: «کاوش در فهرست استان‌ها» survives only as the fallback when the tarin page is missing' );
 sa_th_assert( false === strpos( $css, '.sa-tarin-hero' ), '18h: the dead hero CSS block was removed from tarin-ha.css' );
 sa_th_assert( false === strpos( $module, 'is_front_page()' ), '18i: tarin-ha.css is no longer enqueued on the front page' );
+/*
+ * 18j–18l — v2.38.1 (owner order 2026-12-02): the link becomes a box like the
+ * button above it — white box, red font, deep shadow for a 3D feel. The layout
+ * utilities are the same ones the dashboard button uses; colour and shadow are
+ * locked in child.css (`.sa-dashcard__tarin`) so they hold on the navy card.
+ */
+$sa_th_link_tag = '';
+if ( preg_match( '~<a href="<\?php echo esc_url\( \$sa_tarin \); \?>" class="[^"]*">~', $sa_th_dash, $sa_th_m ) ) {
+	$sa_th_link_tag = $sa_th_m[0];
+}
+$sa_th_child = (string) file_get_contents( $theme . '/assets/css/child.css' );
+sa_th_assert( false !== strpos( $sa_th_link_tag, 'bg-white' ) && false === strpos( $sa_th_link_tag, 'hover:text-white' ), '18j: the tarin link is a white box and its font stays red on hover' );
+sa_th_assert( (bool) preg_match( '~\.sa-dashcard__tarin\s*\{[^}]*background-color:\s*#fff[^}]*color:\s*rgb\(var\(--sa-accent\)\)~s', $sa_th_child ), '18k: child.css paints the box white with the red accent font' );
+sa_th_assert( (bool) preg_match( '~\.sa-dashcard__tarin\s*\{[^}]*box-shadow:(?:[^;]*,){3,}~s', $sa_th_child ) && false !== strpos( $sa_th_child, '.sa-dashcard__tarin:active' ), '18l: the box wears a deep multi-layer shadow and presses down on :active (3D feel)' );
 sa_th_assert( false !== strpos( (string) file_get_contents( $theme . '/template-dashboard.php' ), 'get_header()' ), '19a: the dashboard now has the site header' );
 sa_th_assert( false !== strpos( (string) file_get_contents( $theme . '/template-dashboard.php' ), 'get_footer()' ), '19b: the dashboard now has the site footer' );
 sa_th_assert( false !== strpos( $module, 'function sa_tarin_ha_source' ), '20a: the source picker exists' );

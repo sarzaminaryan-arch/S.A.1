@@ -4,7 +4,8 @@
  *
  * سه قاعده‌ای که مالک خواسته و اینجا پیاده شده‌اند:
  *
- * 1) «محبوب‌ترین گنجینه‌های دیدنی ایران» — پنج دیدنی، به‌جای «استان‌های شاخص».
+ * 1) «محبوب‌ترین گنجینه‌های دیدنی ایران» — شش دیدنی (از v2.38.1؛ پیش‌تر پنج)،
+ *    به‌جای «استان‌های شاخص».
  *    سایت هیچ ابزار آماری (بازدید/امتیاز/کلیک) ندارد و پروژه قانون «دادهٔ نساخته»
  *    دارد؛ پس «محبوب‌ترین» با ترتیب تحریریهٔ خودِ مخزن ساخته می‌شود، نه با عدد
  *    جعلی: فهرست `data/attractions.php` از پیش با فهرست ملیِ دیدنی‌ها مرتب شده و
@@ -58,13 +59,13 @@ function sa_home_popular_seed() {
 }
 
 /**
- * Five «most popular» treasures: the first five published attractions that appear
- * in the editorial list, in that list's order.
+ * Six «most popular» treasures (owner order 2026-12-02; five until v2.38.0): the
+ * first published attractions that appear in the editorial list, in that list's order.
  *
  * @param int $limit How many.
  * @return array<int,array{id:int,title:string,url:string,cover:string,badge:string,county:string}>
  */
-function sa_home_popular_treasures( $limit = 5 ) {
+function sa_home_popular_treasures( $limit = 6 ) {
 	$limit = max( 1, (int) $limit );
 	$seed  = sa_home_popular_seed();
 	$out   = array();
