@@ -16,6 +16,12 @@
 
 مرجع قوانین محتوایی: [`RULES.md`](RULES.md) · بانک منابع: [`SOURCES.md`](SOURCES.md) · تقویم: [`content-calendar-30day.md`](content-calendar-30day.md)
 
+**فهرست جامع ۳۳ پست آماده (پوشش ۳۱/۳۱ استان ایران): [`INSTAGRAM-33-POSTS-INDEX.md`](INSTAGRAM-33-POSTS-INDEX.md)** — جدول کامل هر ۳۳ پست (۲۰ کاروسل ۷ اسلایدی + ۱۳ تک‌عکسی اینفوگرافیک) با لینک مستقیم پوشهٔ هر پست در [گوگل‌درایو (`اینستاگرام`)](https://drive.google.com/drive/folders/1kEaqWC9Z0CiFnGuP48pAaKlgtBv7-5sI) و لینک زندهٔ `sarzaminaryan.ir`.
+
+**متن کامل کپشن‌ها و کامنت‌های اول ۳۳ پست: [`CAPTIONS-33-POSTS.md`](CAPTIONS-33-POSTS.md)** — نسخهٔ یکپارچه و آمادهٔ کپی همهٔ فایل‌های `کپشن و کامنت.txt` در ۴ موج، به همراه سال/منبع آمار و لینک پوشهٔ تصاویر روی گوگل‌درایو.
+
+**بانک جامع یکپارچهٔ استان‌ها و شهرهای ایران: [`IRAN-STATS-PROVINCES-CITIES.md`](IRAN-STATS-PROVINCES-CITIES.md)** — ۵۵ شاخص رتبه‌بندی‌شده در ۱۲ دسته با پوشش کامل هر ۳۱ استان و ۳۹ شهر/شهرستان، ادغام‌شده از دو گزارش گوگل‌درایو با سال، منبع، احتیاط روش‌شناختی و لینک‌های تأییدشدهٔ سایت. منبع کد: `iran_stats_bank.py`
+
 **بانک اطلاعاتی موضوع‌محور: [`DATABANK.md`](DATABANK.md)** — ۴۹ رکورد «ترین» در ۱۳ دسته، هر کدام با رتبه، واحد، سال، منبع و درجهٔ اعتبار. منبع کد: `databank.py`
 
 **بانک اطلاعاتی شهر‌محور: [`CITY-TITLES.md`](CITY-TITLES.md)** — ۲۹ شهر، ۵۶ «ترین»، ۷ کمبود، ۶ تصحیح. منبع کد: `cities.py`
@@ -205,15 +211,37 @@ dict(city='دورود', province='لرستان',
 ## ۱۰. اجرا
 
 ```bash
-python3 tools/instagram/build.py        # شش پست اصلی
-python3 tools/instagram/pilot.py        # پست آزمایشی مدل تازه
-python3 tools/instagram/test_slides.py  # نگهبان گلیف + لو نرفتن پاسخ
-python3 tools/instagram/databank.py     # بازسازی DATABANK.md
-python3 tools/instagram/cities.py       # بازسازی CITY-TITLES.md
-python3 tools/instagram/test_cities.py  # نگهبان بانک شهرها
-python3 tools/instagram/people.py       # بازسازی PEOPLE-TITLES.md
-python3 tools/instagram/test_people.py  # نگهبان بانک چهره‌ها
+python3 tools/instagram/build.py              # شش پست اصلی (V1)
+python3 tools/instagram/build_v2.py           # هشت پست کاروسل موج اول (V2)
+python3 tools/instagram/build_wave2.py        # ده پست موج دوم (۵ تک‌عکسی + ۵ کاروسل + استوری + کاور مربع) + کاور مربع موج اول
+python3 tools/instagram/build_wave3.py        # هشت پست موج سوم (۴ تک‌عکسی + ۴ کاروسل + استوری + کاور مربع، رندر شیشه‌ای واقعی)
+python3 tools/instagram/build_wave4.py        # هفت پست موج چهارم (۴ تک‌عکسی + ۳ کاروسل؛ تکمیل پوشش ۱۰۰٪ هر ۳۱ استان ایران)
+python3 tools/instagram/pilot.py              # پست آزمایشی مدل تازه
+python3 tools/instagram/test_slides.py        # نگهبان گلیف + لو نرفتن پاسخ (V1)
+python3 tools/instagram/test_v2.py            # نگهبان گلیف + لو نرفتن پاسخ + سال/منبع (V2)
+python3 tools/instagram/test_wave2.py         # نگهبان موج دوم (۳ تا ۴ هشتگ + ابعاد پست/استوری/مربع)
+python3 tools/instagram/test_wave3.py         # نگهبان موج سوم (۳ تا ۴ هشتگ + عدم لو رفتن پاسخ + لینک‌های زنده سایت)
+python3 tools/instagram/test_wave4.py         # نگهبان موج چهارم + تأیید پوشش کامل ۳۳ پست / ۳۱ استان ایران
+python3 tools/instagram/iran_stats_bank.py    # بازسازی IRAN-STATS-PROVINCES-CITIES.md
+python3 tools/instagram/test_iran_stats_bank.py # نگهبان بانک جامع ۳۱ استان و شهرها
+python3 tools/instagram/databank.py           # بازسازی DATABANK.md
+python3 tools/instagram/cities.py             # بازسازی CITY-TITLES.md
+python3 tools/instagram/test_cities.py        # نگهبان بانک شهرها
+python3 tools/instagram/people.py             # بازسازی PEOPLE-TITLES.md
+python3 tools/instagram/test_people.py        # نگهبان بانک چهره‌ها
 ```
+
+### موتور نسل دوم با شیشه‌ای واقعی (`render_v2.py` + `posts_stats_v2.py` + `posts_wave2.py` + `posts_wave3.py`)
+
+نسخهٔ V2 (مجهز به **True Liquid Glassmorphism**: سایهٔ سه‌بعدی معلق، محوشدگی زندهٔ پس‌زمینه با تقویت رنگ، لایهٔ نیمه‌شفاف شیشه‌ای، انعکاس نور مورب، لبهٔ دوگانهٔ درخشان و سایهٔ ظریف پشت متن) هم **کاروسل ۷ اسلایدی** و هم **پست تک‌عکسی اینفوگرافیک** (`single-post.jpg`) تولید می‌کند، و برای همهٔ پست‌ها:
+- **استوری اختصاصی (`story.jpg`, ۱۰۸۰×۱۹۲۰)**
+- **کاور مربع فرم صفحه پروفایل (`grid-square.jpg`, ۱۰۸۰×۱۰۸۰)**
+- **کپشن استاندارد با حداکثر ۳ تا ۴ هشتگ** + کامنت اول آماده می‌سازد.
+1. پس‌زمینهٔ تصویرسازی اختصاصی هر شهر + پنل شیشه‌ای مات سرمه‌ای با نوار پیشرفت بخش‌بندی‌شده
+2. اسلایدهای سرنخ همراه با کارت عدد برجسته (در کاروسل‌ها)
+3. اسلاید پاسخ + کارت KPI درخشان (در کاروسل‌ها)
+4. **نمودار میله‌ای افقی رتبه‌بندی واقعی** با نشان مدال طلا/نقره/برنز و کارت مقایسهٔ دوطرفه (بیشترین در برابر کمترین)
+5. برگهٔ آخر (یا نوار شناسنامه در پست‌های تک‌عکسی): **سال و دورهٔ آمار + منبع دقیق + یادداشت روش‌شناختی + لینک صفحهٔ زنده در `sarzaminaryan.ir`** + لوگوی رسمی سفید (`logo-light-960.webp`) در فوتر.
 
 `test_slides.py` سه چیز را می‌سنجد: گلیف هر نویسه در قلم، اندازهٔ خروجی، و اینکه پاسخ در کپشن نباشد.
 
