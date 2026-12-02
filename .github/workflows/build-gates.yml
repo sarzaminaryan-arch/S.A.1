@@ -101,7 +101,7 @@ jobs:
           run_shown no-array-cast            python3 tools/live-site/test_no_array_cast.py
           run_shown no-array-cast-selftest   python3 tools/live-site/test_no_array_cast_selftest.py
           run_shown relation-html            python3 tools/live-site/test_relation_html.py
-          python3 tools/live-site/render_contract_fixture.py --all
+          run_shown render-contract-fixture    python3 tools/live-site/render_contract_fixture.py --all
 
       - name: Featured-image fallback card (v2.22.144)
         run: php wp-content/themes/sarzaminaryan-child/tests/test-fallback-card.php
