@@ -22,6 +22,7 @@ from bidi.algorithm import get_display
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H = 1080, 1350
+GRID_W, GRID_H = 1080, 1080
 STORY_W, STORY_H = 1080, 1920
 
 # پالت هویت بصری سرزمین آریان (نسخهٔ مدرن و پرکنتراست)
@@ -722,12 +723,248 @@ def slide_final(post, bg_path, idx, total):
     return draw_chrome(img, idx, total, post['category_badge'], accent, is_last=True)
 
 
+# ==================== پست تک‌عکسی اینفوگرافیک (۱۰۸۰×۱۳۵۰) ====================
+
+def render_single_post(post, bg_path, out_path):
+    """ساخت پست تک‌عکسی پرضرب (مناسب ذخیره و اشتراک سریع در استوری و دایرکت).
+
+    دو چیدمان پشتیبانی می‌شود:
+    - layout='vs': مقایسهٔ دوقطبی تکان‌دهنده (بیشترین در برابر کمترین) + نسبت اختلاف + سال و منبع
+    - layout='ranking': نمودار میله‌ای افقی رتبه‌بندی + نکتهٔ تکمیلی + سال و منبع
+    """
+    th = _theme(post)
+    accent, soft, bar_dim = th['accent'], th['soft'], th['bar_dim']
+    img = make_canvas(bg_path, accent, card_rect=(56, 118, 1024, 1146))
+    ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+
+    # نوار بالا: بج دسته‌بندی (راست) + نشان تک‌برگ (چپ)
+    cat_fnt = font(26)
+    cat_txt = fa(post['category_badge'])
+    cw = int(d.textlength(cat_txt, font=cat_fnt)) + 44
+    d.rounded_rectangle([W - 56 - cw, 44, W - 56, 94], radius=25,
+                        fill=(14, 27, 48, 215), outline=(*accent, 195), width=2)
+    d.text((W - 56 - cw // 2, 69), cat_txt, font=cat_fnt, fill=CREAM, anchor='mm')
+
+    badge_l = fa(post.get('top_tag', 'اینفوگرافیک آمار ایران'))
+    bl_fnt = font(24)
+    bw = int(d.textlength(badge_l, font=bl_fnt)) + 36
+    d.rounded_rectangle([56, 46, 56 + bw, 92], radius=23,
+                        fill=(*accent, 42), outline=(*accent, 185), width=2)
+    d.text((56 + bw // 2, 69), badge_l, font=bl_fnt, fill=soft, anchor='mm')
+
+    x_r = 964
+    max_w = 848
+    y = 158
+
+    # کیکر قلاب‌دار
+    _draw_pill(d, x_r, y, post.get('kicker', 'آیا می‌دانستید؟'), accent, fill_alpha=56, text_col=soft, fsize=28, h=50)
+    y += 74
+
+    # تیتر پرکشش
+    y = draw_paragraph(d, x_r, y, post['title'], WHITE, max_w,
+                       start=64, min_size=40, spacing=12, max_lines=3, kw_fill=soft, post=post)
+    if post.get('subtitle'):
+        y = draw_paragraph(d, x_r, y + 6, post['subtitle'], SUB_TEXT, max_w,
+                           start=31, min_size=22, spacing=8, max_lines=2, kw_fill=soft, post=post)
+
+    layout = post.get('single_layout', 'vs')
+    sy = 1018
+    if layout == 'vs':
+        vs = post['vs']
+        cy = max(y + 16, 404)
+        ch = 282
+        gap = 24
+        card_w = (max_w - gap) // 2
+        right_box = (x_r - card_w, cy, x_r, cy + ch)
+        left_box = (112, cy, 112 + card_w, cy + ch)
+
+        r_data = vs['right']
+        d.rounded_rectangle(right_box, radius=26, fill=(*accent, 46), outline=(*accent, 235), width=4)
+        rx_mid = (right_box[0] + right_box[2]) // 2
+        d.text((rx_mid, cy + 34), fa(r_data['tag']), font=font(24), fill=soft, anchor='mm')
+        d.text((rx_mid, cy + 84), fa(r_data['place']),
+               font=_fit_fa_single(d, r_data['place'], card_w - 32, start=40, min_size=24),
+               fill=WHITE, anchor='mm')
+        d.text((rx_mid, cy + 168), fa(r_data['value']),
+               font=_fit_fa_single(d, r_data['value'], card_w - 32, start=74, min_size=34),
+               fill=soft, anchor='mm')
+        d.text((rx_mid, cy + 238), fa(r_data['unit']),
+               font=_fit_fa_single(d, r_data['unit'], card_w - 32, start=24, min_size=18),
+               fill=CREAM, anchor='mm')
+
+        l_data = vs['left']
+        d.rounded_rectangle(left_box, radius=26, fill=(24, 44, 76, 220), outline=(140, 170, 210, 150), width=3)
+        lx_mid = (left_box[0] + left_box[2]) // 2
+        d.text((lx_mid, cy + 34), fa(l_data['tag']), font=font(24), fill=SUB_TEXT, anchor='mm')
+        d.text((lx_mid, cy + 84), fa(l_data['place']),
+               font=_fit_fa_single(d, l_data['place'], card_w - 32, start=40, min_size=24),
+               fill=WHITE, anchor='mm')
+        d.text((lx_mid, cy + 168), fa(l_data['value']),
+               font=_fit_fa_single(d, l_data['value'], card_w - 32, start=74, min_size=34),
+               fill=WHITE, anchor='mm')
+        d.text((lx_mid, cy + 238), fa(l_data['unit']),
+               font=_fit_fa_single(d, l_data['unit'], card_w - 32, start=24, min_size=18),
+               fill=SUB_TEXT, anchor='mm')
+
+        by = cy + ch + 18
+        if vs.get('ratio_badge'):
+            rfnt = _fit_fa_single(d, vs['ratio_badge'], max_w - 50, start=30, min_size=20)
+            rbw = int(d.textlength(fa(vs['ratio_badge']), font=rfnt)) + 56
+            d.rounded_rectangle([W // 2 - rbw // 2, by, W // 2 + rbw // 2, by + 52], radius=26, fill=(*accent, 240))
+            d.text((W // 2, by + 26), fa(vs['ratio_badge']), font=rfnt, fill=WHITE, anchor='mm')
+            by += 68
+        if vs.get('takeaway'):
+            avail_h = sy - by - 12
+            t_start = 26 if avail_h >= 105 else 22
+            draw_paragraph(d, x_r, by, vs['takeaway'], SUB_TEXT, max_w,
+                           start=t_start, min_size=19, spacing=7, max_lines=3, kw_fill=soft, post=post)
+    else:
+        chart = post['chart']
+        rows = chart['rows']
+        n = len(rows)
+        y_start = max(y + 14, 396)
+        y_end = 892
+        gap = 10 if n <= 5 else 8
+        row_h = min(98, max(72, (y_end - y_start - gap * (n - 1)) // max(n, 1)))
+        max_num = max((float(r['num']) for r in rows if r.get('num') is not None), default=1.0) or 1.0
+        medal_by_rank = {'۱': MEDAL_COLORS[1], '۲': MEDAL_COLORS[2], '۳': MEDAL_COLORS[3]}
+
+        last_row_bottom = y_start
+        for i, r in enumerate(rows):
+            ry = y_start + i * (row_h + gap)
+            last_row_bottom = ry + row_h
+            hl = bool(r.get('highlight'))
+            d.rounded_rectangle([112, ry, x_r, ry + row_h], radius=18,
+                                fill=(*accent, 44) if hl else (24, 42, 72, 190),
+                                outline=(*accent, 230) if hl else (255, 255, 255, 36),
+                                width=3 if hl else 2)
+            rank_txt = str(r.get('rank', to_fa_digits(i + 1)))
+            mcol = medal_by_rank.get(rank_txt, (74, 102, 138))
+            cx, cy_m = x_r - 40, ry + row_h // 2
+            d.ellipse([cx - 23, cy_m - 23, cx + 23, cy_m + 23], fill=(*mcol, 255))
+            d.text((cx, cy_m), fa(rank_txt),
+                   font=_fit_fa_single(d, rank_txt, 36, start=25, min_size=16),
+                   fill=NAVY_DEEP if rank_txt in medal_by_rank else WHITE, anchor='mm')
+
+            top_ty = ry + 11
+            vfnt = _fit_fa_single(d, r['value'], 280, start=27, min_size=18)
+            d.text((134, top_ty), fa(r['value']), font=vfnt, fill=soft if hl else WHITE, anchor='la')
+            lmax = (x_r - 84) - (134 + int(d.textlength(fa(r['value']), font=vfnt)) + 16)
+            lfnt = _fit_fa_single(d, r['label'], max(220, lmax), start=29, min_size=19)
+            d.text((x_r - 82, top_ty), fa(r['label']), font=lfnt, fill=WHITE, anchor='ra')
+
+            bx0, bx1 = 134, x_r - 82
+            by_b = ry + row_h - 22
+            d.rounded_rectangle([bx0, by_b, bx1, by_b + 10], radius=5, fill=(255, 255, 255, 28))
+            ratio = max(0.06, min(1.0, float(r['num']) / max_num))
+            fw = max(24, int((bx1 - bx0) * ratio))
+            d.rounded_rectangle([bx1 - fw, by_b, bx1, by_b + 10], radius=5,
+                                fill=(*accent, 255) if hl else (*bar_dim, 235))
+
+        if chart.get('note'):
+            draw_paragraph(d, x_r, last_row_bottom + 14, chart['note'], SUB_TEXT, max_w,
+                           start=23, min_size=18, spacing=6, max_lines=3)
+
+    # نوار شناسنامهٔ سال + منبع + لینک سایت پایین پنل شیشه‌ای
+    d.rounded_rectangle([112, sy, x_r, 1122], radius=20,
+                        fill=(18, 34, 60, 238), outline=(*accent, 180), width=2)
+    src_line = f"سال: {post['data_year']}  ·  منبع: {post['data_source']}"
+    d.text((x_r - 24, sy + 24), fa(src_line),
+           font=_fit_fa_single(d, src_line, max_w - 48, start=22, min_size=15),
+           fill=CREAM, anchor='ra')
+    disc_line = post.get('short_disclaimer', 'رتبه‌ها فقط در محدوده و دورهٔ ذکرشده معتبرند · ادامهٔ معرفی در سایت')
+    d.text((x_r - 24, sy + 62), fa(disc_line),
+           font=_fit_fa_single(d, disc_line, max_w - 48, start=20, min_size=14),
+           fill=MUTED_TEXT, anchor='ra')
+
+    # فوتر پایین صفحه: لینک + لوگو
+    d.text((64, H - 106), post['cta_url'],
+           font=_fit_latin(d, post['cta_url'], 560, start=28, min_size=19),
+           fill=WHITE, anchor='la')
+    d.text((64, H - 54), fa('ذخیره کن و برای دوستت بفرست'), font=font(24), fill=soft, anchor='la')
+
+    img = Image.alpha_composite(img, ov)
+    logo = _load_logo()
+    lw = 240
+    lh = int(logo.height * (lw / logo.width))
+    logo_r = logo.resize((lw, lh), Image.LANCZOS)
+    img.paste(logo_r, (W - 60 - lw, H - 30 - lh), logo_r)
+    img.convert('RGB').save(out_path, quality=93)
+
+
+# ==================== کاور مربع مخصوص فرم صفحه پروفایل (۱۰۸۰×۱۰۸۰) ====================
+
+def render_square_grid(post, bg_path, out_path):
+    """تصویر مربع ۱۰۸۰×۱۰۸۰ مخصوص نظم و زیبایی گرید پروفایل اینستاگرام."""
+    th = _theme(post)
+    accent, soft = th['accent'], th['soft']
+    img = make_canvas(bg_path, accent, card_rect=(64, 118, GRID_W - 64, 912), size=(GRID_W, GRID_H))
+    ov = Image.new('RGBA', (GRID_W, GRID_H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+
+    # بج دسته بالا-راست
+    cat_txt = fa(post['category_badge'])
+    cat_fnt = font(26)
+    cw = int(d.textlength(cat_txt, font=cat_fnt)) + 44
+    d.rounded_rectangle([GRID_W - 64 - cw, 42, GRID_W - 64, 92], radius=25,
+                        fill=(14, 27, 48, 215), outline=(*accent, 195), width=2)
+    d.text((GRID_W - 64 - cw // 2, 67), cat_txt, font=cat_fnt, fill=CREAM, anchor='mm')
+
+    # برچسب نوع پست بالا-چپ (تک‌برگ یا کاروسل)
+    kind_lbl = 'پست تک‌برگ' if post.get('kind') == 'single' else 'کاروسل رتبه‌بندی'
+    kfnt = font(24)
+    kw = int(d.textlength(fa(kind_lbl), font=kfnt)) + 36
+    d.rounded_rectangle([64, 44, 64 + kw, 90], radius=23,
+                        fill=(*accent, 46), outline=(*accent, 195), width=2)
+    d.text((64 + kw // 2, 67), fa(kind_lbl), font=kfnt, fill=soft, anchor='mm')
+
+    # عدد/قلاب غول‌پیکر وسط-بالا (خوانا حتی در نمای ریز پروفایل!)
+    g_stat = post.get('grid_stat') or post.get('cover_stat') or 'آیا می‌دانستید؟'
+    d.rounded_rectangle([136, 168, GRID_W - 136, 336], radius=28,
+                        fill=(*accent, 44), outline=(*accent, 235), width=3)
+    d.text((GRID_W // 2, 252), fa(g_stat),
+           font=_fit_fa_single(d, g_stat, 760, start=86, min_size=40),
+           fill=soft, anchor='mm')
+
+    # تیتر کوتاه و تیز (مرکزچین برای تقارن کامل در گرید پروفایل)
+    g_title = post.get('grid_title') or post.get('cover_title') or post.get('title')
+    y = draw_paragraph(d, GRID_W - 116, 380, g_title, WHITE, GRID_W - 232,
+                       start=64, min_size=38, spacing=14, max_lines=3,
+                       kw_fill=soft, post=post, center_x=GRID_W // 2)
+
+    # زیرتیتر کوتاه
+    g_sub = post.get('grid_sub') or post.get('question') or ''
+    if g_sub:
+        draw_paragraph(d, GRID_W - 120, min(y + 18, 724), g_sub, SUB_TEXT, GRID_W - 240,
+                       start=32, min_size=22, spacing=8, max_lines=2, center_x=GRID_W // 2)
+
+    # نوار پایینی درون کارت: نام شهر/استان یا دعوت به دیدن پست
+    pill_txt = post.get('grid_pill') or 'پست را باز کن و آمار واقعی را ببین'
+    pfnt = _fit_fa_single(d, pill_txt, 740, start=30, min_size=20)
+    pw = int(d.textlength(fa(pill_txt), font=pfnt)) + 64
+    d.rounded_rectangle([GRID_W // 2 - pw // 2, 814, GRID_W // 2 + pw // 2, 874], radius=30, fill=(*accent, 240))
+    d.text((GRID_W // 2, 844), fa(pill_txt), font=pfnt, fill=WHITE, anchor='mm')
+
+    # فوتر پایین: سایت + لوگوی رسمی
+    d.text((68, GRID_H - 86), 'sarzaminaryan.ir', font=font(30), fill=WHITE, anchor='la')
+    d.text((68, GRID_H - 44), fa('آمارترین‌های شهرها و استان‌های ایران'), font=font(22), fill=SUB_TEXT, anchor='la')
+
+    img = Image.alpha_composite(img, ov)
+    logo = _load_logo()
+    lw = 225
+    lh = int(logo.height * (lw / logo.width))
+    logo_r = logo.resize((lw, lh), Image.LANCZOS)
+    img.paste(logo_r, (GRID_W - 60 - lw, GRID_H - 22 - lh), logo_r)
+    img.convert('RGB').save(out_path, quality=93)
+
+
 # ==================== استوری ۱۰۸۰×۱۹۲۰ ====================
 
 def render_story(post, bg_path, out_path):
     th = _theme(post)
     accent, soft = th['accent'], th['soft']
-    img = make_canvas(bg_path, accent, card_rect=(64, 340, STORY_W - 64, 1460), size=(STORY_W, STORY_H))
+    img = make_canvas(bg_path, accent, card_rect=(64, 320, STORY_W - 64, 1500), size=(STORY_W, STORY_H))
     ov = Image.new('RGBA', (STORY_W, STORY_H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
 
@@ -736,33 +973,53 @@ def render_story(post, bg_path, out_path):
     lw = 300
     lh = int(logo.height * (lw / logo.width))
     logo_r = logo.resize((lw, lh), Image.LANCZOS)
-    img.paste(logo_r, ((STORY_W - lw) // 2, 140), logo_r)
+    img.paste(logo_r, ((STORY_W - lw) // 2, 130), logo_r)
 
     x_r = STORY_W - 112
     max_w = STORY_W - 224
-    y = 408
+    y = 384
     _draw_pill(d, x_r, y, post.get('kicker', 'آیا می‌دانستید؟'), accent, fill_alpha=58, text_col=soft, fsize=34, h=60)
-    y += 104
+    y += 98
 
-    y = draw_paragraph(d, x_r, y, post['cover_title'], WHITE, max_w,
-                       start=80, min_size=50, spacing=16, max_lines=4, kw_fill=soft, post=post)
-    y += 26
-    y = draw_paragraph(d, x_r, y, post['cover_sub'], SUB_TEXT, max_w,
-                       start=40, min_size=28, spacing=12, max_lines=3, kw_fill=soft, post=post)
+    st_title = post.get('story_title') or post.get('cover_title') or post.get('title')
+    y = draw_paragraph(d, x_r, y, st_title, WHITE, max_w,
+                       start=76, min_size=48, spacing=16, max_lines=4, kw_fill=soft, post=post)
+    y += 22
+    st_sub = post.get('story_sub') or post.get('cover_sub') or post.get('subtitle', '')
+    if st_sub:
+        y = draw_paragraph(d, x_r, y, st_sub, SUB_TEXT, max_w,
+                           start=38, min_size=26, spacing=12, max_lines=3, kw_fill=soft, post=post)
 
-    # باکس نظرسنجی / پاسخ
-    by = 1140
-    d.rounded_rectangle([112, by, x_r, by + 230], radius=30, fill=(*accent, 238))
-    d.text((W // 2, by + 68), fa(post['question']), font=_fit_fa_single(d, post['question'], max_w - 60, start=44, min_size=28),
+    # کارت عدد کلیدی / قلاب میانی استوری
+    st_stat = post.get('story_stat') or post.get('grid_stat') or post.get('cover_stat')
+    if st_stat:
+        sy_box = max(y + 24, 960)
+        sy_box = min(sy_box, 1020)
+        d.rounded_rectangle([128, sy_box, STORY_W - 128, sy_box + 132], radius=26,
+                            fill=(22, 40, 70, 232), outline=(*accent, 215), width=3)
+        d.text((STORY_W // 2, sy_box + 66), fa(st_stat),
+               font=_fit_fa_single(d, st_stat, 760, start=66, min_size=34),
+               fill=soft, anchor='mm')
+
+    # باکس نظرسنجی / دعوت به کلیک روی پست
+    by = 1196
+    d.rounded_rectangle([112, by, x_r, by + 236], radius=30, fill=(*accent, 238))
+    q_txt = post.get('story_question') or post.get('question') or 'آیا این آمار را می‌دانستی؟'
+    d.text((STORY_W // 2, by + 68), fa(q_txt),
+           font=_fit_fa_single(d, q_txt, max_w - 60, start=42, min_size=26),
            fill=WHITE, anchor='mm')
-    d.rounded_rectangle([180, by + 124, STORY_W - 180, by + 194], radius=22, fill=(14, 27, 48, 225))
-    d.text((W // 2, by + 159), fa('پست جدید را ببین و حدست را بنویس'), font=font(30), fill=soft, anchor='mm')
+    d.rounded_rectangle([168, by + 126, STORY_W - 168, by + 198], radius=22, fill=(14, 27, 48, 228))
+    cta_st = post.get('story_cta') or 'پست جدید را ببین و حدست را بنویس'
+    d.text((STORY_W // 2, by + 162), fa(cta_st),
+           font=_fit_fa_single(d, cta_st, 680, start=30, min_size=20), fill=soft, anchor='mm')
 
-    # فوتر لینک (آدرس اصلی سایت تا جواب معما در استوری لو نرود)
-    d.text((STORY_W // 2, 1620), 'sarzaminaryan.ir', font=font(38),
+    # فوتر لینک (برای کاروسل معمایی ریشه سایت تا جواب لو نرود؛ برای تک‌عکسی لینک صفحه شهر)
+    footer_url = post['cta_url'] if post.get('kind') == 'single' else 'sarzaminaryan.ir'
+    d.text((STORY_W // 2, 1630), footer_url,
+           font=_fit_latin(d, footer_url, 900, start=36, min_size=22),
            fill=WHITE, anchor='mm')
-    d.text((STORY_W // 2, 1690), fa('راهنمای کامل شهرهای ایران در سرزمین آریان'),
-           font=font(30), fill=SUB_TEXT, anchor='mm')
+    d.text((STORY_W // 2, 1700), fa('راهنمای کامل شهرها و استان‌های ایران در سرزمین آریان'),
+           font=font(29), fill=SUB_TEXT, anchor='mm')
 
     img = Image.alpha_composite(img, ov).convert('RGB')
     img.save(out_path, quality=92)
@@ -792,3 +1049,17 @@ def render_carousel(post, outdir, bg_path=None):
 
     render_story(post, bg_path, os.path.join(outdir, 'story-cover.jpg'))
     return len(slides)
+
+
+def render_post_bundle(post, outdir, bg_path=None):
+    """رندر کامل یک بستهٔ پست (تک‌عکسی یا کاروسل) + استوری جدا + کاور مربع فرم صفحه."""
+    os.makedirs(outdir, exist_ok=True)
+    if post.get('kind') == 'single':
+        render_single_post(post, bg_path, os.path.join(outdir, 'single-post.jpg'))
+        count = 1
+    else:
+        count = render_carousel(post, outdir, bg_path=bg_path)
+        # نام یکسان story.jpg برای موج ۲ (در کنار story-cover.jpg)
+    render_story(post, bg_path, os.path.join(outdir, 'story.jpg'))
+    render_square_grid(post, bg_path, os.path.join(outdir, 'grid-square.jpg'))
+    return count
