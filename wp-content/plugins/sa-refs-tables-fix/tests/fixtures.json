@@ -1,0 +1,198 @@
+[
+ {
+  "name": "sa-cite-in-paragraph",
+  "mode": "list",
+  "why": "نشانگرهای استاندارد قالب حذف می‌شوند؛ متن و بقیهٔ فاصله‌ها دست‌نخورده.",
+  "input": "<!-- wp:paragraph --><p>آبادان در جنوب خوزستان است.<sup class=\"sa-cite\"><a href=\"https://fa.wikipedia.org/wiki/%D8%B4%D9%87%D8%B1%D8%B3%D8%AA%D8%A7%D9%86_%D8%A2%D8%A8%D8%A7%D8%AF%D8%A7%D9%86\">1</a></sup> آب‌وهوای آن گرم و مرطوب است.<sup class=\"sa-cite\"><a href=\"https://fa.wikipedia.org/wiki/%D8%B4%D9%87%D8%B1%D8%B3%D8%AA%D8%A7%D9%86_%D8%A2%D8%A8%D8%A7%D8%AF%D8%A7%D9%86\">2</a></sup></p><!-- /wp:paragraph -->",
+  "expected": "<!-- wp:paragraph --><p>آبادان در جنوب خوزستان است. آب‌وهوای آن گرم و مرطوب است.</p><!-- /wp:paragraph -->",
+  "stats": {
+   "sups": 2,
+   "links_unwrapped": 0,
+   "tables_converted": 0,
+   "tables_removed": 0,
+   "headings_removed": 0
+  }
+ },
+ {
+  "name": "classless-sup-persian-digit-and-doubled-period",
+  "mode": "list",
+  "why": "<sup> بدون class با رقم فارسی؛ «است. <sup>۱</sup>.» ← «است.» (نقطهٔ دوم فقط برای بستن جمله بود).",
+  "input": "<p>ثبت شده است. <sup><a href=\"https://fa.wikipedia.org/wiki/X\">۱</a></sup>.</p>",
+  "expected": "<p>ثبت شده است.</p>",
+  "stats": {
+   "sups": 1,
+   "links_unwrapped": 0,
+   "tables_converted": 0,
+   "tables_removed": 0,
+   "headings_removed": 0
+  }
+ },
+ {
+  "name": "escaped-sup-artifact",
+  "mode": "list",
+  "why": "نمونهٔ HTML-escape‌شده که در چند شهرستان به‌صورت متن خام مانده بود.",
+  "input": "<p>شهر گرمه مرکز شهرستان است.&lt;sup&gt;<a href=\"https://fa.wikipedia.org/wiki/گرمه_(خراسان_شمالی\">2</a>)&lt;/sup&gt;</p>",
+  "expected": "<p>شهر گرمه مرکز شهرستان است.</p>",
+  "stats": {
+   "sups": 1,
+   "links_unwrapped": 0,
+   "tables_converted": 0,
+   "tables_removed": 0,
+   "headings_removed": 0
+  }
+ },
+ {
+  "name": "bracket-and-multi-digit-sups",
+  "mode": "list",
+  "why": "«[۳]»، «1,2» و «۲ -» هم پانویس‌اند.",
+  "input": "<p>نمونه یک<sup>[۳]</sup> و نمونه دو<sup>1,2</sup> و نمونه سه<sup>۲ -</sup>.</p>",
+  "expected": "<p>نمونه یک و نمونه دو و نمونه سه.</p>",
+  "stats": {
+   "sups": 3,
+   "links_unwrapped": 0,
+   "tables_converted": 0,
+   "tables_removed": 0,
+   "headings_removed": 0
+  }
+ },
+ {
+  "name": "non-digit-sup-kept",
+  "mode": "list",
+  "why": "<sup> با حرف یا سال چهاررقمی پانویس نیست؛ دست نمی‌خورد.",
+  "input": "<p>مساحت ۱۲<sup>م²</sup> است و در سال<sup>۱۴۰۵</sup> ثبت شد.</p>",
+  "expected": "<p>مساحت ۱۲<sup>م²</sup> است و در سال<sup>۱۴۰۵</sup> ثبت شد.</p>",
+  "stats": {
+   "sups": 0,
+   "links_unwrapped": 0,
+   "tables_converted": 0,
+   "tables_removed": 0,
+   "headings_removed": 0
+  }
+ },
+ {
+  "name": "external-link-unwrapped",
+  "mode": "list",
+  "why": "لینک بیرونیِ آزاد ← متن لنگر (قالب در رندر همین را می‌کرد، به‌علاوهٔ یک نشانگر).",
+  "input": "<p><a href=\"https://fa.wikipedia.org/wiki/خانه_دادرس\">خانه دادرس</a> بنایی از دورهٔ قاجار در اهواز است.</p>",
+  "expected": "<p>خانه دادرس بنایی از دورهٔ قاجار در اهواز است.</p>",
+  "stats": {
+   "sups": 0,
+   "links_unwrapped": 1,
+   "tables_converted": 0,
+   "tables_removed": 0,
+   "headings_removed": 0
+  }
+ },
+ {
+  "name": "internal-and-license-links-kept",
+  "mode": "list",
+  "why": "نسبی، هم‌میزبان، زیردامنه، rel=license و mailto دست نمی‌خورند.",
+  "input": "<p><a href=\"/city/ahvaz/\">اهواز</a> و <a href=\"https://sarzaminaryan.ir/city/ahvaz/\">اهواز</a> و <a href=\"https://www.sarzaminaryan.ir/x\">سایت</a> و <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" rel=\"license noopener\">CC BY-SA</a> و <a href=\"mailto:a@b.ir\">ایمیل</a>.</p>",
+  "expected": "<p><a href=\"/city/ahvaz/\">اهواز</a> و <a href=\"https://sarzaminaryan.ir/city/ahvaz/\">اهواز</a> و <a href=\"https://www.sarzaminaryan.ir/x\">سایت</a> و <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" rel=\"license noopener\">CC BY-SA</a> و <a href=\"mailto:a@b.ir\">ایمیل</a>.</p>",
+  "stats": {
+   "sups": 0,
+   "links_unwrapped": 0,
+   "tables_converted": 0,
+   "tables_removed": 0,
+   "headings_removed": 0
+  }
+ },
+ {
+  "name": "figcaption-and-source-boxes-protected",
+  "mode": "list",
+  "why": "کریدیت عکس و قرص‌های منبع محافظت می‌شوند (حتی نشانگر داخل figcaption).",
+  "input": "<figure class=\"wp-block-image\"><img src=\"/x.webp\" alt=\"\"/><figcaption>عکس: <span class=\"sa-photo-credit-latin\">Ali</span> · <a href=\"https://commons.wikimedia.org/wiki/File:X.jpg\" rel=\"nofollow noopener\">منبع تصویر</a> · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" rel=\"license noopener\">CC</a><sup class=\"sa-cite\"><a href=\"https://fa.wikipedia.org/wiki/%D8%B4%D9%87%D8%B1%D8%B3%D8%AA%D8%A7%D9%86_%D8%A2%D8%A8%D8%A7%D8%AF%D8%A7%D9%86\">3</a></sup></figcaption></figure><div class=\"sa-source-boxes\"><a href=\"https://amar.org.ir/\">مرکز آمار</a></div>",
+  "expected": "<figure class=\"wp-block-image\"><img src=\"/x.webp\" alt=\"\"/><figcaption>عکس: <span class=\"sa-photo-credit-latin\">Ali</span> · <a href=\"https://commons.wikimedia.org/wiki/File:X.jpg\" rel=\"nofollow noopener\">منبع تصویر</a> · <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" rel=\"license noopener\">CC</a><sup class=\"sa-cite\"><a href=\"https://fa.wikipedia.org/wiki/%D8%B4%D9%87%D8%B1%D8%B3%D8%AA%D8%A7%D9%86_%D8%A2%D8%A8%D8%A7%D8%AF%D8%A7%D9%86\">3</a></sup></figcaption></figure><div class=\"sa-source-boxes\"><a href=\"https://amar.org.ir/\">مرکز آمار</a></div>",
+  "stats": {
+   "sups": 0,
+   "links_unwrapped": 0,
+   "tables_converted": 0,
+   "tables_removed": 0,
+   "headings_removed": 0
+  }
+ },
+ {
+  "name": "google-maps-link-unwrapped",
+  "mode": "list",
+  "why": "لینک گوگل‌مپ که قالب همیشه به متن تبدیلش می‌کرد.",
+  "input": "<p>برای مسیریابی، <a href=\"https://maps.google.com/?q=Isfahan\">نقشهٔ اصفهان در گوگل‌مپ</a> را باز کنید.</p>",
+  "expected": "<p>برای مسیریابی، نقشهٔ اصفهان در گوگل‌مپ را باز کنید.</p>",
+  "stats": {
+   "sups": 0,
+   "links_unwrapped": 1,
+   "tables_converted": 0,
+   "tables_removed": 0,
+   "headings_removed": 0
+  }
+ },
+ {
+  "name": "table-block-to-list",
+  "mode": "list",
+  "why": "بلوک گوتنبرگ + figure + سرستون‌ها؛ نشانگر داخل سلول هم پاک می‌شود؛ سلول خالی رد می‌شود.",
+  "input": "<!-- wp:heading --><h2 class=\"wp-block-heading\">مشخصات کلی</h2><!-- /wp:heading -->\n\n<!-- wp:table --><figure class=\"wp-block-table\"><table><thead><tr><th>شاخص</th><th>مقدار</th><th>توضیح</th></tr></thead><tbody><tr><td>جمعیت شهرستان</td><td>۲۹۸٬۰۹۰ نفر</td><td>سرشماری ۱۳۹۵ <sup class=\"sa-cite\"><a href=\"https://fa.wikipedia.org/wiki/%D8%B4%D9%87%D8%B1%D8%B3%D8%AA%D8%A7%D9%86_%D8%A2%D8%A8%D8%A7%D8%AF%D8%A7%D9%86\">1</a></sup></td></tr><tr><td>مساحت</td><td>۲٬۲۶۷ کیلومتر مربع</td><td></td></tr></tbody></table></figure><!-- /wp:table -->\n\n<!-- wp:paragraph --><p>پس از جدول.</p><!-- /wp:paragraph -->",
+  "expected": "<!-- wp:heading --><h2 class=\"wp-block-heading\">مشخصات کلی</h2><!-- /wp:heading -->\n\n<!-- wp:list --><ul class=\"wp-block-list\"><!-- wp:list-item --><li><strong>جمعیت شهرستان</strong>: ۲۹۸٬۰۹۰ نفر — سرشماری ۱۳۹۵</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>مساحت</strong>: ۲٬۲۶۷ کیلومتر مربع</li><!-- /wp:list-item --></ul><!-- /wp:list -->\n\n<!-- wp:paragraph --><p>پس از جدول.</p><!-- /wp:paragraph -->",
+  "stats": {
+   "sups": 1,
+   "links_unwrapped": 0,
+   "tables_converted": 1,
+   "tables_removed": 0,
+   "headings_removed": 0
+  }
+ },
+ {
+  "name": "bare-table-to-list",
+  "mode": "list",
+  "why": "جدول لخت بدون بلوک/figure.",
+  "input": "<table><tr><td>بهار</td><td>هوای معتدل</td></tr><tr><td>تابستان</td><td>گرم</td></tr></table>",
+  "expected": "<!-- wp:list --><ul class=\"wp-block-list\"><!-- wp:list-item --><li><strong>بهار</strong>: هوای معتدل</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>تابستان</strong>: گرم</li><!-- /wp:list-item --></ul><!-- /wp:list -->",
+  "stats": {
+   "sups": 0,
+   "links_unwrapped": 0,
+   "tables_converted": 1,
+   "tables_removed": 0,
+   "headings_removed": 0
+  }
+ },
+ {
+  "name": "table-with-strong-and-empty-first-cell",
+  "mode": "list",
+  "why": "strong تودرتو ساخته نمی‌شود؛ سلول نخستِ خالی ⇒ مورد تک‌مقداری.",
+  "input": "<table><tbody><tr><td><strong>آبادان</strong></td><td>نام رسمی</td><td>صورت امروزی</td></tr><tr><td></td><td>مرکز شهرستان</td><td></td></tr></tbody></table>",
+  "expected": "<!-- wp:list --><ul class=\"wp-block-list\"><!-- wp:list-item --><li><strong>آبادان</strong>: نام رسمی — صورت امروزی</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>مرکز شهرستان</strong></li><!-- /wp:list-item --></ul><!-- /wp:list -->",
+  "stats": {
+   "sups": 0,
+   "links_unwrapped": 0,
+   "tables_converted": 1,
+   "tables_removed": 0,
+   "headings_removed": 0
+  }
+ },
+ {
+  "name": "table-remove-mode-removes-empty-heading",
+  "mode": "remove",
+  "why": "حذف کامل: تیتری که تنها می‌ماند هم حذف می‌شود؛ تیتر دارای محتوا می‌ماند.",
+  "input": "<!-- wp:heading --><h2 class=\"wp-block-heading\">مشخصات کلی</h2><!-- /wp:heading -->\n\n<!-- wp:table --><figure class=\"wp-block-table\"><table><tbody><tr><td>جمعیت</td><td>۲۹۸٬۰۹۰</td></tr></tbody></table></figure><!-- /wp:table -->\n\n<!-- wp:heading --><h2 class=\"wp-block-heading\">تاریخچه</h2><!-- /wp:heading -->\n\n<!-- wp:paragraph --><p>متن.</p><!-- /wp:paragraph -->",
+  "expected": "\n\n<!-- wp:heading --><h2 class=\"wp-block-heading\">تاریخچه</h2><!-- /wp:heading -->\n\n<!-- wp:paragraph --><p>متن.</p><!-- /wp:paragraph -->",
+  "stats": {
+   "sups": 0,
+   "links_unwrapped": 0,
+   "tables_converted": 0,
+   "tables_removed": 1,
+   "headings_removed": 1
+  }
+ },
+ {
+  "name": "table-cells-with-paragraphs-and-list",
+  "mode": "list",
+  "why": "پاراگراف و فهرستِ داخل سلول به متن درون‌خطی با «؛» تبدیل می‌شود.",
+  "input": "<table><tr><td>فصل</td><td><p>بهار</p><p>پاییز</p></td><td><ul><li>کمپ</li><li>پیاده‌روی</li></ul></td></tr></table>",
+  "expected": "<!-- wp:list --><ul class=\"wp-block-list\"><!-- wp:list-item --><li><strong>فصل</strong>: بهار؛ پاییز — کمپ؛ پیاده‌روی</li><!-- /wp:list-item --></ul><!-- /wp:list -->",
+  "stats": {
+   "sups": 0,
+   "links_unwrapped": 0,
+   "tables_converted": 1,
+   "tables_removed": 0,
+   "headings_removed": 0
+  }
+ }
+]
