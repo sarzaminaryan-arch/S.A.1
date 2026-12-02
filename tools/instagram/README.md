@@ -16,6 +16,8 @@
 
 مرجع قوانین محتوایی: [`RULES.md`](RULES.md) · بانک منابع: [`SOURCES.md`](SOURCES.md) · تقویم: [`content-calendar-30day.md`](content-calendar-30day.md)
 
+**سری جدید ۳۶ اینفوگرافیک مینیمال و سه‌بعدی با شیشه‌ای براق: [`INFOGRAPHICS-3D-INDEX.md`](INFOGRAPHICS-3D-INDEX.md)** — ۳۶ اینفوگرافیک تک‌تصویری (`1080×1350`) موضوع‌محور از داده‌های مستند ایران در ۴ الگوی سه‌بعدی (`podium3d`، `bars3d`، `duel3d`، `tiers3d`) با برند رسمی و نام وبسایت `sarzaminaryan.ir` · [پوشهٔ گوگل‌درایو](https://drive.google.com/drive/folders/13ayRFy6RUFNS-T4M60IBRe2EU2uG6mSH) · [سند جامع کپشن‌ها](https://docs.google.com/document/d/1pM_ICR6GAhNXD30RKnVPxbiqWfME7z6A9QijJymONFg/edit).
+
 **فهرست جامع ۳۳ پست آماده (پوشش ۳۱/۳۱ استان ایران): [`INSTAGRAM-33-POSTS-INDEX.md`](INSTAGRAM-33-POSTS-INDEX.md)** — جدول کامل هر ۳۳ پست (۲۰ کاروسل ۷ اسلایدی + ۱۳ تک‌عکسی اینفوگرافیک) با لینک مستقیم پوشهٔ هر پست در [گوگل‌درایو (`اینستاگرام`)](https://drive.google.com/drive/folders/1kEaqWC9Z0CiFnGuP48pAaKlgtBv7-5sI) و لینک زندهٔ `sarzaminaryan.ir`.
 
 **متن کامل کپشن‌ها و کامنت‌های اول ۳۳ پست: [`CAPTIONS-33-POSTS.md`](CAPTIONS-33-POSTS.md)** — نسخهٔ یکپارچه و آمادهٔ کپی همهٔ فایل‌های `کپشن و کامنت.txt` در ۴ موج، به همراه سال/منبع آمار و لینک پوشهٔ تصاویر روی گوگل‌درایو.
@@ -216,12 +218,14 @@ python3 tools/instagram/build_v2.py           # هشت پست کاروسل مو�
 python3 tools/instagram/build_wave2.py        # ده پست موج دوم (۵ تک‌عکسی + ۵ کاروسل + استوری + کاور مربع) + کاور مربع موج اول
 python3 tools/instagram/build_wave3.py        # هشت پست موج سوم (۴ تک‌عکسی + ۴ کاروسل + استوری + کاور مربع، رندر شیشه‌ای واقعی)
 python3 tools/instagram/build_wave4.py        # هفت پست موج چهارم (۴ تک‌عکسی + ۳ کاروسل؛ تکمیل پوشش ۱۰۰٪ هر ۳۱ استان ایران)
+python3 tools/instagram/build_infographics_3d.py # سی‌وشش اینفوگرافیک مینیمال و سه‌بعدی با شیشه‌ای براق (تک‌تصویری موضوعی)
 python3 tools/instagram/pilot.py              # پست آزمایشی مدل تازه
 python3 tools/instagram/test_slides.py        # نگهبان گلیف + لو نرفتن پاسخ (V1)
 python3 tools/instagram/test_v2.py            # نگهبان گلیف + لو نرفتن پاسخ + سال/منبع (V2)
 python3 tools/instagram/test_wave2.py         # نگهبان موج دوم (۳ تا ۴ هشتگ + ابعاد پست/استوری/مربع)
 python3 tools/instagram/test_wave3.py         # نگهبان موج سوم (۳ تا ۴ هشتگ + عدم لو رفتن پاسخ + لینک‌های زنده سایت)
 python3 tools/instagram/test_wave4.py         # نگهبان موج چهارم + تأیید پوشش کامل ۳۳ پست / ۳۱ استان ایران
+python3 tools/instagram/test_infographics_3d.py # نگهبان ۳۶ اینفوگرافیک سه‌بعدی (گلیف، ابعاد، منبع/سال، ۳–۴ هشتگ، لینک زنده)
 python3 tools/instagram/iran_stats_bank.py    # بازسازی IRAN-STATS-PROVINCES-CITIES.md
 python3 tools/instagram/test_iran_stats_bank.py # نگهبان بانک جامع ۳۱ استان و شهرها
 python3 tools/instagram/databank.py           # بازسازی DATABANK.md
