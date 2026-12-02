@@ -56,6 +56,15 @@ class GateExitTests(unittest.TestCase):
                 patch.object(check_build_gate.subprocess, 'run', return_value=response):
             self.assertEqual(check_build_gate.main(), 0)
 
+    def test_query_does_not_use_the_broken_server_filters(self):
+        """۲ Dec 2026: فیلتر head_sha نقطهٔ پایانی، run سبزِ همان sha را نشان نمی‌داد."""
+        response = SimpleNamespace(returncode=0, stdout=json.dumps({'workflow_runs': [run()]}))
+        with patch.dict('os.environ', {'GATE_SHA': SHA, 'GATE_REPOSITORY': 'a/b'}), \
+                patch.object(check_build_gate.subprocess, 'run', return_value=response) as call:
+            self.assertEqual(check_build_gate.main(), 0)
+            endpoint = call.call_args.args[0][-1]
+            self.assertNotIn('head_sha', endpoint)
+            self.assertIn('build-gates.yml/runs', endpoint)
 
 if __name__ == '__main__':
     unittest.main()
