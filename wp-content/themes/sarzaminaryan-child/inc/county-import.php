@@ -92,7 +92,7 @@ function sa_county_import_plain( $html ) {
 }
 
 /**
- * شمارش واژه (همان الگوی فیلتر پایتون: только حروفِ یونیکد، بدون رقم).
+ * شمارش واژه (همان الگوی فیلتر پایتون: فقط حروفِ یونیکد، بدون رقم).
  *
  * @param string $text متن ساده.
  * @return int
@@ -267,9 +267,13 @@ function sa_county_import_validate( $a ) {
 	// ۱) نشانگرها: بخش‌های اجباری، یک جفت سالم، ترتیب، بدون بازنشسته.
 	$required = sa_county_import_required_sections();
 	$optional = sa_county_import_optional_sections();
-	$opens    = array();
 	preg_match_all( '/<!--\s*sa:sec:([a-z_]+)\s*-->/', $html, $om, PREG_OFFSET_CAPTURE );
-	$opens    = $om[1];
+	$opens    = array();
+	$open_pos = array();
+	foreach ( $om[1] as $o ) {
+		$opens[]    = $o[0];
+		$open_pos[] = (int) $o[1];
+	}
 	if ( ! $opens ) {
 		$problems[] = 'ساختار: هیچ نشانگر sa:sec نیست — صفحه باید کامل با تمپلیت منتخب ساخته شود.';
 	}
@@ -302,16 +306,16 @@ function sa_county_import_validate( $a ) {
 	preg_match_all( '/<h([1-6])\b[^>]*>(.*?)<\/h\1>/is', $html, $hm, PREG_OFFSET_CAPTURE );
 	$marker_spans = array();
 	foreach ( $opens as $i => $key ) {
-		$start = $om[0][ $i ][1];
+		$start = $open_pos[ $i ];
 		$close = strpos( $html, '<!-- /sa:sec:' . $key . ' -->', $start );
 		if ( false !== $close ) {
 			$marker_spans[] = array( $key, $start, $close );
 		}
 	}
 	foreach ( $hm[0] as $i => $full ) {
-		$level = (int) $hm[1][ $i ];
-		$pos   = $hm[0][ $i ][1];
-		$text  = trim( preg_replace( '/\s+/u', ' ', sa_county_import_plain( $hm[2][ $i ] ) ) );
+		$level = (int) $hm[1][ $i ][0];
+		$pos   = (int) $hm[0][ $i ][1];
+		$text  = trim( (string) preg_replace( '/\s+/u', ' ', sa_county_import_plain( $hm[2][ $i ][0] ) ) );
 		$in    = null;
 		foreach ( $marker_spans as $span ) {
 			if ( $pos > $span[1] && $pos < $span[2] ) {
@@ -824,8 +828,8 @@ function sa_county_import_render() {
 								— <a href="<?php echo esc_url( $r['result']['link'] ); ?>">ویرایش</a> · <a href="<?php echo esc_url( $r['result']['view'] ); ?>" target="_blank" rel="noopener">نمایش</a>
 							<?php endif; ?>
 							<ul style="margin:6px 0 0 18px">
-								<?php foreach ( $r['messages'] as $m ) : ?>
-									<li><?php echo esc_html( $m ); ?></li>
+								<?php foreach ( $r['messages'] as $msg ) : ?>
+									<li><?php echo esc_html( $msg ); ?></li>
 								<?php endforeach; ?>
 							</ul>
 						</td>
