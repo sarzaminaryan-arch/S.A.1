@@ -16,6 +16,8 @@
 
 مرجع قوانین محتوایی: [`RULES.md`](RULES.md) · بانک منابع: [`SOURCES.md`](SOURCES.md) · تقویم: [`content-calendar-30day.md`](content-calendar-30day.md)
 
+**بانک جامع یکپارچهٔ استان‌ها و شهرهای ایران: [`IRAN-STATS-PROVINCES-CITIES.md`](IRAN-STATS-PROVINCES-CITIES.md)** — ۵۵ شاخص رتبه‌بندی‌شده در ۱۲ دسته با پوشش کامل هر ۳۱ استان و ۳۹ شهر/شهرستان، ادغام‌شده از دو گزارش گوگل‌درایو با سال، منبع، احتیاط روش‌شناختی و لینک‌های تأییدشدهٔ سایت. منبع کد: `iran_stats_bank.py`
+
 **بانک اطلاعاتی موضوع‌محور: [`DATABANK.md`](DATABANK.md)** — ۴۹ رکورد «ترین» در ۱۳ دسته، هر کدام با رتبه، واحد، سال، منبع و درجهٔ اعتبار. منبع کد: `databank.py`
 
 **بانک اطلاعاتی شهر‌محور: [`CITY-TITLES.md`](CITY-TITLES.md)** — ۲۹ شهر، ۵۶ «ترین»، ۷ کمبود، ۶ تصحیح. منبع کد: `cities.py`
@@ -205,15 +207,28 @@ dict(city='دورود', province='لرستان',
 ## ۱۰. اجرا
 
 ```bash
-python3 tools/instagram/build.py        # شش پست اصلی
-python3 tools/instagram/pilot.py        # پست آزمایشی مدل تازه
-python3 tools/instagram/test_slides.py  # نگهبان گلیف + لو نرفتن پاسخ
-python3 tools/instagram/databank.py     # بازسازی DATABANK.md
-python3 tools/instagram/cities.py       # بازسازی CITY-TITLES.md
-python3 tools/instagram/test_cities.py  # نگهبان بانک شهرها
-python3 tools/instagram/people.py       # بازسازی PEOPLE-TITLES.md
-python3 tools/instagram/test_people.py  # نگهبان بانک چهره‌ها
+python3 tools/instagram/build.py              # شش پست اصلی (V1)
+python3 tools/instagram/build_v2.py           # هشت پست نسل دوم با نمودار میله‌ای و کارت شیشه‌ای (V2)
+python3 tools/instagram/pilot.py              # پست آزمایشی مدل تازه
+python3 tools/instagram/test_slides.py        # نگهبان گلیف + لو نرفتن پاسخ (V1)
+python3 tools/instagram/test_v2.py            # نگهبان گلیف + لو نرفتن پاسخ + سال/منبع (V2)
+python3 tools/instagram/iran_stats_bank.py    # بازسازی IRAN-STATS-PROVINCES-CITIES.md
+python3 tools/instagram/test_iran_stats_bank.py # نگهبان بانک جامع ۳۱ استان و شهرها
+python3 tools/instagram/databank.py           # بازسازی DATABANK.md
+python3 tools/instagram/cities.py             # بازسازی CITY-TITLES.md
+python3 tools/instagram/test_cities.py        # نگهبان بانک شهرها
+python3 tools/instagram/people.py             # بازسازی PEOPLE-TITLES.md
+python3 tools/instagram/test_people.py        # نگهبان بانک چهره‌ها
 ```
+
+### موتور نسل دوم کاروسل (`render_v2.py` + `posts_stats_v2.py`)
+
+نسخهٔ V2 برای افزایش نرخ ذخیره (Save) و اشتراک‌گذاری (Share) ساخته شده و ۷ اسلاید + کاور استوری دارد:
+1. پس‌زمینهٔ تصویرسازی اختصاصی هر شهر + پنل شیشه‌ای مات سرمه‌ای با نوار پیشرفت بخش‌بندی‌شده
+2. اسلایدهای سرنخ همراه با کارت عدد برجسته
+3. اسلاید پاسخ + کارت KPI درخشان
+4. اسلاید ۵ (و در صورت نیاز ۶): **نمودار میله‌ای افقی رتبه‌بندی واقعی** با نشان مدال طلا/نقره/برنز و کارت مقایسهٔ دوطرفه (بیشترین در برابر کمترین)
+5. برگهٔ آخر (اسلاید ۷): **سال و دورهٔ آمار + منبع دقیق + یادداشت روش‌شناختی + لینک صفحهٔ زنده در `sarzaminaryan.ir`** + لوگوی رسمی سفید (`logo-light-960.webp`) در فوتر.
 
 `test_slides.py` سه چیز را می‌سنجد: گلیف هر نویسه در قلم، اندازهٔ خروجی، و اینکه پاسخ در کپشن نباشد.
 
