@@ -1,0 +1,61 @@
+name: Drafts bundle (ZIP + WXR — no site contact)
+
+# قانون ۱۴۰۵/۰۹/۱۲ (دستور مالک): هیچ نوشتن زنده‌ای روی سایت انجام نمی‌شود.
+# این گردش‌کار محتوای آماده را به شکل «پیش‌نویس» در یک ZIP قابل ایمپورت می‌بندد
+# و به‌صورت دارایی Release گیت‌هاب برای دانلود می‌گذارد. هیچ درخواستی به
+# sarzaminaryan.ir زده نمی‌شود و هیچ رمز وردپرسی لازم نیست.
+
+on:
+  workflow_dispatch:
+    inputs:
+      wave:
+        description: "نام موج (فقط حروف/عدد/خط تیره؛ مثلاً a3)"
+        required: true
+        type: string
+      pages:
+        description: "مسیر فایل‌های HTML تولیدشده، هر خط یکی (مثلاً tools/wp-agent/outbox/.../x-1.html)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: بررسی نام موج
+        run: |
+          case "${{ inputs.wave }}" in
+            *[!a-zA-Z0-9._-]*) echo "نام موج نامعتبر است"; exit 1 ;;
+          esac
+
+      - name: ساخت بستهٔ پیش‌نویس
+        run: |
+          args=()
+          while IFS= read -r line; do
+            line="$(printf '%s' "$line" | tr -d '\r' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')"
+            [ -z "$line" ] && continue
+            [ -f "$line" ] || { echo "فایل نیست: $line"; exit 1; }
+            args+=(--page "$line")
+          done <<< "${{ inputs.pages }}"
+          [ ${#args[@]} -gt 0 ] || { echo "هیچ صفحه‌ای داده نشد"; exit 1; }
+          python3 tools/wp-agent/build_draft_bundle.py --wave "${{ inputs.wave }}" "${args[@]}"
+
+      - name: انتشار ZIP به‌صورت Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="drafts-${{ inputs.wave }}"
+          gh release delete "$TAG" --yes --cleanup-tag >/dev/null 2>&1 || true
+          gh release create "$TAG" dist/*.zip \
+            --title "پیش‌نویس‌های ${{ inputs.wave }}" \
+            --notes "بستهٔ پیش‌نویس قابل ایمپورت (WXR + HTML + متا). همهٔ موارد با وضعیت draft هستند و هیچ نوشتنی روی سایت زنده انجام نشده است." | tee /tmp/release.txt
+          echo "### لینک دانلود" >> "$GITHUB_STEP_SUMMARY"
+          gh release view "$TAG" --json assets --jq '.assets[] | "- " + .name + " → " + .url' >> "$GITHUB_STEP_SUMMARY"
