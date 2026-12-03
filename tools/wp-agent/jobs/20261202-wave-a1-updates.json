@@ -1,0 +1,202 @@
+{
+  "note": "نوشتن موج A1: جایگزینی ۱۲ صفحهٔ کم‌متن با نسخهٔ v3 (۱۲۰۱–۱۴۶۸ واژه) پس از پیش‌پرواز فقط‌خواندنی و با پشتیبان خودکار. بازگشت خودکار در صورت خطا.",
+  "rollback_on_fail": true,
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "get",
+      "id": 494
+    },
+    {
+      "cmd": "update",
+      "id": 494,
+      "content-file": "tools/wp-agent/outbox/20261117-replace-zarand/zarand-494.html",
+      "meta-file": "tools/wp-agent/outbox/20261117-replace-zarand/zarand-494.meta.json",
+      "owner-approved-live-edit": true,
+      "expected-modified-gmt": "2026-12-02 12:49:58",
+      "reason": "بازنویسی موج A1 با تأیید مالک (۲۰۲۶-۱۲-۰۲)؛ پیش‌پرواز فقط‌خواندنی 46933503408 و پشتیبان خودکار پیش از نوشتن"
+    },
+    {
+      "cmd": "get",
+      "id": 1850
+    },
+    {
+      "cmd": "update",
+      "id": 1850,
+      "content-file": "tools/wp-agent/outbox/20261117-replace-kahnuj/kahnuj-1850.html",
+      "meta-file": "tools/wp-agent/outbox/20261117-replace-kahnuj/kahnuj-1850.meta.json",
+      "owner-approved-live-edit": true,
+      "expected-modified-gmt": "2026-12-02 12:50:55",
+      "reason": "بازنویسی موج A1 با تأیید مالک (۲۰۲۶-۱۲-۰۲)؛ پیش‌پرواز فقط‌خواندنی 46933503408 و پشتیبان خودکار پیش از نوشتن"
+    },
+    {
+      "cmd": "get",
+      "id": 423
+    },
+    {
+      "cmd": "update",
+      "id": 423,
+      "content-file": "tools/wp-agent/outbox/20261117-replace-sahneh/sahneh-423.html",
+      "meta-file": "tools/wp-agent/outbox/20261117-replace-sahneh/sahneh-423.meta.json",
+      "owner-approved-live-edit": true,
+      "expected-modified-gmt": "2026-12-02 12:49:41",
+      "reason": "بازنویسی موج A1 با تأیید مالک (۲۰۲۶-۱۲-۰۲)؛ پیش‌پرواز فقط‌خواندنی 46933503408 و پشتیبان خودکار پیش از نوشتن"
+    },
+    {
+      "cmd": "get",
+      "id": 503
+    },
+    {
+      "cmd": "update",
+      "id": 503,
+      "content-file": "tools/wp-agent/outbox/20261117-replace-rigan/rigan-503.html",
+      "meta-file": "tools/wp-agent/outbox/20261117-replace-rigan/rigan-503.meta.json",
+      "owner-approved-live-edit": true,
+      "expected-modified-gmt": "2026-12-02 12:50:01",
+      "reason": "بازنویسی موج A1 با تأیید مالک (۲۰۲۶-۱۲-۰۲)؛ پیش‌پرواز فقط‌خواندنی 46933503408 و پشتیبان خودکار پیش از نوشتن"
+    },
+    {
+      "cmd": "get",
+      "id": 1858
+    },
+    {
+      "cmd": "update",
+      "id": 1858,
+      "content-file": "tools/wp-agent/outbox/20261117-replace-rudbar-e-jonubi/rudbar-e-jonubi-1858.html",
+      "meta-file": "tools/wp-agent/outbox/20261117-replace-rudbar-e-jonubi/rudbar-e-jonubi-1858.meta.json",
+      "owner-approved-live-edit": true,
+      "expected-modified-gmt": "2026-12-02 12:50:55",
+      "reason": "بازنویسی موج A1 با تأیید مالک (۲۰۲۶-۱۲-۰۲)؛ پیش‌پرواز فقط‌خواندنی 46933503408 و پشتیبان خودکار پیش از نوشتن"
+    },
+    {
+      "cmd": "get",
+      "id": 1860
+    },
+    {
+      "cmd": "update",
+      "id": 1860,
+      "content-file": "tools/wp-agent/outbox/20261117-replace-jazmurian/jazmurian-1860.html",
+      "meta-file": "tools/wp-agent/outbox/20261117-replace-jazmurian/jazmurian-1860.meta.json",
+      "owner-approved-live-edit": true,
+      "expected-modified-gmt": "2026-12-02 12:50:56",
+      "reason": "بازنویسی موج A1 با تأیید مالک (۲۰۲۶-۱۲-۰۲)؛ پیش‌پرواز فقط‌خواندنی 46933503408 و پشتیبان خودکار پیش از نوشتن"
+    },
+    {
+      "cmd": "get",
+      "id": 174
+    },
+    {
+      "cmd": "update",
+      "id": 174,
+      "content-file": "tools/wp-agent/outbox/20261117-replace-dehaqan/dehaqan-174.html",
+      "meta-file": "tools/wp-agent/outbox/20261117-replace-dehaqan/dehaqan-174.meta.json",
+      "owner-approved-live-edit": true,
+      "expected-modified-gmt": "2026-12-02 12:48:55",
+      "reason": "بازنویسی موج A1 با تأیید مالک (۲۰۲۶-۱۲-۰۲)؛ پیش‌پرواز فقط‌خواندنی 46933503408 و پشتیبان خودکار پیش از نوشتن"
+    },
+    {
+      "cmd": "get",
+      "id": 510
+    },
+    {
+      "cmd": "update",
+      "id": 510,
+      "content-file": "tools/wp-agent/outbox/20261117-replace-faryab/faryab-510.html",
+      "meta-file": "tools/wp-agent/outbox/20261117-replace-faryab/faryab-510.meta.json",
+      "owner-approved-live-edit": true,
+      "expected-modified-gmt": "2026-12-02 12:50:04",
+      "reason": "بازنویسی موج A1 با تأیید مالک (۲۰۲۶-۱۲-۰۲)؛ پیش‌پرواز فقط‌خواندنی 46933503408 و پشتیبان خودکار پیش از نوشتن"
+    },
+    {
+      "cmd": "get",
+      "id": 176
+    },
+    {
+      "cmd": "update",
+      "id": 176,
+      "content-file": "tools/wp-agent/outbox/20261117-replace-chadegan/chadegan-176.html",
+      "meta-file": "tools/wp-agent/outbox/20261117-replace-chadegan/chadegan-176.meta.json",
+      "owner-approved-live-edit": true,
+      "expected-modified-gmt": "2026-12-02 12:48:55",
+      "reason": "بازنویسی موج A1 با تأیید مالک (۲۰۲۶-۱۲-۰۲)؛ پیش‌پرواز فقط‌خواندنی 46933503408 و پشتیبان خودکار پیش از نوشتن"
+    },
+    {
+      "cmd": "get",
+      "id": 179
+    },
+    {
+      "cmd": "update",
+      "id": 179,
+      "content-file": "tools/wp-agent/outbox/20261117-replace-kuhpayeh/kuhpayeh-179.html",
+      "meta-file": "tools/wp-agent/outbox/20261117-replace-kuhpayeh/kuhpayeh-179.meta.json",
+      "owner-approved-live-edit": true,
+      "expected-modified-gmt": "2026-12-02 12:48:55",
+      "reason": "بازنویسی موج A1 با تأیید مالک (۲۰۲۶-۱۲-۰۲)؛ پیش‌پرواز فقط‌خواندنی 46933503408 و پشتیبان خودکار پیش از نوشتن"
+    },
+    {
+      "cmd": "get",
+      "id": 513
+    },
+    {
+      "cmd": "update",
+      "id": 513,
+      "content-file": "tools/wp-agent/outbox/20261117-replace-gonbaki/gonbaki-513.html",
+      "meta-file": "tools/wp-agent/outbox/20261117-replace-gonbaki/gonbaki-513.meta.json",
+      "owner-approved-live-edit": true,
+      "expected-modified-gmt": "2026-12-02 12:50:05",
+      "reason": "بازنویسی موج A1 با تأیید مالک (۲۰۲۶-۱۲-۰۲)؛ پیش‌پرواز فقط‌خواندنی 46933503408 و پشتیبان خودکار پیش از نوشتن"
+    },
+    {
+      "cmd": "get",
+      "id": 511
+    },
+    {
+      "cmd": "update",
+      "id": 511,
+      "content-file": "tools/wp-agent/outbox/20261117-replace-kuhbanan/kuhbanan-511.html",
+      "meta-file": "tools/wp-agent/outbox/20261117-replace-kuhbanan/kuhbanan-511.meta.json",
+      "owner-approved-live-edit": true,
+      "expected-modified-gmt": "2026-12-02 12:50:04",
+      "reason": "بازنویسی موج A1 با تأیید مالک (۲۰۲۶-۱۲-۰۲)؛ پیش‌پرواز فقط‌خواندنی 46933503408 و پشتیبان خودکار پیش از نوشتن"
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        494,
+        1850,
+        423,
+        503,
+        1858,
+        1860,
+        174,
+        510,
+        176,
+        179,
+        513,
+        511
+      ]
+    },
+    {
+      "cmd": "index-gate"
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/zarand/",
+        "/city/kahnuj/",
+        "/city/sahneh/",
+        "/city/rigan/",
+        "/city/rudbar-e-jonubi/",
+        "/city/jazmurian/",
+        "/city/dehaqan/",
+        "/city/faryab/",
+        "/city/chadegan/",
+        "/city/kuhpayeh/",
+        "/city/gonbaki/",
+        "/city/kuhbanan/"
+      ]
+    }
+  ]
+}

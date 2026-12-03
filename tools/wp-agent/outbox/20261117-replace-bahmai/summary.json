@@ -1,0 +1,19 @@
+[
+ {
+  "id": 434,
+  "slug": "bahmai",
+  "words_after": 1208,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

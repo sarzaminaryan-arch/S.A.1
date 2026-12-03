@@ -1,0 +1,19 @@
+[
+ {
+  "id": 503,
+  "slug": "rigan",
+  "words_after": 1212,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

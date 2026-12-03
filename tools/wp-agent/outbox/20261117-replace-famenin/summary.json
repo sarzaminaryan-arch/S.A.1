@@ -1,0 +1,19 @@
+[
+ {
+  "id": 1931,
+  "slug": "famenin",
+  "words_after": 1210,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

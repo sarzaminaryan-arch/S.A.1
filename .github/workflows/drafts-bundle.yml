@@ -1,0 +1,96 @@
+name: Drafts bundle (ZIP + WXR — no site contact)
+
+# قانون ۱۴۰۵/۰۹/۱۲ (دستور مالک): هیچ نوشتن زنده‌ای روی سایت انجام نمی‌شود.
+# این گردش‌کار محتوای آماده را به شکل «پیش‌نویس» در یک ZIP قابل ایمپورت می‌بندد
+# و به‌صورت دارایی Release گیت‌هاب برای دانلود می‌گذارد. هیچ درخواستی به
+# sarzaminaryan.ir زده نمی‌شود و هیچ رمز وردپرسی لازم نیست.
+
+on:
+  workflow_dispatch:
+    inputs:
+      wave:
+        description: "نام موج (فقط حروف/عدد/خط تیره؛ مثلاً a3)"
+        required: true
+        type: string
+      pages:
+        description: "مسیر فایل‌های HTML تولیدشده، هر خط یکی (مثلاً tools/wp-agent/outbox/.../x-1.html)"
+        required: true
+        type: string
+      release_tag:
+        description: "برچسب Release (اختیاری؛ پیش‌فرض drafts-<wave>). اگر برچسب قبلی immutable باشد، نسخهٔ تازه بدهید."
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: بررسی نام موج
+        run: |
+          case "${{ inputs.wave }}" in
+            *[!a-zA-Z0-9._-]*) echo "نام موج نامعتبر است"; exit 1 ;;
+          esac
+
+      - name: ساخت بستهٔ پیش‌نویس
+        run: |
+          args=()
+          while IFS= read -r line; do
+            line="$(printf '%s' "$line" | tr -d '\r' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')"
+            [ -z "$line" ] && continue
+            [ -f "$line" ] || { echo "فایل نیست: $line"; exit 1; }
+            args+=(--page "$line")
+          done <<< "${{ inputs.pages }}"
+          [ ${#args[@]} -gt 0 ] || { echo "هیچ صفحه‌ای داده نشد"; exit 1; }
+          python3 tools/wp-agent/build_draft_bundle.py --wave "${{ inputs.wave }}" "${args[@]}"
+
+      - name: انتشار ZIP به‌صورت Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          TAG="${{ inputs.release_tag }}"
+          [ -n "$TAG" ] || TAG="drafts-${{ inputs.wave }}"
+          ERR=/tmp/gh-err.txt
+          : > "$ERR"
+          # انتشارِ «تغییرناپذیر» (immutable) است: پس ابتدا Release پیش‌نویس ساخته
+          # می‌شود، دارایی بارگذاری می‌شود و در پایان پیش‌نویس منتشر می‌شود.
+          if gh release view "$TAG" >/dev/null 2>"$ERR"; then
+            echo "::error::Release «$TAG» از قبل وجود دارد و تغییرناپذیر است؛ برای اجرای تازه release_tag تازه بدهید."
+            exit 1
+          fi
+          if ! gh release create "$TAG" \
+            --draft \
+            --target "${GITHUB_SHA}" \
+            --title "پیش‌نویس‌های ${{ inputs.wave }}" \
+            --notes "بستهٔ پیش‌نویس قابل ایمپورت (WXR + HTML + متا). همهٔ موارد با وضعیت draft هستند و هیچ نوشتنی روی سایت زنده انجام نشده است." \
+            2>"$ERR"; then
+            echo "::error::ساخت Release ناموفق: $(tail -3 "$ERR" | tr '\n' ' ')"
+            exit 1
+          fi
+          ok=0
+          for i in 1 2 3; do
+            echo "تلاش $i برای بارگذاری دارایی"
+            if gh release upload "$TAG" dist/*.zip --clobber 2>"$ERR"; then ok=1; break; fi
+            echo "خطای تلاش $i: $(tail -3 "$ERR" | tr '\n' ' ')"
+            sleep 5
+          done
+          if [ "$ok" -ne 1 ]; then
+            echo "::error::بارگذاری ZIP ناموفق: $(tail -5 "$ERR" | tr '\n' ' ')"
+            exit 1
+          fi
+          if ! gh release edit "$TAG" --draft=false 2>"$ERR"; then
+            echo "::error::انتشار Release ناموفق: $(tail -3 "$ERR" | tr '\n' ' ')"
+            exit 1
+          fi
+          gh release view "$TAG" --json assets --jq '.assets[] | "- " + .name + " (" + (.size|tostring) + " بایت) → " + .url' >> "$GITHUB_STEP_SUMMARY" || true
+          echo "::notice::دارایی منتشر شد: $TAG"

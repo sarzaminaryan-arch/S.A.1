@@ -1,0 +1,11 @@
+{
+  "note": "پیش‌پرواز فقط‌خواندنی موج A2 (فهرج و بهمئی). هیچ نوشتنی در این کار نیست: احراز دسترسی، یافتن شناسهٔ زندهٔ هر صفحهٔ city، خواندن modified_gmt، وضعیت، متای فعلی (از جمله sa_province_id) و probe عمومی هر دو نشانی.",
+  "steps": [
+    {"cmd": "ping"},
+    {"cmd": "list", "type": "city", "status": "any", "slug": "fahraj", "per-page": 10},
+    {"cmd": "get", "id": 501},
+    {"cmd": "list", "type": "city", "status": "any", "slug": "bahmai", "per-page": 10},
+    {"cmd": "get", "id": 434},
+    {"cmd": "probe", "url": ["/city/fahraj/", "/city/bahmai/"]}
+  ]
+}
