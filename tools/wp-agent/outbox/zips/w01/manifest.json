@@ -1,0 +1,82 @@
+{
+ "schema": "sa-county-wave/1.0",
+ "wave": "w01",
+ "release_tag": "county-wave-w01",
+ "generated": "2026-12-03",
+ "delivered": 10,
+ "wave_size": 10,
+ "done_total": 10,
+ "remaining_total": 473,
+ "assets": [
+  {
+   "slug": "tehran",
+   "name": "تهران",
+   "file": "tehran.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/tehran.zip"
+  },
+  {
+   "slug": "mashhad",
+   "name": "مشهد",
+   "file": "mashhad.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/mashhad.zip"
+  },
+  {
+   "slug": "isfahan-city",
+   "name": "اصفهان",
+   "file": "isfahan-city.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/isfahan-city.zip"
+  },
+  {
+   "slug": "karaj",
+   "name": "کرج",
+   "file": "karaj.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/karaj.zip"
+  },
+  {
+   "slug": "shiraz",
+   "name": "شیراز",
+   "file": "shiraz.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/shiraz.zip"
+  },
+  {
+   "slug": "tabriz",
+   "name": "تبریز",
+   "file": "tabriz.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/tabriz.zip"
+  },
+  {
+   "slug": "ahvaz",
+   "name": "اهواز",
+   "file": "ahvaz.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/ahvaz.zip"
+  },
+  {
+   "slug": "qom",
+   "name": "قم",
+   "file": "qom.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/qom.zip"
+  },
+  {
+   "slug": "kermanshah",
+   "name": "کرمانشاه",
+   "file": "kermanshah.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/kermanshah.zip"
+  },
+  {
+   "slug": "urmia",
+   "name": "ارومیه",
+   "file": "urmia.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/urmia.zip"
+  }
+ ]
+}

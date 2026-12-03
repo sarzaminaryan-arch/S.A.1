@@ -2,7 +2,7 @@
  {
   "id": 323,
   "slug": "shiraz",
-  "words_after": 1760,
+  "words_after": 2222,
   "sections": [
    "intro",
    "map",
@@ -10,6 +10,8 @@
    "people",
    "economy",
    "stay",
+   "modern",
+   "food",
    "notables"
   ],
   "ok": true,

@@ -2,7 +2,7 @@
  {
   "id": 100,
   "slug": "tabriz",
-  "words_after": 1691,
+  "words_after": 2173,
   "sections": [
    "intro",
    "map",
@@ -10,6 +10,8 @@
    "people",
    "economy",
    "stay",
+   "modern",
+   "food",
    "notables"
   ],
   "ok": true,
