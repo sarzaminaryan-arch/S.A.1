@@ -1,0 +1,101 @@
+name: County wave release (10 ZIP برای مالک — بدون تماس با سایت)
+
+# دستور مالک (۲ آذر ۱۴۰۵): «هر بار یک موج ده‌تایی را اصلاح کن و لینک دانلود گیت‌هاب
+# ده‌تا را با هم بفرست؛ در گزارش تیک مقالات را بزن و انجام‌شده/مانده را بگو.»
+#
+# این گردش‌کار ZIPهای آمادهٔ ورودِ یک موج (tools/wp-agent/outbox/zips/<wave>/*.zip — هر ZIP
+# یک شهرستان، ساختهٔ make_county_zip.py پس از PASS فیلتر) را با REPORT.md و manifest.json
+# در یک Release گیت‌هاب می‌گذارد: county-wave-<wave>. هیچ درخواستی به sarzaminaryan.ir
+# زده نمی‌شود؛ ورود در پیشخوان («ورود مقالات شهرستان (ZIP)») کار مالک است.
+#
+# اجرا: Actions → «County wave release» → Run workflow → wave=w01 (اختیاری: allow_partial=true
+# برای انتشار موجِ ناتمام). پیش از انتشار، wave_report.py همهٔ ZIPها را می‌سنجد: هر ده تا باید
+# وجود داشته باشند و filter.passed=true داشته باشند؛ وگرنه گردش‌کار متوقف می‌شود.
+#
+# لینک دانلود هر ZIP (پس از انتشار):
+#   https://github.com/sarzaminyan-arch/S.A.1/releases/download/county-wave-<wave>/<slug>.zip
+
+on:
+  workflow_dispatch:
+    inputs:
+      wave:
+        description: "شناسهٔ موج در docs/live-site/county-rewrite-waves.md (مثلاً w01)"
+        required: true
+        type: string
+      allow_partial:
+        description: "انتشار حتی اگر موج کامل نیست (پیش‌فرض: خیر — ده تا باید PASS باشند)"
+        required: false
+        type: boolean
+        default: false
+      tag_suffix:
+        description: "پسوند برچسب برای انتشار دوبارهٔ یک موج (اختیاری؛ برچسب تغییرناپذیر است)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: بررسی نام موج
+        run: |
+          case "${{ inputs.wave }}" in
+            *[!a-zA-Z0-9_-]*|"") echo "::error::نام موج نامعتبر است"; exit 1 ;;
+          esac
+          case "${{ inputs.tag_suffix }}" in
+            *[!a-zA-Z0-9_-]*) echo "::error::پسوند برچسب نامعتبر است"; exit 1 ;;
+          esac
+
+      - name: گزارش موج (تیک‌ها، شمار انجام‌شده/مانده، لینک‌ها)
+        run: |
+          set -o pipefail
+          ARGS=(--wave "${{ inputs.wave }}")
+          [ "${{ inputs.allow_partial }}" = "true" ] && ARGS+=(--allow-partial)
+          python3 tools/wp-agent/wave_report.py "${ARGS[@]}" | tee /tmp/wave-summary.txt
+          N=$(python3 -c "import json;print(len(json.load(open('tools/wp-agent/outbox/zips/${{ inputs.wave }}/manifest.json'))['assets']))")
+          [ "$N" -ge 1 ] || { echo "::error::هیچ ZIP در موج نیست"; exit 1; }
+          ls tools/wp-agent/outbox/zips/${{ inputs.wave }}/*.zip >/dev/null 2>&1 || { echo "::error::فایل ZIP پیدا نشد"; exit 1; }
+
+      - name: ساخت Release با ZIPهای موج
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          WAVE="${{ inputs.wave }}"
+          TAG="county-wave-${WAVE}${{ inputs.tag_suffix }}"
+          DIR="tools/wp-agent/outbox/zips/${WAVE}"
+          ERR=/tmp/gh-err.txt; : > "$ERR"
+          TITLE=$(python3 -c "import json;d=json.load(open('$DIR/manifest.json'));print(f\"موج {int('${WAVE}'.lstrip('w') or '0')} — {d['delivered']} ZIP شهرستان · کل {d['done_total']}/{d['done_total']+d['remaining_total']}\")")
+          NOTES=$(cat "$DIR/REPORT.md")
+          if gh release view "$TAG" >/dev/null 2>"$ERR"; then
+            echo "::error::Release «$TAG» از قبل وجود دارد و تغییرناپذیر است؛ tag_suffix تازه بده."; exit 1
+          fi
+          if ! gh release create "$TAG" --draft --target "${GITHUB_SHA}" --title "$TITLE" --notes "$NOTES" 2>"$ERR"; then
+            echo "::error::ساخت Release ناموفق: $(tail -3 "$ERR" | tr '\n' ' ')"; exit 1
+          fi
+          ok=0
+          for i in 1 2 3; do
+            if gh release upload "$TAG" "$DIR"/*.zip "$DIR/REPORT.md" "$DIR/manifest.json" --clobber 2>"$ERR"; then ok=1; break; fi
+            echo "خطای تلاش $i: $(tail -3 "$ERR" | tr '\n' ' ')"; sleep 5
+          done
+          [ "$ok" -eq 1 ] || { echo "::error::بارگذاری دارایی ناموفق: $(tail -5 "$ERR" | tr '\n' ' ')"; exit 1; }
+          gh release edit "$TAG" --draft=false 2>"$ERR" || { echo "::error::انتشار Release ناموفق: $(tail -3 "$ERR" | tr '\n' ' ')"; exit 1; }
+          {
+            echo "## $TAG"
+            echo
+            cat /tmp/wave-summary.txt
+            echo
+            echo '```'
+            gh release view "$TAG" --json assets --jq '.assets[] | .name + " → " + .url'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice::منتشر شد: $TAG"

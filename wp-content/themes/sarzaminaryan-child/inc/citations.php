@@ -375,6 +375,55 @@ function sa_detect_broken_citations( $content, $total_sources = null ) {
 }
 
 /**
+ * فهرست منابعِ یکپارچه (v2.39.0 — تمپلیت منتخب شهرستان، دستور مالک ۲ آذر ۱۴۰۵).
+ *
+ * «لینک‌ها مرتب باشه، اسم صفحه باشه نه اسم سایت»: متنِ لینک **عنوانِ همان صفحه‌ای** است که
+ * از آن برداشت شده (ستون اولِ sa_sources)؛ نام رسانه (اگر در نقشهٔ دامنه‌ها شناخته
+ * باشد) وگرنه دامنه، فقط کم‌رنگ و بعد از عنوان می‌آید تا خواننده بداند کدام سایت است.
+ * صفحه‌های قدیمی که عنوان ندارند (عنوان = نشانی) شکل پیشین را می‌گیرند: لینک = نام
+ * رسانه/دامنه، و دامنه دوبار چاپ نمی‌شود (v2.22.85).
+ *
+ * @param array[] $unified منابع یکپارچه (title/org/url/date).
+ * @return string HTML بخش «منابع».
+ */
+function sa_citations_sources_section_html( $unified ) {
+	$items = '';
+	foreach ( (array) $unified as $idx => $src ) {
+		$n     = $idx + 1;
+		$url   = isset( $src['url'] ) ? $src['url'] : '';
+		$title = isset( $src['title'] ) ? trim( (string) $src['title'] ) : '';
+		if ( $url ) {
+			$host = (string) wp_parse_url( $url, PHP_URL_HOST );
+			$host = (string) preg_replace( '/^www\./', '', strtolower( $host ) );
+			$rel  = function_exists( 'sa_source_rel' ) ? sa_source_rel( $url ) : 'nofollow noopener external';
+			$link_label = (string) sa_citation_source_label( $host );
+			$open  = '<li id="sa-ref-' . (int) $n . '" class="sa-footnotes__item">'
+				. '<span class="sa-footnotes__n">' . esc_html( sa_fa_digits( (string) $n ) ) . '</span> ';
+			if ( '' !== $title && $title !== $url && $host !== strtolower( $title ) ) {
+			// عنوان صفحه = متن لینک؛ نام رسانه/سازمان (وگرنه دامنه) کم‌رنگ بعد از آن.
+			$sec       = function_exists( 'sa_source_secondary_label' ) ? sa_source_secondary_label( $src, $host ) : array( 'label' => $host, 'is_host' => true );
+			$secondary = '<span class="sa-footnotes__host" dir="' . ( $sec['is_host'] ? 'ltr' : 'rtl' ) . '">' . esc_html( $sec['label'] ) . '</span>';
+				$items .= $open
+					. '<a href="' . esc_url( $url ) . '" rel="' . esc_attr( $rel ) . '" target="_blank" dir="auto">' . esc_html( $title ) . '</a>'
+					. ' <span class="sa-sources__sep" aria-hidden="true">—</span> ' . $secondary . '</li>';
+			} else {
+				$host_span = ( strtolower( $link_label ) === $host ) ? '' : ' <span class="sa-footnotes__host" dir="ltr">' . esc_html( $host ) . '</span>';
+				$items .= $open
+					. '<a href="' . esc_url( $url ) . '" rel="' . esc_attr( $rel ) . '" target="_blank" dir="ltr">'
+					. esc_html( $link_label ) . '</a>' . $host_span . '</li>';
+			}
+		} else {
+			$items .= '<li id="sa-ref-' . (int) $n . '" class="sa-footnotes__item">'
+				. '<span class="sa-footnotes__n">' . esc_html( sa_fa_digits( (string) $n ) ) . '</span> '
+				. esc_html( $title ) . '</li>';
+		}
+	}
+	return '<section class="sa-footnotes sa-sources" id="sources" aria-labelledby="sa-footnotes-title">'
+		. '<h2 id="sa-footnotes-title">منابع</h2>'
+		. '<ol class="sa-footnotes__list">' . $items . '</ol></section>';
+}
+
+/**
  * تبدیل ارجاع‌های بیرونیِ بدنه به پانویس شماره‌دار + ساخت فهرست یکپارچه.
  *
  * @param string $content محتوای مقاله.
@@ -392,9 +441,9 @@ function sa_citations_filter( $content ) {
 	// زود برگرد فقط اگر مطمئناً هیچ لینک و هیچ ارجاعِ شکسته‌ای نیست.
 	$has_link   = false !== stripos( $content, '<a' ) || false !== stripos( $content, '<sup' );
 	$has_broken = false !== strpos( $content, ')' ) && (bool) preg_match( '/[0-9۰-۹]\s+[0-9۰-۹]/u', $content );
-	if ( ! $has_link && ! $has_broken ) {
-		return $content;
-	}
+	// v2.39.0 (تمپلیت منتخب شهرستان): بدنهٔ بدون لینک و پانویس دیگر زود برنمی‌گردد —
+	// فهرست منابع باید از sa_sources ساخته و کنار گذاشته شود، وگرنه صفحهٔ جدید
+	// (بدون عدد ریز) هیچ «منابعی» نمی‌گرفت. خودِ متن دست‌نخورده برمی‌گردد.
 
 	$input = $content;
 	$photo_credit_captions = array();
@@ -424,6 +473,15 @@ function sa_citations_filter( $content ) {
 		$unified = sa_build_unified_sources( $post_id, $content );
 	} elseif ( $post_id > 0 && function_exists( 'sa_get_sources' ) ) {
 		$unified = sa_get_sources( $post_id );
+	}
+
+	// v2.39.0: بدون هیچ لینک/پانویسی چیزی در متن جای‌گذاری نمی‌شود؛ فقط فهرست منابع
+	// از sa_sources کنار گذاشته می‌شود تا sa_sources_section آن را آخر مقاله چاپ کند.
+	if ( ! $has_link && ! $has_broken ) {
+		if ( ! empty( $unified ) && $post_id > 0 ) {
+			$GLOBALS['sa_sources_section_html'][ $post_id ] = sa_citations_sources_section_html( $unified );
+		}
+		return $input;
 	}
 
 	// نگاشتِ نرمال → شمارهٔ ۱-پایه برای جای‌گذاریِ پانویس‌ها.
@@ -515,47 +573,12 @@ function sa_citations_filter( $content ) {
 		return ! empty( $source_boxes ) ? strtr( $content, $source_boxes ) : $content;
 	}
 
-	// ساختِ فهرستِ یکپارچه (۵ شرط: تکرار حذف، google حذف، دامنه-تنها گزارش می‌شود اما نمایش می‌ماند).
-	$items = '';
-	foreach ( $unified as $idx => $src ) {
-		$n     = $idx + 1;
-		$url   = isset( $src['url'] ) ? $src['url'] : '';
-		$title = isset( $src['title'] ) ? trim( (string) $src['title'] ) : '';
-		if ( $url ) {
-			$host = (string) wp_parse_url( $url, PHP_URL_HOST );
-			$host = (string) preg_replace( '/^www\./', '', strtolower( $host ) );
-			$rel  = function_exists( 'sa_source_rel' ) ? sa_source_rel( $url ) : 'nofollow noopener external';
-			// نمایش: «عنوان — host» اگر عنوان متفاوت از URL باشد، وگرنه فقط host.
-				$label = '';
-				if ( '' !== $title && $title !== $url && $host !== strtolower( $title ) ) {
-					$label = esc_html( $title ) . ' <span class="sa-sources__sep" aria-hidden="true">—</span> ';
-				}
-				// v2.22.85: وقتی برچسب لینک خودِ دامنه است (دامنهٔ بی‌نام در sa_citation_source_label)،
-				// دامنه دوباره چاپ نمی‌شود — «borna.news borna.news» نه.
-				$link_label = (string) sa_citation_source_label( $host );
-				$host_span  = ( strtolower( $link_label ) === $host )
-					? ''
-					: ' <span class="sa-footnotes__host" dir="ltr">' . esc_html( $host ) . '</span>';
-				$items .= '<li id="sa-ref-' . (int) $n . '" class="sa-footnotes__item">'
-					. '<span class="sa-footnotes__n">' . esc_html( sa_fa_digits( (string) $n ) ) . '</span> '
-					. $label
-					. '<a href="' . esc_url( $url ) . '" rel="' . esc_attr( $rel ) . '" target="_blank" dir="ltr">'
-					. esc_html( $link_label ) . '</a>'
-					. $host_span . '</li>';
-		} else {
-			$items .= '<li id="sa-ref-' . (int) $n . '" class="sa-footnotes__item">'
-				. '<span class="sa-footnotes__n">' . esc_html( sa_fa_digits( (string) $n ) ) . '</span> '
-				. esc_html( $title ) . '</li>';
-		}
-	}
-
 	// v2.22.51: فهرست منابع دیگر تهِ بدنه چاپ نمی‌شود؛ کنار گذاشته می‌شود تا
 	// sa_sources_section آن را به‌عنوان آخرین بخش مقاله (بعد از پرسش‌های متداول
 	// و مرتبط‌ها) چاپ کند. شماره‌های پانویس داخل متن همان‌جا به لنگرهای همین
 	// فهرست وصل می‌شوند، چون هر دو در یک صفحه‌اند.
-	$GLOBALS['sa_sources_section_html'][ $post_id ] = '<section class="sa-footnotes sa-sources" id="sources" aria-labelledby="sa-footnotes-title">'
-		. '<h2 id="sa-footnotes-title">منابع</h2>'
-		. '<ol class="sa-footnotes__list">' . $items . '</ol></section>';
+	// v2.39.0: خودِ فهرست در sa_citations_sources_section_html ساخته می‌شود (متنِ لینک = عنوان صفحه).
+	$GLOBALS['sa_sources_section_html'][ $post_id ] = sa_citations_sources_section_html( $unified );
 
 	$content = strtr( $content, $photo_credit_captions );
 	return ! empty( $source_boxes ) ? strtr( $content, $source_boxes ) : $content;

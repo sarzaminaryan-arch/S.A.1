@@ -61,6 +61,9 @@ def county(notables=True, meta=None):
         "people": ["یک بند مردم."],
         "economy": ["یک بند اقتصاد."],
         "stay": ["یک بند راه رسیدن."],
+        # تمپلیت منتخب (۲ آذر ۱۴۰۵): بخش پژوهش اجباری است؛ بلوک‌های h3 + پاراگراف
+        "modern": [{"h": "زیرساخت و تحولات", "p": ["یک بند زیرساخت امروز.", "یک بند تغییرات شهری."]},
+                   {"h": "چالش‌ها", "p": ["یک بند کمبودها."]}],
         "sources": {},
         "meta": meta if meta is not None else {"lat": "35.0", "lng": "51.0"},
     }
@@ -72,7 +75,7 @@ def county(notables=True, meta=None):
 body, meta, problems = build(county(notables=False))
 assert "چهره‌های نام‌آور" not in body, "a county without notables must not print the heading"
 assert MARK_OPEN.format("notables") not in body
-for key in ("intro", "map", "history", "people", "economy", "stay"):
+for key in ("intro", "map", "history", "people", "economy", "stay", "modern"):
     assert MARK_OPEN.format(key) in body and MARK_CLOSE.format(key) in body, key
 assert not problems, problems
 print("ok  county without notables builds, no empty heading")
@@ -163,6 +166,7 @@ t.section("stay", ["زودتر از موعد"])          # written before histor
 t.section("history", ["تاریخ"])
 t.section("people", ["مردم"])
 t.section("economy", ["اقتصاد"])
+t.section("modern", [("زیرساخت", ["بند زیرساخت."])])
 try:
     t.finish()
 except ValueError as err:
@@ -170,6 +174,21 @@ except ValueError as err:
     print("ok  registry still owns the order")
 else:
     raise AssertionError("out-of-order sections were accepted")
+
+# --- 3b. the selected template (۲ آذر ۱۴۰۵): `modern` is required --------------------
+t3 = Template("تست‌آباد", tagline="آزمون")
+t3.intro(["آغاز"]); t3.map(["جغرافیا"]); t3.history(["تاریخ"])
+t3.people(["مردم"]); t3.economy(["اقتصاد"]); t3.stay(["راه"])
+try:
+    t3.finish()
+except ValueError as err:
+    assert "modern" in str(err), err
+    print("ok  finish() refuses a page without the research section")
+else:
+    raise AssertionError("a page without `modern` was accepted")
+from template import REQUIRED_IDS as _REQ, WORD_BUDGET as _WB  # noqa: E402
+assert "modern" in ct.REQUIRED and "modern" in _REQ and "modern" not in ct.OPTIONAL and "modern" not in _WB
+print("ok  the legacy guard demands modern and leaves its word count free")
 
 # --- 4. the v3 model (۲ آذر ۱۴۰۵): modern + food, and never a table --------
 from template import OPTIONAL_IDS, WORD_BUDGET  # noqa: E402

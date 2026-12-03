@@ -1692,6 +1692,10 @@
 	direction: ltr;
 	unicode-bidi: isolate;
 }
+/* v2.39.0: نام رسانه/سازمانِ فارسی کنار «عنوان صفحه» — همان کم‌رنگی، راست‌به‌چپ. */
+.sa-footnotes__host[dir="rtl"] {
+	direction: rtl;
+}
 
 /* بلوک دعوت به مشارکت — مبلمان سایت، نه متن مقاله */
 .sa-community {

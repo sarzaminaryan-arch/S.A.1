@@ -109,8 +109,31 @@ $out2   = sa_citations_filter( $body2 );
 $stash2 = (string) $GLOBALS['sa_sources_section_html'][213];
 sa_sl_assert( false === strpos( $stash2, '3. عنوان' ), 'sources: rendered list shows no baked-in numbering' );
 sa_sl_assert( false !== strpos( $stash2, 'عنوان منبع نمونه' ), 'sources: clean title renders in the list' );
-sa_sl_assert( false === strpos( $stash2, 'sa-footnotes__host" dir="ltr">borna.news<' ), 'sources: unlabeled host is not printed twice' );
-sa_sl_assert( false !== strpos( $stash2, 'sa-footnotes__host" dir="ltr">mehrnews.com<' ), 'sources: mapped label still shows the latin host once' );
+/* v2.39.0 (تمپلیت منتخب شهرستان، دستور مالک: «اسم صفحه نه اسم سایت»): متنِ لینک عنوان صفحه است؛
+   نام رسانه/دامنه فقط یک بار و کم‌رنگ بعد از عنوان می‌آید — هیچ‌وقت خودِ لینک نیست. */
+sa_sl_assert( false !== strpos( $stash2, '>عنوان منبع نمونه</a>' ), 'sources: the page title is the link text (2.39.0)' );
+sa_sl_assert( false === strpos( $stash2, '>borna.news</a>' ), 'sources: an unlabeled host is never the link text when a title exists' );
+sa_sl_assert( false !== strpos( $stash2, '<span class="sa-footnotes__host" dir="rtl">خبرگزاری برنا</span>' ), 'sources: the organisation column names the publisher after the title (2.39.0)' );
+sa_sl_assert( false !== strpos( $stash2, '<span class="sa-footnotes__host" dir="rtl">خبرگزاری مهر</span>' ), 'sources: a mapped media name replaces the latin host after the title' );
+sa_sl_assert( false === strpos( $stash2, '>mehrnews.com</a>' ), 'sources: a mapped host is never the link text when a title exists' );
+
+// v2.39.0 (تمپلیت منتخب شهرستان): a body with NO link and NO footnote — the new
+// county shape — still gets its sources list from sa_sources; nothing is injected.
+$body4 = '<p>متن بدون هیچ لینک و پانویسی.</p><p>پاراگراف دوم.</p>';
+unset( $GLOBALS['sa_sources_section_html'][213] );
+$out4 = sa_citations_filter( $body4 );
+sa_sl_assert( $body4 === $out4, 'sources: a link-free body comes back untouched (2.39.0)' );
+sa_sl_assert( ! empty( $GLOBALS['sa_sources_section_html'][213] ), 'sources: a link-free body still stashes the sources list (2.39.0)' );
+$stash4 = (string) $GLOBALS['sa_sources_section_html'][213];
+sa_sl_assert( false === strpos( $out4, 'sa-ref' ), 'sources: no footnote marker is injected into a link-free body' );
+sa_sl_assert( false !== strpos( $stash4, '>عنوان منبع نمونه</a>' ), 'sources: the stashed list links the page title (2.39.0)' );
+sa_sl_assert( false !== strpos( $stash4, 'id="sources"' ), 'sources: the stashed list keeps the section anchor' );
+// sources without any title keep the old shape: the media name/host is the link, printed once.
+$GLOBALS['t']['meta'][213]['sa_sources'] = "https://example.org/some/page |  |  | \n";
+sa_citations_filter( $body4 );
+$stash5 = (string) $GLOBALS['sa_sources_section_html'][213];
+sa_sl_assert( false !== strpos( $stash5, '>example.org</a>' ), 'sources: a title-less source still links its host' );
+sa_sl_assert( 1 === substr_count( $stash5, 'example.org</a>' ), 'sources: a title-less host is printed once (2.22.85 kept)' );
 
 // Photo attribution is not an editorial source: preserve source and licence links.
 $caption = '<figcaption>عکس: <span class="sa-photo-credit-latin">Photographer</span> · <a href="https://commons.wikimedia.org/wiki/File:Example.jpg">منبع تصویر</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener">مجوز</a></figcaption>';

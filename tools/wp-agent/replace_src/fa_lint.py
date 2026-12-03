@@ -283,6 +283,9 @@ META_SKIP_KEYS = {
     "sa_latitude", "sa_longitude", "sa_english_name", "county_en", "center_en",
     "sa_cty_population", "sa_city_population", "sa_cty_census_year", "sa_city_elevation",
     "sa_cty_districts", "sa_cty_cities", "sa_cty_rural_districts",
+    # کلیدهای ماشینیِ بیشتر (۲ آذر ۱۴۰۵): مقدار انگلیسی/تاریخ میلادیِ ثبتِ سیستم، نه متن
+    "sa_content_scope", "sa_featured_image_importer", "sa_importer_version",
+    "sa_facts_checked", "sa_county_established_jalali", "sa_city_schema_type",
 }
 
 

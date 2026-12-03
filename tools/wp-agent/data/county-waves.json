@@ -1,0 +1,5091 @@
+{
+ "schema": "sa-county-waves/1.0",
+ "generated": "2026-12-03",
+ "rule": "الف) ۳۱ مرکز استان به ترتیب جمعیت ۱۳۹۵ · ب) بقیه به ترتیب جمعیت ۱۳۹۵ · ج) تازه‌تأسیس‌ها (بدون ردیف سطح شهرستان در ۱۳۹۵) به ترتیب استان/نام؛ هر ۱۰ = یک موج",
+ "sources": [
+  "wp-content/themes/sarzaminaryan-child/data/counties.php",
+  "wp-content/themes/sarzaminaryan-child/data/provinces.php",
+  "tools/wp-agent/data/county-population-1395.csv (مرکز آمار ایران، سرشماری ۱۳۹۵)"
+ ],
+ "total": 483,
+ "delivered": 0,
+ "remaining": 483,
+ "wave_size": 10,
+ "waves": [
+  {
+   "id": "w01",
+   "counties": [
+    {
+     "slug": "tehran-city",
+     "name": "تهران",
+     "province": "تهران",
+     "province_slug": "tehran",
+     "population_1395": 8737510,
+     "population_shared": false,
+     "center": true,
+     "rank": 1
+    },
+    {
+     "slug": "mashhad",
+     "name": "مشهد",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 3372660,
+     "population_shared": false,
+     "center": true,
+     "rank": 2
+    },
+    {
+     "slug": "isfahan-city",
+     "name": "اصفهان",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 2243249,
+     "population_shared": false,
+     "center": true,
+     "rank": 3
+    },
+    {
+     "slug": "karaj",
+     "name": "کرج",
+     "province": "البرز",
+     "province_slug": "alborz",
+     "population_1395": 1973470,
+     "population_shared": false,
+     "center": true,
+     "rank": 4
+    },
+    {
+     "slug": "shiraz",
+     "name": "شیراز",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 1869001,
+     "population_shared": false,
+     "center": true,
+     "rank": 5
+    },
+    {
+     "slug": "tabriz",
+     "name": "تبریز",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 1773033,
+     "population_shared": false,
+     "center": true,
+     "rank": 6
+    },
+    {
+     "slug": "ahvaz-city",
+     "name": "اهواز",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 1302591,
+     "population_shared": false,
+     "center": true,
+     "rank": 7
+    },
+    {
+     "slug": "qom-city",
+     "name": "قم",
+     "province": "قم",
+     "province_slug": "qom",
+     "population_1395": 1292283,
+     "population_shared": false,
+     "center": true,
+     "rank": 8
+    },
+    {
+     "slug": "kermanshah",
+     "name": "کرمانشاه",
+     "province": "کرمانشاه",
+     "province_slug": "kermanshah",
+     "population_1395": 1083833,
+     "population_shared": false,
+     "center": true,
+     "rank": 9
+    },
+    {
+     "slug": "urmia",
+     "name": "ارومیه",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": 1040565,
+     "population_shared": false,
+     "center": true,
+     "rank": 10
+    }
+   ]
+  },
+  {
+   "id": "w02",
+   "counties": [
+    {
+     "slug": "rasht",
+     "name": "رشت",
+     "province": "گیلان",
+     "province_slug": "gilan",
+     "population_1395": 956971,
+     "population_shared": false,
+     "center": true,
+     "rank": 11
+    },
+    {
+     "slug": "kerman",
+     "name": "کرمان",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 738724,
+     "population_shared": false,
+     "center": true,
+     "rank": 12
+    },
+    {
+     "slug": "bandar-e-abbas",
+     "name": "بندرعباس",
+     "province": "هرمزگان",
+     "province_slug": "hormozgan",
+     "population_1395": 680366,
+     "population_shared": false,
+     "center": true,
+     "rank": 13
+    },
+    {
+     "slug": "hamedan",
+     "name": "همدان",
+     "province": "همدان",
+     "province_slug": "hamadan",
+     "population_1395": 676105,
+     "population_shared": false,
+     "center": true,
+     "rank": 14
+    },
+    {
+     "slug": "zahedan",
+     "name": "زاهدان",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": 672589,
+     "population_shared": false,
+     "center": true,
+     "rank": 15
+    },
+    {
+     "slug": "yazd",
+     "name": "یزد",
+     "province": "یزد",
+     "province_slug": "yazd",
+     "population_1395": 656474,
+     "population_shared": false,
+     "center": true,
+     "rank": 16
+    },
+    {
+     "slug": "ardabil-city",
+     "name": "اردبیل",
+     "province": "اردبیل",
+     "province_slug": "ardabil",
+     "population_1395": 605992,
+     "population_shared": false,
+     "center": true,
+     "rank": 17
+    },
+    {
+     "slug": "qazvin-city",
+     "name": "قزوین",
+     "province": "قزوین",
+     "province_slug": "qazvin",
+     "population_1395": 596932,
+     "population_shared": false,
+     "center": true,
+     "rank": 18
+    },
+    {
+     "slug": "arak",
+     "name": "اراک",
+     "province": "مرکزی",
+     "province_slug": "markazi",
+     "population_1395": 591756,
+     "population_shared": false,
+     "center": true,
+     "rank": 19
+    },
+    {
+     "slug": "zanjan-city",
+     "name": "زنجان",
+     "province": "زنجان",
+     "province_slug": "zanjan",
+     "population_1395": 521302,
+     "population_shared": false,
+     "center": true,
+     "rank": 20
+    }
+   ]
+  },
+  {
+   "id": "w03",
+   "counties": [
+    {
+     "slug": "khorramabad",
+     "name": "خرم‌آباد",
+     "province": "لرستان",
+     "province_slug": "lorestan",
+     "population_1395": 506471,
+     "population_shared": false,
+     "center": true,
+     "rank": 21
+    },
+    {
+     "slug": "sari",
+     "name": "ساری",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 504298,
+     "population_shared": false,
+     "center": true,
+     "rank": 22
+    },
+    {
+     "slug": "sanandaj",
+     "name": "سنندج",
+     "province": "کردستان",
+     "province_slug": "kurdistan",
+     "population_1395": 501402,
+     "population_shared": false,
+     "center": true,
+     "rank": 23
+    },
+    {
+     "slug": "gorgan",
+     "name": "گرگان",
+     "province": "گلستان",
+     "province_slug": "golestan",
+     "population_1395": 480541,
+     "population_shared": false,
+     "center": true,
+     "rank": 24
+    },
+    {
+     "slug": "bojnord",
+     "name": "بجنورد",
+     "province": "خراسان شمالی",
+     "province_slug": "north-khorasan",
+     "population_1395": 324083,
+     "population_shared": false,
+     "center": true,
+     "rank": 25
+    },
+    {
+     "slug": "sharekurd",
+     "name": "شهرکرد",
+     "province": "چهارمحال و بختیاری",
+     "province_slug": "chaharmahal-bakhtiari",
+     "population_1395": 315980,
+     "population_shared": false,
+     "center": true,
+     "rank": 26
+    },
+    {
+     "slug": "bushehr-county",
+     "name": "بوشهر",
+     "province": "بوشهر",
+     "province_slug": "bushehr",
+     "population_1395": 298594,
+     "population_shared": false,
+     "center": true,
+     "rank": 27
+    },
+    {
+     "slug": "birjand",
+     "name": "بیرجند",
+     "province": "خراسان جنوبی",
+     "province_slug": "south-khorasan",
+     "population_1395": 261324,
+     "population_shared": false,
+     "center": true,
+     "rank": 28
+    },
+    {
+     "slug": "ilam-city",
+     "name": "ایلام",
+     "province": "ایلام",
+     "province_slug": "ilam",
+     "population_1395": 235144,
+     "population_shared": false,
+     "center": true,
+     "rank": 29
+    },
+    {
+     "slug": "semnan-city",
+     "name": "سمنان",
+     "province": "سمنان",
+     "province_slug": "semnan",
+     "population_1395": 196521,
+     "population_shared": false,
+     "center": true,
+     "rank": 30
+    }
+   ]
+  },
+  {
+   "id": "w04",
+   "counties": [
+    {
+     "slug": "shahriar",
+     "name": "شهریار",
+     "province": "تهران",
+     "province_slug": "tehran",
+     "population_1395": 744210,
+     "population_shared": false,
+     "center": false,
+     "rank": 31
+    },
+    {
+     "slug": "eslamshahr",
+     "name": "اسلامشهر",
+     "province": "تهران",
+     "province_slug": "tehran",
+     "population_1395": 548620,
+     "population_shared": false,
+     "center": false,
+     "rank": 32
+    },
+    {
+     "slug": "baharestan",
+     "name": "بهارستان",
+     "province": "تهران",
+     "province_slug": "tehran",
+     "population_1395": 536329,
+     "population_shared": false,
+     "center": false,
+     "rank": 33
+    },
+    {
+     "slug": "babol",
+     "name": "بابل",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 531930,
+     "population_shared": false,
+     "center": false,
+     "rank": 34
+    },
+    {
+     "slug": "neyshabur",
+     "name": "نیشابور",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 451780,
+     "population_shared": false,
+     "center": false,
+     "rank": 35
+    },
+    {
+     "slug": "dezful",
+     "name": "دزفول",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 443971,
+     "population_shared": false,
+     "center": false,
+     "rank": 36
+    },
+    {
+     "slug": "amol",
+     "name": "آمل",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 401639,
+     "population_shared": false,
+     "center": false,
+     "rank": 37
+    },
+    {
+     "slug": "malard",
+     "name": "ملارد",
+     "province": "تهران",
+     "province_slug": "tehran",
+     "population_1395": 377292,
+     "population_shared": false,
+     "center": false,
+     "rank": 38
+    },
+    {
+     "slug": "kashan",
+     "name": "کاشان",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 364482,
+     "population_shared": false,
+     "center": false,
+     "rank": 39
+    },
+    {
+     "slug": "pakdasht",
+     "name": "پاکدشت",
+     "province": "تهران",
+     "province_slug": "tehran",
+     "population_1395": 350966,
+     "population_shared": false,
+     "center": false,
+     "rank": 40
+    }
+   ]
+  },
+  {
+   "id": "w05",
+   "counties": [
+    {
+     "slug": "rey",
+     "name": "ری",
+     "province": "تهران",
+     "province_slug": "tehran",
+     "population_1395": 349700,
+     "population_shared": false,
+     "center": false,
+     "rank": 41
+    },
+    {
+     "slug": "gonbad-e-kavus",
+     "name": "گنبد کاووس",
+     "province": "گلستان",
+     "province_slug": "golestan",
+     "population_1395": 348744,
+     "population_shared": false,
+     "center": false,
+     "rank": 42
+    },
+    {
+     "slug": "khoy",
+     "name": "خوی",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": 348664,
+     "population_shared": false,
+     "center": false,
+     "rank": 43
+    },
+    {
+     "slug": "borujerd",
+     "name": "بروجرد",
+     "province": "لرستان",
+     "province_slug": "lorestan",
+     "population_1395": 326452,
+     "population_shared": false,
+     "center": false,
+     "rank": 44
+    },
+    {
+     "slug": "sirjan",
+     "name": "سیرجان",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 324103,
+     "population_shared": false,
+     "center": false,
+     "rank": 45
+    },
+    {
+     "slug": "marvdasht",
+     "name": "مرودشت",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 323434,
+     "population_shared": false,
+     "center": false,
+     "rank": 46
+    },
+    {
+     "slug": "khomeyni-shahr",
+     "name": "خمینی‌شهر",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 319727,
+     "population_shared": false,
+     "center": false,
+     "rank": 47
+    },
+    {
+     "slug": "najafabad",
+     "name": "نجف‌آباد",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 319205,
+     "population_shared": false,
+     "center": false,
+     "rank": 48
+    },
+    {
+     "slug": "qods",
+     "name": "قدس",
+     "province": "تهران",
+     "province_slug": "tehran",
+     "population_1395": 316636,
+     "population_shared": false,
+     "center": false,
+     "rank": 49
+    },
+    {
+     "slug": "rafsanjan",
+     "name": "رفسنجان",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 311214,
+     "population_shared": false,
+     "center": false,
+     "rank": 50
+    }
+   ]
+  },
+  {
+   "id": "w06",
+   "counties": [
+    {
+     "slug": "qaemshahr",
+     "name": "قائم‌شهر",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 309199,
+     "population_shared": false,
+     "center": false,
+     "rank": 51
+    },
+    {
+     "slug": "jiroft",
+     "name": "جیرفت",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 308858,
+     "population_shared": false,
+     "center": false,
+     "rank": 52
+    },
+    {
+     "slug": "sabzevar",
+     "name": "سبزوار",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 306310,
+     "population_shared": false,
+     "center": false,
+     "rank": 53
+    },
+    {
+     "slug": "boyer-ahmad",
+     "name": "بویراحمد",
+     "province": "کهگیلویه و بویراحمد",
+     "province_slug": "kohgiluyeh-boyer-ahmad",
+     "population_1395": 299885,
+     "population_shared": false,
+     "center": false,
+     "rank": 54
+    },
+    {
+     "slug": "abadan",
+     "name": "آبادان",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 298090,
+     "population_shared": false,
+     "center": false,
+     "rank": 55
+    },
+    {
+     "slug": "mahshahr",
+     "name": "ماهشهر",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 296271,
+     "population_shared": false,
+     "center": false,
+     "rank": 56
+    },
+    {
+     "slug": "robat-karim",
+     "name": "رباط‌کریم",
+     "province": "تهران",
+     "province_slug": "tehran",
+     "population_1395": 291516,
+     "population_shared": false,
+     "center": false,
+     "rank": 57
+    },
+    {
+     "slug": "malayer",
+     "name": "ملایر",
+     "province": "همدان",
+     "province_slug": "hamadan",
+     "population_1395": 288685,
+     "population_shared": false,
+     "center": false,
+     "rank": 58
+    },
+    {
+     "slug": "varamin",
+     "name": "ورامین",
+     "province": "تهران",
+     "province_slug": "tehran",
+     "population_1395": 283742,
+     "population_shared": false,
+     "center": false,
+     "rank": 59
+    },
+    {
+     "slug": "saveh",
+     "name": "ساوه",
+     "province": "مرکزی",
+     "province_slug": "markazi",
+     "population_1395": 283538,
+     "population_shared": false,
+     "center": false,
+     "rank": 60
+    }
+   ]
+  },
+  {
+   "id": "w07",
+   "counties": [
+    {
+     "slug": "chabahar",
+     "name": "چابهار",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": 283204,
+     "population_shared": false,
+     "center": false,
+     "rank": 61
+    },
+    {
+     "slug": "miandoab",
+     "name": "میاندوآب",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": 273949,
+     "population_shared": false,
+     "center": false,
+     "rank": 62
+    },
+    {
+     "slug": "fardis",
+     "name": "فردیس",
+     "province": "البرز",
+     "province_slug": "alborz",
+     "population_1395": 271829,
+     "population_shared": false,
+     "center": false,
+     "rank": 63
+    },
+    {
+     "slug": "qarchak",
+     "name": "قرچک",
+     "province": "تهران",
+     "province_slug": "tehran",
+     "population_1395": 269138,
+     "population_shared": false,
+     "center": false,
+     "rank": 64
+    },
+    {
+     "slug": "torbatjam",
+     "name": "تربت جام",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 267671,
+     "population_shared": false,
+     "center": false,
+     "rank": 65
+    },
+    {
+     "slug": "kazerun",
+     "name": "کازرون",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 266217,
+     "population_shared": false,
+     "center": false,
+     "rank": 66
+    },
+    {
+     "slug": "lenjan",
+     "name": "لنجان",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 262912,
+     "population_shared": false,
+     "center": false,
+     "rank": 67
+    },
+    {
+     "slug": "maragheh",
+     "name": "مراغه",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 262604,
+     "population_shared": false,
+     "center": false,
+     "rank": 68
+    },
+    {
+     "slug": "savojablogh",
+     "name": "ساوجبلاغ",
+     "province": "البرز",
+     "province_slug": "alborz",
+     "population_1395": 259973,
+     "population_shared": false,
+     "center": false,
+     "rank": 69
+    },
+    {
+     "slug": "minab",
+     "name": "میناب",
+     "province": "هرمزگان",
+     "province_slug": "hormozgan",
+     "population_1395": 259221,
+     "population_shared": false,
+     "center": false,
+     "rank": 70
+    }
+   ]
+  },
+  {
+   "id": "w08",
+   "counties": [
+    {
+     "slug": "iranshahr",
+     "name": "ایرانشهر",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": 254314,
+     "population_shared": false,
+     "center": false,
+     "rank": 71
+    },
+    {
+     "slug": "dashtestan",
+     "name": "دشتستان",
+     "province": "بوشهر",
+     "province_slug": "bushehr",
+     "population_1395": 252047,
+     "population_shared": false,
+     "center": false,
+     "rank": 72
+    },
+    {
+     "slug": "bukan",
+     "name": "بوکان",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": 251409,
+     "population_shared": false,
+     "center": false,
+     "rank": 73
+    },
+    {
+     "slug": "falavarjan",
+     "name": "فلاورجان",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 249814,
+     "population_shared": false,
+     "center": false,
+     "rank": 74
+    },
+    {
+     "slug": "marand",
+     "name": "مرند",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 244971,
+     "population_shared": false,
+     "center": false,
+     "rank": 75
+    },
+    {
+     "slug": "alborz-qazvin",
+     "name": "البرز",
+     "province": "قزوین",
+     "province_slug": "qazvin",
+     "population_1395": 242865,
+     "population_shared": false,
+     "center": false,
+     "rank": 76
+    },
+    {
+     "slug": "mahabad",
+     "name": "مهاباد",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": 236849,
+     "population_shared": false,
+     "center": false,
+     "rank": 77
+    },
+    {
+     "slug": "shahin-shahr-meymeh",
+     "name": "شاهین‌شهر",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 234667,
+     "population_shared": false,
+     "center": false,
+     "rank": 78
+    },
+    {
+     "slug": "jahrom",
+     "name": "جهرم",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 228532,
+     "population_shared": false,
+     "center": false,
+     "rank": 79
+    },
+    {
+     "slug": "bam",
+     "name": "بم",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 228241,
+     "population_shared": false,
+     "center": false,
+     "rank": 80
+    }
+   ]
+  },
+  {
+   "id": "w09",
+   "counties": [
+    {
+     "slug": "saqqez",
+     "name": "سقز",
+     "province": "کردستان",
+     "province_slug": "kurdistan",
+     "population_1395": 226451,
+     "population_shared": false,
+     "center": false,
+     "rank": 81
+    },
+    {
+     "slug": "torbat-heydarieh",
+     "name": "تربت حیدریه",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 224626,
+     "population_shared": false,
+     "center": false,
+     "rank": 82
+    },
+    {
+     "slug": "shahrud",
+     "name": "شاهرود",
+     "province": "سمنان",
+     "province_slug": "semnan",
+     "population_1395": 218628,
+     "population_shared": false,
+     "center": false,
+     "rank": 83
+    },
+    {
+     "slug": "larestan",
+     "name": "لارستان",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 213920,
+     "population_shared": false,
+     "center": false,
+     "rank": 84
+    },
+    {
+     "slug": "lordegan",
+     "name": "لردگان",
+     "province": "چهارمحال و بختیاری",
+     "province_slug": "chaharmahal-bakhtiari",
+     "population_1395": 209681,
+     "population_shared": false,
+     "center": false,
+     "rank": 85
+    },
+    {
+     "slug": "shush",
+     "name": "شوش",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 205720,
+     "population_shared": false,
+     "center": false,
+     "rank": 86
+    },
+    {
+     "slug": "fasa",
+     "name": "فسا",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 205187,
+     "population_shared": false,
+     "center": false,
+     "rank": 87
+    },
+    {
+     "slug": "darab",
+     "name": "داراب",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 201489,
+     "population_shared": false,
+     "center": false,
+     "rank": 88
+    },
+    {
+     "slug": "talesh",
+     "name": "تالش",
+     "province": "گیلان",
+     "province_slug": "gilan",
+     "population_1395": 200649,
+     "population_shared": false,
+     "center": false,
+     "rank": 89
+    },
+    {
+     "slug": "izeh",
+     "name": "ایذه",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 198871,
+     "population_shared": false,
+     "center": false,
+     "rank": 90
+    }
+   ]
+  },
+  {
+   "id": "w10",
+   "counties": [
+    {
+     "slug": "salmas",
+     "name": "سلماس",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": 196546,
+     "population_shared": false,
+     "center": false,
+     "rank": 91
+    },
+    {
+     "slug": "marivan",
+     "name": "مریوان",
+     "province": "کردستان",
+     "province_slug": "kurdistan",
+     "population_1395": 195263,
+     "population_shared": false,
+     "center": false,
+     "rank": 92
+    },
+    {
+     "slug": "shushtar",
+     "name": "شوشتر",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 192028,
+     "population_shared": false,
+     "center": false,
+     "rank": 93
+    },
+    {
+     "slug": "saravan",
+     "name": "سراوان",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": 191661,
+     "population_shared": false,
+     "center": false,
+     "rank": 94
+    },
+    {
+     "slug": "sarbaz",
+     "name": "سرباز",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": 186165,
+     "population_shared": false,
+     "center": false,
+     "rank": 95
+    },
+    {
+     "slug": "mianeh",
+     "name": "میانه",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 182848,
+     "population_shared": false,
+     "center": false,
+     "rank": 96
+    },
+    {
+     "slug": "behbahan",
+     "name": "بهبهان",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 180593,
+     "population_shared": false,
+     "center": false,
+     "rank": 97
+    },
+    {
+     "slug": "nahavand",
+     "name": "نهاوند",
+     "province": "همدان",
+     "province_slug": "hamadan",
+     "population_1395": 178787,
+     "population_shared": false,
+     "center": false,
+     "rank": 98
+    },
+    {
+     "slug": "parsabad",
+     "name": "پارس‌آباد",
+     "province": "اردبیل",
+     "province_slug": "ardabil",
+     "population_1395": 177601,
+     "population_shared": false,
+     "center": false,
+     "rank": 99
+    },
+    {
+     "slug": "dorud",
+     "name": "دورود",
+     "province": "لرستان",
+     "province_slug": "lorestan",
+     "population_1395": 174508,
+     "population_shared": false,
+     "center": false,
+     "rank": 100
+    }
+   ]
+  },
+  {
+   "id": "w11",
+   "counties": [
+    {
+     "slug": "quchan",
+     "name": "قوچان",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 174495,
+     "population_shared": false,
+     "center": false,
+     "rank": 101
+    },
+    {
+     "slug": "khash",
+     "name": "خاش",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": 173821,
+     "population_shared": false,
+     "center": false,
+     "rank": 102
+    },
+    {
+     "slug": "takestan",
+     "name": "تاکستان",
+     "province": "قزوین",
+     "province_slug": "qazvin",
+     "population_1395": 172636,
+     "population_shared": false,
+     "center": false,
+     "rank": 103
+    },
+    {
+     "slug": "andimeshk",
+     "name": "اندیمشک",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 171412,
+     "population_shared": false,
+     "center": false,
+     "rank": 104
+    },
+    {
+     "slug": "khorramshahr",
+     "name": "خرمشهر",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 170976,
+     "population_shared": false,
+     "center": false,
+     "rank": 105
+    },
+    {
+     "slug": "pardis",
+     "name": "پردیس",
+     "province": "تهران",
+     "province_slug": "tehran",
+     "population_1395": 169060,
+     "population_shared": false,
+     "center": false,
+     "rank": 106
+    },
+    {
+     "slug": "behshahr",
+     "name": "بهشهر",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 168769,
+     "population_shared": false,
+     "center": false,
+     "rank": 107
+    },
+    {
+     "slug": "kashmar",
+     "name": "کاشمر",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 168664,
+     "population_shared": false,
+     "center": false,
+     "rank": 108
+    },
+    {
+     "slug": "lahijan",
+     "name": "لاهیجان",
+     "province": "گیلان",
+     "province_slug": "gilan",
+     "population_1395": 167544,
+     "population_shared": false,
+     "center": false,
+     "rank": 109
+    },
+    {
+     "slug": "kuhdasht",
+     "name": "کوهدشت",
+     "province": "لرستان",
+     "province_slug": "lorestan",
+     "population_1395": 166658,
+     "population_shared": false,
+     "center": false,
+     "rank": 110
+    }
+   ]
+  },
+  {
+   "id": "w12",
+   "counties": [
+    {
+     "slug": "tonekabon",
+     "name": "تنکابن",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 166132,
+     "population_shared": false,
+     "center": false,
+     "rank": 111
+    },
+    {
+     "slug": "zabol",
+     "name": "زابل",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": 165666,
+     "population_shared": false,
+     "center": false,
+     "rank": 112
+    },
+    {
+     "slug": "khodabandeh",
+     "name": "خدابنده",
+     "province": "زنجان",
+     "province_slug": "zanjan",
+     "population_1395": 164493,
+     "population_shared": false,
+     "center": false,
+     "rank": 113
+    },
+    {
+     "slug": "shahreza",
+     "name": "شهرضا",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 159797,
+     "population_shared": false,
+     "center": false,
+     "rank": 114
+    },
+    {
+     "slug": "bandar-lengeh",
+     "name": "لنگه",
+     "province": "هرمزگان",
+     "province_slug": "hormozgan",
+     "population_1395": 159358,
+     "population_shared": false,
+     "center": false,
+     "rank": 115
+    },
+    {
+     "slug": "baneh",
+     "name": "بانه",
+     "province": "کردستان",
+     "province_slug": "kurdistan",
+     "population_1395": 158690,
+     "population_shared": false,
+     "center": false,
+     "rank": 116
+    },
+    {
+     "slug": "osku",
+     "name": "اسکو",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 158270,
+     "population_shared": false,
+     "center": false,
+     "rank": 117
+    },
+    {
+     "slug": "chenaran",
+     "name": "چناران",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 155013,
+     "population_shared": false,
+     "center": false,
+     "rank": 118
+    },
+    {
+     "slug": "ahar",
+     "name": "اهر",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 154530,
+     "population_shared": false,
+     "center": false,
+     "rank": 119
+    },
+    {
+     "slug": "nazarabad",
+     "name": "نظرآباد",
+     "province": "البرز",
+     "province_slug": "alborz",
+     "population_1395": 152437,
+     "population_shared": false,
+     "center": false,
+     "rank": 120
+    }
+   ]
+  },
+  {
+   "id": "w13",
+   "counties": [
+    {
+     "slug": "abhar",
+     "name": "ابهر",
+     "province": "زنجان",
+     "province_slug": "zanjan",
+     "population_1395": 151528,
+     "population_shared": false,
+     "center": false,
+     "rank": 121
+    },
+    {
+     "slug": "mobarakeh",
+     "name": "مبارکه",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 150441,
+     "population_shared": false,
+     "center": false,
+     "rank": 122
+    },
+    {
+     "slug": "meshgin-shahr",
+     "name": "مشگین‌شهر",
+     "province": "اردبیل",
+     "province_slug": "ardabil",
+     "population_1395": 149941,
+     "population_shared": false,
+     "center": false,
+     "rank": 123
+    },
+    {
+     "slug": "qeshm",
+     "name": "قشم",
+     "province": "هرمزگان",
+     "province_slug": "hormozgan",
+     "population_1395": 148993,
+     "population_shared": false,
+     "center": false,
+     "rank": 124
+    },
+    {
+     "slug": "rudsar",
+     "name": "رودسر",
+     "province": "گیلان",
+     "province_slug": "gilan",
+     "population_1395": 147399,
+     "population_shared": false,
+     "center": false,
+     "rank": 125
+    },
+    {
+     "slug": "shirvan",
+     "name": "شیروان",
+     "province": "خراسان شمالی",
+     "province_slug": "north-khorasan",
+     "population_1395": 146140,
+     "population_shared": false,
+     "center": false,
+     "rank": 126
+    },
+    {
+     "slug": "delfan",
+     "name": "دلفان",
+     "province": "لرستان",
+     "province_slug": "lorestan",
+     "population_1395": 143973,
+     "population_shared": false,
+     "center": false,
+     "rank": 127
+    },
+    {
+     "slug": "nik-shahr",
+     "name": "نیک‌شهر",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": 141894,
+     "population_shared": false,
+     "center": false,
+     "rank": 128
+    },
+    {
+     "slug": "eslamabad-e-gharb",
+     "name": "اسلام‌آباد غرب",
+     "province": "کرمانشاه",
+     "province_slug": "kermanshah",
+     "population_1395": 140876,
+     "population_shared": false,
+     "center": false,
+     "rank": 129
+    },
+    {
+     "slug": "aliabad",
+     "name": "علی‌آباد کتول",
+     "province": "گلستان",
+     "province_slug": "golestan",
+     "population_1395": 140709,
+     "population_shared": false,
+     "center": false,
+     "rank": 130
+    }
+   ]
+  },
+  {
+   "id": "w14",
+   "counties": [
+    {
+     "slug": "langarud",
+     "name": "لنگرود",
+     "province": "گیلان",
+     "province_slug": "gilan",
+     "population_1395": 140686,
+     "population_shared": false,
+     "center": false,
+     "rank": 131
+    },
+    {
+     "slug": "ghorveh",
+     "name": "قروه",
+     "province": "کردستان",
+     "province_slug": "kurdistan",
+     "population_1395": 140192,
+     "population_shared": false,
+     "center": false,
+     "rank": 132
+    },
+    {
+     "slug": "bandar-e-anzali",
+     "name": "انزلی",
+     "province": "گیلان",
+     "province_slug": "gilan",
+     "population_1395": 139016,
+     "population_shared": false,
+     "center": false,
+     "rank": 133
+    },
+    {
+     "slug": "khaf",
+     "name": "خواف",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 138972,
+     "population_shared": false,
+     "center": false,
+     "rank": 134
+    },
+    {
+     "slug": "nowshahr",
+     "name": "نوشهر",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 138913,
+     "population_shared": false,
+     "center": false,
+     "rank": 135
+    },
+    {
+     "slug": "piranshahr",
+     "name": "پیرانشهر",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": 138864,
+     "population_shared": false,
+     "center": false,
+     "rank": 136
+    },
+    {
+     "slug": "shadegan",
+     "name": "شادگان",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 138480,
+     "population_shared": false,
+     "center": false,
+     "rank": 137
+    },
+    {
+     "slug": "zarand",
+     "name": "زرند",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 138133,
+     "population_shared": false,
+     "center": false,
+     "rank": 138
+    },
+    {
+     "slug": "aligudarz",
+     "name": "الیگودرز",
+     "province": "لرستان",
+     "province_slug": "lorestan",
+     "population_1395": 137534,
+     "population_shared": false,
+     "center": false,
+     "rank": 139
+    },
+    {
+     "slug": "shabestar",
+     "name": "شبستر",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 135421,
+     "population_shared": false,
+     "center": false,
+     "rank": 140
+    }
+   ]
+  },
+  {
+   "id": "w15",
+   "counties": [
+    {
+     "slug": "babolsar",
+     "name": "بابلسر",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 135191,
+     "population_shared": false,
+     "center": false,
+     "rank": 141
+    },
+    {
+     "slug": "bonab",
+     "name": "بناب",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 134892,
+     "population_shared": false,
+     "center": false,
+     "rank": 142
+    },
+    {
+     "slug": "aqqala",
+     "name": "آق‌قلا",
+     "province": "گلستان",
+     "province_slug": "golestan",
+     "population_1395": 132733,
+     "population_shared": false,
+     "center": false,
+     "rank": 143
+    },
+    {
+     "slug": "kohgiluyeh",
+     "name": "کهگیلویه",
+     "province": "کهگیلویه و بویراحمد",
+     "province_slug": "kohgiluyeh-boyer-ahmad",
+     "population_1395": 131351,
+     "population_shared": false,
+     "center": false,
+     "rank": 144
+    },
+    {
+     "slug": "naqadeh",
+     "name": "نقده",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": 127671,
+     "population_shared": false,
+     "center": false,
+     "rank": 145
+    },
+    {
+     "slug": "kabutarahang",
+     "name": "کبودرآهنگ",
+     "province": "همدان",
+     "province_slug": "hamadan",
+     "population_1395": 126062,
+     "population_shared": false,
+     "center": false,
+     "rank": 146
+    },
+    {
+     "slug": "damavand",
+     "name": "دماوند",
+     "province": "تهران",
+     "province_slug": "tehran",
+     "population_1395": 125480,
+     "population_shared": false,
+     "center": false,
+     "rank": 147
+    },
+    {
+     "slug": "sarab",
+     "name": "سراب",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 125341,
+     "population_shared": false,
+     "center": false,
+     "rank": 148
+    },
+    {
+     "slug": "sowme-eh-sara",
+     "name": "صومعه‌سرا",
+     "province": "گیلان",
+     "province_slug": "gilan",
+     "population_1395": 125074,
+     "population_shared": false,
+     "center": false,
+     "rank": 149
+    },
+    {
+     "slug": "rudan",
+     "name": "رودان",
+     "province": "هرمزگان",
+     "province_slug": "hormozgan",
+     "population_1395": 124522,
+     "population_shared": false,
+     "center": false,
+     "rank": 150
+    }
+   ]
+  },
+  {
+   "id": "w16",
+   "counties": [
+    {
+     "slug": "gachsaran",
+     "name": "گچساران",
+     "province": "کهگیلویه و بویراحمد",
+     "province_slug": "kohgiluyeh-boyer-ahmad",
+     "population_1395": 124096,
+     "population_shared": false,
+     "center": false,
+     "rank": 151
+    },
+    {
+     "slug": "buin-zahra",
+     "name": "بوئین‌زهرا",
+     "province": "قزوین",
+     "province_slug": "qazvin",
+     "population_1395": 122994,
+     "population_shared": false,
+     "center": false,
+     "rank": 152
+    },
+    {
+     "slug": "borujen",
+     "name": "بروجن",
+     "province": "چهارمحال و بختیاری",
+     "province_slug": "chaharmahal-bakhtiari",
+     "population_1395": 122483,
+     "population_shared": false,
+     "center": false,
+     "rank": 153
+    },
+    {
+     "slug": "borkhar",
+     "name": "برخوار",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 122419,
+     "population_shared": false,
+     "center": false,
+     "rank": 154
+    },
+    {
+     "slug": "nur",
+     "name": "نور",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 121531,
+     "population_shared": false,
+     "center": false,
+     "rank": 155
+    },
+    {
+     "slug": "firuzabad",
+     "name": "فیروزآباد",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 121417,
+     "population_shared": false,
+     "center": false,
+     "rank": 156
+    },
+    {
+     "slug": "esfarayen",
+     "name": "اسفراین",
+     "province": "خراسان شمالی",
+     "province_slug": "north-khorasan",
+     "population_1395": 120513,
+     "population_shared": false,
+     "center": false,
+     "rank": 157
+    },
+    {
+     "slug": "neka",
+     "name": "نکا",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 119511,
+     "population_shared": false,
+     "center": false,
+     "rank": 158
+    },
+    {
+     "slug": "bahar",
+     "name": "بهار",
+     "province": "همدان",
+     "province_slug": "hamadan",
+     "population_1395": 119082,
+     "population_shared": false,
+     "center": false,
+     "rank": 159
+    },
+    {
+     "slug": "sardasht",
+     "name": "سردشت",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": 118849,
+     "population_shared": false,
+     "center": false,
+     "rank": 160
+    }
+   ]
+  },
+  {
+   "id": "w17",
+   "counties": [
+    {
+     "slug": "shazand",
+     "name": "شازند",
+     "province": "مرکزی",
+     "province_slug": "markazi",
+     "population_1395": 117571,
+     "population_shared": false,
+     "center": false,
+     "rank": 161
+    },
+    {
+     "slug": "taybad",
+     "name": "تایباد",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 117564,
+     "population_shared": false,
+     "center": false,
+     "rank": 162
+    },
+    {
+     "slug": "mamasani",
+     "name": "ممسنی",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 117527,
+     "population_shared": false,
+     "center": false,
+     "rank": 163
+    },
+    {
+     "slug": "kalaleh",
+     "name": "کلاله",
+     "province": "گلستان",
+     "province_slug": "golestan",
+     "population_1395": 117319,
+     "population_shared": false,
+     "center": false,
+     "rank": 164
+    },
+    {
+     "slug": "chalus",
+     "name": "چالوس",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 116542,
+     "population_shared": false,
+     "center": false,
+     "rank": 165
+    },
+    {
+     "slug": "qayenat",
+     "name": "قائنات",
+     "province": "خراسان جنوبی",
+     "province_slug": "south-khorasan",
+     "population_1395": 116181,
+     "population_shared": false,
+     "center": false,
+     "rank": 166
+    },
+    {
+     "slug": "ramhormoz",
+     "name": "رامهرمز",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 113776,
+     "population_shared": false,
+     "center": false,
+     "rank": 167
+    },
+    {
+     "slug": "masjed-soleyman",
+     "name": "مسجدسلیمان",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 113419,
+     "population_shared": false,
+     "center": false,
+     "rank": 168
+    },
+    {
+     "slug": "neyriz",
+     "name": "نی‌ریز",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 113291,
+     "population_shared": false,
+     "center": false,
+     "rank": 169
+    },
+    {
+     "slug": "malekan",
+     "name": "ملکان",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 111319,
+     "population_shared": false,
+     "center": false,
+     "rank": 170
+    }
+   ]
+  },
+  {
+   "id": "w18",
+   "counties": [
+    {
+     "slug": "azarshahr",
+     "name": "آذرشهر",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 110311,
+     "population_shared": false,
+     "center": false,
+     "rank": 171
+    },
+    {
+     "slug": "astaneh-ye-ashrafiyeh",
+     "name": "آستانه اشرفیه",
+     "province": "گیلان",
+     "province_slug": "gilan",
+     "population_1395": 108130,
+     "population_shared": false,
+     "center": false,
+     "rank": 172
+    },
+    {
+     "slug": "dasht-azadegan",
+     "name": "دشت آزادگان",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 107989,
+     "population_shared": false,
+     "center": false,
+     "rank": 173
+    },
+    {
+     "slug": "kangan",
+     "name": "کنگان",
+     "province": "بوشهر",
+     "province_slug": "bushehr",
+     "population_1395": 107801,
+     "population_shared": false,
+     "center": false,
+     "rank": 174
+    },
+    {
+     "slug": "razan",
+     "name": "رزن",
+     "province": "همدان",
+     "province_slug": "hamadan",
+     "population_1395": 107587,
+     "population_shared": false,
+     "center": false,
+     "rank": 175
+    },
+    {
+     "slug": "rudbar-e-jonubi",
+     "name": "رودبار جنوب",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 105992,
+     "population_shared": false,
+     "center": false,
+     "rank": 176
+    },
+    {
+     "slug": "karun",
+     "name": "کارون",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 105872,
+     "population_shared": false,
+     "center": false,
+     "rank": 177
+    },
+    {
+     "slug": "bagh-e-malek",
+     "name": "باغملک",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 105384,
+     "population_shared": false,
+     "center": false,
+     "rank": 178
+    },
+    {
+     "slug": "khomeyn",
+     "name": "خمین",
+     "province": "مرکزی",
+     "province_slug": "markazi",
+     "population_1395": 105017,
+     "population_shared": false,
+     "center": false,
+     "rank": 179
+    },
+    {
+     "slug": "shahr-e-babak",
+     "name": "شهربابک",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 103975,
+     "population_shared": false,
+     "center": false,
+     "rank": 180
+    }
+   ]
+  },
+  {
+   "id": "w19",
+   "counties": [
+    {
+     "slug": "aran-bidgol",
+     "name": "آران و بیدگل",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 103517,
+     "population_shared": false,
+     "center": false,
+     "rank": 181
+    },
+    {
+     "slug": "kamyaran",
+     "name": "کامیاران",
+     "province": "کردستان",
+     "province_slug": "kurdistan",
+     "population_1395": 102856,
+     "population_shared": false,
+     "center": false,
+     "rank": 182
+    },
+    {
+     "slug": "ganaveh",
+     "name": "گناوه",
+     "province": "بوشهر",
+     "province_slug": "bushehr",
+     "population_1395": 102484,
+     "population_shared": false,
+     "center": false,
+     "rank": 183
+    },
+    {
+     "slug": "maneh",
+     "name": "مانه",
+     "province": "خراسان شمالی",
+     "province_slug": "north-khorasan",
+     "population_1395": 101727,
+     "population_shared": true,
+     "center": false,
+     "rank": 184
+    },
+    {
+     "slug": "samalqan",
+     "name": "سملقان",
+     "province": "خراسان شمالی",
+     "province_slug": "north-khorasan",
+     "population_1395": 101727,
+     "population_shared": true,
+     "center": false,
+     "rank": 185
+    },
+    {
+     "slug": "tuyserkan",
+     "name": "تویسرکان",
+     "province": "همدان",
+     "province_slug": "hamadan",
+     "population_1395": 101666,
+     "population_shared": false,
+     "center": false,
+     "rank": 186
+    },
+    {
+     "slug": "asadabad",
+     "name": "اسدآباد",
+     "province": "همدان",
+     "province_slug": "hamadan",
+     "population_1395": 100901,
+     "population_shared": false,
+     "center": false,
+     "rank": 187
+    },
+    {
+     "slug": "abadeh",
+     "name": "آباده",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 100831,
+     "population_shared": false,
+     "center": false,
+     "rank": 188
+    },
+    {
+     "slug": "meybod",
+     "name": "میبد",
+     "province": "یزد",
+     "province_slug": "yazd",
+     "population_1395": 99727,
+     "population_shared": false,
+     "center": false,
+     "rank": 189
+    },
+    {
+     "slug": "fariman",
+     "name": "فریمان",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 99001,
+     "population_shared": false,
+     "center": false,
+     "rank": 190
+    }
+   ]
+  },
+  {
+   "id": "w20",
+   "counties": [
+    {
+     "slug": "mahmudabad",
+     "name": "محمودآباد",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 98407,
+     "population_shared": false,
+     "center": false,
+     "rank": 191
+    },
+    {
+     "slug": "konarak",
+     "name": "کنارک",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": 98212,
+     "population_shared": false,
+     "center": false,
+     "rank": 192
+    },
+    {
+     "slug": "ardakan",
+     "name": "اردکان",
+     "province": "یزد",
+     "province_slug": "yazd",
+     "population_1395": 97960,
+     "population_shared": false,
+     "center": false,
+     "rank": 193
+    },
+    {
+     "slug": "sarakhs",
+     "name": "سرخس",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 97519,
+     "population_shared": false,
+     "center": false,
+     "rank": 194
+    },
+    {
+     "slug": "azadshahr",
+     "name": "آزادشهر",
+     "province": "گلستان",
+     "province_slug": "golestan",
+     "population_1395": 96803,
+     "population_shared": false,
+     "center": false,
+     "rank": 195
+    },
+    {
+     "slug": "bavi",
+     "name": "باوی",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 96484,
+     "population_shared": false,
+     "center": false,
+     "rank": 196
+    },
+    {
+     "slug": "kahnuj",
+     "name": "کهنوج",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 95848,
+     "population_shared": false,
+     "center": false,
+     "rank": 197
+    },
+    {
+     "slug": "farsan",
+     "name": "فارسان",
+     "province": "چهارمحال و بختیاری",
+     "province_slug": "chaharmahal-bakhtiari",
+     "population_1395": 95286,
+     "population_shared": false,
+     "center": false,
+     "rank": 198
+    },
+    {
+     "slug": "bostanabad",
+     "name": "بستان‌آباد",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 94769,
+     "population_shared": false,
+     "center": false,
+     "rank": 199
+    },
+    {
+     "slug": "maku",
+     "name": "ماکو",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": 94751,
+     "population_shared": false,
+     "center": false,
+     "rank": 200
+    }
+   ]
+  },
+  {
+   "id": "w21",
+   "counties": [
+    {
+     "slug": "rudbar",
+     "name": "رودبار",
+     "province": "گیلان",
+     "province_slug": "gilan",
+     "population_1395": 94720,
+     "population_shared": false,
+     "center": false,
+     "rank": 201
+    },
+    {
+     "slug": "abyek",
+     "name": "آبیک",
+     "province": "قزوین",
+     "province_slug": "qazvin",
+     "population_1395": 94536,
+     "population_shared": false,
+     "center": false,
+     "rank": 202
+    },
+    {
+     "slug": "damghan",
+     "name": "دامغان",
+     "province": "سمنان",
+     "province_slug": "semnan",
+     "population_1395": 94190,
+     "population_shared": false,
+     "center": false,
+     "rank": 203
+    },
+    {
+     "slug": "eqlid",
+     "name": "اقلید",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 93763,
+     "population_shared": false,
+     "center": false,
+     "rank": 204
+    },
+    {
+     "slug": "shahin-dezh",
+     "name": "شاهین‌دژ",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": 92456,
+     "population_shared": false,
+     "center": false,
+     "rank": 205
+    },
+    {
+     "slug": "omidiyeh",
+     "name": "امیدیه",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 92335,
+     "population_shared": false,
+     "center": false,
+     "rank": 206
+    },
+    {
+     "slug": "fuman",
+     "name": "فومن",
+     "province": "گیلان",
+     "province_slug": "gilan",
+     "population_1395": 92310,
+     "population_shared": false,
+     "center": false,
+     "rank": 207
+    },
+    {
+     "slug": "lamerd",
+     "name": "لامرد",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 91782,
+     "population_shared": false,
+     "center": false,
+     "rank": 208
+    },
+    {
+     "slug": "astara",
+     "name": "آستارا",
+     "province": "گیلان",
+     "province_slug": "gilan",
+     "population_1395": 91257,
+     "population_shared": false,
+     "center": false,
+     "rank": 209
+    },
+    {
+     "slug": "sepidan",
+     "name": "سپیدان",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 91049,
+     "population_shared": false,
+     "center": false,
+     "rank": 210
+    }
+   ]
+  },
+  {
+   "id": "w22",
+   "counties": [
+    {
+     "slug": "golpayegan",
+     "name": "گلپایگان",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 90086,
+     "population_shared": false,
+     "center": false,
+     "rank": 211
+    },
+    {
+     "slug": "bijar",
+     "name": "بیجار",
+     "province": "کردستان",
+     "province_slug": "kurdistan",
+     "population_1395": 89162,
+     "population_shared": false,
+     "center": false,
+     "rank": 212
+    },
+    {
+     "slug": "gonabad",
+     "name": "گناباد",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 88753,
+     "population_shared": false,
+     "center": false,
+     "rank": 213
+    },
+    {
+     "slug": "rigan",
+     "name": "ریگان",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 88410,
+     "population_shared": false,
+     "center": false,
+     "rank": 214
+    },
+    {
+     "slug": "khalkhal",
+     "name": "خلخال",
+     "province": "اردبیل",
+     "province_slug": "ardabil",
+     "population_1395": 86731,
+     "population_shared": false,
+     "center": false,
+     "rank": 215
+    },
+    {
+     "slug": "pishva",
+     "name": "پیشوا",
+     "province": "تهران",
+     "province_slug": "tehran",
+     "population_1395": 86601,
+     "population_shared": false,
+     "center": false,
+     "rank": 216
+    },
+    {
+     "slug": "khormoj",
+     "name": "دشتی",
+     "province": "بوشهر",
+     "province_slug": "bushehr",
+     "population_1395": 86319,
+     "population_shared": false,
+     "center": false,
+     "rank": 217
+    },
+    {
+     "slug": "ramian",
+     "name": "رامیان",
+     "province": "گلستان",
+     "province_slug": "golestan",
+     "population_1395": 86210,
+     "population_shared": false,
+     "center": false,
+     "rank": 218
+    },
+    {
+     "slug": "sarpol-e-zahab",
+     "name": "سرپل ذهاب",
+     "province": "کرمانشاه",
+     "province_slug": "kermanshah",
+     "population_1395": 85342,
+     "population_shared": false,
+     "center": false,
+     "rank": 219
+    },
+    {
+     "slug": "sib-va-suran",
+     "name": "سیب و سوران",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": 85095,
+     "population_shared": false,
+     "center": false,
+     "rank": 220
+    }
+   ]
+  },
+  {
+   "id": "w23",
+   "counties": [
+    {
+     "slug": "baft",
+     "name": "بافت",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 84103,
+     "population_shared": false,
+     "center": false,
+     "rank": 221
+    },
+    {
+     "slug": "kavar",
+     "name": "کوار",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 83883,
+     "population_shared": false,
+     "center": false,
+     "rank": 222
+    },
+    {
+     "slug": "anbarabad",
+     "name": "عنبرآباد",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 82438,
+     "population_shared": false,
+     "center": false,
+     "rank": 223
+    },
+    {
+     "slug": "bardsir",
+     "name": "بردسیر",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 81983,
+     "population_shared": false,
+     "center": false,
+     "rank": 224
+    },
+    {
+     "slug": "sonqor",
+     "name": "سنقر",
+     "province": "کرمانشاه",
+     "province_slug": "kermanshah",
+     "population_1395": 81661,
+     "population_shared": false,
+     "center": false,
+     "rank": 225
+    },
+    {
+     "slug": "takab",
+     "name": "تکاب",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": 80556,
+     "population_shared": false,
+     "center": false,
+     "rank": 226
+    },
+    {
+     "slug": "bastak",
+     "name": "بستک",
+     "province": "هرمزگان",
+     "province_slug": "hormozgan",
+     "population_1395": 80492,
+     "population_shared": false,
+     "center": false,
+     "rank": 227
+    },
+    {
+     "slug": "divandarreh",
+     "name": "دیواندره",
+     "province": "کردستان",
+     "province_slug": "kurdistan",
+     "population_1395": 80040,
+     "population_shared": false,
+     "center": false,
+     "rank": 228
+    },
+    {
+     "slug": "torkaman",
+     "name": "ترکمن",
+     "province": "گلستان",
+     "province_slug": "golestan",
+     "population_1395": 79978,
+     "population_shared": false,
+     "center": false,
+     "rank": 229
+    },
+    {
+     "slug": "harsin",
+     "name": "هرسین",
+     "province": "کرمانشاه",
+     "province_slug": "kermanshah",
+     "population_1395": 78350,
+     "population_shared": false,
+     "center": false,
+     "rank": 230
+    }
+   ]
+  },
+  {
+   "id": "w24",
+   "counties": [
+    {
+     "slug": "joybar",
+     "name": "جویبار",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 77576,
+     "population_shared": false,
+     "center": false,
+     "rank": 231
+    },
+    {
+     "slug": "garmsar",
+     "name": "گرمسار",
+     "province": "سمنان",
+     "province_slug": "semnan",
+     "population_1395": 77421,
+     "population_shared": false,
+     "center": false,
+     "rank": 232
+    },
+    {
+     "slug": "germi",
+     "name": "گرمی",
+     "province": "اردبیل",
+     "province_slug": "ardabil",
+     "population_1395": 76901,
+     "population_shared": false,
+     "center": false,
+     "rank": 233
+    },
+    {
+     "slug": "ahram",
+     "name": "تنگستان",
+     "province": "بوشهر",
+     "province_slug": "bushehr",
+     "population_1395": 76706,
+     "population_shared": false,
+     "center": false,
+     "rank": 234
+    },
+    {
+     "slug": "qaleh-ganj",
+     "name": "قلعه‌گنج",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 76495,
+     "population_shared": false,
+     "center": false,
+     "rank": 235
+    },
+    {
+     "slug": "kangavar",
+     "name": "کنگاور",
+     "province": "کرمانشاه",
+     "province_slug": "kermanshah",
+     "population_1395": 76216,
+     "population_shared": false,
+     "center": false,
+     "rank": 236
+    },
+    {
+     "slug": "bardaskan",
+     "name": "بردسکن",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 75631,
+     "population_shared": false,
+     "center": false,
+     "rank": 237
+    },
+    {
+     "slug": "selseleh",
+     "name": "سلسله",
+     "province": "لرستان",
+     "province_slug": "lorestan",
+     "population_1395": 75559,
+     "population_shared": false,
+     "center": false,
+     "rank": 238
+    },
+    {
+     "slug": "minudasht",
+     "name": "مینودشت",
+     "province": "گلستان",
+     "province_slug": "golestan",
+     "population_1395": 75483,
+     "population_shared": false,
+     "center": false,
+     "rank": 239
+    },
+    {
+     "slug": "javanrud",
+     "name": "جوانرود",
+     "province": "کرمانشاه",
+     "province_slug": "kermanshah",
+     "population_1395": 75169,
+     "population_shared": false,
+     "center": false,
+     "rank": 240
+    }
+   ]
+  },
+  {
+   "id": "w25",
+   "counties": [
+    {
+     "slug": "azna",
+     "name": "ازنا",
+     "province": "لرستان",
+     "province_slug": "lorestan",
+     "population_1395": 74936,
+     "population_shared": false,
+     "center": false,
+     "rank": 241
+    },
+    {
+     "slug": "zehak",
+     "name": "زهک",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": 74896,
+     "population_shared": false,
+     "center": false,
+     "rank": 242
+    },
+    {
+     "slug": "ramsar",
+     "name": "رامسر",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 74179,
+     "population_shared": false,
+     "center": false,
+     "rank": 243
+    },
+    {
+     "slug": "semirom",
+     "name": "سمیرم",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 74109,
+     "population_shared": false,
+     "center": false,
+     "rank": 244
+    },
+    {
+     "slug": "asaluyeh",
+     "name": "عسلویه",
+     "province": "بوشهر",
+     "province_slug": "bushehr",
+     "population_1395": 73958,
+     "population_shared": false,
+     "center": false,
+     "rank": 245
+    },
+    {
+     "slug": "oshnavieh",
+     "name": "اشنویه",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": 73886,
+     "population_shared": false,
+     "center": false,
+     "rank": 246
+    },
+    {
+     "slug": "pol-e-dokhtar",
+     "name": "پلدختر",
+     "province": "لرستان",
+     "province_slug": "lorestan",
+     "population_1395": 73744,
+     "population_shared": false,
+     "center": false,
+     "rank": 247
+    },
+    {
+     "slug": "zarrin-dasht",
+     "name": "زرین‌دشت",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 73199,
+     "population_shared": false,
+     "center": false,
+     "rank": 248
+    },
+    {
+     "slug": "tabas",
+     "name": "طبس",
+     "province": "خراسان جنوبی",
+     "province_slug": "south-khorasan",
+     "population_1395": 72617,
+     "population_shared": false,
+     "center": false,
+     "rank": 249
+    },
+    {
+     "slug": "dargaz",
+     "name": "درگز",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 72355,
+     "population_shared": false,
+     "center": false,
+     "rank": 250
+    }
+   ]
+  },
+  {
+   "id": "w26",
+   "counties": [
+    {
+     "slug": "tiran-karvan",
+     "name": "تیران و کرون",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 71575,
+     "population_shared": false,
+     "center": false,
+     "rank": 251
+    },
+    {
+     "slug": "kordkuy",
+     "name": "کردکوی",
+     "province": "گلستان",
+     "province_slug": "golestan",
+     "population_1395": 71270,
+     "population_shared": false,
+     "center": false,
+     "rank": 252
+    },
+    {
+     "slug": "qir-va-karzin",
+     "name": "قیر و کارزین",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 71203,
+     "population_shared": false,
+     "center": false,
+     "rank": 253
+    },
+    {
+     "slug": "ajabshir",
+     "name": "عجب‌شیر",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 70852,
+     "population_shared": false,
+     "center": false,
+     "rank": 254
+    },
+    {
+     "slug": "sahneh",
+     "name": "صحنه",
+     "province": "کرمانشاه",
+     "province_slug": "kermanshah",
+     "population_1395": 70757,
+     "population_shared": false,
+     "center": false,
+     "rank": 255
+    },
+    {
+     "slug": "mehrestan",
+     "name": "مهرستان",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": 70579,
+     "population_shared": false,
+     "center": false,
+     "rank": 256
+    },
+    {
+     "slug": "jam",
+     "name": "جم",
+     "province": "بوشهر",
+     "province_slug": "bushehr",
+     "population_1395": 70051,
+     "population_shared": false,
+     "center": false,
+     "rank": 257
+    },
+    {
+     "slug": "rezvanshahr",
+     "name": "رضوانشهر",
+     "province": "گیلان",
+     "province_slug": "gilan",
+     "population_1395": 69865,
+     "population_shared": false,
+     "center": false,
+     "rank": 258
+    },
+    {
+     "slug": "binalud",
+     "name": "بینالود",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 69640,
+     "population_shared": false,
+     "center": false,
+     "rank": 259
+    },
+    {
+     "slug": "hajjiabad",
+     "name": "حاجی‌آباد",
+     "province": "هرمزگان",
+     "province_slug": "hormozgan",
+     "population_1395": 69625,
+     "population_shared": false,
+     "center": false,
+     "rank": 260
+    }
+   ]
+  },
+  {
+   "id": "w27",
+   "counties": [
+    {
+     "slug": "heris",
+     "name": "هریس",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 69093,
+     "population_shared": false,
+     "center": false,
+     "rank": 261
+    },
+    {
+     "slug": "estahban",
+     "name": "استهبان",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 68850,
+     "population_shared": false,
+     "center": false,
+     "rank": 262
+    },
+    {
+     "slug": "gomishan",
+     "name": "گمیشان",
+     "province": "گلستان",
+     "province_slug": "golestan",
+     "population_1395": 68773,
+     "population_shared": false,
+     "center": false,
+     "rank": 263
+    },
+    {
+     "slug": "kharadere",
+     "name": "خرمدره",
+     "province": "زنجان",
+     "province_slug": "zanjan",
+     "population_1395": 67951,
+     "population_shared": false,
+     "center": false,
+     "rank": 264
+    },
+    {
+     "slug": "dalgan",
+     "name": "دلگان",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": 67857,
+     "population_shared": false,
+     "center": false,
+     "rank": 265
+    },
+    {
+     "slug": "zaveh",
+     "name": "زاوه",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 67695,
+     "population_shared": false,
+     "center": false,
+     "rank": 266
+    },
+    {
+     "slug": "fahraj",
+     "name": "فهرج",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 67096,
+     "population_shared": false,
+     "center": false,
+     "rank": 267
+    },
+    {
+     "slug": "manujan",
+     "name": "منوجان",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 65705,
+     "population_shared": false,
+     "center": false,
+     "rank": 268
+    },
+    {
+     "slug": "dehloran",
+     "name": "دهلران",
+     "province": "ایلام",
+     "province_slug": "ilam",
+     "population_1395": 65630,
+     "population_shared": false,
+     "center": false,
+     "rank": 269
+    },
+    {
+     "slug": "gotvand",
+     "name": "گتوند",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 65468,
+     "population_shared": false,
+     "center": false,
+     "rank": 270
+    }
+   ]
+  },
+  {
+   "id": "w28",
+   "counties": [
+    {
+     "slug": "mehr",
+     "name": "مهر",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 64827,
+     "population_shared": false,
+     "center": false,
+     "rank": 271
+    },
+    {
+     "slug": "dehgolan",
+     "name": "دهگلان",
+     "province": "کردستان",
+     "province_slug": "kurdistan",
+     "population_1395": 64015,
+     "population_shared": false,
+     "center": false,
+     "rank": 272
+    },
+    {
+     "slug": "hirmand",
+     "name": "هیرمند",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": 63979,
+     "population_shared": false,
+     "center": false,
+     "rank": 273
+    },
+    {
+     "slug": "zarandieh",
+     "name": "زرندیه",
+     "province": "مرکزی",
+     "province_slug": "markazi",
+     "population_1395": 63907,
+     "population_shared": false,
+     "center": false,
+     "rank": 274
+    },
+    {
+     "slug": "galikash",
+     "name": "گالیکش",
+     "province": "گلستان",
+     "province_slug": "golestan",
+     "population_1395": 63173,
+     "population_shared": false,
+     "center": false,
+     "rank": 275
+    },
+    {
+     "slug": "jolfa",
+     "name": "جلفا",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 61358,
+     "population_shared": false,
+     "center": false,
+     "rank": 276
+    },
+    {
+     "slug": "qasr-e-qand",
+     "name": "قصرقند",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": 61076,
+     "population_shared": false,
+     "center": false,
+     "rank": 277
+    },
+    {
+     "slug": "maraveh-tappeh",
+     "name": "مراوه‌تپه",
+     "province": "گلستان",
+     "province_slug": "golestan",
+     "population_1395": 60953,
+     "population_shared": false,
+     "center": false,
+     "rank": 278
+    },
+    {
+     "slug": "roshtkhar",
+     "name": "رشتخوار",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 60689,
+     "population_shared": false,
+     "center": false,
+     "rank": 279
+    },
+    {
+     "slug": "namin",
+     "name": "نمین",
+     "province": "اردبیل",
+     "province_slug": "ardabil",
+     "population_1395": 60659,
+     "population_shared": false,
+     "center": false,
+     "rank": 280
+    }
+   ]
+  },
+  {
+   "id": "w29",
+   "counties": [
+    {
+     "slug": "deyr",
+     "name": "دیر",
+     "province": "بوشهر",
+     "province_slug": "bushehr",
+     "population_1395": 60612,
+     "population_shared": false,
+     "center": false,
+     "rank": 281
+    },
+    {
+     "slug": "paveh",
+     "name": "پاوه",
+     "province": "کرمانشاه",
+     "province_slug": "kermanshah",
+     "population_1395": 60431,
+     "population_shared": false,
+     "center": false,
+     "rank": 282
+    },
+    {
+     "slug": "freydunkenar",
+     "name": "فریدونکنار",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 60031,
+     "population_shared": false,
+     "center": false,
+     "rank": 283
+    },
+    {
+     "slug": "raz-jargalan",
+     "name": "راز و جرگلان",
+     "province": "خراسان شمالی",
+     "province_slug": "north-khorasan",
+     "population_1395": 59210,
+     "population_shared": false,
+     "center": false,
+     "rank": 284
+    },
+    {
+     "slug": "jask",
+     "name": "جاسک",
+     "province": "هرمزگان",
+     "province_slug": "hormozgan",
+     "population_1395": 58884,
+     "population_shared": false,
+     "center": false,
+     "rank": 285
+    },
+    {
+     "slug": "chardavol",
+     "name": "چرداول",
+     "province": "ایلام",
+     "province_slug": "ilam",
+     "population_1395": 57381,
+     "population_shared": false,
+     "center": false,
+     "rank": 286
+    },
+    {
+     "slug": "hashtrud",
+     "name": "هشترود",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 57199,
+     "population_shared": false,
+     "center": false,
+     "rank": 287
+    },
+    {
+     "slug": "gilan-e-gharb",
+     "name": "گیلانغرب",
+     "province": "کرمانشاه",
+     "province_slug": "kermanshah",
+     "population_1395": 57007,
+     "population_shared": false,
+     "center": false,
+     "rank": 288
+    },
+    {
+     "slug": "khamir",
+     "name": "خمیر",
+     "province": "هرمزگان",
+     "province_slug": "hormozgan",
+     "population_1395": 56148,
+     "population_shared": false,
+     "center": false,
+     "rank": 289
+    },
+    {
+     "slug": "showt",
+     "name": "شوط",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": 55682,
+     "population_shared": false,
+     "center": false,
+     "rank": 290
+    }
+   ]
+  },
+  {
+   "id": "w30",
+   "counties": [
+    {
+     "slug": "mahallat",
+     "name": "محلات",
+     "province": "مرکزی",
+     "province_slug": "markazi",
+     "population_1395": 55342,
+     "population_shared": false,
+     "center": false,
+     "rank": 291
+    },
+    {
+     "slug": "miandorud",
+     "name": "میاندورود",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 55053,
+     "population_shared": false,
+     "center": false,
+     "rank": 292
+    },
+    {
+     "slug": "kharameh",
+     "name": "خرامه",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 54864,
+     "population_shared": false,
+     "center": false,
+     "rank": 293
+    },
+    {
+     "slug": "bakharz",
+     "name": "باخرز",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 54615,
+     "population_shared": false,
+     "center": false,
+     "rank": 294
+    },
+    {
+     "slug": "jovein",
+     "name": "جوین",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 54488,
+     "population_shared": false,
+     "center": false,
+     "rank": 295
+    },
+    {
+     "slug": "narmashir",
+     "name": "نرماشیر",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 54228,
+     "population_shared": false,
+     "center": false,
+     "rank": 296
+    },
+    {
+     "slug": "shaft",
+     "name": "شفت",
+     "province": "گیلان",
+     "province_slug": "gilan",
+     "population_1395": 54226,
+     "population_shared": false,
+     "center": false,
+     "rank": 297
+    },
+    {
+     "slug": "khondab",
+     "name": "خنداب",
+     "province": "مرکزی",
+     "province_slug": "markazi",
+     "population_1395": 54018,
+     "population_shared": false,
+     "center": false,
+     "rank": 298
+    },
+    {
+     "slug": "ramshir",
+     "name": "رامشیر",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 54004,
+     "population_shared": false,
+     "center": false,
+     "rank": 299
+    },
+    {
+     "slug": "gerash",
+     "name": "گراش",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 53907,
+     "population_shared": false,
+     "center": false,
+     "rank": 300
+    }
+   ]
+  },
+  {
+   "id": "w31",
+   "counties": [
+    {
+     "slug": "hamidiyeh",
+     "name": "حمیدیه",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 53762,
+     "population_shared": false,
+     "center": false,
+     "rank": 301
+    },
+    {
+     "slug": "darmiyan",
+     "name": "درمیان",
+     "province": "خراسان جنوبی",
+     "province_slug": "south-khorasan",
+     "population_1395": 53714,
+     "population_shared": false,
+     "center": false,
+     "rank": 302
+    },
+    {
+     "slug": "abbasabad",
+     "name": "عباس‌آباد",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 52832,
+     "population_shared": false,
+     "center": false,
+     "rank": 303
+    },
+    {
+     "slug": "varzaqan",
+     "name": "ورزقان",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 52650,
+     "population_shared": false,
+     "center": false,
+     "rank": 304
+    },
+    {
+     "slug": "masal",
+     "name": "ماسال",
+     "province": "گیلان",
+     "province_slug": "gilan",
+     "population_1395": 52649,
+     "population_shared": false,
+     "center": false,
+     "rank": 305
+    },
+    {
+     "slug": "mehriz",
+     "name": "مهریز",
+     "province": "یزد",
+     "province_slug": "yazd",
+     "population_1395": 51733,
+     "population_shared": false,
+     "center": false,
+     "rank": 306
+    },
+    {
+     "slug": "khalilabad",
+     "name": "خلیل‌آباد",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 51701,
+     "population_shared": false,
+     "center": false,
+     "rank": 307
+    },
+    {
+     "slug": "delijan",
+     "name": "دلیجان",
+     "province": "مرکزی",
+     "province_slug": "markazi",
+     "population_1395": 51621,
+     "population_shared": false,
+     "center": false,
+     "rank": 308
+    },
+    {
+     "slug": "abarkuh",
+     "name": "ابرکوه",
+     "province": "یزد",
+     "province_slug": "yazd",
+     "population_1395": 51552,
+     "population_shared": false,
+     "center": false,
+     "rank": 309
+    },
+    {
+     "slug": "nehbandan",
+     "name": "نهبندان",
+     "province": "خراسان جنوبی",
+     "province_slug": "south-khorasan",
+     "population_1395": 51449,
+     "population_shared": false,
+     "center": false,
+     "rank": 310
+    }
+   ]
+  },
+  {
+   "id": "w32",
+   "counties": [
+    {
+     "slug": "mahvelat",
+     "name": "مه‌ولات",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 51409,
+     "population_shared": false,
+     "center": false,
+     "rank": 311
+    },
+    {
+     "slug": "bileh-savar",
+     "name": "بیله‌سوار",
+     "province": "اردبیل",
+     "province_slug": "ardabil",
+     "population_1395": 51404,
+     "population_shared": false,
+     "center": false,
+     "rank": 312
+    },
+    {
+     "slug": "kiar",
+     "name": "کیار",
+     "province": "چهارمحال و بختیاری",
+     "province_slug": "chaharmahal-bakhtiari",
+     "population_1395": 50976,
+     "population_shared": false,
+     "center": false,
+     "rank": 313
+    },
+    {
+     "slug": "bafq",
+     "name": "بافق",
+     "province": "یزد",
+     "province_slug": "yazd",
+     "population_1395": 50845,
+     "population_shared": false,
+     "center": false,
+     "rank": 314
+    },
+    {
+     "slug": "parsian",
+     "name": "پارسیان",
+     "province": "هرمزگان",
+     "province_slug": "hormozgan",
+     "population_1395": 50596,
+     "population_shared": false,
+     "center": false,
+     "rank": 315
+    },
+    {
+     "slug": "khorrambid",
+     "name": "خرم‌بید",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 50522,
+     "population_shared": false,
+     "center": false,
+     "rank": 316
+    },
+    {
+     "slug": "bavanat",
+     "name": "بوانات",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 50418,
+     "population_shared": false,
+     "center": false,
+     "rank": 317
+    },
+    {
+     "slug": "fereydan",
+     "name": "فریدن",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 49890,
+     "population_shared": false,
+     "center": false,
+     "rank": 318
+    },
+    {
+     "slug": "eyvan",
+     "name": "ایوان",
+     "province": "ایلام",
+     "province_slug": "ilam",
+     "population_1395": 49491,
+     "population_shared": false,
+     "center": false,
+     "rank": 319
+    },
+    {
+     "slug": "faruj",
+     "name": "فاروج",
+     "province": "خراسان شمالی",
+     "province_slug": "north-khorasan",
+     "population_1395": 49271,
+     "population_shared": false,
+     "center": false,
+     "rank": 320
+    }
+   ]
+  },
+  {
+   "id": "w33",
+   "counties": [
+    {
+     "slug": "joghatai",
+     "name": "جغتای",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 49175,
+     "population_shared": false,
+     "center": false,
+     "rank": 321
+    },
+    {
+     "slug": "fanuj",
+     "name": "فنوج",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": 49161,
+     "population_shared": false,
+     "center": false,
+     "rank": 322
+    },
+    {
+     "slug": "ardal",
+     "name": "اردل",
+     "province": "چهارمحال و بختیاری",
+     "province_slug": "chaharmahal-bakhtiari",
+     "population_1395": 48880,
+     "population_shared": false,
+     "center": false,
+     "rank": 323
+    },
+    {
+     "slug": "nimruz",
+     "name": "نیمروز",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": 48471,
+     "population_shared": false,
+     "center": false,
+     "rank": 324
+    },
+    {
+     "slug": "abdanan",
+     "name": "آبدانان",
+     "province": "ایلام",
+     "province_slug": "ilam",
+     "population_1395": 47851,
+     "population_shared": false,
+     "center": false,
+     "rank": 325
+    },
+    {
+     "slug": "ravansar",
+     "name": "روانسر",
+     "province": "کرمانشاه",
+     "province_slug": "kermanshah",
+     "population_1395": 47657,
+     "population_shared": false,
+     "center": false,
+     "rank": 326
+    },
+    {
+     "slug": "andika",
+     "name": "اندیکا",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 47629,
+     "population_shared": false,
+     "center": false,
+     "rank": 327
+    },
+    {
+     "slug": "mehdishahr",
+     "name": "مهدی‌شهر",
+     "province": "سمنان",
+     "province_slug": "semnan",
+     "population_1395": 47475,
+     "population_shared": false,
+     "center": false,
+     "rank": 328
+    },
+    {
+     "slug": "chaypareh",
+     "name": "چایپاره",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": 47292,
+     "population_shared": false,
+     "center": false,
+     "rank": 329
+    },
+    {
+     "slug": "shemiranat",
+     "name": "شمیرانات",
+     "province": "تهران",
+     "province_slug": "tehran",
+     "population_1395": 47279,
+     "population_shared": false,
+     "center": false,
+     "rank": 330
+    }
+   ]
+  },
+  {
+   "id": "w34",
+   "counties": [
+    {
+     "slug": "siahkal",
+     "name": "سیاهکل",
+     "province": "گیلان",
+     "province_slug": "gilan",
+     "population_1395": 46975,
+     "population_shared": false,
+     "center": false,
+     "rank": 331
+    },
+    {
+     "slug": "tarom",
+     "name": "طارم",
+     "province": "زنجان",
+     "province_slug": "zanjan",
+     "population_1395": 46641,
+     "population_shared": false,
+     "center": false,
+     "rank": 332
+    },
+    {
+     "slug": "bandar-e-gaz",
+     "name": "گز",
+     "province": "گلستان",
+     "province_slug": "golestan",
+     "population_1395": 46130,
+     "population_shared": false,
+     "center": false,
+     "rank": 333
+    },
+    {
+     "slug": "kaleybar",
+     "name": "کلیبر",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 46125,
+     "population_shared": false,
+     "center": false,
+     "rank": 334
+    },
+    {
+     "slug": "sirik",
+     "name": "سیریک",
+     "province": "هرمزگان",
+     "province_slug": "hormozgan",
+     "population_1395": 45723,
+     "population_shared": false,
+     "center": false,
+     "rank": 335
+    },
+    {
+     "slug": "ferdows",
+     "name": "فردوس",
+     "province": "خراسان جنوبی",
+     "province_slug": "south-khorasan",
+     "population_1395": 45523,
+     "population_shared": false,
+     "center": false,
+     "rank": 336
+    },
+    {
+     "slug": "farashband",
+     "name": "فراشبند",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 45459,
+     "population_shared": false,
+     "center": false,
+     "rank": 337
+    },
+    {
+     "slug": "mirjaveh",
+     "name": "میرجاوه",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": 45357,
+     "population_shared": false,
+     "center": false,
+     "rank": 338
+    },
+    {
+     "slug": "chaldoran",
+     "name": "چالدران",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": 45060,
+     "population_shared": false,
+     "center": false,
+     "rank": 339
+    },
+    {
+     "slug": "sarvabad",
+     "name": "سروآباد",
+     "province": "کردستان",
+     "province_slug": "kurdistan",
+     "population_1395": 44940,
+     "population_shared": false,
+     "center": false,
+     "rank": 340
+    }
+   ]
+  },
+  {
+   "id": "w35",
+   "counties": [
+    {
+     "slug": "rostam",
+     "name": "رستم",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 44386,
+     "population_shared": false,
+     "center": false,
+     "rank": 341
+    },
+    {
+     "slug": "natanz",
+     "name": "نطنز",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 43977,
+     "population_shared": false,
+     "center": false,
+     "rank": 342
+    },
+    {
+     "slug": "savadkuh",
+     "name": "سوادکوه",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 43913,
+     "population_shared": false,
+     "center": false,
+     "rank": 343
+    },
+    {
+     "slug": "taft",
+     "name": "تفت",
+     "province": "یزد",
+     "province_slug": "yazd",
+     "population_1395": 43893,
+     "population_shared": false,
+     "center": false,
+     "rank": 344
+    },
+    {
+     "slug": "avaj",
+     "name": "آوج",
+     "province": "قزوین",
+     "province_slug": "qazvin",
+     "population_1395": 43798,
+     "population_shared": false,
+     "center": false,
+     "rank": 345
+    },
+    {
+     "slug": "darreh-shahr",
+     "name": "دره‌شهر",
+     "province": "ایلام",
+     "province_slug": "ilam",
+     "population_1395": 43708,
+     "population_shared": false,
+     "center": false,
+     "rank": 346
+    },
+    {
+     "slug": "amlash",
+     "name": "املش",
+     "province": "گیلان",
+     "province_slug": "gilan",
+     "population_1395": 43225,
+     "population_shared": false,
+     "center": false,
+     "rank": 347
+    },
+    {
+     "slug": "ravar",
+     "name": "راور",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 43198,
+     "population_shared": false,
+     "center": false,
+     "rank": 348
+    },
+    {
+     "slug": "arsanjan",
+     "name": "ارسنجان",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 42725,
+     "population_shared": false,
+     "center": false,
+     "rank": 349
+    },
+    {
+     "slug": "dena",
+     "name": "دنا",
+     "province": "کهگیلویه و بویراحمد",
+     "province_slug": "kohgiluyeh-boyer-ahmad",
+     "population_1395": 42539,
+     "population_shared": false,
+     "center": false,
+     "rank": 350
+    }
+   ]
+  },
+  {
+   "id": "w36",
+   "counties": [
+    {
+     "slug": "poldasht",
+     "name": "پلدشت",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": 42170,
+     "population_shared": false,
+     "center": false,
+     "rank": 351
+    },
+    {
+     "slug": "ardestan",
+     "name": "اردستان",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 42105,
+     "population_shared": false,
+     "center": false,
+     "rank": 352
+    },
+    {
+     "slug": "kuhrang",
+     "name": "کوهرنگ",
+     "province": "چهارمحال و بختیاری",
+     "province_slug": "chaharmahal-bakhtiari",
+     "population_1395": 41535,
+     "population_shared": false,
+     "center": false,
+     "rank": 353
+    },
+    {
+     "slug": "khonj",
+     "name": "خنج",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 41359,
+     "population_shared": false,
+     "center": false,
+     "rank": 354
+    },
+    {
+     "slug": "hamun",
+     "name": "هامون",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": 41017,
+     "population_shared": false,
+     "center": false,
+     "rank": 355
+    },
+    {
+     "slug": "sarbisheh",
+     "name": "سربیشه",
+     "province": "خراسان جنوبی",
+     "province_slug": "south-khorasan",
+     "population_1395": 40959,
+     "population_shared": false,
+     "center": false,
+     "rank": 356
+    },
+    {
+     "slug": "zirkuh",
+     "name": "زیرکوه",
+     "province": "خراسان جنوبی",
+     "province_slug": "south-khorasan",
+     "population_1395": 40155,
+     "population_shared": false,
+     "center": false,
+     "rank": 357
+    },
+    {
+     "slug": "gologah",
+     "name": "گلوگاه",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 40078,
+     "population_shared": false,
+     "center": false,
+     "rank": 358
+    },
+    {
+     "slug": "mahneshan",
+     "name": "ماهنشان",
+     "province": "زنجان",
+     "province_slug": "zanjan",
+     "population_1395": 39425,
+     "population_shared": false,
+     "center": false,
+     "rank": 359
+    },
+    {
+     "slug": "famenin",
+     "name": "فامنین",
+     "province": "همدان",
+     "province_slug": "hamadan",
+     "population_1395": 39359,
+     "population_shared": false,
+     "center": false,
+     "rank": 360
+    }
+   ]
+  },
+  {
+   "id": "w37",
+   "counties": [
+    {
+     "slug": "nain",
+     "name": "نایین",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 39261,
+     "population_shared": false,
+     "center": false,
+     "rank": 361
+    },
+    {
+     "slug": "rumeshkan",
+     "name": "رومشکان",
+     "province": "لرستان",
+     "province_slug": "lorestan",
+     "population_1395": 39058,
+     "population_shared": false,
+     "center": false,
+     "rank": 362
+    },
+    {
+     "slug": "hoveyzeh",
+     "name": "هویزه",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 38886,
+     "population_shared": false,
+     "center": false,
+     "rank": 363
+    },
+    {
+     "slug": "hendijan",
+     "name": "هندیجان",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 38762,
+     "population_shared": false,
+     "center": false,
+     "rank": 364
+    },
+    {
+     "slug": "meyami",
+     "name": "میامی",
+     "province": "سمنان",
+     "province_slug": "semnan",
+     "population_1395": 38718,
+     "population_shared": false,
+     "center": false,
+     "rank": 365
+    },
+    {
+     "slug": "arzuiyeh",
+     "name": "ارزوئیه",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 38510,
+     "population_shared": false,
+     "center": false,
+     "rank": 366
+    },
+    {
+     "slug": "bahmai",
+     "name": "بهمئی",
+     "province": "کهگیلویه و بویراحمد",
+     "province_slug": "kohgiluyeh-boyer-ahmad",
+     "population_1395": 38136,
+     "population_shared": false,
+     "center": false,
+     "rank": 367
+    },
+    {
+     "slug": "sarvestan",
+     "name": "سروستان",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 38114,
+     "population_shared": false,
+     "center": false,
+     "rank": 368
+    },
+    {
+     "slug": "lali",
+     "name": "لالی",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 37963,
+     "population_shared": false,
+     "center": false,
+     "rank": 369
+    },
+    {
+     "slug": "eshtehard",
+     "name": "اشتهارد",
+     "province": "البرز",
+     "province_slug": "alborz",
+     "population_1395": 37876,
+     "population_shared": false,
+     "center": false,
+     "rank": 370
+    }
+   ]
+  },
+  {
+   "id": "w38",
+   "counties": [
+    {
+     "slug": "firuzeh",
+     "name": "فیروزه",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 37539,
+     "population_shared": false,
+     "center": false,
+     "rank": 371
+    },
+    {
+     "slug": "khoshab",
+     "name": "خوشاب",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 37181,
+     "population_shared": false,
+     "center": false,
+     "rank": 372
+    },
+    {
+     "slug": "anar",
+     "name": "انار",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 36897,
+     "population_shared": false,
+     "center": false,
+     "rank": 373
+    },
+    {
+     "slug": "jajarm",
+     "name": "جاجرم",
+     "province": "خراسان شمالی",
+     "province_slug": "north-khorasan",
+     "population_1395": 36673,
+     "population_shared": false,
+     "center": false,
+     "rank": 374
+    },
+    {
+     "slug": "ejrud",
+     "name": "ایجرود",
+     "province": "زنجان",
+     "province_slug": "zanjan",
+     "population_1395": 36641,
+     "population_shared": false,
+     "center": false,
+     "rank": 375
+    },
+    {
+     "slug": "khatam",
+     "name": "خاتم",
+     "province": "یزد",
+     "province_slug": "yazd",
+     "population_1395": 36562,
+     "population_shared": false,
+     "center": false,
+     "rank": 376
+    },
+    {
+     "slug": "komijan",
+     "name": "کمیجان",
+     "province": "مرکزی",
+     "province_slug": "markazi",
+     "population_1395": 36441,
+     "population_shared": false,
+     "center": false,
+     "rank": 377
+    },
+    {
+     "slug": "kalat",
+     "name": "کلات",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 36237,
+     "population_shared": false,
+     "center": false,
+     "rank": 378
+    },
+    {
+     "slug": "dalahu",
+     "name": "دالاهو",
+     "province": "کرمانشاه",
+     "province_slug": "kermanshah",
+     "population_1395": 35987,
+     "population_shared": false,
+     "center": false,
+     "rank": 379
+    },
+    {
+     "slug": "fereydunshahr",
+     "name": "فریدونشهر",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 35654,
+     "population_shared": false,
+     "center": false,
+     "rank": 380
+    }
+   ]
+  },
+  {
+   "id": "w39",
+   "counties": [
+    {
+     "slug": "rabor",
+     "name": "رابر",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 35362,
+     "population_shared": false,
+     "center": false,
+     "rank": 381
+    },
+    {
+     "slug": "salas-e-babajani",
+     "name": "ثلاث باباجانی",
+     "province": "کرمانشاه",
+     "province_slug": "kermanshah",
+     "population_1395": 35219,
+     "population_shared": false,
+     "center": false,
+     "rank": 382
+    },
+    {
+     "slug": "bashagard",
+     "name": "بشاگرد",
+     "province": "هرمزگان",
+     "province_slug": "hormozgan",
+     "population_1395": 35085,
+     "population_shared": false,
+     "center": false,
+     "rank": 383
+    },
+    {
+     "slug": "deylam",
+     "name": "دیلم",
+     "province": "بوشهر",
+     "province_slug": "bushehr",
+     "population_1395": 34828,
+     "population_shared": false,
+     "center": false,
+     "rank": 384
+    },
+    {
+     "slug": "saman",
+     "name": "سامان",
+     "province": "چهارمحال و بختیاری",
+     "province_slug": "chaharmahal-bakhtiari",
+     "population_1395": 34616,
+     "population_shared": false,
+     "center": false,
+     "rank": 385
+    },
+    {
+     "slug": "dehaqan",
+     "name": "دهاقان",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 34511,
+     "population_shared": false,
+     "center": false,
+     "rank": 386
+    },
+    {
+     "slug": "faryab",
+     "name": "فاریاب",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 34000,
+     "population_shared": false,
+     "center": false,
+     "rank": 387
+    },
+    {
+     "slug": "firuzkuh",
+     "name": "فیروزکوه",
+     "province": "تهران",
+     "province_slug": "tehran",
+     "population_1395": 33558,
+     "population_shared": false,
+     "center": false,
+     "rank": 388
+    },
+    {
+     "slug": "choram",
+     "name": "چرام",
+     "province": "کهگیلویه و بویراحمد",
+     "province_slug": "kohgiluyeh-boyer-ahmad",
+     "population_1395": 33543,
+     "population_shared": false,
+     "center": false,
+     "rank": 389
+    },
+    {
+     "slug": "sarayan",
+     "name": "سرایان",
+     "province": "خراسان جنوبی",
+     "province_slug": "south-khorasan",
+     "population_1395": 33312,
+     "population_shared": false,
+     "center": false,
+     "rank": 390
+    }
+   ]
+  },
+  {
+   "id": "w40",
+   "counties": [
+    {
+     "slug": "khansar",
+     "name": "خوانسار",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 33049,
+     "population_shared": false,
+     "center": false,
+     "rank": 391
+    },
+    {
+     "slug": "khoda-afarin",
+     "name": "خداآفرین",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 32995,
+     "population_shared": false,
+     "center": false,
+     "rank": 392
+    },
+    {
+     "slug": "ashkezar",
+     "name": "اشکذر",
+     "province": "یزد",
+     "province_slug": "yazd",
+     "population_1395": 32566,
+     "population_shared": false,
+     "center": false,
+     "rank": 393
+    },
+    {
+     "slug": "chadegan",
+     "name": "چادگان",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 32479,
+     "population_shared": false,
+     "center": false,
+     "rank": 394
+    },
+    {
+     "slug": "bajestan",
+     "name": "بجستان",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 31207,
+     "population_shared": false,
+     "center": false,
+     "rank": 395
+    },
+    {
+     "slug": "charoymaq",
+     "name": "چاراویماق",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": 31071,
+     "population_shared": false,
+     "center": false,
+     "rank": 396
+    },
+    {
+     "slug": "pasargad",
+     "name": "پاسارگاد",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": 30118,
+     "population_shared": false,
+     "center": false,
+     "rank": 397
+    },
+    {
+     "slug": "mehran",
+     "name": "مهران",
+     "province": "ایلام",
+     "province_slug": "ilam",
+     "population_1395": 29797,
+     "population_shared": false,
+     "center": false,
+     "rank": 398
+    },
+    {
+     "slug": "soltaniyeh",
+     "name": "سلطانیه",
+     "province": "زنجان",
+     "province_slug": "zanjan",
+     "population_1395": 29480,
+     "population_shared": false,
+     "center": false,
+     "rank": 399
+    },
+    {
+     "slug": "farahan",
+     "name": "فراهان",
+     "province": "مرکزی",
+     "province_slug": "markazi",
+     "population_1395": 28994,
+     "population_shared": false,
+     "center": false,
+     "rank": 400
+    }
+   ]
+  },
+  {
+   "id": "w41",
+   "counties": [
+    {
+     "slug": "ben",
+     "name": "بن",
+     "province": "چهارمحال و بختیاری",
+     "province_slug": "chaharmahal-bakhtiari",
+     "population_1395": 28326,
+     "population_shared": false,
+     "center": false,
+     "rank": 401
+    },
+    {
+     "slug": "khusf",
+     "name": "خوسف",
+     "province": "خراسان جنوبی",
+     "province_slug": "south-khorasan",
+     "population_1395": 27600,
+     "population_shared": false,
+     "center": false,
+     "rank": 402
+    },
+    {
+     "slug": "boshruyeh",
+     "name": "بشرویه",
+     "province": "خراسان جنوبی",
+     "province_slug": "south-khorasan",
+     "population_1395": 26064,
+     "population_shared": false,
+     "center": false,
+     "rank": 403
+    },
+    {
+     "slug": "garmeh",
+     "name": "گرمه",
+     "province": "خراسان شمالی",
+     "province_slug": "north-khorasan",
+     "population_1395": 25475,
+     "population_shared": false,
+     "center": false,
+     "rank": 404
+    },
+    {
+     "slug": "tafresh",
+     "name": "تفرش",
+     "province": "مرکزی",
+     "province_slug": "markazi",
+     "population_1395": 24913,
+     "population_shared": false,
+     "center": false,
+     "rank": 405
+    },
+    {
+     "slug": "savadkuh-shomali",
+     "name": "سوادکوه شمالی",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 24834,
+     "population_shared": false,
+     "center": false,
+     "rank": 406
+    },
+    {
+     "slug": "qasr-e-shirin",
+     "name": "قصر شیرین",
+     "province": "کرمانشاه",
+     "province_slug": "kermanshah",
+     "population_1395": 23929,
+     "population_shared": false,
+     "center": false,
+     "rank": 407
+    },
+    {
+     "slug": "kelardasht",
+     "name": "کلاردشت",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 23648,
+     "population_shared": false,
+     "center": false,
+     "rank": 408
+    },
+    {
+     "slug": "givi",
+     "name": "کوثر",
+     "province": "اردبیل",
+     "province_slug": "ardabil",
+     "population_1395": 22127,
+     "population_shared": false,
+     "center": false,
+     "rank": 409
+    },
+    {
+     "slug": "davarzan",
+     "name": "داورزن",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": 21911,
+     "population_shared": false,
+     "center": false,
+     "rank": 410
+    }
+   ]
+  },
+  {
+   "id": "w42",
+   "counties": [
+    {
+     "slug": "landeh",
+     "name": "لنده",
+     "province": "کهگیلویه و بویراحمد",
+     "province_slug": "kohgiluyeh-boyer-ahmad",
+     "population_1395": 21812,
+     "population_shared": false,
+     "center": false,
+     "rank": 411
+    },
+    {
+     "slug": "basht",
+     "name": "باشت",
+     "province": "کهگیلویه و بویراحمد",
+     "province_slug": "kohgiluyeh-boyer-ahmad",
+     "population_1395": 21690,
+     "population_shared": false,
+     "center": false,
+     "rank": 412
+    },
+    {
+     "slug": "kuhbanan",
+     "name": "کوهبنان",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": 21205,
+     "population_shared": false,
+     "center": false,
+     "rank": 413
+    },
+    {
+     "slug": "malekshahi",
+     "name": "ملکشاهی",
+     "province": "ایلام",
+     "province_slug": "ilam",
+     "population_1395": 21138,
+     "population_shared": false,
+     "center": false,
+     "rank": 414
+    },
+    {
+     "slug": "nir",
+     "name": "نیر",
+     "province": "اردبیل",
+     "province_slug": "ardabil",
+     "population_1395": 20864,
+     "population_shared": false,
+     "center": false,
+     "rank": 415
+    },
+    {
+     "slug": "khur-biabanak",
+     "name": "خور و بیابانک",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": 19761,
+     "population_shared": false,
+     "center": false,
+     "rank": 416
+    },
+    {
+     "slug": "simorgh",
+     "name": "سیمرغ",
+     "province": "مازندران",
+     "province_slug": "mazandaran",
+     "population_1395": 19376,
+     "population_shared": false,
+     "center": false,
+     "rank": 417
+    },
+    {
+     "slug": "sarein",
+     "name": "سرعین",
+     "province": "اردبیل",
+     "province_slug": "ardabil",
+     "population_1395": 18200,
+     "population_shared": false,
+     "center": false,
+     "rank": 418
+    },
+    {
+     "slug": "aghajari",
+     "name": "آغاجاری",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": 17654,
+     "population_shared": false,
+     "center": false,
+     "rank": 419
+    },
+    {
+     "slug": "behabad",
+     "name": "بهاباد",
+     "province": "یزد",
+     "province_slug": "yazd",
+     "population_1395": 17221,
+     "population_shared": false,
+     "center": false,
+     "rank": 420
+    }
+   ]
+  },
+  {
+   "id": "w43",
+   "counties": [
+    {
+     "slug": "taleghan",
+     "name": "طالقان",
+     "province": "البرز",
+     "province_slug": "alborz",
+     "population_1395": 16815,
+     "population_shared": false,
+     "center": false,
+     "rank": 421
+    },
+    {
+     "slug": "ashtian",
+     "name": "آشتیان",
+     "province": "مرکزی",
+     "province_slug": "markazi",
+     "population_1395": 16357,
+     "population_shared": false,
+     "center": false,
+     "rank": 422
+    },
+    {
+     "slug": "badreh",
+     "name": "بدره",
+     "province": "ایلام",
+     "province_slug": "ilam",
+     "population_1395": 15614,
+     "population_shared": false,
+     "center": false,
+     "rank": 423
+    },
+    {
+     "slug": "sorkheh",
+     "name": "سرخه",
+     "province": "سمنان",
+     "province_slug": "semnan",
+     "population_1395": 15523,
+     "population_shared": false,
+     "center": false,
+     "rank": 424
+    },
+    {
+     "slug": "sirvan",
+     "name": "سیروان",
+     "province": "ایلام",
+     "province_slug": "ilam",
+     "population_1395": 14404,
+     "population_shared": false,
+     "center": false,
+     "rank": 425
+    },
+    {
+     "slug": "aradan",
+     "name": "آرادان",
+     "province": "سمنان",
+     "province_slug": "semnan",
+     "population_1395": 13884,
+     "population_shared": false,
+     "center": false,
+     "rank": 426
+    },
+    {
+     "slug": "abumusa",
+     "name": "ابوموسی",
+     "province": "هرمزگان",
+     "province_slug": "hormozgan",
+     "population_1395": 7402,
+     "population_shared": false,
+     "center": false,
+     "rank": 427
+    },
+    {
+     "slug": "torkamanchay",
+     "name": "ترکمانچای",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 428
+    },
+    {
+     "slug": "hurand",
+     "name": "هوراند",
+     "province": "آذربایجان شرقی",
+     "province_slug": "east-azerbaijan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 429
+    },
+    {
+     "slug": "baruq",
+     "name": "باروق",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 430
+    }
+   ]
+  },
+  {
+   "id": "w44",
+   "counties": [
+    {
+     "slug": "mirabad",
+     "name": "میرآباد",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 431
+    },
+    {
+     "slug": "chaharborj",
+     "name": "چهاربرج",
+     "province": "آذربایجان غربی",
+     "province_slug": "west-azerbaijan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 432
+    },
+    {
+     "slug": "aslanduz",
+     "name": "اصلاندوز",
+     "province": "اردبیل",
+     "province_slug": "ardabil",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 433
+    },
+    {
+     "slug": "angut",
+     "name": "انگوت",
+     "province": "اردبیل",
+     "province_slug": "ardabil",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 434
+    },
+    {
+     "slug": "buin-miandasht",
+     "name": "بوئین و میاندشت",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 435
+    },
+    {
+     "slug": "jarqavieh",
+     "name": "جرقویه",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 436
+    },
+    {
+     "slug": "meymeh-vazvan",
+     "name": "میمه و وزوان",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 437
+    },
+    {
+     "slug": "harand",
+     "name": "هرند",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 438
+    },
+    {
+     "slug": "varzaneh",
+     "name": "ورزنه",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 439
+    },
+    {
+     "slug": "kuhpayeh",
+     "name": "کوهپایه",
+     "province": "اصفهان",
+     "province_slug": "isfahan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 440
+    }
+   ]
+  },
+  {
+   "id": "w45",
+   "counties": [
+    {
+     "slug": "chaharbagh",
+     "name": "چهارباغ",
+     "province": "البرز",
+     "province_slug": "alborz",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 441
+    },
+    {
+     "slug": "halilan",
+     "name": "هلیلان",
+     "province": "ایلام",
+     "province_slug": "ilam",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 442
+    },
+    {
+     "slug": "chavar",
+     "name": "چوار",
+     "province": "ایلام",
+     "province_slug": "ilam",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 443
+    },
+    {
+     "slug": "eshqabad",
+     "name": "عشق‌آباد",
+     "province": "خراسان جنوبی",
+     "province_slug": "south-khorasan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 444
+    },
+    {
+     "slug": "zebarkhan",
+     "name": "زبرخان",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 445
+    },
+    {
+     "slug": "sheshtamad",
+     "name": "ششتمد",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 446
+    },
+    {
+     "slug": "saleh-abad",
+     "name": "صالح‌آباد",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 447
+    },
+    {
+     "slug": "mian-jolgeh",
+     "name": "میان‌جلگه",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 448
+    },
+    {
+     "slug": "kuhsorkh",
+     "name": "کوهسرخ",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 449
+    },
+    {
+     "slug": "golbahar",
+     "name": "گلبهار",
+     "province": "خراسان رضوی",
+     "province_slug": "razavi-khorasan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 450
+    }
+   ]
+  },
+  {
+   "id": "w46",
+   "counties": [
+    {
+     "slug": "bam-and-safiabad",
+     "name": "بام و صفی‌آباد",
+     "province": "خراسان شمالی",
+     "province_slug": "north-khorasan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 451
+    },
+    {
+     "slug": "dezpart",
+     "name": "دزپارت",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 452
+    },
+    {
+     "slug": "haftkel",
+     "name": "هفتکل",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 453
+    },
+    {
+     "slug": "karkheh",
+     "name": "کرخه",
+     "province": "خوزستان",
+     "province_slug": "khuzestan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 454
+    },
+    {
+     "slug": "bampur",
+     "name": "بمپور",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 455
+    },
+    {
+     "slug": "taftan",
+     "name": "تفتان",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 456
+    },
+    {
+     "slug": "dashtiari",
+     "name": "دشتیاری",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 457
+    },
+    {
+     "slug": "rask",
+     "name": "راسک",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 458
+    },
+    {
+     "slug": "zarabad",
+     "name": "زرآباد",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 459
+    },
+    {
+     "slug": "lashar",
+     "name": "لاشار",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 460
+    }
+   ]
+  },
+  {
+   "id": "w47",
+   "counties": [
+    {
+     "slug": "golshan",
+     "name": "گلشن",
+     "province": "سیستان و بلوچستان",
+     "province_slug": "sistan-baluchestan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 461
+    },
+    {
+     "slug": "evaz",
+     "name": "اوز",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 462
+    },
+    {
+     "slug": "bakhtegan",
+     "name": "بختگان",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 463
+    },
+    {
+     "slug": "beyza",
+     "name": "بیضا",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 464
+    },
+    {
+     "slug": "jooyom",
+     "name": "جویم",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 465
+    },
+    {
+     "slug": "khafr",
+     "name": "خفر",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 466
+    },
+    {
+     "slug": "zarghan",
+     "name": "زرقان",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 467
+    },
+    {
+     "slug": "sarchahan",
+     "name": "سرچهان",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 468
+    },
+    {
+     "slug": "chenar-shahijan",
+     "name": "چنارشاهیجان",
+     "province": "فارس",
+     "province_slug": "fars",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 469
+    },
+    {
+     "slug": "jafarabady",
+     "name": "جعفرآباد",
+     "province": "قم",
+     "province_slug": "qom",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 470
+    }
+   ]
+  },
+  {
+   "id": "w48",
+   "counties": [
+    {
+     "slug": "kahak",
+     "name": "کهک",
+     "province": "قم",
+     "province_slug": "qom",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 471
+    },
+    {
+     "slug": "mamulan",
+     "name": "معمولان",
+     "province": "لرستان",
+     "province_slug": "lorestan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 472
+    },
+    {
+     "slug": "chegeni",
+     "name": "چگنی",
+     "province": "لرستان",
+     "province_slug": "lorestan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 473
+    },
+    {
+     "slug": "dargazin",
+     "name": "درگزین",
+     "province": "همدان",
+     "province_slug": "hamadan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 474
+    },
+    {
+     "slug": "khanmirza",
+     "name": "خانمیرزا",
+     "province": "چهارمحال و بختیاری",
+     "province_slug": "chaharmahal-bakhtiari",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 475
+    },
+    {
+     "slug": "farrokhshahr",
+     "name": "فرخ‌شهر",
+     "province": "چهارمحال و بختیاری",
+     "province_slug": "chaharmahal-bakhtiari",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 476
+    },
+    {
+     "slug": "falard",
+     "name": "فلارد",
+     "province": "چهارمحال و بختیاری",
+     "province_slug": "chaharmahal-bakhtiari",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 477
+    },
+    {
+     "slug": "jazmurian",
+     "name": "جازموریان",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 478
+    },
+    {
+     "slug": "gonbaki",
+     "name": "گنبکی",
+     "province": "کرمان",
+     "province_slug": "kerman",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 479
+    },
+    {
+     "slug": "margoun",
+     "name": "مارگون",
+     "province": "کهگیلویه و بویراحمد",
+     "province_slug": "kohgiluyeh-boyer-ahmad",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 480
+    }
+   ]
+  },
+  {
+   "id": "w49",
+   "counties": [
+    {
+     "slug": "khomam",
+     "name": "خمام",
+     "province": "گیلان",
+     "province_slug": "gilan",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 481
+    },
+    {
+     "slug": "zarach",
+     "name": "زارچ",
+     "province": "یزد",
+     "province_slug": "yazd",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 482
+    },
+    {
+     "slug": "marvast",
+     "name": "مروست",
+     "province": "یزد",
+     "province_slug": "yazd",
+     "population_1395": null,
+     "population_shared": false,
+     "center": false,
+     "rank": 483
+    }
+   ]
+  }
+ ]
+}

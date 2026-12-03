@@ -63,6 +63,8 @@ jobs:
         run: python3 tools/wp-agent/test_county_template.py
       - name: County run protocol (one province, one county, three witnesses)
         run: python3 tools/wp-agent/test_county_run.py
+      - name: Robotic selected-template filter (تمپلیت منتخب شهرستان) — self-test
+        run: python3 tools/wp-agent/test_selected_template_filter.py
       - name: Memory protocol and 100-cluster roadmap guard
         run: python3 tools/wp-agent/test_memory_protocol.py
       - name: Draft bundle (WXR import ZIP — drafts only, no site contact)
@@ -82,21 +84,53 @@ jobs:
       - name: Cluster master-template audit and 4-layer link guard
         run: python3 tools/wp-agent/test_cluster_ops.py
       - name: Reciprocal county link counts and rendered destination checks
+        shell: bash
         run: |
-          php wp-content/themes/sarzaminaryan-child/tests/test-county-profile.php
-          php wp-content/themes/sarzaminaryan-child/tests/test-province-county-links.php
-          php wp-content/themes/sarzaminaryan-child/tests/test-rewrite-heal.php
-          php wp-content/themes/sarzaminaryan-child/tests/test-county-divisions.php
-          python3 tools/live-site/test_no_array_cast.py
-          python3 tools/live-site/test_no_array_cast_selftest.py
-          python3 tools/live-site/test_relation_html.py
-          python3 tools/live-site/render_contract_fixture.py --all
+          # Each command's output is printed; on failure its tail is also raised as an
+          # annotation (api.github.com) so the failing assertion stays readable when the
+          # raw log blob is unreachable from the sandbox.
+          run_shown() {
+            local name="$1"; shift
+            local out="" rc=0
+            out="$( "$@" 2>&1 )" || rc=$?
+            printf '%s\n' "$out"
+            if [ "$rc" -ne 0 ]; then
+              printf '::error title=%s::%s\n' "$name" "$( printf '%s' "$out" | tail -c 3000 | tr '\n' ' ' )"
+              exit "$rc"
+            fi
+          }
+          T=wp-content/themes/sarzaminaryan-child/tests
+          run_shown county-profile           php "$T/test-county-profile.php"
+          run_shown province-county-links    php "$T/test-province-county-links.php"
+          run_shown rewrite-heal             php "$T/test-rewrite-heal.php"
+          run_shown county-divisions         php "$T/test-county-divisions.php"
+          run_shown no-array-cast            python3 tools/live-site/test_no_array_cast.py
+          run_shown no-array-cast-selftest   python3 tools/live-site/test_no_array_cast_selftest.py
+          run_shown relation-html            python3 tools/live-site/test_relation_html.py
+          run_shown render-contract-fixture    python3 tools/live-site/render_contract_fixture.py --all
 
       - name: Featured-image fallback card (v2.22.144)
         run: php wp-content/themes/sarzaminaryan-child/tests/test-fallback-card.php
 
       - name: County section registry (v2.22.145)
         run: php wp-content/themes/sarzaminaryan-child/tests/test-county-sections.php
+
+      - name: County ZIP import gate + sources link text (v2.39.0, تمپلیت منتخب شهرستان)
+        shell: bash
+        run: |
+          run_shown() {
+            local name="$1"; shift
+            local out="" rc=0
+            out="$( "$@" 2>&1 )" || rc=$?
+            printf '%s\n' "$out"
+            if [ "$rc" -ne 0 ]; then
+              printf '::error title=%s::%s\n' "$name" "$( printf '%s' "$out" | tail -c 3000 | tr '\n' ' ' )"
+              exit "$rc"
+            fi
+          }
+          T=wp-content/themes/sarzaminaryan-child/tests
+          run_shown county-import-gate   php "$T/test-county-import.php"
+          run_shown sources-last         php "$T/test-sources-last.php"
 
       - name: Collapsible county identity card on mobile (v2.22.147)
         run: php wp-content/themes/sarzaminaryan-child/tests/test-identity-fold.php

@@ -1,4 +1,8 @@
-"""Tiny helper to write Gutenberg blocks for replace batches (cites numbered from 6)."""
+"""Tiny helper to write Gutenberg blocks for replace batches.
+
+Since 2026-12-02 (owner, «تمپلیت منتخب شهرستان») pages are built WITHOUT numbered
+footnotes: `Page(..., cites=False)` is the default, so `p(text, *urls)` records the
+urls for the evidence map but writes no `<sup class="sa-cite">` and no link."""
 import html as _h
 import json
 import os
@@ -11,11 +15,19 @@ class Page:
     """start: first new cite number; fa: Persian digits like the base page;
     classic: plain HTML (no block comments) for pages written in the classic editor."""
 
-    def __init__(self, start: int = 6, fa: bool = False, classic: bool = False):
+    def __init__(self, start: int = 6, fa: bool = False, classic: bool = False, cites: bool = False):
+        """cites=False (owner order 2026-12-02, «تمپلیت منتخب شهرستان»): the body carries
+        NO footnote numbers and NO external links — the paragraph `sources` keys in the
+        data file stay as the evidence map (brief/evidence/report) and reach the page only
+        through `sa_sources` (2–3 lines rendered at the end). `cites=True` reproduces the
+        old numbered-footnote shape for one-off work on legacy pages only."""
         self.parts, self.cites, self.n = [], {}, start
         self.fa, self.classic = fa, classic
+        self.cites_enabled = cites
 
     def cite(self, url: str) -> str:
+        if not self.cites_enabled:
+            return ""
         if url not in self.cites:
             self.cites[url] = self.n
             self.n += 1

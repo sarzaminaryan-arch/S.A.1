@@ -120,6 +120,7 @@ jobs:
         run: |
           php "$THEME_DIR/tests/test-sources-last.php"
           php "$THEME_DIR/tests/test-sources-sanitization.php"
+          php "$THEME_DIR/tests/test-county-import.php"
 
       - name: 'Run dashboard/home tests (داشبورد سر جایش و آکاردئون صفحه نخست)'
         shell: bash
