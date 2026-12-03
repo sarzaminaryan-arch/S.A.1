@@ -59,6 +59,7 @@ body.sa-dash-standalone {
 	--county-hi: #b5842b;
 	--map-stroke: #0b101b;
 	--map-sel-stroke: #fde68a;
+	--map-sel-fill: #f59e0b;
 	--map-sel-glow: rgba(251, 191, 36, 0.55);
 
 	/* نمودارها */
@@ -116,7 +117,8 @@ html[data-theme="light"] body.sa-dash-standalone {
 	--county-lo: #e4edf7;
 	--county-hi: #1b3b66;
 	--map-stroke: #ffffff;
-	--map-sel-stroke: #f59e0b;
+	--map-sel-stroke: #d97706;
+	--map-sel-fill: #f59e0b;
 	--map-sel-glow: rgba(217, 119, 6, 0.45);
 
 	/* نمودارها */
@@ -897,19 +899,29 @@ body.sa-dash--framed > footer {
 	display: block;
 	max-height: 540px;
 	touch-action: manipulation;
+	shape-rendering: geometricPrecision;
+	isolation: isolate;
 }
 
-.sa-cyber-svg-grid {
+.sa-cyber-svg-grid,
+.sa-cyber-svg-grid line {
 	stroke: var(--line-soft);
-	stroke-width: 1;
+	stroke-width: 0.75px;
+	vector-effect: non-scaling-stroke;
 }
 
+/* مرزهای نقشه: non-scaling-stroke تا در استان‌های کوچک (مثل البرز و قم) و هنگام زوم ضخیم نشوند
+   و بدون filter: drop-shadow تا باگ رندر خط‌دار کروم موبایل هنگام زوم هرگز رخ ندهد */
 .sa-cyber-provinces-layer path,
 .sa-cyber-counties-layer path {
 	stroke: var(--map-stroke);
-	stroke-width: 1.1;
-	transition: filter 0.2s, stroke 0.2s, opacity 0.2s;
+	stroke-width: 1px;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+	vector-effect: non-scaling-stroke;
+	transition: stroke 0.18s, stroke-width 0.18s, opacity 0.18s, fill 0.18s;
 	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
 }
 
 .sa-cyber-provinces-layer path.is-out {
@@ -918,14 +930,28 @@ body.sa-dash--framed > footer {
 
 .sa-cyber-provinces-layer path:hover,
 .sa-cyber-counties-layer path:hover {
-	filter: brightness(1.16);
+	opacity: 0.88;
 }
 
 .sa-cyber-provinces-layer path.is-sel,
 .sa-cyber-counties-layer path.is-sel {
 	stroke: var(--map-sel-stroke);
-	stroke-width: 2.4;
-	filter: drop-shadow(0 0 10px var(--map-sel-glow)) brightness(1.12);
+	stroke-width: 2.2px;
+	vector-effect: non-scaling-stroke;
+	fill: var(--map-sel-fill) !important;
+}
+
+/* حذف کادر مربعی ضخیم فوکوس روی pathهای SVG در موبایل و دسکتاپ */
+.sa-app svg path:focus,
+.sa-app svg path:focus-visible {
+	outline: none !important;
+}
+
+.sa-cyber-provinces-layer path:focus-visible,
+.sa-cyber-counties-layer path:focus-visible {
+	stroke: var(--focus);
+	stroke-width: 2.4px;
+	vector-effect: non-scaling-stroke;
 }
 
 .sa-cyber-sea-fa {
@@ -951,28 +977,32 @@ body.sa-dash--framed > footer {
 	fill: var(--txt);
 	paint-order: stroke fill;
 	stroke: var(--map-stroke);
-	stroke-width: 3px;
+	stroke-width: 2.4px;
 	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
 }
 
 .sa-prov-label__dot {
 	fill: var(--gold-bright);
 	stroke: var(--map-stroke);
-	stroke-width: 1.4;
+	stroke-width: 1px;
+	vector-effect: non-scaling-stroke;
 }
 
 .sa-prov-label.is-sel .sa-prov-label__fa {
-	fill: var(--gold-bright);
+	fill: #0b0f18;
+	stroke: #fef3c7;
 	font-size: 10px;
 }
 
 :root[data-theme="light"] .sa-prov-label.is-sel .sa-prov-label__fa {
-	fill: #b45309;
+	fill: #0f294a;
 	stroke: #ffffff;
 }
 
 .sa-prov-label.is-sel .sa-prov-label__dot {
-	fill: var(--accent);
+	fill: #ffffff;
+	stroke: #0b0f18;
 }
 
 .sa-county-label__en {
@@ -981,27 +1011,31 @@ body.sa-dash--framed > footer {
 	fill: var(--txt);
 	paint-order: stroke fill;
 	stroke: var(--map-stroke);
-	stroke-width: 3px;
+	stroke-width: 2.4px;
 	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
 }
 
 .sa-county-label.is-sel .sa-county-label__en {
-	fill: var(--gold-bright);
+	fill: #0b0f18;
+	stroke: #fef3c7;
 }
 
 :root[data-theme="light"] .sa-county-label.is-sel .sa-county-label__en {
-	fill: #b45309;
+	fill: #0f294a;
 	stroke: #ffffff;
 }
 
 .sa-county-label__dot {
 	fill: var(--gold-bright);
 	stroke: var(--map-stroke);
-	stroke-width: 1.2;
+	stroke-width: 1px;
+	vector-effect: non-scaling-stroke;
 }
 
 .sa-county-label.is-sel .sa-county-label__dot {
-	fill: var(--accent);
+	fill: #ffffff;
+	stroke: #0b0f18;
 }
 
 .sa-maplegend {
@@ -2278,20 +2312,20 @@ body.sa-dash--framed > footer {
 
 .sa-table {
 	width: 100%;
-	min-width: 780px;
+	min-width: 880px;
 	border-collapse: collapse;
-	font-size: 0.8rem;
+	font-size: 0.76rem;
 }
 
 .sa-table thead th {
 	position: sticky;
 	top: 0;
 	text-align: start;
-	font-size: 0.72rem;
+	font-size: 0.7rem;
 	color: var(--muted);
 	background: var(--panel-2);
 	border-bottom: 1px solid var(--line);
-	padding: 12px 10px;
+	padding: 11px 9px;
 	white-space: nowrap;
 	z-index: 2;
 }
@@ -2311,12 +2345,18 @@ body.sa-dash--framed > footer {
 
 .sa-table tbody td,
 .sa-table tbody th {
-	padding: 10px;
+	padding: 9px 9px;
 	border-bottom: 1px solid var(--line-soft);
 	color: var(--txt);
 	font-variant-numeric: tabular-nums;
 	text-align: start;
 	vertical-align: middle;
+}
+
+.sa-table tbody td.num,
+.sa-table tbody td:first-child,
+.sa-table tbody td:nth-child(3) {
+	white-space: nowrap;
 }
 
 .sa-table tbody tr:nth-child(even) {
@@ -2337,12 +2377,14 @@ body.sa-dash--framed > footer {
 	display: block;
 	font-weight: 900;
 	color: var(--txt);
+	white-space: nowrap;
 }
 
 .sa-t-prov small {
-	font-size: 0.67rem;
+	font-size: 0.65rem;
 	color: var(--faint);
 	display: block;
+	white-space: nowrap;
 }
 
 .rank {
@@ -2871,5 +2913,24 @@ body.sa-dash--framed > footer {
 	.sa-table-tools .sa-field input[type="search"] {
 		width: 100%;
 		min-width: 0;
+	}
+
+	.sa-table {
+		font-size: 0.7rem;
+		min-width: 820px;
+	}
+
+	.sa-table thead th {
+		font-size: 0.66rem;
+		padding: 9px 7px;
+	}
+
+	.sa-table tbody td,
+	.sa-table tbody th {
+		padding: 8px 7px;
+	}
+
+	.sa-t-prov small {
+		font-size: 0.6rem;
 	}
 }
