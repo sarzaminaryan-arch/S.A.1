@@ -2,7 +2,7 @@
  {
   "id": 282,
   "slug": "dezful",
-  "words_after": 1643,
+  "words_after": 1875,
   "sections": [
    "intro",
    "map",
@@ -11,7 +11,8 @@
    "economy",
    "stay",
    "modern",
-   "food"
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []

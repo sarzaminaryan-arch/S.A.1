@@ -1,0 +1,146 @@
+{
+  "note": "موج w04 (۱۰ شهرستان: شهریار، بهارستان، نیشابور، دزفول، آمل، ملارد، کاشان، پاکدشت، کرمان، قزوین) — انتشار مستقیم مسیر A روی نامک زندهٔ دقیق (بدون sync_ready_article) با بازآزمایی ۵ نوبته.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 225,
+      "expected_slug": "shahriar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-shahriar/shahriar-225.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-shahriar/shahriar-225.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w04 (مسیر A): جایگزینی شهریار با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان شهریار از تپه جوقین و چهارطاقی تخت رستم تا باغ‌های میوه غرب تهران؛ راهنمای اقامت، باغ‌رستوران‌ها، وضعیت بیمارستان امام سجاد، طرح‌های آب‌رسانی و ترافیک."
+    },
+    {
+      "cmd": "update",
+      "id": 220,
+      "expected_slug": "baharestan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-baharestan/baharestan-220.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-baharestan/baharestan-220.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w04 (مسیر A): جایگزینی بهارستان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان بهارستان در جنوب‌غرب تهران (نسیم‌شهر، گلستان و صالحیه)؛ راهنمای دسترسی آزادراه ساوه، بازارهای چوب و پوشاک، مخزن آب صالحیه، بیمارستان امام حسین و مترو."
+    },
+    {
+      "cmd": "update",
+      "id": 64,
+      "expected_slug": "neyshabur",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-neyshabur/neyshabur-64.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-neyshabur/neyshabur-64.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w04 (مسیر A): جایگزینی نیشابور با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان نیشابور از آرامگاه خیام، عطار و دهکده چوبین تا دره‌های بوژان و دررود؛ راهنمای فیروزه و ریواس، هتل امیران، بیمارستان تازهٔ پیامبر اعظم و شبکه آبرسانی."
+    },
+    {
+      "cmd": "update",
+      "id": 282,
+      "expected_slug": "dezful",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-dezful/dezful-282.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-dezful/dezful-282.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w04 (مسیر A): جایگزینی دزفول با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان دزفول از پل قدیم ساسانی، ساباط‌ها و شوادان‌های بافت آجری تا آبشار شوی؛ راهنمای اقامت، کپوبافی و ارده، بیمارستان گنجویان و پروژه ۵۰۱ تختخوابی یازهرا."
+    },
+    {
+      "cmd": "update",
+      "id": 528,
+      "expected_slug": "amol",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-amol/amol-528.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-amol/amol-528.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w04 (مسیر A): جایگزینی آمل با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان آمل از قله دماوند و آب‌گرم‌های لاریجان تا پل دوازده‌چشمه و شالیزارهای هراز؛ راهنمای برنج طارم، هتل المپیک، بیمارستان‌ها، کارخانه پسماند و چهاربانده‌شدن هراز."
+    },
+    {
+      "cmd": "update",
+      "id": 228,
+      "expected_slug": "malard",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-malard/malard-228.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-malard/malard-228.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w04 (مسیر A): جایگزینی ملارد با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان ملارد از بافت مارلیک و سرآسیاب تا شهرک صنعتی و دشت صفادشت؛ راهنمای دسترسی، لبنیات بومی، فرهنگسرای ایوان هنر، بیمارستان شهدای سلامت و کمربندی شرقی."
+    },
+    {
+      "cmd": "update",
+      "id": 154,
+      "expected_slug": "kashan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-kashan/kashan-154.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-kashan/kashan-154.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w04 (مسیر A): جایگزینی کاشان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان کاشان از باغ فین و تپه سیلک تا خانه‌های تاریخی و گلاب‌گیری قمصر و نیاسر؛ راهنمای اقامتگاه عامری‌ها و منوچهری، گوشت‌لوبیا، پارکینگ بهاری و بیمارستان بهشتی."
+    },
+    {
+      "cmd": "update",
+      "id": 221,
+      "expected_slug": "pakdasht",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-pakdasht/pakdasht-221.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-pakdasht/pakdasht-221.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w04 (مسیر A): جایگزینی پاکدشت با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان پاکدشت به‌عنوان پایتخت گل و گیاه ایران در مسیر خاوران؛ راهنمای گلخانه‌های فیلستان و خاتون‌آباد، شهرک صنعتی عباس‌آباد، بیمارستان زعیم، آبرسانی و ترافیک."
+    },
+    {
+      "cmd": "update",
+      "id": 489,
+      "expected_slug": "kerman",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-kerman/kerman-489.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-kerman/kerman-489.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w04 (مسیر A): جایگزینی کرمان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان کرمان از مجموعه گنجعلی‌خان و باغ شازده ماهان تا کلوت‌های شهداد؛ راهنمای بزقرمه و پته، هتل کاروانیکا و پارس، تقاطع شهدای اقتدار، بیمارستان‌ها و کم‌آبی."
+    },
+    {
+      "cmd": "update",
+      "id": 352,
+      "expected_slug": "qazvin",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-qazvin/qazvin-352.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-qazvin/qazvin-352.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w04 (مسیر A): جایگزینی قزوین با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان قزوین از سرای سعدالسلطنه و خیابان سپه تا قلعه الموت و دریاچه اوان؛ راهنمای قیمه نثار و باقلوا، هتل مرمر، خط انتقال آب طالقان و بیمارستان شهید رجایی."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        225,
+        220,
+        64,
+        282,
+        528,
+        228,
+        154,
+        221,
+        489,
+        352
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/shahriar/",
+        "/city/baharestan/",
+        "/city/neyshabur/",
+        "/city/dezful/",
+        "/city/amol/",
+        "/city/malard/",
+        "/city/kashan/",
+        "/city/pakdasht/",
+        "/city/kerman/",
+        "/city/qazvin/"
+      ]
+    }
+  ]
+}
