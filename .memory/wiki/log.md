@@ -5,6 +5,7 @@
 - درون‌ریز PHP: پیوند استان اجباری، لینک بیرونی فقط غیرهم‌میزبان؛ تست سه مورد تازه، سبز با php-wasm.
 - صف موجی: `county_waves.py` (۴۸۳/۴۹ موج/۰ تحویل)، `wave_report.py` (REPORT.md + manifest.json)، گردش‌کار `county-wave-release.yml` (Release `county-wave-wNN`)، سند `county-rewrite-waves.md`.
 - پرامپت نشست بعد، CHANGELOG ۲.۳۹.۰ و حافظه به‌روز شد. دادهٔ جمعیت ۱۳۹۵ از مخزن jalilian/iran2016census (GPL-3.0) در `tools/wp-agent/data/county-population-1395.csv`.
+- بازخورد مالک (۳ آذر): ۹۳ جاذبهٔ زنده (اصلاح ۳۹) → NOTE فهرست کهنه در فیلتر + مستندات؛ بررسی ۶ نام شهرستان (بدون تغییر فایل)؛ دستور مرج کامل PR #۳۲۳ → مرج شد.
 - یادداشت sandbox: در ابتدای این نشست مخزن روی base (`89cb661`) بازکلون شده بود؛ با `fetch` + `reset --hard origin/arena/c4b278b7-s-a-1` بازیابی شد (بدون force-push).
 
 # درون‌ریز ZIP شهرستان — ۲۰۲۶-۱۲-۰۲
