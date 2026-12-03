@@ -137,21 +137,8 @@ function sa_seed_terms() {
 		}
 	}
 
-	// A few editorial categories for blog posts.
-	foreach ( array(
-		'travel-guide'  => 'راهنمای سفر',
-		'tourism-news'  => 'اخبار گردشگری',
-		'culture'       => 'فرهنگ و آداب',
-		'travel-tips'   => 'نکات سفر',
-	) as $slug => $name ) {
-		if ( ! term_exists( $slug, 'category' ) ) {
-			$res = wp_insert_term( $name, 'category', array( 'slug' => $slug ) );
-			if ( ! is_wp_error( $res ) ) {
-				$created++;
-			}
-		}
-	}
-
+	// v2.40.0 — دسته‌های قدیمی وبلاگ (اخبار گردشگری، فرهنگ و آداب، نکات سفر، راهنمای سفر)
+	// دیگر به‌صورت خودکار ساخته نمی‌شوند؛ وبلاگ حذف شده و مرجع آموزش‌ها بخش /travel-guide/ است.
 	return $created;
 }
 

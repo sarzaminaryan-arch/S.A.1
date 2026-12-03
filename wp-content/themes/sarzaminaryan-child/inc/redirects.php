@@ -210,7 +210,30 @@ function sa_redirect_handle_request() {
 		return;
 	}
 
-	$target = sa_redirect_target_for_path( sa_redirect_request_path() );
+	$req_path = sa_redirect_request_path();
+	$target   = sa_redirect_target_for_path( $req_path );
+
+	// v2.40.0 — الگوهای پویا برای پاک‌سازی خطاهای ۴۰۴ و وبلاگ حذف‌شده در سرچ‌کنسول:
+	//   1) /city/<slug>/W_<CODE>/ (کدهای اضافی موج‌های قدیمی: harand/W_HAR و ...) → /city/<slug>/
+	//   2) /blog/page/<N>/ (صفحه‌بندی وبلاگ حذف‌شده) → /travel-guide/
+	if ( '' === $target ) {
+		if ( preg_match( '~^/city/([a-z0-9\-]+)/W_[A-Za-z0-9_]+/$~', $req_path, $m ) ) {
+			$target = '/city/' . $m[1] . '/';
+		} elseif ( preg_match( '~^/blog/(?:page/\d+/)?$~', $req_path ) ) {
+			$target = '/travel-guide/';
+		}
+	}
+
+	// v2.40.0 — نشانی ?page_id=6 که هنوز در ایندکس قدیمی گوگل مانده و ۴۰۴ می‌دهد → صفحهٔ نخست.
+	if ( '' === $target && '/' === $req_path && isset( $_GET['page_id'] ) && '6' === (string) $_GET['page_id'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( ! function_exists( 'get_post_status' ) || 'publish' !== get_post_status( 6 ) ) {
+			if ( function_exists( 'wp_safe_redirect' ) ) {
+				wp_safe_redirect( home_url( '/' ), 301, 'Sarzamin Aryan' );
+				exit;
+			}
+		}
+	}
+
 	if ( '' === $target || ! sa_redirect_target_exists( $target ) ) {
 		return;
 	}
@@ -242,6 +265,10 @@ function sa_redirect_target_exists( $target ) {
 		return true; // صفحهٔ اول.
 	}
 	if ( 1 === count( $parts ) ) {
+		// v2.40.0 — آرشیوهای کانونی فعال سایت همیشه معتبرند (استان‌ها، شهرستان‌ها، دیدنی‌ها، آموزش سفر).
+		if ( in_array( $parts[0], array( 'province', 'city', 'attraction', 'travel-guide' ), true ) ) {
+			return true;
+		}
 		/*
 		 * v2.22.73 — مقصدِ تک‌بخشی (برگه یا نوشتهٔ معمولی) هم باید واقعاً منتشر شده باشد.
 		 * پیش از این، هر مقصدِ تک‌بخشی «موجود» فرض می‌شد و `/editorial-policy/` به
@@ -258,10 +285,18 @@ function sa_redirect_target_exists( $target ) {
 		}
 		return false;
 	}
+	if ( 'attraction-type' === $parts[0] ) {
+		if ( ! function_exists( 'get_term_by' ) ) {
+			return true;
+		}
+		$term = get_term_by( 'slug', $parts[1], 'attraction_type' );
+		return (bool) $term;
+	}
 	$types = array(
-		'city'       => 'city',
-		'province'   => 'province',
-		'attraction' => 'attraction',
+		'city'         => 'city',
+		'province'     => 'province',
+		'attraction'   => 'attraction',
+		'travel-guide' => 'guide',
 	);
 	if ( ! isset( $types[ $parts[0] ] ) ) {
 		return true;
@@ -270,9 +305,12 @@ function sa_redirect_target_exists( $target ) {
 		return true;
 	}
 	$post = get_page_by_path( $parts[1], OBJECT, $types[ $parts[0] ] );
+	if ( ! $post && 'travel-guide' === $parts[0] ) {
+		$post = get_page_by_path( $parts[1], OBJECT, 'post' );
+	}
 	if ( ! $post ) {
 		/*
-		 * مثلاً برگه/نوشتهٔ معمولی: مقصدهای خارج از سه نوعِ اصلی را دست‌نخورده رد می‌کنیم.
+		 * مثلاً برگه/نوشتهٔ معمولی: مقصدهای خارج از نوع‌های اصلی را دست‌نخورده رد می‌کنیم.
 		 * (اگر مقصد برگه باشد، get_page_by_path با نوعِ دیگر آن را پیدا نمی‌کند.)
 		 */
 		$page = get_page_by_path( $parts[1], OBJECT, 'page' );

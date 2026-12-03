@@ -56,6 +56,7 @@ function sa_maybe_upgrade() {
 		sa_dashboard_repair();
 		sa_tarin_ha_repair();
 		sa_gate_policy_migrate();
+		sa_seo_cleanup_v240();
 		update_option( 'sa_child_version', SA_CHILD_VERSION, false );
 		update_option( 'sa_flush_rewrite', 1, false );
 		// v2.22.77: خروجی قالب عوض شده؛ کش صفحه‌های LiteSpeed پاک شود تا بازدیدکننده و گوگل نسخهٔ تازه را ببینند (API رسمی افزونه).
@@ -89,18 +90,19 @@ function sa_gate_policy_migrate() {
 }
 
 /**
- * Create About / Contact / Blog / Home pages once (drafts for editable text, published for structure).
+ * Create About / Contact / Home / Dashboard pages once (drafts for editable text, published for structure).
+ *
+ * v2.40.0: «blog» (حذف‌شده توسط مالک) و «policy» (پیش‌نویس تکراری جایگزین‌شده با editorial-policy)
+ * دیگر به‌صورت خودکار ساخته نمی‌شوند.
  */
 function sa_create_default_pages() {
 	$pages = array(
 		'home'      => array( 'title' => 'خانه', 'status' => 'publish', 'content' => '' ),
-		'blog'      => array( 'title' => 'وبلاگ', 'status' => 'publish', 'content' => '' ),
 		'dashboard' => array( 'title' => 'داشبورد جامع گردشگری ایران', 'status' => 'publish', 'content' => '' ),
 		'tarin-ha'  => array( 'title' => 'ترین‌های سرزمین آریان', 'status' => 'publish', 'content' => '' ),
 		'about'     => array( 'title' => 'درباره ما', 'status' => 'draft', 'content' => "<!-- wp:paragraph -->\n<p>سرزمین آریان دانشنامه‌ی سفر ایران است. این متن را با معرفی واقعی تیم، هدف سایت و سیاست تحریریه جایگزین کنید (برای E-E-A-T مهم است).</p>\n<!-- /wp:paragraph -->" ),
 		'contact'   => array( 'title' => 'تماس با ما', 'status' => 'draft', 'content' => "<!-- wp:paragraph -->\n<p>برای ارتباط با تحریریهٔ سرزمین آریان، ثبت اصلاحات جغرافیایی، ارسال روایت و عکس محلی یا پیشنهاد همکاری، از فرم زیر یا نشانی ایمیل رسمی سایت استفاده کنید.</p>\n<!-- /wp:paragraph -->" ),
 		'privacy'   => array( 'title' => 'حریم خصوصی', 'status' => 'draft', 'content' => "<!-- wp:paragraph -->\n<p>سیاست حفظ حریم خصوصی سایت (کوکی‌ها، آمار، اطلاعات تماس) را اینجا بنویسید.</p>\n<!-- /wp:paragraph -->" ),
-		'policy'    => array( 'title' => 'سیاست تحریریه و منابع', 'status' => 'draft', 'content' => "<!-- wp:paragraph -->\n<p>توضیح دهید اطلاعات (ساعات، قیمت‌ها، مسافت‌ها) از چه منابعی گردآوری و هر چند وقت یک‌بار بازبینی می‌شود.</p>\n<!-- /wp:paragraph -->" ),
 	);
 	$ids = get_option( 'sa_default_pages', array() );
 	foreach ( $pages as $key => $p ) {
@@ -166,10 +168,9 @@ function sa_create_default_pages() {
 		}
 	}
 
-	if ( ! empty( $ids['home'] ) && ! empty( $ids['blog'] ) && 'page' !== get_option( 'show_on_front' ) ) {
+	if ( ! empty( $ids['home'] ) && 'page' !== get_option( 'show_on_front' ) ) {
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', $ids['home'] );
-		update_option( 'page_for_posts', $ids['blog'] );
 	}
 }
 
@@ -187,9 +188,6 @@ function sa_home_v2_setup() {
 	if ( 'page' !== get_option( 'show_on_front' ) || (int) get_option( 'page_on_front' ) !== (int) $ids['home'] ) {
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', (int) $ids['home'] );
-	}
-	if ( ! empty( $ids['blog'] ) && get_post( $ids['blog'] ) && ! (int) get_option( 'page_for_posts' ) ) {
-		update_option( 'page_for_posts', (int) $ids['blog'] );
 	}
 }
 
@@ -267,9 +265,8 @@ function sa_create_default_menu() {
 		$items[] = array( 'title' => sa_entity_label( $type, true ), 'type' => 'post_type_archive', 'object' => $type );
 	}
 	$pages = get_option( 'sa_default_pages', array() );
-	if ( ! empty( $pages['blog'] ) ) {
-		$items[] = array( 'title' => 'وبلاگ', 'type' => 'post_type', 'object' => 'page', 'object_id' => $pages['blog'] );
-	}
+	$guide_url = function_exists( 'sa_guide_url' ) ? sa_guide_url() : home_url( '/travel-guide/' );
+	$items[]   = array( 'title' => 'آموزش سفر', 'url' => $guide_url, 'type' => 'custom' );
 	foreach ( $items as $i => $item ) {
 		$args = array(
 			'menu-item-title'    => $item['title'],
@@ -383,4 +380,110 @@ function sa_tarin_ha_repair() {
 			)
 		);
 	}
+}
+
+/**
+ * v2.40.0 — پاک‌سازی یک‌باره و ایمن دیتابیس بر اساس ممیزی فنی سرچ‌کنسول (۲۰۲۶-۱۲-۰۳).
+ *
+ * کاملاً idempotent (با فلگ گزینهٔ `sa_seo_cleanup_v240_done`) و بدون دست‌زدن به هیچ
+ * مقالهٔ شهرستان یا برگهٔ `/dashboard/`:
+ *   1. ترمیم تاریخ‌های خراب `post_modified_gmt = '0000-00-00 00:00:00'` روی نوشته‌های
+ *      منتشرشده (رفع خطای `-0001-11-30` در ۱۷ جاذبهٔ تهران در سایت‌مپ).
+ *   2. حذف کامل برگهٔ `/blog/` (حذف‌شده توسط مالک) و پاک‌کردن اتصال `page_for_posts`.
+ *   3. حذف پیش‌نویس منقضی `policy` در صورت انتشار `editorial-policy`.
+ *   4. ادغام تاکسونومی تکراری `natural` در `attraction_type` به داخل `nature` و حذف `natural`.
+ *   5. حذف دسته‌های خالیِ قدیمی وبلاگ (`tourism-news`، `culture`، `travel-tips`، `travel-guide`)
+ *      فقط وقتی تعداد نوشته‌شان صفر است.
+ *
+ * @return void
+ */
+function sa_seo_cleanup_v240() {
+	if ( get_option( 'sa_seo_cleanup_v240_done' ) ) {
+		return;
+	}
+
+	global $wpdb;
+
+	// 1. Repair zero `post_modified_gmt` / `post_modified` on published posts (fixes -0001-11-30 in XML sitemaps).
+	if ( isset( $wpdb ) && is_object( $wpdb ) && ! empty( $wpdb->posts ) && method_exists( $wpdb, 'prepare' ) && method_exists( $wpdb, 'query' ) ) {
+		$now_gmt = function_exists( 'current_time' ) ? current_time( 'mysql', true ) : gmdate( 'Y-m-d H:i:s' );
+		$now_loc = function_exists( 'current_time' ) ? current_time( 'mysql', false ) : gmdate( 'Y-m-d H:i:s' );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->query(
+			$wpdb->prepare(
+				"UPDATE {$wpdb->posts}
+				 SET post_modified_gmt = CASE
+						WHEN post_date_gmt IS NOT NULL AND post_date_gmt != '0000-00-00 00:00:00' THEN post_date_gmt
+						ELSE %s
+					 END,
+					 post_modified = CASE
+						WHEN post_modified IS NOT NULL AND post_modified != '0000-00-00 00:00:00' THEN post_modified
+						WHEN post_date IS NOT NULL AND post_date != '0000-00-00 00:00:00' THEN post_date
+						ELSE %s
+					 END
+				 WHERE post_status = 'publish'
+				   AND ( post_modified_gmt = '0000-00-00 00:00:00' OR post_modified_gmt IS NULL OR post_modified = '0000-00-00 00:00:00' )",
+				$now_gmt,
+				$now_loc
+			)
+		);
+	}
+
+	// 2. Remove deleted `/blog/` page & detach `page_for_posts`.
+	$ids     = (array) get_option( 'sa_default_pages', array() );
+	$blog_id = ! empty( $ids['blog'] ) ? (int) $ids['blog'] : 0;
+	if ( function_exists( 'get_page_by_path' ) ) {
+		$blog_page = get_page_by_path( 'blog', OBJECT, 'page' );
+		if ( $blog_page && isset( $blog_page->ID ) ) {
+			$blog_id = (int) $blog_page->ID;
+		}
+	}
+	$pfp = (int) get_option( 'page_for_posts', 0 );
+	if ( $pfp > 0 && ( $pfp === $blog_id || ( function_exists( 'get_post' ) && ( $pfp_post = get_post( $pfp ) ) && 'blog' === $pfp_post->post_name ) ) ) {
+		update_option( 'page_for_posts', 0 );
+	}
+	if ( $blog_id > 0 && function_exists( 'wp_trash_post' ) && function_exists( 'get_post_status' ) && 'trash' !== get_post_status( $blog_id ) ) {
+		wp_trash_post( $blog_id );
+	}
+	unset( $ids['blog'] );
+
+	// 3. Trash obsolete draft `/policy/` stub if canonical `/editorial-policy/` is live.
+	if ( function_exists( 'get_page_by_path' ) ) {
+		$canonical_policy = get_page_by_path( 'editorial-policy', OBJECT, 'page' );
+		$draft_policy     = get_page_by_path( 'policy', OBJECT, 'page' );
+		if ( $canonical_policy && 'publish' === $canonical_policy->post_status
+			&& $draft_policy && 'publish' !== $draft_policy->post_status && 'trash' !== $draft_policy->post_status
+			&& function_exists( 'wp_trash_post' ) ) {
+			wp_trash_post( (int) $draft_policy->ID );
+		}
+	}
+	unset( $ids['policy'] );
+	update_option( 'sa_default_pages', $ids, false );
+
+	// 4. Merge duplicate `natural` → `nature` in `attraction_type` and delete `natural`.
+	if ( function_exists( 'get_term_by' ) && function_exists( 'get_objects_in_term' ) && function_exists( 'wp_set_object_terms' ) && function_exists( 'wp_delete_term' ) ) {
+		$natural = get_term_by( 'slug', 'natural', 'attraction_type' );
+		$nature  = get_term_by( 'slug', 'nature', 'attraction_type' );
+		if ( $natural && ! is_wp_error( $natural ) && $nature && ! is_wp_error( $nature ) && (int) $natural->term_id !== (int) $nature->term_id ) {
+			$objs = get_objects_in_term( (int) $natural->term_id, 'attraction_type' );
+			if ( is_array( $objs ) ) {
+				foreach ( $objs as $oid ) {
+					wp_set_object_terms( (int) $oid, (int) $nature->term_id, 'attraction_type', true );
+				}
+			}
+			wp_delete_term( (int) $natural->term_id, 'attraction_type' );
+		}
+	}
+
+	// 5. Delete unused empty legacy blog categories (ONLY when count === 0).
+	if ( function_exists( 'get_term_by' ) && function_exists( 'wp_delete_term' ) ) {
+		foreach ( array( 'tourism-news', 'culture', 'travel-tips', 'travel-guide' ) as $legacy_cat ) {
+			$term = get_term_by( 'slug', $legacy_cat, 'category' );
+			if ( $term && ! is_wp_error( $term ) && 0 === (int) $term->count ) {
+				wp_delete_term( (int) $term->term_id, 'category' );
+			}
+		}
+	}
+
+	update_option( 'sa_seo_cleanup_v240_done', '2.40.0', false );
 }

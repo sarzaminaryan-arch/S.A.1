@@ -40,17 +40,23 @@ function sa_entity_facts( $post_id, $link_parents = true ) {
 	}
 
 	// Taxonomy enums.
+	// v2.40.0: non-indexed helper taxonomies (travel_season, travel_budget, travel_duration)
+	// render as plain text instead of crawlable /season/* links (prevents crawl budget bloat).
+	$plain_taxonomies = array( 'travel_season', 'travel_budget', 'travel_duration' );
 	foreach ( $e['enums'] as $enum ) {
 		if ( 'city' === $type && 'travel_season' === $enum['taxonomy'] && '' !== trim( (string) get_post_meta( $post_id, 'sa_cty_best_time', true ) ) ) {
 			continue;
 		}
 		$terms = get_the_terms( $post_id, $enum['taxonomy'] );
 		if ( $terms && ! is_wp_error( $terms ) ) {
-			$links = array();
+			$is_plain = in_array( $enum['taxonomy'], $plain_taxonomies, true );
+			$parts    = array();
 			foreach ( $terms as $t ) {
-				$links[] = '<a href="' . esc_url( get_term_link( $t ) ) . '">' . esc_html( $t->name ) . '</a>';
+				$parts[] = $is_plain
+					? esc_html( $t->name )
+					: '<a href="' . esc_url( get_term_link( $t ) ) . '">' . esc_html( $t->name ) . '</a>';
 			}
-			$rows[] = array( 'label' => sa_taxonomies_config()[ $enum['taxonomy'] ]['singular'], 'value' => implode( '، ', $links ), 'html' => true );
+			$rows[] = array( 'label' => sa_taxonomies_config()[ $enum['taxonomy'] ]['singular'], 'value' => implode( '، ', $parts ), 'html' => ! $is_plain );
 		}
 	}
 

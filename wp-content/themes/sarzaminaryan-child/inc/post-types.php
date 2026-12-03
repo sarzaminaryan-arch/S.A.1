@@ -148,3 +148,31 @@ function sa_enforce_ascii_slug( $data, $postarr ) {
 	return $data;
 }
 add_filter( 'wp_insert_post_data', 'sa_enforce_ascii_slug', 5, 2 );
+
+/**
+ * v2.40.0: retired/unused empty CPT archives (/souvenir/, /food/, /route/) redirect
+ * cleanly to /attraction/ while they have 0 published items (prevents empty archive crawl).
+ *
+ * @return void
+ */
+function sa_redirect_retired_empty_archives() {
+	if ( is_admin() || ! function_exists( 'is_post_type_archive' ) ) {
+		return;
+	}
+	if ( ! is_post_type_archive( array( 'souvenir', 'local_food', 'travel_route' ) ) ) {
+		return;
+	}
+	$pt = get_query_var( 'post_type' );
+	$pt = is_array( $pt ) ? (string) reset( $pt ) : (string) $pt;
+	if ( '' === $pt ) {
+		return;
+	}
+	if ( function_exists( 'sa_type_has_published' ) && sa_type_has_published( $pt ) ) {
+		return;
+	}
+	$target = function_exists( 'get_post_type_archive_link' ) ? get_post_type_archive_link( 'attraction' ) : '';
+	$target = $target ? $target : home_url( '/attraction/' );
+	wp_safe_redirect( $target, 301 );
+	exit;
+}
+add_action( 'template_redirect', 'sa_redirect_retired_empty_archives', 8 );

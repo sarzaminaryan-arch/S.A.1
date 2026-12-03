@@ -14,15 +14,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$sa_contrib_args = array();
-if ( is_singular( 'city' ) || is_singular( 'attraction' ) ) {
-	$sa_contrib_args['city'] = get_the_title();
-}
-
-$sa_contrib = function_exists( 'sa_experience_form_url' ) ? sa_experience_form_url() : ( function_exists( 'sa_2026_contrib_url' ) ? sa_2026_contrib_url() : home_url( '/city-contrib/' ) );
-if ( $sa_contrib_args ) {
-	$sa_contrib = add_query_arg( $sa_contrib_args, $sa_contrib );
-}
+$sa_contrib_place = ( is_singular( 'city' ) || is_singular( 'attraction' ) ) ? get_the_title() : '';
+$sa_contrib       = function_exists( 'sa_experience_form_url' ) ? sa_experience_form_url() : ( function_exists( 'sa_2026_contrib_url' ) ? sa_2026_contrib_url() : home_url( '/city-contrib/' ) );
+// v2.40.0 — هیچ پیوند خزشی به /city-contrib/ با پارامتر شهر در HTML تولید نمی‌شود تا گوگل‌بات
+// صدها نشانی تکراری پارامتری نسازد. نام مکان با sessionStorage به فرم /city-contrib/ منتقل می‌شود.
 ?>
 <div id="experience-modal"
 	class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
@@ -51,11 +46,15 @@ if ( $sa_contrib_args ) {
 		</div>
 
 		<div class="flex flex-col sm:flex-row items-center gap-2 pt-1">
-			<a href="<?php echo esc_url( $sa_contrib ); ?>"
-				class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-ochre hover:bg-ochreDark text-white text-sm font-bold transition-colors">
+			<button type="button"
+				data-sa-contrib-go="<?php echo esc_url( $sa_contrib ); ?>"
+				<?php if ( '' !== $sa_contrib_place ) : ?>
+					data-sa-contrib-place="<?php echo esc_attr( $sa_contrib_place ); ?>"
+				<?php endif; ?>
+				class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-ochre hover:bg-ochreDark text-white text-sm font-bold transition-colors cursor-pointer">
 				<span>رفتن به فرم ثبت تجربه</span>
 				<span aria-hidden="true">←</span>
-			</a>
+			</button>
 			<button type="button" class="w-full sm:w-auto px-4 py-3 rounded-2xl bg-canvas hover:bg-sand border border-line text-sm font-semibold text-ink transition-colors" data-sa-close-experience>
 				انصراف
 			</button>

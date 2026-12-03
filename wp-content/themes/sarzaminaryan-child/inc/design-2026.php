@@ -163,19 +163,19 @@ function sa_2026_nav_items() {
 	$items = array(
 		array(
 			'label'  => 'استان‌ها',
-			'url'    => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'province' ) : home_url( '/provinces/' ),
+			'url'    => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'province' ) : home_url( '/province/' ),
 			'key'    => 'province',
 			'active' => is_post_type_archive( 'province' ) || is_singular( 'province' ),
 		),
 		array(
 			'label'  => 'شهرستان‌ها',
-			'url'    => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'city' ) : home_url( '/cities/' ),
+			'url'    => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'city' ) : home_url( '/city/' ),
 			'key'    => 'city',
 			'active' => is_post_type_archive( 'city' ) || is_singular( 'city' ),
 		),
 		array(
 			'label'  => 'گنجینه دیدنی‌ها',
-			'url'    => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'attraction' ) : home_url( '/attractions/' ),
+			'url'    => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'attraction' ) : home_url( '/attraction/' ),
 			'key'    => 'attraction',
 			'active' => is_post_type_archive( 'attraction' ) || is_singular( 'attraction' ),
 		),
@@ -201,15 +201,15 @@ function sa_2026_footer_explore() {
 	return array(
 		array(
 			'label' => 'استان‌های ایران',
-			'url'   => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'province' ) : home_url( '/provinces/' ),
+			'url'   => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'province' ) : home_url( '/province/' ),
 		),
 		array(
 			'label' => 'فهرست شهرستان‌ها',
-			'url'   => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'city' ) : home_url( '/cities/' ),
+			'url'   => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'city' ) : home_url( '/city/' ),
 		),
 		array(
 			'label' => 'گنجینه دیدنی‌های ایران',
-			'url'   => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'attraction' ) : home_url( '/attractions/' ),
+			'url'   => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'attraction' ) : home_url( '/attraction/' ),
 		),
 		array(
 			'label' => 'آموزش و راهنمای سفر',
