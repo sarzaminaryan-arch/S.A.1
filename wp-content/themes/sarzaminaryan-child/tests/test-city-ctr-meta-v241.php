@@ -60,9 +60,11 @@ function sa_2026_num( $val ) {
 	return str_replace( $en, $fa, (string) $val );
 }
 function sa_2026_census_label( $pop, $year ) {
+	$en = array( '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' );
+	$fa = array( '۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹' );
 	return array(
 		'number' => sa_2026_num( (int) preg_replace( '/[^0-9]/', '', (string) $pop ) ),
-		'year'   => sa_2026_num( (string) $year ),
+		'year'   => str_replace( $en, $fa, (string) $year ),
 	);
 }
 function sa_county_profile_data( $id ) {

@@ -472,7 +472,17 @@ function sa_seo_city_data_description( $id ) {
 	}
 	$center = trim( (string) preg_replace( '~^شهر[\s\x{200C}]+~u', '', $center ) );
 
-	$dist_num = isset( $data['distance_km'] ) ? (int) preg_replace( '/[^0-9]/', '', (string) $data['distance_km'] ) : 0;
+	$raw_dist = isset( $data['distance_km'] ) ? (string) $data['distance_km'] : '';
+	if ( function_exists( 'sa_en_digits' ) ) {
+		$raw_dist = sa_en_digits( $raw_dist );
+	} else {
+		$raw_dist = str_replace(
+			array( '۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹', '٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩' ),
+			array( '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ),
+			$raw_dist
+		);
+	}
+	$dist_num = (int) preg_replace( '/[^0-9]/', '', $raw_dist );
 	$fmt_num  = function ( $val ) {
 		return function_exists( 'sa_2026_num' ) ? sa_2026_num( $val ) : (string) $val;
 	};
@@ -503,7 +513,8 @@ function sa_seo_city_data_description( $id ) {
 				$pop_bit = sprintf( ' با جمعیت %s نفر (سرشماری %s)', $census['number'], $census['year'] );
 			}
 		} else {
-			$pop_bit = sprintf( ' با جمعیت %s نفر (سرشماری %s)', $fmt_num( $data['population'] ), $fmt_num( $data['population_year'] ) );
+			$year_str = function_exists( 'sa_digits' ) ? sa_digits( (string) $data['population_year'] ) : (string) $data['population_year'];
+			$pop_bit  = sprintf( ' با جمعیت %s نفر (سرشماری %s)', $fmt_num( $data['population'] ), $year_str );
 		}
 	}
 
