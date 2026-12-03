@@ -218,6 +218,7 @@ jobs:
         run: |
           php "$THEME_DIR/tests/test-index-gate.php"
           php "$THEME_DIR/tests/test-seo-cleanup-v240.php"
+          php "$THEME_DIR/tests/test-city-ctr-meta-v241.php"
 
       - name: Check ready-guides data (camping guides generated from docs/camping-education)
         shell: bash

@@ -178,6 +178,48 @@ function sa_seo_plugin_active() {
 }
 
 /**
+ * v2.41.0 — Build CTR-optimized county <title> matching real Iranian Search Console intents
+ * («کجاست»، «جمعیت»، «نقشه»، «جاهای دیدنی» + province) while keeping the high-intent
+ * prefix intact on mobile SERPs (≤ 72 chars overall, deduplicating when county === province).
+ *
+ * @param string $county_name   County display name without leading «شهرستان».
+ * @param string $province_name Province display name without leading «استان».
+ * @param string $site          Brand name (defaults to sa_brand_name()).
+ * @return string
+ */
+function sa_seo_city_title( $county_name, $province_name, $site = '' ) {
+	$county_name   = trim( (string) preg_replace( '~^شهرستان[\s\x{200C}]+~u', '', trim( (string) $county_name ) ) );
+	$province_name = trim( (string) preg_replace( '~^استان[\s\x{200C}]+~u', '', trim( (string) $province_name ) ) );
+	$site          = '' !== trim( (string) $site ) ? trim( (string) $site ) : sa_brand_name();
+
+	if ( '' === $county_name ) {
+		return $site;
+	}
+
+	$same_as_province = ( '' === $province_name || 'ایران' === $province_name || $county_name === $province_name );
+
+	if ( $same_as_province ) {
+		$candidate = sprintf( 'شهرستان %s کجاست؟ جمعیت، نقشه و جاهای دیدنی | %s', $county_name, $site );
+		if ( mb_strlen( $candidate, 'UTF-8' ) <= 72 ) {
+			return $candidate;
+		}
+		return sprintf( 'شهرستان %s کجاست؟ نقشه، جمعیت و دیدنی‌ها | %s', $county_name, $site );
+	}
+
+	$full = sprintf( 'شهرستان %s کجاست؟ جمعیت، نقشه و جاهای دیدنی (%s) | %s', $county_name, $province_name, $site );
+	if ( mb_strlen( $full, 'UTF-8' ) <= 72 ) {
+		return $full;
+	}
+
+	$medium = sprintf( 'شهرستان %s کجاست؟ جمعیت و جاهای دیدنی (%s) | %s', $county_name, $province_name, $site );
+	if ( mb_strlen( $medium, 'UTF-8' ) <= 72 ) {
+		return $medium;
+	}
+
+	return sprintf( 'شهرستان %s کجاست؟ جمعیت، نقشه و دیدنی‌ها | %s', $county_name, $site );
+}
+
+/**
  * Compute the SEO title for the current view.
  *
  * @return string
@@ -199,14 +241,14 @@ function sa_seo_title() {
 	if ( is_singular() ) {
 		$id   = get_queried_object_id();
 		$post = get_queried_object();
-		// Phase 7 §3: county title is strictly formatted, not custom
+		// Phase 7 §3 + v2.41.0 CTR upgrade: intent-matched county title.
 		if ( $post && 'city' === $post->post_type ) {
 			$county_name = function_exists( 'sa_county_name' ) ? sa_county_name( $post->ID, false ) : get_the_title( $post );
 			$county_name = trim( (string) $county_name );
 			if ( '' === $county_name ) {
 				$county_name = get_the_title( $post );
 			}
-			$province = sa_get_parent( $post->ID, 'province' );
+			$province      = sa_get_parent( $post->ID, 'province' );
 			$province_name = '';
 			if ( $province ) {
 				$province_name = function_exists( 'sa_province_name_for_post' ) ? sa_province_name_for_post( $province, false ) : get_the_title( $province );
@@ -215,8 +257,7 @@ function sa_seo_title() {
 			if ( '' === $province_name ) {
 				$province_name = 'ایران';
 			}
-			// Exact format: «شهرستان [نام]؛ راهنمای سفر، جاذبه‌ها و تاریخ [استان] | سرزمین آریان»
-			return sprintf( 'شهرستان %s؛ راهنمای سفر، جاذبه‌ها و تاریخ %s | %s', $county_name, $province_name, $site );
+			return sa_seo_city_title( $county_name, $province_name, $site );
 		}
 		$custom = get_post_meta( $id, 'sa_seo_title', true );
 		if ( $custom ) {
@@ -369,6 +410,144 @@ function sa_seo_city_pick_description( array $candidates ) {
 }
 
 /**
+ * v2.41.0 — Detect generic low-CTR boilerplate county descriptions
+ * (e.g. «یکی از شهرستان‌های X با جغرافیای ویژه است») so fact-packed
+ * structured descriptions can replace them automatically.
+ *
+ * @param string $text Candidate description text.
+ * @return bool
+ */
+function sa_seo_is_boilerplate_city_desc( $text ) {
+	$text = trim( wp_strip_all_tags( (string) $text ) );
+	if ( '' === $text ) {
+		return false;
+	}
+	if ( preg_match( '/یکی از شهرستان‌های\s+.+?\s+با\s+(?:پیشینه و\s+)?جغرافیای ویژه/u', $text ) ) {
+		return true;
+	}
+	if ( false !== mb_strpos( $text, 'راهنمای سفر، دیدنی‌ها، سوغات، مسیر دسترسی و اطلاعات جمعیتی با تمرکز بر مرکز شهرستان' ) ) {
+		return true;
+	}
+	return false;
+}
+
+/**
+ * v2.41.0 — Build a fact-rich, ≤155-char county meta description from verified
+ * profile data (province, capital, positive distance, verified census population,
+ * best season + travel CTA) to directly answer «کجاست؟», «جمعیت» and «جاهای دیدنی».
+ *
+ * @param int $id City post ID.
+ * @return string
+ */
+function sa_seo_city_data_description( $id ) {
+	$id = (int) $id;
+	if ( $id <= 0 ) {
+		return '';
+	}
+
+	$data = function_exists( 'sa_county_profile_data' ) ? sa_county_profile_data( $id ) : array();
+	$data = is_array( $data ) ? $data : array();
+
+	$raw_name = function_exists( 'sa_county_name' ) ? sa_county_name( $id, false ) : get_the_title( $id );
+	$name     = trim( (string) preg_replace( '~^شهرستان[\s\x{200C}]+~u', '', (string) $raw_name ) );
+	if ( '' === $name ) {
+		return '';
+	}
+
+	$province = '';
+	if ( ! empty( $data['province_name'] ) ) {
+		$province = trim( (string) preg_replace( '~^استان[\s\x{200C}]+~u', '', (string) $data['province_name'] ) );
+	} else {
+		$pid = function_exists( 'sa_gallery_city_province_id' ) ? (int) sa_gallery_city_province_id( $id ) : 0;
+		if ( $pid && function_exists( 'sa_province_name_for_post' ) ) {
+			$province = trim( (string) preg_replace( '~^استان[\s\x{200C}]+~u', '', (string) sa_province_name_for_post( $pid ) ) );
+		}
+	}
+
+	$center = '';
+	if ( ! empty( $data['center_fa'] ) ) {
+		$center = trim( (string) $data['center_fa'] );
+	} elseif ( ! empty( $data['main_city'] ) ) {
+		$center = trim( (string) $data['main_city'] );
+	}
+	$center = trim( (string) preg_replace( '~^شهر[\s\x{200C}]+~u', '', $center ) );
+
+	$raw_dist = isset( $data['distance_km'] ) ? (string) $data['distance_km'] : '';
+	if ( function_exists( 'sa_en_digits' ) ) {
+		$raw_dist = sa_en_digits( $raw_dist );
+	} else {
+		$raw_dist = str_replace(
+			array( '۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹', '٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩' ),
+			array( '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ),
+			$raw_dist
+		);
+	}
+	$dist_num = (int) preg_replace( '/[^0-9]/', '', $raw_dist );
+	$fmt_num  = function ( $val ) {
+		return function_exists( 'sa_2026_num' ) ? sa_2026_num( $val ) : (string) $val;
+	};
+
+	// Core location lead answering «کجاست؟».
+	$lead = '' !== $province
+		? sprintf( 'شهرستان %s در استان %s', $name, $province )
+		: sprintf( 'شهرستان %s', $name );
+
+	// Parenthetical center + positive distance to province capital.
+	$loc_bits = array();
+	if ( '' !== $center && $center !== $name ) {
+		$loc_bits[] = 'مرکز: ' . $center;
+	}
+	if ( $dist_num > 0 ) {
+		$loc_bits[] = $fmt_num( $dist_num ) . ' کیلومتری مرکز استان';
+	}
+	if ( ! empty( $loc_bits ) ) {
+		$lead .= ' (' . implode( '، ', $loc_bits ) . ')';
+	}
+
+	// Verified census population answering «جمعیت».
+	$pop_bit = '';
+	if ( ! empty( $data['population_shown'] ) && ! empty( $data['population'] ) && ! empty( $data['population_year'] ) ) {
+		if ( function_exists( 'sa_2026_census_label' ) ) {
+			$census = sa_2026_census_label( $data['population'], $data['population_year'] );
+			if ( is_array( $census ) && ! empty( $census['number'] ) && ! empty( $census['year'] ) ) {
+				$pop_bit = sprintf( ' با جمعیت %s نفر (سرشماری %s)', $census['number'], $census['year'] );
+			}
+		} else {
+			$year_str = function_exists( 'sa_digits' ) ? sa_digits( (string) $data['population_year'] ) : (string) $data['population_year'];
+			$pop_bit  = sprintf( ' با جمعیت %s نفر (سرشماری %s)', $fmt_num( $data['population'] ), $year_str );
+		}
+	}
+
+	$body = $lead . $pop_bit;
+
+	// Clean, non-truncated travel CTA suffixes ordered from richest to most compact.
+	$best_season = ! empty( $data['best_season'] ) ? trim( (string) $data['best_season'] ) : '';
+	$ctas        = array();
+	if ( '' !== $best_season && mb_strlen( $best_season, 'UTF-8' ) <= 22 ) {
+		$ctas[] = sprintf( '؛ بهترین فصل سفر: %s. نقشه، مسیر دسترسی و جاهای دیدنی.', $best_season );
+	}
+	$ctas[] = '؛ نقشه، مسیر دسترسی، بهترین فصل سفر و جاهای دیدنی را ببینید.';
+	$ctas[] = '؛ نقشه، مسیر دسترسی و جاهای دیدنی.';
+	$ctas[] = '؛ نقشه و جاهای دیدنی.';
+
+	foreach ( $ctas as $cta ) {
+		if ( mb_strlen( $body . $cta, 'UTF-8' ) <= 155 ) {
+			return $body . $cta;
+		}
+	}
+
+	// If $body itself plus the shortest CTA exceeded 155 chars, drop parenthetical bits before truncating.
+	$compact = ( '' !== $province ? sprintf( 'شهرستان %s در استان %s', $name, $province ) : sprintf( 'شهرستان %s', $name ) ) . $pop_bit;
+	foreach ( array( '؛ نقشه، مسیر دسترسی و جاهای دیدنی.', '؛ نقشه و جاهای دیدنی.' ) as $cta ) {
+		if ( mb_strlen( $compact . $cta, 'UTF-8' ) <= 155 ) {
+			return $compact . $cta;
+		}
+	}
+
+	return sa_truncate_to_155( $compact . '.' );
+}
+
+/**
  * Meta description for the current view.
  *
  * @return string
@@ -388,15 +567,26 @@ function sa_seo_description() {
 	if ( is_singular() ) {
 		$id   = get_queried_object_id();
 		$post = get_queried_object();
-		// v2.22.75: برای شهرستان، نخستین نامزدِ «کامل» (≥ ۷۰ نویسه) به ترتیبِ
-		// توضیح سفارشی سئو → پیش‌درآمد/چکیده → خلاصهٔ متن. چکیدهٔ کوتاه (مثل ۶۰ نویسهٔ
-		// اصفهان) دیگر توضیح سفارشیِ کامل را کنار نمی‌زند؛ توضیح سفارشیِ کهنهٔ کوتاه هم
-		// جلوی پیش‌درآمد خوب را نمی‌گیرد. (Google: توضیح یکتا و خلاصهٔ دقیق صفحه.)
+		// v2.22.75 + v2.41.0 CTR upgrade:
+		// 1) Keep strong, unique, non-boilerplate editorial custom meta descriptions (≥70 chars).
+		// 2) For the 105+ counties with generic boilerplate / empty / short meta, prefer
+		//    the verified fact-packed structured description (province, capital, distance,
+		//    census population, map & attractions CTA) to lift CTR on «کجاست» & «جمعیت» queries.
 		if ( $post && 'city' === $post->post_type ) {
-			$pick = sa_seo_city_pick_description(
+			$custom_desc = trim( (string) get_post_meta( $id, 'sa_seo_description', true ) );
+			if ( sa_seo_is_boilerplate_city_desc( $custom_desc ) ) {
+				$custom_desc = '';
+			}
+			$lead_desc = trim( (string) sa_get_city_lead( $id ) );
+			if ( sa_seo_is_boilerplate_city_desc( $lead_desc ) ) {
+				$lead_desc = '';
+			}
+			$data_desc = sa_seo_city_data_description( $id );
+			$pick      = sa_seo_city_pick_description(
 				array(
-					(string) get_post_meta( $id, 'sa_seo_description', true ),
-					(string) sa_get_city_lead( $id ),
+					$custom_desc,
+					$data_desc,
+					$lead_desc,
 					(string) sa_summary( $id, 28 ),
 				)
 			);
@@ -442,6 +632,10 @@ function sa_seo_description() {
  * @return string
  */
 function sa_seo_city_fallback_description( $id ) {
+	$data_desc = sa_seo_city_data_description( $id );
+	if ( '' !== $data_desc ) {
+		return $data_desc;
+	}
 	$name     = trim( (string) preg_replace( '~^شهرستان[\s\x{200C}]+~u', '', (string) get_the_title( $id ) ) );
 	$province = '';
 	$pid      = function_exists( 'sa_gallery_city_province_id' ) ? (int) sa_gallery_city_province_id( $id ) : 0;
