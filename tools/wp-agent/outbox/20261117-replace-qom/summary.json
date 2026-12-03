@@ -2,7 +2,7 @@
  {
   "id": 358,
   "slug": "qom",
-  "words_after": 1775,
+  "words_after": 2286,
   "sections": [
    "intro",
    "map",
@@ -10,6 +10,8 @@
    "people",
    "economy",
    "stay",
+   "modern",
+   "food",
    "notables"
   ],
   "ok": true,

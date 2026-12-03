@@ -2,7 +2,7 @@
  {
   "id": 182,
   "slug": "karaj",
-  "words_after": 1759,
+  "words_after": 2037,
   "sections": [
    "intro",
    "map",
@@ -10,6 +10,7 @@
    "people",
    "economy",
    "stay",
+   "modern",
    "notables"
   ],
   "ok": true,

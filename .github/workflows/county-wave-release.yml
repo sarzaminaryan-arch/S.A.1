@@ -55,6 +55,37 @@ jobs:
             *[!a-zA-Z0-9_-]*) echo "::error::پسوند برچسب نامعتبر است"; exit 1 ;;
           esac
 
+      - name: ساخت ZIPهای موج از outbox (در صورت نبودن در مخزن؛ چون *.zip در .gitignore است)
+        run: |
+          set -euo pipefail
+          WAVE="${{ inputs.wave }}"
+          OUT="tools/wp-agent/outbox/zips/${WAVE}"
+          mkdir -p "$OUT"
+          python3 - <<PY
+          import json, subprocess, sys
+          from pathlib import Path
+          wave = "${WAVE}"
+          waves = json.loads(Path("tools/wp-agent/data/county-waves.json").read_text(encoding="utf-8"))["waves"]
+          w = next((x for x in waves if x["id"] == wave), None)
+          if not w:
+              raise SystemExit(f"unknown wave {wave}")
+          out = Path("tools/wp-agent/outbox/zips") / wave
+          for c in w["counties"]:
+              slug = c["slug"]
+              if (out / f"{slug}.zip").is_file():
+                  continue
+              cand = sorted(Path("tools/wp-agent/outbox").glob(f"20261117-replace-{slug}/{slug}-*.html"))
+              if not cand:
+                  cand = sorted(Path("tools/wp-agent/outbox").glob(f"*/{slug}-*.html"))
+              if not cand:
+                  print(f"skip (no outbox html): {slug}")
+                  continue
+              html = cand[-1]
+              cmd = [sys.executable, "tools/wp-agent/make_county_zip.py", "--html", str(html), "--meta", str(html.with_suffix(".meta.json")), "--out", str(out)]
+              print("build zip:", slug, "from", html)
+              subprocess.run(cmd, check=True)
+          PY
+
       - name: گزارش موج (تیک‌ها، شمار انجام‌شده/مانده، لینک‌ها)
         run: |
           set -o pipefail

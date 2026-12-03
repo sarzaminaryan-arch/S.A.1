@@ -1,3 +1,9 @@
+# به‌روزرسانی وضعیت — ۲۰۲۶-۱۲-۰۳ (تحویل موج `w01`)
+
+- **تحویل موج ۱ (`w01`):** هر ۱۰ شهرستان نخست (تهران، مشهد، اصفهان، کرج، شیراز، تبریز، اهواز، قم، کرمانشاه، ارومیه) با «تمپلیت منتخب شهرستان» بازنویسی، با ۹۳ جاذبهٔ زنده و خروجی ۴۸۴تایی سایت تطبیق، و با `selected_template_filter` و `make_county_zip.py` (با و بدون `--corpus`) **۱۰/۱۰ PASS** بسته‌بندی شدند.
+- **صف موجی:** `docs/live-site/county-rewrite-waves.md` و `tools/wp-agent/data/county-waves.json` به‌روز شد: **تحویل تا امروز: ۱۰ از ۴۸۳ · مانده: ۴۷۳** (موج بعدی: `w02`، رشت تا زنجان).
+- **اصلاح ابزار:** پشتیبانی دو-اسلاگه (`live_slug` / `registry_slug`) در `county_waves.py`, `make_county_zip.py`, `wave_report.py` و پاس دادن `--meta` در `.github/workflows/county-wave-release.yml`. هیچ نوشتن زنده‌ای به سایت انجام نشده است.
+
 # به‌روزرسانی وضعیت — ۲۰۲۶-۱۲-۰۲ (شب، پیگیری) — فقط «تمپلیت منتخب شهرستان»
 
 - **تنها تمپلیت:** `docs/live-site/county-selected-template.md` («تمپلیت منتخب شهرستان»): هفت بخش اجباری نشانگر‌دار به ترتیب (`intro, map, history, people, economy, stay, modern`)، `modern` با واژهٔ آزاد و قلب مقاله؛ اختیاری فقط `food`/`notables`. تمپلیت‌های قبلی حذف شدند.

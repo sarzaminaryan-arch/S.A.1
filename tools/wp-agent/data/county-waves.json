@@ -1,6 +1,7 @@
 {
- "schema": "sa-county-waves/1.0",
+ "schema": "sa-county-waves/1.1",
  "generated": "2026-12-03",
+ "live_export": "live-articles-20261202-220740.json",
  "rule": "الف) ۳۱ مرکز استان به ترتیب جمعیت ۱۳۹۵ · ب) بقیه به ترتیب جمعیت ۱۳۹۵ · ج) تازه‌تأسیس‌ها (بدون ردیف سطح شهرستان در ۱۳۹۵) به ترتیب استان/نام؛ هر ۱۰ = یک موج",
  "sources": [
   "wp-content/themes/sarzaminaryan-child/data/counties.php",
@@ -8,15 +9,17 @@
   "tools/wp-agent/data/county-population-1395.csv (مرکز آمار ایران، سرشماری ۱۳۹۵)"
  ],
  "total": 483,
- "delivered": 0,
- "remaining": 483,
+ "delivered": 10,
+ "remaining": 473,
  "wave_size": 10,
  "waves": [
   {
    "id": "w01",
    "counties": [
     {
-     "slug": "tehran-city",
+     "slug": "tehran",
+     "registry_slug": "tehran-city",
+     "live_slug_verified": true,
      "name": "تهران",
      "province": "تهران",
      "province_slug": "tehran",
@@ -27,6 +30,8 @@
     },
     {
      "slug": "mashhad",
+     "registry_slug": "mashhad",
+     "live_slug_verified": true,
      "name": "مشهد",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -37,6 +42,8 @@
     },
     {
      "slug": "isfahan-city",
+     "registry_slug": "isfahan-city",
+     "live_slug_verified": true,
      "name": "اصفهان",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -47,6 +54,8 @@
     },
     {
      "slug": "karaj",
+     "registry_slug": "karaj",
+     "live_slug_verified": true,
      "name": "کرج",
      "province": "البرز",
      "province_slug": "alborz",
@@ -57,6 +66,8 @@
     },
     {
      "slug": "shiraz",
+     "registry_slug": "shiraz",
+     "live_slug_verified": true,
      "name": "شیراز",
      "province": "فارس",
      "province_slug": "fars",
@@ -67,6 +78,8 @@
     },
     {
      "slug": "tabriz",
+     "registry_slug": "tabriz",
+     "live_slug_verified": true,
      "name": "تبریز",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -76,7 +89,9 @@
      "rank": 6
     },
     {
-     "slug": "ahvaz-city",
+     "slug": "ahvaz",
+     "registry_slug": "ahvaz-city",
+     "live_slug_verified": true,
      "name": "اهواز",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -86,7 +101,9 @@
      "rank": 7
     },
     {
-     "slug": "qom-city",
+     "slug": "qom",
+     "registry_slug": "qom-city",
+     "live_slug_verified": true,
      "name": "قم",
      "province": "قم",
      "province_slug": "qom",
@@ -97,6 +114,8 @@
     },
     {
      "slug": "kermanshah",
+     "registry_slug": "kermanshah",
+     "live_slug_verified": true,
      "name": "کرمانشاه",
      "province": "کرمانشاه",
      "province_slug": "kermanshah",
@@ -107,6 +126,8 @@
     },
     {
      "slug": "urmia",
+     "registry_slug": "urmia",
+     "live_slug_verified": true,
      "name": "ارومیه",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -122,6 +143,8 @@
    "counties": [
     {
      "slug": "rasht",
+     "registry_slug": "rasht",
+     "live_slug_verified": true,
      "name": "رشت",
      "province": "گیلان",
      "province_slug": "gilan",
@@ -132,6 +155,8 @@
     },
     {
      "slug": "kerman",
+     "registry_slug": "kerman",
+     "live_slug_verified": true,
      "name": "کرمان",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -142,6 +167,8 @@
     },
     {
      "slug": "bandar-e-abbas",
+     "registry_slug": "bandar-e-abbas",
+     "live_slug_verified": true,
      "name": "بندرعباس",
      "province": "هرمزگان",
      "province_slug": "hormozgan",
@@ -152,6 +179,8 @@
     },
     {
      "slug": "hamedan",
+     "registry_slug": "hamedan",
+     "live_slug_verified": true,
      "name": "همدان",
      "province": "همدان",
      "province_slug": "hamadan",
@@ -162,6 +191,8 @@
     },
     {
      "slug": "zahedan",
+     "registry_slug": "zahedan",
+     "live_slug_verified": true,
      "name": "زاهدان",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -172,6 +203,8 @@
     },
     {
      "slug": "yazd",
+     "registry_slug": "yazd",
+     "live_slug_verified": true,
      "name": "یزد",
      "province": "یزد",
      "province_slug": "yazd",
@@ -181,7 +214,9 @@
      "rank": 16
     },
     {
-     "slug": "ardabil-city",
+     "slug": "ardabil",
+     "registry_slug": "ardabil-city",
+     "live_slug_verified": true,
      "name": "اردبیل",
      "province": "اردبیل",
      "province_slug": "ardabil",
@@ -191,7 +226,9 @@
      "rank": 17
     },
     {
-     "slug": "qazvin-city",
+     "slug": "qazvin",
+     "registry_slug": "qazvin-city",
+     "live_slug_verified": true,
      "name": "قزوین",
      "province": "قزوین",
      "province_slug": "qazvin",
@@ -202,6 +239,8 @@
     },
     {
      "slug": "arak",
+     "registry_slug": "arak",
+     "live_slug_verified": true,
      "name": "اراک",
      "province": "مرکزی",
      "province_slug": "markazi",
@@ -211,7 +250,9 @@
      "rank": 19
     },
     {
-     "slug": "zanjan-city",
+     "slug": "zanjan",
+     "registry_slug": "zanjan-city",
+     "live_slug_verified": true,
      "name": "زنجان",
      "province": "زنجان",
      "province_slug": "zanjan",
@@ -227,6 +268,8 @@
    "counties": [
     {
      "slug": "khorramabad",
+     "registry_slug": "khorramabad",
+     "live_slug_verified": true,
      "name": "خرم‌آباد",
      "province": "لرستان",
      "province_slug": "lorestan",
@@ -237,6 +280,8 @@
     },
     {
      "slug": "sari",
+     "registry_slug": "sari",
+     "live_slug_verified": true,
      "name": "ساری",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -247,6 +292,8 @@
     },
     {
      "slug": "sanandaj",
+     "registry_slug": "sanandaj",
+     "live_slug_verified": true,
      "name": "سنندج",
      "province": "کردستان",
      "province_slug": "kurdistan",
@@ -257,6 +304,8 @@
     },
     {
      "slug": "gorgan",
+     "registry_slug": "gorgan",
+     "live_slug_verified": true,
      "name": "گرگان",
      "province": "گلستان",
      "province_slug": "golestan",
@@ -267,6 +316,8 @@
     },
     {
      "slug": "bojnord",
+     "registry_slug": "bojnord",
+     "live_slug_verified": true,
      "name": "بجنورد",
      "province": "خراسان شمالی",
      "province_slug": "north-khorasan",
@@ -277,6 +328,8 @@
     },
     {
      "slug": "sharekurd",
+     "registry_slug": "sharekurd",
+     "live_slug_verified": true,
      "name": "شهرکرد",
      "province": "چهارمحال و بختیاری",
      "province_slug": "chaharmahal-bakhtiari",
@@ -287,6 +340,8 @@
     },
     {
      "slug": "bushehr-county",
+     "registry_slug": "bushehr-county",
+     "live_slug_verified": true,
      "name": "بوشهر",
      "province": "بوشهر",
      "province_slug": "bushehr",
@@ -297,6 +352,8 @@
     },
     {
      "slug": "birjand",
+     "registry_slug": "birjand",
+     "live_slug_verified": true,
      "name": "بیرجند",
      "province": "خراسان جنوبی",
      "province_slug": "south-khorasan",
@@ -306,7 +363,9 @@
      "rank": 28
     },
     {
-     "slug": "ilam-city",
+     "slug": "ilam",
+     "registry_slug": "ilam-city",
+     "live_slug_verified": true,
      "name": "ایلام",
      "province": "ایلام",
      "province_slug": "ilam",
@@ -316,7 +375,9 @@
      "rank": 29
     },
     {
-     "slug": "semnan-city",
+     "slug": "semnan",
+     "registry_slug": "semnan-city",
+     "live_slug_verified": true,
      "name": "سمنان",
      "province": "سمنان",
      "province_slug": "semnan",
@@ -332,6 +393,8 @@
    "counties": [
     {
      "slug": "shahriar",
+     "registry_slug": "shahriar",
+     "live_slug_verified": true,
      "name": "شهریار",
      "province": "تهران",
      "province_slug": "tehran",
@@ -342,6 +405,8 @@
     },
     {
      "slug": "eslamshahr",
+     "registry_slug": "eslamshahr",
+     "live_slug_verified": true,
      "name": "اسلامشهر",
      "province": "تهران",
      "province_slug": "tehran",
@@ -352,6 +417,8 @@
     },
     {
      "slug": "baharestan",
+     "registry_slug": "baharestan",
+     "live_slug_verified": true,
      "name": "بهارستان",
      "province": "تهران",
      "province_slug": "tehran",
@@ -362,6 +429,8 @@
     },
     {
      "slug": "babol",
+     "registry_slug": "babol",
+     "live_slug_verified": true,
      "name": "بابل",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -372,6 +441,8 @@
     },
     {
      "slug": "neyshabur",
+     "registry_slug": "neyshabur",
+     "live_slug_verified": true,
      "name": "نیشابور",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -382,6 +453,8 @@
     },
     {
      "slug": "dezful",
+     "registry_slug": "dezful",
+     "live_slug_verified": true,
      "name": "دزفول",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -392,6 +465,8 @@
     },
     {
      "slug": "amol",
+     "registry_slug": "amol",
+     "live_slug_verified": true,
      "name": "آمل",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -402,6 +477,8 @@
     },
     {
      "slug": "malard",
+     "registry_slug": "malard",
+     "live_slug_verified": true,
      "name": "ملارد",
      "province": "تهران",
      "province_slug": "tehran",
@@ -412,6 +489,8 @@
     },
     {
      "slug": "kashan",
+     "registry_slug": "kashan",
+     "live_slug_verified": true,
      "name": "کاشان",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -422,6 +501,8 @@
     },
     {
      "slug": "pakdasht",
+     "registry_slug": "pakdasht",
+     "live_slug_verified": true,
      "name": "پاکدشت",
      "province": "تهران",
      "province_slug": "tehran",
@@ -437,6 +518,8 @@
    "counties": [
     {
      "slug": "rey",
+     "registry_slug": "rey",
+     "live_slug_verified": true,
      "name": "ری",
      "province": "تهران",
      "province_slug": "tehran",
@@ -447,6 +530,8 @@
     },
     {
      "slug": "gonbad-e-kavus",
+     "registry_slug": "gonbad-e-kavus",
+     "live_slug_verified": true,
      "name": "گنبد کاووس",
      "province": "گلستان",
      "province_slug": "golestan",
@@ -457,6 +542,8 @@
     },
     {
      "slug": "khoy",
+     "registry_slug": "khoy",
+     "live_slug_verified": true,
      "name": "خوی",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -467,6 +554,8 @@
     },
     {
      "slug": "borujerd",
+     "registry_slug": "borujerd",
+     "live_slug_verified": true,
      "name": "بروجرد",
      "province": "لرستان",
      "province_slug": "lorestan",
@@ -477,6 +566,8 @@
     },
     {
      "slug": "sirjan",
+     "registry_slug": "sirjan",
+     "live_slug_verified": true,
      "name": "سیرجان",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -487,6 +578,8 @@
     },
     {
      "slug": "marvdasht",
+     "registry_slug": "marvdasht",
+     "live_slug_verified": true,
      "name": "مرودشت",
      "province": "فارس",
      "province_slug": "fars",
@@ -497,6 +590,8 @@
     },
     {
      "slug": "khomeyni-shahr",
+     "registry_slug": "khomeyni-shahr",
+     "live_slug_verified": true,
      "name": "خمینی‌شهر",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -507,6 +602,8 @@
     },
     {
      "slug": "najafabad",
+     "registry_slug": "najafabad",
+     "live_slug_verified": true,
      "name": "نجف‌آباد",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -517,6 +614,8 @@
     },
     {
      "slug": "qods",
+     "registry_slug": "qods",
+     "live_slug_verified": true,
      "name": "قدس",
      "province": "تهران",
      "province_slug": "tehran",
@@ -527,6 +626,8 @@
     },
     {
      "slug": "rafsanjan",
+     "registry_slug": "rafsanjan",
+     "live_slug_verified": true,
      "name": "رفسنجان",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -542,6 +643,8 @@
    "counties": [
     {
      "slug": "qaemshahr",
+     "registry_slug": "qaemshahr",
+     "live_slug_verified": true,
      "name": "قائم‌شهر",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -552,6 +655,8 @@
     },
     {
      "slug": "jiroft",
+     "registry_slug": "jiroft",
+     "live_slug_verified": true,
      "name": "جیرفت",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -562,6 +667,8 @@
     },
     {
      "slug": "sabzevar",
+     "registry_slug": "sabzevar",
+     "live_slug_verified": true,
      "name": "سبزوار",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -572,6 +679,8 @@
     },
     {
      "slug": "boyer-ahmad",
+     "registry_slug": "boyer-ahmad",
+     "live_slug_verified": true,
      "name": "بویراحمد",
      "province": "کهگیلویه و بویراحمد",
      "province_slug": "kohgiluyeh-boyer-ahmad",
@@ -582,6 +691,8 @@
     },
     {
      "slug": "abadan",
+     "registry_slug": "abadan",
+     "live_slug_verified": true,
      "name": "آبادان",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -592,6 +703,8 @@
     },
     {
      "slug": "mahshahr",
+     "registry_slug": "mahshahr",
+     "live_slug_verified": true,
      "name": "ماهشهر",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -602,6 +715,8 @@
     },
     {
      "slug": "robat-karim",
+     "registry_slug": "robat-karim",
+     "live_slug_verified": true,
      "name": "رباط‌کریم",
      "province": "تهران",
      "province_slug": "tehran",
@@ -612,6 +727,8 @@
     },
     {
      "slug": "malayer",
+     "registry_slug": "malayer",
+     "live_slug_verified": true,
      "name": "ملایر",
      "province": "همدان",
      "province_slug": "hamadan",
@@ -622,6 +739,8 @@
     },
     {
      "slug": "varamin",
+     "registry_slug": "varamin",
+     "live_slug_verified": true,
      "name": "ورامین",
      "province": "تهران",
      "province_slug": "tehran",
@@ -632,6 +751,8 @@
     },
     {
      "slug": "saveh",
+     "registry_slug": "saveh",
+     "live_slug_verified": true,
      "name": "ساوه",
      "province": "مرکزی",
      "province_slug": "markazi",
@@ -647,6 +768,8 @@
    "counties": [
     {
      "slug": "chabahar",
+     "registry_slug": "chabahar",
+     "live_slug_verified": true,
      "name": "چابهار",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -657,6 +780,8 @@
     },
     {
      "slug": "miandoab",
+     "registry_slug": "miandoab",
+     "live_slug_verified": true,
      "name": "میاندوآب",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -667,6 +792,8 @@
     },
     {
      "slug": "fardis",
+     "registry_slug": "fardis",
+     "live_slug_verified": true,
      "name": "فردیس",
      "province": "البرز",
      "province_slug": "alborz",
@@ -677,6 +804,8 @@
     },
     {
      "slug": "qarchak",
+     "registry_slug": "qarchak",
+     "live_slug_verified": true,
      "name": "قرچک",
      "province": "تهران",
      "province_slug": "tehran",
@@ -687,6 +816,8 @@
     },
     {
      "slug": "torbatjam",
+     "registry_slug": "torbatjam",
+     "live_slug_verified": true,
      "name": "تربت جام",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -697,6 +828,8 @@
     },
     {
      "slug": "kazerun",
+     "registry_slug": "kazerun",
+     "live_slug_verified": true,
      "name": "کازرون",
      "province": "فارس",
      "province_slug": "fars",
@@ -707,6 +840,8 @@
     },
     {
      "slug": "lenjan",
+     "registry_slug": "lenjan",
+     "live_slug_verified": true,
      "name": "لنجان",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -717,6 +852,8 @@
     },
     {
      "slug": "maragheh",
+     "registry_slug": "maragheh",
+     "live_slug_verified": true,
      "name": "مراغه",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -727,6 +864,8 @@
     },
     {
      "slug": "savojablogh",
+     "registry_slug": "savojablogh",
+     "live_slug_verified": true,
      "name": "ساوجبلاغ",
      "province": "البرز",
      "province_slug": "alborz",
@@ -737,6 +876,8 @@
     },
     {
      "slug": "minab",
+     "registry_slug": "minab",
+     "live_slug_verified": true,
      "name": "میناب",
      "province": "هرمزگان",
      "province_slug": "hormozgan",
@@ -752,6 +893,8 @@
    "counties": [
     {
      "slug": "iranshahr",
+     "registry_slug": "iranshahr",
+     "live_slug_verified": true,
      "name": "ایرانشهر",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -762,6 +905,8 @@
     },
     {
      "slug": "dashtestan",
+     "registry_slug": "dashtestan",
+     "live_slug_verified": true,
      "name": "دشتستان",
      "province": "بوشهر",
      "province_slug": "bushehr",
@@ -772,6 +917,8 @@
     },
     {
      "slug": "bukan",
+     "registry_slug": "bukan",
+     "live_slug_verified": true,
      "name": "بوکان",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -782,6 +929,8 @@
     },
     {
      "slug": "falavarjan",
+     "registry_slug": "falavarjan",
+     "live_slug_verified": true,
      "name": "فلاورجان",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -792,6 +941,8 @@
     },
     {
      "slug": "marand",
+     "registry_slug": "marand",
+     "live_slug_verified": true,
      "name": "مرند",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -802,6 +953,8 @@
     },
     {
      "slug": "alborz-qazvin",
+     "registry_slug": "alborz-qazvin",
+     "live_slug_verified": true,
      "name": "البرز",
      "province": "قزوین",
      "province_slug": "qazvin",
@@ -812,6 +965,8 @@
     },
     {
      "slug": "mahabad",
+     "registry_slug": "mahabad",
+     "live_slug_verified": true,
      "name": "مهاباد",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -822,6 +977,8 @@
     },
     {
      "slug": "shahin-shahr-meymeh",
+     "registry_slug": "shahin-shahr-meymeh",
+     "live_slug_verified": true,
      "name": "شاهین‌شهر",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -832,6 +989,8 @@
     },
     {
      "slug": "jahrom",
+     "registry_slug": "jahrom",
+     "live_slug_verified": true,
      "name": "جهرم",
      "province": "فارس",
      "province_slug": "fars",
@@ -842,6 +1001,8 @@
     },
     {
      "slug": "bam",
+     "registry_slug": "bam",
+     "live_slug_verified": true,
      "name": "بم",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -857,6 +1018,8 @@
    "counties": [
     {
      "slug": "saqqez",
+     "registry_slug": "saqqez",
+     "live_slug_verified": true,
      "name": "سقز",
      "province": "کردستان",
      "province_slug": "kurdistan",
@@ -867,6 +1030,8 @@
     },
     {
      "slug": "torbat-heydarieh",
+     "registry_slug": "torbat-heydarieh",
+     "live_slug_verified": true,
      "name": "تربت حیدریه",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -877,6 +1042,8 @@
     },
     {
      "slug": "shahrud",
+     "registry_slug": "shahrud",
+     "live_slug_verified": true,
      "name": "شاهرود",
      "province": "سمنان",
      "province_slug": "semnan",
@@ -887,6 +1054,8 @@
     },
     {
      "slug": "larestan",
+     "registry_slug": "larestan",
+     "live_slug_verified": true,
      "name": "لارستان",
      "province": "فارس",
      "province_slug": "fars",
@@ -897,6 +1066,8 @@
     },
     {
      "slug": "lordegan",
+     "registry_slug": "lordegan",
+     "live_slug_verified": true,
      "name": "لردگان",
      "province": "چهارمحال و بختیاری",
      "province_slug": "chaharmahal-bakhtiari",
@@ -907,6 +1078,8 @@
     },
     {
      "slug": "shush",
+     "registry_slug": "shush",
+     "live_slug_verified": true,
      "name": "شوش",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -917,6 +1090,8 @@
     },
     {
      "slug": "fasa",
+     "registry_slug": "fasa",
+     "live_slug_verified": true,
      "name": "فسا",
      "province": "فارس",
      "province_slug": "fars",
@@ -927,6 +1102,8 @@
     },
     {
      "slug": "darab",
+     "registry_slug": "darab",
+     "live_slug_verified": true,
      "name": "داراب",
      "province": "فارس",
      "province_slug": "fars",
@@ -937,6 +1114,8 @@
     },
     {
      "slug": "talesh",
+     "registry_slug": "talesh",
+     "live_slug_verified": true,
      "name": "تالش",
      "province": "گیلان",
      "province_slug": "gilan",
@@ -947,6 +1126,8 @@
     },
     {
      "slug": "izeh",
+     "registry_slug": "izeh",
+     "live_slug_verified": true,
      "name": "ایذه",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -962,6 +1143,8 @@
    "counties": [
     {
      "slug": "salmas",
+     "registry_slug": "salmas",
+     "live_slug_verified": true,
      "name": "سلماس",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -972,6 +1155,8 @@
     },
     {
      "slug": "marivan",
+     "registry_slug": "marivan",
+     "live_slug_verified": true,
      "name": "مریوان",
      "province": "کردستان",
      "province_slug": "kurdistan",
@@ -982,6 +1167,8 @@
     },
     {
      "slug": "shushtar",
+     "registry_slug": "shushtar",
+     "live_slug_verified": true,
      "name": "شوشتر",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -992,6 +1179,8 @@
     },
     {
      "slug": "saravan",
+     "registry_slug": "saravan",
+     "live_slug_verified": true,
      "name": "سراوان",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -1002,6 +1191,8 @@
     },
     {
      "slug": "sarbaz",
+     "registry_slug": "sarbaz",
+     "live_slug_verified": true,
      "name": "سرباز",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -1012,6 +1203,8 @@
     },
     {
      "slug": "mianeh",
+     "registry_slug": "mianeh",
+     "live_slug_verified": true,
      "name": "میانه",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -1022,6 +1215,8 @@
     },
     {
      "slug": "behbahan",
+     "registry_slug": "behbahan",
+     "live_slug_verified": true,
      "name": "بهبهان",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -1032,6 +1227,8 @@
     },
     {
      "slug": "nahavand",
+     "registry_slug": "nahavand",
+     "live_slug_verified": true,
      "name": "نهاوند",
      "province": "همدان",
      "province_slug": "hamadan",
@@ -1042,6 +1239,8 @@
     },
     {
      "slug": "parsabad",
+     "registry_slug": "parsabad",
+     "live_slug_verified": true,
      "name": "پارس‌آباد",
      "province": "اردبیل",
      "province_slug": "ardabil",
@@ -1052,6 +1251,8 @@
     },
     {
      "slug": "dorud",
+     "registry_slug": "dorud",
+     "live_slug_verified": true,
      "name": "دورود",
      "province": "لرستان",
      "province_slug": "lorestan",
@@ -1067,6 +1268,8 @@
    "counties": [
     {
      "slug": "quchan",
+     "registry_slug": "quchan",
+     "live_slug_verified": true,
      "name": "قوچان",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -1077,6 +1280,8 @@
     },
     {
      "slug": "khash",
+     "registry_slug": "khash",
+     "live_slug_verified": true,
      "name": "خاش",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -1087,6 +1292,8 @@
     },
     {
      "slug": "takestan",
+     "registry_slug": "takestan",
+     "live_slug_verified": true,
      "name": "تاکستان",
      "province": "قزوین",
      "province_slug": "qazvin",
@@ -1097,6 +1304,8 @@
     },
     {
      "slug": "andimeshk",
+     "registry_slug": "andimeshk",
+     "live_slug_verified": true,
      "name": "اندیمشک",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -1107,6 +1316,8 @@
     },
     {
      "slug": "khorramshahr",
+     "registry_slug": "khorramshahr",
+     "live_slug_verified": true,
      "name": "خرمشهر",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -1117,6 +1328,8 @@
     },
     {
      "slug": "pardis",
+     "registry_slug": "pardis",
+     "live_slug_verified": true,
      "name": "پردیس",
      "province": "تهران",
      "province_slug": "tehran",
@@ -1127,6 +1340,8 @@
     },
     {
      "slug": "behshahr",
+     "registry_slug": "behshahr",
+     "live_slug_verified": true,
      "name": "بهشهر",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -1137,6 +1352,8 @@
     },
     {
      "slug": "kashmar",
+     "registry_slug": "kashmar",
+     "live_slug_verified": true,
      "name": "کاشمر",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -1147,6 +1364,8 @@
     },
     {
      "slug": "lahijan",
+     "registry_slug": "lahijan",
+     "live_slug_verified": true,
      "name": "لاهیجان",
      "province": "گیلان",
      "province_slug": "gilan",
@@ -1157,6 +1376,8 @@
     },
     {
      "slug": "kuhdasht",
+     "registry_slug": "kuhdasht",
+     "live_slug_verified": true,
      "name": "کوهدشت",
      "province": "لرستان",
      "province_slug": "lorestan",
@@ -1172,6 +1393,8 @@
    "counties": [
     {
      "slug": "tonekabon",
+     "registry_slug": "tonekabon",
+     "live_slug_verified": true,
      "name": "تنکابن",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -1182,6 +1405,8 @@
     },
     {
      "slug": "zabol",
+     "registry_slug": "zabol",
+     "live_slug_verified": true,
      "name": "زابل",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -1192,6 +1417,8 @@
     },
     {
      "slug": "khodabandeh",
+     "registry_slug": "khodabandeh",
+     "live_slug_verified": true,
      "name": "خدابنده",
      "province": "زنجان",
      "province_slug": "zanjan",
@@ -1202,6 +1429,8 @@
     },
     {
      "slug": "shahreza",
+     "registry_slug": "shahreza",
+     "live_slug_verified": true,
      "name": "شهرضا",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -1212,6 +1441,8 @@
     },
     {
      "slug": "bandar-lengeh",
+     "registry_slug": "bandar-lengeh",
+     "live_slug_verified": true,
      "name": "لنگه",
      "province": "هرمزگان",
      "province_slug": "hormozgan",
@@ -1222,6 +1453,8 @@
     },
     {
      "slug": "baneh",
+     "registry_slug": "baneh",
+     "live_slug_verified": true,
      "name": "بانه",
      "province": "کردستان",
      "province_slug": "kurdistan",
@@ -1232,6 +1465,8 @@
     },
     {
      "slug": "osku",
+     "registry_slug": "osku",
+     "live_slug_verified": true,
      "name": "اسکو",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -1242,6 +1477,8 @@
     },
     {
      "slug": "chenaran",
+     "registry_slug": "chenaran",
+     "live_slug_verified": true,
      "name": "چناران",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -1252,6 +1489,8 @@
     },
     {
      "slug": "ahar",
+     "registry_slug": "ahar",
+     "live_slug_verified": true,
      "name": "اهر",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -1262,6 +1501,8 @@
     },
     {
      "slug": "nazarabad",
+     "registry_slug": "nazarabad",
+     "live_slug_verified": true,
      "name": "نظرآباد",
      "province": "البرز",
      "province_slug": "alborz",
@@ -1277,6 +1518,8 @@
    "counties": [
     {
      "slug": "abhar",
+     "registry_slug": "abhar",
+     "live_slug_verified": true,
      "name": "ابهر",
      "province": "زنجان",
      "province_slug": "zanjan",
@@ -1287,6 +1530,8 @@
     },
     {
      "slug": "mobarakeh",
+     "registry_slug": "mobarakeh",
+     "live_slug_verified": true,
      "name": "مبارکه",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -1297,6 +1542,8 @@
     },
     {
      "slug": "meshgin-shahr",
+     "registry_slug": "meshgin-shahr",
+     "live_slug_verified": true,
      "name": "مشگین‌شهر",
      "province": "اردبیل",
      "province_slug": "ardabil",
@@ -1307,6 +1554,8 @@
     },
     {
      "slug": "qeshm",
+     "registry_slug": "qeshm",
+     "live_slug_verified": true,
      "name": "قشم",
      "province": "هرمزگان",
      "province_slug": "hormozgan",
@@ -1317,6 +1566,8 @@
     },
     {
      "slug": "rudsar",
+     "registry_slug": "rudsar",
+     "live_slug_verified": true,
      "name": "رودسر",
      "province": "گیلان",
      "province_slug": "gilan",
@@ -1327,6 +1578,8 @@
     },
     {
      "slug": "shirvan",
+     "registry_slug": "shirvan",
+     "live_slug_verified": true,
      "name": "شیروان",
      "province": "خراسان شمالی",
      "province_slug": "north-khorasan",
@@ -1337,6 +1590,8 @@
     },
     {
      "slug": "delfan",
+     "registry_slug": "delfan",
+     "live_slug_verified": true,
      "name": "دلفان",
      "province": "لرستان",
      "province_slug": "lorestan",
@@ -1347,6 +1602,8 @@
     },
     {
      "slug": "nik-shahr",
+     "registry_slug": "nik-shahr",
+     "live_slug_verified": true,
      "name": "نیک‌شهر",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -1357,6 +1614,8 @@
     },
     {
      "slug": "eslamabad-e-gharb",
+     "registry_slug": "eslamabad-e-gharb",
+     "live_slug_verified": true,
      "name": "اسلام‌آباد غرب",
      "province": "کرمانشاه",
      "province_slug": "kermanshah",
@@ -1367,6 +1626,8 @@
     },
     {
      "slug": "aliabad",
+     "registry_slug": "aliabad",
+     "live_slug_verified": true,
      "name": "علی‌آباد کتول",
      "province": "گلستان",
      "province_slug": "golestan",
@@ -1382,6 +1643,8 @@
    "counties": [
     {
      "slug": "langarud",
+     "registry_slug": "langarud",
+     "live_slug_verified": true,
      "name": "لنگرود",
      "province": "گیلان",
      "province_slug": "gilan",
@@ -1392,6 +1655,8 @@
     },
     {
      "slug": "ghorveh",
+     "registry_slug": "ghorveh",
+     "live_slug_verified": true,
      "name": "قروه",
      "province": "کردستان",
      "province_slug": "kurdistan",
@@ -1402,6 +1667,8 @@
     },
     {
      "slug": "bandar-e-anzali",
+     "registry_slug": "bandar-e-anzali",
+     "live_slug_verified": true,
      "name": "انزلی",
      "province": "گیلان",
      "province_slug": "gilan",
@@ -1412,6 +1679,8 @@
     },
     {
      "slug": "khaf",
+     "registry_slug": "khaf",
+     "live_slug_verified": true,
      "name": "خواف",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -1422,6 +1691,8 @@
     },
     {
      "slug": "nowshahr",
+     "registry_slug": "nowshahr",
+     "live_slug_verified": true,
      "name": "نوشهر",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -1432,6 +1703,8 @@
     },
     {
      "slug": "piranshahr",
+     "registry_slug": "piranshahr",
+     "live_slug_verified": true,
      "name": "پیرانشهر",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -1442,6 +1715,8 @@
     },
     {
      "slug": "shadegan",
+     "registry_slug": "shadegan",
+     "live_slug_verified": true,
      "name": "شادگان",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -1452,6 +1727,8 @@
     },
     {
      "slug": "zarand",
+     "registry_slug": "zarand",
+     "live_slug_verified": true,
      "name": "زرند",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -1462,6 +1739,8 @@
     },
     {
      "slug": "aligudarz",
+     "registry_slug": "aligudarz",
+     "live_slug_verified": true,
      "name": "الیگودرز",
      "province": "لرستان",
      "province_slug": "lorestan",
@@ -1472,6 +1751,8 @@
     },
     {
      "slug": "shabestar",
+     "registry_slug": "shabestar",
+     "live_slug_verified": true,
      "name": "شبستر",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -1487,6 +1768,8 @@
    "counties": [
     {
      "slug": "babolsar",
+     "registry_slug": "babolsar",
+     "live_slug_verified": true,
      "name": "بابلسر",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -1497,6 +1780,8 @@
     },
     {
      "slug": "bonab",
+     "registry_slug": "bonab",
+     "live_slug_verified": true,
      "name": "بناب",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -1507,6 +1792,8 @@
     },
     {
      "slug": "aqqala",
+     "registry_slug": "aqqala",
+     "live_slug_verified": true,
      "name": "آق‌قلا",
      "province": "گلستان",
      "province_slug": "golestan",
@@ -1517,6 +1804,8 @@
     },
     {
      "slug": "kohgiluyeh",
+     "registry_slug": "kohgiluyeh",
+     "live_slug_verified": true,
      "name": "کهگیلویه",
      "province": "کهگیلویه و بویراحمد",
      "province_slug": "kohgiluyeh-boyer-ahmad",
@@ -1527,6 +1816,8 @@
     },
     {
      "slug": "naqadeh",
+     "registry_slug": "naqadeh",
+     "live_slug_verified": true,
      "name": "نقده",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -1537,6 +1828,8 @@
     },
     {
      "slug": "kabutarahang",
+     "registry_slug": "kabutarahang",
+     "live_slug_verified": true,
      "name": "کبودرآهنگ",
      "province": "همدان",
      "province_slug": "hamadan",
@@ -1547,6 +1840,8 @@
     },
     {
      "slug": "damavand",
+     "registry_slug": "damavand",
+     "live_slug_verified": true,
      "name": "دماوند",
      "province": "تهران",
      "province_slug": "tehran",
@@ -1557,6 +1852,8 @@
     },
     {
      "slug": "sarab",
+     "registry_slug": "sarab",
+     "live_slug_verified": true,
      "name": "سراب",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -1567,6 +1864,8 @@
     },
     {
      "slug": "sowme-eh-sara",
+     "registry_slug": "sowme-eh-sara",
+     "live_slug_verified": true,
      "name": "صومعه‌سرا",
      "province": "گیلان",
      "province_slug": "gilan",
@@ -1577,6 +1876,8 @@
     },
     {
      "slug": "rudan",
+     "registry_slug": "rudan",
+     "live_slug_verified": true,
      "name": "رودان",
      "province": "هرمزگان",
      "province_slug": "hormozgan",
@@ -1592,6 +1893,8 @@
    "counties": [
     {
      "slug": "gachsaran",
+     "registry_slug": "gachsaran",
+     "live_slug_verified": true,
      "name": "گچساران",
      "province": "کهگیلویه و بویراحمد",
      "province_slug": "kohgiluyeh-boyer-ahmad",
@@ -1602,6 +1905,8 @@
     },
     {
      "slug": "buin-zahra",
+     "registry_slug": "buin-zahra",
+     "live_slug_verified": true,
      "name": "بوئین‌زهرا",
      "province": "قزوین",
      "province_slug": "qazvin",
@@ -1612,6 +1917,8 @@
     },
     {
      "slug": "borujen",
+     "registry_slug": "borujen",
+     "live_slug_verified": true,
      "name": "بروجن",
      "province": "چهارمحال و بختیاری",
      "province_slug": "chaharmahal-bakhtiari",
@@ -1622,6 +1929,8 @@
     },
     {
      "slug": "borkhar",
+     "registry_slug": "borkhar",
+     "live_slug_verified": true,
      "name": "برخوار",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -1632,6 +1941,8 @@
     },
     {
      "slug": "nur",
+     "registry_slug": "nur",
+     "live_slug_verified": true,
      "name": "نور",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -1642,6 +1953,8 @@
     },
     {
      "slug": "firuzabad",
+     "registry_slug": "firuzabad",
+     "live_slug_verified": true,
      "name": "فیروزآباد",
      "province": "فارس",
      "province_slug": "fars",
@@ -1652,6 +1965,8 @@
     },
     {
      "slug": "esfarayen",
+     "registry_slug": "esfarayen",
+     "live_slug_verified": true,
      "name": "اسفراین",
      "province": "خراسان شمالی",
      "province_slug": "north-khorasan",
@@ -1662,6 +1977,8 @@
     },
     {
      "slug": "neka",
+     "registry_slug": "neka",
+     "live_slug_verified": true,
      "name": "نکا",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -1672,6 +1989,8 @@
     },
     {
      "slug": "bahar",
+     "registry_slug": "bahar",
+     "live_slug_verified": true,
      "name": "بهار",
      "province": "همدان",
      "province_slug": "hamadan",
@@ -1682,6 +2001,8 @@
     },
     {
      "slug": "sardasht",
+     "registry_slug": "sardasht",
+     "live_slug_verified": true,
      "name": "سردشت",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -1697,6 +2018,8 @@
    "counties": [
     {
      "slug": "shazand",
+     "registry_slug": "shazand",
+     "live_slug_verified": true,
      "name": "شازند",
      "province": "مرکزی",
      "province_slug": "markazi",
@@ -1707,6 +2030,8 @@
     },
     {
      "slug": "taybad",
+     "registry_slug": "taybad",
+     "live_slug_verified": true,
      "name": "تایباد",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -1717,6 +2042,8 @@
     },
     {
      "slug": "mamasani",
+     "registry_slug": "mamasani",
+     "live_slug_verified": true,
      "name": "ممسنی",
      "province": "فارس",
      "province_slug": "fars",
@@ -1727,6 +2054,8 @@
     },
     {
      "slug": "kalaleh",
+     "registry_slug": "kalaleh",
+     "live_slug_verified": true,
      "name": "کلاله",
      "province": "گلستان",
      "province_slug": "golestan",
@@ -1737,6 +2066,8 @@
     },
     {
      "slug": "chalus",
+     "registry_slug": "chalus",
+     "live_slug_verified": true,
      "name": "چالوس",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -1747,6 +2078,8 @@
     },
     {
      "slug": "qayenat",
+     "registry_slug": "qayenat",
+     "live_slug_verified": true,
      "name": "قائنات",
      "province": "خراسان جنوبی",
      "province_slug": "south-khorasan",
@@ -1757,6 +2090,8 @@
     },
     {
      "slug": "ramhormoz",
+     "registry_slug": "ramhormoz",
+     "live_slug_verified": true,
      "name": "رامهرمز",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -1767,6 +2102,8 @@
     },
     {
      "slug": "masjed-soleyman",
+     "registry_slug": "masjed-soleyman",
+     "live_slug_verified": true,
      "name": "مسجدسلیمان",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -1777,6 +2114,8 @@
     },
     {
      "slug": "neyriz",
+     "registry_slug": "neyriz",
+     "live_slug_verified": true,
      "name": "نی‌ریز",
      "province": "فارس",
      "province_slug": "fars",
@@ -1787,6 +2126,8 @@
     },
     {
      "slug": "malekan",
+     "registry_slug": "malekan",
+     "live_slug_verified": true,
      "name": "ملکان",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -1802,6 +2143,8 @@
    "counties": [
     {
      "slug": "azarshahr",
+     "registry_slug": "azarshahr",
+     "live_slug_verified": true,
      "name": "آذرشهر",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -1812,6 +2155,8 @@
     },
     {
      "slug": "astaneh-ye-ashrafiyeh",
+     "registry_slug": "astaneh-ye-ashrafiyeh",
+     "live_slug_verified": true,
      "name": "آستانه اشرفیه",
      "province": "گیلان",
      "province_slug": "gilan",
@@ -1822,6 +2167,8 @@
     },
     {
      "slug": "dasht-azadegan",
+     "registry_slug": "dasht-azadegan",
+     "live_slug_verified": true,
      "name": "دشت آزادگان",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -1832,6 +2179,8 @@
     },
     {
      "slug": "kangan",
+     "registry_slug": "kangan",
+     "live_slug_verified": true,
      "name": "کنگان",
      "province": "بوشهر",
      "province_slug": "bushehr",
@@ -1842,6 +2191,8 @@
     },
     {
      "slug": "razan",
+     "registry_slug": "razan",
+     "live_slug_verified": true,
      "name": "رزن",
      "province": "همدان",
      "province_slug": "hamadan",
@@ -1852,6 +2203,8 @@
     },
     {
      "slug": "rudbar-e-jonubi",
+     "registry_slug": "rudbar-e-jonubi",
+     "live_slug_verified": true,
      "name": "رودبار جنوب",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -1862,6 +2215,8 @@
     },
     {
      "slug": "karun",
+     "registry_slug": "karun",
+     "live_slug_verified": true,
      "name": "کارون",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -1872,6 +2227,8 @@
     },
     {
      "slug": "bagh-e-malek",
+     "registry_slug": "bagh-e-malek",
+     "live_slug_verified": true,
      "name": "باغملک",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -1882,6 +2239,8 @@
     },
     {
      "slug": "khomeyn",
+     "registry_slug": "khomeyn",
+     "live_slug_verified": true,
      "name": "خمین",
      "province": "مرکزی",
      "province_slug": "markazi",
@@ -1892,6 +2251,8 @@
     },
     {
      "slug": "shahr-e-babak",
+     "registry_slug": "shahr-e-babak",
+     "live_slug_verified": true,
      "name": "شهربابک",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -1907,6 +2268,8 @@
    "counties": [
     {
      "slug": "aran-bidgol",
+     "registry_slug": "aran-bidgol",
+     "live_slug_verified": true,
      "name": "آران و بیدگل",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -1917,6 +2280,8 @@
     },
     {
      "slug": "kamyaran",
+     "registry_slug": "kamyaran",
+     "live_slug_verified": true,
      "name": "کامیاران",
      "province": "کردستان",
      "province_slug": "kurdistan",
@@ -1927,6 +2292,8 @@
     },
     {
      "slug": "ganaveh",
+     "registry_slug": "ganaveh",
+     "live_slug_verified": true,
      "name": "گناوه",
      "province": "بوشهر",
      "province_slug": "bushehr",
@@ -1937,6 +2304,8 @@
     },
     {
      "slug": "maneh",
+     "registry_slug": "maneh",
+     "live_slug_verified": true,
      "name": "مانه",
      "province": "خراسان شمالی",
      "province_slug": "north-khorasan",
@@ -1947,6 +2316,8 @@
     },
     {
      "slug": "samalqan",
+     "registry_slug": "samalqan",
+     "live_slug_verified": true,
      "name": "سملقان",
      "province": "خراسان شمالی",
      "province_slug": "north-khorasan",
@@ -1957,6 +2328,8 @@
     },
     {
      "slug": "tuyserkan",
+     "registry_slug": "tuyserkan",
+     "live_slug_verified": true,
      "name": "تویسرکان",
      "province": "همدان",
      "province_slug": "hamadan",
@@ -1967,6 +2340,8 @@
     },
     {
      "slug": "asadabad",
+     "registry_slug": "asadabad",
+     "live_slug_verified": true,
      "name": "اسدآباد",
      "province": "همدان",
      "province_slug": "hamadan",
@@ -1977,6 +2352,8 @@
     },
     {
      "slug": "abadeh",
+     "registry_slug": "abadeh",
+     "live_slug_verified": true,
      "name": "آباده",
      "province": "فارس",
      "province_slug": "fars",
@@ -1987,6 +2364,8 @@
     },
     {
      "slug": "meybod",
+     "registry_slug": "meybod",
+     "live_slug_verified": true,
      "name": "میبد",
      "province": "یزد",
      "province_slug": "yazd",
@@ -1997,6 +2376,8 @@
     },
     {
      "slug": "fariman",
+     "registry_slug": "fariman",
+     "live_slug_verified": true,
      "name": "فریمان",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -2012,6 +2393,8 @@
    "counties": [
     {
      "slug": "mahmudabad",
+     "registry_slug": "mahmudabad",
+     "live_slug_verified": true,
      "name": "محمودآباد",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -2022,6 +2405,8 @@
     },
     {
      "slug": "konarak",
+     "registry_slug": "konarak",
+     "live_slug_verified": true,
      "name": "کنارک",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -2032,6 +2417,8 @@
     },
     {
      "slug": "ardakan",
+     "registry_slug": "ardakan",
+     "live_slug_verified": true,
      "name": "اردکان",
      "province": "یزد",
      "province_slug": "yazd",
@@ -2042,6 +2429,8 @@
     },
     {
      "slug": "sarakhs",
+     "registry_slug": "sarakhs",
+     "live_slug_verified": true,
      "name": "سرخس",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -2052,6 +2441,8 @@
     },
     {
      "slug": "azadshahr",
+     "registry_slug": "azadshahr",
+     "live_slug_verified": true,
      "name": "آزادشهر",
      "province": "گلستان",
      "province_slug": "golestan",
@@ -2062,6 +2453,8 @@
     },
     {
      "slug": "bavi",
+     "registry_slug": "bavi",
+     "live_slug_verified": true,
      "name": "باوی",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -2072,6 +2465,8 @@
     },
     {
      "slug": "kahnuj",
+     "registry_slug": "kahnuj",
+     "live_slug_verified": true,
      "name": "کهنوج",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -2082,6 +2477,8 @@
     },
     {
      "slug": "farsan",
+     "registry_slug": "farsan",
+     "live_slug_verified": true,
      "name": "فارسان",
      "province": "چهارمحال و بختیاری",
      "province_slug": "chaharmahal-bakhtiari",
@@ -2092,6 +2489,8 @@
     },
     {
      "slug": "bostanabad",
+     "registry_slug": "bostanabad",
+     "live_slug_verified": true,
      "name": "بستان‌آباد",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -2102,6 +2501,8 @@
     },
     {
      "slug": "maku",
+     "registry_slug": "maku",
+     "live_slug_verified": true,
      "name": "ماکو",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -2117,6 +2518,8 @@
    "counties": [
     {
      "slug": "rudbar",
+     "registry_slug": "rudbar",
+     "live_slug_verified": true,
      "name": "رودبار",
      "province": "گیلان",
      "province_slug": "gilan",
@@ -2127,6 +2530,8 @@
     },
     {
      "slug": "abyek",
+     "registry_slug": "abyek",
+     "live_slug_verified": true,
      "name": "آبیک",
      "province": "قزوین",
      "province_slug": "qazvin",
@@ -2137,6 +2542,8 @@
     },
     {
      "slug": "damghan",
+     "registry_slug": "damghan",
+     "live_slug_verified": true,
      "name": "دامغان",
      "province": "سمنان",
      "province_slug": "semnan",
@@ -2147,6 +2554,8 @@
     },
     {
      "slug": "eqlid",
+     "registry_slug": "eqlid",
+     "live_slug_verified": true,
      "name": "اقلید",
      "province": "فارس",
      "province_slug": "fars",
@@ -2157,6 +2566,8 @@
     },
     {
      "slug": "shahin-dezh",
+     "registry_slug": "shahin-dezh",
+     "live_slug_verified": true,
      "name": "شاهین‌دژ",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -2167,6 +2578,8 @@
     },
     {
      "slug": "omidiyeh",
+     "registry_slug": "omidiyeh",
+     "live_slug_verified": true,
      "name": "امیدیه",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -2177,6 +2590,8 @@
     },
     {
      "slug": "fuman",
+     "registry_slug": "fuman",
+     "live_slug_verified": true,
      "name": "فومن",
      "province": "گیلان",
      "province_slug": "gilan",
@@ -2187,6 +2602,8 @@
     },
     {
      "slug": "lamerd",
+     "registry_slug": "lamerd",
+     "live_slug_verified": true,
      "name": "لامرد",
      "province": "فارس",
      "province_slug": "fars",
@@ -2197,6 +2614,8 @@
     },
     {
      "slug": "astara",
+     "registry_slug": "astara",
+     "live_slug_verified": true,
      "name": "آستارا",
      "province": "گیلان",
      "province_slug": "gilan",
@@ -2207,6 +2626,8 @@
     },
     {
      "slug": "sepidan",
+     "registry_slug": "sepidan",
+     "live_slug_verified": true,
      "name": "سپیدان",
      "province": "فارس",
      "province_slug": "fars",
@@ -2222,6 +2643,8 @@
    "counties": [
     {
      "slug": "golpayegan",
+     "registry_slug": "golpayegan",
+     "live_slug_verified": true,
      "name": "گلپایگان",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -2232,6 +2655,8 @@
     },
     {
      "slug": "bijar",
+     "registry_slug": "bijar",
+     "live_slug_verified": true,
      "name": "بیجار",
      "province": "کردستان",
      "province_slug": "kurdistan",
@@ -2242,6 +2667,8 @@
     },
     {
      "slug": "gonabad",
+     "registry_slug": "gonabad",
+     "live_slug_verified": true,
      "name": "گناباد",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -2252,6 +2679,8 @@
     },
     {
      "slug": "rigan",
+     "registry_slug": "rigan",
+     "live_slug_verified": true,
      "name": "ریگان",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -2262,6 +2691,8 @@
     },
     {
      "slug": "khalkhal",
+     "registry_slug": "khalkhal",
+     "live_slug_verified": true,
      "name": "خلخال",
      "province": "اردبیل",
      "province_slug": "ardabil",
@@ -2272,6 +2703,8 @@
     },
     {
      "slug": "pishva",
+     "registry_slug": "pishva",
+     "live_slug_verified": true,
      "name": "پیشوا",
      "province": "تهران",
      "province_slug": "tehran",
@@ -2282,6 +2715,8 @@
     },
     {
      "slug": "khormoj",
+     "registry_slug": "khormoj",
+     "live_slug_verified": true,
      "name": "دشتی",
      "province": "بوشهر",
      "province_slug": "bushehr",
@@ -2292,6 +2727,8 @@
     },
     {
      "slug": "ramian",
+     "registry_slug": "ramian",
+     "live_slug_verified": true,
      "name": "رامیان",
      "province": "گلستان",
      "province_slug": "golestan",
@@ -2302,6 +2739,8 @@
     },
     {
      "slug": "sarpol-e-zahab",
+     "registry_slug": "sarpol-e-zahab",
+     "live_slug_verified": true,
      "name": "سرپل ذهاب",
      "province": "کرمانشاه",
      "province_slug": "kermanshah",
@@ -2312,6 +2751,8 @@
     },
     {
      "slug": "sib-va-suran",
+     "registry_slug": "sib-va-suran",
+     "live_slug_verified": true,
      "name": "سیب و سوران",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -2327,6 +2768,8 @@
    "counties": [
     {
      "slug": "baft",
+     "registry_slug": "baft",
+     "live_slug_verified": true,
      "name": "بافت",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -2337,6 +2780,8 @@
     },
     {
      "slug": "kavar",
+     "registry_slug": "kavar",
+     "live_slug_verified": true,
      "name": "کوار",
      "province": "فارس",
      "province_slug": "fars",
@@ -2347,6 +2792,8 @@
     },
     {
      "slug": "anbarabad",
+     "registry_slug": "anbarabad",
+     "live_slug_verified": true,
      "name": "عنبرآباد",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -2357,6 +2804,8 @@
     },
     {
      "slug": "bardsir",
+     "registry_slug": "bardsir",
+     "live_slug_verified": true,
      "name": "بردسیر",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -2367,6 +2816,8 @@
     },
     {
      "slug": "sonqor",
+     "registry_slug": "sonqor",
+     "live_slug_verified": true,
      "name": "سنقر",
      "province": "کرمانشاه",
      "province_slug": "kermanshah",
@@ -2377,6 +2828,8 @@
     },
     {
      "slug": "takab",
+     "registry_slug": "takab",
+     "live_slug_verified": true,
      "name": "تکاب",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -2387,6 +2840,8 @@
     },
     {
      "slug": "bastak",
+     "registry_slug": "bastak",
+     "live_slug_verified": true,
      "name": "بستک",
      "province": "هرمزگان",
      "province_slug": "hormozgan",
@@ -2397,6 +2852,8 @@
     },
     {
      "slug": "divandarreh",
+     "registry_slug": "divandarreh",
+     "live_slug_verified": true,
      "name": "دیواندره",
      "province": "کردستان",
      "province_slug": "kurdistan",
@@ -2407,6 +2864,8 @@
     },
     {
      "slug": "torkaman",
+     "registry_slug": "torkaman",
+     "live_slug_verified": true,
      "name": "ترکمن",
      "province": "گلستان",
      "province_slug": "golestan",
@@ -2417,6 +2876,8 @@
     },
     {
      "slug": "harsin",
+     "registry_slug": "harsin",
+     "live_slug_verified": true,
      "name": "هرسین",
      "province": "کرمانشاه",
      "province_slug": "kermanshah",
@@ -2432,6 +2893,8 @@
    "counties": [
     {
      "slug": "joybar",
+     "registry_slug": "joybar",
+     "live_slug_verified": true,
      "name": "جویبار",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -2442,6 +2905,8 @@
     },
     {
      "slug": "garmsar",
+     "registry_slug": "garmsar",
+     "live_slug_verified": true,
      "name": "گرمسار",
      "province": "سمنان",
      "province_slug": "semnan",
@@ -2452,6 +2917,8 @@
     },
     {
      "slug": "germi",
+     "registry_slug": "germi",
+     "live_slug_verified": true,
      "name": "گرمی",
      "province": "اردبیل",
      "province_slug": "ardabil",
@@ -2462,6 +2929,8 @@
     },
     {
      "slug": "ahram",
+     "registry_slug": "ahram",
+     "live_slug_verified": true,
      "name": "تنگستان",
      "province": "بوشهر",
      "province_slug": "bushehr",
@@ -2472,6 +2941,8 @@
     },
     {
      "slug": "qaleh-ganj",
+     "registry_slug": "qaleh-ganj",
+     "live_slug_verified": true,
      "name": "قلعه‌گنج",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -2482,6 +2953,8 @@
     },
     {
      "slug": "kangavar",
+     "registry_slug": "kangavar",
+     "live_slug_verified": true,
      "name": "کنگاور",
      "province": "کرمانشاه",
      "province_slug": "kermanshah",
@@ -2492,6 +2965,8 @@
     },
     {
      "slug": "bardaskan",
+     "registry_slug": "bardaskan",
+     "live_slug_verified": true,
      "name": "بردسکن",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -2502,6 +2977,8 @@
     },
     {
      "slug": "selseleh",
+     "registry_slug": "selseleh",
+     "live_slug_verified": true,
      "name": "سلسله",
      "province": "لرستان",
      "province_slug": "lorestan",
@@ -2512,6 +2989,8 @@
     },
     {
      "slug": "minudasht",
+     "registry_slug": "minudasht",
+     "live_slug_verified": true,
      "name": "مینودشت",
      "province": "گلستان",
      "province_slug": "golestan",
@@ -2522,6 +3001,8 @@
     },
     {
      "slug": "javanrud",
+     "registry_slug": "javanrud",
+     "live_slug_verified": true,
      "name": "جوانرود",
      "province": "کرمانشاه",
      "province_slug": "kermanshah",
@@ -2537,6 +3018,8 @@
    "counties": [
     {
      "slug": "azna",
+     "registry_slug": "azna",
+     "live_slug_verified": true,
      "name": "ازنا",
      "province": "لرستان",
      "province_slug": "lorestan",
@@ -2547,6 +3030,8 @@
     },
     {
      "slug": "zehak",
+     "registry_slug": "zehak",
+     "live_slug_verified": true,
      "name": "زهک",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -2557,6 +3042,8 @@
     },
     {
      "slug": "ramsar",
+     "registry_slug": "ramsar",
+     "live_slug_verified": true,
      "name": "رامسر",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -2567,6 +3054,8 @@
     },
     {
      "slug": "semirom",
+     "registry_slug": "semirom",
+     "live_slug_verified": true,
      "name": "سمیرم",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -2577,6 +3066,8 @@
     },
     {
      "slug": "asaluyeh",
+     "registry_slug": "asaluyeh",
+     "live_slug_verified": true,
      "name": "عسلویه",
      "province": "بوشهر",
      "province_slug": "bushehr",
@@ -2587,6 +3078,8 @@
     },
     {
      "slug": "oshnavieh",
+     "registry_slug": "oshnavieh",
+     "live_slug_verified": true,
      "name": "اشنویه",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -2597,6 +3090,8 @@
     },
     {
      "slug": "pol-e-dokhtar",
+     "registry_slug": "pol-e-dokhtar",
+     "live_slug_verified": true,
      "name": "پلدختر",
      "province": "لرستان",
      "province_slug": "lorestan",
@@ -2607,6 +3102,8 @@
     },
     {
      "slug": "zarrin-dasht",
+     "registry_slug": "zarrin-dasht",
+     "live_slug_verified": true,
      "name": "زرین‌دشت",
      "province": "فارس",
      "province_slug": "fars",
@@ -2617,6 +3114,8 @@
     },
     {
      "slug": "tabas",
+     "registry_slug": "tabas",
+     "live_slug_verified": true,
      "name": "طبس",
      "province": "خراسان جنوبی",
      "province_slug": "south-khorasan",
@@ -2627,6 +3126,8 @@
     },
     {
      "slug": "dargaz",
+     "registry_slug": "dargaz",
+     "live_slug_verified": true,
      "name": "درگز",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -2642,6 +3143,8 @@
    "counties": [
     {
      "slug": "tiran-karvan",
+     "registry_slug": "tiran-karvan",
+     "live_slug_verified": true,
      "name": "تیران و کرون",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -2652,6 +3155,8 @@
     },
     {
      "slug": "kordkuy",
+     "registry_slug": "kordkuy",
+     "live_slug_verified": true,
      "name": "کردکوی",
      "province": "گلستان",
      "province_slug": "golestan",
@@ -2662,6 +3167,8 @@
     },
     {
      "slug": "qir-va-karzin",
+     "registry_slug": "qir-va-karzin",
+     "live_slug_verified": true,
      "name": "قیر و کارزین",
      "province": "فارس",
      "province_slug": "fars",
@@ -2672,6 +3179,8 @@
     },
     {
      "slug": "ajabshir",
+     "registry_slug": "ajabshir",
+     "live_slug_verified": true,
      "name": "عجب‌شیر",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -2682,6 +3191,8 @@
     },
     {
      "slug": "sahneh",
+     "registry_slug": "sahneh",
+     "live_slug_verified": true,
      "name": "صحنه",
      "province": "کرمانشاه",
      "province_slug": "kermanshah",
@@ -2692,6 +3203,8 @@
     },
     {
      "slug": "mehrestan",
+     "registry_slug": "mehrestan",
+     "live_slug_verified": true,
      "name": "مهرستان",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -2702,6 +3215,8 @@
     },
     {
      "slug": "jam",
+     "registry_slug": "jam",
+     "live_slug_verified": true,
      "name": "جم",
      "province": "بوشهر",
      "province_slug": "bushehr",
@@ -2712,6 +3227,8 @@
     },
     {
      "slug": "rezvanshahr",
+     "registry_slug": "rezvanshahr",
+     "live_slug_verified": true,
      "name": "رضوانشهر",
      "province": "گیلان",
      "province_slug": "gilan",
@@ -2722,6 +3239,8 @@
     },
     {
      "slug": "binalud",
+     "registry_slug": "binalud",
+     "live_slug_verified": true,
      "name": "بینالود",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -2732,6 +3251,8 @@
     },
     {
      "slug": "hajjiabad",
+     "registry_slug": "hajjiabad",
+     "live_slug_verified": true,
      "name": "حاجی‌آباد",
      "province": "هرمزگان",
      "province_slug": "hormozgan",
@@ -2747,6 +3268,8 @@
    "counties": [
     {
      "slug": "heris",
+     "registry_slug": "heris",
+     "live_slug_verified": true,
      "name": "هریس",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -2757,6 +3280,8 @@
     },
     {
      "slug": "estahban",
+     "registry_slug": "estahban",
+     "live_slug_verified": true,
      "name": "استهبان",
      "province": "فارس",
      "province_slug": "fars",
@@ -2767,6 +3292,8 @@
     },
     {
      "slug": "gomishan",
+     "registry_slug": "gomishan",
+     "live_slug_verified": true,
      "name": "گمیشان",
      "province": "گلستان",
      "province_slug": "golestan",
@@ -2777,6 +3304,8 @@
     },
     {
      "slug": "kharadere",
+     "registry_slug": "kharadere",
+     "live_slug_verified": true,
      "name": "خرمدره",
      "province": "زنجان",
      "province_slug": "zanjan",
@@ -2787,6 +3316,8 @@
     },
     {
      "slug": "dalgan",
+     "registry_slug": "dalgan",
+     "live_slug_verified": true,
      "name": "دلگان",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -2797,6 +3328,8 @@
     },
     {
      "slug": "zaveh",
+     "registry_slug": "zaveh",
+     "live_slug_verified": true,
      "name": "زاوه",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -2807,6 +3340,8 @@
     },
     {
      "slug": "fahraj",
+     "registry_slug": "fahraj",
+     "live_slug_verified": true,
      "name": "فهرج",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -2817,6 +3352,8 @@
     },
     {
      "slug": "manujan",
+     "registry_slug": "manujan",
+     "live_slug_verified": true,
      "name": "منوجان",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -2827,6 +3364,8 @@
     },
     {
      "slug": "dehloran",
+     "registry_slug": "dehloran",
+     "live_slug_verified": true,
      "name": "دهلران",
      "province": "ایلام",
      "province_slug": "ilam",
@@ -2837,6 +3376,8 @@
     },
     {
      "slug": "gotvand",
+     "registry_slug": "gotvand",
+     "live_slug_verified": true,
      "name": "گتوند",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -2852,6 +3393,8 @@
    "counties": [
     {
      "slug": "mehr",
+     "registry_slug": "mehr",
+     "live_slug_verified": true,
      "name": "مهر",
      "province": "فارس",
      "province_slug": "fars",
@@ -2862,6 +3405,8 @@
     },
     {
      "slug": "dehgolan",
+     "registry_slug": "dehgolan",
+     "live_slug_verified": true,
      "name": "دهگلان",
      "province": "کردستان",
      "province_slug": "kurdistan",
@@ -2872,6 +3417,8 @@
     },
     {
      "slug": "hirmand",
+     "registry_slug": "hirmand",
+     "live_slug_verified": true,
      "name": "هیرمند",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -2882,6 +3429,8 @@
     },
     {
      "slug": "zarandieh",
+     "registry_slug": "zarandieh",
+     "live_slug_verified": true,
      "name": "زرندیه",
      "province": "مرکزی",
      "province_slug": "markazi",
@@ -2892,6 +3441,8 @@
     },
     {
      "slug": "galikash",
+     "registry_slug": "galikash",
+     "live_slug_verified": true,
      "name": "گالیکش",
      "province": "گلستان",
      "province_slug": "golestan",
@@ -2902,6 +3453,8 @@
     },
     {
      "slug": "jolfa",
+     "registry_slug": "jolfa",
+     "live_slug_verified": true,
      "name": "جلفا",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -2912,6 +3465,8 @@
     },
     {
      "slug": "qasr-e-qand",
+     "registry_slug": "qasr-e-qand",
+     "live_slug_verified": true,
      "name": "قصرقند",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -2922,6 +3477,8 @@
     },
     {
      "slug": "maraveh-tappeh",
+     "registry_slug": "maraveh-tappeh",
+     "live_slug_verified": true,
      "name": "مراوه‌تپه",
      "province": "گلستان",
      "province_slug": "golestan",
@@ -2932,6 +3489,8 @@
     },
     {
      "slug": "roshtkhar",
+     "registry_slug": "roshtkhar",
+     "live_slug_verified": true,
      "name": "رشتخوار",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -2942,6 +3501,8 @@
     },
     {
      "slug": "namin",
+     "registry_slug": "namin",
+     "live_slug_verified": true,
      "name": "نمین",
      "province": "اردبیل",
      "province_slug": "ardabil",
@@ -2957,6 +3518,8 @@
    "counties": [
     {
      "slug": "deyr",
+     "registry_slug": "deyr",
+     "live_slug_verified": true,
      "name": "دیر",
      "province": "بوشهر",
      "province_slug": "bushehr",
@@ -2967,6 +3530,8 @@
     },
     {
      "slug": "paveh",
+     "registry_slug": "paveh",
+     "live_slug_verified": true,
      "name": "پاوه",
      "province": "کرمانشاه",
      "province_slug": "kermanshah",
@@ -2977,6 +3542,8 @@
     },
     {
      "slug": "freydunkenar",
+     "registry_slug": "freydunkenar",
+     "live_slug_verified": true,
      "name": "فریدونکنار",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -2987,6 +3554,8 @@
     },
     {
      "slug": "raz-jargalan",
+     "registry_slug": "raz-jargalan",
+     "live_slug_verified": true,
      "name": "راز و جرگلان",
      "province": "خراسان شمالی",
      "province_slug": "north-khorasan",
@@ -2997,6 +3566,8 @@
     },
     {
      "slug": "jask",
+     "registry_slug": "jask",
+     "live_slug_verified": true,
      "name": "جاسک",
      "province": "هرمزگان",
      "province_slug": "hormozgan",
@@ -3007,6 +3578,8 @@
     },
     {
      "slug": "chardavol",
+     "registry_slug": "chardavol",
+     "live_slug_verified": true,
      "name": "چرداول",
      "province": "ایلام",
      "province_slug": "ilam",
@@ -3017,6 +3590,8 @@
     },
     {
      "slug": "hashtrud",
+     "registry_slug": "hashtrud",
+     "live_slug_verified": true,
      "name": "هشترود",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -3027,6 +3602,8 @@
     },
     {
      "slug": "gilan-e-gharb",
+     "registry_slug": "gilan-e-gharb",
+     "live_slug_verified": true,
      "name": "گیلانغرب",
      "province": "کرمانشاه",
      "province_slug": "kermanshah",
@@ -3037,6 +3614,8 @@
     },
     {
      "slug": "khamir",
+     "registry_slug": "khamir",
+     "live_slug_verified": true,
      "name": "خمیر",
      "province": "هرمزگان",
      "province_slug": "hormozgan",
@@ -3047,6 +3626,8 @@
     },
     {
      "slug": "showt",
+     "registry_slug": "showt",
+     "live_slug_verified": true,
      "name": "شوط",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -3062,6 +3643,8 @@
    "counties": [
     {
      "slug": "mahallat",
+     "registry_slug": "mahallat",
+     "live_slug_verified": true,
      "name": "محلات",
      "province": "مرکزی",
      "province_slug": "markazi",
@@ -3072,6 +3655,8 @@
     },
     {
      "slug": "miandorud",
+     "registry_slug": "miandorud",
+     "live_slug_verified": true,
      "name": "میاندورود",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -3082,6 +3667,8 @@
     },
     {
      "slug": "kharameh",
+     "registry_slug": "kharameh",
+     "live_slug_verified": true,
      "name": "خرامه",
      "province": "فارس",
      "province_slug": "fars",
@@ -3092,6 +3679,8 @@
     },
     {
      "slug": "bakharz",
+     "registry_slug": "bakharz",
+     "live_slug_verified": true,
      "name": "باخرز",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -3102,6 +3691,8 @@
     },
     {
      "slug": "jovein",
+     "registry_slug": "jovein",
+     "live_slug_verified": true,
      "name": "جوین",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -3112,6 +3703,8 @@
     },
     {
      "slug": "narmashir",
+     "registry_slug": "narmashir",
+     "live_slug_verified": true,
      "name": "نرماشیر",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -3122,6 +3715,8 @@
     },
     {
      "slug": "shaft",
+     "registry_slug": "shaft",
+     "live_slug_verified": true,
      "name": "شفت",
      "province": "گیلان",
      "province_slug": "gilan",
@@ -3132,6 +3727,8 @@
     },
     {
      "slug": "khondab",
+     "registry_slug": "khondab",
+     "live_slug_verified": true,
      "name": "خنداب",
      "province": "مرکزی",
      "province_slug": "markazi",
@@ -3142,6 +3739,8 @@
     },
     {
      "slug": "ramshir",
+     "registry_slug": "ramshir",
+     "live_slug_verified": true,
      "name": "رامشیر",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -3152,6 +3751,8 @@
     },
     {
      "slug": "gerash",
+     "registry_slug": "gerash",
+     "live_slug_verified": true,
      "name": "گراش",
      "province": "فارس",
      "province_slug": "fars",
@@ -3167,6 +3768,8 @@
    "counties": [
     {
      "slug": "hamidiyeh",
+     "registry_slug": "hamidiyeh",
+     "live_slug_verified": true,
      "name": "حمیدیه",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -3177,6 +3780,8 @@
     },
     {
      "slug": "darmiyan",
+     "registry_slug": "darmiyan",
+     "live_slug_verified": true,
      "name": "درمیان",
      "province": "خراسان جنوبی",
      "province_slug": "south-khorasan",
@@ -3187,6 +3792,8 @@
     },
     {
      "slug": "abbasabad",
+     "registry_slug": "abbasabad",
+     "live_slug_verified": true,
      "name": "عباس‌آباد",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -3197,6 +3804,8 @@
     },
     {
      "slug": "varzaqan",
+     "registry_slug": "varzaqan",
+     "live_slug_verified": true,
      "name": "ورزقان",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -3207,6 +3816,8 @@
     },
     {
      "slug": "masal",
+     "registry_slug": "masal",
+     "live_slug_verified": true,
      "name": "ماسال",
      "province": "گیلان",
      "province_slug": "gilan",
@@ -3217,6 +3828,8 @@
     },
     {
      "slug": "mehriz",
+     "registry_slug": "mehriz",
+     "live_slug_verified": true,
      "name": "مهریز",
      "province": "یزد",
      "province_slug": "yazd",
@@ -3227,6 +3840,8 @@
     },
     {
      "slug": "khalilabad",
+     "registry_slug": "khalilabad",
+     "live_slug_verified": true,
      "name": "خلیل‌آباد",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -3237,6 +3852,8 @@
     },
     {
      "slug": "delijan",
+     "registry_slug": "delijan",
+     "live_slug_verified": true,
      "name": "دلیجان",
      "province": "مرکزی",
      "province_slug": "markazi",
@@ -3247,6 +3864,8 @@
     },
     {
      "slug": "abarkuh",
+     "registry_slug": "abarkuh",
+     "live_slug_verified": true,
      "name": "ابرکوه",
      "province": "یزد",
      "province_slug": "yazd",
@@ -3257,6 +3876,8 @@
     },
     {
      "slug": "nehbandan",
+     "registry_slug": "nehbandan",
+     "live_slug_verified": true,
      "name": "نهبندان",
      "province": "خراسان جنوبی",
      "province_slug": "south-khorasan",
@@ -3272,6 +3893,8 @@
    "counties": [
     {
      "slug": "mahvelat",
+     "registry_slug": "mahvelat",
+     "live_slug_verified": true,
      "name": "مه‌ولات",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -3282,6 +3905,8 @@
     },
     {
      "slug": "bileh-savar",
+     "registry_slug": "bileh-savar",
+     "live_slug_verified": true,
      "name": "بیله‌سوار",
      "province": "اردبیل",
      "province_slug": "ardabil",
@@ -3292,6 +3917,8 @@
     },
     {
      "slug": "kiar",
+     "registry_slug": "kiar",
+     "live_slug_verified": true,
      "name": "کیار",
      "province": "چهارمحال و بختیاری",
      "province_slug": "chaharmahal-bakhtiari",
@@ -3302,6 +3929,8 @@
     },
     {
      "slug": "bafq",
+     "registry_slug": "bafq",
+     "live_slug_verified": true,
      "name": "بافق",
      "province": "یزد",
      "province_slug": "yazd",
@@ -3312,6 +3941,8 @@
     },
     {
      "slug": "parsian",
+     "registry_slug": "parsian",
+     "live_slug_verified": true,
      "name": "پارسیان",
      "province": "هرمزگان",
      "province_slug": "hormozgan",
@@ -3322,6 +3953,8 @@
     },
     {
      "slug": "khorrambid",
+     "registry_slug": "khorrambid",
+     "live_slug_verified": true,
      "name": "خرم‌بید",
      "province": "فارس",
      "province_slug": "fars",
@@ -3332,6 +3965,8 @@
     },
     {
      "slug": "bavanat",
+     "registry_slug": "bavanat",
+     "live_slug_verified": true,
      "name": "بوانات",
      "province": "فارس",
      "province_slug": "fars",
@@ -3342,6 +3977,8 @@
     },
     {
      "slug": "fereydan",
+     "registry_slug": "fereydan",
+     "live_slug_verified": true,
      "name": "فریدن",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -3352,6 +3989,8 @@
     },
     {
      "slug": "eyvan",
+     "registry_slug": "eyvan",
+     "live_slug_verified": true,
      "name": "ایوان",
      "province": "ایلام",
      "province_slug": "ilam",
@@ -3362,6 +4001,8 @@
     },
     {
      "slug": "faruj",
+     "registry_slug": "faruj",
+     "live_slug_verified": true,
      "name": "فاروج",
      "province": "خراسان شمالی",
      "province_slug": "north-khorasan",
@@ -3377,6 +4018,8 @@
    "counties": [
     {
      "slug": "joghatai",
+     "registry_slug": "joghatai",
+     "live_slug_verified": true,
      "name": "جغتای",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -3387,6 +4030,8 @@
     },
     {
      "slug": "fanuj",
+     "registry_slug": "fanuj",
+     "live_slug_verified": true,
      "name": "فنوج",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -3397,6 +4042,8 @@
     },
     {
      "slug": "ardal",
+     "registry_slug": "ardal",
+     "live_slug_verified": true,
      "name": "اردل",
      "province": "چهارمحال و بختیاری",
      "province_slug": "chaharmahal-bakhtiari",
@@ -3407,6 +4054,8 @@
     },
     {
      "slug": "nimruz",
+     "registry_slug": "nimruz",
+     "live_slug_verified": true,
      "name": "نیمروز",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -3417,6 +4066,8 @@
     },
     {
      "slug": "abdanan",
+     "registry_slug": "abdanan",
+     "live_slug_verified": true,
      "name": "آبدانان",
      "province": "ایلام",
      "province_slug": "ilam",
@@ -3427,6 +4078,8 @@
     },
     {
      "slug": "ravansar",
+     "registry_slug": "ravansar",
+     "live_slug_verified": true,
      "name": "روانسر",
      "province": "کرمانشاه",
      "province_slug": "kermanshah",
@@ -3437,6 +4090,8 @@
     },
     {
      "slug": "andika",
+     "registry_slug": "andika",
+     "live_slug_verified": true,
      "name": "اندیکا",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -3447,6 +4102,8 @@
     },
     {
      "slug": "mehdishahr",
+     "registry_slug": "mehdishahr",
+     "live_slug_verified": true,
      "name": "مهدی‌شهر",
      "province": "سمنان",
      "province_slug": "semnan",
@@ -3457,6 +4114,8 @@
     },
     {
      "slug": "chaypareh",
+     "registry_slug": "chaypareh",
+     "live_slug_verified": true,
      "name": "چایپاره",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -3467,6 +4126,8 @@
     },
     {
      "slug": "shemiranat",
+     "registry_slug": "shemiranat",
+     "live_slug_verified": true,
      "name": "شمیرانات",
      "province": "تهران",
      "province_slug": "tehran",
@@ -3482,6 +4143,8 @@
    "counties": [
     {
      "slug": "siahkal",
+     "registry_slug": "siahkal",
+     "live_slug_verified": true,
      "name": "سیاهکل",
      "province": "گیلان",
      "province_slug": "gilan",
@@ -3492,6 +4155,8 @@
     },
     {
      "slug": "tarom",
+     "registry_slug": "tarom",
+     "live_slug_verified": true,
      "name": "طارم",
      "province": "زنجان",
      "province_slug": "zanjan",
@@ -3502,6 +4167,8 @@
     },
     {
      "slug": "bandar-e-gaz",
+     "registry_slug": "bandar-e-gaz",
+     "live_slug_verified": true,
      "name": "گز",
      "province": "گلستان",
      "province_slug": "golestan",
@@ -3512,6 +4179,8 @@
     },
     {
      "slug": "kaleybar",
+     "registry_slug": "kaleybar",
+     "live_slug_verified": true,
      "name": "کلیبر",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -3522,6 +4191,8 @@
     },
     {
      "slug": "sirik",
+     "registry_slug": "sirik",
+     "live_slug_verified": true,
      "name": "سیریک",
      "province": "هرمزگان",
      "province_slug": "hormozgan",
@@ -3532,6 +4203,8 @@
     },
     {
      "slug": "ferdows",
+     "registry_slug": "ferdows",
+     "live_slug_verified": true,
      "name": "فردوس",
      "province": "خراسان جنوبی",
      "province_slug": "south-khorasan",
@@ -3542,6 +4215,8 @@
     },
     {
      "slug": "farashband",
+     "registry_slug": "farashband",
+     "live_slug_verified": true,
      "name": "فراشبند",
      "province": "فارس",
      "province_slug": "fars",
@@ -3552,6 +4227,8 @@
     },
     {
      "slug": "mirjaveh",
+     "registry_slug": "mirjaveh",
+     "live_slug_verified": true,
      "name": "میرجاوه",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -3562,6 +4239,8 @@
     },
     {
      "slug": "chaldoran",
+     "registry_slug": "chaldoran",
+     "live_slug_verified": true,
      "name": "چالدران",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -3572,6 +4251,8 @@
     },
     {
      "slug": "sarvabad",
+     "registry_slug": "sarvabad",
+     "live_slug_verified": true,
      "name": "سروآباد",
      "province": "کردستان",
      "province_slug": "kurdistan",
@@ -3587,6 +4268,8 @@
    "counties": [
     {
      "slug": "rostam",
+     "registry_slug": "rostam",
+     "live_slug_verified": true,
      "name": "رستم",
      "province": "فارس",
      "province_slug": "fars",
@@ -3597,6 +4280,8 @@
     },
     {
      "slug": "natanz",
+     "registry_slug": "natanz",
+     "live_slug_verified": true,
      "name": "نطنز",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -3607,6 +4292,8 @@
     },
     {
      "slug": "savadkuh",
+     "registry_slug": "savadkuh",
+     "live_slug_verified": true,
      "name": "سوادکوه",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -3617,6 +4304,8 @@
     },
     {
      "slug": "taft",
+     "registry_slug": "taft",
+     "live_slug_verified": true,
      "name": "تفت",
      "province": "یزد",
      "province_slug": "yazd",
@@ -3627,6 +4316,8 @@
     },
     {
      "slug": "avaj",
+     "registry_slug": "avaj",
+     "live_slug_verified": true,
      "name": "آوج",
      "province": "قزوین",
      "province_slug": "qazvin",
@@ -3637,6 +4328,8 @@
     },
     {
      "slug": "darreh-shahr",
+     "registry_slug": "darreh-shahr",
+     "live_slug_verified": true,
      "name": "دره‌شهر",
      "province": "ایلام",
      "province_slug": "ilam",
@@ -3647,6 +4340,8 @@
     },
     {
      "slug": "amlash",
+     "registry_slug": "amlash",
+     "live_slug_verified": true,
      "name": "املش",
      "province": "گیلان",
      "province_slug": "gilan",
@@ -3657,6 +4352,8 @@
     },
     {
      "slug": "ravar",
+     "registry_slug": "ravar",
+     "live_slug_verified": true,
      "name": "راور",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -3667,6 +4364,8 @@
     },
     {
      "slug": "arsanjan",
+     "registry_slug": "arsanjan",
+     "live_slug_verified": true,
      "name": "ارسنجان",
      "province": "فارس",
      "province_slug": "fars",
@@ -3677,6 +4376,8 @@
     },
     {
      "slug": "dena",
+     "registry_slug": "dena",
+     "live_slug_verified": true,
      "name": "دنا",
      "province": "کهگیلویه و بویراحمد",
      "province_slug": "kohgiluyeh-boyer-ahmad",
@@ -3692,6 +4393,8 @@
    "counties": [
     {
      "slug": "poldasht",
+     "registry_slug": "poldasht",
+     "live_slug_verified": true,
      "name": "پلدشت",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -3702,6 +4405,8 @@
     },
     {
      "slug": "ardestan",
+     "registry_slug": "ardestan",
+     "live_slug_verified": true,
      "name": "اردستان",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -3712,6 +4417,8 @@
     },
     {
      "slug": "kuhrang",
+     "registry_slug": "kuhrang",
+     "live_slug_verified": true,
      "name": "کوهرنگ",
      "province": "چهارمحال و بختیاری",
      "province_slug": "chaharmahal-bakhtiari",
@@ -3722,6 +4429,8 @@
     },
     {
      "slug": "khonj",
+     "registry_slug": "khonj",
+     "live_slug_verified": true,
      "name": "خنج",
      "province": "فارس",
      "province_slug": "fars",
@@ -3732,6 +4441,8 @@
     },
     {
      "slug": "hamun",
+     "registry_slug": "hamun",
+     "live_slug_verified": true,
      "name": "هامون",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -3742,6 +4453,8 @@
     },
     {
      "slug": "sarbisheh",
+     "registry_slug": "sarbisheh",
+     "live_slug_verified": true,
      "name": "سربیشه",
      "province": "خراسان جنوبی",
      "province_slug": "south-khorasan",
@@ -3752,6 +4465,8 @@
     },
     {
      "slug": "zirkuh",
+     "registry_slug": "zirkuh",
+     "live_slug_verified": true,
      "name": "زیرکوه",
      "province": "خراسان جنوبی",
      "province_slug": "south-khorasan",
@@ -3762,6 +4477,8 @@
     },
     {
      "slug": "gologah",
+     "registry_slug": "gologah",
+     "live_slug_verified": true,
      "name": "گلوگاه",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -3772,6 +4489,8 @@
     },
     {
      "slug": "mahneshan",
+     "registry_slug": "mahneshan",
+     "live_slug_verified": true,
      "name": "ماهنشان",
      "province": "زنجان",
      "province_slug": "zanjan",
@@ -3782,6 +4501,8 @@
     },
     {
      "slug": "famenin",
+     "registry_slug": "famenin",
+     "live_slug_verified": true,
      "name": "فامنین",
      "province": "همدان",
      "province_slug": "hamadan",
@@ -3797,6 +4518,8 @@
    "counties": [
     {
      "slug": "nain",
+     "registry_slug": "nain",
+     "live_slug_verified": true,
      "name": "نایین",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -3807,6 +4530,8 @@
     },
     {
      "slug": "rumeshkan",
+     "registry_slug": "rumeshkan",
+     "live_slug_verified": true,
      "name": "رومشکان",
      "province": "لرستان",
      "province_slug": "lorestan",
@@ -3817,6 +4542,8 @@
     },
     {
      "slug": "hoveyzeh",
+     "registry_slug": "hoveyzeh",
+     "live_slug_verified": true,
      "name": "هویزه",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -3827,6 +4554,8 @@
     },
     {
      "slug": "hendijan",
+     "registry_slug": "hendijan",
+     "live_slug_verified": true,
      "name": "هندیجان",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -3837,6 +4566,8 @@
     },
     {
      "slug": "meyami",
+     "registry_slug": "meyami",
+     "live_slug_verified": true,
      "name": "میامی",
      "province": "سمنان",
      "province_slug": "semnan",
@@ -3847,6 +4578,8 @@
     },
     {
      "slug": "arzuiyeh",
+     "registry_slug": "arzuiyeh",
+     "live_slug_verified": true,
      "name": "ارزوئیه",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -3857,6 +4590,8 @@
     },
     {
      "slug": "bahmai",
+     "registry_slug": "bahmai",
+     "live_slug_verified": true,
      "name": "بهمئی",
      "province": "کهگیلویه و بویراحمد",
      "province_slug": "kohgiluyeh-boyer-ahmad",
@@ -3867,6 +4602,8 @@
     },
     {
      "slug": "sarvestan",
+     "registry_slug": "sarvestan",
+     "live_slug_verified": true,
      "name": "سروستان",
      "province": "فارس",
      "province_slug": "fars",
@@ -3877,6 +4614,8 @@
     },
     {
      "slug": "lali",
+     "registry_slug": "lali",
+     "live_slug_verified": true,
      "name": "لالی",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -3887,6 +4626,8 @@
     },
     {
      "slug": "eshtehard",
+     "registry_slug": "eshtehard",
+     "live_slug_verified": true,
      "name": "اشتهارد",
      "province": "البرز",
      "province_slug": "alborz",
@@ -3902,6 +4643,8 @@
    "counties": [
     {
      "slug": "firuzeh",
+     "registry_slug": "firuzeh",
+     "live_slug_verified": true,
      "name": "فیروزه",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -3912,6 +4655,8 @@
     },
     {
      "slug": "khoshab",
+     "registry_slug": "khoshab",
+     "live_slug_verified": true,
      "name": "خوشاب",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -3922,6 +4667,8 @@
     },
     {
      "slug": "anar",
+     "registry_slug": "anar",
+     "live_slug_verified": true,
      "name": "انار",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -3932,6 +4679,8 @@
     },
     {
      "slug": "jajarm",
+     "registry_slug": "jajarm",
+     "live_slug_verified": true,
      "name": "جاجرم",
      "province": "خراسان شمالی",
      "province_slug": "north-khorasan",
@@ -3942,6 +4691,8 @@
     },
     {
      "slug": "ejrud",
+     "registry_slug": "ejrud",
+     "live_slug_verified": true,
      "name": "ایجرود",
      "province": "زنجان",
      "province_slug": "zanjan",
@@ -3952,6 +4703,8 @@
     },
     {
      "slug": "khatam",
+     "registry_slug": "khatam",
+     "live_slug_verified": true,
      "name": "خاتم",
      "province": "یزد",
      "province_slug": "yazd",
@@ -3962,6 +4715,8 @@
     },
     {
      "slug": "komijan",
+     "registry_slug": "komijan",
+     "live_slug_verified": true,
      "name": "کمیجان",
      "province": "مرکزی",
      "province_slug": "markazi",
@@ -3972,6 +4727,8 @@
     },
     {
      "slug": "kalat",
+     "registry_slug": "kalat",
+     "live_slug_verified": true,
      "name": "کلات",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -3982,6 +4739,8 @@
     },
     {
      "slug": "dalahu",
+     "registry_slug": "dalahu",
+     "live_slug_verified": true,
      "name": "دالاهو",
      "province": "کرمانشاه",
      "province_slug": "kermanshah",
@@ -3992,6 +4751,8 @@
     },
     {
      "slug": "fereydunshahr",
+     "registry_slug": "fereydunshahr",
+     "live_slug_verified": true,
      "name": "فریدونشهر",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -4007,6 +4768,8 @@
    "counties": [
     {
      "slug": "rabor",
+     "registry_slug": "rabor",
+     "live_slug_verified": true,
      "name": "رابر",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -4017,6 +4780,8 @@
     },
     {
      "slug": "salas-e-babajani",
+     "registry_slug": "salas-e-babajani",
+     "live_slug_verified": true,
      "name": "ثلاث باباجانی",
      "province": "کرمانشاه",
      "province_slug": "kermanshah",
@@ -4027,6 +4792,8 @@
     },
     {
      "slug": "bashagard",
+     "registry_slug": "bashagard",
+     "live_slug_verified": true,
      "name": "بشاگرد",
      "province": "هرمزگان",
      "province_slug": "hormozgan",
@@ -4037,6 +4804,8 @@
     },
     {
      "slug": "deylam",
+     "registry_slug": "deylam",
+     "live_slug_verified": true,
      "name": "دیلم",
      "province": "بوشهر",
      "province_slug": "bushehr",
@@ -4047,6 +4816,8 @@
     },
     {
      "slug": "saman",
+     "registry_slug": "saman",
+     "live_slug_verified": true,
      "name": "سامان",
      "province": "چهارمحال و بختیاری",
      "province_slug": "chaharmahal-bakhtiari",
@@ -4057,6 +4828,8 @@
     },
     {
      "slug": "dehaqan",
+     "registry_slug": "dehaqan",
+     "live_slug_verified": true,
      "name": "دهاقان",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -4067,6 +4840,8 @@
     },
     {
      "slug": "faryab",
+     "registry_slug": "faryab",
+     "live_slug_verified": true,
      "name": "فاریاب",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -4077,6 +4852,8 @@
     },
     {
      "slug": "firuzkuh",
+     "registry_slug": "firuzkuh",
+     "live_slug_verified": true,
      "name": "فیروزکوه",
      "province": "تهران",
      "province_slug": "tehran",
@@ -4087,6 +4864,8 @@
     },
     {
      "slug": "choram",
+     "registry_slug": "choram",
+     "live_slug_verified": true,
      "name": "چرام",
      "province": "کهگیلویه و بویراحمد",
      "province_slug": "kohgiluyeh-boyer-ahmad",
@@ -4097,6 +4876,8 @@
     },
     {
      "slug": "sarayan",
+     "registry_slug": "sarayan",
+     "live_slug_verified": true,
      "name": "سرایان",
      "province": "خراسان جنوبی",
      "province_slug": "south-khorasan",
@@ -4112,6 +4893,8 @@
    "counties": [
     {
      "slug": "khansar",
+     "registry_slug": "khansar",
+     "live_slug_verified": true,
      "name": "خوانسار",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -4122,6 +4905,8 @@
     },
     {
      "slug": "khoda-afarin",
+     "registry_slug": "khoda-afarin",
+     "live_slug_verified": true,
      "name": "خداآفرین",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -4132,6 +4917,8 @@
     },
     {
      "slug": "ashkezar",
+     "registry_slug": "ashkezar",
+     "live_slug_verified": true,
      "name": "اشکذر",
      "province": "یزد",
      "province_slug": "yazd",
@@ -4142,6 +4929,8 @@
     },
     {
      "slug": "chadegan",
+     "registry_slug": "chadegan",
+     "live_slug_verified": true,
      "name": "چادگان",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -4152,6 +4941,8 @@
     },
     {
      "slug": "bajestan",
+     "registry_slug": "bajestan",
+     "live_slug_verified": true,
      "name": "بجستان",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -4162,6 +4953,8 @@
     },
     {
      "slug": "charoymaq",
+     "registry_slug": "charoymaq",
+     "live_slug_verified": true,
      "name": "چاراویماق",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -4172,6 +4965,8 @@
     },
     {
      "slug": "pasargad",
+     "registry_slug": "pasargad",
+     "live_slug_verified": true,
      "name": "پاسارگاد",
      "province": "فارس",
      "province_slug": "fars",
@@ -4182,6 +4977,8 @@
     },
     {
      "slug": "mehran",
+     "registry_slug": "mehran",
+     "live_slug_verified": true,
      "name": "مهران",
      "province": "ایلام",
      "province_slug": "ilam",
@@ -4192,6 +4989,8 @@
     },
     {
      "slug": "soltaniyeh",
+     "registry_slug": "soltaniyeh",
+     "live_slug_verified": true,
      "name": "سلطانیه",
      "province": "زنجان",
      "province_slug": "zanjan",
@@ -4202,6 +5001,8 @@
     },
     {
      "slug": "farahan",
+     "registry_slug": "farahan",
+     "live_slug_verified": true,
      "name": "فراهان",
      "province": "مرکزی",
      "province_slug": "markazi",
@@ -4217,6 +5018,8 @@
    "counties": [
     {
      "slug": "ben",
+     "registry_slug": "ben",
+     "live_slug_verified": true,
      "name": "بن",
      "province": "چهارمحال و بختیاری",
      "province_slug": "chaharmahal-bakhtiari",
@@ -4227,6 +5030,8 @@
     },
     {
      "slug": "khusf",
+     "registry_slug": "khusf",
+     "live_slug_verified": true,
      "name": "خوسف",
      "province": "خراسان جنوبی",
      "province_slug": "south-khorasan",
@@ -4237,6 +5042,8 @@
     },
     {
      "slug": "boshruyeh",
+     "registry_slug": "boshruyeh",
+     "live_slug_verified": true,
      "name": "بشرویه",
      "province": "خراسان جنوبی",
      "province_slug": "south-khorasan",
@@ -4247,6 +5054,8 @@
     },
     {
      "slug": "garmeh",
+     "registry_slug": "garmeh",
+     "live_slug_verified": true,
      "name": "گرمه",
      "province": "خراسان شمالی",
      "province_slug": "north-khorasan",
@@ -4257,6 +5066,8 @@
     },
     {
      "slug": "tafresh",
+     "registry_slug": "tafresh",
+     "live_slug_verified": true,
      "name": "تفرش",
      "province": "مرکزی",
      "province_slug": "markazi",
@@ -4267,6 +5078,8 @@
     },
     {
      "slug": "savadkuh-shomali",
+     "registry_slug": "savadkuh-shomali",
+     "live_slug_verified": true,
      "name": "سوادکوه شمالی",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -4277,6 +5090,8 @@
     },
     {
      "slug": "qasr-e-shirin",
+     "registry_slug": "qasr-e-shirin",
+     "live_slug_verified": true,
      "name": "قصر شیرین",
      "province": "کرمانشاه",
      "province_slug": "kermanshah",
@@ -4287,6 +5102,8 @@
     },
     {
      "slug": "kelardasht",
+     "registry_slug": "kelardasht",
+     "live_slug_verified": true,
      "name": "کلاردشت",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -4297,6 +5114,8 @@
     },
     {
      "slug": "givi",
+     "registry_slug": "givi",
+     "live_slug_verified": true,
      "name": "کوثر",
      "province": "اردبیل",
      "province_slug": "ardabil",
@@ -4307,6 +5126,8 @@
     },
     {
      "slug": "davarzan",
+     "registry_slug": "davarzan",
+     "live_slug_verified": true,
      "name": "داورزن",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -4322,6 +5143,8 @@
    "counties": [
     {
      "slug": "landeh",
+     "registry_slug": "landeh",
+     "live_slug_verified": true,
      "name": "لنده",
      "province": "کهگیلویه و بویراحمد",
      "province_slug": "kohgiluyeh-boyer-ahmad",
@@ -4332,6 +5155,8 @@
     },
     {
      "slug": "basht",
+     "registry_slug": "basht",
+     "live_slug_verified": true,
      "name": "باشت",
      "province": "کهگیلویه و بویراحمد",
      "province_slug": "kohgiluyeh-boyer-ahmad",
@@ -4342,6 +5167,8 @@
     },
     {
      "slug": "kuhbanan",
+     "registry_slug": "kuhbanan",
+     "live_slug_verified": true,
      "name": "کوهبنان",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -4352,6 +5179,8 @@
     },
     {
      "slug": "malekshahi",
+     "registry_slug": "malekshahi",
+     "live_slug_verified": true,
      "name": "ملکشاهی",
      "province": "ایلام",
      "province_slug": "ilam",
@@ -4362,6 +5191,8 @@
     },
     {
      "slug": "nir",
+     "registry_slug": "nir",
+     "live_slug_verified": true,
      "name": "نیر",
      "province": "اردبیل",
      "province_slug": "ardabil",
@@ -4372,6 +5203,8 @@
     },
     {
      "slug": "khur-biabanak",
+     "registry_slug": "khur-biabanak",
+     "live_slug_verified": true,
      "name": "خور و بیابانک",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -4382,6 +5215,8 @@
     },
     {
      "slug": "simorgh",
+     "registry_slug": "simorgh",
+     "live_slug_verified": true,
      "name": "سیمرغ",
      "province": "مازندران",
      "province_slug": "mazandaran",
@@ -4392,6 +5227,8 @@
     },
     {
      "slug": "sarein",
+     "registry_slug": "sarein",
+     "live_slug_verified": true,
      "name": "سرعین",
      "province": "اردبیل",
      "province_slug": "ardabil",
@@ -4402,6 +5239,8 @@
     },
     {
      "slug": "aghajari",
+     "registry_slug": "aghajari",
+     "live_slug_verified": true,
      "name": "آغاجاری",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -4412,6 +5251,8 @@
     },
     {
      "slug": "behabad",
+     "registry_slug": "behabad",
+     "live_slug_verified": true,
      "name": "بهاباد",
      "province": "یزد",
      "province_slug": "yazd",
@@ -4427,6 +5268,8 @@
    "counties": [
     {
      "slug": "taleghan",
+     "registry_slug": "taleghan",
+     "live_slug_verified": true,
      "name": "طالقان",
      "province": "البرز",
      "province_slug": "alborz",
@@ -4437,6 +5280,8 @@
     },
     {
      "slug": "ashtian",
+     "registry_slug": "ashtian",
+     "live_slug_verified": true,
      "name": "آشتیان",
      "province": "مرکزی",
      "province_slug": "markazi",
@@ -4447,6 +5292,8 @@
     },
     {
      "slug": "badreh",
+     "registry_slug": "badreh",
+     "live_slug_verified": true,
      "name": "بدره",
      "province": "ایلام",
      "province_slug": "ilam",
@@ -4457,6 +5304,8 @@
     },
     {
      "slug": "sorkheh",
+     "registry_slug": "sorkheh",
+     "live_slug_verified": true,
      "name": "سرخه",
      "province": "سمنان",
      "province_slug": "semnan",
@@ -4467,6 +5316,8 @@
     },
     {
      "slug": "sirvan",
+     "registry_slug": "sirvan",
+     "live_slug_verified": true,
      "name": "سیروان",
      "province": "ایلام",
      "province_slug": "ilam",
@@ -4477,6 +5328,8 @@
     },
     {
      "slug": "aradan",
+     "registry_slug": "aradan",
+     "live_slug_verified": true,
      "name": "آرادان",
      "province": "سمنان",
      "province_slug": "semnan",
@@ -4487,6 +5340,8 @@
     },
     {
      "slug": "abumusa",
+     "registry_slug": "abumusa",
+     "live_slug_verified": true,
      "name": "ابوموسی",
      "province": "هرمزگان",
      "province_slug": "hormozgan",
@@ -4497,6 +5352,8 @@
     },
     {
      "slug": "torkamanchay",
+     "registry_slug": "torkamanchay",
+     "live_slug_verified": true,
      "name": "ترکمانچای",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -4507,6 +5364,8 @@
     },
     {
      "slug": "hurand",
+     "registry_slug": "hurand",
+     "live_slug_verified": true,
      "name": "هوراند",
      "province": "آذربایجان شرقی",
      "province_slug": "east-azerbaijan",
@@ -4517,6 +5376,8 @@
     },
     {
      "slug": "baruq",
+     "registry_slug": "baruq",
+     "live_slug_verified": true,
      "name": "باروق",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -4532,6 +5393,8 @@
    "counties": [
     {
      "slug": "mirabad",
+     "registry_slug": "mirabad",
+     "live_slug_verified": true,
      "name": "میرآباد",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -4542,6 +5405,8 @@
     },
     {
      "slug": "chaharborj",
+     "registry_slug": "chaharborj",
+     "live_slug_verified": true,
      "name": "چهاربرج",
      "province": "آذربایجان غربی",
      "province_slug": "west-azerbaijan",
@@ -4552,6 +5417,8 @@
     },
     {
      "slug": "aslanduz",
+     "registry_slug": "aslanduz",
+     "live_slug_verified": true,
      "name": "اصلاندوز",
      "province": "اردبیل",
      "province_slug": "ardabil",
@@ -4562,6 +5429,8 @@
     },
     {
      "slug": "angut",
+     "registry_slug": "angut",
+     "live_slug_verified": true,
      "name": "انگوت",
      "province": "اردبیل",
      "province_slug": "ardabil",
@@ -4572,6 +5441,8 @@
     },
     {
      "slug": "buin-miandasht",
+     "registry_slug": "buin-miandasht",
+     "live_slug_verified": true,
      "name": "بوئین و میاندشت",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -4582,6 +5453,8 @@
     },
     {
      "slug": "jarqavieh",
+     "registry_slug": "jarqavieh",
+     "live_slug_verified": true,
      "name": "جرقویه",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -4592,6 +5465,8 @@
     },
     {
      "slug": "meymeh-vazvan",
+     "registry_slug": "meymeh-vazvan",
+     "live_slug_verified": true,
      "name": "میمه و وزوان",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -4602,6 +5477,8 @@
     },
     {
      "slug": "harand",
+     "registry_slug": "harand",
+     "live_slug_verified": true,
      "name": "هرند",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -4612,6 +5489,8 @@
     },
     {
      "slug": "varzaneh",
+     "registry_slug": "varzaneh",
+     "live_slug_verified": true,
      "name": "ورزنه",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -4622,6 +5501,8 @@
     },
     {
      "slug": "kuhpayeh",
+     "registry_slug": "kuhpayeh",
+     "live_slug_verified": true,
      "name": "کوهپایه",
      "province": "اصفهان",
      "province_slug": "isfahan",
@@ -4637,6 +5518,8 @@
    "counties": [
     {
      "slug": "chaharbagh",
+     "registry_slug": "chaharbagh",
+     "live_slug_verified": true,
      "name": "چهارباغ",
      "province": "البرز",
      "province_slug": "alborz",
@@ -4647,6 +5530,8 @@
     },
     {
      "slug": "halilan",
+     "registry_slug": "halilan",
+     "live_slug_verified": true,
      "name": "هلیلان",
      "province": "ایلام",
      "province_slug": "ilam",
@@ -4657,6 +5542,8 @@
     },
     {
      "slug": "chavar",
+     "registry_slug": "chavar",
+     "live_slug_verified": true,
      "name": "چوار",
      "province": "ایلام",
      "province_slug": "ilam",
@@ -4667,6 +5554,8 @@
     },
     {
      "slug": "eshqabad",
+     "registry_slug": "eshqabad",
+     "live_slug_verified": true,
      "name": "عشق‌آباد",
      "province": "خراسان جنوبی",
      "province_slug": "south-khorasan",
@@ -4677,6 +5566,8 @@
     },
     {
      "slug": "zebarkhan",
+     "registry_slug": "zebarkhan",
+     "live_slug_verified": true,
      "name": "زبرخان",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -4687,6 +5578,8 @@
     },
     {
      "slug": "sheshtamad",
+     "registry_slug": "sheshtamad",
+     "live_slug_verified": true,
      "name": "ششتمد",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -4697,6 +5590,8 @@
     },
     {
      "slug": "saleh-abad",
+     "registry_slug": "saleh-abad",
+     "live_slug_verified": true,
      "name": "صالح‌آباد",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -4707,6 +5602,8 @@
     },
     {
      "slug": "mian-jolgeh",
+     "registry_slug": "mian-jolgeh",
+     "live_slug_verified": true,
      "name": "میان‌جلگه",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -4717,6 +5614,8 @@
     },
     {
      "slug": "kuhsorkh",
+     "registry_slug": "kuhsorkh",
+     "live_slug_verified": true,
      "name": "کوهسرخ",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -4727,6 +5626,8 @@
     },
     {
      "slug": "golbahar",
+     "registry_slug": "golbahar",
+     "live_slug_verified": true,
      "name": "گلبهار",
      "province": "خراسان رضوی",
      "province_slug": "razavi-khorasan",
@@ -4742,6 +5643,8 @@
    "counties": [
     {
      "slug": "bam-and-safiabad",
+     "registry_slug": "bam-and-safiabad",
+     "live_slug_verified": true,
      "name": "بام و صفی‌آباد",
      "province": "خراسان شمالی",
      "province_slug": "north-khorasan",
@@ -4752,6 +5655,8 @@
     },
     {
      "slug": "dezpart",
+     "registry_slug": "dezpart",
+     "live_slug_verified": true,
      "name": "دزپارت",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -4762,6 +5667,8 @@
     },
     {
      "slug": "haftkel",
+     "registry_slug": "haftkel",
+     "live_slug_verified": true,
      "name": "هفتکل",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -4772,6 +5679,8 @@
     },
     {
      "slug": "karkheh",
+     "registry_slug": "karkheh",
+     "live_slug_verified": true,
      "name": "کرخه",
      "province": "خوزستان",
      "province_slug": "khuzestan",
@@ -4782,6 +5691,8 @@
     },
     {
      "slug": "bampur",
+     "registry_slug": "bampur",
+     "live_slug_verified": true,
      "name": "بمپور",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -4792,6 +5703,8 @@
     },
     {
      "slug": "taftan",
+     "registry_slug": "taftan",
+     "live_slug_verified": true,
      "name": "تفتان",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -4802,6 +5715,8 @@
     },
     {
      "slug": "dashtiari",
+     "registry_slug": "dashtiari",
+     "live_slug_verified": true,
      "name": "دشتیاری",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -4812,6 +5727,8 @@
     },
     {
      "slug": "rask",
+     "registry_slug": "rask",
+     "live_slug_verified": true,
      "name": "راسک",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -4822,6 +5739,8 @@
     },
     {
      "slug": "zarabad",
+     "registry_slug": "zarabad",
+     "live_slug_verified": true,
      "name": "زرآباد",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -4832,6 +5751,8 @@
     },
     {
      "slug": "lashar",
+     "registry_slug": "lashar",
+     "live_slug_verified": true,
      "name": "لاشار",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -4847,6 +5768,8 @@
    "counties": [
     {
      "slug": "golshan",
+     "registry_slug": "golshan",
+     "live_slug_verified": true,
      "name": "گلشن",
      "province": "سیستان و بلوچستان",
      "province_slug": "sistan-baluchestan",
@@ -4857,6 +5780,8 @@
     },
     {
      "slug": "evaz",
+     "registry_slug": "evaz",
+     "live_slug_verified": true,
      "name": "اوز",
      "province": "فارس",
      "province_slug": "fars",
@@ -4867,6 +5792,8 @@
     },
     {
      "slug": "bakhtegan",
+     "registry_slug": "bakhtegan",
+     "live_slug_verified": true,
      "name": "بختگان",
      "province": "فارس",
      "province_slug": "fars",
@@ -4877,6 +5804,8 @@
     },
     {
      "slug": "beyza",
+     "registry_slug": "beyza",
+     "live_slug_verified": true,
      "name": "بیضا",
      "province": "فارس",
      "province_slug": "fars",
@@ -4887,6 +5816,8 @@
     },
     {
      "slug": "jooyom",
+     "registry_slug": "jooyom",
+     "live_slug_verified": true,
      "name": "جویم",
      "province": "فارس",
      "province_slug": "fars",
@@ -4897,6 +5828,8 @@
     },
     {
      "slug": "khafr",
+     "registry_slug": "khafr",
+     "live_slug_verified": true,
      "name": "خفر",
      "province": "فارس",
      "province_slug": "fars",
@@ -4907,6 +5840,8 @@
     },
     {
      "slug": "zarghan",
+     "registry_slug": "zarghan",
+     "live_slug_verified": true,
      "name": "زرقان",
      "province": "فارس",
      "province_slug": "fars",
@@ -4917,6 +5852,8 @@
     },
     {
      "slug": "sarchahan",
+     "registry_slug": "sarchahan",
+     "live_slug_verified": true,
      "name": "سرچهان",
      "province": "فارس",
      "province_slug": "fars",
@@ -4927,6 +5864,8 @@
     },
     {
      "slug": "chenar-shahijan",
+     "registry_slug": "chenar-shahijan",
+     "live_slug_verified": true,
      "name": "چنارشاهیجان",
      "province": "فارس",
      "province_slug": "fars",
@@ -4937,6 +5876,8 @@
     },
     {
      "slug": "jafarabady",
+     "registry_slug": "jafarabady",
+     "live_slug_verified": true,
      "name": "جعفرآباد",
      "province": "قم",
      "province_slug": "qom",
@@ -4952,6 +5893,8 @@
    "counties": [
     {
      "slug": "kahak",
+     "registry_slug": "kahak",
+     "live_slug_verified": true,
      "name": "کهک",
      "province": "قم",
      "province_slug": "qom",
@@ -4962,6 +5905,8 @@
     },
     {
      "slug": "mamulan",
+     "registry_slug": "mamulan",
+     "live_slug_verified": true,
      "name": "معمولان",
      "province": "لرستان",
      "province_slug": "lorestan",
@@ -4972,6 +5917,8 @@
     },
     {
      "slug": "chegeni",
+     "registry_slug": "chegeni",
+     "live_slug_verified": true,
      "name": "چگنی",
      "province": "لرستان",
      "province_slug": "lorestan",
@@ -4982,6 +5929,8 @@
     },
     {
      "slug": "dargazin",
+     "registry_slug": "dargazin",
+     "live_slug_verified": true,
      "name": "درگزین",
      "province": "همدان",
      "province_slug": "hamadan",
@@ -4992,6 +5941,8 @@
     },
     {
      "slug": "khanmirza",
+     "registry_slug": "khanmirza",
+     "live_slug_verified": true,
      "name": "خانمیرزا",
      "province": "چهارمحال و بختیاری",
      "province_slug": "chaharmahal-bakhtiari",
@@ -5002,6 +5953,8 @@
     },
     {
      "slug": "farrokhshahr",
+     "registry_slug": "farrokhshahr",
+     "live_slug_verified": true,
      "name": "فرخ‌شهر",
      "province": "چهارمحال و بختیاری",
      "province_slug": "chaharmahal-bakhtiari",
@@ -5012,6 +5965,8 @@
     },
     {
      "slug": "falard",
+     "registry_slug": "falard",
+     "live_slug_verified": true,
      "name": "فلارد",
      "province": "چهارمحال و بختیاری",
      "province_slug": "chaharmahal-bakhtiari",
@@ -5022,6 +5977,8 @@
     },
     {
      "slug": "jazmurian",
+     "registry_slug": "jazmurian",
+     "live_slug_verified": true,
      "name": "جازموریان",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -5032,6 +5989,8 @@
     },
     {
      "slug": "gonbaki",
+     "registry_slug": "gonbaki",
+     "live_slug_verified": true,
      "name": "گنبکی",
      "province": "کرمان",
      "province_slug": "kerman",
@@ -5042,6 +6001,8 @@
     },
     {
      "slug": "margoun",
+     "registry_slug": "margoun",
+     "live_slug_verified": true,
      "name": "مارگون",
      "province": "کهگیلویه و بویراحمد",
      "province_slug": "kohgiluyeh-boyer-ahmad",
@@ -5057,6 +6018,8 @@
    "counties": [
     {
      "slug": "khomam",
+     "registry_slug": "khomam",
+     "live_slug_verified": true,
      "name": "خمام",
      "province": "گیلان",
      "province_slug": "gilan",
@@ -5067,6 +6030,8 @@
     },
     {
      "slug": "zarach",
+     "registry_slug": "zarach",
+     "live_slug_verified": true,
      "name": "زارچ",
      "province": "یزد",
      "province_slug": "yazd",
@@ -5077,6 +6042,8 @@
     },
     {
      "slug": "marvast",
+     "registry_slug": "marvast",
+     "live_slug_verified": true,
      "name": "مروست",
      "province": "یزد",
      "province_slug": "yazd",

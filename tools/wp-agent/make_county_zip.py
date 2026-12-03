@@ -46,6 +46,22 @@ SEO_KEYS = {'sa_seo_title': 'title', 'sa_seo_description': 'description', 'sa_fo
 SKIP_META = {'sa_city_slug', 'sa_province_id', 'sa_schema_contained_in', 'sa_city_id', '_thumbnail_id'}
 
 
+WAVES_JSON = ROOT / 'tools' / 'wp-agent' / 'data' / 'county-waves.json'
+
+
+def registry_slug_for(slug: str) -> str:
+    """رجیستریِ همراه برای یک اسلاگ زنده از روی county-waves.json (یا همان اسلاگ)."""
+    try:
+        waves = json.loads(WAVES_JSON.read_text(encoding='utf-8')).get('waves', [])
+        for w in waves:
+            for c in w.get('counties', []):
+                if c.get('slug') == slug or c.get('registry_slug') == slug:
+                    return str(c.get('registry_slug') or slug)
+    except Exception:
+        pass
+    return slug
+
+
 def sources_of(raw) -> list[dict]:
     return [{k: s[k] for k in ('title', 'org', 'url', 'date')} for s in f.parse_sources(raw)]
 
@@ -76,6 +92,7 @@ def article_from_page(page: f.Page, title: str | None, excerpt: str | None, stat
     article = {
         'schema': SCHEMA,
         'slug': page.slug,
+        'registry_slug': registry_slug_for(page.slug),
         'post_type': 'city',
         'name': page.name,
         'generated_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),

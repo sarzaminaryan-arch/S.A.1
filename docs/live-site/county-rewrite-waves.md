@@ -1,30 +1,47 @@
 # صفٔ بازنویسی شهرستان‌ها — موج‌های ده‌تایی، از بزرگ و معروف به پایین
 
-> **به‌روزرسانی:** 2026-12-03 · **انجام‌شده ۰ از ۴۸۳ · مانده ۴۸۳** · ۴۹ موج ده‌تایی (آخرین موج ۳ تا).
+> **به‌روزرسانی:** 2026-12-03 · **انجام‌شده ۱۰ از ۴۸۳ · مانده ۴۷۳** · ۴۹ موج ده‌تایی (آخرین موج ۳ تا).
 
 **ترتیب (دستور مالک ۲ آذر ۱۴۰۵):** الف) ۳۱ مرکز استان به ترتیب جمعیت ۱۳۹۵ · ب) بقیه به ترتیب جمعیت ۱۳۹۵ · ج) تازه‌تأسیس‌ها (بدون ردیف سطح شهرستان در ۱۳۹۵) به ترتیب استان/نام؛ هر ۱۰ = یک موج.
 
 **معیار:** جمعیت رسمی سرشماری ۱۳۹۵ (مرکز آمار؛ فقط برای ترتیب، نه برای متن مقاله). 
 ✅ = مقاله با تمپلیت منتخب بازنویسی شده، فیلتر رباتیک PASS گرفته و ZIP آمادهٔ ورود در `tools/wp-agent/outbox/zips/<موج>/<slug>.zip` هست؛ ⬜ = مانده. هر موج با گردش‌کار `County wave release` یک Release گیت‌هاب می‌گیرد (`county-wave-<موج>`) با ۱۰ ZIP + `REPORT.md`.
 
+**قاعدهٔ اسلاگ (تصمیم مالک ۳ آذر ۱۴۰۵):** شناسهٔ اصلی = **اسلاگِ زنده** (`post_name` در سایت زنده؛ کلید صف، نام ZIP، manifest و لینک دانلود). `registry_slug` (`data/counties.php`) دست نمی‌خورد و فقط همراه می‌آید؛ تطبیق خروجی زنده و رجیستری با نام نرمال‌شده انجام می‌شود.
+
 **نام شهرستان در مقاله:** دقیقاً عنوانِ همان شهرستان در تازه‌ترین خروجی زنده (با همان نیم‌فاصله). بررسی ۳ آذر ۱۴۰۵: نام‌های این جدول با عنوان زنده فقط در ۶ مورد نیم‌فاصله/فاصله فرق دارند (فریدونشهر، باغملک، ماهنشان، فریدونکنار، قلعه‌گنج، شاهین‌شهر ← «شاهین‌شهر و میمه»)؛ فایل `data/counties.php` عوض نمی‌شود (کلید لینک خودکار «ترین‌ها» است).
 
 **قانون پیوند داخلی (هر مقاله):** یک پیوند به صفحهٔ استان و برای هر جاذبهٔ منتشرشدهٔ همان شهرستان یک پیوند در بدنه؛ قالب خودش کارت استان، همسایه‌ها، جاذبه‌های شهرستان و فهرست شهرستان‌های هم‌استان را رندر می‌کند و در صفحهٔ جاذبه به شهرستان و استان برمی‌گردد.
 
-## موج ۱ (`w01`) — رتبه‌های ۱–۱۰ · ✅ ۰/۱۰
+## نگاشت ۱۰ مرکز استان با دو اسلاگ (زنده ↔ رجیستری)
+
+| شهرستان | استان | اسلاگ زنده (`slug` / `post_name`) | اسلاگ رجیستری (`registry_slug` در `counties.php`) | متای `sa_city_slug` روی سایت زنده |
+|---|---|---|---|---|
+| تهران | تهران | `tehran` | `tehran-city` | `tehran-city` |
+| اهواز | خوزستان | `ahvaz` | `ahvaz-city` | `ahvaz` |
+| قم | قم | `qom` | `qom-city` | `qom-city` |
+| اردبیل | اردبیل | `ardabil` | `ardabil-city` | `ardabil` |
+| قزوین | قزوین | `qazvin` | `qazvin-city` | `qazvin-city` |
+| زنجان | زنجان | `zanjan` | `zanjan-city` | `zanjan` |
+| ایلام | ایلام | `ilam` | `ilam-city` | `ilam-city` |
+| سمنان | سمنان | `semnan` | `semnan-city` | `semnan-city` |
+| اصفهان | اصفهان | `isfahan-city` | `isfahan-city` | `isfahan-city` |
+| بوشهر | بوشهر | `bushehr-county` | `bushehr-county` | `bushehr-county (پست شهر بوشهر: bushehr جداست)` |
+
+## موج ۱ (`w01`) — رتبه‌های ۱–۱۰ · ✅ ۱۰/۱۰
 
 | ✅ | رتبه | شهرستان | اسلاگ | استان | جمعیت ۱۳۹۵ | مرکز استان | ZIP |
 |---|---:|---|---|---|---:|:---:|---|
-| ⬜ | ۱ | تهران | `tehran-city` | تهران | ۸۷۳۷۵۱۰ | ★ | — |
-| ⬜ | ۲ | مشهد | `mashhad` | خراسان رضوی | ۳۳۷۲۶۶۰ | ★ | — |
-| ⬜ | ۳ | اصفهان | `isfahan-city` | اصفهان | ۲۲۴۳۲۴۹ | ★ | — |
-| ⬜ | ۴ | کرج | `karaj` | البرز | ۱۹۷۳۴۷۰ | ★ | — |
-| ⬜ | ۵ | شیراز | `shiraz` | فارس | ۱۸۶۹۰۰۱ | ★ | — |
-| ⬜ | ۶ | تبریز | `tabriz` | آذربایجان شرقی | ۱۷۷۳۰۳۳ | ★ | — |
-| ⬜ | ۷ | اهواز | `ahvaz-city` | خوزستان | ۱۳۰۲۵۹۱ | ★ | — |
-| ⬜ | ۸ | قم | `qom-city` | قم | ۱۲۹۲۲۸۳ | ★ | — |
-| ⬜ | ۹ | کرمانشاه | `kermanshah` | کرمانشاه | ۱۰۸۳۸۳۳ | ★ | — |
-| ⬜ | ۱۰ | ارومیه | `urmia` | آذربایجان غربی | ۱۰۴۰۵۶۵ | ★ | — |
+| ✅ | ۱ | تهران | `tehran` · رجیستری: `tehran-city` | تهران | ۸۷۳۷۵۱۰ | ★ | [tehran.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/tehran.zip) |
+| ✅ | ۲ | مشهد | `mashhad` | خراسان رضوی | ۳۳۷۲۶۶۰ | ★ | [mashhad.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/mashhad.zip) |
+| ✅ | ۳ | اصفهان | `isfahan-city` | اصفهان | ۲۲۴۳۲۴۹ | ★ | [isfahan-city.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/isfahan-city.zip) |
+| ✅ | ۴ | کرج | `karaj` | البرز | ۱۹۷۳۴۷۰ | ★ | [karaj.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/karaj.zip) |
+| ✅ | ۵ | شیراز | `shiraz` | فارس | ۱۸۶۹۰۰۱ | ★ | [shiraz.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/shiraz.zip) |
+| ✅ | ۶ | تبریز | `tabriz` | آذربایجان شرقی | ۱۷۷۳۰۳۳ | ★ | [tabriz.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/tabriz.zip) |
+| ✅ | ۷ | اهواز | `ahvaz` · رجیستری: `ahvaz-city` | خوزستان | ۱۳۰۲۵۹۱ | ★ | [ahvaz.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/ahvaz.zip) |
+| ✅ | ۸ | قم | `qom` · رجیستری: `qom-city` | قم | ۱۲۹۲۲۸۳ | ★ | [qom.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/qom.zip) |
+| ✅ | ۹ | کرمانشاه | `kermanshah` | کرمانشاه | ۱۰۸۳۸۳۳ | ★ | [kermanshah.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/kermanshah.zip) |
+| ✅ | ۱۰ | ارومیه | `urmia` | آذربایجان غربی | ۱۰۴۰۵۶۵ | ★ | [urmia.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w01/urmia.zip) |
 
 ## موج ۲ (`w02`) — رتبه‌های ۱۱–۲۰ · ✅ ۰/۱۰
 
@@ -36,10 +53,10 @@
 | ⬜ | ۱۴ | همدان | `hamedan` | همدان | ۶۷۶۱۰۵ | ★ | — |
 | ⬜ | ۱۵ | زاهدان | `zahedan` | سیستان و بلوچستان | ۶۷۲۵۸۹ | ★ | — |
 | ⬜ | ۱۶ | یزد | `yazd` | یزد | ۶۵۶۴۷۴ | ★ | — |
-| ⬜ | ۱۷ | اردبیل | `ardabil-city` | اردبیل | ۶۰۵۹۹۲ | ★ | — |
-| ⬜ | ۱۸ | قزوین | `qazvin-city` | قزوین | ۵۹۶۹۳۲ | ★ | — |
+| ⬜ | ۱۷ | اردبیل | `ardabil` · رجیستری: `ardabil-city` | اردبیل | ۶۰۵۹۹۲ | ★ | — |
+| ⬜ | ۱۸ | قزوین | `qazvin` · رجیستری: `qazvin-city` | قزوین | ۵۹۶۹۳۲ | ★ | — |
 | ⬜ | ۱۹ | اراک | `arak` | مرکزی | ۵۹۱۷۵۶ | ★ | — |
-| ⬜ | ۲۰ | زنجان | `zanjan-city` | زنجان | ۵۲۱۳۰۲ | ★ | — |
+| ⬜ | ۲۰ | زنجان | `zanjan` · رجیستری: `zanjan-city` | زنجان | ۵۲۱۳۰۲ | ★ | — |
 
 ## موج ۳ (`w03`) — رتبه‌های ۲۱–۳۰ · ✅ ۰/۱۰
 
@@ -53,8 +70,8 @@
 | ⬜ | ۲۶ | شهرکرد | `sharekurd` | چهارمحال و بختیاری | ۳۱۵۹۸۰ | ★ | — |
 | ⬜ | ۲۷ | بوشهر | `bushehr-county` | بوشهر | ۲۹۸۵۹۴ | ★ | — |
 | ⬜ | ۲۸ | بیرجند | `birjand` | خراسان جنوبی | ۲۶۱۳۲۴ | ★ | — |
-| ⬜ | ۲۹ | ایلام | `ilam-city` | ایلام | ۲۳۵۱۴۴ | ★ | — |
-| ⬜ | ۳۰ | سمنان | `semnan-city` | سمنان | ۱۹۶۵۲۱ | ★ | — |
+| ⬜ | ۲۹ | ایلام | `ilam` · رجیستری: `ilam-city` | ایلام | ۲۳۵۱۴۴ | ★ | — |
+| ⬜ | ۳۰ | سمنان | `semnan` · رجیستری: `semnan-city` | سمنان | ۱۹۶۵۲۱ | ★ | — |
 
 ## موج ۴ (`w04`) — رتبه‌های ۳۱–۴۰ · ✅ ۰/۱۰
 

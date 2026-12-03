@@ -2,7 +2,7 @@
  {
   "id": 63,
   "slug": "mashhad",
-  "words_after": 2167,
+  "words_after": 2616,
   "sections": [
    "intro",
    "map",
@@ -10,6 +10,7 @@
    "people",
    "economy",
    "stay",
+   "modern",
    "notables"
   ],
   "ok": true,

@@ -1,0 +1,20 @@
+[
+ {
+  "id": 416,
+  "slug": "kermanshah",
+  "words_after": 2114,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

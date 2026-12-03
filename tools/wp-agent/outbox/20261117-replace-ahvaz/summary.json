@@ -2,7 +2,7 @@
  {
   "id": 271,
   "slug": "ahvaz",
-  "words_after": 2115,
+  "words_after": 2431,
   "sections": [
    "intro",
    "map",
@@ -11,7 +11,8 @@
    "economy",
    "stay",
    "modern",
-   "food"
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []

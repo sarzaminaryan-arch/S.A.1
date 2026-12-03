@@ -101,7 +101,9 @@ def build(wave: str, allow_partial: bool) -> tuple[Path, list[str], bool]:
         src = fa(i['sources']) if i.get('sources') is not None else '—'
         status = 'PASS' if r['ok'] else ('FAIL ' + fa(i.get('fail_count') or 0) if r['zip'] else '—')
         link = f"[{r['slug']}.zip]({r['url']})" if r['zip'] else '—'
-        L.append(f"| {'✅' if r['ok'] else '⬜'} | {fa(r['rank'])} | {r['name']} | `{r['slug']}` | {r['province']} | {words} | {src} | {status} | {link} |")
+        reg = r.get('registry_slug') or r['slug']
+        slug_cell = f"`{r['slug']}`" if reg == r['slug'] else f"`{r['slug']}` (رجیستری: `{reg}`)"
+        L.append(f"| {'✅' if r['ok'] else '⬜'} | {fa(r['rank'])} | {r['name']} | {slug_cell} | {r['province']} | {words} | {src} | {status} | {link} |")
     L.append('')
     L.append(f"**موج بعدی:** `{data['waves'][data['waves'].index(w) + 1]['id'] if data['waves'].index(w) + 1 < len(data['waves']) else '—'}` · "
              'صف کامل: `docs/live-site/county-rewrite-waves.md`.')
