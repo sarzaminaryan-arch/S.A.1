@@ -1,6 +1,6 @@
 {
   "tool": "build_link_graph.py",
-  "generated_at_utc": "2026-12-03T16:02:36Z",
+  "generated_at_utc": "2026-12-03T16:15:09Z",
   "corpus_source": "google_drive/live-articles-20261202-220740.json",
   "corpus_kind": "google_drive",
   "outbox_mode": "published",
@@ -125,7 +125,7 @@
     {
       "wave_id": "w09",
       "counties": 10,
-      "wave_published": 0,
+      "wave_published": 10,
       "outbox_overlaid": 10,
       "avg_body_inlinks": 12.2,
       "avg_body_outlinks": 2.6,
@@ -137,64 +137,64 @@
   ],
   "recent_10_rail": [
     {
-      "path": "/city/bam/",
+      "path": "/city/izeh/",
       "post_type": "city",
-      "title": "شهرستان بم",
-      "modified_gmt": "2026-12-03 15:07:45"
+      "title": "شهرستان ایذه",
+      "modified_gmt": "2026-12-03 16:14:05"
     },
     {
-      "path": "/city/jahrom/",
+      "path": "/city/talesh/",
       "post_type": "city",
-      "title": "شهرستان جهرم",
-      "modified_gmt": "2026-12-03 15:07:43"
+      "title": "شهرستان تالش",
+      "modified_gmt": "2026-12-03 16:14:02"
     },
     {
-      "path": "/city/shahin-shahr-meymeh/",
+      "path": "/city/darab/",
       "post_type": "city",
-      "title": "شهرستان شاهین‌شهر و میمه",
-      "modified_gmt": "2026-12-03 15:07:41"
+      "title": "شهرستان داراب",
+      "modified_gmt": "2026-12-03 16:14:00"
     },
     {
-      "path": "/city/mahabad/",
+      "path": "/city/fasa/",
       "post_type": "city",
-      "title": "شهرستان مهاباد",
-      "modified_gmt": "2026-12-03 15:07:39"
+      "title": "شهرستان فسا",
+      "modified_gmt": "2026-12-03 16:13:57"
     },
     {
-      "path": "/city/alborz-qazvin/",
+      "path": "/city/shush/",
       "post_type": "city",
-      "title": "شهرستان البرز",
-      "modified_gmt": "2026-12-03 15:07:36"
+      "title": "شهرستان شوش",
+      "modified_gmt": "2026-12-03 16:13:55"
     },
     {
-      "path": "/city/marand/",
+      "path": "/city/lordegan/",
       "post_type": "city",
-      "title": "شهرستان مرند",
-      "modified_gmt": "2026-12-03 15:07:34"
+      "title": "شهرستان لردگان",
+      "modified_gmt": "2026-12-03 16:13:52"
     },
     {
-      "path": "/city/falavarjan/",
+      "path": "/city/larestan/",
       "post_type": "city",
-      "title": "شهرستان فلاورجان",
-      "modified_gmt": "2026-12-03 15:07:32"
+      "title": "شهرستان لارستان",
+      "modified_gmt": "2026-12-03 16:13:50"
     },
     {
-      "path": "/city/bukan/",
+      "path": "/city/shahrud/",
       "post_type": "city",
-      "title": "شهرستان بوکان",
-      "modified_gmt": "2026-12-03 15:07:29"
+      "title": "شهرستان شاهرود",
+      "modified_gmt": "2026-12-03 16:13:47"
     },
     {
-      "path": "/city/dashtestan/",
+      "path": "/city/torbat-heydarieh/",
       "post_type": "city",
-      "title": "شهرستان دشتستان",
-      "modified_gmt": "2026-12-03 15:07:27"
+      "title": "شهرستان تربت حیدریه",
+      "modified_gmt": "2026-12-03 16:13:44"
     },
     {
-      "path": "/city/iranshahr/",
+      "path": "/city/saqqez/",
       "post_type": "city",
-      "title": "شهرستان ایرانشهر",
-      "modified_gmt": "2026-12-03 15:07:24"
+      "title": "شهرستان سقز",
+      "modified_gmt": "2026-12-03 16:13:42"
     }
   ],
   "top_body_inlink_hubs": [
@@ -267,7 +267,7 @@
       "post_type": "city",
       "title": "شهرستان فسا",
       "body_inlinks": 32,
-      "site_inlinks": 33,
+      "site_inlinks": 34,
       "pagerank_body": 0.00269
     },
     {
@@ -307,7 +307,7 @@
       "post_type": "city",
       "title": "شهرستان داراب",
       "body_inlinks": 30,
-      "site_inlinks": 34,
+      "site_inlinks": 35,
       "pagerank_body": 0.001575
     },
     {
@@ -315,7 +315,7 @@
       "post_type": "city",
       "title": "شهرستان لارستان",
       "body_inlinks": 30,
-      "site_inlinks": 34,
+      "site_inlinks": 35,
       "pagerank_body": 0.001575
     },
     {
@@ -325,14 +325,6 @@
       "body_inlinks": 30,
       "site_inlinks": 34,
       "pagerank_body": 0.001793
-    },
-    {
-      "path": "/city/jahrom/",
-      "post_type": "city",
-      "title": "شهرستان جهرم",
-      "body_inlinks": 30,
-      "site_inlinks": 33,
-      "pagerank_body": 0.001575
     },
     {
       "path": "/city/kharameh/",
@@ -349,6 +341,14 @@
       "body_inlinks": 30,
       "site_inlinks": 32,
       "pagerank_body": 0.001928
+    },
+    {
+      "path": "/city/jahrom/",
+      "post_type": "city",
+      "title": "شهرستان جهرم",
+      "body_inlinks": 30,
+      "site_inlinks": 32,
+      "pagerank_body": 0.001575
     },
     {
       "path": "/city/jooyom/",
@@ -5139,7 +5139,7 @@
       "site_click_depth": 3,
       "body_click_depth": 2,
       "pagerank_body": 0.001358,
-      "pagerank_site": 0.000579,
+      "pagerank_site": 0.000578,
       "body_targets": [
         "/attraction/chehel-sotoon-palace-isfahan/",
         "/attraction/naqsh-e-jahan-square-isfahan/",
@@ -5371,7 +5371,7 @@
       "site_click_depth": 2,
       "body_click_depth": 1,
       "pagerank_body": 0.001182,
-      "pagerank_site": 0.000578,
+      "pagerank_site": 0.000579,
       "body_targets": [
         "/attraction/olsablangah-masal/",
         "/attraction/rudkhan-castle-fuman/",
@@ -5445,7 +5445,7 @@
       "site_click_depth": 2,
       "body_click_depth": 1,
       "pagerank_body": 0.00268,
-      "pagerank_site": 0.001339,
+      "pagerank_site": 0.00134,
       "body_targets": [
         "/ankle-sprain-first-aid/",
         "/attraction/bisheh-waterfall-dorud/",
@@ -5672,7 +5672,7 @@
       "site_click_depth": 2,
       "body_click_depth": 1,
       "pagerank_body": 0.002976,
-      "pagerank_site": 0.001425,
+      "pagerank_site": 0.001426,
       "body_targets": [
         "/ankle-sprain-first-aid/",
         "/attraction/azgan-wetland-dorud/",
@@ -5755,7 +5755,7 @@
       "site_click_depth": 3,
       "body_click_depth": 2,
       "pagerank_body": 0.001358,
-      "pagerank_site": 0.000579,
+      "pagerank_site": 0.000578,
       "body_targets": [
         "/attraction/ali-qapu-palace-isfahan/",
         "/attraction/naqsh-e-jahan-square-isfahan/",
@@ -6064,7 +6064,7 @@
       "site_click_depth": 2,
       "body_click_depth": 1,
       "pagerank_body": 0.004861,
-      "pagerank_site": 0.001656,
+      "pagerank_site": 0.001655,
       "body_targets": [
         "/attraction/bagh-golshan-tabas/",
         "/attraction/naqsh-e-jahan-square-isfahan/",
@@ -6207,7 +6207,7 @@
       "site_click_depth": 2,
       "body_click_depth": 1,
       "pagerank_body": 0.002999,
-      "pagerank_site": 0.001497,
+      "pagerank_site": 0.001498,
       "body_targets": [
         "/attraction/anzali-international-wetland-guide/",
         "/attraction/heyran-pass-astara/",
@@ -7936,7 +7936,7 @@
       "site_click_depth": 2,
       "body_click_depth": 1,
       "pagerank_body": 0.003026,
-      "pagerank_site": 0.001515,
+      "pagerank_site": 0.001516,
       "body_targets": [
         "/attraction/gisoum-beach-talesh/",
         "/attraction/heyran-pass-astara/",
@@ -8011,7 +8011,7 @@
       "site_click_depth": 2,
       "body_click_depth": 1,
       "pagerank_body": 0.002158,
-      "pagerank_site": 0.001086,
+      "pagerank_site": 0.001087,
       "body_targets": [
         "/attraction/gisoum-beach-talesh/",
         "/attraction/heyran-pass-astara/",
@@ -8286,7 +8286,7 @@
       "site_click_depth": 2,
       "body_click_depth": 1,
       "pagerank_body": 0.005883,
-      "pagerank_site": 0.001653,
+      "pagerank_site": 0.001654,
       "body_targets": [
         "/attraction/koohsangi-park/",
         "/attraction/shandiz/",
@@ -8366,7 +8366,7 @@
       "site_click_depth": 2,
       "body_click_depth": 1,
       "pagerank_body": 0.004724,
-      "pagerank_site": 0.001477,
+      "pagerank_site": 0.001476,
       "body_targets": [
         "/attraction/fin-garden/",
         "/attraction/khaju-bridge/",
@@ -8637,7 +8637,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001215,
-      "pagerank_site": 0.001146,
+      "pagerank_site": 0.001147,
       "body_targets": [
         "/city/khorramshahr/",
         "/city/mahshahr/",
@@ -8850,7 +8850,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000633,
-      "pagerank_site": 0.001266,
+      "pagerank_site": 0.001267,
       "body_targets": [
         "/city/badreh/",
         "/city/chardavol/",
@@ -8961,7 +8961,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.002157,
+      "pagerank_site": 0.002154,
       "body_targets": [
         "/city/alborz-qazvin/",
         "/city/avaj/",
@@ -9057,7 +9057,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.000952,
+      "pagerank_site": 0.000951,
       "body_targets": [
         "/city/asaluyeh/",
         "/city/bushehr/",
@@ -9098,7 +9098,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001975,
-      "pagerank_site": 0.002593,
+      "pagerank_site": 0.002595,
       "body_targets": [
         "/province/khuzestan/"
       ],
@@ -9140,7 +9140,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000863,
-      "pagerank_site": 0.001543,
+      "pagerank_site": 0.001542,
       "body_targets": [
         "/city/hashtrud/",
         "/city/heris/",
@@ -9179,13 +9179,13 @@
       "has_outbox_overlay": true,
       "body_inlinks": 4,
       "body_outlinks": 2,
-      "site_inlinks": 8,
+      "site_inlinks": 7,
       "site_outlinks": 5,
       "external_outlinks": 3,
-      "site_click_depth": 1,
+      "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000811,
-      "pagerank_site": 0.002207,
+      "pagerank_site": 0.0022,
       "body_targets": [
         "/city/qazvin/",
         "/province/qazvin/"
@@ -9217,7 +9217,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.002059,
+      "pagerank_site": 0.002061,
       "body_targets": [
         "/city/aliabad/",
         "/province/golestan/"
@@ -9246,7 +9246,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.002759,
-      "pagerank_site": 0.002905,
+      "pagerank_site": 0.002906,
       "body_targets": [
         "/city/azna/",
         "/city/borujerd/",
@@ -9371,7 +9371,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001138,
-      "pagerank_site": 0.001461,
+      "pagerank_site": 0.00146,
       "body_targets": [
         "/city/anar/",
         "/province/kerman/"
@@ -9401,7 +9401,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.001366,
+      "pagerank_site": 0.001365,
       "body_targets": [
         "/city/anbarabad/",
         "/province/kerman/"
@@ -9430,7 +9430,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001442,
-      "pagerank_site": 0.001801,
+      "pagerank_site": 0.001803,
       "body_targets": [
         "/city/dezful/",
         "/city/izeh/",
@@ -9469,7 +9469,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.000833,
-      "pagerank_site": 0.001078,
+      "pagerank_site": 0.001079,
       "body_targets": [
         "/city/abadan/",
         "/city/aghajari/",
@@ -9576,7 +9576,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000918,
-      "pagerank_site": 0.00147,
+      "pagerank_site": 0.001471,
       "body_targets": [
         "/city/damghan/",
         "/city/garmsar/",
@@ -9682,7 +9682,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000888,
-      "pagerank_site": 0.00261,
+      "pagerank_site": 0.002612,
       "body_targets": [
         "/attraction/sheikh-safi-ardabil/",
         "/province/ardabil/"
@@ -9747,7 +9747,7 @@
       "site_click_depth": 2,
       "body_click_depth": 6,
       "pagerank_body": 0.000525,
-      "pagerank_site": 0.001573,
+      "pagerank_site": 0.001575,
       "body_targets": [
         "/province/chaharmahal-bakhtiari/"
       ],
@@ -9775,7 +9775,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.00073,
-      "pagerank_site": 0.001348,
+      "pagerank_site": 0.001347,
       "body_targets": [
         "/city/buin-miandasht/",
         "/city/chadegan/",
@@ -9817,7 +9817,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001539,
-      "pagerank_site": 0.001945,
+      "pagerank_site": 0.001946,
       "body_targets": [
         "/city/abadeh/",
         "/city/bakhtegan/",
@@ -10128,7 +10128,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.001383,
-      "pagerank_site": 0.001044,
+      "pagerank_site": 0.001045,
       "body_targets": [],
       "body_sources": [
         "/attraction/heyran-pass-astara/",
@@ -10156,7 +10156,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.002112,
+      "pagerank_site": 0.00211,
       "body_targets": [
         "/city/abyek/",
         "/city/alborz-qazvin/",
@@ -10191,7 +10191,7 @@
       "site_click_depth": 2,
       "body_click_depth": 4,
       "pagerank_body": 0.00084,
-      "pagerank_site": 0.001213,
+      "pagerank_site": 0.001214,
       "body_targets": [],
       "body_sources": [
         "/city/shahrud/"
@@ -10217,7 +10217,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000785,
-      "pagerank_site": 0.001785,
+      "pagerank_site": 0.001784,
       "body_targets": [
         "/city/ahar/",
         "/city/ajabshir/",
@@ -10416,7 +10416,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000678,
-      "pagerank_site": 0.001303,
+      "pagerank_site": 0.001304,
       "body_targets": [],
       "body_sources": [
         "/city/abdanan/",
@@ -10471,7 +10471,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.001432,
+      "pagerank_site": 0.001431,
       "body_targets": [
         "/city/baft/",
         "/province/kerman/"
@@ -10500,7 +10500,7 @@
       "site_click_depth": 2,
       "body_click_depth": 4,
       "pagerank_body": 0.000782,
-      "pagerank_site": 0.001115,
+      "pagerank_site": 0.001116,
       "body_targets": [
         "/city/dezpart/",
         "/city/haftkel/",
@@ -10592,7 +10592,7 @@
       "site_click_depth": 2,
       "body_click_depth": 7,
       "pagerank_body": 0.000915,
-      "pagerank_site": 0.001282,
+      "pagerank_site": 0.001283,
       "body_targets": [],
       "body_sources": [
         "/city/basht/",
@@ -10623,7 +10623,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001434,
-      "pagerank_site": 0.002188,
+      "pagerank_site": 0.002189,
       "body_targets": [
         "/city/bakharz/",
         "/city/bardaskan/",
@@ -10666,7 +10666,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001761,
-      "pagerank_site": 0.002011,
+      "pagerank_site": 0.002012,
       "body_targets": [
         "/city/bajestan/",
         "/city/bardaskan/",
@@ -10710,7 +10710,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001539,
-      "pagerank_site": 0.001774,
+      "pagerank_site": 0.001775,
       "body_targets": [
         "/city/abadeh/",
         "/city/arsanjan/",
@@ -10822,13 +10822,13 @@
       "has_outbox_overlay": true,
       "body_inlinks": 2,
       "body_outlinks": 2,
-      "site_inlinks": 10,
+      "site_inlinks": 9,
       "site_outlinks": 6,
       "external_outlinks": 3,
-      "site_click_depth": 1,
+      "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.000839,
-      "pagerank_site": 0.001767,
+      "pagerank_site": 0.001761,
       "body_targets": [
         "/city/jiroft/",
         "/province/kerman/"
@@ -10858,7 +10858,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001995,
-      "pagerank_site": 0.001799,
+      "pagerank_site": 0.001797,
       "body_targets": [
         "/city/chabahar/",
         "/city/dalgan/",
@@ -10961,7 +10961,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.002118,
-      "pagerank_site": 0.001521,
+      "pagerank_site": 0.001522,
       "body_targets": [
         "/city/bandar-e-anzali/",
         "/province/gilan/"
@@ -11046,7 +11046,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000409,
-      "pagerank_site": 0.000857,
+      "pagerank_site": 0.000858,
       "body_targets": [],
       "body_sources": []
     },
@@ -11112,7 +11112,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.001989,
+      "pagerank_site": 0.001987,
       "body_targets": [
         "/city/bardsir/",
         "/province/kerman/"
@@ -11141,7 +11141,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000926,
-      "pagerank_site": 0.001544,
+      "pagerank_site": 0.001543,
       "body_targets": [
         "/city/bukan/",
         "/city/chaharborj/",
@@ -11208,7 +11208,7 @@
       "site_click_depth": 2,
       "body_click_depth": 7,
       "pagerank_body": 0.000836,
-      "pagerank_site": 0.001002,
+      "pagerank_site": 0.001003,
       "body_targets": [
         "/city/bahmai/",
         "/city/boyer-ahmad/",
@@ -11248,7 +11248,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.001535,
+      "pagerank_site": 0.001536,
       "body_targets": [
         "/city/bastak/",
         "/province/hormozgan/"
@@ -11369,7 +11369,7 @@
       "site_click_depth": 2,
       "body_click_depth": 6,
       "pagerank_body": 0.000588,
-      "pagerank_site": 0.001276,
+      "pagerank_site": 0.001277,
       "body_targets": [
         "/city/ahvaz/",
         "/city/haftkel/",
@@ -11553,7 +11553,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001539,
-      "pagerank_site": 0.002131,
+      "pagerank_site": 0.002132,
       "body_targets": [
         "/city/abadeh/",
         "/city/arsanjan/",
@@ -11645,7 +11645,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.001205,
+      "pagerank_site": 0.001206,
       "body_targets": [
         "/city/bijar/",
         "/province/kurdistan/"
@@ -11827,7 +11827,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000671,
-      "pagerank_site": 0.001271,
+      "pagerank_site": 0.00127,
       "body_targets": [
         "/city/ajabshir/",
         "/city/charoymaq/",
@@ -11868,7 +11868,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000824,
-      "pagerank_site": 0.00169,
+      "pagerank_site": 0.001688,
       "body_targets": [
         "/city/aran-bidgol/",
         "/city/ardestan/",
@@ -11909,7 +11909,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.000689,
-      "pagerank_site": 0.001262,
+      "pagerank_site": 0.001263,
       "body_targets": [
         "/province/chaharmahal-bakhtiari/"
       ],
@@ -11937,7 +11937,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.002852,
-      "pagerank_site": 0.003038,
+      "pagerank_site": 0.003039,
       "body_targets": [
         "/city/khorramabad/",
         "/city/shazand/",
@@ -12029,7 +12029,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000696,
-      "pagerank_site": 0.001495,
+      "pagerank_site": 0.001494,
       "body_targets": [
         "/city/ajabshir/",
         "/city/bonab/",
@@ -12070,7 +12070,7 @@
       "site_click_depth": 2,
       "body_click_depth": 7,
       "pagerank_body": 0.000915,
-      "pagerank_site": 0.001087,
+      "pagerank_site": 0.001088,
       "body_targets": [
         "/city/mamasani/",
         "/city/margoun/",
@@ -12105,7 +12105,7 @@
       "site_click_depth": 2,
       "body_click_depth": 4,
       "pagerank_body": 0.000824,
-      "pagerank_site": 0.001179,
+      "pagerank_site": 0.001178,
       "body_targets": [
         "/city/harand/",
         "/city/isfahan/",
@@ -12149,7 +12149,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.002492,
+      "pagerank_site": 0.002489,
       "body_targets": [
         "/city/abyek/",
         "/city/alborz-qazvin/",
@@ -12178,13 +12178,13 @@
       "has_outbox_overlay": true,
       "body_inlinks": 8,
       "body_outlinks": 2,
-      "site_inlinks": 14,
+      "site_inlinks": 13,
       "site_outlinks": 7,
       "external_outlinks": 3,
-      "site_click_depth": 1,
+      "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001113,
-      "pagerank_site": 0.001843,
+      "pagerank_site": 0.001836,
       "body_targets": [
         "/city/miandoab/",
         "/province/west-azerbaijan/"
@@ -12220,7 +12220,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000627,
-      "pagerank_site": 0.000843,
+      "pagerank_site": 0.000842,
       "body_targets": [
         "/province/bushehr/"
       ],
@@ -12281,7 +12281,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001699,
-      "pagerank_site": 0.00166,
+      "pagerank_site": 0.001659,
       "body_targets": [
         "/city/dashtiari/",
         "/city/konarak/",
@@ -12333,7 +12333,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000919,
-      "pagerank_site": 0.001364,
+      "pagerank_site": 0.001363,
       "body_targets": [],
       "body_sources": [
         "/city/aran-bidgol/",
@@ -12366,7 +12366,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000707,
-      "pagerank_site": 0.00155,
+      "pagerank_site": 0.001551,
       "body_targets": [
         "/city/eshtehard/",
         "/city/ferdows/",
@@ -12403,7 +12403,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001021,
-      "pagerank_site": 0.001776,
+      "pagerank_site": 0.001773,
       "body_targets": [
         "/city/khoy/",
         "/city/mahabad/",
@@ -12448,7 +12448,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000995,
-      "pagerank_site": 0.001271,
+      "pagerank_site": 0.00127,
       "body_targets": [
         "/city/baruq/",
         "/city/bukan/",
@@ -12656,7 +12656,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001256,
-      "pagerank_site": 0.001675,
+      "pagerank_site": 0.001673,
       "body_targets": [
         "/city/chaharborj/",
         "/city/khoy/",
@@ -12701,7 +12701,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.001905,
-      "pagerank_site": 0.002109,
+      "pagerank_site": 0.00211,
       "body_targets": [
         "/city/aligudarz/",
         "/city/azna/",
@@ -12944,7 +12944,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001646,
-      "pagerank_site": 0.00199,
+      "pagerank_site": 0.001988,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -13062,7 +13062,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000918,
-      "pagerank_site": 0.002267,
+      "pagerank_site": 0.002269,
       "body_targets": [
         "/city/aradan/",
         "/city/garmsar/",
@@ -13087,21 +13087,21 @@
       "post_type": "city",
       "slug": "darab",
       "title": "شهرستان داراب",
-      "modified_gmt": "2026-12-02 16:19:26",
+      "modified_gmt": "2026-12-03 16:14:00",
       "word_count": 1610,
       "wave_id": "w09",
       "wave_rank": 88,
-      "wave_published": false,
+      "wave_published": true,
       "has_outbox_overlay": true,
       "body_inlinks": 30,
       "body_outlinks": 2,
-      "site_inlinks": 34,
+      "site_inlinks": 35,
       "site_outlinks": 7,
       "external_outlinks": 3,
-      "site_click_depth": 2,
+      "site_click_depth": 1,
       "body_click_depth": 3,
       "pagerank_body": 0.001575,
-      "pagerank_site": 0.002625,
+      "pagerank_site": 0.002632,
       "body_targets": [
         "/city/fasa/",
         "/province/fars/"
@@ -13307,7 +13307,7 @@
       "site_click_depth": 2,
       "body_click_depth": 5,
       "pagerank_body": 0.000773,
-      "pagerank_site": 0.001288,
+      "pagerank_site": 0.001289,
       "body_targets": [],
       "body_sources": [
         "/city/gotvand/",
@@ -13330,13 +13330,13 @@
       "has_outbox_overlay": true,
       "body_inlinks": 6,
       "body_outlinks": 3,
-      "site_inlinks": 12,
+      "site_inlinks": 11,
       "site_outlinks": 7,
       "external_outlinks": 4,
-      "site_click_depth": 1,
+      "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000771,
-      "pagerank_site": 0.001786,
+      "pagerank_site": 0.001781,
       "body_targets": [
         "/city/bushehr-county/",
         "/city/ganaveh/",
@@ -13371,7 +13371,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.002112,
-      "pagerank_site": 0.00188,
+      "pagerank_site": 0.001879,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -13446,7 +13446,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000492,
-      "pagerank_site": 0.001125,
+      "pagerank_site": 0.001126,
       "body_targets": [
         "/city/joghatai/",
         "/city/jovein/",
@@ -13478,7 +13478,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000853,
-      "pagerank_site": 0.001793,
+      "pagerank_site": 0.001792,
       "body_targets": [],
       "body_sources": [
         "/city/aran-bidgol/",
@@ -13534,7 +13534,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000678,
-      "pagerank_site": 0.001034,
+      "pagerank_site": 0.001035,
       "body_targets": [],
       "body_sources": [
         "/city/abdanan/",
@@ -13615,7 +13615,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.001093,
+      "pagerank_site": 0.001092,
       "body_targets": [
         "/city/delijan/",
         "/province/markazi/"
@@ -13766,7 +13766,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.001606,
-      "pagerank_site": 0.002086,
+      "pagerank_site": 0.002088,
       "body_targets": [
         "/attraction/shevi-waterfall-tele-zang/",
         "/province/khuzestan/"
@@ -13803,7 +13803,7 @@
       "site_click_depth": 2,
       "body_click_depth": 5,
       "pagerank_body": 0.000818,
-      "pagerank_site": 0.001199,
+      "pagerank_site": 0.001201,
       "body_targets": [
         "/city/ardal/",
         "/city/bagh-e-malek/",
@@ -13837,7 +13837,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000409,
-      "pagerank_site": 0.001144,
+      "pagerank_site": 0.001145,
       "body_targets": [],
       "body_sources": []
     },
@@ -14235,7 +14235,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001539,
-      "pagerank_site": 0.002369,
+      "pagerank_site": 0.002371,
       "body_targets": [
         "/city/abadeh/",
         "/city/arsanjan/",
@@ -14462,7 +14462,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000409,
-      "pagerank_site": 0.001338,
+      "pagerank_site": 0.001336,
       "body_targets": [],
       "body_sources": []
     },
@@ -14486,7 +14486,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000409,
-      "pagerank_site": 0.001,
+      "pagerank_site": 0.001001,
       "body_targets": [
         "/province/chaharmahal-bakhtiari/"
       ],
@@ -14506,13 +14506,13 @@
       "has_outbox_overlay": true,
       "body_inlinks": 4,
       "body_outlinks": 3,
-      "site_inlinks": 11,
+      "site_inlinks": 10,
       "site_outlinks": 7,
       "external_outlinks": 4,
-      "site_click_depth": 1,
+      "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000731,
-      "pagerank_site": 0.002273,
+      "pagerank_site": 0.002267,
       "body_targets": [
         "/city/khomeyni-shahr/",
         "/city/mobarakeh/",
@@ -14574,7 +14574,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001646,
-      "pagerank_site": 0.001607,
+      "pagerank_site": 0.001606,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -14796,7 +14796,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.002227,
-      "pagerank_site": 0.002542,
+      "pagerank_site": 0.002544,
       "body_targets": [
         "/city/bakharz/",
         "/city/torbat-heydarieh/",
@@ -14923,7 +14923,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000409,
-      "pagerank_site": 0.001072,
+      "pagerank_site": 0.001071,
       "body_targets": [],
       "body_sources": []
     },
@@ -14933,21 +14933,21 @@
       "post_type": "city",
       "slug": "fasa",
       "title": "شهرستان فسا",
-      "modified_gmt": "2026-12-02 16:19:26",
+      "modified_gmt": "2026-12-03 16:13:57",
       "word_count": 1614,
       "wave_id": "w09",
       "wave_rank": 87,
-      "wave_published": false,
+      "wave_published": true,
       "has_outbox_overlay": true,
       "body_inlinks": 32,
       "body_outlinks": 2,
-      "site_inlinks": 33,
+      "site_inlinks": 34,
       "site_outlinks": 7,
       "external_outlinks": 3,
-      "site_click_depth": 2,
+      "site_click_depth": 1,
       "body_click_depth": 3,
       "pagerank_body": 0.00269,
-      "pagerank_site": 0.00239,
+      "pagerank_site": 0.002395,
       "body_targets": [
         "/city/kharameh/",
         "/province/fars/"
@@ -15051,7 +15051,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000677,
-      "pagerank_site": 0.001476,
+      "pagerank_site": 0.001475,
       "body_targets": [
         "/city/ardestan/",
         "/city/buin-miandasht/",
@@ -15092,7 +15092,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000786,
-      "pagerank_site": 0.001795,
+      "pagerank_site": 0.001794,
       "body_targets": [
         "/city/buin-miandasht/",
         "/city/chadegan/",
@@ -15135,7 +15135,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001539,
-      "pagerank_site": 0.002482,
+      "pagerank_site": 0.002481,
       "body_targets": [
         "/city/abadeh/",
         "/city/arsanjan/",
@@ -15227,7 +15227,7 @@
       "site_click_depth": 2,
       "body_click_depth": 6,
       "pagerank_body": 0.000691,
-      "pagerank_site": 0.001726,
+      "pagerank_site": 0.001727,
       "body_targets": [
         "/province/razavi-khorasan/"
       ],
@@ -15360,7 +15360,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.002026,
-      "pagerank_site": 0.001589,
+      "pagerank_site": 0.00159,
       "body_targets": [
         "/city/fuman/",
         "/province/gilan/"
@@ -15431,7 +15431,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.000842,
-      "pagerank_site": 0.002121,
+      "pagerank_site": 0.002122,
       "body_targets": [
         "/city/galikash/",
         "/province/golestan/"
@@ -15461,7 +15461,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.00099,
-      "pagerank_site": 0.001471,
+      "pagerank_site": 0.00147,
       "body_targets": [],
       "body_sources": [
         "/city/ahram/",
@@ -15531,7 +15531,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.001045,
-      "pagerank_site": 0.00192,
+      "pagerank_site": 0.001921,
       "body_targets": [
         "/city/aradan/",
         "/city/damghan/",
@@ -15571,7 +15571,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001539,
-      "pagerank_site": 0.002188,
+      "pagerank_site": 0.002189,
       "body_targets": [
         "/city/abadeh/",
         "/city/arsanjan/",
@@ -15663,7 +15663,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000769,
-      "pagerank_site": 0.00186,
+      "pagerank_site": 0.001861,
       "body_targets": [
         "/city/angut/",
         "/city/ardabil/",
@@ -15759,7 +15759,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.00077,
-      "pagerank_site": 0.001821,
+      "pagerank_site": 0.001822,
       "body_targets": [
         "/city/angut/",
         "/city/ardabil/",
@@ -15902,7 +15902,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000716,
-      "pagerank_site": 0.001388,
+      "pagerank_site": 0.001387,
       "body_targets": [
         "/city/ardestan/",
         "/city/buin-miandasht/",
@@ -15943,7 +15943,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001646,
-      "pagerank_site": 0.001607,
+      "pagerank_site": 0.001606,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -16156,7 +16156,7 @@
       "site_click_depth": 2,
       "body_click_depth": 5,
       "pagerank_body": 0.00131,
-      "pagerank_site": 0.001895,
+      "pagerank_site": 0.001896,
       "body_targets": [
         "/city/ahvaz/",
         "/city/dasht-azadegan/",
@@ -16199,7 +16199,7 @@
       "site_click_depth": 2,
       "body_click_depth": 5,
       "pagerank_body": 0.000728,
-      "pagerank_site": 0.001295,
+      "pagerank_site": 0.001297,
       "body_targets": [
         "/city/ahvaz/",
         "/city/andika/",
@@ -16238,7 +16238,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.002664,
+      "pagerank_site": 0.002666,
       "body_targets": [
         "/city/hajjiabad/",
         "/province/hormozgan/"
@@ -16338,7 +16338,7 @@
       "site_click_depth": 2,
       "body_click_depth": 4,
       "pagerank_body": 0.000583,
-      "pagerank_site": 0.001078,
+      "pagerank_site": 0.001079,
       "body_targets": [
         "/city/ahvaz/",
         "/city/dasht-azadegan/",
@@ -16370,7 +16370,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001646,
-      "pagerank_site": 0.001888,
+      "pagerank_site": 0.001887,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -16444,7 +16444,7 @@
       "site_click_depth": 2,
       "body_click_depth": 4,
       "pagerank_body": 0.000791,
-      "pagerank_site": 0.001399,
+      "pagerank_site": 0.001398,
       "body_targets": [
         "/city/isfahan/",
         "/city/jarqavieh/",
@@ -16518,7 +16518,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001029,
-      "pagerank_site": 0.001764,
+      "pagerank_site": 0.001763,
       "body_targets": [
         "/city/ahar/",
         "/city/azarshahr/",
@@ -16564,7 +16564,7 @@
       "site_click_depth": 2,
       "body_click_depth": 4,
       "pagerank_body": 0.000832,
-      "pagerank_site": 0.001219,
+      "pagerank_site": 0.00122,
       "body_targets": [
         "/city/ahvaz/",
         "/city/andika/",
@@ -16650,7 +16650,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001646,
-      "pagerank_site": 0.001607,
+      "pagerank_site": 0.001606,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -16724,7 +16724,7 @@
       "site_click_depth": 2,
       "body_click_depth": 5,
       "pagerank_body": 0.000773,
-      "pagerank_site": 0.001463,
+      "pagerank_site": 0.001464,
       "body_targets": [
         "/city/ahvaz/",
         "/city/dasht-azadegan/",
@@ -16763,7 +16763,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001057,
-      "pagerank_site": 0.001774,
+      "pagerank_site": 0.001773,
       "body_targets": [
         "/city/ahar/",
         "/city/azarshahr/",
@@ -16809,7 +16809,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000678,
-      "pagerank_site": 0.001869,
+      "pagerank_site": 0.00187,
       "body_targets": [
         "/province/ilam/"
       ],
@@ -16836,13 +16836,13 @@
       "has_outbox_overlay": true,
       "body_inlinks": 23,
       "body_outlinks": 4,
-      "site_inlinks": 26,
+      "site_inlinks": 25,
       "site_outlinks": 8,
       "external_outlinks": 4,
-      "site_click_depth": 1,
+      "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001699,
-      "pagerank_site": 0.001862,
+      "pagerank_site": 0.001856,
       "body_targets": [
         "/city/bampur/",
         "/city/khash/",
@@ -16895,7 +16895,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.00286,
-      "pagerank_site": 0.00221,
+      "pagerank_site": 0.002208,
       "body_targets": [
         "/attraction/khaju-bridge/",
         "/attraction/si-o-se-pol/",
@@ -16916,21 +16916,21 @@
       "post_type": "city",
       "slug": "izeh",
       "title": "شهرستان ایذه",
-      "modified_gmt": "2026-12-02 16:19:11",
+      "modified_gmt": "2026-12-03 16:14:05",
       "word_count": 1625,
       "wave_id": "w09",
       "wave_rank": 90,
-      "wave_published": false,
+      "wave_published": true,
       "has_outbox_overlay": true,
       "body_inlinks": 5,
       "body_outlinks": 3,
-      "site_inlinks": 10,
+      "site_inlinks": 11,
       "site_outlinks": 8,
       "external_outlinks": 4,
-      "site_click_depth": 2,
+      "site_click_depth": 1,
       "body_click_depth": 4,
       "pagerank_body": 0.001055,
-      "pagerank_site": 0.001778,
+      "pagerank_site": 0.001785,
       "body_targets": [
         "/city/andika/",
         "/city/dezpart/",
@@ -16984,13 +16984,13 @@
       "has_outbox_overlay": true,
       "body_inlinks": 30,
       "body_outlinks": 3,
-      "site_inlinks": 33,
+      "site_inlinks": 32,
       "site_outlinks": 7,
       "external_outlinks": 5,
-      "site_click_depth": 1,
+      "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001575,
-      "pagerank_site": 0.00211,
+      "pagerank_site": 0.002106,
       "body_targets": [
         "/city/fasa/",
         "/city/khafr/",
@@ -17118,7 +17118,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000913,
-      "pagerank_site": 0.001808,
+      "pagerank_site": 0.001807,
       "body_targets": [],
       "body_sources": [
         "/city/aran-bidgol/",
@@ -17233,7 +17233,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000765,
-      "pagerank_site": 0.001045,
+      "pagerank_site": 0.001044,
       "body_targets": [
         "/city/bam/",
         "/city/rabor/",
@@ -17292,7 +17292,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001201,
-      "pagerank_site": 0.001519,
+      "pagerank_site": 0.001518,
       "body_targets": [],
       "body_sources": [
         "/city/hashtrud/",
@@ -17562,7 +17562,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000409,
-      "pagerank_site": 0.000879,
+      "pagerank_site": 0.000878,
       "body_targets": [],
       "body_sources": []
     },
@@ -17586,7 +17586,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.000621,
-      "pagerank_site": 0.001299,
+      "pagerank_site": 0.0013,
       "body_targets": [],
       "body_sources": [
         "/attraction/golestan-national-park-guide/",
@@ -17613,7 +17613,7 @@
       "site_click_depth": 2,
       "body_click_depth": 6,
       "pagerank_body": 0.000778,
-      "pagerank_site": 0.001578,
+      "pagerank_site": 0.001579,
       "body_targets": [
         "/city/chenaran/",
         "/city/fariman/",
@@ -17657,7 +17657,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.00085,
-      "pagerank_site": 0.001206,
+      "pagerank_site": 0.001205,
       "body_targets": [
         "/city/ahar/",
         "/city/ajabshir/",
@@ -17723,7 +17723,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.000887,
+      "pagerank_site": 0.000886,
       "body_targets": [
         "/city/ahram/",
         "/city/asaluyeh/",
@@ -17828,7 +17828,7 @@
       "site_click_depth": 2,
       "body_click_depth": 4,
       "pagerank_body": 0.000918,
-      "pagerank_site": 0.001605,
+      "pagerank_site": 0.001607,
       "body_targets": [],
       "body_sources": [
         "/city/hamidiyeh/",
@@ -17856,7 +17856,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000467,
-      "pagerank_site": 0.001157,
+      "pagerank_site": 0.001158,
       "body_targets": [
         "/city/ahvaz/",
         "/city/dasht-azadegan/",
@@ -17892,7 +17892,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.001427,
-      "pagerank_site": 0.002022,
+      "pagerank_site": 0.002021,
       "body_targets": [
         "/attraction/fin-garden/",
         "/province/isfahan/"
@@ -17926,7 +17926,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001255,
-      "pagerank_site": 0.002103,
+      "pagerank_site": 0.002104,
       "body_targets": [
         "/city/torbat-heydarieh/",
         "/province/razavi-khorasan/"
@@ -18182,7 +18182,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.000622,
-      "pagerank_site": 0.002221,
+      "pagerank_site": 0.00222,
       "body_targets": [
         "/attraction/shahdad-kaluts-lut-desert/",
         "/province/kerman/"
@@ -18391,7 +18391,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000769,
-      "pagerank_site": 0.001544,
+      "pagerank_site": 0.001545,
       "body_targets": [
         "/city/angut/",
         "/city/ardabil/",
@@ -18434,7 +18434,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.002587,
+      "pagerank_site": 0.002588,
       "body_targets": [
         "/city/khamir/",
         "/province/hormozgan/"
@@ -18463,7 +18463,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000409,
-      "pagerank_site": 0.000951,
+      "pagerank_site": 0.000952,
       "body_targets": [
         "/province/chaharmahal-bakhtiari/"
       ],
@@ -18489,7 +18489,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000853,
-      "pagerank_site": 0.001435,
+      "pagerank_site": 0.001434,
       "body_targets": [
         "/city/buin-miandasht/",
         "/city/chadegan/",
@@ -18574,7 +18574,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.002657,
-      "pagerank_site": 0.002415,
+      "pagerank_site": 0.002416,
       "body_targets": [
         "/city/abadeh/",
         "/city/arsanjan/",
@@ -18667,7 +18667,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001995,
-      "pagerank_site": 0.00199,
+      "pagerank_site": 0.001988,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -18768,7 +18768,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.00069,
-      "pagerank_site": 0.001127,
+      "pagerank_site": 0.001126,
       "body_targets": [
         "/city/ajabshir/",
         "/city/hashtrud/",
@@ -18849,7 +18849,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.001128,
+      "pagerank_site": 0.001129,
       "body_targets": [
         "/city/khomam/",
         "/province/gilan/"
@@ -18907,7 +18907,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001503,
-      "pagerank_site": 0.001764,
+      "pagerank_site": 0.001763,
       "body_targets": [
         "/city/isfahan-city/",
         "/city/najafabad/",
@@ -18973,7 +18973,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001539,
-      "pagerank_site": 0.001841,
+      "pagerank_site": 0.001842,
       "body_targets": [
         "/city/abadeh/",
         "/city/arsanjan/",
@@ -19065,7 +19065,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.000887,
+      "pagerank_site": 0.000886,
       "body_targets": [
         "/city/ahram/",
         "/city/asaluyeh/",
@@ -19286,7 +19286,7 @@
       "site_click_depth": 2,
       "body_click_depth": 4,
       "pagerank_body": 0.000925,
-      "pagerank_site": 0.001278,
+      "pagerank_site": 0.001279,
       "body_targets": [
         "/province/razavi-khorasan/"
       ],
@@ -19315,7 +19315,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.00117,
-      "pagerank_site": 0.001587,
+      "pagerank_site": 0.001584,
       "body_targets": [
         "/city/chaypareh/",
         "/city/salmas/",
@@ -19443,7 +19443,7 @@
       "site_click_depth": 2,
       "body_click_depth": 7,
       "pagerank_body": 0.000632,
-      "pagerank_site": 0.001517,
+      "pagerank_site": 0.001518,
       "body_targets": [
         "/province/chaharmahal-bakhtiari/"
       ],
@@ -19471,7 +19471,7 @@
       "site_click_depth": 2,
       "body_click_depth": 6,
       "pagerank_body": 0.000942,
-      "pagerank_site": 0.00142,
+      "pagerank_site": 0.001421,
       "body_targets": [
         "/city/bahmai/",
         "/city/basht/",
@@ -19541,7 +19541,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.002112,
-      "pagerank_site": 0.00188,
+      "pagerank_site": 0.001879,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -19669,7 +19669,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.002324,
-      "pagerank_site": 0.002122,
+      "pagerank_site": 0.002123,
       "body_targets": [
         "/city/aligudarz/",
         "/city/azna/",
@@ -19751,7 +19751,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.000921,
-      "pagerank_site": 0.001717,
+      "pagerank_site": 0.001719,
       "body_targets": [
         "/province/chaharmahal-bakhtiari/"
       ],
@@ -19780,7 +19780,7 @@
       "site_click_depth": 2,
       "body_click_depth": 5,
       "pagerank_body": 0.000617,
-      "pagerank_site": 0.001643,
+      "pagerank_site": 0.001644,
       "body_targets": [
         "/city/kashmar/",
         "/city/mian-jolgeh/",
@@ -19840,7 +19840,7 @@
       "site_click_depth": 2,
       "body_click_depth": 4,
       "pagerank_body": 0.001176,
-      "pagerank_site": 0.001606,
+      "pagerank_site": 0.001607,
       "body_targets": [
         "/city/andika/",
         "/city/dezful/",
@@ -19970,7 +19970,7 @@
       "site_click_depth": 2,
       "body_click_depth": 7,
       "pagerank_body": 0.000836,
-      "pagerank_site": 0.001248,
+      "pagerank_site": 0.001249,
       "body_targets": [
         "/city/bahmai/",
         "/city/basht/",
@@ -20025,21 +20025,21 @@
       "post_type": "city",
       "slug": "larestan",
       "title": "شهرستان لارستان",
-      "modified_gmt": "2026-12-02 16:19:25",
+      "modified_gmt": "2026-12-03 16:13:50",
       "word_count": 1659,
       "wave_id": "w09",
       "wave_rank": 84,
-      "wave_published": false,
+      "wave_published": true,
       "has_outbox_overlay": true,
       "body_inlinks": 30,
       "body_outlinks": 2,
-      "site_inlinks": 34,
+      "site_inlinks": 35,
       "site_outlinks": 11,
       "external_outlinks": 3,
-      "site_click_depth": 2,
+      "site_click_depth": 1,
       "body_click_depth": 3,
       "pagerank_body": 0.001575,
-      "pagerank_site": 0.002665,
+      "pagerank_site": 0.002672,
       "body_targets": [
         "/city/jooyom/",
         "/province/fars/"
@@ -20097,7 +20097,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001646,
-      "pagerank_site": 0.001607,
+      "pagerank_site": 0.001606,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -20171,7 +20171,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000787,
-      "pagerank_site": 0.002588,
+      "pagerank_site": 0.002586,
       "body_targets": [
         "/city/najafabad/",
         "/province/isfahan/"
@@ -20190,21 +20190,21 @@
       "post_type": "city",
       "slug": "lordegan",
       "title": "شهرستان لردگان",
-      "modified_gmt": "2026-12-02 16:19:05",
+      "modified_gmt": "2026-12-03 16:13:52",
       "word_count": 1624,
       "wave_id": "w09",
       "wave_rank": 85,
-      "wave_published": false,
+      "wave_published": true,
       "has_outbox_overlay": true,
       "body_inlinks": 1,
       "body_outlinks": 2,
-      "site_inlinks": 7,
+      "site_inlinks": 8,
       "site_outlinks": 7,
       "external_outlinks": 3,
-      "site_click_depth": 2,
+      "site_click_depth": 1,
       "body_click_depth": 6,
       "pagerank_body": 0.000525,
-      "pagerank_site": 0.001374,
+      "pagerank_site": 0.00138,
       "body_targets": [
         "/city/kiar/",
         "/province/chaharmahal-bakhtiari/"
@@ -20227,13 +20227,13 @@
       "has_outbox_overlay": true,
       "body_inlinks": 7,
       "body_outlinks": 2,
-      "site_inlinks": 12,
+      "site_inlinks": 11,
       "site_outlinks": 7,
       "external_outlinks": 3,
-      "site_click_depth": 1,
+      "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001073,
-      "pagerank_site": 0.001735,
+      "pagerank_site": 0.001728,
       "body_targets": [
         "/city/naqadeh/",
         "/province/west-azerbaijan/"
@@ -20411,7 +20411,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000409,
-      "pagerank_site": 0.001652,
+      "pagerank_site": 0.001653,
       "body_targets": [
         "/city/chenaran/",
         "/city/fariman/",
@@ -20447,7 +20447,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000961,
-      "pagerank_site": 0.000976,
+      "pagerank_site": 0.000975,
       "body_targets": [
         "/city/baruq/",
         "/city/bukan/",
@@ -20550,7 +20550,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001686,
-      "pagerank_site": 0.001571,
+      "pagerank_site": 0.00157,
       "body_targets": [
         "/city/hashtrud/",
         "/city/heris/",
@@ -20639,7 +20639,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001793,
-      "pagerank_site": 0.002615,
+      "pagerank_site": 0.002614,
       "body_targets": [
         "/city/abadeh/",
         "/city/arsanjan/",
@@ -20805,7 +20805,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.001581,
+      "pagerank_site": 0.00158,
       "body_targets": [
         "/city/manujan/",
         "/province/kerman/"
@@ -20834,7 +20834,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001036,
-      "pagerank_site": 0.001913,
+      "pagerank_site": 0.001912,
       "body_targets": [
         "/city/miandoab/",
         "/city/tabriz/",
@@ -20865,13 +20865,13 @@
       "has_outbox_overlay": true,
       "body_inlinks": 7,
       "body_outlinks": 2,
-      "site_inlinks": 12,
+      "site_inlinks": 11,
       "site_outlinks": 6,
       "external_outlinks": 3,
-      "site_click_depth": 1,
+      "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000979,
-      "pagerank_site": 0.001659,
+      "pagerank_site": 0.001653,
       "body_targets": [
         "/city/jolfa/",
         "/province/east-azerbaijan/"
@@ -20930,7 +20930,7 @@
       "site_click_depth": 2,
       "body_click_depth": 7,
       "pagerank_body": 0.001072,
-      "pagerank_site": 0.001256,
+      "pagerank_site": 0.001257,
       "body_targets": [
         "/city/bahmai/",
         "/city/basht/",
@@ -20971,7 +20971,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.001509,
+      "pagerank_site": 0.001511,
       "body_targets": [
         "/city/marivan/",
         "/province/kurdistan/"
@@ -21120,7 +21120,7 @@
       "site_click_depth": 2,
       "body_click_depth": 1,
       "pagerank_body": 0.006824,
-      "pagerank_site": 0.003086,
+      "pagerank_site": 0.003087,
       "body_targets": [
         "/attraction/ferdowsi-tomb/",
         "/attraction/haft-hooz-park/",
@@ -21173,7 +21173,7 @@
       "site_click_depth": 2,
       "body_click_depth": 4,
       "pagerank_body": 0.00175,
-      "pagerank_site": 0.002439,
+      "pagerank_site": 0.002441,
       "body_targets": [
         "/city/ahvaz/",
         "/city/andika/",
@@ -21220,7 +21220,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000918,
-      "pagerank_site": 0.001825,
+      "pagerank_site": 0.001826,
       "body_targets": [
         "/city/aradan/",
         "/city/damghan/",
@@ -21259,7 +21259,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001539,
-      "pagerank_site": 0.001841,
+      "pagerank_site": 0.001842,
       "body_targets": [
         "/city/abadeh/",
         "/city/arsanjan/",
@@ -21394,7 +21394,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001646,
-      "pagerank_site": 0.001799,
+      "pagerank_site": 0.001797,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -21530,7 +21530,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000993,
-      "pagerank_site": 0.002035,
+      "pagerank_site": 0.002037,
       "body_targets": [
         "/city/aradan/",
         "/city/damghan/",
@@ -21599,7 +21599,7 @@
       "site_click_depth": 2,
       "body_click_depth": 4,
       "pagerank_body": 0.001001,
-      "pagerank_site": 0.001898,
+      "pagerank_site": 0.001896,
       "body_targets": [],
       "body_sources": [
         "/city/ardestan/",
@@ -21631,7 +21631,7 @@
       "site_click_depth": 2,
       "body_click_depth": 5,
       "pagerank_body": 0.000772,
-      "pagerank_site": 0.001758,
+      "pagerank_site": 0.001759,
       "body_targets": [
         "/city/chenaran/",
         "/city/fariman/",
@@ -21671,7 +21671,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001935,
-      "pagerank_site": 0.002028,
+      "pagerank_site": 0.002025,
       "body_targets": [
         "/city/malekan/",
         "/province/west-azerbaijan/"
@@ -21859,7 +21859,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001217,
-      "pagerank_site": 0.001762,
+      "pagerank_site": 0.001759,
       "body_targets": [
         "/city/baruq/",
         "/city/bukan/",
@@ -21905,7 +21905,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001646,
-      "pagerank_site": 0.001798,
+      "pagerank_site": 0.001797,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -21979,7 +21979,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000938,
-      "pagerank_site": 0.001956,
+      "pagerank_site": 0.001954,
       "body_targets": [],
       "body_sources": [
         "/city/falavarjan/",
@@ -22033,7 +22033,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.000921,
-      "pagerank_site": 0.002137,
+      "pagerank_site": 0.002136,
       "body_targets": [
         "/city/aran-bidgol/",
         "/city/borkhar/",
@@ -22076,7 +22076,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001547,
-      "pagerank_site": 0.002325,
+      "pagerank_site": 0.002322,
       "body_targets": [
         "/city/khomeyni-shahr/",
         "/city/saman/",
@@ -22112,7 +22112,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000769,
-      "pagerank_site": 0.001626,
+      "pagerank_site": 0.001627,
       "body_targets": [
         "/city/angut/",
         "/city/ardabil/",
@@ -22155,7 +22155,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001553,
-      "pagerank_site": 0.001733,
+      "pagerank_site": 0.001731,
       "body_targets": [
         "/city/baruq/",
         "/city/bukan/",
@@ -22201,7 +22201,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.001635,
+      "pagerank_site": 0.001634,
       "body_targets": [
         "/city/narmashir/",
         "/province/kerman/"
@@ -22230,7 +22230,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.001476,
-      "pagerank_site": 0.00223,
+      "pagerank_site": 0.002228,
       "body_targets": [
         "/city/falavarjan/",
         "/city/khomeyni-shahr/",
@@ -22418,7 +22418,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001539,
-      "pagerank_site": 0.002219,
+      "pagerank_site": 0.00222,
       "body_targets": [
         "/city/abadeh/",
         "/city/arsanjan/",
@@ -22510,7 +22510,7 @@
       "site_click_depth": 2,
       "body_click_depth": 1,
       "pagerank_body": 0.004288,
-      "pagerank_site": 0.002581,
+      "pagerank_site": 0.002582,
       "body_targets": [
         "/attraction/attar-tomb/",
         "/attraction/khayyam-tomb/",
@@ -22555,7 +22555,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001646,
-      "pagerank_site": 0.002072,
+      "pagerank_site": 0.00207,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -22629,7 +22629,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001646,
-      "pagerank_site": 0.001888,
+      "pagerank_site": 0.001887,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -22703,7 +22703,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000765,
-      "pagerank_site": 0.001838,
+      "pagerank_site": 0.001839,
       "body_targets": [
         "/city/angut/",
         "/city/ardabil/",
@@ -22848,7 +22848,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000833,
-      "pagerank_site": 0.001326,
+      "pagerank_site": 0.001327,
       "body_targets": [
         "/city/aghajari/",
         "/city/behbahan/",
@@ -22883,7 +22883,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.00086,
-      "pagerank_site": 0.00115,
+      "pagerank_site": 0.001149,
       "body_targets": [
         "/city/baruq/",
         "/city/bukan/",
@@ -22925,7 +22925,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000917,
-      "pagerank_site": 0.001435,
+      "pagerank_site": 0.001434,
       "body_targets": [],
       "body_sources": [
         "/city/ajabshir/",
@@ -23218,7 +23218,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000945,
-      "pagerank_site": 0.001432,
+      "pagerank_site": 0.001431,
       "body_targets": [
         "/city/chaharborj/",
         "/city/chaypareh/",
@@ -23504,7 +23504,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001646,
-      "pagerank_site": 0.00188,
+      "pagerank_site": 0.001879,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -23650,7 +23650,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001156,
-      "pagerank_site": 0.002705,
+      "pagerank_site": 0.002702,
       "body_targets": [
         "/province/qazvin/"
       ],
@@ -23682,7 +23682,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000409,
-      "pagerank_site": 0.001972,
+      "pagerank_site": 0.001973,
       "body_targets": [],
       "body_sources": []
     },
@@ -23886,7 +23886,7 @@
       "site_click_depth": 2,
       "body_click_depth": 4,
       "pagerank_body": 0.001088,
-      "pagerank_site": 0.001313,
+      "pagerank_site": 0.001312,
       "body_targets": [
         "/city/rabor/",
         "/province/kerman/"
@@ -23947,7 +23947,7 @@
       "site_click_depth": 2,
       "body_click_depth": 5,
       "pagerank_body": 0.000884,
-      "pagerank_site": 0.001406,
+      "pagerank_site": 0.001407,
       "body_targets": [
         "/city/ahvaz/",
         "/city/bagh-e-malek/",
@@ -23987,7 +23987,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000409,
-      "pagerank_site": 0.00083,
+      "pagerank_site": 0.000831,
       "body_targets": [],
       "body_sources": []
     },
@@ -24051,7 +24051,7 @@
       "site_click_depth": 2,
       "body_click_depth": 6,
       "pagerank_body": 0.000492,
-      "pagerank_site": 0.00111,
+      "pagerank_site": 0.001111,
       "body_targets": [
         "/city/ahvaz/",
         "/city/mahshahr/",
@@ -24119,7 +24119,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001646,
-      "pagerank_site": 0.001607,
+      "pagerank_site": 0.001606,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -24382,7 +24382,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000409,
-      "pagerank_site": 0.0013,
+      "pagerank_site": 0.001298,
       "body_targets": [],
       "body_sources": []
     },
@@ -24585,7 +24585,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000409,
-      "pagerank_site": 0.001001,
+      "pagerank_site": 0.001,
       "body_targets": [],
       "body_sources": []
     },
@@ -24669,7 +24669,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.002324,
-      "pagerank_site": 0.002211,
+      "pagerank_site": 0.002212,
       "body_targets": [
         "/city/aligudarz/",
         "/city/azna/",
@@ -24719,7 +24719,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001526,
-      "pagerank_site": 0.002434,
+      "pagerank_site": 0.002435,
       "body_targets": [
         "/city/khoshab/",
         "/city/sheshtamad/",
@@ -24843,7 +24843,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001431,
-      "pagerank_site": 0.00173,
+      "pagerank_site": 0.001728,
       "body_targets": [
         "/city/chaldoran/",
         "/city/khoy/",
@@ -24916,7 +24916,7 @@
       "site_click_depth": 2,
       "body_click_depth": 4,
       "pagerank_body": 0.000847,
-      "pagerank_site": 0.001715,
+      "pagerank_site": 0.001714,
       "body_targets": [],
       "body_sources": [
         "/city/najafabad/"
@@ -24954,21 +24954,21 @@
       "post_type": "city",
       "slug": "saqqez",
       "title": "شهرستان سقز",
-      "modified_gmt": "2026-12-02 16:19:38",
+      "modified_gmt": "2026-12-03 16:13:42",
       "word_count": 1764,
       "wave_id": "w09",
       "wave_rank": 81,
-      "wave_published": false,
+      "wave_published": true,
       "has_outbox_overlay": true,
       "body_inlinks": 0,
       "body_outlinks": 3,
-      "site_inlinks": 6,
+      "site_inlinks": 7,
       "site_outlinks": 6,
       "external_outlinks": 4,
-      "site_click_depth": 2,
+      "site_click_depth": 1,
       "body_click_depth": null,
       "pagerank_body": 0.000409,
-      "pagerank_site": 0.001214,
+      "pagerank_site": 0.001218,
       "body_targets": [
         "/city/bukan/",
         "/city/takab/",
@@ -25039,7 +25039,7 @@
       "site_click_depth": 2,
       "body_click_depth": 6,
       "pagerank_body": 0.000691,
-      "pagerank_site": 0.001645,
+      "pagerank_site": 0.001646,
       "body_targets": [
         "/city/bakharz/",
         "/city/taybad/",
@@ -25074,7 +25074,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001646,
-      "pagerank_site": 0.001607,
+      "pagerank_site": 0.001606,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -25195,7 +25195,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001646,
-      "pagerank_site": 0.001799,
+      "pagerank_site": 0.001797,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -25316,7 +25316,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001539,
-      "pagerank_site": 0.001774,
+      "pagerank_site": 0.001775,
       "body_targets": [
         "/city/abadeh/",
         "/city/arsanjan/",
@@ -25408,7 +25408,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.0011,
-      "pagerank_site": 0.001644,
+      "pagerank_site": 0.001642,
       "body_targets": [
         "/city/khoy/",
         "/city/mahabad/",
@@ -25454,7 +25454,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000888,
-      "pagerank_site": 0.002093,
+      "pagerank_site": 0.002094,
       "body_targets": [],
       "body_sources": [
         "/city/angut/",
@@ -25559,7 +25559,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.001326,
+      "pagerank_site": 0.001327,
       "body_targets": [
         "/city/sarvabad/",
         "/province/kurdistan/"
@@ -25588,7 +25588,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001539,
-      "pagerank_site": 0.002244,
+      "pagerank_site": 0.002245,
       "body_targets": [
         "/city/abadeh/",
         "/city/arsanjan/",
@@ -25948,7 +25948,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001015,
-      "pagerank_site": 0.001846,
+      "pagerank_site": 0.001847,
       "body_targets": [
         "/province/semnan/"
       ],
@@ -25981,7 +25981,7 @@
       "site_click_depth": 2,
       "body_click_depth": 2,
       "pagerank_body": 0.002359,
-      "pagerank_site": 0.002494,
+      "pagerank_site": 0.002495,
       "body_targets": [
         "/city/abadeh/",
         "/city/arsanjan/",
@@ -26077,7 +26077,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000801,
-      "pagerank_site": 0.001955,
+      "pagerank_site": 0.001954,
       "body_targets": [
         "/city/ajabshir/",
         "/city/hashtrud/",
@@ -26182,7 +26182,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001133,
-      "pagerank_site": 0.001766,
+      "pagerank_site": 0.001764,
       "body_targets": [
         "/city/chaldoran/",
         "/city/khoy/",
@@ -26222,13 +26222,13 @@
       "has_outbox_overlay": true,
       "body_inlinks": 4,
       "body_outlinks": 3,
-      "site_inlinks": 13,
+      "site_inlinks": 12,
       "site_outlinks": 7,
       "external_outlinks": 3,
-      "site_click_depth": 1,
+      "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000731,
-      "pagerank_site": 0.0021,
+      "pagerank_site": 0.002094,
       "body_targets": [
         "/city/borkhar/",
         "/city/meymeh-vazvan/",
@@ -26290,7 +26290,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000731,
-      "pagerank_site": 0.002094,
+      "pagerank_site": 0.002093,
       "body_targets": [],
       "body_sources": [
         "/city/khur-biabanak/",
@@ -26341,21 +26341,21 @@
       "post_type": "city",
       "slug": "shahrud",
       "title": "شهرستان شاهرود",
-      "modified_gmt": "2026-12-02 16:19:17",
+      "modified_gmt": "2026-12-03 16:13:47",
       "word_count": 1664,
       "wave_id": "w09",
       "wave_rank": 83,
-      "wave_published": false,
+      "wave_published": true,
       "has_outbox_overlay": true,
       "body_inlinks": 6,
       "body_outlinks": 2,
-      "site_inlinks": 10,
+      "site_inlinks": 11,
       "site_outlinks": 6,
       "external_outlinks": 3,
-      "site_click_depth": 2,
+      "site_click_depth": 1,
       "body_click_depth": 3,
       "pagerank_body": 0.001015,
-      "pagerank_site": 0.002121,
+      "pagerank_site": 0.002127,
       "body_targets": [
         "/city/azadshahr/",
         "/province/semnan/"
@@ -26420,7 +26420,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.002116,
-      "pagerank_site": 0.001825,
+      "pagerank_site": 0.001826,
       "body_targets": [
         "/city/shazand/",
         "/province/markazi/"
@@ -26641,7 +26641,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001146,
-      "pagerank_site": 0.001423,
+      "pagerank_site": 0.001422,
       "body_targets": [
         "/city/chaldoran/",
         "/city/khoy/",
@@ -26673,21 +26673,21 @@
       "post_type": "city",
       "slug": "shush",
       "title": "شهرستان شوش",
-      "modified_gmt": "2026-12-02 16:19:14",
+      "modified_gmt": "2026-12-03 16:13:55",
       "word_count": 1629,
       "wave_id": "w09",
       "wave_rank": 86,
-      "wave_published": false,
+      "wave_published": true,
       "has_outbox_overlay": true,
       "body_inlinks": 4,
       "body_outlinks": 3,
-      "site_inlinks": 8,
+      "site_inlinks": 9,
       "site_outlinks": 7,
       "external_outlinks": 3,
-      "site_click_depth": 2,
+      "site_click_depth": 1,
       "body_click_depth": 3,
       "pagerank_body": 0.000728,
-      "pagerank_site": 0.001412,
+      "pagerank_site": 0.001418,
       "body_targets": [
         "/city/andimeshk/",
         "/city/karkheh/",
@@ -26720,7 +26720,7 @@
       "site_click_depth": 2,
       "body_click_depth": 5,
       "pagerank_body": 0.001056,
-      "pagerank_site": 0.002285,
+      "pagerank_site": 0.002287,
       "body_targets": [
         "/city/bavi/",
         "/city/gotvand/",
@@ -26787,7 +26787,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001646,
-      "pagerank_site": 0.001607,
+      "pagerank_site": 0.001606,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -26983,7 +26983,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000678,
-      "pagerank_site": 0.001619,
+      "pagerank_site": 0.00162,
       "body_targets": [],
       "body_sources": [
         "/city/abdanan/",
@@ -27083,7 +27083,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000918,
-      "pagerank_site": 0.001825,
+      "pagerank_site": 0.001826,
       "body_targets": [
         "/city/aradan/",
         "/city/damghan/",
@@ -27122,7 +27122,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.001646,
+      "pagerank_site": 0.001647,
       "body_targets": [
         "/city/sowme-eh-sara/",
         "/province/gilan/"
@@ -27202,7 +27202,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001383,
-      "pagerank_site": 0.00184,
+      "pagerank_site": 0.001839,
       "body_targets": [
         "/attraction/el-goli-tabriz/",
         "/attraction/tabriz-historic-bazaar/",
@@ -27300,7 +27300,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001646,
-      "pagerank_site": 0.001798,
+      "pagerank_site": 0.001797,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -27418,7 +27418,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000711,
-      "pagerank_site": 0.002133,
+      "pagerank_site": 0.00213,
       "body_targets": [
         "/city/abyek/",
         "/city/alborz-qazvin/",
@@ -27471,21 +27471,21 @@
       "post_type": "city",
       "slug": "talesh",
       "title": "شهرستان تالش",
-      "modified_gmt": "2026-12-02 16:19:49",
+      "modified_gmt": "2026-12-03 16:14:02",
       "word_count": 1608,
       "wave_id": "w09",
       "wave_rank": 89,
-      "wave_published": false,
+      "wave_published": true,
       "has_outbox_overlay": true,
       "body_inlinks": 3,
       "body_outlinks": 5,
-      "site_inlinks": 7,
+      "site_inlinks": 8,
       "site_outlinks": 10,
       "external_outlinks": 4,
-      "site_click_depth": 2,
+      "site_click_depth": 1,
       "body_click_depth": 2,
       "pagerank_body": 0.001446,
-      "pagerank_site": 0.001679,
+      "pagerank_site": 0.001685,
       "body_targets": [
         "/attraction/gisoum-beach-talesh/",
         "/attraction/subatan-talesh/",
@@ -27659,7 +27659,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.000629,
-      "pagerank_site": 0.001697,
+      "pagerank_site": 0.001695,
       "body_targets": [
         "/city/ardestan/",
         "/city/buin-miandasht/",
@@ -27747,21 +27747,21 @@
       "post_type": "city",
       "slug": "torbat-heydarieh",
       "title": "شهرستان تربت حیدریه",
-      "modified_gmt": "2026-12-02 16:18:47",
+      "modified_gmt": "2026-12-03 16:13:44",
       "word_count": 1665,
       "wave_id": "w09",
       "wave_rank": 82,
-      "wave_published": false,
+      "wave_published": true,
       "has_outbox_overlay": true,
       "body_inlinks": 11,
       "body_outlinks": 2,
-      "site_inlinks": 16,
+      "site_inlinks": 17,
       "site_outlinks": 6,
       "external_outlinks": 4,
-      "site_click_depth": 2,
+      "site_click_depth": 1,
       "body_click_depth": 2,
       "pagerank_body": 0.00277,
-      "pagerank_site": 0.002838,
+      "pagerank_site": 0.002844,
       "body_targets": [
         "/city/fariman/",
         "/province/razavi-khorasan/"
@@ -27919,7 +27919,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001243,
-      "pagerank_site": 0.001648,
+      "pagerank_site": 0.001646,
       "body_targets": [
         "/province/west-azerbaijan/"
       ],
@@ -28035,7 +28035,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000933,
-      "pagerank_site": 0.0021,
+      "pagerank_site": 0.002098,
       "body_targets": [
         "/city/azarshahr/",
         "/city/hashtrud/",
@@ -28106,7 +28106,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001646,
-      "pagerank_site": 0.001607,
+      "pagerank_site": 0.001606,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -28180,7 +28180,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.002061,
-      "pagerank_site": 0.001857,
+      "pagerank_site": 0.001856,
       "body_targets": [
         "/province/sistan-baluchestan/"
       ],
@@ -28263,7 +28263,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001646,
-      "pagerank_site": 0.001812,
+      "pagerank_site": 0.001811,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -28361,7 +28361,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000409,
-      "pagerank_site": 0.001408,
+      "pagerank_site": 0.001407,
       "body_targets": [],
       "body_sources": []
     },
@@ -28415,7 +28415,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001928,
-      "pagerank_site": 0.002131,
+      "pagerank_site": 0.002132,
       "body_targets": [
         "/city/abadeh/",
         "/city/arsanjan/",
@@ -28508,7 +28508,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001539,
-      "pagerank_site": 0.002821,
+      "pagerank_site": 0.002823,
       "body_targets": [
         "/city/abadeh/",
         "/city/arsanjan/",
@@ -28600,7 +28600,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.000409,
-      "pagerank_site": 0.001374,
+      "pagerank_site": 0.001375,
       "body_targets": [
         "/city/bakharz/",
         "/city/torbat-heydarieh/",
@@ -28660,7 +28660,7 @@
       "site_click_depth": 2,
       "body_click_depth": null,
       "pagerank_body": 0.001646,
-      "pagerank_site": 0.001607,
+      "pagerank_site": 0.001606,
       "body_targets": [
         "/city/bampur/",
         "/city/chabahar/",
@@ -28734,7 +28734,7 @@
       "site_click_depth": 2,
       "body_click_depth": 3,
       "pagerank_body": 0.001374,
-      "pagerank_site": 0.001853,
+      "pagerank_site": 0.001854,
       "body_targets": [
         "/city/birjand/",
         "/city/boshruyeh/",
@@ -28898,7 +28898,7 @@
       "site_click_depth": 1,
       "body_click_depth": 0,
       "pagerank_body": 0.001266,
-      "pagerank_site": 0.002745,
+      "pagerank_site": 0.002746,
       "body_targets": [
         "/attraction/",
         "/city/",
@@ -28936,7 +28936,7 @@
       "site_click_depth": 1,
       "body_click_depth": 0,
       "pagerank_body": 0.002178,
-      "pagerank_site": 0.00175,
+      "pagerank_site": 0.001749,
       "body_targets": [
         "/attraction/",
         "/city/",
@@ -28974,7 +28974,7 @@
       "site_click_depth": 1,
       "body_click_depth": 0,
       "pagerank_body": 0.005677,
-      "pagerank_site": 0.002888,
+      "pagerank_site": 0.00289,
       "body_targets": [
         "/attraction/",
         "/attraction/kuhrang-fritillaria-plain-guide/",
@@ -29019,7 +29019,7 @@
       "site_click_depth": 1,
       "body_click_depth": 0,
       "pagerank_body": 0.003558,
-      "pagerank_site": 0.00327,
+      "pagerank_site": 0.003268,
       "body_targets": [
         "/attraction/",
         "/city/",
@@ -29066,7 +29066,7 @@
       "site_click_depth": 1,
       "body_click_depth": 0,
       "pagerank_body": 0.008391,
-      "pagerank_site": 0.004052,
+      "pagerank_site": 0.004054,
       "body_targets": [
         "/attraction/",
         "/attraction/bishapur/",
@@ -29148,7 +29148,7 @@
       "site_click_depth": 1,
       "body_click_depth": 0,
       "pagerank_body": 0.013084,
-      "pagerank_site": 0.007962,
+      "pagerank_site": 0.007964,
       "body_targets": [
         "/attraction/",
         "/attraction/anzali-aquarium/",
@@ -29232,7 +29232,7 @@
       "site_click_depth": 1,
       "body_click_depth": 0,
       "pagerank_body": 0.002599,
-      "pagerank_site": 0.00454,
+      "pagerank_site": 0.004543,
       "body_targets": [
         "/attraction/",
         "/attraction/golestan-national-park-guide/",
@@ -29306,7 +29306,7 @@
       "site_click_depth": 1,
       "body_click_depth": 0,
       "pagerank_body": 0.003192,
-      "pagerank_site": 0.005314,
+      "pagerank_site": 0.005316,
       "body_targets": [
         "/attraction/",
         "/attraction/qeshm-stars-valley-geopark/",
@@ -29381,7 +29381,7 @@
       "site_click_depth": 1,
       "body_click_depth": 0,
       "pagerank_body": 0.00768,
-      "pagerank_site": 0.00721,
+      "pagerank_site": 0.007205,
       "body_targets": [
         "/attraction/",
         "/attraction/fin-garden/",
@@ -29444,7 +29444,7 @@
       "site_click_depth": 1,
       "body_click_depth": 0,
       "pagerank_body": 0.005616,
-      "pagerank_site": 0.00525,
+      "pagerank_site": 0.005247,
       "body_targets": [
         "/attraction/",
         "/attraction/shahdad-kaluts-lut-desert/",
@@ -29531,7 +29531,7 @@
       "site_click_depth": 1,
       "body_click_depth": 0,
       "pagerank_body": 0.006272,
-      "pagerank_site": 0.005478,
+      "pagerank_site": 0.005483,
       "body_targets": [
         "/attraction/",
         "/attraction/shevi-waterfall-tele-zang/",
@@ -29624,7 +29624,7 @@
       "site_click_depth": 1,
       "body_click_depth": 0,
       "pagerank_body": 0.001778,
-      "pagerank_site": 0.002041,
+      "pagerank_site": 0.002043,
       "body_targets": [
         "/attraction/",
         "/city/",
@@ -29658,7 +29658,7 @@
       "site_click_depth": 1,
       "body_click_depth": 0,
       "pagerank_body": 0.006583,
-      "pagerank_site": 0.003706,
+      "pagerank_site": 0.003707,
       "body_targets": [
         "/attraction/",
         "/attraction/azgan-wetland-dorud/",
@@ -29852,7 +29852,7 @@
       "site_click_depth": 1,
       "body_click_depth": 0,
       "pagerank_body": 0.002139,
-      "pagerank_site": 0.00223,
+      "pagerank_site": 0.002227,
       "body_targets": [
         "/attraction/",
         "/city/",
@@ -29919,7 +29919,7 @@
       "site_click_depth": 1,
       "body_click_depth": 0,
       "pagerank_body": 0.017425,
-      "pagerank_site": 0.009261,
+      "pagerank_site": 0.009264,
       "body_targets": [
         "/attraction/",
         "/attraction/attar-tomb/",
@@ -30006,7 +30006,7 @@
       "site_click_depth": 1,
       "body_click_depth": 0,
       "pagerank_body": 0.002526,
-      "pagerank_site": 0.002258,
+      "pagerank_site": 0.00226,
       "body_targets": [
         "/attraction/",
         "/attraction/rig-e-jenn-desert/",
@@ -30046,7 +30046,7 @@
       "site_click_depth": 1,
       "body_click_depth": 0,
       "pagerank_body": 0.004294,
-      "pagerank_site": 0.002275,
+      "pagerank_site": 0.002273,
       "body_targets": [
         "/attraction/",
         "/city/",
@@ -30233,7 +30233,7 @@
       "site_click_depth": 1,
       "body_click_depth": 0,
       "pagerank_body": 0.004826,
-      "pagerank_site": 0.00284,
+      "pagerank_site": 0.002836,
       "body_targets": [
         "/attraction/",
         "/city/",
