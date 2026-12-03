@@ -218,6 +218,22 @@ function sa_guide_redirect_posts_page() {
 		return;
 	}
 	/*
+	 * v2.42.0 — owner report (Opera browser): opening the root homepage `/` must
+	 * NEVER be redirected to `/travel-guide/` under any query-var, browser, or
+	 * option edge case. Also, once `page_for_posts` is detached (0, as set in
+	 * v2.40.0 when `/blog/` was removed), there is no WP posts page left to
+	 * redirect here (`/blog/` itself is handled explicitly in `inc/redirects.php`).
+	 */
+	$req_uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	$req_path = (string) wp_parse_url( $req_uri, PHP_URL_PATH );
+	$req_path = '/' . trim( $req_path, '/' );
+	if ( '/' === $req_path || '/index.php' === $req_path ) {
+		return;
+	}
+	if ( function_exists( 'get_option' ) && (int) get_option( 'page_for_posts', 0 ) <= 0 ) {
+		return;
+	}
+	/*
 	 * v2.24.11 — owner report 2026-11-22: both «ثبت تجربه» buttons opened آموزش سفر.
 	 * A request that matches a theme route but carries no content query vars (the
 	 * virtual `?sa_experience_form=1` route for /city-contrib/ and /contribute/) is

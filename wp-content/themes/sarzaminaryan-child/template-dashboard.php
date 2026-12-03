@@ -36,6 +36,7 @@ $sa_dash_title = get_the_title() ? get_the_title() : 'داشبورد جامع گ
 get_header();
 ?>
 <main id="primary" class="sa-dash-page" tabindex="-1">
+<script>(function(){try{var t=window.localStorage.getItem('sa-dash-theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <div class="sa-app-viewport" id="sa-app-viewport">
 <div class="sa-app" id="sa-app">
 
@@ -43,7 +44,7 @@ get_header();
 	<header class="sa-topbar">
 		<a class="sa-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="بازگشت به سرزمین آریان">
 			<span class="sa-brand__mark" aria-hidden="true">
-				<svg viewBox="0 0 48 48" fill="none" role="presentation"><rect width="48" height="48" rx="14" fill="url(#sa-brand-g)"/><path d="M24 9c-6.6 0-12 5.3-12 12 0 8.2 9.6 15.6 10.6 16.3a2 2 0 0 0 2.8 0C26.4 36.6 36 29.2 36 21c0-6.7-5.4-12-12-12Z" fill="#fff8ec" fill-opacity=".96"/><circle cx="24" cy="21" r="5.2" fill="url(#sa-brand-g2)"/><defs><linearGradient id="sa-brand-g" x1="4" y1="4" x2="44" y2="44"><stop stop-color="#ff8a5c"/><stop offset="1" stop-color="#e04e2f"/></linearGradient><linearGradient id="sa-brand-g2" x1="19" y1="16" x2="29" y2="26"><stop stop-color="#ffcf6b"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs></svg>
+				<svg viewBox="0 0 48 48" fill="none" role="presentation"><rect width="48" height="48" rx="14" fill="url(#sa-brand-g)"/><path d="M24 9c-6.6 0-12 5.3-12 12 0 8.2 9.6 15.6 10.6 16.3a2 2 0 0 0 2.8 0C26.4 36.6 36 29.2 36 21c0-6.7-5.4-12-12-12Z" fill="#0B0F19" fill-opacity=".92"/><circle cx="24" cy="21" r="5.2" fill="url(#sa-brand-g2)"/><defs><linearGradient id="sa-brand-g" x1="4" y1="4" x2="44" y2="44"><stop stop-color="#FCD34D"/><stop offset=".5" stop-color="#F59E0B"/><stop offset="1" stop-color="#B45309"/></linearGradient><linearGradient id="sa-brand-g2" x1="19" y1="16" x2="29" y2="26"><stop stop-color="#FEF3C7"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs></svg>
 			</span>
 			<span class="sa-brand__txt">
 				<strong>سرزمین آریان</strong>
@@ -58,9 +59,10 @@ get_header();
 
 		<div class="sa-topbar__actions">
 			<span class="sa-livepill" title="دادهٔ رسمی ایران: سرشماری ۱۳۹۵ مرکز آمار ایران؛ مرزها از OpenStreetMap / ایران‌مپ‌کور"><span class="sa-livepill__dot" aria-hidden="true"></span>پایهٔ داده: سرشماری ۱۳۹۵</span>
-			<button type="button" class="sa-theme-toggle" id="sa-theme-toggle" aria-pressed="true" aria-label="تغییر تم (تیره / روشن)">
+			<button type="button" class="sa-theme-toggle" id="sa-theme-toggle" aria-pressed="true" aria-label="تغییر تم (تیره / روشن)" title="تغییر حالت تیره و روشن">
 				<svg class="sa-theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
 				<svg class="sa-theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>
+				<span class="sa-theme-toggle__label" id="sa-theme-toggle-label">تم روشن</span>
 			</button>
 			<a class="sa-topbar__back" href="<?php echo esc_url( home_url( '/' ) ); ?>">بازگشت به سایت ←</a>
 		</div>
@@ -160,11 +162,12 @@ get_header();
 
 					<div class="sa-stage-hint sa-stage-hint--county">
 						<span class="sa-stage-hint__badge">مرحلهٔ ۲</span>
-						<span>برچسب شهرستان‌ها روی نقشه به انگلیسی است. با لمس هر شهرستان (روی نقشه یا نوار زیر آن)، <strong>شناسنامهٔ شهرستان</strong> در کادر پایین باز می‌شود.</span>
+						<span>با لمس یا کلیک روی هر شهرستان، نقشه در جای خود ثابت می‌ماند و خلاصه و شناسنامهٔ همان شهرستان فوراً در زیر نقشه به‌روز می‌شود.</span>
 					</div>
 
 					<div class="sa-county-mapwrap">
 						<div class="sa-mapbox sa-mapbox--county" id="sa-county-mapbox"></div>
+						<div class="sa-county-quickbar" id="sa-county-quickbar" aria-live="polite"></div>
 						<div class="sa-county-strip" id="sa-county-strip" aria-label="فهرست شهرستان‌های استان"></div>
 					</div>
 

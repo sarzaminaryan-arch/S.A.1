@@ -408,6 +408,31 @@ function sa_dashboard_assets() {
 add_action( 'wp_enqueue_scripts', 'sa_dashboard_assets', 25 );
 
 /**
+ * v2.42.0 — Add `sa-dash--framed` (or `sa-dash-standalone`) body class on the
+ * dashboard page so framed layout hooks always activate reliably.
+ *
+ * @param string[] $classes Body classes.
+ * @return string[]
+ */
+function sa_dashboard_body_class( $classes ) {
+	if ( ! sa_dashboard_enabled() ) {
+		return $classes;
+	}
+	$is_dash = ( function_exists( 'is_page_template' ) && is_page_template( 'template-dashboard.php' ) )
+		|| ( function_exists( 'is_page' ) && is_page( 'dashboard' ) );
+	if ( ! $is_dash ) {
+		return $classes;
+	}
+	if ( defined( 'SA_DASHBOARD_STANDALONE' ) && SA_DASHBOARD_STANDALONE ) {
+		$classes[] = 'sa-dash-standalone';
+	} else {
+		$classes[] = 'sa-dash--framed';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'sa_dashboard_body_class', 25 );
+
+/**
  * v2.22.54 — برگهٔ «dashboard» هر طور شده با قالب داشبورد رندر می‌شود.
  *
  * اگر متای `_wp_page_template` برگه به هر دلیل پاک یا عوض شده باشد (گزارش

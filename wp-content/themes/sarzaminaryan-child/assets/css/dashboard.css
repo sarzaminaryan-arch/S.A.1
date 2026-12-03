@@ -1,133 +1,222 @@
 /**
- * داشبورد مستقل «سرزمین آریان» — پوستهٔ دوتمی (تیرهٔ پیش‌فرض + روشن)
- * با کارت‌های گرادیانی پاستلی، عمق سه‌بعدی نرم، نوار شیشه‌ای بالا و ارقام فارسی.
+ * Sarzamin Aryan Child — داشبورد جامع گردشگری ایران (v2.42.0)
  *
- * هویت: الهام از داشبوردهای Command/HR — سرمه‌ای عمیق + پاستل‌های درخشان (تیره)
- * و کرم کاغذی + همان پاستل‌ها (روشن). کاملاً مستقل از ظاهر سایت (child.css).
+ * ۱۰۰٪ واکنش‌گرا (Mobile-First) بدون هیچ زوم یا عرض ثابت دسکتاپی.
+ * دو تم اختصاصی با کلید تغییر در نوار بالا:
+ *   • تم تیره (پیش‌فرض): تیرهٔ عمیق + زرد کهربایی (Amber) و طلایی لوکس (Luxury Gold)
+ *   • تم روشن: سفید مینیمال + آبی سرمه‌ای تیره (Deep Navy) و زرد کهربایی (Amber)
  *
  * @package Sarzaminaryan_Child
  */
 
-/* ============ فونت یکان (آفلاین، فقط همین صفحه) ============ */
 @font-face {
 	font-family: 'Yekan';
-	src: url('../fonts/yekan/yekan.woff2') format('woff2'),
-	     url('../fonts/yekan/yekan.woff') format('woff'),
-	     url('../fonts/yekan/yekan.ttf') format('truetype');
-	font-weight: 400 900;
+	src: url('../fonts/Yekan.woff2') format('woff2'),
+	     url('../fonts/Yekan.woff') format('woff');
+	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
 }
 
-/* ============ توکن‌ها — تیره (پیش‌فرض) — اسکوپ‌شده روی بدنهٔ مستقل ============ */
+/* ==========================================================================
+ * ۱) توکن‌های رنگ و عمق (اسکوپ‌شده روی .sa-app تا به هدر/فوتر سایت نشت نکند)
+ *    تم تیره (پیش‌فرض): تیرهٔ عمیق + زرد کهربایی + طلایی لوکس
+ * ========================================================================== */
+.sa-app,
 body.sa-dash-standalone {
-	--bg: #0c1424;
-	--bg-2: #101b30;
-	--orb-blue: rgba(88, 124, 255, 0.22);
-	--orb-coral: rgba(255, 122, 77, 0.16);
-	--orb-teal: rgba(45, 212, 191, 0.12);
-	--orb-violet: rgba(167, 139, 250, 0.14);
-	--panel: #141f33;
-	--panel-2: #1a2942;
-	--panel-3: #22324e;
-	--panel-4: #2b3d5e;
-	--glass: rgba(13, 22, 38, 0.78);
-	--line: rgba(176, 200, 235, 0.14);
-	--line-soft: rgba(176, 200, 235, 0.08);
-	--txt: #f4f0e4;
-	--muted: #93a3bd;
-	--faint: #6b7c99;
-	--accent: #ff7a4d;
-	--accent-deep: #e04e2f;
-	--accent-2: #ffd166;
-	--ok: #34d399;
-	--focus: #ffd166;
-	--map-lo: #24365a;
-	--map-hi: #ff7a59;
-	--county-lo: #1d2a44;
-	--county-hi: #43608f;
-	--sea: #ffd166;
-	--shadow: 0 24px 60px rgba(2, 6, 16, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-	--shadow-sm: 0 12px 30px rgba(2, 6, 16, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-	--kpi-shadow: 0 20px 45px -12px var(--kpi-glow, rgba(88, 124, 255, 0.4)), inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -8px 18px rgba(10, 18, 35, 0.25);
-	--ring: rgba(255, 209, 102, 0.35);
+	--bg: #080b12;
+	--bg-2: #0d121d;
+	--panel: #111724;
+	--panel-2: #171f30;
+	--panel-3: #1e283d;
+	--panel-4: #293652;
+	--glass: rgba(14, 19, 31, 0.86);
+
+	--txt: #fbf7ee;
+	--muted: #b1bacb;
+	--faint: #7d89a0;
+	--line: rgba(212, 175, 55, 0.22);
+	--line-soft: rgba(212, 175, 55, 0.11);
+
+	/* پالت لوکس تیره: زرد کهربایی + طلایی */
+	--accent: #f59e0b;
+	--accent-deep: #d97706;
+	--accent-ink: #0a0d14;
+	--gold: #d4af37;
+	--gold-bright: #fcd34d;
+	--gold-soft: rgba(245, 158, 11, 0.16);
+	--accent-2: #fbbf24;
+	--accent-3: #e5b84b;
+	--accent-4: #38bdf8;
+	--accent-5: #34d399;
+	--sea: #60a5fa;
+	--focus: #fcd34d;
+
+	/* طیف نقشه (تیره: سرمه‌ای ذغالی → کهربایی طلایی) */
+	--map-lo: #1b2436;
+	--map-hi: #f59e0b;
+	--county-lo: #192235;
+	--county-hi: #b5842b;
+	--map-stroke: #0b101b;
+	--map-sel-stroke: #fde68a;
+	--map-sel-glow: rgba(251, 191, 36, 0.55);
+
+	/* نمودارها */
+	--bar-1-a: #f59e0b;
+	--bar-1-b: #fcd34d;
+	--bar-2-a: #d4af37;
+	--bar-2-b: #f3d77c;
+	--bar-3-a: #b45309;
+	--bar-3-b: #f59e0b;
+	--bar-top-a: #fcd34d;
+	--bar-top-b: #d97706;
+
+	--shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.78), 0 1px 0 rgba(252, 211, 77, 0.08) inset;
+	--shadow-sm: 0 10px 26px -14px rgba(0, 0, 0, 0.65);
+	--kpi-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(252, 211, 77, 0.16) inset;
+	--btn-shadow: 0 12px 26px -10px rgba(245, 158, 11, 0.55);
 }
 
-/* ============ توکن‌ها — روشن ============ */
+/* ==========================================================================
+ * تم روشن: سفید مینیمال + آبی سرمه‌ای تیره (Deep Navy) + زرد کهربایی (Amber)
+ * ========================================================================== */
+:root[data-theme="light"] .sa-app,
 html[data-theme="light"] body.sa-dash-standalone {
-	--bg: #f1eee3;
-	--bg-2: #e9e5d7;
-	--orb-blue: rgba(91, 141, 239, 0.22);
-	--orb-coral: rgba(255, 138, 92, 0.26);
-	--orb-teal: rgba(45, 212, 191, 0.22);
-	--orb-violet: rgba(167, 139, 250, 0.22);
+	--bg: #f8fafc;
+	--bg-2: #f1f5f9;
 	--panel: #ffffff;
-	--panel-2: #faf8ef;
-	--panel-3: #efeadd;
-	--panel-4: #e2ddcd;
-	--glass: rgba(255, 255, 255, 0.8);
-	--line: #e3ded0;
-	--line-soft: #ece7da;
-	--txt: #1d2b45;
-	--muted: #67718a;
-	--faint: #8a93a8;
-	--accent: #e04e2f;
-	--accent-deep: #c23a20;
-	--accent-2: #b45309;
-	--ok: #0f9d63;
-	--focus: #c2410c;
-	--map-lo: #ddd7c8;
-	--map-hi: #e04e2f;
-	--county-lo: #d4d0c2;
-	--county-hi: #9aa3ba;
-	--sea: #b45309;
-	--shadow: 0 24px 48px -18px rgba(29, 43, 69, 0.28), inset 0 1px 0 #ffffff;
-	--shadow-sm: 0 12px 26px -14px rgba(29, 43, 69, 0.22), inset 0 1px 0 #ffffff;
-	--kpi-shadow: 0 20px 40px -14px var(--kpi-glow, rgba(59, 91, 214, 0.35)), inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -8px 16px rgba(23, 32, 54, 0.18);
-	--ring: rgba(194, 65, 12, 0.28);
+	--panel-2: #f8fafc;
+	--panel-3: #eef3f9;
+	--panel-4: #dde6f2;
+	--glass: rgba(255, 255, 255, 0.9);
+
+	--txt: #0f294a;
+	--muted: #475569;
+	--faint: #64748b;
+	--line: rgba(15, 41, 74, 0.14);
+	--line-soft: rgba(15, 41, 74, 0.08);
+
+	/* پالت مینیمال روشن: آبی سرمه‌ای تیره + زرد کهربایی */
+	--accent: #d97706;
+	--accent-deep: #b45309;
+	--accent-ink: #ffffff;
+	--gold: #d97706;
+	--gold-bright: #f59e0b;
+	--gold-soft: rgba(245, 158, 11, 0.13);
+	--accent-2: #0f294a;
+	--accent-3: #1b3b66;
+	--accent-4: #1d4ed8;
+	--accent-5: #0f766e;
+	--sea: #1e4b85;
+	--focus: #0f294a;
+
+	/* طیف نقشه (روشن: یخی سرمه‌ای → آبی سرمه‌ای عمیق؛ انتخاب با کهربایی) */
+	--map-lo: #dce6f3;
+	--map-hi: #0f294a;
+	--county-lo: #e4edf7;
+	--county-hi: #1b3b66;
+	--map-stroke: #ffffff;
+	--map-sel-stroke: #f59e0b;
+	--map-sel-glow: rgba(217, 119, 6, 0.45);
+
+	/* نمودارها */
+	--bar-1-a: #0f294a;
+	--bar-1-b: #1e4b85;
+	--bar-2-a: #1b3b66;
+	--bar-2-b: #3b6ea8;
+	--bar-3-a: #d97706;
+	--bar-3-b: #f59e0b;
+	--bar-top-a: #d97706;
+	--bar-top-b: #f59e0b;
+
+	--shadow: 0 14px 36px -22px rgba(15, 41, 74, 0.18), 0 1px 0 rgba(255, 255, 255, 0.95) inset;
+	--shadow-sm: 0 6px 18px -12px rgba(15, 41, 74, 0.14);
+	--kpi-shadow: 0 10px 26px -16px rgba(15, 41, 74, 0.16);
+	--btn-shadow: 0 10px 24px -10px rgba(15, 41, 74, 0.38);
 }
 
-/* ============ بدنهٔ مستقل ============ */
+/* ============ ریست امن داخل پوسته ============ */
+.sa-app-viewport,
+.sa-app,
+.sa-app *,
+.sa-app *::before,
+.sa-app *::after {
+	box-sizing: border-box;
+}
+
 body.sa-dash-standalone {
 	margin: 0;
+	padding: 0;
 	background: var(--bg);
-	font-family: 'Yekan', Vazirmatn, Tahoma, sans-serif;
 	color: var(--txt);
+	font-family: 'Yekan', Vazirmatn, Tahoma, sans-serif;
 	-webkit-font-smoothing: antialiased;
+	overflow-x: clip;
+}
+
+/* ============ قاب استاندارد داخل سایت (هدر و فوتر سایت) ============ */
+body.sa-dash--framed {
+	background: var(--sa-canvas, #f8fafc) !important;
+	color: var(--sa-ink, #0f294a);
+}
+
+.sa-dash-page {
+	width: 100%;
+	overflow-x: clip;
 }
 
 .sa-app-viewport {
-	overflow-x: hidden;
+	width: 100%;
+	max-width: 100%;
+	padding-block: clamp(10px, 2vw, 28px);
+	padding-inline: clamp(8px, 2vw, 24px);
+	overflow-x: clip;
 }
 
 .sa-app {
 	position: relative;
-	max-width: 1560px;
-	margin: 0 auto;
-	min-height: 100vh; /* fallback */
-	min-height: 100dvh;
+	width: 100%;
+	max-width: 1440px;
+	margin-inline: auto;
+	border-radius: clamp(14px, 2vw, 24px);
 	background:
-		radial-gradient(1100px 520px at 88% -10%, var(--orb-blue), transparent 60%),
-		radial-gradient(900px 480px at 6% 4%, var(--orb-coral), transparent 58%),
-		radial-gradient(1000px 700px at 50% 118%, var(--orb-teal), transparent 62%),
-		radial-gradient(760px 460px at 55% -14%, var(--orb-violet), transparent 55%),
-		var(--bg);
+		radial-gradient(640px 320px at 90% -4%, rgba(245, 158, 11, 0.11), transparent 65%),
+		radial-gradient(540px 280px at 8% 12%, rgba(212, 175, 55, 0.08), transparent 65%),
+		linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%);
 	color: var(--txt);
+	font-family: 'Yekan', Vazirmatn, Tahoma, sans-serif;
+	border: 1px solid var(--line);
+	box-shadow: var(--shadow);
+	overflow-x: clip;
+	line-height: 1.65;
 }
 
-.sa-app ::selection { background: rgba(255, 138, 92, 0.35); }
+:root[data-theme="light"] .sa-app {
+	background:
+		radial-gradient(680px 300px at 92% -4%, rgba(245, 158, 11, 0.08), transparent 60%),
+		radial-gradient(560px 260px at 6% 10%, rgba(15, 41, 74, 0.05), transparent 60%),
+		linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
 
-/* ============ نوار بالا ============ */
-.sa-topbar {
+body.sa-dash--framed .sa-site-header {
 	position: sticky;
-	top: 0;
 	z-index: 60;
+}
+
+body.sa-dash--framed > footer {
+	margin-block-start: 0;
+}
+
+/* ==========================================================================
+ * ۲) نوار بالای داشبورد (Topbar — کاملاً واکنش‌گرا)
+ * ========================================================================== */
+.sa-topbar {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
-	gap: 18px;
-	width: 100%;
-	height: 64px;
-	padding: 0 26px;
+	justify-content: space-between;
+	gap: 12px 16px;
+	padding: clamp(12px, 1.8vw, 18px) clamp(14px, 2.2vw, 26px);
 	background: var(--glass);
 	backdrop-filter: blur(14px);
 	-webkit-backdrop-filter: blur(14px);
@@ -138,160 +227,259 @@ body.sa-dash-standalone {
 	display: inline-flex;
 	align-items: center;
 	gap: 12px;
+	color: var(--txt);
 	text-decoration: none;
-	color: inherit;
-	flex: 0 0 auto;
+	min-width: 0;
 }
-.sa-brand__mark { width: 40px; height: 40px; display: inline-flex; }
-.sa-brand__mark svg { width: 100%; height: 100%; filter: drop-shadow(0 6px 14px rgba(224, 78, 47, 0.45)); }
-.sa-brand__txt { display: flex; flex-direction: column; line-height: 1.15; }
-.sa-brand__txt strong { font-size: 1.02rem; font-weight: 900; color: var(--txt); }
-.sa-brand__txt small { font-size: 0.68rem; font-weight: 700; color: var(--muted); }
+
+.sa-brand__mark {
+	flex: 0 0 auto;
+	width: 42px;
+	height: 42px;
+	border-radius: 13px;
+	overflow: hidden;
+	box-shadow: 0 8px 20px -8px rgba(245, 158, 11, 0.55);
+}
+
+.sa-brand__mark svg {
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+
+.sa-brand__txt {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.25;
+	min-width: 0;
+}
+
+.sa-brand__txt strong {
+	font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+	font-weight: 900;
+	color: var(--txt);
+	letter-spacing: -0.01em;
+}
+
+.sa-brand__txt small {
+	font-size: 0.72rem;
+	color: var(--muted);
+	font-weight: 600;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
 
 .sa-topsearch {
-	flex: 1 1 auto;
-	max-width: 520px;
-	margin-inline: auto;
 	position: relative;
-	display: flex;
-	align-items: center;
+	flex: 1 1 240px;
+	max-width: 420px;
+	min-width: 0;
 }
-.sa-topsearch input {
-	width: 100%;
-	height: 44px;
-	border-radius: 999px;
-	border: 1px solid var(--line);
-	background: var(--panel);
-	color: var(--txt);
-	font: inherit;
-	font-size: 0.86rem;
-	padding: 0 18px 0 44px;
-	box-shadow: var(--shadow-sm);
-	transition: box-shadow .2s, border-color .2s;
-}
-.sa-topsearch input::placeholder { color: var(--faint); }
-.sa-topsearch input:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring), var(--shadow-sm); }
+
 .sa-topsearch__icon {
 	position: absolute;
-	left: 16px;
-	width: 18px;
-	height: 18px;
-	color: var(--muted);
+	inset-inline-start: 14px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 17px;
+	height: 17px;
+	color: var(--faint);
 	pointer-events: none;
 }
 
-.sa-topbar__actions { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+.sa-topsearch input {
+	width: 100%;
+	height: 42px;
+	padding: 0 14px 0 14px;
+	padding-inline-start: 40px;
+	border-radius: 999px;
+	border: 1px solid var(--line);
+	background: var(--panel-2);
+	color: var(--txt);
+	font: inherit;
+	font-size: 0.84rem;
+	transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.sa-topsearch input::placeholder {
+	color: var(--faint);
+}
+
+.sa-topsearch input:focus {
+	outline: none;
+	border-color: var(--accent);
+	box-shadow: 0 0 0 3px var(--gold-soft);
+	background: var(--panel);
+}
+
+.sa-topbar__actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
 
 .sa-livepill {
 	display: inline-flex;
 	align-items: center;
-	gap: 8px;
-	height: 36px;
-	padding: 0 14px;
+	gap: 7px;
+	height: 38px;
+	padding: 0 13px;
 	border-radius: 999px;
-	font-size: 0.72rem;
+	font-size: 0.74rem;
 	font-weight: 800;
-	color: var(--txt);
-	background: var(--panel-2);
-	border: 1px solid var(--line);
+	color: var(--gold-bright);
+	background: rgba(245, 158, 11, 0.12);
+	border: 1px solid rgba(245, 158, 11, 0.32);
 	white-space: nowrap;
 }
-.sa-livepill__dot {
-	width: 9px;
-	height: 9px;
-	border-radius: 50%;
-	background: var(--ok);
-	box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
-	animation: sa-pulse 1.8s ease-out infinite;
+
+:root[data-theme="light"] .sa-livepill {
+	color: #0f294a;
+	background: #eef3f9;
+	border-color: rgba(15, 41, 74, 0.18);
 }
-@keyframes sa-pulse {
-	0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
-	100% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+
+.sa-livepill__dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--accent);
+	box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
 }
 
 .sa-theme-toggle {
-	position: relative;
-	width: 44px;
-	height: 44px;
-	border-radius: 14px;
-	border: 1px solid var(--line);
-	background: var(--panel);
-	color: var(--txt);
-	cursor: pointer;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	box-shadow: var(--shadow-sm);
-	transition: transform .2s, border-color .2s;
+	gap: 7px;
+	height: 40px;
+	padding: 0 14px;
+	border-radius: 999px;
+	border: 1px solid var(--line);
+	background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(212, 175, 55, 0.08));
+	color: var(--gold-bright);
+	font: inherit;
+	font-size: 0.76rem;
+	font-weight: 800;
+	cursor: pointer;
+	transition: transform 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+	white-space: nowrap;
 }
-.sa-theme-toggle:hover { transform: translateY(-2px); border-color: var(--accent); }
-.sa-theme-toggle svg { width: 20px; height: 20px; }
-.sa-theme-toggle__sun { display: none; }
-:root[data-theme="light"] .sa-theme-toggle__moon { display: none; }
-:root[data-theme="light"] .sa-theme-toggle__sun { display: block; }
+
+:root[data-theme="light"] .sa-theme-toggle {
+	background: #0f294a;
+	border-color: #0f294a;
+	color: #fcd34d;
+}
+
+.sa-theme-toggle:hover {
+	transform: translateY(-1px);
+	border-color: var(--accent);
+	box-shadow: 0 8px 18px -10px rgba(245, 158, 11, 0.55);
+}
+
+.sa-theme-toggle svg {
+	width: 17px;
+	height: 17px;
+	flex: 0 0 auto;
+}
+
+.sa-theme-toggle__sun { display: block; }
+.sa-theme-toggle__moon { display: none; }
+:root[data-theme="light"] .sa-theme-toggle__sun { display: none; }
+:root[data-theme="light"] .sa-theme-toggle__moon { display: block; }
 
 .sa-topbar__back {
 	display: inline-flex;
 	align-items: center;
-	height: 44px;
-	padding: 0 18px;
-	border-radius: 14px;
+	height: 40px;
+	padding: 0 14px;
+	border-radius: 999px;
 	border: 1px solid var(--line);
-	background: transparent;
+	background: var(--panel-2);
 	color: var(--txt);
-	font-size: 0.82rem;
-	font-weight: 800;
 	text-decoration: none;
-	transition: border-color .2s, transform .2s;
+	font-size: 0.76rem;
+	font-weight: 800;
 	white-space: nowrap;
+	transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
-.sa-topbar__back:hover { border-color: var(--accent); transform: translateY(-2px); }
 
-/* ============ قهرمان + کارت تاریخ ============ */
+.sa-topbar__back:hover {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+
+/* ==========================================================================
+ * ۳) هرو + کارت تاریخ و ساعت
+ * ========================================================================== */
 .sa-hero2 {
 	display: grid;
-	grid-template-columns: minmax(0, 1.7fr) auto;
+	grid-template-columns: minmax(0, 1.65fr) minmax(220px, auto);
 	align-items: center;
-	gap: 28px;
-	padding: 30px 26px 6px;
+	gap: clamp(16px, 2.4vw, 28px);
+	padding: clamp(18px, 2.6vw, 30px) clamp(14px, 2.2vw, 26px) 8px;
 }
+
 .sa-hero2__chip {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	margin: 0 0 12px;
-	padding: 7px 14px;
+	margin: 0 0 10px;
+	padding: 6px 13px;
 	border-radius: 999px;
 	font-size: 0.72rem;
 	font-weight: 800;
-	color: var(--accent-2);
-	background: linear-gradient(120deg, rgba(255, 209, 102, 0.16), rgba(255, 122, 77, 0.12));
-	border: 1px solid rgba(255, 209, 102, 0.35);
+	color: var(--gold-bright);
+	background: linear-gradient(120deg, rgba(245, 158, 11, 0.16), rgba(212, 175, 55, 0.09));
+	border: 1px solid rgba(212, 175, 55, 0.36);
 }
-:root[data-theme="light"] .sa-hero2__chip { color: #8a4b06; border-color: rgba(180, 83, 9, 0.35); background: linear-gradient(120deg, rgba(255, 209, 102, 0.35), rgba(255, 138, 92, 0.18)); }
-.sa-hero2__chip-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
+
+:root[data-theme="light"] .sa-hero2__chip {
+	color: #0f294a;
+	background: linear-gradient(120deg, rgba(245, 158, 11, 0.16), rgba(15, 41, 74, 0.06));
+	border-color: rgba(217, 119, 6, 0.35);
+}
+
+.sa-hero2__chip-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--accent);
+	box-shadow: 0 0 10px var(--accent);
+}
 
 .sa-hero2__title {
 	margin: 0;
-	font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+	font-size: clamp(1.38rem, 2.8vw, 2.35rem);
 	font-weight: 900;
-	line-height: 1.18;
+	line-height: 1.25;
 	color: var(--txt);
+	letter-spacing: -0.015em;
 }
+
 .sa-hero2__sub {
-	margin: 12px 0 0;
-	max-width: 62ch;
-	font-size: 0.94rem;
-	line-height: 1.9;
+	margin: 10px 0 0;
+	max-width: 64ch;
+	font-size: clamp(0.84rem, 1.15vw, 0.94rem);
+	line-height: 1.85;
 	color: var(--muted);
 }
 
-.sa-subnav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.sa-subnav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 16px;
+}
+
 .sa-subnav a {
 	display: inline-flex;
 	align-items: center;
 	height: 38px;
-	padding: 0 16px;
+	padding: 0 15px;
 	border-radius: 999px;
 	font-size: 0.78rem;
 	font-weight: 800;
@@ -299,641 +487,1114 @@ body.sa-dash-standalone {
 	background: var(--panel-2);
 	border: 1px solid var(--line);
 	text-decoration: none;
-	transition: all .2s;
+	transition: all 0.2s;
 }
-.sa-subnav a:hover { color: var(--txt); border-color: var(--accent); transform: translateY(-2px); }
+
+.sa-subnav a:hover {
+	color: var(--txt);
+	border-color: var(--accent);
+	transform: translateY(-1px);
+}
+
 .sa-subnav a.is-primary-pill {
-	color: #fff8ec;
-	background: linear-gradient(120deg, #ff8a5c, #e04e2f);
+	color: var(--accent-ink);
+	background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 52%, #d97706 100%);
 	border-color: transparent;
-	box-shadow: 0 12px 28px -8px rgba(224, 78, 47, 0.55);
+	box-shadow: var(--btn-shadow);
 }
-.sa-subnav a.is-primary-pill:hover { color: #fff; transform: translateY(-2px); }
+
+:root[data-theme="light"] .sa-subnav a.is-primary-pill {
+	color: #ffffff;
+	background: linear-gradient(135deg, #0f294a 0%, #1b3b66 100%);
+}
+
+.sa-subnav a.is-primary-pill:hover {
+	transform: translateY(-1px);
+	filter: brightness(1.04);
+}
 
 .sa-datecard {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 4px;
-	padding: 18px 30px;
-	min-width: 240px;
-	border-radius: 22px;
+	justify-content: center;
+	gap: 3px;
+	padding: 16px 24px;
+	min-width: 215px;
+	border-radius: 20px;
 	background: linear-gradient(160deg, var(--panel-3), var(--panel-2));
 	border: 1px solid var(--line);
 	box-shadow: var(--shadow-sm);
 	text-align: center;
 }
-.sa-datecard__week { font-size: 0.78rem; font-weight: 800; color: var(--muted); }
-.sa-datecard__date { font-size: 1.12rem; font-weight: 900; color: var(--txt); }
-.sa-datecard__clock { font-size: 1.7rem; font-weight: 800; color: var(--accent-2); font-variant-numeric: tabular-nums; letter-spacing: .05em; }
-:root[data-theme="light"] .sa-datecard__clock { color: var(--accent-deep); }
-.sa-datecard__tz { font-size: 0.68rem; color: var(--faint); font-weight: 700; }
 
-.sa-dash__wrap { padding: 18px 26px 40px; }
-.sa-dash__sec { margin-top: 22px; }
+:root[data-theme="light"] .sa-datecard {
+	background: linear-gradient(160deg, #0f294a 0%, #16365e 100%);
+	border-color: rgba(15, 41, 74, 0.2);
+}
 
-/* ============ تیتر بخش ============ */
-.sa-dash__h2 {
-	display: flex;
-	align-items: center;
-	gap: 14px;
-	margin: 0;
-	font-size: 1.28rem;
+.sa-datecard__week {
+	font-size: 0.75rem;
+	font-weight: 800;
+	color: var(--muted);
+}
+
+.sa-datecard__date {
+	font-size: 1.04rem;
 	font-weight: 900;
 	color: var(--txt);
 }
+
+.sa-datecard__clock {
+	font-size: 1.55rem;
+	font-weight: 800;
+	color: var(--gold-bright);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.05em;
+}
+
+.sa-datecard__tz {
+	font-size: 0.68rem;
+	color: var(--faint);
+	font-weight: 700;
+}
+
+:root[data-theme="light"] .sa-datecard__week { color: rgba(255, 255, 255, 0.75); }
+:root[data-theme="light"] .sa-datecard__date { color: #ffffff; }
+:root[data-theme="light"] .sa-datecard__clock { color: #fcd34d; }
+:root[data-theme="light"] .sa-datecard__tz { color: rgba(255, 255, 255, 0.65); }
+
+/* ==========================================================================
+ * ۴) بدنه و تیتر بخش‌ها
+ * ========================================================================== */
+.sa-dash__wrap {
+	padding: clamp(12px, 2vw, 22px) clamp(12px, 2.2vw, 26px) clamp(24px, 3vw, 40px);
+}
+
+.sa-dash__sec {
+	margin-top: clamp(18px, 2.4vw, 26px);
+	scroll-margin-top: 84px;
+}
+
+.sa-dash__h2 {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	margin: 0;
+	font-size: clamp(1.04rem, 1.6vw, 1.28rem);
+	font-weight: 900;
+	color: var(--txt);
+}
+
 .sa-dash__h2::before {
 	content: '';
-	width: 10px;
-	height: 26px;
-	border-radius: 6px;
-	background: linear-gradient(180deg, #ff8a5c, #e04e2f);
-	box-shadow: 0 4px 14px -2px rgba(224, 78, 47, 0.6);
+	flex: 0 0 auto;
+	width: 7px;
+	height: 24px;
+	border-radius: 99px;
+	background: linear-gradient(180deg, #fcd34d, #d97706);
+	box-shadow: 0 4px 14px -2px rgba(245, 158, 11, 0.55);
 }
+
+:root[data-theme="light"] .sa-dash__h2::before {
+	background: linear-gradient(180deg, #f59e0b, #0f294a);
+	box-shadow: none;
+}
+
 .sa-dash__h2--inline { display: inline-flex; }
-.sa-dash__fineprint { margin: 12px 2px 0; font-size: 0.78rem; color: var(--muted); }
-.sa-dash__scope { margin: 8px 0 0; font-size: 0.82rem; color: var(--muted); }
-.sa-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
-.sa-sec-head__hint { font-size: 0.76rem; color: var(--faint); margin: 0; }
+.sa-dash__fineprint { margin: 12px 2px 0; font-size: 0.78rem; color: var(--muted); line-height: 1.8; }
+.sa-dash__scope { margin: 6px 0 0; font-size: 0.8rem; color: var(--muted); }
+
+.sa-sec-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	margin-bottom: 14px;
+}
+
+.sa-sec-head__hint {
+	font-size: 0.76rem;
+	color: var(--faint);
+	margin: 0;
+}
 
 /* ============ پنل‌ها ============ */
 .sa-panel {
 	background: var(--panel);
 	border: 1px solid var(--line);
-	border-radius: 22px;
+	border-radius: clamp(16px, 2vw, 22px);
 	box-shadow: var(--shadow);
-	padding: 18px 18px 20px;
+	padding: clamp(14px, 1.8vw, 20px);
 	position: relative;
+	min-width: 0;
 }
+
 .sa-panel__head {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 14px;
+	flex-wrap: wrap;
+	gap: 10px 14px;
 	margin-bottom: 12px;
 }
-.sa-panel__head h3 { margin: 0; font-size: 0.92rem; font-weight: 800; color: var(--txt); }
-.sa-panel__head h3 small { font-weight: 600; color: var(--muted); font-size: 0.74rem; }
+
+.sa-panel__head h3 {
+	margin: 0;
+	font-size: clamp(0.88rem, 1.2vw, 0.96rem);
+	font-weight: 800;
+	color: var(--txt);
+}
+
+.sa-panel__head h3 small {
+	font-weight: 600;
+	color: var(--muted);
+	font-size: 0.74rem;
+}
+
 .sa-panel--wide { grid-column: span 7; }
 
-/* ============ مرحلهٔ ۱/۲ و تب‌ها ============ */
-.sa-stage-sec .sa-panel--stage { padding: 16px; }
-.sa-panel__head--split { flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
+/* ==========================================================================
+ * ۵) مرحلهٔ ۱ و ۲ نقشه تعاملی
+ * ========================================================================== */
+.sa-stage-sec .sa-panel--stage {
+	padding: clamp(12px, 1.8vw, 18px);
+}
+
+.sa-panel__head--split {
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+
 .sa-stage-tabs {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 6px;
-	padding: 6px;
-	border-radius: 18px;
+	padding: 5px;
+	border-radius: 16px;
 	background: var(--panel-2);
 	border: 1px solid var(--line);
+	max-width: 100%;
 }
+
 .sa-stage-tab {
 	display: inline-flex;
 	align-items: center;
-	gap: 10px;
-	padding: 9px 16px;
+	gap: 9px;
+	min-height: 42px;
+	padding: 7px 14px;
 	border: 0;
-	border-radius: 13px;
+	border-radius: 12px;
 	background: transparent;
 	color: var(--muted);
 	font: inherit;
-	font-size: 0.82rem;
+	font-size: clamp(0.76rem, 1.05vw, 0.83rem);
 	font-weight: 800;
 	cursor: pointer;
-	transition: all .25s;
+	transition: all 0.22s;
+	text-align: start;
 }
+
 .sa-stage-tab__num {
+	flex: 0 0 auto;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 26px;
-	height: 26px;
-	border-radius: 9px;
+	width: 24px;
+	height: 24px;
+	border-radius: 8px;
 	background: var(--panel-3);
 	color: var(--muted);
-	font-size: 0.78rem;
+	font-size: 0.76rem;
 	font-weight: 900;
-	transition: all .25s;
+	transition: all 0.22s;
 }
-.sa-stage-tab.is-active {
-	background: linear-gradient(120deg, #ff8a5c, #e04e2f);
-	color: #fff8ec;
-	box-shadow: 0 12px 26px -8px rgba(224, 78, 47, 0.6);
-}
-.sa-stage-tab.is-active .sa-stage-tab__num { background: rgba(255, 255, 255, 0.24); color: #fff8ec; }
 
-.sa-stage-tools { display: flex; gap: 10px; flex-wrap: wrap; }
+.sa-stage-tab.is-active {
+	background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 55%, #d97706 100%);
+	color: #0b0f18;
+	box-shadow: var(--btn-shadow);
+}
+
+.sa-stage-tab.is-active .sa-stage-tab__num {
+	background: rgba(10, 13, 20, 0.16);
+	color: #0b0f18;
+}
+
+:root[data-theme="light"] .sa-stage-tab.is-active {
+	background: linear-gradient(135deg, #0f294a 0%, #1b3b66 100%);
+	color: #ffffff;
+}
+
+:root[data-theme="light"] .sa-stage-tab.is-active .sa-stage-tab__num {
+	background: rgba(245, 158, 11, 0.26);
+	color: #fcd34d;
+}
+
+.sa-stage-tools {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+	align-items: flex-end;
+}
+
+.sa-field {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	min-width: 0;
+}
 
 .sa-field label > span,
-.sa-field label:not(.sa-check-inline) { display: flex; flex-direction: column; gap: 4px; font-size: 0.72rem; font-weight: 800; color: var(--muted); }
+.sa-field label:not(.sa-check-inline) {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 0.72rem;
+	font-weight: 800;
+	color: var(--muted);
+}
+
 .sa-field select,
 .sa-field input[type="search"],
 .sa-field input[type="text"] {
-	min-height: 40px;
+	min-height: 42px;
 	border-radius: 12px;
 	border: 1px solid var(--line);
 	background: var(--panel-2);
 	color: var(--txt);
 	font: inherit;
 	font-size: 0.84rem;
-	padding: 0 14px;
-	min-width: 190px;
+	padding: 0 12px;
+	min-width: 175px;
+	max-width: 100%;
 }
+
 .sa-field select:focus-visible,
-.sa-field input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.sa-field--check label { flex-direction: row; align-items: center; gap: 10px; min-height: 40px; }
-.sa-field--check input { width: 18px; height: 18px; accent-color: var(--accent-deep); }
+.sa-field input:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+}
+
+.sa-field--check {
+	justify-content: flex-end;
+}
+
+.sa-field--check label {
+	flex-direction: row;
+	align-items: center;
+	gap: 9px;
+	min-height: 42px;
+	cursor: pointer;
+}
+
+.sa-field--check input {
+	width: 18px;
+	height: 18px;
+	accent-color: var(--accent);
+}
 
 .sa-stage-hint {
 	display: flex;
 	gap: 10px;
-	align-items: center;
-	margin: 14px 2px 0;
+	align-items: flex-start;
+	margin: 10px 0 0;
 	padding: 10px 14px;
 	border-radius: 14px;
-	background: linear-gradient(120deg, rgba(91, 141, 239, 0.14), rgba(167, 139, 250, 0.1));
-	border: 1px solid rgba(91, 141, 239, 0.3);
-	font-size: 0.8rem;
+	background: linear-gradient(120deg, rgba(245, 158, 11, 0.11), rgba(212, 175, 55, 0.05));
+	border: 1px solid rgba(212, 175, 55, 0.28);
+	font-size: 0.79rem;
+	line-height: 1.75;
 	color: var(--txt);
 }
-.sa-stage-hint--county { background: linear-gradient(120deg, rgba(255, 138, 92, 0.14), rgba(244, 114, 182, 0.1)); border-color: rgba(255, 138, 92, 0.32); }
+
+:root[data-theme="light"] .sa-stage-hint {
+	background: linear-gradient(120deg, rgba(15, 41, 74, 0.05), rgba(245, 158, 11, 0.08));
+	border-color: rgba(15, 41, 74, 0.14);
+}
+
 .sa-stage-hint__badge {
 	flex: 0 0 auto;
-	padding: 4px 10px;
+	padding: 3px 10px;
 	border-radius: 8px;
-	background: linear-gradient(120deg, #5b8def, #3b5bd6);
-	color: #fff;
+	background: linear-gradient(135deg, #fcd34d, #d97706);
+	color: #0b0f18;
 	font-size: 0.68rem;
 	font-weight: 900;
+	margin-top: 2px;
 }
-.sa-stage-hint--county .sa-stage-hint__badge { background: linear-gradient(120deg, #ff8a5c, #e04e2f); }
+
+:root[data-theme="light"] .sa-stage-hint__badge {
+	background: #0f294a;
+	color: #fcd34d;
+}
 
 .sa-stage-panel[hidden] { display: none; }
-.sa-stage-panel { margin-top: 14px; }
+.sa-stage-panel { margin-top: 10px; }
 
+/* ============ گرید نقشهٔ ایران + پنل سریع ============ */
 .sa-mapgrid {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) 380px;
+	grid-template-columns: minmax(0, 1.35fr) minmax(300px, 370px);
 	gap: 16px;
 	margin-top: 14px;
+	align-items: start;
 }
+
 .sa-mapbox {
 	position: relative;
+	display: flex;
+	flex-direction: column;
 	border-radius: 18px;
 	border: 1px solid var(--line);
 	background:
-		radial-gradient(120% 90% at 70% 0%, rgba(91, 141, 239, 0.16), transparent 55%),
+		radial-gradient(120% 80% at 70% 0%, rgba(245, 158, 11, 0.09), transparent 55%),
 		linear-gradient(180deg, var(--panel-2), var(--panel));
-	min-height: 430px;
 	overflow: hidden;
+	min-width: 0;
 }
-.sa-mapbox--county { min-height: 400px; }
 
-.sa-county-mapwrap { margin-top: 14px; }
-.sa-county-strip {
+:root[data-theme="light"] .sa-mapbox {
+	background:
+		radial-gradient(120% 80% at 70% 0%, rgba(15, 41, 74, 0.04), transparent 55%),
+		linear-gradient(180deg, #f8fafc, #ffffff);
+}
+
+.sa-mapbox--county {
+	min-height: 300px;
+}
+
+/* نوار HUD نقشه: روی همهٔ ابعاد خوانا و بدون پوشاندن نقشه */
+.sa-cyber-map-hud {
 	display: flex;
+	justify-content: space-between;
+	align-items: center;
 	flex-wrap: wrap;
-	gap: 8px;
-	margin-top: 12px;
-}
-
-/* ============ کادر شناسنامه ============ */
-.sa-id-frame { margin-top: 16px; }
-
-/* ============ فیلترها ============ */
-.sa-filters {
-	margin-top: 22px;
-	background: var(--panel);
-	border: 1px solid var(--line);
-	border-radius: 22px;
-	box-shadow: var(--shadow);
-	padding: 18px;
-}
-.sa-filters__head { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
-.sa-filters__row { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-end; margin-top: 12px; }
-.sa-filters__note { margin: 12px 2px 0; font-size: 0.76rem; color: var(--faint); }
-.sa-field input[type="range"] { accent-color: var(--accent-deep); height: 30px; min-width: 170px; }
-.sa-field--btn { align-self: flex-end; }
-.sa-field--grow { flex: 1 1 320px; }
-
-/* ============ دکمه‌ها ============ */
-.sa-btn {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	min-height: 42px;
-	padding: 0 18px;
-	border-radius: 13px;
-	font: inherit;
-	font-size: 0.84rem;
+	gap: 6px 12px;
+	padding: 9px 14px;
+	font-size: 0.7rem;
 	font-weight: 800;
-	cursor: pointer;
-	text-decoration: none;
-	border: 1px solid transparent;
-	transition: transform .2s, box-shadow .2s, border-color .2s;
-	white-space: nowrap;
-}
-.sa-btn:hover { transform: translateY(-2px); }
-.sa-btn--gold {
-	color: #fff8ec;
-	background: linear-gradient(120deg, #ffb020, #f59e0b 55%, #e04e2f);
-	box-shadow: 0 14px 30px -10px rgba(245, 158, 11, 0.6);
-}
-.sa-btn--ghost {
-	color: var(--txt);
+	color: var(--muted);
 	background: var(--panel-2);
-	border-color: var(--line);
+	border-bottom: 1px solid var(--line-soft);
 }
-.sa-btn--ghost:hover { border-color: var(--accent); }
-.sa-check-inline { display: inline-flex; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: 800; color: var(--txt); cursor: pointer; }
-.sa-check-inline input { accent-color: var(--accent-deep); width: 18px; height: 18px; }
 
-/* ============ کارت‌های KPI گرادیانی ============ */
-.sa-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-.sa-kpi {
-	position: relative;
-	border-radius: 20px;
-	padding: 16px 16px 14px;
-	color: #fff9ee;
-	background: linear-gradient(160deg, var(--kpi-a, #5b8def), var(--kpi-b, #3b5bd6));
-	box-shadow: var(--kpi-shadow);
-	overflow: hidden;
-	transition: transform .25s;
-}
-.sa-kpi::after {
-	content: '';
-	position: absolute;
-	width: 170px;
-	height: 170px;
-	border-radius: 50%;
-	top: -70px;
-	left: -60px;
-	background: radial-gradient(circle, rgba(255, 255, 255, 0.28), transparent 70%);
-	pointer-events: none;
-}
-.sa-kpi:hover { transform: translateY(-4px); }
-.sa-kpi--provinces { --kpi-a: #5b8def; --kpi-b: #3b5bd6; --kpi-glow: rgba(91, 141, 239, 0.5); }
-.sa-kpi--counties  { --kpi-a: #a78bfa; --kpi-b: #6d3ee0; --kpi-glow: rgba(139, 112, 255, 0.5); }
-.sa-kpi--attractions{ --kpi-a: #2dd4bf; --kpi-b: #0f766e; --kpi-glow: rgba(45, 212, 191, 0.45); }
-.sa-kpi--area      { --kpi-a: #ff8a5c; --kpi-b: #e04e2f; --kpi-glow: rgba(255, 122, 77, 0.5); }
-.sa-kpi--population{ --kpi-a: #f472b6; --kpi-b: #c2437f; --kpi-glow: rgba(244, 114, 182, 0.45); }
-
-.sa-kpi__top { display: flex; justify-content: space-between; align-items: center; }
-.sa-kpi__icon {
+.sa-cyber-map-hud__left,
+.sa-cyber-map-hud__right {
 	display: inline-flex;
+	gap: 6px;
 	align-items: center;
-	justify-content: center;
-	width: 46px;
-	height: 46px;
-	border-radius: 14px;
-	background: rgba(255, 255, 255, 0.22);
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
-.sa-kpi__icon svg { width: 24px; height: 24px; color: #fff9ee; }
-.sa-kpi__body { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; }
-.sa-kpi__value { font-size: 1.7rem; font-weight: 900; line-height: 1.15; font-variant-numeric: tabular-nums; }
-.sa-kpi__value small { font-size: 0.72rem; font-weight: 700; opacity: 0.85; }
-.sa-kpi__label { font-size: 0.8rem; font-weight: 800; opacity: 0.92; }
-.sa-kpi__share { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
-.sa-kpi__share-track {
-	flex: 1 1 auto;
-	height: 6px;
-	border-radius: 99px;
-	background: rgba(255, 255, 255, 0.28);
-	overflow: hidden;
+
+.sa-mapsvg,
+.sa-cyber-county-svg,
+.sa-cyber-svg {
+	width: 100%;
+	height: auto;
+	display: block;
+	max-height: 540px;
+	touch-action: manipulation;
 }
-.sa-kpi__share-fill { display: block; height: 100%; background: #fff; border-radius: 99px; box-shadow: 0 0 12px rgba(255, 255, 255, 0.6); }
-.sa-kpi__share-txt { font-size: 0.7rem; font-weight: 800; white-space: nowrap; opacity: 0.95; }
 
-/* اسکلت بارگذاری */
-.sa-sk { position: relative; overflow: hidden; background: var(--panel-2); border-radius: 16px; min-height: 92px; }
-.sa-kpi.sa-sk { background: var(--panel-2); }
-.sa-sk::after {
-	content: '';
-	position: absolute;
-	inset: 0;
-	background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
-	animation: sa-shimmer 1.6s infinite;
+.sa-cyber-svg-grid {
+	stroke: var(--line-soft);
+	stroke-width: 1;
 }
-@keyframes sa-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-.sa-sk--tall { min-height: 300px; }
-.sa-sk--line { min-height: 22px; }
 
-/* ============ نمودارها ============ */
-.sa-charts { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
-.sa-chart { min-height: 160px; }
-.hbar { display: grid; grid-template-columns: 170px 1fr 92px; gap: 12px; align-items: center; padding: 6px 8px; border-radius: 12px; cursor: pointer; }
-.hbar:hover, .hbar:focus-visible { background: var(--panel-2); outline: none; }
-.hbar__name { font-size: 0.8rem; font-weight: 800; color: var(--txt); }
-.hbar__track { position: relative; height: 16px; border-radius: 99px; background: var(--panel-3); overflow: hidden; }
-.hbar__fill {
-	position: absolute;
-	inset-inline-start: 0;
-	top: 0;
-	bottom: 0;
-	border-radius: 99px;
-	background: linear-gradient(90deg, #5b8def, #a78bfa);
-	box-shadow: 0 0 14px rgba(124, 140, 255, 0.5);
-}
-.hbar:nth-child(6n+2) .hbar__fill { background: linear-gradient(90deg, #2dd4bf, #5eead4); box-shadow: 0 0 14px rgba(45, 212, 191, 0.45); }
-.hbar:nth-child(6n+3) .hbar__fill { background: linear-gradient(90deg, #a78bfa, #c4b5fd); box-shadow: 0 0 14px rgba(167, 139, 250, 0.45); }
-.hbar:nth-child(6n+4) .hbar__fill { background: linear-gradient(90deg, #ff8a5c, #ffb020); box-shadow: 0 0 14px rgba(255, 138, 92, 0.45); }
-.hbar:nth-child(6n+5) .hbar__fill { background: linear-gradient(90deg, #f472b6, #f9a8d4); box-shadow: 0 0 14px rgba(244, 114, 182, 0.45); }
-.hbar:nth-child(6n+6) .hbar__fill { background: linear-gradient(90deg, #ffd166, #ffe9a8); box-shadow: 0 0 14px rgba(255, 209, 102, 0.4); }
-.hbar.is-top .hbar__fill, .hbar.is-gold .hbar__fill { background: linear-gradient(90deg, #ff8a5c, #e04e2f) !important; box-shadow: 0 0 16px rgba(224, 78, 47, 0.55) !important; }
-.hbar__val { font-size: 0.78rem; font-weight: 800; color: var(--muted); text-align: end; font-variant-numeric: tabular-nums; }
-
-/* ناحیهٔ نمودارهای SVG */
-.sa-cyber-svg { width: 100%; height: auto; display: block; }
-.sa-cyber-svg-grid { stroke: var(--line-soft); stroke-width: 1; }
-
-/* ============ نقشه ============ */
 .sa-cyber-provinces-layer path,
 .sa-cyber-counties-layer path {
-	stroke: var(--panel);
+	stroke: var(--map-stroke);
 	stroke-width: 1.1;
-	transition: filter .2s, stroke .2s;
+	transition: filter 0.2s, stroke 0.2s, opacity 0.2s;
 	cursor: pointer;
 }
+
+.sa-cyber-provinces-layer path.is-out {
+	opacity: 0.22;
+}
+
 .sa-cyber-provinces-layer path:hover,
-.sa-cyber-counties-layer path:hover { filter: brightness(1.18); }
+.sa-cyber-counties-layer path:hover {
+	filter: brightness(1.16);
+}
+
 .sa-cyber-provinces-layer path.is-sel,
 .sa-cyber-counties-layer path.is-sel {
-	stroke: var(--accent-2);
+	stroke: var(--map-sel-stroke);
 	stroke-width: 2.4;
-	filter: drop-shadow(0 0 12px rgba(255, 209, 102, 0.5));
+	filter: drop-shadow(0 0 10px var(--map-sel-glow)) brightness(1.12);
 }
-.sa-cyber-sea-fa { font-family: 'Yekan', Vazirmatn, Tahoma, sans-serif; font-size: 11px; font-weight: 800; fill: var(--sea); opacity: 0.75; }
-.sa-prov-label { pointer-events: none; }
-.sa-prov-label__fa { font-family: 'Yekan', Vazirmatn, Tahoma, sans-serif; font-size: 9px; font-weight: 800; fill: var(--txt); paint-order: stroke fill; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; }
-.sa-prov-label__dot { fill: var(--accent-2); stroke: var(--panel); stroke-width: 1.4; }
-.sa-prov-label.is-sel .sa-prov-label__fa { fill: var(--accent-2); }
-.sa-prov-label.is-sel .sa-prov-label__dot { fill: var(--accent-2); r: 4; }
-.sa-county-label { pointer-events: none; }
-.sa-county-label__en { font-family: 'Yekan', Vazirmatn, Tahoma, sans-serif; font-weight: 800; fill: var(--txt); paint-order: stroke fill; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; }
-.sa-county-label.is-sel .sa-county-label__en { fill: var(--accent-2); }
-.sa-county-label__dot { fill: var(--accent-2); stroke: var(--panel); stroke-width: 1.2; }
-.sa-county-label.is-sel .sa-county-label__dot { fill: var(--accent-2); }
 
-.sa-maplegend { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line-soft); margin-top: 10px; }
-.sa-maplegend__cap { font-size: 0.72rem; font-weight: 800; color: var(--muted); }
-.sa-maplegend__step { display: inline-flex; align-items: center; gap: 6px; font-size: 0.68rem; color: var(--muted); }
-.sa-maplegend__step .swatch { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--line); }
+.sa-cyber-sea-fa {
+	font-family: 'Yekan', Vazirmatn, Tahoma, sans-serif;
+	font-size: 11px;
+	font-weight: 800;
+	fill: var(--sea);
+	opacity: 0.8;
+}
 
+.sa-cyber-sea-labels,
+.sa-cyber-prov-labels-layer,
+.sa-cyber-county-labels-layer,
+.sa-prov-label,
+.sa-county-label {
+	pointer-events: none;
+}
+
+.sa-prov-label__fa {
+	font-family: 'Yekan', Vazirmatn, Tahoma, sans-serif;
+	font-size: 9px;
+	font-weight: 800;
+	fill: var(--txt);
+	paint-order: stroke fill;
+	stroke: var(--map-stroke);
+	stroke-width: 3px;
+	stroke-linejoin: round;
+}
+
+.sa-prov-label__dot {
+	fill: var(--gold-bright);
+	stroke: var(--map-stroke);
+	stroke-width: 1.4;
+}
+
+.sa-prov-label.is-sel .sa-prov-label__fa {
+	fill: var(--gold-bright);
+	font-size: 10px;
+}
+
+:root[data-theme="light"] .sa-prov-label.is-sel .sa-prov-label__fa {
+	fill: #b45309;
+	stroke: #ffffff;
+}
+
+.sa-prov-label.is-sel .sa-prov-label__dot {
+	fill: var(--accent);
+}
+
+.sa-county-label__en {
+	font-family: 'Yekan', Vazirmatn, Tahoma, sans-serif;
+	font-weight: 800;
+	fill: var(--txt);
+	paint-order: stroke fill;
+	stroke: var(--map-stroke);
+	stroke-width: 3px;
+	stroke-linejoin: round;
+}
+
+.sa-county-label.is-sel .sa-county-label__en {
+	fill: var(--gold-bright);
+}
+
+:root[data-theme="light"] .sa-county-label.is-sel .sa-county-label__en {
+	fill: #b45309;
+	stroke: #ffffff;
+}
+
+.sa-county-label__dot {
+	fill: var(--gold-bright);
+	stroke: var(--map-stroke);
+	stroke-width: 1.2;
+}
+
+.sa-county-label.is-sel .sa-county-label__dot {
+	fill: var(--accent);
+}
+
+.sa-maplegend {
+	display: flex;
+	align-items: center;
+	gap: 8px 12px;
+	flex-wrap: wrap;
+	padding: 10px 14px;
+	background: var(--panel-2);
+	border-top: 1px solid var(--line-soft);
+}
+
+.sa-maplegend__cap {
+	font-size: 0.72rem;
+	font-weight: 800;
+	color: var(--txt);
+}
+
+.sa-maplegend__step {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 0.7rem;
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.sa-maplegend__step .swatch {
+	width: 13px;
+	height: 13px;
+	border-radius: 4px;
+	border: 1px solid var(--line);
+}
+
+/* ============ پنل سریع استان کنار/زیر نقشه ============ */
 .sa-mapinfo {
 	border-radius: 18px;
 	border: 1px solid var(--line);
 	background: linear-gradient(165deg, var(--panel-2), var(--panel));
-	padding: 16px;
+	padding: clamp(14px, 1.8vw, 18px);
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
 	box-shadow: var(--shadow-sm);
+	min-width: 0;
 }
-.sa-mapinfo__name { margin: 0; font-size: 1.05rem; font-weight: 900; color: var(--txt); }
 
-/* نقشه HUD (نقشه/شمال/مقیاس) */
-.sa-cyber-map-hud {
-	position: absolute;
-	inset-inline: 16px;
-	bottom: 14px;
+.sa-mapinfo__name {
+	margin: 0;
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+	flex-wrap: wrap;
+	font-size: 1.08rem;
+	font-weight: 900;
+	color: var(--txt);
+}
+
+.sa-mapinfo__name small {
+	font-size: 0.76rem;
+	font-weight: 700;
+	color: var(--faint);
+}
+
+.sa-cyber-qp__head {
 	display: flex;
 	justify-content: space-between;
-	gap: 12px;
-	font-size: 0.66rem;
-	font-weight: 800;
-	color: var(--muted);
-	pointer-events: none;
-	z-index: 5;
-}
-.sa-cyber-map-hud > div {
-	padding: 6px 12px;
-	border-radius: 10px;
-	background: var(--glass);
-	backdrop-filter: blur(8px);
-	border: 1px solid var(--line);
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
 }
 
-/* ============ پنل سریع (تله‌متری استان) ============ */
-.sa-quickpanel { justify-content: flex-start; }
-.sa-cyber-qp__head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.sa-cyber-qp__head span { font-size: 1.02rem; font-weight: 900; color: var(--txt); }
-.sa-cyber-qp__head small { font-size: 0.7rem; color: var(--faint); font-weight: 800; }
-.sa-cyber-qp__code { font-size: 0.7rem; color: var(--muted); margin: 0; }
-.sa-cyber-qp__rank { font-size: 0.82rem; color: var(--txt); margin: 0; }
-.sa-cyber-qp__rank b { color: var(--accent-2); }
-.sa-cyber-qp__bars { display: flex; flex-direction: column; gap: 10px; }
-.sa-cyber-bar-item__top { display: flex; justify-content: space-between; gap: 8px; font-size: 0.72rem; color: var(--muted); margin-bottom: 5px; }
-.sa-cyber-bar-track { height: 12px; border-radius: 99px; background: var(--panel-3); overflow: hidden; position: relative; }
+.sa-cyber-qp__code {
+	font-size: 0.72rem;
+	font-weight: 800;
+	color: var(--accent);
+	margin: 0;
+}
+
+.sa-cyber-qp__rank {
+	font-size: 0.74rem;
+	font-weight: 800;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: var(--gold-soft);
+	color: var(--gold-bright);
+	margin: 0;
+}
+
+:root[data-theme="light"] .sa-cyber-qp__rank {
+	color: #0f294a;
+	background: #eef3f9;
+}
+
+.sa-cyber-qp__bars {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.sa-cyber-bar-item__top {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: 0.74rem;
+	color: var(--muted);
+	margin-bottom: 5px;
+}
+
+.sa-cyber-bar-item__top strong {
+	color: var(--txt);
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+}
+
+.sa-cyber-bar-track {
+	height: 10px;
+	border-radius: 99px;
+	background: var(--panel-3);
+	overflow: hidden;
+	position: relative;
+}
+
 .sa-cyber-bar-track span {
 	position: absolute;
 	inset-inline-start: 0;
 	top: 0;
 	bottom: 0;
 	border-radius: 99px;
-	background: linear-gradient(90deg, #ffb020, #ff7a4d);
-	box-shadow: 0 0 14px rgba(255, 138, 92, 0.5);
-	transition: width .5s;
+	background: linear-gradient(90deg, var(--bar-1-a), var(--bar-1-b));
+	transition: width 0.45s ease;
 }
-.sa-cyber-bar-item:nth-child(2) .sa-cyber-bar-track span { background: linear-gradient(90deg, #2dd4bf, #5b8def); box-shadow: 0 0 14px rgba(45, 212, 191, 0.45); }
-.sa-cyber-qp__foot { font-size: 0.68rem; color: var(--faint); margin: 2px 0 0; }
-.sa-cyber-qp__foot b { color: var(--muted); }
 
+.sa-cyber-bar-item:nth-child(2) .sa-cyber-bar-track span {
+	background: linear-gradient(90deg, var(--bar-2-a), var(--bar-2-b));
+}
+
+.sa-cyber-bar-item:nth-child(3) .sa-cyber-bar-track span {
+	background: linear-gradient(90deg, var(--bar-3-a), var(--bar-3-b));
+}
+
+.sa-cyber-qp__foot {
+	font-size: 0.72rem;
+	color: var(--faint);
+	margin: 2px 0 0;
+	line-height: 1.7;
+}
+
+.sa-qp-actions {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+/* ============ دکمه‌های اصلی و اکشن‌ها ============ */
 .sa-cyber-drill-btn,
 .sa-cyber-action-btn {
 	display: inline-flex;
+	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: 10px;
-	min-height: 48px;
+	gap: 2px;
+	min-height: 46px;
+	padding: 9px 16px;
 	border: 0;
 	border-radius: 14px;
 	cursor: pointer;
 	font: inherit;
-	width: 100%;
 	text-decoration: none;
-	transition: transform .2s, box-shadow .2s;
+	transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, filter 0.2s;
 }
-.sa-cyber-drill-btn:hover, .sa-cyber-action-btn:hover { transform: translateY(-2px); }
+
+.sa-cyber-drill-btn {
+	width: 100%;
+}
+
+.sa-cyber-action-btn {
+	flex-direction: row;
+	gap: 8px;
+	font-size: 0.82rem;
+	font-weight: 800;
+}
+
+.sa-cyber-drill-btn:hover,
+.sa-cyber-action-btn:hover,
+.sa-card-drill-btn:hover {
+	transform: translateY(-2px);
+	filter: brightness(1.04);
+}
+
 .sa-cyber-drill-btn,
 .sa-cyber-action-btn--primary,
 .sa-card-drill-btn {
-	color: #fff8ec;
-	background: linear-gradient(120deg, #ff8a5c, #e04e2f);
-	box-shadow: 0 16px 34px -10px rgba(224, 78, 47, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+	color: #0b0f18;
+	background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 55%, #d97706 100%);
+	box-shadow: var(--btn-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
-.sa-cyber-drill-btn__main { font-size: 0.9rem; font-weight: 900; }
-.sa-cyber-drill-btn__sub { font-size: 0.68rem; font-weight: 700; opacity: 0.9; }
-.sa-cyber-action-btn--ghost { background: var(--panel-3); color: var(--txt); border: 1px solid var(--line); box-shadow: none; }
-.sa-cyber-action-btn--ghost:hover { border-color: var(--accent); }
+
+:root[data-theme="light"] .sa-cyber-drill-btn,
+:root[data-theme="light"] .sa-cyber-action-btn--primary,
+:root[data-theme="light"] .sa-card-drill-btn {
+	color: #ffffff;
+	background: linear-gradient(135deg, #0f294a 0%, #1b3b66 100%);
+	box-shadow: 0 12px 24px -10px rgba(15, 41, 74, 0.45);
+}
+
+.sa-cyber-drill-btn__main {
+	font-size: 0.88rem;
+	font-weight: 900;
+}
+
+.sa-cyber-drill-btn__sub {
+	font-size: 0.7rem;
+	font-weight: 700;
+	opacity: 0.86;
+}
+
+.sa-cyber-action-btn--ghost {
+	background: var(--panel-3);
+	color: var(--txt);
+	border: 1px solid var(--line);
+	box-shadow: none;
+}
+
+.sa-cyber-action-btn--ghost:hover {
+	border-color: var(--accent);
+}
+
 .sa-card-drill-btn {
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
 	gap: 8px;
-	padding: 10px 18px;
+	min-height: 42px;
+	padding: 8px 16px;
 	border: 0;
 	border-radius: 12px;
 	cursor: pointer;
 	font: inherit;
 	font-weight: 900;
-	font-size: 0.86rem;
+	font-size: 0.82rem;
 	text-decoration: none;
-	color: #fff8ec;
 }
 
-/* ============ مرحلهٔ ۲ ============ */
+/* ============ مرحلهٔ ۲: نوار ابزار، نوار زندهٔ شهرستان، تراشه‌ها ============ */
 .sa-stage2-bar {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 14px;
+	gap: 12px;
 	flex-wrap: wrap;
-	padding: 12px 16px;
+	padding: 12px 14px;
 	border-radius: 16px;
 	background: var(--panel-2);
 	border: 1px solid var(--line);
 }
-.sa-stage2-bar__title { display: flex; flex-direction: column; gap: 2px; }
-.sa-stage2-bar__code { font-size: 0.78rem; font-weight: 800; color: var(--accent-2); }
-.sa-stage2-bar__h3 { margin: 0; font-size: 1.05rem; font-weight: 900; color: var(--txt); }
-.sa-stage2-bar__actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.sa-zoom-group { display: flex; gap: 6px; }
-.sa-zoom-btn {
-	min-height: 38px;
+
+.sa-stage2-bar__title {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.sa-stage2-bar__code {
+	font-size: 0.74rem;
+	font-weight: 800;
+	color: var(--accent);
+}
+
+.sa-stage2-bar__h3 {
+	margin: 0;
+	font-size: clamp(0.96rem, 1.4vw, 1.1rem);
+	font-weight: 900;
+	color: var(--txt);
+}
+
+.sa-stage2-bar__actions {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.sa-zoom-group {
+	display: flex;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+.sa-zoom-btn,
+.sa-back-btn {
+	min-height: 40px;
 	padding: 0 12px;
 	border-radius: 11px;
 	border: 1px solid var(--line);
 	background: var(--panel-3);
 	color: var(--txt);
 	font: inherit;
-	font-size: 0.8rem;
+	font-size: 0.78rem;
 	font-weight: 800;
 	cursor: pointer;
-	transition: all .2s;
+	transition: border-color 0.2s, background 0.2s, transform 0.15s;
 }
-.sa-zoom-btn:hover { border-color: var(--accent); }
+
+.sa-zoom-btn:hover,
+.sa-back-btn:hover {
+	border-color: var(--accent);
+}
+
 .sa-back-btn {
-	min-height: 38px;
-	padding: 0 16px;
-	border-radius: 11px;
-	border: 1px solid var(--line);
-	background: transparent;
-	color: var(--txt);
-	font: inherit;
-	font-size: 0.82rem;
-	font-weight: 800;
-	cursor: pointer;
-	transition: all .2s;
+	background: var(--panel);
 }
-.sa-back-btn:hover { border-color: var(--accent); }
+
+.sa-county-mapwrap {
+	margin-top: 12px;
+}
+
+/* نوار زندهٔ شهرستان انتخابی بلافاصله زیر نقشه (بدون پرش اسکرول!) */
+.sa-county-quickbar {
+	margin-top: 12px;
+}
+
+.sa-county-quickbar__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 10px 16px;
+	padding: 12px 16px;
+	border-radius: 16px;
+	border: 1px solid var(--accent);
+	background: linear-gradient(125deg, var(--gold-soft), var(--panel-2));
+	box-shadow: var(--shadow-sm);
+}
+
+:root[data-theme="light"] .sa-county-quickbar__inner {
+	border-color: rgba(217, 119, 6, 0.45);
+	background: linear-gradient(125deg, rgba(245, 158, 11, 0.11), #ffffff);
+}
+
+.sa-county-quickbar__info {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.sa-county-quickbar__kicker {
+	font-size: 0.68rem;
+	font-weight: 800;
+	color: var(--accent);
+}
+
+.sa-county-quickbar__title {
+	font-size: 1rem;
+	font-weight: 900;
+	color: var(--txt);
+}
+
+.sa-county-quickbar__meta {
+	font-size: 0.76rem;
+	color: var(--muted);
+}
+
+.sa-county-quickbar__actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.sa-county-strip {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 7px;
+	margin-top: 12px;
+}
 
 .sa-county-strip .sa-cyber-strip-btn {
 	display: inline-flex;
 	align-items: center;
-	gap: 8px;
-	padding: 8px 12px;
-	border-radius: 12px;
+	gap: 6px;
+	min-height: 38px;
+	padding: 6px 11px;
+	border-radius: 11px;
 	border: 1px solid var(--line);
 	background: var(--panel-2);
 	color: var(--txt);
 	font: inherit;
-	font-size: 0.78rem;
+	font-size: 0.76rem;
 	font-weight: 800;
 	cursor: pointer;
-	transition: all .2s;
+	transition: all 0.2s;
 }
-.sa-county-strip .sa-cyber-strip-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
-.sa-cyber-strip-btn__idx { color: var(--faint); font-size: 0.68rem; }
+
+.sa-county-strip .sa-cyber-strip-btn:hover {
+	border-color: var(--accent);
+	transform: translateY(-1px);
+}
+
+.sa-cyber-strip-btn__idx {
+	color: var(--faint);
+	font-size: 0.68rem;
+}
+
+.sa-cyber-strip-btn__fa {
+	font-weight: 800;
+}
+
+.sa-cyber-strip-btn__en {
+	font-size: 0.65rem;
+	color: var(--faint);
+}
+
 .sa-county-strip .sa-cyber-strip-btn.is-sel {
 	border-color: var(--accent);
-	background: linear-gradient(120deg, rgba(255, 138, 92, 0.2), rgba(224, 78, 47, 0.16));
-	box-shadow: 0 0 0 1px var(--accent) inset, 0 10px 24px -12px rgba(224, 78, 47, 0.6);
+	background: linear-gradient(120deg, rgba(245, 158, 11, 0.24), rgba(212, 175, 55, 0.14));
+	color: var(--gold-bright);
+	box-shadow: 0 0 0 1px var(--accent) inset;
 }
-.sa-cyber-strip-btn__en { font-size: 0.64rem; color: var(--faint); }
 
-/* چیپ‌های شهرستان زیر نوار */
-.sa-cyber-county-pill {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	padding: 6px 10px;
-	border-radius: 999px;
-	border: 1px dashed var(--line);
-	background: transparent;
-	color: var(--muted);
-	font: inherit;
-	font-size: 0.74rem;
-	cursor: pointer;
+:root[data-theme="light"] .sa-county-strip .sa-cyber-strip-btn.is-sel {
+	background: #0f294a;
+	border-color: #0f294a;
+	color: #fcd34d;
+	box-shadow: none;
 }
-.sa-cyber-county-pill__en { font-size: 0.62rem; color: var(--faint); }
 
-/* ============ کادر شناسنامه (idcard) ============ */
+:root[data-theme="light"] .sa-county-strip .sa-cyber-strip-btn.is-sel .sa-cyber-strip-btn__idx,
+:root[data-theme="light"] .sa-county-strip .sa-cyber-strip-btn.is-sel .sa-cyber-strip-btn__en {
+	color: rgba(255, 255, 255, 0.75);
+}
+
+/* ==========================================================================
+ * ۶) کادر شناسنامه استان و شهرستان
+ * ========================================================================== */
+.sa-id-frame {
+	margin-top: 16px;
+}
+
 .sa-cyber-idcard {
 	position: relative;
-	border-radius: 22px;
+	border-radius: clamp(16px, 2vw, 22px);
 	border: 1px solid var(--line);
-	background: linear-gradient(155deg, var(--panel-2) 0%, var(--panel) 55%);
+	background: linear-gradient(160deg, var(--panel-2) 0%, var(--panel) 60%);
 	box-shadow: var(--shadow);
-	padding: 18px;
+	padding: clamp(14px, 2vw, 20px);
 	overflow: hidden;
 }
+
 .sa-cyber-idcard::before {
 	content: '';
 	position: absolute;
 	top: 0;
 	inset-inline: 0;
-	height: 5px;
-	background: linear-gradient(90deg, #5b8def, #a78bfa, #2dd4bf, #ffd166, #ff8a5c, #f472b6);
+	height: 4px;
+	background: linear-gradient(90deg, #b45309, #f59e0b, #fcd34d, #d4af37);
 }
+
+:root[data-theme="light"] .sa-cyber-idcard::before {
+	background: linear-gradient(90deg, #0f294a, #1b3b66, #d97706, #f59e0b);
+}
+
 .sa-cyber-idcard__head {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 14px;
+	gap: 12px 16px;
 	border-bottom: 1px dashed var(--line);
 	padding-bottom: 14px;
 	margin-bottom: 14px;
 	flex-wrap: wrap;
 }
-.sa-cyber-idcard__titles { display: flex; flex-direction: column; gap: 3px; }
-.sa-cyber-idcard__h3 { margin: 0; font-size: 1.35rem; font-weight: 900; color: var(--txt); }
+
+.sa-cyber-idcard__titles {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.sa-cyber-idcard__h3 {
+	margin: 0;
+	font-size: clamp(1.08rem, 1.8vw, 1.38rem);
+	font-weight: 900;
+	color: var(--txt);
+	line-height: 1.35;
+}
+
+.sa-cyber-idcard__h3 small {
+	font-size: 0.78em;
+	font-weight: 700;
+	color: var(--muted);
+}
+
 .sa-cyber-idcard__badge {
 	display: inline-flex;
 	align-items: center;
-	height: 34px;
-	padding: 0 16px;
+	align-self: flex-start;
+	height: 30px;
+	padding: 0 13px;
 	border-radius: 999px;
-	font-size: 0.74rem;
+	font-size: 0.72rem;
 	font-weight: 900;
-	color: #fff8ec;
-	background: linear-gradient(120deg, #ff8a5c, #e04e2f);
-	box-shadow: 0 8px 20px -6px rgba(224, 78, 47, 0.6);
+	color: #0b0f18;
+	background: linear-gradient(135deg, #fcd34d, #f59e0b);
 	white-space: nowrap;
 }
-.sa-cyber-idcard__badge--county { background: linear-gradient(120deg, #a78bfa, #6d3ee0); box-shadow: 0 8px 20px -6px rgba(109, 62, 224, 0.55); }
 
-.sa-cyber-idcard__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+:root[data-theme="light"] .sa-cyber-idcard__badge {
+	color: #ffffff;
+	background: #0f294a;
+}
+
+.sa-cyber-idcard__badge--county {
+	background: linear-gradient(135deg, #d4af37, #b45309);
+	color: #ffffff;
+}
+
+:root[data-theme="light"] .sa-cyber-idcard__badge--county {
+	background: #d97706;
+	color: #ffffff;
+}
+
+.sa-cyber-idcard__actions {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+.sa-cyber-idcard__grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 10px;
+}
+
 .sa-cyber-idcard__cell {
 	background: var(--panel-2);
 	border: 1px solid var(--line-soft);
-	border-radius: 16px;
-	padding: 12px 14px;
+	border-radius: 14px;
+	padding: 11px 13px;
 	display: flex;
 	flex-direction: column;
-	gap: 3px;
+	gap: 4px;
+	min-width: 0;
 }
-.sa-cyber-idcard__cell--wide { grid-column: span 2; }
-.sa-cyber-idcard__lbl { font-size: 0.66rem; font-weight: 800; color: var(--faint); }
-.sa-cyber-idcard__val { font-size: 1rem; font-weight: 900; color: var(--txt); font-variant-numeric: tabular-nums; }
-.sa-cyber-idcard__val--en { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
+
+.sa-cyber-idcard__cell--wide {
+	grid-column: span 2;
+}
+
+.sa-cyber-idcard__lbl {
+	font-size: 0.68rem;
+	font-weight: 800;
+	color: var(--faint);
+}
+
+.sa-cyber-idcard__val {
+	font-size: 0.94rem;
+	font-weight: 900;
+	color: var(--txt);
+	font-variant-numeric: tabular-nums;
+	word-break: break-word;
+}
+
+.sa-cyber-idcard__val small {
+	font-size: 0.76rem;
+	font-weight: 700;
+	color: var(--muted);
+}
+
+.sa-cyber-idcard__val--en {
+	font-size: 0.78rem;
+	font-weight: 700;
+	color: var(--muted);
+}
 
 .sa-cyber-idcard__counties,
-.sa-cyber-idcard__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.sa-cyber-idcard__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 7px;
+	margin-top: 8px;
+}
+
 .sa-cyber-id-chip {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
-	padding: 6px 11px;
+	padding: 6px 10px;
 	border-radius: 10px;
 	background: var(--panel-3);
 	border: 1px solid var(--line-soft);
@@ -941,24 +1602,687 @@ body.sa-dash-standalone {
 	font-weight: 800;
 	color: var(--txt);
 }
-.sa-cyber-id-chip--border { background: rgba(91, 141, 239, 0.16); border-color: rgba(91, 141, 239, 0.4); color: #9db9ff; }
-:root[data-theme="light"] .sa-cyber-id-chip--border { color: #1e40af; background: rgba(91, 141, 239, 0.12); }
-.sa-cyber-id-chip--attr { background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.38); color: #7ef0dd; }
-:root[data-theme="light"] .sa-cyber-id-chip--attr { color: #0f766e; background: rgba(45, 212, 191, 0.12); }
 
-.sa-cyber-idcard__actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.sa-cyber-id-chip--border {
+	background: rgba(245, 158, 11, 0.14);
+	border-color: rgba(245, 158, 11, 0.38);
+	color: var(--gold-bright);
+}
 
-/* ============ جدول ============ */
-.sa-table-tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
-.sa-table-tools__hint { flex: 1 1 100%; margin: 0; font-size: 0.74rem; color: var(--faint); }
-.sa-table-wrap {
-	overflow: auto;
+:root[data-theme="light"] .sa-cyber-id-chip--border {
+	color: #92400e;
+	background: rgba(245, 158, 11, 0.14);
+}
+
+.sa-cyber-id-chip--attr {
+	background: rgba(52, 211, 153, 0.13);
+	border-color: rgba(52, 211, 153, 0.36);
+	color: #6ee7b7;
+}
+
+:root[data-theme="light"] .sa-cyber-id-chip--attr {
+	color: #0f766e;
+	background: rgba(15, 118, 110, 0.1);
+}
+
+.sa-cyber-county-pill,
+.sa-cyber-neighbor-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	min-height: 36px;
+	padding: 6px 11px;
+	border-radius: 10px;
+	border: 1px solid var(--line);
+	background: var(--panel-3);
+	color: var(--txt);
+	font: inherit;
+	font-size: 0.75rem;
+	font-weight: 800;
+	cursor: pointer;
+	transition: border-color 0.2s, transform 0.15s, background 0.2s;
+}
+
+.sa-cyber-county-pill:hover,
+.sa-cyber-neighbor-btn:hover {
+	border-color: var(--accent);
+	transform: translateY(-1px);
+}
+
+.sa-cyber-county-pill__fa { font-weight: 800; }
+.sa-cyber-county-pill__en { font-size: 0.65rem; color: var(--faint); }
+
+/* ==========================================================================
+ * ۷) فیلترهای سراسری
+ * ========================================================================== */
+.sa-filters {
+	margin-top: clamp(18px, 2.4vw, 24px);
+	background: var(--panel);
+	border: 1px solid var(--line);
+	border-radius: clamp(16px, 2vw, 22px);
+	box-shadow: var(--shadow);
+	padding: clamp(14px, 2vw, 20px);
+}
+
+.sa-filters__head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px 18px;
+	flex-wrap: wrap;
+}
+
+.sa-filters__row {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+	gap: 14px 16px;
+	align-items: end;
+	margin-top: 14px;
+}
+
+.sa-filters__row .sa-field select,
+.sa-filters__row .sa-field input[type="range"] {
+	width: 100%;
+	min-width: 0;
+}
+
+.sa-filters__note {
+	margin: 12px 2px 0;
+	font-size: 0.76rem;
+	color: var(--faint);
+	line-height: 1.7;
+}
+
+.sa-field input[type="range"] {
+	accent-color: var(--accent);
+	height: 30px;
+}
+
+.sa-field--btn {
+	align-self: end;
+}
+
+.sa-field--grow {
+	flex: 1 1 260px;
+	min-width: 0;
+}
+
+/* ============ دکمه‌های عمومی ============ */
+.sa-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 42px;
+	padding: 0 16px;
+	border-radius: 12px;
+	font: inherit;
+	font-size: 0.82rem;
+	font-weight: 800;
+	cursor: pointer;
+	text-decoration: none;
+	border: 1px solid transparent;
+	transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+	white-space: nowrap;
+}
+
+.sa-btn:hover {
+	transform: translateY(-1px);
+}
+
+.sa-btn--gold {
+	color: #0b0f18;
+	background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 55%, #d97706 100%);
+	box-shadow: var(--btn-shadow);
+}
+
+:root[data-theme="light"] .sa-btn--gold {
+	color: #ffffff;
+	background: linear-gradient(135deg, #0f294a 0%, #1b3b66 100%);
+}
+
+.sa-btn--ghost {
+	color: var(--txt);
+	background: var(--panel-2);
+	border-color: var(--line);
+}
+
+.sa-btn--ghost:hover {
+	border-color: var(--accent);
+}
+
+.sa-check-inline {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 40px;
+	font-size: 0.82rem;
+	font-weight: 800;
+	color: var(--txt);
+	cursor: pointer;
+}
+
+.sa-check-inline input {
+	accent-color: var(--accent);
+	width: 18px;
+	height: 18px;
+}
+
+/* ==========================================================================
+ * ۸) کارت‌های شاخص کلیدی (KPIs — لوکس تیره/طلایی + مینیمال سفید/سرمه‌ای)
+ * ========================================================================== */
+.sa-kpis {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 14px;
+}
+
+.sa-kpi {
+	position: relative;
 	border-radius: 18px;
+	padding: 16px;
+	color: var(--txt);
+	background: linear-gradient(155deg, var(--panel-3) 0%, var(--panel) 100%);
+	border: 1px solid var(--line);
+	box-shadow: var(--kpi-shadow);
+	overflow: hidden;
+	transition: transform 0.22s, border-color 0.22s;
+	min-width: 0;
+}
+
+.sa-kpi::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	inset-inline: 0;
+	height: 3px;
+	background: linear-gradient(90deg, var(--kpi-a, #fcd34d), var(--kpi-b, #d97706));
+}
+
+.sa-kpi::after {
+	content: '';
+	position: absolute;
+	width: 130px;
+	height: 130px;
+	border-radius: 50%;
+	top: -58px;
+	left: -48px;
+	background: radial-gradient(circle, var(--kpi-glow, rgba(245, 158, 11, 0.16)), transparent 70%);
+	pointer-events: none;
+}
+
+.sa-kpi:hover {
+	transform: translateY(-3px);
+	border-color: var(--accent);
+}
+
+.sa-kpi--provinces  { --kpi-a: #fcd34d; --kpi-b: #f59e0b; --kpi-glow: rgba(245, 158, 11, 0.22); }
+.sa-kpi--counties   { --kpi-a: #e5c158; --kpi-b: #b4832c; --kpi-glow: rgba(212, 175, 55, 0.20); }
+.sa-kpi--attractions{ --kpi-a: #fbbf24; --kpi-b: #d97706; --kpi-glow: rgba(251, 191, 36, 0.20); }
+.sa-kpi--area       { --kpi-a: #38bdf8; --kpi-b: #0284c7; --kpi-glow: rgba(56, 189, 248, 0.18); }
+.sa-kpi--population { --kpi-a: #f59e0b; --kpi-b: #b45309; --kpi-glow: rgba(245, 158, 11, 0.22); }
+
+:root[data-theme="light"] .sa-kpi {
+	background: #ffffff;
+	border-color: rgba(15, 41, 74, 0.13);
+}
+
+:root[data-theme="light"] .sa-kpi--provinces  { --kpi-a: #0f294a; --kpi-b: #1e4b85; --kpi-glow: rgba(15, 41, 74, 0.08); }
+:root[data-theme="light"] .sa-kpi--counties   { --kpi-a: #d97706; --kpi-b: #f59e0b; --kpi-glow: rgba(245, 158, 11, 0.12); }
+:root[data-theme="light"] .sa-kpi--attractions{ --kpi-a: #0f294a; --kpi-b: #d97706; --kpi-glow: rgba(217, 119, 6, 0.10); }
+:root[data-theme="light"] .sa-kpi--area       { --kpi-a: #1b3b66; --kpi-b: #0f294a; --kpi-glow: rgba(27, 59, 102, 0.08); }
+:root[data-theme="light"] .sa-kpi--population { --kpi-a: #f59e0b; --kpi-b: #b45309; --kpi-glow: rgba(245, 158, 11, 0.12); }
+
+.sa-kpi__top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.sa-kpi__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 42px;
+	height: 42px;
+	border-radius: 13px;
+	background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(212, 175, 55, 0.08));
+	border: 1px solid rgba(212, 175, 55, 0.28);
+	color: var(--gold-bright);
+}
+
+:root[data-theme="light"] .sa-kpi__icon {
+	background: #eef3f9;
+	border-color: rgba(15, 41, 74, 0.12);
+	color: #0f294a;
+}
+
+.sa-kpi__icon svg {
+	width: 22px;
+	height: 22px;
+}
+
+.sa-kpi__body {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	margin-top: 12px;
+}
+
+.sa-kpi__value {
+	font-size: clamp(1.22rem, 1.8vw, 1.62rem);
+	font-weight: 900;
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
+	color: var(--txt);
+	word-break: break-word;
+}
+
+.sa-kpi__value small {
+	font-size: 0.72rem;
+	font-weight: 700;
+	color: var(--muted);
+}
+
+.sa-kpi__label {
+	font-size: 0.78rem;
+	font-weight: 800;
+	color: var(--muted);
+}
+
+.sa-kpi__share {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.sa-kpi__share-track {
+	flex: 1 1 auto;
+	height: 6px;
+	border-radius: 99px;
+	background: var(--panel-4);
+	overflow: hidden;
+}
+
+.sa-kpi__share-fill {
+	display: block;
+	height: 100%;
+	background: linear-gradient(90deg, var(--kpi-a, #fcd34d), var(--kpi-b, #d97706));
+	border-radius: 99px;
+}
+
+.sa-kpi__share-txt {
+	font-size: 0.68rem;
+	font-weight: 800;
+	color: var(--faint);
+	white-space: nowrap;
+}
+
+/* اسکلت بارگذاری */
+.sa-sk {
+	position: relative;
+	overflow: hidden;
+	background: var(--panel-2);
+	border-radius: 16px;
+	min-height: 92px;
+}
+
+.sa-kpi.sa-sk {
+	background: var(--panel-2);
+}
+
+.sa-sk::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.14) 50%, transparent 80%);
+	animation: sa-shimmer 1.6s infinite;
+}
+
+@keyframes sa-shimmer {
+	from { transform: translateX(-100%); }
+	to   { transform: translateX(100%); }
+}
+
+.sa-sk--tall { min-height: 260px; }
+.sa-sk--line { min-height: 22px; }
+
+/* ==========================================================================
+ * ۹) نمودارها (۶ نمودار کاملاً واکنش‌گرا)
+ * ========================================================================== */
+.sa-charts {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.sa-charts > .sa-panel:not(.sa-panel--wide) {
+	grid-column: span 5;
+}
+
+.sa-chart {
+	min-height: 150px;
+	min-width: 0;
+}
+
+/* نمودار میله‌ای افقی */
+.hbar {
+	display: grid;
+	grid-template-columns: minmax(115px, 155px) minmax(0, 1fr) minmax(68px, 90px);
+	gap: 10px;
+	align-items: center;
+	padding: 6px 8px;
+	border-radius: 11px;
+	cursor: pointer;
+	transition: background 0.15s;
+}
+
+.hbar:hover,
+.hbar:focus-visible {
+	background: var(--panel-2);
+	outline: none;
+}
+
+.hbar__name {
+	font-size: 0.79rem;
+	font-weight: 800;
+	color: var(--txt);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.hbar__track {
+	position: relative;
+	height: 13px;
+	border-radius: 99px;
+	background: var(--panel-3);
+	overflow: hidden;
+}
+
+.hbar__fill {
+	position: absolute;
+	inset-inline-start: 0;
+	top: 0;
+	bottom: 0;
+	border-radius: 99px;
+	background: linear-gradient(90deg, var(--bar-1-a), var(--bar-1-b));
+	transition: width 0.4s ease;
+}
+
+.hbar:nth-child(3n+2) .hbar__fill {
+	background: linear-gradient(90deg, var(--bar-2-a), var(--bar-2-b));
+}
+
+.hbar:nth-child(3n+3) .hbar__fill {
+	background: linear-gradient(90deg, var(--bar-3-a), var(--bar-3-b));
+}
+
+.hbar.is-top .hbar__fill,
+.hbar.is-gold .hbar__fill {
+	background: linear-gradient(90deg, var(--bar-top-a), var(--bar-top-b)) !important;
+	box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+}
+
+.hbar__val {
+	font-size: 0.76rem;
+	font-weight: 800;
+	color: var(--muted);
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* نمودار دونات مساحت */
+.donut-wrap {
+	display: grid;
+	grid-template-columns: minmax(150px, 195px) minmax(0, 1fr);
+	gap: 16px;
+	align-items: center;
+}
+
+.donut {
+	width: 100%;
+	max-width: 195px;
+	height: auto;
+	display: block;
+	margin-inline: auto;
+}
+
+.donut__num {
+	font-family: 'Yekan', Vazirmatn, Tahoma, sans-serif;
+	font-size: 16px;
+	font-weight: 900;
+	fill: var(--txt);
+}
+
+.donut__cap {
+	font-family: 'Yekan', Vazirmatn, Tahoma, sans-serif;
+	font-size: 11px;
+	font-weight: 700;
+	fill: var(--muted);
+}
+
+.donut-legend {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.donut-legend li {
+	display: grid;
+	grid-template-columns: 12px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 10px;
+	border-radius: 10px;
+	background: var(--panel-2);
+	border: 1px solid var(--line-soft);
+	font-size: 0.76rem;
+}
+
+.donut-legend li.is-muted {
+	opacity: 0.85;
+}
+
+.donut-legend .swatch {
+	width: 12px;
+	height: 12px;
+	border-radius: 4px;
+}
+
+.donut-legend__name {
+	font-weight: 800;
+	color: var(--txt);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.donut-legend__val {
+	font-weight: 800;
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* نمودار استان‌های مرزی */
+.border-rows {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.border-row {
+	display: grid;
+	grid-template-columns: minmax(120px, 145px) 68px minmax(0, 1fr);
+	gap: 8px 12px;
+	align-items: center;
+	padding: 10px 12px;
+	border-radius: 14px;
+	background: var(--panel-2);
+	border: 1px solid var(--line-soft);
+}
+
+.border-row.is-empty {
+	opacity: 0.45;
+}
+
+.border-row__country {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.8rem;
+	font-weight: 900;
+	color: var(--txt);
+}
+
+.border-row__country .swatch {
+	width: 11px;
+	height: 11px;
+	border-radius: 4px;
+	flex: 0 0 auto;
+}
+
+.border-row__count {
+	font-size: 0.74rem;
+	font-weight: 800;
+	color: var(--muted);
+	white-space: nowrap;
+}
+
+.border-row__provs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.sa-border-prov-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 32px;
+	padding: 4px 10px;
+	border-radius: 9px;
+	border: 1px solid var(--line);
+	background: var(--panel);
+	color: var(--txt);
+	font: inherit;
+	font-size: 0.74rem;
+	font-weight: 800;
+	cursor: pointer;
+	transition: border-color 0.2s, transform 0.15s;
+}
+
+.sa-border-prov-chip:hover {
+	border-color: var(--accent);
+	transform: translateY(-1px);
+}
+
+.chip--none {
+	color: var(--faint);
+	font-size: 0.76rem;
+}
+
+/* نمودار پراکندگی (Scatter) */
+.scatter {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+.scatter .grid {
+	stroke: var(--line-soft);
+	stroke-width: 1;
+}
+
+.scatter .tick {
+	font-family: 'Yekan', Vazirmatn, Tahoma, sans-serif;
+	font-size: 10.5px;
+	fill: var(--faint);
+}
+
+.scatter .axis-label {
+	font-family: 'Yekan', Vazirmatn, Tahoma, sans-serif;
+	font-size: 11.5px;
+	font-weight: 800;
+	fill: var(--muted);
+}
+
+.scatter circle {
+	cursor: pointer;
+	stroke: var(--panel);
+	stroke-width: 1.8;
+	transition: r 0.18s, filter 0.18s;
+}
+
+.scatter circle:hover,
+.scatter circle:focus-visible {
+	filter: brightness(1.18);
+	outline: none;
+}
+
+.scatter-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 18px;
+	margin: 10px 0 0;
+	font-size: 0.75rem;
+	color: var(--muted);
+}
+
+.scatter-legend > span {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.scatter-legend .swatch {
+	width: 11px;
+	height: 11px;
+	border-radius: 50%;
+	display: inline-block;
+}
+
+/* ==========================================================================
+ * ۱۰) جدول ماتریسی ۳۱ استان (قابل اسکرول افقی نرم در موبایل)
+ * ========================================================================== */
+.sa-table-tools {
+	display: flex;
+	gap: 10px 14px;
+	align-items: center;
+	flex-wrap: wrap;
+	margin-bottom: 12px;
+}
+
+.sa-table-tools__hint {
+	flex: 1 1 100%;
+	margin: 0;
+	font-size: 0.74rem;
+	color: var(--faint);
+}
+
+.sa-table-wrap {
+	width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	border-radius: 16px;
 	border: 1px solid var(--line);
 	box-shadow: var(--shadow);
 	background: var(--panel);
 }
-.sa-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+
+.sa-table {
+	width: 100%;
+	min-width: 780px;
+	border-collapse: collapse;
+	font-size: 0.8rem;
+}
+
 .sa-table thead th {
 	position: sticky;
 	top: 0;
@@ -971,17 +2295,109 @@ body.sa-dash-standalone {
 	white-space: nowrap;
 	z-index: 2;
 }
-.sa-sort { all: unset; cursor: pointer; font: inherit; color: inherit; padding: 2px 4px; border-radius: 6px; }
+
+.sa-sort {
+	all: unset;
+	cursor: pointer;
+	font: inherit;
+	color: inherit;
+	padding: 2px 4px;
+	border-radius: 6px;
+}
+
 .sa-sort:hover { color: var(--txt); }
 .sa-sort.is-desc::after { content: ' ↓'; color: var(--accent); }
 .sa-sort.is-asc::after { content: ' ↑'; color: var(--accent); }
-.sa-table tbody td { padding: 10px; border-bottom: 1px solid var(--line-soft); color: var(--txt); font-variant-numeric: tabular-nums; }
-.sa-table tbody tr:nth-child(even) { background: var(--panel-2); }
-.sa-table tbody tr:hover { background: var(--panel-3); }
+
+.sa-table tbody td,
+.sa-table tbody th {
+	padding: 10px;
+	border-bottom: 1px solid var(--line-soft);
+	color: var(--txt);
+	font-variant-numeric: tabular-nums;
+	text-align: start;
+	vertical-align: middle;
+}
+
+.sa-table tbody tr:nth-child(even) {
+	background: var(--panel-2);
+}
+
+.sa-table tbody tr:hover {
+	background: var(--panel-3);
+}
+
+.sa-table tbody tr.is-active-row {
+	background: var(--gold-soft);
+}
+
 .sa-table-row { cursor: pointer; }
-.sa-t-actions { display: flex; gap: 8px; }
+
+.sa-t-prov strong {
+	display: block;
+	font-weight: 900;
+	color: var(--txt);
+}
+
+.sa-t-prov small {
+	font-size: 0.67rem;
+	color: var(--faint);
+	display: block;
+}
+
+.rank {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 26px;
+	height: 26px;
+	padding: 0 6px;
+	border-radius: 8px;
+	background: var(--panel-3);
+	font-size: 0.74rem;
+	font-weight: 900;
+	color: var(--muted);
+}
+
+.rank.is-medal {
+	background: linear-gradient(135deg, #fcd34d, #d97706);
+	color: #0b0f18;
+}
+
+.pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 9px;
+	border-radius: 999px;
+	font-size: 0.7rem;
+	font-weight: 800;
+	line-height: 1.5;
+}
+
+.pill--yes {
+	background: rgba(245, 158, 11, 0.16);
+	color: var(--gold-bright);
+	border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+:root[data-theme="light"] .pill--yes {
+	color: #92400e;
+	background: rgba(245, 158, 11, 0.14);
+}
+
+.pill--no {
+	background: var(--panel-3);
+	color: var(--muted);
+}
+
+.sa-t-actions {
+	display: flex;
+	gap: 6px;
+	flex-wrap: nowrap;
+}
+
 .sa-t-btn {
-	min-height: 30px;
+	min-height: 32px;
 	padding: 0 10px;
 	border-radius: 8px;
 	border: 1px solid var(--line);
@@ -991,13 +2407,35 @@ body.sa-dash-standalone {
 	font-size: 0.7rem;
 	font-weight: 800;
 	cursor: pointer;
+	white-space: nowrap;
+	transition: border-color 0.2s, background 0.2s;
 }
-.sa-t-btn--id { border-color: rgba(91, 141, 239, 0.45); color: #9db9ff; }
-:root[data-theme="light"] .sa-t-btn--id { color: #1e40af; }
-.sa-t-btn--counties { border-color: rgba(255, 138, 92, 0.45); color: #ffb59a; }
-:root[data-theme="light"] .sa-t-btn--counties { color: #c2410c; }
 
-.sa-pager { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+.sa-t-btn--id {
+	border-color: var(--line);
+	color: var(--txt);
+}
+
+.sa-t-btn--counties {
+	border-color: rgba(245, 158, 11, 0.45);
+	background: rgba(245, 158, 11, 0.12);
+	color: var(--gold-bright);
+}
+
+:root[data-theme="light"] .sa-t-btn--counties {
+	color: #ffffff;
+	background: #0f294a;
+	border-color: #0f294a;
+}
+
+.sa-pager {
+	display: flex;
+	gap: 8px;
+	justify-content: center;
+	flex-wrap: wrap;
+	margin-top: 14px;
+}
+
 .sa-pager__btn {
 	min-width: 38px;
 	height: 38px;
@@ -1009,210 +2447,429 @@ body.sa-dash-standalone {
 	font-weight: 800;
 	cursor: pointer;
 }
-.sa-pager__btn.is-active { background: linear-gradient(120deg, #ff8a5c, #e04e2f); color: #fff8ec; border-color: transparent; }
 
-/* ============ دکمه‌های مرزی (border chart) ============ */
-.sa-border-prov-chip {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	padding: 8px 12px;
-	border-radius: 12px;
-	border: 1px solid var(--line);
-	background: var(--panel-2);
-	color: var(--txt);
-	font: inherit;
-	font-size: 0.78rem;
-	font-weight: 800;
-	cursor: pointer;
-	transition: all .2s;
+.sa-pager__btn.is-active,
+.sa-pager__btn.is-current {
+	background: linear-gradient(135deg, #fcd34d, #d97706);
+	color: #0b0f18;
+	border-color: transparent;
 }
-.sa-border-prov-chip:hover { border-color: var(--accent); transform: translateY(-2px); }
-.sa-border-prov-chip i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
 
-/* ============ تولتیپ و توست ============ */
+:root[data-theme="light"] .sa-pager__btn.is-active,
+:root[data-theme="light"] .sa-pager__btn.is-current {
+	background: #0f294a;
+	color: #ffffff;
+}
+
+/* ==========================================================================
+ * ۱۱) تولتیپ، توست، حالت خالی، منابع و فوتر
+ * ========================================================================== */
 .sa-tooltip {
 	position: fixed;
 	z-index: 80;
-	max-width: 320px;
-	padding: 10px 12px;
-	border-radius: 12px;
-	background: rgba(5, 11, 20, 0.94);
-	color: #f4f0e4;
+	max-width: min(300px, calc(100vw - 20px));
+	padding: 9px 12px;
+	border-radius: 11px;
+	background: rgba(8, 11, 18, 0.95);
+	color: #fbf7ee;
 	font-size: 0.74rem;
-	line-height: 1.7;
+	line-height: 1.65;
 	pointer-events: none;
-	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-	border: 1px solid rgba(255, 255, 255, 0.12);
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+	border: 1px solid rgba(212, 175, 55, 0.35);
 }
-:root[data-theme="light"] .sa-tooltip { background: #1d2b45; color: #f8f6ec; }
+
+:root[data-theme="light"] .sa-tooltip {
+	background: #0f294a;
+	color: #ffffff;
+	border-color: rgba(245, 158, 11, 0.45);
+}
+
+@media (hover: none) {
+	.sa-tooltip {
+		display: none !important;
+	}
+}
 
 .sa-toast {
 	position: fixed;
-	bottom: 26px;
-	max-width: min(90vw, 480px);
+	bottom: 22px;
+	max-width: min(92vw, 440px);
 	right: 50%;
 	transform: translate(50%, 14px);
 	z-index: 90;
-	padding: 12px 22px;
+	padding: 11px 20px;
 	border-radius: 999px;
-	background: #1d2b45;
-	color: #f8f6ec;
-	font-size: 0.82rem;
+	background: #0f294a;
+	color: #fbf7ee;
+	font-size: 0.8rem;
 	font-weight: 800;
-	box-shadow: 0 18px 40px rgba(2, 6, 16, 0.4);
-	border: 1px solid rgba(255, 255, 255, 0.14);
+	box-shadow: 0 16px 36px rgba(2, 6, 16, 0.4);
+	border: 1px solid rgba(245, 158, 11, 0.4);
 	opacity: 0;
 	pointer-events: none;
-	transition: opacity .25s, transform .25s;
+	transition: opacity 0.25s, transform 0.25s;
+	text-align: center;
 }
+
 .sa-toast.is-on {
 	opacity: 1;
 	transform: translate(50%, 0);
 }
 
-/* ============ حالت خالی ============ */
 .sa-empty {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 12px;
-	padding: 34px 20px;
+	gap: 10px;
+	padding: 28px 16px;
 	color: var(--muted);
-	font-size: 0.86rem;
+	font-size: 0.84rem;
+	text-align: center;
 }
 
-/* ============ منابع و پاورقی ============ */
+.sa-empty__reset { margin-top: 2px; }
+
 .sa-dash__sources {
 	margin-top: 22px;
 	background: var(--panel);
 	border: 1px solid var(--line);
-	border-radius: 22px;
-	padding: 18px;
+	border-radius: clamp(16px, 2vw, 22px);
+	padding: clamp(14px, 2vw, 20px);
 	box-shadow: var(--shadow-sm);
 }
-.sa-dash__sources ul { margin: 8px 0 0; padding-inline-start: 20px; color: var(--muted); font-size: 0.8rem; line-height: 2.1; }
-.sa-dash__noscript { padding: 16px; background: rgba(255, 209, 102, 0.14); border: 1px solid rgba(255, 209, 102, 0.4); border-radius: 14px; color: var(--txt); }
+
+.sa-dash__sources ul {
+	margin: 8px 0 0;
+	padding-inline-start: 20px;
+	color: var(--muted);
+	font-size: 0.8rem;
+	line-height: 2;
+}
+
+.sa-dash__noscript {
+	padding: 14px;
+	background: rgba(245, 158, 11, 0.14);
+	border: 1px solid rgba(245, 158, 11, 0.35);
+	border-radius: 14px;
+	color: var(--txt);
+}
+
 .sa-appfoot {
 	display: flex;
 	justify-content: space-between;
-	gap: 12px;
+	align-items: center;
+	gap: 10px;
 	flex-wrap: wrap;
-	margin-top: 26px;
-	padding: 16px 6px 10px;
+	margin-top: 24px;
+	padding: 14px 4px 4px;
 	border-top: 1px solid var(--line-soft);
 	font-size: 0.74rem;
 	color: var(--faint);
 }
-.sa-appfoot a { color: var(--muted); text-decoration: none; font-weight: 800; }
-.sa-appfoot a:hover { color: var(--accent); }
 
-.sa-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.sa-appfoot a {
+	color: var(--muted);
+	text-decoration: none;
+	font-weight: 800;
+}
 
-/* ============ فوکوس و کاهش حرکت ============ */
-.sa-app :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.sa-appfoot a:hover {
+	color: var(--accent);
+}
+
+.sa-visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+}
+
+.sa-app :focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+	border-radius: 6px;
+}
 
 @media (prefers-reduced-motion: reduce) {
-	.sa-app *, .sa-app *::before, .sa-app *::after {
+	.sa-app *,
+	.sa-app *::before,
+	.sa-app *::after {
 		animation-duration: 0.001s !important;
 		animation-iteration-count: 1 !important;
 		transition-duration: 0.001s !important;
 	}
 }
 
-/* ============ اسکرول‌بار ============ */
-.sa-app ::-webkit-scrollbar { width: 10px; height: 10px; }
+.sa-app ::-webkit-scrollbar { width: 8px; height: 8px; }
 .sa-app ::-webkit-scrollbar-thumb { background: var(--panel-4); border-radius: 99px; }
 .sa-app ::-webkit-scrollbar-track { background: transparent; }
 
-/* ============ اسکیل دسکتاپ روی موبایل (JS زوم را اعمال می‌کند) ============ */
-@media (max-width: 1560px) {
-	.sa-app { width: 1560px; max-width: none; }
+/* ==========================================================================
+ * ۱۲) نقطه‌های شکست واکنش‌گرا (Tablet & Mobile — ۱۰۰٪ بومی بدون اسکیل)
+ * ========================================================================== */
+
+/* تبلت و لپ‌تاپ کوچک (≤ 1140px) */
+@media (max-width: 1140px) {
+	.sa-kpis {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.sa-mapgrid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.sa-charts {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.sa-panel--wide,
+	.sa-charts > .sa-panel:not(.sa-panel--wide) {
+		grid-column: auto;
+	}
 }
 
-/* ============ مکمل‌ها (کلاس‌های JS) ============ */
-.sa-cyber-neighbor-btn {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	padding: 8px 12px;
-	border-radius: 10px;
-	border: 1px solid rgba(91, 141, 239, 0.4);
-	background: rgba(91, 141, 239, 0.14);
-	color: #9db9ff;
-	font: inherit;
-	font-size: 0.76rem;
-	font-weight: 800;
-	cursor: pointer;
-	transition: all .2s;
-}
-:root[data-theme="light"] .sa-cyber-neighbor-btn { color: #1e40af; background: rgba(91, 141, 239, 0.1); }
-.sa-cyber-neighbor-btn:hover { border-color: #5b8def; transform: translateY(-2px); }
+/* تبلت عمودی (≤ 900px) */
+@media (max-width: 900px) {
+	.sa-hero2 {
+		grid-template-columns: minmax(0, 1fr);
+	}
 
-.sa-cyber-sea-labels { pointer-events: none; }
-.sa-cyber-prov-labels-layer,
-.sa-cyber-county-labels-layer { pointer-events: none; }
-.sa-cyber-county-svg { width: 100%; height: auto; display: block; }
-.sa-mapsvg { width: 100%; height: auto; display: block; }
-.sa-cyber-mapbox,
-.sa-cyber-map-hud--county {}
+	.sa-datecard {
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 6px 14px;
+		padding: 12px 16px;
+		min-width: 0;
+		width: 100%;
+		text-align: start;
+	}
 
-.sa-cyber-map-hud__left,
-.sa-cyber-map-hud__right { display: inline-flex; gap: 8px; align-items: center; }
+	.sa-datecard__clock {
+		font-size: 1.25rem;
+	}
 
-.sa-cyber-idcard--province::before { background: linear-gradient(90deg, #5b8def, #2dd4bf, #ffd166); }
-.sa-cyber-idcard--county::before { background: linear-gradient(90deg, #a78bfa, #f472b6, #ff8a5c); }
+	.sa-cyber-idcard__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 
-.sa-cyber-county-pill__fa { font-weight: 800; }
-.sa-cyber-strip-btn__fa { font-weight: 800; }
+	.sa-topbar {
+		gap: 10px;
+	}
 
-.sa-empty__reset { margin-top: 2px; }
-
-.sa-t-prov { font-size: 0.66rem; color: var(--faint); display: block; }
-
-/* ============================================================
- * v2.34.0 — داشبورد قاب‌شده (هدر و فوتر سایت)
- *
- * دستور مالک: داشبورد مثل بقیهٔ صفحه‌ها هدر و فوترِ سایت را داشته باشد.
- * در این حالت:
- *   • پس‌زمینهٔ تیرهٔ تمام‌صفحه به خودِ پوستهٔ داشبورد محدود می‌شود،
- *   • ارتفاع ۱۰۰vh به ارتفاع محتوایی تبدیل می‌شود (هدر بالای آن است)،
- *   • هدر/فوتر سایت روی سطح روشن می‌نشینند، نه روی تیره.
- * ============================================================ */
-body.sa-dash--framed {
-	background: var(--sa-canvas, #fff) !important;
-	color: var(--sa-ink, #1e2f47);
+	.sa-topsearch {
+		order: 3;
+		flex: 1 1 100%;
+		max-width: none;
+	}
 }
 
-body.sa-dash--framed .sa-app-viewport {
-	max-width: 100%;
-	padding-block: clamp(18px, 2.6vw, 34px);
-	padding-inline: clamp(10px, 2vw, 26px);
-	background: var(--sa-canvas, #fff);
-}
+/* موبایل (≤ 640px) */
+@media (max-width: 640px) {
+	.sa-app-viewport {
+		padding-inline: 6px;
+		padding-block: 8px;
+	}
 
-body.sa-dash--framed .sa-app {
-	min-height: 0;
-	border-radius: 22px;
-	overflow: hidden;
-	box-shadow:
-		0 2px 6px -1px rgba(16, 28, 44, .18),
-		0 18px 40px -18px rgba(16, 28, 44, .42);
-}
+	.sa-app {
+		border-radius: 14px;
+	}
 
-/* هدر و فوتر سایت روی سطح روشنِ قالب می‌مانند */
-body.sa-dash--framed .sa-topbar,
-body.sa-dash--framed .sa-appfoot {
-	/* داخل پوستهٔ تیره‌اند، پس رنگ خودشان را نگه می‌دارند */
-}
+	.sa-topbar {
+		padding: 12px;
+	}
 
-/* هدر چسبانِ سایت بالای داشبورد بماند و روی پوستهٔ تیره نیفتد */
-body.sa-dash--framed .sa-site-header {
-	position: sticky;
-	z-index: 60;
-}
+	.sa-livepill {
+		display: none;
+	}
 
-/* فوتر سایت پس از پوستهٔ داشبورد، بدون فاصلهٔ اضافی */
-body.sa-dash--framed > footer {
-	margin-block-start: 0;
+	.sa-topbar__back {
+		display: none;
+	}
+
+	.sa-theme-toggle {
+		height: 38px;
+		padding: 0 12px;
+		font-size: 0.72rem;
+	}
+
+	.sa-subnav {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		padding-bottom: 4px;
+		scrollbar-width: none;
+	}
+
+	.sa-subnav::-webkit-scrollbar {
+		display: none;
+	}
+
+	.sa-subnav a {
+		flex: 0 0 auto;
+		height: 36px;
+		padding: 0 13px;
+		font-size: 0.74rem;
+	}
+
+	.sa-stage-tabs {
+		width: 100%;
+		flex-direction: column;
+	}
+
+	.sa-stage-tab {
+		width: 100%;
+		justify-content: flex-start;
+	}
+
+	.sa-stage-tools {
+		width: 100%;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 8px;
+	}
+
+	.sa-stage-tools .sa-field select {
+		width: 100%;
+		min-width: 0;
+	}
+
+	.sa-stage2-bar {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.sa-stage2-bar__actions {
+		justify-content: space-between;
+	}
+
+	.sa-zoom-group {
+		flex: 1 1 auto;
+	}
+
+	.sa-zoom-btn {
+		flex: 1 1 auto;
+		padding: 0 8px;
+		font-size: 0.74rem;
+	}
+
+	.sa-back-btn {
+		width: 100%;
+	}
+
+	.sa-mapbox--county {
+		min-height: 240px;
+	}
+
+	.sa-county-quickbar__inner {
+		flex-direction: column;
+		align-items: stretch;
+		padding: 12px;
+	}
+
+	.sa-county-quickbar__actions {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.sa-county-quickbar__actions > * {
+		width: 100%;
+		justify-content: center;
+	}
+
+	.sa-county-strip {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		padding-bottom: 6px;
+	}
+
+	.sa-county-strip .sa-cyber-strip-btn {
+		flex: 0 0 auto;
+	}
+
+	.sa-kpis {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+	}
+
+	.sa-kpis .sa-kpi:last-child {
+		grid-column: span 2;
+	}
+
+	.sa-kpi {
+		padding: 13px;
+	}
+
+	.sa-kpi__icon {
+		width: 36px;
+		height: 36px;
+	}
+
+	.sa-kpi__icon svg {
+		width: 19px;
+		height: 19px;
+	}
+
+	.sa-cyber-idcard__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.sa-cyber-idcard__cell--wide {
+		grid-column: span 1;
+	}
+
+	.sa-cyber-idcard__actions {
+		width: 100%;
+	}
+
+	.sa-cyber-idcard__actions > * {
+		flex: 1 1 100%;
+		justify-content: center;
+	}
+
+	/* نمودار میله‌ای در موبایل: دو ردیفی و بدون بریدگی نام استان */
+	.hbar {
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-rows: auto auto;
+		gap: 5px 8px;
+		padding: 7px 6px;
+	}
+
+	.hbar__name {
+		grid-column: 1;
+		grid-row: 1;
+	}
+
+	.hbar__val {
+		grid-column: 2;
+		grid-row: 1;
+	}
+
+	.hbar__track {
+		grid-column: 1 / -1;
+		grid-row: 2;
+		height: 10px;
+	}
+
+	.donut-wrap {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.border-row {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.border-row__provs {
+		grid-column: 1 / -1;
+	}
+
+	.sa-table-tools .sa-field--grow,
+	.sa-table-tools .sa-field input[type="search"] {
+		width: 100%;
+		min-width: 0;
+	}
 }
