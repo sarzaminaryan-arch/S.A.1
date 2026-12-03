@@ -81,7 +81,8 @@ $filler = function ( $n ) {
 $sec = function ( $key, $words ) use ( $titles, $filler ) {
 	return '<!-- sa:sec:' . $key . ' --><h2>' . $titles[ $key ] . '</h2><p>' . $filler( $words ) . '</p><!-- /sa:sec:' . $key . ' -->';
 };
-$body = $sec( 'intro', 160 ) . $sec( 'map', 210 ) . $sec( 'history', 250 ) . $sec( 'people', 210 ) . $sec( 'economy', 210 ) . $sec( 'stay', 270 ) . $sec( 'modern', 420 );
+$prov_link = '<p>این شهرستان در <a href="/province/test-province/">استان آزمایشی</a> قرار دارد.</p>'; // قاعدهٔ پیوند درونی (مالک ۲ آذر ۱۴۰۵)
+$body = str_replace( '</p><!-- /sa:sec:intro -->', '</p>' . $prov_link . '<!-- /sa:sec:intro -->', $sec( 'intro', 160 ) ) . $sec( 'map', 210 ) . $sec( 'history', 250 ) . $sec( 'people', 210 ) . $sec( 'economy', 210 ) . $sec( 'stay', 270 ) . $sec( 'modern', 420 );
 
 $good = array(
 	'slug'    => 'testville',
@@ -132,6 +133,19 @@ $expect = function ( $problems, $needle, $label ) {
 $expect( $variant( function ( &$d ) {
 	$d['content_html'] = str_replace( '<!-- sa:sec:modern -->', '<!-- sa:sec:modern_x -->', $d['content_html'] );
 } ), 'بخش اجباری غایب: modern', 'a page without the research section is returned' );
+
+// internal links (owner rule ۲ آذر ۱۴۰۵): province → county → attraction and back.
+$expect( $variant( function ( &$d ) use ( $prov_link ) {
+	$d['content_html'] = str_replace( $prov_link, '<p>این شهرستان در استان آزمایشی قرار دارد.</p>', $d['content_html'] );
+} ), 'پیوند درونی', 'a body without a link to its province page is returned' );
+$internal = $variant( function ( &$d ) {
+	$d['content_html'] = str_replace( '</p><!-- /sa:sec:stay -->', ' غار آزمون را در <a href="https://sarzaminyan.ir/attraction/test-cave/">راهنمای غار</a> ببینید.</p><!-- /sa:sec:stay -->', $d['content_html'] );
+} );
+sa_ci_assert( ! preg_match( '/لینک بیرونی|پیوند درونی/', implode( ' | ', $internal ) ), 'an internal attraction link is allowed: ' . implode( ' | ', $internal ) );
+echo "ok  an internal link to a published attraction is allowed\n";
+$expect( $variant( function ( &$d ) {
+	$d['content_html'] = str_replace( '</p><!-- /sa:sec:stay -->', ' <a href="https://example.com/x">منبع بیرونی</a></p><!-- /sa:sec:stay -->', $d['content_html'] );
+} ), 'لینک بیرونی', 'an external link in the body is still returned' );
 
 $expect( $variant( function ( &$d ) use ( $titles ) {
 	$d['content_html'] = str_replace( '<h2>' . $titles['people'] . '</h2>', '<h2>مردم و زبان</h2>', $d['content_html'] );
