@@ -110,6 +110,11 @@ def main() -> int:
     fs = run(GOOD.replace('</p><!-- /sa:sec:history -->', '</p><p><a href="https://example.com/x">منبع بیرونی</a></p><!-- /sa:sec:history -->'))
     assert 'عدد ریز' in fails(fs), 'an external link in the body is still a footnote/external FAIL'
     print('ok  an external link in the body is still returned as عدد ریز')
+    assert not [x for x in run(GOOD) if x.check == 'پیوند درونی' and x.level == 'NOTE'], 'an explicit index adds no staleness NOTE'
+    fs = run(GOOD.replace(PROV_LINK, ''), links=f.load_links_index(None))
+    assert any(x.check == 'پیوند درونی' and x.level == 'NOTE' and 'رجیستری مخزن' in x.detail for x in fs), \
+        'the registry fallback is reported as a stale index: ' + ' | '.join(x.line() for x in fs if x.check == 'پیوند درونی')
+    print('ok  the old registry fallback is flagged as a stale attraction index')
 
     expect(run(GOOD.replace(MODERN, '')), 'بخش پژوهش', 'modern', 'a page without the research section is returned')
     expect(run(GOOD.replace('<!-- /sa:sec:modern -->', '')), 'ساختار', 'modern', 'an unbalanced marker pair is returned')

@@ -594,6 +594,7 @@ def load_links_index(export: dict[str, dict] | None = None) -> dict:
     `relations.city` روی شهرستانِ والد می‌نشینند.
     """
     records: dict[str, dict] = export if export is not None else {}
+    source = 'export' if records else 'registry'
     if not records:
         try:
             data = json.loads(REGISTRY_JSON.read_text(encoding='utf-8'))
@@ -614,13 +615,17 @@ def load_links_index(export: dict[str, dict] | None = None) -> dict:
                 attractions[city].append(slug)
     if not provinces:
         provinces = registry_county_provinces()
-    return {'province': provinces, 'attractions': dict(attractions)}
+    return {'province': provinces, 'attractions': dict(attractions), 'source': source}
 
 
 def check_internal_links(page: Page, findings: list[Finding], links: dict | None) -> None:
     """استان ← شهرستان ← جاذبه: در متنِ شهرستان دست‌کم یک پیوند به استان و پیوند به جاذبه‌های منتشرشده."""
     if links is None:
         return
+    if links.get('source') == 'registry':
+        findings.append(Finding('NOTE', 'پیوند درونی', 'بدنه',
+                                'فهرست جاذبه‌ها از رجیستری مخزن (۲۰۲۶-۱۱-۱۱، ۳۹ جاذبه) خوانده شد؛ سایت اکنون جاذبه‌های بیشتری دارد — '
+                                'تازه‌ترین خروجی زنده را با --live/--corpus بده تا فهرست کامل باشد'))
     body = page.html or ''
     found = [(m.group(1).lower(), m.group(2).lower()) for m in INTERNAL_LINK.finditer(body)]
     provinces_linked = {s for (kind, s) in found if kind == 'province'}
