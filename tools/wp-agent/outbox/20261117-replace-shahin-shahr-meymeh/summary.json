@@ -2,14 +2,17 @@
  {
   "id": 163,
   "slug": "shahin-shahr-meymeh",
-  "words_after": 913,
+  "words_after": 1626,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []

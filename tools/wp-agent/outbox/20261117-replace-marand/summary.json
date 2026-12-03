@@ -2,14 +2,17 @@
  {
   "id": 102,
   "slug": "marand",
-  "words_after": 918,
+  "words_after": 1645,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []

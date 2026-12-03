@@ -1,0 +1,146 @@
+{
+  "note": "موج هشتم (۱۰ شهرستان: ایرانشهر، دشتستان، بوکان، فلاورجان، مرند، البرز قزوین، مهاباد، شاهین‌شهر و میمه، جهرم، بم) — انتشار مستقیم مسیر یکم روی نامک زندهٔ دقیق با بازآزمایی ۵ نوبته.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 306,
+      "expected_slug": "iranshahr",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-iranshahr/iranshahr-306.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-iranshahr/iranshahr-306.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هشتم (مسیر یکم): جایگزینی ایرانشهر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان ایرانشهر در قلب بلوچستان از قلعه ناصری و سوزن‌دوزی ابتر تا چشمه آب گرم بزمان و نخلستان‌های دامن؛ راهنمای فرودگاه، خرمای ربی و مسیرهای درمانی."
+    },
+    {
+      "cmd": "update",
+      "id": 212,
+      "expected_slug": "dashtestan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-dashtestan/dashtestan-212.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-dashtestan/dashtestan-212.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هشتم (مسیر یکم): جایگزینی دشتستان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان دشتستان با مرکزیت برازجان از کاروانسرای مشیرالملک و کاخ هخامنشی بردک‌سیاه تا گور دختر و نخلستان‌های آب‌پخش؛ راهنمای سد دالکی، خرمای کبکاب و سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 129,
+      "expected_slug": "bukan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bukan/bukan-129.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bukan/bukan-129.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هشتم (مسیر یکم): جایگزینی بوکان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان بوکان در جنوب حوضه ارومیه از تپه باستانی مانایی قلایچی و آرامگاه حسن زیرک تا سیمینه‌رود و غار کول‌آباد؛ راهنمای فرهنگ مکریان، کلانه و بیمارستان."
+    },
+    {
+      "cmd": "update",
+      "id": 162,
+      "expected_slug": "falavarjan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-falavarjan/falavarjan-162.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-falavarjan/falavarjan-162.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هشتم (مسیر یکم): جایگزینی فلاورجان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان فلاورجان در غرب اصفهان از بقعه ایلخانی پیربکران و مسجد جامع اشترجان تا پل ورگون و غار قلعه بزی؛ راهنمای کمربندی جدید، بومگردی و مسیرهای درمانی."
+    },
+    {
+      "cmd": "update",
+      "id": 102,
+      "expected_slug": "marand",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-marand/marand-102.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-marand/marand-102.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هشتم (مسیر یکم): جایگزینی مرند با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان مرند از مسجد جامع ایلخانی و کاروانسرای پیام تا روستای پلکانی زنوزق و باغ‌های زردآلو؛ راهنمای پیست پیام، آزادراه کریدور ارس، قطار و سفال زنوز."
+    },
+    {
+      "cmd": "update",
+      "id": 354,
+      "expected_slug": "alborz-qazvin",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-alborz-qazvin/alborz-qazvin-354.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-alborz-qazvin/alborz-qazvin-354.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هشتم (مسیر یکم): جایگزینی البرز قزوین با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان البرز استان قزوین با مرکزیت الوند از شهر صنعتی البرز و شهر جدید مهرگان تا کاروانسرای شریف‌آباد و تپه پیریوسفیان؛ راهنمای تردد، آب شرب و اقامت."
+    },
+    {
+      "cmd": "update",
+      "id": 123,
+      "expected_slug": "mahabad",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-mahabad/mahabad-123.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-mahabad/mahabad-123.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هشتم (مسیر یکم): جایگزینی مهاباد با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان مهاباد در آغوش موکریان از غار آبی سهولان و تالاب کانی‌برازان تا گوردخمه فخریگاه و مسجد سرخ؛ راهنمای بازار پوشاک، سد مهاباد و اقامتگاه‌های بومگردی."
+    },
+    {
+      "cmd": "update",
+      "id": 163,
+      "expected_slug": "shahin-shahr-meymeh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-shahin-shahr-meymeh/shahin-shahr-meymeh-163.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-shahin-shahr-meymeh/shahin-shahr-meymeh-163.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هشتم (مسیر یکم): جایگزینی شاهین‌شهر و میمه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان شاهین‌شهر و میمه در شمال اصفهان از مسجد سلجوقی گز و کاروانسرای مورچه‌خورت تا تصفیه‌خانه جدید پساب؛ راهنمای دسترسی جاده‌ای، بوستان‌ها و اقامت."
+    },
+    {
+      "cmd": "update",
+      "id": 326,
+      "expected_slug": "jahrom",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-jahrom/jahrom-326.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-jahrom/jahrom-326.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هشتم (مسیر یکم): جایگزینی جهرم با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان جهرم در جنوب فارس از غار دست‌کند سنگ‌تراش و آتشکده قدمگاه تا باغ‌شهرهای مرکبات و خرمای شاهانی؛ راهنمای پروازهای فرودگاه، سد سلمان فارسی و سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 493,
+      "expected_slug": "bam",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bam/bam-493.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bam/bam-493.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هشتم (مسیر یکم): جایگزینی بم با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان بم در شرق کرمان از ارگ تاریخی بم و قنات‌های یونسکو تا ییلاق دهبکری و خودروسازی ارگ جدید؛ راهنمای محور ارگ تا ارگ، خرمای مضافتی، قطار و بومگردی."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        306,
+        212,
+        129,
+        162,
+        102,
+        354,
+        123,
+        163,
+        326,
+        493
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/iranshahr/",
+        "/city/dashtestan/",
+        "/city/bukan/",
+        "/city/falavarjan/",
+        "/city/marand/",
+        "/city/alborz-qazvin/",
+        "/city/mahabad/",
+        "/city/shahin-shahr-meymeh/",
+        "/city/jahrom/",
+        "/city/bam/"
+      ]
+    }
+  ]
+}
