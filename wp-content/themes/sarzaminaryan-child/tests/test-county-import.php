@@ -17,6 +17,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', __DIR__ . '/' );
 }
 
+// در اجرای واقعی CLI این ثابت‌ها از قبل تعریف‌اند؛ این‌جا فقط برای اجرا در محیط‌های بدون CLI.
+if ( ! defined( 'STDERR' ) ) {
+	define( 'STDERR', fopen( 'php://stderr', 'w' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+}
+
 function sa_ci_assert( $condition, $message ) {
 	if ( ! $condition ) {
 		fwrite( STDERR, "FAIL: {$message}\n" );
@@ -128,7 +133,7 @@ $expect( $variant( function ( &$d ) {
 	$d['content_html'] = str_replace( '<!-- sa:sec:modern -->', '<!-- sa:sec:modern_x -->', $d['content_html'] );
 } ), 'بخش اجباری غایب: modern', 'a page without the research section is returned' );
 
-$expect( $variant( function ( &$d ) {
+$expect( $variant( function ( &$d ) use ( $titles ) {
 	$d['content_html'] = str_replace( '<h2>' . $titles['people'] . '</h2>', '<h2>مردم و زبان</h2>', $d['content_html'] );
 } ), 'تیتر باید مو‌به‌مو', 'a free-style H2 is returned with the exact expected title' );
 
@@ -144,7 +149,7 @@ $expect( $variant( function ( &$d ) {
 	$d['content_html'] .= '<table><tr><td>x</td></tr></table>';
 } ), 'جدول · بدنه', 'a table anywhere in the body is returned' );
 
-$expect( $variant( function ( &$d ) {
+$expect( $variant( function ( &$d ) use ( $filler ) {
 	$d['content_html'] = str_replace( '<p>' . $filler( 210 ) . '</p><!-- /sa:sec:economy -->', '<p>کوتاه.</p><!-- /sa:sec:economy -->', $d['content_html'] );
 } ), 'کف واژه · بخش economy', 'a thin section is returned with its word count and floor' );
 
