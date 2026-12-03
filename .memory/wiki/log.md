@@ -1,3 +1,12 @@
+# درخواست ۶ مالک — پیوند درونی، صف موجی، تحویل ده‌تایی — ۲۰۲۶-۱۲-۰۳
+
+- ممیزی پیوند داخلی (رندر قالب + CI) انجام شد؛ قانون §۷٫۵ به تمپلیت افزوده شد (پیوند استان + پیوند جاذبه‌های منتشرشده در متن).
+- فیلتر: `URL_IN_TEXT` فقط بیرونی؛ `INTERNAL_LINK`، `check_internal_links`، `load_links_index`، `province_of` (fallback `counties.php`)؛ `run(links=)`؛ `page.relations` از رجیستری. خودآزمون: ۴ مورد تازه، ۲۴ ok.
+- درون‌ریز PHP: پیوند استان اجباری، لینک بیرونی فقط غیرهم‌میزبان؛ تست سه مورد تازه، سبز با php-wasm.
+- صف موجی: `county_waves.py` (۴۸۳/۴۹ موج/۰ تحویل)، `wave_report.py` (REPORT.md + manifest.json)، گردش‌کار `county-wave-release.yml` (Release `county-wave-wNN`)، سند `county-rewrite-waves.md`.
+- پرامپت نشست بعد، CHANGELOG ۲.۳۹.۰ و حافظه به‌روز شد. دادهٔ جمعیت ۱۳۹۵ از مخزن jalilian/iran2016census (GPL-3.0) در `tools/wp-agent/data/county-population-1395.csv`.
+- یادداشت sandbox: در ابتدای این نشست مخزن روی base (`89cb661`) بازکلون شده بود؛ با `fetch` + `reset --hard origin/arena/c4b278b7-s-a-1` بازیابی شد (بدون force-push).
+
 # درون‌ریز ZIP شهرستان — ۲۰۲۶-۱۲-۰۲
 
 - نمونهٔ درون‌ریز در قالب `inc/draft-zip-import.php` ساخته شد: فقط مدیر، nonce، ZIP شهرستان‌های موجود، بدون استخراج، پیش‌نویس جدا و ارجاع به مقصد؛ نسخهٔ قالب ۲.۳۸.۲. هیچ تغییر یا انتشار سایت زنده‌ای انجام نشده است.
