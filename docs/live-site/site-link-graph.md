@@ -1,6 +1,6 @@
 # گزارش گراف آفلاین پیوندهای داخلی و بیرونی سایت
 
-- **زمان تولید (UTC):** `2026-12-03T16:15:09Z`
+- **زمان تولید (UTC):** `2026-12-03T16:42:08Z`
 - **منبع پایه:** `google_drive/live-articles-20261202-220740.json` (`google_drive`)
 - **حالت هم‌پوشانی خروجی‌ها (`outbox_mode`):** `published`
 
@@ -9,12 +9,12 @@
 | شاخص | مقدار |
 |---|---:|
 | کل گره‌های منتشرشده (+ صفحه اصلی) | 682 |
-| یال‌های پیوند درون‌متنی (`body`) | 6114 |
-| یال‌های ساختاری قالب (`province/neighbor/recent`) | 2930 |
-| صفحات بدون پیوند ورودی درون‌متنی (`orphan_body`) | 131 |
+| یال‌های پیوند درون‌متنی (`body`) | 6038 |
+| یال‌های ساختاری قالب (`province/neighbor/recent`) | 2938 |
+| صفحات بدون پیوند ورودی درون‌متنی (`orphan_body`) | 128 |
 | صفحات بدون پیوند ورودی در کل سایت (`orphan_site`) | 72 |
-| صفحات بدون پیوند خروجی درون‌متنی (`dead_end_body`) | 151 |
-| پیوندهای داخلی شکسته در متن | 529 |
+| صفحات بدون پیوند خروجی درون‌متنی (`dead_end_body`) | 148 |
+| پیوندهای داخلی شکسته در متن | 524 |
 | پیوند به مسیرهای ریدایرکت ۳۰۱ | 10 |
 | تکرار مقصد در یک متن موج | 0 |
 | اسلاگ همسایهٔ نامعتبر (`sa_cty_neighbors`) | 72 |
@@ -35,13 +35,14 @@
 |---|---:|---:|---:|---:|---:|---:|
 | `w01` | 10 | 10 | 10 | 12.5 | 3.2 | 3.0 |
 | `w02` | 10 | 10 | 10 | 5.0 | 1.6 | 3.0 |
-| `w03` | 10 | 10 | 10 | 6.9 | 1.3 | 3.0 |
+| `w03` | 10 | 10 | 10 | 7.0 | 1.3 | 3.0 |
 | `w04` | 10 | 10 | 10 | 8.5 | 1.7 | 3.0 |
 | `w05` | 10 | 10 | 10 | 8.5 | 3.2 | 3.0 |
 | `w06` | 10 | 10 | 10 | 5.5 | 3.1 | 3.0 |
-| `w07` | 10 | 10 | 10 | 9.0 | 2.3 | 3.0 |
-| `w08` | 10 | 10 | 10 | 9.5 | 2.6 | 3.5 |
-| `w09` | 10 | 10 | 10 | 12.2 | 2.6 | 3.4 |
+| `w07` | 10 | 10 | 10 | 8.7 | 2.3 | 3.0 |
+| `w08` | 10 | 10 | 10 | 9.3 | 2.6 | 3.5 |
+| `w09` | 10 | 10 | 10 | 12.3 | 2.6 | 3.4 |
+| `w10` | 10 | 0 | 10 | 9.7 | 5.7 | 3.2 |
 
 ## ۳. ریل ۱۰ مطلب «جدیدترین‌ها» در صفحهٔ اصلی (مدل آفلاین از `modified_gmt`)
 
@@ -62,40 +63,40 @@
 
 | مسیر | نوع | ورودی متنی | ورودی کل | PageRank متنی |
 |---|---|---:|---:|---:|
-| `/province/fars/` | `province` | 45 | 46 | 0.00839 |
-| `/province/razavi-khorasan/` | `province` | 45 | 46 | 0.01742 |
-| `/city/shiraz/` | `city` | 39 | 40 | 0.00418 |
-| `/province/tehran/` | `province` | 35 | 36 | 0.01618 |
-| `/province/gilan/` | `province` | 34 | 39 | 0.01308 |
+| `/province/fars/` | `province` | 45 | 46 | 0.00838 |
+| `/province/razavi-khorasan/` | `province` | 45 | 46 | 0.01739 |
+| `/city/shiraz/` | `city` | 39 | 40 | 0.00417 |
+| `/province/tehran/` | `province` | 35 | 36 | 0.01615 |
+| `/province/gilan/` | `province` | 34 | 39 | 0.01306 |
 | `/city/kazerun/` | `city` | 34 | 36 | 0.00235 |
 | `/city/sepidan/` | `city` | 33 | 37 | 0.00236 |
 | `/city/marvdasht/` | `city` | 33 | 34 | 0.00234 |
 | `/city/fasa/` | `city` | 32 | 34 | 0.00269 |
-| `/city/pasargad/` | `city` | 31 | 33 | 0.00206 |
-| `/attraction/` | `archive` | 31 | 32 | 0.02358 |
-| `/city/` | `archive` | 31 | 32 | 0.02358 |
-| `/province/` | `archive` | 31 | 32 | 0.02358 |
-| `/city/darab/` | `city` | 30 | 35 | 0.00158 |
-| `/city/larestan/` | `city` | 30 | 35 | 0.00158 |
+| `/city/pasargad/` | `city` | 31 | 33 | 0.00205 |
+| `/attraction/` | `archive` | 31 | 32 | 0.02392 |
+| `/city/` | `archive` | 31 | 32 | 0.02392 |
+| `/province/` | `archive` | 31 | 32 | 0.02392 |
+| `/city/darab/` | `city` | 30 | 35 | 0.00157 |
+| `/city/larestan/` | `city` | 30 | 35 | 0.00157 |
 
 ## ۵. دامنه‌های بیرونی پرتکرار در خروجی‌ها
 
-- `fa.wikipedia.org`: 774
-- `maps.google.com`: 553
-- `mehrnews.com`: 186
-- `visitiran.ir`: 132
+- `fa.wikipedia.org`: 764
+- `maps.google.com`: 542
+- `mehrnews.com`: 191
+- `visitiran.ir`: 126
 - `iranicaonline.org`: 108
 - `whc.unesco.org`: 101
 - `britannica.com`: 68
 - `cgie.org.ir`: 66
-- `amar.org.ir`: 63
 - `citypopulation.de`: 61
-- `tabnak.ir`: 40
+- `amar.org.ir`: 60
+- `tabnak.ir`: 41
 - `commons.wikimedia.org`: 39
 
 ## ۶. فهرست خطاهای نیازمند رسیدگی
 
-### پیوندهای داخلی شکسته (529)
+### پیوندهای داخلی شکسته (524)
 - `{"source": "/city/tabriz/", "target": "/attraction/tabriz-historic-bazaar/", "anchor": "بازار تاریخی تبریز", "post_type": "city", "wave_id": "w01"}`
 - `{"source": "/city/tabriz/", "target": "/attraction/el-goli-tabriz/", "anchor": "ائل‌گلی تبریز", "post_type": "city", "wave_id": "w01"}`
 - `{"source": "/city/nazarabad/", "target": "/city/sojablogh/", "anchor": "ساوجبلاغ", "post_type": "city", "wave_id": "w12"}`
@@ -107,11 +108,6 @@
 - `{"source": "/city/eshtehard/", "target": "/city/talqan/", "anchor": "طالقان", "post_type": "city", "wave_id": "w37"}`
 - `{"source": "/city/taleghan/", "target": "/city/sojablogh/", "anchor": "ساوجبلاغ", "post_type": "city", "wave_id": "w43"}`
 - `{"source": "/city/taleghan/", "target": "/city/sojablogh/", "anchor": "ساوجبلاغ", "post_type": "city", "wave_id": "w43"}`
-- `{"source": "/city/dorud/", "target": "/camping-essential-checklist/", "anchor": "پیش‌بینی هواشناسی در طبیعت", "post_type": "city", "wave_id": "w10"}`
-- `{"source": "/city/dorud/", "target": "/gps-navigation-tools/", "anchor": "نقشه آفلاین و ابزار مسیریابی", "post_type": "city", "wave_id": "w10"}`
-- `{"source": "/city/dorud/", "target": "/ankle-sprain-first-aid/", "anchor": "کفش کوه‌پیمایی مناسب", "post_type": "city", "wave_id": "w10"}`
-- `{"source": "/city/dorud/", "target": "/night-wildlife-defense/", "anchor": "پرهیز از پیمایش انفرادی در مسیرهای ناشناخته", "post_type": "city", "wave_id": "w10"}`
-- `{"source": "/city/dorud/", "target": "/choosing-campsite/", "anchor": "اصول طبیعت‌گردی بدون ردپا", "post_type": "city", "wave_id": "w10"}`
 - `{"source": "/attraction/bisheh-waterfall-dorud/", "target": "/ankle-sprain-first-aid/", "anchor": "کفش مناسب پیاده‌روی", "post_type": "attraction", "wave_id": null}`
 - `{"source": "/attraction/bisheh-waterfall-dorud/", "target": "/children-outdoor-safety/", "anchor": "کمپینگ و طبیعت‌گردی با کودکان", "post_type": "attraction", "wave_id": null}`
 - `{"source": "/attraction/bisheh-waterfall-dorud/", "target": "/water-safety-children/", "anchor": "ایمنی کودکان در کنار آب", "post_type": "attraction", "wave_id": null}`
@@ -121,6 +117,11 @@
 - `{"source": "/attraction/gahar-lake-dorud/", "target": "/camping-essential-checklist/", "anchor": "اصول چیدمان صحیح کوله‌پشتی", "post_type": "attraction", "wave_id": null}`
 - `{"source": "/attraction/gahar-lake-dorud/", "target": "/camping-water-planning/", "anchor": "برنامه‌ریزی آب آشامیدنی", "post_type": "attraction", "wave_id": null}`
 - `{"source": "/attraction/gahar-lake-dorud/", "target": "/emergency-water-purification/", "anchor": "تصفیه آب در طبیعت", "post_type": "attraction", "wave_id": null}`
+- `{"source": "/attraction/gahar-lake-dorud/", "target": "/safe-food-storage-outdoor/", "anchor": "نگهداری ایمن مواد غذایی در کمپ", "post_type": "attraction", "wave_id": null}`
+- `{"source": "/attraction/gahar-lake-dorud/", "target": "/how-to-choose-camping-tent/", "anchor": "چادر کوهستان", "post_type": "attraction", "wave_id": null}`
+- `{"source": "/attraction/gahar-lake-dorud/", "target": "/sleeping-bag-guide/", "anchor": "کیسه‌خواب", "post_type": "attraction", "wave_id": null}`
+- `{"source": "/attraction/gahar-lake-dorud/", "target": "/ground-insulation-sleeping/", "anchor": "زیرانداز مناسب فصل", "post_type": "attraction", "wave_id": null}`
+- `{"source": "/attraction/gahar-lake-dorud/", "target": "/outdoor-clothing-guide/", "anchor": "لایه‌بندی لباس در طبیعت", "post_type": "attraction", "wave_id": null}`
 
 ### همسایه‌های نامعتبر (72)
 - `{"source": "/city/esfarayen/", "neighbor_slug": "bam-safiabad", "wave_id": "w16", "has_outbox_overlay": false}`

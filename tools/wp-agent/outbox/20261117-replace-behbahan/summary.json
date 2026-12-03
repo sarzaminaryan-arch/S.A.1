@@ -2,7 +2,7 @@
  {
   "id": 279,
   "slug": "behbahan",
-  "words_after": 1507,
+  "words_after": 1750,
   "sections": [
    "intro",
    "map",
@@ -11,7 +11,8 @@
    "economy",
    "stay",
    "modern",
-   "food"
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []

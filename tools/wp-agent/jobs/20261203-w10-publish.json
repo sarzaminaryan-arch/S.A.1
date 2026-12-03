@@ -1,0 +1,146 @@
+{
+  "note": "موج دهم (۱۰ شهرستان: سلماس، مریوان، شوشتر، سراوان، سرباز، میانه، بهبهان، نهاوند، پارس‌آباد، دورود) — انتشار مستقیم مسیر یکم روی نامک زندهٔ دقیق با بازآزمایی ۵ نوبته.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 135,
+      "expected_slug": "salmas",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-salmas/salmas-135.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-salmas/salmas-135.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دهم (مسیر یکم): جایگزینی سلماس با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان سلماس نخستین شهر شطرنجی ایران در آذربایجان غربی از سنگ‌نگاره ساسانی خان‌تختی و آبگرم ایستی‌سو تا آبشار خورخوره و تپه نه‌هزارساله اهرنجان."
+    },
+    {
+      "cmd": "update",
+      "id": 404,
+      "expected_slug": "marivan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-marivan/marivan-404.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-marivan/marivan-404.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دهم (مسیر یکم): جایگزینی مریوان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان مریوان نگین غرب کردستان از دریاچه آب‌شیرین زریوار و بلوطستان‌های سرشیو تا گذرگاه باشماق و جشنواره تئاتر خیابانی؛ راهنمای کمربندی و سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 288,
+      "expected_slug": "shushtar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-shushtar/shushtar-288.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-shushtar/shushtar-288.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دهم (مسیر یکم): جایگزینی شوشتر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان شوشتر از مجموعه جهانی سازه‌های آبی و بند میزان تا قلعه سلاسل، خانه مستوفی و شوادان‌های بافت کهن؛ راهنمای قطار، کلوچه شوشتری و فصل سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 307,
+      "expected_slug": "saravan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-saravan/saravan-307.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-saravan/saravan-307.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دهم (مسیر یکم): جایگزینی سراوان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان سراوان خاستگاه سفال بی‌چرخ هفت‌هزارساله کلپورگان، سنگ‌نگاره‌های مهرگان، قلعه سب و نخلستان‌های ماشکید؛ راهنمای اقامت، خرمای ربی و سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 308,
+      "expected_slug": "sarbaz",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-sarbaz/sarbaz-308.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-sarbaz/sarbaz-308.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دهم (مسیر یکم): جایگزینی سرباز با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان سرباز به مرکزیت کلات در دره سرسبز مکران با باغ‌های موز و انبه، موزه محلی و زیستگاه تمساح گاندو؛ راهنمای مسیرهای روستایی و نکات ایمنی سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 116,
+      "expected_slug": "mianeh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-mianeh/mianeh-116.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-mianeh/mianeh-116.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دهم (مسیر یکم): جایگزینی میانه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان میانه دروازه شرقی آذربایجان از پل تاریخی ۲۳ چشمه شهرچای و قلعه دختر قافلانکوه تا ییلاق‌های کندوان؛ راهنمای ایستگاه راه‌آهن، برنج محلی و سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 279,
+      "expected_slug": "behbahan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-behbahan/behbahan-279.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-behbahan/behbahan-279.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دهم (مسیر یکم): جایگزینی بهبهان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان بهبهان وارث ارجان کهن در خوزستان از دشت نرگس‌زارهای زمستانی و تنگ تکاب تا سد مارون و منطقه خائیز؛ راهنمای راسته‌بازار قدیم و نکات ایمنی."
+    },
+    {
+      "cmd": "update",
+      "id": 1925,
+      "expected_slug": "nahavand",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-nahavand/nahavand-1925.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-nahavand/nahavand-1925.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دهم (مسیر یکم): جایگزینی نهاوند با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان نهاوند شهر سیزده سراب خروشان از سراب گیان و گاماسیاب تا تپه پنج‌هزارساله گیان و خانه قاجاری صمصام؛ راهنمای گشنیز معطر و سفر به همدان."
+    },
+    {
+      "cmd": "update",
+      "id": 144,
+      "expected_slug": "parsabad",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-parsabad/parsabad-144.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-parsabad/parsabad-144.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دهم (مسیر یکم): جایگزینی پارس‌آباد با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان پارس‌آباد انبار غله آذربایجان در دشت مغان از کشت و صنعت و دریاچه شهرک غفاری تا فرودگاه مغان و ورنی‌های شاهسون؛ راهنمای بهار و پاییز سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 516,
+      "expected_slug": "dorud",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-dorud/dorud-516.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-dorud/dorud-516.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دهم (مسیر یکم): جایگزینی دورود با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان دورود پایتخت طبیعت ایران از آبشار بیشه و دریاچه گهر تا تنگه لی‌لی، دره نیگاه و تالاب ازگن؛ راهنمای قطار تهران–جنوب و نکات ایمنی اشترانکوه."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        135,
+        404,
+        288,
+        307,
+        308,
+        116,
+        279,
+        1925,
+        144,
+        516
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/salmas/",
+        "/city/marivan/",
+        "/city/shushtar/",
+        "/city/saravan/",
+        "/city/sarbaz/",
+        "/city/mianeh/",
+        "/city/behbahan/",
+        "/city/nahavand/",
+        "/city/parsabad/",
+        "/city/dorud/"
+      ]
+    }
+  ]
+}
