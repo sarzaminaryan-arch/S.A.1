@@ -1,0 +1,20 @@
+[
+ {
+  "id": 439,
+  "slug": "gorgan",
+  "words_after": 1666,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
