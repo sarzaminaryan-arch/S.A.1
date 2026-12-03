@@ -1,0 +1,47 @@
+{
+  "job": "tools/wp-agent/jobs/20261203-w02-updates.json",
+  "started_utc": "2026-12-03T03:01:52+00:00",
+  "note": "موج w02 (ده شهرستان اولویت‌دار) — انتشار مستقیم مسیر A روی نامک زندهٔ دقیق بر پایهٔ سیاست دو-مسیره ۱۴۰۵/۰۹/۱۲ با بازآزمایی ۵ نوبته (۵→۱۰→۲۰→۴۰ ثانیه) و بازگشت خودکار در خطای نهایی.",
+  "ok": false,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.39.0",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-12-03T03:01:54+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "update",
+      "slug": "rasht",
+      "error": "HTTP 404 on POST /post/453: {\"code\":\"sa_agent_no_ready_article\",\"message\":\"\\u0645\\u0642\\u0627\\u0644\\u0647\\u0654 \\u0622\\u0645\\u0627\\u062f\\u0647\\u0654 \\u0645\\u062a\\u0646\\u0627\\u0638\\u0631 \\u0628\\u0631\\u0627\\u06cc \\u0627\\u06cc\\u0646 \\u0646\\u0627\\u0645\\u06a9 \\u0648 \\u0646\\u0648\\u0639 \\u0645\\u062d\\u062a\\u0648\\u0627 \\u062f\\u0631 \\u0642\\u0627\\u0644\\u0628 \\u067e\\u06cc\\u062f\\u0627 \\u0646\\u0634\\u062f.\",\"data\":{\"status\":404}}",
+      "attempts": [
+        {
+          "attempt": 1,
+          "error": "HTTP 404 on POST /post/453: {\"code\":\"sa_agent_no_ready_article\",\"message\":\"\\u0645\\u0642\\u0627\\u0644\\u0647\\u0654 \\u0622\\u0645\\u0627\\u062f\\u0647\\u0654 \\u0645\\u062a\\u0646\\u0627\\u0638\\u0631 \\u0628\\u0631\\u0627\\u06cc \\u0627\\u06cc\\u0646 \\u0646\\u0627\\u0645\\u06a9 \\u0648 \\u0646\\u0648\\u0639 \\u0645\\u062d\\u062a\\u0648\\u0627 \\u062f\\u0631 \\u0642\\u0627\\u0644\\u0628 \\u067e\\u06cc\\u062f\\u0627 \\u0646\\u0634\\u062f.\",\"data\":{\"status\":404}}",
+          "wait_seconds": 0
+        }
+      ]
+    }
+  ],
+  "recovery": "manual reconciliation required: write outcome unknown",
+  "finished_utc": "2026-12-03T03:01:57+00:00"
+}
