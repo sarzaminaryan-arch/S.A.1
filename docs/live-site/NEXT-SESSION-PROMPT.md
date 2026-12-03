@@ -81,7 +81,7 @@ intro «{نام}؛ {توصیف کوتاه}» (≥۱۵۰) → map «شهرستا�
 - فایل‌های تولیدشده (`inc/entities-config.php`, `data/ready-guides.php`, `data-model/*`) دست‌کاری نمی‌شوند.
 - نوشتن روی سایت زنده فقط از راه پل ایجنت (پشتیبان خودکار) یا پیشخوان ورود ZIP؛ تغییر ساختاری بدون پشتیبان ممنوع.
 - خروجی ممیزی زنده: `google_drive/live-articles-*.json` (فقط با python json.load؛ ۲۲ مگابایت؛ هرگز inline نخوان).
-- PHP در sandbox نیست: تست‌های PHP را با tree-sitter از نظر نحو بسنچ و به CI بسپار؛ `python3 tools/wp-agent/test_*.py` را محلی اجرا کن.
+- PHP باینری در sandbox نیست: تست‌های standalone قالب را با `node tools/dev/php-wasm-runner.mjs tests/<test>.php` محلی اجرا کن (یک‌بار: `npm install --prefix /tmp/phpwasm @php-wasm/node`؛ STDERR/STDOUT در آن تعریف نیست و fixture رندر وردپرس فقط در CI اجرا می‌شود)؛ `python3 tools/wp-agent/test_*.py` را محلی اجرا کن؛ خروجی شکست گام‌های CI در annotationهای check-run (`gh api .../check-runs/<id>/annotations`) دیده می‌شود، لاگ خام از سندباکس در دسترس نیست.
 - اگر چیزی مبهم بود، قبل از تغییر از مالک بپرس.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
