@@ -850,6 +850,17 @@ function sa_autolink_build_targets() {
  */
 function sa_autolink_target_url( $candidate ) {
 	if ( ! empty( $candidate['term'] ) ) {
+		// v2.40.0: prefer the canonical published province post (/province/<slug>/)
+		// over the redirecting province_tax archive (/ostan/<slug>/).
+		if ( function_exists( 'sa_province_post_for_term' ) ) {
+			$province_post = sa_province_post_for_term( (int) $candidate['term'] );
+			if ( $province_post instanceof WP_Post ) {
+				$plink = get_permalink( $province_post );
+				if ( $plink ) {
+					return (string) $plink;
+				}
+			}
+		}
 		$link = get_term_link( (int) $candidate['term'], 'province_tax' );
 		return ( ! is_wp_error( $link ) && $link ) ? (string) $link : '';
 	}

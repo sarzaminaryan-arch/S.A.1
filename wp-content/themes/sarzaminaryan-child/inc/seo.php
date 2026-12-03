@@ -220,9 +220,9 @@ function sa_seo_title() {
 		}
 		$custom = get_post_meta( $id, 'sa_seo_title', true );
 		if ( $custom ) {
-			return $custom;
+			return sa_seo_dedupe_brand_title( (string) $custom, $site );
 		}
-		$name = get_the_title( $post );
+		$name = sa_seo_strip_trailing_brand( (string) get_the_title( $post ), $site );
 		if ( sa_is_entity( $post ) ) {
 			$parent = null;
 			if ( 'city' === $post->post_type ) {
@@ -243,9 +243,9 @@ function sa_seo_title() {
 			if ( $parent ) {
 				$title .= ' | ' . get_the_title( $parent );
 			}
-			return $title . ' | ' . $site;
+			return sa_seo_dedupe_brand_title( $title . ' | ' . $site, $site );
 		}
-		return $name . ' | ' . $site;
+		return sa_seo_dedupe_brand_title( $name . ' | ' . $site, $site );
 	}
 	if ( is_home() ) {
 		$blog = (int) get_option( 'page_for_posts' );
@@ -480,6 +480,9 @@ function sa_seo_canonical() {
 	if ( function_exists( 'get_query_var' ) && get_query_var( 'sa_experience_form' ) ) {
 		return home_url( '/city-contrib/' );
 	}
+	if ( function_exists( 'sa_experience_is_form_request' ) && sa_experience_is_form_request() ) {
+		return function_exists( 'sa_experience_form_url' ) ? sa_experience_form_url() : home_url( '/city-contrib/' );
+	}
 	if ( is_singular() ) {
 		$custom = get_post_meta( get_queried_object_id(), 'sa_canonical_url', true );
 		if ( $custom ) {
@@ -513,6 +516,43 @@ function sa_seo_canonical() {
 }
 
 /**
+ * Strip a trailing "| Brand" suffix so we never double-append the brand name.
+ *
+ * @param string $title Raw title.
+ * @param string $site  Brand name.
+ * @return string
+ */
+function sa_seo_strip_trailing_brand( $title, $site ) {
+	$title = trim( (string) $title );
+	$site  = trim( (string) $site );
+	if ( '' === $title || '' === $site ) {
+		return $title;
+	}
+	$quoted = preg_quote( $site, '~' );
+	return trim( (string) preg_replace( '~(?:\s*[\|\-–—]\s*' . $quoted . ')+$~u', '', $title ) );
+}
+
+/**
+ * Collapse repeated trailing "| Brand | Brand" suffixes (v2.40.0 fix for /editorial-policy/).
+ *
+ * @param string $title Computed document title.
+ * @param string $site  Brand name.
+ * @return string
+ */
+function sa_seo_dedupe_brand_title( $title, $site = '' ) {
+	$title = trim( (string) preg_replace( '/[ \t\x{00A0}]{2,}/u', ' ', (string) $title ) );
+	if ( '' === $site ) {
+		$site = sa_brand_name();
+	}
+	$site = trim( (string) $site );
+	if ( '' === $title || '' === $site ) {
+		return $title;
+	}
+	$quoted = preg_quote( $site, '~' );
+	return (string) preg_replace( '~(\s*[\|\-–—]\s*' . $quoted . '){2,}$~u', ' | ' . $site, $title );
+}
+
+/**
  * Print the title.
  *
  * @param string $title Title.
@@ -525,7 +565,8 @@ function sa_seo_document_title( $title ) {
 	$t = sa_seo_title();
 	$t = $t ? $t : $title;
 	// v2.22.73 — فاصله‌های تکراری (مثلاً در «توضیح کوتاه» تنظیمات) در عنوان یکی می‌شوند.
-	return trim( (string) preg_replace( '/[ \t\x{00A0}]{2,}/u', ' ', (string) $t ) );
+	// v2.40.0 — جلوگیری از تکرار نام برند در انتهای عنوان («| سرزمین آریان | سرزمین آریان»).
+	return sa_seo_dedupe_brand_title( (string) $t, sa_brand_name() );
 }
 add_filter( 'pre_get_document_title', 'sa_seo_document_title', 20 );
 
@@ -649,7 +690,25 @@ function sa_seo_robots( $robots ) {
 	if ( is_search() || is_attachment() || is_date() || is_404() ) {
 		$noindex = true;
 	}
-	if ( is_author() && (int) get_query_var( 'paged' ) > 1 ) {
+	if ( is_author() ) {
+		$noindex = true;
+	}
+	// v2.40.0 — فرم مشارکت «ثبت تجربه» (/city-contrib/ و پارامترهای ?city=...)
+	// صفحهٔ کاربردی/فرم است و نباید ایندکس یا تکراری شود.
+	if ( ( function_exists( 'get_query_var' ) && get_query_var( 'sa_experience_form' ) )
+		|| ( function_exists( 'sa_experience_is_form_request' ) && sa_experience_is_form_request() ) ) {
+		$noindex = true;
+	}
+	// v2.40.0 — تاکسونومی‌های کمکی و ریدایرکت‌شونده (/season/* و صفحه‌بندی آن، بودجه، مدت، /ostan/*)
+	// نباید ایندکس شوند (حذف ۵۹ صفحهٔ Index Bloat فصل‌ها از ایندکس گوگل).
+	if ( function_exists( 'is_tax' ) && is_tax( array( 'travel_season', 'travel_budget', 'travel_duration', 'province_tax' ) ) ) {
+		$noindex = true;
+	}
+	// v2.40.0 — دستهٔ پیش‌فرض بی‌نام و اسلاگ تکراری natural در attraction_type.
+	if ( function_exists( 'is_category' ) && is_category( array( 'uncategorized', 'دستهبندی-نشده' ) ) ) {
+		$noindex = true;
+	}
+	if ( function_exists( 'is_tax' ) && is_tax( 'attraction_type', 'natural' ) ) {
 		$noindex = true;
 	}
 	// v2.22.50: آرشیوِ خالیِ موجودیت‌ها (سوغات/غذای محلی/مسیر سفر تا وقتی نوشته‌ای
@@ -699,13 +758,36 @@ function sa_seo_robots( $robots ) {
 add_filter( 'wp_robots', 'sa_seo_robots', 20 );
 
 /**
- * Sitemaps: drop thin helper taxonomies and users.
+ * Sitemaps: drop thin helper taxonomies, redirecting province_tax (/ostan/*), retired empty CPTs and users.
+ *
+ * v2.40.0: removing `province_tax` eliminates all 31 redirecting /ostan/* URLs from /wp-sitemap.xml.
  */
 add_filter(
 	'wp_sitemaps_taxonomies',
 	function ( $taxonomies ) {
-		unset( $taxonomies['travel_season'], $taxonomies['travel_budget'], $taxonomies['travel_duration'], $taxonomies['post_tag'] );
+		unset(
+			$taxonomies['province_tax'],
+			$taxonomies['travel_season'],
+			$taxonomies['travel_budget'],
+			$taxonomies['travel_duration'],
+			$taxonomies['post_tag']
+		);
 		return $taxonomies;
+	}
+);
+add_filter(
+	'wp_sitemaps_post_types',
+	function ( $post_types ) {
+		// v2.40.0 — بخش‌های حذف‌شده/خالی (سوغات، غذای محلی، مسیر سفر) و نوشته‌های خالی در سایت‌مپ نمی‌آیند.
+		foreach ( array( 'souvenir', 'local_food', 'travel_route', 'post' ) as $retired_pt ) {
+			if ( ! isset( $post_types[ $retired_pt ] ) ) {
+				continue;
+			}
+			if ( ! function_exists( 'sa_type_has_published' ) || ! sa_type_has_published( $retired_pt ) ) {
+				unset( $post_types[ $retired_pt ] );
+			}
+		}
+		return $post_types;
 	}
 );
 add_filter(
@@ -716,6 +798,126 @@ add_filter(
 	10,
 	2
 );
+
+/**
+ * v2.40.0: exclude deleted/utility/noindex pages from wp-sitemap-posts-page-1.xml.
+ *
+ * /blog/ was removed by the owner; /city-contrib/ (and aliases) is a non-indexable
+ * form page; /policy/ is an obsolete draft stub superseded by /editorial-policy/.
+ * /dashboard/ is intentionally kept untouched per owner instruction.
+ *
+ * @param array  $args      Query args.
+ * @param string $post_type Post type.
+ * @return array
+ */
+function sa_seo_sitemap_exclude_utility_pages( $args, $post_type ) {
+	if ( 'page' !== (string) $post_type ) {
+		return $args;
+	}
+	$exclude = array();
+	$slugs   = array( 'blog', 'city-contrib', 'contribute', 'submit-experience', 'policy', 'sample-page', 'برگه-نمونه' );
+	if ( function_exists( 'get_page_by_path' ) ) {
+		foreach ( $slugs as $slug ) {
+			$page = get_page_by_path( $slug, OBJECT, 'page' );
+			if ( $page && isset( $page->ID ) ) {
+				$exclude[] = (int) $page->ID;
+			}
+		}
+	}
+	if ( function_exists( 'get_posts' ) ) {
+		$noindex_pages = get_posts(
+			array(
+				'post_type'      => 'page',
+				'post_status'    => 'publish',
+				'posts_per_page' => 200,
+				'fields'         => 'ids',
+				'meta_key'       => 'sa_noindex',
+				'meta_value'     => '1',
+				'no_found_rows'  => true,
+			)
+		);
+		foreach ( (array) $noindex_pages as $pid ) {
+			$exclude[] = (int) $pid;
+		}
+	}
+	$exclude = array_values( array_unique( array_filter( $exclude ) ) );
+	if ( $exclude ) {
+		$args['post__not_in'] = array_merge( isset( $args['post__not_in'] ) ? (array) $args['post__not_in'] : array(), $exclude );
+	}
+	return $args;
+}
+add_filter( 'wp_sitemaps_posts_query_args', 'sa_seo_sitemap_exclude_utility_pages', 12, 2 );
+
+/**
+ * v2.40.0: exclude uncategorized, unused legacy categories and duplicate attraction_type terms from taxonomy sitemaps.
+ *
+ * @param array  $args     Query args.
+ * @param string $taxonomy Taxonomy name.
+ * @return array
+ */
+function sa_seo_sitemap_exclude_junk_terms( $args, $taxonomy ) {
+	$exclude_slugs = array();
+	if ( 'category' === (string) $taxonomy ) {
+		$exclude_slugs = array( 'uncategorized', 'دستهبندی-نشده', 'travel-guide', 'tourism-news', 'culture', 'travel-tips' );
+	} elseif ( 'attraction_type' === (string) $taxonomy ) {
+		// Duplicate slug: canonical term is `nature`.
+		$exclude_slugs = array( 'natural' );
+	}
+	if ( ! $exclude_slugs || ! function_exists( 'get_term_by' ) ) {
+		return $args;
+	}
+	$exclude_ids = array();
+	foreach ( $exclude_slugs as $slug ) {
+		$term = get_term_by( 'slug', $slug, (string) $taxonomy );
+		if ( $term && isset( $term->term_id ) ) {
+			$exclude_ids[] = (int) $term->term_id;
+		}
+	}
+	if ( $exclude_ids ) {
+		$existing        = isset( $args['exclude'] ) ? (array) $args['exclude'] : array();
+		$args['exclude'] = array_values( array_unique( array_merge( $existing, $exclude_ids ) ) );
+	}
+	return $args;
+}
+add_filter( 'wp_sitemaps_taxonomies_query_args', 'sa_seo_sitemap_exclude_junk_terms', 15, 2 );
+
+/**
+ * v2.40.0: never emit invalid/negative XML sitemap <lastmod> timestamps (e.g. -0001-11-30 from 0000-00-00 DB dates).
+ *
+ * @param array   $entry     Sitemap entry.
+ * @param WP_Post $post      Post object.
+ * @param string  $post_type Post type.
+ * @return array
+ */
+function sa_seo_sitemap_sanitize_lastmod( $entry, $post, $post_type ) {
+	unset( $post_type );
+	if ( ! is_array( $entry ) || ! isset( $entry['lastmod'] ) ) {
+		return $entry;
+	}
+	$lm = trim( (string) $entry['lastmod'] );
+	if ( '' !== $lm && 0 !== strpos( $lm, '-' ) && 0 !== strpos( $lm, '0000' ) ) {
+		return $entry;
+	}
+	$fallback = '';
+	if ( is_object( $post ) ) {
+		foreach ( array( 'post_modified_gmt', 'post_date_gmt', 'post_modified', 'post_date' ) as $field ) {
+			if ( ! empty( $post->$field ) && 0 !== strpos( (string) $post->$field, '0000-00-00' ) ) {
+				$ts = strtotime( (string) $post->$field . ' UTC' );
+				if ( $ts && $ts > 946684800 ) { // > 2000-01-01
+					$fallback = gmdate( DATE_W3C, $ts );
+					break;
+				}
+			}
+		}
+	}
+	if ( '' !== $fallback ) {
+		$entry['lastmod'] = $fallback;
+	} else {
+		unset( $entry['lastmod'] );
+	}
+	return $entry;
+}
+add_filter( 'wp_sitemaps_posts_entry', 'sa_seo_sitemap_sanitize_lastmod', 20, 3 );
 
 /**
  * Phase 7 §5: exclude thin county pages from sitemap

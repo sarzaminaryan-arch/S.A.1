@@ -107,9 +107,44 @@
 	}
 
 	/* ------------------------------------------------------------------ */
-	/* Experience dialog                                                   */
+	/* Experience dialog + crawl-free /city-contrib/ navigation (v2.40.0)  */
 	/* ------------------------------------------------------------------ */
 	function initExperienceModal() {
+		// Navigate to /city-contrib/ via button without emitting crawlable <a href="...?city=..."> links.
+		$$('[data-sa-contrib-go]').forEach(function (button) {
+			button.addEventListener('click', function (event) {
+				event.preventDefault();
+				var targetUrl = button.getAttribute('data-sa-contrib-go');
+				var placeName = button.getAttribute('data-sa-contrib-place') || '';
+				try {
+					if (placeName) {
+						window.sessionStorage.setItem('sa_exp_place', placeName);
+					} else {
+						window.sessionStorage.removeItem('sa_exp_place');
+					}
+				} catch (err) {
+					// Private mode / storage disabled.
+				}
+				if (targetUrl) {
+					window.location.assign(targetUrl);
+				}
+			});
+		});
+
+		// Pre-fill the place field on /city-contrib/ from sessionStorage (zero ?city= URLs).
+		var placeInput = $('#sa_exp_place');
+		if (placeInput && !placeInput.value) {
+			try {
+				var savedPlace = window.sessionStorage.getItem('sa_exp_place');
+				if (savedPlace) {
+					placeInput.value = savedPlace;
+					window.sessionStorage.removeItem('sa_exp_place');
+				}
+			} catch (err) {
+				// Ignore storage restrictions.
+			}
+		}
+
 		var modal = $('[data-sa-experience-modal]');
 		if (!modal) {
 			return;

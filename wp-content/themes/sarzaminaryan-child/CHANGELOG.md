@@ -1,3 +1,34 @@
+## 2.40.0 — پاک‌سازی جامع سئو فنی بر اساس ممیزی سرچ‌کنسول (۱۲ آذر ۱۴۰۵ / ۳ دسامبر ۲۰۲۶)
+
+**دستور مالک (۱۲ آذر ۱۴۰۵):** پاک‌سازی کامل خطاها و نشانی‌های زائد سرچ‌کنسول از ریشه، حذف کامل
+`/blog/` و دسته‌بندی‌ها/بخش‌های بلااستفاده (`souvenir`، `local_food`، `travel_route`، `uncategorized`)،
+توقف تولید لینک‌های مشارکت (`/city-contrib/?city=...`) در سایت و سایت‌مپ، بدون دست‌زدن به مقالات
+شهرستان‌ها و `/dashboard/`.
+
+### ۱. بهداشت سایت‌مپ، ربات‌ها و عنوان‌ها (`inc/seo.php`)
+- حذف `province_tax` از `wp_sitemaps_taxonomies` (رفع ۳۱ خطای `/ostan/*/` در `/wp-sitemap.xml`).
+- حذف CPTهای خالی/بازنشسته (`souvenir`، `local_food`، `travel_route`، `post`) از `wp_sitemaps_post_types`.
+- حذف برگه‌های کاربردی/حذف‌شده (`blog`، `city-contrib`، `contribute`، `submit-experience`، `policy` و برگه‌های `sa_noindex=1`) از `wp-sitemap-posts-page-1.xml` (بدون دست‌زدن به `/dashboard/`).
+- حذف دسته‌های `uncategorized` (`دستهبندی-نشده`) و دسته‌های قدیمی وبلاگ از سایت‌مپ دسته‌بندی‌ها و حذف `natural` تکراری از `attraction_type`.
+- محافظ `sa_seo_sitemap_sanitize_lastmod()` برای اصلاح خودکار تاریخ‌های خراب `-0001-11-30` (رفع خطای ۱۷ جاذبهٔ تهران).
+- افزودن `noindex, follow` برای `/city-contrib/`، تاکسونومی‌های کمکی (`travel_season`، `travel_budget`، `travel_duration`، `province_tax`)، `uncategorized`، `attraction_type=natural` و تمام آرشیوهای نویسنده (`is_author`).
+- رفع تکرار برند در عنوان صفحه (`| سرزمین آریان | سرزمین آریان` روی `/editorial-policy/`).
+
+### ۲. توقف تولید لینک‌های خزشی مشارکت (`experience-modal.php`, `footer.php`, `front-page.php`, `assets/js/sa-2026.js`)
+- حذف کامل `<a href="/city-contrib/?city=...">` و جایگزینی با دکمه‌های تعاملی `data-sa-contrib-go` و انتقال نام مکان از طریق `sessionStorage` به `#sa_exp_place` — تجربهٔ کاربری یکسان برای کاربر، صفر لینک تکراری برای گوگل‌بات.
+
+### ۳. حذف لینک‌های مرده/زائد و بخش‌های بلااستفاده (`inc/template-tags.php`, `inc/internal-links.php`, `inc/design-2026.php`, `inc/guide-hub.php`, `inc/post-types.php`, `inc/taxonomies.php`, `single-city.php`)
+- رندر `travel_season`، `travel_budget` و `travel_duration` به‌صورت متن ساده به‌جای لینک `/season/*` در `sa_entity_facts()`.
+- اولویت‌دهی لینک خودکار استان به `/province/<slug>/` به‌جای `/ostan/<slug>/` در `sa_autolink_target_url()`.
+- اصلاح مسیرهای fallback ناوبری و فوتر از `/provinces/`، `/cities/`، `/attractions/` به آرشیوهای مفرد کانونی.
+- ریدایرکت ۳۰۱ آرشیوهای خالی بازنشسته (`/souvenir/`، `/food/`، `/route/`) به `/attraction/` و دسته‌های `uncategorized` / خالی وبلاگ به `/travel-guide/`.
+- توقف ساخت خودکار دسته‌های قدیمی وبلاگ در `sa_seed_terms()` و اصلاح نمایش `۰ کیلومتر` در `single-city.php`.
+
+### ۴. نقشهٔ ۳۰۱ و پاک‌سازی ایمن یک‌بارهٔ دیتابیس (`data/redirects.php`, `inc/redirects.php`, `inc/activation.php`)
+- ریدایرکت ۳۰۱ مستقیم برای `/policy/` → `/editorial-policy/`، `/blog/` و `/blog/page/N/` → `/travel-guide/`، `/provinces/`، `/cities/`، `/attractions/`، `/city/bushehr/` و `/city/bushehr-city/` → `/city/bushehr-county/`، `/attraction-type/natural/` → `/attraction-type/nature/`، رفع زنجیرهٔ ۲مرحله‌ای `/cpr-complete-guide-2/` → `/travel-guide/cpr-complete-guide/`، الگوی `/city/<slug>/W_<CODE>/` → `/city/<slug>/` و `/?page_id=6` → `/`.
+- افزودن `sa_seo_cleanup_v240()` در `sa_maybe_upgrade()` (اجرای یک‌باره هنگام ارتقا): ترمیم `post_modified_gmt = 0000-00-00` در دیتابیس، انتقال `/blog/` و پیش‌نویس `policy` به زباله‌دان، ادغام `natural` در `nature` و حذف دسته‌های خالی قدیمی وبلاگ.
+- تست رگرسیون اختصاصی: `tests/test-seo-cleanup-v240.php`.
+
 ## 2.39.0 — «تمپلیت منتخب شهرستان»: منابع با «اسم صفحه»، فهرست منابع برای بدنهٔ بدون عدد ریز، ورود مقالات شهرستان از ZIP (۲ آذر ۱۴۰۵ / ۲ دسامبر ۲۰۲۶)
 
 **دستور مالک (۲ آذر ۱۴۰۵):** «فقط یک تمپلیت داریم: تمپلیت منتخب شهرستان. بخش پژوهشِ

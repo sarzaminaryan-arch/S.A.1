@@ -29,13 +29,9 @@ return array(
 	// تا آن زمان هم بازدیدکننده و موتورِ جست‌وجو را به نسخهٔ درست می‌رساند.
 	'/city/khorramdarreh/' => '/city/kharadere/',
 
-	// ادغامِ مقالهٔ تکراریِ CPR (ممیزی ۲۰۲۶-۱۱-۱۰، رودمپ فاز ۱): `cpr-complete-guide-2`
-	// کپیِ بایت‌به‌بایتِ `cpr-complete-guide` است (هشِ محتوای یکسان در اسنپ‌شات) که هنگامِ
-	// ایمپورت، چون نامک گرفته شده بود، ساخته شد. مقصد نامکِ تمیز و دارای ۴ پیوندِ داخلی
-	// است؛ نسخهٔ «-2» صفر پیوندِ داخلی دارد. تصویرِ شاخصِ نسخهٔ «-2»
-	// (`cpr-complete-guide.webp`) باید روی مقصد هم بنشیند (از پیش‌خوان یا ایمپورتِ دوباره)
-	// و خودِ نوشتهٔ «-2» پس از اطمینان از ریدایرکت به زباله‌دان برود.
-	'/cpr-complete-guide-2/' => '/cpr-complete-guide/',
+	// ادغامِ مقالهٔ تکراریِ CPR (ممیزی ۲۰۲۶-۱۱-۱۰، رودمپ فاز ۱؛ اصلاح زنجیره در v2.40.0):
+	// مستقیم به نشانی کانونی /travel-guide/cpr-complete-guide/ می‌رود (بدون ۲ پرش).
+	'/cpr-complete-guide-2/' => '/travel-guide/cpr-complete-guide/',
 
 	/*
 	 * نامک‌های قدیمیِ جاذبه‌ها (۱۴۰۵-۰۷-۱۵).
@@ -144,4 +140,23 @@ return array(
 	 *     دیدنی که از ۱۱ نوامبر ۲۰۲۶ منتشرند و مقاله‌های دیگر به آن‌ها پیوند می‌دهند).
 	 * قاعده: مبدأِ تغییرمسیر هرگز یک صفحهٔ منتشرشدهٔ مستقل نیست، مگر ادغامِ تأییدشدهٔ مالک.
 	 */
+	/*
+	 * پاک‌سازی فنی سئو بر اساس ممیزی سرچ‌کنسول ۲۰۲۶-۱۲-۰۳ (قالب v2.40.0):
+	 *   - /policy/ (پیش‌نویس منقضی/۴۰۴) → /editorial-policy/ (برگهٔ زندهٔ سیاست تحریریه)
+	 *   - /blog/ (صفحهٔ حذف‌شده توسط مالک) → /travel-guide/ (مرکز آموزش سفر)
+	 *   - /provinces/, /cities/, /attractions/ (نامک‌های جمعِ قدیمی) → آرشیوهای کانونی مفرد
+	 *   - /city/bushehr/ و /city/bushehr-city/ (نامک‌های قدیمی تکراری) → /city/bushehr-county/ (صفحهٔ بازنویسی‌شدهٔ رسمی شهرستان بوشهر)
+	 *   - /attraction-type/natural/ (تاکسونومی تکراری) → /attraction-type/nature/ (کانونی)
+	 *   - /category/uncategorized/ و /category/دستهبندی-نشده/ → /travel-guide/
+	 */
+	'/policy/'                   => '/editorial-policy/',
+	'/blog/'                     => '/travel-guide/',
+	'/provinces/'                => '/province/',
+	'/cities/'                   => '/city/',
+	'/attractions/'              => '/attraction/',
+	'/city/bushehr/'             => '/city/bushehr-county/',
+	'/city/bushehr-city/'        => '/city/bushehr-county/',
+	'/attraction-type/natural/'  => '/attraction-type/nature/',
+	'/category/uncategorized/'   => '/travel-guide/',
+	'/category/دستهبندی-نشده/'   => '/travel-guide/',
 );

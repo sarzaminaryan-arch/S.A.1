@@ -253,6 +253,16 @@ function sa_guide_redirect_empty_category() {
 	if ( ! $term instanceof WP_Term ) {
 		return;
 	}
+	// v2.40.0: uncategorized (دستهبندی-نشده) and unused empty legacy blog categories
+	// redirect permanently to the canonical /travel-guide/ hub.
+	if ( in_array( (string) $term->slug, array( 'uncategorized', 'دستهبندی-نشده' ), true ) ) {
+		wp_safe_redirect( sa_guide_url(), 301 );
+		exit;
+	}
+	if ( in_array( (string) $term->slug, array( 'tourism-news', 'culture', 'travel-tips' ), true ) && 0 === (int) $term->count ) {
+		wp_safe_redirect( sa_guide_url(), 301 );
+		exit;
+	}
 	if ( 'travel-guide' !== $term->slug || (int) $term->count > 0 ) {
 		return;
 	}
@@ -362,10 +372,12 @@ function sa_guide_category_ids() {
 function sa_guide_topics( $current = '' ) {
 	// Only WordPress' placeholder category is hidden: the site's default category is
 	// a real guide category (the posts live there), so it must stay visible.
-	$hidden  = array();
-	$default = get_term_by( 'slug', 'uncategorized', 'category' );
-	if ( $default instanceof WP_Term ) {
-		$hidden[] = (int) $default->term_id;
+	$hidden = array();
+	foreach ( array( 'uncategorized', 'دستهبندی-نشده' ) as $hidden_slug ) {
+		$default = get_term_by( 'slug', $hidden_slug, 'category' );
+		if ( $default instanceof WP_Term ) {
+			$hidden[] = (int) $default->term_id;
+		}
 	}
 
 	$section = function_exists( 'sa_guide_category_ids' ) ? sa_guide_category_ids() : array();

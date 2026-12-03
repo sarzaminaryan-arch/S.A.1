@@ -397,7 +397,7 @@ foreach ( get_posts(
 				<h3 class="text-base font-extrabold text-ink">مشارکت مردمی</h3>
 				<p class="text-xs text-slate-600 leading-relaxed">
 					تجربه‌تان را در بخش «شهر من» ثبت کنید؛ پس از بررسی تحریریه منتشر می‌شود.
-					<a href="<?php echo esc_url( $sa_contrib ); ?>" class="font-bold text-petrol hover:underline block pt-1">ثبت تجربه ←</a>
+					<button type="button" data-sa-contrib-go="<?php echo esc_url( $sa_contrib ); ?>" class="font-bold text-petrol hover:underline block pt-1 bg-transparent border-0 p-0 cursor-pointer">ثبت تجربه ←</button>
 				</p>
 			</div>
 		</div>

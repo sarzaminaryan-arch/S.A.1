@@ -389,10 +389,15 @@ while ( have_posts() ) :
 								</div>
 							<?php endif; ?>
 
-							<?php if ( $sa_get( 'distance_km' ) ) : ?>
+							<?php
+							$sa_dist_val = function_exists( 'sa_en_digits' )
+								? (int) preg_replace( '/[^0-9]/', '', (string) sa_en_digits( (string) $sa_get( 'distance_km' ) ) )
+								: (int) $sa_get( 'distance_km' );
+							if ( $sa_dist_val > 0 ) :
+								?>
 								<div class="bg-surface p-3 rounded-xl border border-line/80 flex items-center justify-between gap-2">
 									<dt class="text-muted text-xs font-mono">09 // فاصله تا مرکز استان</dt>
-									<dd class="font-bold text-ink"><?php echo esc_html( sa_2026_num( $sa_get( 'distance_km' ) ) . ' کیلومتر' ); ?></dd>
+									<dd class="font-bold text-ink"><?php echo esc_html( sa_2026_num( $sa_dist_val ) . ' کیلومتر' ); ?></dd>
 								</div>
 							<?php endif; ?>
 						</dl>
