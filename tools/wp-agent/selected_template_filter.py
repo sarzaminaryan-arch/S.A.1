@@ -14,7 +14,9 @@
   زبان     fa_lint (املا، نیم‌فاصله، عربی، میلادی، «باید»، واژهٔ ممنوع، لاتین بی‌جا)
   جای‌نگهدار یادداشت تحریریه/«نیازمند بررسی»/«نامشخص»/TODO
   تکرار    جملهٔ تکراری در همان صفحه؛ تکرار با صفحه‌های دیگر (شینگل ۸واژه‌ای، وقتی `--corpus` داده شود)
-  عدد ریز  هیچ `<sup>`/پانویس/لینک بیرونی در بدنه (منابع فقط در انتها)
+  عدد ریز  هیچ `<sup>`/پانویس/لینک بیرونی در بدنه (منابع فقط در انتها؛ پیوند درونی مجاز)
+  پیوند درونی  دست‌کم یک پیوند به /province/<استان>/ در بدنه؛ پیوند به هر جاذبهٔ منتشرشدهٔ همان شهرستان
+            (فهرست جاذبه‌ها از خروجی زنده/رجیستری؛ وقتی `--live/--corpus` داده نشود از رجیستری مخزن)
   جدول/```  هیچ جدولی، هیچ نوار `|`، هیچ ``` 
   منابع    ۲ یا ۳ خط؛ هر خط عنوانِ صفحه (نه نام سایت) + نشانی؛ ≥۲ دامنه؛ ویکی ≤۱؛ بدون دامنهٔ ممنوع
   متا      lat/lng در بازهٔ ایران؛ sa_faq ≥ ۳؛ sameAs درست؛ اسلاگ = اسلاگ زندهٔ همان شهرستان؛ کلیدهای سئو
@@ -124,7 +126,12 @@ MARK_RE = re.compile(r'<!--\s*(/?)sa:sec:([a-z_]+)\s*-->')
 P_RE = re.compile(r'<p\b[^>]*>(.*?)</p>', re.S | re.I)
 H_RE = re.compile(r'<h([1-6])\b[^>]*>(.*?)</h\1>', re.S | re.I)
 SUP_RE = re.compile(r'<sup\b|class=["\'][^"\']*sa-cite|data-sa-cite|\[\s*[۰-۹0-9]{1,2}\s*\]', re.I)
-URL_IN_TEXT = re.compile(r'<a\b[^>]*href=["\']https?://(?!localhost)', re.I)
+HOME_HOST = 'sarzaminyan.ir'
+# پیوند بیرونی = مطلق و غیرهم‌میزبان (پیوند درونیِ هم‌میزبان/نسبی عدد ریز نیست)
+URL_IN_TEXT = re.compile(r'<a\b[^>]*href=["\']https?://(?!(?:www\.)?' + re.escape(HOME_HOST) + r'(?=[/?#"\']|$))', re.I)
+# پیوند درونی به استان/شهرستان/جاذبهٔ هم‌میزبان (مطلق یا نسبی)
+INTERNAL_LINK = re.compile(r'<a\b[^>]*href=["\'](?:https?://(?:www\.)?' + re.escape(HOME_HOST) + r')?/(province|city|attraction)/([a-z0-9-]+)/?(?:[#?][^"\']*)?["\']', re.I)
+REGISTRY_JSON = ROOT / 'docs/live-site/registry/live-articles.json'
 FA_DIGITS = str.maketrans('۰۱۲۳۴۵۶۷۸۹', '0123456789')
 
 
@@ -183,6 +190,7 @@ class Page:
         self.slug, self.name, self.html, self.meta = slug, name, html or '', meta or {}
         self.faq = faq
         self.html_path, self.meta_path = html_path, meta_path
+        self.relations: dict = {}  # استان/شهرستانِ والد از رجیستری (برای پیوند درونی)
         self.sections: list[tuple[str, str | None, str, list[str]]] = []  # (id, h2, body_html, paragraphs)
         self.outside: list[str] = []
         self.h1s: list[str] = []
@@ -457,7 +465,8 @@ def check_legacy_guard(page: Page, findings: list[Finding]) -> None:
             findings.append(Finding('FAIL', 'هم‌پوشانی با قالب', 'بدنه', msg))
 
 
-def run(page: Page, *, no_modern_reason: str = '', corpus: dict | None = None, live_slugs: set[str] | None = None) -> list[Finding]:
+def run(page: Page, *, no_modern_reason: str = '', corpus: dict | None = None, live_slugs: set[str] | None = None,
+        links: dict | None = None) -> list[Finding]:
     findings: list[Finding] = []
     check_legacy_guard(page, findings)
     check_structure(page, findings)
@@ -468,6 +477,7 @@ def run(page: Page, *, no_modern_reason: str = '', corpus: dict | None = None, l
     check_duplicates(page, findings, corpus, set())
     check_sources(page, findings)
     check_meta(page, findings, live_slugs)
+    check_internal_links(page, findings, links if links is not None else load_links_index())
     return findings
 
 
@@ -485,6 +495,14 @@ def name_from(meta: dict, html: str, slug: str) -> str:
     return slug
 
 
+def load_links_export(export: Path) -> dict[str, dict]:
+    """همهٔ رکوردهای خروجی ممیزی (شهرستان و جاذبه) برای فهرست پیوند درونی."""
+    try:
+        return {r['slug']: r for r in json.loads(export.read_text(encoding='utf-8')).get('records', []) if r.get('slug')}
+    except Exception:
+        return {}
+
+
 def load_live(export: Path) -> dict[str, dict]:
     data = json.loads(export.read_text(encoding='utf-8'))
     return {r['slug']: r for r in data['records'] if r.get('post_type') == 'city'}
@@ -492,7 +510,9 @@ def load_live(export: Path) -> dict[str, dict]:
 
 def page_from_live(rec: dict) -> Page:
     name = (rec.get('title') or '').replace('شهرستان ', '').strip()
-    return Page(rec['slug'], name, rec.get('content') or '', rec.get('meta') or {}, rec.get('faq'))
+    page = Page(rec['slug'], name, rec.get('content') or '', rec.get('meta') or {}, rec.get('faq'))
+    page.relations = rec.get('relations') or {}
+    return page
 
 
 def page_from_files(html_path: Path, meta_path: Path | None) -> Page:
@@ -515,6 +535,111 @@ def county_slugs() -> set[str]:
         return set(ct.county_slugs())
     except Exception:
         return set()
+
+
+# -- پیوند درونی: استان ← شهرستان ← جاذبه و برعکس (دستور مالک ۲ آذر ۱۴۰۵) -----------------
+def _norm(n: str) -> str:
+    n = (n or '').replace('ي', 'ی').replace('ى', 'ی').replace('ك', 'ک').replace('\u200c', '').replace(' ', '')
+    return n.strip()
+
+
+def registry_county_provinces() -> dict[str, str]:
+    """slug شهرستان → slug استان از رجیستری مخزن (رکوردهای type city)."""
+    try:
+        data = json.loads(REGISTRY_JSON.read_text(encoding='utf-8'))
+    except Exception:
+        return {}
+    out: dict[str, str] = {}
+    for r in data.get('records', []):
+        if r.get('post_type') == 'city' and r.get('slug'):
+            prov = (r.get('relations') or {}).get('province') or ''
+            if prov:
+                out[r['slug']] = prov
+    return out
+
+
+def province_of(slug: str, index: dict | None = None) -> str:
+    """استانِ یک شهرستان: خروجی زنده/رجیستری، وگرنه data/counties.php (با پسوندهای -city/-county)."""
+    idx = index if index is not None else {}
+    prov = (idx.get('province') or {}).get(slug)
+    if prov:
+        return prov
+    for cand in (slug, f'{slug}-city', f'{slug}-county'):
+        prov = (idx.get('province') or {}).get(cand)
+        if prov:
+            return prov
+        prov = _province_from_counties_php(cand)
+        if prov:
+            return prov
+    return ''
+
+
+def _province_from_counties_php(slug: str) -> str:
+    path = ROOT / 'wp-content/themes/sarzaminaryan-child/data/counties.php'
+    try:
+        txt = path.read_text(encoding='utf-8')
+    except Exception:
+        return ''
+    m = re.search(r"\(\s*'slug'\s*=>\s*'" + re.escape(slug) + r"',[^\n]*", txt)
+    if not m:
+        return ''
+    pm = re.search(r"'province'\s*=>\s*'([a-z0-9-]+)'", m.group(0))
+    return pm.group(1) if pm else ''
+
+
+def load_links_index(export: dict[str, dict] | None = None) -> dict:
+    """{\"province\": {county_slug: province_slug}, \"attractions\": {county_slug: [attraction_slug, …]}}.
+
+    مبنای فهرست: خروجی زنده/`--corpus` وقتی داده شود؛ وگرنه رجیستری مخزن. رکوردهای جاذبه با
+    `relations.city` روی شهرستانِ والد می‌نشینند.
+    """
+    records: dict[str, dict] = export if export is not None else {}
+    if not records:
+        try:
+            data = json.loads(REGISTRY_JSON.read_text(encoding='utf-8'))
+            records = {r['slug']: r for r in data.get('records', []) if r.get('slug')}
+        except Exception:
+            records = {}
+    provinces: dict[str, str] = {}
+    attractions: dict[str, list[str]] = defaultdict(list)
+    for slug, r in records.items():
+        rel = r.get('relations') or {}
+        pt = r.get('post_type')
+        if pt == 'city':
+            if rel.get('province'):
+                provinces[slug] = rel['province']
+        elif pt == 'attraction':
+            city = rel.get('city') or ''
+            if city:
+                attractions[city].append(slug)
+    if not provinces:
+        provinces = registry_county_provinces()
+    return {'province': provinces, 'attractions': dict(attractions)}
+
+
+def check_internal_links(page: Page, findings: list[Finding], links: dict | None) -> None:
+    """استان ← شهرستان ← جاذبه: در متنِ شهرستان دست‌کم یک پیوند به استان و پیوند به جاذبه‌های منتشرشده."""
+    if links is None:
+        return
+    body = page.html or ''
+    found = [(m.group(1).lower(), m.group(2).lower()) for m in INTERNAL_LINK.finditer(body)]
+    provinces_linked = {s for (kind, s) in found if kind == 'province'}
+    attractions_linked = {s for (kind, s) in found if kind == 'attraction'}
+    cities_linked = [s for (kind, s) in found if kind == 'city' if s != page.slug]
+    prov = (page.relations or {}).get('province') or province_of(page.slug, links)
+    if not prov:
+        findings.append(Finding('NOTE', 'پیوند درونی', 'بدنه', 'استانِ این شهرستان در فهرست‌ها پیدا نشد؛ پیوند استان را دستی بازبینی کن'))
+    elif prov not in provinces_linked:
+        findings.append(Finding('FAIL', 'پیوند درونی', 'بدنه',
+                                f'پیوندی به صفحهٔ استان نیست — یک پیوند به /province/{prov}/ در بخش intro یا map بده (متنِ پیوند = نام استان)'))
+    published = [a for a in (links.get('attractions') or {}).get(page.slug, []) if a not in attractions_linked]
+    if published:
+        findings.append(Finding('FAIL', 'پیوند درونی', 'بدنه',
+                                f'شهرستان {fa(len(published))} جاذبهٔ منتشرشده دارد ({published[0]}…) ولی بدنه به هیچ‌کدام پیوند نمی‌دهد — در notables یا stay با نامِ جاذبه پیوند بده'))
+    if not found:
+        findings.append(Finding('NOTE', 'پیوند درونی', 'بدنه', 'هیچ پیوند درونی در بدنه نیست — دست‌کم پیوند استان لازم است'))
+    elif len(cities_linked) > 3:
+        findings.append(Finding('NOTE', 'پیوند درونی', 'بدنه', f'{fa(len(cities_linked))} پیوند به شهرستان‌های دیگر — بیش از ۳ مورد لازم نیست'))
 
 
 def report_markdown(label: str, page: Page, findings: list[Finding]) -> str:
@@ -544,7 +669,9 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     live = load_live(Path(args.live)) if args.live else None
-    corpus_src = load_live(Path(args.corpus)) if args.corpus else live
+    links_export = load_links_export(Path(args.live)) if args.live else (load_links_export(Path(args.corpus)) if args.corpus else None)
+    links = load_links_index(links_export)
+    corpus_src = live
     corpus = build_corpus(corpus_src) if corpus_src else None
     slugs = county_slugs() | (set(live) if live else set())
     slugs = slugs or None
@@ -572,7 +699,7 @@ def main(argv=None) -> int:
         md: list[str] = []
         for slug, rec in sorted(live.items()):
             page = page_from_live(rec)
-            f = run(page, corpus=corpus, live_slugs=slugs)
+            f = run(page, corpus=corpus, live_slugs=slugs, links=links)
             status = 'PASS' if not any(x.level == 'FAIL' for x in f) else 'FAIL'
             summary[status] += 1
             for x in f:

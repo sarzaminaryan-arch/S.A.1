@@ -46,8 +46,14 @@ def sec(key: str, words: int, title: str | None = None, extra: str = '') -> str:
     return f'<!-- sa:sec:{key} --><h2>{t}</h2><p>{filler(words)}</p>{extra}<!-- /sa:sec:{key} -->'
 
 
+# اسلاگ واقعی اهواز → استان خوزستان (مبنای پیوند درونی؛ قاعدهٔ مالک ۲ آذر ۱۴۰۵)
+PROV_LINK = '<p>این شهرستان در <a href="/province/khuzestan/">استان خوزستان</a> قرار دارد و راه‌های استان از آن می‌گذرد.</p>'
+CAVE_LINK = '<p>غار آزمون را در <a href="https://sarzaminyan.ir/attraction/test-cave/">راهنمای غار آزمون</a> ببینید.</p>'
+LINKS = {'province': {SLUG: 'khuzestan'}, 'attractions': {SLUG: ['test-cave']}}  # noqa: E501
+
+
 def good_html() -> str:
-    return (sec('intro', 170, title=f'{NAME}؛ شهری برای آزمون') + sec('map', 220) + sec('history', 260)
+    return (sec('intro', 170, title=f'{NAME}؛ شهری برای آزمون', extra=PROV_LINK) + sec('map', 220) + sec('history', 260)
             + sec('people', 220) + sec('economy', 220) + sec('stay', 280)
             + sec('modern', 300, extra=f'<h3>چالش‌ها</h3><p>{filler(120)}</p>'))
 
@@ -68,9 +74,11 @@ GOOD = good_html()
 MODERN = re.search(r'<!-- sa:sec:modern -->.*?<!-- /sa:sec:modern -->', GOOD, re.S).group(0)
 
 
-def run(html: str, meta: dict | None = None, **kw) -> list[f.Finding]:
+def run(html: str, meta: dict | None = None, links: dict | None = None, **kw) -> list[f.Finding]:
     page = f.Page(SLUG, NAME, html, dict(GOOD_META if meta is None else meta))
-    return f.run(page, live_slugs={SLUG}, **kw)
+    if links is None:
+        links = {'province': LINKS['province'], 'attractions': {}}  # شهرستانِ آزمون جاذبه‌ای ندارد
+    return f.run(page, live_slugs={SLUG}, links=links, **kw)
 
 
 def fails(findings) -> list[str]:
@@ -88,6 +96,20 @@ def main() -> int:
     bad = [x for x in fs if x.level == 'FAIL']
     assert not bad, 'a correct page must PASS: ' + ' | '.join(x.line() for x in bad)
     print('ok  a correct page passes the robotic filter')
+
+    # پیوند درونی: استان ← شهرستان ← جاذبه (دستور مالک ۲ آذر ۱۴۰۵)
+    expect(run(GOOD.replace(PROV_LINK, '')), 'پیوند درونی', '/province/khuzestan/',
+           'a body without a link to its province page is returned')
+    expect(run(GOOD, links=LINKS), 'پیوند درونی', 'جاذبهٔ منتشرشده',
+           'a county with published attractions but no attraction link is returned')
+    fs = run(GOOD.replace('</p><!-- /sa:sec:stay -->', '</p>' + CAVE_LINK + '<!-- /sa:sec:stay -->'), links=LINKS)
+    assert 'پیوند درونی' not in fails(fs), 'attraction link satisfies: ' + ' | '.join(x.line() for x in fs if x.check == 'پیوند درونی')
+    assert not [x for x in fs if x.level == 'FAIL' and x.check == 'عدد ریز'], \
+        'an internal sarzaminyan.ir link is never an external/footnote link: ' + ' | '.join(x.line() for x in fs if x.check == 'عدد ریز')
+    print('ok  a province link plus an internal attraction link satisfy the internal-link rule')
+    fs = run(GOOD.replace('</p><!-- /sa:sec:history -->', '</p><p><a href="https://example.com/x">منبع بیرونی</a></p><!-- /sa:sec:history -->'))
+    assert 'عدد ریز' in fails(fs), 'an external link in the body is still a footnote/external FAIL'
+    print('ok  an external link in the body is still returned as عدد ریز')
 
     expect(run(GOOD.replace(MODERN, '')), 'بخش پژوهش', 'modern', 'a page without the research section is returned')
     expect(run(GOOD.replace('<!-- /sa:sec:modern -->', '')), 'ساختار', 'modern', 'an unbalanced marker pair is returned')
