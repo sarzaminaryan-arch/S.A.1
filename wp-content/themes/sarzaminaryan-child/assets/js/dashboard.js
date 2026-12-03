@@ -1,14 +1,13 @@
 /**
- * Sarzamin Aryan Child — داشبورد مستقل «سرزمین آریان» و نقشهٔ تعاملی ایران (دو تم، ارقام فارسی).
+ * Sarzamin Aryan Child — داشبورد جامع گردشگری ایران و نقشهٔ تعاملی (۱۰۰٪ واکنش‌گرا، دو تم، ارقام فارسی).
  *
- * صفر وابستگی و بدون زنجیره به ظاهر سایت:
  *  - مرحلهٔ ۱: نقشهٔ ایران با تقسیمات ۳۱ استان (`window.SA_PROVINCE_SHAPES`) +
  *    «شناسنامهٔ استان» و پنل سریع ملی/استانی با لمس/کلیک هر استان +
  *    دکمهٔ ورود به نقشهٔ شهرستان‌های همان استان.
  *  - مرحلهٔ ۲: نقشهٔ استان به تفکیک شهرستان‌ها (`window.SA_COUNTY_SHAPES`) +
- *    «شناسنامهٔ شهرستان» با لمس/کلیک هر شهرستان.
- *  - نمودارها و ستون‌های مقایسه‌ای، جدول ماتریسی ۳۱ استان، خروجی CSV و جاذبه‌های شاخص.
- *  - پوستهٔ دوتمی (تیره/روشن با سوییچ در نوار بالا)؛ موبایل چیدمان دسکتاپ را با زوم متناسب می‌بیند.
+ *    خلاصهٔ زنده زیر نقشه و «شناسنامهٔ شهرستان» بدون پرش صفحه از روی نقشه.
+ *  - نمودارها و ستون‌های مقایسه‌ای، جدول ماتریسی ۳۱ استان، خروجی CSV.
+ *  - دو تم (تیره لوکس طلایی/کهربایی و روشن مینیمال سفید/سرمه‌ای/کهربایی) با تغییر آنی نقشه و نمودارها.
  *
  * @package Sarzaminaryan_Child
  */
@@ -54,12 +53,51 @@
 	function cssVar( name, fallback ) {
 		var v = '';
 		try {
-			v = window.getComputedStyle( document.documentElement ).getPropertyValue( name ) || '';
+			var scope = byId( 'sa-app' ) || document.documentElement;
+			v = window.getComputedStyle( scope ).getPropertyValue( name ) || '';
+			if ( ! v.trim() && scope !== document.documentElement ) {
+				v = window.getComputedStyle( document.documentElement ).getPropertyValue( name ) || '';
+			}
 		} catch ( e ) {
 			v = '';
 		}
 		v = v.trim();
 		return v || fallback;
+	}
+	function isLightTheme() {
+		return document.documentElement.getAttribute( 'data-theme' ) === 'light';
+	}
+	function scrollIntoViewClean( el, mode ) {
+		if ( ! el ) {
+			return;
+		}
+		var header = document.querySelector( '.sa-site-header' );
+		var headerH = header ? Math.ceil( header.getBoundingClientRect().height ) : 0;
+		var rect = el.getBoundingClientRect();
+		var absTop = rect.top + window.pageYOffset;
+		var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+		var targetTop;
+
+		if ( mode === 'center' ) {
+			var avail = Math.max( 200, vh - headerH );
+			if ( rect.height < avail ) {
+				targetTop = absTop - headerH - Math.round( ( avail - rect.height ) / 2 );
+			} else {
+				targetTop = absTop - headerH - 12;
+			}
+		} else {
+			targetTop = absTop - headerH - 14;
+		}
+
+		var reduced = false;
+		try {
+			reduced = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+		} catch ( e ) {}
+
+		window.scrollTo( {
+			top: Math.max( 0, targetTop ),
+			behavior: reduced ? 'auto' : 'smooth'
+		} );
 	}
 	function make( tag, cls, html ) {
 		var n = document.createElement( tag );
@@ -134,17 +172,40 @@
 		cultural: 'فرهنگی و موزه‌ای'
 	};
 
-	var COUNTRY_COLORS = {
-		'ترکیه': '#ff8a5c',
-		'عراق': '#ffd166',
-		'ارمنستان': '#f4f0e4',
-		'جمهوری آذربایجان': '#a78bfa',
-		'ترکمنستان': '#2dd4bf',
-		'افغانستان': '#5b8def',
-		'پاکستان': '#f472b6'
-	};
+	function getCountryColors() {
+		if ( isLightTheme() ) {
+			return {
+				'ترکیه': '#0f294a',
+				'عراق': '#d97706',
+				'ارمنستان': '#1b3b66',
+				'جمهوری آذربایجان': '#2563eb',
+				'ترکمنستان': '#0f766e',
+				'افغانستان': '#b45309',
+				'پاکستان': '#475569'
+			};
+		}
+		return {
+			'ترکیه': '#f59e0b',
+			'عراق': '#fcd34d',
+			'ارمنستان': '#d4af37',
+			'جمهوری آذربایجان': '#38bdf8',
+			'ترکمنستان': '#34d399',
+			'افغانستان': '#fbbf24',
+			'پاکستان': '#cbd5e1'
+		};
+	}
 
-	var DONUT_COLORS = [ '#ff8a5c', '#ffd166', '#f4f0e4', '#a78bfa', '#2dd4bf', '#5b8def' ];
+	function getDonutColors() {
+		return isLightTheme()
+			? [ '#0f294a', '#d97706', '#1b3b66', '#f59e0b', '#3b6ea8', '#94a3b8' ]
+			: [ '#f59e0b', '#fcd34d', '#d4af37', '#b45309', '#38bdf8', '#64748b' ];
+	}
+
+	function getScatterPalette() {
+		return isLightTheme()
+			? { lo: '#94a3b8', mid: '#1b3b66', hi: '#d97706' }
+			: { lo: '#64748b', mid: '#d4af37', hi: '#f59e0b' };
+	}
 
 	var METRIC_LABEL = {
 		population: 'جمعیت (نفر)',
@@ -175,13 +236,22 @@
 	}
 	function bindTip( el, text ) {
 		el.addEventListener( 'pointerenter', function ( ev ) {
+			if ( ev.pointerType === 'touch' ) {
+				return;
+			}
 			showTip( text, ev.clientX, ev.clientY );
 		} );
 		el.addEventListener( 'pointermove', function ( ev ) {
+			if ( ev.pointerType === 'touch' ) {
+				return;
+			}
 			showTip( text, ev.clientX, ev.clientY );
 		} );
 		el.addEventListener( 'pointerleave', hideTip );
 		el.addEventListener( 'focus', function () {
+			if ( window.matchMedia && window.matchMedia( '(hover: none)' ).matches ) {
+				return;
+			}
 			var r = el.getBoundingClientRect();
 			showTip( text, r.left + r.width / 2, r.top );
 		} );
@@ -428,22 +498,29 @@
 					// لمس/کلیک مجدد روی استان انتخاب‌شده: ورود مستقیم به نقشهٔ شهرستان‌های استان
 					openProvinceCountyMap( s.slug );
 				} else {
-					selectProvince( s.slug, true );
+					// انتخاب استان روی خود نقشه بدون پرش اسکرول به پایین
+					selectProvince( s.slug, 'map' );
 				}
 			} );
 			path.addEventListener( 'keydown', function ( ev ) {
 				if ( ev.key === 'Enter' || ev.key === ' ' ) {
 					ev.preventDefault();
-					selectProvince( s.slug, true );
+					selectProvince( s.slug, 'map' );
 				}
 			} );
 			path.addEventListener( 'pointerenter', function ( ev ) {
+				if ( ev.pointerType === 'touch' ) {
+					return;
+				}
 				var pp = PROV_BY_SLUG[ s.slug ];
 				if ( pp ) {
 					showTip( s.fa + ' — جمعیت: ' + faN( pp.population ) + ' نفر · شهرستان‌ها: ' + faN( pp.counties ), ev.clientX, ev.clientY );
 				}
 			} );
 			path.addEventListener( 'pointermove', function ( ev ) {
+				if ( ev.pointerType === 'touch' ) {
+					return;
+				}
 				var pp = PROV_BY_SLUG[ s.slug ];
 				if ( pp ) {
 					showTip( s.fa + ' — جمعیت: ' + faN( pp.population ) + ' نفر · شهرستان‌ها: ' + faN( pp.counties ), ev.clientX, ev.clientY );
@@ -589,11 +666,8 @@
 		renderMapInfo();
 		renderProvinceIdentityCard( slug );
 
-		if ( userInitiated && window.innerWidth < 920 ) {
-			var frame = byId( 'sa-province-id-frame' );
-			if ( frame ) {
-				frame.scrollIntoView( { behavior: 'smooth', block: 'nearest' } );
-			}
+		if ( userInitiated === 'center' ) {
+			scrollIntoViewClean( byId( 'sa-mapbox' ) || byId( 'map' ), 'center' );
 		}
 	}
 
@@ -626,10 +700,13 @@
 				'<span>استان ' + esc( p.name ) + '</span>' +
 				'<small dir="ltr">' + esc( p.en ) + '</small>' +
 			'</h3>' +
-			'<button type="button" class="sa-cyber-drill-btn" id="sa-qp-drill-btn">' +
-				'<span class="sa-cyber-drill-btn__main">ورود به نقشهٔ شهرستان‌های ' + esc( p.name ) + ' ←</span>' +
-				'<span class="sa-cyber-drill-btn__sub">' + faN( cData ? cData.counties.length : p.counties ) + ' شهرستان — ورود به نقشه</span>' +
-			'</button>' +
+			'<div class="sa-qp-actions">' +
+				'<button type="button" class="sa-cyber-drill-btn" id="sa-qp-drill-btn">' +
+					'<span class="sa-cyber-drill-btn__main">ورود به نقشهٔ شهرستان‌های ' + esc( p.name ) + ' ←</span>' +
+					'<span class="sa-cyber-drill-btn__sub">' + faN( cData ? cData.counties.length : p.counties ) + ' شهرستان — ورود به نقشه</span>' +
+				'</button>' +
+				'<button type="button" class="sa-cyber-action-btn sa-cyber-action-btn--ghost" id="sa-qp-id-btn">مشاهدهٔ شناسنامهٔ کامل استان ↓</button>' +
+			'</div>' +
 			'<div class="sa-cyber-qp__bars">' +
 				'<div class="sa-cyber-bar-item">' +
 					'<div class="sa-cyber-bar-item__top"><span>شاخص جمعیت</span><strong>' + faN( p.population ) + ' نفر (' + faN1( popPct ) + '٪ کشور)</strong></div>' +
@@ -648,12 +725,18 @@
 					'<div class="sa-cyber-bar-track"><span style="width:' + cntBarW + '%"></span></div>' +
 				'</div>' +
 			'</div>' +
-			'<p class="sa-cyber-qp__foot">شناسنامهٔ جدول‌بندی‌شدهٔ کامل استان ' + esc( p.name ) + ' در کادر پایین نقشه درج شده است.</p>';
+			'<p class="sa-cyber-qp__foot">شناسنامهٔ کامل استان ' + esc( p.name ) + ' در کادر پایین نقشه به‌روز شده است.</p>';
 
 		var drillBtn = byId( 'sa-qp-drill-btn' );
 		if ( drillBtn ) {
 			drillBtn.addEventListener( 'click', function () {
 				openProvinceCountyMap( p.slug );
+			} );
+		}
+		var idBtn = byId( 'sa-qp-id-btn' );
+		if ( idBtn ) {
+			idBtn.addEventListener( 'click', function () {
+				scrollIntoViewClean( byId( 'sa-province-id-frame' ), 'top' );
 			} );
 		}
 	}
@@ -875,10 +958,32 @@
 			selectCounty( provinceSlug, targetCounty, false );
 		}
 
-		var mapSec = byId( 'map' );
-		if ( mapSec ) {
-			mapSec.scrollIntoView( { behavior: 'smooth', block: 'start' } );
+		// نقشهٔ شهرستان‌ها را پس از رندر دقیقاً در قاب دید کاربر تراز می‌کنیم
+		window.requestAnimationFrame( function () {
+			scrollIntoViewClean( byId( 'sa-stage-2-panel' ) || byId( 'map' ), 'top' );
+		} );
+	}
+
+	function recolorCountyMap() {
+		if ( ! countySvg || ! state.mapSel ) {
+			return;
 		}
+		var cData = COUNTY_SHAPES[ state.mapSel ];
+		if ( ! cData || ! Array.isArray( cData.counties ) ) {
+			return;
+		}
+		var maxShare = Math.max.apply( null, cData.counties.map( function ( c ) { return c.area_share || 1; } ) );
+		var lo = cssVar( '--county-lo', '#192235' );
+		var hi = cssVar( '--county-hi', '#b5842b' );
+		var shareBySlug = {};
+		cData.counties.forEach( function ( c ) {
+			shareBySlug[ c.slug ] = c.area_share || 1;
+		} );
+		countySvg.querySelectorAll( '.sa-cyber-counties-layer path' ).forEach( function ( path ) {
+			var slug = path.getAttribute( 'data-county' );
+			var t = maxShare > 0 ? ( shareBySlug[ slug ] || 1 ) / maxShare : 0.5;
+			path.style.fill = lerpColor( lo, hi, 0.25 + 0.65 * t );
+		} );
 	}
 
 	function buildProvinceCountySvg( provinceSlug ) {
@@ -952,21 +1057,28 @@
 			path.setAttribute( 'aria-label', 'شهرستان ' + c.fa + ' (' + c.en + ')' );
 
 			var t = maxShare > 0 ? ( c.area_share || 1 ) / maxShare : 0.5;
-			path.style.fill = lerpColor( cssVar( '--county-lo', '#1d2a44' ), cssVar( '--county-hi', '#43608f' ), 0.25 + 0.65 * t );
+			path.style.fill = lerpColor( cssVar( '--county-lo', '#192235' ), cssVar( '--county-hi', '#b5842b' ), 0.25 + 0.65 * t );
 
 			path.addEventListener( 'click', function () {
-				selectCounty( provinceSlug, c.slug, true );
+				// روی نقشهٔ شهرستان‌ها کلیک شد: بدون پرش اسکرول به پایین، نقشه ثابت بماند
+				selectCounty( provinceSlug, c.slug, false );
 			} );
 			path.addEventListener( 'keydown', function ( ev ) {
 				if ( ev.key === 'Enter' || ev.key === ' ' ) {
 					ev.preventDefault();
-					selectCounty( provinceSlug, c.slug, true );
+					selectCounty( provinceSlug, c.slug, false );
 				}
 			} );
 			path.addEventListener( 'pointerenter', function ( ev ) {
+				if ( ev.pointerType === 'touch' ) {
+					return;
+				}
 				showTip( 'شهرستان ' + c.fa + ' [' + c.en + '] — مرکز: ' + c.center_fa + ' · ' + c.lat.toFixed( 2 ) + '°N, ' + c.lng.toFixed( 2 ) + '°E', ev.clientX, ev.clientY );
 			} );
 			path.addEventListener( 'pointermove', function ( ev ) {
+				if ( ev.pointerType === 'touch' ) {
+					return;
+				}
 				showTip( 'شهرستان ' + c.fa + ' [' + c.en + '] — مرکز: ' + c.center_fa + ' · ' + c.lat.toFixed( 2 ) + '°N, ' + c.lng.toFixed( 2 ) + '°E', ev.clientX, ev.clientY );
 			} );
 			path.addEventListener( 'pointerleave', hideTip );
@@ -1023,7 +1135,8 @@
 
 			strip.querySelectorAll( '.sa-cyber-strip-btn' ).forEach( function ( btn ) {
 				btn.addEventListener( 'click', function () {
-					selectCounty( provinceSlug, btn.getAttribute( 'data-county' ), true );
+					// انتخاب از نوار زیر نقشه هم صفحه را از نقشه دور نمی‌کند
+					selectCounty( provinceSlug, btn.getAttribute( 'data-county' ), false );
 				} );
 			} );
 		}
@@ -1093,13 +1206,47 @@
 			} );
 		}
 
+		renderCountyQuickbar( provinceSlug, county );
 		renderCountyIdentityCard( provinceSlug, county );
 
 		if ( shouldScroll ) {
-			var cFrame = byId( 'sa-county-id-frame' );
-			if ( cFrame ) {
-				cFrame.scrollIntoView( { behavior: 'smooth', block: 'nearest' } );
-			}
+			scrollIntoViewClean( byId( 'sa-county-id-frame' ), 'top' );
+		}
+	}
+
+	function renderCountyQuickbar( provinceSlug, c ) {
+		var qb = byId( 'sa-county-quickbar' );
+		if ( ! qb ) {
+			return;
+		}
+		var p = PROV_BY_SLUG[ provinceSlug ];
+		if ( ! p || ! c ) {
+			qb.innerHTML = '';
+			return;
+		}
+		var countyUrl = ( DATA.county_urls && DATA.county_urls[ c.slug ] ) ? DATA.county_urls[ c.slug ] : '';
+		var distShort = c.dist_km === 0
+			? 'مرکز استان ' + p.name
+			: 'حدود ' + faN( c.dist_km ) + ' کیلومتر تا ' + p.capital;
+
+		qb.innerHTML =
+			'<div class="sa-county-quickbar__inner">' +
+				'<div class="sa-county-quickbar__info">' +
+					'<span class="sa-county-quickbar__kicker">شهرستان انتخاب‌شده روی نقشه</span>' +
+					'<strong class="sa-county-quickbar__title">شهرستان ' + esc( c.fa ) + ' <small dir="ltr">(' + esc( c.en ) + ')</small></strong>' +
+					'<span class="sa-county-quickbar__meta">مرکز: شهر ' + esc( c.center_fa ) + ' · ' + esc( distShort ) + ' · سهم پهنه‌ای: ' + faN1( c.area_share ) + '٪</span>' +
+				'</div>' +
+				'<div class="sa-county-quickbar__actions">' +
+					'<button type="button" class="sa-cyber-action-btn sa-cyber-action-btn--ghost" id="sa-qb-scroll-card">مشاهدهٔ شناسنامه ↓</button>' +
+					( countyUrl ? '<a class="sa-cyber-action-btn sa-cyber-action-btn--primary" href="' + esc( countyUrl ) + '">دانشنامهٔ شهرستان ↗</a>' : '' ) +
+				'</div>' +
+			'</div>';
+
+		var scrollBtn = byId( 'sa-qb-scroll-card' );
+		if ( scrollBtn ) {
+			scrollBtn.addEventListener( 'click', function () {
+				scrollIntoViewClean( byId( 'sa-county-id-frame' ), 'top' );
+			} );
 		}
 	}
 
@@ -1157,6 +1304,7 @@
 						'<h3 class="sa-cyber-idcard__h3">شهرستان ' + esc( c.fa ) + ' <small>— استان ' + esc( p.name ) + '</small></h3>' +
 					'</div>' +
 					'<div class="sa-cyber-idcard__actions">' +
+						'<button type="button" class="sa-cyber-action-btn sa-cyber-action-btn--ghost" id="sa-county-back-to-map">↑ نمایش روی نقشه</button>' +
 						( countyUrl ? '<a class="sa-cyber-action-btn sa-cyber-action-btn--primary" href="' + esc( countyUrl ) + '"><span>مشاهدهٔ دانشنامهٔ کامل شهرستان ' + esc( c.fa ) + ' ↗</span></a>' : '' ) +
 						( p.url ? '<a class="sa-cyber-action-btn sa-cyber-action-btn--ghost" href="' + esc( p.url ) + '">صفحهٔ استان ' + esc( p.name ) + ' ↗</a>' : '' ) +
 					'</div>' +
@@ -1206,6 +1354,13 @@
 				'</div>' +
 			'</section>';
 
+		var backToMapBtn = byId( 'sa-county-back-to-map' );
+		if ( backToMapBtn ) {
+			backToMapBtn.addEventListener( 'click', function () {
+				scrollIntoViewClean( byId( 'sa-stage-2-panel' ) || byId( 'map' ), 'top' );
+			} );
+		}
+
 		frame.querySelectorAll( '.sa-cyber-neighbor-btn' ).forEach( function ( btn ) {
 			btn.addEventListener( 'click', function () {
 				selectCounty( provinceSlug, btn.getAttribute( 'data-cslug' ), false );
@@ -1232,11 +1387,7 @@
 		}
 		row.addEventListener( 'click', function () {
 			switchStage( 1 );
-			selectProvince( p.slug, true );
-			var mapEl = byId( 'map' );
-			if ( mapEl ) {
-				mapEl.scrollIntoView( { behavior: 'smooth', block: 'start' } );
-			}
+			selectProvince( p.slug, 'center' );
 		} );
 		return row;
 	}
@@ -1298,13 +1449,14 @@
 			return s + x.value;
 		}, 0 );
 
+		var donutColors = getDonutColors();
 		var R = 74, CX = 100, CY = 100, C = 2 * Math.PI * R;
 		var svg = '<svg viewBox="0 0 200 200" class="donut" role="img" aria-label="سهم مساحت پنج استان بزرگ و سایر">';
 		var offset = 0;
 		segs.forEach( function ( s, i ) {
 			var frac = total > 0 ? s.value / total : 0;
 			var dash = Math.max( 0.5, frac * C - 2 );
-			svg += '<circle cx="' + CX + '" cy="' + CY + '" r="' + R + '" fill="none" stroke="' + DONUT_COLORS[ i % DONUT_COLORS.length ] + '"' +
+			svg += '<circle cx="' + CX + '" cy="' + CY + '" r="' + R + '" fill="none" stroke="' + donutColors[ i % donutColors.length ] + '"' +
 				' stroke-width="28" stroke-dasharray="' + dash.toFixed( 2 ) + ' ' + ( C - dash ).toFixed( 2 ) + '"' +
 				' stroke-dashoffset="' + ( -offset ).toFixed( 2 ) + '" transform="rotate(-90 ' + CX + ' ' + CY + ')">' +
 				'<title>' + esc( s.name ) + ': ' + faN( s.value ) + ' کیلومتر مربع</title></circle>';
@@ -1316,7 +1468,7 @@
 		var legend = '<ul class="donut-legend">';
 		segs.forEach( function ( s, i ) {
 			var pct = total > 0 ? Math.round( ( s.value / total ) * 1000 ) / 10 : 0;
-			legend += '<li' + ( s.muted ? ' class="is-muted"' : '' ) + '><span class="swatch" style="background:' + DONUT_COLORS[ i % DONUT_COLORS.length ] + '"></span>' +
+			legend += '<li' + ( s.muted ? ' class="is-muted"' : '' ) + '><span class="swatch" style="background:' + donutColors[ i % donutColors.length ] + '"></span>' +
 				'<span class="donut-legend__name">' + esc( s.name ) + '</span>' +
 				'<bdi class="donut-legend__val">' + faN( s.value ) + ' <small>(' + faN1( pct ) + '٪)</small></bdi></li>';
 		} );
@@ -1363,9 +1515,10 @@
 			bindEmptyResets( box );
 			return;
 		}
+		var countryColors = getCountryColors();
 		var html = '<div class="border-rows">';
 		DATA.countries.forEach( function ( country ) {
-			var color = COUNTRY_COLORS[ country ] || '#f03f2b';
+			var color = countryColors[ country ] || '#f59e0b';
 			var provs = borderProvs.filter( function ( p ) {
 				return p.countries.indexOf( country ) !== -1;
 			} );
@@ -1383,8 +1536,7 @@
 		box.querySelectorAll( '.sa-border-prov-chip' ).forEach( function ( btn ) {
 			btn.addEventListener( 'click', function () {
 				switchStage( 1 );
-				selectProvince( btn.getAttribute( 'data-slug' ), true );
-				byId( 'map' ).scrollIntoView( { behavior: 'smooth', block: 'start' } );
+				selectProvince( btn.getAttribute( 'data-slug' ), 'center' );
 			} );
 		} );
 	}
@@ -1427,8 +1579,9 @@
 		function y( v ) {
 			return H - mB - ( v / yMax ) * ( H - mT - mB );
 		}
+		var sp = getScatterPalette();
 		function dcolor( d ) {
-			return d >= t2 ? '#f03f2b' : d >= t1 ? '#f59e0b' : '#a6b2c5';
+			return d >= t2 ? sp.hi : d >= t1 ? sp.mid : sp.lo;
 		}
 
 		var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="scatter" role="img" aria-label="نمودار پراکندگی مساحت در برابر جمعیت">';
@@ -1454,9 +1607,9 @@
 		svg += '</svg>';
 
 		var legend = '<p class="scatter-legend">' +
-			'<span><span class="swatch" style="background:#a6b2c5"></span> تراکم کمتر</span>' +
-			'<span><span class="swatch" style="background:#ff8a66"></span> تراکم میانه</span>' +
-			'<span><span class="swatch" style="background:#f03f2b"></span> تراکم بالا</span></p>';
+			'<span><span class="swatch" style="background:' + sp.lo + '"></span> تراکم کمتر</span>' +
+			'<span><span class="swatch" style="background:' + sp.mid + '"></span> تراکم میانه</span>' +
+			'<span><span class="swatch" style="background:' + sp.hi + '"></span> تراکم بالا</span></p>';
 
 		box.innerHTML = svg + legend;
 
@@ -1469,8 +1622,7 @@
 			bindTip( c, text );
 			c.addEventListener( 'click', function () {
 				switchStage( 1 );
-				selectProvince( p.slug, true );
-				byId( 'map' ).scrollIntoView( { behavior: 'smooth', block: 'start' } );
+				selectProvince( p.slug, 'center' );
 			} );
 		} );
 	}
@@ -1593,8 +1745,7 @@
 					openProvinceCountyMap( s );
 				} else {
 					switchStage( 1 );
-					selectProvince( s, true );
-					byId( 'map' ).scrollIntoView( { behavior: 'smooth', block: 'start' } );
+					selectProvince( s, 'center' );
 				}
 			} );
 		} );
@@ -1603,8 +1754,7 @@
 			tr.addEventListener( 'click', function () {
 				var s = tr.getAttribute( 'data-slug' );
 				switchStage( 1 );
-				selectProvince( s, true );
-				byId( 'map' ).scrollIntoView( { behavior: 'smooth', block: 'start' } );
+				selectProvince( s, 'center' );
 			} );
 		} );
 
@@ -1803,7 +1953,7 @@
 				if ( state.stage === 2 ) {
 					openProvinceCountyMap( val );
 				} else {
-					selectProvince( val, true );
+					selectProvince( val, 'center' );
 				}
 			} );
 		}
@@ -1908,30 +2058,54 @@
 
 
 	/* ------------------------------------------------------------------ *
-	 * پوستهٔ مستقل: سوییچ تم، تاریخ/ساعت فارسی، اسکیل دسکتاپ روی موبایل
+	 * پوستهٔ واکنش‌گرا: سوییچ تم تیره/روشن (آنی)، تاریخ و ساعت فارسی، جست‌وجو
 	 * ------------------------------------------------------------------ */
 
 	function initChrome() {
 		var root = document.documentElement;
-		var app = byId( 'sa-app' );
 		var toggle = byId( 'sa-theme-toggle' );
+		var toggleLbl = byId( 'sa-theme-toggle-label' );
 
 		function currentTheme() {
 			return root.getAttribute( 'data-theme' ) === 'light' ? 'light' : 'dark';
 		}
-		function applyTheme( t ) {
+		function syncToggleUi( t ) {
+			if ( toggle ) {
+				toggle.setAttribute( 'aria-pressed', t === 'dark' ? 'true' : 'false' );
+			}
+			if ( toggleLbl ) {
+				toggleLbl.textContent = t === 'dark' ? 'تم روشن' : 'تم تیره';
+			}
+		}
+		function applyTheme( t, repaint ) {
 			root.setAttribute( 'data-theme', t );
 			try {
 				window.localStorage.setItem( 'sa-dash-theme', t );
 			} catch ( e ) {}
-			if ( toggle ) {
-				toggle.setAttribute( 'aria-pressed', t === 'dark' ? 'true' : 'false' );
+			syncToggleUi( t );
+			if ( repaint ) {
+				var list = filtered();
+				colorMap();
+				recolorCountyMap();
+				renderDonut( list );
+				renderBorderChart( list );
+				renderScatter( list );
 			}
 		}
+
+		// همگام‌سازی اولیه با localStorage بدون پرش
+		var savedTheme = currentTheme();
+		try {
+			var stored = window.localStorage.getItem( 'sa-dash-theme' );
+			if ( stored === 'light' || stored === 'dark' ) {
+				savedTheme = stored;
+			}
+		} catch ( e ) {}
+		applyTheme( savedTheme, false );
+
 		if ( toggle ) {
-			toggle.setAttribute( 'aria-pressed', currentTheme() === 'dark' ? 'true' : 'false' );
 			toggle.addEventListener( 'click', function () {
-				applyTheme( currentTheme() === 'dark' ? 'light' : 'dark' );
+				applyTheme( currentTheme() === 'dark' ? 'light' : 'dark', true );
 			} );
 		}
 
@@ -1958,25 +2132,6 @@
 		tick();
 		window.setInterval( tick, 1000 );
 
-		var DESIGN_WIDTH = 1560;
-		function fit() {
-			if ( ! app ) {
-				return;
-			}
-			var w = document.documentElement.clientWidth || window.innerWidth;
-			var scale = Math.min( 1, w / DESIGN_WIDTH );
-			if ( 'zoom' in document.body.style ) {
-				app.style.zoom = String( scale );
-			} else {
-				app.style.transform = 'scale(' + scale + ')';
-				app.style.transformOrigin = 'top center';
-				app.style.width = DESIGN_WIDTH + 'px';
-			}
-		}
-		window.addEventListener( 'resize', fit );
-		window.addEventListener( 'orientationchange', fit );
-		fit();
-
 		var topSearch = byId( 'sa-top-search' );
 		var tableSearch = byId( 'sa-t-search' );
 		if ( topSearch && tableSearch ) {
@@ -1987,10 +2142,7 @@
 			topSearch.addEventListener( 'keydown', function ( ev ) {
 				if ( ev.key === 'Enter' ) {
 					ev.preventDefault();
-					var table = byId( 'table' );
-					if ( table ) {
-						table.scrollIntoView( { behavior: 'smooth', block: 'start' } );
-					}
+					scrollIntoViewClean( byId( 'table' ), 'top' );
 				}
 			} );
 		}
