@@ -1,3 +1,8 @@
+# انتشار زندهٔ موج w01 و تکمیل تحویل ۲۰ شهرستان (w01 + w02) — ۲۰۲۶-۱۲-۰۳
+
+- **پیش‌نیاز گیت و اجرا:** پس از PR #327 و سبز شدن `Build gates` روی `main` (`47026981440` برای کمیت `96e8399`)، اجرای `wp-agent.yml` شمارهٔ `47027702894` کار `tools/wp-agent/jobs/20261203-w01-publish.json` را در ۱ دقیقه و ۳۵ ثانیه بدون خطا و با صفر بازآزمایی به پایان رساند.
+- **نتیجهٔ ثبت‌شده (`tools/wp-agent/results/20261203-w01-publish.json`):** هر ۱۰ شهرستان `w01` (`tehran`..`urmia`) با پشتیبان‌های `6896`–`6914` (و snapshotهای `wp-agent-backups-47027702894`) منتشر، کش ۱۰ شناسه پاک، و `probe` زنده ۱۰/۱۰ وضعیت `200`، `index, follow`، یک `H1` و نقشهٔ باز (`2` iframe) تأیید شد. مجموع منتشرشده‌های دو موج = ۲۰/۲۰ سبز.
+
 # انتشار زندهٔ موج w02 و رفع خطای sync_ready_article — ۲۰۲۶-۱۲-۰۳
 
 - **تشخیص و رفع خطای اجرای `47024378804`:** تنظیم `sync_ready_article: true` در `20261203-w02-updates.json` باعث ارجاع به `sa_agent_resolve_ready_sync_args` در `agent-bridge.php` و جست‌وجو در `ready-articles` قالب به‌جای داده‌های `outbox` شد (۴۰۴ `sa_agent_no_ready_article`). در کارهای تازهٔ `20261203-w02-publish.json` و `20261203-w01-publish.json` فیلد `sync_ready_article` حذف و `excerpt` صریح درج شد (PR #326، `Build gates` `47025514073` سبز).
