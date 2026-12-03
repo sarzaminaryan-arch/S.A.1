@@ -1,0 +1,20 @@
+[
+ {
+  "id": 159,
+  "slug": "khomeyni-shahr",
+  "words_after": 1776,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

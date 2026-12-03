@@ -2,7 +2,7 @@
  {
   "id": 490,
   "slug": "sirjan",
-  "words_after": 1470,
+  "words_after": 1846,
   "sections": [
    "intro",
    "map",
@@ -11,7 +11,8 @@
    "economy",
    "stay",
    "modern",
-   "food"
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []

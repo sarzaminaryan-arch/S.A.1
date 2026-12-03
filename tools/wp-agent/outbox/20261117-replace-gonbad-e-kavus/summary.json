@@ -1,0 +1,20 @@
+[
+ {
+  "id": 440,
+  "slug": "gonbad-e-kavus",
+  "words_after": 1814,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
