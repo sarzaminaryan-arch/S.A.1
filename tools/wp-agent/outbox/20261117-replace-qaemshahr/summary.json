@@ -1,0 +1,20 @@
+[
+ {
+  "id": 529,
+  "slug": "qaemshahr",
+  "words_after": 1812,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

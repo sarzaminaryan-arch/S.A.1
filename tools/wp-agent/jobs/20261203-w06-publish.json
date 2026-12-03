@@ -1,0 +1,146 @@
+{
+  "note": "موج ششم (۱۰ شهرستان: قائم‌شهر، جیرفت، سبزوار، بویراحمد، آبادان، بندر ماهشهر، رباط‌کریم، ملایر، ورامین، ساوه) — انتشار مستقیم مسیر یکم روی نامک زندهٔ دقیق با بازآزمایی ۵ نوبته.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 529,
+      "expected_slug": "qaemshahr",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-qaemshahr/qaemshahr-529.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-qaemshahr/qaemshahr-529.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج ششم (مسیر یکم): جایگزینی قائم‌شهر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان قائم‌شهر از کارخانهٔ تاریخی نساجی و پارک جنگلی تالار تا تپهٔ گردکوه و آب‌بندان‌های برنجستانک؛ راهنمای مسیرهای ریلی شمال، غذاهای محلی و بیمارستان‌ها."
+    },
+    {
+      "cmd": "update",
+      "id": 492,
+      "expected_slug": "jiroft",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-jiroft/jiroft-492.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-jiroft/jiroft-492.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج ششم (مسیر یکم): جایگزینی جیرفت با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان جیرفت از تمدن پنج‌هزارسالهٔ کنارصندل و موزهٔ باستان‌شناسی تا ییلاق دلفارد و درهٔ گُراغ؛ راهنمای فرودگاه، خرما و مرکبات، هتل‌ها و مراکز درمانی."
+    },
+    {
+      "cmd": "update",
+      "id": 65,
+      "expected_slug": "sabzevar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-sabzevar/sabzevar-65.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-sabzevar/sabzevar-65.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج ششم (مسیر یکم): جایگزینی سبزوار با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان سبزوار از منارهٔ سلجوقی خسروگرد و آرامگاه بیهقی و شریعتی تا کاروانسرای جهانی زعفرانیه؛ راهنمای فرودگاه، کماچ و اسفناج، هتل‌ها و بیمارستان‌های شهر."
+    },
+    {
+      "cmd": "update",
+      "id": 430,
+      "expected_slug": "boyer-ahmad",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-boyer-ahmad/boyer-ahmad-430.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-boyer-ahmad/boyer-ahmad-430.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج ششم (مسیر یکم): جایگزینی بویراحمد با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان بویراحمد در دامنهٔ دنا از آبشار یاسوج و تنگ گنجه‌ای تا تنگ تامرادی و پیست اسکی کاکان؛ راهنمای عسل کوهی، اقامتگاه‌ها و بیمارستان شهید جلیل."
+    },
+    {
+      "cmd": "update",
+      "id": 269,
+      "expected_slug": "abadan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-abadan/abadan-269.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-abadan/abadan-269.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج ششم (مسیر یکم): جایگزینی آبادان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان آبادان از مسجد رنگونی‌ها و موزهٔ بنزین‌خانه تا نخلستان‌های اروندکنار و بازار ته‌لنجی‌ها؛ راهنمای فلافل و قلیه‌ماهی، فرودگاه و آبرسانی غدیر."
+    },
+    {
+      "cmd": "update",
+      "id": 278,
+      "expected_slug": "mahshahr",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-mahshahr/mahshahr-278.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-mahshahr/mahshahr-278.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج ششم (مسیر یکم): جایگزینی بندر ماهشهر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان بندر ماهشهر از خور موسی و زیستگاه پرندگان تا اسکله‌های بندر امام خمینی و بازار ماهی؛ راهنمای فرودگاه، صنایع پتروشیمی و بیمارستان‌ها."
+    },
+    {
+      "cmd": "update",
+      "id": 224,
+      "expected_slug": "robat-karim",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-robat-karim/robat-karim-224.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-robat-karim/robat-karim-224.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج ششم (مسیر یکم): جایگزینی رباط‌کریم با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان رباط‌کریم از کاروانسرای سنگی فتحعلی‌شاهی و تپهٔ باستانی پرندک تا مترو پرند و فرودگاه امام خمینی؛ راهنمای مسیرهای دسترسی و مراکز درمانی."
+    },
+    {
+      "cmd": "update",
+      "id": 1924,
+      "expected_slug": "malayer",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-malayer/malayer-1924.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-malayer/malayer-1924.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج ششم (مسیر یکم): جایگزینی ملایر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان ملایر، شهر جهانی مبل و منبت و نظام کهن انگور جوزان، از تپهٔ نوشیجان و شهر زیرزمینی سامن تا باغ تاریخی سیفیه و پارک مینی‌وورلد."
+    },
+    {
+      "cmd": "update",
+      "id": 218,
+      "expected_slug": "varamin",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-varamin/varamin-218.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-varamin/varamin-218.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج ششم (مسیر یکم): جایگزینی ورامین با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان ورامین از مسجد جامع ایلخانی و برج علاءالدوله تا قلعهٔ خشتی ایرج و باغ‌های پسته؛ راهنمای قطار حومه‌ای، آبگینه و بیمارستان‌های شهر."
+    },
+    {
+      "cmd": "update",
+      "id": 566,
+      "expected_slug": "saveh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-saveh/saveh-566.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-saveh/saveh-566.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج ششم (مسیر یکم): جایگزینی ساوه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان ساوه از منارهٔ سلجوقی مسجد جامع و مسجد سرخ تا تپهٔ باستانی آوه و سد الغدیر؛ راهنمای انار یاقوتی، شهر صنعتی کاوه و هتل‌های شهر."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        529,
+        492,
+        65,
+        430,
+        269,
+        278,
+        224,
+        1924,
+        218,
+        566
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/qaemshahr/",
+        "/city/jiroft/",
+        "/city/sabzevar/",
+        "/city/boyer-ahmad/",
+        "/city/abadan/",
+        "/city/mahshahr/",
+        "/city/robat-karim/",
+        "/city/malayer/",
+        "/city/varamin/",
+        "/city/saveh/"
+      ]
+    }
+  ]
+}
