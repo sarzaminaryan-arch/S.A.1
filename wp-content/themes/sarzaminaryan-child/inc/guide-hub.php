@@ -253,17 +253,22 @@ function sa_guide_redirect_empty_category() {
 	if ( ! $term instanceof WP_Term ) {
 		return;
 	}
-	// v2.40.0: uncategorized (دستهبندی-نشده) and unused legacy blog categories
+	// v2.40.0: uncategorized (دستهبندی-نشده) and unused empty legacy blog categories
 	// redirect permanently to the canonical /travel-guide/ hub.
-	$slug = (string) $term->slug;
-	if ( in_array( $slug, array( 'uncategorized', 'دستهبندی-نشده' ), true ) ) {
+	if ( in_array( (string) $term->slug, array( 'uncategorized', 'دستهبندی-نشده' ), true ) ) {
 		wp_safe_redirect( sa_guide_url(), 301 );
 		exit;
 	}
-	if ( in_array( $slug, array( 'travel-guide', 'tourism-news', 'culture', 'travel-tips' ), true ) && (int) $term->count < 1 ) {
+	if ( in_array( (string) $term->slug, array( 'tourism-news', 'culture', 'travel-tips' ), true ) && 0 === (int) $term->count ) {
 		wp_safe_redirect( sa_guide_url(), 301 );
 		exit;
 	}
+	if ( 'travel-guide' !== $term->slug || (int) $term->count > 0 ) {
+		return;
+	}
+
+	wp_safe_redirect( sa_guide_url(), 301 );
+	exit;
 }
 add_action( 'template_redirect', 'sa_guide_redirect_empty_category', 5 );
 
