@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""قفل سیاست «هیچ نوشتن زنده‌ای» (دستور مالک، ۱۴۰۵/۰۹/۱۲).
+"""گارد سیاست انتشار دو-مسیره (دستور مالک، ۱۴۰۵/۰۹/۱۲ — نسخهٔ بدون قفل).
 
-اگر کسی این قفل را بی‌صدا بردارد، این تست در Build gates قرمز می‌شود.
+تضمین می‌کند:
+  ۱) wp-agent.yml با مسیر پیش‌فرض A (path-a-direct-publish) فعال است؛
+  ۲) گیت Build gates + شاخهٔ main همچنان اجباری است؛
+  ۳) مسیر B (drafts-bundle.yml) بدون رمز و کاملاً آفلاین می‌ماند.
 """
 
-import re
-import sys
 import unittest
 from pathlib import Path
 
@@ -15,30 +16,28 @@ BUNDLE = ROOT / ".github" / "workflows" / "drafts-bundle.yml"
 BUILDER = ROOT / "tools" / "wp-agent" / "build_draft_bundle.py"
 
 
-class LiveWritePolicyTest(unittest.TestCase):
+class TwoTrackPublishPolicyTest(unittest.TestCase):
     def setUp(self):
         self.text = WP_AGENT.read_text(encoding="utf-8")
 
-    def test_ack_input_exists(self):
+    def test_ack_input_defaults_to_path_a(self):
         self.assertIn("live_write_ack:", self.text)
-        self.assertIn("no-live-writes-policy", self.text)
+        self.assertIn("path-a-direct-publish", self.text)
         self.assertIn("owner-explicit-approval", self.text)
-        # پیش‌فرض باید «بدون نوشتن» باشد
         block = self.text.split("live_write_ack:", 1)[1].split("permissions:", 1)[0]
-        self.assertIn("default: no-live-writes-policy", block)
+        self.assertIn("default: path-a-direct-publish", block)
 
-    def test_policy_gate_is_first_step(self):
+    def test_policy_gate_is_first_step_and_blocks_disabled_mode(self):
         steps = self.text.split("steps:", 1)[1]
         first = steps.lstrip().splitlines()[0]
-        self.assertIn("Live-write policy gate", first)
-
-    def test_gate_blocks_without_approval(self):
-        gate = self.text.split("Live-write policy gate", 1)[1].split("- uses:", 1)[0]
+        self.assertIn("Two-track publishing policy gate", first)
+        gate = self.text.split("Two-track publishing policy gate", 1)[1].split("- uses:", 1)[0]
+        self.assertIn("inputs.live_write_ack != 'path-a-direct-publish'", gate)
         self.assertIn("inputs.live_write_ack != 'owner-explicit-approval'", gate)
         self.assertIn("exit 1", gate)
 
     def test_policy_comment_present(self):
-        self.assertRegex(self.text, r"POLICY 2026-12-02")
+        self.assertRegex(self.text, r"POLICY 2026-12-03")
 
     def test_bundle_workflow_has_no_site_secrets(self):
         text = BUNDLE.read_text(encoding="utf-8")

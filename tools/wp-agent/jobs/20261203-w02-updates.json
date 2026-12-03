@@ -1,0 +1,130 @@
+{
+  "note": "موج w02 (ده شهرستان اولویت‌دار) — انتشار مستقیم مسیر A روی نامک زندهٔ دقیق بر پایهٔ سیاست دو-مسیره ۱۴۰۵/۰۹/۱۲ با بازآزمایی ۵ نوبته (۵→۱۰→۲۰→۴۰ ثانیه) و بازگشت خودکار در خطای نهایی.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [5, 10, 20, 40],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 453,
+      "expected_slug": "rasht",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-rasht/rasht-453.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-rasht/rasht-453.meta.json",
+      "owner_approved_live_edit": true,
+      "sync_ready_article": true,
+      "reason": "موج w02 (مسیر A): جایگزینی رشت با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵"
+    },
+    {
+      "cmd": "update",
+      "id": 304,
+      "expected_slug": "zahedan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-zahedan/zahedan-304.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-zahedan/zahedan-304.meta.json",
+      "owner_approved_live_edit": true,
+      "sync_ready_article": true,
+      "reason": "موج w02 (مسیر A): جایگزینی زاهدان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵"
+    },
+    {
+      "cmd": "update",
+      "id": 1923,
+      "expected_slug": "hamedan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-hamedan/hamedan-1923.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-hamedan/hamedan-1923.meta.json",
+      "owner_approved_live_edit": true,
+      "sync_ready_article": true,
+      "reason": "موج w02 (مسیر A): جایگزینی همدان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵"
+    },
+    {
+      "cmd": "update",
+      "id": 1936,
+      "expected_slug": "yazd",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-yazd/yazd-1936.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-yazd/yazd-1936.meta.json",
+      "owner_approved_live_edit": true,
+      "sync_ready_article": true,
+      "reason": "موج w02 (مسیر A): جایگزینی یزد با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵"
+    },
+    {
+      "cmd": "update",
+      "id": 141,
+      "expected_slug": "ardabil",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-ardabil/ardabil-141.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-ardabil/ardabil-141.meta.json",
+      "owner_approved_live_edit": true,
+      "sync_ready_article": true,
+      "reason": "موج w02 (مسیر A): جایگزینی اردبیل با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵"
+    },
+    {
+      "cmd": "update",
+      "id": 1885,
+      "expected_slug": "bandar-e-abbas",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bandar-e-abbas/bandar-e-abbas-1885.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bandar-e-abbas/bandar-e-abbas-1885.meta.json",
+      "owner_approved_live_edit": true,
+      "sync_ready_article": true,
+      "reason": "موج w02 (مسیر A): جایگزینی بندرعباس با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵"
+    },
+    {
+      "cmd": "update",
+      "id": 565,
+      "expected_slug": "arak",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-arak/arak-565.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-arak/arak-565.meta.json",
+      "owner_approved_live_edit": true,
+      "sync_ready_article": true,
+      "reason": "موج w02 (مسیر A): جایگزینی اراک با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵"
+    },
+    {
+      "cmd": "update",
+      "id": 219,
+      "expected_slug": "eslamshahr",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-eslamshahr/eslamshahr-219.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-eslamshahr/eslamshahr-219.meta.json",
+      "owner_approved_live_edit": true,
+      "sync_ready_article": true,
+      "reason": "موج w02 (مسیر A): جایگزینی اسلامشهر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵"
+    },
+    {
+      "cmd": "update",
+      "id": 527,
+      "expected_slug": "babol",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-babol/babol-527.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-babol/babol-527.meta.json",
+      "owner_approved_live_edit": true,
+      "sync_ready_article": true,
+      "reason": "موج w02 (مسیر A): جایگزینی بابل با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵"
+    },
+    {
+      "cmd": "update",
+      "id": 81,
+      "expected_slug": "zanjan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-zanjan/zanjan-81.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-zanjan/zanjan-81.meta.json",
+      "owner_approved_live_edit": true,
+      "sync_ready_article": true,
+      "reason": "موج w02 (مسیر A): جایگزینی زنجان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵"
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [453, 304, 1923, 1936, 141, 1885, 565, 219, 527, 81]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/rasht/",
+        "/city/zahedan/",
+        "/city/hamedan/",
+        "/city/yazd/",
+        "/city/ardabil/",
+        "/city/bandar-e-abbas/",
+        "/city/arak/",
+        "/city/eslamshahr/",
+        "/city/babol/",
+        "/city/zanjan/"
+      ]
+    }
+  ]
+}

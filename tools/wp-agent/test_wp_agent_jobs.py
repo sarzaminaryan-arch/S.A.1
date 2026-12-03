@@ -319,4 +319,56 @@ with tempfile.TemporaryDirectory() as d:
     assert srep["ok"] is False and srep["steps"][0]["result"].get("noop") is True, srep
     assert [r["backup_id"] for r in srep["rollback"]] == [101], srep
 
+    # 5. Strict slug preservation: --expected-slug refuses mismatched live slug before any POST.
+    class _SlugMismatchClient(FakeClient):
+        def call(self, method, route, params=None, body=None):
+            if method == "GET" and route == "/post/55":
+                return {"id": 55, "slug": "wrong-slug", "modified_gmt": "2026-01-01 00:00:00"}
+            raise AssertionError(f"unexpected {method} {route}")
+
+    try:
+        wa.run(_ap.Namespace(cmd="update", id=55, title=None, content_file=str(html), excerpt=None,
+                             meta_file=None, reason="t", owner_approved_live_edit=True,
+                             sync_ready_article=False, expected_modified_gmt=None,
+                             expected_slug="expected-slug"), _SlugMismatchClient())
+        raise AssertionError("update must refuse mismatched --expected-slug")
+    except wa.AgentError as err:
+        assert "slug mismatch" in str(err), err
+
+    # 6. 5-attempt exponential backoff (5s -> 10s -> 20s -> 40s) retries transient errors and
+    #    records all 5 attempts on final failure.
+    class _FlakyReadClient(FakeClient):
+        def __init__(self, fail_times: int):
+            super().__init__()
+            self.fail_times = fail_times
+            self.pings = 0
+
+        def call(self, method, route, params=None, body=None):
+            if route == "/ping":
+                self.pings += 1
+                if self.pings <= self.fail_times:
+                    raise wa.AgentError("HTTP 503 on GET /ping: service busy")
+                return {"ok": True}
+            return super().call(method, route, params=params, body=body)
+
+    sleeps = []
+    retry_ok = Path(d) / "retry_ok.json"
+    retry_ok.write_text(json.dumps({
+        "retry_attempts": 5, "retry_delays": [5, 10, 20, 40],
+        "steps": [{"cmd": "ping"}],
+    }), encoding="utf-8")
+    rrep = wa.run_job(str(retry_ok), _FlakyReadClient(4), sleep=sleeps.append)
+    assert rrep["ok"] is True and sleeps == [5, 10, 20, 40], (rrep, sleeps)
+    assert len(rrep["steps"][0]["attempts"]) == 5, rrep["steps"][0]
+
+    sleeps2 = []
+    retry_fail = Path(d) / "retry_fail.json"
+    retry_fail.write_text(json.dumps({
+        "retry_attempts": 5, "retry_delays": [5, 10, 20, 40],
+        "steps": [{"cmd": "ping"}],
+    }), encoding="utf-8")
+    frep = wa.run_job(str(retry_fail), _FlakyReadClient(9), sleep=sleeps2.append)
+    assert frep["ok"] is False and sleeps2 == [5, 10, 20, 40], (frep, sleeps2)
+    assert len(frep["steps"][0]["attempts"]) == 5 and "HTTP 503" in frep["steps"][0]["error"], frep
+
 print("OK: wp_agent job safety (not_before, health rule, auto-rollback)")

@@ -1,0 +1,20 @@
+[
+ {
+  "id": 527,
+  "slug": "babol",
+  "words_after": 1714,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

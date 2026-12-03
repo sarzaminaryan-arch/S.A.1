@@ -1,3 +1,10 @@
+# سیاست دو-مسیره و آماده‌سازی موج w02 — ۲۰۲۶-۱۲-۰۳
+
+- **اجرای حکم ادغام PR #324:** PR #324 (`w01`) روی `main` ادغام (`672baf3`) و ریلیز `county-wave-w01` منتشر شد.
+- **سیاست دو-مسیره (۱۴۰۵/۰۹/۱۲):** `docs/live-site/publish-policy-2026-12-03.md`، `.github/workflows/wp-agent.yml` (`path-a-direct-publish`)، `tools/wp-agent/test_live_write_policy.py` (`TwoTrackPublishPolicyTest`)، `--expected-slug` و بازآزمایی ۵ نوبته (`5s → 10s → 20s → 40s`) در `wp_agent.py` و آزمون‌های `test_wp_agent_jobs.py` تکمیل و سبز شدند.
+- **موج w02 (۱۰ شهرستان رشت تا زنجان):** ۶ پروندهٔ موجود (`rasht`, `hamedan`, `yazd`, `ardabil`, `eslamshahr`, `zanjan`) ارتقا یافتند و ۴ پروندهٔ تازه (`zahedan`, `bandar-e-abbas`, `arak`, `babol`) همراه با ۱۰ بریف در `docs/live-site/briefs/` و پژوهش ۱۴۰۴–۱۴۰۵ ساخته شدند؛ `sa_schema_sameas` نادرست زنده در زاهدان، اسلامشهر و بابل اصلاح شد.
+- **اعتبارسنجی w02:** `county_page.py`, `check_template.py`, `selected_template_filter.py --meta --corpus google_drive/live-articles-20261202-220740.json` **۱۰/۱۰ PASS**؛ `fa_lint.py` روی ۱۰ HTML **۰ خطا**؛ همپوشانی ۸واژه‌ای بین ۱۰ صفحه = **۰**. بدون تولید ZIP مسیر B، کار `tools/wp-agent/jobs/20261203-w02-updates.json` آمادهٔ اجرا در مسیر A روی `main` شد.
+
 # موج w01 — ۱۰ شهرستان نخست (تهران تا ارومیه) — ۲۰۲۶-۱۲-۰۳
 
 - خروجی زندهٔ سایت (`google_drive/live-articles-20261202-220740.json`, ۴۸۴ شهرستان و ۹۳ جاذبه، خارج از git) برای بررسی ۸ اختلاف اسلاگ زنده/رجیستری، فهرست جاذبه‌های منتشرشده و سنجش تکرار ۸واژه‌ای واکاوی شد.
