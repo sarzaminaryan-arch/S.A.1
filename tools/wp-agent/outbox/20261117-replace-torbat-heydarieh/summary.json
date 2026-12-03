@@ -1,0 +1,20 @@
+[
+ {
+  "id": 66,
+  "slug": "torbat-heydarieh",
+  "words_after": 1665,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
