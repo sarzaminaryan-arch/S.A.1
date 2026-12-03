@@ -1,0 +1,146 @@
+{
+  "note": "موج w02 (۱۰ شهرستان) — انتشار مستقیم مسیر A روی نامک زندهٔ دقیق (بدون sync_ready_article) با بازآزمایی ۵ نوبته.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 453,
+      "expected_slug": "rasht",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-rasht/rasht-453.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-rasht/rasht-453.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w02 (مسیر A): جایگزینی رشت با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان رشت از بازار بزرگ و میدان شهرداری تا پارک جنگلی سراوان و دریاچهٔ سقالکسار؛ راهنمای اقامت، خوراک ثبت‌شده در یونسکو، گره‌های ترافیکی و مدیریت آب شهری."
+    },
+    {
+      "cmd": "update",
+      "id": 304,
+      "expected_slug": "zahedan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-zahedan/zahedan-304.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-zahedan/zahedan-304.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w02 (مسیر A): جایگزینی زاهدان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان زاهدان از موزهٔ منطقه‌ای جنوب‌شرق و بازار پررنگ چهارراه رسولی تا پیشرفت خط آهن چابهار؛ راهنمای سوزن‌دوزی و غذاهای بلوچی، اقامت و نکات جاده‌ای و آبی."
+    },
+    {
+      "cmd": "update",
+      "id": 1923,
+      "expected_slug": "hamedan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-hamedan/hamedan-1923.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-hamedan/hamedan-1923.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w02 (مسیر A): جایگزینی همدان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان همدان از تپهٔ جهانی هگمتانه و کتیبه‌های گنج‌نامه تا آرامگاه بوعلی و کوهستان الوند؛ راهنمای اقامت، کماج و باسلق، مسیر ریلی و محدودیت‌های پارکینگ و هتل."
+    },
+    {
+      "cmd": "update",
+      "id": 1936,
+      "expected_slug": "yazd",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-yazd/yazd-1936.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-yazd/yazd-1936.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w02 (مسیر A): جایگزینی یزد با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان یزد از بافت جهانی خشتی و مسجد جامع تا باغ دولت‌آباد و آتشکده؛ راهنمای اقامت در بومگردی‌ها، شیرینی قطاب و باقلوا، چالش پارکینگ بافت و تنش آبی کویر."
+    },
+    {
+      "cmd": "update",
+      "id": 141,
+      "expected_slug": "ardabil",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-ardabil/ardabil-141.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-ardabil/ardabil-141.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w02 (مسیر A): جایگزینی اردبیل با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان اردبیل از مجموعهٔ جهانی شیخ صفی‌الدین و بازار قیصریه تا شورابیل و خط ریلی تازهٔ میانه–اردبیل؛ راهنمای سفر، آش دوغ و عسل سبلان، اقامت و نکات هواشناسی."
+    },
+    {
+      "cmd": "update",
+      "id": 1885,
+      "expected_slug": "bandar-e-abbas",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bandar-e-abbas/bandar-e-abbas-1885.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bandar-e-abbas/bandar-e-abbas-1885.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w02 (مسیر A): جایگزینی بندرعباس با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان بندرعباس از معبد هندوها، بازار ماهی پشت‌شهر و اسکلهٔ حقانی تا کوهستان گنو؛ راهنمای غذاهای دریایی، بهترین فصل سفر، بنادر تجاری و گره‌های ترافیکی شهر."
+    },
+    {
+      "cmd": "update",
+      "id": 565,
+      "expected_slug": "arak",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-arak/arak-565.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-arak/arak-565.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w02 (مسیر A): جایگزینی اراک با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان اراک از بازار شطرنجی سلطان‌آباد و حمام چهارفصل تا تالاب میقان و فرش ساروق؛ راهنمای سفر، فتیر و ترخینه، اقامت و بررسی کیفیت هوا و حمل‌ونقل برقی شهر."
+    },
+    {
+      "cmd": "update",
+      "id": 219,
+      "expected_slug": "eslamshahr",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-eslamshahr/eslamshahr-219.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-eslamshahr/eslamshahr-219.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w02 (مسیر A): جایگزینی اسلامشهر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان اسلامشهر از تپهٔ هفت‌هزارسالهٔ مافین‌آباد و یخچال خشتی ترشنبه تا شهرک واوان و مترو در حال اجرا؛ راهنمای گشت نیم‌روزه، دسترسی از تهران و بافت صنعتی غرب پایتخت."
+    },
+    {
+      "cmd": "update",
+      "id": 527,
+      "expected_slug": "babol",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-babol/babol-527.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-babol/babol-527.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w02 (مسیر A): جایگزینی بابل با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان بابل از کاخ‌موزه و مسجد جامع تا تالاب حیدرکلا، بابل‌کنار و ییلاق فیلبند؛ راهنمای بهارنارنج، خوراک مازندرانی، بیمارستان‌ها و کنارگذر شرقی دوم."
+    },
+    {
+      "cmd": "update",
+      "id": 81,
+      "expected_slug": "zanjan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-zanjan/zanjan-81.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-zanjan/zanjan-81.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w02 (مسیر A): جایگزینی زنجان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان زنجان از طولانی‌ترین بازار سرپوشیدهٔ ایران و موزهٔ مردان نمکی تا رختشویخانه و گاوازنگ؛ راهنمای خرید چاقو و ملیله، خوراک جغور بغور و طرح‌های کمربندی شمالی."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        453,
+        304,
+        1923,
+        1936,
+        141,
+        1885,
+        565,
+        219,
+        527,
+        81
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/rasht/",
+        "/city/zahedan/",
+        "/city/hamedan/",
+        "/city/yazd/",
+        "/city/ardabil/",
+        "/city/bandar-e-abbas/",
+        "/city/arak/",
+        "/city/eslamshahr/",
+        "/city/babol/",
+        "/city/zanjan/"
+      ]
+    }
+  ]
+}

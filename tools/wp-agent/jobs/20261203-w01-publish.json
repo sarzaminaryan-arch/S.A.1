@@ -1,0 +1,145 @@
+{
+  "note": "موج w01 (۱۰ شهرستان نخست به دستور مستقیم مالک ۱۴۰۵/۰۹/۱۳) — انتشار مستقیم مسیر A روی نامک زندهٔ دقیق با بازآزمایی ۵ نوبته.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 213,
+      "expected_slug": "tehran",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-tehran/tehran-213.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-tehran/tehran-213.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w01 (مسیر A): جایگزینی تهران با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵"
+    },
+    {
+      "cmd": "update",
+      "id": 63,
+      "expected_slug": "mashhad",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-mashhad/mashhad-63.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-mashhad/mashhad-63.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w01 (مسیر A): جایگزینی مشهد با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان مشهد از حرم امام رضا تا آرامگاه فردوسی و هفت‌حوض؛ راهنمای اقامت، شلوغی فصل زیارت، خط سه مترو و تفرجگاه‌هایی که مردم شهر برای عصرهایشان انتخاب می‌کنند."
+    },
+    {
+      "cmd": "update",
+      "id": 3429,
+      "expected_slug": "isfahan-city",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-isfahan-city/isfahan-city-3429.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-isfahan-city/isfahan-city-3429.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w01 (مسیر A): جایگزینی اصفهان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان اصفهان از میدان نقش جهان و جلفا تا کوه صفه؛ راهنمای اقامت، حمل‌ونقل، خط ۲ مترو، فرونشست، بریان و وضعیت واقعی زاینده‌رود."
+    },
+    {
+      "cmd": "update",
+      "id": 182,
+      "expected_slug": "karaj",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-karaj/karaj-182.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-karaj/karaj-182.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w01 (مسیر A): جایگزینی کرج با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان کرج از جادهٔ چالوس و درهٔ ارنگه تا پارک چمران و خط دو مترو؛ راهنمای اقامت، بیمارستان‌ها، سوغات آسارا و کمبودهایی که در سفر حس می‌کنید."
+    },
+    {
+      "cmd": "update",
+      "id": 323,
+      "expected_slug": "shiraz",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-shiraz/shiraz-323.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-shiraz/shiraz-323.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w01 (مسیر A): جایگزینی شیراز با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان شیراز از باغ ارم و بازار وکیل تا بوستان دراک و خط دو مترو؛ راهنمای اقامت، بیمارستان‌ها، کلم‌پلو و فالوده."
+    },
+    {
+      "cmd": "update",
+      "id": 100,
+      "expected_slug": "tabriz",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-tabriz/tabriz-100.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-tabriz/tabriz-100.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w01 (مسیر A): جایگزینی تبریز با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان تبریز از بازار تاریخی و ائل‌گلی تا عینالی و خط دو مترو؛ راهنمای اقامت، بیمارستان‌ها، کوفته تبریزی و شیرینی قرابیه."
+    },
+    {
+      "cmd": "update",
+      "id": 271,
+      "expected_slug": "ahvaz",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-ahvaz/ahvaz-271.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-ahvaz/ahvaz-271.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w01 (مسیر A): جایگزینی اهواز با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان اهواز از پل سفید و بازار عبدالحمید تا وضعیت مترو، آب‌گرفتگی، فلافل لشکرآباد و اقامت کنار کارون؛ راهنمای سفر به مرکز خوزستان."
+    },
+    {
+      "cmd": "update",
+      "id": 358,
+      "expected_slug": "qom",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-qom/qom-358.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-qom/qom-358.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w01 (مسیر A): جایگزینی قم با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان قم از حرم حضرت معصومه و بازار کهنه تا کوه خضر، دریاچهٔ نمک و ییلاق کهک؛ راهنمای اقامت، سوهان، مترو و آش شله قلمکار."
+    },
+    {
+      "cmd": "update",
+      "id": 416,
+      "expected_slug": "kermanshah",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-kermanshah/kermanshah-416.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-kermanshah/kermanshah-416.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w01 (مسیر A): جایگزینی کرمانشاه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان کرمانشاه از طاق‌بستان و تکیه معاون‌الملک تا سراب نیلوفر، قطار شهری، دنده‌کباب و نان برنجی؛ راهنمای کامل سفر به دروازهٔ زاگرس."
+    },
+    {
+      "cmd": "update",
+      "id": 121,
+      "expected_slug": "urmia",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-urmia/urmia-121.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-urmia/urmia-121.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w01 (مسیر A): جایگزینی ارومیه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان ارومیه از مسجد جامع و کلیسای ننه مریم تا تفرجگاه بند، دریاچهٔ ارومیه، پروژه‌های ترافیکی و نقل بیدمشکی؛ راهنمای سفر به مرکز آذربایجان غربی."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        213,
+        63,
+        3429,
+        182,
+        323,
+        100,
+        271,
+        358,
+        416,
+        121
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/tehran/",
+        "/city/mashhad/",
+        "/city/isfahan-city/",
+        "/city/karaj/",
+        "/city/shiraz/",
+        "/city/tabriz/",
+        "/city/ahvaz/",
+        "/city/qom/",
+        "/city/kermanshah/",
+        "/city/urmia/"
+      ]
+    }
+  ]
+}
