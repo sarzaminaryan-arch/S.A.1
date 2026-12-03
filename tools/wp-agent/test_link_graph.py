@@ -159,8 +159,10 @@ class LinkGraphTests(unittest.TestCase):
 
     def test_real_registry_graph_builds_cleanly(self):
         graph = blg.build_graph(corpus_path=blg.REGISTRY_FALLBACK, outbox_mode="published")
+        expected_waves = len(list((blg.ROOT / "tools/wp-agent/results").glob("20261203-w*-publish.json")))
         self.assertGreater(graph["counts"]["total_nodes"], 600)
-        self.assertEqual(len(graph["wave_summaries"]), 6)
+        self.assertGreaterEqual(expected_waves, 6)
+        self.assertEqual(len(graph["wave_summaries"]), expected_waves)
         self.assertEqual(graph["counts"]["duplicate_body_destinations"], 0)
         wave_broken_neighbors = [x for x in graph["issues"]["broken_neighbor_slugs"] if x.get("has_outbox_overlay")]
         self.assertEqual(wave_broken_neighbors, [])
