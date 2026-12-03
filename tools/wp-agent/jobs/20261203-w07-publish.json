@@ -1,0 +1,146 @@
+{
+  "note": "موج هفتم (۱۰ شهرستان: چابهار، میاندوآب، فردیس، قرچک، تربت جام، کازرون، لنجان، مراغه، ساوجبلاغ، میناب) — انتشار مستقیم مسیر یکم روی نامک زندهٔ دقیق با بازآزمایی ۵ نوبته.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 305,
+      "expected_slug": "chabahar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-chabahar/chabahar-305.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-chabahar/chabahar-305.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هفتم (مسیر یکم): جایگزینی چابهار با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان چابهار از تالاب صورتی لیپار و کوه‌های مریخی تا بندر اقیانوسی شهید بهشتی و بریس؛ راهنمای فرودگاه کنارک، غذاهای دریایی، هتل‌ها و بیمارستان‌ها."
+    },
+    {
+      "cmd": "update",
+      "id": 138,
+      "expected_slug": "miandoab",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-miandoab/miandoab-138.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-miandoab/miandoab-138.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هفتم (مسیر یکم): جایگزینی میاندوآب با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان میاندوآب میان دو رود زرینه‌رود و سیمینه‌رود، از پل تاریخی میرزا رسول و دشت چمن‌زار تا باغ‌های سیب و چغندر؛ راهنمای مسیرهای ریلی و درمانی."
+    },
+    {
+      "cmd": "update",
+      "id": 183,
+      "expected_slug": "fardis",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-fardis/fardis-183.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-fardis/fardis-183.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هفتم (مسیر یکم): جایگزینی فردیس با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان فردیس در جنوب البرز از تپهٔ کهن فردیس و بوستان تندرستی تا خط دو مترو و محورهای پیوندی کرج و تهران؛ راهنمای شهرک‌های صنعتی، خدمات و درمان."
+    },
+    {
+      "cmd": "update",
+      "id": 227,
+      "expected_slug": "qarchak",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-qarchak/qarchak-227.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-qarchak/qarchak-227.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هفتم (مسیر یکم): جایگزینی قرچک با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان قرچک در جنوب‌شرق تهران از تپهٔ هفت‌هزارسالهٔ پردیس و پل باقرآباد تا کارگاه‌های سفال و گلخانه‌ها؛ راهنمای قطار حومه‌ای، کمربندی‌ها و بیمارستان."
+    },
+    {
+      "cmd": "update",
+      "id": 67,
+      "expected_slug": "torbatjam",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-torbatjam/torbatjam-67.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-torbatjam/torbatjam-67.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هفتم (مسیر یکم): جایگزینی تربت جام با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان تربت جام در شرق خراسان رضوی از مجموعهٔ شیخ احمد جام و آرامگاه شاه قاسم انوار تا کوه‌های بزد؛ راهنمای موسیقی دوتار، رباط شرف‌الدین و درمان."
+    },
+    {
+      "cmd": "update",
+      "id": 325,
+      "expected_slug": "kazerun",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-kazerun/kazerun-325.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-kazerun/kazerun-325.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هفتم (مسیر یکم): جایگزینی کازرون با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان کازرون از شهر ساسانی بیشاپور و غار شاپور در تنگ چوگان تا تالاب پریشان و نرگس‌زارهای جره؛ راهنمای بزرگراه‌های تازه، نارنج بهار و مراکز درمانی."
+    },
+    {
+      "cmd": "update",
+      "id": 161,
+      "expected_slug": "lenjan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-lenjan/lenjan-161.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-lenjan/lenjan-161.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هفتم (مسیر یکم): جایگزینی لنجان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان لنجان در حاشیهٔ زاینده‌رود، از مسجد صفا و شالیزارهای برنج لنجانی تا مجتمع صنعتی ذوب‌آهن؛ راهنمای باغبادران، بزرگراه اصفهان و بیمارستان شهدای لنجان."
+    },
+    {
+      "cmd": "update",
+      "id": 101,
+      "expected_slug": "maragheh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-maragheh/maragheh-101.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-maragheh/maragheh-101.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هفتم (مسیر یکم): جایگزینی مراغه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان مراغه از رصدخانهٔ ایلخانی و گنبدهای سرخ و کبود تا معبد صخره‌ای مهر و موزهٔ فسیل‌شناسی؛ راهنمای باسلق و دوشاب، جادهٔ سهند و مراکز درمانی."
+    },
+    {
+      "cmd": "update",
+      "id": 184,
+      "expected_slug": "savojablogh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-savojablogh/savojablogh-184.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-savojablogh/savojablogh-184.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هفتم (مسیر یکم): جایگزینی ساوجبلاغ با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان ساوجبلاغ با مرکزیت هشتگرد از درهٔ ییلاقی برغان و تپهٔ ازبکی تا شهر جدید مهستان و خط پنج مترو؛ راهنمای گردشگری پایان هفته و تصفیه‌خانهٔ غرب البرز."
+    },
+    {
+      "cmd": "update",
+      "id": 639,
+      "expected_slug": "minab",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-minab/minab-639.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-minab/minab-639.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج هفتم (مسیر یکم): جایگزینی میناب با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان میناب از پنجشنبه‌بازار رنگارنگ و قلعهٔ هزاره تا بندر تاریخی تیاب و دریاچهٔ سد استقلال؛ راهنمای نخلستان‌ها، برقع و گلابتون‌دوزی و مراکز درمانی."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        305,
+        138,
+        183,
+        227,
+        67,
+        325,
+        161,
+        101,
+        184,
+        639
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/chabahar/",
+        "/city/miandoab/",
+        "/city/fardis/",
+        "/city/qarchak/",
+        "/city/torbatjam/",
+        "/city/kazerun/",
+        "/city/lenjan/",
+        "/city/maragheh/",
+        "/city/savojablogh/",
+        "/city/minab/"
+      ]
+    }
+  ]
+}

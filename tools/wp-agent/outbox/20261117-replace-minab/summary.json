@@ -1,0 +1,20 @@
+[
+ {
+  "id": 639,
+  "slug": "minab",
+  "words_after": 1610,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
