@@ -158,13 +158,25 @@ function sa_tarin_ha_glyph( $icon ) {
 		'chart'  => '<path d="M22 78h56"/><rect x="26" y="56" width="12" height="22" rx="2"/><rect x="44" y="42" width="12" height="36" rx="2"/><rect x="62" y="28" width="12" height="50" rx="2"/>',
 	);
 
+	// نگاشت کلید تم حوزه به نام نماد (v2.43.0).
+	$aliases = array(
+		'football'   => 'ball',
+		'wrestling'  => 'medal',
+		'cinema'     => 'camera',
+		'science'    => 'atom',
+		'literature' => 'pen',
+		'business'   => 'chart',
+		'music'      => 'lute',
+	);
+	$key = isset( $aliases[ $icon ] ) ? $aliases[ $icon ] : $icon;
+
 	/**
 	 * نمادهای زمینهٔ کارت را می‌توان جایگزین کرد.
 	 *
 	 * @param array $glyphs کلید → مسیر SVG.
 	 */
 	$glyphs = (array) apply_filters( 'sa_tarin_ha_glyphs', $glyphs );
-	return isset( $glyphs[ $icon ] ) ? (string) $glyphs[ $icon ] : '';
+	return isset( $glyphs[ $key ] ) ? (string) $glyphs[ $key ] : '';
 }
 
 /**
@@ -2111,6 +2123,13 @@ function sa_tarin_ha_grouped() {
 	$county    = sa_tarin_ha_county_slugs();
 	$province  = sa_tarin_ha_province_slugs();
 	$provinces = array();
+	$counties  = array();
+	$fields    = array();
+	$eras      = array(
+		'all'  => 0,
+		'pre'  => 0,
+		'post' => 0,
+	);
 
 	foreach ( sa_tarin_ha_people() as $person ) {
 		$prov_name = isset( $person['province'] ) ? (string) $person['province'] : '';
@@ -2144,6 +2163,21 @@ function sa_tarin_ha_grouped() {
 
 		$grouped[ $prov_name ][ $county_name ][] = $person;
 		$provinces[ $prov_name ]                 = $prov_slug;
+		$counties[ $county_name ]                = $city_slug;
+
+		$field_name = isset( $person['field'] ) ? trim( (string) $person['field'] ) : '';
+		if ( '' !== $field_name ) {
+			if ( ! isset( $fields[ $field_name ] ) ) {
+				$fields[ $field_name ] = 0;
+			}
+			++$fields[ $field_name ];
+		}
+
+		++$eras['all'];
+		$era_val = isset( $person['era'] ) ? (string) $person['era'] : '';
+		if ( 'pre' === $era_val || 'post' === $era_val ) {
+			++$eras[ $era_val ];
+		}
 	}
 
 	// استان‌ها و شهرستان‌ها به ترتیب الفبای فارسی (بر پایهٔ یونیکد، نزدیک به الفبا).
@@ -2152,10 +2186,174 @@ function sa_tarin_ha_grouped() {
 		ksort( $grouped[ $p ], SORT_NATURAL );
 	}
 
+	// حوزه‌ها بر اساس فراوانی (پرتعدادترین اول).
+	arsort( $fields, SORT_NUMERIC );
+
 	return array(
 		'grouped'   => $grouped,
 		'provinces' => $provinces,
+		'counties'  => $counties,
+		'fields'    => $fields,
+		'eras'      => $eras,
 	);
+}
+
+/**
+ * نرمال‌سازی متن فارسی/عربی برای مقایسه و جست‌وجو.
+ *
+ * @param string $text متن ورودی.
+ * @return string
+ */
+function sa_tarin_ha_normalize_text( $text ) {
+	$text = (string) $text;
+	$text = str_replace(
+		array( 'ي', 'ى', 'ك', 'ة', 'أ', 'إ', 'آ', "\xE2\x80\x8C", 'ـ' ),
+		array( 'ی', 'ی', 'ک', 'ه', 'ا', 'ا', 'ا', ' ', '' ),
+		$text
+	);
+	$text = preg_replace( '/\s+/u', ' ', trim( $text ) );
+	return is_string( $text ) ? $text : '';
+}
+
+/**
+ * آیا زادگاهِ ثبت‌شده دقیقاً همان نام شهرستان است؟
+ *
+ * اگر برابر باشد، تکرار دوبارهٔ «شهرستان X» در کارت نمایش داده نمی‌شود؛
+ * فقط برای روستاها و شهرهای تابع (مثلاً «مین‌آباد» در شهرستان «نمین»)
+ * نام شهرستان به‌شکل فشرده در خط متادیتا می‌آید.
+ *
+ * @param string $city   زادگاه ثبت‌شده.
+ * @param string $county نام شهرستان.
+ * @return bool
+ */
+function sa_tarin_ha_is_same_place( $city, $county ) {
+	$c1 = sa_tarin_ha_normalize_text( $city );
+	$c2 = sa_tarin_ha_normalize_text( $county );
+	if ( '' === $c1 || '' === $c2 ) {
+		return true;
+	}
+	return $c1 === $c2;
+}
+
+/**
+ * نشانی تصویر پرترهٔ چهره (در صورت وجود) + متن جایگزین استاندارد.
+ *
+ * پشتیبانی آینده‌نگر برای سه شیوهٔ ثبت تصویر بدون تغییر در قالب:
+ *   1. کلید `image` در آرایهٔ چهره (نشانی کامل یا مسیر نسبی داخل پوسته)
+ *   2. کلید `image_id` (شناسهٔ پیوست رسانه در وردپرس)
+ *   3. فیلتر `sa_tarin_ha_person_image`
+ *
+ * @param array<string,mixed> $person رکورد چهره.
+ * @return array{url:string,alt:string}
+ */
+function sa_tarin_ha_person_image( $person ) {
+	$name = isset( $person['name'] ) ? trim( (string) $person['name'] ) : '';
+	$alt  = ! empty( $person['image_alt'] )
+		? trim( (string) $person['image_alt'] )
+		: ( '' !== $name ? 'تصویر ' . $name : '' );
+
+	$url = '';
+	if ( ! empty( $person['image'] ) ) {
+		$raw = trim( (string) $person['image'] );
+		if ( 0 === strpos( $raw, 'http://' ) || 0 === strpos( $raw, 'https://' ) || 0 === strpos( $raw, '/' ) ) {
+			$url = $raw;
+		} else {
+			$rel = ltrim( $raw, '/' );
+			if ( is_readable( get_stylesheet_directory() . '/' . $rel ) ) {
+				$url = get_stylesheet_directory_uri() . '/' . $rel;
+			}
+		}
+	} elseif ( ! empty( $person['image_id'] ) && function_exists( 'wp_get_attachment_image_url' ) ) {
+		$att = wp_get_attachment_image_url( (int) $person['image_id'], 'thumbnail' );
+		if ( is_string( $att ) ) {
+			$url = $att;
+		}
+	}
+
+	/**
+	 * نشانی تصویر پرترهٔ چهره در صفحهٔ «ترین‌های سرزمین آریان».
+	 *
+	 * @param string $url    نشانی تصویر (یا رشتهٔ خالی برای آواتار جایگزین).
+	 * @param array  $person رکورد چهره.
+	 */
+	$url = (string) apply_filters( 'sa_tarin_ha_person_image', $url, $person );
+
+	return array(
+		'url' => trim( $url ),
+		'alt' => $alt,
+	);
+}
+
+/**
+ * استخراج حروف اول نام برای آواتار جایگزین (Fallback) کارت‌های بدون عکس.
+ *
+ * @param string $name نام کامل چهره.
+ * @return string یک یا دو حرف خوانا.
+ */
+function sa_tarin_ha_initials( $name ) {
+	$clean = trim( preg_replace( '/\s+/u', ' ', (string) $name ) );
+	if ( '' === $clean ) {
+		return 'آ';
+	}
+	$parts = preg_split( '/\s+/u', $clean, -1, PREG_SPLIT_NO_EMPTY );
+	if ( ! is_array( $parts ) || empty( $parts ) ) {
+		return 'آ';
+	}
+
+	$first_char = static function ( $word ) {
+		if ( function_exists( 'mb_substr' ) ) {
+			return (string) mb_substr( (string) $word, 0, 1, 'UTF-8' );
+		}
+		return preg_match( '/^./u', (string) $word, $m ) ? $m[0] : '';
+	};
+
+	if ( count( $parts ) === 1 ) {
+		if ( function_exists( 'mb_substr' ) ) {
+			return (string) mb_substr( $parts[0], 0, 2, 'UTF-8' );
+		}
+		return preg_match( '/^.{1,2}/u', $parts[0], $m ) ? $m[0] : $first_char( $parts[0] );
+	}
+
+	// اگر پیشوند «سید» بود، حرف اول نام و نام‌خانوادگی خواناتر است.
+	$first = $parts[0];
+	if ( 'سید' === $first && count( $parts ) >= 3 ) {
+		$first = $parts[1];
+	}
+	$last = $parts[ count( $parts ) - 1 ];
+
+	return trim( $first_char( $first ) . '‌' . $first_char( $last ) );
+}
+
+/**
+ * برچسب کوتاه و خوانا برای لینک منبع در انتهای خط متادیتا.
+ *
+ * @param string $url نشانی منبع.
+ * @return string
+ */
+function sa_tarin_ha_source_label( $url ) {
+	$url = trim( (string) $url );
+	if ( '' === $url ) {
+		return '';
+	}
+	if ( sa_tarin_ha_is_wiki( $url ) ) {
+		return 'ویکی‌پدیا';
+	}
+	$host = (string) wp_parse_url( $url, PHP_URL_HOST );
+	$host = strtolower( (string) preg_replace( '/^www\./i', '', $host ) );
+
+	$labels = array(
+		'hamshahrionline.ir' => 'همشهری‌آنلاین',
+		'irna.ir'            => 'ایرنا',
+		'isna.ir'            => 'ایسنا',
+		'varzesh3.com'       => 'ورزش سه',
+		'varzesh3.ir'        => 'ورزش سه',
+	);
+	foreach ( $labels as $domain => $label ) {
+		if ( $host === $domain || false !== strpos( $host, '.' . $domain ) ) {
+			return $label;
+		}
+	}
+	return 'منبع';
 }
 
 /**
@@ -2299,15 +2497,26 @@ function sa_tarin_ha_home_preview( $limit = 3 ) {
 }
 
 /**
- * بارگذاری CSS صفحهٔ «ترین‌ها».
+ * افزودن کلاس اختصاصی بدنه برای برگهٔ «ترین‌ها» (جلوگیری از تداخل دکمهٔ بازگشت به بالا).
+ *
+ * @param string[] $classes کلاس‌های بدنه.
+ * @return string[]
+ */
+function sa_tarin_ha_body_class( $classes ) {
+	if ( sa_tarin_ha_enabled() && ( is_page_template( 'template-tarin-ha.php' ) || is_page( 'tarin-ha' ) ) ) {
+		$classes[] = 'sa-tarin-page';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'sa_tarin_ha_body_class' );
+
+/**
+ * بارگذاری CSS و JS صفحهٔ «ترین‌ها».
  *
  * v2.34.0: صفحه از هدر و فوتر سایت استفاده می‌کند، پس استایل قالب سرِ جایش
- * می‌ماند؛ فقط فایل خودمان اضافه می‌شود. کادر ورودیِ صفحهٔ اول هم از همین فایل
- * استایل می‌گرفت.
- * v2.38.0 (دستور مالک، ۲ دسامبر ۲۰۲۶): آن کادر از صفحهٔ اول حذف شد و فقط یک
- * لینک قرمز در کارت داشبورد ماند (با کلاس‌های Tailwind کامپایل‌شده در sa-2026.css)،
- * پس استایلِ «ترین‌ها» دیگر روی صفحهٔ اول بارگذاری نمی‌شود و بلوکِ `.sa-tarin-hero`
- * از CSS برداشته شد.
+ * می‌ماند؛ فقط فایل خودمان اضافه می‌شود.
+ * v2.38.0: استایلِ «ترین‌ها» روی صفحهٔ اول بارگذاری نمی‌شود.
+ * v2.43.0: اسکریپت مستقل `assets/js/tarin-ha.js` برای جست‌وجوی آنی و فیلتر ترکیبی اضافه شد.
  */
 function sa_tarin_ha_assets() {
 	if ( ! sa_tarin_ha_enabled() ) {
@@ -2317,9 +2526,16 @@ function sa_tarin_ha_assets() {
 		return;
 	}
 
-	$css = get_stylesheet_directory() . '/assets/css/tarin-ha.css';
-	$ver = is_readable( $css ) ? (string) filemtime( $css ) : SA_CHILD_VERSION;
+	$dir     = get_stylesheet_directory();
+	$uri     = get_stylesheet_directory_uri();
+	$css     = $dir . '/assets/css/tarin-ha.css';
+	$css_ver = is_readable( $css ) ? (string) filemtime( $css ) : SA_CHILD_VERSION;
 
-	wp_enqueue_style( 'sa-tarin-ha', get_stylesheet_directory_uri() . '/assets/css/tarin-ha.css', array(), $ver );
+	wp_enqueue_style( 'sa-tarin-ha', $uri . '/assets/css/tarin-ha.css', array(), $css_ver );
+
+	$js     = $dir . '/assets/js/tarin-ha.js';
+	$js_ver = is_readable( $js ) ? (string) filemtime( $js ) : SA_CHILD_VERSION;
+
+	wp_enqueue_script( 'sa-tarin-ha', $uri . '/assets/js/tarin-ha.js', array(), $js_ver, true );
 }
 add_action( 'wp_enqueue_scripts', 'sa_tarin_ha_assets', 26 );
