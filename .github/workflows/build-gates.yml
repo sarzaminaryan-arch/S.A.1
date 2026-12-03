@@ -174,6 +174,12 @@ jobs:
       - name: 'Site probe tool (robots/canonical reader + one sample per GSC 2026-11-28 family)'
         run: python3 tools/ops/test_probe_urls.py
 
+      - name: 'GSC wave index audit tool (60-URL export + ZIP/CSV/API parser)'
+        run: python3 tools/ops/test_gsc_wave_index_audit.py
+
+      - name: 'Offline site link-graph builder (internal/external edges, neighbors, wave guards)'
+        run: python3 tools/wp-agent/test_link_graph.py
+
       - name: 'Site structure analyzer (تجزیهٔ دامپ: شمارش نوع‌محتوا، بودجهٔ واژه، پوشش متا)'
         run: python3 -m pytest -q tools/ops/test_site_structure.py
 
