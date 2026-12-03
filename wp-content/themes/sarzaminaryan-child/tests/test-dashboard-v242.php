@@ -67,6 +67,10 @@ sa_v242_assert( false !== strpos( $css, '@media (max-width: 640px)' ), 'css: mob
 sa_v242_assert( false !== strpos( $css, '--accent: #f59e0b;' ) && false !== strpos( $css, '--gold: #d4af37;' ), 'css: dark theme defines amber yellow + luxury gold palette' );
 sa_v242_assert( false !== strpos( $css, ':root[data-theme="light"] .sa-app' ) && false !== strpos( $css, '--txt: #0f294a;' ) && false !== strpos( $css, '--panel: #ffffff;' ), 'css: light theme defines minimal white + deep navy + amber palette' );
 sa_v242_assert( false !== strpos( $css, '.sa-county-quickbar' ), 'css: inline county quickbar styled for non-jumping map workflow' );
+sa_v242_assert( false !== strpos( $css, 'vector-effect: non-scaling-stroke;' ), 'css: SVG map paths use non-scaling-stroke so small provinces & zoom never get thick strokes' );
+sa_v242_assert( false === strpos( $css, 'filter: drop-shadow(' ), 'css: SVG map paths avoid filter: drop-shadow to prevent mobile Chrome GPU zoom artifacts' );
+sa_v242_assert( false !== strpos( $css, '.sa-app svg path:focus' ) && false !== strpos( $css, 'outline: none !important;' ), 'css: SVG paths suppress thick rectangular focus outline box on tap' );
+sa_v242_assert( false !== strpos( $css, '.sa-table tbody td.num' ) && false !== strpos( $css, 'white-space: nowrap;' ), 'css: matrix table keeps Persian numbers and city names unbroken' );
 
 /* -------------------------------------------------------------------------
  * 2) JS checks: zero desktop zoom hack, non-jumping county map, live theme repaint

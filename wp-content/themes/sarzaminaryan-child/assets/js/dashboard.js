@@ -1096,6 +1096,7 @@
 			dot.setAttribute( 'cx', c.lx );
 			dot.setAttribute( 'cy', c.ly );
 			dot.setAttribute( 'r', dotR.toFixed( 2 ) );
+			dot.setAttribute( 'data-base-r', dotR.toFixed( 3 ) );
 			dot.setAttribute( 'class', 'sa-county-label__dot' );
 			lg.appendChild( dot );
 
@@ -1104,7 +1105,8 @@
 			txtEn.setAttribute( 'y', ( c.ly - dotR * 1.5 ).toFixed( 2 ) );
 			txtEn.setAttribute( 'text-anchor', 'middle' );
 			txtEn.setAttribute( 'class', 'sa-county-label__en' );
-			txtEn.setAttribute( 'style', 'font-size:' + cFontSize + 'px;stroke-width:' + haloW.toFixed( 2 ) + 'px;' );
+			txtEn.setAttribute( 'data-base-fs', cFontSize );
+			txtEn.setAttribute( 'style', 'font-size:' + cFontSize + 'px;' );
 			txtEn.textContent = c.en;
 			lg.appendChild( txtEn );
 
@@ -1142,6 +1144,21 @@
 		}
 	}
 
+	function scaleCountyLabelsForZoom() {
+		if ( ! countySvg ) {
+			return;
+		}
+		var inv = 1 / Math.pow( state.countyZoom || 1, 0.72 );
+		countySvg.querySelectorAll( '.sa-county-label__en' ).forEach( function ( t ) {
+			var bfs = parseFloat( t.getAttribute( 'data-base-fs' ) || '2' );
+			t.style.fontSize = ( bfs * inv ).toFixed( 3 ) + 'px';
+		} );
+		countySvg.querySelectorAll( '.sa-county-label__dot' ).forEach( function ( d ) {
+			var br = parseFloat( d.getAttribute( 'data-base-r' ) || '0.5' );
+			d.setAttribute( 'r', ( br * inv ).toFixed( 3 ) );
+		} );
+	}
+
 	function applyCountyZoom( factor ) {
 		if ( ! countySvg ) {
 			return;
@@ -1155,6 +1172,7 @@
 		var bx = parts[ 0 ], by = parts[ 1 ], bw = parts[ 2 ], bh = parts[ 3 ];
 		if ( state.countyZoom === 1 ) {
 			countySvg.setAttribute( 'viewBox', baseVb );
+			scaleCountyLabelsForZoom();
 			return;
 		}
 		// مرکز زوم روی شهرستان انتخابی فعلی یا مرکز استان
@@ -1173,6 +1191,7 @@
 		var nx = Math.max( bx, Math.min( bx + bw - nw, cx - nw / 2 ) );
 		var ny = Math.max( by, Math.min( by + bh - nh, cy - nh / 2 ) );
 		countySvg.setAttribute( 'viewBox', nx.toFixed( 1 ) + ' ' + ny.toFixed( 1 ) + ' ' + nw.toFixed( 1 ) + ' ' + nh.toFixed( 1 ) );
+		scaleCountyLabelsForZoom();
 	}
 
 	function selectCounty( provinceSlug, countySlug, shouldScroll ) {
