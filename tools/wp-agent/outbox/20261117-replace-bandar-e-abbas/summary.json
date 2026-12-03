@@ -1,0 +1,20 @@
+[
+ {
+  "id": 1885,
+  "slug": "bandar-e-abbas",
+  "words_after": 1744,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

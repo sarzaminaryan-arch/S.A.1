@@ -2,7 +2,7 @@
  {
   "id": 141,
   "slug": "ardabil",
-  "words_after": 1722,
+  "words_after": 1862,
   "sections": [
    "intro",
    "map",
@@ -10,6 +10,8 @@
    "people",
    "economy",
    "stay",
+   "modern",
+   "food",
    "notables"
   ],
   "ok": true,

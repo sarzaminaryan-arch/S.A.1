@@ -68,7 +68,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from job_state import Journal, READ_ONLY, StateError
-from write_verification import make_intent
+from write_verification import make_intent, verify_intent
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # content_audit.py
@@ -757,6 +757,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--owner-approved-live-edit", action="store_true")
     p.add_argument("--sync-ready-article", action="store_true", help="sync post fields, meta, FAQ and bundled cover from theme ready-articles/ready-guides data")
     p.add_argument("--expected-modified-gmt", help="refuse if the post changed since this snapshot (edit was prepared from it)")
+    p.add_argument("--expected-slug", help="refuse if the live post slug does not match (strict slug preservation)")
     p = sub.add_parser("section-tests", help="add a batch of county sections from a tests/ file (runner-side, idempotent)")
     p.add_argument("--file", required=True, help="tests file inside the repository")
     p.add_argument("--dry-run", action="store_true")
@@ -1169,6 +1170,9 @@ def run(a: argparse.Namespace, c: "Client"):
         return c.call("POST", f"/post/{a.id}/draft-copy", body={"fields": fields, "meta": read_json(a.meta_file)})
     elif a.cmd == "update":
         current = c.call("GET", f"/post/{a.id}")
+        expected_slug = getattr(a, "expected_slug", None)
+        if expected_slug and current.get("slug") != expected_slug:
+            raise AgentError(f"slug mismatch on post {a.id}: expected {expected_slug!r}, got {current.get('slug')!r}")
         if a.expected_modified_gmt and current.get("modified_gmt") != a.expected_modified_gmt:
             raise AgentError(f"post {a.id} changed since the snapshot ({a.expected_modified_gmt} -> {current.get('modified_gmt')}); re-read and re-prepare")
         local = save_local_backup(f"post-{a.id}", current)
@@ -1189,11 +1193,14 @@ def run(a: argparse.Namespace, c: "Client"):
         if getattr(a, "sync_ready_article", False):
             body["sync_ready_article"] = True
         try:
-            return c.call("POST", f"/post/{a.id}", body=body)
+            res = c.call("POST", f"/post/{a.id}", body=body)
         except AgentError as err:
             if getattr(a, "sync_ready_article", False) and '"sa_agent_nothing"' in str(err):
                 return {"id": a.id, "noop": True, "modified_gmt": current.get("modified_gmt", "")}
             raise
+        if expected_slug and isinstance(res, dict) and res.get("slug") and res.get("slug") != expected_slug:
+            raise AgentError(f"post {a.id} slug drifted after write: expected {expected_slug!r}, got {res.get('slug')!r}")
+        return res
     elif a.cmd == "section-tests":
         data = read_json(Path(a.file) if Path(a.file).is_absolute() else (REPO_ROOT / a.file))
         tests = data.get("tests") or []
@@ -1636,16 +1643,51 @@ class JournalledClient:
         return self._client.call(method, path, params=params, body=body)
 
 
-def run_job(job_path: str, c: "Client") -> dict:
+DEFAULT_RETRY_DELAYS = (5, 10, 20, 40)
+
+
+def _is_transient_step_error(err_msg: str) -> bool:
+    low = (err_msg or "").lower()
+    if any(code in low for code in ("http 429", "http 500", "http 502", "http 503", "http 504")):
+        return True
+    if "network error" in low or "post-change probe failed" in low:
+        return True
+    return False
+
+
+def _can_retry_after_error(step: dict, err: Exception, c: "Client", journal: Journal) -> bool:
+    if not isinstance(err, AgentError) or not _is_transient_step_error(str(err)):
+        return False
+    active = journal.data.get("active") or {}
+    cmd = step.get("cmd")
+    if cmd in READ_ONLY or cmd == "cache-purge":
+        return True
+    if cmd in ("update", "featured-photo-set"):
+        intent = active.get("intent")
+        if intent is None:
+            return True
+        if isinstance(intent, dict) and type(intent.get("target")) is int and intent["target"] > 0:
+            try:
+                snapshot = c.call("GET", f"/post/{intent['target']}")
+                if verify_intent(intent, snapshot) == "mismatch":
+                    active["intent"] = None
+                    journal.save()
+                    return True
+            except Exception:
+                return False
+    return False
+
+
+def run_job(job_path: str, c: "Client", *, sleep=time.sleep) -> dict:
     """Execute under an independent, locked state journal; fail closed on uncertainty."""
     try:
         with Journal(REPO_ROOT.resolve()) as journal:
-            return _run_job(job_path, JournalledClient(c, journal), journal)
+            return _run_job(job_path, JournalledClient(c, journal), journal, sleep=sleep)
     except (StateError, OSError) as err:
         raise AgentError(f"job state: {err}") from err
 
 
-def _run_job(job_path: str, c: "Client", journal: Journal) -> dict:
+def _run_job(job_path: str, c: "Client", journal: Journal, *, sleep=time.sleep) -> dict:
     """Run a job file (a list of steps); stop at the first refusal. Writes results/<name>.json."""
     path = (REPO_ROOT / job_path).resolve() if not Path(job_path).is_absolute() else Path(job_path)
     job = json.loads(path.read_text(encoding="utf-8"))
@@ -1661,40 +1703,62 @@ def _run_job(job_path: str, c: "Client", journal: Journal) -> dict:
     journal.start(path.name, opts.get("rollback_on_fail"), fingerprint,
                   all(isinstance(step, dict) and step.get("cmd") in READ_ONLY for step in steps))
     parser = build_parser()
+    max_attempts = max(1, int(opts.get("retry_attempts") or 1))
+    retry_delays = list(opts.get("retry_delays") or DEFAULT_RETRY_DELAYS)
     report = {"job": str(path.relative_to(REPO_ROOT)) if REPO_ROOT in path.parents else str(path),
               "started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "note": opts.get("note", ""), "ok": True, "steps": []}
     backups: list[int] = []
     for i, step in enumerate(steps, 1):
         entry = {"n": i, "cmd": step.get("cmd")}
+        if step.get("expected_slug"):
+            entry["slug"] = step["expected_slug"]
         journal.before_step(step.get("cmd"))
-        try:
-            if step.get("cmd") == "county-covers":
-                entry["result"] = run_county_covers(step)
-            elif step.get("cmd") == "photos-import":
-                entry["result"] = run_photos_import(step)
-            else:
-                entry["result"] = run(parser.parse_args(step_to_argv(step)), c)
-            if step.get("cmd") in ("update", "featured-photo-set") and isinstance(entry["result"], dict) and entry["result"].get("backup_id"):
-                backups.append(int(entry["result"]["backup_id"]))
-            journal.after_step(step.get("cmd"), entry["result"])
-            if step.get("cmd") == "probe" and opts.get("rollback_on_fail"):
-                bad = unhealthy_pages(entry["result"].get("probes", []))
-                if bad:
-                    raise AgentError("post-change probe failed: " + "; ".join(bad))
-        except (OSError, StateError):
-            # Never continue or restore when the journal itself may not be durable.
-            raise
-        except (Exception, SystemExit) as err:
-            # argparse exits with code 2 and no message when a step carries a flag the parser
-            # does not know; "error: 2" told nobody what was wrong (jobs 43 and 128 died that way).
-            entry["error"] = (
-                f"bad step {i} ({step.get('cmd')}): a flag in this step is not accepted by the "
-                f"command — run tools/wp-agent/test_wp_agent_jobs.py"
-                if isinstance(err, SystemExit) and not isinstance(err, AgentError)
-                else str(err) if isinstance(err, AgentError)
-                else f"{type(err).__name__}: unexpected step failure"
-            )
+        attempt_logs = []
+        succeeded = False
+        for attempt in range(1, max_attempts + 1):
+            try:
+                if step.get("cmd") == "county-covers":
+                    entry["result"] = run_county_covers(step)
+                elif step.get("cmd") == "photos-import":
+                    entry["result"] = run_photos_import(step)
+                else:
+                    entry["result"] = run(parser.parse_args(step_to_argv(step)), c)
+                if step.get("cmd") == "probe" and opts.get("rollback_on_fail"):
+                    bad = unhealthy_pages(entry["result"].get("probes", []))
+                    if bad:
+                        raise AgentError("post-change probe failed: " + "; ".join(bad))
+                if step.get("cmd") in ("update", "featured-photo-set") and isinstance(entry["result"], dict) and entry["result"].get("backup_id"):
+                    backups.append(int(entry["result"]["backup_id"]))
+                journal.after_step(step.get("cmd"), entry["result"])
+                if attempt_logs:
+                    entry["attempts"] = attempt_logs + [{"attempt": attempt, "ok": True}]
+                succeeded = True
+                break
+            except (OSError, StateError):
+                # Never continue or restore when the journal itself may not be durable.
+                raise
+            except (Exception, SystemExit) as err:
+                # argparse exits with code 2 and no message when a step carries a flag the parser
+                # does not know; "error: 2" told nobody what was wrong (jobs 43 and 128 died that way).
+                msg = (
+                    f"bad step {i} ({step.get('cmd')}): a flag in this step is not accepted by the "
+                    f"command — run tools/wp-agent/test_wp_agent_jobs.py"
+                    if isinstance(err, SystemExit) and not isinstance(err, AgentError)
+                    else str(err) if isinstance(err, AgentError)
+                    else f"{type(err).__name__}: unexpected step failure"
+                )
+                can_retry = attempt < max_attempts and _can_retry_after_error(step, err, c, journal)
+                wait_sec = retry_delays[min(attempt - 1, len(retry_delays) - 1)] if can_retry else 0
+                attempt_logs.append({"attempt": attempt, "error": msg, "wait_seconds": wait_sec})
+                if can_retry:
+                    sleep(wait_sec)
+                    continue
+                entry["error"] = msg
+                if len(attempt_logs) > 1 or max_attempts > 1:
+                    entry["attempts"] = attempt_logs
+                break
+        if not succeeded:
             report["ok"] = False
             report["steps"].append(entry)
             break

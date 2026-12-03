@@ -1,0 +1,20 @@
+[
+ {
+  "id": 304,
+  "slug": "zahedan",
+  "words_after": 1742,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

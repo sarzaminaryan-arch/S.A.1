@@ -1,4 +1,4 @@
-name: WP agent (direct WordPress — drafts only, backup first)
+name: WP agent (direct WordPress — Two-Track Path A, backup first)
 
 # The agent's direct line to the live site (theme 2.22.72+, /wp-json/sa-agent/v1).
 # The Arena sandbox cannot reach sarzaminaryan.ir, so the agent pushes a job file
@@ -11,7 +11,7 @@ name: WP agent (direct WordPress — drafts only, backup first)
 # `not_before` (ISO UTC) defers a job to a later run; `rollback_on_fail` restores every
 # backup the job made when a step fails or a post-change probe is unhealthy.
 # Steps stop at the first refusal. Server and runner both back up before every change;
-# the runner's local backups are uploaded as a private artifact (90 days).
+# the runner's local backups are uploaded as a private artifact (14 days).
 #
 # Secrets (owner adds them in Settings → Secrets and variables → Actions; never in chat):
 #   SA_SITE_URL      e.g. https://sarzaminaryan.ir
@@ -21,10 +21,10 @@ name: WP agent (direct WordPress — drafts only, backup first)
 # Production credentials must not be used on unreviewed branch pushes or schedules.
 # Dispatch only from main after the job has been reviewed and merged.
 #
-# ⛔ POLICY 2026-12-02 (owner directive): no live writes. Content ships as an
-# importable draft bundle (.github/workflows/drafts-bundle.yml → WXR ZIP release).
-# This workflow stays only as an emergency path and refuses to run unless the
-# dispatcher explicitly selects the approval input below.
+# POLICY 2026-12-03 (owner directive 1405/09/12, unlocked): Two-Track Publishing Policy.
+# - Path A (default): Direct live publish onto each article's exact existing slug after all
+#   Build gates pass (`path-a-direct-publish` or `owner-explicit-approval`).
+# - Path B (on explicit owner request only): ZIP/WXR bundle (`drafts-bundle` / `county-wave-release`).
 on:
   workflow_dispatch:
     inputs:
@@ -33,13 +33,14 @@ on:
         required: true
         type: string
       live_write_ack:
-        description: "دستور مالک ۱۴۰۵/۰۹/۱۲: نوشتن زنده ممنوع است. برای استفادهٔ اضطراری، گزینهٔ تأیید صریح را انتخاب کنید."
+        description: "سیاست انتشار دو-مسیره ۱۴۰۵/۰۹/۱۲ (پیش‌فرض: مسیر A انتشار مستقیم روی اسلاگ قبلی)"
         required: true
         type: choice
-        default: no-live-writes-policy
+        default: path-a-direct-publish
         options:
-          - no-live-writes-policy
+          - path-a-direct-publish
           - owner-explicit-approval
+          - no-live-writes-policy
 
 permissions:
   contents: write
@@ -55,10 +56,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Live-write policy gate (owner directive 2026-12-02)
-        if: ${{ inputs.live_write_ack != 'owner-explicit-approval' }}
+      - name: Two-track publishing policy gate (owner directive 2026-12-03)
+        if: ${{ inputs.live_write_ack != 'path-a-direct-publish' && inputs.live_write_ack != 'owner-explicit-approval' }}
         run: |
-          echo "::error::دستور مالک (۱۴۰۵/۰۹/۱۲): هیچ نوشتن زنده‌ای روی سایت مجاز نیست. محتوا به شکل بستهٔ پیش‌نویس (drafts-bundle) تحویل می‌شود."
+          echo "::error::اجرا مسدود شد: گزینهٔ no-live-writes-policy انتخاب شده است. برای مسیر A، path-a-direct-publish یا owner-explicit-approval لازم است."
           exit 1
 
       - uses: actions/checkout@v4
