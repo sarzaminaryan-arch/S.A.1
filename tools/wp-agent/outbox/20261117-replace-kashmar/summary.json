@@ -1,0 +1,20 @@
+[
+ {
+  "id": 69,
+  "slug": "kashmar",
+  "words_after": 1655,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

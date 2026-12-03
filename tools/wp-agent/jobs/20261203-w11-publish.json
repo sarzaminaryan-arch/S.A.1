@@ -1,0 +1,146 @@
+{
+  "note": "موج یازدهم (۱۰ شهرستان: قوچان، خاش، تاکستان، اندیمشک، خرمشهر، پردیس، بهشهر، کاشمر، لاهیجان، کوهدشت) — انتشار مستقیم مسیر یکم روی نامک زندهٔ دقیق با بازآزمایی ۵ نوبته.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 68,
+      "expected_slug": "quchan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-quchan/quchan-68.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-quchan/quchan-68.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج یازدهم (مسیر یکم): جایگزینی قوچان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان قوچان در خراسان رضوی: جمعیت، تاریخ شهر کهنه، دره شمخال، گذرگاه مرزی باجگیران، فرهنگ کرمانجی و مسیر سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 309,
+      "expected_slug": "khash",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-khash/khash-309.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-khash/khash-309.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج یازدهم (مسیر یکم): جایگزینی خاش با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "معرفی جامع شهرستان خاش در سیستان و بلوچستان: جمعیت، باغ‌های پسته، گل‌فشان پیرگل، فرهنگ بلوچی، خط آهن جدید و مسیرهای دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 353,
+      "expected_slug": "takestan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-takestan/takestan-353.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-takestan/takestan-353.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج یازدهم (مسیر یکم): جایگزینی تاکستان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان تاکستان در استان قزوین: جمعیت، فرهنگ تاتی، باغ‌های انگور و کشمش، بقعه پیر، میل خرم‌آباد و دسترسی آزادراهی."
+    },
+    {
+      "cmd": "update",
+      "id": 274,
+      "expected_slug": "andimeshk",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-andimeshk/andimeshk-274.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-andimeshk/andimeshk-274.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج یازدهم (مسیر یکم): جایگزینی اندیمشک با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان اندیمشک در خوزستان: جمعیت، تاریخ شهر راه‌آهن، دریاچه سد دز، دره انار منگره، ایستگاه تله‌زنگ و طرح‌های ۱۴۰۵."
+    },
+    {
+      "cmd": "update",
+      "id": 281,
+      "expected_slug": "khorramshahr",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-khorramshahr/khorramshahr-281.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-khorramshahr/khorramshahr-281.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج یازدهم (مسیر یکم): جایگزینی خرمشهر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان خرمشهر در خوزستان: جمعیت، پیوندگاه کارون و اروند، جزیره مینو، پل شهدا، مسیر ریلی و بهترین فصل سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 222,
+      "expected_slug": "pardis",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-pardis/pardis-222.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-pardis/pardis-222.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج یازدهم (مسیر یکم): جایگزینی پردیس با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان پردیس در استان تهران: جمعیت، تقسیمات بومهن و جاجرود، بیمارستان الغدیر، پارک فناوری و وضعیت آزادراه تهران–پردیس."
+    },
+    {
+      "cmd": "update",
+      "id": 530,
+      "expected_slug": "behshahr",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-behshahr/behshahr-530.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-behshahr/behshahr-530.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج یازدهم (مسیر یکم): جایگزینی بهشهر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان بهشهر در مازندران: جمعیت، باغ جهانی عباس‌آباد، غارهای هوتو و کمربند، پناهگاه میانکاله، بندر امیرآباد و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 69,
+      "expected_slug": "kashmar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-kashmar/kashmar-69.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-kashmar/kashmar-69.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج یازدهم (مسیر یکم): جایگزینی کاشمر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان کاشمر در خراسان رضوی: جمعیت، تاریخ ترشیز، باغ‌مزار مدرس، کشمش و زعفران، اقامتگاه‌های بوم‌گردی و محور شادمهر."
+    },
+    {
+      "cmd": "update",
+      "id": 455,
+      "expected_slug": "lahijan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-lahijan/lahijan-455.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-lahijan/lahijan-455.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج یازدهم (مسیر یکم): جایگزینی لاهیجان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان لاهیجان در گیلان: جمعیت، باغ‌های چای، استخر لاهیجان، شیطان‌کوه، تله‌کابین احرار، کلوچه، وضعیت ترافیک و اقامتگاه‌ها."
+    },
+    {
+      "cmd": "update",
+      "id": 517,
+      "expected_slug": "kuhdasht",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-kuhdasht/kuhdasht-517.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-kuhdasht/kuhdasht-517.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج یازدهم (مسیر یکم): جایگزینی کوهدشت با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان کوهدشت در لرستان: جمعیت، ژئوسایت تنگه شیرز، نقوش پیشاتاریخی میرملاس و همیان، سد معشوره و اقامتگاه‌ها."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        68,
+        309,
+        353,
+        274,
+        281,
+        222,
+        530,
+        69,
+        455,
+        517
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/quchan/",
+        "/city/khash/",
+        "/city/takestan/",
+        "/city/andimeshk/",
+        "/city/khorramshahr/",
+        "/city/pardis/",
+        "/city/behshahr/",
+        "/city/kashmar/",
+        "/city/lahijan/",
+        "/city/kuhdasht/"
+      ]
+    }
+  ]
+}
