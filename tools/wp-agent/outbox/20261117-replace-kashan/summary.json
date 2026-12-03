@@ -1,0 +1,20 @@
+[
+ {
+  "id": 154,
+  "slug": "kashan",
+  "words_after": 1852,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

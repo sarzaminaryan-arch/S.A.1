@@ -2,7 +2,7 @@
  {
   "id": 221,
   "slug": "pakdasht",
-  "words_after": 1589,
+  "words_after": 1825,
   "sections": [
    "intro",
    "map",
@@ -10,6 +10,7 @@
    "people",
    "economy",
    "stay",
+   "modern",
    "food",
    "notables"
   ],

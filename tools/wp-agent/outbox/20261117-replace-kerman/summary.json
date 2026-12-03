@@ -1,0 +1,20 @@
+[
+ {
+  "id": 489,
+  "slug": "kerman",
+  "words_after": 1900,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
