@@ -2,14 +2,17 @@
  {
   "id": 1899,
   "slug": "sharekurd",
-  "words_after": 914,
+  "words_after": 1652,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []

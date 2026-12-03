@@ -1,0 +1,146 @@
+{
+  "note": "موج w03 (۱۰ شهرستان: خرم‌آباد تا سمنان) — انتشار مستقیم مسیر A روی نامک زندهٔ دقیق (بدون sync_ready_article) با بازآزمایی ۵ نوبته.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 514,
+      "expected_slug": "khorramabad",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-khorramabad/khorramabad-514.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-khorramabad/khorramabad-514.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w03 (مسیر A): جایگزینی خرم‌آباد با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان خرم‌آباد از قلعهٔ فلک‌الافلاک، غارهای پیش از تاریخ ثبت‌جهانی و آبشار نوژیان تا دریاچهٔ کیو؛ راهنمای اقامت، ترخینه، بیمارستان شهید رحیمی و گره ترافیکی درّه."
+    },
+    {
+      "cmd": "update",
+      "id": 526,
+      "expected_slug": "sari",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-sari/sari-526.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-sari/sari-526.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w03 (مسیر A): جایگزینی ساری با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان ساری از برج ساعت، خانهٔ کلبادی و مجموعهٔ فرح‌آباد تا کوهستان چهاردانگه و جادهٔ کیاسر؛ راهنمای اقامت، آغوزنون، بیمارستان‌ها، پسماندسوز و آب‌گرفتگی معابر."
+    },
+    {
+      "cmd": "update",
+      "id": 395,
+      "expected_slug": "sanandaj",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-sanandaj/sanandaj-395.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-sanandaj/sanandaj-395.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w03 (مسیر A): جایگزینی سنندج با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان سنندج از کوه آبیدر و عمارت آصف (خانهٔ کرد) تا مسجد دارالاحسان و نازک‌کاری چوب؛ راهنمای اقامت، کلانه، بیمارستان‌های توحید و بعثت و تنش آبی روستاها."
+    },
+    {
+      "cmd": "update",
+      "id": 439,
+      "expected_slug": "gorgan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-gorgan/gorgan-439.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-gorgan/gorgan-439.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w03 (مسیر A): جایگزینی گرگان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان گرگان از بافت تاریخی استرآباد و محلهٔ نعلبندان تا النگدره، ناهارخوران و روستای زیارت؛ راهنمای اقامت، چکدرمه، بیمارستان صیاد شیرازی و تنش آب شرب."
+    },
+    {
+      "cmd": "update",
+      "id": 71,
+      "expected_slug": "bojnord",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bojnord/bojnord-71.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bojnord/bojnord-71.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w03 (مسیر A): جایگزینی بجنورد با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان بجنورد از آینه‌خانه مفخم و بش‌قارداش تا باباامان و اسفیدان؛ راهنمای فرهنگ کرمانج، شکرپنیر، بیمارستان امام علی و وضعیت ترافیکی زیرگذر خرمشهر."
+    },
+    {
+      "cmd": "update",
+      "id": 1899,
+      "expected_slug": "sharekurd",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-sharekurd/sharekurd-1899.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-sharekurd/sharekurd-1899.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w03 (مسیر A): جایگزینی شهرکرد با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان شهرکرد از بام ایران و قلعهٔ چالشتر تا پارک ملی تنگ صیاد؛ راهنمای نمدمالی و لبنیات کوهستانی، اقامت، بخش تازهٔ بیمارستان هاجر و نکات محور تونل رخ."
+    },
+    {
+      "cmd": "update",
+      "id": 211,
+      "expected_slug": "bushehr-county",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bushehr-county/bushehr-county-211.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bushehr-county/bushehr-county-211.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w03 (مسیر A): جایگزینی بوشهر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان بوشهر از بافت مرجانی دهدشتی و کوتی تا ریشهر و بلوار خلیج فارس؛ راهنمای قلیه‌ماهی و بازار ماهی، اقامت زمستانی، بیمارستان‌ها و برنامهٔ برق و آبرسانی."
+    },
+    {
+      "cmd": "update",
+      "id": 241,
+      "expected_slug": "birjand",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-birjand/birjand-241.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-birjand/birjand-241.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w03 (مسیر A): جایگزینی بیرجند با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان بیرجند از باغ جهانی اکبریه و مدرسهٔ شوکتیه تا بند دره و کوه باقران؛ راهنمای زرشک و زعفران، هتل کوهستان، بیمارستان رازی و طرح خط آبرسانی ۶۲ کیلومتری."
+    },
+    {
+      "cmd": "update",
+      "id": 189,
+      "expected_slug": "ilam",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-ilam/ilam-189.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-ilam/ilam-189.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w03 (مسیر A): جایگزینی ایلام با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان ایلام از تنگهٔ ارغوان و قلعهٔ والی تا جنگل بلوط ششدار و مانشت؛ راهنمای گلیم نقش‌برجسته، اقامت، بیمارستان امام خمینی و شرایط تردد محور مهران."
+    },
+    {
+      "cmd": "update",
+      "id": 296,
+      "expected_slug": "semnan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-semnan/semnan-296.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-semnan/semnan-296.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w03 (مسیر A): جایگزینی سمنان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۵",
+      "excerpt": "شهرستان سمنان از دروازه ارگ و مسجد سلطانی تا منارهٔ سلجوقی و حمام پهنه؛ راهنمای زبان باستانی سمنانی، کماچ، قطار، کمبود آب شرب و طرح توسعهٔ بیمارستان کوثر."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        514,
+        526,
+        395,
+        439,
+        71,
+        1899,
+        211,
+        241,
+        189,
+        296
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/khorramabad/",
+        "/city/sari/",
+        "/city/sanandaj/",
+        "/city/gorgan/",
+        "/city/bojnord/",
+        "/city/sharekurd/",
+        "/city/bushehr-county/",
+        "/city/birjand/",
+        "/city/ilam/",
+        "/city/semnan/"
+      ]
+    }
+  ]
+}

@@ -4,6 +4,15 @@
 
 ---
 
+[LEARN-20261203-01] تله‌های ساخت و انتشار مستقیم شهرستان‌ها در مسیر A (تمپلیت منتخب + `wp-agent.yml`)
+
+· دسته: Publishing / County Pipeline / CI
+· محتوا: (۱) در `replace_src/data/*.json` پاراگراف‌ها باید رشتهٔ ساده باشند و منابع فقط در `"sources": {...}` بالای فایل بیایند؛ گذاشتن `"sources"` داخل پاراگراف `<sup class="sa-cite">` تولید و فیلتر را (`عدد ریز`) رد می‌کند. (۲) `fa_lint.py` را فقط روی `outbox/*/*.html` اجرا کنید و `fa_lint.scan_meta` را روی `.meta.json` (اجرای آن روی `data/*.json` خطای کاذب اسلاگ همسایه می‌دهد). (۳) برای `sa_cty_distance_center` فقط عدد یا تهی و برای `sa_city_latitude`/`longitude` فقط مختصات اعشاری بدهید و `sa_schema_sameas` را با استان اشتباه نگیرید. (۴) همیشه `--corpus` یا `--live` بدهید (`google_drive/live-articles-*.json` که در `.gitignore` است و پس از ریست سندباکس باید از پوشهٔ `1QShm-cziEFK-8b2KsyhXx2NmIQYLgQ-x` دوباره دانلود شود). (۵) در `date_modified` فایل Drive منطقهٔ زمانی ایران است؛ هرگز آن را در `expected_modified_gmt` نگذارید. (۶) `gh run list` پرچم `--event` ندارد و باید با `--jq` فیلتر شود. فهرست کامل و راه‌حل‌ها: `docs/live-site/path-a-runbook-lessons-2026-12-03.md`.
+· شرایط کاربرد: ساخت و انتشار مستقیم هر موج شهرستان (`w03` تا `w49`).
+· منبع/تجربه: اجرای موفق ۲۰ شهرستان موج‌های `w01` و `w02` (`47025938088`, `47027702894`).
+
+---
+
 [LEARN-20261127-01] تفکیک «صفحهٔ پیش‌فرض cPanel» از «سایت واقعی» و از «فیلتر شبکه»
 
 · دسته: Ops / Hosting

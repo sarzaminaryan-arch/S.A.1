@@ -1,6 +1,6 @@
 # پرامپت شروع نشست بعدی — «ادامهٔ مقالات شهرستان طبق تمپلیت منتخب»
 
-> **به‌روزرسانی ۲ آذر ۱۴۰۵ (۲ دسامبر ۲۰۲۶):** این پرامپت جایگزین نسخهٔ قدیمی شد.
+> **به‌روزرسانی ۱۳ آذر ۱۴۰۵ (۳ دسامبر ۲۰۲۶):** سیاست انتشار دو-مسیره (`docs/live-site/publish-policy-2026-12-03.md`) فعال شده و **مسیر A (انتشار مستقیم با `wp-agent.yml`) پیش‌فرض است**؛ مسیر B (ZIP/WXR) فقط به درخواست صریح مالک ساخته می‌شود. راهنمای رفع سریع خطاها و تله‌های عملیاتی را حتماً در `docs/live-site/path-a-runbook-lessons-2026-12-03.md` بخوانید.
 > وضعیت زنده را از `.memory/wiki/hot.md` و `.memory/wiki/roadmap.md` بخوان؛
 > **تنها تمپلیت** `docs/live-site/county-selected-template.md` است («تمپلیت منتخب شهرستان»).
 > متن داخل کدباکس را عیناً در اول نشست تازه بگذارید؛ جملهٔ کوتاهِ مالک هم همین است:
@@ -71,19 +71,13 @@ intro «{نام}؛ {توصیف کوتاه}» (≥۱۵۰) → map «شهرستا�
    `python3 tools/wp-agent/selected_template_filter.py --html tools/wp-agent/outbox/<batch>/<slug>-<id>.html --corpus google_drive/live-articles-*.json`
    (`--corpus` را **همیشه** با تازه‌ترین خروجی زنده بده؛ بدون آن فهرست جاذبه‌ها از رجیستری کهنه می‌آید و NOTE می‌گیری)
    PASS لازم است؛ FAIL = «محل خطا» را می‌دهد → اصلاح → دوباره. حداکثر دو دور؛ وگرنه پیش‌نویس + گزارش شکاف.
-5. **ZIP آمادهٔ ورود:** `python3 tools/wp-agent/make_county_zip.py --html … --corpus … --out tools/wp-agent/outbox/zips/<wave>`
-   → `zips/<wave>/<slug>.zip` (article.json + content.html + filter-report.md). صفحهٔ FAIL → ZIP ساخته نمی‌شود.
-   **موج (`<wave>` = `w01`…`w49`) از صف `docs/live-site/county-rewrite-waves.md` بردار** (دستور مالک: از بزرگ/معروف به پایین، موج‌های ده‌تایی).
-6. مالک در پیشخوان «سرزمین آریان → ورود مقالات شهرستان (ZIP)» وارد می‌کند (انتشار یا پیش‌نویس، تکی یا گروهی).
-   تو منتشر نمی‌کنی. اگر مالک خواست، از پل ایجنت فقط **پیش‌نویس/draft** می‌نویسی (tools/wp-agent/README.md).
-7. **«شروع کن» = موجِ بعدیِ ناتمام (یا اولین موج)؛ «ادامه بده» = ادامهٔ همان موج، یا موج بعدی اگر کامل شده.** یک موج = ۱۰ شهرستان؛ هر شهرستان جدا ساخته و فیلتر می‌شود،
-   اما **تحویل ده‌تایی** است: ده ZIP با هم، یک Release `county-wave-<wave>` (Actions → «County wave release»، ورودی `wave`)، و در چت **۱۰ لینک دانلود با هم**
-   (`https://github.com/sarzaminyan-arch/S.A.1/releases/download/county-wave-<wave>/<slug>.zip`). گزارش موج را `python3 tools/wp-agent/wave_report.py --wave <wave>` می‌سازد:
-   بالای گزارش «تحویل این موج: n از ۱۰ · کل: انجام‌شده X از ۴۸۳ · مانده Y»، و برای هر شهرستان ✅ (ZIP هست و `filter.passed=true`) یا ⬜ با دلیل.
-   سند صف (`county_waves.py`) تیک و شمار را از همین مبنای می‌گیرد؛ با دست تیک نزن.
-   گزارش کوتاه فارسی برای هر شهرستان: نتیجهٔ فیلتر (PASS و تعداد خطا)، مسیر ZIP، ۲–۳ منبع، شکاف اطلاعاتی، تغییر نسبت به صفحهٔ قدیمی.
-   وقتی همهٔ ZIPهای نشست ساخته و بازبینی شدند: **«کار انجام شد»** + گزارش پایانی.
-8. پایان نشست: `.memory/wiki/{hot,roadmap,log}.md` را به‌روز کن.
+5. **انتشار مستقیم (مسیر A — پیش‌فرض طبق `docs/live-site/publish-policy-2026-12-03.md`):**
+   - وقتی هر ۱۰ صفحهٔ موج از `check_template.py`، `selected_template_filter.py --meta --corpus`، `fa_lint.py` (HTML + `scan_meta`)، `wp_agent.check_banned`/`check_county_shape` و چک شینگل ۸واژه‌ای درون‌موجی (`0` جفت) گذشتند، فایل `tools/wp-agent/jobs/YYYYMMDD-<wave>-publish.json` بسازید (**بدون** `sync_ready_article`، و **با** `content_file`, `meta_file`, `excerpt`, `expected_slug`, `owner_approved_live_edit: true`, `retry_attempts: 5`, `retry_delays: [5, 10, 20, 40]`, `rollback_on_fail: true`, `cache-purge`, `probe`).
+   - پیش از اجرا حتماً تله‌های `docs/live-site/path-a-runbook-lessons-2026-12-03.md` را رعایت کنید؛ با PR روی `main` ادغام و پس از سبز شدن `Build gates` (رویداد `push`)، `gh workflow run wp-agent.yml --ref main -f job=... -f live_write_ack=path-a-direct-publish` را اجرا کنید.
+   - **مسیر B (ZIP برای پیشخوان):** فقط به درخواست صریح مالک بسازید (`make_county_zip.py` / `county-wave-release.yml`).
+6. پس از پایان اجرای `wp-agent.yml`، با `git fetch && git merge --ff-only origin/main` فایل `tools/wp-agent/results/...json` را بررسی کنید و اگر تغییر بعدی دارید با PR تازه `Build gates` روی `main` را دوباره سبز نگه دارید.
+7. **«شروع کن» = موجِ بعدیِ ناتمام؛ «ادامه بده» = ادامهٔ همان موج، یا موج بعدی اگر کامل شده.** یک موج = ۱۰ شهرستان؛ در پایان گزارش کامل فارسی (شناسهٔ WP، شناسهٔ پشتیبان، وضعیت `200`/`index, follow`، ۲–۳ منبع و شمارندهٔ کل از ۴۸۳) بدهید.
+8. پایان نشست: `.memory/wiki/{hot,roadmap,log}.md` و `.agent/STATUS.md` را به‌روز کن و در صورت بروز تلهٔ تازه در `docs/live-site/path-a-runbook-lessons-2026-12-03.md` و `.memory/wiki/{bugs,learnings}.md` ثبت کن.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ۶) قواعد فنی و ایمنی (هرگز نقض نکن)

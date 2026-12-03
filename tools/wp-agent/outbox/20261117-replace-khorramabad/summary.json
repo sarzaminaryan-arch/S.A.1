@@ -2,7 +2,7 @@
  {
   "id": 514,
   "slug": "khorramabad",
-  "words_after": 1566,
+  "words_after": 1790,
   "sections": [
    "intro",
    "map",
@@ -11,7 +11,8 @@
    "economy",
    "stay",
    "modern",
-   "food"
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []

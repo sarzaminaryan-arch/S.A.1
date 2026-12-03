@@ -1,5 +1,34 @@
 # ثبت باگ‌ها و راه‌حل‌ها (Bugs & Root Causes)
 
+[BUG-20261203-01] شکست `wp-agent.yml` روی کارهای مستقیم `outbox` با `404 sa_agent_no_ready_article` (`sync_ready_article: true`)
+
+· وضعیت: **رفع شد در مسیر A (`w02` و `w01`، runهای `47025938088` و `47027702894`)**
+· علائم: اجرای `wp-agent.yml` (`47024378804`) روی گام دوم (`rasht`) با خطای `HTTP 404` و کد `sa_agent_no_ready_article` متوقف شد، در حالی که `content_file` و `meta_file` درست بودند.
+· علت ریشه‌ای: در `wp-content/themes/sarzaminaryan-child/inc/agent-bridge.php` وقتی `"sync_ready_article": true` ارسال شود، تابع `sa_agent_resolve_ready_sync_args()` فقط پوشهٔ `ready-articles/` داخل قالب را جست‌وجو می‌کند و `fields`/`meta` ارسالی از `outbox` را نادیده می‌گیرد. به‌علاوه، وجود فایل نتیجهٔ شکست‌خورده در `tools/wp-agent/results/<job>.json` باعث می‌شود اجرای دوبارهٔ همان نامِ job رد (skip) شود.
+· راه‌حل: در کارهای مستقیم `outbox` مسیر A هرگز `"sync_ready_article": true` نگذارید و برای اجرای مجدد، نام job تازه بسازید (`20261203-w02-publish.json`). مستند کامل: `docs/live-site/path-a-runbook-lessons-2026-12-03.md`.
+· تاریخ: ۲۰۲۶-۱۲-۰۳
+
+---
+
+[BUG-20261203-02] قفل شدن `wp-agent.yml` پس از کمیت نتایج ربات یا با وجود سبز بودن `workflow_dispatch` `Build gates`
+
+· وضعیت: **تشخیص‌داده‌شده و مستندشده (`47026728407`)**
+· علائم: پس از آنکه اجرای موفق `w02` فایل نتیجه را روی `main` کمیت کرد (`cb0444e`)، اجرای بعدی `wp-agent.yml` برای `w01` با خطای `Build gate waiting; production is blocked` متوقف شد — حتی پس از اجرای دستی `gh workflow run build-gates.yml --ref main` (`47026249019`).
+· علت ریشه‌ای: (۱) کمیت‌های خودکار `GITHUB_TOKEN` رویداد `push` نمی‌سازند؛ (۲) `tools/wp-agent/check_build_gate.py` صراحتاً `event == 'push'` روی شاخهٔ `main` را شرط گذاشته و اجرای `workflow_dispatch` را نمی‌پذیرد.
+· راه‌حل: پس از کمیت نتایج توسط `wp-agent.yml`، تغییر بعدی (مثل به‌روزرسانی `.memory/wiki/`) را با PR روی `main` ادغام کنید تا یک `Build gates` واقعی با `event == 'push'` روی `HEAD` جدید `main` سبز شود، و سپس `wp-agent.yml` را اجرا کنید.
+· تاریخ: ۲۰۲۶-۱۲-۰۳
+
+---
+
+[BUG-20261203-03] خطای دسترسی فایل‌سیستم پیشخوان در درون‌ریزی ZIP (`county-import.php`)
+
+· وضعیت: **دور زده شد با سیاست دو-مسیره (مسیر A)**
+· علائم: هنگام آپلود ۱۰ ZIP موج `w01` در پیشخوان وردپرس، هر ۱۰ مورد خطای «باز کردن ZIP ممکن نشد؛ دسترسی به فایل‌سیستم امکان‌پذیر نیست» دادند.
+· راه‌حل: بر اساس `docs/live-site/publish-policy-2026-12-03.md`، مسیر A (انتشار مستقیم از راه `wp-agent.yml`) مسیر پیش‌فرض است و هر ۱۰ شهرستان `w01` از همین راه روی سایت زنده منتشر شدند (`47027702894`).
+· تاریخ: ۲۰۲۶-۱۲-۰۳
+
+---
+
 [BUG-20261130-01] زنجیرهٔ جاذبه با مقدار roadmap غیرنگاشت crash می‌کرد
 
 · وضعیت: اصلاح محلی در این شاخه؛ CI هنوز اجرا نشده است.
