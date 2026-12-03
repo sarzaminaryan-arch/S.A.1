@@ -1,0 +1,20 @@
+[
+ {
+  "id": 135,
+  "slug": "salmas",
+  "words_after": 1880,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

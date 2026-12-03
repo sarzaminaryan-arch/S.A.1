@@ -1,0 +1,20 @@
+[
+ {
+  "id": 307,
+  "slug": "saravan",
+  "words_after": 1797,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

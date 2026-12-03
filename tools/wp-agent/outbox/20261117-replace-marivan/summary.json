@@ -1,0 +1,20 @@
+[
+ {
+  "id": 404,
+  "slug": "marivan",
+  "words_after": 1840,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
