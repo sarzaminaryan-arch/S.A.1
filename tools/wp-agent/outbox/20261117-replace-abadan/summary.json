@@ -2,7 +2,7 @@
  {
   "id": 269,
   "slug": "abadan",
-  "words_after": 1562,
+  "words_after": 1714,
   "sections": [
    "intro",
    "map",
@@ -11,7 +11,8 @@
    "economy",
    "stay",
    "modern",
-   "food"
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []
