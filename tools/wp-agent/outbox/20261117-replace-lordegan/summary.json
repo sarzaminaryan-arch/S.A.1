@@ -1,0 +1,20 @@
+[
+ {
+  "id": 233,
+  "slug": "lordegan",
+  "words_after": 1624,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

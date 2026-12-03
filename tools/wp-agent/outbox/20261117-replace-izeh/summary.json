@@ -2,7 +2,7 @@
  {
   "id": 275,
   "slug": "izeh",
-  "words_after": 1531,
+  "words_after": 1625,
   "sections": [
    "intro",
    "map",
@@ -11,7 +11,8 @@
    "economy",
    "stay",
    "modern",
-   "food"
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []

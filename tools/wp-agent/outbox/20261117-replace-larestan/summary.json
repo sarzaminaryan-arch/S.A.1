@@ -2,14 +2,17 @@
  {
   "id": 327,
   "slug": "larestan",
-  "words_after": 1104,
+  "words_after": 1659,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []

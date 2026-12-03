@@ -2,14 +2,17 @@
  {
   "id": 287,
   "slug": "shush",
-  "words_after": 2310,
+  "words_after": 1629,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []

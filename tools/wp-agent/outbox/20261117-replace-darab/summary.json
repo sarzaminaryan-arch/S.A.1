@@ -1,0 +1,20 @@
+[
+ {
+  "id": 329,
+  "slug": "darab",
+  "words_after": 1610,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

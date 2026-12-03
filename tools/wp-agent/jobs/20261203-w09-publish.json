@@ -1,0 +1,146 @@
+{
+  "note": "موج نهم (۱۰ شهرستان: سقز، تربت حیدریه، شاهرود، لارستان، لردگان، شوش، فسا، داراب، تالش، ایذه) — انتشار مستقیم مسیر یکم روی نامک زندهٔ دقیق با بازآزمایی ۵ نوبته.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 401,
+      "expected_slug": "saqqez",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-saqqez/saqqez-401.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-saqqez/saqqez-401.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج نهم (مسیر یکم): جایگزینی سقز با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان سقز در شمال کردستان از قلعه باستانی مانایی زیویه و حمام حاج صالح تا بازار سنتی و ییلاق سرشیو؛ راهنمای بیمارستان شفا، کلانه، کلاش و زمان سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 66,
+      "expected_slug": "torbat-heydarieh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-torbat-heydarieh/torbat-heydarieh-66.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-torbat-heydarieh/torbat-heydarieh-66.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج نهم (مسیر یکم): جایگزینی تربت حیدریه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان تربت حیدریه پایتخت طلای سرخ ایران از مزار شیخ قطب‌الدین حیدر و رباط طبسی تا کارگاه‌های ابریشم بایگ و آبشار رودمعجن؛ راهنمای قطار، زعفران و کدکن."
+    },
+    {
+      "cmd": "update",
+      "id": 297,
+      "expected_slug": "shahrud",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-shahrud/shahrud-297.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-shahrud/shahrud-297.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج نهم (مسیر یکم): جایگزینی شاهرود با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان شاهرود از جنگل هیرکانی ابر و آرامگاه بایزید بسطامی و خرقانی تا روستای پلکانی مجن و پارک ملی توران؛ راهنمای قطار تهران–مشهد، زردآلو و بوم‌گردی."
+    },
+    {
+      "cmd": "update",
+      "id": 327,
+      "expected_slug": "larestan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-larestan/larestan-327.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-larestan/larestan-327.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج نهم (مسیر یکم): جایگزینی لارستان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان لارستان در جنوب فارس از بازار قیصریه صفویه و قلعه اژدهاپیکر تا باغ نشاط و برکه‌های تاریخی؛ راهنمای فرودگاه، مسقطی لاری، مهیاوه و فصل سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 233,
+      "expected_slug": "lordegan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-lordegan/lordegan-233.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-lordegan/lordegan-233.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج نهم (مسیر یکم): جایگزینی لردگان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان لردگان در جنوب چهارمحال و بختیاری از آبشار سه‌کیلومتری آتشگاه و چشمه برم تا رود خرسان و ارمند؛ راهنمای برنج چمپا، جاده‌های زاگرس و بومگردی."
+    },
+    {
+      "cmd": "update",
+      "id": 287,
+      "expected_slug": "shush",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-shush/shush-287.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-shush/shush-287.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج نهم (مسیر یکم): جایگزینی شوش با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان شوش مهد تمدن ایلام و هخامنشی از زیگورات جهانی چغازنبیل و کاخ آپادانا تا قلعه آکروپل و حرم دانیال نبی؛ راهنمای ایستگاه راه‌آهن، کپوبافی و سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 328,
+      "expected_slug": "fasa",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-fasa/fasa-328.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-fasa/fasa-328.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج نهم (مسیر یکم): جایگزینی فسا با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان فسا سرزمین بهارنارنج در شرق فارس از آتشکده ساسانی تنگ کرم و تل ضحاک تا قله خرمن‌کوه و منطقه میان‌جنگل؛ راهنمای باغ‌های انار، عرقیات و اقامت."
+    },
+    {
+      "cmd": "update",
+      "id": 329,
+      "expected_slug": "darab",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-darab/darab-329.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-darab/darab-329.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج نهم (مسیر یکم): جایگزینی داراب با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان داراب در جنوب‌شرق فارس از شهر مدور دارابگرد و مسجد سنگی آذرخش تا نقش شاپور، آبشار فدامی و تنگ رغز؛ راهنمای مرکبات، گلستان لایزنگان و جاده‌ها."
+    },
+    {
+      "cmd": "update",
+      "id": 454,
+      "expected_slug": "talesh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-talesh/talesh-454.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-talesh/talesh-454.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج نهم (مسیر یکم): جایگزینی تالش با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان تالش با مرکزیت هشتپر از ساحل و جنگل گیسوم و سورتمه ریلی سیاهداران تا ییلاق سوباتان، آبشار ورزان و جاده اسالم به خلخال؛ راهنمای کامل سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 275,
+      "expected_slug": "izeh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-izeh/izeh-275.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-izeh/izeh-275.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج نهم (مسیر یکم): جایگزینی ایذه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان ایذه مهد نیایشگاه‌های ایلامی آیاپیر از نقش‌برجسته‌های کول‌فرح و اشکفت سلمان تا تالاب میانگران، دشت سوسن و شیرهای سنگی؛ راهنمای آبرسانی و سفر."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        401,
+        66,
+        297,
+        327,
+        233,
+        287,
+        328,
+        329,
+        454,
+        275
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/saqqez/",
+        "/city/torbat-heydarieh/",
+        "/city/shahrud/",
+        "/city/larestan/",
+        "/city/lordegan/",
+        "/city/shush/",
+        "/city/fasa/",
+        "/city/darab/",
+        "/city/talesh/",
+        "/city/izeh/"
+      ]
+    }
+  ]
+}
