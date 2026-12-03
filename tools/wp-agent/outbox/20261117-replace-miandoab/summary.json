@@ -2,14 +2,17 @@
  {
   "id": 138,
   "slug": "miandoab",
-  "words_after": 930,
+  "words_after": 1622,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []

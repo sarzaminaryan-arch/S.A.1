@@ -1,0 +1,20 @@
+[
+ {
+  "id": 161,
+  "slug": "lenjan",
+  "words_after": 1592,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

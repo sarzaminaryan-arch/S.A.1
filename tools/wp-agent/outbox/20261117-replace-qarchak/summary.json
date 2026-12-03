@@ -1,0 +1,20 @@
+[
+ {
+  "id": 227,
+  "slug": "qarchak",
+  "words_after": 1594,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

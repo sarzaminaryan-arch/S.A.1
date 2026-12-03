@@ -2,14 +2,17 @@
  {
   "id": 325,
   "slug": "kazerun",
-  "words_after": 1106,
+  "words_after": 1615,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []

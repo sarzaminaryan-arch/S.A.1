@@ -2,7 +2,7 @@
  {
   "id": 101,
   "slug": "maragheh",
-  "words_after": 1326,
+  "words_after": 1622,
   "sections": [
    "intro",
    "map",
@@ -10,6 +10,8 @@
    "people",
    "economy",
    "stay",
+   "modern",
+   "food",
    "notables"
   ],
   "ok": true,
