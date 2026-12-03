@@ -1,0 +1,146 @@
+{
+  "note": "موج w05 (۱۰ شهرستان: ری، گنبد کاووس، خوی، بروجرد، سیرجان، مرودشت، خمینی‌شهر، نجف‌آباد، قدس، رفسنجان) — انتشار مستقیم مسیر A روی نامک زندهٔ دقیق (بدون sync_ready_article) با بازآزمایی ۵ نوبته.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 214,
+      "expected_slug": "rey",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-rey/rey-214.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-rey/rey-214.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w05 (مسیر A): جایگزینی ری با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان ری از حرم شاه‌عبدالعظیم و برج طغرل تا تپهٔ چشمه‌علی و شهرآفتاب؛ راهنمای خط یک و شش مترو، کباب و دیزی کهن، بیمارستان هفتم تیر و طرح‌های سلامت و آبرسانی."
+    },
+    {
+      "cmd": "update",
+      "id": 440,
+      "expected_slug": "gonbad-e-kavus",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-gonbad-e-kavus/gonbad-e-kavus-440.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-gonbad-e-kavus/gonbad-e-kavus-440.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w05 (مسیر A): جایگزینی گنبد کاووس با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان گنبد کاووس از برج جهانی قابوس و تالاب‌های آلماگل و آلاگل تا اسب اصیل ترکمن؛ راهنمای چکدرمه و فرش ترکمن، هتل قابوس، بیمارستان‌ها و آبرسانی داشلی‌برون."
+    },
+    {
+      "cmd": "update",
+      "id": 122,
+      "expected_slug": "khoy",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-khoy/khoy-122.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-khoy/khoy-122.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w05 (مسیر A): جایگزینی خوی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان خوی از آرامگاه شمس تبریزی، بازار سرپوشیده و دروازهٔ سنگی تا مرز رازی و کلیسای سورپ سرکیس؛ راهنمای تخمه و عسل آفتابگردان، هتل زمرد، بیمارستان و بازسازی."
+    },
+    {
+      "cmd": "update",
+      "id": 515,
+      "expected_slug": "borujerd",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-borujerd/borujerd-515.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-borujerd/borujerd-515.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w05 (مسیر A): جایگزینی بروجرد با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان بروجرد از مسجد جامع و خانه‌های قاجاری طباطبایی و بیرجندی تا تپهٔ چغا و دشت سیلاخور؛ راهنمای ورشو، کباب بروجردی، هتل زاگرس، بیمارستان‌ها و تقاطع امام خمینی."
+    },
+    {
+      "cmd": "update",
+      "id": 490,
+      "expected_slug": "sirjan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-sirjan/sirjan-490.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-sirjan/sirjan-490.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w05 (مسیر A): جایگزینی سیرجان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان سیرجان، شهر جهانی گلیم شیریکی‌پیچ، از باغ سنگی بلورد و بادگیر چپقی تا معادن گل‌گهر و گهرپارک؛ راهنمای مسقطی، هتل عطر سیب، بندر خشک، بیمارستان‌ها و راه‌ها."
+    },
+    {
+      "cmd": "update",
+      "id": 324,
+      "expected_slug": "marvdasht",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-marvdasht/marvdasht-324.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-marvdasht/marvdasht-324.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w05 (مسیر A): جایگزینی مرودشت با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان مرودشت از میراث جهانی تخت جمشید و نقش رستم تا تنگ بستانک و سد درودزن؛ راهنمای برنج کامفیروزی و انار سیدان، هتل آپادانا، بیمارستان جدید و آب دشت کر."
+    },
+    {
+      "cmd": "update",
+      "id": 159,
+      "expected_slug": "khomeyni-shahr",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-khomeyni-shahr/khomeyni-shahr-159.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-khomeyni-shahr/khomeyni-shahr-159.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w05 (مسیر A): جایگزینی خمینی‌شهر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان خمینی‌شهر در بلوک کهن ماربین از خانهٔ سرتیپ سدهی و عصارخانهٔ صفوی تا چشمهٔ لادر؛ راهنمای گز درچه و گلابی سده، کنارگذر خلیج فارس و بیمارستان نُه دی."
+    },
+    {
+      "cmd": "update",
+      "id": 160,
+      "expected_slug": "najafabad",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-najafabad/najafabad-160.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-najafabad/najafabad-160.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w05 (مسیر A): جایگزینی نجف‌آباد با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان نجف‌آباد با طراحی شیخ بهایی از ارگ هفت برج خارون و عصارخانهٔ آقا تا موزهٔ مهرپرور؛ راهنمای انار جوزدان، عسل مهردشت، نیروگاه خورشیدی و تصفیه‌خانهٔ پساب."
+    },
+    {
+      "cmd": "update",
+      "id": 226,
+      "expected_slug": "qods",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-qods/qods-226.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-qods/qods-226.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w05 (مسیر A): جایگزینی قدس با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان قدس در غرب تهران از بافت قاجاری قلعه حسن‌خان و تپهٔ کاووسیه تا بوستان خلیج فارس؛ راهنمای قطار حومه‌ای، تولیدات کفش، بیمارستان دوازده بهمن و فاضلاب."
+    },
+    {
+      "cmd": "update",
+      "id": 491,
+      "expected_slug": "rafsanjan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-rafsanjan/rafsanjan-491.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-rafsanjan/rafsanjan-491.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w05 (مسیر A): جایگزینی رفسنجان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "شهرستان رفسنجان از خانهٔ خشتی حاج‌آقاعلی و کاروانسرای کبوترخان تا درهٔ راگه و مس سرچشمه؛ راهنمای پسته، هتل هیلان، خط انتقال آب خلیج فارس و بیمارستان."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        214,
+        440,
+        122,
+        515,
+        490,
+        324,
+        159,
+        160,
+        226,
+        491
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/rey/",
+        "/city/gonbad-e-kavus/",
+        "/city/khoy/",
+        "/city/borujerd/",
+        "/city/sirjan/",
+        "/city/marvdasht/",
+        "/city/khomeyni-shahr/",
+        "/city/najafabad/",
+        "/city/qods/",
+        "/city/rafsanjan/"
+      ]
+    }
+  ]
+}

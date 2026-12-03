@@ -1,0 +1,20 @@
+[
+ {
+  "id": 214,
+  "slug": "rey",
+  "words_after": 2007,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

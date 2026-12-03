@@ -1,0 +1,20 @@
+[
+ {
+  "id": 122,
+  "slug": "khoy",
+  "words_after": 1853,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

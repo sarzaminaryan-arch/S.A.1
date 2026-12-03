@@ -2,14 +2,17 @@
  {
   "id": 324,
   "slug": "marvdasht",
-  "words_after": 1061,
+  "words_after": 1894,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []
