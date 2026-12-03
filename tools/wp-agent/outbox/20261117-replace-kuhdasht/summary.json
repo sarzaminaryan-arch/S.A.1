@@ -1,0 +1,20 @@
+[
+ {
+  "id": 517,
+  "slug": "kuhdasht",
+  "words_after": 1630,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

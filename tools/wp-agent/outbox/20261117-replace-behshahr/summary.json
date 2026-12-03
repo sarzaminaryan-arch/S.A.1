@@ -1,0 +1,20 @@
+[
+ {
+  "id": 530,
+  "slug": "behshahr",
+  "words_after": 1658,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

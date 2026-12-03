@@ -1,0 +1,20 @@
+[
+ {
+  "id": 353,
+  "slug": "takestan",
+  "words_after": 1678,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

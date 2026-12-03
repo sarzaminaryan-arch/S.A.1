@@ -1,0 +1,20 @@
+[
+ {
+  "id": 68,
+  "slug": "quchan",
+  "words_after": 1734,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
