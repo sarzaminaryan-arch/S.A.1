@@ -31,6 +31,9 @@ if ( ! defined( 'SA_CHILD_DIR' ) ) {
 if ( ! defined( 'SA_CHILD_VERSION' ) ) {
 	define( 'SA_CHILD_VERSION', '2.40.0' );
 }
+if ( ! defined( 'OBJECT' ) ) {
+	define( 'OBJECT', 'OBJECT' );
+}
 
 $GLOBALS['sa_v240_failures'] = 0;
 
@@ -109,9 +112,6 @@ if ( ! function_exists( 'get_theme_mod' ) ) {
 }
 if ( ! function_exists( 'get_bloginfo' ) ) {
 	function get_bloginfo( $show = '' ) { return 'سرزمین آریان'; }
-}
-if ( ! function_exists( 'sa_brand_name' ) ) {
-	function sa_brand_name() { return 'سرزمین آریان'; }
 }
 if ( ! function_exists( 'home_url' ) ) {
 	function home_url( $path = '' ) { return 'https://sarzaminaryan.ir' . $path; }
