@@ -1,0 +1,20 @@
+[
+ {
+  "id": 83,
+  "slug": "abhar",
+  "words_after": 1623,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

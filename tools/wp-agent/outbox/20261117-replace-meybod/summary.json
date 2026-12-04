@@ -1,0 +1,20 @@
+[
+ {
+  "id": 1937,
+  "slug": "meybod",
+  "words_after": 1512,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

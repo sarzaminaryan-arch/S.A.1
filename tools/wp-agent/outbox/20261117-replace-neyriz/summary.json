@@ -1,0 +1,20 @@
+[
+ {
+  "id": 332,
+  "slug": "neyriz",
+  "words_after": 1524,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

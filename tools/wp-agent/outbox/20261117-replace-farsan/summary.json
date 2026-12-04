@@ -1,0 +1,20 @@
+[
+ {
+  "id": 234,
+  "slug": "farsan",
+  "words_after": 1460,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

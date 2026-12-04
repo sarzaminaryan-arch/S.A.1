@@ -1,0 +1,20 @@
+[
+ {
+  "id": 232,
+  "slug": "borujen",
+  "words_after": 1545,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

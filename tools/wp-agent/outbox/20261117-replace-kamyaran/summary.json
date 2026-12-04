@@ -2,14 +2,17 @@
  {
   "id": 403,
   "slug": "kamyaran",
-  "words_after": 1251,
+  "words_after": 1484,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []
