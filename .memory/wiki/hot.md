@@ -1,3 +1,12 @@
+# وضعیت فوری — ۲۰۲۶-۱۲-۰۴ — قالب `2.43.1` و استقلال `/city/bushehr/` (`201`) + پیوند دوطرفه با `bushehr-county` (`211`)
+
+- **بوشهر (`ID=201`) طبق تصمیم `#30` مستقل و زنده شد (`200`, `index, follow`):** در نسخهٔ `2.43.1` قالب فرزند (`data/redirects.php` + `tests/test-seo-cleanup-v240.php`) ریدایرکت ۳۰۱ `/city/bushehr/ → /city/bushehr-county/` که در `v2.40.0` افزوده شده بود برداشته شد و در `bushehr-county` (`ID=211`) نیز پیوند متقابل به `/city/bushehr/` افزوده شد. پس از PR #365 (`c53a4fd`)، `release-child-theme` (`47345513525`) و `Build gates` (`47345513553`), اجرای `wp-agent.yml` شمارهٔ `47346347032` (`tools/wp-agent/jobs/20261204-theme-2.43.1-bushehr.json`, نتیجه در `tools/wp-agent/results/20261204-theme-2.43.1-bushehr.json`, کمیت `fddf6db`) قالب را به `2.43.1` ارتقا داد، `bushehr-county` (`211`, پشتیبان `7269`) را به‌روز و کل کش را پاک کرد:
+  - `/city/bushehr/`: وضعیت `200`, `index, follow`, `canonical = https://sarzaminaryan.ir/city/bushehr/`, `h1 = 1`.
+  - `/city/bushehr-county/`: وضعیت `200`, `index, follow`, `canonical = https://sarzaminaryan.ir/city/bushehr-county/`, `h1 = 1`.
+  - `index-gate` زنده (`theme: 2.43.1`): **`count: 0`**, `by_reason: {}` (صفر صفحهٔ `noindex` در کل سایت زنده؛ ۱۹۵ از ۴۸۳ صف موجی تکمیل‌شده، ۲۸۸ مانده).
+
+---
+
 # وضعیت فوری — ۲۰۲۶-۱۲-۰۴ — فاز ۱ پاک‌سازی ۱۳ صفحه `noindex` تکمیل شد (`noindex = 0` در سایت زنده؛ ۱۹۵/۴۸۳ مسیر A)
 
 - **انتشار زندهٔ هر ۱۳ صفحه `no_places` تکمیل شد (۱۳/۱۳ `update` سبز؛ `noindex = 0`):** کار `tools/wp-agent/jobs/20261204-noindex-13-publish.json` پس از PR #362 (`c21b349` / ادغام `2dade6b`) و سبز شدن `Build gates` روی `main` (`47338201407`)، در اجرای `47339037591` (`wp-agent.yml`, کمیت `b6a92cf`) اجرا شد و هر ۱۳ صفحه را با موفقیت به‌روز کرد:
