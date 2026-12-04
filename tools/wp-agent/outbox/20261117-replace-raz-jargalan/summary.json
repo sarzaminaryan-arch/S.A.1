@@ -1,0 +1,20 @@
+[
+ {
+  "id": 77,
+  "slug": "raz-jargalan",
+  "words_after": 1472,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

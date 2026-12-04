@@ -1,0 +1,20 @@
+[
+ {
+  "id": 119,
+  "slug": "hashtrud",
+  "words_after": 1439,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

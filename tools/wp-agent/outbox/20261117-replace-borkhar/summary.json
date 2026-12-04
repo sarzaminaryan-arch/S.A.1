@@ -1,0 +1,20 @@
+[
+ {
+  "id": 166,
+  "slug": "borkhar",
+  "words_after": 1474,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

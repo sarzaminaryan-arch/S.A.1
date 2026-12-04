@@ -1,0 +1,386 @@
+{
+  "note": "موج‌های چهاردهم تا شانزدهم (۳۰ شهرستان دومین صدتا: علی‌آباد تا باخرز، شماره‌های ۱۳۱–۱۶۰ از ۴۸۳) — انتشار مستقیم مسیر یکم روی نامک زندهٔ دقیق با بازآزمایی ۵ نوبته.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 1872,
+      "expected_slug": "aliabad",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-aliabad/aliabad-1872.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-aliabad/aliabad-1872.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی علی‌آباد کتول با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان علی‌آباد کتول در گلستان: جمعیت، نقشه همسایگان، آبشار تمام‌خزه‌ای کبودوال، دره‌های زرین‌گل و محمدآباد، بوم‌گردی و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 1832,
+      "expected_slug": "sowme-eh-sara",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-sowme-eh-sara/sowme-eh-sara-1832.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-sowme-eh-sara/sowme-eh-sara-1832.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی صومعه‌سرا با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان صومعه‌سرا در گیلان: جمعیت، نقشه همسایگان، تالاب انزلی و پناهگاه سلکه، مناره آجری گسکر، ییلاق تنیان، زراعت چوب و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 166,
+      "expected_slug": "borkhar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-borkhar/borkhar-166.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-borkhar/borkhar-166.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی برخوار با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان برخوار (دولت‌آباد، دستگرد، حبیب‌آباد) در شمال اصفهان: جمعیت، نقشه همسایگان، آثار تاریخی، زعفران صادراتی، نان سنتی و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 567,
+      "expected_slug": "shazand",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-shazand/shazand-567.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-shazand/shazand-567.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی شازند با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان شازند در استان مرکزی: جمعیت، نقشه همسایگان، سراب عباس‌آباد و بلاغ حک، پیست اسکی شازند، جنگل بلوط سرسختی و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 1263,
+      "expected_slug": "taybad",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-taybad/taybad-1263.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-taybad/taybad-1263.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی تایباد با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان تایباد در شرق خراسان رضوی: جمعیت، نقشه همسایگان، آرامگاه تیموری مولانا زین‌الدین ابوبکر، میل کرات، مرز دوغارون، خربزه و دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 205,
+      "expected_slug": "kangan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-kangan/kangan-205.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-kangan/kangan-205.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی کنگان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان کنگان در بوشهر: جمعیت، نقشه همسایگان، بندر باستانی سیراف و دره لیر، قلعه نصوری، سواحل بنود، صیادی و بهترین فصل سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 1928,
+      "expected_slug": "razan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-razan/razan-1928.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-razan/razan-1928.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی رزن با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان رزن در شمال همدان: جمعیت، نقشه همسایگان، امامزاده هود، حمام تاریخی دمق، قطب رازیانه ایران و مسیر دسترسی از همدان و تهران."
+    },
+    {
+      "cmd": "update",
+      "id": 289,
+      "expected_slug": "karun",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-karun/karun-289.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-karun/karun-289.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی کارون با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان کارون در خوزستان: جمعیت، نقشه همسایگان، مرکز شهر کوت عبدالله، بخش سویسه، نخلستان‌ها، مضیف‌های سنتی، اقتصاد و مسیر دسترسی از اهواز."
+    },
+    {
+      "cmd": "update",
+      "id": 76,
+      "expected_slug": "samalqan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-samalqan/samalqan-76.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-samalqan/samalqan-76.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی سملقان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان سملقان (مرکز: آشخانه) در خراسان شمالی: جمعیت، نقشه همسایگان، معبد ساسانی اسپاخو، جنگل درکش، آبگرم ایوب و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 1314,
+      "expected_slug": "fariman",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-fariman/fariman-1314.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-fariman/fariman-1314.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی فریمان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان فریمان در خراسان رضوی: جمعیت، نقشه همسایگان، سد تاریخی فریمان، آبگرم معدنی شاهان گرماب، کاروانسرای سفیدسنگ و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 1938,
+      "expected_slug": "ardakan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-ardakan/ardakan-1938.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-ardakan/ardakan-1938.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی اردکان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان اردکان در استان یزد: جمعیت، نقشه همسایگان، بافت تاریخی اردکان و عقدا، قلعه پلکانی خرانق، پیر چک‌چک، ارده سنتی و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 1311,
+      "expected_slug": "sarakhs",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-sarakhs/sarakhs-1311.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-sarakhs/sarakhs-1311.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی سرخس با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان سرخس در خراسان رضوی: جمعیت، نقشه همسایگان، رباط شرف ثبت‌جهانی، آرامگاه لقمان بابا، دریاچه بزنگان، منطقه آزاد و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 126,
+      "expected_slug": "maku",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-maku/maku-126.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-maku/maku-126.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی ماکو با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان ماکو در آذربایجان غربی: جمعیت، نقشه همسایگان، کاخ باغچه‌جوق، قلعه قبان و صخره ماکو، بازرگان، منطقه آزاد و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 70,
+      "expected_slug": "gonabad",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-gonabad/gonabad-70.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-gonabad/gonabad-70.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی گناباد با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان گناباد در خراسان رضوی: جمعیت، نقشه همسایگان، قنات جهانی قصبه، سفال ملی مند، قلعه فرود، ییلاق کاخک و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 223,
+      "expected_slug": "pishva",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-pishva/pishva-223.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-pishva/pishva-223.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی پیشوا با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان پیشوا در استان تهران: جمعیت، نقشه همسایگان، آستان صفوی امامزاده جعفر (ع)، محوطه شوشک، قطب گلخانه تهران و مسیر قطار حومه‌ای."
+    },
+    {
+      "cmd": "update",
+      "id": 645,
+      "expected_slug": "bastak",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bastak/bastak-645.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bastak/bastak-645.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی بستک با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان بستک در هرمزگان: جمعیت، نقشه همسایگان، سازه آبی ترنه کوخرد، حمام خان، مسجد جامع، برکه‌های تاریخی، غذاهای محلی و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 1877,
+      "expected_slug": "torkaman",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-torkaman/torkaman-1877.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-torkaman/torkaman-1877.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی ترکمن با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان ترکمن در گلستان: جمعیت، نقشه همسایگان، جزیره آشوراده و خلیج گرگان، اسب اصیل ترکمن، سوزن‌دوزی و فرش، غذاهای محلی و دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 500,
+      "expected_slug": "qaleh-ganj",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-qaleh-ganj/qaleh-ganj-500.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-qaleh-ganj/qaleh-ganj-500.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی قلعه‌گنج با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان قلعه‌گنج در جنوب کرمان: جمعیت، نقشه همسایگان، هتل کپری، تالاب و کویر جازموریان، کوه‌های مارز، خرما و حصیربافی و دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 1260,
+      "expected_slug": "bardaskan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bardaskan/bardaskan-1260.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bardaskan/bardaskan-1260.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی بردسکن با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان بردسکن در خراسان رضوی: جمعیت، نقشه همسایگان، مناره فیروزآباد، برج علی‌آباد کشمر، منطقه درونه، باغات انجیر و پسته و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 127,
+      "expected_slug": "oshnavieh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-oshnavieh/oshnavieh-127.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-oshnavieh/oshnavieh-127.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی اشنویه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان اشنویه در آذربایجان غربی: جمعیت، نقشه همسایگان، پایتخت گیلاس ایران، تاریخ اورارتویی کیله‌شین، ییلاقات دشت‌بیل، نالوس و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 464,
+      "expected_slug": "rezvanshahr",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-rezvanshahr/rezvanshahr-464.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-rezvanshahr/rezvanshahr-464.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی رضوانشهر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان رضوانشهر در گیلان: جمعیت، نقشه همسایگان، آبشار ویسادار، جنگل و ساحل گیسوم، اسپیه مزگت، جاده پونل–خلخال و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 1322,
+      "expected_slug": "binalud",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-binalud/binalud-1322.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-binalud/binalud-1322.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی بینالود با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان بینالود (طرقبه شاندیز) در خراسان رضوی: جمعیت، نقشه همسایگان، روستای پلکانی کنگ، دره زشک و جاغرق، شیشلیک، ارغوان‌بافی و دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 1892,
+      "expected_slug": "hajjiabad",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-hajjiabad/hajjiabad-1892.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-hajjiabad/hajjiabad-1892.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی حاجی‌آباد با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان حاجی‌آباد در هرمزگان: جمعیت، نقشه همسایگان، خرمای پیارم، آبشار و آسیاب آبی تزرج، چشمه معدونیه، فارغان و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 118,
+      "expected_slug": "heris",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-heris/heris-118.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-heris/heris-118.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی هریس با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان هریس در آذربایجان شرقی: جمعیت، نقشه همسایگان، فرش جهانی هریس و بخشایش، آبگرم معدنی، قوشاداغ و مسیر دسترسی از تبریز."
+    },
+    {
+      "cmd": "update",
+      "id": 1310,
+      "expected_slug": "zaveh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-zaveh/zaveh-1310.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-zaveh/zaveh-1310.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی زاوه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان زاوه (مرکز: دولت‌آباد) در خراسان رضوی: جمعیت، نقشه همسایگان، مزارع زعفران، آبشار کاریزک، مزار تاریخی ساق و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 1309,
+      "expected_slug": "roshtkhar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-roshtkhar/roshtkhar-1309.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-roshtkhar/roshtkhar-1309.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی رشتخوار با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان رشتخوار در خراسان رضوی: جمعیت، نقشه همسایگان، مسجد جامع خوارزمشاهی، مزار شاه سنجان، سد شهید یعقوبی، باغات پسته و دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 77,
+      "expected_slug": "raz-jargalan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-raz-jargalan/raz-jargalan-77.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-raz-jargalan/raz-jargalan-77.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی راز و جرگلان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان راز و جرگلان در خراسان شمالی: جمعیت، نقشه همسایگان، قالی ابریشمی دوروی دویدوخ، اسب اصیل ترکمن، دره جرگلان و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 119,
+      "expected_slug": "hashtrud",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-hashtrud/hashtrud-119.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-hashtrud/hashtrud-119.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی هشترود با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان هشترود در آذربایجان شرقی: جمعیت، نقشه همسایگان، قلعه ضحاک، دریاچه سد سهند، دره قرانقو، اقتصاد غلات و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 484,
+      "expected_slug": "gilan-e-gharb",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-gilan-e-gharb/gilan-e-gharb-484.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-gilan-e-gharb/gilan-e-gharb-484.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی گیلانغرب با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان گیلانغرب در کرمانشاه: جمعیت، نقشه همسایگان، کاخ ساسانی حوش‌کوری، سراب مورت و گلین، گردنه قلاجه، چیت‌بافی و دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 1254,
+      "expected_slug": "bakharz",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bakharz/bakharz-1254.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bakharz/bakharz-1254.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج‌های ۱۴ تا ۱۶ (مسیر یکم): جایگزینی باخرز با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان باخرز در خراسان رضوی: جمعیت، نقشه همسایگان، مزار تاریخی شهرنو، مسجد مالین، دره ارزنه، دوتار و چوب‌بازی، زعفران و مسیر دسترسی."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        1872,
+        1832,
+        166,
+        567,
+        1263,
+        205,
+        1928,
+        289,
+        76,
+        1314,
+        1938,
+        1311,
+        126,
+        70,
+        223,
+        645,
+        1877,
+        500,
+        1260,
+        127,
+        464,
+        1322,
+        1892,
+        118,
+        1310,
+        1309,
+        77,
+        119,
+        484,
+        1254
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/aliabad/",
+        "/city/sowme-eh-sara/",
+        "/city/borkhar/",
+        "/city/shazand/",
+        "/city/taybad/",
+        "/city/kangan/",
+        "/city/razan/",
+        "/city/karun/",
+        "/city/samalqan/",
+        "/city/fariman/",
+        "/city/ardakan/",
+        "/city/sarakhs/",
+        "/city/maku/",
+        "/city/gonabad/",
+        "/city/pishva/",
+        "/city/bastak/",
+        "/city/torkaman/",
+        "/city/qaleh-ganj/",
+        "/city/bardaskan/",
+        "/city/oshnavieh/",
+        "/city/rezvanshahr/",
+        "/city/binalud/",
+        "/city/hajjiabad/",
+        "/city/heris/",
+        "/city/zaveh/",
+        "/city/roshtkhar/",
+        "/city/raz-jargalan/",
+        "/city/hashtrud/",
+        "/city/gilan-e-gharb/",
+        "/city/bakharz/"
+      ]
+    }
+  ]
+}
