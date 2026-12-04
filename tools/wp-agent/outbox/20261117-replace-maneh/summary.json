@@ -1,0 +1,20 @@
+[
+ {
+  "id": 74,
+  "slug": "maneh",
+  "words_after": 1576,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

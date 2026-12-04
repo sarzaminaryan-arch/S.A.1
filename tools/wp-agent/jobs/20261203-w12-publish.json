@@ -1,0 +1,146 @@
+{
+  "note": "موج دوازدهم (۱۰ شهرستان اولویت‌دار دومین صدتا: مانه، انار، بوئین و میاندشت، هرند، کهگیلویه، گلپایگان، عنبرآباد، بردسیر، تیران و کرون، منوجان) — انتشار مستقیم مسیر یکم روی نامک زندهٔ دقیق با بازآزمایی ۵ نوبته.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 74,
+      "expected_slug": "maneh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-maneh/maneh-74.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-maneh/maneh-74.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دوازدهم (مسیر یکم): جایگزینی مانه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "معرفی جامع شهرستان مانه خراسان شمالی (مرکز پیش‌قلعه): جمعیت، نقشه همسایگان، دریاچه سد شیرین‌دره، کاوش آق‌تپه، فرهنگ و مسیرهای سفر از بجنورد."
+    },
+    {
+      "cmd": "update",
+      "id": 508,
+      "expected_slug": "anar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-anar/anar-508.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-anar/anar-508.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دوازدهم (مسیر یکم): جایگزینی انار با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان انار در استان کرمان: جمعیت، نقشه همسایگان، ارگ تاریخی، روستای بیاض، باغ‌های پسته، بوم‌گردی و مسیر دسترسی از یزد و کرمان."
+    },
+    {
+      "cmd": "update",
+      "id": 178,
+      "expected_slug": "buin-miandasht",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-buin-miandasht/buin-miandasht-178.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-buin-miandasht/buin-miandasht-178.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دوازدهم (مسیر یکم): جایگزینی بوئین و میاندشت با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "معرفی جامع شهرستان بوئین و میاندشت در غرب اصفهان: جمعیت، نقشه همسایگان، فرهنگ گرجی و ارمنی، سد و پیست افوس، آبشار نوغان، بوم‌گردی و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 180,
+      "expected_slug": "harand",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-harand/harand-180.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-harand/harand-180.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دوازدهم (مسیر یکم): جایگزینی هرند با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "معرفی جامع شهرستان هرند در شرق استان اصفهان: جمعیت، نقشه همسایگان، آستان امامزاده اسحاق (ع)، مساجد دوطبقه تاریخی، دشت رویدشت و مسیر دسترسی کامل."
+    },
+    {
+      "cmd": "update",
+      "id": 431,
+      "expected_slug": "kohgiluyeh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-kohgiluyeh/kohgiluyeh-431.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-kohgiluyeh/kohgiluyeh-431.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دوازدهم (مسیر یکم): جایگزینی کهگیلویه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای جامع شهرستان کهگیلویه (مرکز دهدشت): جمعیت، نقشه همسایگان، کاروانسرای جهانی بلادشاپور، آبشار صد‌متری کمردوغ، فرهنگ لری و مسیرهای سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 168,
+      "expected_slug": "golpayegan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-golpayegan/golpayegan-168.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-golpayegan/golpayegan-168.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دوازدهم (مسیر یکم): جایگزینی گلپایگان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان گلپایگان اصفهان: جمعیت، نقشه همسایگان، مسجد جامع و مناره سلجوقی، ارگ گوگد، سنگ‌نگاره‌های تیمره، بوم‌گردی و اقامتگاه‌ها."
+    },
+    {
+      "cmd": "update",
+      "id": 498,
+      "expected_slug": "anbarabad",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-anbarabad/anbarabad-498.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-anbarabad/anbarabad-498.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دوازدهم (مسیر یکم): جایگزینی عنبرآباد با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "معرفی کامل شهرستان عنبرآباد کرمان: جمعیت، نقشه همسایگان، آبشار ثبت ملی وروار (رودفرق)، ۱۷ هزار هکتار گلخانه، نخلستان‌ها و راهنمای دسترسی از جیرفت."
+    },
+    {
+      "cmd": "update",
+      "id": 499,
+      "expected_slug": "bardsir",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bardsir/bardsir-499.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bardsir/bardsir-499.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دوازدهم (مسیر یکم): جایگزینی بردسیر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "معرفی جامع شهرستان بردسیر در استان کرمان: جمعیت، نقشه همسایگان، گلاب‌گیری لاله‌زار، خانه بهادرالملک، بوم‌گردی‌های منطقه و مسیر دسترسی از کرمان."
+    },
+    {
+      "cmd": "update",
+      "id": 169,
+      "expected_slug": "tiran-karvan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-tiran-karvan/tiran-karvan-169.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-tiran-karvan/tiran-karvan-169.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دوازدهم (مسیر یکم): جایگزینی تیران و کرون با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "معرفی جامع شهرستان تیران و کرون در غرب اصفهان: جمعیت، نقشه همسایگان، پارک ملی قمیشلو، شهر زیرزمینی کردعلیا، چشمه مرغاب، بوم‌گردی و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 502,
+      "expected_slug": "manujan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-manujan/manujan-502.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-manujan/manujan-502.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج دوازدهم (مسیر یکم): جایگزینی منوجان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "معرفی کامل شهرستان منوجان در جنوب کرمان: جمعیت، نقشه همسایگان، قلعه تاریخی منوجان، نخلستان‌ها، معدن آسمینون، جشنواره مینو جهان و مسیر دسترسی."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        74,
+        508,
+        178,
+        180,
+        431,
+        168,
+        498,
+        499,
+        169,
+        502
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/maneh/",
+        "/city/anar/",
+        "/city/buin-miandasht/",
+        "/city/harand/",
+        "/city/kohgiluyeh/",
+        "/city/golpayegan/",
+        "/city/anbarabad/",
+        "/city/bardsir/",
+        "/city/tiran-karvan/",
+        "/city/manujan/"
+      ]
+    }
+  ]
+}
