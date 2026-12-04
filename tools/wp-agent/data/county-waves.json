@@ -9,8 +9,8 @@
     "tools/wp-agent/data/county-population-1395.csv (مرکز آمار ایران، سرشماری ۱۳۹۵)"
   ],
   "total": 483,
-  "delivered": 130,
-  "remaining": 353,
+  "delivered": 160,
+  "remaining": 323,
   "wave_size": 10,
   "waves": [
     {
