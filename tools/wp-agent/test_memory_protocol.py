@@ -159,8 +159,8 @@ class MemoryAndClusterRoadmapTests(unittest.TestCase):
     def test_county_waves_20_per_wave_and_discovered_in_first_5_waves(self):
         waves_data = json.loads((ROOT / "tools/wp-agent/data/county-waves.json").read_text(encoding="utf-8"))
         self.assertEqual(waves_data["total"], 483)
-        self.assertEqual(waves_data["delivered"], 195)
-        self.assertEqual(waves_data["remaining"], 288)
+        self.assertEqual(waves_data["delivered"], 215)
+        self.assertEqual(waves_data["remaining"], 268)
         self.assertEqual(waves_data["wave_size"], 20)
 
         waves = waves_data["waves"]

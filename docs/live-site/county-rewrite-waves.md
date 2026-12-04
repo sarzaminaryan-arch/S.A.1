@@ -1,6 +1,6 @@
 # صفٔ بازنویسی شهرستان‌ها — موج‌های بیست‌عددی (اولویت‌بندی‌شده برای GSC و جمعیت)
 
-> **به‌روزرسانی:** 2026-12-04 · **انجام‌شده ۱۹۵ از ۴۸۳ · مانده ۲۸۸** · ۳۴ موج (`w01`–`w19` تاریخچهٔ تحویل‌شده: ۱۹۵ شهر · `w20`–`w34` موج‌های بیست‌عددی پیشِ رو: ۲۸۸ شهر، آخرین موج ۸ تا).
+> **به‌روزرسانی:** 2026-12-04 · **انجام‌شده ۲۱۵ از ۴۸۳ · مانده ۲۶۸** · ۳۴ موج (`w01`–`w20` تحویل‌شده: ۲۱۵ شهر · `w21`–`w34` موج‌های بیست‌عددی پیشِ رو: ۲۶۸ شهر، آخرین موج ۸ تا).
 
 **ترتیب (دستور مالک ۱۴ آذر ۱۴۰۵):** w01-w18 (۱۸۰ شهر، ده‌تایی تحویل‌شده) + w19 (۱۵ شهر: ۱۰ شهر w19 + ۵ شهر پایانی فاز ۱ از بسته noindex-13، جمعاً ۱۹۵ شهر تحویل‌شده) + w20-w34 (۲۸۸ شهر باقی‌مانده در موج‌های بیست‌عددی: w20-w23 شامل تمام ۷۱ شهر باقی‌مانده از سطل GSC Discovered و ۹ شهر باقی‌ماندهٔ second-100؛ w24 شامل ۲۰ شهر پرجمعیت بعدی؛ w25-w34 بقیه بر اساس جمعیت ۱۳۹۵ و تازه‌تأسیس‌ها).
 
@@ -318,30 +318,30 @@
 | ✅ | ۴۷۴ | درگزین | `dargazin` | همدان | — |  | منتشرشده (مسیر A) |
 | ✅ | ۴۸۰ | مارگون | `margoun` | کهگیلویه و بویراحمد | — |  | منتشرشده (مسیر A) |
 
-## موج ۲۰ (`w20`) — ۲۰ شهرستان (رتبه‌های جمعیت ۱۲۱–۲۰۱) · ✅ ۰/۲۰
+## موج ۲۰ (`w20`) — ۲۰ شهرستان (رتبه‌های جمعیت ۱۲۱–۲۰۱) · ✅ ۲۰/۲۰
 
 | ✅ | رتبه | شهرستان | اسلاگ | استان | جمعیت ۱۳۹۵ | مرکز استان | ZIP |
 |---|---:|---|---|---|---:|:---:|---|
-| ⬜ | ۱۲۱ | ابهر | `abhar` | زنجان | ۱۵۱۵۲۸ |  | — |
-| ⬜ | ۱۲۷ | دلفان | `delfan` | لرستان | ۱۴۳۹۷۳ |  | — |
-| ⬜ | ۱۲۸ | نیک‌شهر | `nik-shahr` | سیستان و بلوچستان | ۱۴۱۸۹۴ |  | — |
-| ⬜ | ۱۳۵ | نوشهر | `nowshahr` | مازندران | ۱۳۸۹۱۳ |  | — |
-| ⬜ | ۱۳۹ | الیگودرز | `aligudarz` | لرستان | ۱۳۷۵۳۴ |  | — |
-| ⬜ | ۱۴۱ | بابلسر | `babolsar` | مازندران | ۱۳۵۱۹۱ |  | — |
-| ⬜ | ۱۵۰ | رودان | `rudan` | هرمزگان | ۱۲۴۵۲۲ |  | — |
-| ⬜ | ۱۵۳ | بروجن | `borujen` | چهارمحال و بختیاری | ۱۲۲۴۸۳ |  | — |
-| ⬜ | ۱۵۵ | نور | `nur` | مازندران | ۱۲۱۵۳۱ |  | — |
-| ⬜ | ۱۵۸ | نکا | `neka` | مازندران | ۱۱۹۵۱۱ |  | — |
-| ⬜ | ۱۵۹ | بهار | `bahar` | همدان | ۱۱۹۰۸۲ |  | — |
-| ⬜ | ۱۶۳ | ممسنی | `mamasani` | فارس | ۱۱۷۵۲۷ |  | — |
-| ⬜ | ۱۶۵ | چالوس | `chalus` | مازندران | ۱۱۶۵۴۲ |  | — |
-| ⬜ | ۱۶۹ | نی‌ریز | `neyriz` | فارس | ۱۱۳۲۹۱ |  | — |
-| ⬜ | ۱۷۹ | خمین | `khomeyn` | مرکزی | ۱۰۵۰۱۷ |  | — |
-| ⬜ | ۱۸۲ | کامیاران | `kamyaran` | کردستان | ۱۰۲۸۵۶ |  | — |
-| ⬜ | ۱۸۹ | میبد | `meybod` | یزد | ۹۹۷۲۷ |  | — |
-| ⬜ | ۱۹۵ | آزادشهر | `azadshahr` | گلستان | ۹۶۸۰۳ |  | — |
-| ⬜ | ۱۹۸ | فارسان | `farsan` | چهارمحال و بختیاری | ۹۵۲۸۶ |  | — |
-| ⬜ | ۲۰۱ | رودبار | `rudbar` | گیلان | ۹۴۷۲۰ |  | — |
+| ✅ | ۱۲۱ | ابهر | `abhar` | زنجان | ۱۵۱۵۲۸ |  | [abhar.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/abhar.zip) |
+| ✅ | ۱۲۷ | دلفان | `delfan` | لرستان | ۱۴۳۹۷۳ |  | [delfan.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/delfan.zip) |
+| ✅ | ۱۲۸ | نیک‌شهر | `nik-shahr` | سیستان و بلوچستان | ۱۴۱۸۹۴ |  | [nik-shahr.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/nik-shahr.zip) |
+| ✅ | ۱۳۵ | نوشهر | `nowshahr` | مازندران | ۱۳۸۹۱۳ |  | [nowshahr.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/nowshahr.zip) |
+| ✅ | ۱۳۹ | الیگودرز | `aligudarz` | لرستان | ۱۳۷۵۳۴ |  | [aligudarz.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/aligudarz.zip) |
+| ✅ | ۱۴۱ | بابلسر | `babolsar` | مازندران | ۱۳۵۱۹۱ |  | [babolsar.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/babolsar.zip) |
+| ✅ | ۱۵۰ | رودان | `rudan` | هرمزگان | ۱۲۴۵۲۲ |  | [rudan.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/rudan.zip) |
+| ✅ | ۱۵۳ | بروجن | `borujen` | چهارمحال و بختیاری | ۱۲۲۴۸۳ |  | [borujen.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/borujen.zip) |
+| ✅ | ۱۵۵ | نور | `nur` | مازندران | ۱۲۱۵۳۱ |  | [nur.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/nur.zip) |
+| ✅ | ۱۵۸ | نکا | `neka` | مازندران | ۱۱۹۵۱۱ |  | [neka.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/neka.zip) |
+| ✅ | ۱۵۹ | بهار | `bahar` | همدان | ۱۱۹۰۸۲ |  | [bahar.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/bahar.zip) |
+| ✅ | ۱۶۳ | ممسنی | `mamasani` | فارس | ۱۱۷۵۲۷ |  | [mamasani.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/mamasani.zip) |
+| ✅ | ۱۶۵ | چالوس | `chalus` | مازندران | ۱۱۶۵۴۲ |  | [chalus.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/chalus.zip) |
+| ✅ | ۱۶۹ | نی‌ریز | `neyriz` | فارس | ۱۱۳۲۹۱ |  | [neyriz.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/neyriz.zip) |
+| ✅ | ۱۷۹ | خمین | `khomeyn` | مرکزی | ۱۰۵۰۱۷ |  | [khomeyn.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/khomeyn.zip) |
+| ✅ | ۱۸۲ | کامیاران | `kamyaran` | کردستان | ۱۰۲۸۵۶ |  | [kamyaran.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/kamyaran.zip) |
+| ✅ | ۱۸۹ | میبد | `meybod` | یزد | ۹۹۷۲۷ |  | [meybod.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/meybod.zip) |
+| ✅ | ۱۹۵ | آزادشهر | `azadshahr` | گلستان | ۹۶۸۰۳ |  | [azadshahr.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/azadshahr.zip) |
+| ✅ | ۱۹۸ | فارسان | `farsan` | چهارمحال و بختیاری | ۹۵۲۸۶ |  | [farsan.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/farsan.zip) |
+| ✅ | ۲۰۱ | رودبار | `rudbar` | گیلان | ۹۴۷۲۰ |  | [rudbar.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/rudbar.zip) |
 
 ## موج ۲۱ (`w21`) — ۲۰ شهرستان (رتبه‌های جمعیت ۲۰۲–۳۱۵) · ✅ ۰/۲۰
 

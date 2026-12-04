@@ -1,0 +1,152 @@
+{
+ "schema": "sa-county-wave/1.0",
+ "wave": "w20",
+ "release_tag": "county-wave-w20",
+ "generated": "2026-12-04",
+ "delivered": 20,
+ "wave_size": 20,
+ "done_total": 215,
+ "remaining_total": 268,
+ "assets": [
+  {
+   "slug": "abhar",
+   "name": "ابهر",
+   "file": "abhar.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/abhar.zip"
+  },
+  {
+   "slug": "delfan",
+   "name": "دلفان",
+   "file": "delfan.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/delfan.zip"
+  },
+  {
+   "slug": "nik-shahr",
+   "name": "نیک‌شهر",
+   "file": "nik-shahr.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/nik-shahr.zip"
+  },
+  {
+   "slug": "nowshahr",
+   "name": "نوشهر",
+   "file": "nowshahr.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/nowshahr.zip"
+  },
+  {
+   "slug": "aligudarz",
+   "name": "الیگودرز",
+   "file": "aligudarz.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/aligudarz.zip"
+  },
+  {
+   "slug": "babolsar",
+   "name": "بابلسر",
+   "file": "babolsar.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/babolsar.zip"
+  },
+  {
+   "slug": "rudan",
+   "name": "رودان",
+   "file": "rudan.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/rudan.zip"
+  },
+  {
+   "slug": "borujen",
+   "name": "بروجن",
+   "file": "borujen.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/borujen.zip"
+  },
+  {
+   "slug": "nur",
+   "name": "نور",
+   "file": "nur.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/nur.zip"
+  },
+  {
+   "slug": "neka",
+   "name": "نکا",
+   "file": "neka.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/neka.zip"
+  },
+  {
+   "slug": "bahar",
+   "name": "بهار",
+   "file": "bahar.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/bahar.zip"
+  },
+  {
+   "slug": "mamasani",
+   "name": "ممسنی",
+   "file": "mamasani.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/mamasani.zip"
+  },
+  {
+   "slug": "chalus",
+   "name": "چالوس",
+   "file": "chalus.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/chalus.zip"
+  },
+  {
+   "slug": "neyriz",
+   "name": "نی‌ریز",
+   "file": "neyriz.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/neyriz.zip"
+  },
+  {
+   "slug": "khomeyn",
+   "name": "خمین",
+   "file": "khomeyn.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/khomeyn.zip"
+  },
+  {
+   "slug": "kamyaran",
+   "name": "کامیاران",
+   "file": "kamyaran.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/kamyaran.zip"
+  },
+  {
+   "slug": "meybod",
+   "name": "میبد",
+   "file": "meybod.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/meybod.zip"
+  },
+  {
+   "slug": "azadshahr",
+   "name": "آزادشهر",
+   "file": "azadshahr.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/azadshahr.zip"
+  },
+  {
+   "slug": "farsan",
+   "name": "فارسان",
+   "file": "farsan.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/farsan.zip"
+  },
+  {
+   "slug": "rudbar",
+   "name": "رودبار",
+   "file": "rudbar.zip",
+   "passed": true,
+   "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/rudbar.zip"
+  }
+ ]
+}
