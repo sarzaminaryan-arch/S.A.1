@@ -2,14 +2,17 @@
  {
   "id": 293,
   "slug": "haftkel",
-  "words_after": 1854,
+  "words_after": 1478,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []

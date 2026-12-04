@@ -1,0 +1,20 @@
+[
+ {
+  "id": 1313,
+  "slug": "saleh-abad",
+  "words_after": 1496,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

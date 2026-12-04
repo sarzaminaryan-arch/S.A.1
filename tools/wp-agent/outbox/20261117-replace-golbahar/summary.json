@@ -1,0 +1,20 @@
+[
+ {
+  "id": 1321,
+  "slug": "golbahar",
+  "words_after": 1479,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

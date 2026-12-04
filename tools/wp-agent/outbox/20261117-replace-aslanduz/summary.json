@@ -1,0 +1,20 @@
+[
+ {
+  "id": 149,
+  "slug": "aslanduz",
+  "words_after": 1568,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
