@@ -1,3 +1,7 @@
+# به‌روزرسانی وضعیت — ۲۰۲۶-۱۲-۰۴ (قالب `2.43.1`: استقلال `/city/bushehr/` (`201`) و پیوند دوطرفه با `bushehr-county` (`211`))
+
+- **رفع ۳۰۱ `/city/bushehr/` و هم‌راستایی با تصمیم `#30`:** با انتشار `2.43.1` (`PR #365` → `c53a4fd`, جاب `tools/wp-agent/jobs/20261204-theme-2.43.1-bushehr.json`, اجرای `47346347032` → `fddf6db`)، ریدایرکت ۳۰۱ `/city/bushehr/ → /city/bushehr-county/` برداشته شد و لینک متقابل به `/city/bushehr/` در `bushehr-county` (`211`, پشتیبان `7269`) ثبت گردید. نتیجهٔ `probe` زنده برای هر دو نشانی `200`, `index, follow`, `h1=1` و `index-gate` زنده برابر با `count: 0` (`by_reason: {}`) بود.
+
 # به‌روزرسانی وضعیت — ۲۰۲۶-۱۲-۰۴ (تکمیل فاز ۱ پاک‌سازی `noindex` — ۰ صفحهٔ `noindex` زنده؛ ۱۹۵/۴۸۳ شهرستان)
 
 - **فاز ۱ (`۱۳` صفحهٔ `no_places`) روی سایت زنده منتشر و صفر شد:** اجرای `47339037591` (`tools/wp-agent/jobs/20261204-noindex-13-publish.json`, کمیت `b6a92cf`) پس از PR #362 (`2dade6b`) و `Build gates` (`47338201407`) هر ۱۳ صفحه (`mirabad` `140`, `chaharborj` `133`, `aslanduz` `149`, `angut` `152`, `chaharbagh` `186`, `eshqabad` `251`, `saleh-abad` `1313`, `mian-jolgeh` `1317`, `golbahar` `1321`, `haftkel` `293`, `dargazin` `1298`, `margoun` `485`, `bushehr` `201`) را با پشتیبان‌های `7243`–`7267` و `cache-purge` منتشر کرد.

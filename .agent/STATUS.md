@@ -1,3 +1,9 @@
+# وضعیت فوری — ۲۰۲۶-۱۲-۰۴ — قالب `2.43.1` و استقلال `/city/bushehr/` (`201`) + پیوند دوطرفه با `bushehr-county` (`211`)
+
+- **بوشهر (`ID=201`) مستقل و زنده شد (`200`, `index, follow`):** پس از PR #365 (`c53a4fd`), `release-child-theme` (`47345513525`) و `Build gates` (`47345513553`)، اجرای `wp-agent.yml` شمارهٔ `47346347032` (`tools/wp-agent/jobs/20261204-theme-2.43.1-bushehr.json`, نتیجه در `tools/wp-agent/results/20261204-theme-2.43.1-bushehr.json`, کمیت `fddf6db`) قالب زنده را به `2.43.1` ارتقا داد (حذف ریدایرکت `/city/bushehr/` از `data/redirects.php`)، پیوند متقابل به `/city/bushehr/` را در `bushehr-county` (`211`, پشتیبان `7269`) منتشر کرد و کل کش را پاک نمود. نتیجهٔ `probe`: هر دو نشانی `/city/bushehr/` و `/city/bushehr-county/` وضعیت `200`، `index, follow`، `canonical` اختصاصی، `h1=1` و `index-gate` کل سایت زنده **`count: 0`** (`by_reason: {}`).
+
+---
+
 # وضعیت فوری — ۲۰۲۶-۱۲-۰۴ — فاز ۱ پاک‌سازی `noindex` تکمیل شد (`noindex = 0` در سایت زنده؛ ۱۹۵/۴۸۳ مسیر A)
 
 - **سیاست فعال (۱۴۰۵/۰۹/۱۲):** `docs/live-site/publish-policy-2026-12-03.md` («سیاست انتشار دو-مسیره») با پیش‌فرض `path-a-direct-publish` در `wp-agent.yml`.
