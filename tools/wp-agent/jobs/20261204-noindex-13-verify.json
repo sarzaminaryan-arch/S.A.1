@@ -1,0 +1,31 @@
+{
+  "note": "فاز ۱ — راستی‌آزمایی فقط‌خواندنی پس از انتشار ۱۳ صفحه noindex: probe ۱۲ شهرستان + کانونی بوشهر (bushehr-county) و گزارش index-gate کل ۴۸۴ شهر.",
+  "rollback_on_fail": false,
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/mirabad/",
+        "/city/chaharborj/",
+        "/city/aslanduz/",
+        "/city/angut/",
+        "/city/chaharbagh/",
+        "/city/eshqabad/",
+        "/city/saleh-abad/",
+        "/city/mian-jolgeh/",
+        "/city/golbahar/",
+        "/city/haftkel/",
+        "/city/dargazin/",
+        "/city/margoun/",
+        "/city/bushehr-county/"
+      ]
+    },
+    {
+      "cmd": "index-gate",
+      "only": "noindex"
+    }
+  ]
+}
