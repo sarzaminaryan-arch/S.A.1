@@ -36,11 +36,16 @@ class ChangesTest(unittest.TestCase):
                 # خودِ head مبنا می‌شود؛ پس فقط آخرین کامیت دیده می‌شود.
                 self.assertEqual(changed('push', 'not-a-sha', head, ''), ['two'])
                 self.assertEqual(changed('push', '0' * 40, head, ''), ['two'])
+                (folder / 'retired-alias.json').write_text('{"_retired_redirect_to": "one"}')
+                git('add', '.')
+                git('commit', '-qm', 'retired')
+                retired_head = git('rev-parse', 'HEAD')
+                self.assertEqual(changed('push', head, retired_head, ''), [])
                 (folder / 'bad name.json').write_text('{}')
                 git('add', '.')
                 git('commit', '-qm', 'bad')
                 with self.assertRaises(ValueError):
-                    changed('push', head, git('rev-parse', 'HEAD'), '')
+                    changed('push', retired_head, git('rev-parse', 'HEAD'), '')
             finally:
                 os.chdir(original)
 

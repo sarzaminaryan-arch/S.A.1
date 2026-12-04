@@ -55,6 +55,99 @@ from theme_sources import blocks_citation, is_forbidden                        #
 
 DATA_DIR = HERE / "data"
 OUTBOX = REPO / "tools" / "wp-agent" / "outbox"
+WAVES_JSON = REPO / "tools" / "wp-agent" / "data" / "county-waves.json"
+
+# معادل‌های مجاز نام شهرستان بین فایل داده و ردیف رسمی county-waves.json
+NAME_ALIASES = {
+    "گز": {"گز", "بندر گز"},
+    "لنگه": {"لنگه", "بندر لنگه"},
+    "ماهشهر": {"ماهشهر", "بندر ماهشهر"},
+    "انزلی": {"انزلی", "بندر انزلی"},
+    "شاهین‌شهر": {"شاهین‌شهر", "شاهین‌شهر و میمه"},
+    "البرز": {"البرز", "البرز قزوین"},
+    "تنگستان": {"تنگستان", "اهرم"},
+    "دشتی": {"دشتی", "خورموج"},
+}
+
+
+def _norm_fa(text: str) -> str:
+    text = (text or "").replace("ي", "ی").replace("ك", "ک").replace("ى", "ی")
+    return re.sub(r"[\s\u200c\u200f]", "", text)
+
+
+def _canonical_root(slug: str) -> str:
+    return re.sub(r"-(?:city|county)$", "", slug or "")
+
+
+def enforce_canonical_county_guard(spec_path: Path, data: dict) -> None:
+    """دروازهٔ ضدتکرار و نامک کانونی ۴۸۳ شهرستان (دستور مالک، ۱۴ آذر ۱۴۰۵).
+
+    جلوگیری قطعی از:
+      ۱) ساختن فایل بازنشسته (`_retired_redirect_to`)،
+      ۲) استفاده از پسوند `-county` روی نامک زنده،
+      ۳) نامک خارج از فهرست کانونی ۴۸۳تایی `county-waves.json`،
+      ۴) دوگانگی «شهر X / شهرستان X» یا تغییر نام شهرستان به «بندر بوشهر»،
+      ۵) تکرار شناسهٔ وردپرس (`id`) یا ریشهٔ نامک (`slug` بدون `-city`/`-county`) در `replace_src/data/`.
+    """
+    if data.get("_retired_redirect_to"):
+        raise SystemExit(
+            f"{spec_path.name}: retired duplicate redirecting to «{data['_retired_redirect_to']}» — "
+            "edit the single canonical county file instead"
+        )
+    slug = str(data.get("slug") or "")
+    if slug != spec_path.stem:
+        raise SystemExit(f"{spec_path.name}: slug «{slug}» must match filename «{spec_path.stem}.json»")
+    if slug.endswith("-county"):
+        raise SystemExit(f"{spec_path.name}: live county slug «{slug}» must never carry the -county suffix")
+
+    name = str(data.get("name") or "").strip()
+    if name.startswith(("شهر ", "شهرستان ")):
+        raise SystemExit(
+            f"{spec_path.name}: county name «{name}» must be the bare county name without «شهر » or «شهرستان »"
+        )
+    seo_title = str((data.get("meta") or {}).get("sa_seo_title") or "").strip()
+    if seo_title.startswith("شهر "):
+        raise SystemExit(
+            f"{spec_path.name}: sa_seo_title «{seo_title}» starts with «شهر » — every city CPT post represents a county (شهرستان)"
+        )
+
+    if spec_path.parent.resolve() != DATA_DIR.resolve() or not WAVES_JSON.is_file():
+        return
+
+    waves_doc = json.loads(WAVES_JSON.read_text(encoding="utf-8"))
+    wave_by_slug = {
+        c["slug"]: c
+        for w in waves_doc.get("waves", [])
+        for c in w.get("counties", [])
+    }
+    if slug not in wave_by_slug:
+        raise SystemExit(
+            f"{spec_path.name}: slug «{slug}» is not in the 483 canonical county slugs of county-waves.json"
+        )
+    expected_name = wave_by_slug[slug]["name"]
+    allowed_names = {_norm_fa(expected_name)} | {_norm_fa(a) for a in NAME_ALIASES.get(expected_name, set())}
+    if _norm_fa(name) not in allowed_names:
+        raise SystemExit(
+            f"{spec_path.name}: county name «{name}» does not match canonical county name «{expected_name}» "
+            "(city/county split such as «بندر بوشهر» vs «بوشهر» is forbidden)"
+        )
+
+    my_id = int(data["id"])
+    my_root = _canonical_root(slug)
+    for other_path in sorted(DATA_DIR.glob("*.json")):
+        if other_path.resolve() == spec_path.resolve():
+            continue
+        other = json.loads(other_path.read_text(encoding="utf-8"))
+        if other.get("_retired_redirect_to"):
+            continue
+        if int(other.get("id") or -1) == my_id:
+            raise SystemExit(
+                f"{spec_path.name}: duplicate WordPress ID {my_id} already owned by {other_path.name}"
+            )
+        if _canonical_root(str(other.get("slug") or "")) == my_root:
+            raise SystemExit(
+                f"{spec_path.name}: duplicate county root «{my_root}» already owned by {other_path.name}"
+            )
 
 # The renderers take the same argument shape, so the section table below is all
 # the county file has to know. Order comes from template.SECTIONS — never here.
@@ -80,9 +173,12 @@ TODAY = "۱۴۰۵/۰۸/۲۶"
 
 def load(spec_path: Path) -> dict:
     data = json.loads(spec_path.read_text(encoding="utf-8"))
+    if data.get("_retired_redirect_to"):
+        enforce_canonical_county_guard(spec_path, data)
     for key in ("id", "slug", "name", "tagline", "meta"):
         if key not in data:
             raise SystemExit(f"{spec_path.name}: missing «{key}»")
+    enforce_canonical_county_guard(spec_path, data)
     for key in REQUIRED_IDS:
         if key not in data:
             raise SystemExit(f"{spec_path.name}: required section «{key}» is missing")

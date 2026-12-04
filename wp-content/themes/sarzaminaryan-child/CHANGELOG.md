@@ -1,3 +1,11 @@
+## 2.43.2 — یکپارچه‌سازی شهرستان بوشهر روی نامک تمیز `/city/bushehr/` (`ID=201`) و حذف تکراری `/city/bushehr-county/` (`ID=211`) با ۳۰۱ (۱۴ آذر ۱۴۰۵ / ۴ دسامبر ۲۰۲۶)
+
+- **ادغام روی یک صفحهٔ یکتای «شهرستان بوشهر» (`/city/bushehr/`، `ID=201`):** به دستور صریح مالک برای حذف دوگانگی «شهر بوشهر / شهرستان بوشهر» و اصلاح نامک نادرست `-county`، صفحهٔ `/city/bushehr/` (`ID=201`) با عنوان رسمی «شهرستان بوشهر» تنها صفحهٔ کانونی شهرستان بوشهر شد و `/city/bushehr-county/` (`ID=211`) و `/city/bushehr-city/` در `data/redirects.php` با وضعیت `301` به `/city/bushehr/` هدایت شدند (و نوشتهٔ تکراری `ID=211` به زباله‌دان وردپرس منتقل شد).
+- **پشتیبانی کامل از نگاشت نامک رجیستری `-county` به نامک زندهٔ بدون پسوند (`inc/geo-counties.php`, `inc/province-profile.php`, `inc/county-profile.php`, `inc/tarin-ha.php`, `inc/dashboard.php`, `inc/site-cleanup.php`):** در کنار پسوند `-city`، پسوند `-county` نیز در تمام توابع تطبیق نامک شهرستان با رجیستری `data/counties.php`، کارت شناسنامه و پلاک خودرو (`ایران ۴۸`)، پیوند شهرستان‌ها در صفحهٔ استان بوشهر (`/province/bushehr/`)، برگهٔ `/tarin-ha/` و نقشهٔ تعاملی `/dashboard/` پشتیبانی شد تا همهٔ لینک‌ها مستقیم به `/city/bushehr/` بروند.
+- **به‌روزرسانی تست‌های رگرسیون (`tests/test-seo-cleanup-v240.php`, `tests/test-seo-coord-archive-fixes.php`):** قفل کردن ریدایرکت ۳۰۱ `/city/bushehr-county/ → /city/bushehr/` و `/city/bushehr-city/ → /city/bushehr/` و وضعیت مستقل `200` برای `/city/bushehr/`.
+
+---
+
 ## 2.43.1 — استقلال صفحهٔ شهر بندر بوشهر (/city/bushehr/، شناسهٔ ۲۰۱) طبق تصمیم خوشهٔ #30 (۱۳ آذر ۱۴۰۵ / ۴ دسامبر ۲۰۲۶)
 
 - **حذف ۳۰۱ از `/city/bushehr/` (`data/redirects.php`):** ریدایرکت `/city/bushehr/ → /city/bushehr-county/` که در نسخهٔ `2.40.0` افزوده شده بود برداشته شد تا صفحهٔ مستقل بندر بوشهر (`ID=201`، مادر خوشهٔ `#30`) با وضعیت `200` و `index, follow` در دسترس بماند و در کنار `/city/bushehr-county/` (`ID=211`) پیوند دوطرفه داشته باشد؛ ریدایرکت `/city/bushehr-city/ → /city/bushehr-county/` همچنان برقرار است.

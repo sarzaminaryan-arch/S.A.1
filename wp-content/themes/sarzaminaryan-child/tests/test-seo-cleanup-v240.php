@@ -15,7 +15,7 @@
  *   4. Contribution links never emit `<a href="/city-contrib/?city=...">` in templates
  *      and pass the place cleanly through `data-sa-contrib-go` / `sessionStorage`.
  *   5. Redirect map has zero chains, resolves `/policy/`, `/blog/`, plural archives,
- *      `/city/bushehr-city/` -> `/city/bushehr-county/` (keeping `/city/bushehr/` independent per #30),
+ *      `/city/bushehr-county/` and `/city/bushehr-city/` -> `/city/bushehr/` (single canonical Bushehr county, ID=201),
  *      and `/attraction-type/natural/` -> `nature`.
  *   6. One-time DB cleanup `sa_seo_cleanup_v240()` is registered and leaves `/dashboard/`
  *      and county articles untouched.
@@ -125,8 +125,8 @@ if ( ! function_exists( 'get_page_by_path' ) ) {
 		if ( 'policy' === $path && 'page' === $post_type ) {
 			return (object) array( 'ID' => 11, 'post_status' => 'draft', 'post_type' => 'page' );
 		}
-		if ( 'bushehr-county' === $path && 'city' === $post_type ) {
-			return (object) array( 'ID' => 20, 'post_status' => 'publish', 'post_type' => 'city' );
+		if ( 'bushehr' === $path && 'city' === $post_type ) {
+			return (object) array( 'ID' => 201, 'post_status' => 'publish', 'post_type' => 'city' );
 		}
 		if ( 'cpr-complete-guide' === $path && 'guide' === $post_type ) {
 			return (object) array( 'ID' => 30, 'post_status' => 'publish', 'post_type' => 'guide' );
@@ -192,8 +192,9 @@ foreach ( $map as $src => $dst ) {
 sa_v240_assert( '/editorial-policy/' === sa_redirect_target_for_path( '/policy/' ), 'redirects: /policy/ -> /editorial-policy/' );
 sa_v240_assert( '/travel-guide/' === sa_redirect_target_for_path( '/blog/' ), 'redirects: /blog/ -> /travel-guide/' );
 sa_v240_assert( '/province/' === sa_redirect_target_for_path( '/provinces/' ), 'redirects: /provinces/ -> /province/' );
-sa_v240_assert( '' === sa_redirect_target_for_path( '/city/bushehr/' ), 'redirects: /city/bushehr/ stays independent (no redirect to bushehr-county)' );
-sa_v240_assert( '/city/bushehr-county/' === sa_redirect_target_for_path( '/city/bushehr-city/' ), 'redirects: /city/bushehr-city/ -> /city/bushehr-county/' );
+sa_v240_assert( '' === sa_redirect_target_for_path( '/city/bushehr/' ), 'redirects: /city/bushehr/ is the single canonical Bushehr county URL (no redirect)' );
+sa_v240_assert( '/city/bushehr/' === sa_redirect_target_for_path( '/city/bushehr-county/' ), 'redirects: /city/bushehr-county/ -> /city/bushehr/' );
+sa_v240_assert( '/city/bushehr/' === sa_redirect_target_for_path( '/city/bushehr-city/' ), 'redirects: /city/bushehr-city/ -> /city/bushehr/' );
 sa_v240_assert( '/attraction-type/nature/' === sa_redirect_target_for_path( '/attraction-type/natural/' ), 'redirects: /attraction-type/natural/ -> /attraction-type/nature/' );
 sa_v240_assert( '/travel-guide/cpr-complete-guide/' === sa_redirect_target_for_path( '/cpr-complete-guide-2/' ), 'redirects: /cpr-complete-guide-2/ goes directly to /travel-guide/cpr-complete-guide/' );
 
@@ -202,7 +203,7 @@ sa_v240_assert( false === sa_redirect_target_exists( '/policy/' ), 'target exist
 sa_v240_assert( false === sa_redirect_target_exists( '/nothing-here/' ), 'target exists: missing slug rejected' );
 sa_v240_assert( true === sa_redirect_target_exists( '/province/' ), 'target exists: active CPT archive /province/' );
 sa_v240_assert( true === sa_redirect_target_exists( '/travel-guide/' ), 'target exists: active /travel-guide/ hub' );
-sa_v240_assert( true === sa_redirect_target_exists( '/city/bushehr-county/' ), 'target exists: published /city/bushehr-county/' );
+sa_v240_assert( true === sa_redirect_target_exists( '/city/bushehr/' ), 'target exists: published /city/bushehr/' );
 sa_v240_assert( true === sa_redirect_target_exists( '/attraction-type/nature/' ), 'target exists: valid attraction_type term nature' );
 sa_v240_assert( true === sa_redirect_target_exists( '/travel-guide/cpr-complete-guide/' ), 'target exists: published guide cpr-complete-guide' );
 

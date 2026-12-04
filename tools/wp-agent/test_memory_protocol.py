@@ -186,6 +186,45 @@ class MemoryAndClusterRoadmapTests(unittest.TestCase):
         }
         self.assertTrue(discovered_band3.issubset(first_four_slugs))
 
+    def test_no_duplicate_counties_or_county_suffix_slugs(self):
+        """Owner order (۱۴ آذر ۱۴۰۵ / 2026-12-04): 483 counties = 483 /city/<slug>/ pages.
+
+        Never allow two pages for one county (such as «شهر بوشهر» + «شهرستان بوشهر»)
+        or any live slug ending in `-county`.
+        """
+        import re
+
+        waves_data = json.loads((ROOT / "tools/wp-agent/data/county-waves.json").read_text(encoding="utf-8"))
+        wave_slugs = [c["slug"] for w in waves_data["waves"] for c in w["counties"]]
+        self.assertEqual(len(wave_slugs), 483)
+        self.assertEqual([s for s in wave_slugs if s.endswith("-county")], [])
+        roots = [re.sub(r"-(?:city|county)$", "", s) for s in wave_slugs]
+        self.assertEqual(len(set(roots)), 483, "duplicate county root slug in county-waves.json")
+        self.assertIn("bushehr", wave_slugs)
+
+        lg = json.loads((ROOT / "docs/live-site/site-link-graph.json").read_text(encoding="utf-8"))
+        city_nodes = [p for p, nd in lg["nodes"].items() if nd.get("post_type") == "city"]
+        self.assertEqual(len(city_nodes), 483, "site-link-graph.json must have 483 city nodes (no duplicates)")
+        self.assertNotIn("/city/bushehr-county/", lg["nodes"])
+        self.assertEqual(lg["nodes"]["/city/bushehr/"]["title"], "شهرستان بوشهر")
+
+        seen_ids: dict[int, str] = {}
+        seen_roots: dict[str, str] = {}
+        wave_slug_set = set(wave_slugs)
+        for p in sorted((ROOT / "tools/wp-agent/replace_src/data").glob("*.json")):
+            d = json.loads(p.read_text(encoding="utf-8"))
+            if d.get("_retired_redirect_to"):
+                continue
+            slug = d["slug"]
+            wid = int(d["id"])
+            root = re.sub(r"-(?:city|county)$", "", slug)
+            self.assertFalse(slug.endswith("-county"), f"{p.name} uses forbidden -county live slug")
+            self.assertIn(slug, wave_slug_set, f"{p.name} ({slug}) is not in canonical 483 county-waves.json")
+            self.assertNotIn(wid, seen_ids, f"duplicate WP ID {wid}: {p.name} vs {seen_ids.get(wid)}")
+            seen_ids[wid] = p.name
+            self.assertNotIn(root, seen_roots, f"duplicate root slug {root}: {p.name} vs {seen_roots.get(root)}")
+            seen_roots[root] = p.name
+
 
 if __name__ == "__main__":
     unittest.main()

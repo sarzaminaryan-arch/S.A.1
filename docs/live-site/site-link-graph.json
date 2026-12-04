@@ -6,11 +6,11 @@
   "outbox_mode": "all",
   "preview_waves": [],
   "counts": {
-    "total_nodes": 682,
+    "total_nodes": 681,
     "post_types": {
       "archive": 6,
       "attraction": 93,
-      "city": 484,
+      "city": 483,
       "guide": 67,
       "province": 31
     },
@@ -5768,7 +5768,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 3,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 3,
       "external_outlinks": 0,
@@ -5832,7 +5832,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 2,
-      "body_outlinks": 4,
+      "body_outlinks": 5,
       "site_inlinks": 2,
       "site_outlinks": 5,
       "external_outlinks": 0,
@@ -6138,7 +6138,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 10,
-      "body_outlinks": 12,
+      "body_outlinks": 16,
       "site_inlinks": 10,
       "site_outlinks": 12,
       "external_outlinks": 6,
@@ -6190,7 +6190,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 7,
-      "body_outlinks": 14,
+      "body_outlinks": 20,
       "site_inlinks": 7,
       "site_outlinks": 14,
       "external_outlinks": 6,
@@ -6243,7 +6243,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 8,
-      "body_outlinks": 8,
+      "body_outlinks": 12,
       "site_inlinks": 8,
       "site_outlinks": 8,
       "external_outlinks": 4,
@@ -6289,7 +6289,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 3,
-      "body_outlinks": 4,
+      "body_outlinks": 6,
       "site_inlinks": 3,
       "site_outlinks": 4,
       "external_outlinks": 7,
@@ -6324,7 +6324,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 5,
-      "body_outlinks": 9,
+      "body_outlinks": 10,
       "site_inlinks": 5,
       "site_outlinks": 9,
       "external_outlinks": 4,
@@ -6365,7 +6365,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 11,
-      "body_outlinks": 10,
+      "body_outlinks": 14,
       "site_inlinks": 11,
       "site_outlinks": 10,
       "external_outlinks": 5,
@@ -6416,7 +6416,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 1,
-      "body_outlinks": 2,
+      "body_outlinks": 5,
       "site_inlinks": 1,
       "site_outlinks": 2,
       "external_outlinks": 0,
@@ -6448,7 +6448,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 2,
-      "body_outlinks": 4,
+      "body_outlinks": 5,
       "site_inlinks": 2,
       "site_outlinks": 5,
       "external_outlinks": 0,
@@ -6756,7 +6756,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 9,
-      "body_outlinks": 6,
+      "body_outlinks": 9,
       "site_inlinks": 9,
       "site_outlinks": 6,
       "external_outlinks": 6,
@@ -6800,7 +6800,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 10,
-      "body_outlinks": 9,
+      "body_outlinks": 24,
       "site_inlinks": 10,
       "site_outlinks": 9,
       "external_outlinks": 7,
@@ -6860,7 +6860,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 2,
-      "body_outlinks": 7,
+      "body_outlinks": 11,
       "site_inlinks": 2,
       "site_outlinks": 7,
       "external_outlinks": 6,
@@ -6940,7 +6940,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 2,
-      "body_outlinks": 14,
+      "body_outlinks": 17,
       "site_inlinks": 2,
       "site_outlinks": 14,
       "external_outlinks": 5,
@@ -7190,7 +7190,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 5,
-      "body_outlinks": 6,
+      "body_outlinks": 7,
       "site_inlinks": 5,
       "site_outlinks": 6,
       "external_outlinks": 3,
@@ -7304,7 +7304,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 3,
-      "body_outlinks": 7,
+      "body_outlinks": 11,
       "site_inlinks": 3,
       "site_outlinks": 7,
       "external_outlinks": 5,
@@ -7447,7 +7447,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 5,
-      "body_outlinks": 10,
+      "body_outlinks": 13,
       "site_inlinks": 5,
       "site_outlinks": 10,
       "external_outlinks": 4,
@@ -7491,7 +7491,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 7,
-      "body_outlinks": 6,
+      "body_outlinks": 9,
       "site_inlinks": 7,
       "site_outlinks": 6,
       "external_outlinks": 6,
@@ -7570,7 +7570,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 3,
-      "body_outlinks": 4,
+      "body_outlinks": 10,
       "site_inlinks": 3,
       "site_outlinks": 4,
       "external_outlinks": 5,
@@ -7609,7 +7609,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 8,
-      "body_outlinks": 6,
+      "body_outlinks": 7,
       "site_inlinks": 8,
       "site_outlinks": 6,
       "external_outlinks": 4,
@@ -7650,7 +7650,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 8,
-      "body_outlinks": 10,
+      "body_outlinks": 12,
       "site_inlinks": 8,
       "site_outlinks": 10,
       "external_outlinks": 4,
@@ -7696,7 +7696,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 5,
-      "body_outlinks": 8,
+      "body_outlinks": 10,
       "site_inlinks": 5,
       "site_outlinks": 8,
       "external_outlinks": 5,
@@ -7855,7 +7855,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 9,
-      "body_outlinks": 7,
+      "body_outlinks": 11,
       "site_inlinks": 9,
       "site_outlinks": 7,
       "external_outlinks": 6,
@@ -7925,7 +7925,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 3,
-      "body_outlinks": 6,
+      "body_outlinks": 9,
       "site_inlinks": 3,
       "site_outlinks": 6,
       "external_outlinks": 5,
@@ -8061,7 +8061,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 2,
-      "body_outlinks": 7,
+      "body_outlinks": 15,
       "site_inlinks": 2,
       "site_outlinks": 7,
       "external_outlinks": 5,
@@ -8217,7 +8217,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 4,
-      "body_outlinks": 6,
+      "body_outlinks": 10,
       "site_inlinks": 4,
       "site_outlinks": 6,
       "external_outlinks": 6,
@@ -8337,7 +8337,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 3,
-      "body_outlinks": 8,
+      "body_outlinks": 12,
       "site_inlinks": 3,
       "site_outlinks": 8,
       "external_outlinks": 6,
@@ -8479,7 +8479,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 5,
-      "body_outlinks": 11,
+      "body_outlinks": 20,
       "site_inlinks": 5,
       "site_outlinks": 11,
       "external_outlinks": 4,
@@ -8591,7 +8591,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 7,
-      "body_outlinks": 6,
+      "body_outlinks": 8,
       "site_inlinks": 7,
       "site_outlinks": 6,
       "external_outlinks": 4,
@@ -8744,7 +8744,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 5,
-      "body_outlinks": 7,
+      "body_outlinks": 11,
       "site_inlinks": 5,
       "site_outlinks": 7,
       "external_outlinks": 6,
@@ -8786,7 +8786,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 7,
-      "body_outlinks": 15,
+      "body_outlinks": 18,
       "site_inlinks": 7,
       "site_outlinks": 15,
       "external_outlinks": 5,
@@ -9623,8 +9623,8 @@
       "wave_rank": 427,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 1,
-      "body_outlinks": 2,
+      "body_inlinks": 0,
+      "body_outlinks": 1,
       "site_inlinks": 3,
       "site_outlinks": 4,
       "external_outlinks": 6,
@@ -9633,12 +9633,9 @@
       "pagerank_body": 0.000728,
       "pagerank_site": 0.000874,
       "body_targets": [
-        "/city/abumusa/",
         "/province/hormozgan/"
       ],
-      "body_sources": [
-        "/city/abumusa/"
-      ]
+      "body_sources": []
     },
     "/city/abyek/": {
       "path": "/city/abyek/",
@@ -10708,8 +10705,8 @@
       "wave_rank": 422,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 2,
-      "body_outlinks": 2,
+      "body_inlinks": 1,
+      "body_outlinks": 1,
       "site_inlinks": 6,
       "site_outlinks": 8,
       "external_outlinks": 5,
@@ -10718,11 +10715,9 @@
       "pagerank_body": 0.000855,
       "pagerank_site": 0.001276,
       "body_targets": [
-        "/city/ashtian/",
         "/province/markazi/"
       ],
       "body_sources": [
-        "/city/ashtian/",
         "/city/farahan/"
       ]
     },
@@ -11626,8 +11621,8 @@
       "wave_rank": 133,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 6,
-      "body_outlinks": 2,
+      "body_inlinks": 5,
+      "body_outlinks": 1,
       "site_inlinks": 8,
       "site_outlinks": 4,
       "external_outlinks": 6,
@@ -11636,14 +11631,12 @@
       "pagerank_body": 0.002275,
       "pagerank_site": 0.001739,
       "body_targets": [
-        "/city/bandar-e-anzali/",
         "/province/gilan/"
       ],
       "body_sources": [
         "/attraction/anzali-aquarium/",
         "/attraction/anzali-international-wetland-guide/",
         "/attraction/anzali-palace-military-museum/",
-        "/city/bandar-e-anzali/",
         "/city/rezvanshahr/",
         "/city/sowme-eh-sara/"
       ]
@@ -12305,8 +12298,8 @@
       "wave_rank": 212,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 1,
-      "body_outlinks": 2,
+      "body_inlinks": 0,
+      "body_outlinks": 1,
       "site_inlinks": 7,
       "site_outlinks": 8,
       "external_outlinks": 6,
@@ -12315,12 +12308,9 @@
       "pagerank_body": 0.000728,
       "pagerank_site": 0.001231,
       "body_targets": [
-        "/city/bijar/",
         "/province/kurdistan/"
       ],
-      "body_sources": [
-        "/city/bijar/"
-      ]
+      "body_sources": []
     },
     "/city/bileh-savar/": {
       "path": "/city/bileh-savar/",
@@ -12847,46 +12837,18 @@
         "/city/takab/"
       ]
     },
-    "/city/bushehr-county/": {
-      "path": "/city/bushehr-county/",
-      "wp_id": 211,
-      "post_type": "city",
-      "slug": "bushehr-county",
-      "title": "شهرستان بوشهر",
-      "modified_gmt": "2026-12-03 09:07:07",
-      "word_count": 1629,
-      "wave_id": "w03",
-      "wave_rank": 27,
-      "wave_published": true,
-      "has_outbox_overlay": true,
-      "body_inlinks": 1,
-      "body_outlinks": 1,
-      "site_inlinks": 3,
-      "site_outlinks": 3,
-      "external_outlinks": 3,
-      "site_click_depth": 2,
-      "body_click_depth": null,
-      "pagerank_body": 0.000625,
-      "pagerank_site": 0.000759,
-      "body_targets": [
-        "/province/bushehr/"
-      ],
-      "body_sources": [
-        "/city/dashtestan/"
-      ]
-    },
     "/city/bushehr/": {
       "path": "/city/bushehr/",
       "wp_id": 201,
       "post_type": "city",
       "slug": "bushehr",
-      "title": "شهر بوشهر",
+      "title": "شهرستان بوشهر",
       "modified_gmt": "2026-12-03 09:07:07",
       "word_count": 908,
-      "wave_id": null,
-      "wave_rank": null,
+      "wave_id": "w03",
+      "wave_rank": 27,
       "wave_published": true,
-      "has_outbox_overlay": false,
+      "has_outbox_overlay": true,
       "body_inlinks": 4,
       "body_outlinks": 10,
       "site_inlinks": 4,
@@ -13007,7 +12969,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 2,
-      "body_outlinks": 5,
+      "body_outlinks": 8,
       "site_inlinks": 7,
       "site_outlinks": 8,
       "external_outlinks": 6,
@@ -13806,8 +13768,8 @@
       "wave_rank": 474,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 2,
-      "body_outlinks": 2,
+      "body_inlinks": 1,
+      "body_outlinks": 1,
       "site_inlinks": 3,
       "site_outlinks": 5,
       "external_outlinks": 3,
@@ -13816,11 +13778,9 @@
       "pagerank_body": 0.000832,
       "pagerank_site": 0.000584,
       "body_targets": [
-        "/city/dargazin/",
         "/province/hamadan/"
       ],
       "body_sources": [
-        "/city/dargazin/",
         "/city/razan/"
       ]
     },
@@ -13949,7 +13909,7 @@
       "pagerank_body": 0.000728,
       "pagerank_site": 0.001407,
       "body_targets": [
-        "/city/bushehr-county/",
+        "/city/bushehr/",
         "/city/ganaveh/",
         "/province/bushehr/"
       ],
@@ -14209,8 +14169,8 @@
       "wave_rank": 308,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 1,
-      "body_outlinks": 2,
+      "body_inlinks": 0,
+      "body_outlinks": 1,
       "site_inlinks": 5,
       "site_outlinks": 6,
       "external_outlinks": 6,
@@ -14219,12 +14179,9 @@
       "pagerank_body": 0.000728,
       "pagerank_site": 0.001087,
       "body_targets": [
-        "/city/delijan/",
         "/province/markazi/"
       ],
-      "body_sources": [
-        "/city/delijan/"
-      ]
+      "body_sources": []
     },
     "/city/dena/": {
       "path": "/city/dena/",
@@ -15582,8 +15539,8 @@
       "wave_rank": 336,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 12,
-      "body_outlinks": 2,
+      "body_inlinks": 11,
+      "body_outlinks": 1,
       "site_inlinks": 14,
       "site_outlinks": 5,
       "external_outlinks": 5,
@@ -15592,7 +15549,6 @@
       "pagerank_body": 0.00296,
       "pagerank_site": 0.002183,
       "body_targets": [
-        "/city/ferdows/",
         "/province/south-khorasan/"
       ],
       "body_sources": [
@@ -15600,7 +15556,6 @@
         "/city/boshruyeh/",
         "/city/chaharbagh/",
         "/city/eshqabad/",
-        "/city/ferdows/",
         "/city/khusf/",
         "/city/qayenat/",
         "/city/sarayan/",
@@ -15658,7 +15613,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 3,
-      "body_outlinks": 10,
+      "body_outlinks": 11,
       "site_inlinks": 7,
       "site_outlinks": 13,
       "external_outlinks": 5,
@@ -15919,8 +15874,8 @@
       "wave_rank": 207,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 4,
-      "body_outlinks": 2,
+      "body_inlinks": 3,
+      "body_outlinks": 1,
       "site_inlinks": 8,
       "site_outlinks": 5,
       "external_outlinks": 6,
@@ -15929,13 +15884,11 @@
       "pagerank_body": 0.002094,
       "pagerank_site": 0.00193,
       "body_targets": [
-        "/city/fuman/",
         "/province/gilan/"
       ],
       "body_sources": [
         "/attraction/masouleh/",
         "/attraction/rudkhan-castle-fuman/",
-        "/city/fuman/",
         "/city/sowme-eh-sara/"
       ]
     },
@@ -15991,8 +15944,8 @@
       "wave_rank": 275,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 3,
-      "body_outlinks": 2,
+      "body_inlinks": 2,
+      "body_outlinks": 1,
       "site_inlinks": 8,
       "site_outlinks": 2,
       "external_outlinks": 6,
@@ -16001,12 +15954,10 @@
       "pagerank_body": 0.00097,
       "pagerank_site": 0.002329,
       "body_targets": [
-        "/city/galikash/",
         "/province/golestan/"
       ],
       "body_sources": [
         "/attraction/golestan-national-park-guide/",
-        "/city/galikash/",
         "/city/samalqan/"
       ]
     },
@@ -17030,8 +16981,8 @@
       "wave_rank": 230,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 1,
-      "body_outlinks": 2,
+      "body_inlinks": 0,
+      "body_outlinks": 1,
       "site_inlinks": 5,
       "site_outlinks": 6,
       "external_outlinks": 6,
@@ -17040,12 +16991,9 @@
       "pagerank_body": 0.000728,
       "pagerank_site": 0.001129,
       "body_targets": [
-        "/city/harsin/",
         "/province/kermanshah/"
       ],
-      "body_sources": [
-        "/city/harsin/"
-      ]
+      "body_sources": []
     },
     "/city/hashtrud/": {
       "path": "/city/hashtrud/",
@@ -17637,8 +17585,8 @@
       "wave_rank": 285,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 1,
-      "body_outlinks": 2,
+      "body_inlinks": 0,
+      "body_outlinks": 1,
       "site_inlinks": 3,
       "site_outlinks": 4,
       "external_outlinks": 6,
@@ -17647,12 +17595,9 @@
       "pagerank_body": 0.000728,
       "pagerank_site": 0.00085,
       "body_targets": [
-        "/city/jask/",
         "/province/hormozgan/"
       ],
-      "body_sources": [
-        "/city/jask/"
-      ]
+      "body_sources": []
     },
     "/city/javanrud/": {
       "path": "/city/javanrud/",
@@ -17666,8 +17611,8 @@
       "wave_rank": 240,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 3,
-      "body_outlinks": 2,
+      "body_inlinks": 2,
+      "body_outlinks": 1,
       "site_inlinks": 7,
       "site_outlinks": 5,
       "external_outlinks": 5,
@@ -17676,11 +17621,9 @@
       "pagerank_body": 0.000941,
       "pagerank_site": 0.001723,
       "body_targets": [
-        "/city/javanrud/",
         "/province/kermanshah/"
       ],
       "body_sources": [
-        "/city/javanrud/",
         "/city/salas-e-babajani/",
         "/city/sarvabad/"
       ]
@@ -18933,8 +18876,8 @@
       "wave_rank": 289,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 2,
-      "body_outlinks": 2,
+      "body_inlinks": 1,
+      "body_outlinks": 1,
       "site_inlinks": 7,
       "site_outlinks": 7,
       "external_outlinks": 6,
@@ -18943,12 +18886,10 @@
       "pagerank_body": 0.000817,
       "pagerank_site": 0.00231,
       "body_targets": [
-        "/city/khamir/",
         "/province/hormozgan/"
       ],
       "body_sources": [
-        "/city/bastak/",
-        "/city/khamir/"
+        "/city/bastak/"
       ]
     },
     "/city/khanmirza/": {
@@ -18990,7 +18931,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 5,
-      "body_outlinks": 11,
+      "body_outlinks": 12,
       "site_inlinks": 7,
       "site_outlinks": 13,
       "external_outlinks": 5,
@@ -19355,8 +19296,8 @@
       "wave_rank": 179,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 3,
-      "body_outlinks": 2,
+      "body_inlinks": 2,
+      "body_outlinks": 1,
       "site_inlinks": 6,
       "site_outlinks": 7,
       "external_outlinks": 6,
@@ -19365,12 +19306,10 @@
       "pagerank_body": 0.001252,
       "pagerank_site": 0.001332,
       "body_targets": [
-        "/city/khomeyn/",
         "/province/markazi/"
       ],
       "body_sources": [
         "/city/golpayegan/",
-        "/city/khomeyn/",
         "/city/shazand/"
       ]
     },
@@ -19983,8 +19922,8 @@
       "wave_rank": 377,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 3,
-      "body_outlinks": 2,
+      "body_inlinks": 2,
+      "body_outlinks": 1,
       "site_inlinks": 7,
       "site_outlinks": 4,
       "external_outlinks": 6,
@@ -19993,13 +19932,11 @@
       "pagerank_body": 0.001019,
       "pagerank_site": 0.001536,
       "body_targets": [
-        "/city/komijan/",
         "/province/markazi/"
       ],
       "body_sources": [
         "/city/farahan/",
-        "/city/khondab/",
-        "/city/komijan/"
+        "/city/khondab/"
       ]
     },
     "/city/konarak/": {
@@ -20086,8 +20023,8 @@
       "wave_rank": 252,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 4,
-      "body_outlinks": 2,
+      "body_inlinks": 3,
+      "body_outlinks": 1,
       "site_inlinks": 7,
       "site_outlinks": 5,
       "external_outlinks": 6,
@@ -20096,13 +20033,11 @@
       "pagerank_body": 0.001213,
       "pagerank_site": 0.001595,
       "body_targets": [
-        "/city/kordkuy/",
         "/province/golestan/"
       ],
       "body_sources": [
         "/city/bandar-e-gaz/",
         "/city/behshahr/",
-        "/city/kordkuy/",
         "/city/torkaman/"
       ]
     },
@@ -20739,8 +20674,8 @@
       "wave_rank": 291,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 2,
-      "body_outlinks": 2,
+      "body_inlinks": 1,
+      "body_outlinks": 1,
       "site_inlinks": 7,
       "site_outlinks": 7,
       "external_outlinks": 6,
@@ -20749,12 +20684,10 @@
       "pagerank_body": 0.000949,
       "pagerank_site": 0.001437,
       "body_targets": [
-        "/city/mahallat/",
         "/province/markazi/"
       ],
       "body_sources": [
-        "/city/golpayegan/",
-        "/city/mahallat/"
+        "/city/golpayegan/"
       ]
     },
     "/city/mahmudabad/": {
@@ -21471,8 +21404,8 @@
       "wave_rank": 483,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 3,
-      "body_outlinks": 2,
+      "body_inlinks": 2,
+      "body_outlinks": 1,
       "site_inlinks": 5,
       "site_outlinks": 4,
       "external_outlinks": 4,
@@ -21481,12 +21414,10 @@
       "pagerank_body": 0.000997,
       "pagerank_site": 0.000965,
       "body_targets": [
-        "/city/marvast/",
         "/province/yazd/"
       ],
       "body_sources": [
         "/city/anar/",
-        "/city/marvast/",
         "/city/shahr-e-babak/"
       ]
     },
@@ -21917,8 +21848,8 @@
       "wave_rank": 306,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 3,
-      "body_outlinks": 2,
+      "body_inlinks": 2,
+      "body_outlinks": 1,
       "site_inlinks": 7,
       "site_outlinks": 3,
       "external_outlinks": 6,
@@ -21927,12 +21858,10 @@
       "pagerank_body": 0.000997,
       "pagerank_site": 0.001404,
       "body_targets": [
-        "/city/mehriz/",
         "/province/yazd/"
       ],
       "body_sources": [
         "/city/anar/",
-        "/city/mehriz/",
         "/city/shahr-e-babak/"
       ]
     },
@@ -22023,8 +21952,8 @@
       "wave_rank": 189,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 2,
-      "body_outlinks": 2,
+      "body_inlinks": 1,
+      "body_outlinks": 1,
       "site_inlinks": 6,
       "site_outlinks": 3,
       "external_outlinks": 6,
@@ -22033,12 +21962,10 @@
       "pagerank_body": 0.000806,
       "pagerank_site": 0.001084,
       "body_targets": [
-        "/city/meybod/",
         "/province/yazd/"
       ],
       "body_sources": [
-        "/city/ardakan/",
-        "/city/meybod/"
+        "/city/ardakan/"
       ]
     },
     "/city/meymeh-vazvan/": {
@@ -23487,8 +23414,8 @@
       "wave_rank": 315,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 2,
-      "body_outlinks": 2,
+      "body_inlinks": 1,
+      "body_outlinks": 1,
       "site_inlinks": 4,
       "site_outlinks": 4,
       "external_outlinks": 6,
@@ -23497,12 +23424,10 @@
       "pagerank_body": 0.000817,
       "pagerank_site": 0.000863,
       "body_targets": [
-        "/city/parsian/",
         "/province/hormozgan/"
       ],
       "body_sources": [
-        "/city/bastak/",
-        "/city/parsian/"
+        "/city/bastak/"
       ]
     },
     "/city/pasargad/": {
@@ -24591,8 +24516,8 @@
       "wave_rank": 326,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 2,
-      "body_outlinks": 2,
+      "body_inlinks": 1,
+      "body_outlinks": 1,
       "site_inlinks": 6,
       "site_outlinks": 5,
       "external_outlinks": 6,
@@ -24601,11 +24526,9 @@
       "pagerank_body": 0.000817,
       "pagerank_site": 0.001564,
       "body_targets": [
-        "/city/ravansar/",
         "/province/kermanshah/"
       ],
       "body_sources": [
-        "/city/ravansar/",
         "/city/salas-e-babajani/"
       ]
     },
@@ -25024,8 +24947,8 @@
       "wave_rank": 201,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 3,
-      "body_outlinks": 2,
+      "body_inlinks": 2,
+      "body_outlinks": 1,
       "site_inlinks": 7,
       "site_outlinks": 6,
       "external_outlinks": 6,
@@ -25034,13 +24957,11 @@
       "pagerank_body": 0.001609,
       "pagerank_site": 0.001638,
       "body_targets": [
-        "/city/rudbar/",
         "/province/gilan/"
       ],
       "body_sources": [
         "/attraction/damash-rudbar/",
-        "/attraction/vistan-lake-rudbar/",
-        "/city/rudbar/"
+        "/attraction/vistan-lake-rudbar/"
       ]
     },
     "/city/rudsar/": {
@@ -25898,8 +25819,8 @@
       "wave_rank": 219,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 3,
-      "body_outlinks": 2,
+      "body_inlinks": 2,
+      "body_outlinks": 1,
       "site_inlinks": 7,
       "site_outlinks": 4,
       "external_outlinks": 6,
@@ -25908,13 +25829,11 @@
       "pagerank_body": 0.00092,
       "pagerank_site": 0.002025,
       "body_targets": [
-        "/city/sarpol-e-zahab/",
         "/province/kermanshah/"
       ],
       "body_sources": [
         "/city/gilan-e-gharb/",
-        "/city/salas-e-babajani/",
-        "/city/sarpol-e-zahab/"
+        "/city/salas-e-babajani/"
       ]
     },
     "/city/sarvabad/": {
@@ -26521,8 +26440,8 @@
       "wave_rank": 297,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 3,
-      "body_outlinks": 2,
+      "body_inlinks": 2,
+      "body_outlinks": 1,
       "site_inlinks": 8,
       "site_outlinks": 6,
       "external_outlinks": 5,
@@ -26531,12 +26450,10 @@
       "pagerank_body": 0.001462,
       "pagerank_site": 0.002016,
       "body_targets": [
-        "/city/shaft/",
         "/province/gilan/"
       ],
       "body_sources": [
         "/attraction/masouleh/",
-        "/city/shaft/",
         "/city/sowme-eh-sara/"
       ]
     },
@@ -27291,8 +27208,8 @@
       "wave_rank": 335,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 1,
-      "body_outlinks": 2,
+      "body_inlinks": 0,
+      "body_outlinks": 1,
       "site_inlinks": 4,
       "site_outlinks": 5,
       "external_outlinks": 6,
@@ -27301,12 +27218,9 @@
       "pagerank_body": 0.000728,
       "pagerank_site": 0.001069,
       "body_targets": [
-        "/city/sirik/",
         "/province/hormozgan/"
       ],
-      "body_sources": [
-        "/city/sirik/"
-      ]
+      "body_sources": []
     },
     "/city/sirjan/": {
       "path": "/city/sirjan/",
@@ -27426,8 +27340,8 @@
       "wave_rank": 225,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 2,
-      "body_outlinks": 2,
+      "body_inlinks": 1,
+      "body_outlinks": 1,
       "site_inlinks": 5,
       "site_outlinks": 5,
       "external_outlinks": 5,
@@ -27436,12 +27350,10 @@
       "pagerank_body": 0.000817,
       "pagerank_site": 0.00123,
       "body_targets": [
-        "/city/sonqor/",
         "/province/kermanshah/"
       ],
       "body_sources": [
-        "/city/kangavar/",
-        "/city/sonqor/"
+        "/city/kangavar/"
       ]
     },
     "/city/sorkheh/": {
@@ -27582,7 +27494,7 @@
       "wave_published": true,
       "has_outbox_overlay": true,
       "body_inlinks": 8,
-      "body_outlinks": 1,
+      "body_outlinks": 3,
       "site_inlinks": 11,
       "site_outlinks": 9,
       "external_outlinks": 3,
@@ -27618,8 +27530,8 @@
       "wave_rank": 405,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 3,
-      "body_outlinks": 2,
+      "body_inlinks": 2,
+      "body_outlinks": 1,
       "site_inlinks": 7,
       "site_outlinks": 6,
       "external_outlinks": 6,
@@ -27628,13 +27540,11 @@
       "pagerank_body": 0.001061,
       "pagerank_site": 0.001348,
       "body_targets": [
-        "/city/tafresh/",
         "/province/markazi/"
       ],
       "body_sources": [
         "/city/farahan/",
-        "/city/saveh/",
-        "/city/tafresh/"
+        "/city/saveh/"
       ]
     },
     "/city/taft/": {
@@ -27649,8 +27559,8 @@
       "wave_rank": 344,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 1,
-      "body_outlinks": 2,
+      "body_inlinks": 0,
+      "body_outlinks": 1,
       "site_inlinks": 4,
       "site_outlinks": 2,
       "external_outlinks": 6,
@@ -27659,12 +27569,9 @@
       "pagerank_body": 0.000728,
       "pagerank_site": 0.00105,
       "body_targets": [
-        "/city/taft/",
         "/province/yazd/"
       ],
-      "body_sources": [
-        "/city/taft/"
-      ]
+      "body_sources": []
     },
     "/city/taftan/": {
       "path": "/city/taftan/",
@@ -27831,7 +27738,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 1,
-      "body_outlinks": 6,
+      "body_outlinks": 7,
       "site_inlinks": 4,
       "site_outlinks": 10,
       "external_outlinks": 6,
@@ -28361,7 +28268,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 4,
-      "body_outlinks": 11,
+      "body_outlinks": 12,
       "site_inlinks": 8,
       "site_outlinks": 11,
       "external_outlinks": 5,
@@ -28746,8 +28653,8 @@
       "wave_rank": 274,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 3,
-      "body_outlinks": 2,
+      "body_inlinks": 2,
+      "body_outlinks": 1,
       "site_inlinks": 7,
       "site_outlinks": 7,
       "external_outlinks": 6,
@@ -28756,13 +28663,11 @@
       "pagerank_body": 0.001061,
       "pagerank_site": 0.00133,
       "body_targets": [
-        "/city/zarandieh/",
         "/province/markazi/"
       ],
       "body_sources": [
         "/city/eshtehard/",
-        "/city/saveh/",
-        "/city/zarandieh/"
+        "/city/saveh/"
       ]
     },
     "/city/zarghan/": {
@@ -29304,7 +29209,7 @@
       "wave_rank": null,
       "wave_published": false,
       "has_outbox_overlay": false,
-      "body_inlinks": 9,
+      "body_inlinks": 8,
       "body_outlinks": 3,
       "site_inlinks": 12,
       "site_outlinks": 13,
@@ -29321,7 +29226,6 @@
       "body_sources": [
         "/city/ahram/",
         "/city/asaluyeh/",
-        "/city/bushehr-county/",
         "/city/bushehr/",
         "/city/dashtestan/",
         "/city/deylam/",
@@ -30457,7 +30361,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 14,
-      "body_outlinks": 5,
+      "body_outlinks": 6,
       "site_inlinks": 15,
       "site_outlinks": 17,
       "external_outlinks": 7,
@@ -30758,7 +30662,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -30788,7 +30692,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -30818,7 +30722,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -30848,7 +30752,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -30878,7 +30782,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 6,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -30909,7 +30813,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 6,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -30940,7 +30844,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -30970,7 +30874,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31000,7 +30904,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 6,
@@ -31030,7 +30934,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31060,7 +30964,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31090,7 +30994,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 6,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31121,7 +31025,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31151,7 +31055,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31181,7 +31085,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31211,7 +31115,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31241,7 +31145,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31271,7 +31175,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31301,7 +31205,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31331,7 +31235,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31361,7 +31265,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 2,
@@ -31391,7 +31295,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31421,7 +31325,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 2,
@@ -31451,7 +31355,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 8,
@@ -31481,7 +31385,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31511,7 +31415,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31541,7 +31445,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 5,
@@ -31571,7 +31475,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31601,7 +31505,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31631,7 +31535,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31661,7 +31565,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31691,7 +31595,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31721,7 +31625,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 6,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31752,7 +31656,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31782,7 +31686,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31812,7 +31716,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31842,7 +31746,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 6,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31873,7 +31777,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31903,7 +31807,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 2,
@@ -31933,7 +31837,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31963,7 +31867,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -31993,7 +31897,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32023,7 +31927,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32053,7 +31957,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32083,7 +31987,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 6,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32114,7 +32018,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 6,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32145,7 +32049,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32175,7 +32079,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32205,7 +32109,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32235,7 +32139,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32265,7 +32169,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32295,7 +32199,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 2,
@@ -32325,7 +32229,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32355,7 +32259,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 4,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32384,7 +32288,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32414,7 +32318,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 4,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32443,7 +32347,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 4,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32472,7 +32376,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32502,7 +32406,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 6,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32533,7 +32437,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32563,7 +32467,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32593,7 +32497,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32623,7 +32527,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32653,7 +32557,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32683,7 +32587,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32713,7 +32617,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,
@@ -32743,7 +32647,7 @@
       "wave_published": false,
       "has_outbox_overlay": false,
       "body_inlinks": 0,
-      "body_outlinks": 0,
+      "body_outlinks": 5,
       "site_inlinks": 0,
       "site_outlinks": 0,
       "external_outlinks": 0,

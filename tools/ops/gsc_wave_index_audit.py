@@ -63,6 +63,7 @@ def load_published_wave_urls(
                 info = {
                     "wave_id": wid,
                     "rank": c.get("rank"),
+                    "canonical_slug": c["slug"],
                     "name": c.get("name", ""),
                     "province": c.get("province", ""),
                     "province_slug": c.get("province_slug", ""),
@@ -95,7 +96,12 @@ def load_published_wave_urls(
             res = step.get("result") or {}
             stripped = re.sub(r"-(city|county)$", "", slug)
             winfo = meta_by_slug.get(slug) or meta_by_slug.get(stripped) or {}
-            url = normalize_url(res.get("url") or f"https://sarzaminaryan.ir/city/{slug}/")
+            canon_slug = winfo.get("canonical_slug") or slug
+            if canon_slug != slug:
+                url = normalize_url(f"https://sarzaminaryan.ir/city/{canon_slug}/")
+                slug = canon_slug
+            else:
+                url = normalize_url(res.get("url") or f"https://sarzaminaryan.ir/city/{slug}/")
             items.append(
                 {
                     "wave_id": wid or winfo.get("wave_id", ""),

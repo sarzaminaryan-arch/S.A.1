@@ -91,9 +91,12 @@ function sa_county_of_post( $post_id ) {
 	}
 	$slug = (string) $post->post_name;
 	$row  = sa_county( $slug );
-	if ( null === $row && '' !== $slug && '-city' !== substr( $slug, -5 ) ) {
-		if ( ! function_exists( 'sa_redirect_is_old_slug' ) || ! sa_redirect_is_old_slug( $slug, 'city' ) ) {
+	if ( null === $row && '' !== $slug && ( ! function_exists( 'sa_redirect_is_old_slug' ) || ! sa_redirect_is_old_slug( $slug, 'city' ) ) ) {
+		if ( '-city' !== substr( $slug, -5 ) ) {
 			$row = sa_county( $slug . '-city' );
+		}
+		if ( null === $row && '-county' !== substr( $slug, -7 ) ) {
+			$row = sa_county( $slug . '-county' );
 		}
 	}
 	return $row;
@@ -565,16 +568,28 @@ function sa_county_lines( $raw, $legacy_neighbors = false ) {
  */
 function sa_county_permalink( $slug ) {
 	$slug = (string) $slug;
-	$post = get_page_by_path( $slug, OBJECT, 'city' );
-	if ( $post && 'publish' === $post->post_status ) {
-		return (string) get_permalink( $post );
+	if ( '' !== $slug && ( ! function_exists( 'sa_redirect_is_old_slug' ) || ! sa_redirect_is_old_slug( $slug, 'city' ) ) ) {
+		$post = get_page_by_path( $slug, OBJECT, 'city' );
+		if ( $post && 'publish' === $post->post_status ) {
+			return (string) get_permalink( $post );
+		}
 	}
 	if ( '' !== $slug ) {
-		$alt = '-city' === substr( $slug, -5 ) ? substr( $slug, 0, -5 ) : $slug . '-city';
-		if ( '' !== $alt && ( ! function_exists( 'sa_redirect_is_old_slug' ) || ! sa_redirect_is_old_slug( $alt, 'city' ) ) ) {
-			$alt_post = get_page_by_path( $alt, OBJECT, 'city' );
-			if ( $alt_post && 'publish' === $alt_post->post_status ) {
-				return (string) get_permalink( $alt_post );
+		$alts = array();
+		if ( '-city' === substr( $slug, -5 ) ) {
+			$alts[] = substr( $slug, 0, -5 );
+		} elseif ( '-county' === substr( $slug, -7 ) ) {
+			$alts[] = substr( $slug, 0, -7 );
+		} else {
+			$alts[] = $slug . '-city';
+			$alts[] = $slug . '-county';
+		}
+		foreach ( $alts as $alt ) {
+			if ( '' !== $alt && ( ! function_exists( 'sa_redirect_is_old_slug' ) || ! sa_redirect_is_old_slug( $alt, 'city' ) ) ) {
+				$alt_post = get_page_by_path( $alt, OBJECT, 'city' );
+				if ( $alt_post && 'publish' === $alt_post->post_status ) {
+					return (string) get_permalink( $alt_post );
+				}
 			}
 		}
 	}
@@ -595,9 +610,12 @@ function sa_county_parse_neighbor( $line ) {
 		$dir = trim( $parts[1] );
 	}
 	$row = sa_county( $name );
-	if ( null === $row && '' !== $name && '-city' !== substr( $name, -5 ) ) {
-		if ( ! function_exists( 'sa_redirect_is_old_slug' ) || ! sa_redirect_is_old_slug( $name, 'city' ) ) {
+	if ( null === $row && '' !== $name && ( ! function_exists( 'sa_redirect_is_old_slug' ) || ! sa_redirect_is_old_slug( $name, 'city' ) ) ) {
+		if ( '-city' !== substr( $name, -5 ) ) {
 			$row = sa_county( $name . '-city' );
+		}
+		if ( null === $row && '-county' !== substr( $name, -7 ) ) {
+			$row = sa_county( $name . '-county' );
 		}
 	}
 	if ( null === $row && '' !== $name && function_exists( 'sa_redirect_target_for_path' ) ) {
@@ -858,7 +876,14 @@ function sa_county_coverage() {
 	foreach ( sa_counties_by_province() as $prov => $rows ) {
 		$items = array();
 		foreach ( $rows as $row ) {
-			$pid    = isset( $by_slug[ $row['slug'] ] ) ? $by_slug[ $row['slug'] ] : 0;
+			$pid = isset( $by_slug[ $row['slug'] ] ) ? $by_slug[ $row['slug'] ] : 0;
+			if ( ! $pid && '-city' === substr( $row['slug'], -5 ) ) {
+				$bare = substr( $row['slug'], 0, -5 );
+				$pid  = isset( $by_slug[ $bare ] ) ? $by_slug[ $bare ] : 0;
+			} elseif ( ! $pid && '-county' === substr( $row['slug'], -7 ) ) {
+				$bare = substr( $row['slug'], 0, -7 );
+				$pid  = isset( $by_slug[ $bare ] ) ? $by_slug[ $bare ] : 0;
+			}
 			$state  = 'missing';
 			$filled = 0;
 			if ( $pid ) {

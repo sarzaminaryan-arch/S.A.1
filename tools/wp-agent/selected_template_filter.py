@@ -440,12 +440,16 @@ def check_meta(page: Page, findings: list[Finding], live_slugs: set[str] | None)
         if not meta.get(k):
             findings.append(Finding('FAIL', 'متا', k, 'کلید سئو خالی است'))
     st, sd = str(meta.get('sa_seo_title', '')), str(meta.get('sa_seo_description', ''))
+    if st.startswith('شهر ') or page.name.startswith('شهر '):
+        findings.append(Finding('FAIL', 'متا', 'sa_seo_title', 'استفاده از پیشوند «شهر » ممنوع است — هر پرونده در نوع محتوای city باید معرفی «شهرستان» باشد (جلوگیری از دوگانگی شهر/شهرستان)'))
     if st and len(st) > 60:
         findings.append(Finding('NOTE', 'متا', 'sa_seo_title', f'{fa(len(st))} نویسه (هدف ≤ ۶۰)'))
     if sd and not (140 <= len(sd) <= 155):
         findings.append(Finding('NOTE', 'متا', 'sa_seo_description', f'{fa(len(sd))} نویسه (هدف ۱۴۰–۱۵۵)'))
-    if live_slugs is not None and page.slug not in live_slugs:
-        findings.append(Finding('FAIL', 'اسلاگ', page.slug, 'اسلاگ در فهرست شهرستان‌های قالب/زنده نیست — بازنویسی باید روی همان اسلاگ قبلی باشد'))
+    if page.slug.endswith('-county'):
+        findings.append(Finding('FAIL', 'اسلاگ', page.slug, 'پسوند -county روی نامک زندهٔ شهرستان ممنوع است — از نامک تمیز بدون -county در فهرست ۴۸۳ شهرستان استفاده کن'))
+    elif live_slugs is not None and page.slug not in live_slugs:
+        findings.append(Finding('FAIL', 'اسلاگ', page.slug, 'اسلاگ در فهرست کانونی ۴۸۳ شهرستان (county-waves.json) نیست — ساختن صفحهٔ دوم یا نامک غیرکانونی ممنوع است'))
     for msg in fa_lint.scan_meta(meta, where=''):
         findings.append(Finding('FAIL', 'زبان', 'meta', msg))
 
@@ -531,8 +535,18 @@ def build_corpus(records: dict[str, dict]) -> dict[str, set[str]]:
 
 
 def county_slugs() -> set[str]:
+    """فهرست دقیق ۴۸۳ نامک کانونی زنده از county-waves.json (پیش‌فرض سفت‌وسخت ضدتکرار)."""
+    waves_path = ROOT / 'tools' / 'wp-agent' / 'data' / 'county-waves.json'
+    if waves_path.is_file():
+        try:
+            data = json.loads(waves_path.read_text(encoding='utf-8'))
+            slugs = {c['slug'] for w in data.get('waves', []) for c in w.get('counties', [])}
+            if len(slugs) == 483:
+                return slugs
+        except Exception:
+            pass
     try:
-        return set(ct.county_slugs())
+        return {s for s in ct.county_slugs() if not s.endswith('-county')}
     except Exception:
         return set()
 
@@ -678,8 +692,7 @@ def main(argv=None) -> int:
     links = load_links_index(links_export)
     corpus_src = live
     corpus = build_corpus(corpus_src) if corpus_src else None
-    slugs = county_slugs() | (set(live) if live else set())
-    slugs = slugs or None
+    slugs = county_slugs() or (set(live) if live else None)
 
     pages: list[tuple[str, Page]] = []
     if args.outbox:

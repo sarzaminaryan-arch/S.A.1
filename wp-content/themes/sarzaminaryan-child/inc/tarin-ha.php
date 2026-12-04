@@ -117,12 +117,15 @@ function sa_tarin_ha_link( $post_name, $post_type = 'city' ) {
 	// نبود، لینک ساخته نمی‌شود (قاعدهٔ «لینک شکسته نساز»).
 	$candidates = array( $post_name, sanitize_title( $post_name ) );
 
-	// صورت بدون پسوند `-city` (tehran-city → tehran).
+	// صورت بدون پسوند `-city` / `-county` (tehran-city → tehran، bushehr-county → bushehr).
 	if ( '-city' === substr( $post_name, -5 ) ) {
 		$candidates[] = substr( $post_name, 0, -5 );
+	} elseif ( '-county' === substr( $post_name, -7 ) ) {
+		$candidates[] = substr( $post_name, 0, -7 );
 	}
-	// صورت با پسوند `-city` (tehran → tehran-city).
+	// صورت با پسوند `-city` / `-county` (tehran → tehran-city).
 	$candidates[] = $post_name . '-city';
+	$candidates[] = $post_name . '-county';
 
 	// نامک لاتین‌شدهٔ عنوان فارسی، اگر داده لاتین نبود.
 	if ( '' !== sanitize_title( $post_name ) ) {
@@ -132,6 +135,9 @@ function sa_tarin_ha_link( $post_name, $post_type = 'city' ) {
 	$candidates = array_values( array_unique( array_filter( $candidates ) ) );
 
 	foreach ( $candidates as $candidate ) {
+		if ( 'city' === $post_type && function_exists( 'sa_redirect_is_old_slug' ) && sa_redirect_is_old_slug( $candidate, 'city' ) ) {
+			continue;
+		}
 		$found = get_page_by_path( $candidate, OBJECT, $post_type );
 		if ( $found && 'publish' === $found->post_status ) {
 			$cache[ $key ] = (string) get_permalink( $found );

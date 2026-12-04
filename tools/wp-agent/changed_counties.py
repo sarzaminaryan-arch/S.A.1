@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Emit changed county slugs for the entire push or pull request; fail closed."""
+import json
 import os
 import re
 import subprocess
@@ -61,6 +62,13 @@ def changed(event, before, head, base):
         slug = path[len(PREFIX):-5]
         if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug):
             raise ValueError(f'Invalid county slug: {slug!r}')
+        try:
+            blob = git('show', f'{head}:{path}').decode('utf-8')
+            parsed = json.loads(blob)
+            if isinstance(parsed, dict) and parsed.get('_retired_redirect_to'):
+                continue
+        except (subprocess.CalledProcessError, json.JSONDecodeError, UnicodeDecodeError):
+            pass
         slugs.append(slug)
     return sorted(set(slugs))
 

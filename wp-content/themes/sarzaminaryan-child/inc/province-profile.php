@@ -292,9 +292,17 @@ function sa_province_profile_county_entries( $province_slug, $province_id, $coun
 		$posts_by_slug[ sanitize_key( $post->post_name ) ] = $post;
 	}
 
-	// Try the registered slug before its legacy -city variant, with or without stored relations.
+	// Try the registered slug before its legacy -city / -county variants, with or without stored relations.
 	$resolve_post = function ( $slug ) use ( $posts_by_slug ) {
-		$candidates = array( $slug, ( '-city' === substr( $slug, -5 ) ) ? substr( $slug, 0, -5 ) : $slug . '-city' );
+		$candidates = array( $slug );
+		if ( '-city' === substr( $slug, -5 ) ) {
+			$candidates[] = substr( $slug, 0, -5 );
+		} elseif ( '-county' === substr( $slug, -7 ) ) {
+			$candidates[] = substr( $slug, 0, -7 );
+		} else {
+			$candidates[] = $slug . '-city';
+			$candidates[] = $slug . '-county';
+		}
 		foreach ( array_unique( $candidates ) as $candidate ) {
 			// Prefer the canonical slug even when only its alias has the stored relation.
 			$post = $posts_by_slug[ $candidate ] ?? null;

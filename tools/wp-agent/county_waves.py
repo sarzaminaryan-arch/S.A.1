@@ -76,7 +76,7 @@ DUAL_SLUG_NOTES = (
     ('ایلام', 'ایلام', 'ilam', 'ilam-city', 'ilam-city'),
     ('سمنان', 'سمنان', 'semnan', 'semnan-city', 'semnan-city'),
     ('اصفهان', 'اصفهان', 'isfahan-city', 'isfahan-city', 'isfahan-city'),
-    ('بوشهر', 'بوشهر', 'bushehr-county', 'bushehr-county', 'bushehr-county (پست شهر بوشهر: bushehr جداست)'),
+    ('بوشهر', 'بوشهر', 'bushehr', 'bushehr-county', 'bushehr (ID=201، تنها صفحهٔ کانونی شهرستان؛ bushehr-county با ۳۰۱ به آن می‌رود)'),
 )
 
 

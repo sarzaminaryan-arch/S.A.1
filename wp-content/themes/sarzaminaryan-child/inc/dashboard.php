@@ -122,7 +122,17 @@ function sa_dashboard_dataset() {
 		);
 		foreach ( (array) $pub_cities as $cp ) {
 			if ( ! empty( $cp->post_name ) ) {
-				$county_urls[ (string) $cp->post_name ] = (string) get_permalink( $cp );
+				$cslug = (string) $cp->post_name;
+				if ( function_exists( 'sa_redirect_is_old_slug' ) && sa_redirect_is_old_slug( $cslug, 'city' ) ) {
+					continue;
+				}
+				$curl                  = (string) get_permalink( $cp );
+				$county_urls[ $cslug ] = $curl;
+				foreach ( array( $cslug . '-city', $cslug . '-county' ) as $alias_slug ) {
+					if ( ! isset( $county_urls[ $alias_slug ] ) ) {
+						$county_urls[ $alias_slug ] = $curl;
+					}
+				}
 			}
 		}
 	}
