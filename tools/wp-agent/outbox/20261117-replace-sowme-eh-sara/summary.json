@@ -1,0 +1,20 @@
+[
+ {
+  "id": 1832,
+  "slug": "sowme-eh-sara",
+  "words_after": 1505,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

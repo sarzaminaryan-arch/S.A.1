@@ -1,0 +1,20 @@
+[
+ {
+  "id": 126,
+  "slug": "maku",
+  "words_after": 1477,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

@@ -1,0 +1,20 @@
+[
+ {
+  "id": 1314,
+  "slug": "fariman",
+  "words_after": 1451,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

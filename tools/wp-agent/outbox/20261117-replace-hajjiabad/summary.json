@@ -1,0 +1,20 @@
+[
+ {
+  "id": 1892,
+  "slug": "hajjiabad",
+  "words_after": 1456,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

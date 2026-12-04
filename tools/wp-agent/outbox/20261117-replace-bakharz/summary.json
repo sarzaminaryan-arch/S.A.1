@@ -1,0 +1,20 @@
+[
+ {
+  "id": 1254,
+  "slug": "bakharz",
+  "words_after": 1480,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

@@ -1,0 +1,20 @@
+[
+ {
+  "id": 1309,
+  "slug": "roshtkhar",
+  "words_after": 1483,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

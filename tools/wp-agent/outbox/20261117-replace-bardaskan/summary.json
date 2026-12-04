@@ -1,0 +1,20 @@
+[
+ {
+  "id": 1260,
+  "slug": "bardaskan",
+  "words_after": 1454,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

@@ -1,0 +1,20 @@
+[
+ {
+  "id": 1877,
+  "slug": "torkaman",
+  "words_after": 1479,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
