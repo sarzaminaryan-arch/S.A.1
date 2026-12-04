@@ -1,3 +1,12 @@
+# وضعیت فوری — ۲۰۲۶-۱۲-۰۴ — بازچینی صف فاز ۲ به موج‌های بیست‌عددی (`w20`–`w34`؛ پایان `Discovered` در ۵ موج اول)
+
+- **دستور مالک (۲۰۲۶-۱۲-۰۴):** موج‌های پیشِ رو به **۲۰ مقاله در هر موج** تغییر کردند و موارد `Discovered – currently not indexed` در **۵ موج اول** (`w20`–`w24`) جمع شدند:
+  - **تاریخچهٔ تحویل‌شده (`w01`–`w19`):** **۱۹۵ از ۴۸۳** (`w01`–`w18` ده‌تایی = `۱۸۰` + `w19` پانزده‌تایی با ۵ شهر `noindex-13`: `mian-jolgeh`, `golbahar`, `haftkel`, `dargazin`, `margoun`).
+  - **موج‌های ۲۰عددی پیشِ رو (`w20`–`w34` — ۲۸۸ مانده):** `w20`–`w23` (`۸۰` شهر) کل **۷۱ شهرستان باقی‌ماندهٔ GSC `Discovered`** (`۱۹` تا قبلاً در `w01`–`w19` انجام شده بود) + **۹ شهرستان باقی‌ماندهٔ `second-100`** را کامل می‌بندند؛ `w24` (`۲۰` شهر) ۲۰ شهر پرجمعیت بعدی (`tonekabon` تا `shabestar`) را می‌آورد؛ و `w25`–`w34` بقیه را (`w33` بیست‌تایی و `w34` هشت‌تایی) تکمیل می‌کنند.
+  - **ابزار و مستندات همگام‌شده:** `tools/wp-agent/data/county-waves.json` (`sa-county-waves/1.2`, `wave_size: 20`)، `tools/wp-agent/county_waves.py`، `tools/wp-agent/wave_report.py`، `.github/workflows/county-wave-release.yml` و `docs/live-site/county-rewrite-waves.md`.
+
+---
+
 # وضعیت فوری — ۲۰۲۶-۱۲-۰۴ — قالب `2.43.1` و استقلال `/city/bushehr/` (`201`) + پیوند دوطرفه با `bushehr-county` (`211`)
 
 - **بوشهر (`ID=201`) طبق تصمیم `#30` مستقل و زنده شد (`200`, `index, follow`):** در نسخهٔ `2.43.1` قالب فرزند (`data/redirects.php` + `tests/test-seo-cleanup-v240.php`) ریدایرکت ۳۰۱ `/city/bushehr/ → /city/bushehr-county/` که در `v2.40.0` افزوده شده بود برداشته شد و در `bushehr-county` (`ID=211`) نیز پیوند متقابل به `/city/bushehr/` افزوده شد. پس از PR #365 (`c53a4fd`)، `release-child-theme` (`47345513525`) و `Build gates` (`47345513553`), اجرای `wp-agent.yml` شمارهٔ `47346347032` (`tools/wp-agent/jobs/20261204-theme-2.43.1-bushehr.json`, نتیجه در `tools/wp-agent/results/20261204-theme-2.43.1-bushehr.json`, کمیت `fddf6db`) قالب را به `2.43.1` ارتقا داد، `bushehr-county` (`211`, پشتیبان `7269`) را به‌روز و کل کش را پاک کرد:

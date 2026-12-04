@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""گزارش یک موج ده‌تایی — تیک مقالات تحویل‌شده + شمار انجام‌شده/مانده (دستور مالک ۲ آذر ۱۴۰۵).
+"""گزارش یک موج شهرستان — تیک مقالات تحویل‌شده + شمار انجام‌شده/مانده (موج‌های ۲۰عددی).
 
 «وقتی خود ایجنت فایل زیپ را تحویل داد، توی گزارش تیک مقالات را بزن، و هر بار تعداد
 انجام‌شده‌ها با مانده‌ها را گزارش بده.»
@@ -13,7 +13,7 @@
   stdout                                              — خلاصه + لینک‌های دانلود Release
 
 Usage:
-    python3 tools/wp-agent/wave_report.py --wave w01 [--allow-partial]
+    python3 tools/wp-agent/wave_report.py --wave w20 [--allow-partial]
 """
 from __future__ import annotations
 
@@ -81,12 +81,14 @@ def build(wave: str, allow_partial: bool) -> tuple[Path, list[str], bool]:
         rows.append({**c, 'zip': zp.exists(), 'ok': ok, 'info': info or {}, 'url': zip_url(wave, c['slug'])})
     got = [r for r in rows if r['ok']]
     delivered_all = {p.stem for p in ZIPS_ROOT.glob('*/*.zip')}
+    delivered_all |= {c['slug'] for x in data['waves'] for c in x['counties'] if c.get('delivered')}
+    delivered_all |= {r['slug'] for r in got}
     done_total = sum(1 for x in data['waves'] for c in x['counties'] if c['slug'] in delivered_all)
     total = data['total']
-    first, last = w['counties'][0]['rank'], w['counties'][-1]['rank']
+    ranks = [c['rank'] for c in w['counties']]
 
     L = []
-    L.append(f"# گزارش موج {fa(int(wave[1:]))} (`{wave}`) — رتبه‌های {fa(first)}–{fa(last)} · {date.today().isoformat()}")
+    L.append(f"# گزارش موج {fa(int(wave[1:]))} (`{wave}`) — {fa(len(rows))} شهرستان (رتبه‌های جمعیت {fa(min(ranks))}–{fa(max(ranks))}) · {date.today().isoformat()}")
     L.append('')
     L.append(f"**تحویل این موج: {fa(len(got))} از {fa(len(rows))}** · **کل: انجام‌شده {fa(done_total)} از {fa(total)} · مانده {fa(total - done_total)}**")
     L.append('')
