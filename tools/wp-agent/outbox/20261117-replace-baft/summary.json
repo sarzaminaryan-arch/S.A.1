@@ -1,0 +1,20 @@
+[
+ {
+  "id": 497,
+  "slug": "baft",
+  "words_after": 1537,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
