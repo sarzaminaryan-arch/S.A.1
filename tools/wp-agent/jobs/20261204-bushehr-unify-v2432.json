@@ -1,0 +1,77 @@
+{
+  "note": "دستور صریح مالک (۱۴ آذر ۱۴۰۵): یکپارچه‌سازی شهرستان بوشهر روی نامک تمیز /city/bushehr/ (ID=201، عنوان «شهرستان بوشهر»)، ارتقای قالب فرزند به 2.43.2 (ریدایرکت ۳۰۱ /city/bushehr-county/ و /city/bushehr-city/ به /city/bushehr/)، به‌روزرسانی پیوند داخلی دشتستان (ID=212) و انتقال نوشتهٔ تکراری /city/bushehr-county/ (ID=211) به زباله‌دان وردپرس.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "theme-update",
+      "version": "2.43.2",
+      "expected_version": "2.43.2",
+      "wait_for_release": 360,
+      "owner_approved_theme_update": true,
+      "allow_without_backup": true,
+      "probe": [
+        "/",
+        "/city/bushehr/"
+      ],
+      "rollback_to": "2.43.1"
+    },
+    {
+      "cmd": "update",
+      "id": 201,
+      "expected_slug": "bushehr",
+      "title": "شهرستان بوشهر",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bushehr/bushehr-201.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bushehr/bushehr-201.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "دستور مالک ۱۴ آذر ۱۴۰۵: یکپارچه‌سازی شهرستان بوشهر روی /city/bushehr/ (ID=201) با عنوان رسمی شهرستان بوشهر و متای کامل",
+      "excerpt": "راهنمای جامع شهرستان بوشهر: جمعیت ۲۹۸٬۵۹۴ نفر، بافت تاریخی ۳۸ هکتاری دهدشتی و کوتی، عمارت طاهری و امیریه، موزه دریانوردی، قلیه‌ماهی و فصل سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 212,
+      "expected_slug": "dashtestan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-dashtestan/dashtestan-212.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-dashtestan/dashtestan-212.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "دستور مالک ۱۴ آذر ۱۴۰۵: اصلاح پیوند داخلی دشتستان از /city/bushehr-county/ به نامک یکپارچه /city/bushehr/",
+      "excerpt": "راهنمای کامل شهرستان دشتستان و برازجان: کاروانسرای مشیرالملک، کاخ‌های هخامنشی بردک‌سیاه و چرخاب، نخلستان‌های کبکاب آب‌پخش و مسیر شیراز–بوشهر."
+    },
+    {
+      "cmd": "trash",
+      "id": 211,
+      "owner_approved_trash": true,
+      "reason": "دستور صریح مالک ۱۴ آذر ۱۴۰۵: حذف دوگانگی بوشهر و انتقال نوشتهٔ تکراری /city/bushehr-county/ (ID=211) به زباله‌دان پس از فعال‌سازی ریدایرکت ۳۰۱ به /city/bushehr/"
+    },
+    {
+      "cmd": "cache-purge",
+      "all": true
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/bushehr/",
+        "/city/bushehr-county/",
+        "/city/bushehr-city/",
+        "/city/dashtestan/",
+        "/province/bushehr/",
+        "/tarin-ha/",
+        "/dashboard/",
+        "/"
+      ]
+    },
+    {
+      "cmd": "index-gate",
+      "only": "noindex"
+    }
+  ]
+}

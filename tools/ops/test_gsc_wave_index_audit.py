@@ -20,7 +20,7 @@ class GscWaveIndexAuditTests(unittest.TestCase):
         urls = {x["url"] for x in items}
         self.assertIn("https://sarzaminaryan.ir/city/tehran/", urls)
         self.assertIn("https://sarzaminaryan.ir/city/isfahan-city/", urls)
-        self.assertIn("https://sarzaminaryan.ir/city/bushehr-county/", urls)
+        self.assertIn("https://sarzaminaryan.ir/city/bushehr/", urls)
         self.assertIn("https://sarzaminaryan.ir/city/saveh/", urls)
 
     def test_audit_handles_zip_csv_and_inspection_json(self):

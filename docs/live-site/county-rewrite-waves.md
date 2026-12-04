@@ -26,7 +26,7 @@
 | ایلام | ایلام | `ilam` | `ilam-city` | `ilam-city` |
 | سمنان | سمنان | `semnan` | `semnan-city` | `semnan-city` |
 | اصفهان | اصفهان | `isfahan-city` | `isfahan-city` | `isfahan-city` |
-| بوشهر | بوشهر | `bushehr-county` | `bushehr-county` | `bushehr-county (پست شهر بوشهر: bushehr جداست)` |
+| بوشهر | بوشهر | `bushehr` | `bushehr-county` | `bushehr (ID=201، تنها صفحهٔ کانونی شهرستان؛ bushehr-county با ۳۰۱ به آن می‌رود)` |
 
 ## موج ۱ (`w01`) — ۱۰ شهرستان (رتبه‌های جمعیت ۱–۱۰) · ✅ ۱۰/۱۰
 
@@ -68,7 +68,7 @@
 | ✅ | ۲۴ | گرگان | `gorgan` | گلستان | ۴۸۰۵۴۱ | ★ | منتشرشده (مسیر A) |
 | ✅ | ۲۵ | بجنورد | `bojnord` | خراسان شمالی | ۳۲۴۰۸۳ | ★ | منتشرشده (مسیر A) |
 | ✅ | ۲۶ | شهرکرد | `sharekurd` | چهارمحال و بختیاری | ۳۱۵۹۸۰ | ★ | منتشرشده (مسیر A) |
-| ✅ | ۲۷ | بوشهر | `bushehr-county` | بوشهر | ۲۹۸۵۹۴ | ★ | منتشرشده (مسیر A) |
+| ✅ | ۲۷ | بوشهر | `bushehr` · رجیستری: `bushehr-county` | بوشهر | ۲۹۸۵۹۴ | ★ | منتشرشده (مسیر A) |
 | ✅ | ۲۸ | بیرجند | `birjand` | خراسان جنوبی | ۲۶۱۳۲۴ | ★ | منتشرشده (مسیر A) |
 | ✅ | ۲۹ | ایلام | `ilam` · رجیستری: `ilam-city` | ایلام | ۲۳۵۱۴۴ | ★ | منتشرشده (مسیر A) |
 | ✅ | ۳۰ | سمنان | `semnan` · رجیستری: `semnan-city` | سمنان | ۱۹۶۵۲۱ | ★ | منتشرشده (مسیر A) |
@@ -322,26 +322,26 @@
 
 | ✅ | رتبه | شهرستان | اسلاگ | استان | جمعیت ۱۳۹۵ | مرکز استان | ZIP |
 |---|---:|---|---|---|---:|:---:|---|
-| ✅ | ۱۲۱ | ابهر | `abhar` | زنجان | ۱۵۱۵۲۸ |  | [abhar.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/abhar.zip) |
-| ✅ | ۱۲۷ | دلفان | `delfan` | لرستان | ۱۴۳۹۷۳ |  | [delfan.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/delfan.zip) |
-| ✅ | ۱۲۸ | نیک‌شهر | `nik-shahr` | سیستان و بلوچستان | ۱۴۱۸۹۴ |  | [nik-shahr.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/nik-shahr.zip) |
-| ✅ | ۱۳۵ | نوشهر | `nowshahr` | مازندران | ۱۳۸۹۱۳ |  | [nowshahr.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/nowshahr.zip) |
-| ✅ | ۱۳۹ | الیگودرز | `aligudarz` | لرستان | ۱۳۷۵۳۴ |  | [aligudarz.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/aligudarz.zip) |
-| ✅ | ۱۴۱ | بابلسر | `babolsar` | مازندران | ۱۳۵۱۹۱ |  | [babolsar.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/babolsar.zip) |
-| ✅ | ۱۵۰ | رودان | `rudan` | هرمزگان | ۱۲۴۵۲۲ |  | [rudan.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/rudan.zip) |
-| ✅ | ۱۵۳ | بروجن | `borujen` | چهارمحال و بختیاری | ۱۲۲۴۸۳ |  | [borujen.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/borujen.zip) |
-| ✅ | ۱۵۵ | نور | `nur` | مازندران | ۱۲۱۵۳۱ |  | [nur.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/nur.zip) |
-| ✅ | ۱۵۸ | نکا | `neka` | مازندران | ۱۱۹۵۱۱ |  | [neka.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/neka.zip) |
-| ✅ | ۱۵۹ | بهار | `bahar` | همدان | ۱۱۹۰۸۲ |  | [bahar.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/bahar.zip) |
-| ✅ | ۱۶۳ | ممسنی | `mamasani` | فارس | ۱۱۷۵۲۷ |  | [mamasani.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/mamasani.zip) |
-| ✅ | ۱۶۵ | چالوس | `chalus` | مازندران | ۱۱۶۵۴۲ |  | [chalus.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/chalus.zip) |
-| ✅ | ۱۶۹ | نی‌ریز | `neyriz` | فارس | ۱۱۳۲۹۱ |  | [neyriz.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/neyriz.zip) |
-| ✅ | ۱۷۹ | خمین | `khomeyn` | مرکزی | ۱۰۵۰۱۷ |  | [khomeyn.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/khomeyn.zip) |
-| ✅ | ۱۸۲ | کامیاران | `kamyaran` | کردستان | ۱۰۲۸۵۶ |  | [kamyaran.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/kamyaran.zip) |
-| ✅ | ۱۸۹ | میبد | `meybod` | یزد | ۹۹۷۲۷ |  | [meybod.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/meybod.zip) |
-| ✅ | ۱۹۵ | آزادشهر | `azadshahr` | گلستان | ۹۶۸۰۳ |  | [azadshahr.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/azadshahr.zip) |
-| ✅ | ۱۹۸ | فارسان | `farsan` | چهارمحال و بختیاری | ۹۵۲۸۶ |  | [farsan.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/farsan.zip) |
-| ✅ | ۲۰۱ | رودبار | `rudbar` | گیلان | ۹۴۷۲۰ |  | [rudbar.zip](https://github.com/sarzaminaryan-arch/S.A.1/releases/download/county-wave-w20/rudbar.zip) |
+| ✅ | ۱۲۱ | ابهر | `abhar` | زنجان | ۱۵۱۵۲۸ |  | منتشرشده (مسیر A) |
+| ✅ | ۱۲۷ | دلفان | `delfan` | لرستان | ۱۴۳۹۷۳ |  | منتشرشده (مسیر A) |
+| ✅ | ۱۲۸ | نیک‌شهر | `nik-shahr` | سیستان و بلوچستان | ۱۴۱۸۹۴ |  | منتشرشده (مسیر A) |
+| ✅ | ۱۳۵ | نوشهر | `nowshahr` | مازندران | ۱۳۸۹۱۳ |  | منتشرشده (مسیر A) |
+| ✅ | ۱۳۹ | الیگودرز | `aligudarz` | لرستان | ۱۳۷۵۳۴ |  | منتشرشده (مسیر A) |
+| ✅ | ۱۴۱ | بابلسر | `babolsar` | مازندران | ۱۳۵۱۹۱ |  | منتشرشده (مسیر A) |
+| ✅ | ۱۵۰ | رودان | `rudan` | هرمزگان | ۱۲۴۵۲۲ |  | منتشرشده (مسیر A) |
+| ✅ | ۱۵۳ | بروجن | `borujen` | چهارمحال و بختیاری | ۱۲۲۴۸۳ |  | منتشرشده (مسیر A) |
+| ✅ | ۱۵۵ | نور | `nur` | مازندران | ۱۲۱۵۳۱ |  | منتشرشده (مسیر A) |
+| ✅ | ۱۵۸ | نکا | `neka` | مازندران | ۱۱۹۵۱۱ |  | منتشرشده (مسیر A) |
+| ✅ | ۱۵۹ | بهار | `bahar` | همدان | ۱۱۹۰۸۲ |  | منتشرشده (مسیر A) |
+| ✅ | ۱۶۳ | ممسنی | `mamasani` | فارس | ۱۱۷۵۲۷ |  | منتشرشده (مسیر A) |
+| ✅ | ۱۶۵ | چالوس | `chalus` | مازندران | ۱۱۶۵۴۲ |  | منتشرشده (مسیر A) |
+| ✅ | ۱۶۹ | نی‌ریز | `neyriz` | فارس | ۱۱۳۲۹۱ |  | منتشرشده (مسیر A) |
+| ✅ | ۱۷۹ | خمین | `khomeyn` | مرکزی | ۱۰۵۰۱۷ |  | منتشرشده (مسیر A) |
+| ✅ | ۱۸۲ | کامیاران | `kamyaran` | کردستان | ۱۰۲۸۵۶ |  | منتشرشده (مسیر A) |
+| ✅ | ۱۸۹ | میبد | `meybod` | یزد | ۹۹۷۲۷ |  | منتشرشده (مسیر A) |
+| ✅ | ۱۹۵ | آزادشهر | `azadshahr` | گلستان | ۹۶۸۰۳ |  | منتشرشده (مسیر A) |
+| ✅ | ۱۹۸ | فارسان | `farsan` | چهارمحال و بختیاری | ۹۵۲۸۶ |  | منتشرشده (مسیر A) |
+| ✅ | ۲۰۱ | رودبار | `rudbar` | گیلان | ۹۴۷۲۰ |  | منتشرشده (مسیر A) |
 
 ## موج ۲۱ (`w21`) — ۲۰ شهرستان (رتبه‌های جمعیت ۲۰۲–۳۱۵) · ✅ ۰/۲۰
 

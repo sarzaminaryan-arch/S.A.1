@@ -140,6 +140,8 @@ def main() -> int:
     expect(run(GOOD, {**GOOD_META, 'lat': '48.1'}), 'متا', 'lat/lng', 'coordinates outside Iran are returned')
     expect(run(GOOD, {k: v for k, v in GOOD_META.items() if k != 'sa_seo_description'}), 'متا', 'sa_seo_description', 'a missing SEO description is returned')
     expect(f.run(f.Page('new-slug-xyz', NAME, GOOD, dict(GOOD_META)), live_slugs={SLUG}), 'اسلاگ', 'new-slug-xyz', 'a slug outside the county list is returned')
+    expect(f.run(f.Page('bushehr-county', NAME, GOOD, dict(GOOD_META)), live_slugs={'bushehr', 'bushehr-county'}), 'اسلاگ', '-county', 'a live slug with -county suffix is rejected even if present in live export')
+    expect(run(GOOD, {**GOOD_META, 'sa_seo_title': 'شهر بوشهر؛ راهنمای سفر'}), 'متا', 'شهرستان', 'a city-vs-county split title starting with «شهر » is rejected')
     # modern is free: 2,000 words is never a problem, and the NOTE says so
     big = run(re.sub(r'(sa:sec:modern -->.*?<h2>.*?</h2><p>).*?(</p>)', lambda m: m.group(1) + filler(2000) + m.group(2), GOOD, count=1, flags=re.S))
     assert not [x for x in big if x.level == 'FAIL' and x.check == 'کف واژه' and x.where == 'بخش modern'], big

@@ -364,7 +364,13 @@ def county_slugs() -> set:
                            COUNTIES_FILE.read_text(encoding="utf-8")))
     aliases = set()
     for slug in slugs:
-        aliases.add(slug[:-5] if slug.endswith("-city") else slug + "-city")
+        if slug.endswith("-city"):
+            aliases.add(slug[:-5])
+        elif slug.endswith("-county"):
+            aliases.add(slug[:-7])
+        else:
+            aliases.add(slug + "-city")
+            aliases.add(slug + "-county")
     return slugs | aliases
 
 

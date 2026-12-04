@@ -156,8 +156,17 @@ function sa_city_cleanup_twin( $slug ) {
 	if ( isset( $index[ $slug . '-city' ] ) ) {
 		return array( 'slug' => $slug . '-city', 'name' => $index[ $slug . '-city' ], 'via' => 'city-suffix' );
 	}
+	if ( isset( $index[ $slug . '-county' ] ) ) {
+		return array( 'slug' => $slug . '-county', 'name' => $index[ $slug . '-county' ], 'via' => 'city-suffix' );
+	}
 	if ( '-city' === substr( $slug, -5 ) ) {
 		$bare = substr( $slug, 0, -5 );
+		if ( isset( $index[ $bare ] ) ) {
+			return array( 'slug' => $bare, 'name' => $index[ $bare ], 'via' => 'city-suffix' );
+		}
+	}
+	if ( '-county' === substr( $slug, -7 ) ) {
+		$bare = substr( $slug, 0, -7 );
 		if ( isset( $index[ $bare ] ) ) {
 			return array( 'slug' => $bare, 'name' => $index[ $bare ], 'via' => 'city-suffix' );
 		}

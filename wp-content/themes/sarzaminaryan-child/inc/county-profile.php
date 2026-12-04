@@ -103,6 +103,9 @@ function sa_county_profile_province_post( $post_id ) {
 			if ( $city && 'city' === $city->post_type ) {
 				$slug = $city->post_name;
 				$reg  = sa_county( '-city' === substr( $slug, -5 ) ? substr( $slug, 0, -5 ) : $slug . '-city' );
+				if ( ! $reg ) {
+					$reg = sa_county( '-county' === substr( $slug, -7 ) ? substr( $slug, 0, -7 ) : $slug . '-county' );
+				}
 			}
 		}
 		if ( $reg && ! empty( $reg['province'] ) ) {
@@ -344,6 +347,7 @@ function sa_county_profile_slug_candidates( $post_id ) {
 	if ( '' !== $slug ) {
 		$keys[] = $slug;
 		$keys[] = ( '-city' === substr( $slug, -5 ) ) ? substr( $slug, 0, -5 ) : $slug . '-city';
+		$keys[] = ( '-county' === substr( $slug, -7 ) ) ? substr( $slug, 0, -7 ) : $slug . '-county';
 	}
 	if ( function_exists( 'sa_county_of_post' ) ) {
 		$reg = sa_county_of_post( $post_id );
