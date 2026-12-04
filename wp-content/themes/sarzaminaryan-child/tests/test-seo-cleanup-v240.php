@@ -15,7 +15,8 @@
  *   4. Contribution links never emit `<a href="/city-contrib/?city=...">` in templates
  *      and pass the place cleanly through `data-sa-contrib-go` / `sessionStorage`.
  *   5. Redirect map has zero chains, resolves `/policy/`, `/blog/`, plural archives,
- *      `/city/bushehr*` -> `/city/bushehr-county/`, and `/attraction-type/natural/` -> `nature`.
+ *      `/city/bushehr-city/` -> `/city/bushehr-county/` (keeping `/city/bushehr/` independent per #30),
+ *      and `/attraction-type/natural/` -> `nature`.
  *   6. One-time DB cleanup `sa_seo_cleanup_v240()` is registered and leaves `/dashboard/`
  *      and county articles untouched.
  *
@@ -191,7 +192,7 @@ foreach ( $map as $src => $dst ) {
 sa_v240_assert( '/editorial-policy/' === sa_redirect_target_for_path( '/policy/' ), 'redirects: /policy/ -> /editorial-policy/' );
 sa_v240_assert( '/travel-guide/' === sa_redirect_target_for_path( '/blog/' ), 'redirects: /blog/ -> /travel-guide/' );
 sa_v240_assert( '/province/' === sa_redirect_target_for_path( '/provinces/' ), 'redirects: /provinces/ -> /province/' );
-sa_v240_assert( '/city/bushehr-county/' === sa_redirect_target_for_path( '/city/bushehr/' ), 'redirects: /city/bushehr/ -> /city/bushehr-county/' );
+sa_v240_assert( false === sa_redirect_target_for_path( '/city/bushehr/' ), 'redirects: /city/bushehr/ stays independent (no redirect to bushehr-county)' );
 sa_v240_assert( '/city/bushehr-county/' === sa_redirect_target_for_path( '/city/bushehr-city/' ), 'redirects: /city/bushehr-city/ -> /city/bushehr-county/' );
 sa_v240_assert( '/attraction-type/nature/' === sa_redirect_target_for_path( '/attraction-type/natural/' ), 'redirects: /attraction-type/natural/ -> /attraction-type/nature/' );
 sa_v240_assert( '/travel-guide/cpr-complete-guide/' === sa_redirect_target_for_path( '/cpr-complete-guide-2/' ), 'redirects: /cpr-complete-guide-2/ goes directly to /travel-guide/cpr-complete-guide/' );
