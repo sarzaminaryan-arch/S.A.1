@@ -1,0 +1,20 @@
+[
+ {
+  "id": 1304,
+  "slug": "khalilabad",
+  "words_after": 1539,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

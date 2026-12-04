@@ -1,0 +1,20 @@
+[
+ {
+  "id": 170,
+  "slug": "fereydan",
+  "words_after": 1469,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

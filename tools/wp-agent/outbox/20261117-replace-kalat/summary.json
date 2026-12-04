@@ -1,0 +1,20 @@
+[
+ {
+  "id": 1319,
+  "slug": "kalat",
+  "words_after": 1472,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

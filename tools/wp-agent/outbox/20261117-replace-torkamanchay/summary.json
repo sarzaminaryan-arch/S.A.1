@@ -1,0 +1,20 @@
+[
+ {
+  "id": 1299,
+  "slug": "torkamanchay",
+  "words_after": 1493,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

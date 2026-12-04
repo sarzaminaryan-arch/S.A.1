@@ -1,0 +1,20 @@
+[
+ {
+  "id": 244,
+  "slug": "nehbandan",
+  "words_after": 1575,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
