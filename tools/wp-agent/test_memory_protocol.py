@@ -156,6 +156,36 @@ class MemoryAndClusterRoadmapTests(unittest.TestCase):
         self.assertEqual(sum(c["branch_count"] for c in data["clusters"]), 239)
         self.assertEqual(len(data["clusters"]), 100)
 
+    def test_county_waves_20_per_wave_and_discovered_in_first_5_waves(self):
+        waves_data = json.loads((ROOT / "tools/wp-agent/data/county-waves.json").read_text(encoding="utf-8"))
+        self.assertEqual(waves_data["total"], 483)
+        self.assertEqual(waves_data["delivered"], 195)
+        self.assertEqual(waves_data["remaining"], 288)
+        self.assertEqual(waves_data["wave_size"], 20)
+
+        waves = waves_data["waves"]
+        flat = [c for w in waves for c in w["counties"]]
+        self.assertEqual(len(flat), 483)
+        self.assertEqual(len({c["slug"] for c in flat}), 483)
+
+        by_id = {w["id"]: w for w in waves}
+        for i in range(20, 34):
+            wid = f"w{i:02d}"
+            self.assertEqual(len(by_id[wid]["counties"]), 20, wid)
+        self.assertEqual(len(by_id["w34"]["counties"]), 8)
+
+        first_four_slugs = {
+            c["slug"]
+            for wid in ("w20", "w21", "w22", "w23")
+            for c in by_id[wid]["counties"]
+        }
+        discovered_band3 = {
+            "saman", "rudbar", "fuman", "rudan", "sarpol-e-zahab",
+            "kamyaran", "abarkuh", "taft", "mehriz", "meybod",
+            "bahmai", "fahraj",
+        }
+        self.assertTrue(discovered_band3.issubset(first_four_slugs))
+
 
 if __name__ == "__main__":
     unittest.main()

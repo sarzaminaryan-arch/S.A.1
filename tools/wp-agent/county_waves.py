@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""صفٔ بازنویسی شهرستان‌ها به «موج‌های ده‌تایی» — از شهرهای بزرگ و معروف به پایین (دستور مالک ۲ آذر ۱۴۰۵).
+"""صفٔ بازنویسی شهرستان‌ها — موج‌های بیست‌عددی برای ادامهٔ صف (دستور مالک ۱۴ آذر ۱۴۰۵).
 
-«بازنویسی را از شهرهای بزرگ و معروف به پایین لیست کن، و هر بار یک موج ده‌تایی را اصلاح کن
-و لینک دانلود گیت‌هاب ده‌تا را با هم بفرست؛ در گزارش تیک مقالات را بزن و هر بار تعداد
-انجام‌شده و مانده را بگو.»
+«موج‌ها را بیست‌عددی کن، هر بار ۲۰ مقاله را تمپلیت منتخب می‌کنی... و ترجیحاً ۹۲ موردی
+که گفتی و فاز ۲ هستند، توی پنج موج تمام بشوند.»
 
 قاعدهٔ اسلاگ (تصمیم مالک ۳ آذر ۱۴۰۵):
   - شناسهٔ اصلی (کلید صف، نام ZIP، manifest، لینک دانلود) = اسلاگِ زنده (`post_name` از خروجی زنده).
@@ -11,13 +10,15 @@
   - تطبیق خروجی زنده ↔ `counties.php` با نام نرمال‌شده انجام می‌شود؛ در نبود خروجی زنده،
     `registry_slug` به‌عنوان پیش‌فرض و NOTE «اسلاگ زنده تأیید نشده» ثبت می‌شود.
 
-ترتیب (شفاف و بازتولیدشدنی):
-  ردهٔ الف) ۳۱ مرکز استان (شهرهای «معروف») به ترتیب جمعیت رسمی ۱۳۹۵؛
-  ردهٔ ب) بقیهٔ شهرستان‌ها به ترتیب جمعیت رسمی ۱۳۹۵ (سرشماری مرکز آمار، تجمیع سطح شهرستان)؛
-  ردهٔ ج) شهرستان‌های تازه‌تأسیس که در سرشماری ۱۳۹۵ ردیف سطح شهرستان ندارند (بدون عدد)، به ترتیب استان و نام.
-هر ۱۰ شهرستان = یک موج (w01 … w49).
+وضعیت کنونی صف (`sa-county-waves/1.2`):
+  - `w01`–`w18` (۱۸۰ شهرستان، ده‌تایی تحویل‌شده) + `w19` (۱۵ شهرستان: ۱۰ شهر `w19` + ۵ شهر پایانی فاز ۱
+    از بستهٔ `noindex-13`، جمعاً ۱۹۵ شهرستان تحویل‌شده روی سایت زنده).
+  - `w20`–`w34` (۲۸۸ شهرستان باقی‌مانده در موج‌های بیست‌عددی: `w20`–`w23` شامل تمام ۷۱ شهرستان باقی‌مانده از سطل
+    GSC `Discovered – currently not indexed` و ۹ شهرستان باقی‌ماندهٔ `second-100`؛ `w24` شامل ۲۰ شهرستان پرجمعیت بعدی؛
+    `w25`–`w34` بقیه بر اساس جمعیت ۱۳۹۵ و تازه‌تأسیس‌ها؛ آخرین موج `w34` شامل ۸ شهرستان).
 
-اجرای دوباره (بی‌خطر): python3 tools/wp-agent/county_waves.py [--live google_drive/live-articles-*.json]
+اجرای دوباره (بازتولید جدول Markdown از JSON): python3 tools/wp-agent/county_waves.py
+بازسازی کامل از سرشماری (فقط در نیاز خاص): python3 tools/wp-agent/county_waves.py --rebuild-from-census
 """
 from __future__ import annotations
 
@@ -34,7 +35,7 @@ CENSUS = ROOT / 'tools/wp-agent/data/county-population-1395.csv'
 WAVES_JSON = ROOT / 'tools/wp-agent/data/county-waves.json'
 WAVES_MD = ROOT / 'docs/live-site/county-rewrite-waves.md'
 ZIPS_ROOT = ROOT / 'tools/wp-agent/outbox/zips'
-WAVE_SIZE = 10
+WAVE_SIZE = 20
 
 # نام‌هایی که در سرشماری ۱۳۹۵ جور دیگری نوشته شده‌اند (نام رجیستری → نام سرشماری، در همان استان).
 ALIASES = {
@@ -253,12 +254,16 @@ def build(live_path: Path | None = None) -> dict:
     return out
 
 
-def delivered_slugs() -> set[str]:
+def delivered_slugs(data: dict | None = None) -> set[str]:
     out: set[str] = set()
-    if not ZIPS_ROOT.is_dir():
-        return out
-    for z in ZIPS_ROOT.glob('*/*.zip'):
-        out.add(z.stem)
+    if data:
+        for w in data.get('waves', []):
+            for c in w.get('counties', []):
+                if c.get('delivered'):
+                    out.add(c['slug'])
+    if ZIPS_ROOT.is_dir():
+        for z in ZIPS_ROOT.glob('*/*.zip'):
+            out.add(z.stem)
     return out
 
 
@@ -274,23 +279,22 @@ REPO = 'sarzaminaryan-arch/S.A.1'
 
 
 def render_md(data: dict) -> str:
-    delivered = delivered_slugs()
+    delivered = delivered_slugs(data)
     n = data['total']
-    done = data['delivered']
+    done = sum(1 for w in data['waves'] for c in w['counties'] if c['slug'] in delivered)
     L = []
-    L.append('# صفٔ بازنویسی شهرستان‌ها — موج‌های ده‌تایی، از بزرگ و معروف به پایین')
+    L.append('# صفٔ بازنویسی شهرستان‌ها — موج‌های بیست‌عددی (اولویت‌بندی‌شده برای GSC و جمعیت)')
     L.append('')
     L.append(f'> **به‌روزرسانی:** {data["generated"]} · **انجام‌شده {fa(done)} از {fa(n)} · مانده {fa(n - done)}** · '
-             f'{fa(len(data["waves"]))} موج ده‌تایی (آخرین موج {fa(n - (len(data["waves"]) - 1) * WAVE_SIZE)} تا).')
+             f'{fa(len(data["waves"]))} موج (`w01`–`w19` تاریخچهٔ تحویل‌شده: ۱۹۵ شهر · `w20`–`w34` موج‌های بیست‌عددی پیشِ رو: ۲۸۸ شهر، آخرین موج ۸ تا).')
     if data.get('note'):
         L.append(f'> **توجه:** {data["note"]}.')
     L.append('')
-    L.append('**ترتیب (دستور مالک ۲ آذر ۱۴۰۵):** ' + data['rule'] + '.')
+    L.append('**ترتیب (دستور مالک ۱۴ آذر ۱۴۰۵):** ' + data['rule'] + '.')
     L.append('')
     L.append('**معیار:** جمعیت رسمی سرشماری ۱۳۹۵ (مرکز آمار؛ فقط برای ترتیب، نه برای متن مقاله). ')
-    L.append('✅ = مقاله با تمپلیت منتخب بازنویسی شده، فیلتر رباتیک PASS گرفته و ZIP آمادهٔ ورود در '
-             '`tools/wp-agent/outbox/zips/<موج>/<slug>.zip` هست؛ ⬜ = مانده. '
-             'هر موج با گردش‌کار `County wave release` یک Release گیت‌هاب می‌گیرد (`county-wave-<موج>`) با ۱۰ ZIP + `REPORT.md`.')
+    L.append('✅ = مقاله با تمپلیت منتخب بازنویسی شده، فیلتر رباتیک PASS گرفته و منتشر/تحویل شده است؛ ⬜ = مانده. '
+             'هر موج با گردش‌کار `County wave release` یک Release گیت‌هاب می‌گیرد (`county-wave-<موج>`) با ۲۰ ZIP + `REPORT.md`.')
     L.append('')
     L.append('**قاعدهٔ اسلاگ (تصمیم مالک ۳ آذر ۱۴۰۵):** شناسهٔ اصلی = **اسلاگِ زنده** (`post_name` در سایت زنده؛ کلید صف، نام ZIP، manifest و لینک دانلود). '
              '`registry_slug` (`data/counties.php`) دست نمی‌خورد و فقط همراه می‌آید؛ تطبیق خروجی زنده و رجیستری با نام نرمال‌شده انجام می‌شود.')
@@ -311,9 +315,9 @@ def render_md(data: dict) -> str:
         L.append(f'| {cname} | {prov} | `{live_s}` | `{reg_s}` | `{sa_s}` |')
     L.append('')
     for w in data['waves']:
-        first, last = w['counties'][0]['rank'], w['counties'][-1]['rank']
+        ranks = [c['rank'] for c in w['counties']]
         got = sum(1 for c in w['counties'] if c['slug'] in delivered)
-        L.append(f"## موج {fa(int(w['id'][1:]))} (`{w['id']}`) — رتبه‌های {fa(first)}–{fa(last)} · ✅ {fa(got)}/{fa(len(w['counties']))}")
+        L.append(f"## موج {fa(int(w['id'][1:]))} (`{w['id']}`) — {fa(len(w['counties']))} شهرستان (رتبه‌های جمعیت {fa(min(ranks))}–{fa(max(ranks))}) · ✅ {fa(got)}/{fa(len(w['counties']))}")
         L.append('')
         L.append('| ✅ | رتبه | شهرستان | اسلاگ | استان | جمعیت ۱۳۹۵ | مرکز استان | ZIP |')
         L.append('|---|---:|---|---|---|---:|:---:|---|')
@@ -324,13 +328,14 @@ def render_md(data: dict) -> str:
                 pop += ' (مشترک)'
             reg = c.get('registry_slug') or c['slug']
             slug_cell = f"`{c['slug']}`" if reg == c['slug'] else f"`{c['slug']}` · رجیستری: `{reg}`"
-            link = f"[{c['slug']}.zip]({zip_url(w['id'], c['slug'])})" if ok else '—'
+            has_zip = (ZIPS_ROOT / w['id'] / f"{c['slug']}.zip").is_file()
+            link = f"[{c['slug']}.zip]({zip_url(w['id'], c['slug'])})" if has_zip else ('منتشرشده (مسیر A)' if ok else '—')
             L.append(f"| {'✅' if ok else '⬜'} | {fa(c['rank'])} | {c['name']} | {slug_cell} | {c['province']} | {pop} | {'★' if c['center'] else ''} | {link} |")
         L.append('')
     L.append('---')
     L.append('')
-    L.append('بازتولید: `python3 tools/wp-agent/county_waves.py` · گزارش یک موج: `python3 tools/wp-agent/wave_report.py --wave w01` · '
-             'انتشار: Actions → «County wave release» → `wave=w01`.')
+    L.append('بازتولید: `python3 tools/wp-agent/county_waves.py` · گزارش یک موج: `python3 tools/wp-agent/wave_report.py --wave w20` · '
+             'انتشار: Actions → «County wave release» → `wave=w20`.')
     L.append('')
     return '\n'.join(L)
 
@@ -338,11 +343,15 @@ def render_md(data: dict) -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--live', help='مسیر خروجی زندهٔ سایت (google_drive/live-articles-*.json)')
+    ap.add_argument('--rebuild-from-census', action='store_true', help='بازسازی کامل JSON از سرشماری خام (ترتیب سفارشی موج‌ها را بازنویسی می‌کند)')
     args = ap.parse_args(argv)
-    live_path = latest_live_export(args.live)
-    data = build(live_path)
-    WAVES_JSON.parent.mkdir(parents=True, exist_ok=True)
-    WAVES_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    if args.rebuild_from_census or not WAVES_JSON.is_file():
+        live_path = latest_live_export(args.live)
+        data = build(live_path)
+        WAVES_JSON.parent.mkdir(parents=True, exist_ok=True)
+        WAVES_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    else:
+        data = json.loads(WAVES_JSON.read_text(encoding='utf-8'))
     WAVES_MD.write_text(render_md(data), encoding='utf-8')
     note = f' · NOTE: {data["note"]}' if data.get('note') else ''
     print(f'{data["total"]} counties · {len(data["waves"])} waves · delivered {data["delivered"]} · remaining {data["remaining"]}{note} → {WAVES_JSON.relative_to(ROOT)}, {WAVES_MD.relative_to(ROOT)}')

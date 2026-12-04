@@ -1,3 +1,15 @@
+# وضعیت فوری — ۲۰۲۶-۱۲-۰۴ — بازچینی صف فاز ۲ به موج‌های بیست‌عددی (`w20`–`w34`؛ اولویت `Discovered` در ۵ موج اول)
+
+- **دستور مالک (۲۰۲۶-۱۲-۰۴):** موج‌های باقی‌مانده از تمپلیت منتخب شهرستان به **موج‌های ۲۰عددی** تغییر یافتند و موارد فاز ۲ِ `Discovered – currently not indexed` در **۴ تا ۵ موج اول** متمرکز شدند:
+  - **تحویل‌شده (`w01`–`w19`):** **۱۹۵ از ۴۸۳** شهرستان (`w01`–`w18` ده‌تایی = `۱۸۰` + `w19` پانزده‌تایی شامل ۱۰ شهر `w19` و ۵ شهر پایانی فاز ۱ از بستهٔ `noindex-13` = `۱۵`)، به‌همراه شهر مستقل `/city/bushehr/` (`ID=201`).
+  - **باقی‌مانده (`w20`–`w34`):** **۲۸۸** شهرستان در **۱۴ موج دقیقاً ۲۰تایی** (`w20`–`w33`) + **۸ شهرستان آخر** (`w34`):
+    - **`w20` تا `w23` (۸۰ شهرستان — ۴ موج اول):** شامل کل **۷۱ شهرستان باقی‌مانده** از سطل GSC `Discovered – currently not indexed` (۱۹ شهر قبلاً در `w01`–`w19` انجام شده بودند) به ترتیب جمعیت ۱۳۹۵ نزولی + **۹ شهرستان باقی‌مانده** از `second-100-priority-waves.md` (`rudsar`, `langarud`, `sonqor`, `harsin`, `javanrud`, `paveh`, `shaft`, `ravansar`, `siahkal`).
+    - **`w24` (۲۰ شهرستان — موج پنجم):** ۲۰ شهرستان پرجمعیتِ بعدی (`tonekabon` تا `shabestar`) — بنابراین تمام موارد فاز ۲ سطل `Discovered` با حاشیهٔ کامل تا پایان موج پنجم تمام می‌شوند.
+    - **`w25` تا `w34` (۱۸۸ شهرستان):** باقی‌ماندهٔ جمعیت ۱۳۹۵ نزولی و تازه‌تأسیس‌ها.
+- **فایل‌های به‌روزشده:** `tools/wp-agent/data/county-waves.json` (`sa-county-waves/1.2`, `wave_size: 20`)، `tools/wp-agent/county_waves.py`، `tools/wp-agent/wave_report.py`، `.github/workflows/county-wave-release.yml` و `docs/live-site/county-rewrite-waves.md`.
+
+---
+
 # وضعیت فوری — ۲۰۲۶-۱۲-۰۴ — قالب `2.43.1` و استقلال `/city/bushehr/` (`201`) + پیوند دوطرفه با `bushehr-county` (`211`)
 
 - **بوشهر (`ID=201`) مستقل و زنده شد (`200`, `index, follow`):** پس از PR #365 (`c53a4fd`), `release-child-theme` (`47345513525`) و `Build gates` (`47345513553`)، اجرای `wp-agent.yml` شمارهٔ `47346347032` (`tools/wp-agent/jobs/20261204-theme-2.43.1-bushehr.json`, نتیجه در `tools/wp-agent/results/20261204-theme-2.43.1-bushehr.json`, کمیت `fddf6db`) قالب زنده را به `2.43.1` ارتقا داد (حذف ریدایرکت `/city/bushehr/` از `data/redirects.php`)، پیوند متقابل به `/city/bushehr/` را در `bushehr-county` (`211`, پشتیبان `7269`) منتشر کرد و کل کش را پاک نمود. نتیجهٔ `probe`: هر دو نشانی `/city/bushehr/` و `/city/bushehr-county/` وضعیت `200`، `index, follow`، `canonical` اختصاصی، `h1=1` و `index-gate` کل سایت زنده **`count: 0`** (`by_reason: {}`).

@@ -1,3 +1,13 @@
+# بازچینی صف شهرستان‌ها به موج‌های بیست‌عددی (`w20`–`w34`) و اولویت سطل GSC `Discovered` — ۲۰۲۶-۱۲-۰۴
+
+- **تحلیل سطل `Discovered – currently not indexed` (`Coverage-Drilldown-2026-11-24 (10).zip`):** از **۹۰** شهرستان این سطل (`92` در برآورد `2026-11-28`)، **۱۹** شهرستان در موج‌های `w01`–`w19` قبلاً با تمپلیت منتخب منتشر شده بودند و **۷۱** شهرستان در صف ۲۸۸تایی باقی‌مانده قرار داشتند.
+- **ساختار جدید صف (`tools/wp-agent/data/county-waves.json` با `schema: sa-county-waves/1.2`, `wave_size: 20`):**
+  - `w01`–`w19`: **۱۹۵** شهر تحویل‌شده (`w01`–`w18` هرکدام ۱۰ و `w19` شامل ۱۰ شهر اصلی + ۵ شهر پایانی فاز ۱ از `noindex-13`).
+  - `w20`–`w23` (۴ موج × ۲۰ = ۸۰ شهر): کل **۷۱** شهر باقی‌ماندهٔ `GSC Discovered` به ترتیب جمعیت ۱۳۹۵ نزولی + **۹** شهر باقی‌ماندهٔ `second-100` (`rudsar`, `langarud`, `sonqor`, `harsin`, `javanrud`, `paveh`, `shaft`, `ravansar`, `siahkal`).
+  - `w24` (۲۰ شهر): ۲۰ شهر پرجمعیت بعدی (`tonekabon` تا `shabestar`) — اتمام قطعی موارد فاز ۲ سطل `Discovered` در ۵ موج اول.
+  - `w25`–`w34` (۱۸۸ شهر): ۹ موج ۲۰تایی + `w34` هشت‌تایی بر اساس جمعیت ۱۳۹۵ و تازه‌تأسیس‌ها.
+- **به‌روزرسانی ابزارها و مستندات:** `tools/wp-agent/county_waves.py`، `tools/wp-agent/wave_report.py`، `.github/workflows/county-wave-release.yml` و `docs/live-site/county-rewrite-waves.md` به‌روز شدند.
+
 # نسخهٔ ۲.۴۳.۱ قالب و استقلال `/city/bushehr/` (`ID=201`) طبق تصمیم `#30` — ۲۰۲۶-۱۲-۰۴
 
 - **تغییرات قالب و داده (`PR #365` → `c53a4fd`):** ریدایرکت `'/city/bushehr/' => '/city/bushehr-county/'` از `wp-content/themes/sarzaminaryan-child/data/redirects.php` برداشته شد (`'/city/bushehr-city/'` باقی ماند)، تست‌های `test-seo-cleanup-v240.php` و `test-seo-coord-archive-fixes.php` به‌روز شدند، نسخه به `2.43.1` ارتقا یافت و در `tools/wp-agent/replace_src/data/bushehr-county.json` پیوند متقابل به `/city/bushehr/` افزوده شد.
