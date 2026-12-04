@@ -1,0 +1,55 @@
+{
+  "note": "قالب 2.43.1 (حذف ۳۰۱ از /city/bushehr/ طبق تصمیم #30) + افزودن لینک متقابل به /city/bushehr/ در پرونده bushehr-county (211) + راستی‌آزمایی 200/index-follow هر دو صفحه و index-gate=0.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "theme-update",
+      "version": "2.43.1",
+      "expected_version": "2.43.1",
+      "wait_for_release": 360,
+      "owner_approved_theme_update": true,
+      "allow_without_backup": true,
+      "probe": [
+        "/",
+        "/city/bushehr-county/"
+      ],
+      "rollback_to": "2.43.0"
+    },
+    {
+      "cmd": "update",
+      "id": 211,
+      "expected_slug": "bushehr-county",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bushehr-county/bushehr-county-211.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bushehr-county/bushehr-county-211.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "تصمیم #30 خوشه بوشهر: افزودن پیوند متقابل به صفحه مستقل /city/bushehr/ (ID=201)",
+      "excerpt": "راهنمای شهرستان بوشهر: جمعیت ۲۹۸٬۵۹۴ نفر، عمارت‌های شن‌شیر، قلیه‌ماهی و بازار ماهی، هتل دلوار، بیمارستان شهدای خلیج فارس و آب‌وهوای زمستانی."
+    },
+    {
+      "cmd": "cache-purge",
+      "all": true
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/bushehr/",
+        "/city/bushehr-county/",
+        "/"
+      ]
+    },
+    {
+      "cmd": "index-gate",
+      "only": "noindex"
+    }
+  ]
+}

@@ -145,7 +145,7 @@ return array(
 	 *   - /policy/ (پیش‌نویس منقضی/۴۰۴) → /editorial-policy/ (برگهٔ زندهٔ سیاست تحریریه)
 	 *   - /blog/ (صفحهٔ حذف‌شده توسط مالک) → /travel-guide/ (مرکز آموزش سفر)
 	 *   - /provinces/, /cities/, /attractions/ (نامک‌های جمعِ قدیمی) → آرشیوهای کانونی مفرد
-	 *   - /city/bushehr/ و /city/bushehr-city/ (نامک‌های قدیمی تکراری) → /city/bushehr-county/ (صفحهٔ بازنویسی‌شدهٔ رسمی شهرستان بوشهر)
+	 *   - /city/bushehr-city/ (نامک قدیمی تکراری) → /city/bushehr-county/ (صفحهٔ رسمی شهرستان بوشهر)؛ /city/bushehr/ (ID=201، شهر بندر بوشهر و مادر خوشهٔ #30) طبق تصمیم مالک مستقل می‌ماند.
 	 *   - /attraction-type/natural/ (تاکسونومی تکراری) → /attraction-type/nature/ (کانونی)
 	 *   - /category/uncategorized/ و /category/دستهبندی-نشده/ → /travel-guide/
 	 */
@@ -154,7 +154,6 @@ return array(
 	'/provinces/'                => '/province/',
 	'/cities/'                   => '/city/',
 	'/attractions/'              => '/attraction/',
-	'/city/bushehr/'             => '/city/bushehr-county/',
 	'/city/bushehr-city/'        => '/city/bushehr-county/',
 	'/attraction-type/natural/'  => '/attraction-type/nature/',
 	'/category/uncategorized/'   => '/travel-guide/',
