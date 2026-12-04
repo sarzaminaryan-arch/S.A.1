@@ -1,0 +1,20 @@
+[
+ {
+  "id": 571,
+  "slug": "khondab",
+  "words_after": 1584,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

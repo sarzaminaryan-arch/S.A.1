@@ -1,0 +1,20 @@
+[
+ {
+  "id": 210,
+  "slug": "deylam",
+  "words_after": 1501,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

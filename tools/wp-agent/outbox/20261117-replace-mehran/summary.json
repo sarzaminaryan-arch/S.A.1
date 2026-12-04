@@ -1,0 +1,20 @@
+[
+ {
+  "id": 190,
+  "slug": "mehran",
+  "words_after": 1488,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

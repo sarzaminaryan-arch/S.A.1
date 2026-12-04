@@ -1,0 +1,20 @@
+[
+ {
+  "id": 1302,
+  "slug": "joghatai",
+  "words_after": 1531,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
