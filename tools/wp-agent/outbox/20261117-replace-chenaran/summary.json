@@ -1,0 +1,20 @@
+[
+ {
+  "id": 1318,
+  "slug": "chenaran",
+  "words_after": 1494,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

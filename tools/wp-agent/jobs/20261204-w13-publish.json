@@ -1,0 +1,146 @@
+{
+  "note": "موج سیزدهم (۱۰ شهرستان اولویت‌دار دومین صدتا: نرماشیر، راور، اردستان، ارزوئیه، رابر، شهربابک، بافت، کنگاور، چناران، نظرآباد) — انتشار مستقیم مسیر یکم روی نامک زندهٔ دقیق با بازآزمایی ۵ نوبته.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 505,
+      "expected_slug": "narmashir",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-narmashir/narmashir-505.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-narmashir/narmashir-505.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج سیزدهم (مسیر یکم): جایگزینی نرماشیر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان نرماشیر در استان کرمان: جمعیت، نقشه همسایگان، قلعه شهید و پیرماه شاه، نخلستان‌های خرمای مضافتی، حصیربافی، فصل سفر و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 506,
+      "expected_slug": "ravar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-ravar/ravar-506.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-ravar/ravar-506.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج سیزدهم (مسیر یکم): جایگزینی راور با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان راور در شمال استان کرمان: جمعیت، نقشه همسایگان، کاروانسرای جهانی چاه‌کوران، گندم بریان لوت، شهر ملی قالی دستباف و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 171,
+      "expected_slug": "ardestan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-ardestan/ardestan-171.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-ardestan/ardestan-171.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج سیزدهم (مسیر یکم): جایگزینی اردستان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای جامع شهرستان اردستان در استان اصفهان: جمعیت، نقشه همسایگان، قنات جهانی مون، نخستین مسجد چهارایوانی ایران در زواره، کویر دق سرخ و بوم‌گردی‌ها."
+    },
+    {
+      "cmd": "update",
+      "id": 507,
+      "expected_slug": "arzuiyeh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-arzuiyeh/arzuiyeh-507.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-arzuiyeh/arzuiyeh-507.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج سیزدهم (مسیر یکم): جایگزینی ارزوئیه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "معرفی کامل شهرستان ارزوئیه در استان کرمان: جمعیت، نقشه همسایگان، تپه باستانی یحیی صوغان، چهارطاقی سلطان‌آباد، حاشیه پارک ملی خبر و راهنمای دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 509,
+      "expected_slug": "rabor",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-rabor/rabor-509.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-rabor/rabor-509.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج سیزدهم (مسیر یکم): جایگزینی رابر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای جامع شهرستان رابر در استان کرمان: جمعیت، نقشه همسایگان، چشمه عروس، سرچشمه هلیل‌رود، روستای ییلاقی هنزا، عسل طبیعی و بهترین زمان سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 495,
+      "expected_slug": "shahr-e-babak",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-shahr-e-babak/shahr-e-babak-495.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-shahr-e-babak/shahr-e-babak-495.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج سیزدهم (مسیر یکم): جایگزینی شهربابک با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان شهربابک در غرب استان کرمان: جمعیت، نقشه همسایگان، روستای صخره‌ای میمند، عمارت موسی‌خانی، غار ایوب، فیروزه و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 497,
+      "expected_slug": "baft",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-baft/baft-497.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-baft/baft-497.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج سیزدهم (مسیر یکم): جایگزینی بافت با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان بافت در استان کرمان: جمعیت، نقشه همسایگان، ذخیره‌گاه زیست‌کره پارک ملی خبر، باغ‌های گردو، آبشار بنگان، قلعه‌ها و بهترین زمان سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 425,
+      "expected_slug": "kangavar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-kangavar/kangavar-425.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-kangavar/kangavar-425.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج سیزدهم (مسیر یکم): جایگزینی کنگاور با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان کنگاور در استان کرمانشاه: جمعیت، نقشه همسایگان، معبد سنگی آناهیتا، تپه باستانی گودین، روستای فش و سراب ماران و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 1318,
+      "expected_slug": "chenaran",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-chenaran/chenaran-1318.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-chenaran/chenaran-1318.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج سیزدهم (مسیر یکم): جایگزینی چناران با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان چناران در خراسان رضوی: جمعیت، نقشه همسایگان، آبشارهای اخلمد، برج نجومی رادکان، روستای پلکانی بقمچ، بوم‌گردی‌ها و فاصله از مشهد."
+    },
+    {
+      "cmd": "update",
+      "id": 185,
+      "expected_slug": "nazarabad",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-nazarabad/nazarabad-185.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-nazarabad/nazarabad-185.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج سیزدهم (مسیر یکم): جایگزینی نظرآباد با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل شهرستان نظرآباد در استان البرز: جمعیت، نقشه همسایگان، محوطه باستانی ازبکی، قلعه احمدآباد، تالاب صالحیه، بوم‌گردی‌ها و مسیر دسترسی."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        505,
+        506,
+        171,
+        507,
+        509,
+        495,
+        497,
+        425,
+        1318,
+        185
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/narmashir/",
+        "/city/ravar/",
+        "/city/ardestan/",
+        "/city/arzuiyeh/",
+        "/city/rabor/",
+        "/city/shahr-e-babak/",
+        "/city/baft/",
+        "/city/kangavar/",
+        "/city/chenaran/",
+        "/city/nazarabad/"
+      ]
+    }
+  ]
+}

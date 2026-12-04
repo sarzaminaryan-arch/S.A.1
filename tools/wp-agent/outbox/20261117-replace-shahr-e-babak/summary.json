@@ -1,0 +1,20 @@
+[
+ {
+  "id": 495,
+  "slug": "shahr-e-babak",
+  "words_after": 1517,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
