@@ -1,0 +1,20 @@
+[
+ {
+  "id": 508,
+  "slug": "anar",
+  "words_after": 1526,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

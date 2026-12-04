@@ -1,0 +1,20 @@
+[
+ {
+  "id": 169,
+  "slug": "tiran-karvan",
+  "words_after": 1571,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
