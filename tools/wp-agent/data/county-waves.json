@@ -1,6 +1,6 @@
 {
   "schema": "sa-county-waves/1.1",
-  "generated": "2026-12-03",
+  "generated": "2026-12-04",
   "live_export": "live-articles-20261202-220740.json",
   "rule": "w01-w11 (۱۱۰ شهر اول بر اساس جمعیت ۱۳۹۵) + w12-w21 (۱۰۰ شهر دوم: ۸۵ شهر noindex/کم‌واژه/بدون place/دروازه + ۱۵ شهر مرزی ۷۰۵–۷۴۹ با خطای ماشینی) + w22-w49 (۲۷۳ شهر باقی‌مانده به ترتیب جمعیت)",
   "sources": [
@@ -9,8 +9,8 @@
     "tools/wp-agent/data/county-population-1395.csv (مرکز آمار ایران، سرشماری ۱۳۹۵)"
   ],
   "total": 483,
-  "delivered": 183,
-  "remaining": 300,
+  "delivered": 195,
+  "remaining": 288,
   "wave_size": 10,
   "waves": [
     {
