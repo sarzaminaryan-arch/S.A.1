@@ -1,0 +1,21 @@
+{
+  "note": "Read-only verification after run 47438315462: ID=201 and ID=212 updated, ID=211 trashed, theme 2.43.2 installed. Earlier probe recorded expected 301 redirects but treats non-200 as failure; verify canonical 200 endpoints and index gate only. Redirect 301 evidence: tools/wp-agent/results/20261204-bushehr-unify-v2432.json.",
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/bushehr/",
+        "/city/dashtestan/",
+        "/province/bushehr/",
+        "/"
+      ]
+    },
+    {
+      "cmd": "index-gate",
+      "only": "noindex"
+    }
+  ]
+}
