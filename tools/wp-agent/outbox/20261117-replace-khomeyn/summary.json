@@ -1,0 +1,20 @@
+[
+ {
+  "id": 568,
+  "slug": "khomeyn",
+  "words_after": 1500,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

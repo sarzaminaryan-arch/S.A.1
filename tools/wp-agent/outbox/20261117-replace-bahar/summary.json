@@ -2,7 +2,7 @@
  {
   "id": 1927,
   "slug": "bahar",
-  "words_after": 1332,
+  "words_after": 1677,
   "sections": [
    "intro",
    "map",
@@ -11,7 +11,8 @@
    "economy",
    "stay",
    "modern",
-   "food"
+   "food",
+   "notables"
   ],
   "ok": true,
   "fa_lint": []

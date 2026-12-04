@@ -1,0 +1,266 @@
+{
+  "note": "موج بیستم (۲۰ شهرستان: ابهر تا رودبار، شماره‌های ۱۹۶–۲۱۵ از ۴۸۳) — انتشار مستقیم مسیر یکم روی نامک زندهٔ دقیق با بازآزمایی ۵ نوبته.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 83,
+      "expected_slug": "abhar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-abhar/abhar-83.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-abhar/abhar-83.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی ابهر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان ابهر در استان زنجان: جمعیت، نقشه دسترسی ریلی و آزادراهی، بقعه پیر احمد زهرنوش، تاکستان‌های درسجین و سوغات محلی هیدج."
+    },
+    {
+      "cmd": "update",
+      "id": 518,
+      "expected_slug": "delfan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-delfan/delfan-518.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-delfan/delfan-518.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی دلفان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "معرفی کامل شهرستان دلفان به مرکزیت شهر نورآباد در لرستان: آب‌وهوای ییلاقی، دشت خاوه، مهراب‌کوه، تپه باباجان، فرهنگ لکی، سوغات و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 311,
+      "expected_slug": "nik-shahr",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-nik-shahr/nik-shahr-311.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-nik-shahr/nik-shahr-311.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی نیک‌شهر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان نیک‌شهر در جنوب سیستان و بلوچستان: قلعه گه، تنگ سرحه، باغ‌های انبه و خرما، سوزن‌دوزی بلوچی، فصل بازدید و مسیرها."
+    },
+    {
+      "cmd": "update",
+      "id": 532,
+      "expected_slug": "nowshahr",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-nowshahr/nowshahr-532.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-nowshahr/nowshahr-532.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی نوشهر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان نوشهر در غرب مازندران: پارک جنگلی سی‌سنگان، دهکده کندلوس، تالاب فراخین، بندر و فرودگاه نوشهر، بازار روز و اقامت."
+    },
+    {
+      "cmd": "update",
+      "id": 519,
+      "expected_slug": "aligudarz",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-aligudarz/aligudarz-519.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-aligudarz/aligudarz-519.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی الیگودرز با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان الیگودرز در شرق لرستان: مسیر آبشار آب‌سفید، دشت لاله‌های واژگون دالانی، آبشار چکان، فرهنگ بختیاری، اقامت و سوغات."
+    },
+    {
+      "cmd": "update",
+      "id": 533,
+      "expected_slug": "babolsar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-babolsar/babolsar-533.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-babolsar/babolsar-533.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی بابلسر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان بابلسر در مازندران: پل معلق و اسکله بابلرود، ساحل کرفون، توت‌فرنگی بهنمیر، بازار روز، طرح‌های دریا و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 643,
+      "expected_slug": "rudan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-rudan/rudan-643.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-rudan/rudan-643.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی رودان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان رودان و شهر دهبارز در شرق هرمزگان: رودخانه برنطین، قلعه کمیز، زیارت سید سلطان محمد، خرمای مرداسنگ و بهترین فصل سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 232,
+      "expected_slug": "borujen",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-borujen/borujen-232.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-borujen/borujen-232.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی بروجن با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان بروجن در چهارمحال و بختیاری: تالاب چغاخور و گندمان، چشمه سیاه‌سرد، گز بلداجی، قلعه فرادنبه، اقامت و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 534,
+      "expected_slug": "nur",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-nur/nur-534.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-nur/nur-534.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی نور با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان نور در مازندران: ساحل رویان و ایزدشهر، پارک جنگلی نور، کشپل و آبگرم لاویج، خانه نیما یوشیج در یوش و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 535,
+      "expected_slug": "neka",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-neka/neka-535.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-neka/neka-535.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی نکا با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان نکا در شرق مازندران: تالاب استخرپشت، سد و پل زیرقوسی گلورد، جنگل‌های هزارجریب، چشمه قرمرض، باغات هلو و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 1927,
+      "expected_slug": "bahar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bahar/bahar-1927.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bahar/bahar-1927.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی بهار با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان بهار در استان همدان: بازار و کارگاه‌های سفال لالجین، سوغات ترشی مهاجران، کاروانسرای تاج‌آباد، اقلیم و بهترین زمان بازدید."
+    },
+    {
+      "cmd": "update",
+      "id": 331,
+      "expected_slug": "mamasani",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-mamasani/mamasani-331.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-mamasani/mamasani-331.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی ممسنی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان ممسنی (نورآباد) در غرب فارس: بهشت تنگ بوان، نقش‌برجسته سراب بهرام و کورنگون، میل اژدها، سوغات محلی و بهترین فصل سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 536,
+      "expected_slug": "chalus",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-chalus/chalus-536.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-chalus/chalus-536.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی چالوس با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان چالوس و مرزن‌آباد: تله‌کابین نمک‌آبرود، دریاچه ولشت، مرداب هسل، پارک جنگلی فین، کاخ چایخواران، اقلیم و نکات جاده چالوس."
+    },
+    {
+      "cmd": "update",
+      "id": 332,
+      "expected_slug": "neyriz",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-neyriz/neyriz-332.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-neyriz/neyriz-332.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی نی‌ریز با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان نی‌ریز در شرق فارس: مسجد جامع کبیر، موزه خط میرزا احمد نی‌ریزی، آبشار طارم، پارک ملی قطرویه، سوغات انار رباب و فصل سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 568,
+      "expected_slug": "khomeyn",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-khomeyn/khomeyn-568.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-khomeyn/khomeyn-568.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی خمین با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان خمین در استان مرکزی: سنگ‌نگاره‌های تیمره، بیت تاریخی، قلعه سالار محتشم، دست‌کند رباط آغاج، کوه بوجه و سوغات عسل و لوبیا."
+    },
+    {
+      "cmd": "update",
+      "id": 403,
+      "expected_slug": "kamyaran",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-kamyaran/kamyaran-403.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-kamyaran/kamyaran-403.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی کامیاران با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان کامیاران در جنوب کردستان: روستای پلکانی پالنگان، کتیبه آشوری تنگی‌ور، سد گاوشان، قزل‌آلا، توت‌فرنگی و بهترین زمان بازدید."
+    },
+    {
+      "cmd": "update",
+      "id": 1937,
+      "expected_slug": "meybod",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-meybod/meybod-1937.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-meybod/meybod-1937.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی میبد با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان میبد در استان یزد: نارین‌قلعه، کاروانسرای شاه‌عباسی، یخچال خشتی، چاپارخانه، موزه زیلو، سفال خورشید خانم و بهترین فصل سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 444,
+      "expected_slug": "azadshahr",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-azadshahr/azadshahr-444.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-azadshahr/azadshahr-444.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی آزادشهر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان آزادشهر در شرق گلستان: جاده جنگلی خوش‌ییلاق، روستای پلکانی فارسیان، پارک جنگلی شبنم نوده خاندوز، سوغات زیتون و فصل سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 234,
+      "expected_slug": "farsan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-farsan/farsan-234.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-farsan/farsan-234.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی فارسان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان فارسان در چهارمحال و بختیاری: کتیبه‌های مشروطیت پیرغار ده‌چشمه، غار پرآب سراب باباحیدر، قلعه سردار اسعد جونقان و فصل سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 461,
+      "expected_slug": "rudbar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-rudbar/rudbar-461.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-rudbar/rudbar-461.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیستم (مسیر یکم): جایگزینی رودبار با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان رودبار در جنوب گیلان: تپه باستانی مارلیک، سوسن چلچراغ داماش، دریاچه ویستان بره‌سر، سلانسر، استخرگاه و خرید زیتون."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        83,
+        518,
+        311,
+        532,
+        519,
+        533,
+        643,
+        232,
+        534,
+        535,
+        1927,
+        331,
+        536,
+        332,
+        568,
+        403,
+        1937,
+        444,
+        234,
+        461
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/abhar/",
+        "/city/delfan/",
+        "/city/nik-shahr/",
+        "/city/nowshahr/",
+        "/city/aligudarz/",
+        "/city/babolsar/",
+        "/city/rudan/",
+        "/city/borujen/",
+        "/city/nur/",
+        "/city/neka/",
+        "/city/bahar/",
+        "/city/mamasani/",
+        "/city/chalus/",
+        "/city/neyriz/",
+        "/city/khomeyn/",
+        "/city/kamyaran/",
+        "/city/meybod/",
+        "/city/azadshahr/",
+        "/city/farsan/",
+        "/city/rudbar/"
+      ]
+    }
+  ]
+}

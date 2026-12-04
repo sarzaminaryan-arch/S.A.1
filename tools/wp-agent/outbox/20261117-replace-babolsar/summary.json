@@ -1,0 +1,20 @@
+[
+ {
+  "id": 533,
+  "slug": "babolsar",
+  "words_after": 1585,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

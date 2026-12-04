@@ -1,0 +1,20 @@
+[
+ {
+  "id": 532,
+  "slug": "nowshahr",
+  "words_after": 1626,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
