@@ -1,0 +1,20 @@
+[
+ {
+  "id": 152,
+  "slug": "angut",
+  "words_after": 1515,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food",
+   "notables"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

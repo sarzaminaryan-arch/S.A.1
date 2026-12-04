@@ -1,0 +1,186 @@
+{
+  "note": "فاز ۱ پاک‌سازی کامل ۱۳ صفحه noindex سایت زنده (۱۲ شهرستان صف + مادر خوشه بندر بوشهر ID=201) — انتشار مستقیم مسیر یکم با تکمیل متای جاذبه‌ها و سنجش index-gate پس از انتشار.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 140,
+      "expected_slug": "mirabad",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-mirabad/mirabad-140.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-mirabad/mirabad-140.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۱ پاک‌سازی ۱۳ صفحه noindex (مسیر یکم): جایگزینی میرآباد با نسخه الگوی برگزیده و تکمیل جاذبه‌ها",
+      "excerpt": "راهنمای کامل شهرستان میرآباد در آذربایجان غربی: جمعیت، موقعیت مرزی، منطقه حفاظت‌شده بلوط، آبشارهای چکوو و خرپاپ، پل قلعه‌تاسیان و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 133,
+      "expected_slug": "chaharborj",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-chaharborj/chaharborj-133.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-chaharborj/chaharborj-133.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۱ پاک‌سازی ۱۳ صفحه noindex (مسیر یکم): جایگزینی چهاربرج با نسخه الگوی برگزیده و تکمیل جاذبه‌ها",
+      "excerpt": "راهنمای کامل شهرستان چهاربرج در آذربایجان غربی: جمعیت، پیشینه مرحمت‌آباد، احیای تالاب قره‌قشلاق، منطقه حفاظت‌شده شامات، بازار و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 149,
+      "expected_slug": "aslanduz",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-aslanduz/aslanduz-149.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-aslanduz/aslanduz-149.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۱ پاک‌سازی ۱۳ صفحه noindex (مسیر یکم): جایگزینی اصلاندوز با نسخه الگوی برگزیده و تکمیل جاذبه‌ها",
+      "excerpt": "راهنمای کامل شهرستان اصلاندوز اردبیل: جمعیت، خانه ورنی و دست‌بافته‌های شاهسون، کرانه رود ارس، قشلاق‌های دشت مغان، آیین پیرآغاجی و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 152,
+      "expected_slug": "angut",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-angut/angut-152.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-angut/angut-152.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۱ پاک‌سازی ۱۳ صفحه noindex (مسیر یکم): جایگزینی انگوت با نسخه الگوی برگزیده و تکمیل جاذبه‌ها",
+      "excerpt": "راهنمای کامل شهرستان انگوت اردبیل: جمعیت ۲۰ هزار نفری، پیشینه نام اونگوت، آبشار و ژئوپارک دومولی، دره‌رود، پرورش ماهیان خاویاری و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 186,
+      "expected_slug": "chaharbagh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-chaharbagh/chaharbagh-186.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-chaharbagh/chaharbagh-186.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۱ پاک‌سازی ۱۳ صفحه noindex (مسیر یکم): جایگزینی چهارباغ با نسخه الگوی برگزیده و تکمیل جاذبه‌ها",
+      "excerpt": "راهنمای کامل شهرستان چهارباغ استان البرز: گلخانه‌های گل زینتی، باغ‌های رامجین و سهیلیه، تپه باستانی اغلان‌تپه، باغ پرندگان و مسیر دسترسی از کرج."
+    },
+    {
+      "cmd": "update",
+      "id": 251,
+      "expected_slug": "eshqabad",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-eshqabad/eshqabad-251.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-eshqabad/eshqabad-251.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۱ پاک‌سازی ۱۳ صفحه noindex (مسیر یکم): جایگزینی عشق‌آباد با نسخه الگوی برگزیده و تکمیل جاذبه‌ها",
+      "excerpt": "راهنمای کامل شهرستان عشق‌آباد خراسان جنوبی: کویر منصوریه، کاروانسرای ده‌محمد، عمارت تاریخی غیاثی، تولید سیر سفید و شترداری در دستگردان."
+    },
+    {
+      "cmd": "update",
+      "id": 1313,
+      "expected_slug": "saleh-abad",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-saleh-abad/saleh-abad-1313.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-saleh-abad/saleh-abad-1313.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۱ پاک‌سازی ۱۳ صفحه noindex (مسیر یکم): جایگزینی صالح‌آباد با نسخه الگوی برگزیده و تکمیل جاذبه‌ها",
+      "excerpt": "راهنمای کامل شهرستان صالح‌آباد خراسان رضوی: جمعیت، پیشینه زورآباد، جنگل پسته باغ‌کشمیر، حوضه هریرود، سد کالکراب، اقتصاد زراعی و دسترسی از مشهد."
+    },
+    {
+      "cmd": "update",
+      "id": 1317,
+      "expected_slug": "mian-jolgeh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-mian-jolgeh/mian-jolgeh-1317.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-mian-jolgeh/mian-jolgeh-1317.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۱ پاک‌سازی ۱۳ صفحه noindex (مسیر یکم): جایگزینی میان‌جلگه با نسخه الگوی برگزیده و تکمیل جاذبه‌ها",
+      "excerpt": "راهنمای کامل شهرستان میان‌جلگه به مرکزیت عشق‌آباد در خراسان رضوی: تاریخ ربع ریوند، منطقه حفاظت‌شده رئیسی، رباط چاه‌سالار، صنعت و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 1321,
+      "expected_slug": "golbahar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-golbahar/golbahar-1321.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-golbahar/golbahar-1321.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۱ پاک‌سازی ۱۳ صفحه noindex (مسیر یکم): جایگزینی گلبهار با نسخه الگوی برگزیده و تکمیل جاذبه‌ها",
+      "excerpt": "راهنمای کامل شهرستان گلبهار خراسان رضوی: شهر جدید گلبهار، پروژه قطار حومه‌ای مشهد، دره ییلاقی گلمکان، دریاچه چشمه‌سبز و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 293,
+      "expected_slug": "haftkel",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-haftkel/haftkel-293.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-haftkel/haftkel-293.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۱ پاک‌سازی ۱۳ صفحه noindex (مسیر یکم): جایگزینی هفتکل با نسخه الگوی برگزیده و تکمیل جاذبه‌ها",
+      "excerpt": "راهنمای کامل شهرستان هفتکل خوزستان: جمعیت، پیشینه میدان نفتی و حمام تاریخی نفت‌سفید، ثبت ملی عروسک دیومی و رب رملیک، طبیعت رغیوه و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 1298,
+      "expected_slug": "dargazin",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-dargazin/dargazin-1298.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-dargazin/dargazin-1298.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۱ پاک‌سازی ۱۳ صفحه noindex (مسیر یکم): جایگزینی درگزین با نسخه الگوی برگزیده و تکمیل جاذبه‌ها",
+      "excerpt": "راهنمای کامل شهرستان درگزین همدان: جمعیت قروه درجزین، برج‌مقبره ایلخانی امامزاده اظهر، حمام نظام‌آباد، سد شنجور، کشت رازیانه و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 485,
+      "expected_slug": "margoun",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-margoun/margoun-485.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-margoun/margoun-485.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۱ پاک‌سازی ۱۳ صفحه noindex (مسیر یکم): جایگزینی مارگون با نسخه الگوی برگزیده و تکمیل جاذبه‌ها",
+      "excerpt": "راهنمای کامل شهرستان مارگون کهگیلویه و بویراحمد: جمعیت، تفاوت با آبشار مارگون فارس، تالاب‌های مورزرد زیلایی و شُرنگ‌دُرنگ، آبشار شه‌نیز و دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 201,
+      "expected_slug": "bushehr",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bushehr/bushehr-201.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bushehr/bushehr-201.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۱ پاک‌سازی ۱۳ صفحه noindex (مسیر یکم): جایگزینی بندر بوشهر با نسخه الگوی برگزیده و تکمیل جاذبه‌ها",
+      "excerpt": "راهنمای جامع شهر بندر بوشهر: تاریخ لیان تا مدرسه سعادت، بافت ۳۸ هکتاری دهدشتی و کوتی، عمارت طاهری، موزه دریانوردی، غذاهای دریایی و راهنمای سفر."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        140,
+        133,
+        149,
+        152,
+        186,
+        251,
+        1313,
+        1317,
+        1321,
+        293,
+        1298,
+        485,
+        201
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/mirabad/",
+        "/city/chaharborj/",
+        "/city/aslanduz/",
+        "/city/angut/",
+        "/city/chaharbagh/",
+        "/city/eshqabad/",
+        "/city/saleh-abad/",
+        "/city/mian-jolgeh/",
+        "/city/golbahar/",
+        "/city/haftkel/",
+        "/city/dargazin/",
+        "/city/margoun/",
+        "/city/bushehr/"
+      ]
+    },
+    {
+      "cmd": "index-gate",
+      "only": "noindex"
+    }
+  ]
+}
