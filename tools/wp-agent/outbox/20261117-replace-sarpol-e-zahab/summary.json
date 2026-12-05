@@ -1,0 +1,19 @@
+[
+ {
+  "id": 421,
+  "slug": "sarpol-e-zahab",
+  "words_after": 1758,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

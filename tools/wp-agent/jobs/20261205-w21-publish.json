@@ -1,0 +1,266 @@
+{
+  "note": "موج بیست‌ویکم (۲۰ شهرستان: آبیک تا پارسیان، رتبه‌های ۲۸۳–۳۱۵ از ۴۸۳) — انتشار مستقیم مسیر یکم روی نامک زندهٔ دقیق با بازآزمایی ۵ نوبته.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 356,
+      "expected_slug": "abyek",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-abyek/abyek-356.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-abyek/abyek-356.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان آبیک استان قزوین: جمعیت، زیاران، تپه‌های باستانی، بیمارستان شهدا، صنعت سیمان، کشاورزی بشاریات و سوغات محلی."
+    },
+    {
+      "cmd": "update",
+      "id": 462,
+      "expected_slug": "fuman",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-fuman/fuman-462.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-fuman/fuman-462.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان فومن در استان گیلان: جمعیت، موقعیت، ماسوله، قلعهٔ رودخان، کلوچهٔ فومن، اقامت و بهترین فصل سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 421,
+      "expected_slug": "sarpol-e-zahab",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-sarpol-e-zahab/sarpol-e-zahab-421.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-sarpol-e-zahab/sarpol-e-zahab-421.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان سرپل ذهاب در استان کرمانشاه: جمعیت، سنگ‌نگارهٔ آنوبانی‌نی، تاق گرا، بیمارستان شهدا، اقتصاد کشاورزی و سوغات محلی."
+    },
+    {
+      "cmd": "update",
+      "id": 538,
+      "expected_slug": "joybar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-joybar/joybar-538.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-joybar/joybar-538.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان جویبار در استان مازندران: جمعیت، پل آزان و خشت‌پل قاجاری، آب‌بندان‌های گیل‌خواران، میدان کشتی و سوغات محلی جلگه."
+    },
+    {
+      "cmd": "update",
+      "id": 520,
+      "expected_slug": "selseleh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-selseleh/selseleh-520.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-selseleh/selseleh-520.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان سلسله در استان لرستان: جمعیت، سراب کهمان، درخت گردوی هزارسالهٔ ثبت ملی، سراب هنام، اقامت و سوغات محلی شهر الشتر."
+    },
+    {
+      "cmd": "update",
+      "id": 539,
+      "expected_slug": "ramsar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-ramsar/ramsar-539.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-ramsar/ramsar-539.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان رامسر در مازندران: جمعیت، جواهرده، دالخانی، تله‌کابین، کنوانسیون جهانی تالاب‌ها، اقامت و بهترین فصل سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 522,
+      "expected_slug": "pol-e-dokhtar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-pol-e-dokhtar/pol-e-dokhtar-522.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-pol-e-dokhtar/pol-e-dokhtar-522.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان پلدختر در استان لرستان: جمعیت، یازده تالاب ولیعصر و گری بلمک، پل ساسانی گاومیشان، درهٔ سیمره و سوغات محلی شهر."
+    },
+    {
+      "cmd": "update",
+      "id": 316,
+      "expected_slug": "dalgan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-dalgan/dalgan-316.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-dalgan/dalgan-316.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان دلگان در سیستان و بلوچستان: جمعیت، کشت کنجد و چای ترش، نخلستان خرما، گلمورتی و چگردک، اقامت و سوغات بلوچی."
+    },
+    {
+      "cmd": "update",
+      "id": 501,
+      "expected_slug": "fahraj",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-fahraj/fahraj-501.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-fahraj/fahraj-501.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان فهرج در استان کرمان: جمعیت، نبکاهای بلند، ریگ یلان، قلعهٔ برج معاذ، نخلستان خرما، اقامت و هشدارهای کویر."
+    },
+    {
+      "cmd": "update",
+      "id": 341,
+      "expected_slug": "mehr",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-mehr/mehr-341.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-mehr/mehr-341.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان مهر در استان فارس: جمعیت، بخش‌های اسیر و گله‌دار و وراوی، نخلستان، تالاب‌های ساحلی، بیمارستان جدید و سوغات."
+    },
+    {
+      "cmd": "update",
+      "id": 540,
+      "expected_slug": "freydunkenar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-freydunkenar/freydunkenar-540.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-freydunkenar/freydunkenar-540.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان فریدون‌کنار در مازندران: جمعیت، تالاب بین‌المللی، پرنده‌نگری، بندر نفتی، شالیزار، اقامتگاه و سوغات محلی."
+    },
+    {
+      "cmd": "update",
+      "id": 642,
+      "expected_slug": "jask",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-jask/jask-642.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-jask/jask-642.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان جاسک در هرمزگان: جمعیت، تلگرافخانه و غار سادرمند، جنگل حرای گابریک، گل‌فشان گتان، بندر کوه مبارک و صید."
+    },
+    {
+      "cmd": "update",
+      "id": 647,
+      "expected_slug": "khamir",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-khamir/khamir-647.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-khamir/khamir-647.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان خمیر در هرمزگان: جمعیت، تالاب خورخوران و جنگل حرا، نخستین شهر تالابی ایران، رویدر و کهورستان، اقامت و سوغات."
+    },
+    {
+      "cmd": "update",
+      "id": 541,
+      "expected_slug": "miandorud",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-miandorud/miandorud-541.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-miandorud/miandorud-541.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان میاندورود در مازندران: جمعیت، دشت ناز و گوزن زرد ایرانی، دشت گهرباران، طبقده، شالیزار، اقامت و سوغات محلی."
+    },
+    {
+      "cmd": "update",
+      "id": 342,
+      "expected_slug": "kharameh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-kharameh/kharameh-342.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-kharameh/kharameh-342.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان خرامه در فارس: جمعیت، دشت کربال، گندم و انار، تالاب بین‌المللی کمجان و احیای آن به دست مردم، اقامت و سوغات."
+    },
+    {
+      "cmd": "update",
+      "id": 343,
+      "expected_slug": "gerash",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-gerash/gerash-343.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-gerash/gerash-343.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان گراش در استان فارس: جمعیت، کوه کلات و قلعهٔ همایون‌دژ، برکهٔ کل، دانشکدهٔ علوم پزشکی خیرساز، نخلستان و سوغات محلی."
+    },
+    {
+      "cmd": "update",
+      "id": 542,
+      "expected_slug": "abbasabad",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-abbasabad/abbasabad-542.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-abbasabad/abbasabad-542.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان عباس‌آباد مازندران: جمعیت، لنگای کهن، ساحل و جنگل خشکه‌داران، جادهٔ کلاردشت، پرورش گل و گیاه، اقامت و سوغات."
+    },
+    {
+      "cmd": "update",
+      "id": 1939,
+      "expected_slug": "mehriz",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-mehriz/mehriz-1939.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-mehriz/mehriz-1939.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان مهریز در یزد: جمعیت، باغ جهانی پهلوان‌پور، قنات حسن‌آباد مشیر، قلعهٔ سریزد، چشمهٔ غربالبیز، اقامت و سوغات."
+    },
+    {
+      "cmd": "update",
+      "id": 1940,
+      "expected_slug": "abarkuh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-abarkuh/abarkuh-1940.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-abarkuh/abarkuh-1940.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان ابرکوه در یزد: سرو ۴۵۰۰ ساله و ثبت جهانی، خانهٔ آقازاده، یخچال خشتی، قنات‌های خشکیده، بحران آب و اقامت کویری."
+    },
+    {
+      "cmd": "update",
+      "id": 646,
+      "expected_slug": "parsian",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-parsian/parsian-646.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-parsian/parsian-646.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ویکم (مسیر یکم): جایگزینی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای کامل سفر به شهرستان پارسیان در هرمزگان: جمعیت، گاوبندی و نخلستان‌ها، سواحل مکسر و بندر شیو، منطقهٔ ویژهٔ اقتصادی و سوغات جنوبی."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        356,
+        462,
+        421,
+        538,
+        520,
+        539,
+        522,
+        316,
+        501,
+        341,
+        540,
+        642,
+        647,
+        541,
+        342,
+        343,
+        542,
+        1939,
+        1940,
+        646
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/abyek/",
+        "/city/fuman/",
+        "/city/sarpol-e-zahab/",
+        "/city/joybar/",
+        "/city/selseleh/",
+        "/city/ramsar/",
+        "/city/pol-e-dokhtar/",
+        "/city/dalgan/",
+        "/city/fahraj/",
+        "/city/mehr/",
+        "/city/freydunkenar/",
+        "/city/jask/",
+        "/city/khamir/",
+        "/city/miandorud/",
+        "/city/kharameh/",
+        "/city/gerash/",
+        "/city/abbasabad/",
+        "/city/mehriz/",
+        "/city/abarkuh/",
+        "/city/parsian/"
+      ]
+    }
+  ]
+}

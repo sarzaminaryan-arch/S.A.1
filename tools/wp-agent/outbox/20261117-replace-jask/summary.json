@@ -1,0 +1,19 @@
+[
+ {
+  "id": 642,
+  "slug": "jask",
+  "words_after": 1634,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

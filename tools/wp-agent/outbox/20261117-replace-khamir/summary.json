@@ -1,0 +1,19 @@
+[
+ {
+  "id": 647,
+  "slug": "khamir",
+  "words_after": 1638,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
