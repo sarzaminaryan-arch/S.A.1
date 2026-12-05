@@ -2,14 +2,16 @@
  {
   "id": 539,
   "slug": "ramsar",
-  "words_after": 951,
+  "words_after": 1718,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food"
   ],
   "ok": true,
   "fa_lint": []
