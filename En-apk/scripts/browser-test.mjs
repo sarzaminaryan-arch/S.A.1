@@ -1,0 +1,76 @@
+import { chromium, expect } from '@playwright/test';
+import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
+const base = process.env.TEST_BASE_URL || 'http://localhost:3000';
+await mkdir('test-results', { recursive: true });
+const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+try {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  context.setDefaultTimeout(12000); const page = await context.newPage(); const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(base, { waitUntil: 'networkidle' }); await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('.topic-card')).toHaveCount(16); await expect(page.locator('.offline-banner')).toHaveCount(0);
+  await page.screenshot({ path: 'test-results/desktop.png' });
+  await page.getByRole('button', { name: 'یادگیری سلام و آشنایی', exact: true }).click();
+  await expect(page.locator('.flashcard')).toBeVisible();
+  await page.locator('.flashcard').click();
+  await expect(page.locator('.flashcard')).toHaveClass(/is-flipped/);
+  await page.getByRole('button', { name: 'یاد گرفتم', exact: true }).click();
+  await expect(page.locator('.card-toolbar')).toContainText('کارت ۲');
+  await page.getByRole('button', { name: 'افزودن نشانک', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'حذف نشانک', exact: true })).toBeVisible();
+  await page.locator('.sync-indicator').waitFor({ state: 'hidden' });
+  await page.screenshot({ path: 'test-results/study.png' });
+  await page.getByRole('button', { name: 'بستن', exact: true }).click();
+  const nav = (name) => page.locator('.sidebar-nav').getByRole('button', { name, exact: true });
+  await nav('نشانک‌ها ۱').click(); await expect(page.locator('.bookmark-card')).toHaveCount(1);
+  await nav('میز یادگیری').click();
+  await page.getByRole('button', { name: /A2 سطح دوم/ }).click();
+  await expect(page.locator('.topic-card.locked')).toHaveCount(16);
+  await page.locator('.topic-start').first().click(); await expect(page.locator('.toast')).toContainText('اول مرحله');
+  await page.getByRole('button', { name: /A1 سطح اول/ }).click();
+  await page.getByRole('textbox', { name: 'جست‌وجوی موضوع' }).fill('فناوری'); await expect(page.locator('.topic-card')).toHaveCount(1);
+  await page.getByRole('textbox', { name: 'جست‌وجوی موضوع' }).fill('');
+  await nav('ورود محتوا جدید').click();
+  const downloadEvent = page.waitForEvent('download');
+  await page.getByRole('button', { name: /قالب JSON/ }).click();
+  assert.equal((await downloadEvent).suggestedFilename(), 'EN-laxpartem-template.json');
+  const sentences = Array.from({ length: 30 }, (_, i) => ({ topic: 'greetings', level: 1, english: `This is original sentence ${i + 1}.`, persian: `این جملهٔ اختصاصی ${i + 1} است.` }));
+  await page.locator('#import-text').fill(JSON.stringify(sentences)); await page.getByRole('button', { name: /بررسی و پیش‌نمایش فایل/ }).click();
+  await expect(page.locator('.import-preview')).toContainText('۳۰ جمله آماده');
+  await nav('آزمون‌ها').click(); await page.locator('.topic-start').first().click();
+  await page.getByRole('button', { name: /شروع آزمون تمرینی/ }).click();
+  for (let i = 0; i < 20; i++) {
+    await expect(page.locator('.quiz-question .study-meta b')).toContainText(`سؤال ${new Intl.NumberFormat('fa-IR').format(i + 1)} از ۲۰`);
+    await page.locator('.answer-option').first().click();
+    await page.locator('.quiz-question .study-actions .primary-button').click();
+  }
+  await expect(page.locator('.score-circle')).toBeVisible();
+  await page.getByRole('button', { name: 'بررسی پاسخ‌ها', exact: true }).click();
+  await expect(page.locator('.answer-option.correct')).toHaveCount(1);
+  await page.getByRole('button', { name: 'بستن', exact: true }).click();
+  await nav('پیشرفت من').click(); await expect(page.locator('.topic-progress-row')).toHaveCount(16);
+  await nav('تنظیمات').click(); await page.getByLabel('نام شما', { exact: true }).fill('آرمان');
+  await page.getByRole('button', { name: 'ذخیرهٔ تنظیمات', exact: true }).click();
+  await expect(page.locator('.profile-button b')).toHaveText('آرمان');
+  await nav('میز یادگیری').click();
+  for (const width of [1440, 1024, 768, 600, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, `Horizontal overflow at ${width}px`);
+  }
+  await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(450); if (await page.locator('.toast').count()) await page.locator('.toast button').click(); await page.screenshot({ path: 'test-results/mobile.png' }); console.log('UI workflow and responsive checks passed; testing offline cache.');
+  await page.getByRole('button', { name: 'باز کردن منو', exact: true }).click(); await expect(page.locator('.sidebar.is-open')).toBeVisible();
+  await nav('میز یادگیری').click(); await expect(page.locator('.sidebar.is-open')).toHaveCount(0);
+  await page.evaluate(() => Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise((_, reject) => setTimeout(() => reject(new Error('Service worker did not activate within 12 seconds')), 12000))]));
+  await page.reload({ waitUntil: 'networkidle' }); await expect(page.locator('.topic-card')).toHaveCount(16);
+  await context.setOffline(true); await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.offline-banner')).toBeVisible();
+  await page.getByRole('button', { name: 'یادگیری سلام و آشنایی', exact: true }).click(); await expect(page.locator('.flashcard')).toBeVisible();
+  await page.locator('.flashcard').click(); await page.getByRole('button', { name: 'یاد گرفتم', exact: true }).click();
+  assert((await page.evaluate(() => JSON.parse(localStorage.getItem('enlax-pending') || '[]').length)) > 0);
+  await page.getByRole('button', { name: 'بستن', exact: true }).click();
+  await context.setOffline(false);
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('enlax-pending') || '[]').length), { timeout: 15000 }).toBe(0);
+  assert.deepEqual(errors, []);
+  console.log('PASS: flashcard flip and advancement, saved bookmarks, locked levels, search, JSON template download, import preview, 20-question quiz, answer review, profile persistence, six responsive widths, mobile navigation, offline study, and queued sync.');
+} finally { await browser.close(); }

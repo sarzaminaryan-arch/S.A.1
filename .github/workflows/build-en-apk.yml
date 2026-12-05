@@ -1,0 +1,75 @@
+name: Build EN-laxpartem APK (En-apk)
+
+# ساخت APK از پوشهٔ En-apk همین مخزن (پروژهٔ Capacitor در En-apk/).
+# بدون APP_SERVER_URL، خروجی یک APK کاملاً آفلاین است: دورهٔ بسته‌بندی‌شده
+# (src/lib/bundled-course.json) داخل برنامه قرار می‌گیرد و پیشرفت/آزمون/
+# ورود محتوا روی دستگاه ذخیره می‌شود (حالت local در src/lib/client.ts).
+# با ست‌کردن APP_SERVER_URL (ورودی اجرا یا متغیر مخزن) برنامه به سرور وصل می‌شود.
+
+on:
+  workflow_dispatch:
+    inputs:
+      backend_url:
+        description: 'HTTPS origin of the deployed Next.js backend (leave empty for offline APK)'
+        required: false
+        type: string
+  push:
+    branches: [main, "arena/**"]
+    paths:
+      - "En-apk/**"
+      - ".github/workflows/build-en-apk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      APP_SERVER_URL: ${{ inputs.backend_url || vars.APP_SERVER_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: En-apk/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK 35
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Install dependencies
+        working-directory: En-apk
+        run: npm ci --no-audit --no-fund
+      - name: Validate application types
+        working-directory: En-apk
+        run: |
+          npx next typegen
+          npm exec tsc -- --noEmit --pretty false
+      - name: Bundle the native application
+        working-directory: En-apk
+        run: node scripts/build-mobile.mjs
+      - name: Sync Capacitor plugins
+        working-directory: En-apk
+        run: npx cap sync android
+      - name: Prepare app icons
+        working-directory: En-apk
+        run: node scripts/prepare-icons.mjs
+      - name: Assemble debug APK
+        working-directory: En-apk/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+      - name: Upload installable APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: EN-laxpartem-android-debug
+          path: En-apk/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
