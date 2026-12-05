@@ -84,3 +84,20 @@ jobs:
           retention-days: 30
 
 # Build trigger: En-apk changes (see paths below)
+      # Delivery transport for the Arena session branch: commit the built APK
+      # back so it can be fetched over git (artifact/blob hosts unreachable
+      # from the session sandbox). [skip ci] prevents a rebuild loop; the
+      # session removes this file from the branch after delivery to Drive.
+      - name: Commit built APK back to branch
+        if: github.event_name == 'push' && github.ref_name == 'arena/e5f63de9-s-a-1'
+        run: |
+          mkdir -p En-apk/build-output
+          cp En-apk/android/app/build/outputs/apk/debug/app-debug.apk En-apk/build-output/EN-laxpartem-offline.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f En-apk/build-output/EN-laxpartem-offline.apk
+          git commit -m "ci(en-apk): built offline APK artifact [skip ci]"
+          for i in 1 2 3; do
+            git push origin HEAD:${{ github.ref_name }} && break
+            git pull --rebase origin ${{ github.ref_name }}
+          done
