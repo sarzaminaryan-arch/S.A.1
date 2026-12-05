@@ -1,0 +1,19 @@
+[
+ {
+  "id": 356,
+  "slug": "abyek",
+  "words_after": 1782,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
