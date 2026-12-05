@@ -1,0 +1,212 @@
+name: ig-ops
+
+# Instagram operations runner.
+#
+# Why this exists: the Arena sandbox has no route to graph.facebook.com /
+# graph.instagram.com (only github.com, npmjs and pypi are reachable), so every
+# live API call runs here, on a GitHub-hosted runner with open egress.
+#
+# Only `workflow_dispatch` — it never runs on push, so it cannot interfere with
+# the site build gates.
+#
+# Secrets used (all optional except IG_ACCESS_TOKEN):
+#   IG_ACCESS_TOKEN            long-lived Instagram token            (required)
+#   IG_USER_ID                 numeric IG professional account id
+#   IG_API_MODE                facebook | instagram  (default facebook)
+#   IG_APP_ID / IG_APP_SECRET  enables /debug_token permission audit
+#   SUPABASE_URL               enables automatic DB sync
+#   SUPABASE_SERVICE_ROLE_KEY  enables automatic DB sync
+
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "What to run"
+        type: choice
+        required: true
+        default: check
+        options:
+          - check
+          - pull
+          - analyze
+          - calendar
+          - weekly
+          - publish
+          - comments
+      days:
+        description: "Insights window in days (max 90 per request)"
+        type: string
+        default: "90"
+      mode:
+        description: "API login path"
+        type: choice
+        default: facebook
+        options:
+          - facebook
+          - instagram
+      ig_user_id:
+        description: "IG professional account id (numeric). Falls back to the secret."
+        type: string
+        default: ""
+      day_index:
+        description: "publish: 1-based index into the calendar plan"
+        type: string
+        default: "1"
+      media_id:
+        description: "comments: media id to triage"
+        type: string
+        default: ""
+      recent:
+        description: "comments: how many recent posts to triage"
+        type: string
+        default: "5"
+      category:
+        description: "comments: category to draft/reply to"
+        type: choice
+        default: praise
+        options:
+          - question
+          - praise
+          - complaint
+          - spam
+          - neutral
+      approve:
+        description: "Write gate — type exactly APPROVE for publish/comments"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ig-ops
+  cancel-in-progress: false
+
+jobs:
+  ig-ops:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Approval gate for write commands
+        if: ${{ inputs.command == 'publish' || inputs.command == 'comments' }}
+        run: |
+          if [ "${{ inputs.approve }}" != "APPROVE" ]; then
+            echo "::error::Write commands (publish/comments) require the 'approve' input to be exactly APPROVE."
+            exit 1
+          fi
+          echo "Approval accepted for command=${{ inputs.command }}"
+
+      - name: Run — check (access + permissions)
+        if: ${{ inputs.command == 'check' }}
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ inputs.ig_user_id || secrets.IG_USER_ID }}
+          IG_API_MODE: ${{ inputs.mode }}
+          IG_APP_ID: ${{ secrets.IG_APP_ID }}
+          IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
+        run: |
+          mkdir -p data/ig
+          python3 tools/ig-ops/check_access.py --json data/ig/check.json | tee data/ig/check.txt
+
+      - name: Run — pull (media + insights)
+        if: ${{ inputs.command == 'pull' || inputs.command == 'analyze' || inputs.command == 'calendar' || inputs.command == 'weekly' }}
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ inputs.ig_user_id || secrets.IG_USER_ID }}
+          IG_API_MODE: ${{ inputs.mode }}
+        run: |
+          mkdir -p data/ig
+          python3 tools/ig-ops/pull_insights.py --days "${{ inputs.days }}" --out data/ig/raw.json
+
+      - name: Run — analyze
+        if: ${{ inputs.command == 'analyze' || inputs.command == 'calendar' }}
+        run: |
+          mkdir -p reports/ig
+          python3 tools/ig-ops/analyze.py --in data/ig/raw.json \
+            --out reports/ig/analysis.md --json-out reports/ig/analysis.json
+
+      - name: Run — calendar (30-day plan)
+        if: ${{ inputs.command == 'calendar' }}
+        run: |
+          mkdir -p reports/ig
+          mkdir -p data/ig
+          python3 tools/ig-ops/content_calendar.py --analysis reports/ig/analysis.json \
+            --days 30 --out data/ig/calendar.json --md-out data/ig/calendar.md \
+            --sql-out data/ig/calendar.sql
+
+      - name: Run — weekly report
+        if: ${{ inputs.command == 'weekly' }}
+        run: |
+          mkdir -p reports/ig
+          python3 tools/ig-ops/weekly.py --in data/ig/raw.json \
+            --out reports/ig/weekly.md --json-out reports/ig/weekly.json
+
+      - name: Run — publish one post
+        if: ${{ inputs.command == 'publish' }}
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ inputs.ig_user_id || secrets.IG_USER_ID }}
+          IG_API_MODE: ${{ inputs.mode }}
+        run: |
+          mkdir -p data/ig reports/ig
+          if [ ! -f data/ig/calendar.json ]; then
+            echo "::error::data/ig/calendar.json not found. Run command=calendar first, review the plan, commit it, then publish one day at a time."
+            exit 1
+          fi
+          # One post per run.
+          python3 tools/ig-ops/publish.py --plan data/ig/calendar.json \
+            --day "${{ inputs.day_index }}" --approve
+
+      - name: Run — comment triage
+        if: ${{ inputs.command == 'comments' }}
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ inputs.ig_user_id || secrets.IG_USER_ID }}
+          IG_API_MODE: ${{ inputs.mode }}
+        run: |
+          mkdir -p data/ig
+          if [ -n "${{ inputs.media_id }}" ]; then
+            python3 tools/ig-ops/comments.py --media-id "${{ inputs.media_id }}" \
+              --category "${{ inputs.category }}" --json data/ig/comments.json | tee data/ig/comments.txt
+          else
+            python3 tools/ig-ops/comments.py --recent "${{ inputs.recent }}" \
+              --category "${{ inputs.category }}" --json data/ig/comments.json | tee data/ig/comments.txt
+          fi
+
+      - name: Sync to Supabase (if keys are configured)
+        if: ${{ inputs.command == 'pull' || inputs.command == 'weekly' }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          python3 tools/ig-ops/supabase_sync.py --in data/ig/raw.json
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ig-ops-${{ inputs.command }}-${{ github.run_number }}
+          path: |
+            data/ig
+            reports/ig
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Fail loudly on missing token
+        if: ${{ always() }}
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$IG_ACCESS_TOKEN" ]; then
+            echo "::error::IG_ACCESS_TOKEN secret is not set. See docs/ig-ops/SETUP-STEP-BY-STEP.md"
+            exit 1
+          fi
+          echo "token present (length ${#IG_ACCESS_TOKEN}, value never printed)"

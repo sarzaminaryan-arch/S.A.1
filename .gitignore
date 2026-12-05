@@ -107,3 +107,9 @@ tools/instagram/_preview_*.png
 # کش موقت و پیش‌نمایش
 tools/instagram/_places.json
 tools/instagram/_preview_*.png
+
+# ig-ops — خروجی خام API و لاگ اجرا (کالندرِ تأییدشده نگه داشته می‌شود)
+data/ig/raw*.json
+data/ig/check*.json
+data/ig/comments*.json
+data/ig/calendar.sql
