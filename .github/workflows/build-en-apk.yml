@@ -67,7 +67,12 @@ jobs:
         working-directory: En-apk/android
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          if ! ./gradlew --no-daemon assembleDebug > gradle.log 2>&1; then
+            echo "::error title=Gradle assembleDebug failed (log tail)::$(tail -60 gradle.log | tr -d '\r' | sed 's/%/%25/g' | tr '\n' ' ' | cut -c1-1800)"
+            grep -A12 "What went wrong" gradle.log | head -30 || true
+            exit 1
+          fi
+          tail -5 gradle.log
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
