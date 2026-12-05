@@ -24,3 +24,6 @@ node_modules/
 out/
 www/
 dist/
+
+# CI-transported built APK (removed from branch after delivery)
+build-output/
