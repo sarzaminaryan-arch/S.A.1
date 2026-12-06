@@ -1,3 +1,13 @@
+# موج بیست‌وسوم `w23` ساخته و ۲۰/۲۰ سبز — ۲۷۵/۴۸۳ (۲۰۲۶-۱۲-۰۶)
+
+- **بستهٔ `w23` (ردیف‌های ۲۵۶–۲۷۵: `rask` تا `siahkal`) کامل و آفلاین سبز، منتشر نشده.** ۲۰ داده در `tools/wp-agent/replace_src/data/`, ۲۰ بستهٔ `outbox/20261117-replace-<slug>/`, پروندهٔ انتشار `tools/wp-agent/jobs/20261206-w23-publish.json`.
+- **تکرار ۸واژه‌ای بین دو صفحه: از ۶۱۸ جمله در ۲۱۱ خوشه به صفر رسید؛ هیچ جفتی بالای ۴ نیست؛ جملهٔ دقیقاً تکراری بین صفحه‌ها صفر.** چهار پاس `w23u_a/b/c/d.py` روی هستهٔ `w23_uniq.py` + یکتاسازی `people_list/economy_list/stay_list/food_list`.
+- **درس تازه (در RUNBOOK بخش ۱۷):** شینگل روی متن پاراگراف حساب می‌شود نه جمله؛ یک جمله را عوض کردن، شینگل‌های مرزی جملهٔ قبل/بعد را پاک نمی‌کند. پاراگراف را کامل بازنویسی کن. ابزار `replace_src/wave_overlap.py w23` همین سنجه را محلی اجرا می‌کند (CI هیچ‌وقت `--corpus` ندارد).
+- **نگهبان‌ها:** `selected_template_filter.py` ۲۰/۲۰ PASS · `check_template.py` ۲۰/۲۰ · `fa_lint.py` ۲۰ فایل/۰ ایراد · `prose_guard` ۲۰/۲۰. واژه‌ها `1391`–`1778`.
+- **قدم بعد:** PR → `Build gates` → `gh workflow run wp-agent.yml -f job=tools/wp-agent/jobs/20261206-w23-publish.json` → `county-wave-release.yml -f wave=w23`.
+
+---
+
 # انتشار زندهٔ موج بیست‌ودوم `w22` — ۲۵۵/۴۸۳ زنده (۲۰۲۶-۱۲-۰۶، اجرای `47647364300`)
 
 - **PR #375 ادغام شد** (`add3097`) پس از سبزن‌شدن هر سه گیت CI (`Persian lint + county template + photo rules`، `Build county pages`، `check-protected-files`). سپس `Build gates` روی `main` برای همان commit سبز شد و کار `tools/wp-agent/jobs/20261206-w22-publish.json` در اجرای `47647364300` (مسیر A) با موفقیت اجرا شد.

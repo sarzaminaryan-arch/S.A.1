@@ -1,0 +1,19 @@
+[
+ {
+  "id": 1335,
+  "slug": "khafr",
+  "words_after": 1419,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

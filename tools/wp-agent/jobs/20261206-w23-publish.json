@@ -1,0 +1,216 @@
+{
+  "note": "موج بیست‌وسوم (۲۰ شهرستان: راسک تا سیاهکل، شماره‌های ۲۵۶–۲۷۵ از ۴۸۳) — انتشار مستقیم مسیر یکم روی نامک زندهٔ دقیق با بازآزمایی ۵ نوبته.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 1327,
+      "expected_slug": "rask",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-rask/rask-1327.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-rask/rask-1327.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی راسک با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان راسک در سیستان و بلوچستان: ساحل مکران، بازار مرزی، نخلستان‌های دشت سرباز، روستاهای ماهیگیری و نکات سفر به سواحل جنوب شرق."
+    },
+    {
+      "cmd": "update",
+      "id": 1332,
+      "expected_slug": "bakhtegan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bakhtegan/bakhtegan-1332.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bakhtegan/bakhtegan-1332.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی آبادهٔ طشک با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان بختگان در فارس: دریاچهٔ بختگان، آبادهٔ طشک، باغ‌های انار و پسته، پرنده‌نگری، اقامت روستایی و نکات سفر در فصل خشک."
+    },
+    {
+      "cmd": "update",
+      "id": 1334,
+      "expected_slug": "jooyom",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-jooyom/jooyom-1334.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-jooyom/jooyom-1334.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی جویم با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان جویم در جنوب فارس: نخلستان‌های هرم، آبشار رحمت‌آباد، دریاچهٔ فصلی، باغ‌های مرکبات، اقامتگاه بوم‌گردی و مسیرهای دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 1335,
+      "expected_slug": "khafr",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-khafr/khafr-1335.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-khafr/khafr-1335.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی باب انار با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان خفر در جنوب فارس: باغ‌های انار، کوه خفر، باب انار، روستای خاوران، اقامتگاه بوم‌گردی و مسیرهای دسترسی از شیراز و جهرم."
+    },
+    {
+      "cmd": "update",
+      "id": 1337,
+      "expected_slug": "sarchahan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-sarchahan/sarchahan-1337.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-sarchahan/sarchahan-1337.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی کره‌ای با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان سرچهان در شمال فارس: باغ‌های سیب و گردو، باغ صفا، کره‌ای، روستای توجردی، عسل کوهستانی و نکات سفر زمستانی."
+    },
+    {
+      "cmd": "update",
+      "id": 1338,
+      "expected_slug": "chenar-shahijan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-chenar-shahijan/chenar-shahijan-1338.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-chenar-shahijan/chenar-shahijan-1338.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی قائمیه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان چنارشاهیجان در غرب فارس: قائمیه، باغ‌های بادام و گردو، دره‌های کوهماره، روستای نودان، اقامت و مسیرهای دسترسی از شیراز و کازرون."
+    },
+    {
+      "cmd": "update",
+      "id": 359,
+      "expected_slug": "jafarabady",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-jafarabady/jafarabady-359.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-jafarabady/jafarabady-359.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی جعفریه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان جعفرآباد در غرب قم: باغ‌های پسته و بادام، روستای کهن قاهان، جعفریه، اقامت و مسیرهای دسترسی از قم و ساوه."
+    },
+    {
+      "cmd": "update",
+      "id": 360,
+      "expected_slug": "kahak",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-kahak/kahak-360.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-kahak/kahak-360.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی کهک با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان کهک در جنوب قم: باغ‌های انار، روستای خاوه، اقامتگاه بوم‌گردی، دامنه‌های خنک و مسیرهای دسترسی از قم."
+    },
+    {
+      "cmd": "update",
+      "id": 525,
+      "expected_slug": "mamulan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-mamulan/mamulan-525.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-mamulan/mamulan-525.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی معمولان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان معمولان در لرستان: درهٔ سیمره، آبشارهای افریق، جنگل بلوط، اقامتگاه بوم‌گردی، کشک محلی و مسیرهای دسترسی از خرم‌آباد."
+    },
+    {
+      "cmd": "update",
+      "id": 523,
+      "expected_slug": "chegeni",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-chegeni/chegeni-523.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-chegeni/chegeni-523.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی سراب دوره با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان چگنی در لرستان: سراب دوره، رودخانهٔ کشکان، جنگل بلوط شاهوند، اقامتگاه بوم‌گردی، کشک محلی و مسیرهای دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 237,
+      "expected_slug": "khanmirza",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-khanmirza/khanmirza-237.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-khanmirza/khanmirza-237.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی آلونی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان خانمیرزا در چهارمحال و بختیاری: دشت آلونی، جنگل بلوط آرماند، دامداری، اقامتگاه بوم‌گردی، کشک محلی و مسیرهای دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 456,
+      "expected_slug": "rudsar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-rudsar/rudsar-456.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-rudsar/rudsar-456.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی رودسر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان رودسر در شرق گیلان: ساحل چابکسر، ییلاق جواهردشت، دامنهٔ سماموس، باغ‌های چای، اقامتگاه بوم‌گردی و مسیرهای دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 457,
+      "expected_slug": "langarud",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-langarud/langarud-457.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-langarud/langarud-457.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی لنگرود با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان لنگرود در شرق گیلان: تالاب کیاکلایه، ساحل چمخاله، پل خشتی، باغ‌های چای، اقامتگاه بوم‌گردی و مسیرهای دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 422,
+      "expected_slug": "sonqor",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-sonqor/sonqor-422.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-sonqor/sonqor-422.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی سنقر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان سنقر در کرمانشاه: دشت گندم، کوه بدر، بازار کهن، گویش سنقری، اقامتگاه بوم‌گردی و مسیرهای دسترسی از کرمانشاه و همدان."
+    },
+    {
+      "cmd": "update",
+      "id": 427,
+      "expected_slug": "harsin",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-harsin/harsin-427.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-harsin/harsin-427.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی هرسین با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان هرسین در کرمانشاه: کتیبهٔ بیستون، طاق بستان، دشت هرسین، اقامتگاه بوم‌گردی، کشک محلی و مسیرهای دسترسی از کرمانشاه."
+    },
+    {
+      "cmd": "update",
+      "id": 419,
+      "expected_slug": "javanrud",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-javanrud/javanrud-419.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-javanrud/javanrud-419.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی جوانرود با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان جوانرود در کرمانشاه: باغ‌های انار، کوه شاهو، اورامانات، اقامتگاه بوم‌گردی و مسیرهای دسترسی از کرمانشاه."
+    },
+    {
+      "cmd": "update",
+      "id": 418,
+      "expected_slug": "paveh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-paveh/paveh-418.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-paveh/paveh-418.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی پاوه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای شهرستان پاوه کرمانشاه: جمعیت و بخش‌ها، منظر جهانی اورامانات، غار قوری‌قلعه، بومگردی، سوغات و نکات سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 467,
+      "expected_slug": "shaft",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-shaft/shaft-467.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-shaft/shaft-467.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی شفت با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان شفت در گیلان: شالیزار جلگه، امامزاده ابراهیم، جنگل بلوط، اقامتگاه بوم‌گردی و مسیرهای دسترسی از رشت و فومن."
+    },
+    {
+      "cmd": "update",
+      "id": 420,
+      "expected_slug": "ravansar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-ravansar/ravansar-420.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-ravansar/ravansar-420.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی روانسر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان روانسر در کرمانشاه: سراب روانسر، دامنهٔ شاهو، کشاورزی دشت، اقامتگاه بوم‌گردی و مسیرهای دسترسی از کرمانشاه."
+    },
+    {
+      "cmd": "update",
+      "id": 468,
+      "expected_slug": "siahkal",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-siahkal/siahkal-468.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-siahkal/siahkal-468.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی سیاهکل با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای شهرستان سیاهکل گیلان: جمعیت و بخش‌ها، ییلاق دیلمان، کوه درفک، آبشار لونک، حمام تاریخی و سوغات کوهستان."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[
+ {
+  "id": 359,
+  "slug": "jafarabady",
+  "words_after": 1540,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
