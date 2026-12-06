@@ -1,3 +1,20 @@
+# دستهٔ ۲۵ «آماده» روی سایت منتشر شد — ۲۹۵/۴۸۳ زنده (۲۰۲۶-۱۲-۰۶، نشست چهارم/پایان دوم)
+
+- **دستور مالک:** «دستهٔ ۲۵ تایی آماده را طبق تمپلت منتخب آمادهٔ انتشار کن». این دسته یک **کوهورت وضعیت** است (۲۵ شهرستان با وضعیت `آماده` از موج‌های مختلف)، نه موج `w25`؛ رکورد `county-waves.json` دست نخورد (همان ۲۹۵/۱۸۸).
+- **PR #386** (`ed35245` → ادغام `5d1d84e`): دادهٔ ۲۵ شهرستان + `w25_authored.py` (دسته‌های 0/A–F) + `w25_upgrade.py` + `selected_template_filter.plain_lint` + `county_page` (`heading_name`). گیت‌های CI: `Persian lint…` **pass** (۳m۵۱s) · `Build county pages…` **pass** (۳۱s) · `check-protected-files` **pass**.
+- **انتشار زنده:** اجرای `47691779966` کار `tools/wp-agent/jobs/20261206-ready25-publish.json` روی `main` (`5d1d84e`) — ۲۵/۲۵ `update` با `status: publish`، پشتیبان‌های `7480`–`7528`، `cache-purge` ۲۵ شناسه، `probe` **۲۵/۲۵ `200`** و `robots` با `index, follow` (۱٬۵۵۰–۱٬۷۴۳ms). نتیجه در `tools/wp-agent/results/20261206-ready25-publish.json` (کامیت `05a172e`).
+- **۲۵ شهرستان:** kabutarahang (1926)، damavand (216)، dasht-azadegan (283)، rudbar-e-jonubi (1858)، tuyserkan (1929)، asadabad (1930)، kahnuj (1850)، astara (463)، rigan (503)، sahneh (423)، masal (466)، shemiranat (215)، amlash (469)، famenin (1931)، dalahu (429)، dehaqan (174)، faryab (510)، ashkezar (1944)، chadegan (176)، kuhbanan (511)، kuhpayeh (179)، karkheh (593)، jazmurian (1860)، gonbaki (513)، khomam (465).
+- **گیت‌های محلی روی همین ۲۵:** `selected_template_filter` **۲۵/۲۵ PASS** · `check_template` ۲۵/۲۵ سازگار، ویکی‌پدیا ۰ · `fa_lint` ۲۵ فایل ۰ ایراد · `wave_overlap` **۰ جفت بالای ۴**.
+- **درس‌ها (تازه):**
+  - قالب پایانی مشترک «این شهرستان در استان … جای گرفته است» در ۲۱ صفحه تکرار می‌شد؛ `PROVINCE_TAIL` یک جملهٔ اختصاصی هر شهرستان گذاشت و همان لینک `/province/<slug>/` را نگه داشت.
+  - `plain()` برای شمارش واژه درست است اما برای سنجش زبان نه (هر برچسب یک فاصله می‌گذاشت و «پردیس</a>،» را «پردیس ،» می‌خواند)؛ `plain_lint()` افزوده شد و `self.sections` از آن پر می‌شود.
+  - `git add -A` روی این ریپو خطرناک است: ۹۴ پوشهٔ outbox و چند فایل ردیابی‌شده (از جمله `test_memory_protocol.py`) را از موج‌های قدیمی برمی‌گرداند. فقط مسیرهای همان دسته را `git add` کن.
+  - `data/<slug>.json` گاهی `modern[].p` را **رشته** نگه می‌دارد و گاهی **فهرست**؛ اسکریپت بازنویسی باید هر دو را ببیند، وگرنه `w25_upgrade` با `TypeError: 'str' object does not support item assignment` می‌شکند.
+  - PR با مبنای قدیمی (`cdd7d03`) گام «Build county pages» را قرمز می‌کرد، چون فایل‌های دادهٔ یک کامیت سرشماری هم داخل دیف بودند و `modern` نداشتند؛ `git rebase --onto origin/main cdd7d03` دیف را به همان ۲۵ شهرستان محدود کرد.
+- **صف:** همان **۲۹۵/۴۸۳** زنده و **۱۸۸** مانده؛ موج بعدی `w25` (ردیف ۲۹۶–۳۱۵).
+
+---
+
 # انتشار زندهٔ موج بیست‌وچهارم `w24` — ۲۹۵/۴۸۳ زنده (۲۰۲۶-۱۲-۰۶)
 
 - **PR #382 ادغام** (`0eeafb6`) پس از سبزشدن گیت‌ها؛ `Build gates` روی `main` (`47666320589`) سبز شد و کار `tools/wp-agent/jobs/20261206-w24-publish.json` در اجرای `47667260244` با موفقیت اجرا شد: ۲۰/۲۰ `status: publish`، پشتیبان‌های `7440`–`7478`، `cache-purge` ۲۰ شناسه و `probe` **۲۰/۲۰ `200`**.
