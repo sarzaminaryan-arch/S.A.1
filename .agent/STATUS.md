@@ -5,6 +5,8 @@
 - **کیفیت متن (کار اصلی این موج):** `wave_overlap.py w24` در آغاز **۸۸ جفت بالای ۴** نشان می‌داد. سه پاس بازنویسی: (۱) `replace_src/w24_unique.py` با ۱۰۵ خط کلیددار `(slug, section, index)`، (۲) بازنویسی متن `modern` و `meta.sa_faq` و `meta.sa_cty_*` که سنجهٔ اول نمی‌دید، (۳) صیقل جمله‌های `stay/people/food/economy` و یکدست‌سازی چهار الگوی جملهٔ جمعیت در `intro`. **نتیجه: ۰ جفت بالای ۴.**
 - **نگهبان‌ها:** `selected_template_filter.py` = **۲۰/۲۰ PASS** · `check_template.py` = **۲۰/۲۰ سازگار** · `fa_lint.py` = **۰ ایراد** · `wave_overlap.py` = **۰ جفت**. واژه‌ها ۱٬۳۷۶–۱٬۶۷۶.
 - **درس عملیاتی تازه:** `wp-agent.yml` ورودی `job` را باید با **مسیر کامل** داد (`tools/wp-agent/jobs/<name>.json`)، نه نام کوتاه؛ تلاش اول با نام کوتاه در گام «Run pending jobs» رد شد. همچنین گام «Verify build gates» تا سبز شدن `build-gates.yml` روی همان SHA مرج، اجرای انتشار را رد می‌کند.
+- **ریلیز:** `county-wave-release.yml -f wave=w24` (اجرای `47669842395`) تگ `county-wave-w24` را با **۲۲ دارایی** (۲۰ ZIP + `REPORT.md` + `manifest.json`) منتشر کرد.
+- **رکورد:** PR #384 (`fc38c30`) — `county-waves.json` به `w24.status=delivered` / `delivered=295` / `remaining=188`.
 - **صف:** **۲۹۵ از ۴۸۳** زنده (`w01`–`w24`)؛ **۱۸۸** مانده؛ موج بعدی `w25` (ردیف‌های ۲۹۶–۳۱۵).
 
 ---
