@@ -1,0 +1,19 @@
+[
+ {
+  "id": 542,
+  "slug": "abbasabad",
+  "words_after": 1525,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
