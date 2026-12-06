@@ -211,6 +211,56 @@
       "owner_approved_live_edit": true,
       "reason": "موج بیست‌وسوم (مسیر یکم): جایگزینی سیاهکل با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
       "excerpt": "راهنمای شهرستان سیاهکل گیلان: جمعیت و بخش‌ها، ییلاق دیلمان، کوه درفک، آبشار لونک، حمام تاریخی و سوغات کوهستان."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        1327,
+        1332,
+        1334,
+        1335,
+        1337,
+        1338,
+        359,
+        360,
+        525,
+        523,
+        237,
+        456,
+        457,
+        422,
+        427,
+        419,
+        418,
+        467,
+        420,
+        468
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/rask/",
+        "/city/bakhtegan/",
+        "/city/jooyom/",
+        "/city/khafr/",
+        "/city/sarchahan/",
+        "/city/chenar-shahijan/",
+        "/city/jafarabady/",
+        "/city/kahak/",
+        "/city/mamulan/",
+        "/city/chegeni/",
+        "/city/khanmirza/",
+        "/city/rudsar/",
+        "/city/langarud/",
+        "/city/sonqor/",
+        "/city/harsin/",
+        "/city/javanrud/",
+        "/city/paveh/",
+        "/city/shaft/",
+        "/city/ravansar/",
+        "/city/siahkal/"
+      ]
     }
   ]
 }
