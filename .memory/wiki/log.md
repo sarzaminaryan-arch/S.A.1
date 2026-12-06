@@ -1,3 +1,9 @@
+# انتشار زندهٔ موج ۲۰عددی w22 (۲۳۶–۲۵۵ از ۴۸۳: خرم‌بید تا ابوموسی) — ۲۰۲۶-۱۲-۰۶
+
+- **گیت و انتشار:** PR #375 (`add3097`) پس از سبزن‌شدن `Persian lint + county template + photo rules` (۴m۴۴s)، `Build county pages` و `check-protected-files` ادغام شد؛ `Build gates` روی `main` (`47646922365`) سبز شد و `wp-agent.yml` با کار `tools/wp-agent/jobs/20261206-w22-publish.json` در اجرای `47647364300` هر ۲۰ شهرستان را با مسیر A منتشر کرد (پشتیبان‌های `7360`–`7398`، `cache-purge` ۲۰ شناسه، `probe` ۲۰/۲۰ `200` + `index, follow`).
+- **اصلاح گارد کهنه:** `tools/wp-agent/test_memory_protocol.py` شمار `delivered=215/remaining=268` را ثابت کرده بود (از PR موج `w21`) و با هر موج تازه می‌شکست؛ حالا به‌جای عدد ثابت، سازگاری درونی را می‌سنجد (`delivered+remaining=total` و `delivered` برابر شمار شهرستان‌های علامت‌خورده).
+- **جمع تحویل زنده:** **۲۵۵ از ۴۸۳** (`w01`–`w22`)، مانده **۲۲۸**؛ موج بعدی `w23`.
+
 # آماده‌سازی کامل موج ۲۰عددی w22 (شماره‌های ۲۳۶–۲۵۵ از ۴۸۳: خرم‌بید تا ابوموسی) + بازنویسی ضدتکرار سراسری — ۲۰۲۶-۱۲-۰۶
 
 - **پژوهش، نگارش و کامپایل ۲۰ شهرستان `w22`:** بریف‌های مستند در `docs/live-site/briefs/`، داده‌های JSON در `tools/wp-agent/replace_src/data/` (تولیدشده با `w22_lib.py` + `w22_a/b/c.py`) و بسته‌های `tools/wp-agent/outbox/20261117-replace-<slug>/` برای `khorrambid` `344`, `bavanat` `345`, `mehdishahr` `300`, `farashband` `346`, `mirjaveh` `321`, `savadkuh` `543`, `taft` `1942`, `gologah` `544`, `bahmai` `434`, `saman` `231`, `firuzkuh` `217`, `boshruyeh` `248`, `savadkuh-shomali` `545`, `kelardasht` `546`, `landeh` `436`, `basht` `437`, `nir` `151`, `simorgh` `547`, `sarein` `142`, `abumusa` `641`. واژه‌ها ۱۴۳۱–۱۶۹۰؛ هر صفحه دست‌کم یک پیوند `/province/` و (برای `boshruyeh`) پیوند جاذبهٔ زنده.
