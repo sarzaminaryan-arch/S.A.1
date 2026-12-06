@@ -18,6 +18,8 @@
 
 **سری جدید ۳۶ اینفوگرافیک مینیمال و سه‌بعدی با شیشه‌ای براق: [`INFOGRAPHICS-3D-INDEX.md`](INFOGRAPHICS-3D-INDEX.md)** — ۳۶ اینفوگرافیک تک‌تصویری (`1080×1350`) موضوع‌محور از داده‌های مستند ایران در ۴ الگوی سه‌بعدی (`podium3d`، `bars3d`، `duel3d`، `tiers3d`) با برند رسمی و نام وبسایت `sarzaminaryan.ir` · [پوشهٔ گوگل‌درایو](https://drive.google.com/drive/folders/13ayRFy6RUFNS-T4M60IBRe2EU2uG6mSH) · [سند جامع کپشن‌ها](https://docs.google.com/document/d/1pM_ICR6GAhNXD30RKnVPxbiqWfME7z6A9QijJymONFg/edit).
 
+**موج ۵ — ۱۰ پست «امنیت، تصادف، ترافیک و بلایا» با زمینهٔ روشن: [`WAVE5-SECURITY-TRAFFIC-INDEX.md`](WAVE5-SECURITY-TRAFFIC-INDEX.md)** — ۱۰ پست اینستاگرام، هر کدام با یک تصویر پست (`1080×1350`)، یک تصویر استوری (`1080×1920`) و فایل کپشن متنی: سرقت، دستگیری سارق، تلفات جاده‌ای، کمترین تلفات، ترافیک تهران/مشهد، سیل، نقاط در معرض سیل، زلزله و مقایسهٔ نرخ جهانی. شیشهٔ شیرِ روشن (Light Liquid Glass)، تیترهای بولد بزرگ، لوگوی تیره + `sarzaminaryan.ir`، کادر سلب مسئولیت در هر پست. منبع کد: `bank_wave5_security.py`
+
 **فهرست جامع ۳۳ پست آماده (پوشش ۳۱/۳۱ استان ایران): [`INSTAGRAM-33-POSTS-INDEX.md`](INSTAGRAM-33-POSTS-INDEX.md)** — جدول کامل هر ۳۳ پست (۲۰ کاروسل ۷ اسلایدی + ۱۳ تک‌عکسی اینفوگرافیک) با لینک مستقیم پوشهٔ هر پست در [گوگل‌درایو (`اینستاگرام`)](https://drive.google.com/drive/folders/1kEaqWC9Z0CiFnGuP48pAaKlgtBv7-5sI) و لینک زندهٔ `sarzaminaryan.ir`.
 
 **متن کامل کپشن‌ها و کامنت‌های اول ۳۳ پست: [`CAPTIONS-33-POSTS.md`](CAPTIONS-33-POSTS.md)** — نسخهٔ یکپارچه و آمادهٔ کپی همهٔ فایل‌های `کپشن و کامنت.txt` در ۴ موج، به همراه سال/منبع آمار و لینک پوشهٔ تصاویر روی گوگل‌درایو.
@@ -219,6 +221,7 @@ python3 tools/instagram/build_wave2.py        # ده پست موج دوم (۵ ت
 python3 tools/instagram/build_wave3.py        # هشت پست موج سوم (۴ تک‌عکسی + ۴ کاروسل + استوری + کاور مربع، رندر شیشه‌ای واقعی)
 python3 tools/instagram/build_wave4.py        # هفت پست موج چهارم (۴ تک‌عکسی + ۳ کاروسل؛ تکمیل پوشش ۱۰۰٪ هر ۳۱ استان ایران)
 python3 tools/instagram/build_infographics_3d.py # سی‌وشش اینفوگرافیک مینیمال و سه‌بعدی با شیشه‌ای براق (تک‌تصویری موضوعی)
+python3 tools/instagram/build_wave5.py       # ده پست موج پنجم: امنیت، تصادف، ترافیک و بلایا (زمینهٔ روشن + استوری + کپشن)
 python3 tools/instagram/pilot.py              # پست آزمایشی مدل تازه
 python3 tools/instagram/test_slides.py        # نگهبان گلیف + لو نرفتن پاسخ (V1)
 python3 tools/instagram/test_v2.py            # نگهبان گلیف + لو نرفتن پاسخ + سال/منبع (V2)
@@ -226,6 +229,7 @@ python3 tools/instagram/test_wave2.py         # نگهبان موج دوم (۳ �
 python3 tools/instagram/test_wave3.py         # نگهبان موج سوم (۳ تا ۴ هشتگ + عدم لو رفتن پاسخ + لینک‌های زنده سایت)
 python3 tools/instagram/test_wave4.py         # نگهبان موج چهارم + تأیید پوشش کامل ۳۳ پست / ۳۱ استان ایران
 python3 tools/instagram/test_infographics_3d.py # نگهبان ۳۶ اینفوگرافیک سه‌بعدی (گلیف، ابعاد، منبع/سال، ۳–۴ هشتگ، لینک زنده)
+python3 tools/instagram/test_wave5.py        # نگهبان موج پنجم (گلیف، ابعاد، سلب مسئولیت، ۸–۱۰ هشتگ، نبود نام منبع بیرونی)
 python3 tools/instagram/iran_stats_bank.py    # بازسازی IRAN-STATS-PROVINCES-CITIES.md
 python3 tools/instagram/test_iran_stats_bank.py # نگهبان بانک جامع ۳۱ استان و شهرها
 python3 tools/instagram/databank.py           # بازسازی DATABANK.md
@@ -248,6 +252,19 @@ python3 tools/instagram/test_people.py        # نگهبان بانک چهره�
 5. برگهٔ آخر (یا نوار شناسنامه در پست‌های تک‌عکسی): **سال و دورهٔ آمار + منبع دقیق + یادداشت روش‌شناختی + لینک صفحهٔ زنده در `sarzaminaryan.ir`** + لوگوی رسمی سفید (`logo-light-960.webp`) در فوتر.
 
 `test_slides.py` سه چیز را می‌سنجد: گلیف هر نویسه در قلم، اندازهٔ خروجی، و اینکه پاسخ در کپشن نباشد.
+
+### موتور موج پنجم با زمینهٔ روشن (`render_wave5_light.py` + `bank_wave5_security.py`)
+
+موج ۵ زبان بصری تازه‌ای دارد: **کاغذ استودیویی روشن** به‌جای استودیوی تیره، **شیشهٔ شیرِ براق** (Light Liquid Glass) با پردهٔ سفید گرادیانی، بازتاب سقفی و برق مورب، **تیتر بولد ۵۰ تا ۹۲ پیکسلی**، عدد قهرمان بزرگ با انعکاس شیشه‌ای، و نوار باریک **سلب مسئولیت** روی هر تصویر. چهار چیدمان داده دارد:
+
+| چیدمان | توضیح |
+|---|---|
+| `hero` | عدد قهرمان بسیار بزرگ + سه کارت آمار افقی |
+| `ranks` | نوار عدد کلیدی + ۳ تا ۵ ردیف رتبه با نوار نسبت |
+| `spotlight` | کارت بزرگ مرکزی + دو کارت بلند کناری |
+| `duel` | دو کارت مقایسه‌ای با نوار نسبت |
+
+هر پست سه فایل می‌سازد: `post.jpg` (۱۰۸۰×۱۳۵۰، JPEG کیفیت ۹۴ · حدود ۲۰۰–۲۳۰ کیلوبایت)، `story.jpg` (۱۰۸۰×۱۹۲۰، کیفیت ۹۳) و `کپشن.txt` (کپشن آمادهٔ انتشار + کامنت اول + یادداشت منبع داخلی). خروجی در `tools/instagram/output/wave5_light/<پوشهٔ پست>/`.
 
 ## ۱۱. خروجی
 
