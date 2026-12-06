@@ -1,0 +1,64 @@
+{
+ "note": "موج بیست‌وچهارم: پاک‌سازی کش و probe زندهٔ ۲۰ نشانی (انتشار در کار 47667260244 انجام شد).",
+ "rollback_on_fail": false,
+ "retry_attempts": 3,
+ "retry_delays": [
+  5,
+  15
+ ],
+ "steps": [
+  {
+   "cmd": "ping"
+  },
+  {
+   "cmd": "cache-purge",
+   "id": [
+    531,
+    310,
+    82,
+    164,
+    638,
+    396,
+    103,
+    107,
+    165,
+    143,
+    640,
+    73,
+    417,
+    1916,
+    458,
+    1305,
+    131,
+    286,
+    494,
+    113
+   ]
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/tonekabon/",
+    "/city/zabol/",
+    "/city/khodabandeh/",
+    "/city/shahreza/",
+    "/city/bandar-lengeh/",
+    "/city/baneh/",
+    "/city/osku/",
+    "/city/ahar/",
+    "/city/mobarakeh/",
+    "/city/meshgin-shahr/",
+    "/city/qeshm/",
+    "/city/shirvan/",
+    "/city/eslamabad-e-gharb/",
+    "/city/ghorveh/",
+    "/city/bandar-e-anzali/",
+    "/city/khaf/",
+    "/city/piranshahr/",
+    "/city/shadegan/",
+    "/city/zarand/",
+    "/city/shabestar/"
+   ]
+  }
+ ]
+}
