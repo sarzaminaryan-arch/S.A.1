@@ -60,7 +60,7 @@ def main() -> int:
                 break
         if not placed:
             for i, para in enumerate(doc.get("intro", [])):
-                if "/province/" in para:
+                if not isinstance(para, str) or "/province/" in para:
                     continue
                 doc["intro"][i] = (
                     '<a href="/province/' + pslug + '/" target="_self">استان ' + pname + "</a>؛ "
