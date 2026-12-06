@@ -23,7 +23,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-import rank_engine as eng  # noqa: E402
+import glass_engine as eng  # noqa: E402
 from posts_global_rank import POSTS_GLOBAL  # noqa: E402
 from posts_city_rank import POSTS_CITIES  # noqa: E402
 

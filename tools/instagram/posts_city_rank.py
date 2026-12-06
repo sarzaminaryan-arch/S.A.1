@@ -196,7 +196,7 @@ https://sarzaminaryan.ir/city/tehran/
     ),
     dict(
         id=7, theme='city', kicker='امنیت · Safety Index',
-        title='تهران رتبهٔ ۲۴۸ امنیت؛ پایین‌تر از پاریس در جرم',
+        title='تهران در امنیت، پایین‌تر از پاریس ایستاده',
         rank='۲۴۸', rank_label='رتبهٔ تهران در جهان',
         fact='امتیاز امنیت ۴۲٫۷ از ۱۰۰؛ در جرایم خیابانی وضعیت بهتری از پاریس (۴۲٫۰) دارد',
         source_line='منبع: Numbeo · ۲۰۲۶', site_line=SITE,
@@ -331,7 +331,7 @@ https://sarzaminaryan.ir/city/ahvaz/
     ),
     dict(
         id=12, theme='shadow', kicker='کیفیت زندگی · Numbeo',
-        title='کیفیت زندگی تهران؛ رده‌های انتهایی جهان',
+        title='کیفیت زندگی تهران؛ نزدیک به انتهای جدول جهان',
         rank='۶۵٫۷', rank_label='امتیاز کیفیت زندگی تهران',
         fact='از ۱۰۰؛ علت اصلی افت: نسبت بسیار بالای قیمت مسکن به درآمد و آلودگی هوا',
         source_line='منبع: Numbeo · ۲۰۲۶', site_line=SITE,

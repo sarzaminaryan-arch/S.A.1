@@ -289,7 +289,7 @@ https://sarzaminaryan.ir/province/kerman/
     ),
     dict(
         id=11, theme='steel', kicker='منابع طبیعی · مس و روی',
-        title='روی: رتبهٔ ۱ تا ۶ · مس: ۷ تا ۹ · آهن: ۹',
+        title='ایران در روی و مس، جزو ده کشور اول دنیاست',
         rank='۷', rank_label='رتبهٔ جهانی در مس',
         fact='مس سرچشمه دومین تودهٔ بزرگ مس جهان است؛ مهدی‌آباد یزد از بزرگ‌ترین ذخایر سرب و روی',
         source_line='منبع: USGS · ۲۰۲۶', site_line=SITE,
@@ -527,7 +527,7 @@ https://sarzaminaryan.ir/province/fars/
     ),
     dict(
         id=20, theme='city', kicker='گردشگری · TTDI',
-        title='پتانسیل جهانی، رتبهٔ ۷۳ در زیرساخت سفر',
+        title='زیرساخت سفر ایران؛ رتبهٔ ۷۳ جهان',
         rank='۷۳', rank_label='آخرین رتبهٔ ثبت‌شده',
         fact='شاخص توسعهٔ سفر و گردشگری WEF: جاذبه‌های فرهنگی قدرتمند، ضعف در حمل‌ونقل و ویزا',
         source_line='منبع: WEF / TTDI · ۲۰۲۶', site_line=SITE,
@@ -657,7 +657,7 @@ https://sarzaminaryan.ir/province/tehran/
     ),
     dict(
         id=25, theme='army', kicker='نظامی · بودجه',
-        title='بودجهٔ دفاعی ۹٫۲ میلیارد دلار؛ رتبهٔ ۳۴ تا ۳۶',
+        title='بودجهٔ دفاعی ایران؛ رتبهٔ ۳۴ جهان',
         rank='۳۴', rank_label='رتبهٔ جهانی ایران',
         fact='حدود ۹٫۲۳ میلیارد دلار بودجهٔ رسمی دفاعی از میان بیش از ۱۵۵ کشور',
         source_line='منبع: SIPRI · ۲۰۲۶', site_line=SITE,
@@ -761,7 +761,7 @@ https://sarzaminaryan.ir/province/tehran/
     ),
     dict(
         id=29, theme='science', kicker='نوآوری · GII',
-        title='رتبهٔ ۸۱ نوآوری از ۱۳۹ اقتصاد',
+        title='نوآوری ایران؛ رتبهٔ ۸۱ از ۱۳۹ اقتصاد جهان',
         rank='۸۱', rank_label='رتبهٔ جهانی ایران',
         fact='خروجی دانش رتبهٔ ۵۴، اما نهادها رتبهٔ ۱۳۶؛ سوئیس، سوئد و آمریکا صدرنشین',
         source_line='منبع: WIPO / GII · ۲۰۲۶', site_line=SITE,
