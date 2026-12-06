@@ -1,0 +1,19 @@
+[
+ {
+  "id": 458,
+  "slug": "bandar-e-anzali",
+  "words_after": 1483,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

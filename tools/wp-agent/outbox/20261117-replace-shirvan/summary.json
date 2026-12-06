@@ -1,0 +1,19 @@
+[
+ {
+  "id": 73,
+  "slug": "shirvan",
+  "words_after": 1419,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

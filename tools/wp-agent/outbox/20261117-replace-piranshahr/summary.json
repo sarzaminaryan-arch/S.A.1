@@ -1,0 +1,19 @@
+[
+ {
+  "id": 131,
+  "slug": "piranshahr",
+  "words_after": 1399,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
