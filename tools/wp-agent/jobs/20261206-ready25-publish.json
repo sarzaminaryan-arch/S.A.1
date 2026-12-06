@@ -1,0 +1,326 @@
+{
+ "note": "دستهٔ ۲۵ شهرستان «آماده» (۲۰۲۶-۱۲-۰۶) — انتشار مستقیم مسیر یکم با بازآزمایی ۵ نوبته. اعضای دسته در موج‌های مختلف‌اند؛ این کار جای موج نیست.",
+ "rollback_on_fail": true,
+ "retry_attempts": 5,
+ "retry_delays": [
+  5,
+  10,
+  20,
+  40
+ ],
+ "steps": [
+  {
+   "cmd": "ping"
+  },
+  {
+   "cmd": "update",
+   "id": 1926,
+   "expected_slug": "kabutarahang",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-kabutarahang/kabutarahang-1926.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-kabutarahang/kabutarahang-1926.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی kabutarahang با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به کبودرآهنگ؛ بازدید از غار آبی علیصدر، روستای سراب، محدودیت‌های حریم غار و نکته‌های اقامت و مسیر از همدان."
+  },
+  {
+   "cmd": "update",
+   "id": 216,
+   "expected_slug": "damavand",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-damavand/damavand-216.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-damavand/damavand-216.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی damavand با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای کامل شهرستان دماوند: معرفی دریاچه‌های تار و هویر، پیست اسکی آبعلی، مسجد جامع و برج شبلی، جمعیت ۱۳۹۵ و نکات سفر."
+  },
+  {
+   "cmd": "update",
+   "id": 283,
+   "expected_slug": "dasht-azadegan",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-dasht-azadegan/dasht-azadegan-283.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-dasht-azadegan/dasht-azadegan-283.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی dasht-azadegan با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان دشت آزادگان در خوزستان: تپه‌های الله‌اکبر و هورالعظیم، مسیر جاده‌ای از اهواز، اقامت، بهترین فصل سفر و سوغات محلی."
+  },
+  {
+   "cmd": "update",
+   "id": 1858,
+   "expected_slug": "rudbar-e-jonubi",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-rudbar-e-jonubi/rudbar-e-jonubi-1858.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-rudbar-e-jonubi/rudbar-e-jonubi-1858.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی rudbar-e-jonubi با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای شهرستان رودبار جنوب کرمان: جمعیت و تقسیمات، جنگل هزارکهور، آبگرم تاج‌محل، قلعهٔ اسلام‌آباد و سوزن‌دوزی بلوچ."
+  },
+  {
+   "cmd": "update",
+   "id": 1929,
+   "expected_slug": "tuyserkan",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-tuyserkan/tuyserkan-1929.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-tuyserkan/tuyserkan-1929.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی tuyserkan با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به تویسرکان؛ آرتیمان و باباطاهر، بافت تاریخی زرهان و سرابی، باغ‌های گردو و نکته‌های واقعی اقامت در شهرستان."
+  },
+  {
+   "cmd": "update",
+   "id": 1930,
+   "expected_slug": "asadabad",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-asadabad/asadabad-1930.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-asadabad/asadabad-1930.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی asadabad با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به اسدآباد همدان؛ روستای پلکانی ملحمدره، منطقهٔ آلموبلاغ، بناهای تاریخی شهر و نکته‌های اقامت و مسیر."
+  },
+  {
+   "cmd": "update",
+   "id": 1850,
+   "expected_slug": "kahnuj",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-kahnuj/kahnuj-1850.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-kahnuj/kahnuj-1850.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی kahnuj با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای شهرستان کهنوج کرمان: جمعیت و تقسیمات، خرما و مرکبات، مجتمع تیتانیوم، تنگ موردان، گرمای شدید و راه رسیدن."
+  },
+  {
+   "cmd": "update",
+   "id": 463,
+   "expected_slug": "astara",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-astara/astara-463.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-astara/astara-463.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی astara با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای شهرستان آستارا: بازار ساحلی، تالاب استیل، گردنهٔ حیران و آبشار لاتون، اقتصاد مرزی، اقامت محدود و بهترین زمان سفر."
+  },
+  {
+   "cmd": "update",
+   "id": 503,
+   "expected_slug": "rigan",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-rigan/rigan-503.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-rigan/rigan-503.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی rigan با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای شهرستان ریگان کرمان: جمعیت و تقسیمات، تپه‌های شنی ۷۵ متری، جنگل کهور، قلعهٔ دهگود، بحران ریزگرد و راه رسیدن."
+  },
+  {
+   "cmd": "update",
+   "id": 423,
+   "expected_slug": "sahneh",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-sahneh/sahneh-423.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-sahneh/sahneh-423.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی sahneh با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای شهرستان صحنه کرمانشاه: جمعیت و تقسیمات، گوردخمهٔ دوطبقه، کاروان‌سرای عباسی، باغ‌های انگور، دینور و اقامتگاه‌های بومگردی."
+  },
+  {
+   "cmd": "update",
+   "id": 466,
+   "expected_slug": "masal",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-masal/masal-466.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-masal/masal-466.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی masal با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به ماسال و شاندرمن؛ انتخاب مسیر ییلاق یا دره، محدودیت‌های اقامت در ارتفاع، بازارهای روستایی و غذاهای محلی گیلان."
+  },
+  {
+   "cmd": "update",
+   "id": 215,
+   "expected_slug": "shemiranat",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-shemiranat/shemiranat-215.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-shemiranat/shemiranat-215.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی shemiranat با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای کامل شهرستان شمیرانات: معرفی لواسان، فشم، شمشک، پیست‌های توچال و دیزین، دشت هویج افجه، آمار جمعیت ۱۳۹۵ و نکات سفر."
+  },
+  {
+   "cmd": "update",
+   "id": 469,
+   "expected_slug": "amlash",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-amlash/amlash-469.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-amlash/amlash-469.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی amlash با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای شهرستان املش گیلان: جمعیت و بخش‌ها، باغ‌های چای رانکوه، سه‌شنبه‌بازار، ییلاق‌ها، سوغات چای و نکات سفر."
+  },
+  {
+   "cmd": "update",
+   "id": 1931,
+   "expected_slug": "famenin",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-famenin/famenin-1931.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-famenin/famenin-1931.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی famenin با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای شهرستان فامنین همدان: جمعیت و بخش‌ها، غار قلعه‌جوق، پل جهان‌آباد، کشاورزی و دامداری، سوغات و نکات سفر."
+  },
+  {
+   "cmd": "update",
+   "id": 429,
+   "expected_slug": "dalahu",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-dalahu/dalahu-429.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-dalahu/dalahu-429.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی dalahu با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای شهرستان دالاهو کرمانشاه: جمعیت و بخش‌ها، آبشار پیران، قلعهٔ یزدگرد، آثار بان‌زرده، تنبور گهواره و نکات سفر."
+  },
+  {
+   "cmd": "update",
+   "id": 174,
+   "expected_slug": "dehaqan",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-dehaqan/dehaqan-174.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-dehaqan/dehaqan-174.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی dehaqan با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای شهرستان دهاقان اصفهان: جمعیت و تقسیمات، دشت لالهٔ واژگون، درهٔ شاه‌صفی، فرش یلمه، نبود هتل و هشدارهای سفر."
+  },
+  {
+   "cmd": "update",
+   "id": 510,
+   "expected_slug": "faryab",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-faryab/faryab-510.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-faryab/faryab-510.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی faryab با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای شهرستان فاریاب کرمان: جمعیت و تقسیمات، منطقهٔ حفاظت‌شدهٔ مهروئیه، دشت بابونه، قلعهٔ گلاشکرد و اقامت بومگردی."
+  },
+  {
+   "cmd": "update",
+   "id": 1944,
+   "expected_slug": "ashkezar",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-ashkezar/ashkezar-1944.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-ashkezar/ashkezar-1944.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی ashkezar با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای شهرستان اشکذر یزد: جمعیت و بخش‌ها، جشنوارهٔ اسب اصیل عرب، مسجد جامع، آسیاب آبی، موزهٔ مردم‌شناسی و نکات سفر."
+  },
+  {
+   "cmd": "update",
+   "id": 176,
+   "expected_slug": "chadegan",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-chadegan/chadegan-176.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-chadegan/chadegan-176.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی chadegan با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای شهرستان چادگان اصفهان: جمعیت و تقسیمات، دریاچهٔ زاینده‌رود، دهکدهٔ تفریحی، باغ‌های سیب، اقامت و هشدار شنا."
+  },
+  {
+   "cmd": "update",
+   "id": 511,
+   "expected_slug": "kuhbanan",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-kuhbanan/kuhbanan-511.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-kuhbanan/kuhbanan-511.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی kuhbanan با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای شهرستان کوهبنان کرمان: جمعیت و تقسیمات، معادن زغال، خانقاه شیخ ابوسعید، آسیاب‌های آبی، اقامتگاه بومگردی و کمبود پزشک."
+  },
+  {
+   "cmd": "update",
+   "id": 179,
+   "expected_slug": "kuhpayeh",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-kuhpayeh/kuhpayeh-179.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-kuhpayeh/kuhpayeh-179.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی kuhpayeh با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای شهرستان کوهپایه اصفهان: جمعیت و تقسیمات، کاروانسرای عباسی ثبت جهانی، مسجد سلجوقی، زفره، ورتون و هشدار فرونشست."
+  },
+  {
+   "cmd": "update",
+   "id": 593,
+   "expected_slug": "karkheh",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-karkheh/karkheh-593.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-karkheh/karkheh-593.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی karkheh با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای کامل سفر به شهرستان کرخه (الوان) در خوزستان: دیدنی‌های محلی مانند ام‌الدبس، وضعیت جاده و اقامت، بهترین فصل سفر و سوغات."
+  },
+  {
+   "cmd": "update",
+   "id": 1860,
+   "expected_slug": "jazmurian",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-jazmurian/jazmurian-1860.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-jazmurian/jazmurian-1860.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی jazmurian با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای شهرستان جازموریان کرمان: جمعیت و تقسیمات، خشک شدن تالاب، دامداری و نخل، محرومیت، اقامت و هشدارهای سفر."
+  },
+  {
+   "cmd": "update",
+   "id": 513,
+   "expected_slug": "gonbaki",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-gonbaki/gonbaki-513.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-gonbaki/gonbaki-513.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی gonbaki با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای شهرستان گنبکی کرمان: جمعیت و تقسیمات، آبشارهای دهکن و سرگری، ییلاق کوهشاه، نخلستان، اقامت و هشدارهای سفر."
+  },
+  {
+   "cmd": "update",
+   "id": 465,
+   "expected_slug": "khomam",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-khomam/khomam-465.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-khomam/khomam-465.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "دستهٔ آماده (۲۵ شهرستان، ۲۰۲۶-۱۲-۰۶): جایگزینی khomam با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای شهرستان خمام گیلان: جمعیت و بخش‌ها، پناهگاه حیات وحش چوکام، پرنده‌نگری، جنگل فتاتو، ساحل جفرودبالا و سوغات."
+  },
+  {
+   "cmd": "cache-purge",
+   "id": [
+    1926,
+    216,
+    283,
+    1858,
+    1929,
+    1930,
+    1850,
+    463,
+    503,
+    423,
+    466,
+    215,
+    469,
+    1931,
+    429,
+    174,
+    510,
+    1944,
+    176,
+    511,
+    179,
+    593,
+    1860,
+    513,
+    465
+   ]
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/kabutarahang/",
+    "/city/damavand/",
+    "/city/dasht-azadegan/",
+    "/city/rudbar-e-jonubi/",
+    "/city/tuyserkan/",
+    "/city/asadabad/",
+    "/city/kahnuj/",
+    "/city/astara/",
+    "/city/rigan/",
+    "/city/sahneh/",
+    "/city/masal/",
+    "/city/shemiranat/",
+    "/city/amlash/",
+    "/city/famenin/",
+    "/city/dalahu/",
+    "/city/dehaqan/",
+    "/city/faryab/",
+    "/city/ashkezar/",
+    "/city/chadegan/",
+    "/city/kuhbanan/",
+    "/city/kuhpayeh/",
+    "/city/karkheh/",
+    "/city/jazmurian/",
+    "/city/gonbaki/",
+    "/city/khomam/"
+   ]
+  }
+ ]
+}

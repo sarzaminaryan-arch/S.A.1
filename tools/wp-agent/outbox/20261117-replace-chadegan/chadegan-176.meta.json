@@ -1,5 +1,5 @@
 {
- "sa_sources": "چادگان؛ نگین گردشگری اصفهان | ایمنا | https://www.imna.ir/news/734440/ | ۱۴۰۵/۰۹/۱۱\nنتایج سرشماری عمومی نفوس و مسکن ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/ | ۱۴۰۵/۰۹/۱۱",
+ "sa_sources": "چادگان؛ نگین گردشگری اصفهان | ایمنا | https://www.imna.ir/news/734440/ | ۱۴۰۵/۰۹/۱۱\nجمعیت به تفکیک شهر و شهرستان، سرشماری ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/Portals/0/census/1395/results/abadi/CN95_HouseholdPopulationVillage_04.xlsx | ۱۴۰۵/۰۹/۱۵",
  "sa_cty_neighbors": "tiran-karvan - شمال و شرق\nfereydan - شمال‌غرب\nfereydunshahr - غرب\nkiar - جنوب",
  "sa_cty_population": "32479",
  "sa_cty_census_year": "1395",
@@ -32,5 +32,6 @@
  "lat": "32.8237",
  "lng": "50.5923",
  "sa_province_id": "35",
- "sa_map_zoom": "11"
+ "sa_map_zoom": "11",
+ "sa_facts_checked": "2026-12-06"
 }

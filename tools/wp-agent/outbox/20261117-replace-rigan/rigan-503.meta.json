@@ -1,5 +1,5 @@
 {
- "sa_sources": "آبرسانی به مناطق سخت‌گذر شهرستان ریگان | خبرگزاری صدا و سیما — کرمان | https://www.irib-news.ir/fa/news/2748610/ | ۱۴۰۵/۰۹/۱۱\nطوفان شن و ریزگرد در ریگان | آنادولو | https://www.aa.com.tr/fa/ایران/طوفان-شن-و-ریزگرد-در-ریگان-ایران-دهها-نفر-را-راهی-بیمارستان-کرد/786826 | ۱۴۰۵/۰۹/۱۱\nنتایج سرشماری عمومی نفوس و مسکن ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/ | ۱۴۰۵/۰۹/۱۱",
+ "sa_sources": "آبرسانی به مناطق سخت‌گذر شهرستان ریگان | خبرگزاری صدا و سیما — کرمان | https://www.irib-news.ir/fa/news/2748610/ | ۱۴۰۵/۰۹/۱۱\nطوفان شن و ریزگرد در ریگان | آنادولو | https://www.aa.com.tr/fa/ایران/طوفان-شن-و-ریزگرد-در-ریگان-ایران-دهها-نفر-را-راهی-بیمارستان-کرد/786826 | ۱۴۰۵/۰۹/۱۱\nجمعیت به تفکیک شهر و شهرستان، سرشماری ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/Portals/0/census/1395/results/abadi/CN95_HouseholdPopulationVillage_20.xlsx | ۱۴۰۵/۰۹/۱۵",
  "sa_cty_neighbors": "fahraj - شمال\nnarmashir - شمال‌غرب\nbam - غرب\nanbarabad - جنوب‌غرب\njazmurian - جنوب",
  "sa_cty_population": "62487",
  "sa_cty_census_year": "1395",
@@ -32,5 +32,6 @@
  "lat": "28.3779",
  "lng": "59.1301",
  "sa_province_id": "476",
- "sa_map_zoom": "11"
+ "sa_map_zoom": "11",
+ "sa_facts_checked": "2026-12-06"
 }

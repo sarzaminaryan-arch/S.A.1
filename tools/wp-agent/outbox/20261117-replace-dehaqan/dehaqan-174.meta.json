@@ -1,5 +1,5 @@
 {
- "sa_sources": "دهاقان؛ گردشگری نادیده‌گرفته‌شدهٔ جنوب اصفهان | خبرگزاری صدا و سیما — اصفهان | https://www.iribnews.ir/fa/news/2387516/ | ۱۴۰۵/۰۹/۱۱\nمعرفی شهرستان دهاقان و آثار تاریخی | دهاقانی‌ها | https://dehaqaniha.ir/ | ۱۴۰۵/۰۹/۱۱\nنتایج سرشماری عمومی نفوس و مسکن ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/ | ۱۴۰۵/۰۹/۱۱",
+ "sa_sources": "دهاقان؛ گردشگری نادیده‌گرفته‌شدهٔ جنوب اصفهان | خبرگزاری صدا و سیما — اصفهان | https://www.iribnews.ir/fa/news/2387516/ | ۱۴۰۵/۰۹/۱۱\nمعرفی شهرستان دهاقان؛ مسجد میر، مسجد جامع و خانهٔ حسینقلی‌خان خطایی | پایگاه خبری فرهنگی دهاقان (به نقل از میراث فرهنگی اصفهان) | https://dehaghan.farhang.gov.ir/fa/moarfy | ۱۴۰۵/۰۹/۱۵\nجمعیت به تفکیک شهر و شهرستان، سرشماری ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/Portals/0/census/1395/results/abadi/CN95_HouseholdPopulationVillage_04.xlsx | ۱۴۰۵/۰۹/۱۵",
  "sa_cty_neighbors": "mobarakeh - شمال\nshahreza - شرق\nsemirom - جنوب\nborujen - غرب",
  "sa_cty_population": "34511",
  "sa_cty_census_year": "1395",
@@ -32,5 +32,6 @@
  "lat": "31.9751",
  "lng": "51.5969",
  "sa_province_id": "35",
- "sa_map_zoom": "11"
+ "sa_map_zoom": "11",
+ "sa_facts_checked": "2026-12-06"
 }

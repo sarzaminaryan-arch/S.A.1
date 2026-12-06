@@ -146,6 +146,19 @@ def plain(html: str) -> str:
     return re.sub(r'\s+', ' ', t).strip()
 
 
+def plain_lint(html: str) -> str:
+    """متنِ پاراگراف برای سنجش زبان: برچسب‌ها بی‌فاصله برداشته می‌شوند.
+
+    `plain()` هر برچسب را با یک فاصله جای می‌گذارد (درست برای شمارش واژه)،
+    اما در سنجش زبان همین کار «پردیس</a>،» را به «پردیس ،» تبدیل می‌کند و
+    خطای فاصله پیش از نشانه می‌سازد که در صفحه وجود ندارد.
+    """
+    t = re.sub(r'<!--.*?-->', '', html or '', flags=re.S)
+    t = re.sub(r'<[^>]+>', '', t)
+    t = t.replace('&nbsp;', ' ').replace('&amp;', '&')
+    return re.sub(r'[ \t]+', ' ', t).strip()
+
+
 def words(text: str) -> int:
     return len(LETTERS.findall(text))
 
@@ -208,7 +221,8 @@ class Page:
             body = self.html[en:toks[j][2]] if j is not None else ''
             h2in = [t for (lv, p, t) in h_all if lv == 2 and en <= p and (j is None or p < toks[j][2])]
             paras = [plain(x) for x in P_RE.findall(body)]
-            self.sections.append((sid, h2in[0] if h2in else None, body, [p for p in paras if p]))
+            self.sections.append((sid, h2in[0] if h2in else None, body,
+                                  [p for p in (plain_lint(x) for x in P_RE.findall(body)) if p]))
             if j is not None:
                 covered.append((en, toks[j][2]))
         self.outside = [t for (lv, p, t) in h_all if lv == 2 and not any(a <= p < b for a, b in covered)]

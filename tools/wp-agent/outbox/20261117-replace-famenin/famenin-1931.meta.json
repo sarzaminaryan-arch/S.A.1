@@ -1,5 +1,5 @@
 {
- "sa_sources": "درباره شهر فامنین؛ موقعیت، اقلیم و جاذبه‌ها | شهرداری فامنین | https://famenincity.ir/about.html | ۱۴۰۵/۰۹/۱۱\nکار کردن دامداران و خوردن دلالان؛ وضعیت دام فامنین | تابناک | https://tabnak.ir/fa/news/600250732/ | ۱۴۰۵/۰۹/۱۱\nنتایج سرشماری عمومی نفوس و مسکن ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/ | ۱۴۰۵/۰۹/۱۱",
+ "sa_sources": "درباره شهر فامنین؛ موقعیت، اقلیم و جاذبه‌ها | شهرداری فامنین | https://famenincity.ir/about.html | ۱۴۰۵/۰۹/۱۱\nکار کردن دامداران و خوردن دلالان؛ وضعیت دام فامنین | تابناک | https://tabnak.ir/fa/news/600250732/ | ۱۴۰۵/۰۹/۱۱\nجمعیت به تفکیک شهر و شهرستان، سرشماری ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/Portals/0/census/1395/results/abadi/CN95_HouseholdPopulationVillage_29.xlsx | ۱۴۰۵/۰۹/۱۵",
  "sa_cty_neighbors": "razan - شمال\nkabutarahang - غرب\nhamedan - جنوب",
  "sa_cty_population": "39359",
  "sa_cty_census_year": "1395",
@@ -53,5 +53,6 @@
    "q": "اقتصاد فامنین بر چه پایه‌ای است؟",
    "a": "کشاورزی (یونجه و ذرت) و دامداری؛ نزدیک ۱۵۴ هزار رأس دام سبک و ۱۸ هزار تن شیر در سال."
   }
- ]
+ ],
+ "sa_facts_checked": "2026-12-06"
 }

@@ -1,5 +1,5 @@
 {
- "sa_sources": "معرفی شهرستان کوهبنان و جاذبه‌ها | پایگاه خبری کوهبنان | https://kohbanan.ir/ | ۱۴۰۵/۰۹/۱۱\nکوهبنان؛ ۸۰ درصد زغال استان و کمبود زیرساخت | خبرگزاری مهر | https://www.mehrnews.com/news/6960310/ | ۱۴۰۵/۰۹/۱۱\nنتایج سرشماری عمومی نفوس و مسکن ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/ | ۱۴۰۵/۰۹/۱۱",
+ "sa_sources": "آسیاب‌های آبی ثبت ملی کوهبنان؛ وضعیت مرمت و استفادهٔ امروز آن‌ها | خبرگزاری مهر | https://www.mehrnews.com/news/4564367/%D8%A2%DA%A9%D9%88%D8%A7%D8%B1%DB%8C%D9%88%D9%85-%D8%B7%D8%A8%DB%8C%D8%B9%DB%8C-%D8%A7%D8%B9%D8%AC%D8%A7%D8%B2-%D8%B7%D8%A8%DB%8C%D8%B9%D8%AA-%DA%A9%D9%88%D9%87%D8%A8%D9%86%D8%A7%D9%86 | ۱۴۰۵/۰۹/۱۵\nکوهبنان؛ ۸۰ درصد زغال استان و کمبود زیرساخت | خبرگزاری مهر | https://www.mehrnews.com/news/6960310/ | ۱۴۰۵/۰۹/۱۱\nجمعیت به تفکیک شهر و شهرستان، سرشماری ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/Portals/0/census/1395/results/abadi/CN95_HouseholdPopulationVillage_20.xlsx | ۱۴۰۵/۰۹/۱۵",
  "sa_cty_neighbors": "behabad - شمال\nbafq - شمال‌غرب\nravar - شرق\nzarand - جنوب",
  "sa_cty_population": "21205",
  "sa_cty_census_year": "1395",
@@ -32,5 +32,6 @@
  "lat": "31.3813",
  "lng": "56.2598",
  "sa_province_id": "476",
- "sa_map_zoom": "11"
+ "sa_map_zoom": "11",
+ "sa_facts_checked": "2026-12-06"
 }
