@@ -657,7 +657,7 @@ https://sarzaminaryan.ir/province/tehran/
     ),
     dict(
         id=25, theme='army', kicker='نظامی · بودجه',
-        title='بودجهٔ دفاعی ایران؛ رتبهٔ ۳۴ جهان',
+        title='ارتش شانزدهم جهان با بودجهٔ رتبهٔ ۳۴',
         rank='۳۴', rank_label='رتبهٔ جهانی ایران',
         fact='حدود ۹٫۲۳ میلیارد دلار بودجهٔ رسمی دفاعی از میان بیش از ۱۵۵ کشور',
         source_line='منبع: SIPRI · ۲۰۲۶', site_line=SITE,
