@@ -1,0 +1,19 @@
+[
+ {
+  "id": 1332,
+  "slug": "bakhtegan",
+  "words_after": 1579,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

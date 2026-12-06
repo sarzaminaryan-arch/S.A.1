@@ -1,0 +1,19 @@
+[
+ {
+  "id": 420,
+  "slug": "ravansar",
+  "words_after": 1391,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

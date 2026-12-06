@@ -1,0 +1,19 @@
+[
+ {
+  "id": 1338,
+  "slug": "chenar-shahijan",
+  "words_after": 1437,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

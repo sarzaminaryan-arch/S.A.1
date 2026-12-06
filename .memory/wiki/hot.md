@@ -1,3 +1,19 @@
+# موج بیست‌وسوم `w23` ساخته و ۲۰/۲۰ سبز — ۲۷۵/۴۸۳ (۲۰۲۶-۱۲-۰۶)
+
+- **بستهٔ `w23` (ردیف‌های ۲۵۶–۲۷۵: `rask` تا `siahkal`) کامل و آفلاین سبز، منتشر نشده.** ۲۰ داده در `tools/wp-agent/replace_src/data/`, ۲۰ بستهٔ `outbox/20261117-replace-<slug>/`, پروندهٔ انتشار `tools/wp-agent/jobs/20261206-w23-publish.json`.
+- **تکرار ۸واژه‌ای بین دو صفحه: از ۶۱۸ جمله در ۲۱۱ خوشه به صفر رسید؛ هیچ جفتی بالای ۴ نیست؛ جملهٔ دقیقاً تکراری بین صفحه‌ها صفر.** چهار پاس `w23u_a/b/c/d.py` روی هستهٔ `w23_uniq.py` + یکتاسازی `people_list/economy_list/stay_list/food_list`.
+- **درس تازه (در RUNBOOK بخش ۱۷):** شینگل روی متن پاراگراف حساب می‌شود نه جمله؛ یک جمله را عوض کردن، شینگل‌های مرزی جملهٔ قبل/بعد را پاک نمی‌کند. پاراگراف را کامل بازنویسی کن. ابزار `replace_src/wave_overlap.py w23` همین سنجه را محلی اجرا می‌کند (CI هیچ‌وقت `--corpus` ندارد).
+- **نگهبان‌ها:** `selected_template_filter.py` ۲۰/۲۰ PASS · `check_template.py` ۲۰/۲۰ · `fa_lint.py` ۲۰ فایل/۰ ایراد · `prose_guard` ۲۰/۲۰. واژه‌ها `1391`–`1778`.
+- **قدم بعد:** PR → `Build gates` → `gh workflow run wp-agent.yml -f job=tools/wp-agent/jobs/20261206-w23-publish.json` → `county-wave-release.yml -f wave=w23`.
+
+---
+
+# انتشار زندهٔ موج بیست‌ودوم `w22` — ۲۵۵/۴۸۳ زنده (۲۰۲۶-۱۲-۰۶، اجرای `47647364300`)
+
+- **PR #375 ادغام شد** (`add3097`) پس از سبزن‌شدن هر سه گیت CI (`Persian lint + county template + photo rules`، `Build county pages`، `check-protected-files`). سپس `Build gates` روی `main` برای همان commit سبز شد و کار `tools/wp-agent/jobs/20261206-w22-publish.json` در اجرای `47647364300` (مسیر A) با موفقیت اجرا شد.
+- **نتیجه (`tools/wp-agent/results/20261206-w22-publish.json`):** ۲۰/۲۰ شهرستان `khorrambid` `344`, `bavanat` `345`, `mehdishahr` `300`, `farashband` `346`, `mirjaveh` `321`, `savadkuh` `543`, `taft` `1942`, `gologah` `544`, `bahmai` `434`, `saman` `231`, `firuzkuh` `217`, `boshruyeh` `248`, `savadkuh-shomali` `545`, `kelardasht` `546`, `landeh` `436`, `basht` `437`, `nir` `151`, `simorgh` `547`, `sarein` `142`, `abumusa` `641` با `status: publish`، پشتیبان‌های `7360`–`7398`، پاک‌سازی کش ۲۰ شناسه و `probe` زنده ۲۰/۲۰ `200` با `index, follow`.
+- **شمار زنده:** **۲۵۵ از ۴۸۳** (`w01`–`w22`؛ مانده `228`، موج بعدی `w23`).
+
 # وضعیت فوری — ۲۰۲۶-۱۲-۰۶ (نشست سوم) — موج بیست‌ودوم `w22` ساخته و ۲۰/۲۰ سبز؛ بازنویسی ضدتکرار کامل شد (۲۳۵/۴۸۳ زنده؛ ۲۰ شهرستان آمادهٔ انتشار)
 
 - **بستهٔ موج `w22` (۲۰ شهرستان، ردیف‌های ۲۳۶–۲۵۵ از ۴۸۳) ساخته و از همهٔ نگهبان‌ها عبور کرد (۲۰/۲۰ PASS):** خرم‌بید (`khorrambid`, `344`)، بوانات (`bavanat`, `345`)، مهدی‌شهر (`mehdishahr`, `300`)، فراشبند (`farashband`, `346`)، میرجاوه (`mirjaveh`, `321`)، سوادکوه (`savadkuh`, `543`)، تفت (`taft`, `1942`)، گلوگاه (`gologah`, `544`)، بهمئی (`bahmai`, `434`)، سامان (`saman`, `231`)، فیروزکوه (`firuzkuh`, `217`)، بشرویه (`boshruyeh`, `248`)، سوادکوه شمالی (`savadkuh-shomali`, `545`)، کلاردشت (`kelardasht`, `546`)، لنده (`landeh`, `436`)، باشت (`basht`, `437`)، نیر (`nir`, `151`)، سیمرغ (`simorgh`, `547`)، سرعین (`sarein`, `142`)، ابوموسی (`abumusa`, `641`).

@@ -1,0 +1,19 @@
+[
+ {
+  "id": 427,
+  "slug": "harsin",
+  "words_after": 1446,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
