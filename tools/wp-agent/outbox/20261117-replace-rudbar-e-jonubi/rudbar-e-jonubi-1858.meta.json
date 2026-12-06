@@ -1,5 +1,5 @@
 {
- "sa_sources": "رودبار جنوب؛ ظرفیت‌های گردشگری و صنایع دستی | خبرگزاری دانا | https://dana.ir/news/687565/ | ۱۴۰۵/۰۹/۱۱\nنتایج سرشماری عمومی نفوس و مسکن ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/ | ۱۴۰۵/۰۹/۱۱",
+ "sa_sources": "رودبار جنوب؛ ظرفیت‌های گردشگری و صنایع دستی | خبرگزاری دانا | https://dana.ir/news/687565/ | ۱۴۰۵/۰۹/۱۱\nجمعیت به تفکیک شهر و شهرستان، سرشماری ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/Portals/0/census/1395/results/abadi/CN95_HouseholdPopulationVillage_20.xlsx | ۱۴۰۵/۰۹/۱۵",
  "sa_cty_neighbors": "anbarabad - شمال\nkahnuj - غرب\njazmurian - شرق\nqaleh-ganj - جنوب",
  "sa_cty_population": "62125",
  "sa_cty_census_year": "1395",
@@ -32,5 +32,6 @@
  "lat": "28.0099",
  "lng": "58.0570",
  "sa_province_id": "476",
- "sa_map_zoom": "11"
+ "sa_map_zoom": "11",
+ "sa_facts_checked": "2026-12-06"
 }

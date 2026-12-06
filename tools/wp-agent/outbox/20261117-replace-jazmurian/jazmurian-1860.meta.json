@@ -1,5 +1,5 @@
 {
- "sa_sources": "جازموریان؛ تازه‌ترین شهرستان کرمان | تابناک | https://tabnak.ir/fa/news/1175331/ | ۱۴۰۵/۰۹/۱۱\nخشک شدن تالاب جازموریان و پیامدهای آن | باشگاه خبرنگاران جوان | https://www.yjc.ir/fa/news/7171405/ | ۱۴۰۵/۰۹/۱۱\nنتایج سرشماری عمومی نفوس و مسکن ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/ | ۱۴۰۵/۰۹/۱۱",
+ "sa_sources": "جازموریان؛ تازه‌ترین شهرستان کرمان | تابناک | https://tabnak.ir/fa/news/1175331/ | ۱۴۰۵/۰۹/۱۱\nخشک شدن تالاب جازموریان و پیامدهای آن | باشگاه خبرنگاران جوان | https://www.yjc.ir/fa/news/7171405/ | ۱۴۰۵/۰۹/۱۱\nجمعیت به تفکیک شهر و شهرستان، سرشماری ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/Portals/0/census/1395/results/abadi/CN95_HouseholdPopulationVillage_20.xlsx | ۱۴۰۵/۰۹/۱۵",
  "sa_cty_neighbors": "rigan - شمال‌شرق\nanbarabad - شمال‌غرب\nrudbar-e-jonubi - غرب\nqaleh-ganj - جنوب",
  "sa_cty_population": "43867",
  "sa_cty_census_year": "1395",
@@ -32,5 +32,6 @@
  "lat": "27.8170",
  "lng": "58.6000",
  "sa_province_id": "476",
- "sa_map_zoom": "11"
+ "sa_map_zoom": "11",
+ "sa_facts_checked": "2026-12-06"
 }

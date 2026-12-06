@@ -1,5 +1,5 @@
 {
- "sa_sources": "بازدید مدیرکل میراث فرهنگی کرمان از آبشارهای گنبکی | اداره کل میراث فرهنگی، گردشگری و صنایع دستی کرمان | https://miras.kr.ir/ | ۱۴۰۵/۰۹/۱۱\nنتایج سرشماری عمومی نفوس و مسکن ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/ | ۱۴۰۵/۰۹/۱۱",
+ "sa_sources": "ابنیهٔ تاریخی گنبکی، گنجینه‌ای در مسیر توسعهٔ گردشگری شهرستان | اداره کل میراث فرهنگی، صنایع دستی و گردشگری کرمان | https://miras.kr.ir/%D8%A7%D8%A8%D9%86%DB%8C%D9%87-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE%DB%8C-%DA%AF%D9%86%D8%A8%DA%A9%DB%8C%D8%8C-%DA%AF%D9%86%D8%AC%DB%8C%D9%86%D9%87%D8%A7%DB%8C-%D8%A7%D8%B1%D8%B2%D8%B4%D9%85%D9%86/ | ۱۴۰۵/۰۹/۱۵\nجمعیت به تفکیک شهر و شهرستان، سرشماری ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/Portals/0/census/1395/results/abadi/CN95_HouseholdPopulationVillage_20.xlsx | ۱۴۰۵/۰۹/۱۵",
  "sa_cty_neighbors": "narmashir - شمال\nbam - شمال‌غرب\nrigan - شرق\njazmurian - جنوب",
  "sa_cty_population": "26227",
  "sa_cty_census_year": "1395",
@@ -32,5 +32,6 @@
  "lat": "28.5242",
  "lng": "58.7575",
  "sa_province_id": "476",
- "sa_map_zoom": "11"
+ "sa_map_zoom": "11",
+ "sa_facts_checked": "2026-12-06"
 }

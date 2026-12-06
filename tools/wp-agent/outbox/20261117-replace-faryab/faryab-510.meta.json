@@ -1,5 +1,5 @@
 {
- "sa_sources": "فاریاب؛ منطقهٔ حفاظت‌شدهٔ مهروئیه | مکران | https://makran.ir/?p=9187 | ۱۴۰۵/۰۹/۱۱\nدشت بابونه و جنگل کهور فاریاب | ارمان کرمان | https://armanekerman.ir/gallery/133285/ | ۱۴۰۵/۰۹/۱۱\nنتایج سرشماری عمومی نفوس و مسکن ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/ | ۱۴۰۵/۰۹/۱۱",
+ "sa_sources": "پناهگاه حیات وحش مهروئیه؛ آخرین بازماندهٔ جنگل‌های جلگه‌ای کهور در جنوب شرق ایران | دیده‌بان محیط زیست و حیات وحش ایران | http://www.iew.ir/1391/06/11/1269 | ۱۴۰۵/۰۹/۱۵\nدشت بابونه و جنگل کهور فاریاب | ارمان کرمان | https://armanekerman.ir/gallery/133285/ | ۱۴۰۵/۰۹/۱۱\nجمعیت به تفکیک شهر و شهرستان، سرشماری ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/Portals/0/census/1395/results/abadi/CN95_HouseholdPopulationVillage_20.xlsx | ۱۴۰۵/۰۹/۱۵",
  "sa_cty_neighbors": "kahnuj - شمال\nrudbar-e-jonubi - شرق\nmanujan - غرب\nqaleh-ganj - جنوب",
  "sa_cty_population": "34000",
  "sa_cty_census_year": "1395",
@@ -32,5 +32,6 @@
  "lat": "28.1454",
  "lng": "57.2150",
  "sa_province_id": "476",
- "sa_map_zoom": "11"
+ "sa_map_zoom": "11",
+ "sa_facts_checked": "2026-12-06"
 }

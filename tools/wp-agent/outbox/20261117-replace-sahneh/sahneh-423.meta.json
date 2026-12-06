@@ -1,5 +1,5 @@
 {
- "sa_sources": "صحنه؛ تنها گوردخمهٔ دوطبقهٔ ایران | تابناک | https://tabnak.ir/fa/news/601098199/legacy-ostanha-1098199 | ۱۴۰۵/۰۹/۱۱\nباغ‌شهر صحنه و اقامتگاه‌های بومگردی دینور | کردپرس | https://www.kurdpress.com/news/2795100/ | ۱۴۰۵/۰۹/۱۱\nنتایج سرشماری عمومی نفوس و مسکن ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/ | ۱۴۰۵/۰۹/۱۱",
+ "sa_sources": "صحنه؛ تنها گوردخمهٔ دوطبقهٔ ایران | تابناک | https://tabnak.ir/fa/news/601098199/legacy-ostanha-1098199 | ۱۴۰۵/۰۹/۱۱\nباغ‌شهر صحنه و اقامتگاه‌های بومگردی دینور | کردپرس | https://www.kurdpress.com/news/2795100/ | ۱۴۰۵/۰۹/۱۱\nجمعیت به تفکیک شهر و شهرستان، سرشماری ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/Portals/0/census/1395/results/abadi/CN95_HouseholdPopulationVillage_21.xlsx | ۱۴۰۵/۰۹/۱۵",
  "sa_cty_neighbors": "sonqor - شمال\nkangavar - شرق\nharsin - جنوب\nkermanshah - غرب",
  "sa_cty_population": "70757",
  "sa_cty_census_year": "1395",
@@ -32,5 +32,6 @@
  "lat": "34.5565",
  "lng": "47.5968",
  "sa_province_id": "408",
- "sa_map_zoom": "11"
+ "sa_map_zoom": "11",
+ "sa_facts_checked": "2026-12-06"
 }

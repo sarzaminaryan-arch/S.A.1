@@ -225,8 +225,11 @@ def resolve(item, sources: dict, where: str):
 def build(data: dict) -> tuple[str, dict, list[str]]:
     """Renders the body + meta for one county; returns (html, meta, problems)."""
     name = data["name"]
+    # headings read the live form («کرخه (الوان)») when the data file gives one;
+    # the canonical roster name still governs the slug guard and the meta keys.
+    heading = data.get("heading_name") or name
     sources = data.get("sources") or {}
-    t = Template(name, tagline=data["tagline"], page=Page(start=1))
+    t = Template(heading, tagline=data["tagline"], page=Page(start=1))
 
     for key in ("intro", "map", "history", "people", "economy", "stay",
                 "modern", "food", "notables"):

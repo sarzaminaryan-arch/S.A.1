@@ -1,5 +1,5 @@
 {
- "sa_sources": "کاروانسرای حمام کوهپایه ثبت ملی شد | تابناک | https://tabnak.ir/fa/news/601018561/legacy-ostanha-1018561 | ۱۴۰۵/۰۹/۱۱\nکاروانسراهای جهانی در معرض فرونشست | ایتنای مدیا | https://itnamedia.com/itna-news/3194/ | ۱۴۰۵/۰۹/۱۱\nنتایج سرشماری عمومی نفوس و مسکن ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/ | ۱۴۰۵/۰۹/۱۱",
+ "sa_sources": "کاروانسرای حمام کوهپایه ثبت ملی شد | تابناک | https://tabnak.ir/fa/news/601018561/legacy-ostanha-1018561 | ۱۴۰۵/۰۹/۱۱\nکاروانسراهای جهانی در معرض فرونشست | ایتنای مدیا | https://itnamedia.com/itna-news/3194/ | ۱۴۰۵/۰۹/۱۱\nجمعیت به تفکیک شهر و شهرستان، سرشماری ۱۳۹۵ | مرکز آمار ایران | https://www.amar.org.ir/Portals/0/census/1395/results/abadi/CN95_HouseholdPopulationVillage_04.xlsx | ۱۴۰۵/۰۹/۱۵",
  "sa_cty_neighbors": "ardestan - شمال\nnain - شرق\nisfahan-city - غرب\nborkhar - شمال‌غرب\nharand - جنوب\nvarzaneh - جنوب‌شرق",
  "sa_cty_population": "23676",
  "sa_cty_census_year": "1395",
@@ -32,5 +32,6 @@
  "lat": "32.8268",
  "lng": "52.2385",
  "sa_province_id": "35",
- "sa_map_zoom": "11"
+ "sa_map_zoom": "11",
+ "sa_facts_checked": "2026-12-06"
 }
