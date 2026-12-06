@@ -1,0 +1,19 @@
+[
+ {
+  "id": 343,
+  "slug": "gerash",
+  "words_after": 1551,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
