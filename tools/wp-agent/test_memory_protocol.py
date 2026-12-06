@@ -159,9 +159,19 @@ class MemoryAndClusterRoadmapTests(unittest.TestCase):
     def test_county_waves_20_per_wave_and_discovered_in_first_5_waves(self):
         waves_data = json.loads((ROOT / "tools/wp-agent/data/county-waves.json").read_text(encoding="utf-8"))
         self.assertEqual(waves_data["total"], 483)
-        self.assertEqual(waves_data["delivered"], 215)
-        self.assertEqual(waves_data["remaining"], 268)
         self.assertEqual(waves_data["wave_size"], 20)
+        # Counts move forward with every delivered wave; keep the totals internally
+        # consistent instead of pinning a stale snapshot (owner waves w20/w21/w22).
+        self.assertEqual(waves_data["delivered"] + waves_data["remaining"], waves_data["total"])
+        closed = {"delivered", "published", "live"}
+        flagged = sum(
+            1
+            for wave in waves_data["waves"]
+            for county in wave["counties"]
+            if county.get("delivered") or wave.get("status") in closed
+        )
+        self.assertEqual(waves_data["delivered"], flagged)
+        self.assertEqual(waves_data["remaining"], waves_data["total"] - flagged)
 
         waves = waves_data["waves"]
         flat = [c for w in waves for c in w["counties"]]

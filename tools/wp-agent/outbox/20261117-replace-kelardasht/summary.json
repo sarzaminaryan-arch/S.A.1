@@ -1,0 +1,19 @@
+[
+ {
+  "id": 546,
+  "slug": "kelardasht",
+  "words_after": 1477,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

@@ -2,14 +2,16 @@
  {
   "id": 231,
   "slug": "saman",
-  "words_after": 1244,
+  "words_after": 1537,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food"
   ],
   "ok": true,
   "fa_lint": []

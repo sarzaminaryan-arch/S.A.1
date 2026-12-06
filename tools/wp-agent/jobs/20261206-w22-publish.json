@@ -1,0 +1,266 @@
+{
+  "note": "موج بیست‌ودوم (۲۰ شهرستان: خرم‌بید تا ابوموسی، شماره‌های ۲۳۶–۲۵۵ از ۴۸۳) — انتشار مستقیم مسیر یکم روی نامک زندهٔ دقیق با بازآزمایی ۵ نوبته.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 344,
+      "expected_slug": "khorrambid",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-khorrambid/khorrambid-344.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-khorrambid/khorrambid-344.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی خرم‌بید با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان خرم‌بید و صفاشهر: بلندترین شهر فارس، کاروانسرای ثبت‌شدهٔ دهبید، گردنهٔ کولی‌کش، کشت سیب‌زمینی، اقامت و هشدارهای زمستانی."
+    },
+    {
+      "cmd": "update",
+      "id": 345,
+      "expected_slug": "bavanat",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bavanat/bavanat-345.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bavanat/bavanat-345.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی بوانات با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان بوانات در شمال فارس: باغ‌های بادام و گردو، چهارطاقی ساسانی منج، سوریان، غار کان گوهر، اقامت بوم‌گردی و مسیرهای دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 300,
+      "expected_slug": "mehdishahr",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-mehdishahr/mehdishahr-300.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-mehdishahr/mehdishahr-300.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی مهدی‌شهر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان مهدی‌شهر در استان سمنان: شهمیرزاد ییلاقی، غار دربند، جنگل فینسک، گویش سنگسری، اقامتگاه‌های بوم‌گردی و مسیرهای دسترسی از سمنان."
+    },
+    {
+      "cmd": "update",
+      "id": 346,
+      "expected_slug": "farashband",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-farashband/farashband-346.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-farashband/farashband-346.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی فراشبند با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان فراشبند در استان فارس: چهارطاقی‌های ساسانی، گنبد کنار سیاه، نخلستان‌های گرمسیری، اقامتگاه بوم‌گردی و مسیرهای دسترسی از شیراز."
+    },
+    {
+      "cmd": "update",
+      "id": 321,
+      "expected_slug": "mirjaveh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-mirjaveh/mirjaveh-321.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-mirjaveh/mirjaveh-321.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی میرجاوه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان میرجاوه در سیستان و بلوچستان: دامنه‌های تفتان، باغ‌های انار لادیز، ایستگاه راه‌آهن مرزی، اقامتگاه بوم‌گردی و نکات سفر به نوار مرزی."
+    },
+    {
+      "cmd": "update",
+      "id": 543,
+      "expected_slug": "savadkuh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-savadkuh/savadkuh-543.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-savadkuh/savadkuh-543.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی سوادکوه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان سوادکوه در مازندران: پل ورسک، تنگهٔ گدوک، جنگل هیرکانی، آبشار شورمست، اقامتگاه بوم‌گردی و مسیرهای قطار و جادهٔ فیروزکوه."
+    },
+    {
+      "cmd": "update",
+      "id": 1942,
+      "expected_slug": "taft",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-taft/taft-1942.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-taft/taft-1942.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی تفت با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان تفت در جنوب یزد: دامنهٔ شیرکوه، باغ نمیر صدری، مسجد شاه‌ولی، توران‌پشت، روستاهای زرتشتی چم و مبارکه و اقامتگاه‌های بوم‌گردی."
+    },
+    {
+      "cmd": "update",
+      "id": 544,
+      "expected_slug": "gologah",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-gologah/gologah-544.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-gologah/gologah-544.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی گلوگاه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان گلوگاه در شرق مازندران: تالاب میانکاله و خلیج گرگان، چشمه توسکاچشمه، دشت کلباد، اقامتگاه بوم‌گردی و مسیرهای دسترسی ساحلی."
+    },
+    {
+      "cmd": "update",
+      "id": 434,
+      "expected_slug": "bahmai",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bahmai/bahmai-434.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bahmai/bahmai-434.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی بهمئی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان بهمئی در کهگیلویه و بویراحمد: تنگ سولک، برم الوان، لیکک، اقامتگاه بوم‌گردی، مسیرهای دسترسی و نکات ایمنی جاده‌های کوهستانی."
+    },
+    {
+      "cmd": "update",
+      "id": 231,
+      "expected_slug": "saman",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-saman/saman-231.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-saman/saman-231.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی سامان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان سامان در چهارمحال و بختیاری: پل زمان‌خان، باغ‌های بادام، زاینده‌رود، اقامتگاه بوم‌گردی، ماهی قزل‌آلا و مسیرهای دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 217,
+      "expected_slug": "firuzkuh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-firuzkuh/firuzkuh-217.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-firuzkuh/firuzkuh-217.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی فیروزکوه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان فیروزکوه در شرق استان تهران: تنگهٔ واشی، تنگهٔ ساواشی، پل ورسک، روستای لزور، اقامتگاه بوم‌گردی و مسیرهای دسترسی از تهران."
+    },
+    {
+      "cmd": "update",
+      "id": 248,
+      "expected_slug": "boshruyeh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-boshruyeh/boshruyeh-248.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-boshruyeh/boshruyeh-248.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی بشرویه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان بشرویه در خراسان جنوبی: قلعهٔ دختر، بافت خشتی و آب‌انبارها، زعفران، اقامتگاه بوم‌گردی و مسیرهای دسترسی از فردوس و طبس."
+    },
+    {
+      "cmd": "update",
+      "id": 545,
+      "expected_slug": "savadkuh-shomali",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-savadkuh-shomali/savadkuh-shomali-545.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-savadkuh-shomali/savadkuh-shomali-545.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی سوادکوه شمالی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان سوادکوه شمالی در مازندران: شیرگاه، دریاچهٔ سد لفور، جادهٔ جنگلی لفور، اقامتگاه بوم‌گردی و نکات ایمنی مسیرهای جنگلی بارانی."
+    },
+    {
+      "cmd": "update",
+      "id": 546,
+      "expected_slug": "kelardasht",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-kelardasht/kelardasht-546.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-kelardasht/kelardasht-546.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی کلاردشت با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان کلاردشت در غرب مازندران: پارک جنگلی سیاه‌رود، مسیرهای علم‌کوه، باغ‌های سیب، ویند کلخوران، اقامتگاه بوم‌گردی و مسیرهای دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 436,
+      "expected_slug": "landeh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-landeh/landeh-436.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-landeh/landeh-436.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی لنده با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان لنده در کهگیلویه و بویراحمد: تنگه‌ها و چشمه‌های کوهستانی، جنگل بلوط، مراتع ییلاقی، اقامتگاه بوم‌گردی و نکات ایمنی جاده‌های کوهستانی."
+    },
+    {
+      "cmd": "update",
+      "id": 437,
+      "expected_slug": "basht",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-basht/basht-437.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-basht/basht-437.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی باشت با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان باشت در کهگیلویه و بویراحمد: آبشار شلال‌دون، جنگل بلوط، باغ‌های مرکبات، آثار ساسانی دشت باشت، اقامتگاه بوم‌گردی و مسیرهای دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 151,
+      "expected_slug": "nir",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-nir/nir-151.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-nir/nir-151.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی نیر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان نیر در استان اردبیل: آبگرم‌های معدنی، مراتع سبلان، ییلاق بولاغلار، جشنوارهٔ عاشیق‌ها، اقامتگاه بوم‌گردی و مسیرهای دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 547,
+      "expected_slug": "simorgh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-simorgh/simorgh-547.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-simorgh/simorgh-547.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی سیمرغ با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان سیمرغ در مرکز مازندران: شالیزارهای تالارپی، بازار کیاکلا، آب‌بندان‌ها، اقامتگاه بوم‌گردی و مسیرهای دسترسی از بابل و قائم‌شهر."
+    },
+    {
+      "cmd": "update",
+      "id": 142,
+      "expected_slug": "sarein",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-sarein/sarein-142.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-sarein/sarein-142.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی سرعین با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان سرعین در استان اردبیل: چشمه‌های آب گرم معدنی، آبشار ورگه‌سران، پیست آلوارس، ویند کلخوران، اقامتگاه و نکات ایمنی آبگرم برای سالمندان."
+    },
+    {
+      "cmd": "update",
+      "id": 641,
+      "expected_slug": "abumusa",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-abumusa/abumusa-641.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-abumusa/abumusa-641.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌ودوم (مسیر یکم): جایگزینی ابوموسی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+      "excerpt": "راهنمای سفر به شهرستان ابوموسی در هرمزگان: سواحل مرجانی، جزایر تنب و سیری، بازار آزاد، پرواز و خط دریایی، اقامت و نکات ایمنی شنا و غواصی در خلیج فارس."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        344,
+        345,
+        300,
+        346,
+        321,
+        543,
+        1942,
+        544,
+        434,
+        231,
+        217,
+        248,
+        545,
+        546,
+        436,
+        437,
+        151,
+        547,
+        142,
+        641
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/khorrambid/",
+        "/city/bavanat/",
+        "/city/mehdishahr/",
+        "/city/farashband/",
+        "/city/mirjaveh/",
+        "/city/savadkuh/",
+        "/city/taft/",
+        "/city/gologah/",
+        "/city/bahmai/",
+        "/city/saman/",
+        "/city/firuzkuh/",
+        "/city/boshruyeh/",
+        "/city/savadkuh-shomali/",
+        "/city/kelardasht/",
+        "/city/landeh/",
+        "/city/basht/",
+        "/city/nir/",
+        "/city/simorgh/",
+        "/city/sarein/",
+        "/city/abumusa/"
+      ]
+    }
+  ]
+}

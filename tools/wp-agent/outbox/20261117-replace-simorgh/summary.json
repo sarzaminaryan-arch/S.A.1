@@ -1,0 +1,19 @@
+[
+ {
+  "id": 547,
+  "slug": "simorgh",
+  "words_after": 1455,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

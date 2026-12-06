@@ -1,0 +1,19 @@
+[
+ {
+  "id": 300,
+  "slug": "mehdishahr",
+  "words_after": 1473,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
