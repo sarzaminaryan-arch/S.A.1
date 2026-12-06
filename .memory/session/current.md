@@ -14,6 +14,23 @@
 - **درس اصلی:** بازنویسی تک‌جمله‌ای کافی نیست؛ شینگل روی متن پاراگراف حساب می‌شود و گذرِ مرزی جمله‌ها هم شینگل می‌سازد — پاراگراف را کامل از نو بنویس و ابزار `replace_src/wave_overlap.py` را قبل از PR اجرا کن (CI `--corpus` ندارد).
 - **نگهبان‌ها:** `selected_template_filter.py` ۲۰/۲۰ PASS · `check_template.py` ۲۰/۲۰ · `fa_lint.py` ۲۰ فایل/۰ ایراد · `prose_guard` ۲۰/۲۰ بی‌ایراد. واژه‌ها `1391`–`1778`.
 
+## آمادگی موج `w24` (بررسی‌شده در همین نشست)
+
+موج `w24` = ردیف‌های `276`–`295`: `tonekabon`, `zabol`, `khodabandeh`, `shahreza`, `bandar-lengeh`, `baneh`, `osku`, `ahar`, `mobarakeh`, `meshgin-shahr`, `qeshm`, `shirvan`, `eslamabad-e-gharb`, `ghorveh`, `bandar-e-anzali`, `khaf`, `piranshahr`, `shadegan`, `zarand`, `shabestar`.
+
+- **۹ اسلاگ هیچ داده‌ای ندارند:** `tonekabon`, `zabol`, `khodabandeh`, `osku`, `shirvan`, `bandar-e-anzali`, `khaf`, `piranshahr`, `shabestar`.
+- **۱۱ اسلاگ بستهٔ کهنهٔ نسل قدیم دارند و از قالب امروز رد می‌شوند** (۱۱ تا ۳۱ خطای FAIL هر یک: تیترهای H2 مو‌به‌مو، بخش `modern` غایب، کف واژه): `shahreza`, `bandar-lengeh`, `baneh`, `ahar`, `mobarakeh`, `meshgin-shahr`, `qeshm`, `eslamabad-e-gharb`, `ghorveh`, `shadegan`, `zarand`. → هیچ‌کدام قابل استفادهٔ مستقیم نیستند؛ هر ۲۰ باید مثل `w23` از صفر ساخته شوند.
+- **نکتهٔ مهم:** `qeshm`, `bandar-lengeh`, `bandar-e-anzali` پرجستجو هستند؛ اولویت کیفیت پژوهش برایشان بالاتر است.
+
+## روش تأییدشدهٔ ساخت یک موج (خلاصهٔ عملی `w23`)
+
+۱) داده از صفر: `replace_src/w23_a.py` … `w23_d.py` سبک — هر بخش ۴–۵ پاراگراف ۳۵–۴۵ واژه‌ای، جمعاً ۱۵۰۰–۱۷۰۰ واژه (پیش از بیلد، تا پاس سوم لازم نشود).
+۲) هر پاراگراف از **واقعیت همان شهرستان** (نام روستا، ساز، ماه، محصول، رقم) — نه از قالب استان.
+۳) بیلد: `python3 replace_src/county_page.py <slug>`
+۴) سنجهٔ بین‌صفحه‌ای: `python3 tools/wp-agent/replace_src/wave_overlap.py w24` + فهرست خوشه‌ها ← بازنویسی با `w23_uniq.py`/`w24u_*.py` (پاراگراف کامل، نه جمله).
+۵) چهار گیت: فیلتر `--outbox`، `check_template.py`، `fa_lint.py`، `prose_guard.check`.
+۶) کار انتشار با **نام یکتا** + `cache-purge` + `probe` از همان ابتدا (درسِ `w23`).
+
 ## خروجی‌های موج `w23` (۲۰/۲۰ PASS)
 
 - ۲۰ داده: `tools/wp-agent/replace_src/data/<slug>.json` (ساخته‌شده با `w23_a.py` … `w23_d.py`؛ بازنویسی‌ها با `w23u_a/b/c/d.py`).
