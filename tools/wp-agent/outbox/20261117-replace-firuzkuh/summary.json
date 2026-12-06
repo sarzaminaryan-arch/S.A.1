@@ -2,7 +2,7 @@
  {
   "id": 217,
   "slug": "firuzkuh",
-  "words_after": 1153,
+  "words_after": 1466,
   "sections": [
    "intro",
    "map",
@@ -11,8 +11,7 @@
    "economy",
    "stay",
    "modern",
-   "food",
-   "notables"
+   "food"
   ],
   "ok": true,
   "fa_lint": []

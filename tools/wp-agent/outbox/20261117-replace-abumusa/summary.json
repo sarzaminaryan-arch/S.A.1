@@ -1,0 +1,19 @@
+[
+ {
+  "id": 641,
+  "slug": "abumusa",
+  "words_after": 1486,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

@@ -1,0 +1,19 @@
+[
+ {
+  "id": 321,
+  "slug": "mirjaveh",
+  "words_after": 1494,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

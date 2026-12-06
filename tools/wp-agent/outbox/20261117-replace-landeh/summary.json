@@ -1,0 +1,19 @@
+[
+ {
+  "id": 436,
+  "slug": "landeh",
+  "words_after": 1461,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

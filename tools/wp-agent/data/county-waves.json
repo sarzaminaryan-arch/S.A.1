@@ -1,7 +1,7 @@
 {
   "schema": "sa-county-waves/1.2",
-  "generated": "2026-12-04",
-  "live_export": "live-articles-20261202-220740.json",
+  "generated": "2026-12-06",
+  "live_export": "live-articles-20261205-020324.json",
   "rule": "w01-w18 (۱۸۰ شهر، ده‌تایی تحویل‌شده) + w19 (۱۵ شهر: ۱۰ شهر w19 + ۵ شهر پایانی فاز ۱ از بسته noindex-13، جمعاً ۱۹۵ شهر تحویل‌شده) + w20-w34 (۲۸۸ شهر باقی‌مانده در موج‌های بیست‌عددی: w20-w23 شامل تمام ۷۱ شهر باقی‌مانده از سطل GSC Discovered و ۹ شهر باقی‌ماندهٔ second-100؛ w24 شامل ۲۰ شهر پرجمعیت بعدی؛ w25-w34 بقیه بر اساس جمعیت ۱۳۹۵ و تازه‌تأسیس‌ها)",
   "sources": [
     "wp-content/themes/sarzaminaryan-child/data/counties.php",
@@ -9,8 +9,8 @@
     "tools/wp-agent/data/county-population-1395.csv (مرکز آمار ایران، سرشماری ۱۳۹۵)"
   ],
   "total": 483,
-  "delivered": 215,
-  "remaining": 268,
+  "delivered": 255,
+  "remaining": 228,
   "wave_size": 20,
   "waves": [
     {
@@ -2950,7 +2950,7 @@
     },
     {
       "id": "w21",
-      "status": "pending",
+      "status": "delivered",
       "counties": [
         {
           "slug": "abyek",
@@ -2963,7 +2963,7 @@
           "population_shared": false,
           "center": false,
           "rank": 202,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -2977,7 +2977,7 @@
           "population_shared": false,
           "center": false,
           "rank": 207,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -2991,7 +2991,7 @@
           "population_shared": false,
           "center": false,
           "rank": 219,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3005,7 +3005,7 @@
           "population_shared": false,
           "center": false,
           "rank": 231,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3019,7 +3019,7 @@
           "population_shared": false,
           "center": false,
           "rank": 238,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3033,7 +3033,7 @@
           "population_shared": false,
           "center": false,
           "rank": 243,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3047,7 +3047,7 @@
           "population_shared": false,
           "center": false,
           "rank": 247,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3061,7 +3061,7 @@
           "population_shared": false,
           "center": false,
           "rank": 265,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3075,7 +3075,7 @@
           "population_shared": false,
           "center": false,
           "rank": 267,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3089,7 +3089,7 @@
           "population_shared": false,
           "center": false,
           "rank": 271,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3103,7 +3103,7 @@
           "population_shared": false,
           "center": false,
           "rank": 283,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3117,7 +3117,7 @@
           "population_shared": false,
           "center": false,
           "rank": 285,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3131,7 +3131,7 @@
           "population_shared": false,
           "center": false,
           "rank": 289,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3145,7 +3145,7 @@
           "population_shared": false,
           "center": false,
           "rank": 292,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3159,7 +3159,7 @@
           "population_shared": false,
           "center": false,
           "rank": 293,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3173,7 +3173,7 @@
           "population_shared": false,
           "center": false,
           "rank": 300,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3187,7 +3187,7 @@
           "population_shared": false,
           "center": false,
           "rank": 303,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3201,7 +3201,7 @@
           "population_shared": false,
           "center": false,
           "rank": 306,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3215,7 +3215,7 @@
           "population_shared": false,
           "center": false,
           "rank": 309,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3229,14 +3229,14 @@
           "population_shared": false,
           "center": false,
           "rank": 315,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         }
       ]
     },
     {
       "id": "w22",
-      "status": "pending",
+      "status": "delivered",
       "counties": [
         {
           "slug": "khorrambid",
@@ -3249,7 +3249,7 @@
           "population_shared": false,
           "center": false,
           "rank": 316,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3263,7 +3263,7 @@
           "population_shared": false,
           "center": false,
           "rank": 317,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3277,7 +3277,7 @@
           "population_shared": false,
           "center": false,
           "rank": 328,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3291,7 +3291,7 @@
           "population_shared": false,
           "center": false,
           "rank": 337,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3305,7 +3305,7 @@
           "population_shared": false,
           "center": false,
           "rank": 338,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3319,7 +3319,7 @@
           "population_shared": false,
           "center": false,
           "rank": 343,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3333,7 +3333,7 @@
           "population_shared": false,
           "center": false,
           "rank": 344,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3347,7 +3347,7 @@
           "population_shared": false,
           "center": false,
           "rank": 358,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3361,7 +3361,7 @@
           "population_shared": false,
           "center": false,
           "rank": 367,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3375,7 +3375,7 @@
           "population_shared": false,
           "center": false,
           "rank": 385,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3389,7 +3389,7 @@
           "population_shared": false,
           "center": false,
           "rank": 388,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3403,7 +3403,7 @@
           "population_shared": false,
           "center": false,
           "rank": 403,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3417,7 +3417,7 @@
           "population_shared": false,
           "center": false,
           "rank": 406,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3431,7 +3431,7 @@
           "population_shared": false,
           "center": false,
           "rank": 408,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3445,7 +3445,7 @@
           "population_shared": false,
           "center": false,
           "rank": 411,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3459,7 +3459,7 @@
           "population_shared": false,
           "center": false,
           "rank": 412,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3473,7 +3473,7 @@
           "population_shared": false,
           "center": false,
           "rank": 415,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3487,7 +3487,7 @@
           "population_shared": false,
           "center": false,
           "rank": 417,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3501,7 +3501,7 @@
           "population_shared": false,
           "center": false,
           "rank": 418,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         },
         {
@@ -3515,7 +3515,7 @@
           "population_shared": false,
           "center": false,
           "rank": 427,
-          "delivered": false,
+          "delivered": true,
           "priority_bucket": "gsc_discovered"
         }
       ]

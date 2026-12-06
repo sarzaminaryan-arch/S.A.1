@@ -1,0 +1,19 @@
+[
+ {
+  "id": 437,
+  "slug": "basht",
+  "words_after": 1476,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

@@ -1,0 +1,19 @@
+[
+ {
+  "id": 346,
+  "slug": "farashband",
+  "words_after": 1488,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
