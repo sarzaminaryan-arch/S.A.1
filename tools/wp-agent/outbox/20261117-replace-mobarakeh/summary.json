@@ -2,14 +2,16 @@
  {
   "id": 165,
   "slug": "mobarakeh",
-  "words_after": 1435,
+  "words_after": 2028,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food"
   ],
   "ok": true,
   "fa_lint": []

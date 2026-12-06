@@ -2,7 +2,7 @@
  {
   "id": 164,
   "slug": "shahreza",
-  "words_after": 1537,
+  "words_after": 1458,
   "sections": [
    "intro",
    "map",
@@ -11,8 +11,7 @@
    "economy",
    "stay",
    "modern",
-   "food",
-   "notables"
+   "food"
   ],
   "ok": true,
   "fa_lint": []

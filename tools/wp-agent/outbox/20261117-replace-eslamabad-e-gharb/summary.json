@@ -2,14 +2,16 @@
  {
   "id": 417,
   "slug": "eslamabad-e-gharb",
-  "words_after": 1214,
+  "words_after": 1430,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food"
   ],
   "ok": true,
   "fa_lint": []

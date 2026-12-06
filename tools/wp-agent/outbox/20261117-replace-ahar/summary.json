@@ -2,14 +2,16 @@
  {
   "id": 107,
   "slug": "ahar",
-  "words_after": 920,
+  "words_after": 1479,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food"
   ],
   "ok": true,
   "fa_lint": []

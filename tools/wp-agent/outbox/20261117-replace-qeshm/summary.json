@@ -2,14 +2,16 @@
  {
   "id": 640,
   "slug": "qeshm",
-  "words_after": 941,
+  "words_after": 1452,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food"
   ],
   "ok": true,
   "fa_lint": []

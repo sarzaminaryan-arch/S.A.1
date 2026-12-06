@@ -1,0 +1,19 @@
+[
+ {
+  "id": 113,
+  "slug": "shabestar",
+  "words_after": 1406,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

@@ -2,14 +2,16 @@
  {
   "id": 1916,
   "slug": "ghorveh",
-  "words_after": 1274,
+  "words_after": 1443,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food"
   ],
   "ok": true,
   "fa_lint": []

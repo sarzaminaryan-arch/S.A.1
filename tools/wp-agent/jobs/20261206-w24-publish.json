@@ -1,0 +1,266 @@
+{
+ "note": "موج بیست‌وچهارم (۲۰ شهرستان: تنکابن تا شبستر، شماره‌های ۲۷۶–۲۹۵ از ۴۸۳) — انتشار مستقیم مسیر یکم با بازآزمایی ۵ نوبته.",
+ "rollback_on_fail": true,
+ "retry_attempts": 5,
+ "retry_delays": [
+  5,
+  10,
+  20,
+  40
+ ],
+ "steps": [
+  {
+   "cmd": "ping"
+  },
+  {
+   "cmd": "update",
+   "id": 531,
+   "expected_slug": "tonekabon",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-tonekabon/tonekabon-531.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-tonekabon/tonekabon-531.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی تنکابن با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان تنکابن در مازندران: جنگل دوهزار و سه‌هزار، ساحل و طرح‌های سالم‌سازی، بازار برنج و مرکبات، اقامتگاه بوم‌گردی و مسیر دسترسی از تهران."
+  },
+  {
+   "cmd": "update",
+   "id": 310,
+   "expected_slug": "zabol",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-zabol/zabol-310.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-zabol/zabol-310.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی زابل با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان زابل در سیستان و بلوچستان: تالاب هامون، بادهای صد و بیست‌روزه، بازار مرزی، خرما و هندوانهٔ سیستانی و نکات سفر در فصل خشک."
+  },
+  {
+   "cmd": "update",
+   "id": 82,
+   "expected_slug": "khodabandeh",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-khodabandeh/khodabandeh-82.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-khodabandeh/khodabandeh-82.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی خدابنده با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان خدابنده در زنجان: بقعهٔ قیدار نبی، دشت گندم دیم، بازار هفتگی قیدار، روستاهای بزینه‌رود و مسیر دسترسی از زنجان و همدان."
+  },
+  {
+   "cmd": "update",
+   "id": 164,
+   "expected_slug": "shahreza",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-shahreza/shahreza-164.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-shahreza/shahreza-164.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی شهرضا با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان شهرضا در اصفهان: مسجد جامع سلجوقی، باغ انار و رب انار، کاشی و سفال، بازار قمشه و مسیر دسترسی از اصفهان و شیراز."
+  },
+  {
+   "cmd": "update",
+   "id": 638,
+   "expected_slug": "bandar-lengeh",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-bandar-lengeh/bandar-lengeh-638.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-bandar-lengeh/bandar-lengeh-638.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی لنگه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان بندر لنگه در هرمزگان: بافت تاریخی بندر کنگ با بادگیرها، ساحل و لنج‌سازی، بازار خرما و ماهی و نکات سفر در فصل شرجی."
+  },
+  {
+   "cmd": "update",
+   "id": 396,
+   "expected_slug": "baneh",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-baneh/baneh-396.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-baneh/baneh-396.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی بانه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان بانه در کردستان: بازار مرزی و کالای وارداتی، جنگل بلوط، گردو و کلاش‌بافی، روستاهای مرزی و مسیر دسترسی از سنندج."
+  },
+  {
+   "cmd": "update",
+   "id": 103,
+   "expected_slug": "osku",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-osku/osku-103.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-osku/osku-103.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی اسکو با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان اسکو در آذربایجان شرقی: روستای صخره‌ای کندوان، دریاچهٔ ارومیه، باغ سیب ایلخچی، عسل و پنیر محلی و مسیر دسترسی از تبریز."
+  },
+  {
+   "cmd": "update",
+   "id": 107,
+   "expected_slug": "ahar",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-ahar/ahar-107.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-ahar/ahar-107.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی اهر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان اهر در آذربایجان شرقی: جنگل ارسباران، مراتع قره‌داغ، ورنی‌بافی، بازار سیب و گردو و مسیر دسترسی از تبریز."
+  },
+  {
+   "cmd": "update",
+   "id": 165,
+   "expected_slug": "mobarakeh",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-mobarakeh/mobarakeh-165.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-mobarakeh/mobarakeh-165.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی مبارکه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان مبارکه در اصفهان: مجموعهٔ فولاد، باغ‌های زاینده‌رود، زعفران و گیاهان دارویی، بازار شهر و مسیر دسترسی از اصفهان."
+  },
+  {
+   "cmd": "update",
+   "id": 143,
+   "expected_slug": "meshgin-shahr",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-meshgin-shahr/meshgin-shahr-143.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-meshgin-shahr/meshgin-shahr-143.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی مشگین‌شهر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان مشگین‌شهر در اردبیل: دامنهٔ سبلان، آبدرمانی‌های معدنی، باغ سیب و عسل، اقامتگاه بوم‌گردی و مسیر دسترسی از اردبیل."
+  },
+  {
+   "cmd": "update",
+   "id": 640,
+   "expected_slug": "qeshm",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-qeshm/qeshm-640.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-qeshm/qeshm-640.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی قشم با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان قشم در هرمزگان: ژئوپارک جهانی، درهٔ ستاره‌ها، جنگل حرا، ساحل و لنج، بازار منطقهٔ آزاد و نکات سفر با جزرومد."
+  },
+  {
+   "cmd": "update",
+   "id": 73,
+   "expected_slug": "shirvan",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-shirvan/shirvan-73.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-shirvan/shirvan-73.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی شیروان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان شیروان در خراسان شمالی: تپهٔ ارگ نادری، منطقهٔ گلیل و گلیان، کشتی باچوخه، کشک و گردو و مسیر دسترسی از بجنورد و مشهد."
+  },
+  {
+   "cmd": "update",
+   "id": 417,
+   "expected_slug": "eslamabad-e-gharb",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-eslamabad-e-gharb/eslamabad-e-gharb-417.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-eslamabad-e-gharb/eslamabad-e-gharb-417.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی اسلام‌آباد غرب با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان اسلام‌آباد غرب در کرمانشاه: سراب هرسم، دشت گندم دیم، بازار شهر، بازسازی پس از زلزله و مسیر ترانزیتی غرب کشور."
+  },
+  {
+   "cmd": "update",
+   "id": 1916,
+   "expected_slug": "ghorveh",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-ghorveh/ghorveh-1916.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-ghorveh/ghorveh-1916.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی قروه با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان قروه در کردستان: کوه پنیر، گندم باکیفیت، بازار آرد و لبنیات، روستاهای دشت و مسیر دسترسی از سنندج و همدان."
+  },
+  {
+   "cmd": "update",
+   "id": 458,
+   "expected_slug": "bandar-e-anzali",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-bandar-e-anzali/bandar-e-anzali-458.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-bandar-e-anzali/bandar-e-anzali-458.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی انزلی با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان بندر انزلی در گیلان: تالاب بین‌المللی انزلی، موج‌شکن تاریخی، بازار ماهی دودی، بلوار ساحلی و مسیر دسترسی از رشت."
+  },
+  {
+   "cmd": "update",
+   "id": 1305,
+   "expected_slug": "khaf",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-khaf/khaf-1305.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-khaf/khaf-1305.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی خواف با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان خواف در خراسان رضوی: معدن سنگ آهن سنگان، میل کرات و رباط سلجوقی، زعفران، مرز افغانستان و مسیر دسترسی از مشهد."
+  },
+  {
+   "cmd": "update",
+   "id": 131,
+   "expected_slug": "piranshahr",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-piranshahr/piranshahr-131.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-piranshahr/piranshahr-131.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی پیرانشهر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان پیرانشهر در آذربایجان غربی: باغ سیب دره‌های مرزی، بازارچهٔ تمرچین، کلاش‌بافی، روستای لاجان و مسیر دسترسی از ارومیه."
+  },
+  {
+   "cmd": "update",
+   "id": 286,
+   "expected_slug": "shadegan",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-shadegan/shadegan-286.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-shadegan/shadegan-286.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی شادگان با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان شادگان در خوزستان: تالاب بین‌المللی، نخلستان و خرمای استعمران، گاومیش‌داری، حصیربافی و قایق‌سواری در نیزار."
+  },
+  {
+   "cmd": "update",
+   "id": 494,
+   "expected_slug": "zarand",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-zarand/zarand-494.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-zarand/zarand-494.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی زرند با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان زرند در کرمان: معادن زغال‌سنگ، باغ پسته و بادام، بازار شهر، روستاهای معدنی و مسیر دسترسی از کرمان."
+  },
+  {
+   "cmd": "update",
+   "id": 113,
+   "expected_slug": "shabestar",
+   "content_file": "tools/wp-agent/outbox/20261117-replace-shabestar/shabestar-113.html",
+   "meta_file": "tools/wp-agent/outbox/20261117-replace-shabestar/shabestar-113.meta.json",
+   "owner_approved_live_edit": true,
+   "reason": "موج بیست‌وچهارم (مسیر یکم): جایگزینی شبستر با نسخهٔ الگوی برگزیده و پژوهش ۱۴۰۴–۱۴۰۵",
+   "excerpt": "راهنمای سفر به شهرستان شبستر در آذربایجان شرقی: باغ سیب و انگور، دامنهٔ سهند، دریاچهٔ ارومیه، بازار تسوج و مسیر دسترسی با قطار از تبریز."
+  },
+  {
+   "cmd": "cache-purge",
+   "id": [
+    531,
+    310,
+    82,
+    164,
+    638,
+    396,
+    103,
+    107,
+    165,
+    143,
+    640,
+    73,
+    417,
+    1916,
+    458,
+    1305,
+    131,
+    286,
+    494,
+    113
+   ]
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/city/tonekabon/",
+    "/city/zabol/",
+    "/city/khodabandeh/",
+    "/city/shahreza/",
+    "/city/bandar-lengeh/",
+    "/city/baneh/",
+    "/city/osku/",
+    "/city/ahar/",
+    "/city/mobarakeh/",
+    "/city/meshgin-shahr/",
+    "/city/qeshm/",
+    "/city/shirvan/",
+    "/city/eslamabad-e-gharb/",
+    "/city/ghorveh/",
+    "/city/bandar-e-anzali/",
+    "/city/khaf/",
+    "/city/piranshahr/",
+    "/city/shadegan/",
+    "/city/zarand/",
+    "/city/shabestar/"
+   ]
+  }
+ ]
+}

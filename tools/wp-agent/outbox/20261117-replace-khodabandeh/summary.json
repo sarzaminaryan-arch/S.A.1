@@ -1,0 +1,19 @@
+[
+ {
+  "id": 82,
+  "slug": "khodabandeh",
+  "words_after": 1466,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

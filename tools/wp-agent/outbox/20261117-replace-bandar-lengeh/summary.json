@@ -2,14 +2,16 @@
  {
   "id": 638,
   "slug": "bandar-lengeh",
-  "words_after": 953,
+  "words_after": 1498,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food"
   ],
   "ok": true,
   "fa_lint": []

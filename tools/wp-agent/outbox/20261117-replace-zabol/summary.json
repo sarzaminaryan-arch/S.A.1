@@ -1,0 +1,19 @@
+[
+ {
+  "id": 310,
+  "slug": "zabol",
+  "words_after": 1569,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

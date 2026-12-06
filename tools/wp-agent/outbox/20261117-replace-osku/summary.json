@@ -1,0 +1,19 @@
+[
+ {
+  "id": 103,
+  "slug": "osku",
+  "words_after": 1470,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
