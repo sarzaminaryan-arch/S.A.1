@@ -9,8 +9,8 @@
   "tools/wp-agent/data/county-population-1395.csv (مرکز آمار ایران، سرشماری ۱۳۹۵)"
  ],
  "total": 483,
- "delivered": 275,
- "remaining": 208,
+ "delivered": 295,
+ "remaining": 188,
  "wave_size": 20,
  "waves": [
   {
@@ -3808,7 +3808,7 @@
   },
   {
    "id": "w24",
-   "status": "pending",
+   "status": "delivered",
    "counties": [
     {
      "slug": "tonekabon",
@@ -3821,7 +3821,7 @@
      "population_shared": false,
      "center": false,
      "rank": 111,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     },
     {
@@ -3835,7 +3835,7 @@
      "population_shared": false,
      "center": false,
      "rank": 112,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     },
     {
@@ -3849,7 +3849,7 @@
      "population_shared": false,
      "center": false,
      "rank": 113,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     },
     {
@@ -3863,7 +3863,7 @@
      "population_shared": false,
      "center": false,
      "rank": 114,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     },
     {
@@ -3877,7 +3877,7 @@
      "population_shared": false,
      "center": false,
      "rank": 115,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     },
     {
@@ -3891,7 +3891,7 @@
      "population_shared": false,
      "center": false,
      "rank": 116,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     },
     {
@@ -3905,7 +3905,7 @@
      "population_shared": false,
      "center": false,
      "rank": 117,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     },
     {
@@ -3919,7 +3919,7 @@
      "population_shared": false,
      "center": false,
      "rank": 119,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     },
     {
@@ -3933,7 +3933,7 @@
      "population_shared": false,
      "center": false,
      "rank": 122,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     },
     {
@@ -3947,7 +3947,7 @@
      "population_shared": false,
      "center": false,
      "rank": 123,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     },
     {
@@ -3961,7 +3961,7 @@
      "population_shared": false,
      "center": false,
      "rank": 124,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     },
     {
@@ -3975,7 +3975,7 @@
      "population_shared": false,
      "center": false,
      "rank": 126,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     },
     {
@@ -3989,7 +3989,7 @@
      "population_shared": false,
      "center": false,
      "rank": 129,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     },
     {
@@ -4003,7 +4003,7 @@
      "population_shared": false,
      "center": false,
      "rank": 132,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     },
     {
@@ -4017,7 +4017,7 @@
      "population_shared": false,
      "center": false,
      "rank": 133,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     },
     {
@@ -4031,7 +4031,7 @@
      "population_shared": false,
      "center": false,
      "rank": 134,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     },
     {
@@ -4045,7 +4045,7 @@
      "population_shared": false,
      "center": false,
      "rank": 136,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     },
     {
@@ -4059,7 +4059,7 @@
      "population_shared": false,
      "center": false,
      "rank": 137,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     },
     {
@@ -4073,7 +4073,7 @@
      "population_shared": false,
      "center": false,
      "rank": 138,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     },
     {
@@ -4087,7 +4087,7 @@
      "population_shared": false,
      "center": false,
      "rank": 140,
-     "delivered": false,
+     "delivered": true,
      "priority_bucket": "population"
     }
    ]
