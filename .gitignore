@@ -118,6 +118,7 @@ tools/instagram/_preview_*.png
 /haircut-apps/**/android/.gradle/
 /haircut-apps/**/dist/
 # APK های ساخته‌شده در CI فقط برای انتقال به Drive ساخته می‌شوند و در git می‌مانند تا
-# سندباکس بتواند برشان دارد؛ بعد از تحویل پاک می‌شوند.
+# سندباکس بتواند برشان دارد؛ بعد از تحویل پاک می‌شوند. (تحویل انجام شد: 2026-12-07)
+# نکته: workflow با `git add -f` این پوشه را اضافه می‌کند تا اگر دوباره ساختیم قابل دریافت باشد.
 !/haircut-apps/build-output/
 !/haircut-apps/build-output/**

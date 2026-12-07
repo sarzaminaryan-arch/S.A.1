@@ -1,3 +1,11 @@
+# تحویل دو APK «کوتاهی مو بانوان» به Drive — انجام شد (۲۰۲۶-۱۲-۰۷)
+
+- **تحویل نهایی:** دو APK مستقل در پوشهٔ Drive `Haircut` (`1qtRu0LF4bS7ppVQxUoeDh0JkivACx7mN`) آپلود شد: `کوتاهی-مو-بانوان-1.0.0.apk` (`13uz70mgigu9oxEm2CS2e8sMtwUl_ZmRM`، ۵٬۸۶۵٬۶۵۵ بایت، از ZIP `(1)`) و `کوتاهی-مو-بانوان-Delivery-1.0.0.apk` (`1WGW_Q5Vll_Sjk_Moudo5yPJ2wMh23tzO`، ۶٬۲۶۴٬۴۹۰ بایت، از ZIP `(2)`).
+- **تأیید سالم بودن:** `assets/public/index.html` داخل هر دو APK هست (۶۷۴ کیلوبایت و ۹۱۵ کیلوبایت)؛ `assets/capacitor.config.json` با `webDir: "www"`؛ متن اعتبارات «به درخواست خانم حسن پور تهیه شده است.» و شمار «استاد» = **۰** در هر دو؛ `versionName 1.0.0`؛ مجوز `INTERNET` حذف شده (کاملاً آفلاین).
+- **علت خرابی نسخهٔ اول (نبودِ بستهٔ وب):** Capacitor 7 فقط `assets/public` را سرو می‌کند (`Bridge.DEFAULT_WEB_ASSET_DIR = "public"`)، هرچند `webDir` در config نوشته شده باشد. ژنراتور حالا بسته را هم در `assets/public` و هم در `www` می‌ریزد.
+- **تلهٔ CI که ۸۰ دقیقه وقت گرفت:** ران یتیمِ `queued` با `jobs=0` + بلوک `concurrency` روی همان ref → هر اجرای تازه قفل می‌شد؛ `startup_failure` روی همهٔ workflowهای یک push یعنی مشکل پیش از YAML است (sha فایل workflow عوض نشده بود). **قانون ۳ دقیقه:** اگر ران تا ۳ دقیقه job نگرفت یا `updated_at == created_at` بود، انتظار ممنوع؛ DIAG. رفع با حذف `concurrency` + commit تازه.
+- **خانهٔ build-output پاک شد:** پوشهٔ `haircut-apps/build-output/` (APKهای ۵٫۵ مگابایتی معیوب قبلی) از شاخه حذف شد؛ APK نهایی فقط در Drive است. workflow هنوز با `git add -f` می‌تواند خروجی تازه را برگرداند.
+
 # انتشار زندهٔ موج بیست‌وچهارم `w24` — ۲۹۵/۴۸۳ زنده (۲۰۲۶-۱۲-۰۶)
 
 - **PR #382 ادغام** (`0eeafb6`)، `Build gates` روی `main` (`47666320589`) سبز، اجرای `47667260244` کار `20261206-w24-publish.json`: ۲۰/۲۰ `status: publish` (تنکابن `531` … شبستر `113`)، پشتیبان‌ها `7440`–`7478`، `cache-purge` ۲۰ شناسه، `probe` **۲۰/۲۰ `200`**.

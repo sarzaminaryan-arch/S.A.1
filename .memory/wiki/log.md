@@ -1,3 +1,11 @@
+# ساخت و تحویل دو APK آفلاین «کوتاهی مو بانوان» (۲۰۲۶-۱۲-۰۷)
+
+- **زنجیرهٔ ساخت:** `haircut-apps/mobile/make_android.py` (Capacitor 7 shell از `capacitor-template` + ماژول محلی `capacitor-android`) → دو پروژهٔ مستقل → `./gradlew assembleDebug` در CI → APKهای `WomenHaircut-1.0.0.apk` و `WomenHaircut-Delivery-1.0.0.apk` → کامیت خودکار `ci(haircut): built offline APKs [skip apk]` روی شاخه.
+- **سه شکست پیاپی و ریشه‌شان:** (۱) `sdkmanager` بیرون از PATH → گام خودترمیم؛ (۲) `capacitor.build.gradle` باید هم‌سطح `app/` باشد نه ریشهٔ پروژه؛ (۳) تخت‌سازی پوشهٔ ماژول بدون اصلاح `settings.gradle` → `No matching variant of project :capacitor-android`؛ مسیرها حالا `./capacitor-android` هستند.
+- **باگ واقعی محصول:** APK اول `assets/www` (به‌اشتباه) داشت و Capacitor آن را سرو نمی‌کرد → صفحهٔ سفید. اصلاح: کپی هم‌زمان به `assets/public`؛ حجم APK از ۵٫۵۶ به ۵٫۸۷/۶٫۲۶ مگابایت رفت که خودش شاهد ورود بستهٔ وب است.
+- **تلهٔ زمان‌بندی GitHub:** پس از push دوم، همهٔ workflowها `startup_failure` با `jobs=0` شدند و یک ران `queued` یتیم ماند؛ `gh run watch` بی‌فایده بود. تشخیص با سه سنجه (jobs، `updated_at==created_at`، مقایسهٔ sha فایل workflow) و رفع با حذف `concurrency` + commit تازه. اجرای `47913331391` در ۲:۳۳ دقیقه سبز شد.
+- **تحویل و پاک‌سازی:** آپلود هر دو APK در پوشهٔ `Haircut`، حذف `haircut-apps/build-output/` از شاخه، افزودن یادداشت به `.gitignore`؛ اندازهٔ فایل‌ها در Drive با فایل محلی مو‌به‌مو یکی است.
+
 # انتشار زندهٔ موج ۲۰عددی w22 (۲۳۶–۲۵۵ از ۴۸۳: خرم‌بید تا ابوموسی) — ۲۰۲۶-۱۲-۰۶
 
 - **گیت و انتشار:** PR #375 (`add3097`) پس از سبزن‌شدن `Persian lint + county template + photo rules` (۴m۴۴s)، `Build county pages` و `check-protected-files` ادغام شد؛ `Build gates` روی `main` (`47646922365`) سبز شد و `wp-agent.yml` با کار `tools/wp-agent/jobs/20261206-w22-publish.json` در اجرای `47647364300` هر ۲۰ شهرستان را با مسیر A منتشر کرد (پشتیبان‌های `7360`–`7398`، `cache-purge` ۲۰ شناسه، `probe` ۲۰/۲۰ `200` + `index, follow`).
