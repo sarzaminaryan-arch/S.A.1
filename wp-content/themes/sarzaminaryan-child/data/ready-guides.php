@@ -87,7 +87,7 @@ return array(
 <p>فرض کن در سرازیری سنگلاخ، پای هم‌سفرت روی سنگ لق می‌چرخد، صدای «تق» خفیفی می‌شنوی و او با فریاد روی زمین می‌نشیند. تا جاده دو ساعت راه است، هوا دارد سرد می‌شود و همه می‌پرسند «می‌تونه راه بره یا نه؟». جواب این سؤال به یک معاینهٔ دو دقیقه‌ای و چند وسیله‌ای که همین حالا در کوله داری بستگی دارد. پایین‌تر یاد می‌گیری سه آسیب مچ را از هم جدا کنی، تورم را مهار کنی، آتل بسازی و درست تصمیم بگیری.</p>
 <h2>پیش‌نیازها و شرایط</h2>
 <ul>
-<li>باند کشی ۸ یا ۱۰ سانتی، چند گاز، آتل تاشو یا هر چیز سفت و بلند (عصا، زیرانداز لوله‌شده) و کیسهٔ پلاستیکی برای سرما؛ همه در <a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> و کولهٔ معمولی هست.</li>
+<li>باند کشی ۸ یا ۱۰ سانتی، چند گاز، آتل تاشو یا هر چیز سفت و بلند (عصا، زیرانداز لوله‌شده) و کیسهٔ پلاستیکی برای سرما؛ همه در <a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> و کولهٔ معمولی هست.</li>
 <li>بلد باش نبض پشت پا و حس انگشتان را چک کنی؛ قبل و بعد از هر بانداژ و آتل.</li>
 <li>بدان که این راهنما برای مچ است؛ آسیب زانو، ران و لگن قاعدهٔ متفاوتی دارد و تقریباً همیشه یعنی حمل و امداد.</li>
 <li>شمارهٔ ۱۱۵ (اورژانس) و ۱۱۲ (امداد کوهستان هلال‌احمر) و موقعیت دقیق خودت را بدان.</li>
@@ -200,10 +200,10 @@ return array(
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — باند کشی، آتل تاشو و مسکن</li>
-<li><a href="/bleeding-wound-first-aid/">کمک‌های اولیه خونریزی شدید</a> — اگر سقوط زخم باز هم داشته</li>
-<li><a href="/hypothermia-first-aid/">کمک‌های اولیه سرمازدگی</a> — مصدوم بی‌حرکت سریع سرد می‌شود</li>
-<li><a href="/rope-carabiner-guide/">معرفی طناب و کارابین</a> — برای ساخت برانکارد و حمل</li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — باند کشی، آتل تاشو و مسکن</li>
+<li><a href="/travel-guide/bleeding-wound-first-aid/">کمک‌های اولیه خونریزی شدید</a> — اگر سقوط زخم باز هم داشته</li>
+<li><a href="/travel-guide/hypothermia-first-aid/">کمک‌های اولیه سرمازدگی</a> — مصدوم بی‌حرکت سریع سرد می‌شود</li>
+<li><a href="/travel-guide/rope-carabiner-guide/">معرفی طناب و کارابین</a> — برای ساخت برانکارد و حمل</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -301,7 +301,7 @@ SA_ART,
 <p>آرام و رو به عقب دور شو؛ به‌محض دورشدن، مسیرت را عوض کن. هرگز ندو و بالای درخت نپر (خرس‌ها خوب بالا می‌روند مگر درخت‌های بسیار تنومند). اگر خرس دنبالت آمد، بایست؛ بیشتر تعقیب‌ها، آزمایش فرار است و با ایستادن قطع می‌شود.</p>
 <figure class="sa-guide-topic-card"><div class="sa-guide-topic-card__media"><img src="https://sarzaminaryan.ir/wp-content/themes/sarzaminaryan-child/assets/img/guides/topic-cards/bear-encounter-guide-back-away.webp" alt="کوهنوردی که آرام در حال عقب‌کشیدن از مسیر جنگلی با خرس در فاصله است" width="720" height="540" loading="lazy" decoding="async" /></div><figcaption class="sa-guide-topic-card__body"><strong class="sa-guide-topic-card__title">آرام عقب بکش، نه فرار</strong><span class="sa-guide-topic-card__description">عقب‌کشیدن آرام با نگاه به خرس، تعقیب را خاموش نگه می‌دارد؛ دویدن دقیقاً برعکس عمل می‌کند.</span></figcaption></figure>
 <h3 class="sa-step"><span class="sa-step__n">۴</span> نگهداری ایمن غذا، همیشه و قبل از مواجهه</h3>
-<p>غذا، بو و زباله را در ظرف مقاوم یا کیسهٔ آویز، دور از چادر و مسیر خرس نگه دار؛ پخت‌وپز را هم دورتر از جای خواب انجام بده. بیشتر مواجهه‌های خطرناک، از عادت‌دادن خرس به غذای انسان شروع می‌شود؛ جزئیات در <a href="/safe-food-storage-outdoor/">نگهداری ایمن غذا</a>.</p>
+<p>غذا، بو و زباله را در ظرف مقاوم یا کیسهٔ آویز، دور از چادر و مسیر خرس نگه دار؛ پخت‌وپز را هم دورتر از جای خواب انجام بده. بیشتر مواجهه‌های خطرناک، از عادت‌دادن خرس به غذای انسان شروع می‌شود؛ جزئیات در <a href="/travel-guide/safe-food-storage-outdoor/">نگهداری ایمن غذا</a>.</p>
 <figure class="sa-guide-topic-card"><div class="sa-guide-topic-card__media"><img src="https://sarzaminaryan.ir/wp-content/themes/sarzaminaryan-child/assets/img/guides/topic-cards/bear-encounter-guide-food-canister.webp" alt="جعبهٔ غذای مقاوم دربسته روی سنگ دور از چادر در کمپ کوهستانی" width="720" height="540" loading="lazy" decoding="async" /></div><figcaption class="sa-guide-topic-card__body"><strong class="sa-guide-topic-card__title">غذا دور از چادر، در جعبهٔ مقاوم</strong><span class="sa-guide-topic-card__description">جعبهٔ غذای دربسته و دور از چادر، خرس را از کمپ دور نگه می‌دارد؛ بوی غذا، دعوت‌نامه است.</span></figcaption></figure>
 <h3 class="sa-step"><span class="sa-step__n">۵</span> رفتار متفاوت با گونه‌ها و شرایط</h3>
 <p>خرس سیاه معمولاً با صدا و بزرگ‌نمایی فاصله می‌گیرد؛ خرس قهوه‌ای (گریزلی) در نزدیکی و دفاع از توله، ممکن است واکنش نشان بدهد و در آن حالت، بی‌حرکت‌ماندن و بعد عقب‌کشیدن تدریجی بهتر است. هیچ توصیهٔ عمومی «مقابله با خرس وحشی» نساز؛ تفاوت‌ها را از راهنمای محلی همان منطقه بپرس.</p>
@@ -349,10 +349,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/safe-food-storage-outdoor/">نگهداری ایمن غذا</a> — پیشگیری اصلی مواجهه</li>
-<li><a href="/wild-boar-encounter/">مواجهه با گراز</a> — رفتار با گونهٔ دیگر</li>
-<li><a href="/night-wildlife-defense/">ایمنی کمپ در برابر حیوانات وحشی در شب</a> — شب‌های مناطق حیات‌وحش</li>
-<li><a href="/professional-rescue-kit/">کیت نجات حرفه‌ای</a> — تجهیزات ایمنی میدانی</li>
+<li><a href="/travel-guide/safe-food-storage-outdoor/">نگهداری ایمن غذا</a> — پیشگیری اصلی مواجهه</li>
+<li><a href="/travel-guide/wild-boar-encounter/">مواجهه با گراز</a> — رفتار با گونهٔ دیگر</li>
+<li><a href="/travel-guide/night-wildlife-defense/">ایمنی کمپ در برابر حیوانات وحشی در شب</a> — شب‌های مناطق حیات‌وحش</li>
+<li><a href="/travel-guide/professional-rescue-kit/">کیت نجات حرفه‌ای</a> — تجهیزات ایمنی میدانی</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -428,7 +428,7 @@ SA_ART,
 <p>فرض کن هم‌سفرت موقع خرد کردن هیزم با چاقوی تیز روی ران خودش می‌افتد و خون با ضربان از لای انگشتانش بیرون می‌زند. همه خشکشان زده و یکی دنبال بتادین می‌گردد. در این لحظه نه ضدعفونی مهم است، نه پانسمان قشنگ؛ فقط یک چیز مهم است: یک دست سنگین که روی زخم بنشیند و تا رسیدن کمک بلند نشود. پایین‌تر یاد می‌گیری کدام خونریزی واقعاً خطرناک است، فشار و پک کردن را درست انجام بدهی، گارو را فقط در جای خودش ببندی و مصدوم را از شوک دور نگه داری.</p>
 <h2>پیش‌نیازها و شرایط</h2>
 <ul>
-<li>چند بستهٔ گاز استریل، پانسمان فشاری آماده و دستکش در <a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a>؛ یک گاروی استاندارد با اهرم چرخان برای گروه‌های دور از جاده.</li>
+<li>چند بستهٔ گاز استریل، پانسمان فشاری آماده و دستکش در <a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a>؛ یک گاروی استاندارد با اهرم چرخان برای گروه‌های دور از جاده.</li>
 <li>دانستن دو تفاوت ساده: خون روشن و جهنده (شریانی) در برابر خون تیره و روان (وریدی)؛ زخم روی اندام در برابر زخم روی تنه.</li>
 <li>دست‌کم یک نفر دیگر برای تماس با ۱۱۵ و آماده کردن وسایل؛ تنها هستی، گوشی را روی بلندگو بگذار و دست از زخم برندار.</li>
 <li>در حد امکان دستکش بپوش؛ نداری، کیسهٔ پلاستیکی تمیز روی دست بکش.</li>
@@ -546,10 +546,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — گاز، پانسمان فشاری، دستکش و گارو</li>
-<li><a href="/multi-tool-knife-review/">معرفی چاقوهای چندکاره</a> — چاقوی ایمن با قفل تیغه</li>
-<li><a href="/burn-injury-first-aid/">کمک‌های اولیه سوختگی در طبیعت</a></li>
-<li><a href="/ankle-sprain-first-aid/">کمک‌های اولیه پیچ‌خوردگی و دررفتگی مچ پا</a> — آسیب‌های همراه سقوط</li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — گاز، پانسمان فشاری، دستکش و گارو</li>
+<li><a href="/travel-guide/multi-tool-knife-review/">معرفی چاقوهای چندکاره</a> — چاقوی ایمن با قفل تیغه</li>
+<li><a href="/travel-guide/burn-injury-first-aid/">کمک‌های اولیه سوختگی در طبیعت</a></li>
+<li><a href="/travel-guide/ankle-sprain-first-aid/">کمک‌های اولیه پیچ‌خوردگی و دررفتگی مچ پا</a> — آسیب‌های همراه سقوط</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -729,10 +729,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/how-to-start-campfire/">روشن‌کردن آتش در طبیعت</a> — آتش کوچک کنار سرپناه</li>
-<li><a href="/how-to-extinguish-campfire/">خاموش‌کردن درست آتش کمپ</a> — ترک بی‌رد و ایمن</li>
-<li><a href="/hypothermia-first-aid/">کمک‌های اولیهٔ سرمازدگی و هیپوترمی</a> — خطر اصلی شب‌های بی‌سرپناه</li>
-<li><a href="/rope-alternatives-outdoor/">جایگزین‌های طناب و بند در طبیعت</a> — بند و گره برای اسکلت سرپناه</li>
+<li><a href="/travel-guide/how-to-start-campfire/">روشن‌کردن آتش در طبیعت</a> — آتش کوچک کنار سرپناه</li>
+<li><a href="/travel-guide/how-to-extinguish-campfire/">خاموش‌کردن درست آتش کمپ</a> — ترک بی‌رد و ایمن</li>
+<li><a href="/travel-guide/hypothermia-first-aid/">کمک‌های اولیهٔ سرمازدگی و هیپوترمی</a> — خطر اصلی شب‌های بی‌سرپناه</li>
+<li><a href="/travel-guide/rope-alternatives-outdoor/">جایگزین‌های طناب و بند در طبیعت</a> — بند و گره برای اسکلت سرپناه</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ و بقا</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -808,8 +808,8 @@ SA_ART,
 <p>فرض کن کتری روی اجاق صحرایی کج می‌شود و آب جوش روی ران هم‌سفرت می‌ریزد، یا شعلهٔ کپسول پیک‌نیک یک لحظه برمی‌گردد و پشت دستش را می‌گیرد. فریاد و درد همه را هول می‌کند و یک نفر همین حالا دنبال خمیردندان می‌گردد. در همین دقیقه‌های اول، یک کار ساده (آب خنک، به اندازهٔ کافی طولانی) عمق زخم را کم می‌کند و یک کار اشتباه (یخ، روغن، ترکاندن تاول) آن را عمیق‌تر و عفونی می‌کند. پایین‌تر ترتیب درست را می‌بینی.</p>
 <h2>پیش‌نیازها و شرایط</h2>
 <ul>
-<li>آب تمیز کافی در کمپ؛ خنک‌سازی درست به چند لیتر آب نیاز دارد، پس برنامهٔ <a href="/camping-water-planning/">آب آشامیدنی در کمپ</a> را جدی بگیر.</li>
-<li>پانسمان بدون پرز، گاز استریل، سلفون آشپزخانه (نقش پانسمان موقت) و دستکش در <a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a>.</li>
+<li>آب تمیز کافی در کمپ؛ خنک‌سازی درست به چند لیتر آب نیاز دارد، پس برنامهٔ <a href="/travel-guide/camping-water-planning/">آب آشامیدنی در کمپ</a> را جدی بگیر.</li>
+<li>پانسمان بدون پرز، گاز استریل، سلفون آشپزخانه (نقش پانسمان موقت) و دستکش در <a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a>.</li>
 <li>اندازهٔ کف دست مصدوم (با انگشتان) حدود یک درصد سطح بدن اوست؛ با همین واحد وسعت را حساب کن.</li>
 <li>بدان که در کودکان، سالمندان و بیماران دیابتی سوختگی کوچک‌تر هم خطرناک است.</li>
 <li>شمارهٔ ۱۱۵ و موقعیت دقیق کمپ را بدان.</li>
@@ -912,7 +912,7 @@ SA_ART,
 <h2>پیشگیری و کیت</h2>
 <ul>
 <li>اجاق روی سطح صاف و سنگی، دور از رفت‌وآمد؛ دستهٔ ظرف‌ها به سمت بیرون؛ یک دبهٔ آب کنار اجاق.</li>
-<li>کپسول و شیلنگ را قبل از روشن کردن چک کن و اجاق را هرگز داخل چادر روشن نکن؛ <a href="/how-to-start-campfire/">روشن کردن اصولی آتش در طبیعت</a> را بخوان.</li>
+<li>کپسول و شیلنگ را قبل از روشن کردن چک کن و اجاق را هرگز داخل چادر روشن نکن؛ <a href="/travel-guide/how-to-start-campfire/">روشن کردن اصولی آتش در طبیعت</a> را بخوان.</li>
 <li>بچه‌ها در «دایرهٔ ممنوع» یک متری اجاق و آتش نباشند و یک بزرگسال مسئول همیشه کنار اجاق باشد.</li>
 <li>در کیف کمک‌های اولیه: چند پانسمان بدون پرز یا مخصوص سوختگی، گاز استریل، باند، سلفون، دستکش، مسکن معمول و کرم ضدآفتاب.</li>
 <li>در مسیرهای آفتابی کلاه لبه‌دار و آستین بلند؛ آفتاب‌سوختگی هم سوختگی است و در ارتفاع سریع‌تر رخ می‌دهد.</li>
@@ -928,10 +928,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — پانسمان بدون پرز، سلفون و دستکش</li>
-<li><a href="/how-to-start-campfire/">روشن کردن اصولی آتش در طبیعت</a> — پیشگیری از برگشت شعله</li>
-<li><a href="/outdoor-cooking-equipment/">تجهیزات پخت‌وپز در طبیعت</a> — اجاق پایدار و ظرف ایمن</li>
-<li><a href="/bleeding-wound-first-aid/">کمک‌های اولیه خونریزی شدید</a></li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — پانسمان بدون پرز، سلفون و دستکش</li>
+<li><a href="/travel-guide/how-to-start-campfire/">روشن کردن اصولی آتش در طبیعت</a> — پیشگیری از برگشت شعله</li>
+<li><a href="/travel-guide/outdoor-cooking-equipment/">تجهیزات پخت‌وپز در طبیعت</a> — اجاق پایدار و ظرف ایمن</li>
+<li><a href="/travel-guide/bleeding-wound-first-aid/">کمک‌های اولیه خونریزی شدید</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -1033,7 +1033,7 @@ SA_ART,
 <li><strong>زیرانداز خواب:</strong> فوم یا مدل بادیِ عایق‌دارِ مناسب شرایط انتخاب کن؛ هر تشک بادی عایق نیست. اگر مقدار مقاومت حرارتی اعلام شده، همان مشخصات را بررسی کن.</li>
 </ul>
 <figure class="sa-guide-topic-card"><div class="sa-guide-topic-card__media"><img src="https://sarzaminaryan.ir/wp-content/themes/sarzaminaryan-child/assets/img/guides/topic-cards/camping-essential-checklist-sleep-system.webp" alt="کیسه‌خواب سبز روی زیرانداز فوم آبی درون چادر با ورودی باز" width="720" height="540" loading="lazy" decoding="async" /></div><figcaption class="sa-guide-topic-card__body"><strong class="sa-guide-topic-card__title">اجزای خواب را با هم بسنج</strong><span class="sa-guide-topic-card__description">چادر، کیسه‌خواب و زیرانداز جدا هستند؛ مناسب‌بودن عایق و دمای آسایش را از مشخصات وسیله بررسی کن، نه ظاهر تصویر.</span></figcaption></figure>
-<p><strong>جایگزین خلاقانه:</strong> لباس خشکِ اضافه فقط کمک محدود است، نه جای زیرانداز مناسب در شب سرد. برای پرکردن زیر خواب برگ و پوشش گیاهی جمع نکن؛ کارایی نامعلوم و آسیب به طبیعت دارد. اگر عایق کافی نداری، وسیله را تهیه کن، کنار خودرو و محل امن بمان یا سفر را عقب بینداز. <a href="/sleeping-bag-guide/">راهنمای کیسه‌خواب</a> را هم ببین.</p>
+<p><strong>جایگزین خلاقانه:</strong> لباس خشکِ اضافه فقط کمک محدود است، نه جای زیرانداز مناسب در شب سرد. برای پرکردن زیر خواب برگ و پوشش گیاهی جمع نکن؛ کارایی نامعلوم و آسیب به طبیعت دارد. اگر عایق کافی نداری، وسیله را تهیه کن، کنار خودرو و محل امن بمان یا سفر را عقب بینداز. <a href="/travel-guide/sleeping-bag-guide/">راهنمای کیسه‌خواب</a> را هم ببین.</p>
 <h3 class="sa-step"><span class="sa-step__n">۲</span> لباس و پوشاک (لایه‌لایه بپوش)</h3>
 <p>هوا و شدت فعالیت عوض می‌شوند؛ لباس را طوری انتخاب کن که بتوانی پیش از خیس‌شدن از عرق، لایه‌ها را تنظیم کنی.</p>
 <ul>
@@ -1043,7 +1043,7 @@ SA_ART,
 <li><strong>کفش و جوراب:</strong> کفش امتحان‌شدهٔ مناسب مسیر، جوراب سازگار با پا و جوراب خشک یدک؛ تعداد را با برنامه هماهنگ کن.</li>
 <li><strong>لباس خشک:</strong> یک دست را جدا از لباس خیس در کیسهٔ محافظ آب نگه دار.</li>
 </ul>
-<p><strong>جایگزین خلاقانه:</strong> کیسهٔ تمیز و ضخیم فقط پوشش اضطراری کوتاه‌مدت برای بزرگسال است، نه بارانی تنفس‌پذیر. برش را خارج از بدن انجام بده؛ صورت بیرون بماند و گردن، مچ و پایین پوشش را نبند. برای کودک یا پوشاندن سر و صورت استفاده نکن. اگر باد، سرما یا خیس‌شدن ادامه دارد، به پناهگاه امن برو؛ <a href="/trash-bag-emergency-raincoat/">محدودیت پانچوی کیسه‌ای</a> را بخوان.</p>
+<p><strong>جایگزین خلاقانه:</strong> کیسهٔ تمیز و ضخیم فقط پوشش اضطراری کوتاه‌مدت برای بزرگسال است، نه بارانی تنفس‌پذیر. برش را خارج از بدن انجام بده؛ صورت بیرون بماند و گردن، مچ و پایین پوشش را نبند. برای کودک یا پوشاندن سر و صورت استفاده نکن. اگر باد، سرما یا خیس‌شدن ادامه دارد، به پناهگاه امن برو؛ <a href="/travel-guide/trash-bag-emergency-raincoat/">محدودیت پانچوی کیسه‌ای</a> را بخوان.</p>
 <h3 class="sa-step"><span class="sa-step__n">۳</span> تغذیه و آب (سوخت سفر)</h3>
 <p>آب و غذای کافی را پیش از حرکت برنامه‌ریزی کن؛ روی پیدا‌شدن چشمه، آتش یا فروشگاه حسابِ بررسی‌نشده باز نکن.</p>
 <ul>
@@ -1054,7 +1054,7 @@ SA_ART,
 <li><strong>ظرف و زباله:</strong> ظرف سالمِ مناسب غذا، قاشق و کیسهٔ جمع‌آوری زباله؛ همهٔ پسماند را برگردان.</li>
 </ul>
 <figure class="sa-guide-topic-card"><div class="sa-guide-topic-card__media"><img src="https://sarzaminaryan.ir/wp-content/themes/sarzaminaryan-child/assets/img/guides/topic-cards/camping-essential-checklist-water-food.webp" alt="بطری‌های دربستهٔ آب، ظرف دربستهٔ نان و خرما، لیوان و قاشق کنار کوله" width="720" height="540" loading="lazy" decoding="async" /></div><figcaption class="sa-guide-topic-card__body"><strong class="sa-guide-topic-card__title">آب و وعدهٔ بدون پخت</strong><span class="sa-guide-topic-card__description">نمونهٔ خوراک آمادهٔ خوردن در کنار آبِ حمل‌شده است؛ تعداد بطری‌ها مقدار کافی برای همهٔ سفرها را تعیین نمی‌کند.</span></figcaption></figure>
-<p><strong>جایگزین خلاقانه:</strong> اگر اجاق یا سوخت نداری، وعدهٔ آمادهٔ خوردن را انتخاب کن؛ ساخت اجاق قوطی یا آتش روباز راه‌حل خودکارِ کمبود وسیله نیست. اگر آبِ کافی و منبع قابل‌اتکا نداری، پیش از ورود به مسیر برنامه را کوتاه یا لغو کن. <a href="/camping-water-planning/">برنامه‌ریزی آب کمپ</a> را ببین.</p>
+<p><strong>جایگزین خلاقانه:</strong> اگر اجاق یا سوخت نداری، وعدهٔ آمادهٔ خوردن را انتخاب کن؛ ساخت اجاق قوطی یا آتش روباز راه‌حل خودکارِ کمبود وسیله نیست. اگر آبِ کافی و منبع قابل‌اتکا نداری، پیش از ورود به مسیر برنامه را کوتاه یا لغو کن. <a href="/travel-guide/camping-water-planning/">برنامه‌ریزی آب کمپ</a> را ببین.</p>
 <h3 class="sa-step"><span class="sa-step__n">۴</span> ایمنی، بهداشت و روشنایی (همیشه آماده باش)</h3>
 <p>وسایل اضطراری باید در دسترس باشند و روش استفاده‌شان را بدانی؛ داشتن کیف بسته بدون بررسی محتوا کافی نیست.</p>
 <ul>
@@ -1122,10 +1122,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/how-to-choose-camping-tent/">راهنمای انتخاب چادر مناسب</a></li>
-<li><a href="/sleeping-bag-guide/">راهنمای انتخاب کیسه‌خواب</a></li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a></li>
-<li><a href="/camping-water-planning/">آب آشامیدنی در کمپ؛ برنامه‌ریزی، تصفیه و نگهداری</a> — برای برنامه‌ریزی آب و تصفیه</li>
+<li><a href="/travel-guide/how-to-choose-camping-tent/">راهنمای انتخاب چادر مناسب</a></li>
+<li><a href="/travel-guide/sleeping-bag-guide/">راهنمای انتخاب کیسه‌خواب</a></li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a></li>
+<li><a href="/travel-guide/camping-water-planning/">آب آشامیدنی در کمپ؛ برنامه‌ریزی، تصفیه و نگهداری</a> — برای برنامه‌ریزی آب و تصفیه</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -1294,10 +1294,10 @@ SA_ART,
 <p>یادت باشه: نور قرمز برای حفظ دید در شب، و ترفند بطری آب برای ساخت فانوس اضطراری.</p>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
-<li><a href="/diy-emergency-torch/">ساخت مشعل اضطراری</a> — اگر هیچ چراغی نداشتی</li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a></li>
-<li><a href="/essential-camping-equipment/">چک‌لیست تجهیزات پایهٔ کمپ</a></li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
+<li><a href="/travel-guide/diy-emergency-torch/">ساخت مشعل اضطراری</a> — اگر هیچ چراغی نداشتی</li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a></li>
+<li><a href="/travel-guide/essential-camping-equipment/">چک‌لیست تجهیزات پایهٔ کمپ</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -1469,10 +1469,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/outdoor-cooking-equipment/">تجهیزات پخت‌وپز در طبیعت</a></li>
-<li><a href="/diy-can-stove/">ساخت اجاق با قوطی کنسرو</a> — جایگزین اضطراری</li>
-<li><a href="/how-to-extinguish-campfire/">خاموش کردن کامل و ایمن آتش</a></li>
-<li><a href="/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
+<li><a href="/travel-guide/outdoor-cooking-equipment/">تجهیزات پخت‌وپز در طبیعت</a></li>
+<li><a href="/travel-guide/diy-can-stove/">ساخت اجاق با قوطی کنسرو</a> — جایگزین اضطراری</li>
+<li><a href="/travel-guide/how-to-extinguish-campfire/">خاموش کردن کامل و ایمن آتش</a></li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -1599,7 +1599,7 @@ CDC — بیماری و آسیب ناشی از مواد شیمیایی استخ�
 <tr><td>فیلتر و سپس گندزدایی</td><td>روش ترکیبی برای خطر میکروبی</td><td>شوری و آلودگی شیمیایی باقی می‌ماند</td><td>دستور هر دو وسیله را رعایت کن</td></tr>
 <tr><td>منبع جایگزین</td><td>احتمال سوخت یا آلودگی شیمیایی</td><td>ممکن است دورتر باشد</td><td>به‌جای تصفیهٔ بداهه، آب امن دیگری پیدا کن</td></tr>
 </tbody></table></figure>
-<p>برای آب طبیعی، <a href="/emergency-water-purification/">تصفیهٔ اضطراری</a> را با خطر منبع هماهنگ کن. <a href="/portable-water-filter-review/">مشخصات فیلتر همراه</a> را بخوان؛ <a href="/diy-water-filter/">فیلتر دست‌ساز</a> به‌تنهایی آب را ایمن نمی‌کند.</p>
+<p>برای آب طبیعی، <a href="/travel-guide/emergency-water-purification/">تصفیهٔ اضطراری</a> را با خطر منبع هماهنگ کن. <a href="/travel-guide/portable-water-filter-review/">مشخصات فیلتر همراه</a> را بخوان؛ <a href="/travel-guide/diy-water-filter/">فیلتر دست‌ساز</a> به‌تنهایی آب را ایمن نمی‌کند.</p>
 <h2>بومی‌سازی برای ایران</h2>
 <p>در مسیرهای خشک یا گرم ایران، آبراهه و چشمه ممکن است فصلی یا ناپایدار باشد. دسترسی و هشدارهای همان مقصد را از مرجع محلی بررسی کن؛ برای منبع نامطمئن برنامه نچین و آب شور را با قرص یا جوش قابل‌نوشیدن فرض نکن.</p>
 <p>ظرف مخصوص آب آشامیدنی با درپوش محکم بردار؛ از ظرفِ دارای سابقهٔ سوخت، سم یا شوینده استفاده نکن. آب آماده را از آب خام جدا، خنک و دور از آفتاب و مواد شیمیایی نگه دار. برند، فروشنده یا لینک خریدی معرفی نمی‌شود.</p>
@@ -1647,10 +1647,10 @@ CDC — بیماری و آسیب ناشی از مواد شیمیایی استخ�
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/drinking-water-in-nature/">راهنمای تأمین آب آشامیدنی در طبیعت</a></li>
-<li><a href="/emergency-water-purification/">تصفیهٔ آب در شرایط اضطراری</a></li>
-<li><a href="/diy-water-filter/">فیلتر دست‌ساز با بطری و زغال</a> — به‌تنهایی آب را ضدعفونی نمی‌کند.</li>
-<li><a href="/portable-water-filter-review/">معرفی فیلتر آب قابل‌حمل</a></li>
+<li><a href="/travel-guide/drinking-water-in-nature/">راهنمای تأمین آب آشامیدنی در طبیعت</a></li>
+<li><a href="/travel-guide/emergency-water-purification/">تصفیهٔ آب در شرایط اضطراری</a></li>
+<li><a href="/travel-guide/diy-water-filter/">فیلتر دست‌ساز با بطری و زغال</a> — به‌تنهایی آب را ضدعفونی نمی‌کند.</li>
+<li><a href="/travel-guide/portable-water-filter-review/">معرفی فیلتر آب قابل‌حمل</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -1824,10 +1824,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/diy-can-stove/">ساخت اجاق الکلی از قوطی نوشابه</a> — قدم بعدی همین قوطی‌کاری</li>
-<li><a href="/outdoor-cooking-equipment/">وسایل پخت‌وپز مناسب طبیعت</a> — انتخاب قابلمه و اجاق درست</li>
-<li><a href="/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a> — ظرف، سوخت و ابزار همراه</li>
-<li><a href="/burn-injury-first-aid/">کمک‌های اولیهٔ سوختگی</a> — آب جوش و فلز داغ در کمپ</li>
+<li><a href="/travel-guide/diy-can-stove/">ساخت اجاق الکلی از قوطی نوشابه</a> — قدم بعدی همین قوطی‌کاری</li>
+<li><a href="/travel-guide/outdoor-cooking-equipment/">وسایل پخت‌وپز مناسب طبیعت</a> — انتخاب قابلمه و اجاق درست</li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a> — ظرف، سوخت و ابزار همراه</li>
+<li><a href="/travel-guide/burn-injury-first-aid/">کمک‌های اولیهٔ سوختگی</a> — آب جوش و فلز داغ در کمپ</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ و بقا</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -1926,7 +1926,7 @@ SA_ART,
 <p>بازی «برچسب» (اسم‌گذاری اشیا در مسیر) و «پیداکردن نشانه‌ها»، هم کودک را سرگرم می‌کند و هم در دید نگه می‌دارد؛ خستگی و کسلی، ریسک گمشدن را زیاد می‌کند. توقف‌های بازی و میان‌وعده، انرژی و روحیه را بالا نگه می‌دارند.</p>
 <figure class="sa-guide-topic-card"><div class="sa-guide-topic-card__media"><img src="https://sarzaminaryan.ir/wp-content/themes/sarzaminaryan-child/assets/img/guides/topic-cards/children-outdoor-safety-buddy-tag.webp" alt="دو کودک در حال بازی برچسب در چمنزار روشن نزدیک چادر کمپ" width="720" height="540" loading="lazy" decoding="async" /></div><figcaption class="sa-guide-topic-card__body"><strong class="sa-guide-topic-card__title">بازی، ایمنی هم می‌سازد</strong><span class="sa-guide-topic-card__description">بازی‌های گروهی در مسیر، کودکان را در دید و شاد نگه می‌دارند؛ سرگرمی، بخشی از ایمنی است.</span></figcaption></figure>
 <h3 class="sa-step"><span class="sa-step__n">۴</span> فاصله از آب، ارتفاع و حیوانات</h3>
-<p>نزدیک رودخانه، دریاچه و شیب، کودک باید در دست بزرگ‌سال باشد؛ حتی آب کم‌عمق برای کودک خطرناک است (<a href="/drowning-rescue-guide/">غرق‌شدگی</a>). به حیوانات (حتی توله‌ها) نزدیک نشو و به کودک یاد بده حیوان غذا نیست و اسباب‌بازی نیست.</p>
+<p>نزدیک رودخانه، دریاچه و شیب، کودک باید در دست بزرگ‌سال باشد؛ حتی آب کم‌عمق برای کودک خطرناک است (<a href="/travel-guide/drowning-rescue-guide/">غرق‌شدگی</a>). به حیوانات (حتی توله‌ها) نزدیک نشو و به کودک یاد بده حیوان غذا نیست و اسباب‌بازی نیست.</p>
 <h3 class="sa-step"><span class="sa-step__n">۵</span> آماده‌سازی کیف شخصی کودک</h3>
 <p>یک کولهٔ کوچک با آب، میان‌وعده، کاپشن سبک، سوت و برچسب نام و شمارهٔ تماس؛ سنگین نباشد، کودک باید دوستش داشته باشد. برچسب را داخل لباس (نه بیرون) بگذار تا برای افراد ناشناس قابل‌خواندن نباشد.</p>
 <h2>نکات ایمنی</h2>
@@ -1935,7 +1935,7 @@ SA_ART,
 <li>برنامه را کوتاه‌تر از توان کودک بچین؛ خستگی، هم ریسک حادثه را زیاد می‌کند و هم سفر را تلخ.</li>
 <li>بازی با آتش، چاقو و ابزار تیز، فقط با نظارت مستقیم و آموزش قدم‌به‌قدم؛ قاعدهٔ ساده: «بدون بزرگ‌سال، دست نزن».</li>
 <li>در شب، کودک را با چراغ و در چادر بسته نگه دار؛ ترس شب، با حضور و آرامش بزرگ‌سال کم می‌شود.</li>
-<li>به کودک یاد بده اگر گم شد، بایستد و سوت بزند؛ دویدن دنبال مسیر، اشتباه بزرگ است (<a href="/lost-in-nature-guide/">گم‌شدن در طبیعت</a>).</li>
+<li>به کودک یاد بده اگر گم شد، بایستد و سوت بزند؛ دویدن دنبال مسیر، اشتباه بزرگ است (<a href="/travel-guide/lost-in-nature-guide/">گم‌شدن در طبیعت</a>).</li>
 </ol>
 <h2>باورهای غلط</h2>
 <p><strong>باور غلط:</strong> «بچه‌ها در طبیعت باید مستقل باشند.»</p>
@@ -1973,10 +1973,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/drowning-rescue-guide/">غرق‌شدگی و نجات در آب</a> — خط قرمز آب</li>
-<li><a href="/lost-in-nature-guide/">گم‌شدن در طبیعت</a> — قاعدهٔ STOP برای بچه‌ها</li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — کیت خانوادگی</li>
-<li><a href="/night-wildlife-defense/">ایمنی کمپ در برابر حیوانات وحشی در شب</a> — شب با بچه‌ها</li>
+<li><a href="/travel-guide/drowning-rescue-guide/">غرق‌شدگی و نجات در آب</a> — خط قرمز آب</li>
+<li><a href="/travel-guide/lost-in-nature-guide/">گم‌شدن در طبیعت</a> — قاعدهٔ STOP برای بچه‌ها</li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — کیت خانوادگی</li>
+<li><a href="/travel-guide/night-wildlife-defense/">ایمنی کمپ در برابر حیوانات وحشی در شب</a> — شب با بچه‌ها</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -2077,13 +2077,13 @@ Leave No Trace Center for Outdoor Ethics — اصول کمپ کم‌اثر و ا
 <h3 class="sa-step"><span class="sa-step__n">۴</span> چک‌کردن باد، سرما و دسترسی</h3>
 <p>به باد غالب فکر کن: دره‌ها شب باد سرد می‌گیرند و خط الراس‌ها در معرض باد طوفانی‌اند. دسترسی به آب تمیز، مسیر خروج اضطراری و آنتن تلفن را هم بسنج؛ بهترین محل، جایی است که هم امن باشد و هم راه فرار و تماس داشته باشد.</p>
 <h3 class="sa-step"><span class="sa-step__n">۵</span> چادرزدن و چیدمان کمپ</h3>
-<p>چادر را در جهت باد غالب و با درِ رو به پناه بزن؛ وسایل سنگین را داخل چادر و کنار دیوارهٔ باد قرار بده. آشپزی و هر شعله‌ای را دور از چادر و در جای مجاز انجام بده؛ مسیر آتش در <a href="/how-to-start-campfire/">روشن کردن اصولی آتش</a> آمده است.</p>
+<p>چادر را در جهت باد غالب و با درِ رو به پناه بزن؛ وسایل سنگین را داخل چادر و کنار دیوارهٔ باد قرار بده. آشپزی و هر شعله‌ای را دور از چادر و در جای مجاز انجام بده؛ مسیر آتش در <a href="/travel-guide/how-to-start-campfire/">روشن کردن اصولی آتش</a> آمده است.</p>
 <h2>نکات ایمنی</h2>
 <ol>
 <li>هشدار جدی: در فصل باران و بعد از هشدار هواشناسی، کنار رودخانه و در گودال‌ها چادر نزن؛ سیلاب بالادست در چند دقیقه می‌رسد و زمان جمع‌کردن چادر نمی‌ماند.</li>
 <li>زیر درخت تنها، تنهٔ مرده و شاخهٔ خشک نخواب؛ سقوط شاخه در باد شبانه، یکی از رایج‌ترین حوادث کمپ است.</li>
 <li>در مناطق حفاظت‌شده و اردوگاه‌های رسمی فقط در جایگاه مشخص چادر بزن؛ قانون محلی مقدم بر سلیقهٔ شخصی است.</li>
-<li>مسیر حیوانات (ردپا، فضله، آبشخور) را محل کمپ انتخاب نکن؛ نگهداری غذا در <a href="/safe-food-storage-outdoor/">نگهداری ایمن غذا</a> توضیح داده شده است.</li>
+<li>مسیر حیوانات (ردپا، فضله، آبشخور) را محل کمپ انتخاب نکن؛ نگهداری غذا در <a href="/travel-guide/safe-food-storage-outdoor/">نگهداری ایمن غذا</a> توضیح داده شده است.</li>
 <li>در طوفان رعدوبرق، از خط الراس، درخت تنها و آب فاصله بگیر و روی زمین نشسته پناه بگیر؛ تا تمام‌شدن رعد، حرکت نکن.</li>
 </ol>
 <h2>باورهای غلط</h2>
@@ -2123,10 +2123,10 @@ Leave No Trace Center for Outdoor Ethics — اصول کمپ کم‌اثر و ا
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/diy-hammock-trees/">ساخت تخت معلق بین درخت‌ها</a> — وقتی زمین نمناک است</li>
-<li><a href="/ground-insulation-sleeping/">عایق‌کاری زمین برای خواب</a> — بعد از انتخاب محل</li>
-<li><a href="/build-shelter-branches/">ساخت سرپناه با شاخه و برگ</a> — اگر چادر نداری</li>
-<li><a href="/safe-food-storage-outdoor/">نگهداری ایمن غذا</a> — جلوگیری از نزدیکی حیوانات</li>
+<li><a href="/travel-guide/diy-hammock-trees/">ساخت تخت معلق بین درخت‌ها</a> — وقتی زمین نمناک است</li>
+<li><a href="/travel-guide/ground-insulation-sleeping/">عایق‌کاری زمین برای خواب</a> — بعد از انتخاب محل</li>
+<li><a href="/travel-guide/build-shelter-branches/">ساخت سرپناه با شاخه و برگ</a> — اگر چادر نداری</li>
+<li><a href="/travel-guide/safe-food-storage-outdoor/">نگهداری ایمن غذا</a> — جلوگیری از نزدیکی حیوانات</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -2204,7 +2204,7 @@ SA_ART,
 <ul>
 <li>یک دورهٔ حضوری کمک‌های اولیه و CPR؛ خواندن این مقاله شروع آن است.</li>
 <li>بدان که CPR برای کسی است که بیهوش است و نفس عادی ندارد؛ فردی که ناله می‌کند یا به صدا جواب می‌دهد CPR نمی‌خواهد.</li>
-<li>ماسک تنفس جیبی و دستکش در <a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> باشد؛ نبودنش بهانهٔ شروع نکردن نیست.</li>
+<li>ماسک تنفس جیبی و دستکش در <a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> باشد؛ نبودنش بهانهٔ شروع نکردن نیست.</li>
 <li>گوشی با شارژ و موقعیت ذخیره‌شده؛ در کوهستان اگر ۱۱۵ وصل نشد، ۱۱۲ امداد هلال‌احمر را امتحان کن.</li>
 <li>در گروه از قبل مشخص باشد چه کسی CPR را شروع می‌کند، چه کسی تماس می‌گیرد و چه کسی به سمت جاده می‌رود.</li>
 </ul>
@@ -2320,10 +2320,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/unconscious-drowning-cpr/">نجات فرد بیهوش از آب</a> — احیا بعد از غرق‌شدگی</li>
-<li><a href="/drowning-rescue-guide/">نجات فردی که در آب افتاده</a></li>
-<li><a href="/hypothermia-first-aid/">کمک‌های اولیه سرمازدگی</a> — CPR در سرمای شدید</li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — ماسک جیبی و دستکش</li>
+<li><a href="/travel-guide/unconscious-drowning-cpr/">نجات فرد بیهوش از آب</a> — احیا بعد از غرق‌شدگی</li>
+<li><a href="/travel-guide/drowning-rescue-guide/">نجات فردی که در آب افتاده</a></li>
+<li><a href="/travel-guide/hypothermia-first-aid/">کمک‌های اولیه سرمازدگی</a> — CPR در سرمای شدید</li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — ماسک جیبی و دستکش</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -2499,10 +2499,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/camping-lighting-guide/">اجاق و چراغ‌های کمپینگ</a> — انتخاب چراغ و باتری برای شب</li>
-<li><a href="/diy-emergency-torch/">ساخت مشعل اضطراری دستی</a> — وقتی چراغ‌قوه نیست</li>
-<li><a href="/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a> — روشنایی، باتری و ذخیرهٔ شب</li>
-<li><a href="/burn-injury-first-aid/">کمک‌های اولیهٔ سوختگی</a> — شعله، آب جوش و پلاستیک ذوب‌شده</li>
+<li><a href="/travel-guide/camping-lighting-guide/">اجاق و چراغ‌های کمپینگ</a> — انتخاب چراغ و باتری برای شب</li>
+<li><a href="/travel-guide/diy-emergency-torch/">ساخت مشعل اضطراری دستی</a> — وقتی چراغ‌قوه نیست</li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a> — روشنایی، باتری و ذخیرهٔ شب</li>
+<li><a href="/travel-guide/burn-injury-first-aid/">کمک‌های اولیهٔ سوختگی</a> — شعله، آب جوش و پلاستیک ذوب‌شده</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ و بقا</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -2646,10 +2646,10 @@ SA_ART,
 </ul>
 <h2>پیوندهای مرتبط</h2>
 <ul>
-<li><a href="/camping-stove-review/">معرفی اجاق‌های کوهنوردی</a></li>
-<li><a href="/outdoor-cooking-equipment/">تجهیزات پخت‌وپز در طبیعت</a></li>
-<li><a href="/how-to-extinguish-campfire/">خاموش‌کردن کامل آتش در طبیعت</a></li>
-<li><a href="/how-to-start-campfire/">روشن‌کردن آتش فقط در محل مجاز</a></li>
+<li><a href="/travel-guide/camping-stove-review/">معرفی اجاق‌های کوهنوردی</a></li>
+<li><a href="/travel-guide/outdoor-cooking-equipment/">تجهیزات پخت‌وپز در طبیعت</a></li>
+<li><a href="/travel-guide/how-to-extinguish-campfire/">خاموش‌کردن کامل آتش در طبیعت</a></li>
+<li><a href="/travel-guide/how-to-start-campfire/">روشن‌کردن آتش فقط در محل مجاز</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -2823,10 +2823,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/gps-navigation-tools/">معرفی GPS و ابزار مسیریابی</a> — ابزارهای مسیریابی اصلی</li>
-<li><a href="/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
-<li><a href="/camping-lighting-guide/">وسایل روشنایی برای کمپ</a></li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a></li>
+<li><a href="/travel-guide/gps-navigation-tools/">معرفی GPS و ابزار مسیریابی</a> — ابزارهای مسیریابی اصلی</li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
+<li><a href="/travel-guide/camping-lighting-guide/">وسایل روشنایی برای کمپ</a></li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -3004,10 +3004,10 @@ SA_ART,
 <p>یادت باشه: مشعل برای بقا و سیگنال‌دهیه، نه برای روشن کردن مسیر پیاده‌روی طولانی (چون دستت رو اشغال می‌کنه و سنگینه).</p>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/camping-lighting-guide/">وسایل روشنایی برای کمپ</a> — چراغ‌هایی که این مقاله را بی‌مصرف می‌کنند</li>
-<li><a href="/how-to-start-campfire/">روشن کردن اصولی آتش در طبیعت</a></li>
-<li><a href="/how-to-extinguish-campfire/">خاموش کردن کامل و ایمن آتش</a></li>
-<li><a href="/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
+<li><a href="/travel-guide/camping-lighting-guide/">وسایل روشنایی برای کمپ</a> — چراغ‌هایی که این مقاله را بی‌مصرف می‌کنند</li>
+<li><a href="/travel-guide/how-to-start-campfire/">روشن کردن اصولی آتش در طبیعت</a></li>
+<li><a href="/travel-guide/how-to-extinguish-campfire/">خاموش کردن کامل و ایمن آتش</a></li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -3043,11 +3043,11 @@ SA_ART,
 		'faq'           => array(
 			array(
 				'q' => 'اگر دو درخت با فاصلهٔ مناسب پیدا نکردم چه کنم؟',
-				'a' => 'فاصله را با طول بندها تنظیم کن؛ بندهای بلندتر فاصلهٔ بیشتر را جبران می‌کنند. اگر فقط یک درخت هست، از تخت معلق صرف‌نظر کن و سرپناه زمینی بساز؛ <a href="/build-shelter-branches/">ساخت سرپناه با شاخه و برگ</a> راهش را نشان می‌دهد.',
+				'a' => 'فاصله را با طول بندها تنظیم کن؛ بندهای بلندتر فاصلهٔ بیشتر را جبران می‌کنند. اگر فقط یک درخت هست، از تخت معلق صرف‌نظر کن و سرپناه زمینی بساز؛ <a href="/travel-guide/build-shelter-branches/">ساخت سرپناه با شاخه و برگ</a> راهش را نشان می‌دهد.',
 			),
 			array(
 				'q' => 'در سرما زیر هاموک می‌شود خوابید؟',
-				'a' => 'با عایق مناسب و کیسه‌خواب، بله؛ اما سرمای هوای عبوری از زیر بدن در هاموک بیشتر از چادر است. زیرانداز فومی داخل هاموک، ضروری‌ترین قطعهٔ زمستانی است؛ جزئیات در <a href="/ground-insulation-sleeping/">عایق‌کاری زمین برای خواب</a> آمده است.',
+				'a' => 'با عایق مناسب و کیسه‌خواب، بله؛ اما سرمای هوای عبوری از زیر بدن در هاموک بیشتر از چادر است. زیرانداز فومی داخل هاموک، ضروری‌ترین قطعهٔ زمستانی است؛ جزئیات در <a href="/travel-guide/ground-insulation-sleeping/">عایق‌کاری زمین برای خواب</a> آمده است.',
 			),
 			array(
 				'q' => 'آیا می‌توانم هاموک را به یک درخت و یک تیر ببندم؟',
@@ -3155,10 +3155,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/choosing-campsite/">انتخاب محل مناسب کمپ</a> — پیش از پیداکردن درخت‌ها</li>
-<li><a href="/ground-insulation-sleeping/">عایق‌کاری زمین برای خواب</a> — مکمل خواب معلق در سرما</li>
-<li><a href="/build-shelter-branches/">ساخت سرپناه با شاخه و برگ</a> — وقتی درخت مناسب نیست</li>
-<li><a href="/sleeping-bag-guide/">راهنمای انتخاب کیسه‌خواب</a> — خواب گرم روی تخت معلق</li>
+<li><a href="/travel-guide/choosing-campsite/">انتخاب محل مناسب کمپ</a> — پیش از پیداکردن درخت‌ها</li>
+<li><a href="/travel-guide/ground-insulation-sleeping/">عایق‌کاری زمین برای خواب</a> — مکمل خواب معلق در سرما</li>
+<li><a href="/travel-guide/build-shelter-branches/">ساخت سرپناه با شاخه و برگ</a> — وقتی درخت مناسب نیست</li>
+<li><a href="/travel-guide/sleeping-bag-guide/">راهنمای انتخاب کیسه‌خواب</a> — خواب گرم روی تخت معلق</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -3286,7 +3286,7 @@ SA_ART,
 <li>پیش از سفر، ظرف‌ها را پر از آب سالم کن؛ آب خانگیِ تازه بهتر از هر آب مسیر است.</li>
 <li>یک ظرف تاشوی یدک و یک درپوش یدک در کیت بگذار.</li>
 <li>تکه‌ای پارچهٔ تمیز برای صاف‌کردن اولیه و کمی مایع ظرفشویی رقیق.</li>
-<li>برنامهٔ آب را با <a href="/camping-water-planning/">برنامه‌ریزی آب کمپ</a> هماهنگ کن تا ظرف و مصرف با هم بخوانند.</li>
+<li>برنامهٔ آب را با <a href="/travel-guide/camping-water-planning/">برنامه‌ریزی آب کمپ</a> هماهنگ کن تا ظرف و مصرف با هم بخوانند.</li>
 </ul>
 <h2>چک‌لیست جمع‌بندی</h2>
 <p>پیش از حرکت، این‌ها را مرور کن:</p>
@@ -3306,10 +3306,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/camping-water-planning/">برنامه‌ریزی آب کمپ</a> — چقدر آب و با چه ظرفی ببریم</li>
-<li><a href="/drinking-water-in-nature/">تأمین آب آشامیدنی در طبیعت</a> — پیداکردن منبع مطمئن</li>
-<li><a href="/emergency-water-purification/">تصفیهٔ آب اضطراری</a> — وقتی آب منبع مشکوک است</li>
-<li><a href="/diy-water-filter/">ساخت فیلتر آب با بطری و زغال</a> — گام اول حذف گِل با ظرف موجود</li>
+<li><a href="/travel-guide/camping-water-planning/">برنامه‌ریزی آب کمپ</a> — چقدر آب و با چه ظرفی ببریم</li>
+<li><a href="/travel-guide/drinking-water-in-nature/">تأمین آب آشامیدنی در طبیعت</a> — پیداکردن منبع مطمئن</li>
+<li><a href="/travel-guide/emergency-water-purification/">تصفیهٔ آب اضطراری</a> — وقتی آب منبع مشکوک است</li>
+<li><a href="/travel-guide/diy-water-filter/">ساخت فیلتر آب با بطری و زغال</a> — گام اول حذف گِل با ظرف موجود</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -3450,10 +3450,10 @@ SA_ART,
 </ul>
 <h2>پیوندهای مرتبط</h2>
 <ul>
-<li><a href="/emergency-water-purification/">تصفیهٔ آب در شرایط اضطراری</a></li>
-<li><a href="/portable-water-filter-review/">معرفی فیلتر آب قابل‌حمل</a></li>
-<li><a href="/drinking-water-in-nature/">تأمین آب آشامیدنی در طبیعت</a></li>
-<li><a href="/camping-water-planning/">برنامه‌ریزی آب و نگهداری آن در کمپ</a></li>
+<li><a href="/travel-guide/emergency-water-purification/">تصفیهٔ آب در شرایط اضطراری</a></li>
+<li><a href="/travel-guide/portable-water-filter-review/">معرفی فیلتر آب قابل‌حمل</a></li>
+<li><a href="/travel-guide/drinking-water-in-nature/">تأمین آب آشامیدنی در طبیعت</a></li>
+<li><a href="/travel-guide/camping-water-planning/">برنامه‌ریزی آب و نگهداری آن در کمپ</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -3631,10 +3631,10 @@ SA_ART,
 <p>یادت باشه: زلال بودن آب، تضمین‌کننده سالم بودنش نیست.</p>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/camping-water-planning/">آب آشامیدنی در کمپ؛ برنامه‌ریزی، تصفیه و نگهداری</a> — برنامه‌ریزی مقدار آب</li>
-<li><a href="/emergency-water-purification/">تصفیهٔ آب در شرایط اضطراری</a> — روش‌های تصفیه</li>
-<li><a href="/portable-water-filter-review/">معرفی فیلتر آب قابل‌حمل</a></li>
-<li><a href="/diy-water-filter/">ساخت فیلتر آب با بطری و زغال؛ با محدودیت‌های روشن</a></li>
+<li><a href="/travel-guide/camping-water-planning/">آب آشامیدنی در کمپ؛ برنامه‌ریزی، تصفیه و نگهداری</a> — برنامه‌ریزی مقدار آب</li>
+<li><a href="/travel-guide/emergency-water-purification/">تصفیهٔ آب در شرایط اضطراری</a> — روش‌های تصفیه</li>
+<li><a href="/travel-guide/portable-water-filter-review/">معرفی فیلتر آب قابل‌حمل</a></li>
+<li><a href="/travel-guide/diy-water-filter/">ساخت فیلتر آب با بطری و زغال؛ با محدودیت‌های روشن</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -3906,10 +3906,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — وسایلی که بعد از نجات لازم می‌شود</li>
-<li><a href="/professional-rescue-kit/">معرفی کیت نجات حرفه‌ای</a></li>
-<li><a href="/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
-<li><a href="/camping-water-planning/">آب آشامیدنی در کمپ؛ برنامه‌ریزی، تصفیه و نگهداری</a></li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — وسایلی که بعد از نجات لازم می‌شود</li>
+<li><a href="/travel-guide/professional-rescue-kit/">معرفی کیت نجات حرفه‌ای</a></li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
+<li><a href="/travel-guide/camping-water-planning/">آب آشامیدنی در کمپ؛ برنامه‌ریزی، تصفیه و نگهداری</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -4089,10 +4089,10 @@ SA_ART,
 <p>یادت باشه: آب زلال لزوماً آب سالم نیست. همیشه مرحله گندزدایی رو جدی بگیر.</p>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/drinking-water-in-nature/">تأمین آب آشامیدنی در طبیعت</a> — پیدا کردن و برداشت آب</li>
-<li><a href="/portable-water-filter-review/">معرفی فیلتر آب قابل‌حمل</a></li>
-<li><a href="/diy-water-filter/">ساخت فیلتر آب با بطری و زغال؛ با محدودیت‌های روشن</a> — زلال‌کردن قبل از تصفیه</li>
-<li><a href="/camping-water-planning/">آب آشامیدنی در کمپ؛ برنامه‌ریزی، تصفیه و نگهداری</a></li>
+<li><a href="/travel-guide/drinking-water-in-nature/">تأمین آب آشامیدنی در طبیعت</a> — پیدا کردن و برداشت آب</li>
+<li><a href="/travel-guide/portable-water-filter-review/">معرفی فیلتر آب قابل‌حمل</a></li>
+<li><a href="/travel-guide/diy-water-filter/">ساخت فیلتر آب با بطری و زغال؛ با محدودیت‌های روشن</a> — زلال‌کردن قبل از تصفیه</li>
+<li><a href="/travel-guide/camping-water-planning/">آب آشامیدنی در کمپ؛ برنامه‌ریزی، تصفیه و نگهداری</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -4191,7 +4191,7 @@ SA_ART,
 <tr><td>بهداشت و زباله</td><td>وسایل بهداشت شخصی و کیسهٔ زباله</td><td>کیسهٔ تمیز و سالم</td><td>زباله را دفن یا رها نکن</td></tr>
 <tr><td>تعمیر کوچک</td><td>وصله و چسب سازگار با وسیله</td><td>چسب برای خرابی جزئی و موقت</td><td>وسیلهٔ سازه‌ای آسیب‌دیده را به کار نبر</td></tr>
 </tbody></table></figure>
-<p>برای روشنایی پشتیبان، <a href="/diy-emergency-torch/">راهنمای مشعل اضطراری</a> را ببین. برای آب، اول <a href="/drinking-water-in-nature/">راهنمای تأمین آب آشامیدنی در طبیعت</a> را بخوان؛ اگر منبع آب ناشناخته است، <a href="/emergency-water-purification/">روش‌های تصفیهٔ آب در شرایط اضطراری</a> را با محدودیت‌هایشان مقایسه کن. فیلترهای همراه توان یکسانی ندارند: بعضی انگل‌ها را حذف می‌کنند اما ویروس یا همهٔ باکتری‌ها را نه. مشخصات و استاندارد همان مدل را پیش از اتکا بررسی کن.</p>
+<p>برای روشنایی پشتیبان، <a href="/travel-guide/diy-emergency-torch/">راهنمای مشعل اضطراری</a> را ببین. برای آب، اول <a href="/travel-guide/drinking-water-in-nature/">راهنمای تأمین آب آشامیدنی در طبیعت</a> را بخوان؛ اگر منبع آب ناشناخته است، <a href="/travel-guide/emergency-water-purification/">روش‌های تصفیهٔ آب در شرایط اضطراری</a> را با محدودیت‌هایشان مقایسه کن. فیلترهای همراه توان یکسانی ندارند: بعضی انگل‌ها را حذف می‌کنند اما ویروس یا همهٔ باکتری‌ها را نه. مشخصات و استاندارد همان مدل را پیش از اتکا بررسی کن.</p>
 <h2>روش گام‌به‌گام انتخاب و بستن وسایل</h2>
 <ul class="sa-steps-meta">
 <li><strong>مناسب برای:</strong> کمپ سادهٔ یک‌شبه در محل مجاز، نه سفر فنی یا شرایط اضطراری.</li>
@@ -4212,7 +4212,7 @@ SA_ART,
 <figure class="sa-guide-topic-card"><div class="sa-guide-topic-card__media"><img src="https://sarzaminaryan.ir/wp-content/themes/sarzaminaryan-child/assets/img/guides/topic-cards/essential-camping-equipment-pretrip-test.webp" alt="دست‌های بزرگسال در حال فشردن کلید هدلایت روشن کنار چراغ پشتیبان و جعبهٔ بسته" width="720" height="540" loading="lazy" decoding="async" /></div><figcaption class="sa-guide-topic-card__body"><strong class="sa-guide-topic-card__title">پیش از سفر چراغ را امتحان کن</strong><span class="sa-guide-topic-card__description">چراغ در محل خشک و دور از گرما بررسی می‌شود؛ روشن‌شدن لحظه‌ای، دوام باتری در طول برنامه را تضمین نمی‌کند.</span></figcaption></figure>
 <h2>بومی‌سازی برای ایران</h2>
 <p>فاصلهٔ محل کمپ تا خودرو، آبادی و پوشش تلفن در مسیرهای ایران فرق می‌کند؛ وضعیت همان روز را از مرجع محلی بپرس و نقشهٔ آفلاین داشته باش. به آبراههٔ فصلی یا تالاب به چشم منبع همیشگی آب نگاه نکن.</p>
-<p>این مقاله لینک خرید یا تأیید فروشنده ندارد. وسیلهٔ تخصصی را با نیاز مسیر و مشخصات سازنده بسنج؛ برای نمونه <a href="/portable-water-filter-review/">معرفی فیلتر آب قابل‌حمل</a> را ببین.</p>
+<p>این مقاله لینک خرید یا تأیید فروشنده ندارد. وسیلهٔ تخصصی را با نیاز مسیر و مشخصات سازنده بسنج؛ برای نمونه <a href="/travel-guide/portable-water-filter-review/">معرفی فیلتر آب قابل‌حمل</a> را ببین.</p>
 <p>در مناطق خشک و حفاظت‌شده آتش ممکن است ممنوع باشد. غذای آماده یا اجاق مجاز را از پیش در نظر بگیر؛ ممنوعیت را دور نزن و زباله را با خودت برگردان.</p>
 <h2>نکات ایمنی</h2>
 <ol>
@@ -4252,10 +4252,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li>در برنامه‌ریزی منبع آب، <a href="/drinking-water-in-nature/">راهنمای تأمین آب آشامیدنی در طبیعت</a> را بخوان.</li>
-<li>برای محدودیت روش‌ها، <a href="/emergency-water-purification/">تصفیهٔ آب در شرایط اضطراری</a> را ببین.</li>
-<li>برای انتخاب وسیلهٔ تخصصی، <a href="/portable-water-filter-review/">معرفی فیلتر آب قابل‌حمل</a> را بررسی کن.</li>
-<li>برای نور پشتیبان، <a href="/diy-emergency-torch/">ساخت مشعل اضطراری</a> را ببین.</li>
+<li>در برنامه‌ریزی منبع آب، <a href="/travel-guide/drinking-water-in-nature/">راهنمای تأمین آب آشامیدنی در طبیعت</a> را بخوان.</li>
+<li>برای محدودیت روش‌ها، <a href="/travel-guide/emergency-water-purification/">تصفیهٔ آب در شرایط اضطراری</a> را ببین.</li>
+<li>برای انتخاب وسیلهٔ تخصصی، <a href="/travel-guide/portable-water-filter-review/">معرفی فیلتر آب قابل‌حمل</a> را بررسی کن.</li>
+<li>برای نور پشتیبان، <a href="/travel-guide/diy-emergency-torch/">ساخت مشعل اضطراری</a> را ببین.</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -4437,10 +4437,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/how-to-start-campfire/">روشن کردن اصولی آتش در طبیعت</a> — اصول آتش کمپ که این‌جا هم برقرار است</li>
-<li><a href="/maintain-fire-in-rain/">نگهداری آتش در باد و باران</a></li>
-<li><a href="/how-to-extinguish-campfire/">خاموش کردن کامل و ایمن آتش</a></li>
-<li><a href="/diy-emergency-torch/">ساخت مشعل اضطراری</a></li>
+<li><a href="/travel-guide/how-to-start-campfire/">روشن کردن اصولی آتش در طبیعت</a> — اصول آتش کمپ که این‌جا هم برقرار است</li>
+<li><a href="/travel-guide/maintain-fire-in-rain/">نگهداری آتش در باد و باران</a></li>
+<li><a href="/travel-guide/how-to-extinguish-campfire/">خاموش کردن کامل و ایمن آتش</a></li>
+<li><a href="/travel-guide/diy-emergency-torch/">ساخت مشعل اضطراری</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -4634,10 +4634,10 @@ SA_ART,
 <p>یادت باشه: اسم و شماره تماس اضطراری و گروه خونی همسفرانت رو روی یه تکه کاغذ بنویس و بذار لای در این کیف.</p>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
-<li><a href="/outdoor-clothing-guide/">لباس مناسب برای طبیعت در هر فصل</a></li>
-<li><a href="/drowning-rescue-guide/">نجات فردی که در آب افتاده</a> — مراقبت پس از نجات از آب</li>
-<li><a href="/camping-water-planning/">آب آشامیدنی در کمپ؛ برنامه‌ریزی، تصفیه و نگهداری</a></li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
+<li><a href="/travel-guide/outdoor-clothing-guide/">لباس مناسب برای طبیعت در هر فصل</a></li>
+<li><a href="/travel-guide/drowning-rescue-guide/">نجات فردی که در آب افتاده</a> — مراقبت پس از نجات از آب</li>
+<li><a href="/travel-guide/camping-water-planning/">آب آشامیدنی در کمپ؛ برنامه‌ریزی، تصفیه و نگهداری</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -4796,10 +4796,10 @@ National Park Service — Wilderness Safety | https://www.nps.gov/olym/planyourv
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a> — برنامه و وسایل پیش از حرکت</li>
-<li><a href="/diy-compass/">ساخت قطب‌نمای ساده با سوزن و آب</a> — با محدودیت‌های روشنِ قطب‌نمای دست‌ساز</li>
-<li><a href="/camping-lighting-guide/">وسایل روشنایی برای کمپ</a> — چراغ و باتری برای علامت‌دهی</li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — آمادگی برای موقعیت اضطراری</li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a> — برنامه و وسایل پیش از حرکت</li>
+<li><a href="/travel-guide/diy-compass/">ساخت قطب‌نمای ساده با سوزن و آب</a> — با محدودیت‌های روشنِ قطب‌نمای دست‌ساز</li>
+<li><a href="/travel-guide/camping-lighting-guide/">وسایل روشنایی برای کمپ</a> — چراغ و باتری برای علامت‌دهی</li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — آمادگی برای موقعیت اضطراری</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -4893,7 +4893,7 @@ SA_ART,
 <p>برای شب‌های سرد، یک لایه زیر زیرانداز اضافه کن: فوم دوم، روزنامه‌های تا شده، گونی یا فویل اضطراری بازتابنده. قاعده ساده است: هر لایه، یک سد بین تو و زمین است؛ لایه‌های نازک زیاد، گاهی از یک لایه ضخیم بهتر کار می‌کنند.</p>
 <figure class="sa-guide-topic-card"><div class="sa-guide-topic-card__media"><img src="https://sarzaminaryan.ir/wp-content/themes/sarzaminaryan-child/assets/img/guides/topic-cards/ground-insulation-sleeping-foam-pad.webp" alt="زیرانداز فومی بازشده زیر کیسه‌خواب باز داخل چادر" width="720" height="540" loading="lazy" decoding="async" /></div><figcaption class="sa-guide-topic-card__body"><strong class="sa-guide-topic-card__title">فوم سلول‌بسته، عایق مطمئن</strong><span class="sa-guide-topic-card__description">زیرانداز فوم سلول‌بسته زیر کیسه‌خواب، حتی در زمین مرطوب هم عایق می‌ماند و پنچر نمی‌شود.</span></figcaption></figure>
 <h3 class="sa-step"><span class="sa-step__n">۳</span> استفاده از مواد موجود در طبیعت (اضطراری)</h3>
-<p>اگر زیرانداز نداری، برگ خشک و خاشاک تمیز را در لایه‌ای ضخیم (چند دست) زیر لایهٔ پلاستیکی یا گونی بریز؛ ضخامت مهم‌تر از ظرافت است. روزنامه و گونی، عایق‌های اضطراری خوبی‌اند؛ در <a href="/newspaper-insulation-bed/">تشک و بالش با روزنامه و گونی</a> روش ساختش آمده است.</p>
+<p>اگر زیرانداز نداری، برگ خشک و خاشاک تمیز را در لایه‌ای ضخیم (چند دست) زیر لایهٔ پلاستیکی یا گونی بریز؛ ضخامت مهم‌تر از ظرافت است. روزنامه و گونی، عایق‌های اضطراری خوبی‌اند؛ در <a href="/travel-guide/newspaper-insulation-bed/">تشک و بالش با روزنامه و گونی</a> روش ساختش آمده است.</p>
 <figure class="sa-guide-topic-card"><div class="sa-guide-topic-card__media"><img src="https://sarzaminaryan.ir/wp-content/themes/sarzaminaryan-child/assets/img/guides/topic-cards/ground-insulation-sleeping-leaf-litter.webp" alt="لایه ضخیم برگ‌های خشک و خاشاک پهن‌شده روی زمین جنگل برای خواب" width="720" height="540" loading="lazy" decoding="async" /></div><figcaption class="sa-guide-topic-card__body"><strong class="sa-guide-topic-card__title">لایهٔ برگ خشک در اضطرار</strong><span class="sa-guide-topic-card__description">لایهٔ ضخیم برگ و خاشاک تمیز زیر پوشش پلاستیکی، در نبود زیرانداز، سرمای زمین را کم می‌کند.</span></figcaption></figure>
 <h3 class="sa-step"><span class="sa-step__n">۴</span> عایق اضطراری فویل و بازتابنده‌ها</h3>
 <p>فویل اضطراری را زیر زیرانداز یا داخل آن (سمت براق به بدن) بینداز تا گرمای تابشی بدن برگردد؛ صدای فویل آزاردهنده است، پس زیر لایهٔ نرم بگذار. این روش مکمل است و جای عایق اصلی را نمی‌گیرد.</p>
@@ -4906,7 +4906,7 @@ SA_ART,
 <li>در سرمای شدید، خوابیدن مستقیم روی سنگ و زمین خیس ممنوع است؛ سنگ، گرما را چند برابر سریع‌تر می‌کشد.</li>
 <li>بطری آب گرم را دربسته و بدون نشت در کیسه‌خواب بگذار؛ آب داغ نشت‌کرده، عایق را خیس و سرمازدگی را جدی می‌کند.</li>
 <li>از کیسه‌خواب برای عایق‌کردن از زمین استفاده نکن؛ فشردگی زیر بدن، عایق کیسه‌خواب را بی‌اثر می‌کند.</li>
-<li>اگر لرز غیرارادی، گیجی و خواب‌آلودگی شدید داری (نشانه‌های هیپوترمی)، گرم‌شدن تدریجی و تماس با امداد لازم است؛ جزئیات در <a href="/hypothermia-first-aid/">سرمازدگی و هیپوترمی</a> آمده است.</li>
+<li>اگر لرز غیرارادی، گیجی و خواب‌آلودگی شدید داری (نشانه‌های هیپوترمی)، گرم‌شدن تدریجی و تماس با امداد لازم است؛ جزئیات در <a href="/travel-guide/hypothermia-first-aid/">سرمازدگی و هیپوترمی</a> آمده است.</li>
 </ol>
 <h2>باورهای غلط</h2>
 <p><strong>باور غلط:</strong> «هرچه کیسه‌خواب گرم‌تر باشد، زمین سرد اهمیتی ندارد.»</p>
@@ -4945,10 +4945,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/sleeping-bag-guide/">راهنمای انتخاب کیسه‌خواب</a> — نیمهٔ دیگر خواب گرم</li>
-<li><a href="/newspaper-insulation-bed/">تشک و بالش با روزنامه و گونی</a> — عایق اضطراری دست‌ساز</li>
-<li><a href="/diy-hammock-trees/">ساخت تخت معلق بین درخت‌ها</a> — عایق در خواب معلق</li>
-<li><a href="/hypothermia-first-aid/">سرمازدگی و هیپوترمی</a> — وقتی سرما جدی می‌شود</li>
+<li><a href="/travel-guide/sleeping-bag-guide/">راهنمای انتخاب کیسه‌خواب</a> — نیمهٔ دیگر خواب گرم</li>
+<li><a href="/travel-guide/newspaper-insulation-bed/">تشک و بالش با روزنامه و گونی</a> — عایق اضطراری دست‌ساز</li>
+<li><a href="/travel-guide/diy-hammock-trees/">ساخت تخت معلق بین درخت‌ها</a> — عایق در خواب معلق</li>
+<li><a href="/travel-guide/hypothermia-first-aid/">سرمازدگی و هیپوترمی</a> — وقتی سرما جدی می‌شود</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -5024,8 +5024,8 @@ SA_ART,
 <p>فرض کن ظهر تابستان در یال بی‌سایه پیش می‌روی و هم‌سفرت که تا نیم ساعت پیش شوخی می‌کرد، حالا کند شده، رنگش پریده، سرش گیج می‌رود و می‌گوید «حالم به هم می‌خوره». ده دقیقه بعد اگر همین‌طور راه برود، ممکن است بی‌ربط حرف بزند و تلوتلو بخورد؛ آنجا دیگر خستگی نیست، سکتهٔ گرمایی است. پایین‌تر یاد می‌گیری این دو را از هم جدا کنی، با کمترین آب بیشترین خنک‌سازی را انجام بدهی و مایعات را طوری بدهی که به استفراغ نرسد.</p>
 <h2>پیش‌نیازها و شرایط</h2>
 <ul>
-<li>آب کافی برای نوشیدن و مقداری اضافی برای خنک‌سازی؛ <a href="/camping-water-planning/">برنامه‌ریزی آب در کمپ</a> را جدی بگیر.</li>
-<li>بستهٔ پودر محلول خوراکی جبران آب (ORS) یا نمک و شکر در <a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a>.</li>
+<li>آب کافی برای نوشیدن و مقداری اضافی برای خنک‌سازی؛ <a href="/travel-guide/camping-water-planning/">برنامه‌ریزی آب در کمپ</a> را جدی بگیر.</li>
+<li>بستهٔ پودر محلول خوراکی جبران آب (ORS) یا نمک و شکر در <a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a>.</li>
 <li>دماسنج لازم نیست؛ معیار تو رفتار و هوشیاری فرد است.</li>
 <li>بدان که کودکان، سالمندان، افراد چاق، بیماران قلبی و کسانی که داروی ادرارآور یا اعصاب مصرف می‌کنند زودتر گرمازده می‌شوند.</li>
 <li>شمارهٔ ۱۱۵ و موقعیت دقیق را بدان؛ در کویر و دشت، نشانهٔ قابل‌تشخیص (جاده، دکل، آبادی) را از قبل علامت بزن.</li>
@@ -5123,7 +5123,7 @@ SA_ART,
 <li>حرکت در ساعت‌های خنک، استراحت ۱۰ دقیقه در هر ساعت در سایه، و برنامهٔ سبک‌تر در دو سه روز اول گرما تا بدن عادت کند.</li>
 <li>آب کافی (در گرما نیم تا یک لیتر در ساعت پیاده‌روی) به‌علاوهٔ خوراکی شور و چند بستهٔ پودر محلول خوراکی جبران آب.</li>
 <li>کلاه لبه‌پهن، لباس نخی روشن و گشاد با آستین بلند، دستمال خیس دور گردن و ضدآفتاب.</li>
-<li>پتوی نجات یا زیرانداز سبک برای ساخت سایه در مسیر بی‌درخت؛ <a href="/outdoor-clothing-guide/">لباس مناسب برای طبیعت در هر فصل</a> را بخوان.</li>
+<li>پتوی نجات یا زیرانداز سبک برای ساخت سایه در مسیر بی‌درخت؛ <a href="/travel-guide/outdoor-clothing-guide/">لباس مناسب برای طبیعت در هر فصل</a> را بخوان.</li>
 <li>به هم‌تیمی‌ها نگاه کن، نه فقط به خودت؛ اولین نشانهٔ گرمازدگی را معمولاً دیگران می‌بینند.</li>
 </ul>
 <h2>چک‌لیست جمع‌بندی</h2>
@@ -5137,10 +5137,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/camping-water-planning/">آب آشامیدنی در کمپ؛ برنامه‌ریزی، تصفیه و نگهداری</a> — چقدر آب ببرم</li>
-<li><a href="/outdoor-clothing-guide/">لباس مناسب برای طبیعت در هر فصل</a> — لباس گرما و کلاه</li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — پودر محلول جبران آب</li>
-<li><a href="/hypothermia-first-aid/">کمک‌های اولیه سرمازدگی</a> — روی دیگر سکه در شب کویر</li>
+<li><a href="/travel-guide/camping-water-planning/">آب آشامیدنی در کمپ؛ برنامه‌ریزی، تصفیه و نگهداری</a> — چقدر آب ببرم</li>
+<li><a href="/travel-guide/outdoor-clothing-guide/">لباس مناسب برای طبیعت در هر فصل</a> — لباس گرما و کلاه</li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — پودر محلول جبران آب</li>
+<li><a href="/travel-guide/hypothermia-first-aid/">کمک‌های اولیه سرمازدگی</a> — روی دیگر سکه در شب کویر</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -5306,10 +5306,10 @@ SA_ART,
 <p>└── زمستان/برف ➡️ ۴ فصل</p>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
-<li><a href="/sleeping-bag-guide/">راهنمای انتخاب کیسه‌خواب</a></li>
-<li><a href="/outdoor-clothing-guide/">لباس مناسب برای طبیعت در هر فصل</a></li>
-<li><a href="/essential-camping-equipment/">چک‌لیست تجهیزات پایهٔ کمپ</a></li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
+<li><a href="/travel-guide/sleeping-bag-guide/">راهنمای انتخاب کیسه‌خواب</a></li>
+<li><a href="/travel-guide/outdoor-clothing-guide/">لباس مناسب برای طبیعت در هر فصل</a></li>
+<li><a href="/travel-guide/essential-camping-equipment/">چک‌لیست تجهیزات پایهٔ کمپ</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -5486,10 +5486,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/how-to-start-campfire/">روشن کردن اصولی آتش در طبیعت</a> — روشن‌کردن اصولی</li>
-<li><a href="/maintain-fire-in-rain/">نگهداری آتش در باد و باران</a></li>
-<li><a href="/diy-can-stove/">ساخت اجاق با قوطی کنسرو</a> — خاموش‌کردن اجاق قوطی</li>
-<li><a href="/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
+<li><a href="/travel-guide/how-to-start-campfire/">روشن کردن اصولی آتش در طبیعت</a> — روشن‌کردن اصولی</li>
+<li><a href="/travel-guide/maintain-fire-in-rain/">نگهداری آتش در باد و باران</a></li>
+<li><a href="/travel-guide/diy-can-stove/">ساخت اجاق با قوطی کنسرو</a> — خاموش‌کردن اجاق قوطی</li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -5678,10 +5678,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/how-to-extinguish-campfire/">خاموش کردن کامل و ایمن آتش</a> — خاموش‌کردن کامل، مهم‌ترین مرحله</li>
-<li><a href="/fire-without-lighter/">روشن کردن آتش بدون فندک و کبریت</a></li>
-<li><a href="/maintain-fire-in-rain/">نگهداری آتش در باد و باران</a></li>
-<li><a href="/diy-can-stove/">ساخت اجاق با قوطی کنسرو</a></li>
+<li><a href="/travel-guide/how-to-extinguish-campfire/">خاموش کردن کامل و ایمن آتش</a> — خاموش‌کردن کامل، مهم‌ترین مرحله</li>
+<li><a href="/travel-guide/fire-without-lighter/">روشن کردن آتش بدون فندک و کبریت</a></li>
+<li><a href="/travel-guide/maintain-fire-in-rain/">نگهداری آتش در باد و باران</a></li>
+<li><a href="/travel-guide/diy-can-stove/">ساخت اجاق با قوطی کنسرو</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -5759,7 +5759,7 @@ SA_ART,
 <p>فرض کن باران بهاری در ارتفاع ۳۰۰۰ متر یک ساعت است می‌بارد، باد افتاده و هم‌سفرت که اول غر می‌زد و می‌لرزید، حالا ساکت شده، آهسته راه می‌رود، سر جمله‌هایش را گم می‌کند و می‌گوید «خوبم، فقط یه کم بخوابم». همین جملهٔ آرام، خطرناک‌ترین صدای کوهستان است. سرمازدگی برخلاف تصور، بیشتر در دمای بالای صفر، با خیسی و باد رخ می‌دهد و فرد خودش آخرین کسی است که می‌فهمد. پایین‌تر یاد می‌گیری مرحله را از روی لرز و رفتار تشخیص بدهی، اتلاف گرما را در دو دقیقه قطع کنی، درست گرم کنی و بدانی کجا کار از دست تو خارج است.</p>
 <h2>پیش‌نیازها و شرایط</h2>
 <ul>
-<li>یک دست لباس خشک اضافه در کیسهٔ ضدآب، کیسه‌خواب یا پتو، زیرانداز، پتوی نجات و چند کیسهٔ گرم شیمیایی در کوله؛ <a href="/sleeping-bag-guide/">راهنمای کیسه‌خواب</a> و <a href="/outdoor-clothing-guide/">لباس مناسب برای طبیعت</a> را بخوان.</li>
+<li>یک دست لباس خشک اضافه در کیسهٔ ضدآب، کیسه‌خواب یا پتو، زیرانداز، پتوی نجات و چند کیسهٔ گرم شیمیایی در کوله؛ <a href="/travel-guide/sleeping-bag-guide/">راهنمای کیسه‌خواب</a> و <a href="/travel-guide/outdoor-clothing-guide/">لباس مناسب برای طبیعت</a> را بخوان.</li>
 <li>دانستن اینکه دماسنج لازم نداری؛ لرز، هوشیاری و رفتار سه معیار توست.</li>
 <li>خوراکی شیرین، آب و وسیلهٔ گرم کردن آب (اجاق کوچک) در دسترس.</li>
 <li>گروه دست‌کم دو نفره؛ سرمازدهٔ تنها معمولاً نمی‌تواند خودش را نجات بدهد.</li>
@@ -5793,7 +5793,7 @@ SA_ART,
 <li>از پایین به بالا: زیرانداز، روی آن پتوی نجات یا نایلون باز، روی آن کیسه‌خواب یا پتو؛ فرد را خوابیده داخل بگذار و لایه‌ها را مثل پیچیدن ساندویچ دورش ببند، صورت باز بماند.</li>
 <li>کیسه‌های گرم شیمیایی یا بطری آب گرم پیچیده در جوراب یا پارچه را روی سینه، دو زیر بغل و دو طرف گردن بگذار، نه روی دست و پا.</li>
 <li>در هیپوترمی متوسط و شدید، تمام جابه‌جایی‌ها افقی و بسیار آرام؛ به دیگران بگو «مثل بلور».</li>
-<li>اگر فرد در آب سرد افتاده بود، ابتدا افقی بیرونش بیاور، لباس خیس را سریع عوض کن و پیچ را ببند؛ راهنمای <a href="/unconscious-drowning-cpr/">کمک به غریق بیهوش</a> را هم بخوان.</li>
+<li>اگر فرد در آب سرد افتاده بود، ابتدا افقی بیرونش بیاور، لباس خیس را سریع عوض کن و پیچ را ببند؛ راهنمای <a href="/travel-guide/unconscious-drowning-cpr/">کمک به غریق بیهوش</a> را هم بخوان.</li>
 </ul>
 <figure class="sa-guide-topic-card"><div class="sa-guide-topic-card__media"><img src="https://sarzaminaryan.ir/wp-content/themes/sarzaminaryan-child/assets/img/guides/topic-cards/hypothermia-first-aid-layer-wrap.webp" alt="فرد خوابیده میان زیرانداز، پتوی نجات باز و کیسهٔ خواب؛ لایه‌ها مثل ساندویچ دورش پیچیده و فقط صورتش بیرون است" width="720" height="540" loading="lazy" decoding="async" /></div><figcaption class="sa-guide-topic-card__body"><strong class="sa-guide-topic-card__title">پیچ عایق، از پایین به بالا</strong><span class="sa-guide-topic-card__description">زیرانداز، بعد پتوی نجات، بعد کیسهٔ خواب یا پتو؛ لایه‌ها را دورش ببند و صورت باز بماند. در مرحلهٔ متوسط و شدید همه‌چیز را افقی و بسیار آرام جابه‌جا کن.</span></figcaption></figure>
 <h3 class="sa-step"><span class="sa-step__n">۳</span> گرم‌سازی مرکزی و سوخت‌رسانی</h3>
@@ -5815,13 +5815,13 @@ SA_ART,
 <h3 class="sa-step"><span class="sa-step__n">۵</span> پایش، احیا و تصمیم خروج</h3>
 <ul>
 <li>هر ۵ دقیقه هوشیاری و تنفس را چک کن؛ در هیپوترمی شدید نبض و نفس بسیار کند است، پس تا ۶۰ ثانیه گوش کن و نگاه کن.</li>
-<li>تنفس ندارد؟ <a href="/cpr-complete-guide/">احیای قلبی‌ریوی</a> را شروع کن و ادامه بده؛ فرد سرد را تا گرم نشده نمی‌توان مرده اعلام کرد. در کوه، تعویض نفرات را از قبل برنامه‌ریزی کن.</li>
+<li>تنفس ندارد؟ <a href="/travel-guide/cpr-complete-guide/">احیای قلبی‌ریوی</a> را شروع کن و ادامه بده؛ فرد سرد را تا گرم نشده نمی‌توان مرده اعلام کرد. در کوه، تعویض نفرات را از قبل برنامه‌ریزی کن.</li>
 <li>مرحلهٔ خفیف که کامل گرم و بیدار شده: خروج آرام با لباس خشک و خوراکی مداوم. متوسط و شدید: بی‌حرکت در پیچ، منتظر تیم امداد؛ حمل فقط افقی و با برانکارد.</li>
 </ul>
 <h2>بومی‌سازی برای ایران</h2>
 <ul>
 <li>بیشتر سرمازدگی‌های کوهستان ایران در بهار و پاییز با باران و باد رخ می‌دهد، نه در زمستان: دماوند، علم‌کوه، سبلان، تفتان و حتی توچال در خرداد. لباس خشک اضافه و لایهٔ ضدباد حتی در برنامهٔ یک‌روزه در کوله باشد.</li>
-<li>در کویر، اختلاف دمای روز و شب تا بیست‌وچند درجه است؛ گروهی که ظهر گرمازده می‌شود، شب در همان جا بدون کیسه‌خواب سرمازده می‌شود. <a href="/heatstroke-first-aid/">گرمازدگی</a> و سرمازدگی دو روی یک برنامه‌ریزی ضعیف‌اند.</li>
+<li>در کویر، اختلاف دمای روز و شب تا بیست‌وچند درجه است؛ گروهی که ظهر گرمازده می‌شود، شب در همان جا بدون کیسه‌خواب سرمازده می‌شود. <a href="/travel-guide/heatstroke-first-aid/">گرمازدگی</a> و سرمازدگی دو روی یک برنامه‌ریزی ضعیف‌اند.</li>
 <li>امداد کوهستان هلال‌احمر (۱۱۲) در مسیرهای معروف پایگاه دارد؛ موقعیت و وضعیت «هیپوترمی متوسط، بیمار افقی و در پیچ عایق» را دقیق بگو تا تجهیزات مناسب بیاورند.</li>
 <li>کیسهٔ گرم شیمیایی و پتوی نجات در فروشگاه‌های کوهنوردی ارزان‌اند و وزنی ندارند؛ در هر کوله دست‌کم دو پتوی نجات و دو کیسهٔ گرم بگذار.</li>
 <li>در چادر و پناهگاه‌های کوهستانی، روشن کردن پیک‌نیک برای گرما هر سال جان می‌گیرد؛ گرمای پیچ عایق و هم‌بدن امن است، گرمای منوکسید کربن نه.</li>
@@ -5860,7 +5860,7 @@ SA_ART,
 <li>لباس خشک اضافه، کلاه، دستکش و جوراب در کیسهٔ ضدآب؛ پتوی نجات و کیسهٔ گرم شیمیایی در هر کوله، حتی یک‌روزه.</li>
 <li>خوردن و نوشیدن منظم در سرما؛ بدن گرسنه و کم‌آب نمی‌تواند بلرزد.</li>
 <li>قبل از خیس شدن لایهٔ ضدباران را بپوش و قبل از تاریکی چادر را برپا کن؛ تصمیم بازگشت را زود بگیر، نه بعد از لرز.</li>
-<li>در برنامهٔ زمستانی و شب کویر، <a href="/sleeping-bag-guide/">کیسه‌خواب با دمای راحتی مناسب</a> و زیرانداز عایق را جدی بگیر.</li>
+<li>در برنامهٔ زمستانی و شب کویر، <a href="/travel-guide/sleeping-bag-guide/">کیسه‌خواب با دمای راحتی مناسب</a> و زیرانداز عایق را جدی بگیر.</li>
 </ul>
 <h2>چک‌لیست جمع‌بندی</h2>
 <ul class="sa-checklist">
@@ -5874,10 +5874,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/sleeping-bag-guide/">راهنمای انتخاب کیسه‌خواب</a> — دمای راحتی و عایق زیر</li>
-<li><a href="/outdoor-clothing-guide/">لباس مناسب برای طبیعت در هر فصل</a> — سیستم لایه‌لایه</li>
-<li><a href="/cpr-complete-guide/">آموزش کامل احیای قلبی‌ریوی (CPR)</a> — وقتی تنفس ندارد</li>
-<li><a href="/heatstroke-first-aid/">کمک‌های اولیه گرمازدگی</a> — روی دیگر برنامه‌ریزی دما</li>
+<li><a href="/travel-guide/sleeping-bag-guide/">راهنمای انتخاب کیسه‌خواب</a> — دمای راحتی و عایق زیر</li>
+<li><a href="/travel-guide/outdoor-clothing-guide/">لباس مناسب برای طبیعت در هر فصل</a> — سیستم لایه‌لایه</li>
+<li><a href="/travel-guide/cpr-complete-guide/">آموزش کامل احیای قلبی‌ریوی (CPR)</a> — وقتی تنفس ندارد</li>
+<li><a href="/travel-guide/heatstroke-first-aid/">کمک‌های اولیه گرمازدگی</a> — روی دیگر برنامه‌ریزی دما</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -6023,10 +6023,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/rescue-signaling-guide/">نشانه‌های نجات</a> — ابزار و تکنیک‌ها</li>
-<li><a href="/lost-in-nature-guide/">گم‌شدن در طبیعت</a> — قدم‌های اول</li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — کیت اضطراری</li>
-<li><a href="/children-outdoor-safety/">ایمنی کودکان در طبیعت</a> — آموزش سیگنال به بچه‌ها</li>
+<li><a href="/travel-guide/rescue-signaling-guide/">نشانه‌های نجات</a> — ابزار و تکنیک‌ها</li>
+<li><a href="/travel-guide/lost-in-nature-guide/">گم‌شدن در طبیعت</a> — قدم‌های اول</li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — کیت اضطراری</li>
+<li><a href="/travel-guide/children-outdoor-safety/">ایمنی کودکان در طبیعت</a> — آموزش سیگنال به بچه‌ها</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -6168,10 +6168,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/build-shelter-branches/">ساختن پناهگاه با شاخه و برگ</a> — کاربرد گره در سقف و دیوار</li>
-<li><a href="/how-to-start-campfire/">ساختن آتش</a> — اتصال سه‌پایه و بستن هیزم</li>
-<li><a href="/rescue-signaling-guide/">نشانه‌های نجات</a> — طناب در اضطرار</li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — طناب نازک در کیت</li>
+<li><a href="/travel-guide/build-shelter-branches/">ساختن پناهگاه با شاخه و برگ</a> — کاربرد گره در سقف و دیوار</li>
+<li><a href="/travel-guide/how-to-start-campfire/">ساختن آتش</a> — اتصال سه‌پایه و بستن هیزم</li>
+<li><a href="/travel-guide/rescue-signaling-guide/">نشانه‌های نجات</a> — طناب در اضطرار</li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — طناب نازک در کیت</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -6218,7 +6218,7 @@ SA_ART,
 			),
 			array(
 				'q' => 'اگر آنتن نداشتم چه کنم؟',
-				'a' => 'یک نفر با سوت و آینه سیگنال بدهد و یک نفر به‌سمت جاده یا آبادی حرکت کند تا به امداد برسد؛ مصدوم را تنها نگذار. مسیر سیگنال‌دهی در <a href="/rescue-signaling-guide/">سیگنال‌دهی برای نجات</a> آمده است.',
+				'a' => 'یک نفر با سوت و آینه سیگنال بدهد و یک نفر به‌سمت جاده یا آبادی حرکت کند تا به امداد برسد؛ مصدوم را تنها نگذار. مسیر سیگنال‌دهی در <a href="/travel-guide/rescue-signaling-guide/">سیگنال‌دهی برای نجات</a> آمده است.',
 			),
 			array(
 				'q' => 'تفاوت شکستگی باز و بسته چیست؟',
@@ -6300,7 +6300,7 @@ SA_ART,
 <li>کفش مناسب کوه و مسیر هم‌سطح با توانایی گروه؛ بیشتر شکستگی‌ها از لیزخوردن در شیب و خستگی شروع می‌شوند.</li>
 <li>یک آتل قالب‌گیر سبک، دو نوار پهن پارچه‌ای و پانسمان تمیز در کیت کمک‌های اولیه.</li>
 <li>یادداشت موقعیت و برنامهٔ بازگشت برای همسفرها؛ اگر حادثه اتفاق افتاد، امداد باید بداند کجایید.</li>
-<li>مرور مسیر <a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> پیش از سفر؛ وسیله‌ای که جا مانده باشد، در لحظهٔ حادثه به‌درد نمی‌خورد.</li>
+<li>مرور مسیر <a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> پیش از سفر؛ وسیله‌ای که جا مانده باشد، در لحظهٔ حادثه به‌درد نمی‌خورد.</li>
 </ul>
 <h2>چک‌لیست جمع‌بندی</h2>
 <p>تا رسیدن امداد:</p>
@@ -6313,10 +6313,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/ankle-sprain-first-aid/">پیچ‌خوردگی مچ پا</a> — وقتی مچ آسیب دیده و شک به شکستگی نیست</li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — وسایل لازم برای ثابت‌سازی</li>
-<li><a href="/rescue-signaling-guide/">سیگنال‌دهی برای نجات</a> — اگر آنتن نیست</li>
-<li><a href="/professional-rescue-kit/">کیت نجات حرفه‌ای</a> — تجهیزات تکمیلی برای گروه‌های میدانی</li>
+<li><a href="/travel-guide/ankle-sprain-first-aid/">پیچ‌خوردگی مچ پا</a> — وقتی مچ آسیب دیده و شک به شکستگی نیست</li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — وسایل لازم برای ثابت‌سازی</li>
+<li><a href="/travel-guide/rescue-signaling-guide/">سیگنال‌دهی برای نجات</a> — اگر آنتن نیست</li>
+<li><a href="/travel-guide/professional-rescue-kit/">کیت نجات حرفه‌ای</a> — تجهیزات تکمیلی برای گروه‌های میدانی</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -6421,7 +6421,7 @@ SA_ART,
 <h2>نکات ایمنی</h2>
 <ol>
 <li>هشدار جدی: از ترس ندو؛ بیشتر گمشدگان جدی، کسانی‌اند که بدون نقشه دویده‌اند و فاصلهٔ زیادی از مسیر گرفته‌اند.</li>
-<li>برای نشانه، آتش کنترل‌نشده نساز؛ آتش جنگل، گمشدگی را به فاجعه تبدیل می‌کند؛ جزئیات در <a href="/how-to-start-campfire/">ساختن آتش</a>.</li>
+<li>برای نشانه، آتش کنترل‌نشده نساز؛ آتش جنگل، گمشدگی را به فاجعه تبدیل می‌کند؛ جزئیات در <a href="/travel-guide/how-to-start-campfire/">ساختن آتش</a>.</li>
 <li>از خوردن گیاه ناشناخته برای رفع گرسنگی پرهیز کن؛ گیاهان خوراکی نیاز به شناسایی قطعی دارند.</li>
 <li>اگر آب کم است، اولویت با جست‌وجوی نزدیک و امن است؛ بی‌هدف گشتن دور، آب را سریع‌تر تمام می‌کند.</li>
 <li>با امداد تماس بگیر اگر آنتن داری؛ موقعیتت را دقیق بگو و در همان‌جا بمان تا برسند.</li>
@@ -6462,10 +6462,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/rescue-signaling-guide/">نشانه‌های نجات</a> — ابزار دیده‌شدن</li>
-<li><a href="/international-distress-signals/">سیگنال‌های بین‌المللی اضطراری</a> — زبان جهانی کمک</li>
-<li><a href="/navigation-by-sun/">مسیریابی با خورشید</a> — جهت‌یابی روز</li>
-<li><a href="/hypothermia-first-aid/">کمک‌های اولیه سرمازدگی</a> — اگر شب سرد شد</li>
+<li><a href="/travel-guide/rescue-signaling-guide/">نشانه‌های نجات</a> — ابزار دیده‌شدن</li>
+<li><a href="/travel-guide/international-distress-signals/">سیگنال‌های بین‌المللی اضطراری</a> — زبان جهانی کمک</li>
+<li><a href="/travel-guide/navigation-by-sun/">مسیریابی با خورشید</a> — جهت‌یابی روز</li>
+<li><a href="/travel-guide/hypothermia-first-aid/">کمک‌های اولیه سرمازدگی</a> — اگر شب سرد شد</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -6640,10 +6640,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/how-to-start-campfire/">روشن کردن اصولی آتش در طبیعت</a> — اصول پایهٔ آتش کمپ</li>
-<li><a href="/fire-without-lighter/">روشن کردن آتش بدون فندک و کبریت</a></li>
-<li><a href="/how-to-extinguish-campfire/">خاموش کردن کامل و ایمن آتش</a></li>
-<li><a href="/how-to-choose-camping-tent/">راهنمای انتخاب چادر مناسب</a> — پناه امن وقتی هوا بد است</li>
+<li><a href="/travel-guide/how-to-start-campfire/">روشن کردن اصولی آتش در طبیعت</a> — اصول پایهٔ آتش کمپ</li>
+<li><a href="/travel-guide/fire-without-lighter/">روشن کردن آتش بدون فندک و کبریت</a></li>
+<li><a href="/travel-guide/how-to-extinguish-campfire/">خاموش کردن کامل و ایمن آتش</a></li>
+<li><a href="/travel-guide/how-to-choose-camping-tent/">راهنمای انتخاب چادر مناسب</a> — پناه امن وقتی هوا بد است</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -6792,10 +6792,10 @@ Scouting America — General Safety Guidelines: Knives | https://www.scouting.or
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
-<li><a href="/rope-carabiner-guide/">معرفی طناب و کارابین</a></li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a></li>
-<li><a href="/essential-camping-equipment/">چک‌لیست تجهیزات پایهٔ کمپ</a></li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
+<li><a href="/travel-guide/rope-carabiner-guide/">معرفی طناب و کارابین</a></li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a></li>
+<li><a href="/travel-guide/essential-camping-equipment/">چک‌لیست تجهیزات پایهٔ کمپ</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -6854,7 +6854,7 @@ USGS — ناوبری شبانه و ترکیب روش‌های آسمانی و �
 </div>
 <div class="sa-callout sa-callout--warning" role="note">
 <p class="sa-callout__title">⚠️ حرکت شبانه، آخرین گزینه</p>
-<p>پیداکردن جنوب در شب آسان است؛ راهرفتن با آن در تاریکی، سخت. زمین ناهموار، سرما و خستگی، شب را برای حرکت خطرناک می‌کنند. اگر مقصد نزدیک و مسیر آشناست با نور کافی حرکت کن؛ در غیر این صورت، <a href="/lost-in-nature-guide/">گم‌شدن در طبیعت</a> را مرور کن و صبح را برای حرکت نگه دار. شب، ابزار بقا و گرما مهم‌تر از مسیر است.</p>
+<p>پیداکردن جنوب در شب آسان است؛ راهرفتن با آن در تاریکی، سخت. زمین ناهموار، سرما و خستگی، شب را برای حرکت خطرناک می‌کنند. اگر مقصد نزدیک و مسیر آشناست با نور کافی حرکت کن؛ در غیر این صورت، <a href="/travel-guide/lost-in-nature-guide/">گم‌شدن در طبیعت</a> را مرور کن و صبح را برای حرکت نگه دار. شب، ابزار بقا و گرما مهم‌تر از مسیر است.</p>
 </div>
 <h2>مقدمه</h2>
 <p>فرض کن بعد از غروب، آسمان باز می‌شود و هزاران ستاره بالای سرت چشمک می‌زنند؛ همان آسمان، قدیمی‌ترین نقشهٔ راه بشر بوده. ستاره قطبی، هزاران سال است به ملوانان و مسافران شمال گفته. پایین‌تر یاد می‌گیری چطور با چند صورت فلکی ساده، جهت شب را تشخیص بدهی و حرکتت را ایمن کنی.</p>
@@ -6894,7 +6894,7 @@ USGS — ناوبری شبانه و ترکیب روش‌های آسمانی و �
 <h3 class="sa-step"><span class="sa-step__n">۴</span> حفظ جهت در حرکت</h3>
 <p>هر چند دقیقه، ستاره قطبی را چک کن و جهت حرکت را با آن بسنج؛ در مسیرهای پیچ‌درپیچ، «نگه‌داشتن ستاره در یک نقطهٔ ثابت آسمان» روش ساده‌ای است. با نور قرمز چراغ پیشانی، دید ستاره‌ای چشم را حفظ کن.</p>
 <h3 class="sa-step"><span class="sa-step__n">۵</span> توقف و ارزیابی</h3>
-<p>اگر ابر آمد یا جهت گم شد، بایست؛ حرکت بی‌جهت در شب، بدترین اشتباه است. گرما و آب را حفظ کن و صبح با <a href="/navigation-by-sun/">خورشید</a> یا نقشه ادامه بده.</p>
+<p>اگر ابر آمد یا جهت گم شد، بایست؛ حرکت بی‌جهت در شب، بدترین اشتباه است. گرما و آب را حفظ کن و صبح با <a href="/travel-guide/navigation-by-sun/">خورشید</a> یا نقشه ادامه بده.</p>
 <h2>نکات ایمنی</h2>
 <ol>
 <li>هشدار جدی: حرکت شبانه در زمین ناهموار، خطر سقوط و پیچ‌خوردگی دارد؛ جهت‌یابی شب برای حفظ مسیر است، نه تشویق به شبانه‌روزی‌کردن حرکت.</li>
@@ -6915,7 +6915,7 @@ USGS — ناوبری شبانه و ترکیب روش‌های آسمانی و �
 <li><strong>صورت فلکی پیدا نمی‌شود:</strong> ابر یا نور شهر است؛ صبر کن یا به روش‌های زمینی برگرد.</li>
 <li><strong>جهت با نقشه نمی‌خواند:</strong> نقشه را دوباره جهت‌دهی کن و یک نشانهٔ بزرگ زمینی پیدا کن.</li>
 <li><strong>سردی و خستگی در جهت‌یابی:</strong> توقف کن، گرما و آب؛ تصمیم سرد، اشتباه است.</li>
-<li><strong>علائم خطر:</strong> سرگرمی شبانه بی‌هدف، دورشدن از مسیر و نزدیکی سحر بدون گرما؛ بایست، کمپ اضطراری بزن و <a href="/rescue-signaling-guide/">نشانه‌های نجات</a> بگذار.</li>
+<li><strong>علائم خطر:</strong> سرگرمی شبانه بی‌هدف، دورشدن از مسیر و نزدیکی سحر بدون گرما؛ بایست، کمپ اضطراری بزن و <a href="/travel-guide/rescue-signaling-guide/">نشانه‌های نجات</a> بگذار.</li>
 </ul>
 <h2>پیشگیری و کیت</h2>
 <ul>
@@ -6939,10 +6939,10 @@ USGS — ناوبری شبانه و ترکیب روش‌های آسمانی و �
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/navigation-by-sun/">مسیریابی با خورشید</a> — جهت‌یابی روز</li>
-<li><a href="/lost-in-nature-guide/">گم‌شدن در طبیعت</a> — وقتی جهت مطمئن نیست</li>
-<li><a href="/paper-map-reading/">خواندن نقشه کاغذی</a> — مکمل ستاره‌ها</li>
-<li><a href="/rescue-signaling-guide/">نشانه‌های نجات</a> — اگر شب را ماندی</li>
+<li><a href="/travel-guide/navigation-by-sun/">مسیریابی با خورشید</a> — جهت‌یابی روز</li>
+<li><a href="/travel-guide/lost-in-nature-guide/">گم‌شدن در طبیعت</a> — وقتی جهت مطمئن نیست</li>
+<li><a href="/travel-guide/paper-map-reading/">خواندن نقشه کاغذی</a> — مکمل ستاره‌ها</li>
+<li><a href="/travel-guide/rescue-signaling-guide/">نشانه‌های نجات</a> — اگر شب را ماندی</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -7001,7 +7001,7 @@ SA_ART,
 </div>
 <div class="sa-callout sa-callout--warning" role="note">
 <p class="sa-callout__title">⚠️ خورشید راهنمای تقریبی است</p>
-<p>روش‌های خورشیدی، جهت تقریبی می‌دهند و در روزهای ابری، ظهرهای تابستانی و عرض‌های جغرافیایی بالا خطا دارند. اگر گم شده‌ای، جهت‌یابی بدون نقشه و برنامه، تو را دورتر می‌برد؛ <a href="/lost-in-nature-guide/">گم‌شدن در طبیعت</a> را مرور کن. هرگز فقط به یک روش تکیه نکن؛ خورشید + نقشه + نشانه‌های زمینی، مثلث ایمنی ناوبری‌اند.</p>
+<p>روش‌های خورشیدی، جهت تقریبی می‌دهند و در روزهای ابری، ظهرهای تابستانی و عرض‌های جغرافیایی بالا خطا دارند. اگر گم شده‌ای، جهت‌یابی بدون نقشه و برنامه، تو را دورتر می‌برد؛ <a href="/travel-guide/lost-in-nature-guide/">گم‌شدن در طبیعت</a> را مرور کن. هرگز فقط به یک روش تکیه نکن؛ خورشید + نقشه + نشانه‌های زمینی، مثلث ایمنی ناوبری‌اند.</p>
 </div>
 <h2>مقدمه</h2>
 <p>فرض کن در دشت باز، گوشی خاموش شده و قطب‌نما همراهت نیست؛ فقط آفتاب مانده و یک چوب. همین چوب ساده، با دو سنگ و چند دقیقه صبر، جهت جنوب را نشانت می‌دهد. روش‌های خورشیدی، قدیمی‌ترین ابزار ناوبری بشرند و هنوز هم وقتی همه‌چیز از کار می‌افتد، کار می‌کنند. پایین‌تر یاد می‌گیری چطور از خورشید، جهت بسازی و خطایت را کم کنی.</p>
@@ -7047,8 +7047,8 @@ SA_ART,
 <li>هشدار جدی: جهت‌یابی با خورشید تقریبی است؛ برای صعود، عبور از دره و مسیرهای خطرناک، بدون نقشه و قطب‌نما تصمیم نگیر.</li>
 <li>در آفتاب شدید، کلاه، عینک و آب فراموش نشود؛ جهت‌یابی با گرمازدگی بی‌فایده است.</li>
 <li>روش سایه‌سنج را روی زمین مسطح و باز انجام بده؛ سایهٔ درخت و شیب، نتیجه را خراب می‌کند.</li>
-<li>اگر ابری شد، روش‌های خورشیدی از کار می‌افتند؛ به <a href="/navigation-by-stars/">مسیریابی با ستاره‌ها</a> یا روش‌های زمینی (رودخانه، جاده) برگرد.</li>
-<li>گم‌شدن جدی‌تر از جهت‌یابی است؛ اگر مطمئن نیستی، بایست و ارزیابی کن؛ <a href="/lost-in-nature-guide/">گم‌شدن در طبیعت</a> را مرور کن.</li>
+<li>اگر ابری شد، روش‌های خورشیدی از کار می‌افتند؛ به <a href="/travel-guide/navigation-by-stars/">مسیریابی با ستاره‌ها</a> یا روش‌های زمینی (رودخانه، جاده) برگرد.</li>
+<li>گم‌شدن جدی‌تر از جهت‌یابی است؛ اگر مطمئن نیستی، بایست و ارزیابی کن؛ <a href="/travel-guide/lost-in-nature-guide/">گم‌شدن در طبیعت</a> را مرور کن.</li>
 </ol>
 <h2>باورهای غلط</h2>
 <p><strong>باور غلط:</strong> «خورشید همیشه دقیقاً از شرق طلوع می‌کند.»</p>
@@ -7062,7 +7062,7 @@ SA_ART,
 <li><strong>سایه‌ها موازی نیستند:</strong> زمین شیب دارد یا چوب عمود نیست؛ محل صاف‌تر انتخاب کن.</li>
 <li><strong>نتیجه با نقشه نمی‌خواند:</strong> نقشه را دوباره جهت‌دهی کن و نشانه‌های بزرگ (رود، جاده) را پیدا کن؛ جهت‌یابی ذهنی را رها کن.</li>
 <li><strong>هوا ابری شد:</strong> روش‌های خورشیدی متوقف؛ به روش‌های زمینی و شب برگرد.</li>
-<li><strong>علائم خطر:</strong> سردرگمی مداوم، اختلاف جهت بین اعضای گروه و نزدیکی تاریکی؛ بایست، کمپ اضطراری بزن و صبح با نقشه ادامه بده؛ نشانهٔ کمک بگذار (<a href="/rescue-signaling-guide/">نشانه‌های نجات</a>).</li>
+<li><strong>علائم خطر:</strong> سردرگمی مداوم، اختلاف جهت بین اعضای گروه و نزدیکی تاریکی؛ بایست، کمپ اضطراری بزن و صبح با نقشه ادامه بده؛ نشانهٔ کمک بگذار (<a href="/travel-guide/rescue-signaling-guide/">نشانه‌های نجات</a>).</li>
 </ul>
 <h2>پیشگیری و کیت</h2>
 <ul>
@@ -7086,10 +7086,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/navigation-by-stars/">مسیریابی با ستاره‌ها</a> — جهت‌یابی شب</li>
-<li><a href="/lost-in-nature-guide/">گم‌شدن در طبیعت</a> — وقتی جهت مطمئن نیست</li>
-<li><a href="/paper-map-reading/">خواندن نقشه کاغذی</a> — مکمل خورشید</li>
-<li><a href="/rescue-signaling-guide/">نشانه‌های نجات</a> — اگر ماندن انتخاب شد</li>
+<li><a href="/travel-guide/navigation-by-stars/">مسیریابی با ستاره‌ها</a> — جهت‌یابی شب</li>
+<li><a href="/travel-guide/lost-in-nature-guide/">گم‌شدن در طبیعت</a> — وقتی جهت مطمئن نیست</li>
+<li><a href="/travel-guide/paper-map-reading/">خواندن نقشه کاغذی</a> — مکمل خورشید</li>
+<li><a href="/travel-guide/rescue-signaling-guide/">نشانه‌های نجات</a> — اگر ماندن انتخاب شد</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -7259,10 +7259,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/hypothermia-first-aid/">کمک‌های اولیهٔ هیپوترمی و سرمازدگی</a> — وقتی عایق شب کافی نبوده</li>
-<li><a href="/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a> — زیرانداز، کیسه‌خواب و لایه‌های شب</li>
-<li><a href="/sleeping-bag-guide/">راهنمای انتخاب و استفاده از کیسه‌خواب</a> — دما، پرکننده و نکته‌های گرم‌خوابیدن</li>
-<li><a href="/build-shelter-branches/">ساخت سرپناه اضطراری با شاخه و برزنت</a> — سقفِ شب‌های بی‌چادر</li>
+<li><a href="/travel-guide/hypothermia-first-aid/">کمک‌های اولیهٔ هیپوترمی و سرمازدگی</a> — وقتی عایق شب کافی نبوده</li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a> — زیرانداز، کیسه‌خواب و لایه‌های شب</li>
+<li><a href="/travel-guide/sleeping-bag-guide/">راهنمای انتخاب و استفاده از کیسه‌خواب</a> — دما، پرکننده و نکته‌های گرم‌خوابیدن</li>
+<li><a href="/travel-guide/build-shelter-branches/">ساخت سرپناه اضطراری با شاخه و برزنت</a> — سقفِ شب‌های بی‌چادر</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ و بقا</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -7362,12 +7362,12 @@ Leave No Trace Center for Outdoor Ethics — اصول کمپ بدون جذب ح�
 <h3 class="sa-step"><span class="sa-step__n">۴</span> فاصله و رهاکردن غذا</h3>
 <p>اگر حیوانی به غذا رسید، درگیر نشو و غذا را رها کن؛ فاصله بگیر و بگذار برود. بعد از رفتن، بقیهٔ بوها را جمع کن و کمپ را جابه‌جا کن اگر لازم است؛ حیوانِ غذاخورده، فردا شب هم برمی‌گردد.</p>
 <h3 class="sa-step"><span class="sa-step__n">۵</span> رفتار گروهی و بچه‌ها</h3>
-<p>گروه شب جمع بماند؛ بچه‌ها را از لبهٔ تاریکی دور نگه دار و به‌شان یاد بده صدای شب «دشمن» نیست. برای ترس شب، داستان و آرامش بهتر از ترساندن است؛ جزئیات بیشتر در <a href="/children-outdoor-safety/">ایمنی کودکان در طبیعت</a>.</p>
+<p>گروه شب جمع بماند؛ بچه‌ها را از لبهٔ تاریکی دور نگه دار و به‌شان یاد بده صدای شب «دشمن» نیست. برای ترس شب، داستان و آرامش بهتر از ترساندن است؛ جزئیات بیشتر در <a href="/travel-guide/children-outdoor-safety/">ایمنی کودکان در طبیعت</a>.</p>
 <h2>نکات ایمنی</h2>
 <ol>
 <li>هشدار جدی: به حیوان نزدیک نشو، غذا نده و برای عکس بیرون نرو؛ حیوان وحشی در شب، حتی کوچک، در فاصلهٔ نزدیک غیرقابل‌پیش‌بینی است.</li>
 <li>آتش و اجاق را شب خاموش و سرد کن؛ جرقه و بوی غذای مانده، هر دو خطرند.</li>
-<li>در مناطق دارای خرس و گراز، نگهداری غذا با ظرف مقاوم یا آویز اجباری است؛ توصیه‌های اختصاصی <a href="/bear-encounter-guide/">مواجهه با خرس</a> را مرور کن.</li>
+<li>در مناطق دارای خرس و گراز، نگهداری غذا با ظرف مقاوم یا آویز اجباری است؛ توصیه‌های اختصاصی <a href="/travel-guide/bear-encounter-guide/">مواجهه با خرس</a> را مرور کن.</li>
 <li>به حیوان زخمی یا بیمار نزدیک نشو؛ با امداد حیات‌وحش یا محیط‌بانی تماس بگیر.</li>
 <li>تله، طعمه و «کمک‌گرفتن از سگ» برای دورکردن حیوان وحشی ممنوع است؛ این کارها هم غیرقانونی است و هم درگیری می‌سازد.</li>
 </ol>
@@ -7407,10 +7407,10 @@ Leave No Trace Center for Outdoor Ethics — اصول کمپ بدون جذب ح�
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/safe-food-storage-outdoor/">نگهداری ایمن غذا</a> — ریشهٔ ایمنی شبانه</li>
-<li><a href="/bear-encounter-guide/">مواجهه با خرس</a> — مناطق خرس‌خیز</li>
-<li><a href="/wild-boar-encounter/">مواجهه با گراز</a> — رایج‌ترین مزاحم شبانه</li>
-<li><a href="/children-outdoor-safety/">ایمنی کودکان در طبیعت</a> — شب با خانواده</li>
+<li><a href="/travel-guide/safe-food-storage-outdoor/">نگهداری ایمن غذا</a> — ریشهٔ ایمنی شبانه</li>
+<li><a href="/travel-guide/bear-encounter-guide/">مواجهه با خرس</a> — مناطق خرس‌خیز</li>
+<li><a href="/travel-guide/wild-boar-encounter/">مواجهه با گراز</a> — رایج‌ترین مزاحم شبانه</li>
+<li><a href="/travel-guide/children-outdoor-safety/">ایمنی کودکان در طبیعت</a> — شب با خانواده</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -7590,10 +7590,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/first-aid-kit-checklist/">چک‌لیست جعبهٔ کمک‌های اولیه</a> — پوشش زخم، باند و ضدعفونی</li>
-<li><a href="/bleeding-wound-first-aid/">کمک‌های اولیهٔ خون‌ریزی و زخم</a> — فشار، پوشش و کنترل خون</li>
-<li><a href="/fire-without-lighter/">روشن‌کردن آتش بدون فندک</a> — جرقه، آتش‌زنه و پارچهٔ سوخته</li>
-<li><a href="/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a> — لباس ذخیره و ابزار آتش</li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">چک‌لیست جعبهٔ کمک‌های اولیه</a> — پوشش زخم، باند و ضدعفونی</li>
+<li><a href="/travel-guide/bleeding-wound-first-aid/">کمک‌های اولیهٔ خون‌ریزی و زخم</a> — فشار، پوشش و کنترل خون</li>
+<li><a href="/travel-guide/fire-without-lighter/">روشن‌کردن آتش بدون فندک</a> — جرقه، آتش‌زنه و پارچهٔ سوخته</li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a> — لباس ذخیره و ابزار آتش</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ و بقا</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -7725,7 +7725,7 @@ SA_ART,
 <li>کفش: کفش پیاده‌روی با کفی مناسب سطح؛ هیچ عاجی تضمینِ نلغزیدن روی سنگ خیس یا یخ نیست. اگه میری جای خیس و گلی، بوت ضدآب. اگه میری جای خشک و سنگی، کفش سبک‌تر با تهویه بهتر.</li>
 <li>جوراب: جوراب پشمی یا ترکیب پشم و پلار. جوراب خشک یدک را با طول و رطوبت برنامه هماهنگ کن؛ جنس، اندازهٔ جوراب، کفش و اصطکاک همه در راحتی و تاول اثر دارند.</li>
 </ul>
-<p><strong>جایگزین خلاقانه:</strong> کیسهٔ تمیز و ضخیم فقط پوشش اضطراری کوتاه‌مدت برای بزرگسال است، نه جای بارانی مناسب. برش را با قیچی و خارج از بدن انجام بده، نه با دندان یا ابزار روی تن. سر و صورت بیرون بمانند؛ گردن، مچ‌ها و پایین پوشش را نبند و تهویه و حرکت را بررسی کن. برای کودک یا پوشاندن سر و صورت به کار نبر. اگر باد، سرما یا خیس‌شدن ادامه دارد، به پناهگاه امن برو؛ <a href="/trash-bag-emergency-raincoat/">راهنمای پانچوی اضطراری</a> محدودیت‌ها را توضیح می‌دهد.</p>
+<p><strong>جایگزین خلاقانه:</strong> کیسهٔ تمیز و ضخیم فقط پوشش اضطراری کوتاه‌مدت برای بزرگسال است، نه جای بارانی مناسب. برش را با قیچی و خارج از بدن انجام بده، نه با دندان یا ابزار روی تن. سر و صورت بیرون بمانند؛ گردن، مچ‌ها و پایین پوشش را نبند و تهویه و حرکت را بررسی کن. برای کودک یا پوشاندن سر و صورت به کار نبر. اگر باد، سرما یا خیس‌شدن ادامه دارد، به پناهگاه امن برو؛ <a href="/travel-guide/trash-bag-emergency-raincoat/">راهنمای پانچوی اضطراری</a> محدودیت‌ها را توضیح می‌دهد.</p>
 <h2>بومی‌سازی برای ایران</h2>
 <ul>
 <li>در کوهستان‌های ایران تابستان هم شب‌ها خنک تا سرد است؛ پلار و کلاه بافتنی حتی برای سفر تابستانی به البرز و زاگرس لازم است.</li>
@@ -7800,10 +7800,10 @@ SA_ART,
 <p>یادت باشه: همیشه یه دست لباس کامل خشک توی کیسه ضدآب داشته باش.</p>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/sleeping-bag-guide/">راهنمای انتخاب کیسه‌خواب</a></li>
-<li><a href="/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a></li>
-<li><a href="/essential-camping-equipment/">چک‌لیست تجهیزات پایهٔ کمپ</a></li>
+<li><a href="/travel-guide/sleeping-bag-guide/">راهنمای انتخاب کیسه‌خواب</a></li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a></li>
+<li><a href="/travel-guide/essential-camping-equipment/">چک‌لیست تجهیزات پایهٔ کمپ</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -7930,14 +7930,14 @@ SA_ART,
 <p>خرده‌غذا را با ابزار یا دستمال مناسب جمع کن و همراه زباله برگردان؛ برای تمیزکاری برگ نچین. تشت کوچک، اسفنج یا دستمال و مقدار کم شویندهٔ مناسب همراه ببر. از آب با دمای قابل‌تحمل استفاده کن؛ آب جوش را برای شستن ظرف روی دست نریز.</p>
 <p>حتی شویندهٔ زیست‌تخریب‌پذیر هم برای ریختن مستقیم در رودخانه، دریاچه یا چشمه بی‌ضرر نیست. آب را برای شست‌وشو به محل مجازِ دور از منابع آب ببر، ذرات غذا را جمع کن و آب خاکستری را مطابق مقررات محل مدیریت کن؛ در بعضی محل‌ها باید آن را به تأسیسات مجاز برگرداند. خاک را تصفیه‌خانهٔ تضمینی ندان و خاکستر را شوینده یا ضدعفونی‌کنندهٔ مطمئن فرض نکن.</p>
 <figure class="sa-guide-topic-card"><div class="sa-guide-topic-card__media"><img src="https://sarzaminaryan.ir/wp-content/themes/sarzaminaryan-child/assets/img/guides/topic-cards/outdoor-cooking-equipment-washup-kit.webp" alt="تشت کوچک با کاسهٔ فلزی در آب کم کنار اسفنج، دستمال، بطری بسته و کیسه روی میز" width="720" height="540" loading="lazy" decoding="async" /></div><figcaption class="sa-guide-topic-card__body"><strong class="sa-guide-topic-card__title">شست‌وشو جدا از آب طبیعی</strong><span class="sa-guide-topic-card__description">تشت برای کنترل آب و پسماند است؛ شوینده را وارد رودخانه نکن و آب خاکستری و خرده‌غذا را طبق مقررات محل مدیریت کن.</span></figcaption></figure>
-<p><strong>جایگزین خلاقانه:</strong> اگر اجاق، سوخت یا ظرف مناسب نداری، غذای آمادهٔ خوردن انتخاب کن یا به محل امنِ دارای امکانات برگرد. <a href="/diy-can-stove/">ساخت اجاق قوطی</a> یا روشن‌کردن هیزم، جایگزین خودکار و مجازِ کمبود وسیله نیست؛ ممنوعیت آتش را دور نزن. هیچ ظرفِ با پوشش یا جنس نامعلوم را فقط به‌دلیل فلزی‌بودن روی آتش نگذار.</p>
+<p><strong>جایگزین خلاقانه:</strong> اگر اجاق، سوخت یا ظرف مناسب نداری، غذای آمادهٔ خوردن انتخاب کن یا به محل امنِ دارای امکانات برگرد. <a href="/travel-guide/diy-can-stove/">ساخت اجاق قوطی</a> یا روشن‌کردن هیزم، جایگزین خودکار و مجازِ کمبود وسیله نیست؛ ممنوعیت آتش را دور نزن. هیچ ظرفِ با پوشش یا جنس نامعلوم را فقط به‌دلیل فلزی‌بودن روی آتش نگذار.</p>
 <h2>بومی‌سازی برای ایران</h2>
 <ul>
 <li>مجوز کمپ و محدودیت آتش و اجاق را برای همان مقصد و روز از مرجع محلی بپرس؛ مقررات فصل خشک، باد و مناطق حفاظت‌شده یکسان نیست.</li>
 <li>سوختِ در دسترس مقصد را با اتصال و دستور همان اجاق تطبیق بده؛ نام محلی کپسول یا ظاهر مشابه، سازگاری را تضمین نمی‌کند.</li>
 <li>در ارتفاع و سرما، زمان پخت و مصرف سوخت ممکن است تغییر کند؛ برآورد را با تجربهٔ کنترل‌شده و راهنمای سازنده انجام بده و ذخیره و غذای بدون پخت داشته باش.</li>
 <li>آب شست‌وشو و پسماند غذایی را وارد آبراهه، چشمه یا مسیر آب دیگران نکن؛ محل مجاز دفع یا بازگرداندن را پیش از سفر مشخص کن.</li>
-<li>مواد غذایی و زباله را مطابق گونه‌های جانوری و مقررات مقصد نگه دار؛ کیسهٔ ضدبو لزوماً مقاوم به دسترسی جانور نیست. <a href="/safe-food-storage-outdoor/">راهنمای نگهداری ایمن غذا</a> را ببین.</li>
+<li>مواد غذایی و زباله را مطابق گونه‌های جانوری و مقررات مقصد نگه دار؛ کیسهٔ ضدبو لزوماً مقاوم به دسترسی جانور نیست. <a href="/travel-guide/safe-food-storage-outdoor/">راهنمای نگهداری ایمن غذا</a> را ببین.</li>
 </ul>
 <h2>نکات ایمنی</h2>
 <ol>
@@ -7981,10 +7981,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/camping-stove-review/">معرفی اجاق‌های کوهنوردی</a></li>
-<li><a href="/camping-water-planning/">آب آشامیدنی در کمپ؛ برنامه‌ریزی، تصفیه و نگهداری</a></li>
-<li><a href="/safe-food-storage-outdoor/">نگهداری ایمن غذا در طبیعت</a></li>
-<li><a href="/how-to-extinguish-campfire/">خاموش کردن کامل و ایمن آتش</a></li>
+<li><a href="/travel-guide/camping-stove-review/">معرفی اجاق‌های کوهنوردی</a></li>
+<li><a href="/travel-guide/camping-water-planning/">آب آشامیدنی در کمپ؛ برنامه‌ریزی، تصفیه و نگهداری</a></li>
+<li><a href="/travel-guide/safe-food-storage-outdoor/">نگهداری ایمن غذا در طبیعت</a></li>
+<li><a href="/travel-guide/how-to-extinguish-campfire/">خاموش کردن کامل و ایمن آتش</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -8030,7 +8030,7 @@ Leave No Trace Center for Outdoor Ethics — پخت‌وپز بدون تأثیر
 			),
 			array(
 				'q' => 'آب چشمه قابل‌نوشیدن است؟',
-				'a' => 'نه؛ هر آب سطحی باید جوشانده یا تصفیه شود. روش‌ها در <a href="/emergency-water-purification/">تصفیه آب</a> توضیح داده شده.',
+				'a' => 'نه؛ هر آب سطحی باید جوشانده یا تصفیه شود. روش‌ها در <a href="/travel-guide/emergency-water-purification/">تصفیه آب</a> توضیح داده شده.',
 			),
 			array(
 				'q' => 'زبالهٔ غذا را چه کنم؟',
@@ -8081,7 +8081,7 @@ Leave No Trace Center for Outdoor Ethics — پخت‌وپز بدون تأثیر
 <p>قابلمه را روی حرارت ملایم نگه دار؛ جوشیدن سریع، غذا را می‌سوزاند و سوختن ظرف، یعنی شام بی‌نمک. بعد از پخت، قابلمه را روی سنگ سرد بگذار و خاکستر را از اطرافش دور کن.</p>
 <figure class="sa-guide-topic-card"><div class="sa-guide-topic-card__media"><img src="https://sarzaminaryan.ir/wp-content/themes/sarzaminaryan-child/assets/img/guides/topic-cards/outdoor-cooking-minimal-one-pot.webp" alt="قابلمهٔ یک‌نفره با سوپ رنگارنگ روی اجاق سبک کمپینگ" width="720" height="540" loading="lazy" decoding="async" /></div><figcaption class="sa-guide-topic-card__body"><strong class="sa-guide-topic-card__title">یک قابلمه، یک شام</strong><span class="sa-guide-topic-card__description">غذاهای تک‌قابلمه‌ای، هم سبک‌اند و هم تمیزکاری‌شان سریع؛ بهترین روش آشپزی کمپ.</span></figcaption></figure>
 <h3 class="sa-step"><span class="sa-step__n">۴</span> تمیزکاری و مدیریت بو</h3>
-<p>ظرف‌ها را با آب کم و دور از چشمه بشور؛ خرده‌غذا را جمع کن و زباله را در کیسهٔ درپوش‌دار بگذار. بوی غذا، حیوانات را به کمپ می‌کشد؛ غذا و زباله را دور از چادر نگه دار (جزئیات در <a href="/safe-food-storage-outdoor/">نگهداری ایمن غذا</a>).</p>
+<p>ظرف‌ها را با آب کم و دور از چشمه بشور؛ خرده‌غذا را جمع کن و زباله را در کیسهٔ درپوش‌دار بگذار. بوی غذا، حیوانات را به کمپ می‌کشد؛ غذا و زباله را دور از چادر نگه دار (جزئیات در <a href="/travel-guide/safe-food-storage-outdoor/">نگهداری ایمن غذا</a>).</p>
 <h3 class="sa-step"><span class="sa-step__n">۵</span> خواب بعد از شام</h3>
 <p>اجاق را خاموش و خاکستر را سرد کن؛ سنگ‌های داغ را با آب بی‌خطر کن. قابلمه و وسایل را مرتب کن و صبح، باقی‌مانده را جمع کن؛ کمپ تمیز، کمپ امن است.</p>
 <h2>نکات ایمنی</h2>
@@ -8090,7 +8090,7 @@ Leave No Trace Center for Outdoor Ethics — پخت‌وپز بدون تأثیر
 <li>سوخت و اجاق را دور از دسترس بچه‌ها و در جای خنک نگه دار؛ سوخت تحت فشار، خطر انفجار دارد.</li>
 <li>سنگ مرطوب و ناشناخته را در آتش نگذار؛ ترکیدن سنگ، جرقه و جراحت می‌سازد.</li>
 <li>بعد از پخت، زمین را از خرده‌غذا و روغن پاک کن؛ بو، حیوان را می‌آورد.</li>
-<li>آب را بجوشان یا تصفیه کن؛ آب ناشناخته، رایج‌ترین عامل بیماری در سفر است (<a href="/emergency-water-purification/">تصفیه آب</a>).</li>
+<li>آب را بجوشان یا تصفیه کن؛ آب ناشناخته، رایج‌ترین عامل بیماری در سفر است (<a href="/travel-guide/emergency-water-purification/">تصفیه آب</a>).</li>
 </ol>
 <h2>باورهای غلط</h2>
 <p><strong>باور غلط:</strong> «برای گرم‌شدن، اجاق را داخل چادر روشن می‌گذارم.»</p>
@@ -8128,10 +8128,10 @@ Leave No Trace Center for Outdoor Ethics — پخت‌وپز بدون تأثیر
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/how-to-start-campfire/">ساختن آتش</a> — آتش امن و مهارشده</li>
-<li><a href="/safe-food-storage-outdoor/">نگهداری ایمن غذا</a> — بو و حیوانات</li>
-<li><a href="/emergency-water-purification/">تصفیه و ضد عفونی آب</a> — آب امن برای پخت</li>
-<li><a href="/personal-hygiene-outdoor/">بهداشت فردی در طبیعت</a> — تمیزی بعد از غذا</li>
+<li><a href="/travel-guide/how-to-start-campfire/">ساختن آتش</a> — آتش امن و مهارشده</li>
+<li><a href="/travel-guide/safe-food-storage-outdoor/">نگهداری ایمن غذا</a> — بو و حیوانات</li>
+<li><a href="/travel-guide/emergency-water-purification/">تصفیه و ضد عفونی آب</a> — آب امن برای پخت</li>
+<li><a href="/travel-guide/personal-hygiene-outdoor/">بهداشت فردی در طبیعت</a> — تمیزی بعد از غذا</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -8208,8 +8208,8 @@ SA_ART,
 <h2>پیش‌نیازها و شرایط</h2>
 <ul>
 <li>داروهای همهٔ اعضای گروه (مسکن، آرام‌بخش، داروی قلب و دیابت) را قبل از سفر بدان و همه در بسته‌بندی اصلی باشند.</li>
-<li>وضعیت ریکاوری و CPR را بلد باش؛ <a href="/cpr-complete-guide/">آموزش کامل CPR در طبیعت</a> را بخوان.</li>
-<li>چراغ‌قوه برای نگاه کردن به مردمک‌ها، دستکش، ماسک تنفس جیبی و قلم و کاغذ در <a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a>.</li>
+<li>وضعیت ریکاوری و CPR را بلد باش؛ <a href="/travel-guide/cpr-complete-guide/">آموزش کامل CPR در طبیعت</a> را بخوان.</li>
+<li>چراغ‌قوه برای نگاه کردن به مردمک‌ها، دستکش، ماسک تنفس جیبی و قلم و کاغذ در <a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a>.</li>
 <li>شمارهٔ ۱۱۵ (اورژانس) و ۱۴۹۰ (مرکز اطلاع‌رسانی داروها و سموم؛ شبانه‌روزی و رایگان) را بلد باش؛ اپراتور ۱۱۵ هم می‌تواند تو را به مرکز سموم وصل کند.</li>
 <li>بدان که تماس با اورژانس دربارهٔ مسمومیت، درمان است نه شکایت؛ ترس از «دردسر» هر سال جان می‌گیرد.</li>
 </ul>
@@ -8327,10 +8327,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/cpr-complete-guide/">آموزش کامل CPR در طبیعت</a> — وقتی تنفس قطع شد</li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — داروها با برچسب و فهرست حساسیت‌ها</li>
-<li><a href="/heatstroke-first-aid/">کمک‌های اولیه گرمازدگی</a> — بی‌قراری و داغی بعد از مواد محرک</li>
-<li><a href="/drinking-water-in-nature/">تأمین آب آشامیدنی در طبیعت</a> — پیشگیری از مسمومیت با آب آلوده</li>
+<li><a href="/travel-guide/cpr-complete-guide/">آموزش کامل CPR در طبیعت</a> — وقتی تنفس قطع شد</li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — داروها با برچسب و فهرست حساسیت‌ها</li>
+<li><a href="/travel-guide/heatstroke-first-aid/">کمک‌های اولیه گرمازدگی</a> — بی‌قراری و داغی بعد از مواد محرک</li>
+<li><a href="/travel-guide/drinking-water-in-nature/">تأمین آب آشامیدنی در طبیعت</a> — پیشگیری از مسمومیت با آب آلوده</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -8435,9 +8435,9 @@ SA_ART,
 <ol>
 <li>هشدار جدی: بدون نقشه و قطب‌نما وارد مسیر ناشناخته نشو؛ گوشی و GPS پشتیبان‌اند، نه ابزار اصلی (باتری و آنتن).</li>
 <li>نقشه را در پوشش ضدآب نگه دار؛ نقشهٔ خیس، هنگام نیاز از بین می‌رود.</li>
-<li>در مه و شب، تطبیق نقشه سخت است؛ حرکت را کم کن و با <a href="/navigation-by-sun/">مسیریابی با خورشید</a> یا ستاره‌ها مکمل بگیر.</li>
+<li>در مه و شب، تطبیق نقشه سخت است؛ حرکت را کم کن و با <a href="/travel-guide/navigation-by-sun/">مسیریابی با خورشید</a> یا ستاره‌ها مکمل بگیر.</li>
 <li>به نقشه‌های قدیمی و غیررسمی اعتماد نکن؛ تغییرات جاده و رودخانه را با مشاهده بسنج.</li>
-<li>اگر گم شدی، نقشه راه‌حل فوری نیست؛ <a href="/lost-in-nature-guide/">گم‌شدن در طبیعت</a> را مرور کن و اول بایست.</li>
+<li>اگر گم شدی، نقشه راه‌حل فوری نیست؛ <a href="/travel-guide/lost-in-nature-guide/">گم‌شدن در طبیعت</a> را مرور کن و اول بایست.</li>
 </ol>
 <h2>باورهای غلط</h2>
 <p><strong>باور غلط:</strong> «خطوط تراز فقط زیبایی نقشه‌اند.»</p>
@@ -8475,10 +8475,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/navigation-by-sun/">مسیریابی با خورشید</a> — مکمل روز</li>
-<li><a href="/navigation-by-stars/">مسیریابی با ستاره‌ها</a> — مکمل شب</li>
-<li><a href="/lost-in-nature-guide/">گم‌شدن در طبیعت</a> — وقتی تطبیق نشد</li>
-<li><a href="/rescue-signaling-guide/">نشانه‌های نجات</a> — اگر ماندن انتخاب شد</li>
+<li><a href="/travel-guide/navigation-by-sun/">مسیریابی با خورشید</a> — مکمل روز</li>
+<li><a href="/travel-guide/navigation-by-stars/">مسیریابی با ستاره‌ها</a> — مکمل شب</li>
+<li><a href="/travel-guide/lost-in-nature-guide/">گم‌شدن در طبیعت</a> — وقتی تطبیق نشد</li>
+<li><a href="/travel-guide/rescue-signaling-guide/">نشانه‌های نجات</a> — اگر ماندن انتخاب شد</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -8623,10 +8623,10 @@ Leave No Trace Center for Outdoor Ethics — اصول بهداشت بدون آس
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/emergency-water-purification/">تصفیه و ضد عفونی آب</a> — آب سالم، پایهٔ بهداشت</li>
-<li><a href="/drinking-water-in-nature/">آب سالم در طبیعت</a> — آب، پایهٔ بهداشت در سفر</li>
-<li><a href="/outdoor-cooking-minimal/">آشپزی در طبیعت با کمترین امکانات</a> — تمیزی بعد از غذا</li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — وسایل بهداشتی و درمانی</li>
+<li><a href="/travel-guide/emergency-water-purification/">تصفیه و ضد عفونی آب</a> — آب سالم، پایهٔ بهداشت</li>
+<li><a href="/travel-guide/drinking-water-in-nature/">آب سالم در طبیعت</a> — آب، پایهٔ بهداشت در سفر</li>
+<li><a href="/travel-guide/outdoor-cooking-minimal/">آشپزی در طبیعت با کمترین امکانات</a> — تمیزی بعد از غذا</li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — وسایل بهداشتی و درمانی</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -8791,10 +8791,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/camping-essential-checklist/">چک‌لیست وسایل کمپینگ</a> — تجهیزات مناسب پیش از سفر</li>
-<li><a href="/drinking-water-in-nature/">آب آشامیدنی در طبیعت</a> — تشخیص محدودیت منبع آب</li>
-<li><a href="/diy-water-filter/">محدودیت فیلتر دست‌ساز</a> — تفاوت پیش‌صافی با ضدعفونی</li>
-<li><a href="/can-cookware-diy/">محدودیت ظرف قوطی</a> — ظاهر ظرف به معنی مجازبودن حرارت نیست</li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست وسایل کمپینگ</a> — تجهیزات مناسب پیش از سفر</li>
+<li><a href="/travel-guide/drinking-water-in-nature/">آب آشامیدنی در طبیعت</a> — تشخیص محدودیت منبع آب</li>
+<li><a href="/travel-guide/diy-water-filter/">محدودیت فیلتر دست‌ساز</a> — تفاوت پیش‌صافی با ضدعفونی</li>
+<li><a href="/travel-guide/can-cookware-diy/">محدودیت ظرف قوطی</a> — ظاهر ظرف به معنی مجازبودن حرارت نیست</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ و بقا</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -8964,10 +8964,10 @@ SA_ART,
 <p>یادت باشه: طعم آب تصفیه شده با قرص کلر بده، ولی طعم آب تصفیه نشده‌ای که باعث اسهال خونی بشه، بدتره.</p>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/camping-water-planning/">آب آشامیدنی در کمپ؛ برنامه‌ریزی، تصفیه و نگهداری</a></li>
-<li><a href="/emergency-water-purification/">تصفیهٔ آب در شرایط اضطراری</a></li>
-<li><a href="/drinking-water-in-nature/">تأمین آب آشامیدنی در طبیعت</a></li>
-<li><a href="/diy-water-filter/">ساخت فیلتر آب با بطری و زغال؛ با محدودیت‌های روشن</a> — فقط برای زلال‌کردن، نه ضدعفونی</li>
+<li><a href="/travel-guide/camping-water-planning/">آب آشامیدنی در کمپ؛ برنامه‌ریزی، تصفیه و نگهداری</a></li>
+<li><a href="/travel-guide/emergency-water-purification/">تصفیهٔ آب در شرایط اضطراری</a></li>
+<li><a href="/travel-guide/drinking-water-in-nature/">تأمین آب آشامیدنی در طبیعت</a></li>
+<li><a href="/travel-guide/diy-water-filter/">ساخت فیلتر آب با بطری و زغال؛ با محدودیت‌های روشن</a> — فقط برای زلال‌کردن، نه ضدعفونی</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -9114,10 +9114,10 @@ SA_ART,
 </ul>
 <h2>پیوندهای مرتبط</h2>
 <ul>
-<li><a href="/first-aid-kit-checklist/">چک‌لیست کیف کمک‌های اولیه</a></li>
-<li><a href="/rope-carabiner-guide/">راهنمای طناب و کارابین</a></li>
-<li><a href="/gps-navigation-tools/">GPS و ابزارهای مسیریابی</a></li>
-<li><a href="/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">چک‌لیست کیف کمک‌های اولیه</a></li>
+<li><a href="/travel-guide/rope-carabiner-guide/">راهنمای طناب و کارابین</a></li>
+<li><a href="/travel-guide/gps-navigation-tools/">GPS و ابزارهای مسیریابی</a></li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -9281,9 +9281,9 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/rope-alternatives-outdoor/">محدودیت جایگزین‌های بند</a> — تفاوت بست سبک با ابزار ایمنی</li>
-<li><a href="/multi-tool-knife-review/">راهنمای ابزار چندکاره</a> — انتخاب ابزار مناسب تعمیر</li>
-<li><a href="/camping-essential-checklist/">چک‌لیست وسایل کمپینگ</a> — کیت تعمیر پیش از سفر</li>
+<li><a href="/travel-guide/rope-alternatives-outdoor/">محدودیت جایگزین‌های بند</a> — تفاوت بست سبک با ابزار ایمنی</li>
+<li><a href="/travel-guide/multi-tool-knife-review/">راهنمای ابزار چندکاره</a> — انتخاب ابزار مناسب تعمیر</li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست وسایل کمپینگ</a> — کیت تعمیر پیش از سفر</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ و بقا</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -9429,10 +9429,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/international-distress-signals/">سیگنال‌های بین‌المللی اضطراری</a> — زبان رسمی کمک</li>
-<li><a href="/lost-in-nature-guide/">گم‌شدن در طبیعت</a> — قدم‌های اول</li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — کیت اضطراری</li>
-<li><a href="/how-to-start-campfire/">ساختن آتش</a> — آتش امن و مهارشده</li>
+<li><a href="/travel-guide/international-distress-signals/">سیگنال‌های بین‌المللی اضطراری</a> — زبان رسمی کمک</li>
+<li><a href="/travel-guide/lost-in-nature-guide/">گم‌شدن در طبیعت</a> — قدم‌های اول</li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — کیت اضطراری</li>
+<li><a href="/travel-guide/how-to-start-campfire/">ساختن آتش</a> — آتش امن و مهارشده</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -9577,9 +9577,9 @@ SA_ART,
 </ul>
 <h2>پیوندهای مرتبط</h2>
 <ul>
-<li><a href="/rope-carabiner-guide/">معرفی طناب و کارابین</a></li>
-<li><a href="/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
-<li><a href="/how-to-choose-camping-tent/">راهنمای انتخاب چادر مناسب</a></li>
+<li><a href="/travel-guide/rope-carabiner-guide/">معرفی طناب و کارابین</a></li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
+<li><a href="/travel-guide/how-to-choose-camping-tent/">راهنمای انتخاب چادر مناسب</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -9720,9 +9720,9 @@ SA_ART,
 </ul>
 <h2>پیوندهای مرتبط</h2>
 <ul>
-<li><a href="/rope-alternatives-outdoor/">جایگزین طناب برای کارهای سبک طبیعت‌گردی</a></li>
-<li><a href="/professional-rescue-kit/">معرفی کیت نجات و مرز تجهیزات تخصصی</a></li>
-<li><a href="/camping-essential-checklist/">چک‌لیست وسایل ضروری کمپینگ</a></li>
+<li><a href="/travel-guide/rope-alternatives-outdoor/">جایگزین طناب برای کارهای سبک طبیعت‌گردی</a></li>
+<li><a href="/travel-guide/professional-rescue-kit/">معرفی کیت نجات و مرز تجهیزات تخصصی</a></li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست وسایل ضروری کمپینگ</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -9827,7 +9827,7 @@ Leave No Trace Center for Outdoor Ethics — اصول مدیریت غذا و ز�
 <h2>نکات ایمنی</h2>
 <ol>
 <li>هشدار جدی: برای پس‌گرفتن غذا از حیوان وحشی، هرگز نزدیک نشو؛ غذا قابل‌جایگزین است و درگیری با حیوان، جراحات جدی می‌سازد.</li>
-<li>در مناطق خرس‌خیز، آویز یا جعبهٔ مقاوم اجباری است؛ توصیهٔ اختصاصی <a href="/bear-encounter-guide/">مواجهه با خرس</a> را مرور کن.</li>
+<li>در مناطق خرس‌خیز، آویز یا جعبهٔ مقاوم اجباری است؛ توصیهٔ اختصاصی <a href="/travel-guide/bear-encounter-guide/">مواجهه با خرس</a> را مرور کن.</li>
 <li>غذای کودکان و حیوانات خانگی هم بو می‌دهد؛ همان قاعده برایشان هست.</li>
 <li>شب، غذای در دسترس را روی میز رها نکن؛ حتی در کمپ‌های شلوغ، حیوانات شب‌ها جمع می‌شوند.</li>
 <li>تغذیهٔ حیوانات وحشی در مناطق حفاظت‌شده ممنوع و برای حیوان خطرناک است؛ حیوانِ غذاخورده معمولاً قربانی می‌شود.</li>
@@ -9868,10 +9868,10 @@ Leave No Trace Center for Outdoor Ethics — اصول مدیریت غذا و ز�
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/night-wildlife-defense/">ایمنی کمپ در برابر حیوانات وحشی در شب</a> — مدیریت شب</li>
-<li><a href="/bear-encounter-guide/">مواجهه با خرس</a> — مناطق خرس‌خیز</li>
-<li><a href="/choosing-campsite/">انتخاب محل مناسب کمپ</a> — چیدمان کمپ</li>
-<li><a href="/outdoor-cooking-minimal/">آشپزی در طبیعت با کمترین امکانات</a> — پخت‌وپز کم‌ریسک</li>
+<li><a href="/travel-guide/night-wildlife-defense/">ایمنی کمپ در برابر حیوانات وحشی در شب</a> — مدیریت شب</li>
+<li><a href="/travel-guide/bear-encounter-guide/">مواجهه با خرس</a> — مناطق خرس‌خیز</li>
+<li><a href="/travel-guide/choosing-campsite/">انتخاب محل مناسب کمپ</a> — چیدمان کمپ</li>
+<li><a href="/travel-guide/outdoor-cooking-minimal/">آشپزی در طبیعت با کمترین امکانات</a> — پخت‌وپز کم‌ریسک</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -9946,7 +9946,7 @@ SA_ART,
 <li>جلیقهٔ نجات را در قایق‌سواری، عبور از رودخانه و کار نزدیک آب خروشان همیشه بپوش.</li>
 <li>شنا بلد بودن در استخر با زنده ماندن در آب سرد و جاری فرق دارد؛ شناور ماندن به پشت را در آب آرام و کم‌عمق، با مراقب، تمرین کن.</li>
 <li>قبل از عبور از رودخانه پایین‌دست را نگاه کن: صخره، درخت افتاده یا سرریز می‌بینی؟ وارد آب نشو.</li>
-<li>هم‌سفرها باید <a href="/drowning-rescue-guide/">نجات از ساحل بدون ورود به آب</a> را بلد باشند؛ نجات خویشتن و نجات از ساحل دو نیمهٔ یک مهارت‌اند.</li>
+<li>هم‌سفرها باید <a href="/travel-guide/drowning-rescue-guide/">نجات از ساحل بدون ورود به آب</a> را بلد باشند؛ نجات خویشتن و نجات از ساحل دو نیمهٔ یک مهارت‌اند.</li>
 <li>شمارهٔ ۱۱۵ (اورژانس) و ۱۱۲ (امداد هلال‌احمر) را بلد باش.</li>
 </ul>
 <h2>جدول تصمیم: بر اساس جای سقوط چه کنم</h2>
@@ -9999,7 +9999,7 @@ SA_ART,
 <ul>
 <li>از باد پناه بگیر، لباس خیس را بچلان یا با لباس خشک عوض کن؛ سر و گردن را بپوشان.</li>
 <li>نوشیدنی گرم و شیرین خوب است، البته فقط اگر کاملاً هوشیار باشی و سرفه و استفراغ نداشته باشی.</li>
-<li>لرزش قطع شده، گیجی یا خواب‌آلودی؟ این افت دمای بدن (هیپوترمی) است؛ راهنمای <a href="/hypothermia-first-aid/">کمک‌های اولیه سرمازدگی</a> را اجرا کن و ۱۱۵ را خبر کن.</li>
+<li>لرزش قطع شده، گیجی یا خواب‌آلودی؟ این افت دمای بدن (هیپوترمی) است؛ راهنمای <a href="/travel-guide/hypothermia-first-aid/">کمک‌های اولیه سرمازدگی</a> را اجرا کن و ۱۱۵ را خبر کن.</li>
 <li>آب به ریه‌ات رفته، سرفهٔ مداوم یا تنگی نفس داری؟ حتی اگر حالت خوب است باید پزشک تو را ببیند؛ مشکل تنفسی می‌تواند ساعت‌ها بعد ظاهر شود.</li>
 </ul>
 <figure class="sa-guide-topic-card"><div class="sa-guide-topic-card__media"><img src="https://sarzaminaryan.ir/wp-content/themes/sarzaminaryan-child/assets/img/guides/topic-cards/self-rescue-drowning-out-of-water-warm.webp" alt="خارج از آب: لباس خیس چلانده‌شده، کلاه و پتوی نجات روی سر و گردن و یک لیوان نوشیدنی گرم" width="720" height="540" loading="lazy" decoding="async" /></div><figcaption class="sa-guide-topic-card__body"><strong class="sa-guide-topic-card__title">بیرون از آب خطر تمام نشده</strong><span class="sa-guide-topic-card__description">باد را پشت کن، لباس خیس را بچلان یا با خشک عوض کن و سر و گردن را بپوشان؛ نوشیدنی گرم فقط برای فرد کاملاً هوشیار. لرزشِ قطع‌شده با گیجی یعنی افت دمای بدن.</span></figcaption></figure>
@@ -10054,10 +10054,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/drowning-rescue-guide/">نجات فردی که در آب افتاده</a> — وقتی دیگری در آب است و تو در ساحل</li>
-<li><a href="/outdoor-clothing-guide/">لباس مناسب برای طبیعت در هر فصل</a> — لایه‌بندی که بعد از خیس شدن نجاتت می‌دهد</li>
-<li><a href="/rope-carabiner-guide/">معرفی طناب و کارابین</a></li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a></li>
+<li><a href="/travel-guide/drowning-rescue-guide/">نجات فردی که در آب افتاده</a> — وقتی دیگری در آب است و تو در ساحل</li>
+<li><a href="/travel-guide/outdoor-clothing-guide/">لباس مناسب برای طبیعت در هر فصل</a> — لایه‌بندی که بعد از خیس شدن نجاتت می‌دهد</li>
+<li><a href="/travel-guide/rope-carabiner-guide/">معرفی طناب و کارابین</a></li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -10227,10 +10227,10 @@ SA_ART,
 <p>یادت نره: زیرانداز عایق، به اندازه خود کیسه‌خواب مهمه!</p>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/how-to-choose-camping-tent/">راهنمای انتخاب چادر مناسب</a></li>
-<li><a href="/outdoor-clothing-guide/">لباس مناسب برای طبیعت در هر فصل</a></li>
-<li><a href="/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
-<li><a href="/essential-camping-equipment/">چک‌لیست تجهیزات پایهٔ کمپ</a></li>
+<li><a href="/travel-guide/how-to-choose-camping-tent/">راهنمای انتخاب چادر مناسب</a></li>
+<li><a href="/travel-guide/outdoor-clothing-guide/">لباس مناسب برای طبیعت در هر فصل</a></li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست کامل وسایل ضروری کمپینگ</a></li>
+<li><a href="/travel-guide/essential-camping-equipment/">چک‌لیست تجهیزات پایهٔ کمپ</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -10378,10 +10378,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/snake-insect-bite-first-aid/">گزیدگی مار و حشرات</a> — کمک‌های اولیهٔ کامل پس از گزش</li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — وسایل لازم در مناطق مارخیز</li>
-<li><a href="/wild-boar-encounter/">مواجهه با گراز</a> — رفتار با حیوانات دیگر مسیر</li>
-<li><a href="/night-wildlife-defense/">ایمنی کمپ در برابر حیوانات وحشی در شب</a> — شب‌های گرم جنوب</li>
+<li><a href="/travel-guide/snake-insect-bite-first-aid/">گزیدگی مار و حشرات</a> — کمک‌های اولیهٔ کامل پس از گزش</li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — وسایل لازم در مناطق مارخیز</li>
+<li><a href="/travel-guide/wild-boar-encounter/">مواجهه با گراز</a> — رفتار با حیوانات دیگر مسیر</li>
+<li><a href="/travel-guide/night-wildlife-defense/">ایمنی کمپ در برابر حیوانات وحشی در شب</a> — شب‌های گرم جنوب</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -10460,7 +10460,7 @@ SA_ART,
 <h2>پیش‌نیازها و شرایط</h2>
 <ul>
 <li>شناخت منطقه: در دامنه‌های گرم، کویر و جنوب کشور احتمال مار و عقرب بیشتر است و نزدیک‌ترین بیمارستان دارای پادزهر را قبل از سفر باید بدانی. پادزهر مار و عقرب در همهٔ بیمارستان‌های ایران موجود نیست؛ با ۱۱۵ یا ۱۴۹۰ (مرکز اطلاعات داروها و سموم، شبانه‌روزی) نزدیک‌ترین مرکز دارای پادزهر را بپرس.</li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> با باند، آتل، ماژیک، موچین نوک‌باریک، کارت پلاستیکی برای نیش زنبور، گاز و دستکش.</li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> با باند، آتل، ماژیک، موچین نوک‌باریک، کارت پلاستیکی برای نیش زنبور، گاز و دستکش.</li>
 <li>اعضای گروه با سابقهٔ حساسیت شدید باید خودکار اپی‌نفرین نسخه‌شده و آموزش دیده همراه داشته باشند و همه بدانند کجاست.</li>
 <li>گوشی با شارژ و موقعیت دقیق؛ تصمیم «برسانیم یا بیایند» در پنج دقیقهٔ اول.</li>
 </ul>
@@ -10520,7 +10520,7 @@ SA_ART,
 <li>نشانه‌ها: کهیر دور از جای نیش، ورم لب و زبان، گرفتگی صدا، خس‌خس، درد شکم، سرگیجه و افت فشار.</li>
 <li>یک نفر ۱۱۵ را بگیرد و بگوید «آنافیلاکسی». فرد را بخوابان و پاهایش را بالا بگیر؛ اگر تنگی نفس دارد نیم‌نشسته راحت‌تر است. ناگهان نایستد و راه نرود؛ ایستادن در آنافیلاکسی ایست قلبی می‌آورد.</li>
 <li>اگر خودکار اپی‌نفرین خودش را دارد، بی‌درنگ روی قسمت بیرونی ران، حتی از روی شلوار، بزن؛ اگر در چند دقیقه بهتر نشد و دومی هست، دومی را بزن. فقط فرد دارای نسخه و آموزش.</li>
-<li>بیهوش شد و نفس نمی‌کشد؟ <a href="/cpr-complete-guide/">احیای قلبی‌ریوی</a> تا رسیدن اورژانس.</li>
+<li>بیهوش شد و نفس نمی‌کشد؟ <a href="/travel-guide/cpr-complete-guide/">احیای قلبی‌ریوی</a> تا رسیدن اورژانس.</li>
 </ul>
 <p><strong>جایگزین خلاقانه: آتل و باند نداری؟</strong> زیرانداز فومی را دور ساق لوله کن و با نوار چسب یا بند کوله ببند؛ دو شاخهٔ خشک دو طرف اندام و شال برای بستن هم کافی است. برای آویز دست، لبهٔ تی‌شرت را از پایین روی ساعد تا بزن و با سنجاق به سینه وصل کن. موچین نداری؟ با نخ دندان حلقه‌ای دور سر کنه، چسبیده به پوست، بینداز و آرام بالا بکش. کمپرس سرد را با بطری آب چشمه در جوراب خیس بساز.</p>
 <h3 class="sa-step"><span class="sa-step__n">۶</span> انتقال و اطلاعات برای تیم درمان</h3>
@@ -10567,7 +10567,7 @@ SA_ART,
 </ul>
 <h2>پیشگیری و کیت</h2>
 <ul>
-<li>پوتین ساق‌دار و شلوار بلند در علفزار و سنگلاخ؛ قبل از دست بردن زیر سنگ و هیزم، با چوب تکان بده؛ شب‌ها با <a href="/camping-lighting-guide/">چراغ کافی</a> راه برو.</li>
+<li>پوتین ساق‌دار و شلوار بلند در علفزار و سنگلاخ؛ قبل از دست بردن زیر سنگ و هیزم، با چوب تکان بده؛ شب‌ها با <a href="/travel-guide/camping-lighting-guide/">چراغ کافی</a> راه برو.</li>
 <li>چادر بسته، کفش و کیسه‌خواب را قبل از استفاده تکان بده، کوله را روی زمین باز نگذار؛ در جنوب، کفش را شب داخل کیسه بگذار.</li>
 <li>نوشیدنی شیرین سرباز نگذار (زنبور در قوطی) و آشغال غذا را دور از چادر نگه دار.</li>
 <li>شلوار داخل جوراب در مراتع، بررسی بدن هر شب برای کنه و دوری از دام و لاشه.</li>
@@ -10585,10 +10585,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — موچین، باند، آتل و ماژیک</li>
-<li><a href="/camping-lighting-guide/">راهنمای نورپردازی و چراغ کمپ</a> — شب‌ها با چراغ راه برو</li>
-<li><a href="/cpr-complete-guide/">آموزش کامل احیای قلبی‌ریوی (CPR)</a> — اگر تنفس قطع شد</li>
-<li><a href="/bleeding-wound-first-aid/">کمک‌های اولیه خونریزی شدید</a></li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — موچین، باند، آتل و ماژیک</li>
+<li><a href="/travel-guide/camping-lighting-guide/">راهنمای نورپردازی و چراغ کمپ</a> — شب‌ها با چراغ راه برو</li>
+<li><a href="/travel-guide/cpr-complete-guide/">آموزش کامل احیای قلبی‌ریوی (CPR)</a> — اگر تنفس قطع شد</li>
+<li><a href="/travel-guide/bleeding-wound-first-aid/">کمک‌های اولیه خونریزی شدید</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -10734,10 +10734,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/children-outdoor-safety/">ایمنی کودکان در طبیعت</a> — بچه‌ها و سگ‌های مسیر</li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — وسایل پانسمان و شست‌وشو</li>
-<li><a href="/wild-boar-encounter/">مواجهه با گراز</a> — رفتار با حیوانات وحشی مسیر</li>
-<li><a href="/bleeding-wound-first-aid/">کمک‌های اولیه خونریزی شدید</a> — اگر گاز عمیق بود</li>
+<li><a href="/travel-guide/children-outdoor-safety/">ایمنی کودکان در طبیعت</a> — بچه‌ها و سگ‌های مسیر</li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> — وسایل پانسمان و شست‌وشو</li>
+<li><a href="/travel-guide/wild-boar-encounter/">مواجهه با گراز</a> — رفتار با حیوانات وحشی مسیر</li>
+<li><a href="/travel-guide/bleeding-wound-first-aid/">کمک‌های اولیه خونریزی شدید</a> — اگر گاز عمیق بود</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -10905,10 +10905,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/outdoor-clothing-guide/">لباس مناسب طبیعت</a> — لایه‌های لباس و پوشش باران</li>
-<li><a href="/hypothermia-first-aid/">کمک‌های اولیهٔ هیپوترمی</a> — علائم و اقدام بدون تأخیر</li>
-<li><a href="/camping-essential-checklist/">چک‌لیست وسایل کمپینگ</a> — تجهیزات پشتیبان و خواب</li>
-<li><a href="/burn-injury-first-aid/">کمک‌های اولیهٔ سوختگی</a> — گرما و پلاستیک چسبیده به پوست</li>
+<li><a href="/travel-guide/outdoor-clothing-guide/">لباس مناسب طبیعت</a> — لایه‌های لباس و پوشش باران</li>
+<li><a href="/travel-guide/hypothermia-first-aid/">کمک‌های اولیهٔ هیپوترمی</a> — علائم و اقدام بدون تأخیر</li>
+<li><a href="/travel-guide/camping-essential-checklist/">چک‌لیست وسایل کمپینگ</a> — تجهیزات پشتیبان و خواب</li>
+<li><a href="/travel-guide/burn-injury-first-aid/">کمک‌های اولیهٔ سوختگی</a> — گرما و پلاستیک چسبیده به پوست</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ و بقا</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -10984,7 +10984,7 @@ SA_ART,
 <li>یک وسیلهٔ شناور (جلیقه، حلقه، دبهٔ دربسته، تختهٔ شنا، کیسهٔ ضدآب پر از هوا) و در صورت امکان طناب.</li>
 <li>آب آرام و شناخته‌شده، بدون جریان، موج و گل‌آلودگی؛ در آب جاری فقط نجات از ساحل.</li>
 <li>دست‌کم یک نفر دوم در ساحل برای تماس با ۱۱۵ و کمک به بیرون کشیدن.</li>
-<li>آشنایی با <a href="/drowning-rescue-guide/">نجات فردی که در آب افتاده</a> برای وقتی که فرد هنوز هوشیار است و دست‌وپا می‌زند.</li>
+<li>آشنایی با <a href="/travel-guide/drowning-rescue-guide/">نجات فردی که در آب افتاده</a> برای وقتی که فرد هنوز هوشیار است و دست‌وپا می‌زند.</li>
 </ul>
 <h2>جدول تصمیم: وارد آب بشوم یا نه</h2>
 <figure class="wp-block-table sa-table-wrap"><table class="sa-table">
@@ -11037,7 +11037,7 @@ SA_ART,
 <li>او را به پشت روی سطح سفت بخوابان، صدایش بزن و شانه‌اش را تکان بده.</li>
 <li>سر را کمی عقب و چانه را بالا ببر؛ حداکثر ده ثانیه نگاه کن، گوش بده و حس کن که نفس عادی دارد یا نه. نفس‌های منقطع و خرخرمانند نفس عادی نیست.</li>
 <li><strong>نفس می‌کشد:</strong> به پهلو بخوابان (وضعیت ریکاوری)، لباس خیس را عوض کن، گرمش کن و هر ۳۰ ثانیه تنفس را چک کن.</li>
-<li><strong>نفس نمی‌کشد:</strong> در غرق‌شدگی اول ۲ تا ۵ تنفس بده (شورای احیای اروپا ۵ تنفس را توصیه می‌کند)، بعد ۳۰ فشار قفسهٔ سینه با سرعت ۱۰۰ تا ۱۲۰ در دقیقه و عمق حدود ۵ سانتی‌متر، و دوباره ۲ تنفس. آموزش تنفس نداری؟ فشارها را بدون توقف ادامه بده. راهنمای کامل را در <a href="/cpr-complete-guide/">آموزش کامل CPR در طبیعت</a> ببین.</li>
+<li><strong>نفس نمی‌کشد:</strong> در غرق‌شدگی اول ۲ تا ۵ تنفس بده (شورای احیای اروپا ۵ تنفس را توصیه می‌کند)، بعد ۳۰ فشار قفسهٔ سینه با سرعت ۱۰۰ تا ۱۲۰ در دقیقه و عمق حدود ۵ سانتی‌متر، و دوباره ۲ تنفس. آموزش تنفس نداری؟ فشارها را بدون توقف ادامه بده. راهنمای کامل را در <a href="/travel-guide/cpr-complete-guide/">آموزش کامل CPR در طبیعت</a> ببین.</li>
 <li>بالا آورد؟ سریع به پهلو بچرخان، دهان را خالی کن و CPR را از سر بگیر. هر دو دقیقه با نفر دیگر عوض شو.</li>
 </ul>
 <figure class="sa-guide-topic-card"><div class="sa-guide-topic-card__media"><img src="https://sarzaminaryan.ir/wp-content/themes/sarzaminaryan-child/assets/img/guides/topic-cards/unconscious-drowning-cpr-breaths-before-compressions.webp" alt="روی زمین سفت: دادن تنفس نجات پیش از شروع فشار قفسه سینه، لباس خیس درآمده و پتو کنار فرد" width="720" height="540" loading="lazy" decoding="async" /></div><figcaption class="sa-guide-topic-card__body"><strong class="sa-guide-topic-card__title">در غرق‌شدگی، اول تنفس</strong><span class="sa-guide-topic-card__description">حداکثر ده ثانیه نگاه کن و گوش بده؛ اگر نفس ندارد اول دو تا پنج تنفس بده و بعد چرخهٔ فشار را شروع کن و هر دو دقیقه نفرات عوض شوند.</span></figcaption></figure>
@@ -11079,7 +11079,7 @@ SA_ART,
 <ul>
 <li>جلیقهٔ نجات برای هر نفر در قایق و برای بچه‌ها در هر آبی؛ کسی که جلیقه دارد بیهوش هم رو به بالا می‌ماند.</li>
 <li>طناب ۱۵ متری با یک چیز شناور در انتها و یک حلقه یا دبهٔ دربسته در وسایل سفر کنار آب.</li>
-<li>ماسک تنفس جیبی (ماسک یک‌طرفه) در <a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> برای تنفس دهان به دهان بهداشتی.</li>
+<li>ماسک تنفس جیبی (ماسک یک‌طرفه) در <a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a> برای تنفس دهان به دهان بهداشتی.</li>
 <li>پتوی نجات و لباس خشک در کیسهٔ ضدآب؛ گرم کردن بعد از نجات بخشی از احیاست.</li>
 <li>دورهٔ حضوری نجات غریق و CPR برای دست‌کم دو نفر از گروه، تا یکی یدک بکشد و دیگری احیا کند.</li>
 </ul>
@@ -11094,10 +11094,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/drowning-rescue-guide/">نجات فردی که در آب افتاده</a> — وقتی فرد هنوز هوشیار است و دست‌وپا می‌زند</li>
-<li><a href="/cpr-complete-guide/">آموزش کامل CPR در طبیعت</a> — جزئیات احیا برای بزرگسال، کودک و نوزاد</li>
-<li><a href="/self-rescue-drowning/">آموزش نجات خویشتن در آب</a> — اگر خودت در آب افتادی</li>
-<li><a href="/first-aid-kit-checklist/">کیف کمک‌های اولیه</a></li>
+<li><a href="/travel-guide/drowning-rescue-guide/">نجات فردی که در آب افتاده</a> — وقتی فرد هنوز هوشیار است و دست‌وپا می‌زند</li>
+<li><a href="/travel-guide/cpr-complete-guide/">آموزش کامل CPR در طبیعت</a> — جزئیات احیا برای بزرگسال، کودک و نوزاد</li>
+<li><a href="/travel-guide/self-rescue-drowning/">آموزش نجات خویشتن در آب</a> — اگر خودت در آب افتادی</li>
+<li><a href="/travel-guide/first-aid-kit-checklist/">کیف کمک‌های اولیه</a></li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -11140,7 +11140,7 @@ SA_ART,
 			),
 			array(
 				'q' => 'اگر بچه‌ای را در آب بی‌حرکت دیدم چه کنم؟',
-				'a' => 'فریاد بزن تا دیگران کمک کنند، از ساحل دست یا چوب دراز کن و بیرون بکش؛ اگر نفس نمی‌کشد یا هوشیار نیست، بلافاصله ۱۱۵ و احیای قلبی‌ریوی را شروع کن. مسیر کامل در <a href="/unconscious-drowning-cpr/">نجات فرد بیهوش از آب</a> آمده است.',
+				'a' => 'فریاد بزن تا دیگران کمک کنند، از ساحل دست یا چوب دراز کن و بیرون بکش؛ اگر نفس نمی‌کشد یا هوشیار نیست، بلافاصله ۱۱۵ و احیای قلبی‌ریوی را شروع کن. مسیر کامل در <a href="/travel-guide/unconscious-drowning-cpr/">نجات فرد بیهوش از آب</a> آمده است.',
 			),
 			array(
 				'q' => 'چقدر باید به بچه نزدیک باشم؟',
@@ -11205,7 +11205,7 @@ SA_ART,
 <li>هیچ‌وقت برای نجات بچه در آب جریان‌دار شیرجه نزن و نپر؛ اول فریاد بزن، بعد از ساحل دست، چوب یا طناب دراز کن و بزرگسال دیگری فوراً ۱۱۵ را بگیرد.</li>
 <li>آبگیر، حوضچهٔ ساختمانی، گودال پرآب و کانال آبیاری محل بازی نیستند؛ بچه در کمتر از یک دقیقه در همان آب کم‌عمق غرق می‌شود.</li>
 <li>بعد از نجات، به بچهٔ نجات‌یافتهٔ هوشیار نوشیدنی نده تا سرفه و نفس‌زدنش کاملاً عادی شود؛ خطر ورود آب به ریه جدی است.</li>
-<li>خودت شنا بلد بودن کافی نیست؛ نظارت کودک و نجات از آب جریان‌دار مهارت جداگانه است. برای تکمیل مهارت، <a href="/drowning-rescue-guide/">نجات فردی که در آب افتاده</a> را بخوان.</li>
+<li>خودت شنا بلد بودن کافی نیست؛ نظارت کودک و نجات از آب جریان‌دار مهارت جداگانه است. برای تکمیل مهارت، <a href="/travel-guide/drowning-rescue-guide/">نجات فردی که در آب افتاده</a> را بخوان.</li>
 </ol>
 <h2>باورهای غلط</h2>
 <p><strong>باور غلط:</strong> «بچه غرق می‌شود، فریاد می‌زند و دست‌وپا می‌زند؛ صدایش را می‌شنوم.»</p>
@@ -11227,7 +11227,7 @@ SA_ART,
 <li>سوت نجات برای بزرگسال ناظر؛ صدای سوت در شلوغی ساحل زودتر از فریاد جمع می‌کند.</li>
 <li>یک طناب کوتاه یا چوب بلند کنار محل بازی، برای کمک بدون ورود به آب.</li>
 <li>چک‌لیست کوچک خانوادگی پیش از بازی: جلیقه‌ها؟ ناظر؟ محدوده؟ گوشی شارژدار؟</li>
-<li>برای تکمیل آمادگی خانواده، <a href="/children-outdoor-safety/">ایمنی کودکان در طبیعت</a> را هم مرور کن.</li>
+<li>برای تکمیل آمادگی خانواده، <a href="/travel-guide/children-outdoor-safety/">ایمنی کودکان در طبیعت</a> را هم مرور کن.</li>
 </ul>
 <h2>چک‌لیست جمع‌بندی</h2>
 <p>پیش از بازی آبی:</p>
@@ -11245,10 +11245,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/drowning-rescue-guide/">نجات فردی که در آب افتاده</a> — کمک امن از ساحل</li>
-<li><a href="/unconscious-drowning-cpr/">نجات فرد بیهوش از آب</a> — وقتی بچه بی‌هوش بیرون آمد</li>
-<li><a href="/self-rescue-drowning/">خودنجاتی در آب</a> — برای نوجوان‌ها و بزرگ‌ترها</li>
-<li><a href="/children-outdoor-safety/">ایمنی کودکان در طبیعت</a> — تصویر بزرگ‌تر ایمنی بچه‌ها در سفر</li>
+<li><a href="/travel-guide/drowning-rescue-guide/">نجات فردی که در آب افتاده</a> — کمک امن از ساحل</li>
+<li><a href="/travel-guide/unconscious-drowning-cpr/">نجات فرد بیهوش از آب</a> — وقتی بچه بی‌هوش بیرون آمد</li>
+<li><a href="/travel-guide/self-rescue-drowning/">خودنجاتی در آب</a> — برای نوجوان‌ها و بزرگ‌ترها</li>
+<li><a href="/travel-guide/children-outdoor-safety/">ایمنی کودکان در طبیعت</a> — تصویر بزرگ‌تر ایمنی بچه‌ها در سفر</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
@@ -11393,10 +11393,10 @@ SA_ART,
 </ul>
 <h2>لینک‌های مرتبط</h2>
 <ul>
-<li><a href="/safe-food-storage-outdoor/">نگهداری ایمن غذا</a> — ریشهٔ بیشتر مواجهه‌ها</li>
-<li><a href="/bear-encounter-guide/">رفتار صحیح هنگام مواجهه با خرس</a> — گونهٔ دیگر، قواعد مشابه</li>
-<li><a href="/night-wildlife-defense/">ایمنی کمپ در برابر حیوانات وحشی در شب</a> — شب‌های جنگل</li>
-<li><a href="/children-outdoor-safety/">ایمنی کودکان در طبیعت</a> — بچه‌ها در مواجهه با حیوانات</li>
+<li><a href="/travel-guide/safe-food-storage-outdoor/">نگهداری ایمن غذا</a> — ریشهٔ بیشتر مواجهه‌ها</li>
+<li><a href="/travel-guide/bear-encounter-guide/">رفتار صحیح هنگام مواجهه با خرس</a> — گونهٔ دیگر، قواعد مشابه</li>
+<li><a href="/travel-guide/night-wildlife-defense/">ایمنی کمپ در برابر حیوانات وحشی در شب</a> — شب‌های جنگل</li>
+<li><a href="/travel-guide/children-outdoor-safety/">ایمنی کودکان در طبیعت</a> — بچه‌ها در مواجهه با حیوانات</li>
 <li><a href="/category/camping-survival/">هاب آموزش‌های کمپینگ</a></li>
 </ul>
 <h2>پیام پایانی</h2>
