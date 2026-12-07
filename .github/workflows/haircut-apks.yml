@@ -27,9 +27,8 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: haircut-apks-${{ github.ref }}
-  cancel-in-progress: true
+# NOTE: no `concurrency:` block on purpose. A stuck queued/startup_failure run
+# previously held the group lock and blocked every later build for the branch.
 
 env:
   NODE_VERSION: "22"
