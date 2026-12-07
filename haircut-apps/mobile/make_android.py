@@ -229,13 +229,18 @@ def main() -> None:
         else:
             shutil.copy2(item, tgt)
 
-    # ---------------------------------------------------------------- www
+    # ---------------------------------------------------------------- web bundle
+    # Capacitor serves `webDir` as the assets folder in assets/public (Bridge.DEFAULT_WEB_ASSET_DIR).
     (out / 'www').mkdir()
+    assets_public = out / 'app/src/main/assets/public'
+    assets_public.mkdir(parents=True, exist_ok=True)
     for f in www.rglob('*'):
         if f.is_file():
             rel = f.relative_to(www)
             (out / 'www' / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, out / 'www' / rel)
+            (assets_public / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, assets_public / rel)
 
     # ---------------------------------------------------------------- capacitor modules
     (out / 'capacitor.settings.gradle').write_text(
