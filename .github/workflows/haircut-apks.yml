@@ -54,10 +54,24 @@ jobs:
           distribution: temurin
           java-version: "${{ env.JAVA_VERSION }}"
 
-      - name: Android SDK packages (runners already ship the SDK)
+      - name: Android SDK (use the runner image's SDK; only install what is missing)
         run: |
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0" >/dev/null
+          set -e
+          SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          sdkmgr="$(find "$SDK/cmdline-tools" -maxdepth 3 -type f -name sdkmanager 2>/dev/null | head -1 || true)"
+          if [ -z "$sdkmgr" ] && command -v sdkmanager >/dev/null 2>&1; then sdkmgr="$(command -v sdkmanager)"; fi
+          echo "sdkmanager: ${sdkmgr:-<none>}"
+          need=()
+          [ -d "$SDK/platforms/android-35" ] || need+=("platforms;android-35")
+          [ -d "$SDK/build-tools/35.0.0" ] || need+=("build-tools;35.0.0")
+          if [ -n "$sdkmgr" ] && [ ${#need[@]} -gt 0 ]; then
+            yes | "$sdkmgr" --licenses >/dev/null 2>&1 || true
+            "$sdkmgr" "${need[@]}"
+          fi
+          ls "$SDK/platforms" 2>/dev/null | tail -3
+          ls "$SDK/build-tools" 2>/dev/null | tail -3
 
       # ------------------------------------------------------------------ delivery app
       - name: "[delivery] install + typecheck + bundle"
