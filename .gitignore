@@ -107,3 +107,17 @@ tools/instagram/_preview_*.png
 # کش موقت و پیش‌نمایش
 tools/instagram/_places.json
 tools/instagram/_preview_*.png
+
+# ===== Haircut app builds (temporary app projects uploaded as artifacts) =====
+# پروژه‌های اپ «کوتاهی مو بانوان» و خروجی APK فقط برای ساخت هستند؛
+# خود APK روی Google Drive تحویل می‌شود و نباید در گیت بماند.
+/haircut-apps/**/node_modules/
+/haircut-apps/**/.dart_tool/
+/haircut-apps/**/build/
+/haircut-apps/**/.gradle/
+/haircut-apps/**/android/.gradle/
+/haircut-apps/**/dist/
+# APK های ساخته‌شده در CI فقط برای انتقال به Drive ساخته می‌شوند و در git می‌مانند تا
+# سندباکس بتواند برشان دارد؛ بعد از تحویل پاک می‌شوند.
+!/haircut-apps/build-output/
+!/haircut-apps/build-output/**

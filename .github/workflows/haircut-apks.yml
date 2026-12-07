@@ -1,0 +1,167 @@
+name: 🎨 Haircut apps — two offline APKs
+
+# دو اپ «کوتاهی مو بانوان» را از پوشهٔ haircut-apps/ می‌سازد و APK قابل نصب می‌دهد:
+#   1) haircut-app      → خود اپ (محتوا + رابط کاربری، کاملاً آفلاین)
+#   2) haircut-delivery → بستهٔ تحویل پروژه به‌صورت اپ اندروید
+#
+# • هیچ Gradle/Android SDK روی سندباکس لازم نیست؛ همه‌چیز روی runner گیت‌هاب ساخته می‌شود.
+# • پروژهٔ اندروید (Capacitor 7) به‌صورت محلی و آفلاین توسط haircut-apps/mobile/make_android.py
+#   ساخته می‌شود؛ نیازی به `npx cap add android` یا شبکه نیست.
+# • APK نهایی در همان اجرا روی شاخهٔ فعلی کامیت می‌شود (چون artifact گیت‌هاب از سندباکس
+#   در دسترس نیست)؛ بعد از تحویل به Google Drive، فایل از شاخه حذف می‌شود.
+
+on:
+  push:
+    branches: ["arena/**"]
+    paths:
+      - "haircut-apps/haircut-app/**"
+      - "haircut-apps/haircut-delivery/**"
+      - "haircut-apps/mobile/**"
+      - ".github/workflows/haircut-apks.yml"
+  pull_request:
+    paths:
+      - "haircut-apps/**"
+      - ".github/workflows/haircut-apks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: haircut-apks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "22"
+  JAVA_VERSION: "21"
+
+jobs:
+  apks:
+    name: Build both APKs
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "${{ env.NODE_VERSION }}"
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "${{ env.JAVA_VERSION }}"
+
+      - name: Android SDK packages (runners already ship the SDK)
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" >/dev/null
+
+      # ------------------------------------------------------------------ delivery app
+      - name: "[delivery] install + typecheck + bundle"
+        working-directory: haircut-apps/haircut-delivery
+        run: |
+          npm ci --no-audit --no-fund
+          npx tsc --noEmit
+          npm run build          # → dist/index.html (single offline file)
+
+      - name: "[delivery] assemble android project"
+        run: |
+          python3 haircut-apps/mobile/make_android.py \
+            --out  haircut-apps/haircut-delivery/android \
+            --www  haircut-apps/haircut-delivery/dist \
+            --app-id com.laxpartem.womenhaircut.delivery \
+            --name-fa "کوتاهی مو بانوان" \
+            --name-en "WomenHaircut Delivery" \
+            --version-name "1.0.0" --version-code 1 \
+            --theme "#f4efe6" --splash-color "#141a22" \
+            --icon haircut-apps/mobile/icon.png
+
+      - name: "[delivery] gradle assembleDebug"
+        working-directory: haircut-apps/haircut-delivery/android
+        run: |
+          chmod +x gradlew
+          if ! ./gradlew --no-daemon assembleDebug > gradle.log 2>&1; then
+            echo "::error title=delivery assembleDebug failed::$(tail -40 gradle.log | tr -d '\r' | tr '\n' ' ' | cut -c1-1800)"
+            tail -60 gradle.log
+            exit 1
+          fi
+          tail -5 gradle.log
+
+      # ------------------------------------------------------------------ full app
+      - name: "[app] install + typecheck + bundle"
+        working-directory: haircut-apps/haircut-app
+        run: |
+          npm ci --no-audit --no-fund
+          npx tsc --noEmit
+          npm run build          # → dist/index.html (single offline file)
+
+      - name: "[app] assemble android project"
+        run: |
+          python3 haircut-apps/mobile/make_android.py \
+            --out  haircut-apps/haircut-app/android \
+            --www  haircut-apps/haircut-app/dist \
+            --app-id com.laxpartem.womenhaircut \
+            --name-fa "کوتاهی مو بانوان" \
+            --name-en "WomenHaircut" \
+            --version-name "1.0.0" --version-code 1 \
+            --theme "#be185d" --splash-color "#9f1239" \
+            --icon haircut-apps/mobile/icon.png \
+            --post haircut-apps/haircut-app/mobile/hooks
+
+      - name: "[app] gradle assembleDebug"
+        working-directory: haircut-apps/haircut-app/android
+        run: |
+          chmod +x gradlew
+          if ! ./gradlew --no-daemon assembleDebug > gradle.log 2>&1; then
+            echo "::error title=app assembleDebug failed::$(tail -40 gradle.log | tr -d '\r' | tr '\n' ' ' | cut -c1-1800)"
+            tail -60 gradle.log
+            exit 1
+          fi
+          tail -5 gradle.log
+
+      # ------------------------------------------------------------------ collect + verify
+      - name: Collect APKs, verify they are real packages, write checksums
+        run: |
+          mkdir -p out
+          cp haircut-apps/haircut-delivery/android/app/build/outputs/apk/debug/app-debug.apk \
+             out/WomenHaircut-Delivery-1.0.0.apk
+          cp haircut-apps/haircut-app/android/app/build/outputs/apk/debug/app-debug.apk \
+             out/WomenHaircut-1.0.0.apk
+          for apk in out/*.apk; do
+            echo "── $apk"
+            ls -l "$apk"
+            unzip -l "$apk" | grep -E "AndroidManifest.xml|assets/www/index.html" | head -3
+          done
+          (cd out && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WomenHaircut-apks
+          path: out/*
+          if-no-files-found: error
+          retention-days: 30
+
+      # ------------------------------------------------------------------ deliver on the session branch
+      - name: Commit APKs back to the session branch (git transport)
+        if: github.event_name == 'push' && startsWith(github.ref_name, 'arena/') &&
+            !contains(github.event.head_commit.message, '[skip apk]')
+        run: |
+          mkdir -p haircut-apps/build-output
+          cp out/*.apk out/SHA256SUMS.txt haircut-apps/build-output/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f haircut-apps/build-output
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+            exit 0
+          fi
+          git commit -m "ci(haircut): built offline APKs [skip apk]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          echo "::error title=push failed::could not push APKs to ${GITHUB_REF_NAME}"
+          exit 1

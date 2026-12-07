@@ -1,0 +1,48 @@
+WomenHaircut (کوتاهی مو بانوان)
+Proprietary License — All Rights Reserved
+
+Copyright (c) 2026 mohamadrezalak and the laxpartem team. All rights reserved.
+
+This software and its source code (the "Software") are the exclusive property of
+mohamadrezalak and the laxpartem design and development team (the "Owners").
+
+1. PERMITTED USE
+   End users may install and use the application for personal and educational
+   purposes free of charge.
+
+2. RESTRICTIONS
+   Without the prior written permission of the Owners, you may not:
+   (a) copy or reproduce the Software or any part of it;
+   (b) modify, adapt, translate, or create derivative works from the Software;
+   (c) redistribute, republish, sublicense, rent, lease, or sell the Software or
+       any derivative version of it;
+   (d) remove or alter copyright, authorship, or credit notices.
+
+3. THIRD-PARTY AND CONTENT LICENSES
+   The original educational content (texts, SVG images, Lottie animations) is
+   licensed separately under CC BY-NC-ND 4.0 (see LICENSE-CONTENT.md).
+   The Vazirmatn font is licensed under the SIL Open Font License 1.1
+   (see assets/fonts/OFL.txt). Third-party packages are licensed under their own
+   terms (see THIRD_PARTY_LICENSES.md). Nothing in this license limits the rights
+   granted by those licenses.
+
+4. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   OWNERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+   ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+   WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+5. EDUCATIONAL DISCLAIMER
+   The content of this application is educational and is not a substitute for
+   advice from a physician or a qualified professional.
+
+6. TRADEMARKS
+   Names such as Milady, Pivot Point, Vidal Sassoon, Wella and L'Oreal belong to
+   their respective owners. They are mentioned only as sources and imply no
+   affiliation or endorsement.
+
+Note: This is a standard-form "All Rights Reserved" notice. A final legal review
+is the responsibility of the Owners. The Owners may replace this license with
+MIT or Apache-2.0 by explicit decision.

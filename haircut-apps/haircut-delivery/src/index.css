@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f4efe6;
+  --paper-2: #eae3d6;
+  --ink: #1b1a17;
+  --cut: #c43d2e;
+  --guide: #2f7a5b;
+  --dir: #2b5fa8;
+  --neutral: #8a8375;
+  --blueprint: #141a22;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "Vazirmatn", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(196, 61, 46, 0.05), transparent 45%),
+    radial-gradient(circle at 88% 0%, rgba(43, 95, 168, 0.05), transparent 40%);
+}
+
+.mono {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+.rule-line {
+  background-image: repeating-linear-gradient(
+    to left,
+    rgba(27, 26, 23, 0.28) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: rgba(27, 26, 23, 0.06);
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(27, 26, 23, 0.28);
+  border-radius: 999px;
+}
+
+.code-line {
+  animation: lineIn 0.35s ease both;
+}
+@keyframes lineIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .code-line {
+    animation: none;
+  }
+}
+
+/* ——— Android WebView (offline APK): safe area + no overscroll glow ——— */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+body {
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+  overscroll-behavior-y: contain;
+}
+pre,
+code,
+.mono {
+  -webkit-user-select: text;
+  user-select: text;
+}

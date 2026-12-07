@@ -1,0 +1,50 @@
+name: womenhaircut
+description: >-
+  کوتاهی مو بانوان (WomenHaircut) — آموزش آفلاین کوتاهی، بهداشت، آرایش و سلامت مو.
+  توسعه‌دهنده: mohamadrezalak — تحت نظارت تیم طراحی و توسعه laxpartem.
+  این اپلیکیشن به درخواست استاد خانم حسن پور نوشته و انجام شده است.
+version: 1.0.0+1
+publish_to: "none"
+# maintainer: mohamadrezalak (supervised by the laxpartem design & development team)
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+  flutter: ">=3.24.0"
+
+# All versions are pinned (no caret) so the GitHub agent build is reproducible.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: 2.5.1
+  hive: 2.2.3
+  hive_flutter: 1.1.0
+  path_provider: 2.1.4
+  flutter_svg: 2.0.10+1
+  lottie: 3.1.2
+  flutter_local_notifications: 17.2.2
+  timezone: 0.9.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/content/
+    - assets/images/cutting/
+    - assets/images/hygiene/
+    - assets/images/styling/
+    - assets/images/health/
+    - assets/animations/
+    - assets/fonts/OFL.txt
+  fonts:
+    - family: Vazirmatn
+      fonts:
+        - asset: assets/fonts/Vazirmatn-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Vazirmatn-Bold.ttf
+          weight: 700

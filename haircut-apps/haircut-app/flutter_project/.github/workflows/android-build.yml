@@ -1,0 +1,126 @@
+# © 2026 mohamadrezalak · laxpartem. All rights reserved.
+# WomenHaircut — see LICENSE for terms.
+#
+# Builds Debug/Release APK + AAB, signs Release when the Secrets below exist,
+# writes checksums.txt (SHA-256) and uploads everything as an artifact.
+#
+# Required Secrets (names only — NEVER commit values):
+#   ANDROID_KEYSTORE_BASE64     base64 of upload-keystore.jks
+#   ANDROID_KEYSTORE_PASSWORD   keystore password
+#   ANDROID_KEY_ALIAS           key alias (e.g. upload)
+#   ANDROID_KEY_PASSWORD        key password
+# If they are missing the build still succeeds: Release is then signed with the
+# DEBUG key and a warning is printed (not suitable for store upload).
+
+name: Android Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+env:
+  FLUTTER_VERSION: "3.24.5"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Generate android/ if missing (never overwrites lib, assets, pubspec)
+        run: |
+          if [ ! -d android ]; then
+            mkdir -p /tmp/wh_backup
+            cp -r lib assets test pubspec.yaml analysis_options.yaml /tmp/wh_backup/
+            flutter create --platforms=android --org com.laxpartem --project-name womenhaircut .
+            rm -rf lib assets test pubspec.yaml analysis_options.yaml
+            cp -r /tmp/wh_backup/lib /tmp/wh_backup/assets /tmp/wh_backup/test .
+            cp /tmp/wh_backup/pubspec.yaml /tmp/wh_backup/analysis_options.yaml .
+          fi
+          python3 tools/configure_android.py
+
+      - name: Prepare signing (only if Secrets exist)
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASS" ]; then
+            echo "$KS_B64" | base64 --decode > android/app/upload-keystore.jks
+            {
+              echo "storePassword=$KS_PASS"
+              echo "keyPassword=$KEY_PASS"
+              echo "keyAlias=$KEY_ALIAS"
+              echo "storeFile=upload-keystore.jks"
+            } > android/key.properties
+            echo "Release signing configured from Secrets."
+          else
+            echo "::warning title=Unsigned release::Signing secrets are not set. Release will be signed with the DEBUG key (not for store upload). See docs/SIGNING.md."
+          fi
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+
+      - name: Test
+        run: flutter test
+
+      - name: Build APK (debug)
+        run: flutter build apk --debug
+
+      - name: Build APK (release)
+        run: flutter build apk --release
+
+      - name: Build AAB (release)
+        run: flutter build appbundle --release
+
+      - name: Collect outputs and checksums
+        run: |
+          mkdir -p out
+          cp build/app/outputs/flutter-apk/app-debug.apk out/WomenHaircut-debug.apk
+          cp build/app/outputs/flutter-apk/app-release.apk out/WomenHaircut-release.apk
+          cp build/app/outputs/bundle/release/app-release.aab out/WomenHaircut-release.aab
+          (cd out && sha256sum WomenHaircut-* > checksums.txt)
+          cat out/checksums.txt
+
+      - name: Remove signing material from the runner
+        if: always()
+        run: rm -f android/key.properties android/app/upload-keystore.jks
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: WomenHaircut-android
+          path: out/*
+          if-no-files-found: error
+
+      - name: Attach to GitHub Release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*

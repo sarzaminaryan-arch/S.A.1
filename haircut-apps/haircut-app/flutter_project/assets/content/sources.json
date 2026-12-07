@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "notice": "نام‌های Milady، Pivot Point، Vidal Sassoon، Wella، L'Oréal، AAD، NHS، MedlinePlus و Mayo Clinic متعلق به صاحبان آن‌هاست. این نام‌ها فقط به‌عنوان منبع ذکر می‌شوند و هیچ وابستگی یا تأییدیه‌ای را القا نمی‌کنند. متن‌ها بازنویسی و خلاصه‌شده‌اند و ادعای تأیید رسمی ندارند.",
+  "sources": [
+    { "id": "milady", "name": "Milady", "title": "Milady Standard Cosmetology", "edition": null, "kind": "textbook", "note": "نسخه دقیق باید پیش از انتشار نهایی ثبت شود." },
+    { "id": "milady_barbering", "name": "Milady", "title": "Milady Standard Barbering", "edition": null, "kind": "textbook", "note": "نسخه دقیق باید پیش از انتشار نهایی ثبت شود." },
+    { "id": "pivotpoint", "name": "Pivot Point", "title": "Pivot Point Fundamentals", "edition": null, "kind": "textbook", "note": "نسخه دقیق باید پیش از انتشار نهایی ثبت شود." },
+    { "id": "sassoon", "name": "Vidal Sassoon Academy", "title": "Vidal Sassoon Academy – educational programs", "edition": null, "kind": "academy", "note": "منبع عمومی آموزشی؛ مرجع دقیق باید ثبت شود." },
+    { "id": "wella", "name": "Wella Education", "title": "Wella Education – professional education resources", "edition": null, "kind": "academy", "note": "منبع عمومی آموزشی؛ مرجع دقیق باید ثبت شود." },
+    { "id": "loreal", "name": "L'Oréal Professionnel Education", "title": "L'Oréal Professionnel Education – professional education resources", "edition": null, "kind": "academy", "note": "منبع عمومی آموزشی؛ مرجع دقیق باید ثبت شود." },
+    { "id": "aad", "name": "American Academy of Dermatology (AAD)", "title": "AAD – hair and scalp care public resources", "edition": null, "kind": "health", "note": "صفحه دقیق و تاریخ دسترسی باید ثبت شود." },
+    { "id": "nhs", "name": "NHS", "title": "NHS – hair and scalp health information", "edition": null, "kind": "health", "note": "صفحه دقیق و تاریخ دسترسی باید ثبت شود." },
+    { "id": "medlineplus", "name": "MedlinePlus (NIH)", "title": "MedlinePlus – hair care and hair loss topics", "edition": null, "kind": "health", "note": "صفحه دقیق و تاریخ دسترسی باید ثبت شود." },
+    { "id": "mayo", "name": "Mayo Clinic", "title": "Mayo Clinic – hair and scalp patient information", "edition": null, "kind": "health", "note": "صفحه دقیق و تاریخ دسترسی باید ثبت شود." }
+  ]
+}

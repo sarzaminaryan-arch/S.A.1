@@ -1,0 +1,22 @@
+/* © 2026 mohamadrezalak · laxpartem. All rights reserved.
+   Safe-area + responsive tweaks for the Android WebView build (notch/gesture bar). */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+body {
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+}
+/* The app is a phone-sized shell; on tablets/landscape never exceed a readable width. */
+@media (min-width: 1024px) {
+  #root {
+    max-width: 520px;
+    margin-inline: auto;
+  }
+}
+/* Keep tap targets >= 44px inside the scroll area as well. */
+.scroll-area button,
+.scroll-area a {
+  touch-action: manipulation;
+}

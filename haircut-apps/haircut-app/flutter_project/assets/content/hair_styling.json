@@ -1,0 +1,172 @@
+{
+  "branch": {
+    "id": "styling",
+    "title": "آرایش و استایلینگ مو",
+    "subtitle": "سشوار، اتو، فر و مدل‌های روزانه و مجلسی",
+    "accent": "#7B1FA2",
+    "section_summary": [
+      "جهت جریان هوا و حرکت برس، شکل نهایی مو را تعیین می‌کند.",
+      "دمای اتو را بر اساس نوع و ضخامت مو تنظیم کنید.",
+      "محافظ حرارتی را پیش از هر ابزار داغ فراموش نکنید.",
+      "با تمرین، استایل‌ها هر بار دقیق‌تر می‌شوند."
+    ]
+  },
+  "subcategories": [
+    {
+      "id": "styling_tools",
+      "title": "ابزار و محصولات",
+      "description": "سشوار، اتو، فرکننده و محصولات حالت‌دهنده",
+      "section_summary": [
+        "ابزار مناسب، نتیجه بهتر و آسیب کمتر می‌دهد.",
+        "محصولات حالت‌دهنده را کم و تدریجی مصرف کنید."
+      ],
+      "steps": [
+        {
+          "id": "s_overview",
+          "title": "آشنایی با ابزار استایلینگ",
+          "text_raw": "سشوار، {{term:flat_iron}}، فرکننده و برس حرارتی ابزار اصلی استایل هستند. اسپری، ژل و لوسیون برای ثبات و حالت‌دهی به کار می‌روند. هر ابزار را مطابق دستور سازنده استفاده کنید. متن این مرحله پیش‌نویس است.",
+          "level": "مبتدی",
+          "duration_sec": 150,
+          "media": { "scene": "tools", "svg": "assets/images/styling/overview.svg", "lottie": "assets/animations/scissors_angle.json" },
+          "angles": [],
+          "tags": ["ابزار"],
+          "terms": ["flat_iron"],
+          "key_points": [
+            "هر ابزار کاربرد مشخص دارد.",
+            "دستور سازنده را مطالعه کنید.",
+            "محصول را کم‌کم مصرف کنید."
+          ],
+          "sources": [{ "id": "milady", "edition": null }],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "styling_techniques",
+      "title": "تکنیک‌ها",
+      "description": "سشوارکشی، اتوکشی و فر",
+      "section_summary": [
+        "زاویه نازل و جهت برس، صافی و حجم مو را تنظیم می‌کند.",
+        "دمای اتو را با نوع مو هماهنگ کنید.",
+        "در هر بخش فقط یک بار از ابزار داغ عبور کنید."
+      ],
+      "steps": [
+        {
+          "id": "s_blowdry",
+          "title": "سشوارکشی و جهت جریان هوا",
+          "text_raw": "در {{term:blow_dry}}، جهت هوا را از ریشه به سمت انتهای مو هدایت کنید. این جهت، {{term:cuticle}} را می‌خواباند و براقی بیشتری می‌دهد. از {{term:nozzle}} استفاده کنید تا هوا متمرکز شود. مو را بخش‌بندی کنید و با برس، هر بخش را آرام بکشید. بیایید با بخش پشت سر شروع کنیم و تا جلو ادامه دهیم. حرارت را روی سطح متوسط نگه دارید.",
+          "level": "مبتدی",
+          "duration_sec": 280,
+          "media": { "scene": "dryer", "svg": "assets/images/styling/blow_dry.svg", "lottie": "assets/animations/scissors_angle.json" },
+          "angles": [45],
+          "tags": ["سشوار", "برس"],
+          "terms": ["blow_dry", "cuticle", "nozzle"],
+          "key_points": [
+            "جهت هوا از ریشه به انتها باشد.",
+            "نازل، جریان هوا را متمرکز می‌کند.",
+            "مو را بخش‌بندی و بخش‌به‌بخش خشک کنید.",
+            "حرارت متوسط، آسیب را کمتر می‌کند."
+          ],
+          "sources": [{ "id": "milady", "edition": null }, { "id": "wella", "edition": null }, { "id": "loreal", "edition": null }],
+          "status": "ready"
+        },
+        {
+          "id": "s_flatiron",
+          "title": "اتوکشی و دما",
+          "text_raw": "دما را بر اساس نوع مو تنظیم کنید: موی نازک و رنگ‌شده دمای پایین‌تر و موی ضخیم دمای بالاتر اما همچنان محتاطانه نیاز دارد. {{term:flat_iron}} را روی بخش‌های نازک مو و با یک حرکت نرم عبور دهید. روی یک نقطه توقف نکنید. پیش از اتو، {{term:heat_protectant}} بزنید و بگذارید مو خشک شود؛ اتو روی موی خیس آسیب‌زاست. مراقب پوست و گوش هم باشید.",
+          "level": "مبتدی",
+          "duration_sec": 260,
+          "media": { "scene": "heat", "svg": "assets/images/styling/flat_iron.svg", "lottie": "assets/animations/scissors_angle.json" },
+          "angles": [],
+          "tags": ["اتو", "دما"],
+          "terms": ["flat_iron", "heat_protectant"],
+          "key_points": [
+            "دما را با نوع و وضعیت مو هماهنگ کنید.",
+            "اتو را روی موی کاملاً خشک استفاده کنید.",
+            "روی یک نقطه توقف نکنید.",
+            "محافظ حرارتی را پیش از اتو بزنید."
+          ],
+          "sources": [{ "id": "aad", "edition": null }, { "id": "wella", "edition": null }, { "id": "loreal", "edition": null }],
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "id": "styling_protection",
+      "title": "نکات حفاظتی",
+      "description": "محافظ حرارتی و انتخاب محصول",
+      "section_summary": [
+        "محافظ حرارتی آسیب را کم می‌کند، اما حذف نمی‌کند.",
+        "محصول کم‌آسیب و به‌اندازه مصرف کنید."
+      ],
+      "steps": [
+        {
+          "id": "s_protect",
+          "title": "محافظ حرارتی و کاهش آسیب",
+          "text_raw": "{{term:heat_protectant}} لایه‌ای روی مو می‌سازد و انتقال گرما را کمتر می‌کند. روی موی نیمه‌مرطوب یا خشک و به‌صورت یکنواخت بزنید. بیش از اندازه مصرف نکنید، چون مو سنگین می‌شود. محصول را بر اساس نوع مو و دستور سازنده انتخاب کنید. حتی با محافظ، تعداد دفعات استفاده از ابزار داغ را محدود نگه دارید.",
+          "level": "مبتدی",
+          "duration_sec": 180,
+          "media": { "scene": "heat", "svg": "assets/images/styling/protectant.svg", "lottie": "assets/animations/scissors_angle.json" },
+          "angles": [],
+          "tags": ["محافظ", "حرارت"],
+          "terms": ["heat_protectant"],
+          "key_points": [
+            "محافظ حرارتی را یکنواخت و کم‌مقدار بزنید.",
+            "محصول را بر اساس نوع مو انتخاب کنید.",
+            "محافظ، آسیب را کم می‌کند اما حذف نمی‌کند.",
+            "تعداد دفعات استفاده از گرما را محدود کنید."
+          ],
+          "sources": [{ "id": "aad", "edition": null }, { "id": "loreal", "edition": null }],
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "id": "styling_models",
+      "title": "مدل‌ها",
+      "description": "روزانه، مجلسی، بافت و شینیون",
+      "section_summary": [
+        "مدل‌های ساده را اول تمرین کنید و بعد به مجلسی بروید.",
+        "ثبات مدل به بخش‌بندی و گیره‌های مناسب بستگی دارد."
+      ],
+      "steps": [
+        {
+          "id": "s_braid",
+          "title": "بافت مو",
+          "text_raw": "برای {{term:braid}} ساده، مو را به سه رشته مساوی تقسیم کنید و رشته‌ها را به‌نوبت روی هم قرار دهید. کشش یکنواخت باشد تا بافت مرتب بماند. این بخش در انتظار بازبینی متخصص است.",
+          "level": "مبتدی",
+          "duration_sec": 200,
+          "media": { "scene": "sectioning", "svg": "assets/images/styling/braid.svg", "lottie": "assets/animations/scissors_angle.json" },
+          "angles": [],
+          "tags": ["بافت"],
+          "terms": ["braid"],
+          "key_points": [
+            "مو را به سه رشته مساوی تقسیم کنید.",
+            "رشته‌ها را با کشش یکنواخت روی هم بگذارید.",
+            "انتها را با کش نرم ببندید."
+          ],
+          "sources": [{ "id": "milady", "edition": null }],
+          "status": "needs_review"
+        },
+        {
+          "id": "s_chignon",
+          "title": "شینیون ساده",
+          "text_raw": "{{term:chignon}} ساده با جمع‌کردن مو در پشت سر، تاب‌دادن و ثابت‌کردن با گیره ساخته می‌شود. این مرحله پیش‌نویس است.",
+          "level": "حرفه‌ای",
+          "duration_sec": 240,
+          "media": { "scene": "sectioning", "svg": "assets/images/styling/chignon.svg", "lottie": "assets/animations/scissors_angle.json" },
+          "angles": [],
+          "tags": ["شینیون"],
+          "terms": ["chignon"],
+          "key_points": [
+            "مو را در پشت سر جمع کنید.",
+            "رشته را تاب بدهید و دور خودش بچرخانید.",
+            "با گیره‌های مناسب ثابت کنید."
+          ],
+          "sources": [{ "id": "milady", "edition": null }],
+          "status": "draft"
+        }
+      ]
+    }
+  ]
+}

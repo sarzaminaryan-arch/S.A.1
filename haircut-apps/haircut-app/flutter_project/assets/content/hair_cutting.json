@@ -1,0 +1,305 @@
+{
+  "branch": {
+    "id": "cutting",
+    "title": "کوتاهی مو",
+    "subtitle": "از ابزار و زاویه تا مدل‌های کلاسیک",
+    "accent": "#C2185B",
+    "section_summary": [
+      "پیش از هر برش، مو را {{term:sectioning}} کنید.",
+      "قیچی را همیشه با همان زاویه‌ای که تمرین کردیم نگه دارید.",
+      "اگر نامتقارن شد، عجله نکنید؛ از سمت مقابل کم‌کم اصلاح کنید.",
+      "مسیر درستی را شروع کرده‌اید؛ ادامه دهید."
+    ]
+  },
+  "subcategories": [
+    {
+      "id": "cutting_basics",
+      "title": "مراحل مقدماتی",
+      "description": "ابزار، نحوه گرفتن قیچی و نکات ایمنی",
+      "section_summary": [
+        "ابزار تمیز و تیز، پایه هر برش دقیق است.",
+        "قیچی را با نوک رو به پایین جابه‌جا کنید.",
+        "ایستادن متعادل جلوی کمردرد و برش نامنظم را می‌گیرد."
+      ],
+      "steps": [
+        {
+          "id": "c_tools",
+          "title": "ابزار کوتاهی مو",
+          "text_raw": "سلام هنرجوی عزیز؛ در این مرحله همراه شما هستم. {{term:shears}} باید تیز و سبک باشد و تیغه‌هایش دقیق روی هم بنشینند. {{term:comb}} با دندانه‌های ریز و درشت برای جداسازی و کنترل مو لازم است. {{term:clip}} بخش‌های جداشده را ثابت نگه می‌دارد. {{term:thinning_shears}} فقط برای کم‌کردن حجم و نرم‌کردن خط برش کاربرد دارد. ابزار تیز را همیشه با نوک رو به پایین جابه‌جا کنید؛ این نکته ایمنی را حتماً یادآوری می‌کنم.",
+          "level": "مبتدی",
+          "duration_sec": 180,
+          "media": { "scene": "tools", "svg": "assets/images/cutting/tools.svg", "lottie": "assets/animations/scissors_angle.json" },
+          "angles": [],
+          "tags": ["ابزار", "ایمنی"],
+          "terms": ["shears", "comb", "clip", "thinning_shears"],
+          "key_points": [
+            "قیچی کوتاهی را فقط برای برش مو نگه دارید.",
+            "شانه و گیره، دو دست کمکی برش دقیق هستند.",
+            "قیچی پیرایش جایگزین قیچی اصلی نیست.",
+            "ابزار تیز را با نوک رو به پایین جابه‌جا کنید."
+          ],
+          "sources": [{ "id": "milady", "edition": null }, { "id": "pivotpoint", "edition": null }],
+          "status": "ready"
+        },
+        {
+          "id": "c_grip",
+          "title": "نحوه گرفتن قیچی و ایستادن",
+          "text_raw": "انگشت حلقه در حلقه ثابت قیچی قرار می‌گیرد و شست در حلقه متحرک؛ انگشت کوچک می‌تواند تکیه‌گاه باشد. فقط شست حرکت می‌کند و تیغه ثابت می‌ماند. پاها به اندازه عرض شانه باز باشند و وزن بدن روی هر دو پا بماند. آرنج را کمی نزدیک بدن نگه دارید تا مچ خسته نشود. اگر دفعه اول دست کمی لرزید، نگران نباشید؛ تمرین کم‌کم دست را ورزیده می‌کند.",
+          "level": "مبتدی",
+          "duration_sec": 200,
+          "media": { "scene": "angle", "svg": "assets/images/cutting/grip.svg", "lottie": "assets/animations/scissors_angle.json" },
+          "angles": [45],
+          "tags": ["قیچی", "ایستادن"],
+          "terms": ["shears"],
+          "key_points": [
+            "شست حرکت می‌کند و تیغه دیگر ثابت می‌ماند.",
+            "پاها هم‌عرض شانه و وزن بدن متعادل باشد.",
+            "آرنج نزدیک بدن، مچ آزاد و راحت.",
+            "تمرین منظم، لرزش دست را کم می‌کند."
+          ],
+          "sources": [{ "id": "milady", "edition": null }, { "id": "pivotpoint", "edition": null }],
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "id": "cutting_techniques",
+      "title": "تکنیک‌های پایه",
+      "description": "بخش‌بندی، زاویه قیچی، بالابردن و جهت‌دهی",
+      "section_summary": [
+        "بخش‌بندی منظم، نقشه راه برش است.",
+        "زاویه قیچی و بالابردن مو، شکل نهایی را تعیین می‌کنند.",
+        "با خط راهنمای ثابت، طول‌ها یکدست می‌مانند."
+      ],
+      "steps": [
+        {
+          "id": "c_sectioning",
+          "title": "بخش‌بندی مو",
+          "text_raw": "بیایید مو را به چهار بخش تقسیم کنیم و از ناحیه پشت سر شروع کنیم. {{term:sectioning}} با یک خط عمودی از پیشانی تا گردن و یک خط افقی از گوش تا گوش انجام می‌شود. هر بخش را با {{term:clip}} ثابت کنید. خطوط راهنما را مرتب و بدون پیچ‌خوردگی بکشید. هر بار فقط یک بخش باز باشد تا کنترل از دست نرود. با این روش، تقارن راحت‌تر حفظ می‌شود.",
+          "level": "مبتدی",
+          "duration_sec": 240,
+          "media": { "scene": "sectioning", "svg": "assets/images/cutting/sectioning.svg", "lottie": "assets/animations/scissors_angle.json" },
+          "angles": [90],
+          "tags": ["بخش‌بندی", "پایه"],
+          "terms": ["sectioning", "clip"],
+          "key_points": [
+            "مو را به چهار بخش مساوی تقسیم کنید.",
+            "از پشت سر شروع کنید و هر بار یک بخش را باز کنید.",
+            "خطوط تقسیم باید صاف و تمیز باشند.",
+            "بخش‌بندی دقیق، تقارن را آسان‌تر می‌کند."
+          ],
+          "sources": [{ "id": "milady", "edition": null }, { "id": "pivotpoint", "edition": null }, { "id": "sassoon", "edition": null }],
+          "status": "ready"
+        },
+        {
+          "id": "c_angle",
+          "title": "زاویه قیچی",
+          "text_raw": "زاویه قیچی نسبت به خط افق، جهت {{term:cutting_line}} را مشخص می‌کند. زاویه 0 درجه خط صاف می‌دهد، زاویه 45 درجه خط مورب ملایم، زاویه 90 درجه برش عمودی و زاویه 135 درجه مورب تند. قیچی را با زاویه 45 درجه نسبت به خط افق نگه دارید. این زاویه را همیشه توصیه می‌کنم. برای تمرین، از زاویه‌سنج درون برنامه کمک بگیرید.",
+          "level": "مبتدی",
+          "duration_sec": 280,
+          "media": { "scene": "angle", "svg": "assets/images/cutting/angle.svg", "lottie": "assets/animations/scissors_angle.json" },
+          "angles": [0, 45, 90, 135],
+          "tags": ["زاویه", "قیچی"],
+          "terms": ["cutting_line"],
+          "key_points": [
+            "زاویه 0 درجه خط برش صاف می‌دهد.",
+            "زاویه 45 درجه مورب ملایم می‌سازد.",
+            "زاویه 90 درجه برای برش عمودی است.",
+            "زاویه‌سنج برنامه برای تمرین روزانه کمک می‌کند."
+          ],
+          "sources": [{ "id": "milady", "edition": null }, { "id": "pivotpoint", "edition": null }],
+          "status": "ready"
+        },
+        {
+          "id": "c_elevation",
+          "title": "بالابردن مو",
+          "text_raw": "{{term:elevation}} یعنی زاویه‌ای که رشته مو هنگام برش از سر فاصله می‌گیرد. با 0 درجه موها روی هم می‌افتند و وزن می‌ماند. با 90 درجه موها عمود بر سر بالا می‌آیند و لایه ایجاد می‌شود. {{term:guide}} را روی همین زاویه بگیرید و بقیه رشته‌ها را با آن هماهنگ کنید. شانه را بعد از هر بخش تمیز کنید. اگر زاویه ثابت نماند، نگران نباشید؛ دوباره از خط راهنما شروع کنید.",
+          "level": "مبتدی",
+          "duration_sec": 260,
+          "media": { "scene": "elevation", "svg": "assets/images/cutting/elevation.svg", "lottie": "assets/animations/scissors_angle.json" },
+          "angles": [0, 45, 90],
+          "tags": ["بالابردن", "پایه"],
+          "terms": ["elevation", "guide"],
+          "key_points": [
+            "بالابردن کم، وزن را حفظ می‌کند.",
+            "بالابردن زیاد، لایه و سبکی می‌سازد.",
+            "خط راهنما معیار همه رشته‌های بعدی است.",
+            "اگر زاویه به هم خورد، دوباره از خط راهنما شروع کنید."
+          ],
+          "sources": [{ "id": "milady", "edition": null }, { "id": "pivotpoint", "edition": null }, { "id": "wella", "edition": null }],
+          "status": "ready"
+        },
+        {
+          "id": "c_overdirection",
+          "title": "جهت‌دهی مخالف",
+          "text_raw": "در {{term:over_direction}}، رشته‌ها به سمتی کشیده می‌شوند که از محل برش دور است. نتیجه، طول‌های تدریجی و بلندتر شدن مو به آن سمت است. این تکنیک در مدل‌های لایه‌دار و باب‌های مایل کاربرد دارد. پیش از تمرین روی مدل واقعی، آن را روی مانکن امتحان کنید.",
+          "level": "حرفه‌ای",
+          "duration_sec": 240,
+          "media": { "scene": "overdirection", "svg": "assets/images/cutting/overdirection.svg", "lottie": "assets/animations/scissors_angle.json" },
+          "angles": [45],
+          "tags": ["جهت‌دهی"],
+          "terms": ["over_direction"],
+          "key_points": [
+            "رشته‌ها به سمت دور از محل برش کشیده می‌شوند.",
+            "هرچه کشش بیشتر باشد، اختلاف طول بیشتر می‌شود.",
+            "ابتدا روی مانکن تمرین کنید."
+          ],
+          "sources": [{ "id": "milady", "edition": null }, { "id": "pivotpoint", "edition": null }],
+          "status": "needs_review"
+        }
+      ]
+    },
+    {
+      "id": "cutting_models",
+      "title": "مدل‌های کوتاهی",
+      "description": "یک‌طول، لایه‌بندی، پلکانی و باب",
+      "section_summary": [
+        "هر مدل با یک فرم پایه شروع می‌شود: خط صاف، لایه یا پله.",
+        "مدل‌ها را می‌توان ترکیب کرد، اما ترتیب مراحل مهم است.",
+        "پیش از برش نهایی، تقارن را در دو سمت بسنجید."
+      ],
+      "steps": [
+        {
+          "id": "c_onelength",
+          "title": "مدل یک‌طول",
+          "text_raw": "{{term:one_length}} ساده‌ترین مدل برای شروع است. مو را بخش‌بندی کنید و از مرکز پشت گردن یک {{term:guide}} بگیرید. بقیه رشته‌ها را با همان طول و در زاویه 0 درجه کوتاه کنید. بین هر بخش، خط برش را با شانه کنترل کنید. پایان کار با بررسی از روبرو و نیمرخ کامل می‌شود. اگر طول‌ها کمی متفاوت شد، با یک دور بررسی دوباره آن را اصلاح کنید.",
+          "level": "مبتدی",
+          "duration_sec": 300,
+          "media": { "scene": "profile_onelength", "svg": "assets/images/cutting/one_length.svg", "lottie": "assets/animations/scissors_angle.json" },
+          "angles": [0],
+          "tags": ["یک‌طول", "مدل"],
+          "terms": ["one_length", "guide"],
+          "key_points": [
+            "از یک خط راهنمای ثابت در پشت گردن شروع کنید.",
+            "همه رشته‌ها با زاویه 0 درجه کوتاه می‌شوند.",
+            "خط برش را از روبرو و نیمرخ بررسی کنید.",
+            "ساده‌ترین مدل، بهترین نقطه شروع است."
+          ],
+          "sources": [{ "id": "milady", "edition": null }, { "id": "pivotpoint", "edition": null }, { "id": "sassoon", "edition": null }],
+          "status": "ready"
+        },
+        {
+          "id": "c_layering",
+          "title": "مدل لایه‌بندی",
+          "text_raw": "{{term:layering}} با بالابردن مو به‌صورت یکنواخت انجام می‌شود. هر رشته با زاویه 90 درجه از سر بالا می‌آید و به طول خط راهنما کوتاه می‌شود. لایه‌های بالاتر کوتاه‌تر و لایه‌های پایین‌تر بلندتر می‌شوند. این کار به مو حجم و حرکت می‌دهد. در پایان، مو را شانه کنید و انتها را بررسی کنید. اگر یک لایه بیش از حد کوتاه شد، دلسرد نشوید؛ تجربه همین‌طور شکل می‌گیرد.",
+          "level": "مبتدی",
+          "duration_sec": 330,
+          "media": { "scene": "profile_layered", "svg": "assets/images/cutting/layering.svg", "lottie": "assets/animations/scissors_angle.json" },
+          "angles": [90],
+          "tags": ["لایه", "مدل"],
+          "terms": ["layering", "elevation"],
+          "key_points": [
+            "رشته‌ها با زاویه 90 درجه بالا گرفته می‌شوند.",
+            "لایه‌های بالا کوتاه‌تر از لایه‌های پایین‌اند.",
+            "این مدل حجم و حرکت ایجاد می‌کند.",
+            "طول هر لایه را قبل از برش دوباره بسنجید."
+          ],
+          "sources": [{ "id": "milady", "edition": null }, { "id": "pivotpoint", "edition": null }, { "id": "wella", "edition": null }],
+          "status": "ready"
+        },
+        {
+          "id": "c_graduation",
+          "title": "مدل پلکانی",
+          "text_raw": "{{term:graduation}} با زاویه 45 درجه و برش‌های تدریجی شکل می‌گیرد. طول‌ها از پایین به بالا کوتاه می‌شوند و وزن در پشت سر جمع می‌شود. این مدل فرم گرد و مرتبی دارد و برای باب‌ها کاربرد دارد.",
+          "level": "حرفه‌ای",
+          "duration_sec": 300,
+          "media": { "scene": "profile_graduated", "svg": "assets/images/cutting/graduation.svg", "lottie": "assets/animations/scissors_angle.json" },
+          "angles": [45],
+          "tags": ["پلکانی", "مدل"],
+          "terms": ["graduation"],
+          "key_points": [
+            "زاویه 45 درجه، فرم پلکانی را می‌سازد.",
+            "وزن مو در پشت سر جمع می‌شود.",
+            "هر پله را پیش از ادامه بررسی کنید."
+          ],
+          "sources": [{ "id": "milady", "edition": null }, { "id": "pivotpoint", "edition": null }],
+          "status": "needs_review"
+        },
+        {
+          "id": "c_classic_bob",
+          "title": "باب کلاسیک",
+          "text_raw": "{{term:classic_bob}} خط برش صاف در حدود چانه دارد. مو را بخش‌بندی کنید، از پشت گردن شروع کنید و رو به جلو پیش بروید. طول هر دو سمت را در هر مرحله مقایسه کنید.",
+          "level": "حرفه‌ای",
+          "duration_sec": 360,
+          "media": { "scene": "profile_bob", "svg": "assets/images/cutting/classic_bob.svg", "lottie": "assets/animations/scissors_angle.json" },
+          "angles": [0, 45],
+          "tags": ["باب", "مدل"],
+          "terms": ["classic_bob", "sectioning"],
+          "key_points": [
+            "خط برش در حدود چانه و صاف است.",
+            "از پشت گردن شروع کنید.",
+            "طول دو سمت را مرتب مقایسه کنید."
+          ],
+          "sources": [{ "id": "milady", "edition": null }, { "id": "sassoon", "edition": null }],
+          "status": "needs_review"
+        },
+        {
+          "id": "c_short_bob",
+          "title": "باب کوتاه",
+          "text_raw": "{{term:short_bob}} طولی بالاتر از چانه دارد و حالت جمع‌تری نشان می‌دهد. پشت گردن با زاویه بیشتر و وزن بیشتر کار می‌شود. متن این مرحله پیش‌نویس است و نیاز به بازبینی دارد.",
+          "level": "حرفه‌ای",
+          "duration_sec": 360,
+          "media": { "scene": "profile_bob", "svg": "assets/images/cutting/short_bob.svg", "lottie": "assets/animations/scissors_angle.json" },
+          "angles": [45],
+          "tags": ["باب کوتاه"],
+          "terms": ["short_bob"],
+          "key_points": [
+            "طول این مدل بالاتر از چانه است.",
+            "وزن در پشت گردن جمع می‌شود.",
+            "برای شروع، از باب کلاسیک تمرین کنید."
+          ],
+          "sources": [{ "id": "pivotpoint", "edition": null }],
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "id": "cutting_fixes",
+      "title": "ترفندها و رفع اشکال",
+      "description": "اصلاح نامتقارنی و جلوگیری از موخوره",
+      "section_summary": [
+        "اصلاح با صبر و در چند مرحله کوچک انجام می‌شود.",
+        "کوتاهی منظم، موخوره را کاهش می‌دهد.",
+        "پیش از اصلاح، هر دو سمت را از روبرو بسنجید."
+      ],
+      "steps": [
+        {
+          "id": "c_fix_asymmetry",
+          "title": "اصلاح نامتقارنی",
+          "text_raw": "برای بررسی {{term:symmetry}}، مو را صاف شانه کنید و از روبرو نگاه کنید. سمتی را که بلندتر است کم‌کم کوتاه کنید و هر بار فقط کمی بردارید. برش دوباره را در حالت خشک بررسی کنید.",
+          "level": "حرفه‌ای",
+          "duration_sec": 200,
+          "media": { "scene": "profile_onelength", "svg": "assets/images/cutting/asymmetry.svg", "lottie": "assets/animations/scissors_angle.json" },
+          "angles": [0],
+          "tags": ["اصلاح"],
+          "terms": ["symmetry", "dry_cutting"],
+          "key_points": [
+            "پیش از اصلاح، مو را صاف شانه کنید.",
+            "سمت بلندتر را کم‌کم کوتاه کنید.",
+            "نتیجه را در حالت خشک بررسی کنید."
+          ],
+          "sources": [{ "id": "milady", "edition": null }],
+          "status": "needs_review"
+        },
+        {
+          "id": "c_split_ends",
+          "title": "جلوگیری از موخوره",
+          "text_raw": "{{term:split_ends}} در اثر گرما، کشش و خشکی ایجاد می‌شود. کوتاهی منظم انتهای مو و کاهش ابزار حرارتی به پیشگیری کمک می‌کند. این بخش پیش‌نویس است.",
+          "level": "مبتدی",
+          "duration_sec": 150,
+          "media": { "scene": "structure", "svg": "assets/images/cutting/split_ends.svg", "lottie": "assets/animations/scissors_angle.json" },
+          "angles": [],
+          "tags": ["موخوره"],
+          "terms": ["split_ends"],
+          "key_points": [
+            "کوتاهی منظم انتهای مو را سالم نگه می‌دارد.",
+            "گرما و کشش زیاد را کم کنید.",
+            "شانه‌کردن ملایم، فشار روی انتهای مو را کم می‌کند."
+          ],
+          "sources": [{ "id": "aad", "edition": null }],
+          "status": "draft"
+        }
+      ]
+    }
+  ]
+}
