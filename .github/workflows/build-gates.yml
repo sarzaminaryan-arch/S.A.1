@@ -113,7 +113,10 @@ jobs:
           run_shown no-array-cast            python3 tools/live-site/test_no_array_cast.py
           run_shown no-array-cast-selftest   python3 tools/live-site/test_no_array_cast_selftest.py
           run_shown relation-html            python3 tools/live-site/test_relation_html.py
-          run_shown render-contract-fixture    python3 tools/live-site/render_contract_fixture.py --all
+          run_shown render-contract-fanout     python3 tools/live-site/test_render_fanout.py
+          # 480 renders in parallel (jobs=4): was ~2m42s sequential, which pushed this
+          # check past the owner's three-minute waiting ceiling ([BUG-20261208-03]).
+          run_shown render-contract-fixture    python3 tools/live-site/render_contract_fixture.py --all --jobs 4
 
       - name: Featured-image fallback card (v2.22.144)
         run: php wp-content/themes/sarzaminaryan-child/tests/test-fallback-card.php

@@ -1,5 +1,16 @@
 # ثبت باگ‌ها و راه‌حل‌ها (Bugs & Root Causes)
 
+[BUG-20261208-03] گام «Reciprocal county link counts» با ۴۸۰ رندر سریالِ PHP ‏۲m۴۲s طول می‌کشید و کل چک را از سقف سه‌دقیقه‌ای رد می‌کرد
+
+· وضعیت: **رفع شد**
+· علائم: زمان‌سنجی گام‌های jobِ `Persian lint + county template + photo rules` در اجرای `47987510263`: تنها گام سنگین، «Reciprocal county link counts and rendered destination checks» با **04:34:19→04:37:01 = ۲m۴۲s**؛ بقیهٔ گام‌ها ۰–۶ ثانیه. نتیجه: هیچ انتظاری برای PR نمی‌توانست زیر سه دقیقه بماند (`wait_run.py` روی بودجهٔ ۱۵۰s تمام شد).
+· علت ریشه‌ای: `tools/live-site/render_contract_fixture.py` برای هر صفحه یک `php render.php <id> <kind> <slug>` جدا و **یکی‌پس‌از‌دیگری** اجرا می‌کرد (۴۸۰+ صفحه) در حالی که رندرها کاملاً مستقل و فقط‌خواندنی‌اند.
+· راه‌حل: تابع `render_all(php, wp, pages, jobs=4)` با `ThreadPoolExecutor` + پرچم `--jobs`/`SA_RENDER_JOBS`؛ ترتیب و بایت‌های خروجی و **همهٔ همان assertionها** حفظ شدند (یا=۴۸ با پشتیبان). یک retry روی خطای موقت قفل SQLite. تست: `tools/live-site/test_render_fanout.py` (برابری سری/موازی، سرعت، انتشار خطا، کران jobs) در همان گام Build gates.
+· فایل/خط درگیر: `tools/live-site/render_contract_fixture.py`، `tools/live-site/test_render_fanout.py`، `.github/workflows/build-gates.yml`
+· تاریخ: ۲۰۲۶-۱۲-۰۸
+
+---
+
 [BUG-20261208-02] یک `- name:` بدون گیومه در `build-gates.yml` کل گردش‌کار را نامعتبر کرد؛ run با صفر job شکست خورد و خودِ گیت نتوانست خرابی‌اش را گزارش کند
 
 · وضعیت: **رفع شد + گارد مستقل افزوده شد**
