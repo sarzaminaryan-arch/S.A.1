@@ -1,0 +1,19 @@
+[
+ {
+  "id": 355,
+  "slug": "buin-zahra",
+  "words_after": 1796,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

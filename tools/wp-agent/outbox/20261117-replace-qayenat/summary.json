@@ -1,0 +1,19 @@
+[
+ {
+  "id": 243,
+  "slug": "qayenat",
+  "words_after": 1611,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

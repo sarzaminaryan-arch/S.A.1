@@ -2,14 +2,16 @@
  {
   "id": 487,
   "slug": "aqqala",
-  "words_after": 1368,
+  "words_after": 1428,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food"
   ],
   "ok": true,
   "fa_lint": []

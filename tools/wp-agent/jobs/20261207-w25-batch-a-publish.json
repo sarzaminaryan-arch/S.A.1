@@ -1,0 +1,65 @@
+{
+  "note": "موج بیست‌وپنجم — دستهٔ الف (۴ شهرستان: آق‌قلا، نقده، گچساران، کلاله). انتشار مستقیم مسیر یکم؛ بازآزمایی ۵ نوبته. شش شهرستان دیگر منتشر نمی‌شوند تا تداخل جملات بالای ۴ برطرف شود.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 487,
+      "expected_slug": "aqqala",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-aqqala/aqqala-487.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-aqqala/aqqala-487.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وپنجم (دستهٔ الف، ۴ شهرستان بدون تداخل بالای ۴): جایگزینی متن با الگوی نسخهٔ ۳ و منابع بازبینی‌شده",
+      "excerpt": "آق‌قلا شهری در <a href=\"/province/golestan/\" target=\"_self\">استان گلستان</a> است که کنار گرگان‌رود قرار دارد. بر پایهٔ معرفی دوراچی، شهر در "
+    },
+    {
+      "cmd": "update",
+      "id": 139,
+      "expected_slug": "naqadeh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-naqadeh/naqadeh-139.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-naqadeh/naqadeh-139.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وپنجم (دستهٔ الف، ۴ شهرستان بدون تداخل بالای ۴): جایگزینی متن با الگوی نسخهٔ ۳ و منابع بازبینی‌شده",
+      "excerpt": "نقده شهرستانی در جنوب <a href=\"/province/west-azerbaijan/\" target=\"_self\">استان آذربایجان غربی</a> است. معرفی گردشگری ایران‌گردش، شهر را حدو"
+    },
+    {
+      "cmd": "update",
+      "id": 432,
+      "expected_slug": "gachsaran",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-gachsaran/gachsaran-432.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-gachsaran/gachsaran-432.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وپنجم (دستهٔ الف، ۴ شهرستان بدون تداخل بالای ۴): جایگزینی متن با الگوی نسخهٔ ۳ و منابع بازبینی‌شده",
+      "excerpt": "گچساران شهرستانی در <a href=\"/province/kohgiluyeh-boyer-ahmad/\" target=\"_self\">استان کهگیلویه و بویراحمد</a> است و بر پایهٔ سرشماری ۱۳۹۵، ۱۲"
+    },
+    {
+      "cmd": "update",
+      "id": 446,
+      "expected_slug": "kalaleh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-kalaleh/kalaleh-446.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-kalaleh/kalaleh-446.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج بیست‌وپنجم (دستهٔ الف، ۴ شهرستان بدون تداخل بالای ۴): جایگزینی متن با الگوی نسخهٔ ۳ و منابع بازبینی‌شده",
+      "excerpt": "کلاله شهرستانی در <a href=\"/province/golestan/\" target=\"_self\">استان گلستان</a> است و بر پایهٔ سرشماری ۱۳۹۵، ۱۱۷٬۳۱۹ نفر در آن زندگی می‌کرده"
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/aqqala/",
+        "/city/naqadeh/",
+        "/city/gachsaran/",
+        "/city/kalaleh/"
+      ]
+    }
+  ]
+}

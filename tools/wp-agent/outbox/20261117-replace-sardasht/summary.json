@@ -1,0 +1,19 @@
+[
+ {
+  "id": 134,
+  "slug": "sardasht",
+  "words_after": 1388,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

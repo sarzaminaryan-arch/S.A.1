@@ -1,0 +1,19 @@
+[
+ {
+  "id": 330,
+  "slug": "firuzabad",
+  "words_after": 1416,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

@@ -1,0 +1,19 @@
+[
+ {
+  "id": 432,
+  "slug": "gachsaran",
+  "words_after": 1591,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
