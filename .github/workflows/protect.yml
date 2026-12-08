@@ -25,6 +25,19 @@ jobs:
         with:
           fetch-depth: 0
 
+      # گاردِ YAML گردش‌کارها ([BUG-20261208-02]): اگر build-gates.yml نامعتبر شود، خودِ
+      # Build gates هرگز اجرا نمی‌شود و نمی‌تواند خرابی خودش را بگیرد؛ پس این چک در همین
+      # گردش‌کار مستقل اجرا می‌شود که روی هر PR فعال است.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PyYAML for the workflow guard
+        run: python3 -m pip install --quiet pyyaml
+
+      - name: 'Workflow files are valid YAML (a broken gate cannot guard itself)'
+        run: python3 tools/wp-agent/check_workflows_yaml.py
+
       - name: Check for restricted file modifications
         run: |
           echo "🔍 Checking modified or added files..."

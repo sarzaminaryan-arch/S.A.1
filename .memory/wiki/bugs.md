@@ -1,5 +1,16 @@
 # ثبت باگ‌ها و راه‌حل‌ها (Bugs & Root Causes)
 
+[BUG-20261208-02] یک `- name:` بدون گیومه در `build-gates.yml` کل گردش‌کار را نامعتبر کرد؛ run با صفر job شکست خورد و خودِ گیت نتوانست خرابی‌اش را گزارش کند
+
+· وضعیت: **رفع شد + گارد مستقل افزوده شد**
+· علائم: پس از افزودن گام «Bounded CI waiter (owner rule: never wait more than three minutes)» به `build-gates.yml` در PR #394، اجرای `47989177562` با نام خودِ فایل (`.github/workflows/build-gates.yml`) در چند ثانیه `failure` شد، بدون هیچ job؛ `gh pr checks` هم چیزی جز `check-protected-files` نشان نمی‌داد.
+· علت ریشه‌ای: مقدار `name:` بدون گیومه حاوی `: ` بود (دقیقاً همان الگوی `[LEARN-20261127-02]`). پارسر YAML کل فایل را رد می‌کند، GitHub گردش‌کار را نامعتبر می‌داند و صفر job می‌سازد. چون فایلِ خراب **خودِ Build gates** بود، هیچ گامی داخل همان گردش‌کار نمی‌توانست آن را بگیرد.
+· راه‌حل: (۱) نام گام گیومه شد؛ (۲) `tools/wp-agent/check_workflows_yaml.py` همهٔ `.github/workflows/*.yml` را با PyYAML می‌خواند و نبودِ `jobs`/`steps`/`run|uses` را هم می‌گیرد؛ (۳) گام اجرای همین گارد به `protect.yml` (گردش‌کار مستقل روی هر PR) اضافه شد تا خرابی `build-gates.yml` هرگز بی‌صدا ادغام نشود؛ (۴) `test_check_workflows_yaml.py` (شامل بازتولید همان خطای «کولون بدون گیومه») به `Build gates` اضافه شد.
+· فایل/خط درگیر: `.github/workflows/build-gates.yml`، `.github/workflows/protect.yml`، `tools/wp-agent/check_workflows_yaml.py`، `tools/wp-agent/test_check_workflows_yaml.py`
+· تاریخ: ۲۰۲۶-۱۲-۰۸
+
+---
+
 [BUG-20261208-01] `gh run watch` بیش از سه دقیقه بی‌خروجی معلق می‌ماند، در حالی که خودِ run ۸۷ ثانیه‌ای تمام شده است
 
 · وضعیت: **رفع شد — ابزار جانشین `tools/wp-agent/wait_run.py` + قاعدهٔ سه دقیقه در `AGENTS.md`**
