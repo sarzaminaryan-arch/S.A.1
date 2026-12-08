@@ -67,6 +67,8 @@ jobs:
         run: python3 tools/wp-agent/test_selected_template_filter.py
       - name: Memory protocol and 100-cluster roadmap guard
         run: python3 tools/wp-agent/test_memory_protocol.py
+      - name: Bounded CI waiter (owner rule: never wait more than three minutes)
+        run: python3 tools/wp-agent/test_wait_run.py
       - name: Draft bundle (WXR import ZIP — drafts only, no site contact)
         run: python3 tools/wp-agent/test_draft_bundle.py
       - name: Draft ZIP importer regression (offline)
