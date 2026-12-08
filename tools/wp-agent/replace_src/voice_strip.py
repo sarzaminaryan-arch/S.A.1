@@ -45,9 +45,16 @@ META_TEXT = ('sa_cty_climate', 'sa_cty_best_time', 'sa_cty_livelihood', 'sa_acce
              'sa_cty_poi_nature', 'sa_cty_poi_offbeat', 'sa_cty_villages')
 
 BANNED = re.compile(
-    r'به\s*گفتهٔ?|به\s*گزارش|به\s*معرفی|بر\s*پایهٔ\s*(?:گزارش|معرفی|گفته)|طبق\s*گزارش|بر\s*اساس\s*گزارش'
+    r'به\s*گفتهٔ?|به\s*گزارش|به\s*معرفی\s+(?!برند|مردم|عموم|گردشگر|جهان|خود|دیگران|فرهنگ)|بر\s*پایهٔ\s*(?:گزارش|معرفی|گفته)|طبق\s*گزارش|بر\s*اساس\s*گزارش'
     r'|در\s*گزارش|به\s*نقل\s*از|به\s*روایت|معرفی\s*سایت|(?:همان|همین)\s*(?:منبع|معرفی|گزارش|مطلب)'
     r'|خبرگزاری|به\s*نوشتهٔ?|به\s*اعلام|به\s*گواه')
+
+# نام رسانه/خبرگزاری: حتی بدون «به گفتهٔ/به گزارش» هم در بدنه نمی‌آید
+OUTLET = re.compile(
+    r'(?:خبرگزاری|پایگاه\s*خبری)\s*[^\s،؛.]{1,25}'
+    r'|روزنامهٔ\s+[^\s،؛.]{2,20}'
+    r'|(?<![\u0600-\u06FF])(?:ایسنا|ایرنا|ایمنا|ایلنا|تسنیم|تابناک|دیوارپرس|ایکنا|برنا|آفتاب\s*نیوز'
+    r'|صداوسیما|باشگاه\s*خبرنگاران|جماران|اقتصاد\s*نیوز)(?![\u0600-\u06FF])')
 
 # بند استنادی آغاز جمله: تا نخستین ویرگول/نقطه‌ویرگول
 LEAD = re.compile(
@@ -72,6 +79,40 @@ SUBJ_REPORT = re.compile(r'^(?:گزارش|خبر|یادداشت)\s*(?:خبرگز
 # «… را … معرفی کرده/نشان داده است» ⇒ «… معرفی شده است»
 PASSIVIZE = re.compile(r'\s*(?:معرفی|توصیف|بررسی|ثبت|نشان)\s*کرده(?=\s|$)')
 
+# بند گزارشیِ آغاز جمله با فعل خبری: «گزارش مهر ۱۴۰۵ خبرگزاری مهر … نشان می‌دهد که» ⇒ «»
+REPORT_VERB = re.compile(
+    r'^\s*(?:همچنین\s+)?(?:بر\s*پایهٔ\s+|بر\s*اساس\s+|طبق\s+|مطابق\s+|بنا\s*بر\s+)?'
+    r'(?:گزارش|گزارش‌های|خبر|خبرهای|یادداشت|مصاحبه|آمار|بررسی|نگاه|معرفی)\b[^.!؟]{0,110}?'
+    r'(?:نشان\s*می‌دهد|نشان\s*می‌دهند|آمده\s*است|آمده|حاکی\s*است|می‌گوید|می‌نویسد|می‌آورد|'
+    r'بازتاب\s*یافت|تصریح\s*کرد|اعلام\s*کرد|اعلام\s*شد|تأکید\s*کرد|نشان\s*داده\s*است|'
+    r'ثبت\s*شده\s*است|گفته\s*شده)\s*(?:که)?\s*[،؛]?\s*')
+
+# هر بند آغازینِ حاوی استناد تا نخستین ویرگول: «طبق خبر آبان ۱۴۰۵ خبرگزاری مهر، …» ⇒ «»
+GEN_LEAD = re.compile(r'^\s*(?:همچنین\s+|با\s*این\s*همه[،]\s*|در\s*عین\s*حال[،]\s*|هم‌زمان\s+)?'
+                      r'(?=(?:به|بر|طبق|مطابق|بنا|در|گزارش|خبر|یادداشت|معرفی|آمار)\b)'
+                      r'([^.!؟«»]{1,110}?)[،؛]\s*')
+
+# بند میانی استناد: «، که به گفتهٔ منابع … ادامه یافت،» ⇒ «، »
+REL_CLAUSE = re.compile(r'[،]\s*که\s*(?:به\s*(?:گفتهٔ|روایت|گواه)|طبق|بر\s*پایهٔ|بر\s*اساس|مطابق)'
+                        r'[^،؛.]{0,70}?[،]\s*')
+# «، به گفتهٔ منابع محلی، …» ⇒ «، »
+SAYS_MID = re.compile(r'[،]\s*(?:همچنین\s+)?به\s*(?:گفتهٔ|روایت|گواه|نقل\s*از)\s*[^،؛.]{0,45}?[،]\s*')
+# «به گفتهٔ منابع محلی، …» ⇒ «» در هر جای جمله (نام منبع می‌رود، محتوا می‌ماند)
+SAYS_ANY = re.compile(r'(?:همچنین\s+)?به\s*(?:گفتهٔ|روایت|گواه|نقل\s*از)\s*[^،؛.]{0,45}?[،]\s*')
+# «، که به گفتهٔ … ،» ⇒ «که »
+SAYS_REL = re.compile(r'[،]\s*که\s+به\s*(?:گفتهٔ|روایت|گواه)\s*[^،؛.]{0,40}?[،]\s*')
+# «مطابق/طبق/بر اساس/بر پایهٔ/بنا بر گزارش …،» ⇒ «» (میان جمله هم)
+SAYS_REPORT = re.compile(r'(?:مطابق|طبق|بر\s*اساس|بر\s*پایهٔ|بنا\s*بر|بر\s*پایه)\s*'
+                         r'(?:گزارش|گزارش‌های|خبر|اخبار|آمار)\s*[^،؛.]{0,55}?[،]\s*')
+# «در گزارش‌های … مطرح/آمده/بازتاب/اشاره/اعلام…» ⇒ فعل بی‌فاعل می‌ماند
+IN_REPORT = re.compile(r'در\s*گزارش(?:‌های|ها|ی)?\s*(?:رسمی\s*|میدانی\s*|محلی\s*|استانی\s*|خبری\s*)?'
+                       r'(?:[^،؛. ]{1,30}\s*){0,3}?'
+                       r'(?=(?:همچنین\s+)?(?:به|از|مطرح|آمده|بازتاب|اشاره|اعلام|پیگیری|تصریح|ثبت|گفته|نشان|حاکی|منتشر|برای|در))')
+# «در همین گزارش آمده است که» / «در همین گزارش‌ها اشاره شد که» ⇒ «»
+SAME_REPORT = re.compile(r'(?:همچنین\s+)?در\s*همین\s*گزارش(?:‌ها|ها)?\s*(?:همچنین\s*)?'
+                         r'(?:آمده\s*است|اشاره\s*شد|گفته\s*شد|آمده)?\s*(?:که)?\s*')
+
+
 # «همان معرفی می‌گوید/می‌داند X» → X
 SAYS = re.compile(r'^(?:همان|همین)\s*(?:معرفی|منبع|گزارش|مطلب)\s*(?:می‌گوید|می‌داند|می‌نویسد|می‌آورد|گفته\s*است|آورده\s*است)\s*')
 # «… می‌گوید پل … داشته» → «… داشته است» در پایان جمله
@@ -82,6 +123,19 @@ DATE = re.compile(r'(?:فروردین|اردیبهشت|خرداد|تیر|مرد�
                   r'|(?:سال\s*)?[۰-۹0-9]{4}')
 
 SAFE_MIN = 25
+
+# پیش‌نویس‌های نسل قبل که بخش «modern» ندارند و سازندهٔ فعلی آن‌ها را نمی‌سازد؛
+# پاک‌سازی‌شان تا بازنویسی با اسکیمای تازه به تعویق افتاده و در آمار «legacy» می‌آید.
+def legacy_slugs() -> set[str]:
+    table = DATA.parent / 'voice_manual_fixes.json'
+    if not table.exists():
+        return set()
+    try:
+        data = json.loads(table.read_text(encoding='utf-8'))
+    except (json.JSONDecodeError, OSError):
+        return set()
+    pending = data.get('legacy_drafts_pending_rewrite') or {}
+    return set(pending.get('slugs') or [])
 
 
 def split_sents(text: str) -> list[str]:
@@ -101,11 +155,28 @@ def fix_sentence(s: str) -> tuple[str, bool]:
         clause = m.group(0)
         kept_dates += DATE.findall(clause)
         out = out[m.end():]
+    for _ in range(2):
+        m = REPORT_VERB.match(out)
+        if not m:
+            break
+        kept_dates += DATE.findall(m.group(0))
+        out = out[m.end():]
+    m = GEN_LEAD.match(out)
+    if m and (BANNED.search(m.group(1)) or OUTLET.search(m.group(1))):
+        kept_dates += DATE.findall(m.group(1))
+        out = out[m.end():]
+    out = SAME_REPORT.sub('', out)
+    out = SAYS_REL.sub('که ', out)
+    out = SAYS_REPORT.sub('', out)
+    out = IN_REPORT.sub('', out)
+    out = SAYS_ANY.sub('', out)
     out = MIDDLE.sub('، ', out)
+    out = REL_CLAUSE.sub('، ', out)
+    out = SAYS_MID.sub('، ', out)
     out = MID_CLAUSE.sub(lambda m: '، ' if m.group(1) == '،' else '؛ ', out)
     out = TITLE_CLAUSE.sub(lambda m: ' و ' if m.group(1).strip() == 'و' else '، ', out)
     # حذف فاعل خبری: «گزارش خبرگزاری مهر آبیک را … معرفی کرده» ⇒ «آبیک … معرفی شده است»
-    if BANNED.search(out):
+    if BANNED.search(out) or OUTLET.search(out):
         m = SUBJ_REPORT.match(out.strip())
         if m:
             body = out.strip()[m.end():]
@@ -139,49 +210,48 @@ def fix_text(text: str) -> tuple[str, int, int]:
     fixed = left = 0
     parts = []
     for sent in split_sents(text):
-        if sent.strip() and BANNED.search(sent):
+        lead = sent[:len(sent) - len(sent.lstrip())]
+        if sent.strip() and (BANNED.search(sent) or OUTLET.search(sent)):
             new, ok = fix_sentence(sent)
             if ok and new != sent:
                 fixed += 1
-                parts.append(new)
+                parts.append(lead + new)
                 continue
-            if not BANNED.search(new):
+            if not (BANNED.search(new) or OUTLET.search(new)):
                 fixed += 1
-                parts.append(new)
+                parts.append(lead + new)
                 continue
             left += 1
         parts.append(sent)
     return ''.join(parts), fixed, left
 
 
+def is_content_path(path: str) -> bool:
+    """آیا این شاخه از JSON متنِ عمومی صفحه است (و نه فراداده یا منابع)؟"""
+    parts = [re.sub(r'\[\d+\]', '', part) for part in path.split('/')]
+    return any(part in BODY or part in META_TEXT or part == 'sa_faq' for part in parts)
+
+
 def walk(obj, apply: bool, stats: dict, where: str, report: list):
-    """پیمایش بازگشتی؛ فقط شاخه‌های متنِ عمومی."""
+    """پیمایش بازگشتی؛ رشته‌ها در هر عمقی اصلاح و مقدار تازه برگردانده می‌شوند."""
     if isinstance(obj, dict):
         for k, v in list(obj.items()):
-            if k == 'sources':
+            if k in ('sources', 'sa_sources'):
                 continue
-            if isinstance(v, str) and (where.split('/')[-1] in BODY or k in META_TEXT):
-                new, fixed, left = fix_text(v)
-                stats['fixed'] += fixed
-                stats['left'] += left
-                if left:
-                    report.append(f'{where}/{k}: {left} جملهٔ نیازمند دست')
-                if apply and new != v:
-                    obj[k] = new
-            else:
-                walk(v, apply, stats, f'{where}/{k}', report)
-    elif isinstance(obj, list):
+            obj[k] = walk(v, apply, stats, where + '/' + k, report)
+        return obj
+    if isinstance(obj, list):
         for i, v in enumerate(obj):
-            if isinstance(v, str):
-                new, fixed, left = fix_text(v)
-                stats['fixed'] += fixed
-                stats['left'] += left
-                if left:
-                    report.append(f'{where}[{i}]: {left} جملهٔ نیازمند دست')
-                if apply and new != v:
-                    obj[i] = new
-            else:
-                walk(v, apply, stats, f'{where}[{i}]', report)
+            obj[i] = walk(v, apply, stats, f'{where}[{i}]', report)
+        return obj
+    if isinstance(obj, str) and is_content_path(where):
+        new, fixed, left = fix_text(obj)
+        stats['fixed'] += fixed
+        stats['left'] += left
+        if left:
+            report.append(f'{where}: {left} جملهٔ نیازمند دست')
+        return new if apply else obj
+    return obj
 
 
 def main() -> int:
@@ -199,6 +269,8 @@ def main() -> int:
     total = {'fixed': 0, 'left': 0}
     touched = 0
     report: list[str] = []
+    legacy = legacy_slugs()
+    legacy_hits = 0
     for path in files:
         raw = path.read_text(encoding='utf-8')
         indent = detect_indent(raw)
@@ -207,6 +279,10 @@ def main() -> int:
         stats = {'fixed': 0, 'left': 0}
         rep: list[str] = []
         walk(data, args.apply, stats, path.stem, rep)
+        if path.stem in legacy and (stats['fixed'] or stats['left']):
+            legacy_hits += stats['left'] or stats['fixed']
+            stats['fixed'] = stats['left'] = 0
+            rep = []
         total['fixed'] += stats['fixed']
         total['left'] += stats['left']
         report.extend(rep)
@@ -217,7 +293,8 @@ def main() -> int:
         if args.diff and (stats['fixed'] or stats['left']):
             print(f'{path.stem}: fixed={stats["fixed"]} left={stats["left"]}')
     if not args.quiet:
-        print(f'files={len(files)} touched={touched} sentences_fixed={total["fixed"]} left_for_hands={total["left"]}')
+        print(f'files={len(files)} touched={touched} sentences_fixed={total["fixed"]} left_for_hands={total["left"]}'
+              f' legacy_pending={legacy_hits} (legacy files: {len(legacy)})')
         for line in report[:60]:
             print('  ·', line)
         if len(report) > 60:

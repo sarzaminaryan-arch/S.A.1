@@ -312,4 +312,30 @@ _clean = _re.sub(r'<sup class="sa-cite">.*?</sup>', "", cited, flags=_re.S)
 assert _pg(_clean)["ok"], _pg(_clean)["problems"]
 print("ok  citation markers are stripped before the prose guard sees them")
 
+# ---------------------------------------------------------------- نگهبان صدا
+# دستور مالک ۱۴۰۵/۰۹/۱۷: هیچ استناد درون‌متنی («به گفتهٔ»، «به گزارش»، «به معرفی»،
+# «همان منبع»، «به نقل از»، نام خبرگزاری یا رسانه) در بدنهٔ صفحه نمی‌آید.
+import sys as _sys
+
+_sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent / "replace_src"))
+from check_template import check_voice as _voice  # noqa: E402
+
+_BANNED_SAMPLES = [
+    ("به گفتهٔ", "<p>به گفتهٔ یکی از اهالی، بازار شهر قدیمی‌تر از آن است که فکر می‌کنید.</p>"),
+    ("به گزارش", "<p>به گزارش خبرگزاری مهر، پروژهٔ آب‌رسانی نیمهٔ دوم سال بهره‌برداری می‌شود.</p>"),
+    ("به معرفی", "<p>به معرفی سایت گردشگری استان، این باغ یکی از قدیمی‌ترین باغ‌های منطقه است.</p>"),
+    ("همان منبع", "<p>همان منبع می‌گوید شمار گردشگران امسال دو برابر شده است.</p>"),
+    ("نام رسانه", "<p>ایسنا نوشت افتتاح بیمارستان تا پایان سال انجام می‌شود.</p>"),
+]
+for label, html in _BANNED_SAMPLES:
+    problems = _voice(html)
+    assert any(label in p for p in problems), (label, problems)
+
+_CLEAN = (
+    "<p>بازار شهر قدیمی‌تر از آن است که فکر می‌کنید و سقف‌های خشتی‌اش هنوز باران را رد می‌کنند.</p>"
+    "<p>جشنوارهٔ گردو به معرفی برند گردوی شهرستان و جذب گردشگر پاییزی کمک کرده است.</p>"
+)
+assert _voice(_CLEAN) == [], _voice(_CLEAN)
+print("ok  voice guard blocks in-text attribution and outlet names")
+
 print("\nOK: county template (generality pass)")
