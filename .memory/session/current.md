@@ -4,7 +4,8 @@
 - **یافته‌ها:** متن زنده سه ایراد داشت که گیت رباتیک نمی‌گرفت: پاراگراف روش‌نگارش در `intro` (نقده/گچساران/کلاله)، جمله‌های افشای شکاف پژوهشی، و خطای واقعی مطابق بریف مالک (مراوه‌تپه به‌عنوان بخش کلاله؛ مرکز گچساران به‌جای دوگنبدان). سند: `docs/live-site/w25-batch-a-tidy-2026-12-08.md`.
 - **کار انجام‌شده:** اصلاح چهار `replace_src/data/<slug>.json`، بازسازی `outbox`، پاک‌سازی عنوان منبع، بازنویسی `history` گچساران و بازچینی `history` کلاله، `sa_seo_description` تازه، و `sa_facts_checked = 2026-12-08`.
 - **گیت‌ها:** ۴/۴ PASS در `selected_template_filter` و `check_template`؛ `fa_lint` ۰؛ `prose_guard` ۴/۴؛ بدون جفت بالای ۴ میان این چهار در `wave_overlap w25`.
-- **انتشار:** `tools/wp-agent/jobs/20261208-w25-batch-a-tidy.json`؛ نتیجه در `tools/wp-agent/results/20261208-w25-batch-a-tidy.json`.
+- **انتشار:** کار `20261208-w25-batch-a-tidy.json` در اجرای `47988696385` (۸۷ ثانیه) — ۴/۴ `update` با پشتیبان `7656`–`7662`، `cache-purge` ۴ شناسه، `probe` ۴/۴ `200` + `index, follow` + `h1=1`. نتیجه در `tools/wp-agent/results/20261208-w25-batch-a-tidy.json`.
+- **قاعدهٔ سه دقیقه:** `tools/wp-agent/wait_run.py` جانشین `gh run watch` شد؛ `AGENTS.md` §انتظار برای CI و §۱۸ رانبوک بازنویسی شد؛ `[BUG-20261208-01]` + `[LEARN-20261208-01]`؛ تست در `Build gates`.
 - **قدم بعد:** رفع هم‌پوشانی پیش از انتشار شانزده شهرستان دیگر `w25` (بدترین: `firuzabad↔esfarayen 88`, `bonab↔malekan 62`, `qayenat↔azarshahr 60`, `kalaleh↔qayenat 37`).
 
 ---

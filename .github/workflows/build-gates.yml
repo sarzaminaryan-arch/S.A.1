@@ -67,6 +67,12 @@ jobs:
         run: python3 tools/wp-agent/test_selected_template_filter.py
       - name: Memory protocol and 100-cluster roadmap guard
         run: python3 tools/wp-agent/test_memory_protocol.py
+      - name: 'Bounded CI waiter (owner rule: never wait more than three minutes)'
+        run: python3 tools/wp-agent/test_wait_run.py
+      - name: 'Workflow YAML guard (a broken gate cannot guard itself)'
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 tools/wp-agent/test_check_workflows_yaml.py
       - name: Draft bundle (WXR import ZIP — drafts only, no site contact)
         run: python3 tools/wp-agent/test_draft_bundle.py
       - name: Draft ZIP importer regression (offline)
@@ -91,9 +97,10 @@ jobs:
           # raw log blob is unreachable from the sandbox.
           run_shown() {
             local name="$1"; shift
-            local out="" rc=0
+            local out="" rc=0 t0=$SECONDS
             out="$( "$@" 2>&1 )" || rc=$?
             printf '%s\n' "$out"
+            printf '⏱ %s: %ss\n' "$name" "$(( SECONDS - t0 ))"
             if [ "$rc" -ne 0 ]; then
               printf '::error title=%s::%s\n' "$name" "$( printf '%s' "$out" | tail -c 3000 | tr '\n' ' ' )"
               exit "$rc"
@@ -107,7 +114,10 @@ jobs:
           run_shown no-array-cast            python3 tools/live-site/test_no_array_cast.py
           run_shown no-array-cast-selftest   python3 tools/live-site/test_no_array_cast_selftest.py
           run_shown relation-html            python3 tools/live-site/test_relation_html.py
-          run_shown render-contract-fixture    python3 tools/live-site/render_contract_fixture.py --all
+          run_shown render-contract-fanout     python3 tools/live-site/test_render_fanout.py
+          # 480 renders in parallel (jobs=4): was ~2m42s sequential, which pushed this
+          # check past the owner's three-minute waiting ceiling ([BUG-20261208-03]).
+          run_shown render-contract-fixture    python3 tools/live-site/render_contract_fixture.py --all --jobs 4
 
       - name: Featured-image fallback card (v2.22.144)
         run: php wp-content/themes/sarzaminaryan-child/tests/test-fallback-card.php

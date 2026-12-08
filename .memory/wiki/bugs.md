@@ -1,5 +1,38 @@
 # ثبت باگ‌ها و راه‌حل‌ها (Bugs & Root Causes)
 
+[BUG-20261208-03] گام «Reciprocal county link counts» با ۴۸۰ رندر سریالِ PHP ‏۲m۴۲s طول می‌کشید و کل چک را از سقف سه‌دقیقه‌ای رد می‌کرد
+
+· وضعیت: **رفع شد**
+· علائم: زمان‌سنجی گام‌های jobِ `Persian lint + county template + photo rules` در اجرای `47987510263`: تنها گام سنگین، «Reciprocal county link counts and rendered destination checks» با **04:34:19→04:37:01 = ۲m۴۲s**؛ بقیهٔ گام‌ها ۰–۶ ثانیه. نتیجه: هیچ انتظاری برای PR نمی‌توانست زیر سه دقیقه بماند (`wait_run.py` روی بودجهٔ ۱۵۰s تمام شد).
+· علت ریشه‌ای: `tools/live-site/render_contract_fixture.py` برای هر صفحه یک `php render.php <id> <kind> <slug>` جدا و **یکی‌پس‌از‌دیگری** اجرا می‌کرد (۴۸۰+ صفحه) در حالی که رندرها کاملاً مستقل و فقط‌خواندنی‌اند.
+· راه‌حل: تابع `render_all(php, wp, pages, jobs=4)` با `ThreadPoolExecutor` + پرچم `--jobs`/`SA_RENDER_JOBS`؛ ترتیب و بایت‌های خروجی و **همهٔ همان assertionها** حفظ شدند (یا=۴۸ با پشتیبان). یک retry روی خطای موقت قفل SQLite. تست: `tools/live-site/test_render_fanout.py` (برابری سری/موازی، سرعت، انتشار خطا، کران jobs) در همان گام Build gates.
+· فایل/خط درگیر: `tools/live-site/render_contract_fixture.py`، `tools/live-site/test_render_fanout.py`، `.github/workflows/build-gates.yml`
+· تاریخ: ۲۰۲۶-۱۲-۰۸
+
+---
+
+[BUG-20261208-02] یک `- name:` بدون گیومه در `build-gates.yml` کل گردش‌کار را نامعتبر کرد؛ run با صفر job شکست خورد و خودِ گیت نتوانست خرابی‌اش را گزارش کند
+
+· وضعیت: **رفع شد + گارد مستقل افزوده شد**
+· علائم: پس از افزودن گام «Bounded CI waiter (owner rule: never wait more than three minutes)» به `build-gates.yml` در PR #394، اجرای `47989177562` با نام خودِ فایل (`.github/workflows/build-gates.yml`) در چند ثانیه `failure` شد، بدون هیچ job؛ `gh pr checks` هم چیزی جز `check-protected-files` نشان نمی‌داد.
+· علت ریشه‌ای: مقدار `name:` بدون گیومه حاوی `: ` بود (دقیقاً همان الگوی `[LEARN-20261127-02]`). پارسر YAML کل فایل را رد می‌کند، GitHub گردش‌کار را نامعتبر می‌داند و صفر job می‌سازد. چون فایلِ خراب **خودِ Build gates** بود، هیچ گامی داخل همان گردش‌کار نمی‌توانست آن را بگیرد.
+· راه‌حل: (۱) نام گام گیومه شد؛ (۲) `tools/wp-agent/check_workflows_yaml.py` همهٔ `.github/workflows/*.yml` را با PyYAML می‌خواند و نبودِ `jobs`/`steps`/`run|uses` را هم می‌گیرد؛ (۳) گام اجرای همین گارد به `protect.yml` (گردش‌کار مستقل روی هر PR) اضافه شد تا خرابی `build-gates.yml` هرگز بی‌صدا ادغام نشود؛ (۴) `test_check_workflows_yaml.py` (شامل بازتولید همان خطای «کولون بدون گیومه») به `Build gates` اضافه شد.
+· فایل/خط درگیر: `.github/workflows/build-gates.yml`، `.github/workflows/protect.yml`، `tools/wp-agent/check_workflows_yaml.py`، `tools/wp-agent/test_check_workflows_yaml.py`
+· تاریخ: ۲۰۲۶-۱۲-۰۸
+
+---
+
+[BUG-20261208-01] `gh run watch` بیش از سه دقیقه بی‌خروجی معلق می‌ماند، در حالی که خودِ run ۸۷ ثانیه‌ای تمام شده است
+
+· وضعیت: **رفع شد — ابزار جانشین `tools/wp-agent/wait_run.py` + قاعدهٔ سه دقیقه در `AGENTS.md`**
+· علائم: پس از `gh workflow run wp-agent.yml -f job=tools/wp-agent/jobs/20261208-w25-batch-a-tidy.json`، دستور `timeout 900 gh run watch 47988696385 --exit-status | tail -8` بیش از سه دقیقه هیچ خروجی نداد و نشست قطع شد؛ همان run در `04:43:11→04:44:38` (۸۷ ثانیه) با موفقیت تمام شده بود و هیچ گامی معلق نبود.
+· علت ریشه‌ای: خودِ اجرا سالم بود؛ **ابزار انتظار** مشکل بود. `gh run watch` جریان زنده می‌فرستد و در نشست غیرتعاملی (بدون TTY، خروجی پایپ‌شده به `tail`) می‌تواند تا پایان بی‌پیام بماند؛ سقف `timeout 900` هم بسیار بالاتر از آستانهٔ سه‌دقیقه‌ای مالک بود، پس توقف زودهنگام هم نداشت. آزمون دوباره روی همان runِ تمام‌شده فوراً با کد `0` خارج شد → نشان می‌دهد مشکل در حالت «در حال اجرا» است، نه در شناسه یا احراز هویت.
+· راه‌حل: (۱) ابزار تازهٔ `tools/wp-agent/wait_run.py` که با سقف پیش‌فرض ۱۵۰ ثانیه، هر ۸ ثانیه `gh run view <id> --json status,conclusion,jobs` (GraphQL) را می‌خواند، گامِ در حال اجرا و زمانش را چاپ می‌کند و در پایان بودجه با کد `2` و پیام «دیگر منتظر نمان» + دیپ‌لینک خارج می‌شود؛ (۲) `AGENTS.md` بازنویسی شد: هر انتظار حداکثر ۱۸۰ ثانیه، `gh run watch` ممنوع، `gh pr checks --watch` فقط با `timeout 180`؛ (۳) تست `test_wait_run.py` (بودجه، موفقیت، شکست، سقف) در CI.
+· فایل/خط درگیر: `tools/wp-agent/wait_run.py`، `tools/wp-agent/test_wait_run.py`، `AGENTS.md` §انتظار برای CI، `docs/live-site/RUNBOOK-w23-plus-2026-12-06.md` §۱۸
+· تاریخ: ۲۰۲۶-۱۲-۰۸
+
+---
+
 [BUG-20261203-01] شکست `wp-agent.yml` روی کارهای مستقیم `outbox` با `404 sa_agent_no_ready_article` (`sync_ready_article: true`)
 
 · وضعیت: **رفع شد در مسیر A (`w02` و `w01`، runهای `47025938088` و `47027702894`)**

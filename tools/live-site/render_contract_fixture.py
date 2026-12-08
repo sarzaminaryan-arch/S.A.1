@@ -7,11 +7,14 @@ With --all, render all baseline pages; default is the Fars pilot.
 import argparse
 import csv
 import json
+import os
 import re
 import shutil
 import sqlite3
 import subprocess
 import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from audit_province_links import ROOT, attraction_records, main as contract
@@ -101,10 +104,49 @@ def seed(wp, all_pages):
     return pages
 
 
+DEFAULT_JOBS = 4
+
+
+def render_all(php, wp, pages, jobs: int = DEFAULT_JOBS):
+    """Render every baseline page, `jobs` PHP processes at a time.
+
+    Each render is an independent `php render.php <id> <kind> <slug>` subprocess
+    (read-only against the disposable SQLite install), so the fan-out is safe and
+    changes nothing about *which* pages are checked — only how long it takes.
+    Returns ``[(page, html), …]`` in the same order as ``pages``.
+
+    Why (owner rule, 1405/09/17): rendering ~480 pages one after another took
+    ~2m42s and pushed the whole Build gates check past three minutes. Parallel
+    renders cut that to seconds, so a CI wait no longer has to break the
+    three-minute ceiling (`[BUG-20261208-03]`).
+    """
+    jobs = max(1, int(jobs))
+
+    def one(page):
+        i, kind, slug, _, _ = page
+        # A render that fails is retried once: concurrent reads of the same
+        # SQLite install can briefly lock, and a real breakage fails again.
+        last = None
+        for attempt in range(2):
+            try:
+                return subprocess.check_output([php, 'render.php', str(i), kind, slug], cwd=wp)
+            except subprocess.CalledProcessError as exc:  # pragma: no cover - timing dependent
+                last = exc
+                time.sleep(0.5 * (attempt + 1))
+        raise last
+
+    if jobs == 1:
+        return [(page, one(page)) for page in pages]
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        return list(zip(pages, pool.map(one, pages)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--all', action='store_true')
     parser.add_argument('--php', default='php')
+    parser.add_argument('--jobs', type=int, default=int(os.environ.get('SA_RENDER_JOBS', DEFAULT_JOBS)),
+                        help=f'parallel php renders (default {DEFAULT_JOBS}; 1 = sequential)')
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix='sa-contract-') as tmp:
         wp, mirror = Path(tmp) / 'wordpress', Path(tmp) / 'html'
@@ -116,12 +158,12 @@ def main():
             contract(csv_path, write_report=False)
         with csv_path.open(encoding='utf-8-sig', newline='') as f:
             sources = {row['مبدأ'] for row in csv.DictReader(f)}
-        for i, kind, slug, _, _ in pages:
-            if f'https://sarzaminaryan.ir/{kind}/{slug}/' not in sources:
-                continue  # Still seed redirect sources so they can expose erroneous inbound links.
+        wanted = [p for p in pages
+                  if f'https://sarzaminaryan.ir/{p[1]}/{p[2]}/' in sources]
+        # Parallel renders first, then the same per-page assertions in order.
+        for (i, kind, slug, _, _), html in render_all(args.php, wp, wanted, args.jobs):
             directory = mirror / kind / slug
             directory.mkdir(parents=True)
-            html = subprocess.check_output([args.php, 'render.php', str(i), kind, slug], cwd=wp)
             if b'</html>' not in html or b'Fatal error:' in html or b'WordPress database error' in html:
                 raise RuntimeError(f'incomplete render: {kind}/{slug}')
             if kind == 'province' and slug == 'fars':
