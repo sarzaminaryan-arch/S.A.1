@@ -4,7 +4,7 @@ import json
 from unittest.mock import patch
 from types import SimpleNamespace
 import check_build_gate
-from check_build_gate import gate_state
+from check_build_gate import gate_state, green_candidates, publisher_only_compare, resolve
 
 SHA = 'abcd'
 
@@ -65,6 +65,76 @@ class GateExitTests(unittest.TestCase):
             endpoint = call.call_args.args[0][-1]
             self.assertNotIn('head_sha', endpoint)
             self.assertIn('build-gates.yml/runs', endpoint)
+
+
+ANCESTOR = 'beef'
+
+
+def run_for(sha, **kw):
+    base = {'id': 1, 'created_at': '2026-01-02', 'head_sha': sha, 'event': 'push',
+            'head_branch': 'main', 'status': 'completed', 'conclusion': 'success'}
+    base.update(kw)
+    return base
+
+
+def compare(files, status='ahead'):
+    return {'status': status, 'files': [{'filename': f} for f in files]}
+
+
+class AncestorExceptionTests(unittest.TestCase):
+    """BUG-20261208-04: کمیت خودکار نتیجه با GITHUB_TOKEN، گردش‌کار push را فعال نمی‌کند."""
+
+    RUNS = {'workflow_runs': [run_for(ANCESTOR)]}
+
+    def test_results_only_gap_is_allowed(self):
+        gap = compare(['tools/wp-agent/results/20261208-w25-batch-b-tidy.json'])
+        self.assertEqual(resolve(SHA, 'a/b', self.RUNS, compare=lambda *a: gap, log=lambda *_: None), 'success')
+
+    def test_content_change_in_gap_blocks(self):
+        for name in ('tools/wp-agent/replace_src/data/bonab.json', '.github/workflows/build-gates.yml',
+                     '.memory/wiki/hot.md', 'docs/live-site/wave-plan-w25-plus.md'):
+            gap = compare(['tools/wp-agent/results/x.json', name])
+            with self.subTest(name=name):
+                self.assertEqual(resolve(SHA, 'a/b', self.RUNS, compare=lambda *a: gap, log=lambda *_: None),
+                                 'waiting')
+
+    def test_behind_and_missing_file_list_block(self):
+        self.assertEqual(resolve(SHA, 'a/b', self.RUNS, compare=lambda *a: compare([], status='behind'),
+                                 log=lambda *_: None), 'waiting')
+        self.assertEqual(resolve(SHA, 'a/b', self.RUNS, compare=lambda *a: {'status': 'ahead'},
+                                 log=lambda *_: None), 'waiting')
+
+    def test_identical_with_no_files_is_allowed(self):
+        self.assertEqual(resolve(SHA, 'a/b', self.RUNS, compare=lambda *a: {'status': 'identical', 'files': []},
+                                 log=lambda *_: None), 'success')
+
+    def test_failing_head_run_still_blocks_even_with_green_ancestor(self):
+        runs = {'workflow_runs': [run_for(SHA, conclusion='failure'), run_for(ANCESTOR)]}
+        gap = compare(['tools/wp-agent/results/x.json'])
+        self.assertEqual(resolve(SHA, 'a/b', runs, compare=lambda *a: gap, log=lambda *_: None), 'failure')
+
+    def test_pending_head_run_blocks(self):
+        runs = {'workflow_runs': [run_for(SHA, status='in_progress', conclusion=None), run_for(ANCESTOR)]}
+        gap = compare(['tools/wp-agent/results/x.json'])
+        self.assertEqual(resolve(SHA, 'a/b', runs, compare=lambda *a: gap, log=lambda *_: None), 'waiting')
+
+    def test_exact_success_needs_no_compare(self):
+        calls = []
+        self.assertEqual(resolve(SHA, 'a/b', {'workflow_runs': [run_for(SHA)]},
+                                 compare=lambda *a: calls.append(a) or {}, log=lambda *_: None), 'success')
+        self.assertEqual(calls, [])
+
+    def test_green_candidates_are_deduped_newest_first(self):
+        runs = {'workflow_runs': [
+            run_for('old', id=1, created_at='2026-01-01'),
+            run_for('new', id=3, created_at='2026-01-03'),
+            run_for('new', id=2, created_at='2026-01-02'),
+        ]}
+        self.assertEqual(green_candidates(runs)[:2], ['new', 'old'])
+
+    def test_publisher_only_compare_ignores_non_dict(self):
+        self.assertFalse(publisher_only_compare(None))
+        self.assertFalse(publisher_only_compare({'status': 'ahead', 'files': [{}]}))
 
 if __name__ == '__main__':
     unittest.main()
