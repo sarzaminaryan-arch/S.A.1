@@ -132,9 +132,11 @@
     try {
       const reg = new FontFace('VazirApp', 'url(../assets/fonts/Vazirmatn-Regular.woff)', { weight: '400' });
       const bold = new FontFace('VazirApp', 'url(../assets/fonts/Vazirmatn-Bold.woff)', { weight: '700' });
-      await Promise.all([reg.load(), bold.load()]);
+      const latin = new FontFace('VazirLatin', 'url(../assets/fonts/Vazirmatn-Latin-Bold.woff)', { weight: '700' });
+      await Promise.all([reg.load(), bold.load(), latin.load()]);
       document.fonts.add(reg);
       document.fonts.add(bold);
+      document.fonts.add(latin);
       fontsReady = true;
     } catch (_) {
       fontsReady = false; // در این صورت فونت سیستم استفاده می‌شود
@@ -286,7 +288,7 @@
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.fillStyle = '#ffffff';
-    g.font = fontOf(FONT_BOLD(), 50);
+    g.font = '700 50px VazirLatin, Tahoma, sans-serif'; // نام دامنه لاتین است
     g.fillText('sarzaminaryan.ir', W / 2, 1790);
     g.restore();
 

@@ -41,6 +41,7 @@ XFADE = 0.6  # ثانیه کراس‌فید بین دو اسلاید
 FONT_DIR = Path(__file__).parent / "assets" / "fonts"
 FONT_BOLD = FONT_DIR / "Vazirmatn-Bold.woff"
 FONT_REG = FONT_DIR / "Vazirmatn-Regular.woff"
+FONT_LATIN_BOLD = FONT_DIR / "Vazirmatn-Latin-Bold.woff"  # زیرمجموعهٔ لاتین؛ فایل فارسی گلیف لاتین ندارد
 IMG_W, IMG_H = 1080, 810  # کادر ۴:۳ عکس‌های پردازش‌شده
 
 
@@ -127,7 +128,7 @@ def foreground_frame(img: Image.Image, style: str, p: float, idx: int) -> np.nda
     return np.asarray(crop, dtype=np.float32)
 
 
-def build(manifest: dict, out_path: Path, style: str) -> None:
+def build(manifest: dict, out_path: Path, style: str, brand: bool = True) -> None:
     slides = manifest["slides"]
     seconds = float(manifest.get("seconds", 3.0))
     n = len(slides)
@@ -143,7 +144,7 @@ def build(manifest: dict, out_path: Path, style: str) -> None:
         ]
     )
     bottom_overlay = text_layer(
-        [("sarzaminaryan.ir", FONT_BOLD, 50, 1790, (255, 255, 255))],
+        [("sarzaminaryan.ir", FONT_LATIN_BOLD, 50, 1790, (255, 255, 255))] if brand else [],
     )
     overlay_rgb_top, overlay_a_top = premultiply(top_overlay)
     overlay_rgb_bot, overlay_a_bot = premultiply(bottom_overlay)
@@ -218,11 +219,12 @@ def main() -> None:
     ap.add_argument("manifest", type=Path)
     ap.add_argument("out", type=Path)
     ap.add_argument("--style", choices=["zoom", "pan", "parallax"], default="zoom")
+    ap.add_argument("--no-brand", action="store_true", help="بدون متن برند پایین کادر")
     args = ap.parse_args()
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     if not 1 <= len(manifest["slides"]) <= 10:
         sys.exit("manifest must have 1..10 slides")
-    build(manifest, args.out, args.style)
+    build(manifest, args.out, args.style, brand=not args.no_brand)
     print(f"ok: {args.out} ({args.style})")
 
 
