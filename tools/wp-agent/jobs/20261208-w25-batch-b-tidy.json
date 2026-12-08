@@ -1,5 +1,5 @@
 {
-  "note": "دستهٔ ب موج ۲۵ — پنج شهرستان (بناب، کبودرآهنگ، دماوند، سراب، بوئین‌زهرا). منتظر تأیید صریح مالک برای انتشار.",
+  "note": "دستهٔ ب موج ۲۵ — پنج شهرستان (بناب، کبودرآهنگ، دماوند، سراب، بوئین‌زهرا). تأیید صریح مالک ۱۴۰۵/۰۹/۱۷ ثبت شد؛ بازنویسی روی همان شناسه‌ها با پشتیبان خودکار.",
   "rollback_on_fail": true,
   "retry_attempts": 5,
   "retry_delays": [
@@ -18,7 +18,7 @@
       "expected_slug": "bonab",
       "content_file": "tools/wp-agent/outbox/20261117-replace-bonab/bonab-109.html",
       "meta_file": "tools/wp-agent/outbox/20261117-replace-bonab/bonab-109.meta.json",
-      "owner_approved_live_edit": false,
+      "owner_approved_live_edit": true,
       "reason": "دستهٔ ب موج ۲۵ — بازنویسی شهرستان‌های باقی‌مانده پس از دستهٔ الف؛ متن یکدست‌شده، بدون پاراگراف تکراری درون‌موج، منابع مرتب و متای تازه",
       "excerpt": "بناب را با بوی کشمش و صدای کارگاه‌ها می‌شناسند. شهری در جنوب استان آذربایجان شرقی که صبح‌ها کامیون‌های پر از انگور از روستاها به سمت کارخانه‌های فرآوری راه می‌افتند."
     },
@@ -28,7 +28,7 @@
       "expected_slug": "kabutarahang",
       "content_file": "tools/wp-agent/outbox/20261117-replace-kabutarahang/kabutarahang-1926.html",
       "meta_file": "tools/wp-agent/outbox/20261117-replace-kabutarahang/kabutarahang-1926.meta.json",
-      "owner_approved_live_edit": false,
+      "owner_approved_live_edit": true,
       "reason": "دستهٔ ب موج ۲۵ — بازنویسی شهرستان‌های باقی‌مانده پس از دستهٔ الف؛ متن یکدست‌شده، بدون پاراگراف تکراری درون‌موج، منابع مرتب و متای تازه",
       "excerpt": "کبودرآهنگ را با یک غار می‌شناسند و این شهرت بی‌دلیل نیست: غار علیصدر غاری آبی است با قایق‌رانی در دل کوه و شناخته‌شده‌ترین جاذبهٔ غرب ایران. اما شهرستان فقط غار نیست؛ دشت‌های کشاورزی، روستاهای دامداری و مرتع‌های دامنه، زندگی روزمرهٔ این ناحیه را می‌سازند. کبود"
     },
@@ -38,7 +38,7 @@
       "expected_slug": "damavand",
       "content_file": "tools/wp-agent/outbox/20261117-replace-damavand/damavand-216.html",
       "meta_file": "tools/wp-agent/outbox/20261117-replace-damavand/damavand-216.meta.json",
-      "owner_approved_live_edit": false,
+      "owner_approved_live_edit": true,
       "reason": "دستهٔ ب موج ۲۵ — بازنویسی شهرستان‌های باقی‌مانده پس از دستهٔ الف؛ متن یکدست‌شده، بدون پاراگراف تکراری درون‌موج، منابع مرتب و متای تازه",
       "excerpt": "شهرستان دماوند در شرق استان تهران و در محور ارتباطی پایتخت به شمال‌شرق و مازندران قرار گرفته است. این شهرستان با چشم‌اندازهای کوهستانی، باغ‌های وسیع سیب و آب‌وهوای خنک، یکی از قدیمی‌ترین کانون‌های استقرار انسانی در دامنهٔ جنوبی البرز به شمار می‌رود."
     },
@@ -48,7 +48,7 @@
       "expected_slug": "sarab",
       "content_file": "tools/wp-agent/outbox/20261117-replace-sarab/sarab-112.html",
       "meta_file": "tools/wp-agent/outbox/20261117-replace-sarab/sarab-112.meta.json",
-      "owner_approved_live_edit": false,
+      "owner_approved_live_edit": true,
       "reason": "دستهٔ ب موج ۲۵ — بازنویسی شهرستان‌های باقی‌مانده پس از دستهٔ الف؛ متن یکدست‌شده، بدون پاراگراف تکراری درون‌موج، منابع مرتب و متای تازه",
       "excerpt": "سراب شهری در استان آذربایجان شرقی است و شهرستان آن بر پایهٔ سرشماری ۱۳۹۵، ۱۲۵٬۳۴۱ نفر جمعیت داشته است. معرفی گردشگری ایران‌گردش، شهر را شهری تاریخی و میان دو کوه بزقوش و سبلان توصیف می‌کند. معرفی ایران‌گردش کوه سبلان را هم از جاذبه‌های اصلی منطقه نام می‌برد."
     },
@@ -58,7 +58,7 @@
       "expected_slug": "buin-zahra",
       "content_file": "tools/wp-agent/outbox/20261117-replace-buin-zahra/buin-zahra-355.html",
       "meta_file": "tools/wp-agent/outbox/20261117-replace-buin-zahra/buin-zahra-355.meta.json",
-      "owner_approved_live_edit": false,
+      "owner_approved_live_edit": true,
       "reason": "دستهٔ ب موج ۲۵ — بازنویسی شهرستان‌های باقی‌مانده پس از دستهٔ الف؛ متن یکدست‌شده، بدون پاراگراف تکراری درون‌موج، منابع مرتب و متای تازه",
       "excerpt": "بوئین‌زهرا شهرستانی در استان قزوین است و شهر بوئین‌زهرا مرکز آن است. بر پایهٔ معرفی سایت بوئین سلام، شهرستان چهارده دهستان و ۳۲۰ آبادی دارای سکنه دارد و شغل اصلی مردم آن کشاورزی است."
     },

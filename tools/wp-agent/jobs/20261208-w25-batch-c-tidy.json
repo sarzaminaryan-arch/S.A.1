@@ -1,5 +1,5 @@
 {
-  "note": "دستهٔ پ موج ۲۵ — چهار شهرستان (دشت آزادگان، رودبار جنوب، رامهرمز، مسجدسلیمان). منتظر تأیید صریح مالک برای انتشار.",
+  "note": "دستهٔ پ موج ۲۵ — چهار شهرستان (دشت آزادگان، رودبار جنوب، رامهرمز، مسجدسلیمان). تأیید صریح مالک ۱۴۰۵/۰۹/۱۷ ثبت شد؛ بازنویسی روی همان شناسه‌ها با پشتیبان خودکار.",
   "rollback_on_fail": true,
   "retry_attempts": 5,
   "retry_delays": [
@@ -18,7 +18,7 @@
       "expected_slug": "dasht-azadegan",
       "content_file": "tools/wp-agent/outbox/20261117-replace-dasht-azadegan/dasht-azadegan-283.html",
       "meta_file": "tools/wp-agent/outbox/20261117-replace-dasht-azadegan/dasht-azadegan-283.meta.json",
-      "owner_approved_live_edit": false,
+      "owner_approved_live_edit": true,
       "reason": "دستهٔ پ موج ۲۵ — بازنویسی پس از دستهٔ الف و ب؛ حذف پاراگراف‌های تکراری مشترک با سایر شهرستان‌های موج، متن یکدست و منابع مرتب",
       "excerpt": "دشت آزادگان، شهرستانی در غرب خوزستان است که رود کرخه از میانش می‌گذرد و باخترش به مرز ایران و عراق می‌رسد. نام این شهرستان پس از جنگ هشت‌ساله بر سر زبان‌ها افتاد؛ همان‌جا که خاطرهٔ اسارت و بازگشت آزادگان، با دشت‌های کشاورزی و نی‌زارهای حاشیه‌ای گره خورده است. "
     },
@@ -28,7 +28,7 @@
       "expected_slug": "rudbar-e-jonubi",
       "content_file": "tools/wp-agent/outbox/20261117-replace-rudbar-e-jonubi/rudbar-e-jonubi-1858.html",
       "meta_file": "tools/wp-agent/outbox/20261117-replace-rudbar-e-jonubi/rudbar-e-jonubi-1858.meta.json",
-      "owner_approved_live_edit": false,
+      "owner_approved_live_edit": true,
       "reason": "دستهٔ پ موج ۲۵ — بازنویسی پس از دستهٔ الف و ب؛ حذف پاراگراف‌های تکراری مشترک با سایر شهرستان‌های موج، متن یکدست و منابع مرتب",
       "excerpt": "از کهنوج که به سمت شرق بپیچی، جاده از میان دشتی وسیع می‌گذرد که تنها درختش کهور است و تنها صدایش باد. بعد از حدود یک ساعت، رودبار جنوب پیدا می‌شود؛ شهری کوچک با مردمی بلوچ که بخش بزرگی از فرهنگ جنوب کرمان را نگه داشته‌اند. رودبار جنوب را در جنوبِ کرمان پیدا می"
     },
@@ -38,7 +38,7 @@
       "expected_slug": "ramhormoz",
       "content_file": "tools/wp-agent/outbox/20261117-replace-ramhormoz/ramhormoz-285.html",
       "meta_file": "tools/wp-agent/outbox/20261117-replace-ramhormoz/ramhormoz-285.meta.json",
-      "owner_approved_live_edit": false,
+      "owner_approved_live_edit": true,
       "reason": "دستهٔ پ موج ۲۵ — بازنویسی پس از دستهٔ الف و ب؛ حذف پاراگراف‌های تکراری مشترک با سایر شهرستان‌های موج، متن یکدست و منابع مرتب",
       "excerpt": "رامهرمز شهرستانی در شرق استان خوزستان است. بر پایهٔ سرشماری ۱۳۹۵، ۱۱۳٬۷۷۶ نفر در آن زندگی می‌کرده‌اند. معرفی گردشگری ایران‌گردش این شهر را زادگاه سلمان فارسی و یکی از شهرهای کهن خوزستان می‌داند. نام شهر و پیشینهٔ آن، از نقاط شاخص شناخت آن در میان شهرهای استان "
     },
@@ -48,7 +48,7 @@
       "expected_slug": "masjed-soleyman",
       "content_file": "tools/wp-agent/outbox/20261117-replace-masjed-soleyman/masjed-soleyman-292.html",
       "meta_file": "tools/wp-agent/outbox/20261117-replace-masjed-soleyman/masjed-soleyman-292.meta.json",
-      "owner_approved_live_edit": false,
+      "owner_approved_live_edit": true,
       "reason": "دستهٔ پ موج ۲۵ — بازنویسی پس از دستهٔ الف و ب؛ حذف پاراگراف‌های تکراری مشترک با سایر شهرستان‌های موج، متن یکدست و منابع مرتب",
       "excerpt": "مسجدسلیمان شهرستانی در استان خوزستان است و بر پایهٔ سرشماری ۱۳۹۵، ۱۱۳٬۴۱۹ نفر در آن زندگی می‌کرده‌اند. معرفی ایران‌گردش شهر را «اولین شهر پارسی در خوزستان» می‌داند و از خدمات شهری و آب‌وهوای آن یاد می‌کند."
     },
