@@ -1,0 +1,74 @@
+{
+  "note": "دستهٔ الف موج ۲۵ — پاس مرتب‌سازی چهار شهرستان منتشرشده (آق‌قلا، نقده، گچساران، کلاله). بازنویسی روی همان شناسه‌ها با پشتیبان خودکار؛ بازآزمایی ۵ نوبته.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 487,
+      "expected_slug": "aqqala",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-aqqala/aqqala-487.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-aqqala/aqqala-487.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "دستهٔ الف موج ۲۵ — پاس مرتب‌سازی ۱۴۰۵/۰۹/۱۷: حذف یادداشت‌های روش‌نگارش و شکاف پژوهشی، اصلاح تقسیمات کلاله (مراوه‌تپه شهرستان مستقل)، مرکز گچساران/دوگنبدان، مرتب‌سازی منابع و توضیح سئو",
+      "excerpt": "آق‌قلا شهری در استان گلستان است که کنار گرگان‌رود قرار دارد. بر پایهٔ معرفی دوراچی، شهر در دشت‌های باز که تا افق کشیده شده‌اند جای گرفته و پل آجری و بازار پنج‌شنبه دو نشانهٔ اصلی آن‌اند."
+    },
+    {
+      "cmd": "update",
+      "id": 139,
+      "expected_slug": "naqadeh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-naqadeh/naqadeh-139.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-naqadeh/naqadeh-139.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "دستهٔ الف موج ۲۵ — پاس مرتب‌سازی ۱۴۰۵/۰۹/۱۷: حذف یادداشت‌های روش‌نگارش و شکاف پژوهشی، اصلاح تقسیمات کلاله (مراوه‌تپه شهرستان مستقل)، مرکز گچساران/دوگنبدان، مرتب‌سازی منابع و توضیح سئو",
+      "excerpt": "نقده شهرستانی در جنوب استان آذربایجان غربی است. معرفی گردشگری ایران‌گردش، شهر را حدود ۹۵ کیلومتر جنوب ارومیه می‌داند و می‌گوید برای آن چند نام قدیمی ثبت شده است."
+    },
+    {
+      "cmd": "update",
+      "id": 432,
+      "expected_slug": "gachsaran",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-gachsaran/gachsaran-432.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-gachsaran/gachsaran-432.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "دستهٔ الف موج ۲۵ — پاس مرتب‌سازی ۱۴۰۵/۰۹/۱۷: حذف یادداشت‌های روش‌نگارش و شکاف پژوهشی، اصلاح تقسیمات کلاله (مراوه‌تپه شهرستان مستقل)، مرکز گچساران/دوگنبدان، مرتب‌سازی منابع و توضیح سئو",
+      "excerpt": "گچساران شهرستانی در استان کهگیلویه و بویراحمد است و بر پایهٔ سرشماری ۱۳۹۵، ۱۲۴٬۰۹۶ نفر جمعیت داشته است. مرکز آن شهر دوگنبدان است که به نام گچساران هم شناخته می‌شود و شهر در دامنهٔ ارتفاعات و بر پهنهٔ نفت‌خیز جنوب استان جای گرفته است."
+    },
+    {
+      "cmd": "update",
+      "id": 446,
+      "expected_slug": "kalaleh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-kalaleh/kalaleh-446.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-kalaleh/kalaleh-446.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "دستهٔ الف موج ۲۵ — پاس مرتب‌سازی ۱۴۰۵/۰۹/۱۷: حذف یادداشت‌های روش‌نگارش و شکاف پژوهشی، اصلاح تقسیمات کلاله (مراوه‌تپه شهرستان مستقل)، مرکز گچساران/دوگنبدان، مرتب‌سازی منابع و توضیح سئو",
+      "excerpt": "کلاله شهرستانی در استان گلستان است و بر پایهٔ سرشماری ۱۳۹۵، ۱۱۷٬۳۱۹ نفر در آن زندگی می‌کرده‌اند. مرکز آن شهر کلاله است و دو بخش مرکزی و پیشکمر دارد."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        487,
+        139,
+        432,
+        446
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/aqqala/",
+        "/city/naqadeh/",
+        "/city/gachsaran/",
+        "/city/kalaleh/"
+      ]
+    }
+  ]
+}
