@@ -1,0 +1,122 @@
+{
+  "note": "پاک‌سازی صدای ۸ شهرستان زندهٔ موج ۲۵ — دستور صریح مالک: هیچ «به گفته/به گزارش/به معرفی/همان منبع/نام خبرگزاری» در بدنه نماند.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 487,
+      "expected_slug": "aqqala",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-aqqala/aqqala-487.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-aqqala/aqqala-487.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "پاک‌سازی صدا (دستور مالک ۱۴۰۵/۰۹/۱۷): حذف «به گفته/به گزارش/به معرفی/همان منبع/نام خبرگزاری» از بدنه؛ استناد فقط در فهرست منابع پایان صفحه",
+      "excerpt": "آق‌قلا شهری در استان گلستان است که کنار گرگان‌رود قرار دارد.شهر در دشت‌های باز که تا افق کشیده شده‌اند جای گرفته و پل آجری و بازار پنج‌شنبه دو نشانهٔ اصلی آن‌اند."
+    },
+    {
+      "cmd": "update",
+      "id": 139,
+      "expected_slug": "naqadeh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-naqadeh/naqadeh-139.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-naqadeh/naqadeh-139.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "پاک‌سازی صدا (دستور مالک ۱۴۰۵/۰۹/۱۷): حذف «به گفته/به گزارش/به معرفی/همان منبع/نام خبرگزاری» از بدنه؛ استناد فقط در فهرست منابع پایان صفحه",
+      "excerpt": "نقده شهرستانی در جنوب استان آذربایجان غربی است. معرفی گردشگری ایران‌گردش، شهر را حدود ۹۵ کیلومتر جنوب ارومیه می‌داند و می‌گوید برای آن چند نام قدیمی ثبت شده است."
+    },
+    {
+      "cmd": "update",
+      "id": 432,
+      "expected_slug": "gachsaran",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-gachsaran/gachsaran-432.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-gachsaran/gachsaran-432.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "پاک‌سازی صدا (دستور مالک ۱۴۰۵/۰۹/۱۷): حذف «به گفته/به گزارش/به معرفی/همان منبع/نام خبرگزاری» از بدنه؛ استناد فقط در فهرست منابع پایان صفحه",
+      "excerpt": "گچساران شهرستانی در استان کهگیلویه و بویراحمد است و بر پایهٔ سرشماری ۱۳۹۵، ۱۲۴٬۰۹۶ نفر جمعیت داشته است. مرکز آن شهر دوگنبدان است که به نام گچساران هم شناخته می‌شود و شهر در دامنهٔ ارتفاعات و بر پهنهٔ نفت‌خیز جنوب استان جای گرفته است."
+    },
+    {
+      "cmd": "update",
+      "id": 446,
+      "expected_slug": "kalaleh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-kalaleh/kalaleh-446.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-kalaleh/kalaleh-446.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "پاک‌سازی صدا (دستور مالک ۱۴۰۵/۰۹/۱۷): حذف «به گفته/به گزارش/به معرفی/همان منبع/نام خبرگزاری» از بدنه؛ استناد فقط در فهرست منابع پایان صفحه",
+      "excerpt": "کلاله شهرستانی در استان گلستان است و بر پایهٔ سرشماری ۱۳۹۵، ۱۱۷٬۳۱۹ نفر در آن زندگی می‌کرده‌اند. مرکز آن شهر کلاله است و دو بخش مرکزی و پیشکمر دارد. این شهرستان در شرق دشت گرگان و در حاشیهٔ ارتفاعات شمالی استان جای گرفته است."
+    },
+    {
+      "cmd": "update",
+      "id": 112,
+      "expected_slug": "sarab",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-sarab/sarab-112.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-sarab/sarab-112.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "پاک‌سازی صدا (دستور مالک ۱۴۰۵/۰۹/۱۷): حذف «به گفته/به گزارش/به معرفی/همان منبع/نام خبرگزاری» از بدنه؛ استناد فقط در فهرست منابع پایان صفحه",
+      "excerpt": "سراب شهری در استان آذربایجان شرقی است و شهرستان آن بر پایهٔ سرشماری ۱۳۹۵، ۱۲۵٬۳۴۱ نفر جمعیت داشته است. معرفی گردشگری ایران‌گردش، شهر را شهری تاریخی و میان دو کوه بزقوش و سبلان توصیف می‌کند. معرفی ایران‌گردش کوه سبلان را هم از جاذبه‌های اصلی"
+    },
+    {
+      "cmd": "update",
+      "id": 355,
+      "expected_slug": "buin-zahra",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-buin-zahra/buin-zahra-355.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-buin-zahra/buin-zahra-355.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "پاک‌سازی صدا (دستور مالک ۱۴۰۵/۰۹/۱۷): حذف «به گفته/به گزارش/به معرفی/همان منبع/نام خبرگزاری» از بدنه؛ استناد فقط در فهرست منابع پایان صفحه",
+      "excerpt": "بوئین‌زهرا شهرستانی در استان قزوین است و شهر بوئین‌زهرا مرکز آن است.شهرستان چهارده دهستان و ۳۲۰ آبادی دارای سکنه دارد و شغل اصلی مردم آن کشاورزی است."
+    },
+    {
+      "cmd": "update",
+      "id": 285,
+      "expected_slug": "ramhormoz",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-ramhormoz/ramhormoz-285.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-ramhormoz/ramhormoz-285.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "پاک‌سازی صدا (دستور مالک ۱۴۰۵/۰۹/۱۷): حذف «به گفته/به گزارش/به معرفی/همان منبع/نام خبرگزاری» از بدنه؛ استناد فقط در فهرست منابع پایان صفحه",
+      "excerpt": "رامهرمز شهرستانی در شرق استان خوزستان است. بر پایهٔ سرشماری ۱۳۹۵، ۱۱۳٬۷۷۶ نفر در آن زندگی می‌کرده‌اند. معرفی گردشگری ایران‌گردش این شهر را زادگاه سلمان فارسی و یکی از شهرهای کهن خوزستان می‌داند. نام شهر و پیشینهٔ آن، از نقاط شاخص شناخت آن د"
+    },
+    {
+      "cmd": "update",
+      "id": 292,
+      "expected_slug": "masjed-soleyman",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-masjed-soleyman/masjed-soleyman-292.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-masjed-soleyman/masjed-soleyman-292.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "پاک‌سازی صدا (دستور مالک ۱۴۰۵/۰۹/۱۷): حذف «به گفته/به گزارش/به معرفی/همان منبع/نام خبرگزاری» از بدنه؛ استناد فقط در فهرست منابع پایان صفحه",
+      "excerpt": "مسجدسلیمان شهرستانی در استان خوزستان است و بر پایهٔ سرشماری ۱۳۹۵، ۱۱۳٬۴۱۹ نفر در آن زندگی می‌کرده‌اند. معرفی ایران‌گردش شهر را «اولین شهر پارسی در خوزستان» می‌داند و از خدمات شهری و آب‌وهوای آن یاد می‌کند."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        487,
+        139,
+        432,
+        446,
+        112,
+        355,
+        285,
+        292
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/aqqala/",
+        "/city/naqadeh/",
+        "/city/gachsaran/",
+        "/city/kalaleh/",
+        "/city/sarab/",
+        "/city/buin-zahra/",
+        "/city/ramhormoz/",
+        "/city/masjed-soleyman/"
+      ]
+    }
+  ]
+}

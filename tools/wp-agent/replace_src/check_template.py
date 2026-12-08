@@ -161,6 +161,37 @@ OVERLAP_PAIRS = (
 )
 
 
+# صدای متن — دستور مالک ۱۴۰۵/۰۹/۱۷: نام رسانه/مقام/منبع در بدنه نمی‌آید؛
+# استناد فقط در فهرست منابع پایان صفحه. سند: county-selected-template.md §۹٫۱
+VOICE_BANNED = (
+    ("به گفته", re.compile(r"به\s*گفتهٔ?")),
+    ("به گزارش", re.compile(r"به\s*گزارش")),
+    ("به معرفی", re.compile(r"به\s*معرفی")),
+    ("بر پایهٔ گزارش/معرفی/گفته", re.compile(r"بر\s*پایهٔ\s*(?:گزارش|معرفی|گفته)")),
+    ("طبق گزارش", re.compile(r"(?:طبق|بر\s*اساس)\s*گزارش")),
+    ("در گزارش", re.compile(r"در\s*گزارش")),
+    ("به نقل از", re.compile(r"به\s*نقل\s*از")),
+    ("به روایت", re.compile(r"به\s*روایت")),
+    ("به گواه", re.compile(r"به\s*گواه")),
+    ("معرفی سایت", re.compile(r"معرفی\s*سایت")),
+    ("همان/همین منبع", re.compile(r"(?:همان|همین)\s*(?:منبع|معرفی|گزارش|مطلب)")),
+    ("نام خبرگزاری در بدنه", re.compile(r"خبرگزاری")),
+)
+
+
+def check_voice(html: str) -> list[str]:
+    """جلوگیری از استناد درون‌متنی: نام رسانه/منبع در بدنه، بیرون از فهرست منابع."""
+    body = re.sub(r"<[^>]+>", " ", html)
+    problems: list[str] = []
+    for label, rx in VOICE_BANNED:
+        for m in rx.finditer(body):
+            start = max(0, m.start() - 45)
+            frag = re.sub(r"\s+", " ", body[start:m.end() + 55]).strip()
+            problems.append(f"استناد درون‌متنی ممنوع «{label}» — «…{frag}…»")
+            break
+    return problems
+
+
 def check_html(path: Path) -> list[str]:
     html = path.read_text(encoding="utf-8")
     problems: list[str] = []
@@ -168,6 +199,7 @@ def check_html(path: Path) -> list[str]:
     joined = "\n".join(h2)
     if words(html) < MIN_WORDS:
         problems.append(f"only {words(html)} words (< {MIN_WORDS})")
+    problems += check_voice(html)
     problems += check_budget(html)
     problems += check_markers(html)
     pos = -1
