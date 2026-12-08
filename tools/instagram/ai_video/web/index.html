@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1720">
+  <title>ساخت ریل اینستاگرام · سرزمین آریان</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>ساخت ریل اینستاگرام</h1>
+    <p class="sub">از گوشی: عکس انتخاب کن، متن بنویس، ریل بساز.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2><span class="step">۱</span> عکس‌ها</h2>
+      <label class="btn primary" for="pick">انتخاب عکس از گالری</label>
+      <input id="pick" type="file" accept="image/*" multiple hidden>
+      <p class="hint">بین ۳ تا ۱۰ عکس. عکس‌ها در گوشی می‌مانند و به هیچ سروری ارسال نمی‌شوند.</p>
+      <ul id="list" class="list"></ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">۲</span> عنوان و سبک</h2>
+      <label class="field">عنوان ریل
+        <input id="title" type="text" value="آثار تاریخی ایران" maxlength="60">
+      </label>
+      <label class="field">زیرعنوان
+        <input id="subtitle" type="text" value="سرزمین آریان" maxlength="60">
+      </label>
+      <label class="field">سبک حرکت
+        <select id="style">
+          <option value="zoom">زوم سینمایی (نرم، به داخل)</option>
+          <option value="pan">پن افقی (حرکت دوربین)</option>
+          <option value="parallax">پارالاکس (زوم به بیرون)</option>
+        </select>
+      </label>
+      <label class="field">مدت هر عکس: <output id="secsOut">۳.۰ ثانیه</output>
+        <input id="secs" type="range" min="2.5" max="5" step="0.1" value="3">
+      </label>
+      <p id="total" class="total">هنوز عکسی انتخاب نشده</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">۳</span> ساخت ریل</h2>
+      <button id="go" class="btn primary big" disabled>ساخت ریل ۱۰۸۰×۱۹۲۰</button>
+      <p id="note" class="warn"></p>
+      <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+      <p id="status" class="status" role="status"></p>
+
+      <div id="result" class="result" hidden>
+        <video id="vid" controls playsinline></video>
+        <a id="dl" class="btn ok big" download>ذخیرهٔ ویدیو در گوشی</a>
+        <p class="hint">اگر دکمه کار نکرد: ویدیو را نگه دارید و گزینهٔ «ذخیره» یا «Save Video» را بزنید.</p>
+      </div>
+    </section>
+
+    <section class="card muted">
+      <h2>حرکت واقعی با هوش مصنوعی</h2>
+      <button id="ai" class="btn ghost" disabled>به‌زودی</button>
+      <p class="hint">این بخش فعلاً غیرفعال است. برای فعال‌سازی باید سرویس و کلید API انتخاب شود و شما تأیید کنید.</p>
+    </section>
+  </main>
+
+  <footer class="foot">ابزار داخلی سرزمین آریان · خروجی ۱۰۸۰×۱۹۲۰ (۹:۱۶)</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

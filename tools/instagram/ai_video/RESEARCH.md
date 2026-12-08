@@ -86,3 +86,33 @@ python tools/instagram/ai_video/make_reel.py \
 
 - هیچ‌کدام از مدل‌های هوش مصنوعی در این محیط اجرا یا تست نشدند. ارقام کیفیت و سرعت از منابع نقل شده‌اند، نه از آزمون من.
 - قیمت‌ها و لایسنس‌ها در حال تغییرند؛ منبع هر عدد کنار آن آمده است.
+
+## ۹. به‌روزرسانی برای کار فقط با گوشی (۸ دسامبر ۲۰۲۶)
+
+معیارها: قابل استفاده در مرورگر گوشی؟ نسخهٔ رایگان؟ مناسب عکس به ویدیو؟ بدون واترمارک؟ هزینهٔ ریل ۶ عکسه؟ API؟ نیاز به کارت یا کلید؟
+
+> منابع این بخش پراکنده و گاهی متناقض‌اند (مثلاً سهمیهٔ روزانهٔ Kling). هر ردیف را پیش از پرداخت در صفحهٔ رسمی همان سرویس بررسی کنید.
+
+| سرویس | نسخهٔ رایگان (گزارش‌ها) | واترمارک در نسخهٔ رایگان | عکس به ویدیو | API و کلید | منبع |
+|---|---|---|---|---|---|
+| **Google Flow (Veo 3.1 Lite / Omni)** | ۵۰ اعتبار روزانه، حداکثر ۷۲۰p و ۱۰ ثانیه | گزارش‌ها متفاوت‌اند: «اختیاری» یا همیشه SynthID نامرئی | بله | API از طریق Gemini / Vertex؛ پولی | [1](https://felloai.com/best-free-ai-video-generators/) [5](https://thedaycurrent.com/ai/best-free-ai-image-to-video-tools) |
+| **Dreamina (Seedance)** | ۱۲۰ اعتبار روزانه (آمریکا) | گزارش‌ها متفاوت‌اند؛ یکی «بله»، یکی «خیر» | بله | — | [1](https://felloai.com/best-free-ai-video-generators/) [3](https://shhots.ai/blog/best-free-ai-image-to-video-generators/) |
+| **Kling AI** | گزارش‌ها متفاوت‌اند: ۶۶ اعتبار روزانه، یا فقط ۶۶ اعتبار ماهانهٔ «Trial» در ۱۲ دسامبر | بله، غیرقابل حذف | بله | API توسعه‌دهنده با پیش‌پرداخت (بسته‌ها از ۵۰۰ تا ۷۰۰ دلار) | [1](https://aliteq.com/is-kling-ai-free) [3](https://whizi.io/resources/kling-ai-free/) [4](https://morphed.app/blog/ai-video-generation-cost) |
+| **Runway** | ۱۲۵ اعتبار یک‌باره (بدون تمدید)؛ Gen-4.5 حدود ۶۰ اعتبار هر ۵ ثانیه، یعنی ۲ کلیپ | بله (گزارش‌ها) | بله | API با حداقل پیش‌پرداخت ۱۰ دلار؛ بدون سطح رایگان | [2](https://pexo.ai/blog/best-free-image-to-video-generators-0733) [3](https://shhots.ai/blog/best-free-ai-image-to-video-generators/) [1](https://docs.dev.runwayml.com/guides/setup/) |
+| **Luma Dream Machine** | گزارش‌ها متفاوت‌اند: بدون طرح رایگان، یا سهمیهٔ کم روزانه با ۷۲۰p | بله | بله | API با پرداخت به ازای کلیپ، بدون حداقل تعهد | [1](https://editorialge.com/ai-image-and-video-generation-api/) [5](https://thedaycurrent.com/ai/best-free-ai-image-to-video-tools) |
+| **Pika** | از ۲۰ سپتامبر ۲۰۲۶ طرح رایگان بدون اعتبار ماهانه؛ بسته‌های اعتباری از ۲۵ دلار | گزارش‌ها متفاوت‌اند | بله | — | [5](https://thedaycurrent.com/ai/best-free-ai-image-to-video-tools) |
+| **Hailuo (MiniMax)** | اعتبار آزمایشی یک‌باره، منقضی‌شونده؛ گزارش‌ها دربارهٔ «روزانه» متفاوت‌اند | بله | بله | — | [4](https://blog.laozhang.ai/en/posts/best-free-image-to-video-ai) |
+| **Wan 2.2 (متن‌باز)** | رایگان روی سخت‌افزار خودتان؛ بدون واترمارک؛ Apache-2.0 | ندارد | بله | — | [1](https://awesomeosai.com/self-hosted/video-generation) — به GPU نیاز دارد؛ برای گوشی مناسب نیست |
+
+### هزینهٔ تقریبی ریل ۶ عکسه (۶ کلیپ × ۵ ثانیه = ۳۰ ثانیه ویدیوی خام)
+
+- Veo 3.1 Lite، ۷۲۰p: حدود ۰٫۰۵ دلار در ثانیه، جمعاً ≈ **۱٫۵۰ دلار** ([3](https://higgsfield.ai/blog/ai-video-api-pricing-vs-subscriptions)).
+- Runway Gen-4 Turbo: ۰٫۰۵ دلار در ثانیه، جمعاً ≈ **۱٫۵۰ دلار** اما با حداقل پیش‌پرداخت ۱۰ دلار.
+- Kling 3.0، ۷۲۰p بدون صدا: ۰٫۰۸۴ دلار در ثانیه، جمعاً ≈ **۲٫۵۲ دلار** ([4](https://morphed.app/blog/ai-video-generation-cost)).
+- Veo 3.1 استاندارد با صدا: ۰٫۴۰ دلار در ثانیه، جمعاً ≈ **۱۲ دلار**.
+
+### جمع‌بندی برای کار فقط با گوشی
+
+1. **بدون هزینه و بدون کارت:** ابزار وب همین ریپو (زوم، پن، پارالاکس، زیرنویس فارسی). حرکت واقعی از عکس ندارد.
+2. **حرکت واقعی، رایگان و محدود:** Google Flow یا Kling/Dreamina با سهمیهٔ روزانه/ماهانه. هر کلیپ را به‌صورت دستی دانلود کنید و در ابزار وب کنار بقیه بگذارید. واترمارک و محدودیت تجاری را بسنجید.
+3. **API خودکار:** فقط بعد از تأیید شما و با کلید و پیش‌پرداخت. نیاز به کارت بانکی و کلید دارد.
