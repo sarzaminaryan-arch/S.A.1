@@ -1,0 +1,19 @@
+[
+ {
+  "id": 109,
+  "slug": "bonab",
+  "words_after": 1547,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

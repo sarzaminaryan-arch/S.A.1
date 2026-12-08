@@ -1,0 +1,19 @@
+[
+ {
+  "id": 115,
+  "slug": "malekan",
+  "words_after": 1542,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

@@ -45,6 +45,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import semantic_value as SV  # معیار مستقل ارزش محتوا (کنار کنترل‌های واژگانی؛ جایگزین آن‌ها نیست)
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools' / 'wp-agent'))
 sys.path.insert(0, str(ROOT / 'tools' / 'wp-agent' / 'replace_src'))
@@ -483,8 +485,36 @@ def check_legacy_guard(page: Page, findings: list[Finding]) -> None:
             findings.append(Finding('FAIL', 'هم‌پوشانی با قالب', 'بدنه', msg))
 
 
+def _raw_sections(page: Page) -> list[tuple[str, list[str]]]:
+    """پاراگراف‌های خام (با پیوند) هر بخش؛ معیار ارزش به وجود پیوند نیاز دارد."""
+    return [(sid, P_RE.findall(body)) for sid, _h2, body, _p in page.sections]
+
+
+def value_units(page: Page) -> list[tuple[str, int, str]]:
+    return SV.page_units(_raw_sections(page))
+
+
+def build_value_index(pages: list[Page]) -> dict:
+    """ایندکس بین‌شهرستانی از همهٔ صفحه‌های داده‌شده (هر اسلاگ یک‌بار)."""
+    per = {}
+    for pg in pages:
+        if pg.slug not in per:
+            per[pg.slug] = value_units(pg)
+    return SV.cross_index(per)
+
+
+def check_value(page: Page, findings: list[Finding], value_index: dict | None) -> None:
+    """معیار مستقل «ارزش محتوا و یکتایی معنایی» (§۸٫۱) — FAIL/NOTE؛ شینگل‌ها دست نمی‌خورند."""
+    units = value_units(page)
+    stay = [s for sid, _n, s in units if sid == 'stay']
+    health = [s for sid, _n, s in units if sid in ('stay', 'modern')]
+    for level, check, where, detail, snippet in SV.evaluate(page.slug, units, value_index,
+                                                           stay_units=stay, health_units=health):
+        findings.append(Finding(level, check, where, detail, plain(snippet)[:160]))
+
+
 def run(page: Page, *, no_modern_reason: str = '', corpus: dict | None = None, live_slugs: set[str] | None = None,
-        links: dict | None = None) -> list[Finding]:
+        links: dict | None = None, value_index: dict | None = None) -> list[Finding]:
     findings: list[Finding] = []
     check_legacy_guard(page, findings)
     check_structure(page, findings)
@@ -496,6 +526,7 @@ def run(page: Page, *, no_modern_reason: str = '', corpus: dict | None = None, l
     check_sources(page, findings)
     check_meta(page, findings, live_slugs)
     check_internal_links(page, findings, links if links is not None else load_links_index())
+    check_value(page, findings, value_index)
     return findings
 
 
@@ -722,6 +753,8 @@ def main(argv=None) -> int:
     else:
         ap.error('one of --html/--outbox/--live is required')
 
+    value_index = build_value_index([pg for _lbl, pg in pages if pg is not None]) if len(pages) > 1 else None
+
     out: list[str] = []
     total_fail = 0
     json_out: list[dict] = []
@@ -729,9 +762,10 @@ def main(argv=None) -> int:
         summary = Counter()
         checks = Counter()
         md: list[str] = []
+        all_value_index = build_value_index([page_from_live(r) for r in live.values()])
         for slug, rec in sorted(live.items()):
             page = page_from_live(rec)
-            f = run(page, corpus=corpus, live_slugs=slugs, links=links)
+            f = run(page, corpus=corpus, live_slugs=slugs, links=links, value_index=all_value_index)
             status = 'PASS' if not any(x.level == 'FAIL' for x in f) else 'FAIL'
             summary[status] += 1
             for x in f:
@@ -747,7 +781,7 @@ def main(argv=None) -> int:
         total_fail = summary['FAIL']
     else:
         for label, page in pages:
-            f = run(page, no_modern_reason=args.no_modern_reason, corpus=corpus, live_slugs=slugs)
+            f = run(page, no_modern_reason=args.no_modern_reason, corpus=corpus, live_slugs=slugs, value_index=value_index)
             fails = [x for x in f if x.level == 'FAIL']
             total_fail += 1 if fails else 0
             out.append(report_markdown(label, page, f))

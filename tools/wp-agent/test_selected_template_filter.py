@@ -22,22 +22,31 @@ SLUG = 'ahvaz'          # یک اسلاگ واقعی قالب؛ فیلتر فق�
 
 
 _N = 0
-_A = ('کوهستان', 'دشت', 'رودخانه', 'بازار', 'مسجد', 'پل', 'کاروانسرا', 'باغ', 'معدن', 'کارخانه',
-      'مدرسه', 'بیمارستان', 'جاده', 'راه‌آهن', 'فرودگاه', 'مهمانپذیر', 'رستوران', 'موزه', 'تپه', 'چشمه')
-_B = ('قدیمی', 'سفالی', 'کوهستانی', 'خشک', 'سرسبز', 'شلوغ', 'آرام', 'تاریخی', 'معاصر', 'محلی',
-      'عشایری', 'کشاورزی', 'صنعتی', 'تجاری', 'زیارتی', 'گردشگری', 'مرزی', 'ساحلی', 'جنگلی', 'کویری')
-_C = ('ساکنان', 'مسافران', 'بازرگانان', 'پژوهشگران', 'معلمان', 'پزشکان', 'کشاورزان', 'صنعتگران', 'هنرمندان', 'خانواده‌ها',
-      'جوانان', 'بزرگان', 'شهرداری', 'استانداری', 'راهداری', 'میراث‌داران', 'آرشیو', 'روزنامه‌ها', 'گزارش‌ها', 'آمارها')
+
+
+_LET = 'بتجچدرزسشغفقکگلمنوهی'
 
 
 def filler(n: int) -> str:
-    """جمله‌های ناهم‌تکرار (هر جمله ترکیب یکتایی از سه واژه دارد تا نگهبان تکرار عصبی نشود)."""
+    """جمله‌های ناهم‌تکرار: هر جمله از واژه‌های شبه‌تصادفیِ قطعی ساخته می‌شود (بدون قالب تکراری).
+
+    قالب تکراری (مثلاً «در همین بخش X را از نگاه Y…») خودش همان تکرار مفهومی است که معیار
+    ارزش محتوا باید بگیرد؛ پس فیکسچر نباید آن را داشته باشد.
+    """
     global _N
     out = []
     while len(' '.join(out)) < n * 6:
         i = _N
         _N += 1
-        out.append(f'در همین بخش {_A[i % 20]} {_B[((i // 20) + i) % 20]} را از نگاه {_C[((i // 400) + i * 3) % 20]} خوانده‌ایم و نتیجه را با احتیاط می‌نویسیم.')
+        h = (i * 2654435761 + 97) % (2 ** 31)
+        words = []
+        for _k in range(8):
+            w = ''
+            for _j in range(4 + h % 3):
+                h = (h * 1103515245 + 12345) % (2 ** 31)
+                w += _LET[h % len(_LET)]
+            words.append(w)
+        out.append(' '.join(words) + '.')
     return ' '.join(out)
 
 
@@ -132,7 +141,7 @@ def main() -> int:
     thin = re.sub(r'(sa:sec:economy -->.*?<h2>.*?</h2><p>).*?(</p>)', r'\1کوتاه.\2', GOOD, count=1, flags=re.S)
     assert thin != GOOD
     expect(run(thin), 'کف واژه', 'economy', 'a thin section is returned with its floor')
-    expect(run(GOOD.replace('می‌نویسیم.', 'می‌نویسیم و باید')), 'زبان', 'باید', 'the banned word «باید» is returned')
+    expect(run(GOOD.replace('</p><!-- /sa:sec:stay -->', '</p><p>نکتهٔ آزمون باید بماند.</p><!-- /sa:sec:stay -->')), 'زبان', 'باید', 'the banned word «باید» is returned')
     expect(run(GOOD, {**GOOD_META, 'sa_sources': GOOD_META['sa_sources'].split('\n')[0]}), 'منابع', '۱ منبع', 'a single source is returned')
     expect(run(GOOD, {**GOOD_META, 'sa_sources': GOOD_META['sa_sources'].replace('نقشهٔ راه توسعهٔ شهرستان تست‌آباد منتشر شد', 'borna.news')}), 'منابع', 'نام سایت', 'a source titled with the site name is returned')
     expect(run(GOOD, {**GOOD_META, 'sa_sources': GOOD_META['sa_sources'].replace('https://www.mehrnews.com/news/2', 'https://fa.wikipedia.org/wiki/x').replace('https://borna.news/fa/news/1', 'https://fa.wikipedia.org/wiki/y')}), 'منابع', 'ویکی‌پدیا', 'two wikipedia lines are returned')
@@ -147,10 +156,43 @@ def main() -> int:
     assert not [x for x in big if x.level == 'FAIL' and x.check == 'کف واژه' and x.where == 'بخش modern'], big
     print('ok  the research section has no word ceiling')
     # cross-page duplicate detection with a corpus
-    corpus = {sh: {'other-county'} for sh in f.shingles(filler(60))}
+    corpus = {sh: {'other-county'} for sh in f.shingles(f.plain(GOOD))}  # متنِ خودِ فیکسچر، در شهرستانی دیگر
     fs2 = f.run(f.Page(SLUG, NAME, GOOD, dict(GOOD_META)), corpus=corpus, live_slugs={SLUG})
     assert any(x.check == 'تکرار' and 'other-county' in x.detail for x in fs2), fs2
     print('ok  shared 8-word phrases with another county are returned as duplicates')
+    # معیار دوم «ارزش محتوا و یکتایی معنایی» (semantic_value.py) — مستقل از شینگل (§۸٫۱)
+    import semantic_value as SV
+    assert not SV.has_anchor('تنوری داغ') and not SV.has_anchor('مترو') and SV.has_anchor('۱۲ کیلومتر دورتر')
+    assert SV.classify_shared_shingle('کیلومتر از') == 'ضروری'
+    assert SV.classify_shared_shingle('اقامت در شهر محدود') == 'غیرضروری'
+    print('ok  a number/unit is an anchor; «تنوری» and «مترو» are not; shingle necessity is labelled')
+    filler_html = '</p><p>از نظر گردشگری دارای ظرفیت‌های فراوان است و لذت ببرند از آن.</p><!-- /sa:sec:stay -->'
+    expect(run(GOOD.replace('</p><!-- /sa:sec:stay -->', filler_html)), 'ارزش محتوا', 'stay',
+           'an unanchored filler sentence is returned by the content-value metric')
+    anchored = GOOD.replace('</p><!-- /sa:sec:stay -->', '</p><p>تا مرکز استان ۱۲۰ کیلومتر فاصله است و جادهٔ آسفالته دارد.</p><!-- /sa:sec:stay -->')
+    assert 'ارزش محتوا' not in [x.check for x in run(anchored) if x.level == 'FAIL'], 'an anchored sentence is not a filler FAIL'
+    print('ok  an anchored sentence is not treated as filler')
+    # تکرار مفهوم در دو بخش یک صفحه (واژگان متفاوت، مفهوم یکی)
+    concept_stay = 'نزدیک‌ترین بیمارستان بزرگ و اورژانس فعال در شهر همسایه قرار دارد.'
+    concept_modern = 'بیمارستان بزرگ و اورژانس فعال شهرستان در شهر همسایه قرار گرفته است.'
+    same_concept = (GOOD.replace('<!-- /sa:sec:stay -->', f'<p>{concept_stay}</p><!-- /sa:sec:stay -->')
+                    .replace('<!-- /sa:sec:modern -->', f'<p>{concept_modern}</p><!-- /sa:sec:modern -->'))
+    assert any(x.level == 'FAIL' and x.check == 'تکرار مفهوم' and 'modern' in x.where
+               for x in run(same_concept)), 'the same concept in two sections of one page is returned'
+    print('ok  the same concept in two sections of one page (different words) is returned')
+
+    # معیار بین شهرستان‌ها: جملهٔ بی‌نشانه‌ای که در ≥۳ شهرستان دیگر است = FAIL؛ با نشانه = NOTE
+    shared = 'سیلاب‌های ناگهانی در بهار جادهٔ کوهستانی را بی‌آنکه هشدار دهد می‌بندند'
+    idx = SV.cross_index({SLUG: [('stay', 1, shared)]} | {f'county-{i}': [('stay', 1, shared)] for i in range(3)})
+    got = SV.evaluate(SLUG, [('stay', 1, shared)], idx)
+    assert any(lv == 'FAIL' and ck == 'تکرار مفهوم' for lv, ck, _w, _d, _s in got), got
+    print('ok  an unanchored sentence repeated in 3 other counties is returned')
+    anchored = shared + ' ۲۰۰ متر'
+    idx2 = SV.cross_index({SLUG: [('stay', 1, anchored)]} | {f'county-{i}': [('stay', 1, anchored)] for i in range(3)})
+    got2 = SV.evaluate(SLUG, [('stay', 1, anchored)], idx2)
+    assert not any(lv == 'FAIL' and ck == 'تکرار مفهوم' for lv, ck, _w, _d, _s in got2), got2
+    assert any(lv == 'NOTE' and ck == 'تکرار مفهوم' for lv, ck, _w, _d, _s in got2), got2
+    print('ok  the same overlap with an anchor (number/unit) is only a NOTE')
     print('\nOK: selected-template filter self-test')
     return 0
 
