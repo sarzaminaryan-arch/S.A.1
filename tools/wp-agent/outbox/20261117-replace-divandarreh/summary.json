@@ -2,14 +2,16 @@
  {
   "id": 399,
   "slug": "divandarreh",
-  "words_after": 1355,
+  "words_after": 1343,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food"
   ],
   "ok": true,
   "fa_lint": []
