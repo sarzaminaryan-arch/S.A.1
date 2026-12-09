@@ -671,4 +671,9 @@ sa_t_assert( is_array( json_decode( $t['meta'][ $gp ]['sa_faq'], true ) ), '14b-
 sa_agent_restore( $gres['backup_id'] );
 sa_t_assert( '<p>متن قدیم.</p>' === $t['posts'][ $gp ]->post_content && ! isset( $t['meta'][ $gp ]['_thumbnail_id'] ), '14b-7: restore reverts guide body and removes attached cover' );
 
+/* 15. v2.44.0 — مهاجرت پشتیبان‌دار REST راهنماها (بدون پرچم مالک رد می‌شود؛ با پشتیبان و بازگردانی کار می‌کند). */
+$gm_denied = sa_agent_guide_migrate_run( array( 'action' => 'migrate' ) );
+sa_t_assert( is_wp_error( $gm_denied ) && 'sa_agent_need_owner' === $gm_denied->code, '15a: guide-migrate refuses to run without owner_approved_migrate' );
+sa_t_assert( isset( $t['routes']['sa-agent/v1/guide-migrate'] ), '15b: sa-agent/v1/guide-migrate route is registered' );
+
 echo "PASS: agent bridge (drafts only, backup before every change, live text protected, restore, theme-mod backups, editors-only Application Passwords, no DELETE, owner-approved trash only for 301 duplicates, LiteSpeed crawler keys only)\n";

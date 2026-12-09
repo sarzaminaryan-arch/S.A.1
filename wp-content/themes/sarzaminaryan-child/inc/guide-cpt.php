@@ -305,3 +305,62 @@ function sa_guide_flush_rules() {
 	update_option( $flag, $want, false );
 }
 add_action( 'init', 'sa_guide_flush_rules', 21 );
+
+/**
+ * v2.44.0 — بازنویسی خودکار پیوندهای داخلی راهنماها در زمان نمایش پس از مهاجرت به CPT `guide`.
+ *
+ * داده‌های منبع (`data/ready-guides.php`) پیوندها را به‌شکل `/<slug>/` و `/category/camping-survival/`
+ * نگه می‌دارند تا سازگاری و تست‌های داده حفظ شوند. به‌محض اینکه راهنماها در نوع‌محتوای `guide`
+ * منتشر شوند (`sa_guide_has_guides() === true`)، این فیلتر هنگام رندر بدنه (بدون تغییر متن ذخیره‌شده
+ * در پایگاه‌داده) پیوندهای تک‌بخشیِ راهنماهای منتشرشده را مستقیم به `/travel-guide/<slug>/` و
+ * آرشیو دستهٔ کمپینگ را به هاب کانونی `/travel-guide/` می‌نویسد تا هیچ پرش ۳۰۱ اضافه‌ای رخ ندهد.
+ *
+ * @param string $html HTML بدنه.
+ * @return string
+ */
+function sa_guide_canonicalize_body_links( $html ) {
+	if ( ! is_string( $html ) || '' === $html || false === strpos( $html, 'href' ) ) {
+		return $html;
+	}
+	if ( ! sa_guide_has_guides() ) {
+		return $html;
+	}
+	$guide_slug = sa_guide_slug();
+	$edu_cat    = function_exists( 'sa_education_category_slug' ) ? sa_education_category_slug() : 'camping-survival';
+	$home       = function_exists( 'home_url' ) ? (string) home_url( '/' ) : '/';
+	$parts      = function_exists( 'wp_parse_url' ) ? wp_parse_url( $home ) : parse_url( $home ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url
+	$host       = isset( $parts['host'] ) ? preg_quote( (string) $parts['host'], '~' ) : '';
+	$base       = '' !== $host ? '(?:https?:)?//(?:www\.)?' . $host : '';
+	static $guide_exists = array();
+
+	return (string) preg_replace_callback(
+		'~href=(["\'])(' . ( '' !== $base ? '(?:' . $base . ')?' : '' ) . ')(/(?!/)[^"\'#?]*)([^"\']*)\1~u',
+		function ( $m ) use ( $guide_slug, $edu_cat, &$guide_exists ) {
+			$raw_path = trim( (string) $m[3], '/' );
+			if ( '' === $raw_path ) {
+				return $m[0];
+			}
+			$segs = array_values( array_filter( explode( '/', $raw_path ), 'strlen' ) );
+			if ( 2 === count( $segs ) && 'category' === $segs[0] && $edu_cat === $segs[1] ) {
+				return 'href=' . $m[1] . $m[2] . '/' . $guide_slug . '/' . $m[4] . $m[1];
+			}
+			if ( 1 !== count( $segs ) ) {
+				return $m[0];
+			}
+			$candidate = sanitize_title( rawurldecode( $segs[0] ) );
+			if ( '' === $candidate || in_array( $candidate, array( $guide_slug, 'province', 'city', 'attraction', 'about', 'contact', 'privacy', 'editorial-policy', 'dashboard', 'tarin-ha', 'city-contrib' ), true ) ) {
+				return $m[0];
+			}
+			if ( ! isset( $guide_exists[ $candidate ] ) ) {
+				$found = function_exists( 'get_page_by_path' ) ? get_page_by_path( $candidate, OBJECT, sa_guide_type() ) : null;
+				$guide_exists[ $candidate ] = ( $found && isset( $found->post_status ) && 'publish' === $found->post_status );
+			}
+			if ( ! $guide_exists[ $candidate ] ) {
+				return $m[0];
+			}
+			return 'href=' . $m[1] . $m[2] . '/' . $guide_slug . '/' . $candidate . '/' . $m[4] . $m[1];
+		},
+		$html
+	);
+}
+add_filter( 'the_content', 'sa_guide_canonicalize_body_links', 98 );

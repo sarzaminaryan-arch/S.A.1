@@ -4,6 +4,15 @@
 
 ---
 
+[LEARN-20261208-02] قواعد فراخوانی بدون‌خطای کانکتورهای Arena، اسنپ‌شات فضای کاری و قفل `jobs↔results`
+
+· دسته: Arena Platform / Connectors / Repo Hygiene
+· محتوا: (۱) در محیط Arena ابزارهای `supabase`, `linear`, `notion` و `google_sheets` همگی آرگومان‌ها را درون پاکت `arguments: {"input": {...}}` با `additionalProperties: false` می‌گیرند و هر فیلد `required` که مقدار ندارد باید صریحاً `null` داده شود (در `supabase:execute_query` نام کلید `project_ref` است نه `project_id`؛ در `google_sheets:get_values` کلید بازه `range` است نه `table_range`؛ همچنین پیش از نوشتن کوئری SQL روی جدول ناآشنا ابتدا `information_schema.columns` خوانده شود). (۲) در `google_sheets:list_spreadsheets` ارسال `owned_by_me: true` شیت‌های اشتراکی پروژه (مانند خروجی سرچ کنسول `1qoV_r3Z7IU-gtDc0YcrqTxrZG246Lc0eo0LSyNnKSvY`) را پنهان می‌کند؛ از `owned_by_me: null` یا خواندن مستقیم `spreadsheet_id` در بازه‌های ۱۲۰ردیفی استفاده شود تا خروجی دچار برش میانی (`truncated`) نشود. (۳) پوشه‌هایی با نام `out`, `build`, `dist`, `target` در اسنپ‌شات پایان نوبت Arena ذخیره نمی‌شوند؛ خروجی‌های ماندگار فقط در مسیرهایی مثل `content-catalog/` یا `docs/` قرار گیرند. (۴) هرگز فایل `tools/wp-agent/results/<name>.json` که هم‌نامش در `tools/wp-agent/jobs/<name>.json` وجود دارد حذف نشود، زیرا `wp-agent.yml` از وجود فایل `results` به‌عنوان قفل «اجراشده و تکرار نشود» استفاده می‌کند؛ همچنین `ai_cleaner/` و `tools/question-bank/` بخشی از گیت‌های اجباری `build-gates.yml` هستند.
+· شرایط کاربرد: هر نشست کاری در محیط Arena هنگام فراخوانی کانکتورها، ساخت دایرکتوری جدید یا پاک‌سازی فایل‌های قدیمی مخزن.
+· منبع/تجربه: ممیزی زیرساختی، استخراج دادهٔ سرچ کنسول `2026-12-08`، ساخت `content-catalog/` و سبک‌سازی ۲۱ مگابایتی مخزن (`2026-12-08`).
+
+---
+
 [LEARN-20261203-01] تله‌های ساخت و انتشار مستقیم شهرستان‌ها در مسیر A (تمپلیت منتخب + `wp-agent.yml`)
 
 · دسته: Publishing / County Pipeline / CI

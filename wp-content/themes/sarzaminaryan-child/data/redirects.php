@@ -159,4 +159,13 @@ return array(
 	'/attraction-type/natural/'  => '/attraction-type/nature/',
 	'/category/uncategorized/'   => '/travel-guide/',
 	'/category/دستهبندی-نشده/'   => '/travel-guide/',
+
+	/*
+	 * پاک‌سازی نشانی‌های تکراری و پیش‌فرض سرچ‌کنسول ۲۰۲۶-۱۲-۰۸ (قالب v2.44.0):
+	 *   - /city/tehran-city/ (۵۴ نمایش در GSC با پسوند غیرکانونی) → /city/tehran/ (ID=213)
+	 *   - /سلام-دنیا/ و /hello-world/ (نوشتهٔ پیش‌فرض وردپرس در ایندکس قدیمی) → /
+	 */
+	'/city/tehran-city/'         => '/city/tehran/',
+	'/سلام-دنیا/'                 => '/',
+	'/hello-world/'              => '/',
 );

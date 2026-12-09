@@ -107,7 +107,7 @@ function sa_redirect_request_path() {
 	if ( '' === $uri ) {
 		return '';
 	}
-	$path = (string) html_entity_decode( sa_redirect_normalize_path( $uri ), ENT_QUOTES, 'UTF-8' );
+	$path = (string) html_entity_decode( sa_redirect_normalize_path( rawurldecode( $uri ) ), ENT_QUOTES, 'UTF-8' );
 
 	// اگر وردپرس در زیرشاخه نصب است، پیشوندِ نصب را برمی‌داریم.
 	$home = function_exists( 'home_url' ) ? (string) home_url( '/' ) : '';
@@ -128,12 +128,34 @@ function sa_redirect_request_path() {
  * @return string
  */
 function sa_redirect_target_for_path( $path ) {
-	$path = sa_redirect_normalize_path( $path );
+	$path = sa_redirect_normalize_path( rawurldecode( (string) $path ) );
 	if ( '' === $path ) {
 		return '';
 	}
 	$map = sa_redirect_map();
-	return isset( $map[ $path ] ) ? (string) $map[ $path ] : '';
+	if ( isset( $map[ $path ] ) ) {
+		return (string) $map[ $path ];
+	}
+
+	// v2.40.0 + v2.44.0 — الگوهای پویا برای پاک‌سازی خطاهای ۴۰۴، وبلاگ حذف‌شده و زیرمسیرهای جمع:
+	if ( preg_match( '~^/city/([a-z0-9\-]+)/W_[A-Za-z0-9_]+/$~', $path, $m ) ) {
+		return '/city/' . $m[1] . '/';
+	}
+	if ( preg_match( '~^/blog/(?:page/\d+/)?$~', $path ) ) {
+		return '/travel-guide/';
+	}
+	if ( preg_match( '~^/(provinces|cities|attractions)/([^/]+)/$~u', $path, $m ) ) {
+		$singular_bases = array(
+			'provinces'   => 'province',
+			'cities'      => 'city',
+			'attractions' => 'attraction',
+		);
+		$candidate = '/' . $singular_bases[ $m[1] ] . '/' . $m[2] . '/';
+		// جلوگیری از زنجیرهٔ تغییر مسیر (مثلاً /cities/tehran-city/ مستقیم به /city/tehran/ برود).
+		return isset( $map[ $candidate ] ) ? (string) $map[ $candidate ] : $candidate;
+	}
+
+	return '';
 }
 
 /**
@@ -212,17 +234,6 @@ function sa_redirect_handle_request() {
 
 	$req_path = sa_redirect_request_path();
 	$target   = sa_redirect_target_for_path( $req_path );
-
-	// v2.40.0 — الگوهای پویا برای پاک‌سازی خطاهای ۴۰۴ و وبلاگ حذف‌شده در سرچ‌کنسول:
-	//   1) /city/<slug>/W_<CODE>/ (کدهای اضافی موج‌های قدیمی: harand/W_HAR و ...) → /city/<slug>/
-	//   2) /blog/page/<N>/ (صفحه‌بندی وبلاگ حذف‌شده) → /travel-guide/
-	if ( '' === $target ) {
-		if ( preg_match( '~^/city/([a-z0-9\-]+)/W_[A-Za-z0-9_]+/$~', $req_path, $m ) ) {
-			$target = '/city/' . $m[1] . '/';
-		} elseif ( preg_match( '~^/blog/(?:page/\d+/)?$~', $req_path ) ) {
-			$target = '/travel-guide/';
-		}
-	}
 
 	// v2.40.0 — نشانی ?page_id=6 که هنوز در ایندکس قدیمی گوگل مانده و ۴۰۴ می‌دهد → صفحهٔ نخست.
 	if ( '' === $target && '/' === $req_path && isset( $_GET['page_id'] ) && '6' === (string) $_GET['page_id'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -406,9 +417,8 @@ function sa_redirect_rewrite_links( $html ) {
 	static $exists = array();
 	return (string) preg_replace_callback(
 		'~href=(["\'])(' . ( '' !== $base ? '(?:' . $base . ')?' : '' ) . ')(/(?!/)[^"\'#?]*)([^"\']*)\1~u',
-		function ( $m ) use ( $map, &$exists ) {
-			$path   = sa_redirect_normalize_path( rawurldecode( $m[3] ) );
-			$target = isset( $map[ $path ] ) ? $map[ $path ] : '';
+		function ( $m ) use ( &$exists ) {
+			$target = sa_redirect_target_for_path( $m[3] );
 			if ( '' === $target ) {
 				return $m[0];
 			}

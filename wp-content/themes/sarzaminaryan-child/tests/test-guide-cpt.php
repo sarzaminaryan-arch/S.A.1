@@ -159,6 +159,8 @@ sa_cpt_assert( false !== strpos( $cpt, 'get_page_by_path( $slug, OBJECT, sa_guid
 sa_cpt_assert( false !== strpos( $cpt, 'wp_safe_redirect( $target, 301 )' ), 'the redirect is a 301' );
 sa_cpt_assert( false !== strpos( $cpt, "'publish' !== \$found->post_status" ), 'unpublished guides are never exposed' );
 sa_cpt_assert( false !== strpos( $cpt, "apply_filters( 'sa_guide_legacy_redirect', true )" ), 'the redirect has an off-switch' );
+sa_cpt_assert( false !== strpos( $cpt, 'function sa_guide_canonicalize_body_links(' ), 'v2.44.0: body links rewrite to /travel-guide/<slug>/ once guides are migrated' );
+sa_cpt_assert( false !== strpos( $cpt, "add_filter( 'the_content', 'sa_guide_canonicalize_body_links', 98 )" ), 'v2.44.0: canonical link filter runs on the_content' );
 
 /* 5 — the migration is manual, backed up and reversible ---------------------- */
 sa_cpt_assert( '' !== $migrate, 'inc/guide-migrate.php ships' );

@@ -867,6 +867,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--nocloud", action="store_true")
     p.add_argument("--nonce", default="")
     p.add_argument("--wait", type=int, default=0, help="seconds to wait for the job to finish")
+    p = sub.add_parser("guide-migrate", help="owner-approved: backed-up post -> guide CPT migration or rollback (theme 2.44.0+)")
+    p.add_argument("--action", default="status", choices=["status", "migrate", "rollback"])
+    p.add_argument("--limit", type=int, default=200)
+    p.add_argument("--owner-approved-migrate", action="store_true")
     p = sub.add_parser("theme-update", help="owner-approved: install a GitHub release of the child theme (probe + rollback)")
     p.add_argument("--expected-version", default="")
     p.add_argument("--version", default="", help="install this exact release (rollback); default newest")
@@ -1455,6 +1459,19 @@ def run(a: argparse.Namespace, c: "Client"):
         if not report["healthy"]:
             raise AgentError("probe failed after update and no --rollback-to was given")
         return report
+    elif a.cmd == "guide-migrate":
+        action = (a.action or "status").strip().lower()
+        if action == "status":
+            return c.call("GET", "/guide-migrate")
+        if not a.owner_approved_migrate:
+            raise AgentError(f"guide-migrate --action {action} needs --owner-approved-migrate (owner's explicit order)")
+        status_before = c.call("GET", "/guide-migrate")
+        save_local_backup("guide-migrate-pre", status_before)
+        return c.call("POST", "/guide-migrate", body={
+            "owner_approved_migrate": True,
+            "action": action,
+            "limit": max(1, min(200, int(a.limit or 200))),
+        })
     raise AgentError(f"unknown command {a.cmd}")
 
 

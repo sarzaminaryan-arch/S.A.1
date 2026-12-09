@@ -128,6 +128,18 @@ if ( ! function_exists( 'get_page_by_path' ) ) {
 		if ( 'bushehr' === $path && 'city' === $post_type ) {
 			return (object) array( 'ID' => 201, 'post_status' => 'publish', 'post_type' => 'city' );
 		}
+		if ( 'tehran' === $path && 'city' === $post_type ) {
+			return (object) array( 'ID' => 213, 'post_status' => 'publish', 'post_type' => 'city' );
+		}
+		if ( 'isfahan-city' === $path && 'city' === $post_type ) {
+			return (object) array( 'ID' => 3429, 'post_status' => 'publish', 'post_type' => 'city' );
+		}
+		if ( 'zanjan' === $path && 'province' === $post_type ) {
+			return (object) array( 'ID' => 361, 'post_status' => 'publish', 'post_type' => 'province' );
+		}
+		if ( in_array( $path, array( 'hello-world', 'سلام-دنیا', '%d8%b3%d9%84%d8%a7%d9%85-%d8%af%d9%86%db%8c%d8%a7' ), true ) && 'post' === $post_type ) {
+			return (object) array( 'ID' => 1, 'post_status' => 'publish', 'post_type' => 'post' );
+		}
 		if ( 'cpr-complete-guide' === $path && 'guide' === $post_type ) {
 			return (object) array( 'ID' => 30, 'post_status' => 'publish', 'post_type' => 'guide' );
 		}
@@ -206,6 +218,18 @@ sa_v240_assert( true === sa_redirect_target_exists( '/travel-guide/' ), 'target 
 sa_v240_assert( true === sa_redirect_target_exists( '/city/bushehr/' ), 'target exists: published /city/bushehr/' );
 sa_v240_assert( true === sa_redirect_target_exists( '/attraction-type/nature/' ), 'target exists: valid attraction_type term nature' );
 sa_v240_assert( true === sa_redirect_target_exists( '/travel-guide/cpr-complete-guide/' ), 'target exists: published guide cpr-complete-guide' );
+
+// v2.44.0 — GSC 2026-12-08 plural subpath & duplicate/default slug redirects + post sitemap exclusion.
+sa_v240_assert( '/city/isfahan-city/' === sa_redirect_target_for_path( '/city/isfahan/' ), 'redirects v244: /city/isfahan/ -> /city/isfahan-city/' );
+sa_v240_assert( '/city/tehran/' === sa_redirect_target_for_path( '/city/tehran-city/' ), 'redirects v244: /city/tehran-city/ -> /city/tehran/' );
+sa_v240_assert( '/' === sa_redirect_target_for_path( '/سلام-دنیا/' ), 'redirects v244: decoded /سلام-دنیا/ -> /' );
+sa_v240_assert( '/' === sa_redirect_target_for_path( '/%D8%B3%D9%84%D8%A7%D9%85-%D8%AF%D9%86%DB%8C%D8%A7/' ), 'redirects v244: percent-encoded /سلام-دنیا/ -> /' );
+sa_v240_assert( '/province/zanjan/' === sa_redirect_target_for_path( '/provinces/zanjan/' ), 'redirects v244: /provinces/zanjan/ -> /province/zanjan/' );
+sa_v240_assert( '/city/tehran/' === sa_redirect_target_for_path( '/cities/tehran-city/' ), 'redirects v244: /cities/tehran-city/ collapses directly to /city/tehran/ without chain' );
+sa_v240_assert( true === sa_redirect_target_exists( '/province/zanjan/' ), 'target exists v244: published /province/zanjan/' );
+sa_v240_assert( false === sa_redirect_target_exists( '/province/no-such-province/' ), 'target exists v244: missing province does not redirect 404->404' );
+$post_sitemap_args = sa_seo_sitemap_exclude_utility_pages( array(), 'post' );
+sa_v240_assert( isset( $post_sitemap_args['post__not_in'] ) && in_array( 1, $post_sitemap_args['post__not_in'], true ), 'sitemap v244: default hello-world / سلام-دنیا post excluded from post sitemap' );
 
 if ( $GLOBALS['sa_v240_failures'] > 0 ) {
 	fwrite( STDERR, $GLOBALS['sa_v240_failures'] . " assertion(s) failed\n" );
