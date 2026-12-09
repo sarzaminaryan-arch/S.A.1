@@ -34,7 +34,7 @@ WAVE_PLAN_PATH = ROOT / "docs/live-site/wave-plan-w25-plus.md"
 
 SITE_URL = "https://sarzaminaryan.ir"
 
-# Recently published w25 slugs verified in docs/live-site/wave-plan-w25-plus.md (all 20/20 batches الف, ب, پ, ت)
+# Recently published w25 & w26 slugs verified live via wp-agent receipts (20/20 each -> 335/483 live across w01..w26)
 W25_LIVE_SLUGS = {
     "aqqala",
     "naqadeh",
@@ -56,6 +56,29 @@ W25_LIVE_SLUGS = {
     "malekan",
     "azarshahr",
     "astaneh-ye-ashrafiyeh",
+}
+
+W26_LIVE_SLUGS = {
+    "bagh-e-malek",
+    "aran-bidgol",
+    "ganaveh",
+    "tuyserkan",
+    "asadabad",
+    "abadeh",
+    "mahmudabad",
+    "konarak",
+    "bavi",
+    "kahnuj",
+    "bostanabad",
+    "damghan",
+    "eqlid",
+    "shahin-dezh",
+    "omidiyeh",
+    "lamerd",
+    "astara",
+    "sepidan",
+    "bijar",
+    "rigan",
 }
 
 SUPABASE_DRAFT_SLUGS = {
@@ -274,7 +297,11 @@ def build_master_data() -> dict[str, Any]:
             r = reg_by_type_slug.get(("city", slug)) or reg_by_type_slug.get(("city", c.get("registry_slug", "")))
             permalink = _norm_url(r["permalink"] if r else f"{SITE_URL}/city/{slug}/")
             wp_id = (city_updates.get(slug, {}).get("wp_id")) or (r["wp_id"] if r else 0)
-            is_v3_live = bool(c.get("delivered")) or (wid == "w25" and slug in W25_LIVE_SLUGS)
+            is_v3_live = (
+                bool(c.get("delivered"))
+                or (wid == "w25" and slug in W25_LIVE_SLUGS)
+                or (wid == "w26" and slug in W26_LIVE_SLUGS)
+            )
             has_replace_src = slug in raw_replace_files or slug.replace("-", "_") in raw_replace_files
             replace_path = raw_replace_files.get(slug) or raw_replace_files.get(slug.replace("-", "_")) or ""
             brief_path = f"docs/live-site/briefs/{slug}.md" if (ROOT / f"docs/live-site/briefs/{slug}.md").exists() else ""
