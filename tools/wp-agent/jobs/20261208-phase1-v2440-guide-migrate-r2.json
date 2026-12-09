@@ -1,0 +1,68 @@
+{
+  "note": "فاز ۱ (بازاجرای پس از رفع بازآزمایی شبکه در probe_url): ارتقای قالب فرزند به 2.44.0، مهاجرت پشتیبان‌دار ۶۷ راهنمای کمپینگ و بقا از post به guide (/travel-guide/<slug>/) با SHA-256، پاک‌سازی کش و راستی‌آزمایی سلامت + ۳۰۱ها و سایت‌مپ.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "theme-update",
+      "version": "2.44.0",
+      "expected_version": "2.44.0",
+      "wait_for_release": 360,
+      "owner_approved_theme_update": true,
+      "allow_without_backup": true,
+      "probe": [
+        "/",
+        "/travel-guide/",
+        "/city/isfahan-city/",
+        "/city/tehran/",
+        "/dashboard/"
+      ],
+      "rollback_to": "2.43.2"
+    },
+    {
+      "cmd": "guide-migrate",
+      "action": "migrate",
+      "limit": 200,
+      "owner_approved_migrate": true
+    },
+    {
+      "cmd": "guide-migrate",
+      "action": "status"
+    },
+    {
+      "cmd": "cache-purge",
+      "all": true
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/",
+        "/travel-guide/",
+        "/city/isfahan-city/",
+        "/city/tehran/",
+        "/province/isfahan/",
+        "/dashboard/"
+      ]
+    },
+    {
+      "cmd": "seo-scan",
+      "types": "province",
+      "limit": 1,
+      "extra": [
+        "/city/isfahan/",
+        "/city/tehran-city/",
+        "/provinces/zanjan/",
+        "/cities/tehran/"
+      ]
+    }
+  ]
+}

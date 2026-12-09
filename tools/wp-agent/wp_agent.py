@@ -626,17 +626,31 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def probe_url(url: str) -> dict:
-    """One public GET without following redirects; for HTML pages also fetch og:image."""
+    """One public GET without following redirects; for HTML pages also fetch og:image.
+    Retries transient TCP/TLS network glitches (e.g. Errno 111 right after cache purge)."""
     opener = urllib.request.build_opener(_NoRedirect)
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; sa-seo-scan/1.0)", "Accept-Language": "fa"})
     t0 = time.time()
-    try:
-        resp = opener.open(req, timeout=40)
-        status, headers, body = resp.status, {k.lower(): v for k, v in resp.headers.items()}, resp.read()
-    except urllib.error.HTTPError as err:
-        status, headers, body = err.code, {k.lower(): v for k, v in (err.headers or {}).items()}, b""
-    except Exception as err:  # noqa: BLE001
-        return {"url": url, "status": 0, "error": str(err)[:200]}
+    status = 0
+    headers: dict[str, str] = {}
+    body = b""
+    last_err = ""
+    for attempt in range(3):
+        try:
+            resp = opener.open(req, timeout=40)
+            status, headers, body = resp.status, {k.lower(): v for k, v in resp.headers.items()}, resp.read()
+            last_err = ""
+            break
+        except urllib.error.HTTPError as err:
+            status, headers, body = err.code, {k.lower(): v for k, v in (err.headers or {}).items()}, b""
+            last_err = ""
+            break
+        except Exception as err:  # noqa: BLE001
+            last_err = str(err)[:200]
+            if attempt < 2:
+                time.sleep(3 * (attempt + 1))
+    if last_err:
+        return {"url": url, "status": 0, "error": last_err}
     out = {"url": url, "status": status, "ms": int((time.time() - t0) * 1000),
            "location": headers.get("location", ""), "cache": headers.get("x-litespeed-cache", ""),
            "content_type": headers.get("content-type", "")}
