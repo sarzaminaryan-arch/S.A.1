@@ -1373,6 +1373,149 @@ function sa_agent_set_litespeed( array $args ) {
 }
 
 /* -------------------------------------------------------------------------
+ * ۷-د) مهاجرت پشتیبان‌دار راهنماها از `post` به CPT مستقل `guide` (v2.44.0).
+ *
+ * دقیقاً از همان توابع امن `inc/guide-migrate.php` استفاده می‌کند (تایید مالک،
+ * فایل پشتیبان با SHA-256، مهاجرت دسته‌ای و بازگردانی کامل بدون init/activation).
+ * پس از تغییر post_type در پایگاه‌داده با set_post_type()، شمارندهٔ کش‌شدهٔ
+ * دسته‌ها و برچسب‌ها نیز بازشماری می‌شود تا نوار آموزش‌ها (sa_education_count)
+ * همواره دقیق بماند.
+ * ---------------------------------------------------------------------- */
+
+/**
+ * بازشماری ترم‌های category و post_tag مربوط به راهنماها پس از تغییر post_type.
+ *
+ * @param int[] $post_ids شناسه‌های راهنماها.
+ * @return void
+ */
+function sa_agent_guide_refresh_term_counts( array $post_ids ) {
+	if ( ! $post_ids || ! function_exists( 'wp_get_object_terms' ) || ! function_exists( 'wp_update_term_count_now' ) ) {
+		return;
+	}
+	foreach ( array( 'category', 'post_tag' ) as $tax ) {
+		$tt_ids = wp_get_object_terms( $post_ids, $tax, array( 'fields' => 'tt_ids' ) );
+		if ( ! is_wp_error( $tt_ids ) && is_array( $tt_ids ) && $tt_ids ) {
+			wp_update_term_count_now( array_values( array_unique( array_map( 'intval', $tt_ids ) ) ), $tax );
+		}
+	}
+	if ( function_exists( 'sa_education_flush_cache' ) ) {
+		sa_education_flush_cache();
+	}
+}
+
+/**
+ * وضعیت فعلی مهاجرت راهنماها (GET /guide-migrate).
+ *
+ * @return array|WP_Error
+ */
+function sa_agent_guide_migration_status() {
+	if ( ! function_exists( 'sa_guide_migration_ids' ) || ! function_exists( 'sa_guide_migrated_ids' ) ) {
+		return sa_agent_error( 'sa_agent_no_guide_migrate', 'ابزار مهاجرت راهنماها در دسترس نیست.', 500 );
+	}
+	$pending  = sa_guide_migration_ids();
+	$migrated = sa_guide_migrated_ids();
+	$scope    = function_exists( 'sa_guide_scope_counts' ) ? sa_guide_scope_counts() : array( 'inside' => 0, 'outside' => 0 );
+	$last_bk  = function_exists( 'sa_guide_last_backup' ) ? sa_guide_last_backup() : '';
+	return array(
+		'guide_type'    => function_exists( 'sa_guide_type' ) ? sa_guide_type() : 'guide',
+		'pending_count' => count( $pending ),
+		'migrated_count'=> count( $migrated ),
+		'scope'         => $scope,
+		'last_backup'   => '' !== $last_bk ? basename( $last_bk ) : '',
+		'state'         => function_exists( 'get_option' ) ? get_option( 'sa_guide_migration', array() ) : array(),
+	);
+}
+
+/**
+ * اجرای مهاجرت پشتیبان‌دار یا بازگردانی راهنماها (POST /guide-migrate).
+ *
+ * @param array $args owner_approved_migrate, action (migrate|rollback|status), limit.
+ * @return array|WP_Error
+ */
+function sa_agent_guide_migrate_run( array $args ) {
+	if ( empty( $args['owner_approved_migrate'] ) || true !== $args['owner_approved_migrate'] ) {
+		return sa_agent_error( 'sa_agent_need_owner', 'مهاجرت راهنماها فقط با دستور صریح مالک (owner_approved_migrate: true) انجام می‌شود.', 403 );
+	}
+	if ( ! function_exists( 'sa_guide_migration_ids' ) || ! function_exists( 'sa_guide_backup_write' ) || ! function_exists( 'sa_guide_migrate' ) || ! function_exists( 'sa_guide_rollback' ) ) {
+		return sa_agent_error( 'sa_agent_no_guide_migrate', 'ابزار مهاجرت راهنماها بارگذاری نشده است.', 500 );
+	}
+	$action = isset( $args['action'] ) ? sanitize_key( (string) $args['action'] ) : 'migrate';
+	$limit  = isset( $args['limit'] ) ? max( 1, min( 200, (int) $args['limit'] ) ) : 200;
+
+	if ( 'status' === $action ) {
+		return sa_agent_guide_migration_status();
+	}
+
+	if ( 'rollback' === $action ) {
+		$migrated_before = sa_guide_migrated_ids();
+		$total_done      = 0;
+		$guard           = 0;
+		do {
+			$step        = sa_guide_rollback( $limit );
+			$total_done += (int) $step['done'];
+			++$guard;
+		} while ( (int) $step['remaining'] > 0 && $guard < 20 );
+		sa_agent_guide_refresh_term_counts( $migrated_before );
+		return array(
+			'action'   => 'rollback',
+			'done'     => $total_done,
+			'status'   => sa_agent_guide_migration_status(),
+		);
+	}
+
+	if ( 'migrate' !== $action ) {
+		return sa_agent_error( 'sa_agent_bad_action', 'عملیات فقط می‌تواند migrate، rollback یا status باشد.', 400 );
+	}
+
+	$ids = sa_guide_migration_ids();
+	if ( ! $ids ) {
+		return array(
+			'action' => 'migrate',
+			'noop'   => true,
+			'done'   => 0,
+			'status' => sa_agent_guide_migration_status(),
+		);
+	}
+
+	$backup = sa_guide_backup_write( $ids );
+	if ( is_wp_error( $backup ) ) {
+		$err_code = method_exists( $backup, 'get_error_code' ) ? $backup->get_error_code() : $backup->code;
+		$err_msg  = method_exists( $backup, 'get_error_message' ) ? $backup->get_error_message() : ( isset( $backup->message ) ? $backup->message : 'خطای پشتیبان' );
+		return sa_agent_error( $err_code, $err_msg, 500 );
+	}
+	if ( empty( $backup['file'] ) || empty( $backup['sha256'] ) || ! is_file( $backup['file'] ) ) {
+		return sa_agent_error( 'sa_guide_backup_invalid', 'فایل پشتیبان مهاجرت ساخته یا تأیید نشد؛ مهاجرت متوقف شد.', 500 );
+	}
+
+	$total_done = 0;
+	$guard      = 0;
+	do {
+		$step = sa_guide_migrate( $backup['file'], $limit );
+		if ( is_wp_error( $step ) ) {
+			$err_code = method_exists( $step, 'get_error_code' ) ? $step->get_error_code() : $step->code;
+			$err_msg  = method_exists( $step, 'get_error_message' ) ? $step->get_error_message() : ( isset( $step->message ) ? $step->message : 'خطای مهاجرت' );
+			return sa_agent_error( $err_code, $err_msg, 500 );
+		}
+		$total_done += (int) $step['done'];
+		++$guard;
+	} while ( (int) $step['remaining'] > 0 && $guard < 20 );
+
+	sa_agent_guide_refresh_term_counts( $ids );
+
+	return array(
+		'action' => 'migrate',
+		'done'   => $total_done,
+		'backup' => array(
+			'file'   => basename( (string) $backup['file'] ),
+			'count'  => (int) $backup['count'],
+			'bytes'  => (int) $backup['bytes'],
+			'sha256' => (string) $backup['sha256'],
+		),
+		'status' => sa_agent_guide_migration_status(),
+	);
+}
+
+/* -------------------------------------------------------------------------
  * ۸) مسیرهای REST. هیچ مسیر DELETE وجود ندارد.
  * ---------------------------------------------------------------------- */
 
@@ -1697,6 +1840,26 @@ function sa_agent_register_routes() {
 				'methods'             => 'POST',
 				'callback'            => function ( $r ) {
 					return sa_agent_respond( sa_agent_set_litespeed( (array) $r->get_json_params() ) );
+				},
+				'permission_callback' => 'sa_agent_can_admin',
+			),
+		)
+	);
+	register_rest_route(
+		SA_AGENT_NS,
+		'/guide-migrate',
+		array(
+			array(
+				'methods'             => 'GET',
+				'callback'            => function () {
+					return sa_agent_respond( sa_agent_guide_migration_status() );
+				},
+				'permission_callback' => 'sa_agent_can_admin',
+			),
+			array(
+				'methods'             => 'POST',
+				'callback'            => function ( $r ) {
+					return sa_agent_respond( sa_agent_guide_migrate_run( (array) $r->get_json_params() ) );
 				},
 				'permission_callback' => 'sa_agent_can_admin',
 			),

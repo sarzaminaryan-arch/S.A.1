@@ -1,0 +1,110 @@
+{
+  "note": "فاز ۲ — ارتقای نرخ کلیک (CTR) متا دیسکریپشن و چکیدهٔ ۷ شهرستان پربازدید صفحهٔ اول گوگل سرچ کنسول (بهارستان، اندیمشک، شهرضا، کارون، رشتخوار، راز و جرگلان، میاندوآب).",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 220,
+      "expected_slug": "baharestan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-baharestan/baharestan-220.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-baharestan/baharestan-220.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۲ بهینه‌سازی CTR سرچ کنسول (مجوز مالک ۱۸ آذر ۱۴۰۵): پاسخ مستقیم کجاست/جمعیت/شهرها در متا و چکیدهٔ بهارستان",
+      "excerpt": "شهرستان بهارستان در ۲۸ کیلومتری جنوب‌غرب تهران با مرکزیت نسیم‌شهر و شهرهای گلستان و صالحیه (جمعیت ۵۳۶٬۳۲۹ نفر)؛ نقشه، تپه قلعه‌میر، دسترسی آزادراه ساوه و مترو."
+    },
+    {
+      "cmd": "update",
+      "id": 274,
+      "expected_slug": "andimeshk",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-andimeshk/andimeshk-274.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-andimeshk/andimeshk-274.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۲ بهینه‌سازی CTR سرچ کنسول (مجوز مالک ۱۸ آذر ۱۴۰۵): درج فاصله، جمعیت و دیدنی‌های شاخص در متا و چکیدهٔ اندیمشک",
+      "excerpt": "شهرستان اندیمشک در شمال خوزستان (۱۴۴ کیلومتری اهواز، جمعیت ۱۷۱٬۴۱۲ نفر)؛ راهنمای دریاچه سد دز، دره انار منگره، راه‌آهن زاگرس و تله‌زنگ، دوکوهه و زمان سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 164,
+      "expected_slug": "shahreza",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-shahreza/shahreza-164.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-shahreza/shahreza-164.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۲ بهینه‌سازی CTR سرچ کنسول (مجوز مالک ۱۸ آذر ۱۴۰۵): درج فاصله، جمعیت و دیدنی‌های شاخص در متا و چکیدهٔ شهرضا",
+      "excerpt": "شهرستان شهرضا (قمشه) در ۸۰ کیلومتری جنوب اصفهان با جمعیت ۱۵۹٬۷۹۷ نفر؛ راهنمای مسجد جامع، بازار سرپوشیده، کاروانسرای مهیار، سفال و سرامیک، باغ انار و اقامت."
+    },
+    {
+      "cmd": "update",
+      "id": 289,
+      "expected_slug": "karun",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-karun/karun-289.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-karun/karun-289.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۲ بهینه‌سازی CTR سرچ کنسول (مجوز مالک ۱۸ آذر ۱۴۰۵): پاسخ مستقیم کجاست/مرکز/جمعیت در متا و چکیدهٔ کارون",
+      "excerpt": "شهرستان کارون در ۱۰ کیلومتری جنوب اهواز با مرکزیت کوت عبدالله و بخش سویسه (جمعیت ۱۰۵٬۸۷۲ نفر)؛ نقشه همسایگان، نخلستان‌های کرانه کارون، مضیف‌های سنتی و دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 1309,
+      "expected_slug": "roshtkhar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-roshtkhar/roshtkhar-1309.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-roshtkhar/roshtkhar-1309.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۲ بهینه‌سازی CTR سرچ کنسول (مجوز مالک ۱۸ آذر ۱۴۰۵): پاسخ مستقیم کجاست/فاصله/جمعیت در متا و چکیدهٔ رشتخوار",
+      "excerpt": "شهرستان رشتخوار در ۱۹۹ کیلومتری جنوب مشهد (خراسان رضوی، جمعیت ۶۰٬۶۸۹ نفر)؛ راهنمای مسجد جامع تاریخی، مزار شاه سنجان، دریاچه سد شهید یعقوبی، پسته و زعفران."
+    },
+    {
+      "cmd": "update",
+      "id": 77,
+      "expected_slug": "raz-jargalan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-raz-jargalan/raz-jargalan-77.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-raz-jargalan/raz-jargalan-77.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۲ بهینه‌سازی CTR سرچ کنسول (مجوز مالک ۱۸ آذر ۱۴۰۵): پاسخ مستقیم کجاست/مرکز/جمعیت در متا و چکیدهٔ راز و جرگلان",
+      "excerpt": "شهرستان راز و جرگلان در ۱۲۵ کیلومتری شمال بجنورد (مرکز: شهر راز، جمعیت ۵۹٬۲۱۰ نفر)؛ خاستگاه اسب اصیل ترکمن، قالی ابریشمی دوروی دویدوخ، دره جرگلان و مسیر سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 138,
+      "expected_slug": "miandoab",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-miandoab/miandoab-138.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-miandoab/miandoab-138.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "فاز ۲ بهینه‌سازی CTR سرچ کنسول (مجوز مالک ۱۸ آذر ۱۴۰۵): درج فاصله، جمعیت و جاذبه‌ها در متا و چکیدهٔ میاندوآب",
+      "excerpt": "شهرستان میاندوآب (قوشاچای) در جنوب دریاچه ارومیه با جمعیت ۲۷۳٬۹۴۹ نفر؛ راهنمای سواحل زرینه‌رود و سیمینه‌رود، پل تاریخی میرزا رسول، سد نوروزلو، نقل و سیب."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        220,
+        274,
+        164,
+        289,
+        1309,
+        77,
+        138
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/baharestan/",
+        "/city/andimeshk/",
+        "/city/shahreza/",
+        "/city/karun/",
+        "/city/roshtkhar/",
+        "/city/raz-jargalan/",
+        "/city/miandoab/"
+      ]
+    }
+  ]
+}

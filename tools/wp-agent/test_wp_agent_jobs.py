@@ -371,4 +371,28 @@ with tempfile.TemporaryDirectory() as d:
     assert frep["ok"] is False and sleeps2 == [5, 10, 20, 40], (frep, sleeps2)
     assert len(frep["steps"][0]["attempts"]) == 5 and "HTTP 503" in frep["steps"][0]["error"], frep
 
+    # 7. v2.44.0 guide-migrate CLI/step safety: requires --owner-approved-migrate for migrate/rollback.
+    try:
+        wa.run(wa.build_parser().parse_args(["guide-migrate", "--action", "migrate"]), _NoCall())
+        raise AssertionError("guide-migrate migrate must require --owner-approved-migrate")
+    except wa.AgentError as err:
+        assert "owner-approved-migrate" in str(err), err
+
+    class _GuideMigrateClient:
+        def __init__(self):
+            self.calls = []
+        def call(self, method, route, params=None, body=None):
+            self.calls.append((method, route, body))
+            if method == "GET" and route == "/guide-migrate":
+                return {"pending_count": 67, "migrated_count": 0}
+            if method == "POST" and route == "/guide-migrate":
+                return {"action": "migrate", "done": 67, "backup": {"file": "guides-test.json", "sha256": "abc"}}
+            raise AssertionError(f"unexpected {method} {route}")
+
+    gmc = _GuideMigrateClient()
+    gm_out = wa.run(wa.build_parser().parse_args(wa.step_to_argv({
+        "cmd": "guide-migrate", "action": "migrate", "owner_approved_migrate": True,
+    })), gmc)
+    assert gm_out["done"] == 67 and len(gmc.calls) == 2, (gm_out, gmc.calls)
+
 print("OK: wp_agent job safety (not_before, health rule, auto-rollback)")

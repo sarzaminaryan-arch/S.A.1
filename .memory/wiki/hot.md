@@ -1,3 +1,15 @@
+# ایجاد کاتالوگ جامع محتوا و سئو (`content-catalog/`)، ادغام سرچ کنسول و سبک‌سازی ۲۱ مگابایتی مخزن — ۲۰۲۶-۱۲-۰۸
+
+- پژوهش استانداردهای ۲۰۲۶ گوگل (People-First E-E-A-T، GEO، هم‌خوانی ۱۰۰٪ اسکیما و بازنشستگی ریچ‌ریزالت `FAQPage` در می ۲۰۲۶) انجام و در [`content-catalog/SEO-DIAGNOSTICS-2026.md`](../../content-catalog/SEO-DIAGNOSTICS-2026.md) و قالب مرجع [`content-catalog/TEMPLATE-2026-ARTICLE.md`](../../content-catalog/TEMPLATE-2026-ARTICLE.md) پیاده شد.
+- غربال‌گری کامل ۹ کانکتور فعال: `GitHub`, `Google Sheets` (شیت زندهٔ سرچ کنسول `1qoV_r3Z7IU-gtDc0YcrqTxrZG246Lc0eo0LSyNnKSvY`), `Supabase`, `Linear`, `Notion`, `Google Drive/Docs` تصویب شدند و `Gmail`, `Google Calendar`, `Google Slides` کنار گذاشته شدند.
+- زیرساخت کاتالوگ بازتولیدپذیر (`tools/catalog/build_catalog.py` + `test_catalog.py`) ساخته شد که هر ۴ بخش سایت (**۴۸۳ شهرستان، ۳۱ استان، ۹۴ جاذبهٔ زنده + ۱۰۴ پیش‌نویس محلی، ۶۷ مقالهٔ کمپینگ**) را با پیوندهای مستقیم، آمار سرچ کنسول و برچسب‌های عیب‌یابی در `content-catalog/` یکپارچه می‌کند.
+- سبک‌سازی ایمن مخزن (~۲۱ مگابایت): حذف پوشه‌های منسوخ و بی‌استفاده (`reports/cleanup/`, `backups/cleanup-20261018-180852/`, `piano_laxpartem/`, `attachments/`, `samples/` و ۱۸ فایل/پوشهٔ یتیم در `outbox/` و `results/`) با حفظ صددرصدی قفل `jobs↔results` و گیت‌های CI. شمارندهٔ زنده بدون تغییر: **۳۱۲/۴۸۳**.
+
+# راه‌اندازی نقش هماهنگ‌کنندهٔ محتوا و ایجاد `SESSION-STATE.md` — ۲۰۲۶-۱۲-۰۸
+
+- فایل `SESSION-STATE.md` در ریشهٔ فضای کاری برای تجمیع سریع وضعیت پروژه و ۱۰ تلهٔ ممنوعه ایجاد و با `.memory/` همگام شد؛ سلامت اتصال هر ۵ کانکتور (`Supabase` پروژهٔ `yesseutgyatmxsaswghb`، `Linear` تیم `LAK`، `Notion`، `Google Drive` و `Google Docs`) راستی‌آزمایی گردید (شمارندهٔ زنده بدون تغییر: **۳۱۲/۴۸۳**).
+- آمادهٔ دریافت دستور تولید/بازنویسی دستهٔ بعدی (پیشنهاد: دستهٔ ت موج `w25` شامل فیروزآباد، اسفراین، سردشت، قائنات، آذرشهر، آستانه اشرفیه، ملکان در دسته‌های کوچک ۵تایی).
+
 # انتشار پاک‌سازی صدا روی ۸ صفحهٔ زندهٔ موج ۲۵ — انجام شد (۲۰۲۶-۱۲-۰۸)
 
 - Run `48004458163` روی main با `job=tools/wp-agent/jobs/20261208-w25-voice-clean.json` و `live_write_ack=owner-explicit-approval` → **موفق**.

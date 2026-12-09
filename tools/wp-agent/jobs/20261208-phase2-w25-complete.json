@@ -1,0 +1,170 @@
+{
+  "note": "فاز ۲ — تکمیل موج w25 به ۲۰/۲۰ (دستهٔ ت: فیروزآباد، اسفراین، سردشت، قائنات، ملکان، آذرشهر، آستانه اشرفیه + اصلاح بوئین‌زهرا و پاک‌سازی چکیدهٔ نقده، سراب، رامهرمز و مسجدسلیمان) با تداخل شینگل صفر.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 330,
+      "expected_slug": "firuzabad",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-firuzabad/firuzabad-330.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-firuzabad/firuzabad-330.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w25 دستهٔ ت (مجوز مالک ۱۸ آذر ۱۴۰۵): انتشار نسخهٔ الگوی برگزیدهٔ فیروزآباد بدون هم‌پوشانی",
+      "excerpt": "راهنمای سفر به شهرستان فیروزآباد در ۹۵ کیلومتری جنوب شیراز: جمعیت ۱۲۱٬۴۱۷ نفر، کاخ اردشیر بابکان، شهر مدور گور، قلعه دختر تنگاب، زمان سفر و اقامت."
+    },
+    {
+      "cmd": "update",
+      "id": 72,
+      "expected_slug": "esfarayen",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-esfarayen/esfarayen-72.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-esfarayen/esfarayen-72.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w25 دستهٔ ت (مجوز مالک ۱۸ آذر ۱۴۰۵): انتشار نسخهٔ الگوی برگزیدهٔ اسفراین بدون هم‌پوشانی",
+      "excerpt": "راهنمای سفر به شهرستان اسفراین در ۷۰ کیلومتری بجنورد: جمعیت ۱۲۰٬۵۱۳ نفر، ارگ تاریخی بلقیس، روستای پلکانی رویین، کوه شاه‌جهان، زمان سفر و اقامت."
+    },
+    {
+      "cmd": "update",
+      "id": 134,
+      "expected_slug": "sardasht",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-sardasht/sardasht-134.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-sardasht/sardasht-134.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w25 دستهٔ ت (مجوز مالک ۱۸ آذر ۱۴۰۵): انتشار نسخهٔ الگوی برگزیدهٔ سردشت بدون هم‌پوشانی",
+      "excerpt": "راهنمای سفر به شهرستان سردشت در جنوب آذربایجان غربی: جمعیت ۱۱۸٬۸۴۹ نفر، آبشار شلماش، دریاچهٔ سد سردشت، درهٔ زاب کوچک، چشمه گراوان و اقامت."
+    },
+    {
+      "cmd": "update",
+      "id": 243,
+      "expected_slug": "qayenat",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-qayenat/qayenat-243.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-qayenat/qayenat-243.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w25 دستهٔ ت (مجوز مالک ۱۸ آذر ۱۴۰۵): انتشار نسخهٔ الگوی برگزیدهٔ قائنات بدون هم‌پوشانی",
+      "excerpt": "راهنمای سفر به شهرستان قائنات (قاین) در شمال خراسان جنوبی: جمعیت ۱۱۶٬۱۸۱ نفر، پایتخت زعفران و زرشک، مسجد جامع قاین، قلعه کوه، آرامگاه بوذرجمهر و اقامت."
+    },
+    {
+      "cmd": "update",
+      "id": 115,
+      "expected_slug": "malekan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-malekan/malekan-115.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-malekan/malekan-115.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w25 دستهٔ ت (مجوز مالک ۱۸ آذر ۱۴۰۵): انتشار نسخهٔ الگوی برگزیدهٔ ملکان بدون هم‌پوشانی",
+      "excerpt": "راهنمای سفر به شهرستان ملکان در ۹۰ کیلومتری تبریز: جمعیت ۱۱۱٬۳۱۹ نفر، چهارده هزار تاکستان انگور، دوشاب ملکان، پل دختر لیلان و محوطه‌های ۹ هزار ساله."
+    },
+    {
+      "cmd": "update",
+      "id": 106,
+      "expected_slug": "azarshahr",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-azarshahr/azarshahr-106.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-azarshahr/azarshahr-106.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w25 دستهٔ ت (مجوز مالک ۱۸ آذر ۱۴۰۵): انتشار نسخهٔ الگوی برگزیدهٔ آذرشهر بدون هم‌پوشانی",
+      "excerpt": "راهنمای سفر به شهرستان آذرشهر در ۵۵ کیلومتری تبریز: جمعیت ۱۱۰٬۳۱۱ نفر، کارگاه‌های لپه و نخودچی ممقان، چشمه تاپ‌تاپان، چنار گوگان و معادن تراورتن."
+    },
+    {
+      "cmd": "update",
+      "id": 460,
+      "expected_slug": "astaneh-ye-ashrafiyeh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-astaneh-ye-ashrafiyeh/astaneh-ye-ashrafiyeh-460.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-astaneh-ye-ashrafiyeh/astaneh-ye-ashrafiyeh-460.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w25 دستهٔ ت (مجوز مالک ۱۸ آذر ۱۴۰۵): انتشار نسخهٔ الگوی برگزیدهٔ آستانه اشرفیه بدون هم‌پوشانی",
+      "excerpt": "راهنمای سفر به شهرستان آستانه اشرفیه در ۳۵ کیلومتری رشت: جمعیت ۱۰۸٬۱۳۰ نفر، بادام‌زمینی آستانه، پل چوبی و تالاب بوجاق کیاشهر، حرم و زمان سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 355,
+      "expected_slug": "buin-zahra",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-buin-zahra/buin-zahra-355.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-buin-zahra/buin-zahra-355.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w25 (مجوز مالک ۱۸ آذر ۱۴۰۵): رفع عبارت‌های دوبرابرشده و بهینه‌سازی چکیده و متای بوئین‌زهرا",
+      "excerpt": "راهنمای سفر به شهرستان بوئین‌زهرا در جنوب استان قزوین: جمعیت ۱۲۲٬۹۹۴ نفر، سد نهب، کاروانسراهای صفوی، برج‌های خرقان، باغ پسته و مسیر قزوین–ساوه."
+    },
+    {
+      "cmd": "update",
+      "id": 139,
+      "expected_slug": "naqadeh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-naqadeh/naqadeh-139.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-naqadeh/naqadeh-139.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w25 (مجوز مالک ۱۸ آذر ۱۴۰۵): پاک‌سازی چکیدهٔ نقده از نام وب‌سایت بیرونی",
+      "excerpt": "راهنمای سفر به شهرستان نقده در ۸۵ کیلومتری جنوب ارومیه: جمعیت ۱۲۷٬۶۷۱ نفر، تپهٔ باستانی حسنلو، تالاب‌های سولدوز، باغ‌های سیب و گلابی و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 112,
+      "expected_slug": "sarab",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-sarab/sarab-112.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-sarab/sarab-112.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w25 (مجوز مالک ۱۸ آذر ۱۴۰۵): پاک‌سازی چکیدهٔ سراب از نام وب‌سایت بیرونی و بریدگی ناقص",
+      "excerpt": "راهنمای سفر به شهرستان سراب در ۱۳۰ کیلومتری شرق تبریز: جمعیت ۱۲۵٬۳۴۱ نفر، دامنه‌های سبلان و بزقوش، آب‌گرم اردها، عسل و لبنیات سراب و مسیر اردبیل."
+    },
+    {
+      "cmd": "update",
+      "id": 285,
+      "expected_slug": "ramhormoz",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-ramhormoz/ramhormoz-285.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-ramhormoz/ramhormoz-285.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w25 (مجوز مالک ۱۸ آذر ۱۴۰۵): پاک‌سازی چکیدهٔ رامهرمز از نام وب‌سایت بیرونی و بریدگی ناقص",
+      "excerpt": "راهنمای سفر به شهرستان رامهرمز در ۹۵ کیلومتری شرق اهواز: جمعیت ۱۱۳٬۷۷۶ نفر، چشمهٔ شعله‌ور تشکوه، چشمه‌های قیر ماماتین، عمارت صمیمی و طاق نصرت."
+    },
+    {
+      "cmd": "update",
+      "id": 292,
+      "expected_slug": "masjed-soleyman",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-masjed-soleyman/masjed-soleyman-292.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-masjed-soleyman/masjed-soleyman-292.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w25 (مجوز مالک ۱۸ آذر ۱۴۰۵): پاک‌سازی چکیدهٔ مسجدسلیمان از نام وب‌سایت بیرونی",
+      "excerpt": "راهنمای سفر به شهرستان مسجدسلیمان در شمال‌شرق خوزستان: جمعیت ۱۱۳٬۴۱۹ نفر، نخستین چاه نفت خاورمیانه، صفهٔ سرمسجد، دریاچهٔ سد گدارلندر و بهترین فصل سفر."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        330,
+        72,
+        134,
+        243,
+        115,
+        106,
+        460,
+        355,
+        139,
+        112,
+        285,
+        292
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/firuzabad/",
+        "/city/esfarayen/",
+        "/city/sardasht/",
+        "/city/qayenat/",
+        "/city/malekan/",
+        "/city/azarshahr/",
+        "/city/astaneh-ye-ashrafiyeh/",
+        "/city/buin-zahra/",
+        "/city/naqadeh/",
+        "/city/sarab/",
+        "/city/ramhormoz/",
+        "/city/masjed-soleyman/"
+      ]
+    }
+  ]
+}

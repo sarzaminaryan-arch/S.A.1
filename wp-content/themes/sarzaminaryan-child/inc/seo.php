@@ -979,6 +979,25 @@ add_filter(
 			}
 			if ( ! function_exists( 'sa_type_has_published' ) || ! sa_type_has_published( $retired_pt ) ) {
 				unset( $post_types[ $retired_pt ] );
+				continue;
+			}
+			// v2.44.0 — اگر تنها نوشته‌های باقی‌مانده در `post` همان نوشتهٔ پیش‌فرض (/سلام-دنیا/ یا /hello-world/) باشند،
+			// کل زیرنقشهٔ wp-sitemap-posts-post-1.xml حذف می‌شود تا زیرنقشهٔ خالی تولید نشود.
+			if ( 'post' === $retired_pt && function_exists( 'get_posts' ) ) {
+				$default_ids = sa_seo_default_post_ids();
+				$real_posts  = get_posts(
+					array(
+						'post_type'      => 'post',
+						'post_status'    => 'publish',
+						'posts_per_page' => 1,
+						'fields'         => 'ids',
+						'post__not_in'   => $default_ids,
+						'no_found_rows'  => true,
+					)
+				);
+				if ( empty( $real_posts ) ) {
+					unset( $post_types['post'] );
+				}
 			}
 		}
 		return $post_types;
@@ -994,6 +1013,24 @@ add_filter(
 );
 
 /**
+ * v2.44.0: شناسه‌های نوشتهٔ پیش‌فرض وردپرس (/سلام-دنیا/ و /hello-world/) برای حذف از نقشهٔ سایت.
+ *
+ * @return int[]
+ */
+function sa_seo_default_post_ids() {
+	$post_exclude = array();
+	if ( function_exists( 'get_page_by_path' ) ) {
+		foreach ( array( 'hello-world', 'سلام-دنیا', '%d8%b3%d9%84%d8%a7%d9%85-%d8%af%d9%86%db%8c%d8%a7' ) as $default_slug ) {
+			$default_post = get_page_by_path( $default_slug, OBJECT, 'post' );
+			if ( $default_post && isset( $default_post->ID ) ) {
+				$post_exclude[] = (int) $default_post->ID;
+			}
+		}
+	}
+	return array_values( array_unique( array_filter( $post_exclude ) ) );
+}
+
+/**
  * v2.40.0: exclude deleted/utility/noindex pages from wp-sitemap-posts-page-1.xml.
  *
  * /blog/ was removed by the owner; /city-contrib/ (and aliases) is a non-indexable
@@ -1005,6 +1042,14 @@ add_filter(
  * @return array
  */
 function sa_seo_sitemap_exclude_utility_pages( $args, $post_type ) {
+	if ( 'post' === (string) $post_type ) {
+		// v2.44.0 — حذف نوشتهٔ پیش‌فرض وردپرس (/سلام-دنیا/ و /hello-world/) از نقشهٔ سایت نوشته‌ها.
+		$post_exclude = sa_seo_default_post_ids();
+		if ( $post_exclude ) {
+			$args['post__not_in'] = array_merge( isset( $args['post__not_in'] ) ? (array) $args['post__not_in'] : array(), $post_exclude );
+		}
+		return $args;
+	}
 	if ( 'page' !== (string) $post_type ) {
 		return $args;
 	}
@@ -1285,7 +1330,9 @@ function sa_llms_txt_content() {
 		}
 		$lines[] = '- [' . $sa_sec[2] . '](' . $archive( $sa_sec[0], $sa_sec[1] ) . '): ' . $sa_sec[3];
 	}
-	$edu = function_exists( 'sa_education_url' ) ? (string) sa_education_url() : '';
+	$edu = function_exists( 'sa_2026_guide_url' ) && function_exists( 'sa_guide_count' ) && sa_guide_count() > 0
+		? (string) sa_2026_guide_url()
+		: ( function_exists( 'sa_education_url' ) ? (string) sa_education_url() : '' );
 	if ( '' !== $edu ) {
 		$lines[] = '- [آموزش طبیعت‌گردی و بقا](' . $edu . '): راهنماهای کاربردی کمپینگ، بقا و سفر مسئولانه.';
 	}
