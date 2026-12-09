@@ -1728,7 +1728,8 @@ def _run_job(job_path: str, c: "Client", journal: Journal, *, sleep=time.sleep) 
         print(f"deferred {path.name}: not_before {opts['not_before']}", file=sys.stderr)
         return {"deferred": True, "not_before": opts["not_before"]}
     fingerprint = hashlib.sha256(path.read_bytes()).hexdigest()
-    journal.recover(c, requested_job=path.name, fingerprint=fingerprint)
+    ack_job = opts.get("acknowledge_reconciled_job") if isinstance(opts.get("acknowledge_reconciled_job"), str) else None
+    journal.recover(c, requested_job=path.name, fingerprint=fingerprint, acknowledge_job=ack_job)
     if (RESULTS_DIR / path.name).exists():
         raise StateError('Result already exists; do not rerun the job.')
     journal.start(path.name, opts.get("rollback_on_fail"), fingerprint,
@@ -1827,6 +1828,17 @@ def main(argv: list[str] | None = None) -> int:
         data = run_job(a.job, c) if a.cmd == "run-job" else run(a, c)
     except AgentError as err:
         print(f"refused: {err}", file=sys.stderr)
+        if a.cmd == "run-job":
+            p = (REPO_ROOT / a.job).resolve() if not Path(a.job).is_absolute() else Path(a.job)
+            rfile = RESULTS_DIR / p.name
+            if not rfile.exists():
+                RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+                rfile.write_text(json.dumps({
+                    "job": str(p.relative_to(REPO_ROOT)) if REPO_ROOT in p.parents else str(p),
+                    "ok": False,
+                    "refused": str(err)[:1200],
+                    "finished_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return 2
     out(data)
     if isinstance(data, dict) and data.get("ok") is False:

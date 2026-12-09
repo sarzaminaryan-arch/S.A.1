@@ -83,9 +83,15 @@ class Journal:
         self.data['active'] = None
         self.save()
 
-    def recover(self, client, requested_job=None, fingerprint=None, allow_rollback=False):
+    def recover(self, client, requested_job=None, fingerprint=None, allow_rollback=False, acknowledge_job=None):
         active = self.data['active']
         if not active: return
+        # Explicit owner/operator acknowledgement after manual inspection (e.g. a theme-update
+        # step that rolled itself back cleanly on disk) clears only that exact job's active lock.
+        if (not allow_rollback and acknowledge_job and active.get('job') == acknowledge_job
+                and active.get('phase') != 'restoring'):
+            self.finish('reconciled')
+            return
         # After a crash, only a wholly read-only unchanged job can be safely replayed.
         # Old backup IDs alone cannot prove nobody else edited the site since the crash.
         if not allow_rollback:
