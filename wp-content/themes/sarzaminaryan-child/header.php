@@ -29,6 +29,7 @@ $sa_brand = function_exists( 'sa_brand_name' ) ? sa_brand_name() : get_bloginfo(
 $sa_tagline = 'دانشنامه سفر و شناخت ایران زمین';
 $sa_logo    = function_exists( 'sa_brand_logo' ) ? sa_brand_logo( 'dark', 600 ) : array( 'url' => '', 'width' => 72, 'height' => 30 );
 $sa_nav     = function_exists( 'sa_2026_nav_items' ) ? sa_2026_nav_items() : array();
+$sa_mob_nav = function_exists( 'sa_2026_mobile_nav_groups' ) ? sa_2026_mobile_nav_groups() : array( 'primary' => $sa_nav, 'secondary' => array() );
 $sa_cta     = function_exists( 'sa_2026_experience_cta' ) ? sa_2026_experience_cta() : array( 'label' => 'ثبت تجربه', 'url' => '#' );
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
@@ -63,7 +64,7 @@ $sa_cta     = function_exists( 'sa_2026_experience_cta' ) ? sa_2026_experience_c
 			</span>
 		</a>
 
-		<nav aria-label="منوی اصلی" class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
+		<nav aria-label="منوی اصلی" class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] xl:text-sm font-semibold text-slate-700 whitespace-nowrap">
 			<?php foreach ( $sa_nav as $sa_item ) : ?>
 				<a href="<?php echo esc_url( $sa_item['url'] ); ?>"
 					class="<?php echo ! empty( $sa_item['active'] ) ? 'text-petrol font-bold border-b-2 border-ochre py-2' : 'hover:text-petrol transition-colors py-2'; ?>">
@@ -84,14 +85,16 @@ $sa_cta     = function_exists( 'sa_2026_experience_cta' ) ? sa_2026_experience_c
 			</button>
 
 			<button type="button"
-				class="lg:hidden w-10 h-10 rounded-xl border border-line bg-surface text-petrol flex items-center justify-center"
+				class="sa-nav-toggle lg:hidden w-10 h-10 rounded-xl border border-line bg-surface text-petrol flex items-center justify-center"
 				data-sa-toggle-nav
 				aria-controls="sa-mobile-nav"
 				aria-expanded="false">
 				<span class="screen-reader-text">منو</span>
-				<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/>
-				</svg>
+				<span class="sa-nav-toggle__bars" aria-hidden="true">
+					<span></span>
+					<span></span>
+					<span></span>
+				</span>
 			</button>
 
 			<?php
@@ -131,14 +134,61 @@ $sa_cta     = function_exists( 'sa_2026_experience_cta' ) ? sa_2026_experience_c
 		</form>
 	</div>
 
-	<div id="sa-mobile-nav" class="lg:hidden hidden border-t border-line bg-surface">
-		<nav aria-label="منوی موبایل" class="max-w-7xl mx-auto px-4 sm:px-6 py-3 grid gap-1 text-sm font-semibold text-slate-700">
-			<?php foreach ( $sa_nav as $sa_item ) : ?>
-				<a href="<?php echo esc_url( $sa_item['url'] ); ?>"
-					class="px-3 py-2.5 rounded-xl <?php echo ! empty( $sa_item['active'] ) ? 'bg-petrolSoft text-petrol font-bold' : 'hover:bg-sand'; ?>">
-					<?php echo esc_html( $sa_item['label'] ); ?>
-				</a>
-			<?php endforeach; ?>
-		</nav>
+	<div id="sa-mobile-nav" class="sa-mobile-glass lg:hidden" hidden aria-hidden="true">
+		<div class="sa-mobile-glass__backdrop" data-sa-close-nav aria-hidden="true"></div>
+		<div class="sa-mobile-glass__sheet">
+			<nav aria-label="منوی موبایل" class="sa-mobile-glass__inner max-w-7xl mx-auto">
+				<div class="sa-mobile-glass__head">
+					<span class="sa-mobile-glass__eyebrow">دسترسی سریع دانشنامه</span>
+					<button type="button" class="sa-mobile-glass__close" data-sa-close-nav aria-label="بستن منو">
+						<span aria-hidden="true">✕</span>
+					</button>
+				</div>
+
+				<form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" class="sa-mobile-glass__search">
+					<label class="screen-reader-text" for="sa-mobile-search-input">جست‌وجوی سریع در دانشنامه</label>
+					<input id="sa-mobile-search-input" type="search" name="s"
+						value="<?php echo esc_attr( get_search_query() ); ?>"
+						placeholder="جست‌وجوی استان، شهرستان، دیدنی یا مهارت سفر…"
+						autocomplete="off" enterkeyhint="search">
+					<button type="submit" aria-label="جست‌وجو">جست‌وجو</button>
+				</form>
+
+				<ul class="sa-mobile-glass__grid" role="list">
+					<?php foreach ( (array) ( $sa_mob_nav['primary'] ?? array() ) as $sa_item ) : ?>
+						<li>
+							<a href="<?php echo esc_url( $sa_item['url'] ); ?>"
+								class="sa-mobile-glass__card<?php echo ! empty( $sa_item['active'] ) ? ' is-active' : ''; ?>"
+								<?php echo ! empty( $sa_item['active'] ) ? 'aria-current="page"' : ''; ?>>
+								<span class="sa-mobile-glass__card-body">
+									<strong class="sa-mobile-glass__card-title"><?php echo esc_html( $sa_item['label'] ); ?></strong>
+									<?php if ( ! empty( $sa_item['sub'] ) ) : ?>
+										<span class="sa-mobile-glass__card-sub"><?php echo esc_html( $sa_item['sub'] ); ?></span>
+									<?php endif; ?>
+								</span>
+								<span class="sa-mobile-glass__card-arrow" aria-hidden="true">←</span>
+							</a>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+
+				<div class="sa-mobile-glass__footer">
+					<?php if ( ! empty( $sa_mob_nav['secondary'] ) ) : ?>
+						<div class="sa-mobile-glass__links">
+							<?php foreach ( (array) $sa_mob_nav['secondary'] as $sa_sec ) : ?>
+								<a href="<?php echo esc_url( $sa_sec['url'] ); ?>"
+									class="sa-mobile-glass__pill<?php echo ! empty( $sa_sec['active'] ) ? ' is-active' : ''; ?>">
+									<?php echo esc_html( $sa_sec['label'] ); ?>
+								</a>
+							<?php endforeach; ?>
+						</div>
+					<?php endif; ?>
+					<button type="button" class="sa-mobile-glass__cta" data-sa-open-experience aria-haspopup="dialog">
+						<span><?php echo esc_html( $sa_cta['label'] ); ?></span>
+						<span aria-hidden="true">←</span>
+					</button>
+				</div>
+			</nav>
+		</div>
 	</div>
 </header>

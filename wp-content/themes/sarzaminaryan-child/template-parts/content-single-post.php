@@ -13,19 +13,34 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-$sa_id     = get_the_ID();
-$sa_cats   = get_the_category( $sa_id );
-$sa_tags   = get_the_tags( $sa_id );
-$sa_byline = trim( (string) get_post_meta( $sa_id, 'sa_byline', true ) );
-$sa_risk   = trim( (string) get_post_meta( $sa_id, 'sa_risk_level', true ) );
-$sa_policy = get_page_by_path( 'editorial-policy' );
+$sa_id      = get_the_ID();
+$sa_cats    = get_the_category( $sa_id );
+$sa_tags    = get_the_tags( $sa_id );
+$sa_byline  = trim( (string) get_post_meta( $sa_id, 'sa_byline', true ) );
+$sa_risk    = trim( (string) get_post_meta( $sa_id, 'sa_risk_level', true ) );
+$sa_policy  = get_page_by_path( 'editorial-policy' );
+$sa_hub_url = function_exists( 'sa_guide_url' ) ? sa_guide_url() : home_url( '/travel-guide/' );
+$sa_minutes = function_exists( 'sa_guide_reading_time' ) ? sa_guide_reading_time( $sa_id ) : 0;
 ?>
-<article id="post-<?php the_ID(); ?>" <?php post_class( 'sa-article sa-guide' ); ?>>
-	<header class="entry-header">
+<article id="post-<?php the_ID(); ?>" <?php post_class( 'sa-article sa-guide sa-guide--2026' ); ?>>
+	<nav aria-label="مسیر صفحه" class="sa-guide-crumb">
+		<ol>
+			<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">خانه</a></li>
+			<li aria-hidden="true">/</li>
+			<li><a href="<?php echo esc_url( $sa_hub_url ); ?>">مهارت‌های طبیعت‌گردی و سفر</a></li>
+			<li aria-hidden="true">/</li>
+			<li aria-current="page"><?php the_title(); ?></li>
+		</ol>
+		<a class="sa-guide-crumb__back" href="<?php echo esc_url( $sa_hub_url ); ?>">همهٔ مهارت‌های طبیعت و سفر ←</a>
+	</nav>
+
+	<header class="entry-header sa-guide-hero sa-3d-hero grid-pattern">
 		<?php if ( $sa_cats && ! is_wp_error( $sa_cats ) ) : ?>
 			<p class="sa-article__cats">
 				<?php foreach ( $sa_cats as $sa_cat ) : ?>
-					<a class="sa-chip" href="<?php echo esc_url( get_category_link( $sa_cat ) ); ?>"><?php echo esc_html( $sa_cat->name ); ?></a>
+					<?php if ( 'uncategorized' !== $sa_cat->slug ) : ?>
+						<a class="sa-chip" href="<?php echo esc_url( get_category_link( $sa_cat ) ); ?>"><?php echo esc_html( $sa_cat->name ); ?></a>
+					<?php endif; ?>
 				<?php endforeach; ?>
 			</p>
 		<?php endif; ?>
@@ -35,6 +50,9 @@ $sa_policy = get_page_by_path( 'editorial-policy' );
 				<span class="sa-article__author">نویسنده: <?php echo esc_html( $sa_byline ); ?></span>
 			<?php endif; ?>
 			<span class="sa-article__date">آخرین به‌روزرسانی: <time datetime="<?php echo esc_attr( get_the_modified_date( DATE_W3C ) ); ?>"><?php echo esc_html( sa_digits( get_the_modified_date() ) ); ?></time></span>
+			<?php if ( $sa_minutes > 0 ) : ?>
+				<span class="sa-article__reading"><?php echo esc_html( sa_digits( (string) $sa_minutes ) . ' دقیقه مطالعه' ); ?></span>
+			<?php endif; ?>
 			<?php if ( '' !== $sa_risk ) : ?>
 				<span class="sa-article__risk">سطح ریسک: <?php echo esc_html( $sa_risk ); ?></span>
 			<?php endif; ?>

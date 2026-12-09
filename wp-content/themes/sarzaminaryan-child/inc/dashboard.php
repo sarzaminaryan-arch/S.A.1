@@ -377,6 +377,171 @@ function sa_dashboard_page_url() {
 }
 
 /**
+ * v2.46.0 — آیا درخواست فعلی مربوط به داشبورد / نقشهٔ تعاملی ایران است؟
+ *
+ * شامل: برگهٔ اصلی `dashboard`، قالب `template-dashboard.php`، یا مسیر کمکی
+ * `/iran-map/` (برای دور زدن کش ۳۰۱ قدیمی مرورگر Opera روی `/dashboard/`).
+ *
+ * @return bool
+ */
+function sa_is_dashboard_request() {
+	if ( ! sa_dashboard_enabled() ) {
+		return false;
+	}
+	if ( function_exists( 'is_page_template' ) && is_page_template( 'template-dashboard.php' ) ) {
+		return true;
+	}
+	if ( function_exists( 'is_page' ) && is_page( 'dashboard' ) ) {
+		return true;
+	}
+	if ( function_exists( 'get_query_var' ) && get_query_var( 'sa_iran_map' ) ) {
+		return true;
+	}
+	$uri = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	if ( '' !== $uri ) {
+		$path = (string) parse_url( 'http://example.invalid/' . ltrim( $uri, '/' ), PHP_URL_PATH ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url
+		$path = '/' . trim( $path, '/' );
+		if ( in_array( $path, array( '/iran-map', '/interactive-map' ), true ) && '' !== sa_dashboard_page_url() ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * v2.46.0 — نشانی امنِ ناوبری برای «نقشهٔ تعاملی ایران» (رفع باگ مرورگر Opera).
+ *
+ * در نسخه‌های قدیمی‌تر، برخورد موقت `page_for_posts` با برگهٔ `dashboard` باعث
+ * صدور پاسخ `HTTP 301 Moved Permanently` از `/dashboard/` به `/travel-guide/` شده
+ * بود و مرورگرهایی مثل Opera تغییر مسیر ۳۰۱ را بدون انقضا در کش دیسک نگه می‌دارند.
+ * مسیر `/iran-map/` مستقیماً همان قالب داشبورد را با پاسخ ۲۰۰ و کنونیکالِ اصلی
+ * `/dashboard/` باز می‌کند تا کلیک روی «نقشه تعاملی» در همهٔ مرورگرها بی‌خطا باشد.
+ *
+ * @return string نشانی ناوبری یا رشتهٔ خالی اگر داشبورد منتشر نباشد.
+ */
+function sa_dashboard_nav_url() {
+	$canonical = sa_dashboard_page_url();
+	if ( '' === $canonical ) {
+		return '';
+	}
+	$alias = function_exists( 'home_url' ) ? (string) home_url( '/iran-map/' ) : $canonical;
+	return (string) apply_filters( 'sa_dashboard_nav_url', $alias, $canonical );
+}
+
+/**
+ * v2.46.0 — ثبت مسیر کمکی `/iran-map/` و متغیر کوئری `sa_iran_map`.
+ *
+ * @return void
+ */
+function sa_dashboard_register_map_alias() {
+	if ( ! sa_dashboard_enabled() || ! function_exists( 'add_rewrite_rule' ) ) {
+		return;
+	}
+	add_rewrite_rule( '^iran-map/?$', 'index.php?sa_iran_map=1', 'top' );
+	add_rewrite_rule( '^interactive-map/?$', 'index.php?sa_iran_map=1', 'top' );
+}
+add_action( 'init', 'sa_dashboard_register_map_alias', 7 );
+
+/**
+ * ثبت متغیر کوئری `sa_iran_map`.
+ *
+ * @param string[] $vars متغیرهای کوئری.
+ * @return string[]
+ */
+function sa_dashboard_query_vars( $vars ) {
+	$vars[] = 'sa_iran_map';
+	return $vars;
+}
+add_filter( 'query_vars', 'sa_dashboard_query_vars' );
+
+/**
+ * بازخوانی یک‌بارهٔ قواعد بازنویسی پس از انتشار مسیر `/iran-map/`.
+ *
+ * @return void
+ */
+function sa_dashboard_maybe_flush_alias() {
+	if ( ! function_exists( 'get_option' ) || ! function_exists( 'flush_rewrite_rules' ) ) {
+		return;
+	}
+	$flag = 'sa_iran_map_route_version';
+	if ( get_option( $flag ) === SA_CHILD_VERSION ) {
+		return;
+	}
+	flush_rewrite_rules( false );
+	update_option( $flag, SA_CHILD_VERSION, false );
+}
+add_action( 'init', 'sa_dashboard_maybe_flush_alias', 21 );
+
+/**
+ * جلوگیری از وضعیت ۴۰۴ روی مسیر کمکی `/iran-map/` (حتی پیش از flush شدن rewrite).
+ *
+ * @param array<string,mixed> $query_vars متغیرهای درخواست.
+ * @return array<string,mixed>
+ */
+function sa_dashboard_force_alias_200( $query_vars ) {
+	if ( ! empty( $query_vars['sa_iran_map'] ) ) {
+		$query_vars['error'] = '';
+	}
+	return $query_vars;
+}
+add_filter( 'request', 'sa_dashboard_force_alias_200' );
+
+/**
+ * پاک‌سازی پرچم ۴۰۴ هستهٔ وردپرس برای مسیر `/iran-map/` و ارسال هدر ۲۰۰.
+ *
+ * @return void
+ */
+function sa_dashboard_unset_alias_404() {
+	if ( ! sa_is_dashboard_request() ) {
+		return;
+	}
+	$is_page_dash = ( function_exists( 'is_page' ) && is_page( 'dashboard' ) )
+		|| ( function_exists( 'is_page_template' ) && is_page_template( 'template-dashboard.php' ) );
+	if ( $is_page_dash ) {
+		return;
+	}
+	if ( isset( $GLOBALS['wp_query'] ) && is_object( $GLOBALS['wp_query'] ) ) {
+		$GLOBALS['wp_query']->is_404  = false;
+		$GLOBALS['wp_query']->is_home = false;
+	}
+	if ( function_exists( 'status_header' ) ) {
+		status_header( 200 );
+	}
+}
+add_action( 'template_redirect', 'sa_dashboard_unset_alias_404', 1 );
+
+/**
+ * بازنویسی خودکار آیتم‌های منوی ذخیره‌شده در وردپرس که عنوان «نقشه» یا «داشبورد» دارند
+ * تا هیچ پیوند قدیمی به `/blog/` یا کش ۳۰۱ مرورگر Opera کاربر را به آموزش سفر نبرد.
+ *
+ * @param array<int,object> $items آیتم‌های منوی وردپرس.
+ * @return array<int,object>
+ */
+function sa_dashboard_rewrite_nav_menu_objects( $items ) {
+	if ( ! is_array( $items ) || ! $items ) {
+		return $items;
+	}
+	$map_url = sa_dashboard_nav_url();
+	if ( '' === $map_url ) {
+		return $items;
+	}
+	foreach ( $items as $item ) {
+		if ( ! is_object( $item ) ) {
+			continue;
+		}
+		$title = isset( $item->title ) ? trim( wp_strip_all_tags( (string) $item->title ) ) : '';
+		$url   = isset( $item->url ) ? trim( (string) $item->url ) : '';
+		$is_map_label = '' !== $title && ( false !== strpos( $title, 'نقشه' ) || false !== strpos( $title, 'داشبورد' ) );
+		$is_dash_path = '' !== $url && (bool) preg_match( '#/dashboard/?(?:\?.*)?$#i', $url );
+		if ( $is_map_label || $is_dash_path ) {
+			$item->url = $map_url;
+		}
+	}
+	return $items;
+}
+add_filter( 'wp_nav_menu_objects', 'sa_dashboard_rewrite_nav_menu_objects', 20 );
+
+/**
  * بارگذاری دارایی‌های داشبورد مستقل روی صفحه‌ای که قالب داشبورد را دارد.
  *
  * v2.27.0: داشبورد «مستقل» یعنی مستقل از ظاهر سایت — استایل‌ها/اسکریپت‌های
@@ -384,8 +549,8 @@ function sa_dashboard_page_url() {
  * خودش همهٔ توکنش را دارد (حتی @font-face یکان را).
  */
 function sa_dashboard_assets() {
-	// v2.22.54: اگر متای قالب برگه پاک شده باشد، اسلاگ dashboard هم کافی است.
-	if ( ! sa_dashboard_enabled() || ! ( is_page_template( 'template-dashboard.php' ) || is_page( 'dashboard' ) ) ) {
+	// v2.22.54 + v2.46.0: اگر متای قالب برگه پاک شده باشد یا مسیر کمکی /iran-map/ باز شده باشد.
+	if ( ! sa_is_dashboard_request() ) {
 		return;
 	}
 	/*
@@ -425,12 +590,7 @@ add_action( 'wp_enqueue_scripts', 'sa_dashboard_assets', 25 );
  * @return string[]
  */
 function sa_dashboard_body_class( $classes ) {
-	if ( ! sa_dashboard_enabled() ) {
-		return $classes;
-	}
-	$is_dash = ( function_exists( 'is_page_template' ) && is_page_template( 'template-dashboard.php' ) )
-		|| ( function_exists( 'is_page' ) && is_page( 'dashboard' ) );
-	if ( ! $is_dash ) {
+	if ( ! sa_is_dashboard_request() ) {
 		return $classes;
 	}
 	if ( defined( 'SA_DASHBOARD_STANDALONE' ) && SA_DASHBOARD_STANDALONE ) {
@@ -454,7 +614,7 @@ add_filter( 'body_class', 'sa_dashboard_body_class', 25 );
  * @return string
  */
 function sa_dashboard_template_include( $template ) {
-	if ( ! sa_dashboard_enabled() || ! is_page( 'dashboard' ) ) {
+	if ( ! sa_is_dashboard_request() ) {
 		return $template;
 	}
 	$dash = locate_template( array( 'template-dashboard.php' ) );

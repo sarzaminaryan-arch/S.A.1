@@ -20,6 +20,7 @@
 		initExperienceModal();
 		initHomeSearch();
 		initCountySearch();
+		initHubDirectory();
 		initAttractionTabs();
 		initAutoSubmit();
 		initScrollSpy();
@@ -46,7 +47,7 @@
 	}
 
 	/* ------------------------------------------------------------------ */
-	/* Mobile navigation                                                   */
+	/* Mobile frosted-glass navigation (v2.46.0)                           */
 	/* ------------------------------------------------------------------ */
 	function initNav() {
 		var toggle = $('[data-sa-toggle-nav]');
@@ -55,9 +56,63 @@
 			return;
 		}
 
-		toggle.addEventListener('click', function () {
-			var open = panel.classList.toggle('hidden') === false;
+		var closeTimer = null;
+
+		function setOpen(open) {
+			if (closeTimer) {
+				window.clearTimeout(closeTimer);
+				closeTimer = null;
+			}
 			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+			toggle.classList.toggle('is-open', open);
+			panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+
+			if (open) {
+				panel.hidden = false;
+				panel.classList.remove('hidden');
+				document.documentElement.classList.add('sa-mobile-nav-open');
+				window.requestAnimationFrame(function () {
+					panel.classList.add('is-open');
+				});
+			} else {
+				panel.classList.remove('is-open');
+				document.documentElement.classList.remove('sa-mobile-nav-open');
+				closeTimer = window.setTimeout(function () {
+					if (!panel.classList.contains('is-open')) {
+						panel.hidden = true;
+					}
+				}, 240);
+			}
+		}
+
+		toggle.addEventListener('click', function () {
+			setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+		});
+
+		$$('[data-sa-close-nav]', panel).forEach(function (closer) {
+			closer.addEventListener('click', function () {
+				setOpen(false);
+				toggle.focus();
+			});
+		});
+
+		$$('a[href], [data-sa-open-experience]', panel).forEach(function (item) {
+			item.addEventListener('click', function () {
+				setOpen(false);
+			});
+		});
+
+		document.addEventListener('keydown', function (event) {
+			if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+				setOpen(false);
+				toggle.focus();
+			}
+		});
+
+		window.addEventListener('resize', function () {
+			if (window.innerWidth >= 1024 && toggle.getAttribute('aria-expanded') === 'true') {
+				setOpen(false);
+			}
 		});
 	}
 
@@ -382,6 +437,102 @@
 				input.value = '';
 				filter();
 				input.focus();
+			});
+		});
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Province & County 2026 hubs: instant search + region/province tabs  */
+	/* ------------------------------------------------------------------ */
+	function initHubDirectory() {
+		$$('[data-sa-hub-root]').forEach(function (root) {
+			var input = $('[data-sa-hub-search]', root);
+			var select = $('[data-sa-hub-province]', root);
+			var pills = $$('[data-sa-hub-region]', root);
+			var items = $$('[data-sa-hub-item]', root);
+			var groups = $$('[data-sa-hub-group]', root);
+			var empty = $('[data-sa-hub-empty]', root);
+			var countNode = $('[data-sa-hub-count]', root);
+			if (!items.length) {
+				return;
+			}
+
+			var activeRegion = 'all';
+
+			function applyFilter() {
+				var query = input ? normalize(input.value) : '';
+				var activeProv = select ? (select.value || '') : '';
+				var shown = 0;
+
+				items.forEach(function (item) {
+					var text = normalize((item.getAttribute('data-sa-hub-keywords') || '') + ' ' + item.textContent);
+					var region = item.getAttribute('data-sa-item-region') || '';
+					var prov = item.getAttribute('data-sa-item-province') || '';
+
+					var matchQuery = query === '' || text.indexOf(query) !== -1;
+					var matchRegion = activeRegion === 'all' || region === activeRegion;
+					var matchProv = activeProv === '' || prov === activeProv;
+					var visible = matchQuery && matchRegion && matchProv;
+
+					item.classList.toggle('hidden', !visible);
+					if (visible) {
+						shown++;
+					}
+				});
+
+				groups.forEach(function (group) {
+					var visibleInGroup = $$('[data-sa-hub-item]:not(.hidden)', group).length;
+					group.classList.toggle('hidden', visibleInGroup === 0);
+					var gCount = $('[data-sa-group-count]', group);
+					if (gCount) {
+						gCount.textContent = visibleInGroup.toLocaleString('fa-IR');
+					}
+				});
+
+				if (empty) {
+					empty.classList.toggle('hidden', shown !== 0);
+				}
+				if (countNode) {
+					countNode.textContent = shown.toLocaleString('fa-IR');
+				}
+			}
+
+			if (input) {
+				input.addEventListener('input', applyFilter);
+			}
+			if (select) {
+				select.addEventListener('change', applyFilter);
+			}
+			pills.forEach(function (pill) {
+				pill.addEventListener('click', function () {
+					activeRegion = pill.getAttribute('data-sa-hub-region') || 'all';
+					pills.forEach(function (other) {
+						var on = other === pill;
+						other.classList.toggle('is-active', on);
+						other.setAttribute('aria-pressed', on ? 'true' : 'false');
+					});
+					applyFilter();
+				});
+			});
+			$$('[data-sa-hub-reset]', root).forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					if (input) {
+						input.value = '';
+					}
+					if (select) {
+						select.value = '';
+					}
+					activeRegion = 'all';
+					pills.forEach(function (other) {
+						var on = (other.getAttribute('data-sa-hub-region') || 'all') === 'all';
+						other.classList.toggle('is-active', on);
+						other.setAttribute('aria-pressed', on ? 'true' : 'false');
+					});
+					applyFilter();
+					if (input) {
+						input.focus();
+					}
+				});
 			});
 		});
 	}

@@ -90,6 +90,7 @@ $sa_year       = function_exists( 'sa_jalali_year' ) ? sa_jalali_year() : '۱۴�
 						'about'   => 'درباره ما',
 						'contact' => 'تماس با تحریریه',
 						'policy'  => 'سیاست تحریریه',
+						'privacy' => 'حریم خصوصی',
 					);
 					foreach ( $sa_trust_links as $sa_slug => $sa_label ) :
 						$sa_page_url = sa_seeded_page_link( $sa_slug );

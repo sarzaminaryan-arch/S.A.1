@@ -39,8 +39,9 @@ $sa_archive_a = function_exists( 'sa_archive_url' ) ? sa_archive_url( 'attractio
 $sa_guide     = function_exists( 'sa_2026_guide_url' ) ? sa_2026_guide_url() : home_url( '/travel-guide/' );
 $sa_contrib   = sa_2026_contrib_url();
 
-$sa_dash  = function_exists( 'sa_dashboard_page_url' ) ? sa_dashboard_page_url() : '';
-$sa_tarin = function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : '';
+$sa_dash     = function_exists( 'sa_dashboard_page_url' ) ? sa_dashboard_page_url() : '';
+$sa_dash_nav = function_exists( 'sa_dashboard_nav_url' ) ? sa_dashboard_nav_url() : $sa_dash;
+$sa_tarin    = function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : '';
 
 $sa_hero_img = defined( 'SA_CHILD_URI' )
 	? SA_CHILD_URI . 'assets/img/home-iran-landscape.jpg'
@@ -205,7 +206,7 @@ if ( function_exists( 'sa_guide_types' ) ) {
 						</dl>
 
 						<?php if ( '' !== $sa_dash ) : ?>
-							<a href="<?php echo esc_url( $sa_dash ); ?>"
+							<a href="<?php echo esc_url( '' !== $sa_dash_nav ? $sa_dash_nav : $sa_dash ); ?>"
 								class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-ochre hover:bg-ochreDark text-white text-sm font-bold transition-colors">
 								<span>ورود به داشبورد تعاملی</span>
 								<span aria-hidden="true">←</span>

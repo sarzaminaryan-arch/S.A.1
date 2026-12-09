@@ -155,7 +155,10 @@ function sa_2026_assets() {
 add_action( 'wp_enqueue_scripts', 'sa_2026_assets', 21 );
 
 /**
- * Primary navigation of the new header (same four entries as every mockup).
+ * Primary navigation of the 2026 header (desktop bar).
+ *
+ * Includes the 4 core encyclopedia pillars plus live-verified interactive tools
+ * («نقشه تعاملی» via Opera-safe `sa_dashboard_nav_url()` and «ترین‌ها»).
  *
  * @return array<int,array{label:string,url:string,key:string,active:bool}>
  */
@@ -165,31 +168,168 @@ function sa_2026_nav_items() {
 			'label'  => 'استان‌ها',
 			'url'    => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'province' ) : home_url( '/province/' ),
 			'key'    => 'province',
-			'active' => is_post_type_archive( 'province' ) || is_singular( 'province' ),
+			'active' => function_exists( 'is_post_type_archive' ) && ( is_post_type_archive( 'province' ) || is_singular( 'province' ) ),
 		),
 		array(
 			'label'  => 'شهرستان‌ها',
 			'url'    => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'city' ) : home_url( '/city/' ),
 			'key'    => 'city',
-			'active' => is_post_type_archive( 'city' ) || is_singular( 'city' ),
+			'active' => function_exists( 'is_post_type_archive' ) && ( is_post_type_archive( 'city' ) || is_singular( 'city' ) ),
 		),
 		array(
 			'label'  => 'گنجینه دیدنی‌ها',
 			'url'    => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'attraction' ) : home_url( '/attraction/' ),
 			'key'    => 'attraction',
-			'active' => is_post_type_archive( 'attraction' ) || is_singular( 'attraction' ),
-		),
-		array(
-			'label'  => 'آموزش سفر',
-			// v2.23.4: the section URL now comes from one helper (this used to be a
-			// hard-coded /travel-guide/ that answered 404 on the live site).
-			'url'    => function_exists( 'sa_2026_guide_url' ) ? sa_2026_guide_url() : home_url( '/travel-guide/' ),
-			'key'    => 'guide',
-			'active' => function_exists( 'sa_guide_is_section' ) ? sa_guide_is_section() : false,
+			'active' => function_exists( 'is_post_type_archive' ) && ( is_post_type_archive( 'attraction' ) || is_singular( 'attraction' ) ),
 		),
 	);
 
+	$map_url = function_exists( 'sa_dashboard_nav_url' ) ? sa_dashboard_nav_url() : '';
+	if ( '' !== $map_url ) {
+		$items[] = array(
+			'label'  => 'نقشه تعاملی',
+			'url'    => $map_url,
+			'key'    => 'map',
+			'active' => function_exists( 'sa_is_dashboard_request' ) ? sa_is_dashboard_request() : false,
+		);
+	}
+
+	$tarin_url = function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : '';
+	if ( '' !== $tarin_url ) {
+		$items[] = array(
+			'label'  => 'ترین‌ها',
+			'url'    => $tarin_url,
+			'key'    => 'tarin-ha',
+			'active' => ( function_exists( 'is_page_template' ) && is_page_template( 'template-tarin-ha.php' ) )
+				|| ( function_exists( 'is_page' ) && is_page( 'tarin-ha' ) ),
+		);
+	}
+
+	$items[] = array(
+		'label'  => 'مهارت‌های طبیعت و سفر',
+		// v2.23.4: the section URL now comes from one helper (this used to be a
+		// hard-coded /travel-guide/ that answered 404 on the live site).
+		'url'    => function_exists( 'sa_2026_guide_url' ) ? sa_2026_guide_url() : home_url( '/travel-guide/' ),
+		'key'    => 'guide',
+		'active' => function_exists( 'sa_guide_is_section' ) ? sa_guide_is_section() : false,
+	);
+
 	return (array) apply_filters( 'sa_2026_nav_items', $items );
+}
+
+/**
+ * Complete structured navigation for the mobile frosted-glass hamburger menu (v2.46.0).
+ *
+ * Groups all standard, useful encyclopedia destinations and trust/utility pages,
+ * linking secondary pages strictly when verified published.
+ *
+ * @return array{primary:array<int,array{label:string,sub:string,url:string,key:string,active:bool}>,secondary:array<int,array{label:string,url:string,key:string,active:bool}>}
+ */
+function sa_2026_mobile_nav_groups() {
+	$primary = array(
+		array(
+			'label'  => 'صفحه نخست',
+			'sub'    => 'دانشنامه سفر و شناخت ایران زمین',
+			'url'    => home_url( '/' ),
+			'key'    => 'home',
+			'active' => function_exists( 'is_front_page' ) && is_front_page(),
+		),
+		array(
+			'label'  => 'استان‌های ایران',
+			'sub'    => 'شناسنامه و اطلس ۳۱ استان کشور',
+			'url'    => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'province' ) : home_url( '/province/' ),
+			'key'    => 'province',
+			'active' => function_exists( 'is_post_type_archive' ) && ( is_post_type_archive( 'province' ) || is_singular( 'province' ) ),
+		),
+		array(
+			'label'  => 'شهرستان‌های ایران',
+			'sub'    => 'جمعیت، مسیر دسترسی و راهنمای شهرستان‌ها',
+			'url'    => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'city' ) : home_url( '/city/' ),
+			'key'    => 'city',
+			'active' => function_exists( 'is_post_type_archive' ) && ( is_post_type_archive( 'city' ) || is_singular( 'city' ) ),
+		),
+		array(
+			'label'  => 'گنجینه دیدنی‌ها',
+			'sub'    => 'میراث جهانی، آثار تاریخی و جاذبه‌های طبیعی',
+			'url'    => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'attraction' ) : home_url( '/attraction/' ),
+			'key'    => 'attraction',
+			'active' => function_exists( 'is_post_type_archive' ) && ( is_post_type_archive( 'attraction' ) || is_singular( 'attraction' ) ),
+		),
+	);
+
+	$map_url = function_exists( 'sa_dashboard_nav_url' ) ? sa_dashboard_nav_url() : '';
+	if ( '' !== $map_url ) {
+		$primary[] = array(
+			'label'  => 'نقشه تعاملی ایران',
+			'sub'    => 'داشبورد مقایسه‌ای ۳۱ استان و ۴۸۳ شهرستان',
+			'url'    => $map_url,
+			'key'    => 'map',
+			'active' => function_exists( 'sa_is_dashboard_request' ) ? sa_is_dashboard_request() : false,
+		);
+	}
+
+	$tarin_url = function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : '';
+	if ( '' !== $tarin_url ) {
+		$primary[] = array(
+			'label'  => 'ترین‌های سرزمین آریان',
+			'sub'    => 'شناسنامه چهره‌ها و مفاخر ایران به تفکیک زادگاه',
+			'url'    => $tarin_url,
+			'key'    => 'tarin-ha',
+			'active' => ( function_exists( 'is_page_template' ) && is_page_template( 'template-tarin-ha.php' ) )
+				|| ( function_exists( 'is_page' ) && is_page( 'tarin-ha' ) ),
+		);
+	}
+
+	$primary[] = array(
+		'label'  => 'مهارت‌های طبیعت‌گردی و سفر',
+		'sub'    => 'کمپینگ ایمن، کمک‌های اولیه و مهارت‌های جاده',
+		'url'    => function_exists( 'sa_guide_url' ) ? sa_guide_url() : home_url( '/travel-guide/' ),
+		'key'    => 'guide',
+		'active' => function_exists( 'sa_guide_is_section' ) ? sa_guide_is_section() : false,
+	);
+
+	$resolve_page = static function ( $slug ) {
+		if ( ! function_exists( 'get_option' ) || ! function_exists( 'get_page_by_path' ) ) {
+			return '';
+		}
+		$ids = (array) get_option( 'sa_default_pages', array() );
+		if ( ! empty( $ids[ $slug ] ) && 'publish' === get_post_status( (int) $ids[ $slug ] ) ) {
+			return (string) get_permalink( (int) $ids[ $slug ] );
+		}
+		$candidates = 'policy' === $slug ? array( 'editorial-policy', 'policy' ) : array( $slug );
+		foreach ( $candidates as $try ) {
+			$page = get_page_by_path( $try );
+			if ( $page instanceof WP_Post && 'publish' === $page->post_status ) {
+				return (string) get_permalink( $page );
+			}
+		}
+		return '';
+	};
+
+	$secondary = array();
+
+	$secondary_pages = array(
+		'about'   => array( 'label' => 'درباره سرزمین آریان', 'slugs' => array( 'about' ) ),
+		'contact' => array( 'label' => 'تماس با ما', 'slugs' => array( 'contact' ) ),
+		'policy'  => array( 'label' => 'سیاست تحریریه', 'slugs' => array( 'editorial-policy', 'policy' ) ),
+		'privacy' => array( 'label' => 'حریم خصوصی', 'slugs' => array( 'privacy' ) ),
+	);
+	foreach ( $secondary_pages as $key => $cfg ) {
+		$purl = $resolve_page( $key );
+		if ( '' !== $purl ) {
+			$secondary[] = array(
+				'label'  => $cfg['label'],
+				'url'    => $purl,
+				'key'    => $key,
+				'active' => function_exists( 'is_page' ) && is_page( $cfg['slugs'] ),
+			);
+		}
+	}
+
+	return array(
+		'primary'   => $primary,
+		'secondary' => $secondary,
+	);
 }
 
 /**
@@ -198,7 +338,7 @@ function sa_2026_nav_items() {
  * @return array<int,array{label:string,url:string}>
  */
 function sa_2026_footer_explore() {
-	return array(
+	$links = array(
 		array(
 			'label' => 'استان‌های ایران',
 			'url'   => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'province' ) : home_url( '/province/' ),
@@ -212,10 +352,28 @@ function sa_2026_footer_explore() {
 			'url'   => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'attraction' ) : home_url( '/attraction/' ),
 		),
 		array(
-			'label' => 'آموزش و راهنمای سفر',
+			'label' => 'مهارت‌های طبیعت‌گردی و سفر',
 			'url'   => function_exists( 'sa_2026_guide_url' ) ? sa_2026_guide_url() : home_url( '/travel-guide/' ),
 		),
 	);
+
+	$map_url = function_exists( 'sa_dashboard_nav_url' ) ? sa_dashboard_nav_url() : '';
+	if ( '' !== $map_url ) {
+		$links[] = array(
+			'label' => 'نقشه تعاملی ایران',
+			'url'   => $map_url,
+		);
+	}
+
+	$tarin_url = function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : '';
+	if ( '' !== $tarin_url ) {
+		$links[] = array(
+			'label' => 'ترین‌های سرزمین آریان',
+			'url'   => $tarin_url,
+		);
+	}
+
+	return $links;
 }
 
 /**
@@ -950,9 +1108,10 @@ function sa_2026_treasure_filters() {
 	};
 
 	return array(
-		'province' => sanitize_title( $get( 'province_tax' ) ),
-		'county'   => sanitize_title( $get( 'sa_county' ) ),
-		'type'     => sanitize_title( $get( 'attraction_type' ) ),
+		'province'      => sanitize_title( $get( 'province_tax' ) ),
+		'county'        => sanitize_title( $get( 'sa_county' ) ),
+		'type'          => sanitize_title( $get( 'attraction_type' ) ),
+		'search'        => trim( $get( 'sa_q' ) ),
 	);
 }
 
@@ -963,13 +1122,21 @@ function sa_2026_treasure_filters() {
  * @return string
  */
 function sa_2026_treasure_filter_url( array $args = array() ) {
-	$base   = sa_2026_treasure_url();
-	$keep   = array_filter(
-		sa_2026_treasure_filters(),
-		static function ( $value ) {
-			return '' !== $value;
-		}
-	);
+	$base    = sa_2026_treasure_url();
+	$current = sa_2026_treasure_filters();
+	$keep    = array();
+	if ( '' !== $current['province'] ) {
+		$keep['province_tax'] = $current['province'];
+	}
+	if ( '' !== $current['county'] ) {
+		$keep['sa_county'] = $current['county'];
+	}
+	if ( '' !== $current['type'] ) {
+		$keep['attraction_type'] = $current['type'];
+	}
+	if ( '' !== $current['search'] ) {
+		$keep['sa_q'] = $current['search'];
+	}
 	$merged = array_merge( $keep, $args );
 	$merged = array_filter(
 		$merged,
@@ -982,7 +1149,7 @@ function sa_2026_treasure_filter_url( array $args = array() ) {
 }
 
 /**
- * County filter of the treasure hub (`?sa_county=<city slug>`).
+ * County + keyword filter of the treasure hub (`?sa_county=<city slug>` & `?sa_q=<query>`).
  *
  * @param WP_Query $query Main query.
  * @return void
@@ -996,6 +1163,9 @@ function sa_2026_treasure_filter_query( $query ) {
 	}
 
 	$filters = sa_2026_treasure_filters();
+	if ( '' !== $filters['search'] ) {
+		$query->set( 's', $filters['search'] );
+	}
 	if ( '' === $filters['county'] ) {
 		return;
 	}
