@@ -1,0 +1,19 @@
+[
+ {
+  "id": 208,
+  "slug": "ahram",
+  "words_after": 1339,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

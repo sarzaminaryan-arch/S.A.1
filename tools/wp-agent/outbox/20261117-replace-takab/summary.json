@@ -1,0 +1,19 @@
+[
+ {
+  "id": 124,
+  "slug": "takab",
+  "words_after": 1346,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
