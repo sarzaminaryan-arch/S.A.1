@@ -2,14 +2,16 @@
  {
   "id": 445,
   "slug": "ramian",
-  "words_after": 1198,
+  "words_after": 1135,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food"
   ],
   "ok": true,
   "fa_lint": []
