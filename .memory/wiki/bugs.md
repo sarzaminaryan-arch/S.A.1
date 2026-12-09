@@ -1,5 +1,26 @@
 # ثبت باگ‌ها و راه‌حل‌ها (Bugs & Root Causes)
 
+[BUG-20261208-07] ماندن `active['intent']` گام قبلی در `job_state.py` و شکار نشدن `TimeoutError` در `Client.call()` مانع بازآزمایی خودکار تایم‌اوت `GET` شد
+
+· وضعیت: **رفع شد در PR #407 (`d4dbede`) و تأییدشده در runهای `48224828504` و `48225487159`**
+· علائم: در اجرای `48223050804`، هفت شهرستان دستهٔ ت با موفقیت منتشر شدند؛ در آغاز گام ۹ (`buin-zahra`، شناسهٔ `355`) درخواست پیش‌ازنوشتن `GET /post/355` دچار تایم‌اوت خواندن سوکت (`The read operation timed out`) شد و با وجود `retry_attempts: 4` بدون بازآزمایی متوقف گردید و وضعیت ژورنال نیز به `manual reconciliation required` رفت.
+· علت ریشه‌ای: دو نقص هم‌زمان: (۱) `after_step()` و `before_step()` در `tools/wp-agent/job_state.py` کلید `active['intent']` گام قبلی (`target: 460`) را پاک نمی‌کردند؛ بنابراین `_can_retry_after_error()` تصور می‌کرد یک `POST` در جریان بوده، `/post/460` را بررسی می‌کرد (`match`) و بازآزمایی گام ۹ را رد می‌کرد؛ (۲) `Client.call()` فقط `urllib.error.URLError` را می‌گرفت، در حالی که تایم‌اوت خواندن در `http.client` استثنای مستقیم `TimeoutError` (زیرکلاس `OSError`، نه `URLError`) پرتاب می‌کند.
+· راه‌حل: پاک‌سازی `active.pop("intent", None)` در `before_step` و `after_step` در `job_state.py`، و شکار `(urllib.error.URLError, TimeoutError, OSError)` در `Client.call()` در `wp_agent.py`.
+· فایل: `tools/wp-agent/job_state.py`، `tools/wp-agent/wp_agent.py`
+· تاریخ: ۲۰۲۶-۱۲-۰۸
+
+---
+
+[BUG-20261208-06] خطای موقت `Errno 111 Connection refused` روی کارگرهای PHP در LiteSpeed بلافاصله پس از `cache-purge` کامل در `theme-update` و ذخیره نشدن رسید در خطای سطح بالا
+
+· وضعیت: **رفع شد در PRهای #405 و #406 (`fb79d8a`, `183e3d8`) و تأییدشده در run `48222579920`**
+· علائم: بلافاصله پس از نصب ZIP قالب `2.44.0` و اجرای `cache-purge` سراسری، پروب فوری صفحهٔ اصلی به کارگر بازراه‌اندازی‌شوندهٔ LiteSpeed برخورد کرد (`Connection refused`) و باعث بازگشت خودکار یا خطای سطح بالای بدون فایل رسید شد.
+· راه‌حل: افزودن بازآزمایی ۳نوبتهٔ خطاهای سوکت/TCP در `probe_url()`، مکث استقرار ۸ثانیه‌ای کارگرهای LiteSpeed پس از پاک‌سازی کش قالب + پاس دوم پروب در `cmd_theme_update()`، ذخیرهٔ حتماً رسید `results/<job>.json` در بلوک `except AgentError` سطح بالا، و افزودن فیلد `acknowledge_reconciled_job` برای تأیید صریح وضعیت بررسی‌شده در جاب جایگزین.
+· فایل: `tools/wp-agent/wp_agent.py`، `tools/wp-agent/job_state.py`
+· تاریخ: ۲۰۲۶-۱۲-۰۸
+
+---
+
 [BUG-20261208-05] متن‌ها پر از «به گفتهٔ/به گزارش/به معرفی/همان منبع» بودند؛ استناد درون‌متنی جایی در سند نبود
 
 · وضعیت: **رفع شد + گارد + قاعدهٔ دائمی**

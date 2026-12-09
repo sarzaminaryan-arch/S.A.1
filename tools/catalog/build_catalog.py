@@ -34,7 +34,7 @@ WAVE_PLAN_PATH = ROOT / "docs/live-site/wave-plan-w25-plus.md"
 
 SITE_URL = "https://sarzaminaryan.ir"
 
-# Recently published w25 slugs verified in docs/live-site/wave-plan-w25-plus.md (batches الف, ب, پ)
+# Recently published w25 slugs verified in docs/live-site/wave-plan-w25-plus.md (all 20/20 batches الف, ب, پ, ت)
 W25_LIVE_SLUGS = {
     "aqqala",
     "naqadeh",
@@ -49,6 +49,13 @@ W25_LIVE_SLUGS = {
     "rudbar-e-jonubi",
     "ramhormoz",
     "masjed-soleyman",
+    "firuzabad",
+    "esfarayen",
+    "sardasht",
+    "qayenat",
+    "malekan",
+    "azarshahr",
+    "astaneh-ye-ashrafiyeh",
 }
 
 SUPABASE_DRAFT_SLUGS = {
