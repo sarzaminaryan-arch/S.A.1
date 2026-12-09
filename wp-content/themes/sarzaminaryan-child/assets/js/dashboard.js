@@ -647,7 +647,7 @@
 
 		var stage2Lbl = byId( 'sa-tab-stage-2-label' );
 		if ( stage2Lbl ) {
-			stage2Lbl.textContent = 'نقشهٔ شهرستان‌های ' + PROV_BY_SLUG[ slug ].name + ' (' + ( PROV_BY_SLUG[ slug ].en || '' ) + ')';
+			stage2Lbl.textContent = 'نقشهٔ شهرستان‌های ' + PROV_BY_SLUG[ slug ].name;
 		}
 
 		if ( mapSvg ) {
@@ -1930,13 +1930,13 @@
 			if ( fProv ) {
 				var o1 = document.createElement( 'option' );
 				o1.value = p.slug;
-				o1.textContent = p.name + ' (' + p.en + ')';
+				o1.textContent = p.name;
 				fProv.appendChild( o1 );
 			}
 			if ( jumpProv ) {
 				var o2 = document.createElement( 'option' );
 				o2.value = p.slug;
-				o2.textContent = p.name + ' — ' + p.en + ' (' + faN( p.counties ) + ' شهرستان)';
+				o2.textContent = p.name + ' (' + faN( p.counties ) + ' شهرستان)';
 				jumpProv.appendChild( o2 );
 			}
 		} );

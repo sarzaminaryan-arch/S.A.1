@@ -10651,3 +10651,359 @@ html:not(.sa-motion-ready) .sa-reading-progress {
 		transform: none;
 	}
 }
+
+/* ==========================================================================
+   v2.45.0 — بازطراحی کامل و یکپارچه‌سازی صفحهٔ اول (هیروی تصویری، اطلس ۵ پهنهٔ
+   استانی، ریل راهنماهای سفر و جزئیات کارت اطلس تعاملی)
+   ========================================================================== */
+
+/* ۱) هیروی دوقلو: قاب تصویری ایران + کپشن شیشه‌ای */
+.sa-home-hero {
+	background-image:
+		radial-gradient(60rem 28rem at 0% 0%, rgb(var(--sa-accent) / 0.05) 0%, transparent 65%),
+		radial-gradient(50rem 26rem at 100% 100%, rgb(var(--sa-brand) / 0.06) 0%, transparent 65%);
+}
+
+.sa-hero-visual {
+	box-shadow: 0 22px 46px -22px rgb(16 28 44 / 0.36), 0 4px 12px -6px rgb(16 28 44 / 0.14);
+}
+
+.sa-hero-visual::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgb(16 28 44 / 0.04) 38%, rgb(16 28 44 / 0.78) 100%);
+	pointer-events: none;
+}
+
+.sa-hero-visual__caption {
+	position: absolute;
+	inset-inline: 0.75rem;
+	inset-block-end: 0.75rem;
+	z-index: 2;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.45rem 0.65rem;
+	padding: 0.55rem 0.75rem;
+	border-radius: 0.85rem;
+	background: rgb(16 28 44 / 0.68);
+	border: 1px solid rgb(255 255 255 / 0.16);
+	backdrop-filter: blur(8px);
+	color: #fff;
+}
+
+.sa-hero-visual__badge {
+	flex: none;
+	padding: 0.2rem 0.55rem;
+	border-radius: 999px;
+	background: rgb(var(--sa-accent));
+	color: #fff;
+	font-size: 0.68rem;
+	font-weight: 800;
+	line-height: 1.3;
+}
+
+.sa-hero-visual__text {
+	font-size: 0.74rem;
+	font-weight: 600;
+	line-height: 1.55;
+	color: rgb(255 255 255 / 0.92);
+}
+
+/* ۲) دو کارت ویژگیِ درونِ داشبوردِ صفحهٔ اول */
+.sa-dashcard__features {
+	display: grid;
+	grid-template-columns: repeat(1, minmax(0, 1fr));
+	gap: 0.65rem;
+	padding-block-start: 0.25rem;
+}
+
+@media (min-width: 40rem) {
+	.sa-dashcard__features {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.sa-dashcard__feat {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+	padding: 0.75rem 0.9rem;
+	border-radius: 0.95rem;
+	background: rgb(255 255 255 / 0.08);
+	border: 1px solid rgb(255 255 255 / 0.14);
+}
+
+.sa-dashcard__feat-title {
+	font-size: 0.8rem;
+	font-weight: 800;
+	color: #fde68a;
+	line-height: 1.45;
+}
+
+.sa-dashcard__feat-sub {
+	font-size: 0.72rem;
+	line-height: 1.65;
+	color: rgb(255 255 255 / 0.82);
+}
+
+/* ۳) اطلس ۳۱ استان به تفکیک ۵ پهنهٔ جغرافیایی */
+.sa-regions-grid {
+	display: grid;
+	grid-template-columns: repeat(1, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+@media (min-width: 48rem) {
+	.sa-regions-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 72rem) {
+	.sa-regions-grid {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+
+	.sa-regions-grid > .sa-region-card:nth-child(1),
+	.sa-regions-grid > .sa-region-card:nth-child(2),
+	.sa-regions-grid > .sa-region-card:nth-child(3) {
+		grid-column: span 2;
+	}
+
+	.sa-regions-grid > .sa-region-card:nth-child(4),
+	.sa-regions-grid > .sa-region-card:nth-child(5) {
+		grid-column: span 3;
+	}
+}
+
+.sa-region-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+	padding: 1.15rem 1.2rem;
+	border-radius: 1.25rem;
+	background: #fff;
+	border: 1px solid rgb(var(--sa-line));
+	box-shadow: var(--sa-shadow-deep-soft);
+	min-inline-size: 0;
+}
+
+.sa-region-card__head {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+	padding-block-end: 0.65rem;
+	border-block-end: 1px solid rgb(var(--sa-line) / 0.75);
+}
+
+.sa-region-card__title {
+	margin: 0;
+	font-size: 0.98rem;
+	font-weight: 800;
+	color: rgb(var(--sa-brand));
+	line-height: 1.45;
+}
+
+.sa-region-card__sub {
+	margin: 0;
+	font-size: 0.74rem;
+	color: rgb(var(--sa-muted));
+	line-height: 1.6;
+}
+
+.sa-region-card__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sa-region-card__item {
+	min-inline-size: 0;
+}
+
+.sa-prov-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-block-size: 2.35rem;
+	padding: 0.35rem 0.7rem;
+	border-radius: 0.75rem;
+	background: rgb(244 240 230 / 0.65);
+	border: 1px solid rgb(var(--sa-brand) / 0.12);
+	text-decoration: none;
+	color: rgb(var(--sa-ink));
+	transition: background-color var(--motion-fast, 150ms) var(--motion-ease, ease), border-color var(--motion-fast, 150ms) var(--motion-ease, ease), transform var(--motion-fast, 150ms) var(--motion-ease, ease);
+}
+
+.sa-prov-pill:hover,
+.sa-prov-pill:focus-visible {
+	background: rgb(220 234 245 / 0.65);
+	border-color: rgb(var(--sa-brand) / 0.4);
+	transform: translateY(-1px);
+}
+
+.sa-prov-pill:focus-visible {
+	outline: 2px solid rgb(var(--sa-brand));
+	outline-offset: 2px;
+}
+
+.sa-prov-pill--plain {
+	opacity: 0.78;
+}
+
+.sa-prov-pill__name {
+	font-size: 0.8rem;
+	font-weight: 800;
+	color: rgb(var(--sa-brand));
+}
+
+.sa-prov-pill__meta {
+	font-size: 0.68rem;
+	font-weight: 600;
+	color: rgb(var(--sa-muted));
+}
+
+/* ۴) ریل راهنماهای کاربردی سفر و کمپینگ */
+.sa-guides-rail {
+	display: grid;
+	grid-template-columns: repeat(1, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+@media (min-width: 40rem) {
+	.sa-guides-rail {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 72rem) {
+	.sa-guides-rail {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.sa-guide-card {
+	min-inline-size: 0;
+	display: flex;
+}
+
+.sa-guide-card__link {
+	display: flex;
+	flex-direction: column;
+	inline-size: 100%;
+	border-radius: 1.15rem;
+	overflow: hidden;
+	background: #fff;
+	border: 1px solid rgb(var(--sa-line));
+	box-shadow: var(--sa-shadow-deep-soft);
+	text-decoration: none;
+	color: inherit;
+	transition: transform var(--motion-fast, 150ms) var(--motion-ease, ease), box-shadow var(--motion-fast, 150ms) var(--motion-ease, ease), border-color var(--motion-fast, 150ms) var(--motion-ease, ease);
+}
+
+.sa-guide-card__link:hover,
+.sa-guide-card__link:focus-visible {
+	border-color: rgb(var(--sa-brand) / 0.45);
+	box-shadow: var(--sa-shadow-deep-hover);
+	transform: translateY(-2px);
+}
+
+.sa-guide-card__link:focus-visible {
+	outline: 2px solid rgb(var(--sa-brand));
+	outline-offset: 2px;
+}
+
+.sa-guide-card__media {
+	display: block;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	background: rgb(var(--sa-sand));
+}
+
+.sa-guide-card__media img {
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.3s ease;
+}
+
+.sa-guide-card__link:hover .sa-guide-card__media img {
+	transform: scale(1.04);
+}
+
+.sa-guide-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: 0.45rem;
+	padding: 0.95rem 1rem 1.05rem;
+	flex: 1 1 auto;
+}
+
+.sa-guide-card__top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.sa-guide-card__badge {
+	padding: 0.2rem 0.5rem;
+	border-radius: 0.5rem;
+	background: rgb(224 239 232 / 0.85);
+	color: rgb(var(--sa-brand));
+	font-size: 0.68rem;
+	font-weight: 800;
+}
+
+.sa-guide-card__time {
+	font-size: 0.68rem;
+	color: rgb(var(--sa-muted));
+	font-weight: 600;
+}
+
+.sa-guide-card__title {
+	font-size: 0.9rem;
+	font-weight: 800;
+	line-height: 1.55;
+	color: rgb(var(--sa-ink));
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
+}
+
+.sa-guide-card__desc {
+	font-size: 0.76rem;
+	line-height: 1.65;
+	color: rgb(var(--sa-muted));
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
+}
+
+.sa-view-all--ghost {
+	background: rgb(244 240 230 / 0.55);
+	border-color: rgb(var(--sa-line));
+	font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sa-prov-pill:hover,
+	.sa-prov-pill:focus-visible,
+	.sa-guide-card__link:hover,
+	.sa-guide-card__link:focus-visible,
+	.sa-guide-card__link:hover .sa-guide-card__media img {
+		transform: none;
+	}
+}
+

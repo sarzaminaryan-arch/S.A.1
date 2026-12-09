@@ -497,6 +497,62 @@ function sa_schema_output() {
 				'isPartOf'    => array( '@id' => home_url( '/#website' ) ),
 			);
 		}
+	} elseif ( ! $plugin && is_front_page() ) {
+		$home_node = array(
+			'@type'       => 'CollectionPage',
+			'@id'         => home_url( '/#webpage' ),
+			'url'         => home_url( '/' ),
+			'name'        => wp_strip_all_tags( sa_seo_title() ),
+			'description' => 'دانشنامهٔ سفر و شناخت ایران زمین: راهنمای ۳۱ استان، ۴۸۳ شهرستان، دیدنی‌های شاخص و ۶۷ راهنمای کمپینگ و سفر جاده‌ای.',
+			'inLanguage'  => 'fa-IR',
+			'isPartOf'    => array( '@id' => home_url( '/#website' ) ),
+			'about'       => array( '@id' => home_url( '/#organization' ) ),
+			'hasPart'     => array(
+				array(
+					'@type' => 'CollectionPage',
+					'name'  => 'استان‌های ایران',
+					'url'   => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'province' ) : home_url( '/province/' ),
+				),
+				array(
+					'@type' => 'CollectionPage',
+					'name'  => 'فهرست شهرستان‌های ایران',
+					'url'   => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'city' ) : home_url( '/city/' ),
+				),
+				array(
+					'@type' => 'CollectionPage',
+					'name'  => 'گنجینه دیدنی‌های ایران',
+					'url'   => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'attraction' ) : home_url( '/attraction/' ),
+				),
+				array(
+					'@type' => 'CollectionPage',
+					'name'  => 'آموزش و راهنمای سفر',
+					'url'   => function_exists( 'sa_2026_guide_url' ) ? sa_2026_guide_url() : home_url( '/travel-guide/' ),
+				),
+			),
+		);
+		if ( function_exists( 'sa_dashboard_page_url' ) ) {
+			$dash_url = sa_dashboard_page_url();
+			if ( '' !== $dash_url ) {
+				$home_node['hasPart'][] = array(
+					'@type' => 'WebApplication',
+					'name'  => 'داشبورد جامع گردشگری و نقشه تعاملی ایران',
+					'url'   => $dash_url,
+					'applicationCategory' => 'TravelApplication',
+					'operatingSystem'     => 'Web',
+				);
+			}
+		}
+		if ( function_exists( 'sa_tarin_ha_page_url' ) ) {
+			$tarin_url = sa_tarin_ha_page_url();
+			if ( '' !== $tarin_url ) {
+				$home_node['hasPart'][] = array(
+					'@type' => 'CollectionPage',
+					'name'  => 'ترین‌های سرزمین آریان؛ شناسنامه چهره‌های نامدار ایران',
+					'url'   => $tarin_url,
+				);
+			}
+		}
+		$graph[] = $home_node;
 	} elseif ( ! $plugin && ( is_post_type_archive() || is_tax() || is_category() ) ) {
 		$graph[] = array(
 			'@type'      => 'CollectionPage',

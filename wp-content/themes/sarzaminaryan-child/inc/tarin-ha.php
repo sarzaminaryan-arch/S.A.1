@@ -2120,6 +2120,50 @@ function sa_tarin_ha_people() {
 }
 
 /**
+ * تعیین قطعی دورهٔ زمانی چهره (`pre` یا `post`) برای رکوردهایی که `era` خالی دارند.
+ *
+ * قاعدهٔ تاریخی:
+ *   - اگر `era` صراحتاً `'pre'` یا `'post'` باشد، همان بازمی‌گردد.
+ *   - اگر چهره پیش از ۱۳۵۷ درگذشته باشد (`died <= 1357`) → `'pre'`.
+ *   - اگر سال تولد `born <= 1330` باشد (نسل طلایی پیش از انقلاب: تختی، حبیبی،
+ *     پروین، حجازی، جباری، منشی‌زاده، لواسانی، بیژن پاکزاد) → `'pre'`.
+ *   - سایر چهره‌های معاصر و نسل پس از ۱۳۵۷ → `'post'`.
+ *
+ * با این تابع، مجموع دو فیلتر «پیش از انقلاب» و «پس از انقلاب» دقیقاً برابر با
+ * کل چهره‌ها (۱۳۶ نفر) می‌شود و هیچ رکوردی در فیلتر زمانی گم نمی‌شود.
+ *
+ * @param array<string,mixed> $person رکورد چهره.
+ * @return string `'pre'` یا `'post'`.
+ */
+function sa_tarin_ha_resolve_era( $person ) {
+	$explicit = isset( $person['era'] ) ? trim( (string) $person['era'] ) : '';
+	if ( 'pre' === $explicit || 'post' === $explicit ) {
+		return $explicit;
+	}
+
+	$to_int = static function ( $val ) {
+		$en = str_replace(
+			array( '۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹', '٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩' ),
+			array( '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ),
+			trim( (string) $val )
+		);
+		return preg_match( '/^\d{4}$/', $en ) ? (int) $en : 0;
+	};
+
+	$died = $to_int( $person['died'] ?? '' );
+	if ( $died > 0 && $died <= 1357 ) {
+		return 'pre';
+	}
+
+	$born = $to_int( $person['born'] ?? '' );
+	if ( $born > 0 && $born <= 1330 ) {
+		return 'pre';
+	}
+
+	return 'post';
+}
+
+/**
  * گروهِ چهره‌ها به تفکیک استان و سپس شهرستان، آمادهٔ رندر.
  *
  * @return array<string,array<string,array<int,array<string,string>>>> استان → شهرستان → چهره‌ها.
@@ -2143,6 +2187,8 @@ function sa_tarin_ha_grouped() {
 		if ( '' === $prov_name || '' === $city_name ) {
 			continue;
 		}
+
+		$person['era'] = sa_tarin_ha_resolve_era( $person );
 
 		/*
 		 * گروه‌بندی بر پایهٔ «شهرستان» است، ولی زادگاه روی کارت همان نامی است

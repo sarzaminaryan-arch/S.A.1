@@ -29,9 +29,10 @@ if ( ! function_exists( 'sa_dashboard_enabled' ) || ! sa_dashboard_enabled() ) {
 	return;
 }
 
-$sa_dash_data = sa_dashboard_dataset();
-$sa_dash_json = wp_json_encode( $sa_dash_data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP );
+$sa_dash_data  = sa_dashboard_dataset();
+$sa_dash_json  = wp_json_encode( $sa_dash_data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP );
 $sa_dash_title = get_the_title() ? get_the_title() : 'داشبورد جامع گردشگری ایران';
+$sa_tarin_url  = function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : '';
 
 get_header();
 ?>
@@ -40,7 +41,7 @@ get_header();
 <div class="sa-app-viewport" id="sa-app-viewport">
 <div class="sa-app" id="sa-app">
 
-	<!-- ============ نوار بالا (برند + جست‌وجو + سوییچ تم) ============ -->
+	<!-- ============ نوار ابزار داشبورد (جست‌وجو + پیوندها + سوییچ تم) ============ -->
 	<header class="sa-topbar">
 		<a class="sa-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="بازگشت به سرزمین آریان">
 			<span class="sa-brand__mark" aria-hidden="true">
@@ -52,13 +53,20 @@ get_header();
 			</span>
 		</a>
 
+		<div class="sa-topbar__context">
+			<span class="sa-topbar__crumb">اطلس تعاملی ۳۱ استان و ۴۸۳ شهرستان</span>
+		</div>
+
 		<div class="sa-topsearch" role="search">
 			<svg class="sa-topsearch__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-			<input type="search" id="sa-top-search" placeholder="جست‌وجو در جدول ۳۱ استان…" aria-label="جست‌وجو در جدول استان‌ها" autocomplete="off">
+			<input type="search" id="sa-top-search" placeholder="جست‌وجو در جدول ۳۱ استان (نام، مرکز، همسایه)…" aria-label="جست‌وجو در جدول استان‌ها" autocomplete="off">
 		</div>
 
 		<div class="sa-topbar__actions">
 			<span class="sa-livepill" title="دادهٔ رسمی ایران: سرشماری ۱۳۹۵ مرکز آمار ایران؛ مرزها از OpenStreetMap / ایران‌مپ‌کور"><span class="sa-livepill__dot" aria-hidden="true"></span>پایهٔ داده: سرشماری ۱۳۹۵</span>
+			<?php if ( '' !== $sa_tarin_url ) : ?>
+				<a class="sa-topbar__tarin" href="<?php echo esc_url( $sa_tarin_url ); ?>">★ مشاهیر و مفاخر</a>
+			<?php endif; ?>
 			<button type="button" class="sa-theme-toggle" id="sa-theme-toggle" aria-pressed="true" aria-label="تغییر تم (تیره / روشن)" title="تغییر حالت تیره و روشن">
 				<svg class="sa-theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
 				<svg class="sa-theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>
@@ -73,12 +81,14 @@ get_header();
 		<div class="sa-hero2__main">
 			<p class="sa-hero2__chip"><span class="sa-hero2__chip-dot" aria-hidden="true"></span>سامانهٔ ملی ژئوتوریسم سرزمین آریان</p>
 			<h1 class="sa-hero2__title"><?php echo esc_html( $sa_dash_title ); ?></h1>
-			<p class="sa-hero2__sub">سند تصویری ۳۱ استان و ۴۸۳ شهرستان ایران: مرزها، جمعیت، مساحت، تراکم، جاذبه‌ها و شناسنامهٔ کامل هر استان و شهرستان — با فیلترهای زنده و ارقام فارسی.</p>
+			<p class="sa-hero2__sub">اطلس تعاملی ۳۱ استان و ۴۸۳ شهرستان ایران: مرزهای دقیق، جمعیت، مساحت، تراکم، جاذبه‌های ثبت‌شده و شناسنامهٔ کامل هر استان و شهرستان — با دو پوستهٔ تیره و روشن و ارقام فارسی.</p>
 			<nav class="sa-subnav" aria-label="بخش‌های داشبورد">
 				<a href="#map" class="is-primary-pill">نقشه و شناسنامه</a>
 				<a href="#kpis">شاخص‌های کلیدی</a>
 				<a href="#charts">نمودارها</a>
 				<a href="#table">جدول استان‌ها</a>
+				<a href="<?php echo esc_url( home_url( '/province/' ) ); ?>">آرشیو استان‌ها ↗</a>
+				<a href="<?php echo esc_url( home_url( '/city/' ) ); ?>">آرشیو شهرها ↗</a>
 			</nav>
 		</div>
 		<aside class="sa-datecard" aria-label="تاریخ و ساعت">

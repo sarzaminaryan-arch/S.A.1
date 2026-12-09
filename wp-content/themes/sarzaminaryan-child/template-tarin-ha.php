@@ -39,7 +39,10 @@ foreach ( $sa_th_grouped as $sa_th_cities ) {
 		$sa_th_count += count( $sa_th_list );
 	}
 }
-$sa_th_prov_total = count( $sa_th_grouped );
+$sa_th_prov_total   = count( $sa_th_grouped );
+$sa_th_county_total = count( $sa_th_counties );
+$sa_th_field_total  = count( $sa_th_fields );
+$sa_th_dash_url     = function_exists( 'sa_dashboard_page_url' ) ? sa_dashboard_page_url() : '';
 
 get_header();
 ?>
@@ -47,19 +50,44 @@ get_header();
 <main id="primary" class="sa-tarin-wrap" dir="rtl" tabindex="-1" data-total="<?php echo esc_attr( (string) $sa_th_count ); ?>">
 
 	<header class="sa-tarin-head">
-		<div class="sa-tarin-head__top">
-			<h1 class="sa-tarin-head__title"><?php echo esc_html( $sa_th_title ); ?></h1>
+		<div class="sa-tarin-head__hero">
+			<div class="sa-tarin-head__copy">
+				<span class="sa-tarin-head__eyebrow">دانشنامهٔ مفاخر و چهره‌های نامدار</span>
+				<h1 class="sa-tarin-head__title"><?php echo esc_html( $sa_th_title ); ?></h1>
+				<p class="sa-tarin-lead">
+					چهره‌های نامدار ایران به تفکیک استان و شهرستان؛ هر کارت یک شناسنامهٔ کوتاه از زادگاه، سال تولد و دستاورد شاخص آن‌هاست و مستقیماً به صفحات استان و شهرستان متصل می‌شود.
+				</p>
+			</div>
+
 			<?php if ( $sa_th_count > 0 ) : ?>
-			<div class="sa-tarin-head__stats" aria-label="آمار کلی">
-				<span class="sa-tarin-stat"><?php echo esc_html( sa_tarin_ha_fa_num( (string) $sa_th_count ) ); ?> چهره</span>
-				<span class="sa-tarin-stat__dot" aria-hidden="true">·</span>
-				<span class="sa-tarin-stat"><?php echo esc_html( sa_tarin_ha_fa_num( (string) $sa_th_prov_total ) ); ?> استان</span>
+			<div class="sa-tarin-head__aside">
+				<div class="sa-tarin-head__stats" aria-label="آمار کلی">
+					<div class="sa-tarin-kpi">
+						<strong class="sa-tarin-kpi__num"><?php echo esc_html( sa_tarin_ha_fa_num( (string) $sa_th_count ) ); ?></strong>
+						<span class="sa-tarin-kpi__lbl">چهرهٔ شاخص</span>
+					</div>
+					<div class="sa-tarin-kpi">
+						<strong class="sa-tarin-kpi__num"><?php echo esc_html( sa_tarin_ha_fa_num( (string) $sa_th_prov_total ) ); ?></strong>
+						<span class="sa-tarin-kpi__lbl">استان</span>
+					</div>
+					<div class="sa-tarin-kpi">
+						<strong class="sa-tarin-kpi__num"><?php echo esc_html( sa_tarin_ha_fa_num( (string) $sa_th_county_total ) ); ?></strong>
+						<span class="sa-tarin-kpi__lbl">شهرستان</span>
+					</div>
+					<div class="sa-tarin-kpi">
+						<strong class="sa-tarin-kpi__num"><?php echo esc_html( sa_tarin_ha_fa_num( (string) $sa_th_field_total ) ); ?></strong>
+						<span class="sa-tarin-kpi__lbl">حوزهٔ تخصصی</span>
+					</div>
+				</div>
+				<?php if ( '' !== $sa_th_dash_url ) : ?>
+				<a class="sa-tarin-head__dash" href="<?php echo esc_url( $sa_th_dash_url ); ?>">
+					<span>مشاهدهٔ نقشهٔ تعاملی استان‌ها و شهرستان‌ها</span>
+					<span aria-hidden="true">←</span>
+				</a>
+				<?php endif; ?>
 			</div>
 			<?php endif; ?>
 		</div>
-		<p class="sa-tarin-lead">
-			چهره‌های نامدار ایران به تفکیک استان و شهرستان؛ هر کارت یک شناسنامهٔ کوتاه از زادگاه، سال تولد و دستاورد شاخص آن‌هاست.
-		</p>
 	</header>
 
 	<?php if ( $sa_th_count > 0 ) : ?>
