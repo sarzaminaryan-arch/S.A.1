@@ -26,6 +26,7 @@ module.exports = {
     path.join(THEME, 'header.php'),
     path.join(THEME, 'footer.php'),
     path.join(THEME, 'front-page.php'),
+    path.join(THEME, 'search.php'),
     path.join(THEME, 'page.php'),
     path.join(THEME, 'archive-attraction.php'),
     path.join(THEME, 'archive-*.php'),

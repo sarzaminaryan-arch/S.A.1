@@ -1,0 +1,49 @@
+{
+  "note": "انتشار زنده قالب فرزند 2.46.1 (رفع نشت متغیرهای CSS در کارت نتایج جست‌وجوی داشبورد، افزودن ۶۷ راهنمای طبیعت‌گردی به جست‌وجوی سایت، بازطراحی سه‌بعدی صفحهٔ جست‌وجو و تصحیح شناسهٔ استان در فهرست شهرستان‌ها) همراه پاک‌سازی کامل کش و راستی‌آزمایی مسیرهای جست‌وجو و هاب‌ها.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "theme-update",
+      "version": "2.46.1",
+      "expected_version": "2.46.1",
+      "wait_for_release": 360,
+      "owner_approved_theme_update": true,
+      "allow_without_backup": true,
+      "probe": [
+        "/",
+        "/iran-map/",
+        "/dashboard/",
+        "/city/",
+        "/?s=%D8%AF%D8%A7%D8%B4%D8%A8%D9%88%D8%B1%D8%AF",
+        "/?s=%DA%A9%D9%85%D9%BE%DB%8C%D9%86%DA%AF"
+      ],
+      "rollback_to": "2.46.0"
+    },
+    {
+      "cmd": "cache-purge",
+      "all": true
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/",
+        "/iran-map/",
+        "/dashboard/",
+        "/city/",
+        "/?s=%D8%AF%D8%A7%D8%B4%D8%A8%D9%88%D8%B1%D8%AF",
+        "/?s=%DA%A9%D9%85%D9%BE%DB%8C%D9%86%DA%AF",
+        "/?s=%D8%A7%D8%B3%D8%AA%D8%A7%D9%86"
+      ]
+    }
+  ]
+}

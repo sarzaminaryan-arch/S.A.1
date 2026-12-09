@@ -231,13 +231,25 @@ function sa_dashboard_repair() {
 	$ids['dashboard'] = $id;
 	update_option( 'sa_default_pages', $ids, false );
 	update_post_meta( $id, '_wp_page_template', 'template-dashboard.php' );
-	if ( 'publish' !== get_post_status( $id ) ) {
-		wp_update_post(
-			array(
-				'ID'          => $id,
-				'post_status' => 'publish',
-			)
+	$dash_clean_excerpt = 'اطلس و نقشهٔ تعاملی ۳۱ استان و ۴۸۳ شهرستان ایران؛ مقایسهٔ جمعیت، مساحت، تراکم، مرزهای بین‌المللی و جاذبه‌های شاخص گردشگری.';
+	$dash_post          = get_post( $id );
+	$dash_needs_clean   = false;
+	if ( $dash_post && isset( $dash_post->post_content ) && function_exists( 'sa_is_css_leak_text' ) && sa_is_css_leak_text( (string) $dash_post->post_content ) ) {
+		$dash_needs_clean = true;
+	}
+	if ( $dash_post && isset( $dash_post->post_excerpt ) && ( '' === trim( (string) $dash_post->post_excerpt ) || ( function_exists( 'sa_is_css_leak_text' ) && sa_is_css_leak_text( (string) $dash_post->post_excerpt ) ) ) ) {
+		$dash_needs_clean = true;
+	}
+	if ( 'publish' !== get_post_status( $id ) || $dash_needs_clean ) {
+		$dash_update = array(
+			'ID'          => $id,
+			'post_status' => 'publish',
 		);
+		if ( $dash_needs_clean ) {
+			$dash_update['post_content'] = 'اطلس و داشبورد تحلیلی ۳۱ استان و ۴۸۳ شهرستان ایران در سرزمین آریان؛ نقشهٔ تعاملی مرزهای استانی و شهرستانی، جمعیت رسمی سرشماری، مساحت، تراکم نسبی، استان‌های مرزی و جاذبه‌های شاخص گردشگری.';
+			$dash_update['post_excerpt'] = $dash_clean_excerpt;
+		}
+		wp_update_post( $dash_update );
 	}
 	// داشبورد نباید برگهٔ نوشته‌ها باشد؛ وگرنه /dashboard فهرست مقالات نشان می‌دهد.
 	if ( (int) get_option( 'page_for_posts' ) === $id ) {

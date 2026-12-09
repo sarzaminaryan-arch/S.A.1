@@ -107,7 +107,9 @@ function sa_child_pre_get_posts( $query ) {
 		return;
 	}
 	if ( $query->is_search() ) {
-		$query->set( 'post_type', array_merge( array( 'post', 'page' ), sa_entity_types() ) );
+		$guide_types  = function_exists( 'sa_guide_types' ) ? (array) sa_guide_types() : array( 'guide' );
+		$search_types = array_values( array_unique( array_merge( array( 'post', 'page' ), $guide_types, sa_entity_types() ) ) );
+		$query->set( 'post_type', $search_types );
 	}
 	if ( $query->is_post_type_archive( sa_entity_types() ) || $query->is_tax( 'province_tax' ) ) {
 		$query->set( 'orderby', 'title' );

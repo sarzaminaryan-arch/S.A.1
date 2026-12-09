@@ -61,6 +61,9 @@ function sa_entity_label( $type, $plural = false ) {
 	if ( 'post' === $type ) {
 		return $plural ? 'مقاله‌ها' : 'مقاله'; // v2.13.0 — card badge for educational guides instead of core's «نوشته».
 	}
+	if ( 'guide' === $type ) {
+		return $plural ? 'مهارت‌های سفر' : 'مهارت سفر';
+	}
 	$obj = get_post_type_object( $type );
 	return $obj ? ( $plural ? $obj->labels->name : $obj->labels->singular_name ) : $type;
 }
@@ -656,7 +659,26 @@ function sa_get_coords( $post_id ) {
 }
 
 /**
- * Get the excerpt/summary for an entity safely (no auto-generated "[…]" noise).
+ * v2.46.1 — آیا متن خلاصه حاوی کد استایل/متغیر CSS نشت‌کرده از بلوک `<style>` قدیمی است؟
+ *
+ * @param string $text متن خام یا پاک‌سازی‌شده.
+ * @return bool
+ */
+function sa_is_css_leak_text( $text ) {
+	$text = (string) $text;
+	if ( '' === trim( $text ) ) {
+		return false;
+	}
+	return false !== strpos( $text, ':root{' )
+		|| false !== strpos( $text, ':root {' )
+		|| false !== strpos( $text, '--navy-' )
+		|| false !== strpos( $text, '--shadow-deep' )
+		|| (bool) preg_match( '/--[a-z][a-z0-9-]*\s*:\s*#[0-9a-f]{3,8}/i', $text );
+}
+
+/**
+ * Get the excerpt/summary for an entity safely (no auto-generated "[…]" noise,
+ * and never leaking `<style>`/`<script>` CSS rules on custom-template pages).
  *
  * @param int|WP_Post $post  Post.
  * @param int         $words Word count.
@@ -667,7 +689,41 @@ function sa_summary( $post, $words = 30 ) {
 	if ( ! $post ) {
 		return '';
 	}
-	$text = has_excerpt( $post ) ? $post->post_excerpt : wp_strip_all_tags( strip_shortcodes( $post->post_content ) );
+
+	if ( 'page' === $post->post_type ) {
+		$slug = isset( $post->post_name ) ? (string) $post->post_name : '';
+		$tpl  = function_exists( 'get_post_meta' ) ? (string) get_post_meta( (int) $post->ID, '_wp_page_template', true ) : '';
+		if ( 'dashboard' === $slug || 'template-dashboard.php' === $tpl ) {
+			$clean_dash = 'اطلس و نقشهٔ تعاملی ۳۱ استان و ۴۸۳ شهرستان ایران؛ مقایسهٔ جمعیت، مساحت، تراکم، مرزهای بین‌المللی و جاذبه‌های شاخص گردشگری.';
+			$ex         = isset( $post->post_excerpt ) ? trim( wp_strip_all_tags( strip_shortcodes( (string) $post->post_excerpt ), true ) ) : '';
+			$pick       = ( '' !== $ex && ! sa_is_css_leak_text( $ex ) ) ? $ex : $clean_dash;
+			return wp_trim_words( $pick, $words, '…' );
+		}
+		if ( 'tarin-ha' === $slug || 'template-tarin-ha.php' === $tpl ) {
+			$clean_tarin = 'دانشنامهٔ چهره‌های نامدار و مفاخر ایران در ورزش، سینما، ادب، دانش و فرهنگ به تفکیک استان، شهرستان زادگاه و دورهٔ تاریخی.';
+			$ex          = isset( $post->post_excerpt ) ? trim( wp_strip_all_tags( strip_shortcodes( (string) $post->post_excerpt ), true ) ) : '';
+			$pick        = ( '' !== $ex && ! sa_is_css_leak_text( $ex ) ) ? $ex : $clean_tarin;
+			return wp_trim_words( $pick, $words, '…' );
+		}
+	}
+
+	$raw_excerpt = has_excerpt( $post ) ? trim( wp_strip_all_tags( strip_shortcodes( (string) $post->post_excerpt ), true ) ) : '';
+	if ( '' !== $raw_excerpt && ! sa_is_css_leak_text( $raw_excerpt ) ) {
+		return wp_trim_words( $raw_excerpt, $words, '…' );
+	}
+
+	$content = isset( $post->post_content ) ? (string) $post->post_content : '';
+	if ( '' === trim( $content ) ) {
+		return '';
+	}
+	// Strip <style>, <script>, and <svg> blocks BEFORE wp_strip_all_tags() so embedded CSS/SVG never leaks into search cards.
+	$content = (string) preg_replace( '@<(style|script|svg)\b[^>]*>.*?</\1>@si', ' ', $content );
+	$text    = wp_strip_all_tags( strip_shortcodes( $content ), true );
+	$text    = html_entity_decode( $text, ENT_QUOTES, 'UTF-8' );
+	$text    = trim( (string) preg_replace( '/\s+/u', ' ', $text ) );
+	if ( '' === $text || sa_is_css_leak_text( $text ) ) {
+		return '';
+	}
 	return wp_trim_words( $text, $words, '…' );
 }
 /**

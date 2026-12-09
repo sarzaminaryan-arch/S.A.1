@@ -171,7 +171,7 @@ function sa_type_badge( $type ) {
  */
 function sa_card_meta( $post_id ) {
 	$type = get_post_type( $post_id );
-	if ( 'post' === $type ) {
+	if ( 'post' === $type || ( function_exists( 'sa_is_guide_type' ) && sa_is_guide_type( $type ) ) ) {
 		return get_the_date( '', $post_id );
 	}
 	if ( 'province' === $type ) {

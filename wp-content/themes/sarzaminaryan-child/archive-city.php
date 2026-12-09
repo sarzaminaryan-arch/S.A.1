@@ -105,8 +105,9 @@ $sa_norm = static function ( $name ) {
 
 $sa_groups = array();
 foreach ( $sa_valid_posts as $sa_p ) {
-	$sa_pid   = (int) get_post_meta( $sa_p->ID, 'sa_province_id', true );
-	$sa_pslug = ( $sa_pid > 0 && 'publish' === get_post_status( $sa_pid ) ) ? (string) get_post_field( 'post_name', $sa_pid ) : '';
+	$sa_pid        = (int) get_post_meta( $sa_p->ID, 'sa_province_id', true );
+	$sa_valid_prov = ( $sa_pid > 0 && 'province' === get_post_type( $sa_pid ) && 'publish' === get_post_status( $sa_pid ) );
+	$sa_pslug      = $sa_valid_prov ? (string) get_post_field( 'post_name', $sa_pid ) : '';
 	if ( '' === $sa_pslug && function_exists( 'sa_county' ) ) {
 		$sa_crow = sa_county( (string) $sa_p->post_name );
 		if ( is_array( $sa_crow ) && ! empty( $sa_crow['province'] ) ) {
@@ -118,8 +119,8 @@ foreach ( $sa_valid_posts as $sa_p ) {
 	if ( ! isset( $sa_groups[ $sa_gkey ] ) ) {
 		$sa_pname = isset( $sa_prov_fa[ $sa_pslug ] ) && '' !== $sa_prov_fa[ $sa_pslug ]
 			? $sa_prov_fa[ $sa_pslug ]
-			: ( $sa_pid > 0 ? trim( (string) preg_replace( '/^استان\s+/u', '', (string) get_the_title( $sa_pid ) ) ) : 'سایر شهرستان‌ها' );
-		$sa_purl  = ( $sa_pid > 0 && 'publish' === get_post_status( $sa_pid ) ) ? (string) get_permalink( $sa_pid ) : '';
+			: ( $sa_valid_prov ? trim( (string) preg_replace( '/^استان\s+/u', '', (string) get_the_title( $sa_pid ) ) ) : 'سایر شهرستان‌ها' );
+		$sa_purl  = $sa_valid_prov ? (string) get_permalink( $sa_pid ) : ( '' !== $sa_pslug ? home_url( '/province/' . rawurlencode( $sa_pslug ) . '/' ) : '' );
 		$sa_groups[ $sa_gkey ] = array(
 			'slug'       => $sa_pslug,
 			'name'       => $sa_pname,

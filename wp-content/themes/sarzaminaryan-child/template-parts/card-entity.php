@@ -67,6 +67,13 @@ if ( 'attraction' === $sa_type ) {
 
 $sa_display_title = 'city' === $sa_type && function_exists( 'sa_county_name' ) ? sa_county_name( $sa_post, true ) : get_the_title( $sa_post );
 $sa_meta          = sa_card_meta( $sa_post->ID );
+$sa_card_url      = get_permalink( $sa_post );
+if ( 'page' === $sa_type && isset( $sa_post->post_name ) && 'dashboard' === $sa_post->post_name && function_exists( 'sa_dashboard_nav_url' ) ) {
+	$sa_dash_nav = sa_dashboard_nav_url();
+	if ( '' !== $sa_dash_nav ) {
+		$sa_card_url = $sa_dash_nav;
+	}
+}
 
 /*
  * v2.16.0 — کارتِ متنی (درخواست مالک): تا وقتی تصویر شاخصی برای نمایش نیست
@@ -94,7 +101,7 @@ $GLOBALS['sa_card_accent_i'] = $sa_card_i + 1;
 ?>
 <article class="sa-card sa-card--<?php echo esc_attr( $sa_type ); ?><?php echo $sa_has_media ? '' : ' sa-card--textonly'; ?>"<?php echo $sa_has_media ? '' : ' style="--c:' . esc_attr( $sa_card_accent ) . '"'; ?>>
 	<?php if ( $sa_has_media ) : ?>
-	<a class="sa-card__media" href="<?php echo esc_url( get_permalink( $sa_post ) ); ?>" tabindex="-1" aria-hidden="true">
+	<a class="sa-card__media" href="<?php echo esc_url( $sa_card_url ); ?>" tabindex="-1" aria-hidden="true">
 		<?php if ( $sa_card_photo ) : ?>
 			<?php echo get_the_post_thumbnail( $sa_post, 'sarzaminaryan-card', array( 'loading' => 'lazy' ) ); ?>
 		<?php elseif ( 'attraction' === $sa_type && function_exists( 'sa_attraction_diagram_markup' ) ) : ?>
@@ -109,7 +116,7 @@ $GLOBALS['sa_card_accent_i'] = $sa_card_i + 1;
 		<?php if ( ! $sa_has_media ) : ?>
 			<span class="sa-card__chip"><?php echo esc_html( sa_type_badge( $sa_type ) ); ?></span>
 		<?php endif; ?>
-		<h3 class="sa-card__title"><a href="<?php echo esc_url( get_permalink( $sa_post ) ); ?>"><?php echo esc_html( $sa_display_title ); ?></a></h3>
+		<h3 class="sa-card__title"><a href="<?php echo esc_url( $sa_card_url ); ?>"><?php echo esc_html( $sa_display_title ); ?></a></h3>
 		<?php if ( $sa_meta ) : ?>
 			<p class="sa-card__meta"><?php echo esc_html( $sa_meta ); ?></p>
 		<?php endif; ?>
