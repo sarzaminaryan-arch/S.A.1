@@ -5,8 +5,8 @@
     "counties_v3_live": 315,
     "counties_remaining": 168,
     "counties_w25_batch_t": 0,
-    "counties_draft_ready_dedup": 57,
-    "counties_needs_writing": 111,
+    "counties_draft_ready_dedup": 67,
+    "counties_needs_writing": 101,
     "provinces_total": 31,
     "attractions_live_discovered": 94,
     "attractions_unpublished_local_drafts": 61,
@@ -7314,7 +7314,7 @@
       "gsc_ctr": 0.88,
       "gsc_position": 9.25,
       "replace_src": "tools/wp-agent/replace_src/data/bagh-e-malek.json",
-      "brief_file": "",
+      "brief_file": "docs/live-site/briefs/bagh-e-malek.md",
       "md_file": "docs/live-site/county-articles/شهرستان باغ‌ملک.md",
       "diagnostics": [
         "NO_COVER_IN_SNAP",
@@ -7327,7 +7327,7 @@
       "province": "اصفهان",
       "province_slug": "isfahan",
       "wave": "w26",
-      "stage": "needs_writing",
+      "stage": "draft_ready_dedup",
       "wp_id": 167,
       "permalink": "https://sarzaminaryan.ir/city/aran-bidgol/",
       "words": 1080,
@@ -7337,8 +7337,8 @@
       "gsc_impressions": 0,
       "gsc_ctr": 0.0,
       "gsc_position": 0.0,
-      "replace_src": "",
-      "brief_file": "",
+      "replace_src": "tools/wp-agent/replace_src/data/aran-bidgol.json",
+      "brief_file": "docs/live-site/briefs/aran-bidgol.md",
       "md_file": "docs/live-site/county-articles/شهرستان آران و بیدگل.md",
       "diagnostics": [
         "NO_COVER_IN_SNAP"
@@ -7361,7 +7361,7 @@
       "gsc_ctr": 0.0,
       "gsc_position": 0.0,
       "replace_src": "tools/wp-agent/replace_src/data/ganaveh.json",
-      "brief_file": "",
+      "brief_file": "docs/live-site/briefs/ganaveh.md",
       "md_file": "",
       "diagnostics": [
         "THIN_LEGACY",
@@ -7422,7 +7422,7 @@
       "province": "فارس",
       "province_slug": "fars",
       "wave": "w26",
-      "stage": "needs_writing",
+      "stage": "draft_ready_dedup",
       "wp_id": 333,
       "permalink": "https://sarzaminaryan.ir/city/abadeh/",
       "words": 1360,
@@ -7432,8 +7432,8 @@
       "gsc_impressions": 0,
       "gsc_ctr": 0.0,
       "gsc_position": 0.0,
-      "replace_src": "",
-      "brief_file": "",
+      "replace_src": "tools/wp-agent/replace_src/data/abadeh.json",
+      "brief_file": "docs/live-site/briefs/abadeh.md",
       "md_file": "",
       "diagnostics": [
         "NO_COVER_IN_SNAP"
@@ -7456,7 +7456,7 @@
       "gsc_ctr": 0.0,
       "gsc_position": 0.0,
       "replace_src": "tools/wp-agent/replace_src/data/mahmudabad.json",
-      "brief_file": "",
+      "brief_file": "docs/live-site/briefs/mahmudabad.md",
       "md_file": "docs/live-site/county-articles/شهرستان محمودآباد.md",
       "diagnostics": [
         "NO_COVER_IN_SNAP"
@@ -7468,7 +7468,7 @@
       "province": "سیستان و بلوچستان",
       "province_slug": "sistan-baluchestan",
       "wave": "w26",
-      "stage": "needs_writing",
+      "stage": "draft_ready_dedup",
       "wp_id": 312,
       "permalink": "https://sarzaminaryan.ir/city/konarak/",
       "words": 1169,
@@ -7478,8 +7478,8 @@
       "gsc_impressions": 0,
       "gsc_ctr": 0.0,
       "gsc_position": 0.0,
-      "replace_src": "",
-      "brief_file": "",
+      "replace_src": "tools/wp-agent/replace_src/data/konarak.json",
+      "brief_file": "docs/live-site/briefs/konarak.md",
       "md_file": "",
       "diagnostics": [
         "NO_COVER_IN_SNAP"
@@ -7502,7 +7502,7 @@
       "gsc_ctr": 0.73,
       "gsc_position": 7.67,
       "replace_src": "tools/wp-agent/replace_src/data/bavi.json",
-      "brief_file": "",
+      "brief_file": "docs/live-site/briefs/bavi.md",
       "md_file": "docs/live-site/county-articles/شهرستان باوی.md",
       "diagnostics": [
         "CTR_LOW_HIGH_IMPR",
@@ -7539,7 +7539,7 @@
       "province": "آذربایجان شرقی",
       "province_slug": "east-azerbaijan",
       "wave": "w26",
-      "stage": "needs_writing",
+      "stage": "draft_ready_dedup",
       "wp_id": 108,
       "permalink": "https://sarzaminaryan.ir/city/bostanabad/",
       "words": 1067,
@@ -7549,8 +7549,8 @@
       "gsc_impressions": 0,
       "gsc_ctr": 0.0,
       "gsc_position": 0.0,
-      "replace_src": "",
-      "brief_file": "",
+      "replace_src": "tools/wp-agent/replace_src/data/bostanabad.json",
+      "brief_file": "docs/live-site/briefs/bostanabad.md",
       "md_file": "",
       "diagnostics": [
         "NO_COVER_IN_SNAP"
@@ -7562,7 +7562,7 @@
       "province": "سمنان",
       "province_slug": "semnan",
       "wave": "w26",
-      "stage": "needs_writing",
+      "stage": "draft_ready_dedup",
       "wp_id": 298,
       "permalink": "https://sarzaminaryan.ir/city/damghan/",
       "words": 1279,
@@ -7572,8 +7572,8 @@
       "gsc_impressions": 0,
       "gsc_ctr": 0.0,
       "gsc_position": 0.0,
-      "replace_src": "",
-      "brief_file": "",
+      "replace_src": "tools/wp-agent/replace_src/data/damghan.json",
+      "brief_file": "docs/live-site/briefs/damghan.md",
       "md_file": "",
       "diagnostics": [
         "NO_COVER_IN_SNAP"
@@ -7585,7 +7585,7 @@
       "province": "فارس",
       "province_slug": "fars",
       "wave": "w26",
-      "stage": "needs_writing",
+      "stage": "draft_ready_dedup",
       "wp_id": 334,
       "permalink": "https://sarzaminaryan.ir/city/eqlid/",
       "words": 1202,
@@ -7595,8 +7595,8 @@
       "gsc_impressions": 0,
       "gsc_ctr": 0.0,
       "gsc_position": 0.0,
-      "replace_src": "",
-      "brief_file": "",
+      "replace_src": "tools/wp-agent/replace_src/data/eqlid.json",
+      "brief_file": "docs/live-site/briefs/eqlid.md",
       "md_file": "",
       "diagnostics": [
         "NO_COVER_IN_SNAP"
@@ -7608,7 +7608,7 @@
       "province": "آذربایجان غربی",
       "province_slug": "west-azerbaijan",
       "wave": "w26",
-      "stage": "needs_writing",
+      "stage": "draft_ready_dedup",
       "wp_id": 136,
       "permalink": "https://sarzaminaryan.ir/city/shahin-dezh/",
       "words": 1096,
@@ -7618,8 +7618,8 @@
       "gsc_impressions": 0,
       "gsc_ctr": 0.0,
       "gsc_position": 0.0,
-      "replace_src": "",
-      "brief_file": "",
+      "replace_src": "tools/wp-agent/replace_src/data/shahin-dezh.json",
+      "brief_file": "docs/live-site/briefs/shahin-dezh.md",
       "md_file": "",
       "diagnostics": [
         "NO_COVER_IN_SNAP"
@@ -7642,7 +7642,7 @@
       "gsc_ctr": 1.31,
       "gsc_position": 8.39,
       "replace_src": "tools/wp-agent/replace_src/data/omidiyeh.json",
-      "brief_file": "",
+      "brief_file": "docs/live-site/briefs/omidiyeh.md",
       "md_file": "docs/live-site/county-articles/شهرستان امیدیه.md",
       "diagnostics": [
         "CTR_LOW_HIGH_IMPR",
@@ -7655,7 +7655,7 @@
       "province": "فارس",
       "province_slug": "fars",
       "wave": "w26",
-      "stage": "needs_writing",
+      "stage": "draft_ready_dedup",
       "wp_id": 335,
       "permalink": "https://sarzaminaryan.ir/city/lamerd/",
       "words": 1158,
@@ -7665,8 +7665,8 @@
       "gsc_impressions": 0,
       "gsc_ctr": 0.0,
       "gsc_position": 0.0,
-      "replace_src": "",
-      "brief_file": "",
+      "replace_src": "tools/wp-agent/replace_src/data/lamerd.json",
+      "brief_file": "docs/live-site/briefs/lamerd.md",
       "md_file": "",
       "diagnostics": [
         "NO_COVER_IN_SNAP"
@@ -7702,7 +7702,7 @@
       "province": "فارس",
       "province_slug": "fars",
       "wave": "w26",
-      "stage": "needs_writing",
+      "stage": "draft_ready_dedup",
       "wp_id": 336,
       "permalink": "https://sarzaminaryan.ir/city/sepidan/",
       "words": 1197,
@@ -7712,8 +7712,8 @@
       "gsc_impressions": 0,
       "gsc_ctr": 0.0,
       "gsc_position": 0.0,
-      "replace_src": "",
-      "brief_file": "",
+      "replace_src": "tools/wp-agent/replace_src/data/sepidan.json",
+      "brief_file": "docs/live-site/briefs/sepidan.md",
       "md_file": "",
       "diagnostics": [
         "NO_COVER_IN_SNAP"
@@ -7725,7 +7725,7 @@
       "province": "کردستان",
       "province_slug": "kurdistan",
       "wave": "w26",
-      "stage": "needs_writing",
+      "stage": "draft_ready_dedup",
       "wp_id": 397,
       "permalink": "https://sarzaminaryan.ir/city/bijar/",
       "words": 703,
@@ -7735,8 +7735,8 @@
       "gsc_impressions": 0,
       "gsc_ctr": 0.0,
       "gsc_position": 0.0,
-      "replace_src": "",
-      "brief_file": "",
+      "replace_src": "tools/wp-agent/replace_src/data/bijar.json",
+      "brief_file": "docs/live-site/briefs/bijar.md",
       "md_file": "",
       "diagnostics": [
         "THIN_LEGACY",

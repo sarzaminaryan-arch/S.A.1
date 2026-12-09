@@ -1,0 +1,86 @@
+{
+  "note": "موج ۲۶ — دستهٔ ۲ (۵ شهرستان: کنارک، باوی، بستان‌آباد، دامغان، امیدیه). جایگزینی استاب با تمپلیت منتخب ۲۰۲۶، متای کامل، منابع مستند و پیوند درونی + پاک‌سازی کش و پروب.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 312,
+      "expected_slug": "konarak",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-konarak/konarak-312.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-konarak/konarak-312.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w26 دستهٔ ۲ (دستور مالک ۱۸ آذر ۱۴۰۵): انتشار محتوای کامل شهرستان کنارک مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "شهرستان کنارک در سواحل مکران (جمعیت ۹۸٬۲۱۲ نفر): راهنمای دماغهٔ پزم تیاب، تلاقی کویر و دریا در بندر تنگ، گل‌افشان کهیر، بازار موجی و مسیر چابهار."
+    },
+    {
+      "cmd": "update",
+      "id": 277,
+      "expected_slug": "bavi",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bavi/bavi-277.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bavi/bavi-277.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w26 دستهٔ ۲ (دستور مالک ۱۸ آذر ۱۴۰۵): انتشار محتوای کامل شهرستان باوی مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "شهرستان باوی به مرکزیت ملاثانی در شمال اهواز (جمعیت ۹۶٬۴۸۴ نفر): راهنمای ساحل کارون، راستهٔ کباب و ماهی شهر ویس، شیبان، دشت عنافچه و بهترین فصل سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 108,
+      "expected_slug": "bostanabad",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bostanabad/bostanabad-108.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bostanabad/bostanabad-108.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w26 دستهٔ ۲ (دستور مالک ۱۸ آذر ۱۴۰۵): انتشار محتوای کامل شهرستان بستان‌آباد مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "شهرستان بستان‌آباد در ۵۰ کیلومتری شرق تبریز (جمعیت ۹۴٬۷۶۹ نفر): راهنمای تالاب قوری‌گل، مجتمع آبگرم معدنی، خانه‌موزهٔ شهریار در خشکناب و فطیر سنتی."
+    },
+    {
+      "cmd": "update",
+      "id": 298,
+      "expected_slug": "damghan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-damghan/damghan-298.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-damghan/damghan-298.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w26 دستهٔ ۲ (دستور مالک ۱۸ آذر ۱۴۰۵): انتشار محتوای کامل شهرستان دامغان مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "شهرستان دامغان در استان سمنان (جمعیت ۹۴٬۱۹۰ نفر): راهنمای مسجد تاریخانه، تپه حصار، تفرجگاه چشمه‌علی، کویر حاج‌علی‌قلی، خرید پستهٔ تازه و اقامت."
+    },
+    {
+      "cmd": "update",
+      "id": 272,
+      "expected_slug": "omidiyeh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-omidiyeh/omidiyeh-272.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-omidiyeh/omidiyeh-272.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w26 دستهٔ ۲ (دستور مالک ۱۸ آذر ۱۴۰۵): انتشار محتوای کامل شهرستان امیدیه مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "شهرستان امیدیه در جنوب‌شرق خوزستان (جمعیت ۹۲٬۳۳۵ نفر): راهنمای باغ‌شهر میانکوه، کوه خضرنبی، ساحل رود مارون در آسیاب و جایزان، عسل کنار و مسیر سفر."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        312,
+        277,
+        108,
+        298,
+        272
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/konarak/",
+        "/city/bavi/",
+        "/city/bostanabad/",
+        "/city/damghan/",
+        "/city/omidiyeh/"
+      ]
+    }
+  ]
+}

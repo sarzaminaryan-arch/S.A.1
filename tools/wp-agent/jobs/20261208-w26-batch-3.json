@@ -1,0 +1,86 @@
+{
+  "note": "موج ۲۶ — دستهٔ ۳ پایانی (۵ شهرستان: اقلید، شاهین‌دژ، لامرد، سپیدان، بیجار). تکمیل ۲۰ از ۲۰ شهرستان موج w26 به سطح ۳۳۴/۴۸۳ منتشرشدهٔ زنده + پاک‌سازی کش و پروب.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 334,
+      "expected_slug": "eqlid",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-eqlid/eqlid-334.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-eqlid/eqlid-334.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w26 دستهٔ ۳ پایانی (دستور مالک ۱۸ آذر ۱۴۰۵): انتشار محتوای کامل شهرستان اقلید مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "شهرستان اقلید در شمال فارس (جمعیت ۹۳٬۷۶۳ نفر): راهنمای سفر به درهٔ سرسبز تنگ براق، چشمه محمد رسول‌الله، حوض دختر گبر، خیابان فسارود و سوغات نشاسته."
+    },
+    {
+      "cmd": "update",
+      "id": 136,
+      "expected_slug": "shahin-dezh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-shahin-dezh/shahin-dezh-136.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-shahin-dezh/shahin-dezh-136.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w26 دستهٔ ۳ پایانی (دستور مالک ۱۸ آذر ۱۴۰۵): انتشار محتوای کامل شهرستان شاهین‌دژ مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "شهرستان شاهین‌دژ در جنوب‌شرق آذربایجان غربی (جمعیت ۹۲٬۴۵۶ نفر): راهنمای ساحل زرینه‌رود، دخمهٔ صخره‌ای بی‌بی‌کند، حمام قپان، مسیر تخت سلیمان و سوغات."
+    },
+    {
+      "cmd": "update",
+      "id": 335,
+      "expected_slug": "lamerd",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-lamerd/lamerd-335.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-lamerd/lamerd-335.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w26 دستهٔ ۳ پایانی (دستور مالک ۱۸ آذر ۱۴۰۵): انتشار محتوای کامل شهرستان لامرد مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "شهرستان لامرد در جنوب فارس (جمعیت ۹۱٬۷۸۲ نفر): راهنمای منطقهٔ ویژهٔ آلومینیوم جنوب، تنگ ترمان، آثار تاریخی اشکنان و علامرودشت، فرودگاه لامرد و سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 336,
+      "expected_slug": "sepidan",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-sepidan/sepidan-336.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-sepidan/sepidan-336.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w26 دستهٔ ۳ پایانی (دستور مالک ۱۸ آذر ۱۴۰۵): انتشار محتوای کامل شهرستان سپیدان مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "شهرستان سپیدان به مرکزیت اردکان در ۷۵ کیلومتری شیراز: راهنمای آبشار مارگون، پیست اسکی پولادکف، تنگ تیزاب، چله‌گاه، برم فیروز، اقامت و سوغات شیره انگور."
+    },
+    {
+      "cmd": "update",
+      "id": 397,
+      "expected_slug": "bijar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bijar/bijar-397.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bijar/bijar-397.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w26 دستهٔ ۳ پایانی (دستور مالک ۱۸ آذر ۱۴۰۵): انتشار محتوای کامل شهرستان بیجار مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "شهرستان بیجار در شرق کردستان (جمعیت ۸۹٬۱۶۲ نفر): راهنمای بام ایران، قلعهٔ باستانی قمچقای، پل صلوات‌آباد، بازار تیمچه حاج شهباز، فرش آهنین و حلواسوهانی."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        334,
+        136,
+        335,
+        336,
+        397
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/eqlid/",
+        "/city/shahin-dezh/",
+        "/city/lamerd/",
+        "/city/sepidan/",
+        "/city/bijar/"
+      ]
+    }
+  ]
+}

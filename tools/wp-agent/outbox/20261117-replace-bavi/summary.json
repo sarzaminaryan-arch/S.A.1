@@ -2,14 +2,16 @@
  {
   "id": 277,
   "slug": "bavi",
-  "words_after": 1533,
+  "words_after": 1618,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food"
   ],
   "ok": true,
   "fa_lint": []

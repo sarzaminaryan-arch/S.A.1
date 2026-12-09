@@ -1,0 +1,19 @@
+[
+ {
+  "id": 333,
+  "slug": "abadeh",
+  "words_after": 1596,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

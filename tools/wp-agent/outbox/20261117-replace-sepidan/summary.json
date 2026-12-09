@@ -1,0 +1,19 @@
+[
+ {
+  "id": 336,
+  "slug": "sepidan",
+  "words_after": 1580,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]
