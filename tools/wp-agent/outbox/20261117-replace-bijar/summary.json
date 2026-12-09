@@ -1,0 +1,19 @@
+[
+ {
+  "id": 397,
+  "slug": "bijar",
+  "words_after": 1629,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

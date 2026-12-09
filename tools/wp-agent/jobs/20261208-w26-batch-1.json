@@ -1,0 +1,86 @@
+{
+  "note": "موج ۲۶ — دستهٔ ۱ (۵ شهرستان: باغملک، آران و بیدگل، گناوه، آباده، محمودآباد). جایگزینی استاب با تمپلیت منتخب ۲۰۲۶، متای کامل، منابع مستند و پیوند درونی + پاک‌سازی کش و پروب.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 276,
+      "expected_slug": "bagh-e-malek",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-bagh-e-malek/bagh-e-malek-276.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-bagh-e-malek/bagh-e-malek-276.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w26 دستهٔ ۱ (دستور مالک ۱۸ آذر ۱۴۰۵): انتشار محتوای کامل شهرستان باغملک مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "شهرستان باغملک در ۱۴۰ کیلومتری شرق اهواز (جمعیت ۱۰۵٬۳۸۴ نفر): راهنمای درهٔ خنک مال‌آقا، دژ تاریخی قلعه تل، محوطهٔ منجنیق، برم جمال، رب انار و اقامت."
+    },
+    {
+      "cmd": "update",
+      "id": 167,
+      "expected_slug": "aran-bidgol",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-aran-bidgol/aran-bidgol-167.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-aran-bidgol/aran-bidgol-167.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w26 دستهٔ ۱ (دستور مالک ۱۸ آذر ۱۴۰۵): انتشار محتوای کامل شهرستان آران و بیدگل مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "شهرستان آران و بیدگل در شمال اصفهان (جمعیت ۱۰۳٬۵۱۷ نفر): راهنمای سفر به کویر مرنجاب و دریاچهٔ نمک، شهر زیرزمینی نوش‌آباد، پایتخت فرش ماشینی و اقامت."
+    },
+    {
+      "cmd": "update",
+      "id": 203,
+      "expected_slug": "ganaveh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-ganaveh/ganaveh-203.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-ganaveh/ganaveh-203.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w26 دستهٔ ۱ (دستور مالک ۱۸ آذر ۱۴۰۵): انتشار محتوای کامل شهرستان گناوه مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "شهرستان گناوه در شمال بوشهر (جمعیت ۱۰۲٬۴۸۴ نفر): راهنمای خرید از بازار گناوه، ساحل شنی، خور لنج‌سازی، بندر تاریخی ریگ، بازار ماهی و بهترین فصل سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 333,
+      "expected_slug": "abadeh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-abadeh/abadeh-333.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-abadeh/abadeh-333.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w26 دستهٔ ۱ (دستور مالک ۱۸ آذر ۱۴۰۵): انتشار محتوای کامل شهرستان آباده مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "شهرستان آباده در شمال فارس (جمعیت ۱۰۰٬۸۳۱ نفر): راهنمای دژ ساسانی و کاروانسرای ایزدخواست، بازار شهر جهانی منبت، تیمچهٔ صرافیان، مسیر قطار و اقامت."
+    },
+    {
+      "cmd": "update",
+      "id": 537,
+      "expected_slug": "mahmudabad",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-mahmudabad/mahmudabad-537.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-mahmudabad/mahmudabad-537.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w26 دستهٔ ۱ (دستور مالک ۱۸ آذر ۱۴۰۵): انتشار محتوای کامل شهرستان محمودآباد مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "شهرستان محمودآباد در مازندران (جمعیت ۹۸٬۴۰۷ نفر): راهنمای ساحل خزر در انتهای جادهٔ هراز، تالاب قوهای مهاجر سرخرود، جنگل بونده و تشبندان، بازار ماهی و اقامت."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        276,
+        167,
+        203,
+        333,
+        537
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/bagh-e-malek/",
+        "/city/aran-bidgol/",
+        "/city/ganaveh/",
+        "/city/abadeh/",
+        "/city/mahmudabad/"
+      ]
+    }
+  ]
+}

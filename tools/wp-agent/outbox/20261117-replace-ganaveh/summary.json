@@ -2,14 +2,16 @@
  {
   "id": 203,
   "slug": "ganaveh",
-  "words_after": 1048,
+  "words_after": 1609,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food"
   ],
   "ok": true,
   "fa_lint": []

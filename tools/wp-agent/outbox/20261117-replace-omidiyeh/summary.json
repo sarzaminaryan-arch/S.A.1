@@ -2,14 +2,16 @@
  {
   "id": 272,
   "slug": "omidiyeh",
-  "words_after": 1413,
+  "words_after": 1605,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern",
+   "food"
   ],
   "ok": true,
   "fa_lint": []
