@@ -1,0 +1,101 @@
+{
+  "note": "فاز ۲ (ادامهٔ w25 پس از انتشار موفق ۷ شهرستان دستهٔ ت در run 48223050804 با بک‌آپ‌های 7709–7721): اصلاح بوئین‌زهرا و پاک‌سازی چکیده و متای نقده، سراب، رامهرمز و مسجدسلیمان + پاک‌سازی کش و پروب هر ۱۲ صفحهٔ دستهٔ ت و اصلاحی w25.",
+  "acknowledge_reconciled_job": "20261208-phase2-w25-complete.json",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 355,
+      "expected_slug": "buin-zahra",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-buin-zahra/buin-zahra-355.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-buin-zahra/buin-zahra-355.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w25 (مجوز مالک ۱۸ آذر ۱۴۰۵): رفع عبارت‌های دوبرابرشده و بهینه‌سازی چکیده و متای بوئین‌زهرا",
+      "excerpt": "راهنمای سفر به شهرستان بوئین‌زهرا در جنوب استان قزوین: جمعیت ۱۲۲٬۹۹۴ نفر، سد نهب، کاروانسراهای صفوی، برج‌های خرقان، باغ پسته و مسیر قزوین–ساوه."
+    },
+    {
+      "cmd": "update",
+      "id": 139,
+      "expected_slug": "naqadeh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-naqadeh/naqadeh-139.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-naqadeh/naqadeh-139.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w25 (مجوز مالک ۱۸ آذر ۱۴۰۵): پاک‌سازی چکیدهٔ نقده از نام وب‌سایت بیرونی",
+      "excerpt": "راهنمای سفر به شهرستان نقده در ۸۵ کیلومتری جنوب ارومیه: جمعیت ۱۲۷٬۶۷۱ نفر، تپهٔ باستانی حسنلو، تالاب‌های سولدوز، باغ‌های سیب و گلابی و مسیر دسترسی."
+    },
+    {
+      "cmd": "update",
+      "id": 112,
+      "expected_slug": "sarab",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-sarab/sarab-112.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-sarab/sarab-112.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w25 (مجوز مالک ۱۸ آذر ۱۴۰۵): پاک‌سازی چکیدهٔ سراب از نام وب‌سایت بیرونی و بریدگی ناقص",
+      "excerpt": "راهنمای سفر به شهرستان سراب در ۱۳۰ کیلومتری شرق تبریز: جمعیت ۱۲۵٬۳۴۱ نفر، دامنه‌های سبلان و بزقوش، آب‌گرم اردها، عسل و لبنیات سراب و مسیر اردبیل."
+    },
+    {
+      "cmd": "update",
+      "id": 285,
+      "expected_slug": "ramhormoz",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-ramhormoz/ramhormoz-285.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-ramhormoz/ramhormoz-285.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w25 (مجوز مالک ۱۸ آذر ۱۴۰۵): پاک‌سازی چکیدهٔ رامهرمز از نام وب‌سایت بیرونی و بریدگی ناقص",
+      "excerpt": "راهنمای سفر به شهرستان رامهرمز در ۹۵ کیلومتری شرق اهواز: جمعیت ۱۱۳٬۷۷۶ نفر، چشمهٔ شعله‌ور تشکوه، چشمه‌های قیر ماماتین، عمارت صمیمی و طاق نصرت."
+    },
+    {
+      "cmd": "update",
+      "id": 292,
+      "expected_slug": "masjed-soleyman",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-masjed-soleyman/masjed-soleyman-292.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-masjed-soleyman/masjed-soleyman-292.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w25 (مجوز مالک ۱۸ آذر ۱۴۰۵): پاک‌سازی چکیدهٔ مسجدسلیمان از نام وب‌سایت بیرونی",
+      "excerpt": "راهنمای سفر به شهرستان مسجدسلیمان در شمال‌شرق خوزستان: جمعیت ۱۱۳٬۴۱۹ نفر، نخستین چاه نفت خاورمیانه، صفهٔ سرمسجد، دریاچهٔ سد گدارلندر و بهترین فصل سفر."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        330,
+        72,
+        134,
+        243,
+        115,
+        106,
+        460,
+        355,
+        139,
+        112,
+        285,
+        292
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/firuzabad/",
+        "/city/esfarayen/",
+        "/city/sardasht/",
+        "/city/qayenat/",
+        "/city/malekan/",
+        "/city/azarshahr/",
+        "/city/astaneh-ye-ashrafiyeh/",
+        "/city/buin-zahra/",
+        "/city/naqadeh/",
+        "/city/sarab/",
+        "/city/ramhormoz/",
+        "/city/masjed-soleyman/"
+      ]
+    }
+  ]
+}

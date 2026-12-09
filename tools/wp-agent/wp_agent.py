@@ -130,8 +130,9 @@ class Client:
         except urllib.error.HTTPError as err:
             text = err.read().decode("utf-8", "replace").replace(self.secret, "***")
             raise AgentError(f"HTTP {err.code} on {method} {path}: {text[:800]}")
-        except urllib.error.URLError as err:
-            raise AgentError(f"network error on {method} {path}: {err.reason}")
+        except (urllib.error.URLError, TimeoutError, OSError) as err:
+            reason = getattr(err, "reason", err)
+            raise AgentError(f"network error on {method} {path}: {reason}")
 
 
 def save_local_backup(name: str, data) -> Path:
