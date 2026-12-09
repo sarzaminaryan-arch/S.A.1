@@ -1,0 +1,89 @@
+{
+  "note": "موج ۲۷ — دستهٔ ۲ (۵ شهرستان: تکاب، دیواندره، گرمسار، گرمی، تنگستان/اهرم). جایگزینی ثابت با تمپلیت منتخب ۲۰۲۶، متای کامل، منابع مستند و پیوند درونی + پاک‌سازی کش و پروب. نسخهٔ اصلاحیِ job (فرمت steps). (اجرای مجدد با نام فایل جدید؛ نتیجهٔ قبلی خالی بود.)",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 124,
+      "expected_slug": "takab",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-takab/takab-124.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-takab/takab-124.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w27 دستهٔ ۲ (دستور مالک ۱۹ آذر ۱۴۰۵): ادامهٔ نوشتن/بازنویسی مقالات شهرستان مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "راهنمای سفر به شهرستان تکاب در آذربایجان غربی: تخت سلیمان، زندان سلیمان، جمعیت ۸۰٬۵۵۶ نفر (سرشماری ۱۳۹۵)، مسیر دسترسی و اقامت."
+    },
+    {
+      "cmd": "update",
+      "id": 399,
+      "expected_slug": "divandarreh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-divandarreh/divandarreh-399.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-divandarreh/divandarreh-399.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w27 دستهٔ ۲ (دستور مالک ۱۹ آذر ۱۴۰۵): ادامهٔ نوشتن/بازنویسی مقالات شهرستان مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "راهنمای سفر به شهرستان دیواندره در کردستان: غار کرفتو، دشت اوباتو و سارال، جمعیت ۸۰٬۰۴۰ نفر (سرشماری ۱۳۹۵)، مسیر دسترسی و نکات سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 299,
+      "expected_slug": "garmsar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-garmsar/garmsar-299.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-garmsar/garmsar-299.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w27 دستهٔ ۲ (دستور مالک ۱۹ آذر ۱۴۰۵): ادامهٔ نوشتن/بازنویسی مقالات شهرستان مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "راهنمای سفر به شهرستان گرمسار در سمنان: کویر ریگ جن، قصر بهرام، دریاچه نمک، جمعیت ۷۷٬۴۲۱ نفر (سرشماری ۱۳۹۵) و نکات اقامت."
+    },
+    {
+      "cmd": "update",
+      "id": 147,
+      "expected_slug": "germi",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-germi/germi-147.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-germi/germi-147.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w27 دستهٔ ۲ (دستور مالک ۱۹ آذر ۱۴۰۵): ادامهٔ نوشتن/بازنویسی مقالات شهرستان مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "راهنمای سفر به شهرستان گرمی در اردبیل: دشت مغان، دره‌رود، جمعیت ۷۶٬۹۰۱ نفر (سرشماری ۱۳۹۵)، مسیر دسترسی و نکات سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 208,
+      "expected_slug": "ahram",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-ahram/ahram-208.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-ahram/ahram-208.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w27 دستهٔ ۲ (دستور مالک ۱۹ آذر ۱۴۰۵): ادامهٔ نوشتن/بازنویسی مقالات شهرستان مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "راهنمای سفر به شهرستان تنگستان در بوشهر: اهرم، دلوار، چشمه آبگرم اهرم، جمعیت ۷۶٬۷۰۶ نفر (سرشماری ۱۳۹۵) و مسیر دسترسی."
+    },
+    {
+      "cmd": "cache-purge"
+    },
+    {
+      "cmd": "probe",
+      "url": "https://sarzaminaryan.ir/city/takab/"
+    },
+    {
+      "cmd": "probe",
+      "url": "https://sarzaminaryan.ir/city/divandarreh/"
+    },
+    {
+      "cmd": "probe",
+      "url": "https://sarzaminaryan.ir/city/garmsar/"
+    },
+    {
+      "cmd": "probe",
+      "url": "https://sarzaminaryan.ir/city/germi/"
+    },
+    {
+      "cmd": "probe",
+      "url": "https://sarzaminaryan.ir/city/ahram/"
+    }
+  ]
+}
