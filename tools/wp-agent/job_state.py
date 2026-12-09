@@ -149,10 +149,12 @@ class Journal:
     def before_step(self, command):
         active = self.data['active']
         active['phase'], active['command'] = 'executing', command
+        active.pop('intent', None)
         self.save()
 
     def after_step(self, command, result):
         active = self.data['active']
+        active.pop('intent', None)
         if command not in READ_ONLY:
             if command in ('update', 'featured-photo-set') and isinstance(result, dict) and result.get('noop') is True:
                 pass
