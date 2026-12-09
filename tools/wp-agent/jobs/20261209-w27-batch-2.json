@@ -1,120 +1,90 @@
 {
-  "metadata": {
-    "name": "20261209-w27-batch-2-takab-divandarreh-garmsar-germi-ahram",
-    "created_at": "2026-12-09T00:00:00Z",
-    "description": "Wave-27 batch 2: replace 5 county pages (takab, divandarreh, garmsar, germi, ahram/tangestan) with selected-template replace_src pages. No sync_ready_article. Owner explicit approval given in chat (2026-12-09).",
-    "owner_approved_live_edit": true
-  },
-  "actions": [
-    {
-      "name": "update-city-takab-124",
-      "type": "rest_request",
-      "method": "POST",
-      "endpoint": "/wp-json/wp/v2/city/124",
-      "query": {},
-      "body": {
-        "content": "<!--SA:LOCAL_FILE-->tools/wp-agent/outbox/20261117-replace-takab/takab-124.html<!--/SA:LOCAL_FILE-->",
-        "meta": "<!--SA:LOCAL_JSON-->tools/wp-agent/outbox/20261117-replace-takab/takab-124.meta.json<!--/SA:LOCAL_JSON-->"
-      },
-      "capture": {
-        "backup_path": "tools/wp-agent/backups/live-update-20261209-w27-batch-2-takab.json",
-        "body_path": "tools/wp-agent/reports/live-update-20261209-w27-batch-2-takab.json"
-      }
-    },
-    {
-      "name": "update-city-divandarreh-399",
-      "type": "rest_request",
-      "method": "POST",
-      "endpoint": "/wp-json/wp/v2/city/399",
-      "query": {},
-      "body": {
-        "content": "<!--SA:LOCAL_FILE-->tools/wp-agent/outbox/20261117-replace-divandarreh/divandarreh-399.html<!--/SA:LOCAL_FILE-->",
-        "meta": "<!--SA:LOCAL_JSON-->tools/wp-agent/outbox/20261117-replace-divandarreh/divandarreh-399.meta.json<!--/SA:LOCAL_JSON-->"
-      },
-      "capture": {
-        "backup_path": "tools/wp-agent/backups/live-update-20261209-w27-batch-2-divandarreh.json",
-        "body_path": "tools/wp-agent/reports/live-update-20261209-w27-batch-2-divandarreh.json"
-      }
-    },
-    {
-      "name": "update-city-garmsar-299",
-      "type": "rest_request",
-      "method": "POST",
-      "endpoint": "/wp-json/wp/v2/city/299",
-      "query": {},
-      "body": {
-        "content": "<!--SA:LOCAL_FILE-->tools/wp-agent/outbox/20261117-replace-garmsar/garmsar-299.html<!--/SA:LOCAL_FILE-->",
-        "meta": "<!--SA:LOCAL_JSON-->tools/wp-agent/outbox/20261117-replace-garmsar/garmsar-299.meta.json<!--/SA:LOCAL_JSON-->"
-      },
-      "capture": {
-        "backup_path": "tools/wp-agent/backups/live-update-20261209-w27-batch-2-garmsar.json",
-        "body_path": "tools/wp-agent/reports/live-update-20261209-w27-batch-2-garmsar.json"
-      }
-    },
-    {
-      "name": "update-city-germi-147",
-      "type": "rest_request",
-      "method": "POST",
-      "endpoint": "/wp-json/wp/v2/city/147",
-      "query": {},
-      "body": {
-        "content": "<!--SA:LOCAL_FILE-->tools/wp-agent/outbox/20261117-replace-germi/germi-147.html<!--/SA:LOCAL_FILE-->",
-        "meta": "<!--SA:LOCAL_JSON-->tools/wp-agent/outbox/20261117-replace-germi/germi-147.meta.json<!--/SA:LOCAL_JSON-->"
-      },
-      "capture": {
-        "backup_path": "tools/wp-agent/backups/live-update-20261209-w27-batch-2-germi.json",
-        "body_path": "tools/wp-agent/reports/live-update-20261209-w27-batch-2-germi.json"
-      }
-    },
-    {
-      "name": "update-city-ahram-208",
-      "type": "rest_request",
-      "method": "POST",
-      "endpoint": "/wp-json/wp/v2/city/208",
-      "query": {},
-      "body": {
-        "content": "<!--SA:LOCAL_FILE-->tools/wp-agent/outbox/20261117-replace-ahram/ahram-208.html<!--/SA:LOCAL_FILE-->",
-        "meta": "<!--SA:LOCAL_JSON-->tools/wp-agent/outbox/20261117-replace-ahram/ahram-208.meta.json<!--/SA:LOCAL_JSON-->"
-      },
-      "capture": {
-        "backup_path": "tools/wp-agent/backups/live-update-20261209-w27-batch-2-ahram.json",
-        "body_path": "tools/wp-agent/reports/live-update-20261209-w27-batch-2-ahram.json"
-      }
-    },
-    {
-      "name": "cache-purge-home",
-      "type": "wp_cli",
-      "command": "cache flush && transient delete --all",
-      "capture": {
-        "body_path": "tools/wp-agent/reports/20261209-w27-batch-2-cache-purge.json"
-      }
-    },
-    {
-      "name": "probe-published-cities",
-      "type": "http_probe",
-      "urls": [
-        "https://sarzaminaryan.ir/city/takab/",
-        "https://sarzaminaryan.ir/city/divandarreh/",
-        "https://sarzaminaryan.ir/city/garmsar/",
-        "https://sarzaminaryan.ir/city/germi/",
-        "https://sarzaminaryan.ir/city/ahram/"
-      ],
-      "capture": {
-        "body_path": "tools/wp-agent/reports/20261209-w27-batch-2-probe.json"
-      }
-    }
+  "note": "موج ۲۷ — دستهٔ ۲ (۵ شهرستان: تکاب، دیواندره، گرمسار، گرمی، تنگستان/اهرم). جایگزینی ثابت با تمپلیت منتخب ۲۰۲۶، متای کامل، منابع مستند و پیوند درونی + پاک‌سازی کش و پروب. نسخهٔ اصلاحیِ job (فرمت steps).",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
   ],
-  "rollback": {
-    "enabled": true,
-    "on_failure": "restore_previous_revision_or_content_backup",
-    "note": "Backups in tools/wp-agent/backups/live-update-20261209-w27-batch-2-*.json"
-  },
-  "verification": {
-    "rollback_on_fail": true,
-    "checks": [
-      "Each POST returns 200/201.",
-      "Each meta merge response keeps sa_county_faq non-empty.",
-      "Public /city/{slug}/ probes return 200 and show updated title/content."
-    ]
-  }
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 124,
+      "expected_slug": "takab",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-takab/takab-124.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-takab/takab-124.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w27 دستهٔ ۲ (دستور مالک ۱۹ آذر ۱۴۰۵): ادامهٔ نوشتن/بازنویسی مقالات شهرستان مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "راهنمای سفر به شهرستان تکاب در آذربایجان غربی: تخت سلیمان، زندان سلیمان، جمعیت ۸۰٬۵۵۶ نفر (سرشماری ۱۳۹۵)، مسیر دسترسی و اقامت."
+    },
+    {
+      "cmd": "update",
+      "id": 399,
+      "expected_slug": "divandarreh",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-divandarreh/divandarreh-399.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-divandarreh/divandarreh-399.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w27 دستهٔ ۲ (دستور مالک ۱۹ آذر ۱۴۰۵): ادامهٔ نوشتن/بازنویسی مقالات شهرستان مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "راهنمای سفر به شهرستان دیواندره در کردستان: غار کرفتو، دشت اوباتو و سارال، جمعیت ۸۰٬۰۴۰ نفر (سرشماری ۱۳۹۵)، مسیر دسترسی و نکات سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 299,
+      "expected_slug": "garmsar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-garmsar/garmsar-299.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-garmsar/garmsar-299.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w27 دستهٔ ۲ (دستور مالک ۱۹ آذر ۱۴۰۵): ادامهٔ نوشتن/بازنویسی مقالات شهرستان مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "راهنمای سفر به شهرستان گرمسار در سمنان: کویر ریگ جن، قصر بهرام، دریاچه نمک، جمعیت ۷۷٬۴۲۱ نفر (سرشماری ۱۳۹۵) و نکات اقامت."
+    },
+    {
+      "cmd": "update",
+      "id": 147,
+      "expected_slug": "germi",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-germi/germi-147.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-germi/germi-147.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w27 دستهٔ ۲ (دستور مالک ۱۹ آذر ۱۴۰۵): ادامهٔ نوشتن/بازنویسی مقالات شهرستان مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "راهنمای سفر به شهرستان گرمی در اردبیل: دشت مغان، دره‌رود، جمعیت ۷۶٬۹۰۱ نفر (سرشماری ۱۳۹۵)، مسیر دسترسی و نکات سفر."
+    },
+    {
+      "cmd": "update",
+      "id": 208,
+      "expected_slug": "ahram",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-ahram/ahram-208.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-ahram/ahram-208.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w27 دستهٔ ۲ (دستور مالک ۱۹ آذر ۱۴۰۵): ادامهٔ نوشتن/بازنویسی مقالات شهرستان مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "راهنمای سفر به شهرستان تنگستان در بوشهر: اهرم، دلوار، چشمه آبگرم اهرم، جمعیت ۷۶٬۷۰۶ نفر (سرشماری ۱۳۹۵) و مسیر دسترسی."
+    },
+    {
+      "cmd": "cache-purge",
+      "reason": "flush after w27 batch 2 publish"
+    },
+    {
+      "cmd": "probe",
+      "url": "https://sarzaminaryan.ir/city/takab/"
+    },
+    {
+      "cmd": "probe",
+      "url": "https://sarzaminaryan.ir/city/divandarreh/"
+    },
+    {
+      "cmd": "probe",
+      "url": "https://sarzaminaryan.ir/city/garmsar/"
+    },
+    {
+      "cmd": "probe",
+      "url": "https://sarzaminaryan.ir/city/germi/"
+    },
+    {
+      "cmd": "probe",
+      "url": "https://sarzaminaryan.ir/city/ahram/"
+    }
+  ]
 }
