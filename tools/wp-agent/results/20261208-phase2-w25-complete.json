@@ -1,0 +1,432 @@
+{
+  "job": "tools/wp-agent/jobs/20261208-phase2-w25-complete.json",
+  "started_utc": "2026-12-09T03:44:07+00:00",
+  "note": "فاز ۲ — تکمیل موج w25 به ۲۰/۲۰ (دستهٔ ت: فیروزآباد، اسفراین، سردشت، قائنات، ملکان، آذرشهر، آستانه اشرفیه + اصلاح بوئین‌زهرا و پاک‌سازی چکیدهٔ نقده، سراب، رامهرمز و مسجدسلیمان) با تداخل شینگل صفر.",
+  "ok": false,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.44.0",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-12-09T03:44:08+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "update",
+      "slug": "firuzabad",
+      "result": {
+        "id": 330,
+        "backup_id": 7709,
+        "status": "publish",
+        "modified_gmt": "2026-12-09 03:44:12",
+        "changed": {
+          "fields": [
+            "post_content",
+            "post_excerpt"
+          ],
+          "meta": [
+            "sa_sources",
+            "sa_city_latitude",
+            "sa_city_longitude",
+            "sa_city_elevation",
+            "sa_schema_contained_in",
+            "sa_cty_center",
+            "sa_cty_population",
+            "sa_cty_census_year",
+            "sa_cty_area",
+            "sa_cty_districts",
+            "sa_cty_cities",
+            "sa_cty_rural_districts",
+            "sa_cty_villages",
+            "sa_cty_distance_center",
+            "sa_cty_climate",
+            "sa_cty_best_time",
+            "sa_cty_language",
+            "sa_cty_livelihood",
+            "sa_cty_poi_heritage",
+            "sa_cty_poi_nature",
+            "sa_cty_poi_offbeat",
+            "sa_province_id",
+            "sa_google_map_url",
+            "sa_access_road",
+            "sa_access_rail",
+            "sa_access_air",
+            "sa_seo_title",
+            "sa_seo_description",
+            "sa_og_title",
+            "sa_og_description",
+            "sa_focus_keyword",
+            "sa_map_zoom",
+            "sa_facts_checked",
+            "sa_faq",
+            "sa_cty_neighbors"
+          ],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 3,
+      "cmd": "update",
+      "slug": "esfarayen",
+      "result": {
+        "id": 72,
+        "backup_id": 7711,
+        "status": "publish",
+        "modified_gmt": "2026-12-09 03:44:15",
+        "changed": {
+          "fields": [
+            "post_content",
+            "post_excerpt"
+          ],
+          "meta": [
+            "sa_sources",
+            "sa_city_latitude",
+            "sa_city_longitude",
+            "sa_city_elevation",
+            "sa_schema_contained_in",
+            "sa_cty_center",
+            "sa_cty_population",
+            "sa_cty_census_year",
+            "sa_cty_area",
+            "sa_cty_districts",
+            "sa_cty_cities",
+            "sa_cty_rural_districts",
+            "sa_cty_villages",
+            "sa_cty_distance_center",
+            "sa_cty_climate",
+            "sa_cty_best_time",
+            "sa_cty_language",
+            "sa_cty_livelihood",
+            "sa_cty_poi_heritage",
+            "sa_cty_poi_nature",
+            "sa_cty_poi_offbeat",
+            "sa_province_id",
+            "sa_google_map_url",
+            "sa_access_road",
+            "sa_access_rail",
+            "sa_access_air",
+            "sa_seo_title",
+            "sa_seo_description",
+            "sa_og_title",
+            "sa_og_description",
+            "sa_focus_keyword",
+            "sa_map_zoom",
+            "sa_facts_checked",
+            "sa_faq",
+            "sa_cty_neighbors"
+          ],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 4,
+      "cmd": "update",
+      "slug": "sardasht",
+      "result": {
+        "id": 134,
+        "backup_id": 7713,
+        "status": "publish",
+        "modified_gmt": "2026-12-09 03:44:19",
+        "changed": {
+          "fields": [
+            "post_content",
+            "post_excerpt"
+          ],
+          "meta": [
+            "sa_sources",
+            "sa_city_latitude",
+            "sa_city_longitude",
+            "sa_city_elevation",
+            "sa_schema_contained_in",
+            "sa_cty_center",
+            "sa_cty_population",
+            "sa_cty_census_year",
+            "sa_cty_area",
+            "sa_cty_districts",
+            "sa_cty_cities",
+            "sa_cty_rural_districts",
+            "sa_cty_villages",
+            "sa_cty_distance_center",
+            "sa_cty_climate",
+            "sa_cty_best_time",
+            "sa_cty_language",
+            "sa_cty_livelihood",
+            "sa_cty_poi_heritage",
+            "sa_cty_poi_nature",
+            "sa_cty_poi_offbeat",
+            "sa_province_id",
+            "sa_google_map_url",
+            "sa_access_road",
+            "sa_access_rail",
+            "sa_access_air",
+            "sa_seo_title",
+            "sa_seo_description",
+            "sa_og_title",
+            "sa_og_description",
+            "sa_focus_keyword",
+            "sa_map_zoom",
+            "sa_facts_checked",
+            "sa_faq",
+            "sa_cty_neighbors"
+          ],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 5,
+      "cmd": "update",
+      "slug": "qayenat",
+      "result": {
+        "id": 243,
+        "backup_id": 7715,
+        "status": "publish",
+        "modified_gmt": "2026-12-09 03:44:23",
+        "changed": {
+          "fields": [
+            "post_content",
+            "post_excerpt"
+          ],
+          "meta": [
+            "sa_sources",
+            "sa_city_latitude",
+            "sa_city_longitude",
+            "sa_city_elevation",
+            "sa_schema_contained_in",
+            "sa_cty_center",
+            "sa_cty_population",
+            "sa_cty_census_year",
+            "sa_cty_area",
+            "sa_cty_districts",
+            "sa_cty_cities",
+            "sa_cty_rural_districts",
+            "sa_cty_villages",
+            "sa_cty_distance_center",
+            "sa_cty_climate",
+            "sa_cty_best_time",
+            "sa_cty_language",
+            "sa_cty_livelihood",
+            "sa_cty_poi_heritage",
+            "sa_cty_poi_nature",
+            "sa_cty_poi_offbeat",
+            "sa_province_id",
+            "sa_google_map_url",
+            "sa_access_road",
+            "sa_access_rail",
+            "sa_access_air",
+            "sa_seo_title",
+            "sa_seo_description",
+            "sa_og_title",
+            "sa_og_description",
+            "sa_focus_keyword",
+            "sa_map_zoom",
+            "sa_facts_checked",
+            "sa_faq",
+            "sa_cty_neighbors"
+          ],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 6,
+      "cmd": "update",
+      "slug": "malekan",
+      "result": {
+        "id": 115,
+        "backup_id": 7717,
+        "status": "publish",
+        "modified_gmt": "2026-12-09 03:44:26",
+        "changed": {
+          "fields": [
+            "post_content",
+            "post_excerpt"
+          ],
+          "meta": [
+            "sa_sources",
+            "sa_city_latitude",
+            "sa_city_longitude",
+            "sa_city_elevation",
+            "sa_schema_contained_in",
+            "sa_cty_center",
+            "sa_cty_population",
+            "sa_cty_census_year",
+            "sa_cty_area",
+            "sa_cty_districts",
+            "sa_cty_cities",
+            "sa_cty_rural_districts",
+            "sa_cty_villages",
+            "sa_cty_distance_center",
+            "sa_cty_climate",
+            "sa_cty_best_time",
+            "sa_cty_language",
+            "sa_cty_livelihood",
+            "sa_cty_poi_heritage",
+            "sa_cty_poi_nature",
+            "sa_cty_poi_offbeat",
+            "sa_province_id",
+            "sa_google_map_url",
+            "sa_access_road",
+            "sa_access_rail",
+            "sa_access_air",
+            "sa_seo_title",
+            "sa_seo_description",
+            "sa_og_title",
+            "sa_og_description",
+            "sa_focus_keyword",
+            "sa_map_zoom",
+            "sa_facts_checked",
+            "sa_faq",
+            "sa_cty_neighbors"
+          ],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 7,
+      "cmd": "update",
+      "slug": "azarshahr",
+      "result": {
+        "id": 106,
+        "backup_id": 7719,
+        "status": "publish",
+        "modified_gmt": "2026-12-09 03:44:30",
+        "changed": {
+          "fields": [
+            "post_content",
+            "post_excerpt"
+          ],
+          "meta": [
+            "sa_sources",
+            "sa_city_latitude",
+            "sa_city_longitude",
+            "sa_city_elevation",
+            "sa_schema_contained_in",
+            "sa_cty_center",
+            "sa_cty_population",
+            "sa_cty_census_year",
+            "sa_cty_area",
+            "sa_cty_districts",
+            "sa_cty_cities",
+            "sa_cty_rural_districts",
+            "sa_cty_villages",
+            "sa_cty_distance_center",
+            "sa_cty_climate",
+            "sa_cty_best_time",
+            "sa_cty_language",
+            "sa_cty_livelihood",
+            "sa_cty_poi_heritage",
+            "sa_cty_poi_nature",
+            "sa_cty_poi_offbeat",
+            "sa_province_id",
+            "sa_google_map_url",
+            "sa_access_road",
+            "sa_access_rail",
+            "sa_access_air",
+            "sa_seo_title",
+            "sa_seo_description",
+            "sa_og_title",
+            "sa_og_description",
+            "sa_focus_keyword",
+            "sa_map_zoom",
+            "sa_facts_checked",
+            "sa_faq",
+            "sa_cty_neighbors"
+          ],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 8,
+      "cmd": "update",
+      "slug": "astaneh-ye-ashrafiyeh",
+      "result": {
+        "id": 460,
+        "backup_id": 7721,
+        "status": "publish",
+        "modified_gmt": "2026-12-09 03:44:53",
+        "changed": {
+          "fields": [
+            "post_content",
+            "post_excerpt"
+          ],
+          "meta": [
+            "sa_sources",
+            "sa_city_latitude",
+            "sa_city_longitude",
+            "sa_city_elevation",
+            "sa_schema_contained_in",
+            "sa_cty_center",
+            "sa_cty_population",
+            "sa_cty_census_year",
+            "sa_cty_area",
+            "sa_cty_districts",
+            "sa_cty_cities",
+            "sa_cty_rural_districts",
+            "sa_cty_villages",
+            "sa_cty_distance_center",
+            "sa_cty_climate",
+            "sa_cty_best_time",
+            "sa_cty_language",
+            "sa_cty_livelihood",
+            "sa_cty_poi_heritage",
+            "sa_cty_poi_nature",
+            "sa_cty_poi_offbeat",
+            "sa_province_id",
+            "sa_google_map_url",
+            "sa_access_road",
+            "sa_access_rail",
+            "sa_access_air",
+            "sa_seo_title",
+            "sa_seo_description",
+            "sa_og_title",
+            "sa_og_description",
+            "sa_focus_keyword",
+            "sa_map_zoom",
+            "sa_facts_checked",
+            "sa_faq",
+            "sa_cty_neighbors"
+          ],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 9,
+      "cmd": "update",
+      "slug": "buin-zahra",
+      "error": "network error on GET /post/355: timed out",
+      "attempts": [
+        {
+          "attempt": 1,
+          "error": "network error on GET /post/355: timed out",
+          "wait_seconds": 0
+        }
+      ]
+    }
+  ],
+  "recovery": "manual reconciliation required: write outcome unknown",
+  "finished_utc": "2026-12-09T03:46:28+00:00"
+}
