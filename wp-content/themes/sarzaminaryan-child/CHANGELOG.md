@@ -1,3 +1,10 @@
+## 2.45.1 — تطبیق نامک‌های زنده در ۶ نماد ملی «محبوب‌ترین گنجینه‌ها» و اصلاح متا دیسکریپشن `/dashboard/` و `/tarin-ha/` (۱۸ آذر ۱۴۰۵ / ۸ دسامبر ۲۰۲۶)
+
+- **پشتیبانی از نامک‌های زندهٔ جاذبه‌ها در `sa_home_popular_treasures()` (`data/attractions.php`, `inc/home-sections.php`):** افزودن کلید `aliases` و تکمیل ۶ نماد اول با ۶ جاذبهٔ ثبت جهانی یونسکو و ژئوپارک از ۶ استان متمایز که در وردپرس زنده منتشر شده‌اند (`persepolis-takht-jamshid` [فارس]، `naqsh-e-jahan-square-isfahan` [اصفهان]، `golestan-palace` [تهران]، `shushtar-historical-hydraulic-system` [خوزستان]، `sheikh-safi-ardabil` [اردبیل]، `qeshm-stars-valley-geopark` [هرمزگان]).
+- **اصلاح متا دیسکریپشن و `og:description` در `/dashboard/` و `/tarin-ha/` (`inc/seo.php`):** جلوگیری از نشت متغیرهای CSS قدیمی در توضیح متای برگهٔ داشبورد (`:root{ --navy-900:...`) و افزودن توضیح متای غنی و اختصاصی برای هر دو برگهٔ `/dashboard/` و `/tarin-ha/`.
+
+---
+
 ## 2.45.0 — بازطراحی کامل صفحهٔ نخست به‌عنوان هاب سئو و تجربهٔ کاربری، ارتقای داشبورد قاب‌دار و رفع فیلتر زمانی «ترین‌ها» (۱۸ آذر ۱۴۰۵ / ۸ دسامبر ۲۰۲۶)
 
 - **صفحهٔ نخست ویترینی و هاب خزش سئو (`front-page.php`, `inc/home-sections.php`, `inc/design-2026.php`, `inc/schema.php`, `assets/css/child.css`):**

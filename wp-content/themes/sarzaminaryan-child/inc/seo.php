@@ -593,10 +593,24 @@ function sa_seo_description() {
 			return '' !== $pick ? $pick : sa_seo_city_fallback_description( $id );
 		}
 		$custom = get_post_meta( $id, 'sa_seo_description', true );
-		if ( $custom ) {
+		if ( $custom && false === strpos( (string) $custom, ':root{' ) && false === strpos( (string) $custom, '--navy-' ) ) {
 			return sa_truncate_to_155( $custom );
 		}
-		return sa_truncate_to_155( sa_summary( $id, 28 ) );
+		if ( $post && 'page' === $post->post_type ) {
+			$slug = isset( $post->post_name ) ? (string) $post->post_name : '';
+			$tpl  = (string) get_post_meta( $id, '_wp_page_template', true );
+			if ( 'dashboard' === $slug || 'template-dashboard.php' === $tpl ) {
+				return 'داشبورد و نقشهٔ تعاملی ۳۱ استان و ۴۸۳ شهرستان ایران در سرزمین آریان؛ مقایسهٔ جمعیت، مساحت، تراکم، مرزها و جاذبه‌های گردشگری.';
+			}
+			if ( 'tarin-ha' === $slug || 'template-tarin-ha.php' === $tpl ) {
+				return 'ترین‌های سرزمین آریان؛ دانشنامهٔ چهره‌های شاخص فوتبال، سینما، ورزش و فرهنگ ایران به تفکیک استان، شهرستان زادگاه و دورهٔ زمانی.';
+			}
+		}
+		$summary = sa_summary( $id, 28 );
+		if ( false !== strpos( (string) $summary, ':root{' ) || false !== strpos( (string) $summary, '--navy-' ) ) {
+			$summary = '';
+		}
+		return sa_truncate_to_155( $summary );
 	}
 	if ( is_home() && ! is_front_page() ) {
 		$blog = (int) get_option( 'page_for_posts' );

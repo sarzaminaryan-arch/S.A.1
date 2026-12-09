@@ -49,9 +49,11 @@ function sa_home_popular_seed() {
 			continue;
 		}
 		$rows[] = array(
-			'slug'  => isset( $item['slug'] ) ? (string) $item['slug'] : '',
-			'name'  => (string) $item['name'],
-			'badge' => isset( $item['badge'] ) ? (string) $item['badge'] : '',
+			'slug'    => isset( $item['slug'] ) ? (string) $item['slug'] : '',
+			'aliases' => isset( $item['aliases'] ) && is_array( $item['aliases'] ) ? array_values( array_filter( array_map( 'strval', $item['aliases'] ) ) ) : array(),
+			'name'    => (string) $item['name'],
+			'county'  => isset( $item['county'] ) ? (string) $item['county'] : '',
+			'badge'   => isset( $item['badge'] ) ? (string) $item['badge'] : '',
 		);
 	}
 
@@ -70,10 +72,23 @@ function sa_home_popular_treasures( $limit = 6 ) {
 	$seed  = sa_home_popular_seed();
 	$out   = array();
 
-	/* Resolve the editorial slugs to published posts in one query, then keep the
-	   list's own order (get_posts does not preserve post__in unless told to). */
+	/* Resolve the editorial slugs (plus published WordPress post_name aliases) to
+	   published posts in one query, then keep the list's own order. */
 	if ( $seed ) {
-		$slugs = array_values( array_filter( wp_list_pluck( $seed, 'slug' ) ) );
+		$slugs = array();
+		foreach ( $seed as $row ) {
+			if ( '' !== $row['slug'] ) {
+				$slugs[] = $row['slug'];
+			}
+			if ( ! empty( $row['aliases'] ) ) {
+				foreach ( $row['aliases'] as $alias ) {
+					if ( '' !== $alias ) {
+						$slugs[] = $alias;
+					}
+				}
+			}
+		}
+		$slugs = array_values( array_unique( $slugs ) );
 		$found = array();
 
 		if ( $slugs ) {
@@ -90,23 +105,43 @@ function sa_home_popular_treasures( $limit = 6 ) {
 			}
 		}
 
+		$seen_ids = array();
 		foreach ( $seed as $row ) {
 			if ( count( $out ) >= $limit ) {
 				break;
 			}
-			if ( '' === $row['slug'] || ! isset( $found[ $row['slug'] ] ) ) {
+			$candidates = array();
+			if ( '' !== $row['slug'] ) {
+				$candidates[] = $row['slug'];
+			}
+			if ( ! empty( $row['aliases'] ) ) {
+				$candidates = array_merge( $candidates, $row['aliases'] );
+			}
+			$post = null;
+			foreach ( $candidates as $cand ) {
+				if ( isset( $found[ $cand ] ) ) {
+					$post = $found[ $cand ];
+					break;
+				}
+			}
+			if ( ! $post || isset( $seen_ids[ (int) $post->ID ] ) ) {
 				continue;
 			}
-			$post = $found[ $row['slug'] ];
+			$seen_ids[ (int) $post->ID ] = true;
+
+			$parent_city = function_exists( 'sa_get_parent' ) ? sa_get_parent( $post->ID, 'city' ) : null;
+			$county_lbl  = ( $parent_city instanceof WP_Post ) ? get_the_title( $parent_city ) : '';
+			if ( '' === $county_lbl && ! empty( $row['county'] ) ) {
+				$county_lbl = 'شهرستان ' . $row['county'];
+			}
+
 			$out[] = array(
 				'id'     => (int) $post->ID,
 				'title'  => get_the_title( $post ),
 				'url'    => (string) get_permalink( $post ),
 				'cover'  => function_exists( 'sa_2026_cover' ) ? (string) sa_2026_cover( $post->ID, 'medium_large' ) : (string) get_the_post_thumbnail_url( $post->ID, 'medium_large' ),
 				'badge'  => $row['badge'],
-				'county' => function_exists( 'sa_get_parent' ) && sa_get_parent( $post->ID, 'city' ) instanceof WP_Post
-					? get_the_title( sa_get_parent( $post->ID, 'city' ) )
-					: '',
+				'county' => $county_lbl,
 			);
 		}
 	}
