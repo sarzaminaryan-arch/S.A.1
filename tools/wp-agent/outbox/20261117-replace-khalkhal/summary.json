@@ -1,0 +1,19 @@
+[
+ {
+  "id": 145,
+  "slug": "khalkhal",
+  "words_after": 1182,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

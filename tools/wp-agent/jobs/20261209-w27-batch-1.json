@@ -1,0 +1,86 @@
+{
+  "note": "موج ۲۷ — دستهٔ ۱ (۵ شهرستان: خلخال، دشتی/خورموج، رامیان، سیب و سوران، کوار). جایگزینی استاب با تمپلیت منتخب ۲۰۲۶، متای کامل، منابع مستند و پیوند درونی + پاک‌سازی کش و پروب.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 145,
+      "expected_slug": "khalkhal",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-khalkhal/khalkhal-145.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-khalkhal/khalkhal-145.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w27 دستهٔ ۱ (دستور مالک ۱۹ آذر ۱۴۰۵): ادامهٔ نوشتن/بازنویسی مقالات شهرستان مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "راهنمای سفر به شهرستان خلخال در جنوب اردبیل: مسیر اسالم–خلخال، ییلاق ازناو، قلعه آغ‌داغ، جمعیت ۸۶٬۷۳۱ نفر (سرشماری ۱۳۹۵) و نکات اقامت و مسیر."
+    },
+    {
+      "cmd": "update",
+      "id": 204,
+      "expected_slug": "khormoj",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-khormoj/khormoj-204.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-khormoj/khormoj-204.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w27 دستهٔ ۱ (دستور مالک ۱۹ آذر ۱۴۰۵): ادامهٔ نوشتن/بازنویسی مقالات شهرستان مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "راهنمای سفر به شهرستان دشتی در استان بوشهر: خورموج، کوه مند، گنبد نمکی جاشک، رود مند، جمعیت ۸۶٬۳۱۹ نفر (سرشماری ۱۳۹۵)، مسیر دسترسی و اقامت."
+    },
+    {
+      "cmd": "update",
+      "id": 445,
+      "expected_slug": "ramian",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-ramian/ramian-445.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-ramian/ramian-445.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w27 دستهٔ ۱ (دستور مالک ۱۹ آذر ۱۴۰۵): ادامهٔ نوشتن/بازنویسی مقالات شهرستان مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "راهنمای سفر به شهرستان رامیان در گلستان: چشمهٔ گل رامیان، قلعه‌موران، جنگل‌های هیرکانی، جمعیت ۸۶٬۲۱۰ نفر (سرشماری ۱۳۹۵) و نکات اقامت."
+    },
+    {
+      "cmd": "update",
+      "id": 313,
+      "expected_slug": "sib-va-suran",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-sib-va-suran/sib-va-suran-313.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-sib-va-suran/sib-va-suran-313.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w27 دستهٔ ۱ (دستور مالک ۱۹ آذر ۱۴۰۵): ادامهٔ نوشتن/بازنویسی مقالات شهرستان مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "راهنمای سفر به شهرستان سیب و سوران در سیستان و بلوچستان: قلعهٔ سب، کوه بیرک، جمعیت ۸۵٬۰۹۵ نفر (سرشماری ۱۳۹۵)، مسیر دسترسی، اقامت و غذاهای محلی."
+    },
+    {
+      "cmd": "update",
+      "id": 337,
+      "expected_slug": "kavar",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-kavar/kavar-337.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-kavar/kavar-337.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w27 دستهٔ ۱ (دستور مالک ۱۹ آذر ۱۴۰۵): ادامهٔ نوشتن/بازنویسی مقالات شهرستان مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "راهنمای سفر به شهرستان کوار در استان فارس: سد تاریخی بند بهمن، دشت کشاورزی کوار، جمعیت ۸۳٬۸۸۳ نفر (سرشماری ۱۳۹۵) و مسیر دسترسی از شیراز."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        145,
+        204,
+        445,
+        313,
+        337
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/khalkhal/",
+        "/city/khormoj/",
+        "/city/ramian/",
+        "/city/sib-va-suran/",
+        "/city/kavar/"
+      ]
+    }
+  ]
+}

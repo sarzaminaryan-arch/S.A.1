@@ -1,3 +1,13 @@
+# ادامهٔ نوشتن مقالات شهرستان — موج `w27` دستهٔ ۱ آماده (بدون انتشار زنده) — ۲۰۲۶-۱۲-۰۹
+
+- **دستور مالک:** «ادامه نوشتن مقالات شهرستان». خواندن اجباری انجام شد: `SESSION-STATE.md`، `.memory/wiki/hot.md`، `.memory/wiki/roadmap.md` (+ `AGENTS.md` برای قواعد).
+- **آماده‌سازی ۵ شهرستان (دستهٔ ۱ `w27`):** `khalkhal` (`145`, اردبیل)، `khormoj`/دشتی (`204`, بوشهر)، `ramian` (`445`, گلستان)، `sib-va-suran` (`313`, سیستان و بلوچستان)، `kavar` (`337`, فارس).
+- **کارهای انجام‌شده:** ساخت/بازنویسی `replace_src/data/<slug>.json`؛ ارتقای `ramian` از پیش‌نویس قدیمی (حذف استناد درون‌متنی/کلید source در پاراگراف‌ها، افزودن `modern/food/food_list`، تکمیل متا، اصلاح مختصات/جمعیت شهری)؛ ساخت بریف‌های `docs/live-site/briefs/{khalkhal,khormoj,ramian,sib-va-suran,kavar}.md`؛ ساخت outbox با `county_page.py`؛ ساخت جاب آمادهٔ `tools/wp-agent/jobs/20261209-w27-batch-1.json` (دیسپچ‌نشده).
+- **گیت‌ها:** build 5/5 PASS؛ `check_template.py` 5/5 PASS؛ `voice_strip --check` = 0 باقی‌مانده برای هر ۵؛ `selected_template_filter.py` بدون FAIL (NOTE نرم)؛ هم‌پوشانی شینگل ۸واژه‌ای درون‌دسته ۰.
+- **رفع‌های حین گیت:** حذف حرف عربی «ة» در منبع `cgie_khormoj` (khormoj)؛ حذف عبارت جای‌نگهدار «انجام شود» (kavar)؛ بازنویسی ۲ جمله برای حذف هم‌پوشانی شینگل (khormoj/kavar).
+- **شمارندهٔ زنده بدون تغییر:** ۳۳۵/۴۸۳. **هیچ انتشار زنده انجام نشد.**
+- **گام بعد:** دستهٔ ۲ `w27` (`takab`, `divandarreh`*، `garmsar`, `germi`, `ahram`)؛ ارتقای `divandarreh`/`minudasht` پیش از انتشار.
+
 # نسخهٔ `2.46.0` قالب فرزند (فاز ۵): یکپارچه‌سازی سه‌بعدی ۴ هاب مادر، منوی همبرگری شیشه‌ای مات و رفع باگ اپرا با `/iran-map/` — ۲۰۲۶-۱۲-۰۸
 
 - **رفع دائمی مشکل «نقشه تعاملی» در اپرا (`inc/dashboard.php`, `inc/guide-hub.php`, `inc/seo.php`, `template-dashboard.php`, `front-page.php`, `template-tarin-ha.php`):** افزودن مسیرهای مجازی `/iran-map/` و `/interactive-map/` (`sa_iran_map=1`) با پاسخ `200`، کانونیکال به `/dashboard/`، تابع `sa_dashboard_nav_url()` و بازنویسی خودکار منوی دیتابیس (`wp_nav_menu_objects`) برای عبور از ریدایرکت ۳۰۱ کش‌شدهٔ قدیمی در اپرا.
