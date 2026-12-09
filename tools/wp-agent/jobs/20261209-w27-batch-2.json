@@ -63,8 +63,7 @@
       "excerpt": "راهنمای سفر به شهرستان تنگستان در بوشهر: اهرم، دلوار، چشمه آبگرم اهرم، جمعیت ۷۶٬۷۰۶ نفر (سرشماری ۱۳۹۵) و مسیر دسترسی."
     },
     {
-      "cmd": "cache-purge",
-      "reason": "flush after w27 batch 2 publish"
+      "cmd": "cache-purge"
     },
     {
       "cmd": "probe",
