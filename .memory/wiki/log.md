@@ -1,11 +1,12 @@
-# ادامهٔ نوشتن مقالات شهرستان — موج `w27` دستهٔ ۱ آماده (بدون انتشار زنده) — ۲۰۲۶-۱۲-۰۹
+# ادامهٔ نوشتن مقالات شهرستان — موج `w27` دستهٔ ۱ منتشر شد — ۲۰۲۶-۱۲-۰۹
 
-- **دستور مالک:** «ادامه نوشتن مقالات شهرستان». خواندن اجباری انجام شد: `SESSION-STATE.md`، `.memory/wiki/hot.md`، `.memory/wiki/roadmap.md` (+ `AGENTS.md` برای قواعد).
-- **آماده‌سازی ۵ شهرستان (دستهٔ ۱ `w27`):** `khalkhal` (`145`, اردبیل)، `khormoj`/دشتی (`204`, بوشهر)، `ramian` (`445`, گلستان)، `sib-va-suran` (`313`, سیستان و بلوچستان)، `kavar` (`337`, فارس).
-- **کارهای انجام‌شده:** ساخت/بازنویسی `replace_src/data/<slug>.json`؛ ارتقای `ramian` از پیش‌نویس قدیمی (حذف استناد درون‌متنی/کلید source در پاراگراف‌ها، افزودن `modern/food/food_list`، تکمیل متا، اصلاح مختصات/جمعیت شهری)؛ ساخت بریف‌های `docs/live-site/briefs/{khalkhal,khormoj,ramian,sib-va-suran,kavar}.md`؛ ساخت outbox با `county_page.py`؛ ساخت جاب آمادهٔ `tools/wp-agent/jobs/20261209-w27-batch-1.json` (دیسپچ‌نشده).
+- **دستور مالک:** «ادامه نوشتن مقالات شهرستان» + تأیید انتشار («چرا منتشر نکردی...؟»). خواندن اجباری انجام شد: `SESSION-STATE.md`، `.memory/wiki/hot.md`، `.memory/wiki/roadmap.md` (+ `AGENTS.md`).
+- **۵ شهرستان دستهٔ ۱ `w27` منتشر شد:** `khalkhal` (`145`/`7784`, اردبیل)، `khormoj`/دشتی (`204`/`7786`, بوشهر)، `ramian` (`445`/`7788`, گلستان)، `sib-va-suran` (`313`/`7790`, سیستان و بلوچستان)، `kavar` (`337`/`7792`, فارس).
+- **کارهای انجام‌شده:** ساخت/بازنویسی `replace_src/data/<slug>.json`؛ ارتقای `ramian` از پیش‌نویس قدیمی (حذف استناد درون‌متنی/کلید source در پاراگراف‌ها، افزودن `modern/food/food_list`، تکمیل متا، اصلاح مختصات/جمعیت شهری)؛ ساخت بریف‌های `docs/live-site/briefs/{khalkhal,khormoj,ramian,sib-va-suran,kavar}.md`؛ ساخت outbox با `county_page.py`؛ جاب `tools/wp-agent/jobs/20261209-w27-batch-1.json`.
 - **گیت‌ها:** build 5/5 PASS؛ `check_template.py` 5/5 PASS؛ `voice_strip --check` = 0 باقی‌مانده برای هر ۵؛ `selected_template_filter.py` بدون FAIL (NOTE نرم)؛ هم‌پوشانی شینگل ۸واژه‌ای درون‌دسته ۰.
 - **رفع‌های حین گیت:** حذف حرف عربی «ة» در منبع `cgie_khormoj` (khormoj)؛ حذف عبارت جای‌نگهدار «انجام شود» (kavar)؛ بازنویسی ۲ جمله برای حذف هم‌پوشانی شینگل (khormoj/kavar).
-- **شمارندهٔ زنده بدون تغییر:** ۳۳۵/۴۸۳. **هیچ انتشار زنده انجام نشد.**
+- **انتشار:** PR #416 merge → Build gates main `48408957856` سبز → `wp-agent` run `48409743103` **success** → cache-purge + probe **۵/۵ HTTP 200**. نتیجه `tools/wp-agent/results/20261209-w27-batch-1.json`.
+- **شمارندهٔ زنده:** **۳۴۰/۴۸۳** (`w27` تا این لحظه ۵/۲۰).
 - **گام بعد:** دستهٔ ۲ `w27` (`takab`, `divandarreh`*، `garmsar`, `germi`, `ahram`)؛ ارتقای `divandarreh`/`minudasht` پیش از انتشار.
 
 # نسخهٔ `2.46.0` قالب فرزند (فاز ۵): یکپارچه‌سازی سه‌بعدی ۴ هاب مادر، منوی همبرگری شیشه‌ای مات و رفع باگ اپرا با `/iran-map/` — ۲۰۲۶-۱۲-۰۸
