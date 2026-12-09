@@ -1,0 +1,46 @@
+{
+  "job": "tools/wp-agent/jobs/20261208-phase1-v2440-guide-migrate.json",
+  "started_utc": "2026-12-09T02:47:08+00:00",
+  "note": "فاز ۱ (مجوز صریح مالک ۱۸ آذر ۱۴۰۵): ارتقای قالب فرزند به 2.44.0 (ریدایرکت‌های ۳۰۱ اصفهان، تهران، سلام-دنیا و مسیرهای جمع؛ حذف سلام-دنیا از سایت‌مپ؛ یکسان‌سازی پیوندهای درونی آموزش سفر) و مهاجرت پشتیبان‌دار ۶۷ راهنمای کمپینگ و بقا از post به guide (/travel-guide/<slug>/) با راستی‌آزمایی SHA-256.",
+  "ok": false,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.43.2",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-12-09T02:47:10+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "theme-update",
+      "error": "probe failed after update; rolled back to 2.43.2: {\"probes\": [{\"url\": \"https://sarzaminaryan.ir/?sa_probe=1796784535\", \"status\": 0, \"error\": \"<urlopen error [Errno 111] Connection refused>\", \"title\": \"\"}, {\"url\": \"https://sarzaminaryan.ir/travel-guide/?sa_probe=1796784551\", \"status\": 200, \"error\": \"\", \"title\": \"آموزش سفر | سرزمین آریان\"}, {\"url\": \"https://sarzaminaryan.ir/city/isfahan-city/?sa_probe=1796784580\", \"status\": 200, \"error\": \"\", \"title\": \"شهرستان اصفهان کجاست؟ جمعیت، نقشه و جاهای دیدنی | سرزمین آری\"}, {\"url\": \"https://sarzaminaryan.ir/city/tehran/?sa_probe=1796784583\", \"status\": 200, \"error\": \"\", \"title\": \"شهرستان تهران کجاست؟ جمعیت، نقشه و جاهای دیدنی | سرزمین آریا\"}, {\"url\": \"https://sarzaminaryan.ir/dashboard/?sa_probe=1796784585\", \"status\": 200, \"error\": \"\", \"title\": \"داشبورد جامع گردشگری ایران | سرزمین آریان\"}], \"install\":",
+      "attempts": [
+        {
+          "attempt": 1,
+          "error": "probe failed after update; rolled back to 2.43.2: {\"probes\": [{\"url\": \"https://sarzaminaryan.ir/?sa_probe=1796784535\", \"status\": 0, \"error\": \"<urlopen error [Errno 111] Connection refused>\", \"title\": \"\"}, {\"url\": \"https://sarzaminaryan.ir/travel-guide/?sa_probe=1796784551\", \"status\": 200, \"error\": \"\", \"title\": \"آموزش سفر | سرزمین آریان\"}, {\"url\": \"https://sarzaminaryan.ir/city/isfahan-city/?sa_probe=1796784580\", \"status\": 200, \"error\": \"\", \"title\": \"شهرستان اصفهان کجاست؟ جمعیت، نقشه و جاهای دیدنی | سرزمین آری\"}, {\"url\": \"https://sarzaminaryan.ir/city/tehran/?sa_probe=1796784583\", \"status\": 200, \"error\": \"\", \"title\": \"شهرستان تهران کجاست؟ جمعیت، نقشه و جاهای دیدنی | سرزمین آریا\"}, {\"url\": \"https://sarzaminaryan.ir/dashboard/?sa_probe=1796784585\", \"status\": 200, \"error\": \"\", \"title\": \"داشبورد جامع گردشگری ایران | سرزمین آریان\"}], \"install\":",
+          "wait_seconds": 0
+        }
+      ]
+    }
+  ],
+  "recovery": "manual reconciliation required: write outcome unknown",
+  "finished_utc": "2026-12-09T02:50:28+00:00"
+}
