@@ -22,13 +22,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 return array(
 	'note' => 'گزینش تحریریهٔ جاذبه‌های شاخص ملی؛ بدون دادهٔ محبوبیت (امتیاز نساخته‌ایم). ۶ نماد نخست از ۶ استان متمایز چیده شده‌اند تا ویترین صفحهٔ نخست پوشش ملی داشته باشد.',
 	'items'  => array(
-		// ۶ نماد شاخص ملی برای ویترین صفحهٔ نخست (۶ استان متمایز — میراث جهانی یونسکو)
-		array( 'slug' => 'persepolis',        'name' => 'تخت جمشید',                 'province' => 'fars',                    'county' => 'مرودشت',        'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
-		array( 'slug' => 'naqsh-e-jahan',     'name' => 'میدان نقش جهان',            'province' => 'isfahan',                 'county' => 'اصفهان',        'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
-		array( 'slug' => 'golestan-palace',   'name' => 'کاخ گلستان',                'province' => 'tehran',                  'county' => 'تهران',         'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
-		array( 'slug' => 'bam-citadel',       'name' => 'ارگ بم',                    'province' => 'kerman',                  'county' => 'بم',            'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
-		array( 'slug' => 'chogha-zanbil',     'name' => 'زیگورات چغازنبیل',          'province' => 'khuzestan',               'county' => 'شوش',           'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
-		array( 'slug' => 'tabriz-bazaar',     'name' => 'بازار تاریخی تبریز',        'province' => 'east-azerbaijan',         'county' => 'تبریز',         'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
+		// ۶ نماد شاخص ملی برای ویترین صفحهٔ نخست (۶ استان متمایز — میراث جهانی یونسکو و ژئوپارک جهانی)
+		array( 'slug' => 'persepolis',        'aliases' => array( 'persepolis-takht-jamshid' ),         'name' => 'تخت جمشید',                      'province' => 'fars',            'county' => 'مرودشت', 'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
+		array( 'slug' => 'naqsh-e-jahan',     'aliases' => array( 'naqsh-e-jahan-square-isfahan' ),     'name' => 'میدان نقش جهان',                 'province' => 'isfahan',         'county' => 'اصفهان', 'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
+		array( 'slug' => 'golestan-palace',                                                             'name' => 'کاخ گلستان',                     'province' => 'tehran',          'county' => 'تهران',  'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
+		array( 'slug' => 'shushtar-hydraulic','aliases' => array( 'shushtar-historical-hydraulic-system' ), 'name' => 'سازه‌های آبی تاریخی شوشتر',  'province' => 'khuzestan',       'county' => 'شوشتر',  'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
+		array( 'slug' => 'sheikh-safi',       'aliases' => array( 'sheikh-safi-ardabil' ),              'name' => 'مجموعه شیخ صفی‌الدین اردبیلی',    'province' => 'ardabil',         'county' => 'اردبیل', 'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
+		array( 'slug' => 'stars-valley',      'aliases' => array( 'qeshm-stars-valley-geopark' ),       'name' => 'دره ستارگان قشم',                'province' => 'hormozgan',       'county' => 'قشم',    'cat' => 'natural',    'badge' => 'ژئوپارک جهانی یونسکو' ),
+		array( 'slug' => 'bam-citadel',                                                                 'name' => 'ارگ بم',                         'province' => 'kerman',          'county' => 'بم',     'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
+		array( 'slug' => 'chogha-zanbil',                                                               'name' => 'زیگورات چغازنبیل',               'province' => 'khuzestan',       'county' => 'شوش',    'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
+		array( 'slug' => 'tabriz-bazaar',     'aliases' => array( 'tabriz-grand-bazaar' ),              'name' => 'بازار تاریخی تبریز',             'province' => 'east-azerbaijan', 'county' => 'تبریز',  'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
 		// فارس (ادامه)
 		array( 'slug' => 'pasargadae',        'name' => 'پاسارگاد',                  'province' => 'fars',                    'county' => 'پاسارگاد',      'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
 		array( 'slug' => 'naqsh-e-rostam',    'name' => 'نقش رستم',                  'province' => 'fars',                    'county' => 'مرودشت',        'cat' => 'historical', 'badge' => '' ),
@@ -68,7 +71,6 @@ return array(
 		array( 'slug' => 'qara-kelisa',       'name' => 'قره‌کلیسا',                  'province' => 'west-azerbaijan',         'county' => 'چالدران',       'cat' => 'religious',  'badge' => 'میراث جهانی یونسکو (کلیساهای ارمنی ایران)' ),
 		// خوزستان (ادامه)
 		array( 'slug' => 'susa',              'name' => 'منظر باستان‌شناختی شوش',     'province' => 'khuzestan',               'county' => 'شوش',           'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
-		array( 'slug' => 'shushtar-hydraulic','name' => 'سازه‌های آبی تاریخی شوشتر',  'province' => 'khuzestan',               'county' => 'شوشتر',         'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
 		// لرستان
 		array( 'slug' => 'falak-ol-aflak',    'name' => 'قلعه فلک‌الافلاک',           'province' => 'lorestan',                'county' => 'خرم‌آباد',       'cat' => 'historical', 'badge' => '' ),
 		array( 'slug' => 'gahar-lake',        'name' => 'دریاچه گهر',                'province' => 'lorestan',                'county' => 'دورود',         'cat' => 'natural',    'badge' => '' ),
@@ -85,8 +87,7 @@ return array(
 		array( 'slug' => 'ganjnameh',         'name' => 'گنجنامه',                   'province' => 'hamadan',                 'county' => 'همدان',         'cat' => 'historical', 'badge' => '' ),
 		// زنجان
 		array( 'slug' => 'soltaniyeh-dome',   'name' => 'گنبد سلطانیه',              'province' => 'zanjan',                  'county' => 'سلطانیه',       'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
-		// اردبیل
-		array( 'slug' => 'sheikh-safi',       'name' => 'مجموعه شیخ صفی‌الدین اردبیلی','province' => 'ardabil',                'county' => 'اردبیل',        'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
+		// اردبیل (ادامه)
 		array( 'slug' => 'meshgin-swbridge',  'name' => 'پل معلق مشگین‌شهر',          'province' => 'ardabil',                 'county' => 'مشگین‌شهر',     'cat' => 'natural',    'badge' => '' ),
 		// گلستان
 		array( 'slug' => 'qabus-tower',       'name' => 'برج قابوس',                 'province' => 'golestan',                'county' => 'گنبد کاووس',    'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
@@ -124,8 +125,7 @@ return array(
 		array( 'slug' => 'shahr-e-sukhteh',   'name' => 'شهر سوخته',                 'province' => 'sistan-baluchestan',      'county' => 'زابل',          'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),
 		array( 'slug' => 'khajeh-mountain',   'name' => 'کوه خواجه',                 'province' => 'sistan-baluchestan',      'county' => 'هامون',         'cat' => 'historical', 'badge' => '' ),
 		array( 'slug' => 'lipar-pink-lake',   'name' => 'دریاچه صورتی لیپار',        'province' => 'sistan-baluchestan',      'county' => 'چابهار',        'cat' => 'natural',    'badge' => '' ),
-		// هرمزگان
-		array( 'slug' => 'stars-valley',      'name' => 'دره ستارگان قشم',           'province' => 'hormozgan',               'county' => 'قشم',           'cat' => 'natural',    'badge' => 'ژئوپارک جهانی یونسکو' ),
+		// هرمزگان (ادامه)
 		array( 'slug' => 'hengam-island',     'name' => 'جزیره هنگام',               'province' => 'hormozgan',               'county' => 'قشم',           'cat' => 'natural',    'badge' => '' ),
 		array( 'slug' => 'portuguese-castle', 'name' => 'قلعه پرتغالی‌ها (هرمز)',     'province' => 'hormozgan',               'county' => 'قشم',           'cat' => 'historical', 'badge' => '' ),
 		// یزد

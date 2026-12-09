@@ -1,11 +1,11 @@
 # پشتهٔ فنی فعلی سایت (Stack)
 
-> **آخرین راستی‌آزمایی:** ۲۰۲۶-۱۲-۰۸ (`v2.45.0` در مخزن / در حال استقرار روی تولید · `SA_MODEL_VERSION = 1.3`). پیش از انتخاب هر کتابخانه، ابزار یا الگوی جدید این فایل و `SESSION-STATE.md` را بررسی کن.
+> **آخرین راستی‌آزمایی:** ۲۰۲۶-۱۲-۰۸ (`v2.45.1` فعال روی تولید · `SA_MODEL_VERSION = 1.3`). پیش از انتخاب هر کتابخانه، ابزار یا الگوی جدید این فایل و `SESSION-STATE.md` را بررسی کن.
 
 ## ۱. هستهٔ وردپرس و قالب‌ها
 - **وردپرس هدف:** Requires at least `6.4`, Tested up to `7.1`, Requires PHP `7.4+`.
 - **قالب والد:** `sarzaminaryan` نسخهٔ `1.1.0` (`wp-content/themes/sarzaminaryan/`) — **ممنوعیت تغییر قطعی** (محافظت‌شده در `.github/workflows/protect.yml`). تمام توسعه فقط در قالب فرزند انجام می‌شود.
-- **قالب فرزند فعال:** `sarzaminaryan-child` نسخهٔ **`2.45.0`** — شامل:
+- **قالب فرزند فعال:** `sarzaminaryan-child` نسخهٔ **`2.45.1`** — شامل:
   - صفحهٔ نخست هاب سئو و تجربهٔ کاربری (`front-page.php`, `inc/home-sections.php`, `inc/schema.php`): هیرو دوقلو با قاب منظرهٔ ایران و جست‌وجوی فراگیر (استان، شهر، جاذبه و ۶۷ راهنمای سفر)، ۶ گنجینهٔ ملی از ۶ استان متمایز، کاوشگر ۵پهنه‌ای ۳۱ استان، ویترین ۴ راهنمای سفر با کاور WebP، و اسکیمای `CollectionPage` (`hasPart`).
   - داشبورد و نقشهٔ تعاملی ۲مرحله‌ای قاب‌دار (`template-dashboard.php`, `inc/dashboard.php`, `assets/css/dashboard.css`, `assets/js/dashboard.js`) با دو تم تیره/روشن آنی، `vector-effect: non-scaling-stroke` و حذف تکرار لوگو/بازگشت در حالت `body.sa-dash--framed`.
   - دانشنامهٔ «ترین‌های سرزمین آریان» (`/tarin-ha/` — `template-tarin-ha.php`, `inc/tarin-ha.php`, `assets/css/tarin-ha.css`, `assets/js/tarin-ha.js`) با ۱۳۶ چهره در ۲۳ استان، فیلتر قطعی دورهٔ زمانی (`sa_tarin_ha_resolve_era`: `pre + post === 136`) و جست‌وجوی آنی فارسی.
