@@ -414,6 +414,76 @@ body.sa-dash--framed > footer {
 	color: var(--accent);
 }
 
+.sa-topbar__context {
+	display: none;
+	align-items: center;
+	min-width: 0;
+}
+
+.sa-topbar__crumb {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.86rem;
+	font-weight: 800;
+	color: var(--txt);
+	white-space: nowrap;
+}
+
+.sa-topbar__crumb::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--accent);
+	box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.18);
+}
+
+.sa-topbar__tarin {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 40px;
+	padding: 0 14px;
+	border-radius: 999px;
+	border: 1px solid var(--line);
+	background: var(--panel-2);
+	color: var(--txt);
+	text-decoration: none;
+	font-size: 0.76rem;
+	font-weight: 800;
+	white-space: nowrap;
+	transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.sa-topbar__tarin:hover {
+	border-color: var(--accent);
+	color: var(--accent);
+	transform: translateY(-1px);
+}
+
+:root[data-theme="light"] .sa-topbar__tarin {
+	background: #f8fafc;
+	border-color: rgba(15, 41, 74, 0.16);
+	color: #0f294a;
+}
+
+:root[data-theme="light"] .sa-topbar__tarin:hover {
+	border-color: #d97706;
+	color: #b45309;
+}
+
+/* در حالت قاب‌دار (هدر و فوتر سایت فعال)، تکرار لوگو و دکمهٔ بازگشت حذف می‌شود */
+body.sa-dash--framed .sa-topbar .sa-brand,
+body.sa-dash--framed .sa-topbar .sa-topbar__back,
+body.sa-dash--framed .sa-appfoot a {
+	display: none;
+}
+
+body.sa-dash--framed .sa-topbar__context {
+	display: inline-flex;
+}
+
 /* ==========================================================================
  * ۳) هرو + کارت تاریخ و ساعت
  * ========================================================================== */
@@ -2730,6 +2800,16 @@ body.sa-dash--framed > footer {
 
 	.sa-topbar__back {
 		display: none;
+	}
+
+	.sa-topbar__tarin {
+		height: 38px;
+		padding: 0 11px;
+		font-size: 0.72rem;
+	}
+
+	.sa-topbar__crumb {
+		font-size: 0.78rem;
 	}
 
 	.sa-theme-toggle {

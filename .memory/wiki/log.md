@@ -1,3 +1,10 @@
+# نسخهٔ `2.45.0` قالب فرزند: بازطراحی صفحهٔ نخست (`/`)، پالایش نقشهٔ تعاملی (`/dashboard/`)، رفع فیلتر زمانی «ترین‌ها» (`/tarin-ha/`) و درگاه واحد `SESSION-STATE.md` — ۲۰۲۶-۱۲-۰۸
+
+- **صفحهٔ نخست (`front-page.php`, `inc/home-sections.php`, `inc/design-2026.php`, `inc/schema.php`, `data/attractions.php`, `assets/css/child.css`, `assets/css/sa-2026.css`):** افزودن قاب بصری هیرو (`fetchpriority="high"`) و گسترش ایندکس جست‌وجوی آنی به راهنماهای سفر؛ چیدمان ۶ نماد میراث جهانی از ۶ استان متمایز در صدر `data/attractions.php`؛ افزودن کاوشگر ۵پهنه‌ای ۳۱ استان (`sa_home_province_regions()`) و ویترین ۴ راهنمای سفر (`sa_home_featured_guides()`) با کاور WebP؛ اصلاح پیوند مقالات اخیر به `/city/` و افزودن نود `CollectionPage` (`hasPart`) در JSON-LD.
+- **نقشهٔ تعاملی (`template-dashboard.php`, `assets/css/dashboard.css`, `assets/js/dashboard.js`):** حذف تکرار لوگو و دکمهٔ بازگشت در حالت قاب‌دار (`body.sa-dash--framed`)، افزودن پیوند متقابل به `/tarin-ha/` و آرشیوهای استان/شهر و حذف پسوندهای انگلیسی زائد در تب‌ها و فهرست‌های کشویی.
+- **ترین‌های سرزمین آریان (`inc/tarin-ha.php`, `template-tarin-ha.php`, `assets/css/tarin-ha.css`, `tests/test-tarin-ha.php`):** افزودن `sa_tarin_ha_resolve_era()` تا هر ۱۳۶ چهره به‌طور قطعی در `pre` یا `post` قرار بگیرند (`pre + post === 136`) و ارتقای هدر ویترینی با ۴ شاخص کلیدی و پیوند مستقیم به `/dashboard/`.
+- **حافظهٔ عملیاتی (`SESSION-STATE.md`, `AGENTS.md`, `.memory/`):** تثبیت `SESSION-STATE.md` به‌عنوان درگاه کانونی شروع نشست برای پرامپت ثابت مالک؛ تولید مقالهٔ جدید فعلاً در نقطهٔ **۳۳۵/۴۸۳** به دستور مالک متوقف است.
+
 # فاز ۳ — پژوهش، نگارش، یکتاسازی و انتشار زندهٔ ۱۵ شهرستان باقی‌ماندهٔ موج `w26` (۲۰/۲۰ زنده → ۳۳۵/۴۸۳) — ۲۰۲۶-۱۲-۰۸
 
 - **ممیزی و پژوهش مستند (`docs/live-site/briefs/*.md`):** ممیزی هر ۲۰ شهرستان موج `w26` نشان داد ۵ شهرستان (`tuyserkan`, `asadabad`, `kahnuj`, `astara`, `rigan`) از پیش زنده و `PASS` هستند، ۵ شهرستان پیش‌نویس خام داشتند و ۱۰ شهرستان فاقد داده بودند. برای هر ۱۵ شهرستان، بریف پژوهشی مستند با URLهای عمیق (صفر منبع ویکی‌پدیا و صفر URL ریشهٔ دامنه) و بررسی اسلاگ‌های مجاز همسایه در `data/counties.php` تدوین شد.

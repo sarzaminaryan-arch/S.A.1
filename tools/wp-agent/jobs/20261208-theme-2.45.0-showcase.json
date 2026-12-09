@@ -1,0 +1,46 @@
+{
+  "note": "انتشار زنده قالب فرزند 2.45.0 (بازطراحی ویترینی صفحه نخست /، پالایش داشبورد قاب‌دار /dashboard/ و رفع فیلتر زمانی /tarin-ha/) همراه پاک‌سازی کش و راستی‌آزمایی سلامت هر سه مسیر.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "theme-update",
+      "version": "2.45.0",
+      "expected_version": "2.45.0",
+      "wait_for_release": 360,
+      "owner_approved_theme_update": true,
+      "allow_without_backup": true,
+      "probe": [
+        "/",
+        "/dashboard/",
+        "/tarin-ha/",
+        "/travel-guide/"
+      ],
+      "rollback_to": "2.44.0"
+    },
+    {
+      "cmd": "cache-purge",
+      "all": true
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/",
+        "/dashboard/",
+        "/tarin-ha/",
+        "/travel-guide/",
+        "/province/isfahan/",
+        "/city/tehran/"
+      ]
+    }
+  ]
+}

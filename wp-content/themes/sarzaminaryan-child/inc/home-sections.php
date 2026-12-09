@@ -188,3 +188,225 @@ function sa_home_updated_label( $post ) {
 
 	return (string) get_the_modified_date( '', $post );
 }
+
+/**
+ * Geographic regional explorer of Iran's 31 provinces (v2.45.0).
+ *
+ * Groups all 31 official provinces (`data/provinces.php`) into 5 intuitive
+ * travel regions so the front page exposes a crawlable, scannable hub with
+ * capital cities and county counts — without duplicating the top marquee.
+ *
+ * @return array<int,array{key:string,title:string,subtitle:string,items:array<int,array{slug:string,name:string,center:string,url:string,counties:int,published:bool}>}>
+ */
+function sa_home_province_regions() {
+	$file = SA_CHILD_DIR . 'data/provinces.php';
+	$raw  = file_exists( $file ) ? include $file : array();
+	if ( ! is_array( $raw ) || ! $raw ) {
+		return array();
+	}
+
+	$by_slug = array();
+	foreach ( $raw as $row ) {
+		if ( ! empty( $row['slug'] ) && ! empty( $row['name'] ) ) {
+			$by_slug[ (string) $row['slug'] ] = array(
+				'slug'   => (string) $row['slug'],
+				'name'   => (string) $row['name'],
+				'center' => isset( $row['center'] ) ? (string) $row['center'] : '',
+			);
+		}
+	}
+
+	$published_urls = array();
+	foreach ( (array) get_posts(
+		array(
+			'post_type'              => 'province',
+			'post_status'            => 'publish',
+			'posts_per_page'         => 40,
+			'no_found_rows'          => true,
+			'update_post_meta_cache' => false,
+			'update_post_term_cache' => false,
+		)
+	) as $post ) {
+		if ( $post instanceof WP_Post && ! empty( $post->post_name ) ) {
+			$published_urls[ (string) $post->post_name ] = (string) get_permalink( $post );
+		}
+	}
+
+	$counties_map = function_exists( 'sa_counties_by_province' ) ? (array) sa_counties_by_province() : array();
+
+	$groups = array(
+		array(
+			'key'      => 'north',
+			'title'    => 'البرز، خزر و شمال',
+			'subtitle' => 'رشته‌کوه البرز، جنگل‌های هیرکانی و پایتخت',
+			'slugs'    => array( 'tehran', 'alborz', 'mazandaran', 'gilan', 'golestan', 'qazvin', 'semnan' ),
+		),
+		array(
+			'key'      => 'northwest',
+			'title'    => 'آذربایجان و شمال‌غرب',
+			'subtitle' => 'کوهستان‌های سبلان و سهند، دریاچه ارومیه و بازارهای کهن',
+			'slugs'    => array( 'east-azerbaijan', 'west-azerbaijan', 'ardabil', 'zanjan' ),
+		),
+		array(
+			'key'      => 'zagros',
+			'title'    => 'زاگرس و غرب ایران',
+			'subtitle' => 'دره‌های بلوط، آبشارها، اورامانات و یادمان‌های باستانی',
+			'slugs'    => array( 'kurdistan', 'kermanshah', 'hamadan', 'lorestan', 'ilam', 'chaharmahal-bakhtiari', 'kohgiluyeh-boyer-ahmad' ),
+		),
+		array(
+			'key'      => 'central',
+			'title'    => 'فلات مرکزی و کویر',
+			'subtitle' => 'معماری خشتی، باغ‌های ایرانی، کاروانسراها و میراث جهانی',
+			'slugs'    => array( 'isfahan', 'fars', 'yazd', 'kerman', 'qom', 'markazi' ),
+		),
+		array(
+			'key'      => 'east-south',
+			'title'    => 'خراسان، خلیج فارس و مکران',
+			'subtitle' => 'خراسان بزرگ، سواحل نیلگون جنوب، جزایر و جلگهٔ خوزستان',
+			'slugs'    => array( 'razavi-khorasan', 'north-khorasan', 'south-khorasan', 'khuzestan', 'bushehr', 'hormozgan', 'sistan-baluchestan' ),
+		),
+	);
+
+	$out = array();
+	foreach ( $groups as $group ) {
+		$items = array();
+		foreach ( $group['slugs'] as $slug ) {
+			if ( ! isset( $by_slug[ $slug ] ) ) {
+				continue;
+			}
+			$meta     = $by_slug[ $slug ];
+			$counties = isset( $counties_map[ $slug ] ) && is_array( $counties_map[ $slug ] ) ? count( $counties_map[ $slug ] ) : 0;
+			$url      = isset( $published_urls[ $slug ] ) ? $published_urls[ $slug ] : '';
+			$items[]  = array(
+				'slug'      => $slug,
+				'name'      => $meta['name'],
+				'center'    => $meta['center'],
+				'url'       => $url,
+				'counties'  => $counties,
+				'published' => '' !== $url,
+			);
+		}
+		if ( $items ) {
+			$out[] = array(
+				'key'      => $group['key'],
+				'title'    => $group['title'],
+				'subtitle' => $group['subtitle'],
+				'items'    => $items,
+			);
+		}
+	}
+
+	return $out;
+}
+
+/**
+ * Featured practical travel & camping guides for the front page (v2.45.0).
+ *
+ * Resolves published `guide` (or pre-migration guide `post`) entries and pairs
+ * them with their bundled WebP cover in `assets/img/guides/<slug>.webp` when no
+ * media-library thumbnail is set, so cards never fall back to a generic banner.
+ *
+ * @param int $limit Max guides to show (default 4).
+ * @return array<int,array{id:int,title:string,url:string,cover:string,label:string,excerpt:string,minutes:int}>
+ */
+function sa_home_featured_guides( $limit = 4 ) {
+	$limit      = max( 1, (int) $limit );
+	$post_types = function_exists( 'sa_guide_has_guides' ) && sa_guide_has_guides() && function_exists( 'sa_guide_type' )
+		? array( sa_guide_type() )
+		: ( function_exists( 'sa_guide_types' ) ? (array) sa_guide_types() : array( 'guide' ) );
+
+	$curated_slugs = array(
+		'camping-essential-checklist',
+		'how-to-choose-camping-tent',
+		'first-aid-kit-checklist',
+		'drinking-water-in-nature',
+		'outdoor-clothing-guide',
+		'sleeping-bag-guide',
+		'how-to-start-campfire',
+		'ankle-sprain-first-aid',
+	);
+
+	$found = array();
+	foreach ( (array) get_posts(
+		array(
+			'post_type'      => $post_types,
+			'post_status'    => 'publish',
+			'post_name__in'  => $curated_slugs,
+			'posts_per_page' => count( $curated_slugs ),
+			'no_found_rows'  => true,
+		)
+	) as $post ) {
+		if ( $post instanceof WP_Post ) {
+			$found[ (string) $post->post_name ] = $post;
+		}
+	}
+
+	$posts = array();
+	foreach ( $curated_slugs as $slug ) {
+		if ( count( $posts ) >= $limit ) {
+			break;
+		}
+		if ( isset( $found[ $slug ] ) ) {
+			$posts[] = $found[ $slug ];
+		}
+	}
+
+	if ( count( $posts ) < $limit ) {
+		$used = array();
+		foreach ( $posts as $p ) {
+			$used[] = (int) $p->ID;
+		}
+		$query_args = array(
+			'post_type'      => $post_types,
+			'post_status'    => 'publish',
+			'posts_per_page' => $limit - count( $posts ),
+			'post__not_in'   => $used,
+			'orderby'        => 'modified',
+			'order'          => 'DESC',
+			'no_found_rows'  => true,
+		);
+		if ( in_array( 'post', $post_types, true ) && ( ! function_exists( 'sa_guide_has_guides' ) || ! sa_guide_has_guides() ) && function_exists( 'sa_guide_category_ids' ) ) {
+			$cats = sa_guide_category_ids();
+			if ( $cats ) {
+				$query_args['category__in'] = $cats;
+			}
+		}
+		foreach ( (array) get_posts( $query_args ) as $extra ) {
+			if ( $extra instanceof WP_Post ) {
+				$posts[] = $extra;
+			}
+		}
+	}
+
+	$out = array();
+	foreach ( $posts as $post ) {
+		$id    = (int) $post->ID;
+		$slug  = (string) $post->post_name;
+		$cover = function_exists( 'get_the_post_thumbnail_url' ) ? (string) get_the_post_thumbnail_url( $id, 'medium_large' ) : '';
+
+		if ( '' === $cover && '' !== $slug && defined( 'SA_CHILD_DIR' ) && defined( 'SA_CHILD_URI' ) ) {
+			$rel = 'assets/img/guides/' . $slug . '.webp';
+			if ( is_readable( SA_CHILD_DIR . $rel ) ) {
+				$cover = SA_CHILD_URI . $rel;
+			}
+		}
+		if ( '' === $cover && function_exists( 'sa_2026_content_image' ) ) {
+			$ci = sa_2026_content_image( $id );
+			if ( ! empty( $ci['url'] ) ) {
+				$cover = (string) $ci['url'];
+			}
+		}
+
+		$out[] = array(
+			'id'      => $id,
+			'title'   => (string) get_the_title( $post ),
+			'url'     => (string) get_permalink( $post ),
+			'cover'   => $cover,
+			'label'   => function_exists( 'sa_guide_post_label' ) ? (string) sa_guide_post_label( $id ) : 'آموزش سفر',
+			'excerpt' => function_exists( 'sa_summary' ) ? (string) sa_summary( $post, 20 ) : '',
+			'minutes' => function_exists( 'sa_guide_reading_time' ) ? (int) sa_guide_reading_time( $id ) : 0,
+		);
+	}
+
+	return $out;
+}

@@ -1,11 +1,16 @@
 # پشتهٔ فنی فعلی سایت (Stack)
 
-> **آخرین راستیآزمایی:** ۲۰۲۶-۱۱-۲۵ (`arena/37309193-s-a-1`، مستقر روی تولید: **`2.24.22`** · سند معماری خوشهای: `v2.24.20` · مدل داده: `1.3`). یادداشت همگامسازی: رکورد ۲۰۲۶-۱۱-۲۴ (`2.24.20` در شاخه / `2.24.19` روی تولید) کهنه است؛ دروازهٔ ۷۰۰ واژه در `2.24.22` مستقر و راستیآزمایی شد (PR `#168` + ریلیز + شغل `20261124-theme-2.24.22-update`). پیش از انتخاب هر کتابخانه، ابزار یا الگوی جدید این فایل را بررسی کن.
+> **آخرین راستی‌آزمایی:** ۲۰۲۶-۱۲-۰۸ (`v2.45.0` در مخزن / در حال استقرار روی تولید · `SA_MODEL_VERSION = 1.3`). پیش از انتخاب هر کتابخانه، ابزار یا الگوی جدید این فایل و `SESSION-STATE.md` را بررسی کن.
 
 ## ۱. هستهٔ وردپرس و قالب‌ها
 - **وردپرس هدف:** Requires at least `6.4`, Tested up to `7.1`, Requires PHP `7.4+`.
 - **قالب والد:** `sarzaminaryan` نسخهٔ `1.1.0` (`wp-content/themes/sarzaminaryan/`) — **ممنوعیت تغییر قطعی** (محافظت‌شده در `.github/workflows/protect.yml`). تمام توسعه فقط در قالب فرزند انجام می‌شود.
-- **قالب فرزند فعال:** `sarzaminaryan-child` نسخهٔ **`2.24.22` روی تولید** (سند معماری و پرامپت خوشهای `v2.24.20`) — شامل صفحهآرایی یکپارچهٔ خوشهای شهرستان و جاذبه، تبصرهٔ ظریف سرشماری رسمی ۱۳۹۵ (`sa_2026_census_note`)، کریدیت ظریف طوسی تصاویر مجوزدار (`.sa-license-credit`)، نقشهٔ تعاملی بدون قفل اسکرول موبایل روی `city` و `attraction`، اندپوینت نگهباندار `POST /sa-agent/v1/post/<id>/publish` (`sa_agent_publish_draft`) و **دروازهٔ ۷۰۰ واژه** (`SA_COUNTY_MIN_INDEX_WORDS` در `inc/helpers.php`: متن `<700` → `noindex, follow` + خروج از سایتمپ، بدون 410/301).
+- **قالب فرزند فعال:** `sarzaminaryan-child` نسخهٔ **`2.45.0`** — شامل:
+  - صفحهٔ نخست هاب سئو و تجربهٔ کاربری (`front-page.php`, `inc/home-sections.php`, `inc/schema.php`): هیرو دوقلو با قاب منظرهٔ ایران و جست‌وجوی فراگیر (استان، شهر، جاذبه و ۶۷ راهنمای سفر)، ۶ گنجینهٔ ملی از ۶ استان متمایز، کاوشگر ۵پهنه‌ای ۳۱ استان، ویترین ۴ راهنمای سفر با کاور WebP، و اسکیمای `CollectionPage` (`hasPart`).
+  - داشبورد و نقشهٔ تعاملی ۲مرحله‌ای قاب‌دار (`template-dashboard.php`, `inc/dashboard.php`, `assets/css/dashboard.css`, `assets/js/dashboard.js`) با دو تم تیره/روشن آنی، `vector-effect: non-scaling-stroke` و حذف تکرار لوگو/بازگشت در حالت `body.sa-dash--framed`.
+  - دانشنامهٔ «ترین‌های سرزمین آریان» (`/tarin-ha/` — `template-tarin-ha.php`, `inc/tarin-ha.php`, `assets/css/tarin-ha.css`, `assets/js/tarin-ha.js`) با ۱۳۶ چهره در ۲۳ استان، فیلتر قطعی دورهٔ زمانی (`sa_tarin_ha_resolve_era`: `pre + post === 136`) و جست‌وجوی آنی فارسی.
+  - بازنشستگی کامل ریچ‌ریزالت منسوخ `FAQPage` مطابق استاندارد می ۲۰۲۶ گوگل (با حفظ نمایش آکاردئونی پرسش‌ها در UI) و مهاجرت کامل ۶۷/۶۷ راهنمای سفر به پست‌تایپ مستقل `guide` (`/travel-guide/<slug>/`).
+  - دروازهٔ ۷۰۰ واژه (`SA_COUNTY_MIN_INDEX_WORDS` در `inc/helpers.php`)، تبصرهٔ سرشماری رسمی ۱۳۹۵ (`sa_2026_census_note`) و کریدیت تصاویر مجوزدار (`.sa-license-credit`).
 - **مدل داده:** `SA_MODEL_VERSION = '1.3'`.
 - **نوع‌های محتوای اختصاصی (CPT) و طبقه‌بندی‌ها (`inc/post-types.php`, `inc/taxonomies.php`, `inc/guide-cpt.php`):**
   - فعال: `province`, `city`, `attraction`, `guide` (`/travel-guide/`), `travel_route`, `local_food`, `souvenir`.

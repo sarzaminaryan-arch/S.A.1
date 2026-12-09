@@ -1,11 +1,16 @@
 <?php
 /**
- * Front page — 2026 design refresh (petrol / ochre palette).
+ * Front page — 2026 design refresh (v2.45.0).
  *
- * Approved mockup: hero with instant search → one combined petrol card (site
- * telemetry + the cyber dashboard entry point) → four exploration pillars →
- * featured provinces → latest updates → about the encyclopedia. The previous
- * landing template is no longer used.
+ * Editorial & discovery architecture:
+ *   1. Split visual hero (panoramic Iran landscape + Persian star motif + instant search)
+ *   2. Interactive Iran Map & Famous People showcase card (clean Persian copy, zero dev jargon)
+ *   3. Four compact exploration pillars (`sa-tiles` + `sa-pillars-note`)
+ *   4. Crawlable 31-province regional explorer (5 geographic regions, capitals & county counts)
+ *   5. Six popular national treasures (`sa-pop-grid`, `sa-card-linked` + `sa-stretched-link`)
+ *   6. Featured practical travel & camping guides (`/travel-guide/` with bundled WebP covers)
+ *   7. Ten recent encyclopedia updates (`sa-recent` pastel cards + proper archive links)
+ *   8. About & crawl-safe citizen contribution (`data-sa-contrib-go`)
  *
  * @package Sarzaminaryan_Child
  */
@@ -22,41 +27,26 @@ if ( function_exists( 'sa_2026_render_legacy' ) && sa_2026_render_legacy( 'front
 get_header();
 
 $sa_stats     = sa_2026_site_stats();
-$sa_provinces = sa_2026_provinces( 8 );
-/*
- * v2.31.0 (دستور مالک): «محبوب‌ترین گنجینه‌های دیدنی ایران» جای «استان‌های شاخص»
- * را می‌گیرد (از v2.38.1 شش مورد؛ پیش‌تر پنج)، و «مقالات اخیر» ده تیتر بدون تصویر است.
- * ترتیب «محبوبیت» از فهرست تحریریهٔ data/attractions.php می‌آید — سایت ابزار
- * آماری ندارد و ساختنِ عدد بازدید ممنوع است (قاعدهٔ «دادهٔ نساخته»).
- */
+$sa_provinces = sa_2026_provinces( 0 );
+$sa_regions   = function_exists( 'sa_home_province_regions' ) ? sa_home_province_regions() : array();
 $sa_popular   = function_exists( 'sa_home_popular_treasures' ) ? sa_home_popular_treasures( 6 ) : array();
+$sa_guides    = function_exists( 'sa_home_featured_guides' ) ? sa_home_featured_guides( 4 ) : array();
 $sa_recent    = function_exists( 'sa_home_recent_articles' ) ? sa_home_recent_articles( 10 ) : array();
-$sa_archive_p = function_exists( 'sa_archive_url' ) ? sa_archive_url( 'province' ) : home_url( '/provinces/' );
-$sa_archive_c = function_exists( 'sa_archive_url' ) ? sa_archive_url( 'city' ) : home_url( '/cities/' );
-$sa_archive_a = function_exists( 'sa_archive_url' ) ? sa_archive_url( 'attraction' ) : home_url( '/attractions/' );
+
+$sa_archive_p = function_exists( 'sa_archive_url' ) ? sa_archive_url( 'province' ) : home_url( '/province/' );
+$sa_archive_c = function_exists( 'sa_archive_url' ) ? sa_archive_url( 'city' ) : home_url( '/city/' );
+$sa_archive_a = function_exists( 'sa_archive_url' ) ? sa_archive_url( 'attraction' ) : home_url( '/attraction/' );
 $sa_guide     = function_exists( 'sa_2026_guide_url' ) ? sa_2026_guide_url() : home_url( '/travel-guide/' );
 $sa_contrib   = sa_2026_contrib_url();
 
-/*
- * Owner 2026-11-22: «داشبورد جامع گردشگری ایران» (the cyber dashboard) used to be
- * reachable from the previous landing page; the 2026 front page dropped it. The
- * dedicated page still ships (template-dashboard.php, self-healed on upgrade), so
- * the home page links to it again — only when the page really exists and is
- * published, never to a guessed URL.
- */
-$sa_dash = function_exists( 'sa_dashboard_page_url' ) ? sa_dashboard_page_url() : '';
-/*
- * v2.34.0: کارت ورودیِ «ترین‌های سرزمین آریان» بالای داشبورد ساخته می‌شد.
- * v2.38.0 (دستور مالک، ۲ دسامبر ۲۰۲۶): آن کادر از صفحهٔ اول حذف شد و «شناسنامهٔ
- * چهره‌ها» فقط به‌صورت یک لینک قرمز زیر دکمهٔ «ورود به داشبورد تعاملی» (جای
- * «یا کاوش در فهرست استان‌ها») می‌آید. نشانی از خودِ برگه می‌آید؛ اگر برگه
- * منتشر نشده باشد، لینک چاپ نمی‌شود.
- */
-$sa_tarin         = function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : '';
-$sa_dash_provinces = function_exists( 'sa_2026_count' ) ? (int) sa_2026_count( 'province' ) : 0;
-$sa_dash_counties  = function_exists( 'sa_counties' ) ? count( (array) sa_counties() ) : 0;
+$sa_dash  = function_exists( 'sa_dashboard_page_url' ) ? sa_dashboard_page_url() : '';
+$sa_tarin = function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : '';
 
-/* Instant-search index: provinces, counties and the newest attractions. */
+$sa_hero_img = defined( 'SA_CHILD_URI' )
+	? SA_CHILD_URI . 'assets/img/home-iran-landscape.jpg'
+	: get_stylesheet_directory_uri() . '/assets/img/home-iran-landscape.jpg';
+
+/* Instant-search index: all 31 provinces, published counties, attractions, and guides. */
 $sa_index = array();
 foreach ( $sa_provinces as $sa_row ) {
 	$sa_index[] = array(
@@ -78,11 +68,11 @@ if ( function_exists( 'sa_counties' ) ) {
 		);
 	}
 }
-foreach ( get_posts(
+foreach ( (array) get_posts(
 	array(
 		'post_type'      => 'attraction',
 		'post_status'    => 'publish',
-		'posts_per_page' => 80,
+		'posts_per_page' => 96,
 		'no_found_rows'  => true,
 	)
 ) as $sa_att ) {
@@ -92,75 +82,116 @@ foreach ( get_posts(
 		'kind'  => 'گنجینه دیدنی‌ها',
 	);
 }
+if ( function_exists( 'sa_guide_types' ) ) {
+	foreach ( (array) get_posts(
+		array(
+			'post_type'      => sa_guide_types(),
+			'post_status'    => 'publish',
+			'posts_per_page' => 68,
+			'no_found_rows'  => true,
+		)
+	) as $sa_gd ) {
+		$sa_index[] = array(
+			'title' => get_the_title( $sa_gd ),
+			'url'   => (string) get_permalink( $sa_gd ),
+			'kind'  => 'آموزش سفر',
+		);
+	}
+}
 ?>
 
 <main id="primary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-14" tabindex="-1">
 
 	<section aria-labelledby="hero-heading" class="w-full">
-		<div class="w-full bg-surface rounded-3xl border border-line p-6 sm:p-8 lg:p-10 shadow-card flex flex-col justify-between space-y-6 relative">
-			<div class="space-y-4">
-				<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ochreSoft text-ochreDark text-xs font-bold border border-ochre/20">
-					<span class="w-2 h-2 rounded-full bg-ochre"></span>
-					<span>راهنمای هوشمند سفر و شناخت ایران</span>
+		<div class="sa-home-hero w-full bg-surface rounded-3xl border border-line p-6 sm:p-8 lg:p-10 shadow-card relative overflow-hidden">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
+				<div class="lg:col-span-7 space-y-5 relative z-10">
+					<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ochreSoft text-ochreDark text-xs font-bold border border-ochre/20">
+						<span class="w-2 h-2 rounded-full bg-ochre" aria-hidden="true"></span>
+						<span>مرجع یکپارچه ایران‌شناسی، جغرافیا و سفر</span>
+					</div>
+
+					<h1 id="hero-heading" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight leading-[1.25]">
+						دانشنامه سفر و شناخت ایران زمین
+					</h1>
+
+					<p class="text-muted text-sm sm:text-base leading-relaxed max-w-2xl">
+						در <strong class="text-ink font-bold">سرزمین آریان</strong>، شناسنامهٔ جغرافیایی ۳۱ استان و ۴۸۳ شهرستان، دیدنی‌های تاریخی و طبیعی، راهنماهای مهارت در طبیعت و روایت میدانی سفر کنار هم گرد آمده‌اند تا هر مسیر را با دادهٔ روشن و مطمئن بشناسید.
+					</p>
+
+					<div class="relative pt-1">
+						<form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" class="relative" data-sa-search-form>
+							<label for="hero-search-input" class="sr-only">جست‌وجوی استان، شهرستان، دیدنی یا راهنمای سفر</label>
+							<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-canvas p-2 rounded-2xl border border-line focus-within:border-petrol focus-within:ring-4 focus-within:ring-petrol/10 transition-all shadow-2xs">
+								<span class="relative flex-1 flex items-center">
+									<svg class="w-5 h-5 text-petrol mr-3 shrink-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/>
+									</svg>
+									<input id="hero-search-input" type="search" name="s" autocomplete="off"
+										placeholder="نام استان، شهرستان، دیدنی یا مهارت سفر (مثلاً: شیراز، تبریز، تخت جمشید، چادر...)"
+										class="w-full bg-transparent px-3 py-2.5 text-sm sm:text-base text-ink placeholder:text-muted/80 focus:outline-none"
+										data-sa-search-input>
+								</span>
+								<button type="submit" class="px-5 py-3 rounded-xl bg-petrol hover:bg-petrolDark text-white text-sm font-bold transition-colors shrink-0 shadow-xs">
+									جست‌وجو در دانشنامه
+								</button>
+							</div>
+						</form>
+					</div>
 				</div>
 
-				<h1 id="hero-heading" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight leading-[1.2]">
-					دانشنامه سفر و شناخت ایران زمین
-				</h1>
-
-				<p class="text-muted text-sm sm:text-base leading-relaxed max-w-2xl">
-					در <strong class="text-ink font-bold">سرزمین آریان</strong>، هر استان، شهرستان و دیدنی با داده‌های دقیق جغرافیایی، اقلیم فصلی، رتبه‌بندی مقصدها و روایت میدانی مسافرها کنار هم آمده تا سفری آگاهانه و ماندگار بسازید.
-				</p>
+				<div class="lg:col-span-5 relative z-10">
+					<figure class="sa-hero-visual m-0 relative rounded-2xl overflow-hidden border border-line bg-sand aspect-[16/10] lg:aspect-[4/3]">
+						<img
+							src="<?php echo esc_url( $sa_hero_img ); ?>"
+							alt="چشم‌انداز طبیعت و کوهستان‌های ایران زمین در سرزمین آریان"
+							width="960"
+							height="720"
+							fetchpriority="high"
+							decoding="async"
+							class="w-full h-full object-cover"
+						>
+						<figcaption class="sa-hero-visual__caption">
+							<span class="sa-hero-visual__badge">ایرانِ چهارفصل</span>
+							<span class="sa-hero-visual__text">از قله‌های البرز و زاگرس تا کویر مرکزی و سواحل خلیج فارس و مکران</span>
+						</figcaption>
+					</figure>
+				</div>
 			</div>
-
-			<div class="space-y-3.5 relative">
-				<form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" class="relative" data-sa-search-form>
-					<label for="hero-search-input" class="sr-only">جست‌وجوی استان، شهرستان، دیدنی یا راهنمای سفر</label>
-					<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-canvas p-2 rounded-2xl border border-line focus-within:border-petrol focus-within:ring-4 focus-within:ring-petrol/10 transition-all">
-						<span class="relative flex-1 flex items-center">
-							<svg class="w-5 h-5 text-petrol mr-3 shrink-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/>
-							</svg>
-							<input id="hero-search-input" type="search" name="s" autocomplete="off"
-								placeholder="نام استان، شهرستان، دیدنی یا موضوع را بنویسید (مثلاً: تبریز، شیراز، کاشان، کویر...)"
-								class="w-full bg-transparent px-3 py-2.5 text-sm sm:text-base text-ink placeholder:text-muted/80 focus:outline-none"
-								data-sa-search-input>
-						</span>
-						<button type="submit" class="px-5 py-3 rounded-xl bg-petrol hover:bg-petrolDark text-white text-sm font-bold transition-colors shrink-0 shadow-xs">
-							جست‌وجو در دانشنامه
-						</button>
-					</div>
-				</form>
-
 		</div>
-
 	</section>
 
 	<section id="dashboard-section" aria-labelledby="dashboard-heading" class="scroll-mt-24">
 		<div class="sa-dashcard bg-petrol text-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-floating relative overflow-hidden grid-pattern">
-			<div class="absolute -left-20 -bottom-24 w-64 h-64 rounded-full bg-white/5 blur-2xl pointer-events-none"></div>
+			<div class="absolute -left-20 -bottom-24 w-64 h-64 rounded-full bg-white/5 blur-2xl pointer-events-none" aria-hidden="true"></div>
 
 			<div class="relative z-10 space-y-6">
 				<div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-4">
 					<div class="flex flex-wrap items-center gap-2">
-						<span class="font-mono text-[11px] sm:text-xs text-amber-200 tracking-wide bg-white/10 px-3 py-1 rounded-lg">SYS.GEO.IRAN // CYBER DASHBOARD</span>
-						<span class="text-[11px] font-bold text-white bg-ochre px-2.5 py-1 rounded-lg">شاخص جامع</span>
-						<span class="text-[11px] font-semibold text-white/85 bg-white/10 px-2.5 py-1 rounded-lg">نقشهٔ تعاملی دومرحله‌ای</span>
+						<span class="text-[11px] font-bold text-white bg-ochre px-2.5 py-1 rounded-lg">اطلس تعاملی ایران</span>
+						<span class="text-[11px] font-semibold text-amber-200 bg-white/10 px-3 py-1 rounded-lg">نقشهٔ دومرحله‌ای استان و شهرستان</span>
+						<span class="text-[11px] font-semibold text-white/85 bg-white/10 px-2.5 py-1 rounded-lg">شناسنامهٔ چهره‌های نامدار</span>
 					</div>
-					<span class="text-[11px] text-white/75">تله‌متری داده‌ها: برخط</span>
+					<span class="text-[11px] text-white/75">پایهٔ آمار جمعیتی: سرشماری رسمی ۱۳۹۵</span>
 				</div>
 
 				<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-					<div class="lg:col-span-7 space-y-3">
-						<span class="text-xs font-semibold text-amber-200 block">نبض داده‌های ایران‌شناسی در سرزمین آریان</span>
-						<h2 id="dashboard-heading" class="text-2xl sm:text-3xl font-extrabold leading-snug">داشبورد جامع گردشگری ایران</h2>
-						<p class="text-sm text-white/80 leading-relaxed">
-							نقشهٔ جامع مقاصد، رتبه‌بندی و تجربه‌های میدانی در یک نگاه: همهٔ استان‌ها و شهرستان‌ها با شناسنامهٔ یکپارچه، اقلیم چهارفصل و پیوند مستقیم به دیدنی‌های شاخص. روی نقشه استان را انتخاب کنید تا شناسنامهٔ کامل و نمودارهایش باز شود، سپس با یک دکمه به نقشهٔ شهرستان‌های همان استان بروید.
+					<div class="lg:col-span-7 space-y-4">
+						<span class="text-xs font-semibold text-amber-200 block">کاوش تصویری و مقایسه‌ای در جغرافیای ایران</span>
+						<h2 id="dashboard-heading" class="text-2xl sm:text-3xl font-extrabold leading-snug">داشبورد جامع گردشگری و نقشهٔ تعاملی ایران</h2>
+						<p class="text-sm text-white/85 leading-relaxed">
+							روی نقشهٔ تعاملی ایران، هر یک از ۳۱ استان را لمس کنید تا شناسنامهٔ کامل، جمعیت، مساحت، تراکم، مرزها و دیدنی‌های شاخص آن باز شود؛ سپس با یک کلیک وارد نقشهٔ تفکیکی شهرستان‌های همان استان شوید. در کنار آن، دانشنامهٔ «ترین‌های سرزمین آریان» نام‌آوران ورزش، هنر و فرهنگ ایران را به تفکیک زادگاه معرفی می‌کند.
 						</p>
-						<ul class="flex flex-wrap items-center gap-2 text-[11px] text-white/85 list-none m-0 p-0">
-							<li class="bg-white/10 border border-white/15 rounded-lg px-2.5 py-1">مرحلهٔ ۱: نقشهٔ ایران ← شناسنامهٔ استان</li>
-							<li class="bg-white/10 border border-white/15 rounded-lg px-2.5 py-1">مرحلهٔ ۲: نقشهٔ شهرستان‌ها ← شناسنامهٔ شهرستان</li>
-						</ul>
+						<div class="sa-dashcard__features">
+							<div class="sa-dashcard__feat">
+								<strong class="sa-dashcard__feat-title">مرحلهٔ ۱ · نقشهٔ ۳۱ استان</strong>
+								<span class="sa-dashcard__feat-sub">طیف رنگی جمعیت، مساحت و تراکم + نمودارهای مقایسه‌ای و خروجی جدول</span>
+							</div>
+							<div class="sa-dashcard__feat">
+								<strong class="sa-dashcard__feat-title">مرحلهٔ ۲ · نقشهٔ ۴۸۳ شهرستان</strong>
+								<span class="sa-dashcard__feat-sub">بزرگ‌نمایی مرز شهرستان‌ها، همسایگان و پیوند مستقیم به پروندهٔ هر شهرستان</span>
+							</div>
+						</div>
 					</div>
 
 					<div class="lg:col-span-5 space-y-4">
@@ -179,29 +210,18 @@ foreach ( get_posts(
 								<span>ورود به داشبورد تعاملی</span>
 								<span aria-hidden="true">←</span>
 							</a>
-								<?php endif; ?>
-								<?php
-								/*
-								 * v2.38.0 (دستور مالک، ۲ دسامبر ۲۰۲۶): «شناسنامهٔ چهره‌ها» به‌جای کادر
-								 * بزرگ، فقط یک لینک قرمز زیر دکمهٔ داشبورد است؛ جای «یا کاوش در فهرست
-								 * استان‌ها» را گرفت (فهرست استان‌ها از کادر «استان‌های ایران» پایین‌تر
-								 * در دسترس است). فقط وقتی برگهٔ «ترین‌ها» واقعاً منتشر باشد.
-								 * v2.38.1 (دستور مالک): مثل دکمهٔ بالایی داخل کادر — کادر سفید، فونت قرمز
-								 * (text-ochre)، سایهٔ عمیقِ سه‌بعدی (قاعدهٔ `.sa-dashcard__tarin` در child.css؛
-								 * کلاس‌های چیدمان همان‌اند که دکمهٔ بالایی دارد).
-								 */
-								if ( '' !== $sa_tarin ) :
-									?>
-									<a href="<?php echo esc_url( $sa_tarin ); ?>" class="sa-dashcard__tarin flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-white text-ochre text-sm font-bold">
-										ترین‌های سرزمین آریان؛ شناسنامهٔ چهره‌ها
-										<span aria-hidden="true">←</span>
-									</a>
-								<?php else : ?>
-									<a href="<?php echo esc_url( $sa_archive_p ); ?>" class="block text-center text-xs font-semibold text-white/85 hover:text-white hover:underline">
-										یا کاوش در فهرست استان‌ها
-									</a>
-								<?php endif; ?>
-							</div>
+						<?php endif; ?>
+						<?php if ( '' !== $sa_tarin ) : ?>
+							<a href="<?php echo esc_url( $sa_tarin ); ?>" class="sa-dashcard__tarin flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-white text-ochre text-sm font-bold">
+								ترین‌های سرزمین آریان؛ شناسنامهٔ چهره‌ها
+								<span aria-hidden="true">←</span>
+							</a>
+						<?php else : ?>
+							<a href="<?php echo esc_url( $sa_archive_p ); ?>" class="block text-center text-xs font-semibold text-white/85 hover:text-white hover:underline">
+								یا کاوش در فهرست استان‌ها
+							</a>
+						<?php endif; ?>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -216,12 +236,6 @@ foreach ( get_posts(
 		</div>
 
 		<?php
-		/*
-		 * v2.32.0 (دستور مالک): چهار کادر جمع‌وجور و مینیمال، هر کدام یک رنگ
-		 * پاستیلی از پالت، به بلندیِ نیمهٔ کادرهای قبلی، و کلِ کادر یک لینک است.
-		 * توضیحاتِ ضروریِ هر مسیر از خودِ کادر بیرون آمد و در کادرِ یادداشتِ
-		 * زیرِ «معماری دانشنامه» آمده تا کادرها تمیز بمانند.
-		 */
 		$sa_pillars = array(
 			array(
 				'title' => 'استان‌های ایران',
@@ -315,30 +329,116 @@ foreach ( get_posts(
 		<?php endif; ?>
 	</section>
 
+	<?php if ( $sa_regions ) : ?>
+	<section id="provinces-explorer" aria-labelledby="provinces-explorer-heading" class="space-y-6 scroll-mt-24">
+		<div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+			<div>
+				<span class="text-xs font-bold text-ochreDark uppercase tracking-wider">اطلس استانی</span>
+				<h2 id="provinces-explorer-heading" class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">کاوش در ۳۱ استان ایران بر پایهٔ پهنه‌های جغرافیایی</h2>
+				<p class="text-sm text-muted mt-1">دسترسی مستقیم به پروندهٔ هر استان، مرکز استان و شمار شهرستان‌های تابعه.</p>
+			</div>
+			<a href="<?php echo esc_url( $sa_archive_p ); ?>" class="text-xs font-bold text-petrol hover:underline shrink-0">فهرست کامل استان‌ها ←</a>
+		</div>
+
+		<div class="sa-regions-grid">
+			<?php foreach ( $sa_regions as $sa_region ) : ?>
+				<div class="sa-region-card sa-reveal">
+					<div class="sa-region-card__head">
+						<h3 class="sa-region-card__title"><?php echo esc_html( $sa_region['title'] ); ?></h3>
+						<p class="sa-region-card__sub"><?php echo esc_html( $sa_region['subtitle'] ); ?></p>
+					</div>
+					<ul class="sa-region-card__list" role="list">
+						<?php foreach ( $sa_region['items'] as $sa_prov_item ) : ?>
+							<li class="sa-region-card__item">
+								<?php if ( ! empty( $sa_prov_item['published'] ) && '' !== $sa_prov_item['url'] ) : ?>
+									<a class="sa-prov-pill" href="<?php echo esc_url( $sa_prov_item['url'] ); ?>">
+										<span class="sa-prov-pill__name"><?php echo esc_html( $sa_prov_item['name'] ); ?></span>
+										<span class="sa-prov-pill__meta">
+											<?php
+											$sa_pmeta = array();
+											if ( '' !== $sa_prov_item['center'] ) {
+												$sa_pmeta[] = $sa_prov_item['center'];
+											}
+											if ( ! empty( $sa_prov_item['counties'] ) ) {
+												$sa_pmeta[] = sa_2026_num( $sa_prov_item['counties'] ) . ' شهرستان';
+											}
+											echo esc_html( implode( ' · ', $sa_pmeta ) );
+											?>
+										</span>
+									</a>
+								<?php else : ?>
+									<span class="sa-prov-pill sa-prov-pill--plain">
+										<span class="sa-prov-pill__name"><?php echo esc_html( $sa_prov_item['name'] ); ?></span>
+										<?php if ( '' !== $sa_prov_item['center'] ) : ?>
+											<span class="sa-prov-pill__meta"><?php echo esc_html( $sa_prov_item['center'] ); ?></span>
+										<?php endif; ?>
+									</span>
+								<?php endif; ?>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+			<?php endforeach; ?>
+		</div>
+	</section>
+	<?php endif; ?>
+
+	<?php if ( $sa_guides ) : ?>
+	<section id="guides-section" aria-labelledby="guides-heading" class="space-y-6 scroll-mt-24">
+		<div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+			<div>
+				<span class="text-xs font-bold text-ochreDark uppercase tracking-wider">آموزش سفر و طبیعت‌گردی</span>
+				<h2 id="guides-heading" class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">راهنماهای کاربردی کمپینگ، ایمنی و مهارت در طبیعت</h2>
+				<p class="text-sm text-muted mt-1">چک‌لیست‌های میدانی، کمک‌های اولیه در کوهستان و اصول اقامت امن در طبیعت.</p>
+			</div>
+			<a href="<?php echo esc_url( $sa_guide ); ?>" class="text-xs font-bold text-petrol hover:underline shrink-0">همهٔ راهنماهای سفر ←</a>
+		</div>
+
+		<div class="sa-guides-rail">
+			<?php foreach ( $sa_guides as $sa_gitem ) : ?>
+				<article class="sa-guide-card sa-reveal">
+					<a class="sa-guide-card__link" href="<?php echo esc_url( $sa_gitem['url'] ); ?>">
+						<?php if ( '' !== $sa_gitem['cover'] ) : ?>
+							<span class="sa-guide-card__media">
+								<img
+									src="<?php echo esc_url( $sa_gitem['cover'] ); ?>"
+									alt="<?php echo esc_attr( $sa_gitem['title'] ); ?>"
+									width="640"
+									height="400"
+									loading="lazy"
+									decoding="async"
+								>
+							</span>
+						<?php endif; ?>
+						<span class="sa-guide-card__body">
+							<span class="sa-guide-card__top">
+								<span class="sa-guide-card__badge"><?php echo esc_html( $sa_gitem['label'] ); ?></span>
+								<?php if ( ! empty( $sa_gitem['minutes'] ) ) : ?>
+									<span class="sa-guide-card__time"><?php echo esc_html( sa_2026_num( $sa_gitem['minutes'] ) . ' دقیقه مطالعه' ); ?></span>
+								<?php endif; ?>
+							</span>
+							<strong class="sa-guide-card__title"><?php echo esc_html( $sa_gitem['title'] ); ?></strong>
+							<?php if ( '' !== $sa_gitem['excerpt'] ) : ?>
+								<span class="sa-guide-card__desc"><?php echo esc_html( $sa_gitem['excerpt'] ); ?></span>
+							<?php endif; ?>
+						</span>
+					</a>
+				</article>
+			<?php endforeach; ?>
+		</div>
+	</section>
+	<?php endif; ?>
+
 	<section id="latest-section" aria-labelledby="latest-heading" class="space-y-5 scroll-mt-24">
 		<div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
 			<div>
 				<span class="text-xs font-bold text-ochreDark uppercase tracking-wider">تازه‌ترین‌ها</span>
 				<h2 id="latest-heading" class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">مقالات اخیر دانشنامه</h2>
-				<?php
-				/*
-				 * v2.38.0 (دستور مالک، ۲ دسامبر ۲۰۲۶): دو یادداشتِ چیدمانِ این بخش از رابط
-				 * حذف شد — توضیحِ «کادرهای هم‌اندازه / دستهٔ قرمز» زیر تیتر و یادداشتِ «ترتیبِ
-				 * به‌روزرسانی» زیر فهرست. این‌ها یادداشتِ طراحی‌اند، نه متن برای خواننده؛
-				 * خودِ ترتیب (modified DESC) و کارت‌ها بی‌تغییر ماند.
-				 */
-				?>
 			</div>
 		</div>
 
 		<?php if ( $sa_recent ) : ?>
 			<?php
-			/*
-			 * v2.32.0 (دستور مالک): ده کادر هم‌اندازه در یک شبکهٔ مرتب — تیتر کوتاه یا
-			 * دوسطری، کادر یکسان می‌ماند (گرید کشیده + عنوان با ارتفاع ثابت و
-			 * line-clamp). زمینهٔ پاستیلیِ شفاف، سایهٔ عمیق، و به‌جای تاریخ، دستهٔ
-			 * مقاله با قرمزِ پالت در گوشهٔ کادر نوشته می‌شود.
-			 */
 			$sa_tone_cycle = array( 'sa-recent--sky', 'sa-recent--rose', 'sa-recent--mint', 'sa-recent--amber' );
 			?>
 			<ul class="sa-recent" role="list">
@@ -364,9 +464,17 @@ foreach ( get_posts(
 				<?php endforeach; ?>
 			</ul>
 
-			<div class="flex flex-col sm:flex-row sm:items-center sm:justify-end gap-2 pt-1">
-				<a href="<?php echo esc_url( $sa_archive_a ); ?>" class="sa-view-all">
+			<div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+				<a href="<?php echo esc_url( $sa_archive_c ); ?>" class="sa-view-all">
 					<span>دیدن همهٔ مقالات</span>
+					<span aria-hidden="true">←</span>
+				</a>
+				<a href="<?php echo esc_url( $sa_archive_a ); ?>" class="sa-view-all sa-view-all--ghost">
+					<span>همهٔ دیدنی‌ها</span>
+					<span aria-hidden="true">←</span>
+				</a>
+				<a href="<?php echo esc_url( $sa_guide ); ?>" class="sa-view-all sa-view-all--ghost">
+					<span>همهٔ راهنماهای سفر</span>
 					<span aria-hidden="true">←</span>
 				</a>
 			</div>
@@ -386,17 +494,17 @@ foreach ( get_posts(
 
 		<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
 			<div class="bg-canvas rounded-2xl border border-line p-5 space-y-2">
-				<h3 class="text-base font-extrabold text-ink">داده‌محور</h3>
-				<p class="text-xs text-slate-600 leading-relaxed">هر عدد با منبع و سال مشخص؛ جمعیت و مساحت تقریبی و با ذکر مبنا.</p>
+				<h3 class="text-base font-extrabold text-ink">داده‌محور و مستند</h3>
+				<p class="text-xs text-slate-600 leading-relaxed">هر عدد با منبع و سال مشخص ثبت می‌شود؛ جمعیت و مساحت با ذکر مبنای سرشماری رسمی می‌آید.</p>
 			</div>
 			<div class="bg-canvas rounded-2xl border border-line p-5 space-y-2">
-				<h3 class="text-base font-extrabold text-ink">تجربهٔ میدانی</h3>
-				<p class="text-xs text-slate-600 leading-relaxed">وضعیت جاده، پارکینگ، آنتن و نکات واقعی که مسافرها گزارش کرده‌اند.</p>
+				<h3 class="text-base font-extrabold text-ink">تجربهٔ میدانی سفر</h3>
+				<p class="text-xs text-slate-600 leading-relaxed">وضعیت جاده، دسترسی، اقامت، بیمارستان و نکته‌های کاربردی که مسافر پیش از حرکت نیاز دارد.</p>
 			</div>
 			<div class="bg-canvas rounded-2xl border border-line p-5 space-y-2">
 				<h3 class="text-base font-extrabold text-ink">مشارکت مردمی</h3>
 				<p class="text-xs text-slate-600 leading-relaxed">
-					تجربه‌تان را در بخش «شهر من» ثبت کنید؛ پس از بررسی تحریریه منتشر می‌شود.
+					تجربه‌تان را در بخش «شهر من» ثبت کنید؛ پس از بررسی تحریریه به پروندهٔ همان شهر افزوده می‌شود.
 					<button type="button" data-sa-contrib-go="<?php echo esc_url( $sa_contrib ); ?>" class="font-bold text-petrol hover:underline block pt-1 bg-transparent border-0 p-0 cursor-pointer">ثبت تجربه ←</button>
 				</p>
 			</div>

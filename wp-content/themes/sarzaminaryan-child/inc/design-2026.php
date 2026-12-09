@@ -499,6 +499,16 @@ function sa_2026_cover_markup( $post_id, $classes = 'w-full h-full object-cover'
 	$found   = ( ! $thumb && function_exists( 'sa_2026_content_image' ) ) ? sa_2026_content_image( $post_id ) : array( 'url' => '' );
 	$url     = $thumb ? $thumb : (string) ( isset( $found['url'] ) ? $found['url'] : '' );
 
+	if ( '' === $url && defined( 'SA_CHILD_DIR' ) && defined( 'SA_CHILD_URI' ) ) {
+		$post_obj = get_post( $post_id );
+		if ( $post_obj instanceof WP_Post && ! empty( $post_obj->post_name ) ) {
+			$guide_rel = 'assets/img/guides/' . $post_obj->post_name . '.webp';
+			if ( is_readable( SA_CHILD_DIR . $guide_rel ) ) {
+				$url = SA_CHILD_URI . $guide_rel;
+			}
+		}
+	}
+
 	if ( $url ) {
 		return '<img src="' . esc_url( $url ) . '" alt="" class="' . esc_attr( $classes ) . '" loading="lazy" decoding="async">';
 	}

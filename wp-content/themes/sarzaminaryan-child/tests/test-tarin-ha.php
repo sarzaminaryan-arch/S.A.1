@@ -153,7 +153,8 @@ sa_th_assert( false !== strpos( $module, "'-city' === substr" ), '12n: `-city` s
 $sa_th_city_pairs = (int) preg_match_all( "/'slug' => '([^']*-city|[^']*-county)'/u", $sa_th_counties, $sa_th_cm );
 sa_th_assert( $sa_th_city_pairs >= 10, '12p: same-name-as-province counties are registered with a suffix (found ' . $sa_th_city_pairs . ')' );
 
-/* 13 — v2.43.0 Vanilla JS live search & dynamic combined filters. */
+/* 13 — v2.43.0+ Vanilla JS live search, deterministic era resolution & dynamic combined filters. */
+sa_th_assert( false !== strpos( $module, 'function sa_tarin_ha_resolve_era' ) && false !== strpos( $module, 'sa_tarin_ha_resolve_era( $person )' ), '13z: every person resolves deterministically to pre or post era so pre + post === total' );
 sa_th_assert( false !== strpos( $module, '/assets/js/tarin-ha.js' ), '13a: dedicated Vanilla JS tarin-ha.js is enqueued on the page' );
 sa_th_assert( false !== strpos( $tpl, 'id="sa-tarin-search"' ) && false !== strpos( $tpl, 'id="sa-tarin-search-clear"' ), '13b: live search input and quick clear button exist' );
 sa_th_assert( false !== strpos( $tpl, 'sa-tarin-filter-row--field' ) && false !== strpos( $tpl, 'data-field=' ), '13c: dynamic field/category filter chips are rendered from dataset' );
