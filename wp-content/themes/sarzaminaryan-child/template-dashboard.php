@@ -31,7 +31,7 @@ if ( ! function_exists( 'sa_dashboard_enabled' ) || ! sa_dashboard_enabled() ) {
 
 $sa_dash_data  = sa_dashboard_dataset();
 $sa_dash_json  = wp_json_encode( $sa_dash_data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP );
-$sa_dash_title = get_the_title() ? get_the_title() : 'داشبورد جامع گردشگری ایران';
+$sa_dash_title = ( function_exists( 'is_page' ) && is_page( 'dashboard' ) && get_the_title() ) ? get_the_title() : 'داشبورد جامع گردشگری ایران';
 $sa_tarin_url  = function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : '';
 
 get_header();

@@ -31,9 +31,11 @@ module.exports = {
     path.join(THEME, 'archive-*.php'),
     path.join(THEME, 'category.php'),
     path.join(THEME, 'template-guide.php'),
+    path.join(THEME, 'template-dashboard.php'),
+    path.join(THEME, 'template-tarin-ha.php'),
     path.join(THEME, 'single.php'),
     path.join(THEME, 'single-*.php'),
-    path.join(THEME, 'template-parts/2026/**/*.php'),
+    path.join(THEME, 'template-parts/**/*.php'),
     path.join(THEME, 'assets/js/sa-2026.js'),
   ],
   theme: {

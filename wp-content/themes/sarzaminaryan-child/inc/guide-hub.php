@@ -227,7 +227,10 @@ function sa_guide_redirect_posts_page() {
 	$req_uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 	$req_path = (string) wp_parse_url( $req_uri, PHP_URL_PATH );
 	$req_path = '/' . trim( $req_path, '/' );
-	if ( '/' === $req_path || '/index.php' === $req_path ) {
+	if ( in_array( $req_path, array( '/', '/index.php', '/dashboard', '/iran-map', '/interactive-map' ), true ) ) {
+		return;
+	}
+	if ( function_exists( 'sa_is_dashboard_request' ) && sa_is_dashboard_request() ) {
 		return;
 	}
 	if ( function_exists( 'get_option' ) && (int) get_option( 'page_for_posts', 0 ) <= 0 ) {
@@ -241,7 +244,7 @@ function sa_guide_redirect_posts_page() {
 	 * page, so this 301 swallowed the submission page before its template ran.
 	 * Such requests are never the old posts page: let them through untouched.
 	 */
-	if ( get_query_var( 'sa_experience_form' ) || get_query_var( 'sa_llms_txt' ) ) {
+	if ( get_query_var( 'sa_experience_form' ) || get_query_var( 'sa_llms_txt' ) || get_query_var( 'sa_iran_map' ) ) {
 		return;
 	}
 	if ( ! apply_filters( 'sa_guide_redirect_posts_page', true ) ) {
@@ -300,9 +303,9 @@ function sa_guide_document_title( $title ) {
 	}
 
 	$search = trim( (string) get_query_var( 's' ) );
-	$name   = 'آموزش سفر';
+	$name   = 'مهارت‌های طبیعت‌گردی، کمپینگ و سفر';
 	if ( '' !== $search ) {
-		$name = 'جست‌وجوی «' . $search . '» در آموزش سفر';
+		$name = 'جست‌وجوی «' . $search . '» در مهارت‌های طبیعت‌گردی و سفر';
 	}
 
 	return $name . ' | ' . get_bloginfo( 'name' );
@@ -452,9 +455,9 @@ function sa_guide_context() {
 	$search   = trim( (string) get_query_var( 's' ) );
 	$current  = '';
 
-	$title = 'آموزش سفر';
-	$lead  = 'راهنماهای کاربردی برای برنامه‌ریزی، کمپینگ ایمن، کمک‌های اولیه و مهارت‌های جاده در ایران؛ نوشته‌شده برای سفر واقعی، نه فهرست کلیشه.';
-	$badge = 'بخش آموزش سفر';
+	$title = 'مهارت‌های طبیعت‌گردی، کمپینگ و سفر';
+	$lead  = 'مرجع مهارت‌های میدانی طبیعت‌گردی، کمپینگ ایمن، کمک‌های اولیه، ناوبری و رانندگی جاده‌ای در ایران؛ نوشته‌شده برای سفر واقعی و شرایط میدانی.';
+	$badge = 'دانشنامه مهارت‌های طبیعت و جاده';
 
 	if ( is_category() ) {
 		$term = get_queried_object();
@@ -462,8 +465,8 @@ function sa_guide_context() {
 			$title   = (string) $term->name;
 			$current = (string) $term->slug;
 			$desc    = trim( wp_strip_all_tags( (string) $term->description ) );
-			$lead    = '' !== $desc ? $desc : 'همهٔ راهنماهای این دسته، با تاریخ به‌روزرسانی و خلاصهٔ کاربردی.';
-			$badge   = 'دستهٔ آموزش سفر';
+			$lead    = '' !== $desc ? $desc : 'همهٔ راهنماها و مهارت‌های کاربردی این دسته، همراه با نکات ایمنی و تاریخ به‌روزرسانی.';
+			$badge   = 'موضوع تخصصی طبیعت و سفر';
 			$found   = (int) $term->count;
 		}
 	}

@@ -65,7 +65,7 @@ if ( '' !== $sa_search ) {
 		<span class="font-mono text-[10px] text-slate-400 bg-canvas border border-line px-2 py-1 rounded-lg shrink-0 hidden sm:inline">SYS.ID // GUIDE-HUB</span>
 	</nav>
 
-	<section class="bg-petrol text-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-floating relative overflow-hidden grid-pattern space-y-5">
+	<section class="sa-3d-hero bg-petrol text-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-floating relative overflow-hidden grid-pattern space-y-5">
 		<div class="absolute -left-20 -bottom-24 w-64 h-64 rounded-full bg-ochre/20 blur-3xl pointer-events-none"></div>
 		<div class="relative z-10 space-y-3 max-w-3xl">
 			<span class="text-xs font-bold text-amber-200 bg-white/10 px-3 py-1 rounded-full inline-block"><?php echo esc_html( $sa_badge ); ?></span>
@@ -100,10 +100,10 @@ if ( '' !== $sa_search ) {
 	</section>
 
 	<?php if ( $sa_topics ) : ?>
-		<section id="guide-topics" aria-labelledby="guide-topics-heading" class="bg-surface rounded-3xl border border-line p-5 sm:p-6 shadow-card space-y-3">
+		<section id="guide-topics" aria-labelledby="guide-topics-heading" class="sa-3d-panel bg-surface rounded-3xl border border-line p-5 sm:p-6 shadow-card space-y-3">
 			<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-				<h2 id="guide-topics-heading" class="text-sm font-extrabold text-ink">موضوع‌های آموزش سفر</h2>
-				<p class="text-xs text-muted">هر موضوع یک پروندهٔ کامل با راهنماهای مرتبط است.</p>
+				<h2 id="guide-topics-heading" class="text-sm font-extrabold text-ink">شاخه‌های تخصصی طبیعت‌گردی، کمپینگ و جاده</h2>
+				<p class="text-xs text-muted">هر شاخه یک پروندهٔ مهارتی با راهنماهای گام‌به‌گام و نکات ایمنی است.</p>
 			</div>
 			<div class="flex flex-wrap items-center gap-2 text-xs">
 				<a href="<?php echo esc_url( $sa_hub ); ?>"
@@ -156,7 +156,7 @@ if ( '' !== $sa_search ) {
 					$sa_excerpt   = function_exists( 'sa_summary' ) ? sa_summary( get_post(), 26 ) : '';
 					$sa_minutes   = function_exists( 'sa_guide_reading_time' ) ? sa_guide_reading_time( $sa_post_id ) : 0;
 					?>
-					<article class="group bg-surface rounded-2xl border border-line overflow-hidden hover:border-petrol hover:shadow-card transition-all flex flex-col">
+					<article class="sa-3d-card group bg-surface rounded-2xl border border-line overflow-hidden hover:border-petrol hover:shadow-card transition-all flex flex-col">
 						<a href="<?php the_permalink(); ?>" class="block aspect-[16/10] overflow-hidden bg-sand" tabindex="-1" aria-hidden="true">
 							<?php
 							echo function_exists( 'sa_2026_cover_markup' )

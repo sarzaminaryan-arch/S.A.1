@@ -90,6 +90,7 @@ $sa_year       = function_exists( 'sa_jalali_year' ) ? sa_jalali_year() : '۱۴�
 						'about'   => 'درباره ما',
 						'contact' => 'تماس با تحریریه',
 						'policy'  => 'سیاست تحریریه',
+						'privacy' => 'حریم خصوصی',
 					);
 					foreach ( $sa_trust_links as $sa_slug => $sa_label ) :
 						$sa_page_url = sa_seeded_page_link( $sa_slug );
@@ -99,7 +100,7 @@ $sa_year       = function_exists( 'sa_jalali_year' ) ? sa_jalali_year() : '۱۴�
 						?>
 						<li><a href="<?php echo esc_url( $sa_page_url ); ?>" class="hover:text-petrol transition-colors"><?php echo esc_html( $sa_label ); ?></a></li>
 					<?php endforeach; ?>
-					<li><button type="button" data-sa-contrib-go="<?php echo esc_url( $sa_contrib ); ?>" class="hover:text-petrol transition-colors bg-transparent border-0 p-0 text-inherit cursor-pointer">ثبت تجربه و مشارکت</button></li>
+					<li><a href="<?php echo esc_url( $sa_contrib ); ?>" class="hover:text-petrol transition-colors">ثبت تجربه و مشارکت</a></li>
 				</ul>
 			</div>
 		</div>

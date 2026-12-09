@@ -42,7 +42,7 @@ foreach ( $sa_th_grouped as $sa_th_cities ) {
 $sa_th_prov_total   = count( $sa_th_grouped );
 $sa_th_county_total = count( $sa_th_counties );
 $sa_th_field_total  = count( $sa_th_fields );
-$sa_th_dash_url     = function_exists( 'sa_dashboard_page_url' ) ? sa_dashboard_page_url() : '';
+$sa_th_dash_url     = function_exists( 'sa_dashboard_nav_url' ) ? sa_dashboard_nav_url() : ( function_exists( 'sa_dashboard_page_url' ) ? sa_dashboard_page_url() : '' );
 
 get_header();
 ?>

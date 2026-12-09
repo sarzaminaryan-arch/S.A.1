@@ -40,9 +40,18 @@ const targets = [
   'inc/template-tags.php',
   'inc/meta-fields.php',
   'archive-guide.php',
+  'archive-province.php',
+  'archive-city.php',
+  'archive-attraction.php',
+  'legacy/archive-province.php',
+  'legacy/archive-city.php',
+  'inc/dashboard.php',
+  'template-dashboard.php',
+  'template-tarin-ha.php',
   'single-guide.php',
   'tests/test-guide-hub.php',
   'tests/test-guide-cpt.php',
+  'tests/test-seo-coord-archive-fixes.php',
 ];
 
 const parser = new engine({ parser: { extractDoc: true }, ast: { withPositions: true } });

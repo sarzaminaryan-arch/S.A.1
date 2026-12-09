@@ -238,6 +238,9 @@ function sa_seo_title() {
 		$desc = get_bloginfo( 'description' );
 		return $desc ? $site . ' | ' . $desc : $site;
 	}
+	if ( function_exists( 'sa_is_dashboard_request' ) && sa_is_dashboard_request() && ! is_singular() ) {
+		return 'داشبورد جامع گردشگری و نقشه تعاملی ایران | ' . $site;
+	}
 	if ( is_singular() ) {
 		$id   = get_queried_object_id();
 		$post = get_queried_object();
@@ -293,7 +296,18 @@ function sa_seo_title() {
 		return ( $blog ? get_the_title( $blog ) : 'وبلاگ' ) . ' | ' . $site;
 	}
 	if ( is_post_type_archive() ) {
-		return post_type_archive_title( '', false ) . ' ایران | ' . $site;
+		$archive_label = trim( (string) post_type_archive_title( '', false ) );
+		if ( is_post_type_archive( 'attraction' ) ) {
+			return 'گنجینه دیدنی‌ها و جاذبه‌های گردشگری ایران | ' . $site;
+		}
+		if ( is_post_type_archive( 'province' ) ) {
+			return 'استان‌های ایران؛ اطلس، شناسنامه و راهنمای سفر | ' . $site;
+		}
+		if ( is_post_type_archive( 'city' ) ) {
+			return 'شهرستان‌های ایران؛ فهرست کامل، جمعیت و راهنمای سفر | ' . $site;
+		}
+		$archive_label = (string) preg_replace( '/ها$/u', 'های', $archive_label );
+		return $archive_label . ' ایران | ' . $site;
 	}
 	if ( is_tax( 'province_tax' ) ) {
 		return 'راهنمای سفر به استان ' . single_term_title( '', false ) . ' | ' . $site;
@@ -564,6 +578,9 @@ function sa_seo_description() {
 		}
 		return get_theme_mod( 'sa_home_description', 'راهنمای کامل سفر به ایران: استان‌ها، شهرها و دیدنی‌های طبیعت ایران با اطلاعات دقیق و به‌روز.' );
 	}
+	if ( function_exists( 'sa_is_dashboard_request' ) && sa_is_dashboard_request() && ! is_singular() ) {
+		return 'داشبورد و نقشهٔ تعاملی ۳۱ استان و ۴۸۳ شهرستان ایران در سرزمین آریان؛ مقایسهٔ جمعیت، مساحت، تراکم، مرزها و جاذبه‌های گردشگری.';
+	}
 	if ( is_singular() ) {
 		$id   = get_queried_object_id();
 		$post = get_queried_object();
@@ -690,6 +707,10 @@ function sa_seo_canonical() {
 	}
 	if ( function_exists( 'sa_experience_is_form_request' ) && sa_experience_is_form_request() ) {
 		return function_exists( 'sa_experience_form_url' ) ? sa_experience_form_url() : home_url( '/city-contrib/' );
+	}
+	if ( function_exists( 'get_query_var' ) && get_query_var( 'sa_iran_map' ) ) {
+		$dash_canon = function_exists( 'sa_dashboard_page_url' ) ? sa_dashboard_page_url() : '';
+		return '' !== $dash_canon ? $dash_canon : home_url( '/dashboard/' );
 	}
 	if ( is_singular() ) {
 		$custom = get_post_meta( get_queried_object_id(), 'sa_canonical_url', true );

@@ -1,0 +1,55 @@
+{
+  "note": "انتشار زنده قالب فرزند 2.46.0 (یکپارچه‌سازی سه‌بعدی ۴ هاب اصلی /province/، /city/، /attraction/، /travel-guide/، منوی همبرگری شیشه‌ای مات، مسیر بدون‌کش /iran-map/ برای مرورگر اپرا و اصلاح سئو آرشیوها) همراه پاک‌سازی کامل کش و راستی‌آزمایی همهٔ مسیرهای کلیدی.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "theme-update",
+      "version": "2.46.0",
+      "expected_version": "2.46.0",
+      "wait_for_release": 360,
+      "owner_approved_theme_update": true,
+      "allow_without_backup": true,
+      "probe": [
+        "/",
+        "/iran-map/",
+        "/dashboard/",
+        "/province/",
+        "/city/",
+        "/attraction/",
+        "/travel-guide/",
+        "/tarin-ha/"
+      ],
+      "rollback_to": "2.45.1"
+    },
+    {
+      "cmd": "cache-purge",
+      "all": true
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/",
+        "/iran-map/",
+        "/dashboard/",
+        "/province/",
+        "/city/",
+        "/attraction/",
+        "/travel-guide/",
+        "/travel-guide/can-cookware-diy/",
+        "/tarin-ha/",
+        "/province/isfahan/",
+        "/city/tehran/"
+      ]
+    }
+  ]
+}
