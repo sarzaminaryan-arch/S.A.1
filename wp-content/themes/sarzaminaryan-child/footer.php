@@ -100,7 +100,7 @@ $sa_year       = function_exists( 'sa_jalali_year' ) ? sa_jalali_year() : '۱۴�
 						?>
 						<li><a href="<?php echo esc_url( $sa_page_url ); ?>" class="hover:text-petrol transition-colors"><?php echo esc_html( $sa_label ); ?></a></li>
 					<?php endforeach; ?>
-					<li><a href="<?php echo esc_url( $sa_contrib ); ?>" class="hover:text-petrol transition-colors">ثبت تجربه و مشارکت</a></li>
+					<li><button type="button" data-sa-contrib-go="<?php echo esc_url( $sa_contrib ); ?>" class="hover:text-petrol transition-colors bg-transparent border-0 p-0 text-inherit cursor-pointer">ثبت تجربه و مشارکت</button></li>
 				</ul>
 			</div>
 		</div>

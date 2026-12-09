@@ -306,14 +306,7 @@ function sa_2026_mobile_nav_groups() {
 		return '';
 	};
 
-	$secondary = array(
-		array(
-			'label'  => 'ثبت تجربه سفر',
-			'url'    => sa_2026_contrib_url(),
-			'key'    => 'contrib',
-			'active' => function_exists( 'get_query_var' ) && (bool) get_query_var( 'sa_experience_form' ),
-		),
-	);
+	$secondary = array();
 
 	$secondary_pages = array(
 		'about'   => array( 'label' => 'درباره سرزمین آریان', 'slugs' => array( 'about' ) ),

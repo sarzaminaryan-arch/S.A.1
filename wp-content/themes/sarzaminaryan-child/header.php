@@ -172,8 +172,8 @@ $sa_cta     = function_exists( 'sa_2026_experience_cta' ) ? sa_2026_experience_c
 					<?php endforeach; ?>
 				</ul>
 
-				<?php if ( ! empty( $sa_mob_nav['secondary'] ) ) : ?>
-					<div class="sa-mobile-glass__footer">
+				<div class="sa-mobile-glass__footer">
+					<?php if ( ! empty( $sa_mob_nav['secondary'] ) ) : ?>
 						<div class="sa-mobile-glass__links">
 							<?php foreach ( (array) $sa_mob_nav['secondary'] as $sa_sec ) : ?>
 								<a href="<?php echo esc_url( $sa_sec['url'] ); ?>"
@@ -182,12 +182,12 @@ $sa_cta     = function_exists( 'sa_2026_experience_cta' ) ? sa_2026_experience_c
 								</a>
 							<?php endforeach; ?>
 						</div>
-						<button type="button" class="sa-mobile-glass__cta" data-sa-open-experience aria-haspopup="dialog">
-							<span><?php echo esc_html( $sa_cta['label'] ); ?></span>
-							<span aria-hidden="true">←</span>
-						</button>
-					</div>
-				<?php endif; ?>
+					<?php endif; ?>
+					<button type="button" class="sa-mobile-glass__cta" data-sa-open-experience aria-haspopup="dialog">
+						<span><?php echo esc_html( $sa_cta['label'] ); ?></span>
+						<span aria-hidden="true">←</span>
+					</button>
+				</div>
 			</nav>
 		</div>
 	</div>
