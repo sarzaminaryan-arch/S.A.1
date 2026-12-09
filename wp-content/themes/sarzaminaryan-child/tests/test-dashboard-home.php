@@ -64,15 +64,40 @@ function get_post_status( $id ) {
 	return isset( $GLOBALS['t']['posts'][ $id ] ) ? $GLOBALS['t']['posts'][ $id ]['status'] : false;
 }
 function get_post( $id ) {
+	if ( is_object( $id ) && isset( $id->ID ) ) {
+		return $id;
+	}
 	if ( ! isset( $GLOBALS['t']['posts'][ $id ] ) ) {
 		return null;
 	}
-	$p = new stdClass();
-	$p->ID         = (int) $id;
-	$p->post_type  = $GLOBALS['t']['posts'][ $id ]['type'];
-	$p->post_name  = $GLOBALS['t']['posts'][ $id ]['slug'];
-	$p->post_status = $GLOBALS['t']['posts'][ $id ]['status'];
+	$p               = new stdClass();
+	$p->ID           = (int) $id;
+	$p->post_type    = $GLOBALS['t']['posts'][ $id ]['type'];
+	$p->post_name    = $GLOBALS['t']['posts'][ $id ]['slug'];
+	$p->post_status  = $GLOBALS['t']['posts'][ $id ]['status'];
+	$p->post_content = isset( $GLOBALS['t']['posts'][ $id ]['content'] ) ? $GLOBALS['t']['posts'][ $id ]['content'] : '';
+	$p->post_excerpt = isset( $GLOBALS['t']['posts'][ $id ]['excerpt'] ) ? $GLOBALS['t']['posts'][ $id ]['excerpt'] : '';
 	return $p;
+}
+function get_post_meta( $id, $key = '', $single = true ) {
+	return isset( $GLOBALS['t']['meta'][ $id ][ $key ] ) ? $GLOBALS['t']['meta'][ $id ][ $key ] : '';
+}
+function has_excerpt( $post = 0 ) {
+	$p = get_post( $post );
+	return $p && '' !== trim( (string) $p->post_excerpt );
+}
+function strip_shortcodes( $content ) { return (string) $content; }
+function wp_strip_all_tags( $text, $remove_breaks = false ) {
+	$text = (string) preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', (string) $text );
+	$text = strip_tags( $text );
+	return $remove_breaks ? trim( (string) preg_replace( '/[\r\n\t ]+/', ' ', $text ) ) : trim( $text );
+}
+function wp_trim_words( $text, $num_words = 55, $more = '…' ) {
+	$words = preg_split( '/\s+/u', trim( (string) $text ), -1, PREG_SPLIT_NO_EMPTY );
+	if ( ! is_array( $words ) || count( $words ) <= $num_words ) {
+		return trim( (string) $text );
+	}
+	return implode( ' ', array_slice( $words, 0, $num_words ) ) . $more;
 }
 function get_page_by_path( $path ) { return 'dashboard' === $path ? $GLOBALS['t']['page_path'] : null; }
 function get_page_template_slug( $id ) { return isset( $GLOBALS['t']['meta'][ $id ]['_wp_page_template'] ) ? $GLOBALS['t']['meta'][ $id ]['_wp_page_template'] : ''; }
@@ -83,10 +108,26 @@ function wp_enqueue_script( $handle ) { $GLOBALS['t']['enqueued'][] = $handle; r
 function wp_dequeue_style( $handle ) { $GLOBALS['t']['dequeued_styles'][] = $handle; return true; }
 function wp_dequeue_script( $handle ) { $GLOBALS['t']['dequeued_scripts'][] = $handle; return true; }
 function update_post_meta( $id, $key, $value ) { $GLOBALS['t']['meta'][ $id ][ $key ] = $value; $GLOBALS['t']['updated'][ 'meta:' . $id . ':' . $key ] = $value; return true; }
-function wp_update_post( $args ) { if ( isset( $args['ID'], $args['post_status'] ) ) { $GLOBALS['t']['posts'][ $args['ID'] ]['status'] = $args['post_status']; } return $args['ID']; }
+function wp_update_post( $args ) {
+	if ( isset( $args['ID'] ) ) {
+		$uid = (int) $args['ID'];
+		if ( isset( $args['post_status'] ) ) {
+			$GLOBALS['t']['posts'][ $uid ]['status'] = $args['post_status'];
+		}
+		if ( array_key_exists( 'post_content', $args ) ) {
+			$GLOBALS['t']['posts'][ $uid ]['content'] = $args['post_content'];
+		}
+		if ( array_key_exists( 'post_excerpt', $args ) ) {
+			$GLOBALS['t']['posts'][ $uid ]['excerpt'] = $args['post_excerpt'];
+		}
+	}
+	return $args['ID'];
+}
 function wp_insert_post( $args ) { $id = 900; $GLOBALS['t']['posts'][ $id ] = array( 'type' => $args['post_type'], 'slug' => $args['post_name'], 'status' => $args['post_status'] ); return $id; }
 function is_wp_error( $thing ) { return false; }
 
+require_once SA_CHILD_DIR . 'inc/entities-config.php';
+require_once SA_CHILD_DIR . 'inc/helpers.php';
 require_once SA_CHILD_DIR . 'inc/dashboard.php';
 require_once SA_CHILD_DIR . 'inc/activation.php';
 
@@ -122,13 +163,23 @@ $url = sa_dashboard_page_url();
 sa_dh_assert( 'https://example.test/dashboard/' === $url, 'url: published dashboard slug resolves even when template meta is lost' );
 
 /* 4) تعمیر هنگام ارتقا: متا + انتشار + اصلاح برگهٔ نوشته‌ها. */
-$GLOBALS['t']['posts'][55] = array( 'type' => 'page', 'slug' => 'dashboard', 'status' => 'draft' );
+$GLOBALS['t']['posts'][55] = array(
+	'type'    => 'page',
+	'slug'    => 'dashboard',
+	'status'  => 'draft',
+	'content' => 'داشبورد تحلیلی ۳۱ استان ایران <style>:root{ --navy-900:#061B3D; --navy-800:#0B2A5E; }</style>',
+	'excerpt' => 'داشبورد تحلیلی ۳۱ استان ایران :root{ --navy-900:#061B3D; --navy-800:#0B2A5E;',
+);
 $GLOBALS['t']['page_path']  = get_post( 55 );
 $GLOBALS['t']['options']['sa_default_pages'] = array( 'blog' => 9, 'dashboard' => 0 );
 $GLOBALS['t']['options']['page_for_posts'] = 55;
+/* v2.46.1: even BEFORE repair runs, sa_summary() must never leak :root{ / --navy- into search cards. */
+$pre_repair_summary = sa_summary( 55, 28 );
+sa_dh_assert( '' !== $pre_repair_summary && false === strpos( $pre_repair_summary, ':root' ) && false === strpos( $pre_repair_summary, '--navy-' ), 'sa_summary: never leaks :root / --navy- CSS on dashboard page' );
 sa_dashboard_repair();
 sa_dh_assert( 'template-dashboard.php' === $GLOBALS['t']['meta'][55]['_wp_page_template'], 'repair: template meta re-bound to the dashboard page' );
 sa_dh_assert( 'publish' === $GLOBALS['t']['posts'][55]['status'], 'repair: dashboard page re-published' );
+sa_dh_assert( false === strpos( (string) $GLOBALS['t']['posts'][55]['content'], ':root' ) && false === strpos( (string) $GLOBALS['t']['posts'][55]['excerpt'], ':root' ), 'repair: legacy CSS purged from dashboard post_content and post_excerpt' );
 sa_dh_assert( 55 === $GLOBALS['t']['options']['sa_default_pages']['dashboard'], 'repair: canonical page id synced to the option' );
 sa_dh_assert( 9 === (int) $GLOBALS['t']['options']['page_for_posts'], 'repair: dashboard is no longer the posts page' );
 

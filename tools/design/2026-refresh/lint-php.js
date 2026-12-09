@@ -49,9 +49,17 @@ const targets = [
   'template-dashboard.php',
   'template-tarin-ha.php',
   'single-guide.php',
+  'search.php',
+  'legacy/search.php',
+  'functions.php',
+  'inc/helpers.php',
+  'inc/setup.php',
+  'inc/activation.php',
+  'template-parts/card-entity.php',
   'tests/test-guide-hub.php',
   'tests/test-guide-cpt.php',
   'tests/test-seo-coord-archive-fixes.php',
+  'tests/test-dashboard-home.php',
 ];
 
 const parser = new engine({ parser: { extractDoc: true }, ast: { withPositions: true } });

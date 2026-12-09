@@ -341,9 +341,9 @@ function sa_get_city_lead( $post_id ) {
 	// Prefer excerpt (lead paragraph in county profile)
 	if ( has_excerpt( $post_id ) ) {
 		$ex = get_the_excerpt( $post_id );
-		$ex = wp_strip_all_tags( strip_shortcodes( $ex ) );
+		$ex = wp_strip_all_tags( strip_shortcodes( $ex ), true );
 		$ex = trim( (string) $ex );
-		if ( '' !== $ex ) {
+		if ( '' !== $ex && ( ! function_exists( 'sa_is_css_leak_text' ) || ! sa_is_css_leak_text( $ex ) ) ) {
 			return $ex;
 		}
 	}
@@ -351,10 +351,14 @@ function sa_get_city_lead( $post_id ) {
 	if ( '' === trim( $content ) ) {
 		return '';
 	}
-	$text = strip_shortcodes( $content );
-	$text = wp_strip_all_tags( $text );
-	$text = html_entity_decode( $text, ENT_QUOTES, 'UTF-8' );
-	$text = trim( preg_replace( '/\s+/u', ' ', $text ) );
+	$content = (string) preg_replace( '@<(style|script|svg)\b[^>]*>.*?</\1>@si', ' ', $content );
+	$text    = strip_shortcodes( $content );
+	$text    = wp_strip_all_tags( $text, true );
+	$text    = html_entity_decode( $text, ENT_QUOTES, 'UTF-8' );
+	$text    = trim( preg_replace( '/\s+/u', ' ', $text ) );
+	if ( function_exists( 'sa_is_css_leak_text' ) && sa_is_css_leak_text( $text ) ) {
+		return '';
+	}
 	return $text;
 }
 
