@@ -10,7 +10,7 @@
 | بخش کاری | پیوند زنده روی سایت | کاتالوگ تحلیلی و عیب‌یابی در مخزن | پوشهٔ پیش‌نویس / منبع داده در مخزن | وضعیت کلان |
 |---|---|---|---|---|
 | **صفحهٔ اصلی و هاب‌ها** | [sarzaminaryan.ir](https://sarzaminaryan.ir/) | [گزارش فرصت‌های سئو و عیب‌یابی](./SEO-DIAGNOSTICS-2026.md) | [`docs/live-site/site-link-graph.md`](../docs/live-site/site-link-graph.md) | فعال |
-| **۱. شهرستان‌ها (`city` CPT)** | [آرشیو شهرستان‌ها](https://sarzaminaryan.ir/city/) | [**کاتالوگ ۴۸۳ شهرستان (موج ۱ تا ۳۴)**](./01-counties.md) | [`tools/wp-agent/replace_src/data/`](../tools/wp-agent/replace_src/data/) · [`docs/live-site/county-articles/`](../docs/live-site/county-articles/INDEX.md) · [`docs/live-site/briefs/`](../docs/live-site/briefs/) | **308** نسخهٔ v3 زنده / **175** باقی‌مانده |
+| **۱. شهرستان‌ها (`city` CPT)** | [آرشیو شهرستان‌ها](https://sarzaminaryan.ir/city/) | [**کاتالوگ ۴۸۳ شهرستان (موج ۱ تا ۳۴)**](./01-counties.md) | [`tools/wp-agent/replace_src/data/`](../tools/wp-agent/replace_src/data/) · [`docs/live-site/county-articles/`](../docs/live-site/county-articles/INDEX.md) · [`docs/live-site/briefs/`](../docs/live-site/briefs/) | **315** نسخهٔ v3 زنده / **168** باقی‌مانده |
 | **۲. استان‌ها (`province` CPT)** | [آرشیو استان‌ها](https://sarzaminaryan.ir/province/) | [**کاتالوگ ۳۱ استان ایران**](./02-provinces.md) | [`docs/live-site/province-articles/`](../docs/live-site/province-articles/INDEX.md) | **31/۳۱** استان منتشرشده |
 | **۳. جاذبه‌های گردشگری (`attraction` CPT)** | [آرشیو جاذبه‌ها](https://sarzaminaryan.ir/attraction/) | [**کاتالوگ جاذبه‌های زنده و پیش‌نویس‌های خوشه‌ای**](./03-attractions.md) | [`docs/live-site/attraction-drafts/`](../docs/live-site/attraction-drafts/) · [`topic_clusters_100.json`](../tools/wp-agent/topic_clusters_100.json) | **94** جاذبهٔ زنده + **61** پیش‌نویس محلی آماده |
 | **۴. آموزش‌های کمپینگ و سفر (`post` / `guide`)** | [هاب راهنماهای سفر](https://sarzaminaryan.ir/travel-guide/) | [**کاتالوگ ۶۷ مقالهٔ کمپینگ و بقا**](./04-camping-guides.md) | [`docs/camping-education/articles/`](../docs/camping-education/articles/) · [`ARTICLE-STANDARD.md`](../docs/camping-education/ARTICLE-STANDARD.md) | **67/۶۷** زنده (4 جفت URL دوگانه در GSC) |
@@ -29,8 +29,8 @@
 | شاخص | مقدار | توضیح عملیاتی |
 |---|---:|---|
 | کل شهرستان‌های هدف (`county-waves.json`) | **483** | در قالب ۳۴ موج استاندارد |
-| شهرستان‌های بازنویسی‌شده و زنده (نسخهٔ منتخب v3) | **308** | موج‌های `w01` تا `w24` کامل + ۱۳ شهر موج `w25` (دسته‌های الف، ب، پ) |
-| شهرستان‌های در صف فوری (`w25` دستهٔ ت) | **7** | `firuzabad`, `esfarayen`, `sardasht`, `qayenat`, `azarshahr`, `astaneh-ashrafiyeh`, `malekan` |
+| شهرستان‌های بازنویسی‌شده و زنده (نسخهٔ منتخب v3) | **315** | موج‌های `w01` تا `w24` کامل + ۱۳ شهر موج `w25` (دسته‌های الف، ب، پ) |
+| شهرستان‌های در صف فوری (`w25` دستهٔ ت) | **0** | `firuzabad`, `esfarayen`, `sardasht`, `qayenat`, `azarshahr`, `astaneh-ashrafiyeh`, `malekan` |
 | شهرستان‌های دارای پیش‌نویس خام در `replace_src` (`w26`–`w34`) | **57** | نیازمند ضدتکرار، بومی‌سازی و عبور از گیت‌ها |
 | شهرستان‌های نیازمند نگارش از صفر (`w26`–`w34`) | **111** | دسته‌های ۵تایی در Linear |
 | استان‌های زنده | **31** | هر ۳۱ استان دارای نسخهٔ مارک‌داون در `docs/live-site/province-articles/` |
