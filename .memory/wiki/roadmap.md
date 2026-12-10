@@ -1,7 +1,7 @@
-# به‌روزرسانی وضعیت — ۲۰۲۶-۱۲-۱۰ (پژوهش موج `w29` در جریان: ۶ از ۲۰ پروندهٔ واحد، ردیف‌های ۳۵ تا ۴۰ شیت)
+# به‌روزرسانی وضعیت — ۲۰۲۶-۱۲-۱۰ (پژوهش موج `w29` در جریان: ۷ از ۲۰ پروندهٔ واحد، ردیف‌های ۳۵ تا ۴۱ شیت)
 
-- **پژوهش موج `w29` (۶ از ۲۰ شهرستان):** پرونده‌های `county-mahallat.txt`، `county-jovein.txt`، `county-ramshir.txt`، `county-hamidiyeh.txt`، `county-masal.txt` و `county-delijan.txt` در ریشهٔ مخزن، سند Google Docs در پوشهٔ اختصاصی و یک ردیف در شیت فهرست. محلات ۱۰ یافته / ۳۹ منبع؛ جوین ۲۲ / ۶۶؛ رامشیر ۱۷ / ۴۸؛ حمیدیه ۲۲ / ۵۸؛ ماسال ۳۳ / ۸۸؛ دلیجان ۲۵ / ۹۶.
-- **۱۴ شهرستان باقی‌مانده:** `bileh-savar`, `kiar`, `bafq`, `eyvan`, `faruj`, `fanuj`, `ardal`, `nimruz`, `abdanan`, `andika`, `shemiranat`, `tarom`, `kaleybar`, `sirik` (ردیف‌های ۴۱ تا ۵۴).
+- **پژوهش موج `w29` (۷ از ۲۰ شهرستان):** پرونده‌های `county-mahallat.txt`، `county-jovein.txt`، `county-ramshir.txt`، `county-hamidiyeh.txt`، `county-masal.txt`، `county-delijan.txt` و `county-bileh-savar.txt` در ریشهٔ مخزن، سند Google Docs در پوشهٔ اختصاصی و یک ردیف در شیت فهرست. محلات ۱۰ یافته / ۳۹ منبع؛ جوین ۲۲ / ۶۶؛ رامشیر ۱۷ / ۴۸؛ حمیدیه ۲۲ / ۵۸؛ ماسال ۳۳ / ۸۸؛ دلیجان ۲۵ / ۹۶؛ بیله‌سوار ۳۳ / ۸۵.
+- **۱۳ شهرستان باقی‌مانده:** `kiar`, `bafq`, `eyvan`, `faruj`, `fanuj`, `ardal`, `nimruz`, `abdanan`, `andika`, `shemiranat`, `tarom`, `kaleybar`, `sirik` (ردیف‌های ۴۲ تا ۵۴).
 - **شمارندهٔ سایت زنده بدون تغییر:** ۳۴۰/۴۸۳ شهرستان منتشرشده؛ `county-waves.json` همچنان `delivered=299` / `remaining=184`.
 - **گام بعد:** ادامهٔ پژوهش موج `w29`؛ سپس تبدیل پرونده‌های پژوهشی به مقالهٔ شهرستان طبق «تمپلیت منتخب شهرستان» (بدون استناد درون‌متنی) و انتشار در دسته‌های ۵تایی پس از تأیید مالک.
 
