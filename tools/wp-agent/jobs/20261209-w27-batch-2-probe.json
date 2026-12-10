@@ -1,0 +1,36 @@
+{
+  "note": "w27 batch-2 cache-purge+probe (batch-2b updates succeeded; cache-purge step had wrong format).",
+  "rollback_on_fail": false,
+  "steps": [
+    {
+      "cmd": "cache-purge",
+      "id": [
+        124,
+        399,
+        299,
+        147,
+        208
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": "https://sarzaminaryan.ir/city/takab/"
+    },
+    {
+      "cmd": "probe",
+      "url": "https://sarzaminaryan.ir/city/divandarreh/"
+    },
+    {
+      "cmd": "probe",
+      "url": "https://sarzaminaryan.ir/city/garmsar/"
+    },
+    {
+      "cmd": "probe",
+      "url": "https://sarzaminaryan.ir/city/germi/"
+    },
+    {
+      "cmd": "probe",
+      "url": "https://sarzaminaryan.ir/city/ahram/"
+    }
+  ]
+}
