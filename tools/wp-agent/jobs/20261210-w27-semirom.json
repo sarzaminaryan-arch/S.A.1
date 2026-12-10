@@ -1,0 +1,38 @@
+{
+  "note": "موج ۲۷ — سمیرم (اصفهان): جایگزینی استاب زنده با تمپلیت منتخب ۲۰۲۶، متای کامل، منابع مستند و پیوند درونی + پاک‌سازی کش و پروب. دستور مالک ۱۹ آذر ۱۴۰۵: انتشار مقالهٔ جامع سمیرم طبق فرمول سایت.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "update",
+      "id": 156,
+      "expected_slug": "semirom",
+      "content_file": "tools/wp-agent/outbox/20261117-replace-semirom/semirom-156.html",
+      "meta_file": "tools/wp-agent/outbox/20261117-replace-semirom/semirom-156.meta.json",
+      "owner_approved_live_edit": true,
+      "reason": "موج w27 (دستور مالک ۱۹ آذر ۱۴۰۵): انتشار مقالهٔ جامع شهرستان سمیرم مطابق تمپلیت منتخب ۲۰۲۶",
+      "excerpt": "راهنمای سفر به شهرستان سمیرم در جنوب اصفهان: آبشار سمیرم، آب‌ملخ و خفر، دامنه‌های دنا، باغ‌های سیب، مسیر دسترسی از شهرضا و نکات اقامت و ایمنی سفر."
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        156
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/semirom/"
+      ]
+    }
+  ]
+}
