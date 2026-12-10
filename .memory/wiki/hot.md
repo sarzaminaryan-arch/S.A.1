@@ -450,3 +450,17 @@
 - **علت نیمه‌ماندن:** هر شهرستان دو سند می‌خواهد و `google_docs` قطع است؛ هر سند باید در ورک‌اسپیس نوشته و با `google_drive.upload_file` آپلود شود.
 - **سایت زنده دست‌نخورده: ۳۴۰/۴۸۳.**
 
+
+# وضعیت فوری — ۲۰۲۶-۱۲-۱۰ (بخش چهارم) — دستهٔ ۳ کامل شد: ۵ از ۵
+
+- **کامل‌شده (دو سند برای هر شهرستان):**
+  - مینودشت `1avDtEzU2Pp0SeOAJlhJnL7Z-oiXQVmTzOVTp5zDKunU` / `1cqST-JLaNpluE0rPgYpBFDMGUOGzrrqYhyQ0qtQI0UQ`
+  - ازنا `1m0YuoLpSUubciAZBykuHmjXBz3AIG0Rep8EFbZy5i-8` / `1o80fllXNN3q7PJX8MLD8w6GmReMcMX7tJq-k8UXuC6c`
+  - زهک `16gXvxr7ZlhVDZD3JoU31MOZua8_QlAOUB0or345mZqc` / `1fboibZK_uc4i5cG5biBcTxu85TO8ybevkX_UTVgdnl4`
+  - سمیرم `185cCuHGoIE49CBwE8dqKXAIoCOUnTU6CQyXrhGN4EPk` / `17hkNpdibeRkv2-IWNcjUglKuVruY6fXOUsrYPadWj4A`
+  - عسلویه `1vByOgp1q6tIPCciP5A_YlvZMu8HHfuP8x5Oc0NUwDZ8` / `18p1W6hsdfveLxrwx8FH52AFLYrSFDIR-pqLab8kHwxA`
+- **Sheets:** `فهرست!A9:J11` نوشته شد؛ ردیف آزاد بعدی **۱۲**؛ ستون I = «تکمیل‌شده — سند جایگزین».
+- **تصحیح مهم:** `google_docs` سال است (آزمون `get_document_text` روی سند تکاب در ۲۰۲۶-۱۲-۱۰). برچسب «Docs قطع است» را دیگر تکرار نکن؛ فقط خواندن سند بزرگ وسط‌بریده می‌آید → از `find_text` / `fields` استفاده کن.
+- **کار بعدی (اولویت ۱):** ادغام بخش ۱۰ در ۷ سند اصلی با `google_docs.append_text` (تکاب `1V_8PH0u7lXpvZZTIQkVNjf66rXuoC2djp6pJXN3gje0`، دیواندره `1W2_-WgrCYHh643Lyl9pyEk4GWuPu_IIfLdoLPTwCG0A`، گرمسار `1NanG0zGsJUNULs3VdKdE8J94vTbVxKOHRI2O7oQ4ugY`، گرمی `1bq6siIl7QGa_LQ10qmtGUM25wkrVmsfu8fK5PPN56Kc`، تنگستان `1PVy6qZpgrCBTwQ0WiF6ChjiySjawRqdQzeH0LJ8iHi4`، مینودشت، ازنا)؛ سندهای جایگزین می‌مانند، فقط لینک ستون J عوض می‌شود.
+- **صف بعدی پژوهش:** دستهٔ ۴ صف `w27`: `zarrin-dasht`, `tabas`, `dargaz`, `kordkuy`, `qir-va-karzin` (پوشه‌ها ساخته نشده).
+- **سایت زنده دست‌نخورده: ۳۴۰/۴۸۳.**
