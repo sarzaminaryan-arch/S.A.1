@@ -1,0 +1,34 @@
+{
+  "note": "موج ۲۷ — دستهٔ ۲ (تکاب، دیواندره، گرمسار، گرمی، تنگستان/اهرم): پاک‌سازی کش و probe زندهٔ ۵ نشانی. انتشار در کار 20261209-w27-batch-2b انجام شد (پشتیبان‌های 7794–7802) ولی cache-purge خالی برگشت و probe اجرا نشد؛ این کار راستی‌آزمایی و بستن نهایی است.",
+  "rollback_on_fail": false,
+  "retry_attempts": 3,
+  "retry_delays": [
+    5,
+    15
+  ],
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "cache-purge",
+      "id": [
+        124,
+        399,
+        299,
+        147,
+        208
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/city/takab/",
+        "/city/divandarreh/",
+        "/city/garmsar/",
+        "/city/germi/",
+        "/city/ahram/"
+      ]
+    }
+  ]
+}
