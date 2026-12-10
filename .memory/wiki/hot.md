@@ -1,3 +1,14 @@
+# انتشار زندهٔ `semirom`/سمیرم (اصفهان) — شمارندهٔ ۳۴۶/۴۸۳ — ۲۰۲۶-۱۲-۱۰
+
+- **دستور مالک:** «این شهرستان سمیرم اصفهتن رو طبق فرمول سایت منتشر کن» + الزام رعایت کامل `AGENTS.md` و ۱۰ تلهٔ ممنوعه و به‌روزرسانی هم‌زمان `.memory/` و `SESSION-STATE.md`. خواندن اجباری انجام شد: `SESSION-STATE.md` → `.memory/wiki/hot.md` → `.memory/wiki/roadmap.md` (+ `AGENTS.md`).
+- **شهرستان:** `semirom` (اصفهان) · `wp_id 156` · backup `7828` · نامک زنده `semirom` · جمعیت ۱۳۹۵ نزدیک به `74,109` · مساحت `5,224` کیلومتر مربع · ارتفاع شهر حدود `2,460` متر · مختصات `31.4142, 51.5694`.
+- **خروجی‌ها:** `tools/wp-agent/replace_src/data/semirom.json` (هفت بخش اجباری + `food`، ۲٬۲۶۳ واژه) · `docs/live-site/briefs/semirom.md` · `tools/wp-agent/outbox/20261117-replace-semirom/` (HTML + متا + summary) · `tools/wp-agent/jobs/20261210-w27-semirom.json`.
+- **گیت‌ها (همه سبز):** `county_page.py` OK · `check_template.py` ۱/۱ `OK` (بدون ویکی‌پدیا، دو دامنهٔ مستقل) · `selected_template_filter.py --outbox` **PASS** (بدون FAIL، فقط NOTE نرم) و همان نتیجه با `--live docs/live-site/registry/live-articles.json` (پیکرهٔ ۶۲۲ رکوردی، بدون هم‌پوشانی ۸واژه‌ای) · `voice_strip --check --slug semirom` = `left_for_hands=0`.
+- **رفع‌های حین گیت:** حذف «در گزارش‌های محلی» و «در گزارش‌های استانی» (استناد درون‌متنی)؛ حذف «لازم است» (جای‌نگهدار)؛ حذف «باید»؛ یکسان‌سازی پیوند `/city/shahreza/` (فقط یک بار در `map`)؛ حذف خط ویکی‌پدیا از `sa_sources` (دامنهٔ ممنوع در فیلتر) و افزودن پاراگراف به `food` + پوشش «سوخت» در `stay`.
+- **انتشار:** PR #424 → merge (`06f54da`) → Build gates روی `main` `48608997021` **success** → `wp-agent` `48609854326` **success** → cache-purge `posts [156]` → probe `/city/semirom/` = **HTTP 200** (`index, follow`، کانونیکال درست). نتیجه: `tools/wp-agent/results/20261210-w27-semirom.json`.
+- **تلهٔ تازه (در `SESSION-STATE.md` §۳ ثبت شد):** اجرای `wp-agent` پیش از سبز شدن گیت `push` روی `main` با شکست «Verify build gates for this exact commit» متوقف می‌شود؛ در آن حالت فایل `results/` ساخته نمی‌شود و همان نام جاب دوباره قابل اجراست.
+- **شمارندهٔ زنده:** **۳۴۶ از ۴۸۳** (`w27` = ۱۱/۲۰؛ ۱۳۷ مانده). **گام بعد:** ۹ شهرستان باقی‌ماندهٔ `w27`، سپس `w28`؛ ارتقای `minudasht` پیش از انتشار.
+
 # ادامهٔ تولید مقالات شهرستان — دستهٔ ۱ موج `w27` منتشر شد (۵/۲۰؛ زنده) — ۲۰۲۶-۱۲-۰۹
 
 - **دستور مالک:** «ادامه نوشتن مقالات شهرستان» + تأیید انتشار («چرا منتشر نکردی...؟») → دستهٔ ۱ اجرا و منتشر شد. شمارندهٔ زنده اکنون **۳۴۰/۴۸۳** است.
