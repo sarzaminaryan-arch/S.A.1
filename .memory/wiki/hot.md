@@ -464,3 +464,10 @@
 - **کار بعدی (اولویت ۱):** ادغام بخش ۱۰ در ۷ سند اصلی با `google_docs.append_text` (تکاب `1V_8PH0u7lXpvZZTIQkVNjf66rXuoC2djp6pJXN3gje0`، دیواندره `1W2_-WgrCYHh643Lyl9pyEk4GWuPu_IIfLdoLPTwCG0A`، گرمسار `1NanG0zGsJUNULs3VdKdE8J94vTbVxKOHRI2O7oQ4ugY`، گرمی `1bq6siIl7QGa_LQ10qmtGUM25wkrVmsfu8fK5PPN56Kc`، تنگستان `1PVy6qZpgrCBTwQ0WiF6ChjiySjawRqdQzeH0LJ8iHi4`، مینودشت، ازنا)؛ سندهای جایگزین می‌مانند، فقط لینک ستون J عوض می‌شود.
 - **صف بعدی پژوهش:** دستهٔ ۴ صف `w27`: `zarrin-dasht`, `tabas`, `dargaz`, `kordkuy`, `qir-va-karzin` (پوشه‌ها ساخته نشده).
 - **سایت زنده دست‌نخورده: ۳۴۰/۴۸۳.**
+
+# وضعیت فوری — ۲۰۲۶-۱۲-۱۰ (بخش پنجم) — ادغام بخش ۱۰: ۲ از ۷
+
+- **انجام‌شده:** تنگستان (`1PVy6qZpgrCBTwQ0WiF6ChjiySjawRqdQzeH0LJ8iHi4`) و گرمی (`1bq6siIl7QGa_LQ10qmtGUM25wkrVmsfu8fK5PPN56Kc`) — بخش ۱۰ با `append_text` داخل سند اصلی رفت؛ Sheets `I5:I6`/`J5:J6` به‌روزرسانی شد.
+- **باقی‌مانده (۵):** تکاب `1V_8PH0u7lXpvZZTIQkVNjf66rXuoC2djp6pJXN3gje0` (۲۰.۱ KB)، دیواندره `1W2_-WgrCYHh643Lyl9pyEk4GWuPu_IIfLdoLPTwCG0A` (۲۱.۰)، گرمسار `1NanG0zGsJUNULs3VdKdE8J94vTbVxKOHRI2O7oQ4ugY` (۱۳.۰)، مینودشت `1avDtEzU2Pp0SeOAJlhJnL7Z-oiXQVmTzOVTp5zDKunU` (۲۱.۵)، ازنا `1m0YuoLpSUubciAZBykuHmjXBz3AIG0Rep8EFbZy5i-8` (۱۸.۰).
+- **روش تأییدشده:** `cat welfare-<slug>.txt` → `append_text` با سرآغاز «———————————————————————— / پیوست ادغام‌شده — بخش ۱۰ ...» → به‌روزرسانی `I`/`J` همان ردیف.
+- **سایت زنده: ۳۴۰/۴۸۳.**
