@@ -495,3 +495,10 @@
 - **باقی‌ماندهٔ دستهٔ ۴ (۳):** `dargaz` (خراسان رضوی)، `kordkuy` (گلستان)، `qir-va-karzin` (فارس). ردیف آزاد Sheets: **۱۴**.
 - **سپس:** ۵ شهرستان `w27` بدون پرونده (`khalkhal`, `khormoj`, `ramian`, `sib-va-suran`, `kavar`) و پس از آن موج‌های `w28`–`w34` (۱۲۸ شهرستان).
 - **سایت زنده: ۳۴۰/۴۸۳.**
+
+# وضعیت فوری — ۲۰۲۶-۱۲-۱۰ (بخش نهم) — دستهٔ ۴: ۳ از ۵ (زرین‌دشت + طبس + درگز)
+
+- درگز: پوشه `1x1xCcoIHe2fUepEFxwU9G9375AoIpyL2` / سند `1xr5iPkICvglFm9mqaXSMY_5web5OoMpzLbGEZDNXG0o` / Sheets ردیف ۱۴ / فایل `county-dargaz.txt`.
+- **باقی‌ماندهٔ دستهٔ ۴ (۲):** `kordkuy` (گلستان)، `qir-va-karzin` (فارس). ردیف آزاد Sheets: **۱۵**.
+- **سپس:** ۵ شهرستان `w27` بدون پرونده (`khalkhal`, `khormoj`, `ramian`, `sib-va-suran`, `kavar`)؛ بعد موج‌های `w28`–`w34` (۱۲۸ شهرستان).
+- **سایت زنده: ۳۴۰/۴۸۳.**
