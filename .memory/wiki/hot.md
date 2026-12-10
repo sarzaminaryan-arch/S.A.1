@@ -439,3 +439,14 @@
 - **باز مانده:** تأیید مالک دربارهٔ نامک `ahram`↔تنگستان؛ سپس دستهٔ ۳ (`minudasht`, `azna`, `zehak`, `semirom`, `asaluyeh`) با همان دو مرحله.
 - **هیچ تغییری روی سایت زنده انجام نشد.** شمارندهٔ زنده: **۳۴۰/۴۸۳**.
 
+# وضعیت فوری — ۲۰۲۶-۱۲-۱۰ (بخش سوم) — دستهٔ ۳ شروع شد: ۲ از ۵ شهرستان کامل
+
+- **تأیید مالک:** `ahram` = تنگستان (اهرم مرکز). Sheets: ستون «وضعیت بخش ۱۰» پنج شهرستان قبل = **«تکمیل‌شده — سند جایگزین»**.
+- **پرامپت مرجع نشست بعد:** `docs/research/PROMPT-county-research-v2.md` (نسخهٔ ۲، شامل بخش ۱۰ و تله‌های کانکتور).
+- **کامل‌شده در این دور (۲/۵):**
+  - مینودشت — اطلاعات `1avDtEzU2Pp0SeOAJlhJnL7Z-oiXQVmTzOVTp5zDKunU` / بخش ۱۰ `1cqST-JLaNpluE0rPgYpBFDMGUOGzrrqYhyQ0qtQI0UQ` / پوشه `17cp_v8o1qx0fFZKqPOkPU2lhnE8T0jwg`
+  - ازنا — اطلاعات `1m0YuoLpSUubciAZBykuHmjXBz3AIG0Rep8EFbZy5i-8` / بخش ۱۰ `1o80fllXNN3q7PJX8MLD8w6GmReMcMX7tJq-k8UXuC6c` / پوشه `1G7NejSM-r6kab_cxkQ5tT1NBgIBCLc9M`
+- **باقی‌ماندهٔ دستهٔ ۳ (پوشه ساخته شده، سند ندارد):** زهک `1BFhaAzBbg3T_XN2osrqX7L89RQsen4kL`، سمیرم `1DjGjmkELyHOLarKcHhzJoGxPA0Oybyo8`، عسلویه `1GJwkP5I3pldv1BVdgIZBFj4yoM8GZ--j`.
+- **علت نیمه‌ماندن:** هر شهرستان دو سند می‌خواهد و `google_docs` قطع است؛ هر سند باید در ورک‌اسپیس نوشته و با `google_drive.upload_file` آپلود شود.
+- **سایت زنده دست‌نخورده: ۳۴۰/۴۸۳.**
+
