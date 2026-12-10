@@ -1,3 +1,10 @@
+# به‌روزرسانی وضعیت — ۲۰۲۶-۱۲-۱۰ (پژوهش موج `w29` در جریان: ۳ از ۲۰ پروندهٔ واحد، ردیف‌های ۳۵ تا ۳۷ شیت)
+
+- **پژوهش موج `w29` (۳ از ۲۰ شهرستان):** پرونده‌های `county-mahallat.txt`، `county-jovein.txt` و `county-ramshir.txt` در ریشهٔ مخزن، سند Google Docs در پوشهٔ اختصاصی و یک ردیف در شیت فهرست. محلات ۱۰ یافته / ۳۹ منبع؛ جوین ۲۲ / ۶۶؛ رامشیر ۱۷ / ۴۸.
+- **۱۷ شهرستان باقی‌مانده:** `hamidiyeh`, `masal`, `delijan`, `bileh-savar`, `kiar`, `bafq`, `eyvan`, `faruj`, `fanuj`, `ardal`, `nimruz`, `abdanan`, `andika`, `shemiranat`, `tarom`, `kaleybar`, `sirik` (ردیف‌های ۳۸ تا ۵۴).
+- **شمارندهٔ سایت زنده بدون تغییر:** ۳۴۰/۴۸۳ شهرستان منتشرشده؛ `county-waves.json` همچنان `delivered=299` / `remaining=184`.
+- **گام بعد:** ادامهٔ پژوهش موج `w29`؛ سپس تبدیل پرونده‌های پژوهشی به مقالهٔ شهرستان طبق «تمپلیت منتخب شهرستان» (بدون استناد درون‌متنی) و انتشار در دسته‌های ۵تایی پس از تأیید مالک.
+
 # به‌روزرسانی وضعیت — ۲۰۲۶-۱۲-۱۰ (پژوهش موج `w28` کامل شد: ۲۰ پروندهٔ واحد، ۲۰ سند Drive، ردیف‌های ۱۵ تا ۳۴ شیت)
 
 - **پژوهش موج `w28` (۲۰ شهرستان) کامل شد:** پرونده‌های `county-<slug>.txt` در ریشهٔ مخزن، سند Google Docs در پوشهٔ اختصاصی هر شهرستان و یک ردیف در شیت فهرست. شهرستان‌ها: `ajabshir`, `sahneh`, `mehrestan`, `jam`, `estahban`, `gomishan`, `kharadere`, `dehloran`, `gotvand`, `dehgolan`, `hirmand`, `zarandieh`, `galikash`, `jolfa`, `qasr-e-qand`, `maraveh-tappeh`, `namin`, `deyr`, `chardavol`, `showt`.
