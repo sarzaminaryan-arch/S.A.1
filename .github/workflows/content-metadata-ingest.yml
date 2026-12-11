@@ -69,7 +69,7 @@ jobs:
         run: |
           set -uo pipefail
           python3 tools/content-metadata/analyze_links.py \
-            --from-file /tmp/IR_posts.csv --check --workers 8 --report /tmp/links-report.json \
+            --from-file /tmp/IR_posts.csv --check --all-links --workers 8 --report /tmp/links-report.json \
             2>&1 | tee -a tools/content-metadata/runs/ingest-last.log
 
       - name: Duplicate content check (word 4-shingles + Jaccard)
