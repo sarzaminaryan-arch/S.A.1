@@ -46,9 +46,9 @@ final class SA_Content_Metadata {
 		add_action( 'rest_api_init', array( __CLASS__, 'register_routes' ) );
 	}
 
-	/** @param string $layer شناسهٔ لایه. @return bool */
+	/** @param string $layer شناسهٔ لایه (بی‌توجه به بزرگی/کوچکی حرف). @return bool */
 	public static function valid_layer( $layer ) {
-		return is_string( $layer ) && array_key_exists( $layer, self::LAYERS );
+		return is_string( $layer ) && array_key_exists( strtoupper( $layer ), self::LAYERS );
 	}
 
 	/** @param string $layer شناسهٔ خام. @return string شناسهٔ بزرگ‌حرف (L0..L5). */

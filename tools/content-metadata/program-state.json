@@ -53,7 +53,10 @@
       "POST /apply",
       "POST /revert",
       "GET /verify"
-    ]
+    ],
+    "release_workflow": ".github/workflows/release-content-metadata-plugin.yml",
+    "build_script": "tools/build-content-metadata-plugin.py",
+    "release_tag_pattern": "content-metadata-v<version>"
   },
   "limits": {
     "wp_rest_per_page": 100,
