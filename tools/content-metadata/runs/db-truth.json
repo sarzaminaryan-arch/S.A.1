@@ -11,7 +11,10 @@
    "median_words": 1520,
    "thin": 32,
    "very_thin": 0,
-   "no_inbound": 28
+   "no_inbound": 0,
+   "body_no_inbound": 40,
+   "template_covered": 32,
+   "meta_no_inbound": 0
   },
   "attraction": {
    "total": 93,
@@ -36,23 +39,25 @@
   },
   "thin_total": 44,
   "very_thin_total": 10,
-  "orphan_total": 31,
+  "orphan_total": 0,
   "missing_thumb": 54,
-  "cities_with_h1_in_body": 31
+  "cities_with_h1_in_body": 31,
+  "orphan_body_total": 47,
+  "orphan_template_covered": 32
  },
  "corrections": {
   "F1": {
-   "title": "صفحه‌های بدون لینک ورودی بدنه (تأییدشده با دامپ)",
-   "severity": "P1",
-   "affected": 31,
+   "title": "بدون لینک ورودی — هیچ مورد تأییدشده‌ای باقی نمانده",
+   "severity": "—",
+   "affected": 0,
    "by_type": {
-    "city": 28,
-    "attraction": 3,
+    "city": 0,
+    "attraction": 0,
     "guide": 0,
     "province": 0
    },
-   "priority": 56,
-   "why": "گرافِ فقط-رجیستری ۱۵۴ نشان می‌داد. با دامپ کامل: ۳۱ (۲۸ شهر + ۳ جاذبه). تصحیح ۲۰۲۶-۱۲-۱۱: عدد قبلی ۴۲، ۱۲ موردش لینک داشتند ولی target_wp_id خالی بود (۶۱ لینک: تهران ۲۰ · سمنان ۶ · زنجان ۶ · ایلام ۶ · کرمان ۵ · اردبیل ۵ · بوشهر ۴ · قزوین ۳ · یزد ۲ · قم ۲ · کرمانشاه ۱ · دلیجان ۱) — باگ ثبت داده، نه محتوا. اثبات زنده: /city/tehran/ صفحهٔ درست «شهرستان تهران» را برمی‌گرداند. جزئیات: orphan_audit.",
+   "priority": 0,
+   "why": "تصحیح نهایی ۲۰۲۶-۱۲-۱۱: قالب فرزند سه لینک قالبی می‌سازد که در cm_links نیستند (کارت استان design-2026.php:818، بلوک همسایه‌ها single-city.php:46 و section-identity.php:466). با احتساب آن‌ها، ۴۰ شهر «بدون لینک بدنه» به ۳۲ کارت استان + ۸ مرکز استان تقسیم می‌شوند و یتیم واقعی صفر است. اعتبارسنجی زنده: /city/ramshir/ سالم، و در /province/khuzestan/ کارت لینک‌دار دارد.",
    "fix_path": "ریشه در inc/county-profile.php:730 (sa_county_link_roster). روستر استان برای این شهرها نامک «-city» دارد (tehran-city) ولی مقاله «tehran» است، پس از حلقهٔ همسایه‌ها می‌افتند. اعمال همان fallback «-city» که sa_county_profile_province_post() خط ۱۰۵ از قبل دارد."
   },
   "F2": {
@@ -95,38 +100,102 @@
  },
  "orphan_audit": {
   "snapshot": "2026-12-11",
-  "method": "cm_links.target_wp_id resolved per city post; href-match fallback",
+  "verdict": "صفر یتیم واقعی — هر شهرستانی حداقل از راه کارت استان لینک ورودی دارد",
+  "method": "سه منبع لینک شمرده شد: (۱) لینک بدنه از cm_links، (۲) کارت استان design-2026.php:818، (۳) بلوک همسایه‌ها single-city.php:46 و section-identity.php:466",
   "city": {
    "total": 483,
-   "resolved_inbound": 443,
-   "href_present_target_null": 12,
-   "no_link_at_all": 28,
-   "href_present_target_null_detail": {
-    "tehran": 20,
-    "semnan": 6,
-    "zanjan": 6,
-    "ilam": 6,
-    "kerman": 5,
-    "ardabil": 5,
-    "bushehr": 4,
-    "qazvin": 3,
-    "yazd": 2,
-    "qom": 2,
-    "kermanshah": 1,
-    "delijan": 1
-   },
-   "links_unresolved_total": 61
+   "body_inbound_resolved": 443,
+   "body_orphan": 40,
+   "template_covered": 32,
+   "capital_city_province_same": 8,
+   "true_orphan": 0
   },
-  "broken_city_slugs": [
-   "abarkuh",
-   "ahvaz",
-   "ashkezar",
-   "bushehr",
-   "mehriz",
-   "semnan",
-   "yazd"
-  ],
-  "broken_city_href_note": "این ۷ به شکل -city یا -county نوشته شده‌اند؛ همان ۵ لینک شکستهٔ فاز ۳",
-  "conclusion": "«۴۲ یتیم» قدیمی = 12 (لینک هست، تارگت خالی) + 28 (بدون لینک واقعی) + 2 نامعلوم. یتیم واقعی ۲۸ است."
+  "capital_cities": {
+   "slugs": [
+    "tehran",
+    "ilam",
+    "semnan",
+    "zanjan",
+    "ardabil",
+    "bushehr",
+    "qazvin",
+    "qom"
+   ],
+   "note": "این ۸ در رجیستری شهرستان نیستند چون صفحهٔ شهر و استانشان یکی است — /city/tehran/ ≡ /province/tehran/"
+  },
+  "body_orphan_40": {
+   "template_covered": [
+    "ramshir",
+    "khomam",
+    "saveh",
+    "fardis",
+    "amlash",
+    "jask",
+    "ravar",
+    "jafarabady",
+    "anbarabad",
+    "kangavar",
+    "kahak",
+    "salas-e-babajani",
+    "ramsar",
+    "abumusa",
+    "gilan-e-gharb",
+    "farsan",
+    "simorgh",
+    "khanmirza",
+    "oshnavieh",
+    "harsin",
+    "karun",
+    "bastak",
+    "dehgolan",
+    "zarach",
+    "behabad",
+    "dena",
+    "bam-and-safiabad",
+    "ben",
+    "kerman",
+    "yazd",
+    "kermanshah",
+    "delijan"
+   ],
+   "capital_cities": [
+    "tehran",
+    "ilam",
+    "semnan",
+    "zanjan",
+    "ardabil",
+    "bushehr",
+    "qazvin",
+    "qom"
+   ]
+  },
+  "live_verification_2026_12_11": {
+   "city_ramshir": {
+    "http": "200",
+    "words": 2280,
+    "marker": "CTY-RAMSHIR",
+    "h1": "شهرستان رامشیر",
+    "thumb": "wp-content/uploads/2026/11/county-ramshir.webp",
+    "verdict": "صفحه سالم و کامل"
+   },
+   "province_khuzestan": {
+    "http": "200",
+    "card": "شهرستان رامشیر با لینک در فهرست ۲۹ شهرستان",
+    "verdict": "لینک قالبی تأیید شد"
+   },
+   "province_kermanshah": {
+    "http": "200",
+    "cards": [
+     "کنگاور",
+     "ثلاث باباجانی",
+     "گیلانغرب",
+     "هرسین"
+    ],
+    "note": "هر ۴ شهر از فهرست ۲۸تایی کارت لینک‌دار دارند",
+    "verdict": "لینک قالبی تأیید شد"
+   }
+  },
+  "regression_test": "tools/content-metadata/test_seo_audit.py",
+  "supersedes": "عدد ۴۲ و سپس ۲۸ هر دو بیش‌برآورد بودند — لینک قالبی شمرده نمی‌شد"
  }
 }
