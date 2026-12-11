@@ -1,0 +1,1328 @@
+{
+  "snapshot_date": "2026-11-11",
+  "records": 622,
+  "kpis": {
+    "word_count_min": 445,
+    "word_count_median": 1519,
+    "word_count_mean": 1503,
+    "word_count_max": 2848,
+    "orphans": 42,
+    "thin": 44,
+    "thin_and_orphan": 0,
+    "dup_h1": 31,
+    "missing_og": 67,
+    "title_too_long": 42,
+    "desc_too_long": 40,
+    "broken_link_hits": 5,
+    "missing_featured_image": 54,
+    "_verified_via": "runs/db-truth.json (Supabase 2026-12-11)",
+    "_registry_only": "اعداد رجیستری در findings[samples] باقی است ولی KPIها تأییدشده‌اند"
+  },
+  "link_graph": {
+    "outbound_min": 1,
+    "outbound_median": 7,
+    "outbound_max": 38,
+    "median_inbound": 8,
+    "unresolved_paths": [
+      {
+        "path": "/city/hamadan/",
+        "hits": null,
+        "status": 404
+      },
+      {
+        "path": "/city/yazd-city/",
+        "hits": null,
+        "status": 404
+      },
+      {
+        "path": "/city/ashkezar-city/",
+        "hits": null,
+        "status": 404
+      },
+      {
+        "path": "/city/mehriz-city/",
+        "hits": null,
+        "status": 404
+      },
+      {
+        "path": "/city/abarkuh-city/",
+        "hits": null,
+        "status": 404
+      }
+    ],
+    "verified_via": "tools/content-metadata/runs/links-report.json",
+    "verified_total_broken_internal": 5,
+    "registry_only_false_positives": false
+  },
+  "findings": [
+    {
+      "id": "F3",
+      "title": "محتوای نازک (زیر ۱٬۰۰۰ واژه) — تأییدشده با دامپ",
+      "severity": "P1",
+      "affected": 44,
+      "very_thin": 10,
+      "by_type": {
+        "attraction": 12,
+        "city": 32,
+        "guide": 0,
+        "province": 0
+      },
+      "why": "رجیستری ۲۵۷ نشان می‌داد. با دامپ کامل: ۴۴. میانهٔ سایت ۱٬۵۱۹ واژه است و ۴۵۱ از ۴۸۳ شهرستان بالای ۱٬۰۰۰ واژه‌اند. فقط ۱۰ صفحه زیر ۶۰۰ واژه‌اند — و هر ۱۰ مورد جاذبه‌های شاخص کشوری‌اند (شاهچراغ ۴۴۵، سی‌وسه‌پل ۴۶۲، پل خواجو ۴۶۶، نقش رستم ۴۷۱، وانک ۴۸۶، باغ ارم ۴۹۴، بیشاپور ۴۹۹، مارگون ۵۱۱، وکیل ۵۲۶، پاسارگاد ۵۳۷).",
+      "fix_path": "اولویت مطلق: بازنویسی همان ۱۰ جاذبه به ۱٬۵۰۰+ واژه از مسیر wp_agent.py update --content-file (post_content در پل ممنوع است). ۳۲ شهرستان ۶۰۰–۹۹۹ واژه‌ای فقط اگر GSC ترافیک نشان دهد.",
+      "priority": 88,
+      "samples": [
+        {
+          "wp_id": 3330,
+          "type": "attraction",
+          "slug": "shah-cheragh",
+          "title": "حرم شاهچراغ",
+          "words": 438,
+          "inbound": 3
+        },
+        {
+          "wp_id": 3331,
+          "type": "attraction",
+          "slug": "khaju-bridge",
+          "title": "پل خواجو",
+          "words": 453,
+          "inbound": 2
+        },
+        {
+          "wp_id": 3118,
+          "type": "attraction",
+          "slug": "si-o-se-pol",
+          "title": "سی‌وسه‌پل",
+          "words": 454,
+          "inbound": 2
+        },
+        {
+          "wp_id": 3134,
+          "type": "attraction",
+          "slug": "naqsh-e-rostam",
+          "title": "نقش رستم",
+          "words": 463,
+          "inbound": 6
+        },
+        {
+          "wp_id": 3332,
+          "type": "attraction",
+          "slug": "vank-cathedral",
+          "title": "کلیسای وانک",
+          "words": 473,
+          "inbound": 4
+        },
+        {
+          "wp_id": 3122,
+          "type": "attraction",
+          "slug": "bishapur",
+          "title": "شهر ساسانی بیشاپور",
+          "words": 487,
+          "inbound": 3
+        },
+        {
+          "wp_id": 3125,
+          "type": "attraction",
+          "slug": "eram-garden",
+          "title": "باغ ارم",
+          "words": 487,
+          "inbound": 6
+        },
+        {
+          "wp_id": 3120,
+          "type": "attraction",
+          "slug": "margoon-falls",
+          "title": "آبشار مارگون",
+          "words": 496,
+          "inbound": 4
+        },
+        {
+          "wp_id": 3128,
+          "type": "attraction",
+          "slug": "vakil-complex",
+          "title": "مجموعه وکیل (بازار، مسجد و حمام)",
+          "words": 515,
+          "inbound": 4
+        },
+        {
+          "wp_id": 3126,
+          "type": "attraction",
+          "slug": "pasargadae",
+          "title": "پاسارگاد",
+          "words": 520,
+          "inbound": 6
+        },
+        {
+          "wp_id": 180,
+          "type": "city",
+          "slug": "harand",
+          "title": "شهرستان هرند",
+          "words": 611,
+          "inbound": 10
+        },
+        {
+          "wp_id": 431,
+          "type": "city",
+          "slug": "kohgiluyeh",
+          "title": "شهرستان کهگیلویه",
+          "words": 612,
+          "inbound": 8
+        },
+        {
+          "wp_id": 510,
+          "type": "city",
+          "slug": "faryab",
+          "title": "شهرستان فاریاب",
+          "words": 624,
+          "inbound": 0
+        },
+        {
+          "wp_id": 179,
+          "type": "city",
+          "slug": "kuhpayeh",
+          "title": "شهرستان کوهپایه",
+          "words": 624,
+          "inbound": 10
+        },
+        {
+          "wp_id": 509,
+          "type": "city",
+          "slug": "rabor",
+          "title": "شهرستان رابر",
+          "words": 624,
+          "inbound": 0
+        },
+        {
+          "wp_id": 507,
+          "type": "city",
+          "slug": "arzuiyeh",
+          "title": "شهرستان ارزوئیه",
+          "words": 625,
+          "inbound": 0
+        },
+        {
+          "wp_id": 508,
+          "type": "city",
+          "slug": "anar",
+          "title": "شهرستان انار",
+          "words": 629,
+          "inbound": 0
+        },
+        {
+          "wp_id": 178,
+          "type": "city",
+          "slug": "buin-miandasht",
+          "title": "شهرستان بوئین میاندشت",
+          "words": 631,
+          "inbound": 10
+        },
+        {
+          "wp_id": 502,
+          "type": "city",
+          "slug": "manujan",
+          "title": "شهرستان منوجان",
+          "words": 631,
+          "inbound": 0
+        },
+        {
+          "wp_id": 499,
+          "type": "city",
+          "slug": "bardsir",
+          "title": "شهرستان بردسیر",
+          "words": 633,
+          "inbound": 0
+        }
+      ]
+    },
+    {
+      "id": "F1",
+      "title": "صفحه‌های بدون لینک ورودی بدنه (تأییدشده با دامپ)",
+      "severity": "P1",
+      "affected": 42,
+      "by_type": {
+        "city": 39,
+        "attraction": 3,
+        "guide": 0,
+        "province": 0
+      },
+      "why": "گرافِ فقط-رجیستری ۱۵۴ نشان می‌داد. با دامپ کامل: ۴۲. علت اختلاف این است که رجیستری لینک‌های قالب‌ساز را نمی‌بیند — سایت چهار هاب کامل دارد (/city/ همهٔ ۴۸۳، /province/، /attraction/ همهٔ ۹۳، /travel-guide/) و single-city.php:714 بلوک همسایه‌ها را رندر می‌کند. ۱۱ مورد از ۳۹ شهرستانِ باقی‌مانده مرکز استان‌اند با ۱٬۶۰۰–۲٬۸۰۰ واژه.",
+      "fix_path": "ریشه در inc/county-profile.php:730 (sa_county_link_roster). روستر استان برای این شهرها نامک «-city» دارد (tehran-city) ولی مقاله «tehran» است، پس از حلقهٔ همسایه‌ها می‌افتند. اعمال همان fallback «-city» که sa_county_profile_province_post() خط ۱۰۵ از قبل دارد.",
+      "priority": 72,
+      "samples": [
+        {
+          "wp_id": 2347,
+          "type": "attraction",
+          "slug": "nozhian-waterfall-khorramabad",
+          "title": "آبشار نوژیان خرم‌آباد",
+          "words": 2019,
+          "inbound": 0
+        },
+        {
+          "wp_id": 2707,
+          "type": "attraction",
+          "slug": "qasem-anvar-shrine",
+          "title": "آرامگاه شاه قاسم انوار",
+          "words": 1304,
+          "inbound": 0
+        },
+        {
+          "wp_id": 2340,
+          "type": "attraction",
+          "slug": "shushtar-historical-hydraulic-system",
+          "title": "سازه‌های آبی تاریخی شوشتر",
+          "words": 2068,
+          "inbound": 0
+        },
+        {
+          "wp_id": 1940,
+          "type": "city",
+          "slug": "abarkuh",
+          "title": "شهرستان ابرکوه",
+          "words": 690,
+          "inbound": 0
+        },
+        {
+          "wp_id": 641,
+          "type": "city",
+          "slug": "abumusa",
+          "title": "شهرستان ابوموسی",
+          "words": 725,
+          "inbound": 0
+        },
+        {
+          "wp_id": 1872,
+          "type": "city",
+          "slug": "aliabad",
+          "title": "شهرستان علی‌آباد کتول",
+          "words": 713,
+          "inbound": 0
+        },
+        {
+          "wp_id": 469,
+          "type": "city",
+          "slug": "amlash",
+          "title": "شهرستان املش",
+          "words": 665,
+          "inbound": 0
+        },
+        {
+          "wp_id": 508,
+          "type": "city",
+          "slug": "anar",
+          "title": "شهرستان انار",
+          "words": 629,
+          "inbound": 0
+        },
+        {
+          "wp_id": 498,
+          "type": "city",
+          "slug": "anbarabad",
+          "title": "شهرستان عنبرآباد",
+          "words": 637,
+          "inbound": 0
+        },
+        {
+          "wp_id": 487,
+          "type": "city",
+          "slug": "aqqala",
+          "title": "شهرستان آق‌قلا",
+          "words": 699,
+          "inbound": 0
+        },
+        {
+          "wp_id": 565,
+          "type": "city",
+          "slug": "arak",
+          "title": "شهرستان اراک",
+          "words": 765,
+          "inbound": 0
+        },
+        {
+          "wp_id": 1938,
+          "type": "city",
+          "slug": "ardakan",
+          "title": "شهرستان اردکان",
+          "words": 679,
+          "inbound": 0
+        },
+        {
+          "wp_id": 235,
+          "type": "city",
+          "slug": "ardal",
+          "title": "شهرستان اردل",
+          "words": 712,
+          "inbound": 0
+        },
+        {
+          "wp_id": 507,
+          "type": "city",
+          "slug": "arzuiyeh",
+          "title": "شهرستان ارزوئیه",
+          "words": 625,
+          "inbound": 0
+        },
+        {
+          "wp_id": 1930,
+          "type": "city",
+          "slug": "asadabad",
+          "title": "شهرستان اسدآباد",
+          "words": 653,
+          "inbound": 0
+        },
+        {
+          "wp_id": 1944,
+          "type": "city",
+          "slug": "ashkezar",
+          "title": "شهرستان اشکذر",
+          "words": 675,
+          "inbound": 0
+        },
+        {
+          "wp_id": 576,
+          "type": "city",
+          "slug": "ashtian",
+          "title": "شهرستان آشتیان",
+          "words": 734,
+          "inbound": 0
+        },
+        {
+          "wp_id": 460,
+          "type": "city",
+          "slug": "astaneh-ye-ashrafiyeh",
+          "title": "شهرستان آستانه اشرفیه",
+          "words": 680,
+          "inbound": 0
+        },
+        {
+          "wp_id": 463,
+          "type": "city",
+          "slug": "astara",
+          "title": "شهرستان آستارا",
+          "words": 682,
+          "inbound": 0
+        },
+        {
+          "wp_id": 444,
+          "type": "city",
+          "slug": "azadshahr",
+          "title": "شهرستان آزادشهر",
+          "words": 702,
+          "inbound": 0
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "title": "sa_seo_title بلندتر از ۶۰ کاراکتر",
+      "severity": "P2",
+      "affected": 42,
+      "why": "گوگل بعد از ~۶۰ کاراکتر می‌بُرد؛ ۲ مورد از ۷۰ هم رد شده‌اند.",
+      "fix_path": "فقط متا — با پل sa-agent کاملاً ایمن و سریع.",
+      "priority": 44,
+      "samples": [
+        {
+          "wp_id": 225,
+          "type": "city",
+          "slug": "shahriar",
+          "title": "شهرستان شهریار",
+          "words": 735,
+          "inbound": 15,
+          "len": 73,
+          "value": "شهرستان شهریار؛ شهرستانی پرجمعیت در غرب استان تهران با پیشینهٔ تازه‌شهرها"
+        },
+        {
+          "wp_id": 135,
+          "type": "city",
+          "slug": "salmas",
+          "title": "شهرستان سلماس",
+          "words": 1057,
+          "inbound": 10,
+          "len": 71,
+          "value": "شهرستان سلماس؛ سرزمین غارهای کهن و قلعه‌های اورارتویی بر راه ارومیه–خوی"
+        },
+        {
+          "wp_id": 217,
+          "type": "city",
+          "slug": "firuzkuh",
+          "title": "شهرستان فیروزکوه",
+          "words": 734,
+          "inbound": 15,
+          "len": 70,
+          "value": "شهرستان فیروزکوه؛ شمال‌شرقی‌ترین شهرستان استان تهران با قلل بلند البرز"
+        },
+        {
+          "wp_id": 218,
+          "type": "city",
+          "slug": "varamin",
+          "title": "شهرستان ورامین",
+          "words": 733,
+          "inbound": 15,
+          "len": 70,
+          "value": "شهرستان ورامین؛ شهرستانی در جنوب‌شرق تهران با پیشینهٔ کشاورزی و تاریخی"
+        },
+        {
+          "wp_id": 563,
+          "type": "province",
+          "slug": "markazi",
+          "title": "استان مرکزی",
+          "words": 5829,
+          "inbound": 13,
+          "len": 70,
+          "value": "استان مرکزی؛ راهنمای جامع سفر به پایتخت صنعتی، اراک، ساوه و ۱۲ شهرستان"
+        },
+        {
+          "wp_id": 139,
+          "type": "city",
+          "slug": "naqadeh",
+          "title": "شهرستان نقده",
+          "words": 1059,
+          "inbound": 10,
+          "len": 67,
+          "value": "شهرستان نقده؛ دشت حاصلخیز سلدوز و باغ‌های سیب در جنوب دریاچه ارومیه"
+        },
+        {
+          "wp_id": 77,
+          "type": "city",
+          "slug": "raz-jargalan",
+          "title": "شهرستان راز و جرگلان",
+          "words": 1037,
+          "inbound": 6,
+          "len": 67,
+          "value": "شهرستان راز و جرگلان؛ راهنمای تاریخ، فرهنگ و جاذبه‌های خراسان شمالی"
+        },
+        {
+          "wp_id": 136,
+          "type": "city",
+          "slug": "shahin-dezh",
+          "title": "شهرستان شاهین‌دژ",
+          "words": 1096,
+          "inbound": 10,
+          "len": 67,
+          "value": "شهرستان شاهین‌دژ؛ دیار زرینه‌رود و مراتع سلیم‌خان در جنوب شرق استان"
+        },
+        {
+          "wp_id": 215,
+          "type": "city",
+          "slug": "shemiranat",
+          "title": "شهرستان شمیرانات",
+          "words": 761,
+          "inbound": 15,
+          "len": 67,
+          "value": "شهرستان شمیرانات؛ شمالی‌ترین شهرستان استان تهران در دامنه‌های البرز"
+        },
+        {
+          "wp_id": 127,
+          "type": "city",
+          "slug": "oshnavieh",
+          "title": "شهرستان اشنویه",
+          "words": 935,
+          "inbound": 9,
+          "len": 66,
+          "value": "شهرستان اشنویه؛ سه‌راهی مرزی ایران، ترکیه و عراق در جنوب غرب استان"
+        },
+        {
+          "wp_id": 626,
+          "type": "province",
+          "slug": "hormozgan",
+          "title": "استان هرمزگان",
+          "words": 5930,
+          "inbound": 14,
+          "len": 66,
+          "value": "استان هرمزگان؛ راهنمای جامع سفر به بندرعباس، قشم، کیش و ۱۳ شهرستان"
+        },
+        {
+          "wp_id": 220,
+          "type": "city",
+          "slug": "baharestan",
+          "title": "شهرستان بهارستان",
+          "words": 737,
+          "inbound": 15,
+          "len": 65,
+          "value": "شهرستان بهارستان؛ شهرستانی کوچک و پرتراکم در جنوب‌غرب استان تهران"
+        },
+        {
+          "wp_id": 430,
+          "type": "city",
+          "slug": "boyer-ahmad",
+          "title": "شهرستان بویراحمد",
+          "words": 674,
+          "inbound": 8,
+          "len": 65,
+          "value": "شهرستان بویراحمد؛ پایتخت استان و دیار ایل بویراحمد — راهنمای کامل"
+        },
+        {
+          "wp_id": 120,
+          "type": "city",
+          "slug": "hurand",
+          "title": "شهرستان هوراند",
+          "words": 1111,
+          "inbound": 10,
+          "len": 65,
+          "value": "شهرستان هوراند؛ تازه‌ترین شهرستان آذربایجان شرقی در دامنهٔ قله‌ها"
+        },
+        {
+          "wp_id": 2877,
+          "type": "post",
+          "slug": "diy-water-container",
+          "title": "ظرف آب در طبیعت؛ کدام ظرف را ببریم و چطور آب را سالم نگه داریم؟",
+          "words": 1487,
+          "inbound": 0,
+          "len": 65,
+          "value": "ظرف آب در طبیعت؛ انتخاب، پرکردن و نگهداری | راهنمای ظرف آب کمپینگ"
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "title": "sa_seo_description بلندتر از ۱۵۵ کاراکتر",
+      "severity": "P2",
+      "affected": 40,
+      "fix_path": "فقط متا — ایمن و سریع.",
+      "priority": 40,
+      "samples": [
+        {
+          "wp_id": 263,
+          "type": "province",
+          "slug": "fars",
+          "title": "استان فارس",
+          "words": 4449,
+          "inbound": 49,
+          "len": 175
+        },
+        {
+          "wp_id": 2890,
+          "type": "post",
+          "slug": "night-wildlife-defense",
+          "title": "حیوانات وحشی در شب؛ کمپ را چطور ایمن نگه داریم؟",
+          "words": 1152,
+          "inbound": 6,
+          "len": 169
+        },
+        {
+          "wp_id": 2875,
+          "type": "post",
+          "slug": "choosing-campsite",
+          "title": "انتخاب محل مناسب کمپ؛ کجا چادر بزنیم تا شب امن بگذرد؟",
+          "words": 1315,
+          "inbound": 21,
+          "len": 168
+        },
+        {
+          "wp_id": 2884,
+          "type": "post",
+          "slug": "international-distress-signals",
+          "title": "سیگنال‌های بین‌المللی اضطراری؛ زبان مشترک کمک‌خواستن",
+          "words": 1003,
+          "inbound": 2,
+          "len": 165
+        },
+        {
+          "wp_id": 2879,
+          "type": "post",
+          "slug": "ground-insulation-sleeping",
+          "title": "عایق‌کاری زمین برای خواب؛ چرا زیر بدن مهم‌تر از روی بدن است؟",
+          "words": 1228,
+          "inbound": 3,
+          "len": 164
+        },
+        {
+          "wp_id": 2908,
+          "type": "post",
+          "slug": "paper-map-reading",
+          "title": "خواندن نقشه کاغذی؛ زبان زمین را بخوانیم",
+          "words": 1016,
+          "inbound": 2,
+          "len": 164
+        },
+        {
+          "wp_id": 2896,
+          "type": "post",
+          "slug": "stray-dog-encounter",
+          "title": "رفتار صحیح با سگ‌های ولگرد؛ در مسیر چه کنیم که گاز نگیرند؟",
+          "words": 1134,
+          "inbound": 0,
+          "len": 164
+        },
+        {
+          "wp_id": 261,
+          "type": "province",
+          "slug": "sistan-baluchestan",
+          "title": "استان سیستان و بلوچستان",
+          "words": 4629,
+          "inbound": 28,
+          "len": 164
+        },
+        {
+          "wp_id": 2906,
+          "type": "post",
+          "slug": "personal-hygiene-outdoor",
+          "title": "بهداشت فردی در طبیعت؛ تمیز و سالم ماندن بدون آسیب به طبیعت",
+          "words": 1085,
+          "inbound": 1,
+          "len": 163
+        },
+        {
+          "wp_id": 2902,
+          "type": "post",
+          "slug": "outdoor-cooking-minimal",
+          "title": "آشپزی در طبیعت با کمترین امکانات؛ گرم، ساده و ایمن",
+          "words": 1001,
+          "inbound": 2,
+          "len": 162
+        },
+        {
+          "wp_id": 2888,
+          "type": "post",
+          "slug": "snake-encounter-guide",
+          "title": "مواجهه با مار در طبیعت؛ چطور مسیر را امن ببینیم و چه کنیم؟",
+          "words": 1242,
+          "inbound": 3,
+          "len": 162
+        },
+        {
+          "wp_id": 3122,
+          "type": "attraction",
+          "slug": "bishapur",
+          "title": "شهر ساسانی بیشاپور",
+          "words": 487,
+          "inbound": 3,
+          "len": 161
+        },
+        {
+          "wp_id": 358,
+          "type": "city",
+          "slug": "qom",
+          "title": "شهرستان قم",
+          "words": 1260,
+          "inbound": 0,
+          "len": 161
+        },
+        {
+          "wp_id": 2892,
+          "type": "post",
+          "slug": "wild-boar-encounter",
+          "title": "مواجهه با گراز وحشی؛ چه کنیم که دیدار، بی‌حادثه بماند؟",
+          "words": 1218,
+          "inbound": 4,
+          "len": 161
+        },
+        {
+          "wp_id": 527,
+          "type": "city",
+          "slug": "babol",
+          "title": "شهرستان بابل",
+          "words": 1214,
+          "inbound": 21,
+          "len": 160
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "title": "بدون تصویر شاخص — تأییدشده با دامپ",
+      "severity": "P2",
+      "affected": 54,
+      "by_type": {
+        "guide": 40,
+        "attraction": 13,
+        "city": 1,
+        "province": 0
+      },
+      "why": "رجیستری ۵۸۹ نشان می‌داد چون فیلد featured آن برای بیشتر رکوردها خالی است. با دامپ کامل: فقط ۵۴. ۴۸۲ از ۴۸۳ شهرستان و همهٔ ۳۱ استان تصویر شاخص دارند.",
+      "fix_path": "۴۰ راهنما + ۱۳ دیدنی + ۱ شهر. نیاز به تصویر مجوزدار؛ خارج از توان پل.",
+      "priority": 34
+    },
+    {
+      "id": "F2",
+      "title": "صفحه‌های هم‌زمان نازک و بدون لینک ورودی",
+      "severity": "P2",
+      "affected": 0,
+      "why": "اشتراک واقعی F1 و F3 پس از تصحیح تقریباً تهی است: هیچ شهرستان زیر ۶۰۰ واژه وجود ندارد و همهٔ ۳۹ شهرستانِ بی‌لینک بالای ۷۰۰ واژه‌اند. ترکیب «نازک + یتیم» به‌شکل اولیه وجود ندارد.",
+      "fix_path": "با رفع F1 (اصلاح قالب) و F3 (بازنویسی ۱۰ جاذبه) خودبه‌خود حل می‌شود.",
+      "priority": 30,
+      "samples": [
+        {
+          "wp_id": 510,
+          "type": "city",
+          "slug": "faryab",
+          "title": "شهرستان فاریاب",
+          "words": 624,
+          "inbound": 0
+        },
+        {
+          "wp_id": 509,
+          "type": "city",
+          "slug": "rabor",
+          "title": "شهرستان رابر",
+          "words": 624,
+          "inbound": 0
+        },
+        {
+          "wp_id": 507,
+          "type": "city",
+          "slug": "arzuiyeh",
+          "title": "شهرستان ارزوئیه",
+          "words": 625,
+          "inbound": 0
+        },
+        {
+          "wp_id": 508,
+          "type": "city",
+          "slug": "anar",
+          "title": "شهرستان انار",
+          "words": 629,
+          "inbound": 0
+        },
+        {
+          "wp_id": 502,
+          "type": "city",
+          "slug": "manujan",
+          "title": "شهرستان منوجان",
+          "words": 631,
+          "inbound": 0
+        },
+        {
+          "wp_id": 499,
+          "type": "city",
+          "slug": "bardsir",
+          "title": "شهرستان بردسیر",
+          "words": 633,
+          "inbound": 0
+        },
+        {
+          "wp_id": 506,
+          "type": "city",
+          "slug": "ravar",
+          "title": "شهرستان راور",
+          "words": 634,
+          "inbound": 0
+        },
+        {
+          "wp_id": 511,
+          "type": "city",
+          "slug": "kuhbanan",
+          "title": "شهرستان کوهبنان",
+          "words": 635,
+          "inbound": 0
+        },
+        {
+          "wp_id": 1860,
+          "type": "city",
+          "slug": "jazmurian",
+          "title": "شهرستان جازموریان",
+          "words": 636,
+          "inbound": 0
+        },
+        {
+          "wp_id": 1858,
+          "type": "city",
+          "slug": "rudbar-e-jonubi",
+          "title": "شهرستان رودبار جنوب",
+          "words": 636,
+          "inbound": 0
+        },
+        {
+          "wp_id": 498,
+          "type": "city",
+          "slug": "anbarabad",
+          "title": "شهرستان عنبرآباد",
+          "words": 637,
+          "inbound": 0
+        },
+        {
+          "wp_id": 1850,
+          "type": "city",
+          "slug": "kahnuj",
+          "title": "شهرستان کهنوج",
+          "words": 637,
+          "inbound": 0
+        },
+        {
+          "wp_id": 425,
+          "type": "city",
+          "slug": "kangavar",
+          "title": "شهرستان کنگاور",
+          "words": 638,
+          "inbound": 0
+        },
+        {
+          "wp_id": 74,
+          "type": "city",
+          "slug": "maneh",
+          "title": "شهرستان مانه",
+          "words": 638,
+          "inbound": 0
+        },
+        {
+          "wp_id": 505,
+          "type": "city",
+          "slug": "narmashir",
+          "title": "شهرستان نرماشیر",
+          "words": 639,
+          "inbound": 0
+        },
+        {
+          "wp_id": 497,
+          "type": "city",
+          "slug": "baft",
+          "title": "شهرستان بافت",
+          "words": 642,
+          "inbound": 0
+        },
+        {
+          "wp_id": 420,
+          "type": "city",
+          "slug": "ravansar",
+          "title": "شهرستان روانسر",
+          "words": 642,
+          "inbound": 0
+        },
+        {
+          "wp_id": 423,
+          "type": "city",
+          "slug": "sahneh",
+          "title": "شهرستان صحنه",
+          "words": 642,
+          "inbound": 0
+        },
+        {
+          "wp_id": 494,
+          "type": "city",
+          "slug": "zarand",
+          "title": "شهرستان زرند",
+          "words": 644,
+          "inbound": 0
+        },
+        {
+          "wp_id": 495,
+          "type": "city",
+          "slug": "shahr-e-babak",
+          "title": "شهرستان شهربابک",
+          "words": 645,
+          "inbound": 0
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "title": "لینک درونی شکسته (تأییدشده با HTTP زنده)",
+      "severity": "P2",
+      "affected": 5,
+      "distinct": 5,
+      "list": [
+        {
+          "path": "/city/hamadan/",
+          "hits": null,
+          "status": 404
+        },
+        {
+          "path": "/city/yazd-city/",
+          "hits": null,
+          "status": 404
+        },
+        {
+          "path": "/city/ashkezar-city/",
+          "hits": null,
+          "status": 404
+        },
+        {
+          "path": "/city/mehriz-city/",
+          "hits": null,
+          "status": 404
+        },
+        {
+          "path": "/city/abarkuh-city/",
+          "hits": null,
+          "status": 404
+        }
+      ],
+      "why": "فقط ۵ لینک درونی واقعاً ۴۰۴ است. گرافِ فقط-رجیستری ۱۰۰ مورد گزارش می‌کرد چون آرشیوها (/category/…، /province/) در رجیستری نیستند؛ HTTP زنده ثابت کرد آن‌ها ۲۰۰ هستند.",
+      "fix_path": "۵ مورد: ۱۲۹۸→/city/hamadan/ و ۱۹۴۲→چهار نامک «-city» در یزد. با ویرایش متن از مسیر wp-agent.",
+      "priority": 30,
+      "count": 5
+    },
+    {
+      "id": "F5",
+      "title": "H1 در بدنهٔ ذخیره‌شده (در نمایش خودکار به H2 تنزل می‌یابد — نقص واقعی نیست)",
+      "severity": "P2",
+      "affected": 122,
+      "why": "single-city.php خط ۱۵۴ یک <h1 id=\"county-title\"> می‌سازد و تعدادی مقاله هم در post_content خودشان <h1> دارند. اما inc/citations.php تابع sa_single_h1_filter() را روی the_content با اولویت ۱۱ ثبت کرده که هر <h1> بدنه را به <h2 data-sa-was=\"h1\"> تبدیل می‌کند. تأیید زنده: صفحهٔ /city/sorkheh/ دقیقاً یک H1 دارد. پس H1 تکراری در HTML نهایی وجود ندارد؛ این یافته فقط «بهداشت دادهٔ ذخیره‌شده» است.",
+      "fix_path": "هیچ اصلاح فوری لازم نیست (قالب از قبل درست می‌کند). اگر بخواهید دادهٔ ذخیره‌شده هم تمیز شود، دکمهٔ موجود در wp-admin → سلامت محتوا (sa_repair_demote_h1) یا یک گام REST.",
+      "priority": 18,
+      "samples": [
+        {
+          "wp_id": 333,
+          "type": "city",
+          "slug": "abadeh",
+          "title": "شهرستان آباده",
+          "words": 1360,
+          "inbound": 36
+        },
+        {
+          "wp_id": 542,
+          "type": "city",
+          "slug": "abbasabad",
+          "title": "شهرستان عباس‌آباد",
+          "words": 1190,
+          "inbound": 21
+        },
+        {
+          "wp_id": 356,
+          "type": "city",
+          "slug": "abyek",
+          "title": "شهرستان آبیک",
+          "words": 1214,
+          "inbound": 5
+        },
+        {
+          "wp_id": 354,
+          "type": "city",
+          "slug": "alborz-qazvin",
+          "title": "شهرستان البرز",
+          "words": 1168,
+          "inbound": 5
+        },
+        {
+          "wp_id": 519,
+          "type": "city",
+          "slug": "aligudarz",
+          "title": "شهرستان الیگودرز",
+          "words": 1175,
+          "inbound": 16
+        },
+        {
+          "wp_id": 528,
+          "type": "city",
+          "slug": "amol",
+          "title": "شهرستان آمل",
+          "words": 1242,
+          "inbound": 22
+        },
+        {
+          "wp_id": 303,
+          "type": "city",
+          "slug": "aradan",
+          "title": "شهرستان آرادان",
+          "words": 1161,
+          "inbound": 7
+        },
+        {
+          "wp_id": 348,
+          "type": "city",
+          "slug": "arsanjan",
+          "title": "شهرستان ارسنجان",
+          "words": 1221,
+          "inbound": 36
+        },
+        {
+          "wp_id": 357,
+          "type": "city",
+          "slug": "avaj",
+          "title": "شهرستان آوج",
+          "words": 1163,
+          "inbound": 5
+        },
+        {
+          "wp_id": 521,
+          "type": "city",
+          "slug": "azna",
+          "title": "شهرستان ازنا",
+          "words": 1257,
+          "inbound": 16
+        },
+        {
+          "wp_id": 527,
+          "type": "city",
+          "slug": "babol",
+          "title": "شهرستان بابل",
+          "words": 1214,
+          "inbound": 21
+        },
+        {
+          "wp_id": 533,
+          "type": "city",
+          "slug": "babolsar",
+          "title": "شهرستان بابلسر",
+          "words": 1211,
+          "inbound": 21
+        },
+        {
+          "wp_id": 434,
+          "type": "city",
+          "slug": "bahmai",
+          "title": "شهرستان بهمئی",
+          "words": 665,
+          "inbound": 8
+        },
+        {
+          "wp_id": 1332,
+          "type": "city",
+          "slug": "bakhtegan",
+          "title": "شهرستان بختگان",
+          "words": 1217,
+          "inbound": 36
+        },
+        {
+          "wp_id": 1324,
+          "type": "city",
+          "slug": "bampur",
+          "title": "شهرستان بمپور",
+          "words": 1154,
+          "inbound": 25
+        },
+        {
+          "wp_id": 437,
+          "type": "city",
+          "slug": "basht",
+          "title": "شهرستان باشت",
+          "words": 704,
+          "inbound": 8
+        },
+        {
+          "wp_id": 345,
+          "type": "city",
+          "slug": "bavanat",
+          "title": "شهرستان بوانات",
+          "words": 1232,
+          "inbound": 36
+        },
+        {
+          "wp_id": 530,
+          "type": "city",
+          "slug": "behshahr",
+          "title": "شهرستان بهشهر",
+          "words": 1193,
+          "inbound": 21
+        },
+        {
+          "wp_id": 1333,
+          "type": "city",
+          "slug": "beyza",
+          "title": "شهرستان بیضا",
+          "words": 1201,
+          "inbound": 36
+        },
+        {
+          "wp_id": 515,
+          "type": "city",
+          "slug": "borujerd",
+          "title": "شهرستان بروجرد",
+          "words": 1196,
+          "inbound": 15
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "title": "sa_og_title / sa_og_description خالی (قالب جایگزین می‌کند — نقص واقعی نیست)",
+      "severity": "P3",
+      "affected": 67,
+      "by_type": {
+        "post": 67
+      },
+      "why": "۶۷ مورد (همهٔ راهنماها) این دو فیلد را خالی دارند. ولی inc/seo.php خط ۸۳۸: $og_title = get_post_meta(...,'sa_og_title',true) ?: $og_title; و $og_title از قبل = sa_seo_title(). همین برای og:description صادق است. پس کارت اشتراک‌گذاری عنوان و توضیح درست را نشان می‌دهد؛ فقط متن متفاوتی از مقاله ندارد. تأیید زنده: og:image راهنماها موجود است.",
+      "fix_path": "اختیاری. اگر بخواهید متن OG مستقل از سئو باشد، با پل sa-agent قابل نوشتن است — ولی هیچ اثر قابل‌اندازه‌گیری بر رتبه ندارد.",
+      "priority": 12,
+      "samples": [
+        {
+          "wp_id": 2809,
+          "type": "post",
+          "slug": "ankle-sprain-first-aid",
+          "title": "کمک‌های اولیه پیچ‌خوردگی مچ پا در طبیعت: پیچ خورده، در رفته یا شکسته؟",
+          "words": 2121,
+          "inbound": 18
+        },
+        {
+          "wp_id": 2871,
+          "type": "post",
+          "slug": "bear-encounter-guide",
+          "title": "مواجهه با خرس؛ در منطقهٔ خرس‌خیز چه رفتاری درست است؟",
+          "words": 1276,
+          "inbound": 8
+        },
+        {
+          "wp_id": 2812,
+          "type": "post",
+          "slug": "bleeding-wound-first-aid",
+          "title": "کمک‌های اولیه خونریزی شدید در طبیعت: دستت را از روی زخم برندار",
+          "words": 2205,
+          "inbound": 5
+        },
+        {
+          "wp_id": 2847,
+          "type": "post",
+          "slug": "build-shelter-branches",
+          "title": "ساخت سرپناه با شاخه و برگ بدون چادر",
+          "words": 1782,
+          "inbound": 4
+        },
+        {
+          "wp_id": 2815,
+          "type": "post",
+          "slug": "burn-injury-first-aid",
+          "title": "کمک‌های اولیه سوختگی در طبیعت: آب خنک، نه خمیردندان",
+          "words": 2145,
+          "inbound": 4
+        },
+        {
+          "wp_id": 2723,
+          "type": "post",
+          "slug": "camping-essential-checklist",
+          "title": "چک‌لیست کامل وسایل ضروری کمپینگ؛ چی با خودم ببرم که کم نیارم؟",
+          "words": 2158,
+          "inbound": 26
+        },
+        {
+          "wp_id": 2726,
+          "type": "post",
+          "slug": "camping-lighting-guide",
+          "title": "وسایل روشنایی کمپ؛ چطور تو تاریکی مطلق طبیعت کم نیاریم؟",
+          "words": 1490,
+          "inbound": 5
+        },
+        {
+          "wp_id": 2729,
+          "type": "post",
+          "slug": "camping-stove-review",
+          "title": "معرفی اجاق‌های کوهنوردی؛ چطور تو دل کوه و جنگل غذای گرم بخوریم؟",
+          "words": 1607,
+          "inbound": 2
+        },
+        {
+          "wp_id": 2732,
+          "type": "post",
+          "slug": "camping-water-planning",
+          "title": "آب آشامیدنی در کمپ؛ برنامه‌ریزی، تصفیه و نگهداری ایمن",
+          "words": 1493,
+          "inbound": 21
+        },
+        {
+          "wp_id": 2846,
+          "type": "post",
+          "slug": "can-cookware-diy",
+          "title": "ساخت قابلمه، فنجان و کفگیر از قوطی کنسرو در طبیعت",
+          "words": 1715,
+          "inbound": 1
+        },
+        {
+          "wp_id": 2873,
+          "type": "post",
+          "slug": "children-outdoor-safety",
+          "title": "ایمنی کودکان در طبیعت؛ ماجراجویی امن با بچه‌ها",
+          "words": 1088,
+          "inbound": 6
+        },
+        {
+          "wp_id": 2875,
+          "type": "post",
+          "slug": "choosing-campsite",
+          "title": "انتخاب محل مناسب کمپ؛ کجا چادر بزنیم تا شب امن بگذرد؟",
+          "words": 1315,
+          "inbound": 21
+        },
+        {
+          "wp_id": 2818,
+          "type": "post",
+          "slug": "cpr-complete-guide",
+          "title": "آموزش کامل CPR در طبیعت: وقتی قلب ایستاد و اورژانس یک ساعت دور است",
+          "words": 2102,
+          "inbound": 4
+        },
+        {
+          "wp_id": 2849,
+          "type": "post",
+          "slug": "diy-bottle-lantern",
+          "title": "ساخت فانوس با بطری آب برای روشنایی کمپ",
+          "words": 1628,
+          "inbound": 0
+        },
+        {
+          "wp_id": 2734,
+          "type": "post",
+          "slug": "diy-can-stove",
+          "title": "ساخت اجاق با قوطی کنسرو؛ خطرها را پیش از روشن‌کردن بشناس",
+          "words": 1618,
+          "inbound": 5
+        },
+        {
+          "wp_id": 2737,
+          "type": "post",
+          "slug": "diy-compass",
+          "title": "ساخت قطب‌نما با سوزن و آب؛ چطور وقتی گم شدیم جهت شمال رو پیدا کنیم؟",
+          "words": 1602,
+          "inbound": 1
+        },
+        {
+          "wp_id": 2740,
+          "type": "post",
+          "slug": "diy-emergency-torch",
+          "title": "ساخت مشعل اضطراری؛ چطور تو تاریکی مطلق، نور و گرما رو به کمپ برگردونیم؟",
+          "words": 1684,
+          "inbound": 4
+        },
+        {
+          "wp_id": 2869,
+          "type": "post",
+          "slug": "diy-hammock-trees",
+          "title": "ساخت تخت معلق بین درخت‌ها؛ نصب ایمن هاموک در جنگل",
+          "words": 1369,
+          "inbound": 2
+        },
+        {
+          "wp_id": 2877,
+          "type": "post",
+          "slug": "diy-water-container",
+          "title": "ظرف آب در طبیعت؛ کدام ظرف را ببریم و چطور آب را سالم نگه داریم؟",
+          "words": 1487,
+          "inbound": 0
+        },
+        {
+          "wp_id": 2742,
+          "type": "post",
+          "slug": "diy-water-filter",
+          "title": "ساخت فیلتر آب با بطری و زغال؛ زلالی آب، ایمنی نمی‌آورد",
+          "words": 1592,
+          "inbound": 6
+        }
+      ]
+    }
+  ],
+  "db_truth": {
+    "total_posts": 674,
+    "median_words": 1519,
+    "mean_words": 1503,
+    "city": {
+      "total": 483,
+      "median_words": 1520,
+      "thin": 32,
+      "very_thin": 0,
+      "no_inbound": 39
+    },
+    "attraction": {
+      "total": 93,
+      "median_words": 1349,
+      "thin": 12,
+      "very_thin": 10,
+      "no_inbound": 3
+    },
+    "guide": {
+      "total": 67,
+      "median_words": 1650,
+      "thin": 0,
+      "very_thin": 0,
+      "no_inbound": 0
+    },
+    "province": {
+      "total": 31,
+      "median_words": 1783,
+      "thin": 0,
+      "very_thin": 0,
+      "no_inbound": 0
+    },
+    "thin_total": 44,
+    "very_thin_total": 10,
+    "orphan_total": 42,
+    "missing_thumb": 54,
+    "cities_with_h1_in_body": 31
+  },
+  "db_truth_source": "tools/content-metadata/runs/db-truth.json"
+}

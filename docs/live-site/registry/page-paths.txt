@@ -1,0 +1,16 @@
+# مسیرهای صفحه‌های سایت (post_type=page) — منبع: cm_posts دامپ ۲۰۲۶-۱۲-۱۱
+#
+# این فایل وجود دارد چون رجیستری زندهٔ docs/live-site/registry/live-articles.json
+# فقط چهار نوع city/attraction/post/province را در بر می‌گیرد و صفحه‌ها (page)
+# در آن نیستند. بدون این فهرست، هر لینک درونی به یک صفحهٔ واقعی کاذبانه
+# «شکسته» شمرده می‌شود — مثلاً /editorial-policy/ که ۱۷ بار لینک شده است.
+#
+# seo_audit.py این فایل را به‌صورت پیش‌فرض می‌خواند (--pages برای مسیر دیگر).
+# به‌روزرسانی: اگر صفحهٔ جدیدی ساخته شد، نامکش را اینجا اضافه کنید.
+/about/
+/contact/
+/dashboard/
+/editorial-policy/
+/home/
+/privacy/
+/tarin-ha/
