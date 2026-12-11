@@ -1,0 +1,109 @@
+نوع,نام,مسیر,نسخه,وضعیت,قابلیت,دستور اجرا
+افزونه,sa-live-article-audit,wp-content/plugins/sa-live-article-audit,1.2.1,فعال,استخراج کامل مقاله‌های زنده و تطبیق فیلدبه‌فیلد با مخزن؛ کاملاً فقط‌خواندنی؛ خروجی JSON/CSV + گزارش یکسان/اختلاف,پیشخوان ← ممیزی مقالات زنده
+افزونه,sa-ai-sentence-cleaner,wp-content/plugins/sa-ai-sentence-cleaner,1.1.0,فعال,اسکن جمله‌های پیش‌نویس/هوش مصنوعی/تکراری و حذف فقط جمله با پشتیبان و بازگردانی,پیشخوان ← پاک‌سازی جمله‌ها
+افزونه,sa-link-desk,wp-content/plugins/sa-link-desk,1.0.0,فعال,صفحهٔ آمار پیوندها: فهرست لینک داخلی/بیرونی هر صفحه با شمارش,ابزارها ← آمار پیوندها
+افزونه,sa-content-metadata,wp-content/plugins/sa-content-metadata,0.1.0,نصب‌نشده,نسخهٔ ۰٫۱ فقط‌خواندنی: /status و /export لایه‌ای شناسنامه/سئو/OG/کانونیکال,REST: /wp-json/sa-content-metadata/v1/
+افزونه,sa-editorial-fix,wp-content/plugins/sa-editorial-fix,1.0.0,یک‌بارمصرف,حذف یادداشت‌های تولیدی از متن منتشرشده؛ بیش از ۸٪ افت حجم ⇒ دست نمی‌زند,ZIP: sa-editorial-fix-1.0.0.zip
+افزونه,sa-faq-restore,wp-content/plugins/sa-faq-restore,1.0.2,یک‌بارمصرف,بازگرداندن متای sa_faq هشت راهنما فقط وقتی خالی باشد,python3 tools/build-faq-restore-plugin.py
+افزونه,sa-refs-tables-fix,wp-content/plugins/sa-refs-tables-fix,1.0.0,یک‌بارمصرف,حذف نشانگر پانویس درون‌متن + تبدیل جدول به فهرست گلوله‌ای؛ پشتیبان + بازگردانی,python3 tools/build-refs-tables-fix-plugin.py
+افزونه,sa-seo-meta-fix,wp-content/plugins/sa-seo-meta-fix,1.0.0,یک‌بارمصرف,همگام‌سازی sa_seo_title/description شش راهنما با نگهبان مقدار مورد انتظار,python3 tools/build-seo-meta-fix-plugin.py
+ربات,wp_agent.py,tools/wp-agent/wp_agent.py,-,فعال,خط مستقیم ایجنت به وردپرس: خواندن، پیش‌نویس، انتشار، بازگردانی؛ تنها راه تغییر post_content,python3 tools/wp-agent/wp_agent.py probe
+ربات,prose_guard.py,tools/wp-agent/prose_guard.py,-,فعال,هشت سنجهٔ کیفیت نثر؛ پیش از هر نوشتن اجرا می‌شود,درون زنجیرهٔ نوشتن
+ربات,content_fix.py,tools/wp-agent/content_fix.py,-,فعال,موتور مرجع ترمیم یادداشت‌های ویرایشی (قلب sa-editorial-fix),python3 tools/wp-agent/content_fix.py --dry-run
+ربات,content_audit.py,tools/wp-agent/content_audit.py,-,فعال,ممیزی محتوا با قواعد تحریریه,python3 tools/wp-agent/content_audit.py
+ربات,county_run.py,tools/wp-agent/county_run.py,-,فعال,پروتکل الزام‌آور اجرای شهرستان: یک استان در هر نوبت، ۱۲ گام ثابت,python3 tools/wp-agent/county_run.py
+ربات,county_ledger.py,tools/wp-agent/county_ledger.py,-,فعال,دفتر ۱۱۷ شهرستان: منبع مرجع، وضعیت تجربهٔ مسافران، وضعیت بدنه,python3 tools/wp-agent/county_ledger.py build
+ربات,county_waves.py,tools/wp-agent/county_waves.py,-,فعال,برنامه‌ریزی موج شهرستان,python3 tools/wp-agent/county_waves.py
+ربات,county_workshop.py,tools/wp-agent/county_workshop.py,-,فعال,کارگاه تولید مقالهٔ شهرستان,python3 tools/wp-agent/county_workshop.py
+ربات,changed_counties.py,tools/wp-agent/changed_counties.py,-,فعال,شهرستان‌های تغییرکرده نسبت به مبنای قبلی,python3 tools/wp-agent/changed_counties.py
+ربات,make_county_zip.py,tools/wp-agent/make_county_zip.py,-,فعال,بستهٔ ZIP دادهٔ شهرستان,python3 tools/wp-agent/make_county_zip.py
+ربات,check_build_gate.py,tools/wp-agent/check_build_gate.py,-,فعال,گیت ساخت: هیچ بسته‌ای بدون عبور از این منتشر نمی‌شود,python3 tools/wp-agent/check_build_gate.py
+ربات,check_workflows_yaml.py,tools/wp-agent/check_workflows_yaml.py,-,فعال,اعتبارسنجی ۲۱ گردش‌کار پیش از merge,python3 tools/wp-agent/check_workflows_yaml.py
+ربات,write_verification.py,tools/wp-agent/write_verification.py,-,فعال,تأیید دوطرفهٔ نوشتن (قبل/بعد),درون زنجیرهٔ نوشتن
+ربات,wait_run.py,tools/wp-agent/wait_run.py,-,فعال,انتظار برای پایان یک اجرای GitHub Actions,python3 tools/wp-agent/wait_run.py <run-id>
+ربات,job_state.py,tools/wp-agent/job_state.py,-,فعال,وضعیت پایدار کارها با بازیابی از خطا,کتابخانه‌ای
+ربات,build_link_graph.py,tools/wp-agent/build_link_graph.py,-,فعال,ساخت گراف لینک درونی از دیتابیس,python3 tools/wp-agent/build_link_graph.py
+ربات,build_manifest.py,tools/wp-agent/build_manifest.py,-,فعال,مالنیفست دارایی‌ها و هش‌ها,python3 tools/wp-agent/build_manifest.py
+ربات,cluster_ops.py,tools/wp-agent/cluster_ops.py,-,فعال,عملیات خوشه‌ای روی گروه‌های مقاله,python3 tools/wp-agent/cluster_ops.py
+ربات,template_census.py,tools/wp-agent/template_census.py,-,فعال,سرشماری قالب مقالات,python3 tools/wp-agent/template_census.py
+ربات,template_worklist.py,tools/wp-agent/template_worklist.py,-,فعال,فهرست کار قالب — ترتیب اجرای شهرستان‌ها,python3 tools/wp-agent/template_worklist.py
+ربات,selected_template_filter.py,tools/wp-agent/selected_template_filter.py,-,فعال,فیلتر قالب‌های انتخاب‌شده,کتابخانه‌ای
+ربات,semantic_value.py,tools/wp-agent/semantic_value.py,-,فعال,سنجش ارزش معنایی مقاله,کتابخانه‌ای
+ربات,thin_queue.py,tools/wp-agent/thin_queue.py,-,فعال,صف مقاله‌های نازک,python3 tools/wp-agent/thin_queue.py
+ربات,wave_report.py,tools/wp-agent/wave_report.py,-,فعال,گزارش هر موج انتشار,python3 tools/wp-agent/wave_report.py
+ربات,sections_bulk.py,tools/wp-agent/sections_bulk.py,-,فعال,تولید انبوه بخش‌های مقاله,python3 tools/wp-agent/sections_bulk.py
+ربات,build_*_batch.py,tools/wp-agent/build_*_batch.py,-,فعال,سازندهٔ بستهٔ جایگزینی/بخش/اصلاح (۵ فایل),python3 tools/wp-agent/build_replace_batch.py
+ربات,build_*_attractions.py,tools/wp-agent/build_*_attractions.py,-,فعال,سازندهٔ بستهٔ جاذبه برای استان‌های تهران/خراسان رضوی,python3 tools/wp-agent/build_tehran_attractions.py
+ربات,build_tehran_counties.py,tools/wp-agent/build_tehran_counties.py,-,فعال,سازندهٔ بستهٔ شهرستان‌های تهران,python3 tools/wp-agent/build_tehran_counties.py
+ربات,tehran_county_expansions.py,tools/wp-agent/tehran_county_expansions.py,-,فعال,گسترش محتوای شهرستان‌های تهران,python3 tools/wp-agent/tehran_county_expansions.py
+ربات,w25_authored.py,tools/wp-agent/w25_authored.py,-,فعال,محتوای دست‌نویس موج ۲۵,python3 tools/wp-agent/w25_authored.py
+ربات,w25_upgrade.py,tools/wp-agent/w25_upgrade.py,-,فعال,ارتقای موج ۲۵,python3 tools/wp-agent/w25_upgrade.py
+ربات,import_csv.py,tools/content-metadata/import_csv.py,-,فعال,دریافت IR_posts.csv از Drive و ارسال به Supabase از راه RPC؛ بدون رمز در مخزن,python3 tools/content-metadata/import_csv.py --batch 40
+ربات,analyze_links.py,tools/content-metadata/analyze_links.py,-,فعال,استخراج لینک‌های داخلی از CSV و بررسی HTTP هر مقصد + ثبت در Supabase,python3 tools/content-metadata/analyze_links.py --check --all-links --workers 8
+ربات,dup_check.py,tools/content-metadata/dup_check.py,-,فعال,تشخیص محتوای تکراری با شی‌نگل ۴ واژه‌ای + جاکارد؛ جایگزین similarity() که تایم‌اوت می‌خورد,python3 tools/content-metadata/dup_check.py --push
+ربات,arm_ingest.py,tools/content-metadata/arm_ingest.py,-,فعال,باز/بسته کردن پنجرهٔ نوشتن Supabase (ingest_open),python3 tools/content-metadata/arm_ingest.py --open
+ربات,extract.py,tools/content-metadata/extract.py,-,فعال,استخراج فقط‌خواندنی یک لایه از افزونهٔ sa-content-metadata,python3 tools/content-metadata/extract.py --layer seo
+ربات,seo_audit.py,tools/content-metadata/seo_audit.py,-,فعال,ممیزی فاز ۳: یتیم، نازک، H1، OG، لینک شکسته، طول متا با امتیاز اولویت,python3 tools/content-metadata/seo_audit.py --out runs/seo-audit.json
+ربات,site_health.py,tools/ops/site_health.py,-,فعال,سنجش سلامت دامنه و وب‌سرور بدون وابستگی بیرونی,python3 tools/ops/site_health.py
+ربات,probe_urls.py,tools/ops/probe_urls.py,-,فعال,کاوش فقط‌خواندنی آدرس‌ها با کد وضعیت واقعی,python3 tools/ops/probe_urls.py --from-db
+ربات,read_link_report.py,tools/ops/read_link_report.py,-,فعال,خواندن گزارش Broken Link Checker و بیرون‌کشیدن یافته‌های قابل اقدام,python3 tools/ops/read_link_report.py
+ربات,site_structure.py,tools/ops/site_structure.py,-,فعال,سنجش ساختار دامپ SQL وردپرس با sqlite3 استاندارد,python3 tools/ops/site_structure.py dump.sql
+ربات,sync_county_status.py,tools/ops/sync_county_status.py,-,فعال,همگام‌سازی وضعیت واقعی شهرستان‌ها با سایت زنده,python3 tools/ops/sync_county_status.py
+ربات,gsc_wave_index_audit.py,tools/ops/gsc_wave_index_audit.py,-,فعال,پایش ایندکس موج‌های منتشرشده در Google Search Console,python3 tools/ops/gsc_wave_index_audit.py
+ربات,domain_typo_fix.py,tools/ops/domain_typo_fix.py,-,فعال,سازندهٔ SQL اصلاح تایپوی دامنه در پایگاه‌دادهٔ وردپرس,python3 tools/ops/domain_typo_fix.py
+ربات,import_photos.py,tools/photos/import_photos.py,-,فعال,واردکردن تصاویر مجاز مکان‌ها از راه پل ایجنت (قالب 2.22.98+),python3 tools/photos/import_photos.py
+ربات,review_originals.py,tools/photos/review_originals.py,-,فعال,ساخت اثبات بصری موقت و برچسب‌دار پیش از تأیید ویراستار,python3 tools/photos/review_originals.py
+ربات,make_featured_cards.py,tools/images/make_featured_cards.py,-,فعال,ساخت کارت تصویر شاخص دو‌نیمه ۱۲۰۰×۶۰۰ برای دیدنی‌ها,python3 tools/images/make_featured_cards.py
+ربات,make_topic_cards.py,tools/images/make_topic_cards.py,-,فعال,کارت موضوعی برای راهنماها,python3 tools/images/make_topic_cards.py
+سبک,featured_card_art.py,tools/images/featured_card_art.py,-,فعال,سبک اول تولید کارت,کتابخانه‌ای
+سبک,featured_card_scenes.py,tools/images/featured_card_scenes.py,-,فعال,سبک دوم: صحنه‌سازی,کتابخانه‌ای
+سبک,featured_card_watercolor.py,tools/images/featured_card_watercolor.py,-,فعال,سبک سوم: آبرنگ,کتابخانه‌ای
+ربات,chain.py,tools/attraction-pipeline/chain.py,-,فعال,زنجیرهٔ خودکار پیش‌نویس ← انتشار برای مقاله‌های جاذبه,python3 tools/attraction-pipeline/chain.py
+ربات,md_to_attraction_html.py,tools/attraction-pipeline/md_to_attraction_html.py,-,فعال,تبدیل مارک‌داون به HTML ساختارمند جاذبه,python3 tools/attraction-pipeline/md_to_attraction_html.py
+ربات,readability_fa.py,tools/attraction-pipeline/readability_fa.py,-,فعال,سنجهٔ خوانایی فارسی,کتابخانه‌ای
+ربات,gsc_watch.py,tools/attraction-pipeline/gsc_watch.py,-,فعال,پایش GSC برای مقاله‌های جاذبه,python3 tools/attraction-pipeline/gsc_watch.py
+ربات,content_lint.py,tools/content-lint/content_lint.py,-,فعال,فیلتر محتوای آموزش کمپینگ و بقا؛ جایگزین بازبینی انسانی,python3 tools/content-lint/content_lint.py
+ربات,ai_patterns.py,tools/content-lint/ai_patterns.py,-,فعال,الگوهای شناسایی متن هوش مصنوعی,کتابخانه‌ای
+ربات,article_model.py,tools/content-lint/article_model.py,-,فعال,مدل دادهٔ مقاله و اعتبارسنجی,کتابخانه‌ای
+ربات,schema_build.py,tools/content-lint/schema_build.py,-,فعال,ساخت schema دادهٔ قالب,python3 tools/content-lint/schema_build.py
+ربات,gdoc_convert.py,tools/content-lint/gdoc_convert.py,-,فعال,تبدیل خروجی Google Docs,python3 tools/content-lint/gdoc_convert.py
+ربات,gdoc_normalize.py,tools/content-lint/gdoc_normalize.py,-,فعال,نرمال‌سازی خروجی Google Docs,python3 tools/content-lint/gdoc_normalize.py
+ربات,build_theme_data.py,tools/content-lint/build_theme_data.py,-,فعال,آماده‌سازی دادهٔ قالب,python3 tools/content-lint/build_theme_data.py
+ربات,prepare_26.py,tools/content-lint/prepare_26.py,-,فعال,آماده‌سازی بستهٔ ۲۶,python3 tools/content-lint/prepare_26.py
+ربات,build_catalog.py,tools/catalog/build_catalog.py,-,فعال,سازندهٔ کاتالوگ یکپارچهٔ محتوا و سئو,python3 tools/catalog/build_catalog.py
+ربات,county_insights.py,tools/county-insights/county_insights.py,-,فعال,اعتبارسنجی و ادغام خروجی «از تجربهٔ مسافرها» (CU-1/CU-2),python3 tools/county-insights/county_insights.py
+ربات,seed.py,tools/county-insights/seed.py,-,فعال,تبدیل رکوردهای تأییدشده به ورودی seed قالب,python3 tools/county-insights/seed.py
+ربات,sync_county_meta.py,tools/county-sync/sync_county_meta.py,-,فعال,نوشتن کلیدهای شناسنامهٔ شهرستان روی وردپرس از راه REST,python3 tools/county-sync/sync_county_meta.py
+ربات,score.py,tools/season-priority/score.py,-,فعال,رتبه‌بندی شهرستان‌ها برای بخش فصل‌های سفر,python3 tools/season-priority/score.py
+ربات,update_live_registry.py,tools/live-site/update_live_registry.py,-,فعال,به‌روزرسانی شبیه‌سازی سایت زنده از خروجی افزونهٔ ممیزی,python3 tools/live-site/update_live_registry.py
+ربات,render_posts.py,tools/instagram/render_posts.py,-,فعال,رندر کاروسل اینستاگرام ۱۰۸۰×۱۳۵۰ با PIL,python3 tools/instagram/render_posts.py
+ربات,render_story.py,tools/instagram/render_story.py,-,فعال,رندر استوری,python3 tools/instagram/render_story.py
+ربات,render_v2.py,tools/instagram/render_v2.py,-,فعال,نسخهٔ دوم رندر کاروسل,python3 tools/instagram/render_v2.py
+ربات,build*.py (۵ نسل),tools/instagram/,-,فعال,سازندهٔ پست: build / build_v2 / build_wave2 / build_wave3 / build_wave4,python3 tools/instagram/build_wave4.py
+ربات,captions.py,tools/instagram/captions.py,-,فعال,تولید کپشن,کتابخانه‌ای
+ربات,cities.py,tools/instagram/cities.py,-,فعال,بانک دادهٔ شهرها,کتابخانه‌ای
+ربات,people.py,tools/instagram/people.py,-,فعال,بانک دادهٔ افراد,کتابخانه‌ای
+ربات,databank.py,tools/instagram/databank.py,-,فعال,بانک دادهٔ عمومی,کتابخانه‌ای
+ربات,iran_stats_bank.py,tools/instagram/iran_stats_bank.py,-,فعال,بانک آمار ایران,کتابخانه‌ای
+ربات,records_iran.py,tools/instagram/records_iran.py,-,فعال,بانک رکوردهای ایران,کتابخانه‌ای
+ربات,fetch_places.py,tools/instagram/fetch_places.py,-,فعال,دریافت دادهٔ مکان,python3 tools/instagram/fetch_places.py
+ربات,parse_places.py,tools/instagram/parse_places.py,-,فعال,تجزیهٔ دادهٔ مکان,python3 tools/instagram/parse_places.py
+ربات,post_faces_cities.py,tools/instagram/post_faces_cities.py,-,فعال,پست چهره‌های شهرها,python3 tools/instagram/post_faces_cities.py
+ربات,pilot.py,tools/instagram/pilot.py,-,فعال,اجرای آزمایشی,python3 tools/instagram/pilot.py
+پکیج,ai_cleaner.cli,ai_cleaner/cli.py,-,فعال,خط فرمان: scan | next | status | revert,python3 -m ai_cleaner scan
+پکیج,ai_cleaner.cleaner,ai_cleaner/cleaner.py,-,فعال,موتور اصلی: تطبیق الگو و حذف کل جمله (نه بخشی از آن),کتابخانه‌ای
+پکیج,ai_cleaner.patterns,ai_cleaner/patterns.py,-,فعال,بارگذاری patterns.yaml بدون وابستگی بیرونی,کتابخانه‌ای
+پکیج,ai_cleaner.protection,ai_cleaner/protection.py,-,فعال,نواحی محافظت‌شده (تیتر، جدول، منبع، لینک),کتابخانه‌ای
+پکیج,ai_cleaner.report,ai_cleaner/report.py,-,فعال,report.csv + report.html راست‌به‌چپ با diff رنگی,کتابخانه‌ای
+پکیج,ai_cleaner.sources,ai_cleaner/sources.py,-,فعال,پاک‌سازی utm_source=chatgpt.com و مرتب‌سازی منابع,کتابخانه‌ای
+پکیج,ai_cleaner.github_ops,ai_cleaner/github_ops.py,-,فعال,branch + commit + PR + Release — هرگز merge، هرگز force,کتابخانه‌ای
+پکیج,ai_cleaner.batch,ai_cleaner/batch.py,-,فعال,دسته‌بندی الفبایی، progress.json و پردازش یک دسته,کتابخانه‌ای
+پکیج,ai_cleaner.normalize,ai_cleaner/normalize.py,-,فعال,نرمال‌سازی فارسی فقط برای پیدا کردن جمله‌ها,کتابخانه‌ای
+اسکریپت,build-ai-cleaner-plugin.py,tools/build-ai-cleaner-plugin.py,-,فعال,ساخت ZIP افزونهٔ sa-ai-sentence-cleaner,python3 tools/build-ai-cleaner-plugin.py
+اسکریپت,build-content-metadata-plugin.py,tools/build-content-metadata-plugin.py,-,فعال,ساخت ZIP افزونهٔ sa-content-metadata,python3 tools/build-content-metadata-plugin.py
+اسکریپت,build-faq-restore-plugin.py,tools/build-faq-restore-plugin.py,-,فعال,ساخت ZIP افزونهٔ sa-faq-restore,python3 tools/build-faq-restore-plugin.py
+اسکریپت,build-link-desk-plugin.py,tools/build-link-desk-plugin.py,-,فعال,ساخت ZIP افزونهٔ sa-link-desk,python3 tools/build-link-desk-plugin.py
+اسکریپت,build-live-article-audit-plugin.py,tools/build-live-article-audit-plugin.py,-,فعال,ساخت ZIP افزونهٔ sa-live-article-audit,python3 tools/build-live-article-audit-plugin.py
+اسکریپت,build-refs-tables-fix-plugin.py,tools/build-refs-tables-fix-plugin.py,-,فعال,ساخت ZIP افزونهٔ sa-refs-tables-fix,python3 tools/build-refs-tables-fix-plugin.py
+اسکریپت,build-seo-meta-fix-plugin.py,tools/build-seo-meta-fix-plugin.py,-,فعال,ساخت ZIP افزونهٔ sa-seo-meta-fix,python3 tools/build-seo-meta-fix-plugin.py
+اسکریپت,replace_src/ (≈۹۰ فایل),tools/wp-agent/replace_src/,-,تاریخ‌مصرف,هر اسکریپت یک جایگزینی متن مشخص در یک یا چند مقاله؛ اجرا شده‌اند و بازاجرا نمی‌شوند,—
