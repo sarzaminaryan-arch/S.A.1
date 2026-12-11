@@ -194,14 +194,18 @@ def audit(records: list[dict], extra_paths: set[str] | None = None) -> dict:
         },
         {
             "id": "F4",
-            "title": "بدون sa_og_title / sa_og_description",
-            "severity": "P1",
+            "title": "sa_og_title / sa_og_description خالی (قالب جایگزین می‌کند — نقص واقعی نیست)",
+            "severity": "P3",
             "affected": len(missing["sa_og_title"]),
             "by_type": dict(Counter(r["post_type"] for r in missing["sa_og_title"])),
-            "why": "بدون OG، اشتراک‌گذاری در تلگرام/واتس‌اپ/لینکدین کارت درست نمی‌سازد — "
-                   "برای سایتی که ترافیکش از پیام‌رسان می‌آید مهم است.",
-            "fix_path": "کاملاً قابل اصلاح با پل sa-agent (sa_og_* در allowlist است). بدون نیاز به دست‌زدن به متن.",
-            "priority": 78,
+            "why": "۶۷ مورد (همهٔ راهنماها) این دو فیلد را خالی دارند. ولی inc/seo.php خط ۸۳۸: "
+                   "$og_title = get_post_meta(...,'sa_og_title',true) ?: $og_title; و $og_title "
+                   "از قبل = sa_seo_title(). همین برای og:description صادق است. پس کارت "
+                   "اشتراک‌گذاری عنوان و توضیح درست را نشان می‌دهد؛ فقط متن متفاوتی از "
+                   "مقاله ندارد. تأیید زنده: og:image راهنماها موجود است.",
+            "fix_path": "اختیاری. اگر بخواهید متن OG مستقل از سئو باشد، با پل sa-agent قابل "
+                        "نوشتن است — ولی هیچ اثر قابل‌اندازه‌گیری بر رتبه ندارد.",
+            "priority": 12,
             "samples": [brief(r) for r in missing["sa_og_title"][:20]],
         },
         {
@@ -351,6 +355,20 @@ def main(argv: list[str] | None = None) -> int:
         result["link_graph"]["registry_only_false_positives"] = (
             len(extra) and len(real_bad) == 0
         )
+        # ── تصحیح F1–F3 با حقیقتِ دامپ کامل ──────────────────────────────
+        # رجیستری ۵۵ جاذبهٔ تازه‌منتشرشده را ندارد و برای هر شهرستان نامک
+        # «-city» را جدا می‌شمارد؛ نتیجهٔ گرافش «یتیم» و «نازک» را بیش‌برآورد
+        # می‌کند. اعداد تأییدشده از دامپ کامل ۲۰۲۶-۱۲-۱۱ در db_truth.json است.
+        db_file = Path("tools/content-metadata/runs/db-truth.json")
+        if db_file.exists():
+            truth = json.loads(db_file.read_text(encoding="utf-8"))
+            for f in result["findings"]:
+                fix = truth.get("corrections", {}).get(f.get("id"))
+                if fix:
+                    f.update(fix)
+            result["db_truth"] = truth.get("kpis", {})
+            result["db_truth_source"] = str(db_file)
+
         for f in result["findings"]:
             if f.get("id") == "F6":
                 f["count"] = len(real_bad)
@@ -366,7 +384,7 @@ def main(argv: list[str] | None = None) -> int:
                             "در رجیستری نیستند؛ HTTP زنده ثابت کرد آن‌ها ۲۰۰ هستند.")
                 f["fix_path"] = ("۵ مورد: ۱۲۹۸→/city/hamadan/ و ۱۹۴۲→چهار نامک "
                                  "«-city» در یزد. با ویرایش متن از مسیر wp-agent.")
-        # HTTP زنده اولویت را تغییر می‌دهد ⇒ بازچینش لازم است.
+        # HTTP زنده و دامپ کامل اولویت را تغییر می‌دهند ⇒ بازچینش لازم است.
         result["findings"].sort(key=lambda f: -f.get("priority", 0))
     result["snapshot_date"] = snapshot
 
