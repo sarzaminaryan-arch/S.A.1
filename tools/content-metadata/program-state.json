@@ -1,0 +1,140 @@
+{
+  "program": "sa-content-metadata-layered-pipeline",
+  "updated_at": "2026-12-11",
+  "branch": "arena/0624e46b-s-a-1",
+  "idea": "extract -> analyze/edit -> replace, one small field-group per layer",
+  "current_phase": "0-research-and-scaffold",
+  "active_layer": "L0",
+  "next_action": "Deploy sa-content-metadata v0.1.0, call GET /status and GET /export?layer=L0 from live site, then populate Google Sheets in 6 batches of <=100 rows.",
+  "owner_approval_required_for_live_write": true,
+  "live_write_done": false,
+  "snapshot": {
+    "source": "docs/live-site/registry/live-articles.json",
+    "generated_at": "2026-11-11T18:23:50.757109+00:00",
+    "total_records": 622,
+    "by_type": {
+      "city": 485,
+      "post": 67,
+      "attraction": 39,
+      "province": 31
+    },
+    "stale": true,
+    "note": "Use only for schema/PoC; re-extract from live before any edit."
+  },
+  "seo_source_of_truth": "theme:sa_seo_title,sa_seo_description,sa_og_title,sa_og_description,sa_focus_keyword",
+  "denylist": [
+    "rank_math_*",
+    "_yoast_*",
+    "post_content"
+  ],
+  "workbench": {
+    "tool": "google_sheets",
+    "spreadsheet_id": "1qYfzP2KKvxnMQJ1tCyRTyy3siluvr64j6Pzsh2HXPEg",
+    "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1qYfzP2KKvxnMQJ1tCyRTyy3siluvr64j6Pzsh2HXPEg/edit",
+    "poc_rows": 25,
+    "range_size": 120,
+    "protected_columns": "A:I,M:Q",
+    "editable_columns": "J:L",
+    "tabs": {
+      "README": 1419947338,
+      "L2_SEO_TITLE": 496483545
+    }
+  },
+  "plugin": {
+    "path": "wp-content/plugins/sa-content-metadata",
+    "version": "0.1.0",
+    "mode": "read-only",
+    "routes": [
+      "GET /sa-meta/v1/status",
+      "GET /sa-meta/v1/export"
+    ],
+    "planned_routes": [
+      "POST /preview",
+      "POST /apply",
+      "POST /revert",
+      "GET /verify"
+    ]
+  },
+  "limits": {
+    "wp_rest_per_page": 100,
+    "sheets_range_rows": 120,
+    "apply_batch_rows": 50,
+    "sheets_payload_mb": 2
+  },
+  "layers": [
+    {
+      "id": "L0",
+      "name": "inventory",
+      "status": "pending"
+    },
+    {
+      "id": "L1",
+      "name": "visible-title-h1",
+      "status": "pending"
+    },
+    {
+      "id": "L2",
+      "name": "seo-title",
+      "status": "poc"
+    },
+    {
+      "id": "L3",
+      "name": "meta-description",
+      "status": "pending"
+    },
+    {
+      "id": "L4",
+      "name": "open-graph-focus",
+      "status": "pending"
+    },
+    {
+      "id": "L5",
+      "name": "canonical-robots",
+      "status": "pending"
+    },
+    {
+      "id": "L6",
+      "name": "content-structure",
+      "status": "pending"
+    },
+    {
+      "id": "L7",
+      "name": "body-depth",
+      "status": "locked"
+    }
+  ],
+  "tracking": {
+    "linear_label": "متادیتا",
+    "notion_database": "SEO Findings Register — Sarzamin Aryan",
+    "supabase_project_ref": "yesseutgyatmxsaswghb",
+    "memory_files": [
+      "SESSION-STATE.md",
+      ".memory/wiki/hot.md",
+      ".memory/wiki/roadmap.md",
+      ".memory/wiki/log.md"
+    ],
+    "notion_page": "https://app.notion.com/p/A-31-43331fb022c0813b94acd73cafe9ea64",
+    "linear_parent": "LAK-31",
+    "linear_layers": {
+      "L0": "LAK-32",
+      "L1": "LAK-33",
+      "L2": "LAK-34",
+      "L3": "LAK-35",
+      "L4": "LAK-36",
+      "L5": "LAK-37",
+      "L6": "LAK-38",
+      "L7": "LAK-39"
+    },
+    "linear_label_id": "85598386-c90a-4da3-a1e9-85b32b04d553"
+  },
+  "safety": [
+    "dry-run",
+    "diff-backup",
+    "base_hash",
+    "change-only",
+    "idempotent",
+    "verify-readback",
+    "cache-purge",
+    "revert"
+  ]
+}

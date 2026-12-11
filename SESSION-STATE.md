@@ -78,3 +78,18 @@
   1. **صفحهٔ نخست (`/` — `front-page.php`, `inc/home-sections.php`, `inc/design-2026.php`, `inc/schema.php`, `data/attractions.php`, `assets/css/child.css`):** هیرو دوقلو با قاب منظرهٔ ایران (`fetchpriority="high"`) و جست‌وجوی فراگیر (شامل ۶۷ راهنمای سفر)، تنوع ملی در ۶ گنجینهٔ شاخص از ۶ استان متمایز (فارس، اصفهان، تهران، کرمان، خوزستان، آذربایجان شرقی)، کاوشگر ۵پهنه‌ای ۳۱ استان با لینک‌های قابل‌خزش، ویترین ۴ راهنمای سفر با کاور WebP داخلی، اصلاح دکمهٔ مقالات اخیر به `/city/` و افزودن اسکیمای `CollectionPage` (`hasPart`).
   2. **نقشهٔ تعاملی (`/dashboard/` — `template-dashboard.php`, `assets/css/dashboard.css`, `assets/js/dashboard.js`):** حذف تکرار لوگو و دکمه‌های بازگشت در حالت قاب‌دار (`body.sa-dash--framed`) با حفظ حالت مستقل، افزودن پیوند متقابل به `/tarin-ha/` و آرشیوهای استان/شهر و پالایش فارسی‌سازی تب‌ها و لیست‌ها.
   3. **مشاهیر و مفاخر (`/tarin-ha/` — `inc/tarin-ha.php`, `template-tarin-ha.php`, `assets/css/tarin-ha.css`):** افزودن `sa_tarin_ha_resolve_era()` تا ۸۲ رکورد بدون دوره به‌صورت قطعی به `pre` یا `post` نگاشت شوند (`pre + post === 136`) و ارتقای هدر ویترینی با ۴ شاخص کلیدی و پیوند مستقیم به `/dashboard/`.
+
+---
+
+## وضعیت جاری — خط تولید لایه‌ای متادیتا (۲۰۲۶-۱۲-۱۱)
+
+- **دستور مالک:** «اطلاعاتمهم و به‌تدریج کل مقالات سایت… افزونه‌ای که هر بار بخشی از اطلاعات را استخراج کند… لایه‌لایه: اول استخراج، بعد ویرایش، بعد جایگزاری؛ اول تحقیق، سپس بهترین روش.»
+- **میز کار:** Google Sheets `1qYfzP2KKvxnMQJ1tCyRTyy3siluvr64j6Pzsh2HXPEg` — تب `README` و `L2_SEO_TITLE` (نمونهٔ ۲۵ ردیفی)؛ ستون‌های `A:I` محافظت‌شده، فقط `J:L` قابل ویرایش، اعتبارسنجی `K` با لیست وضعیت.
+- **سند کامل:** `docs/live-site/content-metadata-pipeline-plan.md` (تحقیق گوگل/وردپرس/GitHub + معماری + پروتکل ایمنی + نقشهٔ راه).
+- **افزونهٔ تازه:** `wp-content/plugins/sa-content-metadata` v0.1.0 — فقط‌خواندنی؛ `GET /wp-json/sa-meta/v1/status` و `GET /wp-json/sa-meta/v1/export?layer=L0..L5&page=1&per_page=100` (Application Password + `permission_callback=current_user_can('edit_posts')`، `base_hash` در هر ردیف).
+- **State ماشینی:** `tools/content-metadata/program-state.json` + `tools/content-metadata/README.md`.
+- **Linear:** والد `LAK-31` و لایه‌ها `LAK-32` تا `LAK-39`، برچسب تازهٔ `متادیتا` (`85598386-c90a-4da3-a1e9-85b32b04d553`).
+- **Notion:** `A-31 · خط تولید لایه‌ای متادیتا (۶۲۲ رکورد)` در دیتابیس `SEO Findings Register`.
+- **مبنا:** ۶۲۲ رکورد زنده (۴۸۵ شهرستان، ۶۷ نوشته، ۳۹ جاذبه، ۳۱ استان)، منبع سئو `sa_*`؛ `rank_math_*` فقط گزارش؛ `post_title` فقط در فاز بعد از L2 و بدون تغییر نامک.
+- **هیچ نوشتن زنده‌ای انجام نشده و نمی‌شود** تا `dry-run` + پشتیبان + `base_hash` + تأیید صریح مالک.
+- **گام بعد:** استقرار افزونه → `GET /status` و `GET /export?layer=L0` → پر کردن ۶۲۲ ردیف در ۶ بچ ۱۰۰تایی → تأیید → `/preview` → `/apply` ≤۵۰ ردیف → `/verify` → `cache-purge` → probe.

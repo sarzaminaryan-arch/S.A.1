@@ -1,3 +1,11 @@
+# معماری و اسکلت‌گذاری خط تولید متادیتای محتوا — ۲۰۲۶-۱۲-۱۱
+
+- **دستور مالک:** «استخراج مهم‌ترین اطلاعات ۶۰۰ مقاله، ویرایش گروهی، جایگزاری تمیز؛ لایه‌لایه و وظیفه‌تکی؛ اول تحقیق.»
+- **تحقیق:** منابع گوگل (title link, snippet, meta tags)، وردپرس رسمی (REST pagination, Application Passwords, `register_post_meta`, `register_rest_route` + `permission_callback`)، Yoast REST meta، و مخازن GitHub `trimarkdigital/yoast-bulk-meta`، `WPPlugins/bulk-seo-meta-editor-for-ai-agents`، `CrawlCove/wordpress-seo-connector`، `ItinerisLtd/wp-cli-post-meta-import`، `aamirtechs/wp-seo-doctor`، Rank Math KB، techearl.
+- **خروجی‌ها:** سند معماری، افزونهٔ فقط‌خواندنی، Google Sheets PoC (۲۵ ردیف، README، اعتبارسنجی، قالب شرطی، قفل ستون)، `program-state.json`، Linear LAK-31…LAK-39 با برچسب «متادیتا»، Notion A-31، به‌روزرسانی چهار فایل حافظه.
+- **دام‌های ثبت‌شده برای نشست بعد:** خواندن >۱۵۰ ردیف Sheet برش می‌خورد → بازهٔ ۱۲۰تایی؛ `per_page` وردپرس ≤۱۰۰؛ `200 OK` اثبات ذخیرهٔ متا نیست → verify؛ `register_post_meta` بدون `show_in_rest`/`auth_callback` نوشتن را بی‌صدا دور می‌ریزد؛ منبع سئو `sa_*` است نه `rank_math_*`.
+- **نوشتن زنده:** صفر. تا تأیید مالک، `apply` ممنوع.
+
 # انتشار زندهٔ سمیرم (اصفهان) طبق فرمول سایت — ۲۰۲۶-۱۲-۱۰
 
 - **دستور مالک:** «این شهرستان سمیرم اصفهتن رو طبق فرمول سایت منتشر کن» با الزام رعایت ۱۰ تلهٔ ممنوعه `SESSION-STATE.md`، ممنوعیت `gh run watch` و به‌روزرسانی هم‌زمان `.memory/` و `SESSION-STATE.md`.
