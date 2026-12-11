@@ -1,3 +1,15 @@
+## ۲۰۲۶-۱۲-۱۱ — یتیم واقعی صفر: اصلاح شمارش لینک قالبی
+
+- **تست قرارداد لینک طبق دستور مالک:** ۴ هاب (`/city/` ۲۲۷۲ · `/travel-guide/` ۵۹۶ · `/province/` ۵۸۶ · `/attraction/` ۴۸۴)؛ پسوند `-city` فقط روی ۱ شهر (`isfahan-city`). هنجار = نامک بدون پسوند.
+- **ریشه:** `seo_audit.py` سه لینک قالبی را نمی‌دید — `design-2026.php:818`، `single-city.php:46`، `section-identity.php:466`.
+- **اعتبارسنجی زنده:** `/city/ramshir/` سالم (۲٬۲۸۰ واژه) · `/province/khuzestan/` کارت رامشیر لینک‌دار · `/province/kermanshah/` هر ۴ شهر کارت دارند.
+- **نتیجه:** ۴۰ شهر بدون لینک بدنه → ۳۲ کارت استان + ۸ مرکز استان → **صفر یتیم واقعی**.
+- **۲۸ شهر باقی‌مانده نبودند:** همه بازسازی‌شده، `post_date` ۲۰۲۶-۱۰-۰۲…۰۷.
+- `test_seo_audit.py` تازه — ۲۰ بررسی ALL PASS. `db-truth.json` `orphan_total: 0`.
+- PR #438 `ea30e8bf` · GitHub #430 CLOSED · LAK-41 Done.
+
+---
+
 ## ۲۰۲۶-۱۲-۱۱ — صندوق ابزار v1.0 + تصحیح «۴۲ یتیم» ← ۲۸
 
 - **صندوق ابزار:** `docs/TOOLBOX.md` (۱۲ بخش) + `tools/toolbox/build_toolbox.py` (منبع یکتا) + ۶ CSV در `docs/toolbox/` = ۲۰۶ ردیف (۱۰۸ ابزار + ۴۵ Drive + ۱۱ شیت + ۲۵ Supabase + ۱۵ Linear + ۲ Notion).
