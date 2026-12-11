@@ -38,3 +38,14 @@ tools/content-metadata/
 - `200 OK` وردپرس اثبات ذخیرهٔ متا نیست؛ حتماً دوباره بخوان.
 - منبع سئو `sa_*` است؛ به `rank_math_*` ننویس.
 - `county-waves.json` مال رودمپ ۳۴۶/۴۸۳ شهرستان است، نه ۶۲۲ رکورد کل سایت.
+
+## پیش‌نیاز یک‌بارهٔ فاز ۱ (مالک)
+
+| گزینه | کار مالک | نتیجه |
+|---|---|---|
+| **نصب افزونه** | دانلود `sa-content-metadata-0.1.0.zip` از [Release](https://github.com/sarzaminaryan-arch/S.A.1/releases/tag/content-metadata-v0.1.0) → پیشخوان → افزونه‌ها → افزودن → بارگذاری → فعال‌سازی | `GET /sa-meta/v1/status` برمی‌گردد |
+| **اجرای گردش‌کار** | Actions → Content metadata extract → Run workflow | اگر افزونه فعال نباشد، `/status` = 404 و اجرا همان‌جا می‌ایستد |
+
+- Secretهای لازم همان‌هایی هستند که `wp-agent` استفاده می‌کند: `SA_SITE_URL`, `SA_USER`, `SA_APP_PASSWORD` (تنظیمات → Secrets and variables → Actions).
+- مسیر نصب دستی (`/wp-admin/plugin-install.php`) با کاربر مدیر انجام می‌شود؛ ایجنت به پیشخوان دسترسی ندارد.
+- تا قبل از این پیش‌نیاز، هیچ لایه‌ای «استخراج» نمی‌شود؛ عمداً جلوی نصفه‌کاره‌شدن گرفته شده است.
