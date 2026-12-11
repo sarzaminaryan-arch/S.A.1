@@ -115,3 +115,4 @@ tools/content-metadata/runs/*
 !tools/content-metadata/runs/ingest-last.log
 !tools/content-metadata/runs/links-report.json
 !tools/content-metadata/runs/dups-report.json
+!tools/content-metadata/runs/seo-audit.json
