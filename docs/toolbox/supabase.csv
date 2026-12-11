@@ -1,0 +1,26 @@
+بخش,نام,نوع,ردیف,ستون‌ها/امضا,چه می‌دهد
+پروژه,yesseutgyatmxsaswghb,PostgreSQL 17.11,-,https://yesseutgyatmxsaswghb.supabase.co,کلید فقط در هدر apikey
+جدول,cm_posts,جدول,681,"wp_id, post_type, post_title, post_name, post_date, thumbnail_id, content_html, content_text, word_count, content_hash, import_id, imported_at",کل مقاله‌ها با متن کامل و شمارش واژه
+جدول,cm_post_meta,جدول,681,"wp_id, yoast_title, yoast_desc, rank_title, rank_desc, import_id, imported_at",متای وردپرس؛ ستون sa_* اینجا نیست
+جدول,cm_links,جدول,4330,"id, from_wp_id, href, url, link_type, target_wp_id, occurrences",لینک درونی (4025) و بیرونی (305)
+جدول,cm_dups,جدول,0,—,هیچ جفت ≥۰٫۷۰ نیست
+جدول,cm_imports,جدول,1,—,لاگ ورود داده
+جدول,cm_config,جدول کلید-مقدار,-,"key, value",ingest_open / ingest_budget — پنجرهٔ نوشتن
+ویو,cm_overview,ویو,-,—,خلاصهٔ کلی
+ویو,cm_dup_report,ویو,-,—,گزارش جفت‌های تکراری
+ویو,cm_slug_map,ویو,-,-,"ساخته‌شده در فاز ۳: post_name, wp_id=min, n, types — برای پرکردن target_wp_id"
+RPC,cm_ingest_csv,security definer,-,-,ورود دسته‌ای CSV
+RPC,cm_ingest_links,security definer,-,-,ثبت لینک‌ها
+RPC,cm_ingest_dups,security definer,-,"(p_pairs jsonb, p_key text, p_clear bool)",ثبت جفت‌های تکراری؛ خطا 42501 اگر پنجره بسته باشد
+RPC,cm_close_ingest,security definer,-,(),بستن پنجرهٔ نوشتن
+RPC (متروک),cm_compute_dups / _trgm,security definer,-,-,متروک — تایم‌اوت می‌خورد؛ از dup_check.py استفاده کنید
+آمار,کل مقالات,-,674,city 483 / attraction 93 / post 67 / province 31,+ ۷ صفحه
+آمار,میانهٔ واژه,-,1519,میانگین 1503,سئو فاز ۳
+آمار,target_wp_id حل‌شده,-,3835,از 4330 لینک,۸۸٫۶٪
+تشخیص,یتیم واقعی — تفکیک دقیق,-,28,۴۸۳ شهر,۴۴۳ لینک حل‌شده · ۱۲ لینک هست ولی target_wp_id خالی · ۲۸ واقعاً بدون لینک
+تشخیص,۱۲ شهر با لینک حل‌نشده,-,12,۶۱ لینک,تهران ۲۰ · سمنان ۶ · زنجان ۶ · ایلام ۶ · کرمان ۵ · اردبیل ۵ · بوشهر ۴ · قزوین ۳ · یزد ۲ · قم ۲ · کرمانشاه ۱ · دلیجان ۱ — مشکل ثبت داده نه محتوا
+تشخیص,۲۸ شهر واقعاً بدون لینک,-,28,-,کار واقعی — نه ۴۲
+تشخیص,۷ نامک شکستهٔ /city/,-,7,"abarkuh, ahvaz, ashkezar, bushehr, mehriz, semnan, yazd",کلیه با پسوند غلط -city یا -county؛ همان ۵ لینک شکستهٔ فاز ۳
+امنیت,RLS روی همهٔ cm_*,-,-,بدون هیچ policy,نوشتن فقط از راه RPCهای security definer
+امنیت,پنجرهٔ نوشتن,-,-,cm_config.ingest_open='on' + ingest_budget,بستن: select public.cm_close_ingest();
+کلید عمومی,publishable,-,-,sb_publishable_1pzbVrxMNXuSUgk03qRqyg_bRr73Om4,فقط در هدر apikey — Bearer ⇒ 401
