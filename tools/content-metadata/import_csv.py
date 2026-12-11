@@ -81,6 +81,9 @@ def http_json(method: str, url: str, token: str, payload=None, timeout: int = 12
     body = json.dumps(payload).encode("utf-8") if payload is not None else None
     req = urllib.request.Request(url, data=body, method=method)
     req.add_header("Content-Type", "application/json")
+    # کلیدهای تازهٔ Supabase («sb_publishable_…») فقط در هدر apikey پذیرفته می‌شوند؛
+    # هدر Authorization برای JWT قدیمی است. هر دو را می‌فرستیم تا هر دو نوع کلید کار کند.
+    req.add_header("apikey", token)
     req.add_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         raw = resp.read().decode("utf-8")
