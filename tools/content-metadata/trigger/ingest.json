@@ -1,7 +1,7 @@
 {
   "note": "تریگر اجرای ورود IR_posts.csv + بررسی لینک‌ها + تشخیص تکرار. فقط تغییر این فایل گردش‌کار را اجرا می‌کند.",
-  "run": 6,
-  "requested_at": "2026-12-11T10:36:18Z",
+  "run": 7,
+  "requested_at": "2026-12-11T10:40:10Z",
   "source": {
     "drive_file_id": "1D1UTNKWjhi__qJkG-QMXSxcSTkQfM7Ll",
     "name": "IR_posts.csv",

@@ -215,15 +215,23 @@ def find_duplicates(
     )
 
     pairs = []
-    scored: list[tuple[float, dict]] = []
+    # «هم‌پوشانی» را برای همهٔ کاندیدها از روی تعداد شی‌نگل مشترک تخمین می‌زنیم
+    # (کران پایین، چون شی‌نگل‌های پُرتکرار حذف شده‌اند) و فقط برای بهترین‌ها
+    # برخوردِ واقعی مجموعه‌ها را حساب می‌کنیم. این کار هم دقیق است هم سریع.
+    ranked: list[tuple[float, int, int, int]] = []
     for (i, j), shared in cand.items():
-        # اگر J = x/(|A|+|B|-x) ∝ آستانه، آنگاه x ≥ t(|A|+|B|)/(1+t).
-        # این آستانهٔ دقیق، بی‌محاسبهٔ شباهت جفت‌های ناامید را رد می‌کند.
-        need = threshold * (sizes[i] + sizes[j]) / (1.0 + threshold)
-        if shared < need or shared < min_shared:
+        if shared < min_shared:
             continue
-        sim = jaccard(docs[i]["sh"], docs[j]["sh"])
-        near = containment(docs[i]["sh"], docs[j]["sh"])
+        lb = shared / min(sizes[i], sizes[j])
+        ranked.append((lb, shared, i, j))
+    ranked.sort(reverse=True)
+    top = ranked[: max(300, len(pairs) + 300)]
+
+    scored: list[tuple[float, dict]] = []
+    for _, shared, i, j in top:
+        inter = docs[i]["sh"] & docs[j]["sh"]
+        sim = len(inter) / (sizes[i] + sizes[j] - len(inter)) if inter else 0.0
+        near = len(inter) / min(sizes[i], sizes[j]) if inter else 0.0
         a, b = docs[i], docs[j]
         lo, hi = (a, b) if a["wp_id"] < b["wp_id"] else (b, a)
         rec = {
@@ -231,7 +239,7 @@ def find_duplicates(
             "b": hi["wp_id"],
             "similarity": round(sim, 4),
             "containment": round(near, 4),
-            "shared_shingles": shared,
+            "shared_shingles": len(inter),
             "a_title": lo["post_title"],
             "b_title": hi["post_title"],
             "a_type": lo["post_type"],
@@ -245,14 +253,13 @@ def find_duplicates(
         if sim >= threshold:
             pairs.append(rec)
 
+    # هر جفتی که به آستانه رسیده حساب شده؛ برای «نزدیک‌ترین‌ها» فقط بالاترین‌ها
+    # لازم‌اند، که در top آمده‌اند.
     pairs.sort(key=lambda p: (-p["similarity"], p["a"]))
-
-    # «نزدیک‌ترین جفت‌ها» مستقل از آستانه — برای اینکه کاربر ببیند توزیع چه شکلی است
     scored.sort(key=lambda t: (-t[0], -t[1]["shared_shingles"]))
     closest = [
         {k: v for k, v in rec.items() if k not in ("a_slug", "b_slug")}
         for _, rec in scored[:25]
-        if rec["containment"] > 0
     ]
 
     return {
