@@ -4,7 +4,16 @@
 
 ---
 
-## ۰. خلاصهٔ اجرایی فوری برای شروع نشست جدید (۲۰۲۶-۱۲-۱۰ / ۱۴۰۵/۰۹/۱۹)
+## ۰. خلاصهٔ اجرایی فوری برای شروع نشست جدید (۲۰۲۶-۱۲-۱۱ / ۱۴۰۵/۰۹/۲۰)
+
+- **فاز ۲ محتوامتادیتا (تازه، کامل‌شده در این نشست):** اسنپ‌شات پایگاه دادهٔ وردپرس (`IR_posts.csv`، ۱۳٬۳۰۱٬۷۲۱ بایت، md5 `2ded469a…`) از Drive خوانده و **۶۸۱ ردیف** در پروژهٔ Supabase `yesseutgyatmxsaswghb` (جداول `cm_*`) بالا آمد. جزئیات کامل در `docs/live-site/content-metadata-pipeline-plan.md` §۱۳.
+- **نتیجهٔ سنجش:** city ۴۸۳، attraction ۹۳، guide ۶۷، province ۳۱، page ۷؛ میانگین ۱٬۴۹۰ واژه؛ ۴٬۳۳۰ لینک (۹۲۵ مقصد یکتا)؛ **۵ لینک شکستهٔ داخلی واقعی** (نامک اشتباه)؛ **۰ محتوای تکراری ≥۷۰٪** (بالاترین شباهت ۰٫۴۶ بین شهرستان‌های هم‌استان).
+- **داشبورد:** Google Sheets با شناسهٔ `1Rq2yTaGz_-Pa5_4aI-yE-e1Tsg3vNkPlygOJkBoeRxg` — برگه‌های OVERVIEW، BROKEN_LINKS، DUPLICATES، POST_TYPES، SEO، README.
+- **امنیت داده:** ورود داده فقط از راه RPCهای `security definer` و پشت «پنجرهٔ موقت» `cm_config.ingest_open` + سقف `ingest_budget`. RLS روی همهٔ جدول‌ها فعال و بی‌policy است؛ کلید عمومی هیچ دسترسی مستقیمی ندارد. پنجره در پایان بسته شد (`ingest_open=off`).
+- **دسترسی Drive:** `IR_posts.csv` فقط موقتاً anyoneWithLink شد و **پس از واردکردن دوباره خصوصی شد**.
+- **یادآوری مهم:** ستون‌های yoast/rank در اسنپ‌شات تقریباً خالی‌اند؛ منبع رسمی سئو همان `sa_seo_*` روی سایت است. تصمیم فاز ۱ (ننوشتن `rank_math_*`/`_yoast_*`) تغییر نکرده.
+
+### (بایگانی) خلاصهٔ اجرایی فوری برای شروع نشست جدید (۲۰۲۶-۱۲-۱۰ / ۱۴۰۵/۰۹/۱۹)
 
 - **نسخهٔ قالب فرزند (`sarzaminaryan-child`):** **`2.46.0`** زنده روی سایت (یکپارچه‌سازی سه‌بعدی ۴ هاب اصلی `/province/`، `/city/`، `/attraction/` و `/travel-guide/` + تک‌صفحهٔ راهنما؛ منوی همبرگری شیشه‌ای مات Frosted-Glass با جست‌وجو و کل بخش‌های معتبر سایت؛ و مسیر بدون‌کش `/iran-map/` برای رفع قطعی کش ۳۰۱ مرورگر اپرا روی نقشهٔ تعاملی در کنار `/dashboard/` و `/tarin-ha/`).
 - **وضعیت تولید محتوا:** شمارندهٔ **زندهٔ منتشرشده روی سایت اکنون ۳۴۶ از ۴۸۳ شهرستان** است (`w01`–`w26` کامل ۲۰/۲۰ + `w27` تا این لحظه ۱۱/۲۰؛ ۱۳۷ مانده)، **۳۱/۳۱ استان**، **۹۴ جاذبهٔ زنده** و **۶۷/۶۷ راهنمای سفر** در پست‌تایپ مستقل `guide` (`/travel-guide/`). آخرین انتشار تک‌شهرستانی: **`semirom`/سمیرم (اصفهان)** در نشست ۲۰۲۶-۱۲-۱۰.
@@ -78,3 +87,21 @@
   1. **صفحهٔ نخست (`/` — `front-page.php`, `inc/home-sections.php`, `inc/design-2026.php`, `inc/schema.php`, `data/attractions.php`, `assets/css/child.css`):** هیرو دوقلو با قاب منظرهٔ ایران (`fetchpriority="high"`) و جست‌وجوی فراگیر (شامل ۶۷ راهنمای سفر)، تنوع ملی در ۶ گنجینهٔ شاخص از ۶ استان متمایز (فارس، اصفهان، تهران، کرمان، خوزستان، آذربایجان شرقی)، کاوشگر ۵پهنه‌ای ۳۱ استان با لینک‌های قابل‌خزش، ویترین ۴ راهنمای سفر با کاور WebP داخلی، اصلاح دکمهٔ مقالات اخیر به `/city/` و افزودن اسکیمای `CollectionPage` (`hasPart`).
   2. **نقشهٔ تعاملی (`/dashboard/` — `template-dashboard.php`, `assets/css/dashboard.css`, `assets/js/dashboard.js`):** حذف تکرار لوگو و دکمه‌های بازگشت در حالت قاب‌دار (`body.sa-dash--framed`) با حفظ حالت مستقل، افزودن پیوند متقابل به `/tarin-ha/` و آرشیوهای استان/شهر و پالایش فارسی‌سازی تب‌ها و لیست‌ها.
   3. **مشاهیر و مفاخر (`/tarin-ha/` — `inc/tarin-ha.php`, `template-tarin-ha.php`, `assets/css/tarin-ha.css`):** افزودن `sa_tarin_ha_resolve_era()` تا ۸۲ رکورد بدون دوره به‌صورت قطعی به `pre` یا `post` نگاشت شوند (`pre + post === 136`) و ارتقای هدر ویترینی با ۴ شاخص کلیدی و پیوند مستقیم به `/dashboard/`.
+
+---
+
+## وضعیت جاری — خط تولید لایه‌ای متادیتا (۲۰۲۶-۱۲-۱۱)
+
+- **دستور مالک:** «اطلاعاتمهم و به‌تدریج کل مقالات سایت… افزونه‌ای که هر بار بخشی از اطلاعات را استخراج کند… لایه‌لایه: اول استخراج، بعد ویرایش، بعد جایگزاری؛ اول تحقیق، سپس بهترین روش.»
+- **میز کار:** Google Sheets `1qYfzP2KKvxnMQJ1tCyRTyy3siluvr64j6Pzsh2HXPEg` — تب `README` و `L2_SEO_TITLE` (نمونهٔ ۲۵ ردیفی)؛ ستون‌های `A:I` محافظت‌شده، فقط `J:L` قابل ویرایش، اعتبارسنجی `K` با لیست وضعیت.
+- **سند کامل:** `docs/live-site/content-metadata-pipeline-plan.md` (تحقیق گوگل/وردپرس/GitHub + معماری + پروتکل ایمنی + نقشهٔ راه).
+- **افزونهٔ تازه:** `wp-content/plugins/sa-content-metadata` v0.1.0 — فقط‌خواندنی؛ `GET /wp-json/sa-meta/v1/status` و `GET /wp-json/sa-meta/v1/export?layer=L0..L5&page=1&per_page=100` (Application Password + `permission_callback=current_user_can('edit_posts')`، `base_hash` در هر ردیف).
+- **انتشار:** ZIP نصب‌شدنی روی [Release `content-metadata-v0.1.0`](https://github.com/sarzaminaryan-arch/S.A.1/releases/tag/content-metadata-v0.1.0) (`.zip` + `.sha256`)؛ گردش‌کار `Release content metadata plugin` سبز.
+- **استخراج‌گر قابل اجرا:** `tools/content-metadata/extract.py` + `test_extract.py` (سرور جعلی ۲۰۵ ردیفی) + گردش‌کار `Content metadata extract` (dispatch؛ artifact ۳۰ روز؛ بدون رمز در گیت). در Build gates commit `1492a95` هر دو مرحله سبز.
+- **مانع فاز ۱:** افزونه هنوز روی سایت نصب نیست و سندباکس به سایت دسترسی ندارد → یا مالک ZIP را نصب می‌کند، یا اجرای گردش‌کار استخراج با همان سه Secret `wp-agent` را تأیید می‌کند.
+- **State ماشینی:** `tools/content-metadata/program-state.json` + `tools/content-metadata/README.md`.
+- **Linear:** والد `LAK-31` و لایه‌ها `LAK-32` تا `LAK-39`، برچسب تازهٔ `متادیتا` (`85598386-c90a-4da3-a1e9-85b32b04d553`).
+- **Notion:** `A-31 · خط تولید لایه‌ای متادیتا (۶۲۲ رکورد)` در دیتابیس `SEO Findings Register`.
+- **مبنا:** ۶۲۲ رکورد زنده (۴۸۵ شهرستان، ۶۷ نوشته، ۳۹ جاذبه، ۳۱ استان)، منبع سئو `sa_*`؛ `rank_math_*` فقط گزارش؛ `post_title` فقط در فاز بعد از L2 و بدون تغییر نامک.
+- **هیچ نوشتن زنده‌ای انجام نشده و نمی‌شود** تا `dry-run` + پشتیبان + `base_hash` + تأیید صریح مالک.
+- **گام بعد:** استقرار افزونه → `GET /status` و `GET /export?layer=L0` → پر کردن ۶۲۲ ردیف در ۶ بچ ۱۰۰تایی → تأیید → `/preview` → `/apply` ≤۵۰ ردیف → `/verify` → `cache-purge` → probe.

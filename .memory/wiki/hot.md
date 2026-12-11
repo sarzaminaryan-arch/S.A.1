@@ -1,3 +1,26 @@
+# فاز ۲ — اسنپ‌شات دیتابیس در Supabase، اجرا و سنجش شد — ۲۰۲۶-۱۲-۱۱
+
+- **دستور مالک:** «دیتابیس وردپرس رو به Supabase ببر، اسکریپت پایتون بنویس، تکرار محتوا و لینک شکسته رو تحلیل کن، داشبورد بساز، پلن فاز ۲ رو به‌روز کن.»
+- **ورود داده:** `IR_posts.csv` (۱۳٬۳۰۱٬۷۲۱ بایت، md5 `2ded469a…`) در ۱۸ دستهٔ ۴۰تایی روی رانر خوانده و از RPC `cm_ingest_csv` عبور داده شد؛ **۶۸۱ مقاله، ۶۸۱ متا، ۴٬۳۳۰ لینک، ۹۲۵ مقصد**.
+- **مدل امنیتی:** RLS روی همهٔ `cm_*` بدون policy + RPCهای `security definer` + «پنجرهٔ موقت» `cm_config.ingest_open`/`ingest_budget`؛ کلید عمومی در هدر `apikey`. پنجره در پایان بسته شد.
+- **یافته‌های تحلیل:** فقط **۵ لینک شکستهٔ داخلی** (نامک `-city`/`hamadan` در برابر نامک کوتاه)؛ ۷۴ مورد ۴۰۳/۵۲۲/خطای شبکه = محدودیت ربات/جغرافیایی میزبان؛ **۰ تکرار ≥۷۰٪**، بالاترین ۴۶٪ بین شهرستان‌های هم‌استان (قالب مشترک).
+- **اشتباه رایجی که رد شد:** `similarity()` تری‌گرامِ Postgres روی اسناد ۱۵۰۰ واژه‌ای از تایم‌اوت API می‌گذشت؛ جایگزین: `dup_check.py` با شی‌نگل ۴ واژه + جاکارد + آستانهٔ دقیق `t(|A|+|B|)/(1+t)`.
+- **داشبورد:** Sheets `1Rq2yTaGz_-Pa5_4aI-yE-e1Tsg3vNkPlygOJkBoeRxg` (OVERVIEW/BROKEN_LINKS/DUPLICATES/POST_TYPES/SEO/README).
+- **گام بعد (فاز ۳):** اصلاح ۵ لینک نیازمند ویرایش `post_content` است و پل `sa-agent` عمداً این را رد می‌کند؛ باید یا `wp-cli` روی رانر سایت باشد یا مالک دستی اصلاح کند.
+
+---
+
+# معماری خط تولید لایه‌ای متادیتای محتوا — ۲۰۲۶-۱۲-۱۱
+
+- **دستور مالک:** «می‌خوام افزونه بسازی که هر بار بخشی از اطلاعات سایت رو استخراج کنه… لایه‌لایه، کارهای کوچیک، اول استخراج بعد ویرایش بعد جایگزاری؛ قبلش تحقیق کن، بهترین روش رو توضیح بده.»
+- **تحقیق کامل انجام شد:** گوگل (title link / snippet)، وردپرس رسمی (pagination, application passwords, register_post_meta, permission_callback)، و پنج پیاده‌سازی موفق GitHub (yoast-bulk-meta، bulk-seo-meta-editor-for-ai-agents، wordpress-seo-connector، wp-cli-post-meta-import، wp-seo-doctor) + Rank Math و techearl.
+- **نتیجهٔ انتخاب ابزار:** Google Sheets میز کار؛ Notion لاگ یافته؛ Linear وظیفه‌ها؛ Supabase آینهٔ اختیاری؛ GitHub اسنپ‌شات/انتقال.
+- **تحویل‌ها:** `docs/live-site/content-metadata-pipeline-plan.md`، افزونهٔ `sa-content-metadata` v0.1.0 (فقط `/status` و `/export`)، `tools/content-metadata/program-state.json`، Sheet `1qYfzP2KKvxnMQJ1tCyRTyy3siluvr64j6Pzsh2HXPEg` با نمونهٔ ۲۵ ردیفی، LAK-31…LAK-39، Notion `A-31`.
+- **وضعیت:** هیچ نوشتن زنده‌ای انجام نشده؛ تا تأیید مالک + dry-run + پشتیبان + `base_hash` هیچ `apply` مجاز نیست.
+- **گام بعد:** استقرار افزونه و استخراج تازهٔ L0 از سایت زنده در ۶ بچ ۱۰۰تایی.
+
+---
+
 # انتشار زندهٔ `semirom`/سمیرم (اصفهان) — شمارندهٔ ۳۴۶/۴۸۳ — ۲۰۲۶-۱۲-۱۰
 
 - **دستور مالک:** «این شهرستان سمیرم اصفهتن رو طبق فرمول سایت منتشر کن» + الزام رعایت کامل `AGENTS.md` و ۱۰ تلهٔ ممنوعه و به‌روزرسانی هم‌زمان `.memory/` و `SESSION-STATE.md`. خواندن اجباری انجام شد: `SESSION-STATE.md` → `.memory/wiki/hot.md` → `.memory/wiki/roadmap.md` (+ `AGENTS.md`).

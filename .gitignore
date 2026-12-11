@@ -107,3 +107,11 @@ tools/instagram/_preview_*.png
 # کش موقت و پیش‌نمایش
 tools/instagram/_places.json
 tools/instagram/_preview_*.png
+
+# متادیتای محتوا: خام/اسنپ‌شات تولیدی در گیت نمی‌ماند (CSV سبک هم به artifact می‌رود)
+tools/content-metadata/raw/
+tools/content-metadata/snapshots/
+tools/content-metadata/runs/*
+!tools/content-metadata/runs/ingest-last.log
+!tools/content-metadata/runs/links-report.json
+!tools/content-metadata/runs/dups-report.json
