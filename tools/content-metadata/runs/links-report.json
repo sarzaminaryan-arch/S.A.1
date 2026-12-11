@@ -4,7 +4,7 @@
   "unique_targets": 925,
   "internal_targets": 664,
   "checked": 664,
-  "broken": 6,
+  "broken": 5,
   "checks": [
     {
       "url": "https://sarzaminaryan.ir/province/",
@@ -1887,7 +1887,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/nehbandan/",
       "content_type": "text/html",
-      "error": "URLError: <urlopen error timed out>"
+      "error": null
     },
     {
       "url": "https://sarzaminaryan.ir/city/eshqabad/",
@@ -3266,7 +3266,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/attraction/azgan-wetland-dorud/",
       "content_type": "text/html",
-      "error": "URLError: <urlopen error timed out>"
+      "error": null
     },
     {
       "url": "https://sarzaminaryan.ir/attraction/babahur-forest-park-dorud/",
@@ -3420,7 +3420,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/zarand/",
       "content_type": "text/html",
-      "error": "URLError: <urlopen error timed out>"
+      "error": null
     },
     {
       "url": "https://sarzaminaryan.ir/city/baft/",
@@ -3543,10 +3543,10 @@
     },
     {
       "url": "https://sarzaminaryan.ir/city/azna/",
-      "status_code": null,
-      "final_url": null,
-      "content_type": null,
-      "error": "URLError: <urlopen error timed out>"
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/azna/",
+      "content_type": "text/html",
+      "error": null
     },
     {
       "url": "https://sarzaminaryan.ir/city/chegeni/",
@@ -3602,7 +3602,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/babol/",
       "content_type": "text/html",
-      "error": "URLError: <urlopen error timed out>"
+      "error": null
     },
     {
       "url": "https://sarzaminaryan.ir/city/neka/",
@@ -3840,7 +3840,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/sirik/",
       "content_type": "text/html",
-      "error": "URLError: <urlopen error timed out>"
+      "error": null
     },
     {
       "url": "https://sarzaminaryan.ir/city/khamir/",
@@ -3945,7 +3945,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/davarzan/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error timed out>"
     },
     {
       "url": "https://sarzaminaryan.ir/city/joghatai/",
@@ -4162,7 +4162,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/travel-guide/essential-camping-equipment/",
       "content_type": "text/html",
-      "error": "URLError: <urlopen error timed out>"
+      "error": null
     },
     {
       "url": "https://sarzaminaryan.ir/travel-guide/camping-essential-checklist/",
@@ -4260,7 +4260,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/travel-guide/bear-encounter-guide/",
       "content_type": "text/html",
-      "error": "URLError: <urlopen error timed out>"
+      "error": null
     },
     {
       "url": "https://sarzaminaryan.ir/travel-guide/how-to-extinguish-campfire/",
@@ -4323,7 +4323,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/travel-guide/rope-carabiner-guide/",
       "content_type": "text/html",
-      "error": "URLError: <urlopen error timed out>"
+      "error": null
     },
     {
       "url": "https://sarzaminaryan.ir/travel-guide/trash-bag-emergency-raincoat/",
@@ -4470,7 +4470,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/travel-guide/unconscious-drowning-cpr/",
       "content_type": "text/html",
-      "error": "URLError: <urlopen error timed out>"
+      "error": null
     },
     {
       "url": "https://sarzaminaryan.ir/travel-guide/cpr-complete-guide/",
@@ -4610,7 +4610,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/travel-guide/navigation-by-sun/",
       "content_type": "text/html",
-      "error": "URLError: <urlopen error timed out>"
+      "error": null
     },
     {
       "url": "https://sarzaminaryan.ir/travel-guide/rescue-signaling-guide/",
@@ -4624,7 +4624,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/travel-guide/paper-map-reading/",
       "content_type": "text/html",
-      "error": "URLError: <urlopen error timed out>"
+      "error": null
     },
     {
       "url": "https://sarzaminaryan.ir/travel-guide/international-distress-signals/",
