@@ -3,9 +3,9 @@
   "updated_at": "2026-12-11",
   "branch": "arena/0624e46b-s-a-1",
   "idea": "extract -> analyze/edit -> replace, one small field-group per layer",
-  "current_phase": "0-research-and-scaffold",
+  "current_phase": "0b-scaffold-shipped",
   "active_layer": "L0",
-  "next_action": "Deploy sa-content-metadata v0.1.0, call GET /status and GET /export?layer=L0 from live site, then populate Google Sheets in 6 batches of <=100 rows.",
+  "next_action": "Read-only plugin v0.1.0 is RELEASED (install ZIP from GitHub release). Owner must either (a) install sa-content-metadata-0.1.0.zip via wp-admin → Plugins → Add → Upload, or (b) approve running the 'Content metadata extract' workflow, which needs the three existing wp-agent secrets (SA_SITE_URL/SA_USER/SA_APP_PASSWORD). Then run layer L0 → CSV artifact → fill Sheet. No live write at any step of phase 0/1.",
   "owner_approval_required_for_live_write": true,
   "live_write_done": false,
   "snapshot": {
@@ -148,5 +148,23 @@
     "verify-readback",
     "cache-purge",
     "revert"
-  ]
+  ],
+  "extractor": {
+    "script": "tools/content-metadata/extract.py",
+    "test": "tools/content-metadata/test_extract.py",
+    "workflow": ".github/workflows/content-metadata-extract.yml",
+    "mode": "read-only GET; Basic-Auth headers from env only; artifacts 30d; snapshots ignored by git",
+    "offline_test": "fake 205-row server proves pagination/CSV/hash passthrough; wired into build-gates"
+  },
+  "phase_1_blockers": [
+    "plugin not installed on live site yet (core can only be uploaded by owner, or via a theme-side shim in a later theme release)",
+    "OR: owner approval to dispatch .github/workflows/content-metadata-extract.yml with existing wp-agent secrets"
+  ],
+  "verification": {
+    "build_gates_commit": "1492a95",
+    "build_gates_run": 48755079357,
+    "build_gates_step_byte_compile": "success",
+    "build_gates_step_extractor_test": "success",
+    "release_workflow": "success; tag content-metadata-v0.1.0 with zip + sha256"
+  }
 }

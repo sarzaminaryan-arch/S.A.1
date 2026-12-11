@@ -87,6 +87,9 @@
 - **میز کار:** Google Sheets `1qYfzP2KKvxnMQJ1tCyRTyy3siluvr64j6Pzsh2HXPEg` — تب `README` و `L2_SEO_TITLE` (نمونهٔ ۲۵ ردیفی)؛ ستون‌های `A:I` محافظت‌شده، فقط `J:L` قابل ویرایش، اعتبارسنجی `K` با لیست وضعیت.
 - **سند کامل:** `docs/live-site/content-metadata-pipeline-plan.md` (تحقیق گوگل/وردپرس/GitHub + معماری + پروتکل ایمنی + نقشهٔ راه).
 - **افزونهٔ تازه:** `wp-content/plugins/sa-content-metadata` v0.1.0 — فقط‌خواندنی؛ `GET /wp-json/sa-meta/v1/status` و `GET /wp-json/sa-meta/v1/export?layer=L0..L5&page=1&per_page=100` (Application Password + `permission_callback=current_user_can('edit_posts')`، `base_hash` در هر ردیف).
+- **انتشار:** ZIP نصب‌شدنی روی [Release `content-metadata-v0.1.0`](https://github.com/sarzaminaryan-arch/S.A.1/releases/tag/content-metadata-v0.1.0) (`.zip` + `.sha256`)؛ گردش‌کار `Release content metadata plugin` سبز.
+- **استخراج‌گر قابل اجرا:** `tools/content-metadata/extract.py` + `test_extract.py` (سرور جعلی ۲۰۵ ردیفی) + گردش‌کار `Content metadata extract` (dispatch؛ artifact ۳۰ روز؛ بدون رمز در گیت). در Build gates commit `1492a95` هر دو مرحله سبز.
+- **مانع فاز ۱:** افزونه هنوز روی سایت نصب نیست و سندباکس به سایت دسترسی ندارد → یا مالک ZIP را نصب می‌کند، یا اجرای گردش‌کار استخراج با همان سه Secret `wp-agent` را تأیید می‌کند.
 - **State ماشینی:** `tools/content-metadata/program-state.json` + `tools/content-metadata/README.md`.
 - **Linear:** والد `LAK-31` و لایه‌ها `LAK-32` تا `LAK-39`، برچسب تازهٔ `متادیتا` (`85598386-c90a-4da3-a1e9-85b32b04d553`).
 - **Notion:** `A-31 · خط تولید لایه‌ای متادیتا (۶۲۲ رکورد)` در دیتابیس `SEO Findings Register`.

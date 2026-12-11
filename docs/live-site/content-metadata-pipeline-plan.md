@@ -240,6 +240,8 @@ rollback: backup_id=<...>
 
 ---
 
+---
+
 ## ۱۱. منابع
 
 **گوگل:** [1](https://developers.google.com/search/docs/advanced/appearance/good-titles-snippets) · [2](https://developers.google.com/search/docs/appearance/snippet) · [3](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) · [4](https://developers.google.com/search/blog/2007/09/improve-snippets-with-meta-description) · [9](https://developers.google.com/search/blog/2017/06/better-snippets-for-your-users) · [1](https://developers.google.com/workspace/sheets/api/limits)
@@ -247,3 +249,48 @@ rollback: backup_id=<...>
 **وردپرس رسمی:** [1](https://developer.wordpress.org/rest-api/using-the-rest-api/pagination/) · [1](https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/) · [1](https://developer.wordpress.org/reference/functions/register_post_meta/) · [1](https://developer.wordpress.org/rest-api/extending-the-rest-api/adding-custom-endpoints/) · [8](https://developer.yoast.com/customization/apis/post-meta-rest-api/)
 
 **GitHub / industry:** [2](https://github.com/trimarkdigital/yoast-bulk-meta) · [1](https://github.com/WPPlugins/bulk-seo-meta-editor-for-ai-agents) · [9](https://github.com/CrawlCove/wordpress-seo-connector) · [5](https://github.com/ItinerisLtd/wp-cli-post-meta-import) · [8](https://github.com/aamirtechs/wp-seo-doctor) · [7](https://rankmath.com/kb/editing-seo-meta-at-scale/) · [4](https://techearl.com/wordpress-bulk-edit-seo-meta-google-sheet) · [4](https://en-ca.wordpress.org/plugins/bulk-seo-meta-editor-for-ai-agents/) · [1](https://kahunam.com/articles/wordpress/how-to-update-yoast-seo-titles-and-meta-descriptions-via-the-wordpress-rest-api/) · [3](https://nexterwp.com/blog/wordpress-rest-api/) · [1](https://developers.notion.com/reference/request-limits)
+
+## ۱۲. اجرای واقعی (افزودهٔ ۲۰۲۶-۱۲-۱۱): چطور همین امشب استخراج را شروع کنیم
+
+سندباکس Arena به `sarzaminaryan.ir` دسترسی ندارد (TLS/شبکه بسته است؛ خروجی `curl` = `SSL_ERROR_SYSCALL`).
+پس «استخراج» باید جایی اجرا شود که به سایت وصل است؛ همان جایی که `tools/wp-agent` اجرا می‌شود.
+
+### ۱۲٫۱ سه مسیر توزیع افزونه (به ترتیب سادگی برای مالک)
+
+| مسیر | کار مالک | پیش‌نیاز | وضعیت |
+|---|---|---|---|
+| **A. ZIP از Release** | دانلود `sa-content-metadata-0.1.0.zip` از [Release](https://github.com/sarzaminaryan-arch/S.A.1/releases/tag/content-metadata-v0.1.0) → پیشخوان → افزونه‌ها → افزودن → بارگذاری → فعال‌سازی | دسترسی مدیر وردپرس | ✅ آماده |
+| **B. گردش‌کار استخراج (بدون نصب)** | Actions → **Content metadata extract** → Run workflow | همان سه Secret موجود `wp-agent` | ⏳ نیاز به تأیید مالک برای اجرا |
+| **C. شیم قالب (بدون نصب افزونه)** | فقط `release-child-theme` بعدی | انتشار قالب | ❌ انجام نشده؛ پیشنهاد برای نشست بعد |
+
+مسیر B برای شروع کافی است: `extract.py` امروز آزمون آفلاین را پاس کرده و در Build gates هم لحاظ شده.
+اگر مالک مسیر A را ترجیح می‌دهد، فقط نصب می‌کند؛ گردش‌کار B هم به همان افزونه نیاز دارد، پس نصب A پیش‌نیاز B است.
+(اگر افزونه فعال نباشد، `GET /sa-meta/v1/status` با ۴۰۴ برمی‌گردد و گردش‌کار قبل از هر استخراج همان را نشان می‌دهد.)
+
+### ۱۲٫۲ سنجش «سرد بودن شروع» بدون رمز: افزونهٔ wp-agent
+
+می‌توان همین حالا، بدون هیچ نصب افزونه‌ای، با گردش‌کار `wp-agent` یک **پیش‌کاوش فقط‌خواندنی** ساخت:
+`{"cmd":"list","type":"city","per_page":100,"page":1}` تا `page=5` — دقیقاً ۴۸۵ ردیف شهرستان.
+این خروجی جایگزین `L0` نیست (متن بدنه ندارد، `sa_*` هم ندارد) ولی **تازگی داده** و **تعداد واقعی امروز** را ثابت می‌کند.
+
+### ۱۲٫۳ چرا `/preview` و `/apply`ی افزونهٔ مستقل لازم نیست
+
+پل موجود قالب (`inc/agent-bridge.php`, `/wp-json/sa-agent/v1`) از قبل همهٔ ضمانت‌های لازم را دارد:
+
+| تضمین | جای پیاده‌سازی |
+|---|---|
+| پشتیبان تفاضلی هر ردیف + `backup_id` | `sa_agent_create_diff_backup` |
+| ردِ نوشتن روی نسخهٔ تازه‌تر | `expected_modified_gmt` → `sa_agent_stale` (409) |
+| قفل تأیید مالک برای متن نوشتهٔ منتشرشده | `owner_approved_live_edit` |
+| allowlist متا | `sa_agent_meta_key_writable` — کلیدهای `_`دار رد؛ `sa_*` آزاد |
+| بازگردانی | `/restore/<backup_id>` |
+| پاک‌سازی کش و رابطه‌ها | داخل `sa_agent_update_post` |
+
+پس نقشهٔ عملی این است: `L2/L3/L4` فقط از طریق `cmd=update` با `meta_file` (بدون `content_file`) و `--owner-approved-live-edit`؛
+`dry_run` واقعی = همان مسیر با `owner_approved_live_edit` نبودن (برای متا، سمت سایت تغییر ایجاد نمی‌کند چون `sa_agent_live_content` فقط برای `fields` است — پس **قبل از اولین بچ باید یک ردیف آزمایشی با تغییر متا و بدون متن، تأیید شود**).
+
+### ۱۲٫۴ نسخه‌بندی تازه (این نشست)
+
+- `sa-content-metadata` v0.1.0 در سندباکس PHP ندارد؛ در Release workflow (`content-metadata-v0.1.0`، Run موفق) روی رانر با `php -l` سنجیده شد و ZIP منتشر شد.
+- `extract.py` و `test_extract.py` روی Python 3.11/3.12 سبز؛ در Build gates commit `1492a95` هر دو مرحلهٔ «Byte-compile every tool» و «Content metadata extractor» **success** شدند.
+- اسنپ‌شات‌ها (`snapshots/`, `runs/`, `raw/`) در `.gitignore`اند و از artifact گردش‌کار (۳۰ روز) بازیابی می‌شوند.
