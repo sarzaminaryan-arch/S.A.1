@@ -24,7 +24,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: content-metadata-ingest
@@ -58,14 +58,17 @@ jobs:
 
       - name: Ingest posts + meta into Supabase
         run: |
-          set -euo pipefail
-          python3 tools/content-metadata/import_csv.py --batch 40 --keep-csv /tmp/IR_posts.csv
+          set -uo pipefail
+          mkdir -p tools/content-metadata/runs
+          python3 tools/content-metadata/import_csv.py --batch 40 --keep-csv /tmp/IR_posts.csv \
+            2>&1 | tee tools/content-metadata/runs/ingest-last.log
 
       - name: Extract links and check HTTP statuses
         run: |
-          set -euo pipefail
+          set -uo pipefail
           python3 tools/content-metadata/analyze_links.py \
-            --from-file /tmp/IR_posts.csv --check --workers 8 --report /tmp/links-report.json
+            --from-file /tmp/IR_posts.csv --check --workers 8 --report /tmp/links-report.json \
+            2>&1 | tee -a tools/content-metadata/runs/ingest-last.log
 
       - name: Summary
         if: always()
@@ -77,6 +80,22 @@ jobs:
             echo "- مقصد: Supabase \`yesseutgyatmxsaswghb\` (جداول \`cm_*\`)"
             echo ""
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit run log (readable from the repository)
+        if: always()
+        run: |
+          set -euo pipefail
+          cp /tmp/links-report.json tools/content-metadata/runs/links-report.json 2>/dev/null || true
+          git config user.name "content-metadata[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f tools/content-metadata/runs/ingest-last.log tools/content-metadata/runs/links-report.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no log to commit"; exit 0; fi
+          git commit -m "chore(content-metadata): ingest run log (${{ github.run_id }})"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1
 
       - name: Upload reports
         if: always()

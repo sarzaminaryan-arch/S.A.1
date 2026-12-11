@@ -1,7 +1,7 @@
 {
   "note": "تریگر اجرای ورود IR_posts.csv از Drive به Supabase. فقط تغییر این فایل گردش‌کار content-metadata-ingest را اجرا می‌کند؛ خود دادهٔ ۱۳ مگابایتی در گیت نیست.",
-  "run": 2,
-  "requested_at": "2026-12-11T10:19:43Z",
+  "run": 3,
+  "requested_at": "2026-12-11T10:20:55Z",
   "source": {
     "drive_file_id": "1D1UTNKWjhi__qJkG-QMXSxcSTkQfM7Ll",
     "name": "IR_posts.csv",
