@@ -1,3 +1,14 @@
+## ۲۰۲۶-۱۲-۱۱ — صندوق ابزار v1.0 + تصحیح «۴۲ یتیم» ← ۲۸
+
+- **صندوق ابزار:** `docs/TOOLBOX.md` (۱۲ بخش) + `tools/toolbox/build_toolbox.py` (منبع یکتا) + ۶ CSV در `docs/toolbox/` = ۲۰۶ ردیف (۱۰۸ ابزار + ۴۵ Drive + ۱۱ شیت + ۲۵ Supabase + ۱۵ Linear + ۲ Notion).
+- **شیت** `1VgdnSoflpzhtMs8RRHkjN7kB6jvl6FD7KplmowjmJCo` با ۷ برگ؛ سند Drive `1tG2WP1T…`؛ هر دو در پوشهٔ `1U3UdLclK…` و ستاره‌دار.
+- **تصحیح یتیم:** ۴۲ ← **۲۸**. تفکیک ۴۸۳ شهر: ۴۴۳ حل‌شده · ۱۲ لینک-هست-تارگت-خالی (۶۱ لینک) · ۲۸ بدون لینک. اثبات: `/city/tehran/` سالم است.
+- **دو ادعای رد‌شده:** نامک‌های `-city` غلط بود (۴۷۳ از ۴۸۳ نامک بدون پسوند) · «۳۹ شهر در رجیستری نیست» غلط (فقط ۸ مرکز استان).
+- **`db-truth.json` ردیابی شد** (در `.gitignore` بود و تصحیح گم می‌شد).
+- **PR #435** `154c8156` (صندوق) · **PR #436** `63abf48e` (تصحیح یتیم). GitHub #430 و Linear LAK-41 بازنویسی شدند.
+
+---
+
 ## ۲۰۲۶-۱۲-۱۱ — فاز ۲: Supabase + تحلیل لینک/تکرار + داشبورد
 
 - ساخت schema `cm_*` (posts/meta/links/targets/dups/imports/config) با RLS و RPCهای security-definer.
