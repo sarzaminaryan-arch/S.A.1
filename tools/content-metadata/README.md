@@ -7,8 +7,13 @@
 
 1. `SESSION-STATE.md` → `.memory/wiki/hot.md` → `.memory/wiki/roadmap.md` → `AGENTS.md` → `program-state.json`.
 2. لایهٔ `active_layer` و فاز `phase` را از state بگیر؛ هیچ لایهای را جلو نزن.
-3. اگر فاز `extract` است: `GET /wp-json/sa-meta/v1/export?layer=<L>&page=<N>&per_page=100` تا `X-WP-TotalPages`.
-4. خروجی را به `snapshots/<L>-<YYYY-MM-DD>.csv` (بدون بدنهٔ کامل مقاله) و `runs/<batch>.json` بنویس؛ فایل خام ۳ MBای را تکراری کامیت نکن.
+3. اگر فاز `extract` است، **از روی رانر GitHub اجرا کن** (سندباکس به سایت دسترسی ندارد):
+   - Actions → **Content metadata extract** → Run workflow؛ `layer` و `post_type` را بده. پیش‌فرض‌ها: `post_type` خالی = همه، `prefix` خالی، `keep_raw=false`.
+   - همین گردش‌کار اول تست آفلاین `test_extract.py` (سرور جعلی ۲۰۵ ردیفی) را می‌زند، بعد `GET /status` و بعد صفحه‌به‌صفحهٔ `/export?per_page=100`.
+   - خروجی `snapshots/<L>-<date>.csv` + `runs/<L>-<date>.json` داخل **artifact** همان اجرا (۳۰ روز) است و در گیت ignore می‌شود.
+   - اگر یک دسته بیش از ۳۰۰ ردیف شد، دو اجرا با `prefix` جدا (`province`، `part2`) بگیر.
+   - معادل محلی: `SA_SITE_URL=… SA_USER=… SA_APP_PASSWORD=… python3 tools/content-metadata/extract.py --layer L2` (همان سه Secret گردش‌کار `wp-agent`).
+4. CSV artifact را دانلود کن و در تب لایهٔ همان Sheet، در بازه‌های ۱۲۰ ردیفی، `paste` کن؛ فایل خام ۳ MBای را تکراری کامیت نکن.
 5. در Google Sheets حتماً بازههای ۱۲۰ ردیفی بخوان/بنویس (`A1:L120`, `A121:L240`, …) تا وسط JSON بریده نشود.
 6. فقط ستون `J=new_value` و `K=status` آزادند؛ `A:I` و `M:Q` محافظتشده.
 7. پیش از `apply`: `POST /preview` → بررسی diff → تأیید مالک → پشتیبان → `apply` ≤۵۰ ردیف → `verify` → `cache-purge` → probe HTML.

@@ -1,0 +1,146 @@
+name: Content metadata extract (read-only, one layer per run)
+
+# چرا روی رانر: سندباکس به sarzaminaryan.ir دسترسی ندارد؛ این گردش‌کار فقط GET
+# می‌زند (`GET /wp-json/sa-meta/v1/status` و `/export`) و هیچ چیزی روی سایت
+# تغییر نمی‌دهد. خروجی CSV/JSON سبک به‌عنوان artifact ذخیره می‌شود تا در
+# Google Sheets میز کار import شود. قبل از هر اجرا تست آفلاین extract.py
+# با سرور جعلی اجرا می‌شود؛ اسکریپت تست هیچ رمزی ندارد.
+#
+# پیش‌نیاز (یک‌بار، توسط مالک): همان سه Secret گردش‌کار wp-agent:
+#   SA_SITE_URL, SA_USER, SA_APP_PASSWORD
+#
+# اجرا: Actions → Content metadata extract → Run workflow
+#   layer: L0..L5 · post_type: خالی(=همه) یا city/province/attraction/post/page
+#   strip_prefix: برای دسته‌های بزرگ‌تر از ۳۰۰ ردیف یک پیشوند جدا بده
+#   keep_raw: پاسخ خام را هم به artifact بگذار (حجیم؛ پیش‌فرض خاموش)
+
+on:
+  workflow_dispatch:
+    inputs:
+      layer:
+        description: "لایه (L0..L5)"
+        required: true
+        default: "L0"
+        type: choice
+        options: ["L0", "L1", "L2", "L3", "L4", "L5"]
+      post_type:
+        description: "نوع محتوا (خالی = همه)"
+        required: false
+        default: ""
+        type: choice
+        options: ["", "city", "province", "attraction", "post", "page"]
+      prefix:
+        description: "پیشوند نام فایل (مثل province یا part2)"
+        required: false
+        default: ""
+        type: string
+      keep_raw:
+        description: "ذخیرهٔ پاسخ خام JSON"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: content-metadata-extract
+  cancel-in-progress: false
+
+jobs:
+  offline-test:
+    name: Offline extractor test (fake server, no secrets)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Byte-compile + offline test
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/content-metadata/extract.py
+          python3 tools/content-metadata/test_extract.py
+
+  extract:
+    name: Extract one layer via sa-meta/v1
+    needs: offline-test
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check secrets are set
+        env:
+          SA_SITE_URL: ${{ secrets.SA_SITE_URL }}
+          SA_USER: ${{ secrets.SA_USER }}
+          SA_APP_PASSWORD: ${{ secrets.SA_APP_PASSWORD }}
+        run: |
+          missing=""
+          [ -n "$SA_SITE_URL" ] || missing="$missing SA_SITE_URL"
+          [ -n "$SA_USER" ] || missing="$missing SA_USER"
+          [ -n "$SA_APP_PASSWORD" ] || missing="$missing SA_APP_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository secrets:$missing (owner: Settings → Secrets and variables → Actions)"
+            exit 1
+          fi
+
+      - name: Plugin status (proves the plugin is active)
+        env:
+          SA_SITE_URL: ${{ secrets.SA_SITE_URL }}
+          SA_USER: ${{ secrets.SA_USER }}
+          SA_APP_PASSWORD: ${{ secrets.SA_APP_PASSWORD }}
+        run: python3 tools/content-metadata/extract.py --status | tee status.json
+
+      - name: Extract layer
+        env:
+          SA_SITE_URL: ${{ secrets.SA_SITE_URL }}
+          SA_USER: ${{ secrets.SA_USER }}
+          SA_APP_PASSWORD: ${{ secrets.SA_APP_PASSWORD }}
+          LAYER: ${{ inputs.layer }}
+          POST_TYPE: ${{ inputs.post_type }}
+          PREFIX: ${{ inputs.prefix }}
+          KEEP_RAW: ${{ inputs.keep_raw }}
+        run: |
+          set -euo pipefail
+          args=(--layer "$LAYER")
+          [ -n "$POST_TYPE" ] && args+=(--post-type "$POST_TYPE")
+          [ -n "$PREFIX" ] && args+=(--prefix "$PREFIX")
+          [ "$KEEP_RAW" = "true" ] && args+=(--keep-raw)
+          python3 tools/content-metadata/extract.py "${args[@]}" | tee extract.log
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "## استخراج لایهٔ ${{ inputs.layer }}"
+            echo ""
+            echo "- post_type: \`${{ inputs.post_type || 'همه' }}\`"
+            echo "- prefix: \`${{ inputs.prefix }}\`"
+            echo "- خروجی csv/json در artifact همین اجرا"
+            echo ""
+            echo '```'
+            tail -n 40 extract.log 2>/dev/null || echo 'خروجی تولید نشد'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload layer snapshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-metadata-${{ inputs.layer }}-${{ github.run_id }}
+          path: |
+            tools/content-metadata/snapshots/
+            tools/content-metadata/runs/
+            tools/content-metadata/raw/
+            status.json
+            extract.log
+          retention-days: 30
+          if-no-files-found: warn
