@@ -9,7 +9,7 @@
 | [`tools.csv`](tools.csv) | 108 | نام |
 | [`drive.csv`](drive.csv) | 45 | نام |
 | [`sheets.csv`](sheets.csv) | 11 | شناسه |
-| [`supabase.csv`](supabase.csv) | 25 | نام |
+| [`supabase.csv`](supabase.csv) | 27 | نام |
 | [`linear.csv`](linear.csv) | 15 | موضوع |
 | [`notion.csv`](notion.csv) | 2 | شناسه |
 

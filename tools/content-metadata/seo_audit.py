@@ -34,6 +34,79 @@ DESC_MIN, DESC_MAX = 70, 155
 THIN_WORDS = 1000          # زیر این عدد «نازک» حساب می‌شود
 VERY_THIN_WORDS = 600
 
+# ── لینک‌های قالبی (نامرئی در cm_links) ─────────────────────────────────────
+# قالب فرزند سرزمین آریان سه لینک «قالبی» می‌سازد که در جدول cm_links نیستند،
+# چون از data/counties.php و ساختار استان رندر می‌شوند، نه از متن مقاله:
+#
+#   ۱) design-2026.php:818      — کارت هر شهرستان در صفحهٔ استان
+#      (sa_county_link_roster ← sa_province_profile_county_entries)
+#   ۲) single-city.php:46        — بلوک همسایه‌های هم‌استان در صفحهٔ شهرستان
+#      (sa_county_profile_sibling_cities)
+#   ۳) section-identity.php:466  — همان بلوک در شناسنامهٔ شهرستان
+#
+# نتیجه: هر شهرستانی که در صفحهٔ استان خودش کارت دارد، عملاً **لینک ورودی دارد**
+# حتی اگر cm_links صفر باشد. نادیده‌گرفتن این سه، «یتیم» را به‌شدت بیش‌برآورد
+# می‌کند — همان اشتباهی که عدد «۴۲ یتیم» را ساخت.
+#
+# اعتبارسنجی زندهٔ ۲۰۲۶-۱۲-۱۱:
+#   /city/ramshir/        → ۲٬۲۸۰ واژه، تصویر شاخص، شناسنامهٔ کامل — سالم
+#   /province/khuzestan/  → کارت «شهرستان رامشیر» با لینک
+#   /province/kermanshah/ → هر ۴ شهر از فهرست (کنگاور، ثلاث باباجانی،
+#                            گیلانغرب، هرسین) کارت لینک‌دار دارند
+# پس «۲۸ شهر بدون لینک» = ۲۸ شهر بدون لینک **بدنه**، نه بدون لینک ورودی.
+TEMPLATE_SOURCES = (
+    "wp-content/themes/sarzaminaryan-child/inc/design-2026.php:818",
+    "wp-content/themes/sarzaminaryan-child/single-city.php:46",
+    "wp-content/themes/sarzaminaryan-child/template-parts/county/section-identity.php:466",
+)
+
+COUNTIES_DATA = Path("wp-content/themes/sarzaminaryan-child/data/counties.php")
+
+
+def load_counties(path: Path | None = None) -> dict[str, str]:
+    """نگاشت slug شهرستان → slug استان، از data/counties.php قالب.
+
+    ساختار هر ردیف:  'slug' => 'x', ..., 'province' => 'y', ...
+    همان منبعی که sa_county() و sa_county_link_roster() از آن می‌خوانند.
+    """
+    import re as _re
+    cand = path or COUNTIES_DATA
+    if not cand.exists():
+        return {}
+    src = cand.read_text(encoding="utf-8")
+    rows = _re.findall(r"'slug'\s*=>\s*'([^']+)'\s*,(.*?)(?='slug'\s*=>|\Z)",
+                       src, _re.S)
+    out: dict[str, str] = {}
+    for slug, body in rows:
+        m = _re.search(r"'province'\s*=>\s*'([^']+)'", body)
+        if m:
+            out[slug] = m.group(1)
+    return out
+
+
+def template_inbound(records: list[dict],
+                     counties: dict[str, str],
+                     published_provinces: set[str] | None = None,
+                     ) -> dict[int, str]:
+    """inbound قالبی: wp_id → slug استان میزبان کارت.
+
+    شهرستانی که استانش منتشر شده، در صفحهٔ استان کارت لینک‌دار دارد.
+    اگر `published_provinces` داده شود، فقط استان‌های منتشرشده شمرده می‌شوند.
+    """
+    by_slug: dict[str, dict] = {}
+    for r in records:
+        if r.get("slug"):
+            by_slug.setdefault(r["slug"], r)
+
+    out: dict[int, str] = {}
+    for slug, prov in counties.items():
+        if published_provinces is not None and prov not in published_provinces:
+            continue
+        rec = by_slug.get(slug)
+        if rec and rec.get("post_type") == "city":
+            out.setdefault(rec["wp_id"], prov)
+    return out
+
 
 def norm_path(url: str) -> str | None:
     """یک URL را به مسیر نسبیِ مسیر-مقاله تبدیل می‌کند؛ برای mailto و بیرونی None."""
@@ -95,13 +168,46 @@ def build_graph(records: list[dict], extra_paths: set[str] | None = None
     return inbound, unresolved
 
 
-def audit(records: list[dict], extra_paths: set[str] | None = None) -> dict:
+def audit(records: list[dict], extra_paths: set[str] | None = None,
+          counties: dict[str, str] | None = None) -> dict:
     inbound, unresolved = build_graph(records, extra_paths)
     by_id = {r["wp_id"]: r for r in records}
 
     # ── ۱) یتیم‌ها ─────────────────────────────────────────────────────────
-    orphans = [r for r in records if not inbound.get(r["wp_id"])]
+    # «یتیم» = بدون لینک ورودی **از هیچ منبعی**. سه منبع لینک داریم:
+    #   الف) لینک بدنهٔ مقاله‌ها  → inbound (از cm_links / رجیستری)
+    #   ب) لینک قالبی صفحهٔ استان → template_inbound
+    #   ج) لینک قالبی همسایه‌ها   → همان خوشهٔ استان (پس با ب هم‌پوشانی دارد)
+    # اگر ب را نشماریم، هر شهرستانی که فقط کارت استان دارد «یتیم» می‌شود.
+    tpl = template_inbound(records, counties or {})
+
+    def is_orphan(r: dict) -> bool:
+        """بدون هیچ لینک ورودی — نه بدنه، نه کارت استان."""
+        return not inbound.get(r["wp_id"]) and r["wp_id"] not in tpl
+
+    def body_orphan(r: dict) -> bool:
+        """بدون لینک بدنه — ممکن است کارت استان داشته باشد."""
+        return not inbound.get(r["wp_id"])
+
+    orphans = [r for r in records if is_orphan(r)]
     orphan_by_type = Counter(r["post_type"] for r in orphans)
+
+    # تفکیک شفاف: یتیم واقعی vs فقط-بدون-لینک-بدنه
+    body_only = [r for r in records if body_orphan(r)]
+    template_covered = [r for r in body_only if r["wp_id"] in tpl]
+    orphan_breakdown = {
+        "body_orphan": len(body_only),
+        "covered_by_template": len(template_covered),
+        "true_orphan": len(orphans),
+        "by_type": {
+            "body": dict(Counter(r["post_type"] for r in body_only)),
+            "true": dict(orphan_by_type),
+        },
+        "template_covered_cities": sorted(
+            r["slug"] for r in template_covered if r.get("post_type") == "city"
+        ),
+        "template_sources": list(TEMPLATE_SOURCES),
+    }
 
     # ── ۲) محتوای نازک ────────────────────────────────────────────────────
     thin = [r for r in records if r["word_count"] < THIN_WORDS]
@@ -159,14 +265,16 @@ def audit(records: list[dict], extra_paths: set[str] | None = None) -> dict:
         {
             "id": "F1",
             "title": "صفحه‌های یتیم — هیچ لینک درونی به آن‌ها نمی‌رسد",
-            "severity": "P0",
+            "severity": "P0" if orphans else "—",
             "affected": len(orphans),
             "by_type": dict(orphan_by_type),
             "why": "خزنده فقط از مسیر لینک‌ها صفحه‌ها را کشف می‌کند. صفحهٔ یتیم در نقشهٔ سایت هست، "
-                   "ولی اعتبار درونی نمی‌گیرد؛ عملاً برای گوگل «کم‌اهمیت» می‌ماند.",
+                   "ولی اعتبار درونی نمی‌گیرد؛ عملاً برای گوگل «کم‌اهمیت» می‌ماند. "
+                   "(لینک قالبی صفحهٔ استان و بلوک همسایه‌ها در این شمارش لحاظ شده است.)",
             "fix_path": "افزودن لینک از صفحات والد/استان با پل sa-agent (فقط متا نیست؛ ویرایش متن) — "
                         "یا یک بلوک «شهرستان‌های این استان» در قالب.",
             "priority": 100,
+            "breakdown": orphan_breakdown,
             "samples": [brief(r) for r in orphans[:20]],
         },
         {
@@ -285,6 +393,8 @@ def audit(records: list[dict], extra_paths: set[str] | None = None) -> dict:
             "word_count_mean": round(sum(r["word_count"] for r in records) / len(records)),
             "word_count_max": max(r["word_count"] for r in records),
             "orphans": len(orphans),
+            "body_orphans": orphan_breakdown["body_orphan"],
+            "template_covered": orphan_breakdown["covered_by_template"],
             "thin": len(thin),
             "thin_and_orphan": len(compound),
             "dup_h1": len(dup_h1),
@@ -331,7 +441,14 @@ def main(argv: list[str] | None = None) -> int:
                     extra.add(p)
         print(f"  مسیرهای صفحهٔ شناخته‌شده: {len(extra)}")
 
-    result = audit(records, extra)
+    # لینک‌های قالبی: کارت استان + همسایه‌ها (design-2026.php:818 و single-city.php:46)
+    counties = load_counties()
+    if counties:
+        print(f"  شهرستان‌های رجیستری قالب: {len(counties)}")
+    else:
+        print("  ⚠ data/counties.php پیدا نشد — لینک قالبی شمرده نمی‌شود")
+
+    result = audit(records, extra, counties)
 
     # ── هم‌آمیزی با HTTP واقعی ─────────────────────────────────────────────
     # گرافِ فقط-رجیستری نمی‌تواند آرشیوها (مثل /category/camping-survival/) و
