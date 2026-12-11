@@ -56,7 +56,16 @@
     ],
     "release_workflow": ".github/workflows/release-content-metadata-plugin.yml",
     "build_script": "tools/build-content-metadata-plugin.py",
-    "release_tag_pattern": "content-metadata-v<version>"
+    "release_tag_pattern": "content-metadata-v<version>",
+    "installed_version_on_site": null,
+    "latest_release": {
+      "tag": "content-metadata-v0.1.0",
+      "url": "https://github.com/sarzaminaryan-arch/S.A.1/releases/tag/content-metadata-v0.1.0",
+      "asset": "sa-content-metadata-0.1.0.zip",
+      "asset_sha256_note": "see .sha256 on the release",
+      "published_at": "2026-12-11T09:30:38Z"
+    },
+    "install_status": "released, not yet installed on live site"
   },
   "limits": {
     "wp_rest_per_page": 100,
