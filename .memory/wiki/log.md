@@ -1,3 +1,11 @@
+## ۲۰۲۶-۱۲-۱۱ — فاز ۲: Supabase + تحلیل لینک/تکرار + داشبورد
+
+- ساخت schema `cm_*` (posts/meta/links/targets/dups/imports/config) با RLS و RPCهای security-definer.
+- `import_csv.py`, `analyze_links.py`, `dup_check.py`, `arm_ingest.py` + گردش‌کار `content-metadata-ingest.yml` (push-trigger روی `trigger/ingest.json`).
+- اجرای واقعی: ۶۸۱ مقاله، ۴٬۳۳۰ لینک، ۹۲۵ مقصد، ۱۱ شکست: ۵ داخلی + ۱۰۵ زیرساختی، ۰ تکرار.
+- داشبورد Sheets `1Rq2yTaGz_-Pa5_4aI-yE-e1Tsg3vNkPlygOJkBoeRxg`؛ توضیح در plan §۱۳.
+- فایل Drive پس از واردکردن دوباره خصوصی شد.
+
 # معماری و اسکلت‌گذاری خط تولید متادیتای محتوا — ۲۰۲۶-۱۲-۱۱
 
 - **دستور مالک:** «استخراج مهم‌ترین اطلاعات ۶۰۰ مقاله، ویرایش گروهی، جایگزاری تمیز؛ لایه‌لایه و وظیفه‌تکی؛ اول تحقیق.»
