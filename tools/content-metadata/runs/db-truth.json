@@ -1,0 +1,132 @@
+{
+ "snapshot": "2026-12-11",
+ "source": "Supabase cm_posts + cm_links (ref yesseutgyatmxsaswghb)",
+ "_note": "این فایل حقیقتِ تأییدشده از دامپ کامل است. رجیستری زنده (live-articles.json، اسنپ‌شات ۲۰۲۶-۱۱-۱۱) ۵۵ جاذبهٔ تازه را ندارد و ۲ شهر درون دامپ نیست. هر یافته‌ای که فقط از رجیستری بیاید بیش‌برآورد است.",
+ "kpis": {
+  "total_posts": 674,
+  "median_words": 1519,
+  "mean_words": 1503,
+  "city": {
+   "total": 483,
+   "median_words": 1520,
+   "thin": 32,
+   "very_thin": 0,
+   "no_inbound": 28
+  },
+  "attraction": {
+   "total": 93,
+   "median_words": 1349,
+   "thin": 12,
+   "very_thin": 10,
+   "no_inbound": 3
+  },
+  "guide": {
+   "total": 67,
+   "median_words": 1650,
+   "thin": 0,
+   "very_thin": 0,
+   "no_inbound": 0
+  },
+  "province": {
+   "total": 31,
+   "median_words": 1783,
+   "thin": 0,
+   "very_thin": 0,
+   "no_inbound": 0
+  },
+  "thin_total": 44,
+  "very_thin_total": 10,
+  "orphan_total": 31,
+  "missing_thumb": 54,
+  "cities_with_h1_in_body": 31
+ },
+ "corrections": {
+  "F1": {
+   "title": "صفحه‌های بدون لینک ورودی بدنه (تأییدشده با دامپ)",
+   "severity": "P1",
+   "affected": 31,
+   "by_type": {
+    "city": 28,
+    "attraction": 3,
+    "guide": 0,
+    "province": 0
+   },
+   "priority": 56,
+   "why": "گرافِ فقط-رجیستری ۱۵۴ نشان می‌داد. با دامپ کامل: ۳۱ (۲۸ شهر + ۳ جاذبه). تصحیح ۲۰۲۶-۱۲-۱۱: عدد قبلی ۴۲، ۱۲ موردش لینک داشتند ولی target_wp_id خالی بود (۶۱ لینک: تهران ۲۰ · سمنان ۶ · زنجان ۶ · ایلام ۶ · کرمان ۵ · اردبیل ۵ · بوشهر ۴ · قزوین ۳ · یزد ۲ · قم ۲ · کرمانشاه ۱ · دلیجان ۱) — باگ ثبت داده، نه محتوا. اثبات زنده: /city/tehran/ صفحهٔ درست «شهرستان تهران» را برمی‌گرداند. جزئیات: orphan_audit.",
+   "fix_path": "ریشه در inc/county-profile.php:730 (sa_county_link_roster). روستر استان برای این شهرها نامک «-city» دارد (tehran-city) ولی مقاله «tehran» است، پس از حلقهٔ همسایه‌ها می‌افتند. اعمال همان fallback «-city» که sa_county_profile_province_post() خط ۱۰۵ از قبل دارد."
+  },
+  "F2": {
+   "title": "صفحه‌های هم‌زمان نازک و بدون لینک ورودی",
+   "severity": "P2",
+   "affected": 0,
+   "priority": 30,
+   "why": "اشتراک واقعی F1 و F3 پس از تصحیح تقریباً تهی است: هیچ شهرستان زیر ۶۰۰ واژه وجود ندارد و همهٔ ۳۹ شهرستانِ بی‌لینک بالای ۷۰۰ واژه‌اند. ترکیب «نازک + یتیم» به‌شکل اولیه وجود ندارد.",
+   "fix_path": "با رفع F1 (اصلاح قالب) و F3 (بازنویسی ۱۰ جاذبه) خودبه‌خود حل می‌شود."
+  },
+  "F3": {
+   "title": "محتوای نازک (زیر ۱٬۰۰۰ واژه) — تأییدشده با دامپ",
+   "severity": "P1",
+   "affected": 44,
+   "very_thin": 10,
+   "by_type": {
+    "attraction": 12,
+    "city": 32,
+    "guide": 0,
+    "province": 0
+   },
+   "priority": 88,
+   "why": "رجیستری ۲۵۷ نشان می‌داد. با دامپ کامل: ۴۴. میانهٔ سایت ۱٬۵۱۹ واژه است و ۴۵۱ از ۴۸۳ شهرستان بالای ۱٬۰۰۰ واژه‌اند. فقط ۱۰ صفحه زیر ۶۰۰ واژه‌اند — و هر ۱۰ مورد جاذبه‌های شاخص کشوری‌اند (شاهچراغ ۴۴۵، سی‌وسه‌پل ۴۶۲، پل خواجو ۴۶۶، نقش رستم ۴۷۱، وانک ۴۸۶، باغ ارم ۴۹۴، بیشاپور ۴۹۹، مارگون ۵۱۱، وکیل ۵۲۶، پاسارگاد ۵۳۷).",
+   "fix_path": "اولویت مطلق: بازنویسی همان ۱۰ جاذبه به ۱٬۵۰۰+ واژه از مسیر wp_agent.py update --content-file (post_content در پل ممنوع است). ۳۲ شهرستان ۶۰۰–۹۹۹ واژه‌ای فقط اگر GSC ترافیک نشان دهد."
+  },
+  "F9": {
+   "title": "بدون تصویر شاخص — تأییدشده با دامپ",
+   "severity": "P2",
+   "affected": 54,
+   "by_type": {
+    "guide": 40,
+    "attraction": 13,
+    "city": 1,
+    "province": 0
+   },
+   "priority": 34,
+   "why": "رجیستری ۵۸۹ نشان می‌داد چون فیلد featured آن برای بیشتر رکوردها خالی است. با دامپ کامل: فقط ۵۴. ۴۸۲ از ۴۸۳ شهرستان و همهٔ ۳۱ استان تصویر شاخص دارند.",
+   "fix_path": "۴۰ راهنما + ۱۳ دیدنی + ۱ شهر. نیاز به تصویر مجوزدار؛ خارج از توان پل."
+  }
+ },
+ "orphan_audit": {
+  "snapshot": "2026-12-11",
+  "method": "cm_links.target_wp_id resolved per city post; href-match fallback",
+  "city": {
+   "total": 483,
+   "resolved_inbound": 443,
+   "href_present_target_null": 12,
+   "no_link_at_all": 28,
+   "href_present_target_null_detail": {
+    "tehran": 20,
+    "semnan": 6,
+    "zanjan": 6,
+    "ilam": 6,
+    "kerman": 5,
+    "ardabil": 5,
+    "bushehr": 4,
+    "qazvin": 3,
+    "yazd": 2,
+    "qom": 2,
+    "kermanshah": 1,
+    "delijan": 1
+   },
+   "links_unresolved_total": 61
+  },
+  "broken_city_slugs": [
+   "abarkuh",
+   "ahvaz",
+   "ashkezar",
+   "bushehr",
+   "mehriz",
+   "semnan",
+   "yazd"
+  ],
+  "broken_city_href_note": "این ۷ به شکل -city یا -county نوشته شده‌اند؛ همان ۵ لینک شکستهٔ فاز ۳",
+  "conclusion": "«۴۲ یتیم» قدیمی = 12 (لینک هست، تارگت خالی) + 28 (بدون لینک واقعی) + 2 نامعلوم. یتیم واقعی ۲۸ است."
+ }
+}

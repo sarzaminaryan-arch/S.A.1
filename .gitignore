@@ -116,3 +116,4 @@ tools/content-metadata/runs/*
 !tools/content-metadata/runs/links-report.json
 !tools/content-metadata/runs/dups-report.json
 !tools/content-metadata/runs/seo-audit.json
+!tools/content-metadata/runs/db-truth.json
