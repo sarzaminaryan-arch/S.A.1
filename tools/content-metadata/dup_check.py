@@ -92,6 +92,14 @@ def jaccard(a: set[str], b: set[str]) -> float:
     return inter / (len(a) + len(b) - inter)
 
 
+def containment(a: set[str], b: set[str]) -> float:
+    """چند درصد از متن کوتاه‌تر، عیناً در متن بلندتر آمده است."""
+    if not a or not b:
+        return 0.0
+    inter = len(a & b)
+    return inter / min(len(a), len(b))
+
+
 # ────────────────────────────── بارگذاری داده ──────────────────────────────
 def load_from_csv(path: Path) -> list[dict]:
     rows: list[dict] = []
@@ -207,6 +215,7 @@ def find_duplicates(
     )
 
     pairs = []
+    scored: list[tuple[float, dict]] = []
     for (i, j), shared in cand.items():
         # اگر J = x/(|A|+|B|-x) ∝ آستانه، آنگاه x ≥ t(|A|+|B|)/(1+t).
         # این آستانهٔ دقیق، بی‌محاسبهٔ شباهت جفت‌های ناامید را رد می‌کند.
@@ -214,28 +223,38 @@ def find_duplicates(
         if shared < need or shared < min_shared:
             continue
         sim = jaccard(docs[i]["sh"], docs[j]["sh"])
-        if sim < threshold:
-            continue
+        near = containment(docs[i]["sh"], docs[j]["sh"])
         a, b = docs[i], docs[j]
         lo, hi = (a, b) if a["wp_id"] < b["wp_id"] else (b, a)
-        pairs.append(
-            {
-                "a": lo["wp_id"],
-                "b": hi["wp_id"],
-                "similarity": round(sim, 4),
-                "shared_shingles": shared,
-                "a_title": lo["post_title"],
-                "b_title": hi["post_title"],
-                "a_type": lo["post_type"],
-                "b_type": hi["post_type"],
-                "a_slug": lo["post_name"],
-                "b_slug": hi["post_name"],
-                "a_words": len(lo["words"]),
-                "b_words": len(hi["words"]),
-            }
-        )
+        rec = {
+            "a": lo["wp_id"],
+            "b": hi["wp_id"],
+            "similarity": round(sim, 4),
+            "containment": round(near, 4),
+            "shared_shingles": shared,
+            "a_title": lo["post_title"],
+            "b_title": hi["post_title"],
+            "a_type": lo["post_type"],
+            "b_type": hi["post_type"],
+            "a_slug": lo["post_name"],
+            "b_slug": hi["post_name"],
+            "a_words": len(lo["words"]),
+            "b_words": len(hi["words"]),
+        }
+        scored.append((near, rec))
+        if sim >= threshold:
+            pairs.append(rec)
 
     pairs.sort(key=lambda p: (-p["similarity"], p["a"]))
+
+    # «نزدیک‌ترین جفت‌ها» مستقل از آستانه — برای اینکه کاربر ببیند توزیع چه شکلی است
+    scored.sort(key=lambda t: (-t[0], -t[1]["shared_shingles"]))
+    closest = [
+        {k: v for k, v in rec.items() if k not in ("a_slug", "b_slug")}
+        for _, rec in scored[:25]
+        if rec["containment"] > 0
+    ]
+
     return {
         "threshold": threshold,
         "min_words": min_words,
@@ -243,6 +262,7 @@ def find_duplicates(
         "docs_compared": len(docs),
         "candidates": len(cand),
         "identical_hash_pairs": 0,
+        "closest_by_containment": closest,
         "pairs": pairs,
     }
 
@@ -278,7 +298,15 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  جفت‌های ≥{args.threshold:.0%}: {len(result['pairs'])}", flush=True)
     for p in result["pairs"][:15]:
         print(
-            f"    {p['similarity']:.1%}  #{p['a']} {p['a_title'][:40]!r} ↔ #{p['b']} {p['b_title'][:40]!r}",
+            f"    J={p['similarity']:.1%} C={p['containment']:.1%}  "
+            f"#{p['a']} {p['a_title'][:35]!r} ↔ #{p['b']} {p['b_title'][:35]!r}",
+            flush=True,
+        )
+    print("  نزدیک‌ترین جفت‌ها بر پایهٔ «هم‌پوشانی» (مستقل از آستانه):", flush=True)
+    for p in result["closest_by_containment"][:10]:
+        print(
+            f"    C={p['containment']:.1%} J={p['similarity']:.1%}  "
+            f"#{p['a']} {p['a_title'][:35]!r} ↔ #{p['b']} {p['b_title'][:35]!r}",
             flush=True,
         )
     print(f"گزارش: {args.report}", flush=True)
