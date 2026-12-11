@@ -3,8 +3,8 @@
   "links": 4330,
   "unique_targets": 925,
   "internal_targets": 664,
-  "checked": 664,
-  "broken": 5,
+  "checked": 925,
+  "broken": 110,
   "checks": [
     {
       "url": "https://sarzaminaryan.ir/province/",
@@ -91,6 +91,153 @@
       "error": null
     },
     {
+      "url": "https://whc.unesco.org/en/list/1346/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/1346/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/azerbaijan-iv/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/azerbaijan-iv/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Tabriz",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Tabriz",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/231682/%D8%A2%D8%B0%D8%B1%D8%B4%D9%87%D8%B1",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/231682/%D8%A2%D8%B0%D8%B1%D8%B4%D9%87%D8%B1",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%A2%D8%B0%D8%B1%D8%A8%D8%A7%DB%8C%D8%AC%D8%A7%D9%86-%D8%B4%D8%B1%D9%82%DB%8C",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/6237591/%D8%AA%D8%AC%D8%B1%D8%A8%D9%87-%D9%85%D8%AA%D9%81%D8%A7%D9%88%D8%AA-%D8%B1%D9%88%D8%B2-%D8%AC%D9%87%D8%A7%D9%86%DA%AF%D8%B1%D8%AF%DB%8C-%D8%AF%D8%B1-%D8%AA%D8%A8%D8%B1%DB%8C%D8%B2-%D8%A7%D8%B2-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE%DB%8C-%D8%AA%D8%A7-%D8%A7%D8%A6%D9%84-%DA%AF%D9%84%DB%8C",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/6237591/%D8%AA%D8%AC%D8%B1%D8%A8%D9%87-%D9%85%D8%AA%D9%81%D8%A7%D9%88%D8%AA-%D8%B1%D9%88%D8%B2-%D8%AC%D9%87%D8%A7%D9%86%DA%AF%D8%B1%D8%AF%DB%8C-%D8%AF%D8%B1-%D8%AA%D8%A8%D8%B1%DB%8C%D8%B2-%D8%A7%D8%B2-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE%DB%8C-%D8%AA%D8%A7-%D8%A7%D8%A6%D9%84-%DA%AF%D9%84%DB%8C",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/03__%C4%81z%C4%81rb%C4%81yj%C4%81n_e_sharq%C4%AB/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/03__%C4%81z%C4%81rb%C4%81yj%C4%81n_e_sharq%C4%AB/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1077/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/1077/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/azerbaijan-ii/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/azerbaijan-ii/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Orumiyeh",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Orumiyeh",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/news/266114/%D8%AE%D9%88%D8%B4%D9%86%D9%88%DB%8C%D8%B3%DB%8C-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%DB%8C-%D8%AB%D8%A8%D8%AA-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D8%B4%D8%AF",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/news/266114/%D8%AE%D9%88%D8%B4%D9%86%D9%88%DB%8C%D8%B3%DB%8C-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%DB%8C-%D8%AB%D8%A8%D8%AA-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D8%B4%D8%AF",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%A2%D8%B0%D8%B1%D8%A8%D8%A7%DB%8C%D8%AC%D8%A7%D9%86-%D8%BA%D8%B1%D8%A8%DB%8C",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/3578210/%D8%A2%D8%B0%D8%B1%D8%A8%D8%A7%DB%8C%D8%AC%D8%A7%D9%86-%D8%BA%D8%B1%D8%A8%DB%8C-%D9%85%D9%87%D8%AF-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D9%88-%D8%AA%D9%85%D8%AF%D9%86-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%B3%D9%81%D8%B1%DB%8C-%D8%A8%D9%87-%D8%AF%DB%8C%D8%A7%D8%B1-%D9%87%D8%B2%D8%A7%D8%B1-%D9%88-%DB%8C%DA%A9",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/3578210/%D8%A2%D8%B0%D8%B1%D8%A8%D8%A7%DB%8C%D8%AC%D8%A7%D9%86-%D8%BA%D8%B1%D8%A8%DB%8C-%D9%85%D9%87%D8%AF-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D9%88-%D8%AA%D9%85%D8%AF%D9%86-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%B3%D9%81%D8%B1%DB%8C-%D8%A8%D9%87-%D8%AF%DB%8C%D8%A7%D8%B1-%D9%87%D8%B2%D8%A7%D8%B1-%D9%88-%DB%8C%DA%A9",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/04__%C4%81z%CC%84arb%C4%81yj%C4%81n_e_gharb%C4%AB/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/04__%C4%81z%CC%84arb%C4%81yj%C4%81n_e_gharb%C4%AB/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1345/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/1345/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/ardabil/ardabil-i-history-of-ardabil/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/ardabil/ardabil-i-history-of-ardabil/",
+      "content_type": "",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "url": "https://www.britannica.com/place/Ardabil",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Ardabil",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/news/214854/%D8%A8%D8%B1%D8%AE%D8%A7%D8%B3%D8%AA%D9%86-%D9%82%D9%82%D9%86%D9%88%D8%B3-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%A7%D8%B2-%D8%AE%D8%A7%DA%A9%D8%B3%D8%AA%D8%B1-%D8%AA%D9%81%D8%B1%D9%82%D9%87---%D9%85%D8%AC%D8%AA%D8%A8%DB%8C-%D8%B4%D9%87%D8%B1%D8%A2%D8%A8%D8%A7%D8%AF%DB%8C",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/news/214854/%D8%A8%D8%B1%D8%AE%D8%A7%D8%B3%D8%AA%D9%86-%D9%82%D9%82%D9%86%D9%88%D8%B3-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%A7%D8%B2-%D8%AE%D8%A7%DA%A9%D8%B3%D8%AA%D8%B1-%D8%AA%D9%81%D8%B1%D9%82%D9%87---%D9%85%D8%AC%D8%AA%D8%A8%DB%8C-%D8%B4%D9%87%D8%B1%D8%A2%D8%A8%D8%A7%D8%AF%DB%8C",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%A7%D8%B1%D8%AF%D8%A8%DB%8C%D9%84",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/5453972/%DA%86%D8%B4%D9%85%D9%87-%D9%87%D8%A7%DB%8C-%D8%AC%D9%88%D8%B4%D8%A7%D9%86-%D8%A7%D8%B2-%D8%AF%D9%84-%D8%B2%D9%85%DB%8C%D9%86-%D9%85%D8%B9%D8%AC%D8%B2%D9%87-%D8%A7%DB%8C-%D8%AF%D8%B1-%D8%B7%D8%A8%DB%8C%D8%B9%D8%AA-%D8%A7%D8%B1%D8%AF%D8%A8%DB%8C%D9%84",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/5453972/%DA%86%D8%B4%D9%85%D9%87-%D9%87%D8%A7%DB%8C-%D8%AC%D9%88%D8%B4%D8%A7%D9%86-%D8%A7%D8%B2-%D8%AF%D9%84-%D8%B2%D9%85%DB%8C%D9%86-%D9%85%D8%B9%D8%AC%D8%B2%D9%87-%D8%A7%DB%8C-%D8%AF%D8%B1-%D8%B7%D8%A8%DB%8C%D8%B9%D8%AA-%D8%A7%D8%B1%D8%AF%D8%A8%DB%8C%D9%84",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/24__ardab%C4%ABl/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/24__ardab%C4%ABl/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
       "url": "https://sarzaminaryan.ir/attraction/naqsh-e-jahan-square-isfahan/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/attraction/naqsh-e-jahan-square-isfahan/",
@@ -122,6 +269,251 @@
       "url": "https://sarzaminaryan.ir/attraction/vank-cathedral/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/attraction/vank-cathedral/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/115/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/115/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/isfahan-i-geography/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/isfahan-i-geography/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Isfahan",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Isfahan",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/news/127329/%D9%85%D8%AF%D9%84-%D8%B4%D8%A7%D9%87-%D8%B9%D8%A8%D8%A7%D8%B3-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AD%DA%A9%D9%88%D9%85%D8%AA-%D9%86%D9%88%DB%8C%D9%86-%D8%B5%D9%81%D9%88%DB%8C---%D8%B1%D8%B3%D9%88%D9%84-%D8%AC%D8%B9%D9%81%D8%B1%DB%8C%D8%A7%D9%86",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/news/127329/%D9%85%D8%AF%D9%84-%D8%B4%D8%A7%D9%87-%D8%B9%D8%A8%D8%A7%D8%B3-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AD%DA%A9%D9%88%D9%85%D8%AA-%D9%86%D9%88%DB%8C%D9%86-%D8%B5%D9%81%D9%88%DB%8C---%D8%B1%D8%B3%D9%88%D9%84-%D8%AC%D8%B9%D9%81%D8%B1%DB%8C%D8%A7%D9%86",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/6566181/%D8%B5%D9%86%D8%A7%DB%8C%D8%B9-%D8%AF%D8%B3%D8%AA%DB%8C-%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86-%D8%A8%D8%A7%DB%8C%D8%AF-%D8%A8%D8%A7-%D9%86%DB%8C%D8%A7%D8%B2%D9%87%D8%A7%DB%8C-%D8%A7%D9%85%D8%B1%D9%88%D8%B2%DB%8C-%D9%87%D9%85%D8%A7%D9%87%D9%86%DA%AF-%D8%B4%D9%88%D9%86%D8%AF",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/6566181/%D8%B5%D9%86%D8%A7%DB%8C%D8%B9-%D8%AF%D8%B3%D8%AA%DB%8C-%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86-%D8%A8%D8%A7%DB%8C%D8%AF-%D8%A8%D8%A7-%D9%86%DB%8C%D8%A7%D8%B2%D9%87%D8%A7%DB%8C-%D8%A7%D9%85%D8%B1%D9%88%D8%B2%DB%8C-%D9%87%D9%85%D8%A7%D9%87%D9%86%DA%AF-%D8%B4%D9%88%D9%86%D8%AF",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/10__esfahan/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/10__esfahan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1668/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/1668/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/karaj-river/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/karaj-river/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Karaj",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Karaj",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/258220/%D8%B9%D8%B2%DB%8C%D8%B2-%D9%88-%D9%86%DA%AF%D8%A7%D8%B1",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/258220/%D8%B9%D8%B2%DB%8C%D8%B2-%D9%88-%D9%86%DA%AF%D8%A7%D8%B1",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%A7%D9%84%D8%A8%D8%B1%D8%B2",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/4558602/%D8%AA%D9%BE%D9%87-%D8%A7%D8%B2%D8%A8%DA%A9%DB%8C-%D8%B3%D8%B1%D8%B2%D9%85%DB%8C%D9%86-%DA%A9%D9%87%D9%86-%D8%AE%D8%B4%D8%AA-%D8%AC%D9%87%D8%A7%D9%86-%DA%A9%D8%B4%D9%81-%D8%B1%D8%A7%D8%B2-%D8%AA%D8%AF%D9%81%DB%8C%D9%86-%DA%AF%D9%88%D8%B1-%D8%AE%D9%85%D8%B1%D9%87-%D8%A7%DB%8C-%D9%87%D8%A7",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/4558602/%D8%AA%D9%BE%D9%87-%D8%A7%D8%B2%D8%A8%DA%A9%DB%8C-%D8%B3%D8%B1%D8%B2%D9%85%DB%8C%D9%86-%DA%A9%D9%87%D9%86-%D8%AE%D8%B4%D8%AA-%D8%AC%D9%87%D8%A7%D9%86-%DA%A9%D8%B4%D9%81-%D8%B1%D8%A7%D8%B2-%D8%AA%D8%AF%D9%81%DB%8C%D9%86-%DA%AF%D9%88%D8%B1-%D8%AE%D9%85%D8%B1%D9%87-%D8%A7%DB%8C-%D9%87%D8%A7",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/30__alborz/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/30__alborz/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/statesparties/ir",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/statesparties/ir",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/ilam/ilam-i/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/ilam/ilam-i/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Ilam",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Ilam",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/225987/%D8%A7%DB%8C%D9%84%D8%A7%D9%85",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/225987/%D8%A7%DB%8C%D9%84%D8%A7%D9%85",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%A7%DB%8C%D9%84%D8%A7%D9%85",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/6444392/%D8%A7%D8%B1%D8%AF%DB%8C%D8%A8%D9%87%D8%B4%D8%AA-%D8%B1%D9%88%DB%8C%D8%A7%DB%8C%DB%8C-%D8%AF%D8%B1-%D8%A7%DB%8C%D9%84%D8%A7%D9%85-%D8%B9%D8%B1%D9%88%D8%B3-%D8%B2%D8%A7%DA%AF%D8%B1%D8%B3-%D8%AF%D9%84%D8%B1%D8%A8%D8%A7%DB%8C%DB%8C-%D9%85%DB%8C-%DA%A9%D9%86%D8%AF",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/6444392/%D8%A7%D8%B1%D8%AF%DB%8C%D8%A8%D9%87%D8%B4%D8%AA-%D8%B1%D9%88%DB%8C%D8%A7%DB%8C%DB%8C-%D8%AF%D8%B1-%D8%A7%DB%8C%D9%84%D8%A7%D9%85-%D8%B9%D8%B1%D9%88%D8%B3-%D8%B2%D8%A7%DA%AF%D8%B1%D8%B3-%D8%AF%D9%84%D8%B1%D8%A8%D8%A7%DB%8C%DB%8C-%D9%85%DB%8C-%DA%A9%D9%86%D8%AF",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/16__%C4%ABl%C4%81m/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/16__%C4%ABl%C4%81m/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/tentativelists/5195/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/tentativelists/5195/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/bushehr-01-city/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/bushehr-01-city/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Bushehr",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Bushehr",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/246663/%D8%AF%D9%85%D8%A7%D9%85",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/246663/%D8%AF%D9%85%D8%A7%D9%85",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%A8%D9%88%D8%B4%D9%87%D8%B1",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/5892435/%D9%85%DB%8C%D8%B1%D8%A7%D8%AB-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D9%88-%DA%A9%D8%A7%D8%B1%D9%88%D8%A7%D9%86-%D8%B3%D8%B1%D8%A7%DB%8C-%D9%85%D8%B4%DB%8C%D8%B1%D8%A7%D9%84%D9%85%D9%84%DA%A9-%D8%A8%D8%B1%D8%A7%D8%B2%D8%AC%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/5892435/%D9%85%DB%8C%D8%B1%D8%A7%D8%AB-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D9%88-%DA%A9%D8%A7%D8%B1%D9%88%D8%A7%D9%86-%D8%B3%D8%B1%D8%A7%DB%8C-%D9%85%D8%B4%DB%8C%D8%B1%D8%A7%D9%84%D9%85%D9%84%DA%A9-%D8%A8%D8%B1%D8%A7%D8%B2%D8%AC%D8%A7%D9%86",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/18__bushehr/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/18__bushehr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1422/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/1422/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/tehran/i-a-persian-city/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/tehran/i-a-persian-city/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Tehran",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Tehran",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/273783/%D8%B1%DB%8C",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/273783/%D8%B1%DB%8C",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%AA%D9%87%D8%B1%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/6612807/%DB%B1%DB%B4-%D9%85%D9%87%D8%B1-%D8%B1%D9%88%D8%B2-%D8%AA%D9%87%D8%B1%D8%A7%D9%86-%D8%A7%D8%B2-%D8%AF%DB%8C%D8%B1%D9%88%D8%B2-%D8%AA%D8%A7-%D8%A7%D9%85%D8%B1%D9%88%D8%B2-%D9%86%D9%85%D8%A7%D8%AF-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D9%88-%D9%87%D9%88%DB%8C%D8%AA-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/6612807/%DB%B1%DB%B4-%D9%85%D9%87%D8%B1-%D8%B1%D9%88%D8%B2-%D8%AA%D9%87%D8%B1%D8%A7%D9%86-%D8%A7%D8%B2-%D8%AF%DB%8C%D8%B1%D9%88%D8%B2-%D8%AA%D8%A7-%D8%A7%D9%85%D8%B1%D9%88%D8%B2-%D9%86%D9%85%D8%A7%D8%AF-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D9%88-%D9%87%D9%88%DB%8C%D8%AA-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/23__tehr%C4%81n/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/23__tehr%C4%81n/",
       "content_type": "text/html",
       "error": null
     },
@@ -301,6 +693,55 @@
       "error": null
     },
     {
+      "url": "https://www.unesco.org/en/mab/tang-e-sayad-sabzkuh",
+      "status_code": 200,
+      "final_url": "https://www.unesco.org/en/mab/tang-e-sayad-sabzkuh",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/baktiari/ba%E1%B8%B5tiari-tribe-i-ethnography/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/baktiari/ba%E1%B8%B5tiari-tribe-i-ethnography/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/topic/Lur-people",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/topic/Lur-people",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/news/219385/%D9%82%D9%81%D9%84-%C2%AB%DA%86%D8%A7%D9%84%D8%B4%D8%AA%D8%B1%C2%BB%D8%9B-%D8%B4%DB%8C%D9%88%DB%80-%D8%B3%D8%A7%D8%AE%D8%AA%D8%8C-%D8%B2%DB%8C%D8%A8%D8%A7%D8%A6%DB%8C-%D9%88-%D8%A2%D8%B3%DB%8C%D8%A8%E2%80%8C%D8%B4%D9%86%D8%A7%D8%B3%DB%8C",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/news/219385/%D9%82%D9%81%D9%84-%C2%AB%DA%86%D8%A7%D9%84%D8%B4%D8%AA%D8%B1%C2%BB%D8%9B-%D8%B4%DB%8C%D9%88%DB%80-%D8%B3%D8%A7%D8%AE%D8%AA%D8%8C-%D8%B2%DB%8C%D8%A8%D8%A7%D8%A6%DB%8C-%D9%88-%D8%A2%D8%B3%DB%8C%D8%A8%E2%80%8C%D8%B4%D9%86%D8%A7%D8%B3%DB%8C",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%DA%86%D9%87%D8%A7%D8%B1%D9%85%D8%AD%D8%A7%D9%84-%D9%88-%D8%A8%D8%AE%D8%AA%DB%8C%D8%A7%D8%B1%DB%8C",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/5408686/%D8%B3%D8%B1%D9%85%D8%A7%DB%8C%D9%87-%DA%AF%D8%B0%D8%A7%D8%B1%DB%8C-%DB%B2%DB%B5%DB%B0%DB%B0%D9%85%DB%8C%D9%84%DB%8C%D8%A7%D8%B1%D8%AF-%D8%B1%DB%8C%D8%A7%D9%84%DB%8C-%D8%AF%D8%B1-%D8%AD%D9%88%D8%B2%D9%87-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%DA%86%D9%87%D8%A7%D8%B1%D9%85%D8%AD%D8%A7%D9%84-%D9%88-%D8%A8%D8%AE%D8%AA%DB%8C%D8%A7%D8%B1%DB%8C",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/5408686/%D8%B3%D8%B1%D9%85%D8%A7%DB%8C%D9%87-%DA%AF%D8%B0%D8%A7%D8%B1%DB%8C-%DB%B2%DB%B5%DB%B0%DB%B0%D9%85%DB%8C%D9%84%DB%8C%D8%A7%D8%B1%D8%AF-%D8%B1%DB%8C%D8%A7%D9%84%DB%8C-%D8%AF%D8%B1-%D8%AD%D9%88%D8%B2%D9%87-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%DA%86%D9%87%D8%A7%D8%B1%D9%85%D8%AD%D8%A7%D9%84-%D9%88-%D8%A8%D8%AE%D8%AA%DB%8C%D8%A7%D8%B1%DB%8C",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/14__chah%C4%81r_mah%C4%81ll_va_bakht%C4%AB%C4%81r%C4%AB/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/14__chah%C4%81r_mah%C4%81ll_va_bakht%C4%AB%C4%81r%C4%AB/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
       "url": "https://sarzaminaryan.ir/attraction/ghaleh-dokhtar-boshruyeh/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/attraction/ghaleh-dokhtar-boshruyeh/",
@@ -318,6 +759,55 @@
       "url": "https://sarzaminaryan.ir/city/tabas/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/tabas/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1506/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/1506/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/birjand-parent/birjand-town-and-district/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/birjand-parent/birjand-town-and-district/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Birjand",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Birjand",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/229262/%D8%A8%DB%8C%D8%B1%D8%AC%D9%86%D8%AF",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/229262/%D8%A8%DB%8C%D8%B1%D8%AC%D9%86%D8%AF",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%AE%D8%B1%D8%A7%D8%B3%D8%A7%D9%86-%D8%AC%D9%86%D9%88%D8%A8%DB%8C",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/6653286/%D8%AA%D9%88%D8%A8%D8%A7%D9%81%DB%8C-%D8%AE%D8%B1%D8%A7%D8%B4%D8%A7%D8%AF-%D9%BE%D8%A7%D8%B3%D8%AF%D8%A7%D8%B4%D8%AA-%D9%87%D9%86%D8%B1-%D8%B2%D9%86%D8%A7%D9%86-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%DB%8C-%D8%AF%D8%B1-%D9%81%D9%87%D8%B1%D8%B3%D8%AA-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%DB%8C%D9%88%D9%86%D8%B3%DA%A9%D9%88",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/6653286/%D8%AA%D9%88%D8%A8%D8%A7%D9%81%DB%8C-%D8%AE%D8%B1%D8%A7%D8%B4%D8%A7%D8%AF-%D9%BE%D8%A7%D8%B3%D8%AF%D8%A7%D8%B4%D8%AA-%D9%87%D9%86%D8%B1-%D8%B2%D9%86%D8%A7%D9%86-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%DB%8C-%D8%AF%D8%B1-%D9%81%D9%87%D8%B1%D8%B3%D8%AA-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%DB%8C%D9%88%D9%86%D8%B3%DA%A9%D9%88",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/29__khorasan_e_jonubi/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/29__khorasan_e_jonubi/",
       "content_type": "text/html",
       "error": null
     },
@@ -413,6 +903,139 @@
       "error": null
     },
     {
+      "url": "https://www.iranicaonline.org/articles/khorasan-i-the-concept-of-khorasan/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/khorasan-i-the-concept-of-khorasan/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Mashhad",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Mashhad",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/223909/%D8%AC%D9%88%DB%8C%D9%86",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/223909/%D8%AC%D9%88%DB%8C%D9%86",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%AE%D8%B1%D8%A7%D8%B3%D8%A7%D9%86-%D8%B1%D8%B6%D9%88%DB%8C",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/6844924/%D8%B1%D9%88%D8%B3%D8%AA%D8%A7%DB%8C-%D8%B1%DB%8C%D8%A7%D8%A8-%D8%AF%D8%B1-%D8%A2%D8%B3%D8%AA%D8%A7%D9%86%D9%87-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D8%B4%D8%AF%D9%86-%D8%B3%D9%BE%D8%B1-%D8%AD%D9%81%D8%A7%D8%B8%D8%AA-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A8%D8%A7%D9%81%D8%AA-%D8%AE%D8%B4%D8%AA%DB%8C-%D9%88",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/6844924/%D8%B1%D9%88%D8%B3%D8%AA%D8%A7%DB%8C-%D8%B1%DB%8C%D8%A7%D8%A8-%D8%AF%D8%B1-%D8%A2%D8%B3%D8%AA%D8%A7%D9%86%D9%87-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D8%B4%D8%AF%D9%86-%D8%B3%D9%BE%D8%B1-%D8%AD%D9%81%D8%A7%D8%B8%D8%AA-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A8%D8%A7%D9%81%D8%AA-%D8%AE%D8%B4%D8%AA%DB%8C-%D9%88",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/09__khor%C4%81s%C4%81n_e_razavi/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/09__khor%C4%81s%C4%81n_e_razavi/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://ich.unesco.org/en/RL/music-of-the-bakhshis-of-khorasan-00381",
+      "status_code": 200,
+      "final_url": "https://ich.unesco.org/en/RL/music-of-the-bakhshis-of-khorasan-00381",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/khorasan-xvii-the-kurdish-communities-of-khorasan/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/khorasan-xvii-the-kurdish-communities-of-khorasan/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Bojnurd",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Bojnurd",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/news/271399/%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87-54-%D9%83%D8%A7%D8%B1%D9%88%D8%A7%D9%86%D8%B3%D8%B1%D8%A7%DB%8C-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE%DB%8C-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D9%83%D9%87-%D8%AF%D8%B1-%D9%81%D9%87%D8%B1%D8%B3%D8%AA-%D9%85%DB%8C%D8%B1%D8%A7%D8%AB-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%DB%8C%D9%88%D9%86%D8%B3%D9%83%D9%88-%D8%AB%D8%A8%D8%AA-%D8%B4%D8%AF",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/news/271399/%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87-54-%D9%83%D8%A7%D8%B1%D9%88%D8%A7%D9%86%D8%B3%D8%B1%D8%A7%DB%8C-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE%DB%8C-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D9%83%D9%87-%D8%AF%D8%B1-%D9%81%D9%87%D8%B1%D8%B3%D8%AA-%D9%85%DB%8C%D8%B1%D8%A7%D8%AB-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%DB%8C%D9%88%D9%86%D8%B3%D9%83%D9%88-%D8%AB%D8%A8%D8%AA-%D8%B4%D8%AF",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%AE%D8%B1%D8%A7%D8%B3%D8%A7%D9%86-%D8%B4%D9%85%D8%A7%D9%84%DB%8C",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/4255557/%D8%AE%D8%B1%D8%A7%D8%B3%D8%A7%D9%86-%D8%B4%D9%85%D8%A7%D9%84%DB%8C-%D8%AF%D8%B1-%D8%A2%DB%8C%DB%8C%D9%86%D9%87-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D8%B3%D8%B1%D8%B2%D9%85%DB%8C%D9%86-%D9%87%D8%B2%D8%A7%D8%B1-%DA%86%D8%B4%D9%85%D9%87-%D9%85%DB%8C%D8%B2%D8%A8%D8%A7%D9%86-%D9%85%D8%B3%D8%A7%D9%81%D8%B1%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/4255557/%D8%AE%D8%B1%D8%A7%D8%B3%D8%A7%D9%86-%D8%B4%D9%85%D8%A7%D9%84%DB%8C-%D8%AF%D8%B1-%D8%A2%DB%8C%DB%8C%D9%86%D9%87-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D8%B3%D8%B1%D8%B2%D9%85%DB%8C%D9%86-%D9%87%D8%B2%D8%A7%D8%B1-%DA%86%D8%B4%D9%85%D9%87-%D9%85%DB%8C%D8%B2%D8%A8%D8%A7%D9%86-%D9%85%D8%B3%D8%A7%D9%81%D8%B1%D8%A7%D9%86",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/28__khor%C4%81s%C4%81n_e_shom%C4%81l%C4%AB/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/28__khor%C4%81s%C4%81n_e_shom%C4%81l%C4%AB/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1188/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/1188/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/tentativelists/6198/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/tentativelists/6198/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Zanjan-Iran",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Zanjan-Iran",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/224771/%DA%86%D9%84%D8%A8%DB%8C-%D8%A7%D9%88%D8%BA%D9%84%D9%88%D8%8C-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/224771/%DA%86%D9%84%D8%A8%DB%8C-%D8%A7%D9%88%D8%BA%D9%84%D9%88%D8%8C-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D9%87",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%B2%D9%86%D8%AC%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/7004820/%D8%B2%D9%86%D8%AC%D8%A7%D9%86-%D8%B4%D9%87%D8%B1-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D9%85%D9%84%DB%8C%D9%84%D9%87-%D8%AF%D8%B1-%D8%A7%D9%86%D8%AA%D8%B8%D8%A7%D8%B1-%D8%AA%D8%A8%D8%AF%DB%8C%D9%84-%D8%A8%D9%87-%D8%A8%D8%B1%D9%86%D8%AF-%D8%A8%DB%8C%D9%86-%D8%A7%D9%84%D9%85%D9%84%D9%84%DB%8C",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/7004820/%D8%B2%D9%86%D8%AC%D8%A7%D9%86-%D8%B4%D9%87%D8%B1-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D9%85%D9%84%DB%8C%D9%84%D9%87-%D8%AF%D8%B1-%D8%A7%D9%86%D8%AA%D8%B8%D8%A7%D8%B1-%D8%AA%D8%A8%D8%AF%DB%8C%D9%84-%D8%A8%D9%87-%D8%A8%D8%B1%D9%86%D8%AF-%D8%A8%DB%8C%D9%86-%D8%A7%D9%84%D9%85%D9%84%D9%84%DB%8C",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
       "url": "https://sarzaminaryan.ir/province/razavi-khorasan/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/province/razavi-khorasan/",
@@ -438,7 +1061,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/fariman/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/city/dargaz/",
@@ -1040,7 +1663,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/mahabad/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/province/ardabil/",
@@ -1925,9 +2548,156 @@
       "error": null
     },
     {
+      "url": "https://whc.unesco.org/en/list/1315/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/1315/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/ziggurat/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/ziggurat/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Khuzestan",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Khuzestan",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/225944/%D8%A7%D9%87%D9%88%D8%A7%D8%B2",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/225944/%D8%A7%D9%87%D9%88%D8%A7%D8%B2",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/6416522/%D8%B3%D8%A7%D8%B2%D9%87-%D9%87%D8%A7%DB%8C-%D8%A2%D8%A8%DB%8C-%D8%B4%D9%88%D8%B4%D8%AA%D8%B1-%D8%B4%D8%A7%D9%87%DA%A9%D8%A7%D8%B1%DB%8C-%D8%A7%D8%B2-%D9%86%D8%A8%D9%88%D8%BA-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%DB%8C-%D9%87%D8%A7-%D8%AF%D8%B1-%D9%82%D8%B1%D9%86-%D9%87%D8%A7-%D9%BE%DB%8C%D8%B4",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/6416522/%D8%B3%D8%A7%D8%B2%D9%87-%D9%87%D8%A7%DB%8C-%D8%A2%D8%A8%DB%8C-%D8%B4%D9%88%D8%B4%D8%AA%D8%B1-%D8%B4%D8%A7%D9%87%DA%A9%D8%A7%D8%B1%DB%8C-%D8%A7%D8%B2-%D9%86%D8%A8%D9%88%D8%BA-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%DB%8C-%D9%87%D8%A7-%D8%AF%D8%B1-%D9%82%D8%B1%D9%86-%D9%87%D8%A7-%D9%BE%DB%8C%D8%B4",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/06__khuzestan/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/06__khuzestan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
       "url": "https://sarzaminaryan.ir/attraction/rig-e-jenn-desert/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/attraction/rig-e-jenn-desert/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1584/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/1584/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/shir-e-shian/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/shir-e-shian/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Semnan-province-Iran",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Semnan-province-Iran",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/news/71427/%D8%B4%DB%8C%D8%AE-%D8%A7%D8%A8%D9%88%D8%A7%D9%84%D8%AD%D8%B3%D9%86-%D8%AE%D8%B1%D9%82%D8%A7%D9%86%DB%8C-%D8%A7%D8%A8%D8%B1%D8%A2%DA%AF%D8%A7%D9%87-%D8%B9%D8%B1%D9%81%D8%A7%D9%86-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86---%D8%AF%DA%A9%D8%AA%D8%B1-%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D9%81%DB%8C%D8%B9-%D8%AD%D9%82%DB%8C%D9%82%D8%AA-(%D8%B1%D9%81%DB%8C%D8%B9)",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/news/71427/%D8%B4%DB%8C%D8%AE-%D8%A7%D8%A8%D9%88%D8%A7%D9%84%D8%AD%D8%B3%D9%86-%D8%AE%D8%B1%D9%82%D8%A7%D9%86%DB%8C-%D8%A7%D8%A8%D8%B1%D8%A2%DA%AF%D8%A7%D9%87-%D8%B9%D8%B1%D9%81%D8%A7%D9%86-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86---%D8%AF%DA%A9%D8%AA%D8%B1-%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D9%81%DB%8C%D8%B9-%D8%AD%D9%82%DB%8C%D9%82%D8%AA-(%D8%B1%D9%81%DB%8C%D8%B9)",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%B3%D9%85%D9%86%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/6302589/%D9%BE%DB%8C%D8%AF%D8%A7%DB%8C%D8%B4-%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C-%D8%B5%D9%81%D9%88%DB%8C-%D8%AF%D8%B1-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%B3%D9%85%D9%86%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/6302589/%D9%BE%DB%8C%D8%AF%D8%A7%DB%8C%D8%B4-%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C-%D8%B5%D9%81%D9%88%DB%8C-%D8%AF%D8%B1-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%B3%D9%85%D9%86%D8%A7%D9%86",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/20__semnan/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/20__semnan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1456/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/1456/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/baluchistan-index/baluchistan-i/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/baluchistan-index/baluchistan-i/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Zahedan",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Zahedan",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/news/273989/%D8%B4%D9%87%D8%B1-%D8%B3%D9%88%D8%AE%D8%AA%D9%87%D8%9B-%D8%AA%D8%A7%D8%A8%D9%84%D9%88%DB%8C%DB%8C-%D8%AF%D8%B1%D8%AE%D8%B4%D8%A7%D9%86-%D8%A7%D8%B2-%D8%AA%D9%85%D8%AF%D9%86-%D9%BE%D9%86%D8%AC-%D9%87%D8%B2%D8%A7%D8%B1-%D8%B3%D8%A7%D9%84%D9%87-%D8%B3%DB%8C%D8%B3%D8%AA%D8%A7%D9%86",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/news/273989/%D8%B4%D9%87%D8%B1-%D8%B3%D9%88%D8%AE%D8%AA%D9%87%D8%9B-%D8%AA%D8%A7%D8%A8%D9%84%D9%88%DB%8C%DB%8C-%D8%AF%D8%B1%D8%AE%D8%B4%D8%A7%D9%86-%D8%A7%D8%B2-%D8%AA%D9%85%D8%AF%D9%86-%D9%BE%D9%86%D8%AC-%D9%87%D8%B2%D8%A7%D8%B1-%D8%B3%D8%A7%D9%84%D9%87-%D8%B3%DB%8C%D8%B3%D8%AA%D8%A7%D9%86",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%B3%DB%8C%D8%B3%D8%AA%D8%A7%D9%86-%D9%88-%D8%A8%D9%84%D9%88%DA%86%D8%B3%D8%AA%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/2968915/%D8%B3%DB%8C%D8%B3%D8%AA%D8%A7%D9%86-%D9%88-%D8%A8%D9%84%D9%88%DA%86%D8%B3%D8%AA%D8%A7%D9%86-%D8%B1%D9%86%DA%AF%DB%8C%D9%86-%DA%A9%D9%85%D8%A7%D9%86-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D9%81%D8%B5%D9%84-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%DA%86%D8%A7%D8%A8%D9%87%D8%A7%D8%B1-%D8%A2%D8%BA%D8%A7%D8%B2",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/2968915/%D8%B3%DB%8C%D8%B3%D8%AA%D8%A7%D9%86-%D9%88-%D8%A8%D9%84%D9%88%DA%86%D8%B3%D8%AA%D8%A7%D9%86-%D8%B1%D9%86%DA%AF%DB%8C%D9%86-%DA%A9%D9%85%D8%A7%D9%86-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D9%81%D8%B5%D9%84-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%DA%86%D8%A7%D8%A8%D9%87%D8%A7%D8%B1-%D8%A2%D8%BA%D8%A7%D8%B2",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/11__s%C4%ABst%C4%81n_va_bal%C5%ABchest%C4%81n/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/11__s%C4%ABst%C4%81n_va_bal%C5%ABchest%C4%81n/",
       "content_type": "text/html",
       "error": null
     },
@@ -1964,7 +2734,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/attraction/naqsh-e-rostam/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/attraction/vakil-complex/",
@@ -1984,6 +2754,139 @@
       "url": "https://sarzaminaryan.ir/attraction/margoon-falls/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/attraction/margoon-falls/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/114/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/114/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/fars-i/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/fars-i/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Shiraz",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Shiraz",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/239621/%D8%AA%D8%AE%D8%AA-%D8%AC%D9%85%D8%B4%DB%8C%D8%AF",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/239621/%D8%AA%D8%AE%D8%AA-%D8%AC%D9%85%D8%B4%DB%8C%D8%AF",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D9%81%D8%A7%D8%B1%D8%B3",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/4334821/%DA%86%D8%B1%D8%A7%D8%BA-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D8%A8%D8%A7%D8%A2%D8%AB%D8%A7%D8%B1-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D8%B1%D9%88%D8%B4%D9%86-%D8%A7%D8%B3%D8%AA-%D9%85%DB%8C%D8%B1%D8%A7%D8%AB-%DB%B1%DB%B7%DB%B0%DB%B0-%D8%B3%D8%A7%D9%84%D9%87-%D9%81%D8%A7%D8%B1%D8%B3-%D8%B1%D8%A7%D8%A8%D8%B4%D9%86%D8%A7%D8%B3%DB%8C%D9%85",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/4334821/%DA%86%D8%B1%D8%A7%D8%BA-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D8%A8%D8%A7%D8%A2%D8%AB%D8%A7%D8%B1-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D8%B1%D9%88%D8%B4%D9%86-%D8%A7%D8%B3%D8%AA-%D9%85%DB%8C%D8%B1%D8%A7%D8%AB-%DB%B1%DB%B7%DB%B0%DB%B0-%D8%B3%D8%A7%D9%84%D9%87-%D9%81%D8%A7%D8%B1%D8%B3-%D8%B1%D8%A7%D8%A8%D8%B4%D9%86%D8%A7%D8%B3%DB%8C%D9%85",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/07__f%C4%81rs/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/07__f%C4%81rs/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1770/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/1770/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/alamut-valley-alborz-northeast-of-qazvin-/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/alamut-valley-alborz-northeast-of-qazvin-/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Kazvin",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Kazvin",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D9%82%D8%B2%D9%88%DB%8C%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/6903880/%D8%AB%D8%A8%D8%AA-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D8%A7%D9%84%D9%85%D9%88%D8%AA-%D8%A2%D8%BA%D8%A7%D8%B2-%D9%81%D8%B5%D9%84-%D8%AA%D8%A7%D8%B2%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D9%82%D8%B2%D9%88%DB%8C%D9%86-%D8%A7%D8%B3%D8%AA",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/6903880/%D8%AB%D8%A8%D8%AA-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D8%A7%D9%84%D9%85%D9%88%D8%AA-%D8%A2%D8%BA%D8%A7%D8%B2-%D9%81%D8%B5%D9%84-%D8%AA%D8%A7%D8%B2%D9%87-%D8%AA%D9%88%D8%B3%D8%B9%D9%87-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D9%82%D8%B2%D9%88%DB%8C%D9%86-%D8%A7%D8%B3%D8%AA",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/26__qazv%C4%ABn/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/26__qazv%C4%ABn/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/qom/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/qom/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Qom",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Qom",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/257854/%D8%B4%D8%A7%D9%87%D8%B2%D8%A7%D8%AF%D9%87-%D8%A7%D8%B3%D9%85%D8%A7%D8%B9%DB%8C%D9%84%D8%8C-%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA%DA%AF%D8%A7%D9%87",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/257854/%D8%B4%D8%A7%D9%87%D8%B2%D8%A7%D8%AF%D9%87-%D8%A7%D8%B3%D9%85%D8%A7%D8%B9%DB%8C%D9%84%D8%8C-%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA%DA%AF%D8%A7%D9%87",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D9%82%D9%85",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/5896691/%D8%AF%DB%8C%D8%B1%DA%AF%DA%86%DB%8C%D9%86-%D9%82%D9%85-%D9%85%D8%A7%D8%AF%D8%B1-%DA%A9%D8%A7%D8%B1%D9%88%D8%A7%D9%86%D8%B3%D8%B1%D8%A7%D9%87%D8%A7%DB%8C-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/5896691/%D8%AF%DB%8C%D8%B1%DA%AF%DA%86%DB%8C%D9%86-%D9%82%D9%85-%D9%85%D8%A7%D8%AF%D8%B1-%DA%A9%D8%A7%D8%B1%D9%88%D8%A7%D9%86%D8%B3%D8%B1%D8%A7%D9%87%D8%A7%DB%8C-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/25__qom/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/25__qom/",
       "content_type": "text/html",
       "error": null
     },
@@ -2069,7 +2972,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/shush/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/city/dezpart/",
@@ -2391,7 +3294,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/dalgan/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/city/zarabad/",
@@ -2615,7 +3518,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/bakhtegan/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/city/bavanat/",
@@ -2737,6 +3640,55 @@
       "error": null
     },
     {
+      "url": "https://whc.unesco.org/en/list/1647/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/1647/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/tentativelists/6193/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/tentativelists/6193/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://unesco.ir/%d8%af%d8%a8%db%8c%d8%b1%da%a9%d9%84-%da%a9%d9%85%db%8c%d8%b3%db%8c%d9%88%d9%86-%d9%85%d9%84%db%8c-%db%8c%d9%88%d9%86%d8%b3%da%a9%d9%88-%d8%af%d8%b1-%d8%a7%db%8c%d8%b1%d8%a7%d9%86-%d8%af%d8%b1-%d8%a2/",
+      "status_code": 200,
+      "final_url": "https://unesco.ir/%d8%af%d8%a8%db%8c%d8%b1%da%a9%d9%84-%da%a9%d9%85%db%8c%d8%b3%db%8c%d9%88%d9%86-%d9%85%d9%84%db%8c-%db%8c%d9%88%d9%86%d8%b3%da%a9%d9%88-%d8%af%d8%b1-%d8%a7%db%8c%d8%b1%d8%a7%d9%86-%d8%af%d8%b1-%d8%a2/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/bani-ardalan-a-kurdish-tribe-of-northwestern-iran-now-dispersed-in-sanandaj-senna-and-surrounding-villages/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/bani-ardalan-a-kurdish-tribe-of-northwestern-iran-now-dispersed-in-sanandaj-senna-and-surrounding-villages/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/273737/%D8%A7%D9%88%D8%B1%D8%A7%D9%85%DB%8C",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/273737/%D8%A7%D9%88%D8%B1%D8%A7%D9%85%DB%8C",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://ostan-kd.ir/%D8%AA%D9%82%D8%B3%DB%8C%D9%85%D8%A7%D8%AA-%DA%A9%D8%B4%D9%88%D8%B1%DB%8C/",
+      "status_code": 200,
+      "final_url": "https://ostan-kd.ir/%D8%AA%D9%82%D8%B3%DB%8C%D9%85%D8%A7%D8%AA-%DA%A9%D8%B4%D9%88%D8%B1%DB%8C/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%DA%A9%D8%B1%D8%AF%D8%B3%D8%AA%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
       "url": "https://sarzaminaryan.ir/province/kurdistan/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/province/kurdistan/",
@@ -2797,7 +3749,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/ravansar/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/city/baneh/",
@@ -2807,9 +3759,156 @@
       "error": null
     },
     {
+      "url": "https://whc.unesco.org/en/list/1222/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/1222/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/kermanshah-04-history-to-1953/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/kermanshah-04-history-to-1953/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Kermanshah",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Kermanshah",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/258004/%D8%B7%D8%A7%D9%82-%D8%A8%D8%B3%D8%AA%D8%A7%D9%86",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/258004/%D8%B7%D8%A7%D9%82-%D8%A8%D8%B3%D8%AA%D8%A7%D9%86",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%DA%A9%D8%B1%D9%85%D8%A7%D9%86%D8%B4%D8%A7%D9%87",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/5513788/%D8%B1%D9%88%D9%86%D9%82-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%DA%A9%D8%B1%D9%85%D8%A7%D9%86%D8%B4%D8%A7%D9%87-%D8%A8%D8%A7%D8%AB%D8%A8%D8%AA-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D8%B7%D8%A7%D9%82-%D8%A8%D8%B3%D8%AA%D8%A7%D9%86-%D8%B2%DB%8C%D8%B1%D8%B3%D8%A7%D8%AE%D8%AA-%D9%87%D8%A7-%D9%81%D8%B1%D8%A7%D9%87%D9%85",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/5513788/%D8%B1%D9%88%D9%86%D9%82-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%DA%A9%D8%B1%D9%85%D8%A7%D9%86%D8%B4%D8%A7%D9%87-%D8%A8%D8%A7%D8%AB%D8%A8%D8%AA-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D8%B7%D8%A7%D9%82-%D8%A8%D8%B3%D8%AA%D8%A7%D9%86-%D8%B2%DB%8C%D8%B1%D8%B3%D8%A7%D8%AE%D8%AA-%D9%87%D8%A7-%D9%81%D8%B1%D8%A7%D9%87%D9%85",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/05__kerm%C4%81nsh%C4%81h/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/05__kerm%C4%81nsh%C4%81h/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.unesco.org/en/mab/dena",
+      "status_code": 200,
+      "final_url": "https://www.unesco.org/en/mab/dena",
+      "content_type": "text/html",
+      "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/arrajan-medieval-city-and-province-in-southwestern-iran-between-kuzestan-and-fars/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/arrajan-medieval-city-and-province-in-southwestern-iran-between-kuzestan-and-fars/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Yesuj",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Yesuj",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/246667/%D8%AF%D9%86%D8%A7",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/246667/%D8%AF%D9%86%D8%A7",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%DA%A9%D9%87%DA%AF%DB%8C%D9%84%D9%88%DB%8C%D9%87-%D9%88-%D8%A8%D9%88%DB%8C%D8%B1%D8%A7%D8%AD%D9%85%D8%AF",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/6799725/%D8%A2%D8%A8%D8%B4%D8%A7%D8%B1-%DB%8C%D8%A7%D8%B3%D9%88%D8%AC-%D8%AC%D9%88%D8%A7%D9%87%D8%B1%DB%8C-%D8%B7%D8%A8%DB%8C%D8%B9%DB%8C-%D8%AF%D8%B1-%D8%AF%D9%84-%D9%85%D8%B1%DA%A9%D8%B2-%DA%A9%D9%87%DA%AF%DB%8C%D9%84%D9%88%DB%8C%D9%87-%D9%88-%D8%A8%D9%88%DB%8C%D8%B1%D8%A7%D8%AD%D9%85%D8%AF",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/6799725/%D8%A2%D8%A8%D8%B4%D8%A7%D8%B1-%DB%8C%D8%A7%D8%B3%D9%88%D8%AC-%D8%AC%D9%88%D8%A7%D9%87%D8%B1%DB%8C-%D8%B7%D8%A8%DB%8C%D8%B9%DB%8C-%D8%AF%D8%B1-%D8%AF%D9%84-%D9%85%D8%B1%DA%A9%D8%B2-%DA%A9%D9%87%DA%AF%DB%8C%D9%84%D9%88%DB%8C%D9%87-%D9%88-%D8%A8%D9%88%DB%8C%D8%B1%D8%A7%D8%AD%D9%85%D8%AF",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/17__kohk%C4%ABl%C5%AByeh_va_boyer_ahm/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/17__kohk%C4%ABl%C5%AByeh_va_boyer_ahm/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
       "url": "https://sarzaminaryan.ir/attraction/golestan-national-park-guide/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/attraction/golestan-national-park-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1398/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/1398/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/flora-ii-in-persia/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/flora-ii-in-persia/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Gonbad-e-Qabus",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Gonbad-e-Qabus",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/news/128948/%D9%87%D9%88%DB%8C%D8%AA-%D9%85%D8%B9%D9%86%D8%A7%DB%8C%DB%8C-%D9%88-%D9%85%D8%B9%D9%86%D9%88%DB%8C-%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C---%D8%AF%DA%A9%D8%AA%D8%B1-%D8%AD%D8%B3%D9%86-%D8%A8%D9%84%D8%AE%D8%A7%D8%B1%DB%8C-%D9%82%D9%87%DB%8C",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/news/128948/%D9%87%D9%88%DB%8C%D8%AA-%D9%85%D8%B9%D9%86%D8%A7%DB%8C%DB%8C-%D9%88-%D9%85%D8%B9%D9%86%D9%88%DB%8C-%D9%85%D8%B9%D9%85%D8%A7%D8%B1%DB%8C---%D8%AF%DA%A9%D8%AA%D8%B1-%D8%AD%D8%B3%D9%86-%D8%A8%D9%84%D8%AE%D8%A7%D8%B1%DB%8C-%D9%82%D9%87%DB%8C",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%DA%AF%D9%84%D8%B3%D8%AA%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/4256669/%D8%AC%D9%86%DA%AF%D9%84-%D9%87%D8%A7-%D9%88-%D9%85%D9%86%D8%A7%D8%B7%D9%82-%D8%AD%D9%81%D8%A7%D8%B8%D8%AA-%D8%B4%D8%AF%D9%87-%DA%AF%D9%84%D8%B3%D8%AA%D8%A7%D9%86-%D9%81%D8%B1%D8%B5%D8%AA%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A2%D8%B1%D8%A7%D9%85%D8%B4-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/4256669/%D8%AC%D9%86%DA%AF%D9%84-%D9%87%D8%A7-%D9%88-%D9%85%D9%86%D8%A7%D8%B7%D9%82-%D8%AD%D9%81%D8%A7%D8%B8%D8%AA-%D8%B4%D8%AF%D9%87-%DA%AF%D9%84%D8%B3%D8%AA%D8%A7%D9%86-%D9%81%D8%B1%D8%B5%D8%AA%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A2%D8%B1%D8%A7%D9%85%D8%B4-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%D8%A7%D9%86",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/27__golest%C4%81n/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/27__golest%C4%81n/",
       "content_type": "text/html",
       "error": null
     },
@@ -2839,7 +3938,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/attraction/saravan-forest-park-rasht/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/attraction/rudkhan-castle-fuman/",
@@ -2923,7 +4022,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/attraction/talesh-rail-sled/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/attraction/heyran-pass-astara/",
@@ -2957,6 +4056,55 @@
       "url": "https://sarzaminaryan.ir/attraction/vistan-lake-rudbar/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/attraction/vistan-lake-rudbar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/tentativelists/5204/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/tentativelists/5204/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/gilan-xx/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/gilan-xx/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Rasht",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Rasht",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/268150/%D8%B1%D8%B4%D8%AA",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/268150/%D8%B1%D8%B4%D8%AA",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%DA%AF%DB%8C%D9%84%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/6608579/%D8%B3%D9%84%D9%85%D8%A7%D9%86%D8%AE%D9%88%D8%A7%D9%87-%DA%AF%DB%8C%D9%84%D8%A7%D9%86-%D8%A8%D9%87-%D8%AF%D9%86%D8%A8%D8%A7%D9%84-%D8%A7%DB%8C%D8%AC%D8%A7%D8%AF-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D9%85%D8%B3%D8%A6%D9%88%D9%84%D8%A7%D9%86%D9%87-%D8%A7%D8%B3%D8%AA",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/6608579/%D8%B3%D9%84%D9%85%D8%A7%D9%86%D8%AE%D9%88%D8%A7%D9%87-%DA%AF%DB%8C%D9%84%D8%A7%D9%86-%D8%A8%D9%87-%D8%AF%D9%86%D8%A8%D8%A7%D9%84-%D8%A7%DB%8C%D8%AC%D8%A7%D8%AF-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D9%85%D8%B3%D8%A6%D9%88%D9%84%D8%A7%D9%86%D9%87-%D8%A7%D8%B3%D8%AA",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/01__g%C4%ABl%C4%81n/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/01__g%C4%ABl%C4%81n/",
       "content_type": "text/html",
       "error": null
     },
@@ -3213,6 +4361,55 @@
       "error": null
     },
     {
+      "url": "https://whc.unesco.org/en/list/1208/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/1208/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/kerman-geography/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/kerman-geography/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Kerman-Iran",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Kerman-Iran",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/228978/%D8%A8%D9%85",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/228978/%D8%A8%D9%85",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%DA%A9%D8%B1%D9%85%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/5451649/%D9%87%D9%81%D8%AA%DA%AF%D8%A7%D9%86%D9%87-%D9%87%D8%A7%DB%8C-%D8%A7%D8%B9%D8%AC%D8%A7%D8%A8-%D8%A2%D9%88%D8%B1-%D8%AF%D8%B1-%DA%A9%D8%B1%DB%8C%D9%85%D8%A7%D9%86-%D8%AD%D8%B6%D9%88%D8%B1-%DA%AF%D8%B3%D8%AA%D8%B1%D8%AF%D9%87-%D8%B2%D8%A7%D8%A6%D8%B1%D8%A7%D9%86-%D8%AF%D8%B1-%D8%B4%D9%87%D8%B1-%DA%A9%D8%B1%D9%85%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/5451649/%D9%87%D9%81%D8%AA%DA%AF%D8%A7%D9%86%D9%87-%D9%87%D8%A7%DB%8C-%D8%A7%D8%B9%D8%AC%D8%A7%D8%A8-%D8%A2%D9%88%D8%B1-%D8%AF%D8%B1-%DA%A9%D8%B1%DB%8C%D9%85%D8%A7%D9%86-%D8%AD%D8%B6%D9%88%D8%B1-%DA%AF%D8%B3%D8%AA%D8%B1%D8%AF%D9%87-%D8%B2%D8%A7%D8%A6%D8%B1%D8%A7%D9%86-%D8%AF%D8%B1-%D8%B4%D9%87%D8%B1-%DA%A9%D8%B1%D9%85%D8%A7%D9%86",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/08__kerm/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/08__kerm/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
       "url": "https://sarzaminaryan.ir/attraction/falak-ol-aflak-castle-khorramabad/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/attraction/falak-ol-aflak-castle-khorramabad/",
@@ -3231,7 +4428,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/attraction/nozhian-waterfall-khorramabad/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/attraction/gahar-lake-dorud/",
@@ -3276,9 +4473,100 @@
       "error": null
     },
     {
+      "url": "https://whc.unesco.org/en/list/1744/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/1744/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/luristan-bronzes/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/luristan-bronzes/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/240558/%DA%86%D9%85%D8%B1",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/240558/%DA%86%D9%85%D8%B1",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.irna.ir/news/85338973/%D8%A7%D8%AD%DB%8C%D8%A7-%D8%A7%D9%85%D9%84%D8%A7%DA%A9-%D8%B1%D8%A7%DA%A9%D8%AF-%D8%B1%D8%A7%D9%87%D8%A8%D8%B1%D8%AF-%D9%87%D9%85%DB%8C%D8%A7%D8%B1%DB%8C-%D8%B4%D9%87%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C-%D9%87%D8%A7%DB%8C-%D9%84%D8%B1%D8%B3%D8%AA%D8%A7%D9%86-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AC%D8%B0%D8%A8-%D8%B3%D8%B1%D9%85%D8%A7%DB%8C%D9%87",
+      "status_code": 200,
+      "final_url": "https://www.irna.ir/news/85338973/%D8%A7%D8%AD%DB%8C%D8%A7-%D8%A7%D9%85%D9%84%D8%A7%DA%A9-%D8%B1%D8%A7%DA%A9%D8%AF-%D8%B1%D8%A7%D9%87%D8%A8%D8%B1%D8%AF-%D9%87%D9%85%DB%8C%D8%A7%D8%B1%DB%8C-%D8%B4%D9%87%D8%B1%D8%AF%D8%A7%D8%B1%DB%8C-%D9%87%D8%A7%DB%8C-%D9%84%D8%B1%D8%B3%D8%AA%D8%A7%D9%86-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AC%D8%B0%D8%A8-%D8%B3%D8%B1%D9%85%D8%A7%DB%8C%D9%87",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.isna.ir/news/1402090402457/%D8%B3%D9%86%DA%AF-%D8%B3%D9%81%DB%8C%D8%AF-%D8%A7%D8%B2%D9%86%D8%A7-%D9%88-%D8%A7%D9%84%DB%8C%DA%AF%D9%88%D8%AF%D8%B1%D8%B2",
+      "status_code": 200,
+      "final_url": "https://www.isna.ir/news/1402090402457/%D8%B3%D9%86%DA%AF-%D8%B3%D9%81%DB%8C%D8%AF-%D8%A7%D8%B2%D9%86%D8%A7-%D9%88-%D8%A7%D9%84%DB%8C%DA%AF%D9%88%D8%AF%D8%B1%D8%B2",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.tasnimnews.com/fa/news/1404/01/07/3281872/%D9%81%D9%84%DA%A9-%D8%A7%D9%84%D8%A7%D9%81%D9%84%D8%A7%DA%A9-%D8%AF%D8%B1-%D8%AC%D9%85%D8%B9-6-%D8%AC%D8%A7%D8%B0%D8%A8%D9%87-%D9%85%D8%AD%D8%A8%D9%88%D8%A8-%D9%86%D9%88%D8%B1%D9%88%D8%B2-1404",
+      "status_code": null,
+      "final_url": null,
+      "content_type": null,
+      "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
+    },
+    {
+      "url": "https://www.yjc.ir/fa/news/9147365/%D9%81%D8%B1%D9%88%D8%AF%DA%AF%D8%A7%D9%87-%D8%AE%D8%B1%D9%85-%D8%A2%D8%A8%D8%A7%D8%AF-%D8%AF%D8%B1-%D9%85%D8%B3%DB%8C%D8%B1-%D8%A8%DB%8C%D9%86-%D8%A7%D9%84%D9%85%D9%84%D9%84%DB%8C-%D8%B4%D8%AF%D9%86-%D9%BE%D8%B1%D9%88%D8%A7%D8%B2%D9%87%D8%A7",
+      "status_code": 200,
+      "final_url": "https://www.yjc.ir/fa/news/9147365/%D9%81%D8%B1%D9%88%D8%AF%DA%AF%D8%A7%D9%87-%D8%AE%D8%B1%D9%85-%D8%A2%D8%A8%D8%A7%D8%AF-%D8%AF%D8%B1-%D9%85%D8%B3%DB%8C%D8%B1-%D8%A8%DB%8C%D9%86-%D8%A7%D9%84%D9%85%D9%84%D9%84%DB%8C-%D8%B4%D8%AF%D9%86-%D9%BE%D8%B1%D9%88%D8%A7%D8%B2%D9%87%D8%A7",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
       "url": "https://sarzaminaryan.ir/attraction/mount-damavand-guide/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/attraction/mount-damavand-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/al-e-bavand/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/al-e-bavand/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Mazandaran",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Mazandaran",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/229174/%D8%A8%D9%87%D8%B4%D9%87%D8%B1",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/229174/%D8%A8%D9%87%D8%B4%D9%87%D8%B1",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D9%85%D8%A7%D8%B2%D9%86%D8%AF%D8%B1%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/4808807/%D8%AC%D9%86%DA%AF%D9%84-%D9%87%D8%A7%DB%8C-%D9%87%DB%8C%D8%B1%DA%A9%D8%A7%D9%86%DB%8C-%D8%B2%DB%8C%D8%B3%D8%AA-%D8%A8%D9%88%D9%85-%D9%BE%D8%B1%D9%86%D8%AF%DA%AF%D8%A7%D9%86-%D9%88-%DA%AF%D9%88%D9%86%D9%87-%D9%87%D8%A7%DB%8C-%D9%86%D8%A7%D8%AF%D8%B1-%D8%AD%DB%8C%D8%A7%D8%AA-%D9%88%D8%AD%D8%B4",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/4808807/%D8%AC%D9%86%DA%AF%D9%84-%D9%87%D8%A7%DB%8C-%D9%87%DB%8C%D8%B1%DA%A9%D8%A7%D9%86%DB%8C-%D8%B2%DB%8C%D8%B3%D8%AA-%D8%A8%D9%88%D9%85-%D9%BE%D8%B1%D9%86%D8%AF%DA%AF%D8%A7%D9%86-%D9%88-%DA%AF%D9%88%D9%86%D9%87-%D9%87%D8%A7%DB%8C-%D9%86%D8%A7%D8%AF%D8%B1-%D8%AD%DB%8C%D8%A7%D8%AA-%D9%88%D8%AD%D8%B4",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/02__m%C4%81zandar%C4%81n/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/02__m%C4%81zandar%C4%81n/",
       "content_type": "text/html",
       "error": null
     },
@@ -3294,7 +4582,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/eslamabad-e-gharb/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/city/falard/",
@@ -3385,7 +4673,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/arzuiyeh/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/city/rigan/",
@@ -3490,7 +4778,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/kuhbanan/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/city/hajjiabad/",
@@ -3658,7 +4946,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/mahmudabad/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/city/amol/",
@@ -3724,6 +5012,48 @@
       "error": null
     },
     {
+      "url": "https://www.iranicaonline.org/articles/arak/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/arak/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Arak-Iran",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Arak-Iran",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/237442/%D8%A2%D8%B4%D8%AA%DB%8C%D8%A7%D9%86%D8%8C-%D8%B4%D9%87%D8%B1%D8%B3%D8%AA%D8%A7%D9%86",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/237442/%D8%A2%D8%B4%D8%AA%DB%8C%D8%A7%D9%86%D8%8C-%D8%B4%D9%87%D8%B1%D8%B3%D8%AA%D8%A7%D9%86",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.chtn.ir/news/1405061101045/%D8%AD%D8%B6%D9%88%D8%B1-%D9%BE%D8%B1%D8%B1%D9%86%DA%AF-%D8%AA%D8%A3%D8%B3%DB%8C%D8%B3%D8%A7%D8%AA-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D9%85%D8%B1%DA%A9%D8%B2%DB%8C-%D8%AF%D8%B1-%D9%86%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87-%D8%B3%D8%B1%D8%A7%D8%B3%D8%B1%DB%8C-%D8%B5%D9%86%D8%A7%DB%8C%D8%B9-%D8%AF%D8%B3%D8%AA%DB%8C",
+      "status_code": 200,
+      "final_url": "https://www.chtn.ir/news/1405061101045/%D8%AD%D8%B6%D9%88%D8%B1-%D9%BE%D8%B1%D8%B1%D9%86%DA%AF-%D8%AA%D8%A3%D8%B3%DB%8C%D8%B3%D8%A7%D8%AA-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D9%85%D8%B1%DA%A9%D8%B2%DB%8C-%D8%AF%D8%B1-%D9%86%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87-%D8%B3%D8%B1%D8%A7%D8%B3%D8%B1%DB%8C-%D8%B5%D9%86%D8%A7%DB%8C%D8%B9-%D8%AF%D8%B3%D8%AA%DB%8C",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/4900999/%D8%B1%D9%88%D8%B3%D8%AA%D8%A7%DB%8C-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE%DB%8C-%D9%87%D8%B2%D8%A7%D9%88%D9%87-%D9%86%DA%AF%DB%8C%D9%86-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D8%B4%D9%87%D8%B1%D8%B3%D8%AA%D8%A7%D9%86-%D8%A7%D8%B1%D8%A7%DA%A9",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/4900999/%D8%B1%D9%88%D8%B3%D8%AA%D8%A7%DB%8C-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE%DB%8C-%D9%87%D8%B2%D8%A7%D9%88%D9%87-%D9%86%DA%AF%DB%8C%D9%86-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D8%B4%D9%87%D8%B1%D8%B3%D8%AA%D8%A7%D9%86-%D8%A7%D8%B1%D8%A7%DA%A9",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/00__markazi/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/00__markazi/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
       "url": "https://sarzaminaryan.ir/province/markazi/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/province/markazi/",
@@ -3763,7 +5093,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/komijan/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/city/farahan/",
@@ -3801,9 +5131,156 @@
       "error": null
     },
     {
+      "url": "https://whc.unesco.org/en/tentativelists/5215/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/tentativelists/5215/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/bandar-e-abbasi/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/bandar-e-abbasi/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Bandar-Abbas",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Bandar-Abbas",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/229005/%D8%A8%D9%86%D8%AF%D8%B1-%D9%84%D9%86%DA%AF%D9%87",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/229005/%D8%A8%D9%86%D8%AF%D8%B1-%D9%84%D9%86%DA%AF%D9%87",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.chtn.ir/news/1404072502368/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B3%D9%87%DB%8C%D9%84%DB%8C-%D8%A8%D9%87-%D8%B9%D9%86%D9%88%D8%A7%D9%86-%D8%B1%D9%88%D8%B3%D8%AA%D8%A7%DB%8C-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D9%86%D9%85%D8%A7%D8%AF%DB%8C-%D8%A7%D8%B2-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-%D9%87%D8%A7%DB%8C",
+      "status_code": 200,
+      "final_url": "https://www.chtn.ir/news/1404072502368/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%B3%D9%87%DB%8C%D9%84%DB%8C-%D8%A8%D9%87-%D8%B9%D9%86%D9%88%D8%A7%D9%86-%D8%B1%D9%88%D8%B3%D8%AA%D8%A7%DB%8C-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D9%86%D9%85%D8%A7%D8%AF%DB%8C-%D8%A7%D8%B2-%D8%B8%D8%B1%D9%81%DB%8C%D8%AA-%D9%87%D8%A7%DB%8C",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/6938677/%D8%A8%D9%86%D8%A7%D9%87%D8%A7%DB%8C-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE%DB%8C-%D8%A8%D9%86%D8%AF%D8%B1%D8%B9%D8%A8%D8%A7%D8%B3-%D8%A7%D8%AD%DB%8C%D8%A7-%D9%85%DB%8C-%D8%B4%D9%88%D8%AF",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/6938677/%D8%A8%D9%86%D8%A7%D9%87%D8%A7%DB%8C-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE%DB%8C-%D8%A8%D9%86%D8%AF%D8%B1%D8%B9%D8%A8%D8%A7%D8%B3-%D8%A7%D8%AD%DB%8C%D8%A7-%D9%85%DB%8C-%D8%B4%D9%88%D8%AF",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/22__hormozg%C4%81n/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/22__hormozg%C4%81n/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
       "url": "https://sarzaminaryan.ir/attraction/ali-sadr-cave-hamedan-guide/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/attraction/ali-sadr-cave-hamedan-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1716/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/1716/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/tentativelists/5220/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/tentativelists/5220/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/ecbatana/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/ecbatana/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/274205/%D9%87%D9%85%D8%AF%D8%A7%D9%86%DB%8C",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/274205/%D9%87%D9%85%D8%AF%D8%A7%D9%86%DB%8C",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/fa/province/%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D9%87%D9%85%D8%AF%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/6542579/%D8%AB%D8%A8%D8%AA-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D9%87%DA%AF%D9%85%D8%AA%D8%A7%D9%86%D9%87-%D9%86%D9%82%D8%B7%D9%87-%D8%B9%D8%B7%D9%81%DB%8C-%D8%AF%D8%B1-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D9%88-%D9%81%D8%B1%D9%87%D9%86%DA%AF-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/6542579/%D8%AB%D8%A8%D8%AA-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D9%87%DA%AF%D9%85%D8%AA%D8%A7%D9%86%D9%87-%D9%86%D9%82%D8%B7%D9%87-%D8%B9%D8%B7%D9%81%DB%8C-%D8%AF%D8%B1-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D9%88-%D9%81%D8%B1%D9%87%D9%86%DA%AF-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.yjc.ir/fa/news/6849036/%D8%AF%D8%B1%DA%AF%D8%B2%DB%8C%D9%86-%D8%AF%D9%87%D9%85%DB%8C%D9%86-%D8%B4%D9%87%D8%B1%D8%B3%D8%AA%D8%A7%D9%86-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D9%87%D9%85%D8%AF%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.yjc.ir/fa/news/6849036/%D8%AF%D8%B1%DA%AF%D8%B2%DB%8C%D9%86-%D8%AF%D9%87%D9%85%DB%8C%D9%86-%D8%B4%D9%87%D8%B1%D8%B3%D8%AA%D8%A7%D9%86-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D9%87%D9%85%D8%AF%D8%A7%D9%86",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1544/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/1544/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/meybod/",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/meybod/",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://www.britannica.com/place/Yazd",
+      "status_code": 403,
+      "final_url": "https://www.britannica.com/place/Yazd",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.cgie.org.ir/fa/article/229796/%D8%A7%D8%B1%D8%AF%DA%A9%D8%A7%D9%86",
+      "status_code": 404,
+      "final_url": "https://www.cgie.org.ir/fa/article/229796/%D8%A7%D8%B1%D8%AF%DA%A9%D8%A7%D9%86",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.chtn.ir/news/1405011100870/%D8%A7%D8%B3%D8%AA%D9%82%D8%A8%D8%A7%D9%84-%D8%A7%D8%B2-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D8%A2%D8%A8-%D9%88-%D9%82%D9%86%D8%A7%D8%AA-%D8%AF%D8%B1-%DB%8C%D8%B2%D8%AF-%D9%85%DB%8C%D8%B1%D8%A7%D8%AB-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D9%82%D9%86%D8%A7%D8%AA-%D8%B2%D8%A7%D8%B1%DA%86-%D9%85%DB%8C%D8%B2%D8%A8%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.chtn.ir/news/1405011100870/%D8%A7%D8%B3%D8%AA%D9%82%D8%A8%D8%A7%D9%84-%D8%A7%D8%B2-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D8%A2%D8%A8-%D9%88-%D9%82%D9%86%D8%A7%D8%AA-%D8%AF%D8%B1-%DB%8C%D8%B2%D8%AF-%D9%85%DB%8C%D8%B1%D8%A7%D8%AB-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D9%82%D9%86%D8%A7%D8%AA-%D8%B2%D8%A7%D8%B1%DA%86-%D9%85%DB%8C%D8%B2%D8%A8%D8%A7%D9%86",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.mehrnews.com/news/5450023/%D9%85%D8%B1%D9%88%D8%B1-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D8%AF%D8%B1-%D8%A8%D8%B2%D8%B1%DA%AF%D8%AA%D8%B1%DB%8C%D9%86-%D8%B4%D9%87%D8%B1-%D8%AE%D8%B4%D8%AA%DB%8C-%D8%AC%D9%87%D8%A7%D9%86",
+      "status_code": 200,
+      "final_url": "https://www.mehrnews.com/news/5450023/%D9%85%D8%B1%D9%88%D8%B1-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D8%AF%D8%B1-%D8%A8%D8%B2%D8%B1%DA%AF%D8%AA%D8%B1%DB%8C%D9%86-%D8%B4%D9%87%D8%B1-%D8%AE%D8%B4%D8%AA%DB%8C-%D8%AC%D9%87%D8%A7%D9%86",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.citypopulation.de/en/iran/admin/21__yazd/",
+      "status_code": 200,
+      "final_url": "https://www.citypopulation.de/en/iran/admin/21__yazd/",
       "content_type": "text/html",
       "error": null
     },
@@ -3854,7 +5331,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/parsian/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/city/torbatjam/",
@@ -3868,7 +5345,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/taybad/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/city/zaveh/",
@@ -3938,21 +5415,21 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/jovein/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/city/davarzan/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/davarzan/",
       "content_type": "text/html",
-      "error": "URLError: <urlopen error timed out>"
+      "error": null
     },
     {
       "url": "https://sarzaminaryan.ir/city/joghatai/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/joghatai/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/city/quchan/",
@@ -4092,7 +5569,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/city/meybod/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/city/yazd/",
@@ -4127,7 +5604,7 @@
       "status_code": 404,
       "final_url": "https://sarzaminaryan.ir/city/abarkuh-city/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
     },
     {
       "url": "https://sarzaminaryan.ir/travel-guide/ankle-sprain-first-aid/",
@@ -4256,6 +5733,34 @@
       "error": null
     },
     {
+      "url": "https://commons.wikimedia.org/wiki/File:Ezgen_wetland_20190513_01.jpg",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:Ezgen_wetland_20190513_01.jpg",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "status_code": 200,
+      "final_url": "https://creativecommons.org/licenses/by/4.0/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ezgen_wetland_20190513_05.jpg",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:Ezgen_wetland_20190513_05.jpg",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ezgen_wetland_20190513_09.jpg",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:Ezgen_wetland_20190513_09.jpg",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
       "url": "https://sarzaminaryan.ir/travel-guide/bear-encounter-guide/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/travel-guide/bear-encounter-guide/",
@@ -4284,6 +5789,41 @@
       "error": null
     },
     {
+      "url": "https://commons.wikimedia.org/wiki/File:Takht-e_Jamshid_Fars_Iran_17.jpg",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:Takht-e_Jamshid_Fars_Iran_17.jpg",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "status_code": 200,
+      "final_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Persepolis_24.11.2009_11-18-45.jpg",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:Persepolis_24.11.2009_11-18-45.jpg",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "status_code": 200,
+      "final_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Pers%C3%A9polis,_Ir%C3%A1n,_2016-09-24,_DD_56.jpg",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:Pers%C3%A9polis,_Ir%C3%A1n,_2016-09-24,_DD_56.jpg",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
       "url": "https://sarzaminaryan.ir/attraction/ali-qapu-palace-isfahan/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/attraction/ali-qapu-palace-isfahan/",
@@ -4294,6 +5834,83 @@
       "url": "https://sarzaminaryan.ir/attraction/chehel-sotoon-palace-isfahan/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/attraction/chehel-sotoon-palace-isfahan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Fin_Garden,_Kashan,_Iran.jpg",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:Fin_Garden,_Kashan,_Iran.jpg",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Arches_in_Fin_Garden,_Kashan,_Iran,_October_2017.jpg",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:Arches_in_Fin_Garden,_Kashan,_Iran,_October_2017.jpg",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Fin_bathroom_in_Fin_garden,_Kashan,_Iran.jpg",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:Fin_bathroom_in_Fin_garden,_Kashan,_Iran.jpg",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Kaluts,_Iran_(5071922915).jpg",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:Kaluts,_Iran_(5071922915).jpg",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://creativecommons.org/licenses/by/2.0/",
+      "status_code": 200,
+      "final_url": "https://creativecommons.org/licenses/by/2.0/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Lut_Desert_Yardangs_by_Hadi_Karimi.jpg",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:Lut_Desert_Yardangs_by_Hadi_Karimi.jpg",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Kaluts,_Lut_Desert,_Kerman_Province,_Iran_(28898445158).jpg",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:Kaluts,_Lut_Desert,_Kerman_Province,_Iran_(28898445158).jpg",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:2_Tang_sayyad.jpg",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:2_Tang_sayyad.jpg",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "status_code": 200,
+      "final_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Mab2015_iran_tang_e_sayad01.jpg",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:Mab2015_iran_tang_e_sayad01.jpg",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Mab2015_iran_tang_e_sayad02.jpg",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:Mab2015_iran_tang_e_sayad02.jpg",
       "content_type": "text/html",
       "error": null
     },
@@ -4312,11 +5929,53 @@
       "error": null
     },
     {
+      "url": "https://commons.wikimedia.org/wiki/File:Sar_Aqa_Seyyed,_village_in_Iran,_Zagros_Mountains_01.jpg",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:Sar_Aqa_Seyyed,_village_in_Iran,_Zagros_Mountains_01.jpg",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Sar_Agha_Seyed_Village.jpg",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:Sar_Agha_Seyed_Village.jpg",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Sar_Aqa_Seyyed_20171028_22.jpg",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:Sar_Aqa_Seyyed_20171028_22.jpg",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:MasulehView.JPG",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:MasulehView.JPG",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:In_the_way_of_masuleh.JPG",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:In_the_way_of_masuleh.JPG",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Masouleh,_rooftop_village_(42207998385).jpg",
+      "status_code": 200,
+      "final_url": "https://commons.wikimedia.org/wiki/File:Masouleh,_rooftop_village_(42207998385).jpg",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
       "url": "https://sarzaminaryan.ir/travel-guide/snake-insect-bite-first-aid/",
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/travel-guide/snake-insect-bite-first-aid/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/travel-guide/rope-carabiner-guide/",
@@ -4330,7 +5989,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/travel-guide/trash-bag-emergency-raincoat/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/category/camping-survival/",
@@ -4463,7 +6122,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/travel-guide/self-rescue-drowning/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/travel-guide/unconscious-drowning-cpr/",
@@ -4498,7 +6157,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/travel-guide/fire-without-lighter/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/travel-guide/diy-bottle-lantern/",
@@ -4519,7 +6178,7 @@
       "status_code": 200,
       "final_url": "https://sarzaminaryan.ir/travel-guide/drowning-rescue-guide/",
       "content_type": "text/html",
-      "error": null
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     },
     {
       "url": "https://sarzaminaryan.ir/travel-guide/overdose-rescue-guide/",
@@ -4639,6 +6298,174 @@
       "final_url": "https://sarzaminaryan.ir/travel-guide/navigation-by-stars/",
       "content_type": "text/html",
       "error": null
+    },
+    {
+      "url": "https://miladtower.tehran.ir/",
+      "status_code": null,
+      "final_url": null,
+      "content_type": null,
+      "error": "URLError: <urlopen error timed out>"
+    },
+    {
+      "url": "https://tourism.tehran.ir/",
+      "status_code": null,
+      "final_url": null,
+      "content_type": null,
+      "error": "URLError: <urlopen error timed out>"
+    },
+    {
+      "url": "https://golestanpalace.ir/",
+      "status_code": null,
+      "final_url": null,
+      "content_type": null,
+      "error": "URLError: <urlopen error timed out>"
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/golestan-palace",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/golestan-palace",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://sadmu.ir/",
+      "status_code": null,
+      "final_url": null,
+      "content_type": null,
+      "error": "URLError: <urlopen error timed out>"
+    },
+    {
+      "url": "https://abbasabad.tehran.ir/",
+      "status_code": null,
+      "final_url": null,
+      "content_type": null,
+      "error": "URLError: <urlopen error timed out>"
+    },
+    {
+      "url": "https://the.akdn/en/how-we-work/our-agencies/aga-khan-trust-culture/aga-khan-award-architecture",
+      "status_code": 404,
+      "final_url": "https://the.akdn/en/how-we-work/our-agencies/aga-khan-trust-culture/aga-khan-award-architecture",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://msfi.ir/",
+      "status_code": 200,
+      "final_url": "https://msfi.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/bazar-iii",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/bazar-iii",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://azadi-tower.com/",
+      "status_code": null,
+      "final_url": null,
+      "content_type": null,
+      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
+    },
+    {
+      "url": "https://region22.tehran.ir/",
+      "status_code": null,
+      "final_url": null,
+      "content_type": null,
+      "error": "URLError: <urlopen error timed out>"
+    },
+    {
+      "url": "https://tochal.org/",
+      "status_code": 200,
+      "final_url": "https://tochal.org/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://iranski.ir/",
+      "status_code": null,
+      "final_url": null,
+      "content_type": null,
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "url": "https://141.ir/",
+      "status_code": 200,
+      "final_url": "https://141.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.visitiran.ir/",
+      "status_code": 200,
+      "final_url": "https://www.visitiran.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://shemiranat.ostan-th.ir/",
+      "status_code": null,
+      "final_url": null,
+      "content_type": null,
+      "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
+    },
+    {
+      "url": "https://damavand.ostan-th.ir/",
+      "status_code": 200,
+      "final_url": "https://damavand.ostan-th.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://tehran.doe.ir/",
+      "status_code": null,
+      "final_url": null,
+      "content_type": null,
+      "error": "URLError: <urlopen error timed out>"
+    },
+    {
+      "url": "https://firuzkuh.ostan-th.ir/",
+      "status_code": null,
+      "final_url": null,
+      "content_type": null,
+      "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1585/",
+      "status_code": 200,
+      "final_url": "https://whc.unesco.org/en/list/1585/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.rai.ir/",
+      "status_code": 200,
+      "final_url": "https://www.rai.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://www.iranicaonline.org/articles/varamin-ii-monuments",
+      "status_code": 522,
+      "final_url": "https://www.iranicaonline.org/articles/varamin-ii-monuments",
+      "content_type": "",
+      "error": null
+    },
+    {
+      "url": "https://varamin.ostan-th.ir/",
+      "status_code": 200,
+      "final_url": "https://varamin.ostan-th.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://shahriar.ostan-th.ir/",
+      "status_code": null,
+      "final_url": null,
+      "content_type": null,
+      "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
     },
     {
       "url": "https://sarzaminaryan.ir/city/lahijan/",
