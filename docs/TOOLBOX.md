@@ -16,6 +16,11 @@
 > ⇒ ۶ فایل CSV در [`docs/toolbox/`](toolbox/) با ۲۸۳ ردیف. برای آپدیت:
 > ردیف را به همان فایل اضافه کنید، `python3 tools/toolbox/build_toolbox.py`
 > را اجرا کنید، CSV تازه را در شیت بچسبانید، و ستون تاریخ را عوض کنید.
+>
+> **نسخهٔ Google Docs در Drive:** پوشهٔ `اطلاعات اولیه شهرستان‌ها`
+> (`1U3UdLclKTwZHGKTyiL1ma_NVi-fgnzU9`) ⇒ سند
+> [`1tG2WP1TjFDZ-8_2jfXaF0FEPA1GNfIjgCjwIxIQMivM`](https://docs.google.com/document/d/1tG2WP1TjFDZ-8_2jfXaF0FEPA1GNfIjgCjwIxIQMivM/edit)
+> · شیت و سند هر دو در همان پوشه‌اند.
 > **قاعدهٔ نگهداری:** هر ابزار تازه اینجا ثبت می‌شود. اگر ابزاری حذف شد، سطرش
 > حذف نمی‌شود؛ به جدول «بازنشسته» در انتهای سند منتقل می‌شود.
 
