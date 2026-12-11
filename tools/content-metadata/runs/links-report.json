@@ -1,0 +1,4658 @@
+{
+  "rows": 681,
+  "links": 4330,
+  "unique_targets": 925,
+  "internal_targets": 664,
+  "checked": 664,
+  "broken": 5,
+  "checks": [
+    {
+      "url": "https://sarzaminaryan.ir/province/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/route/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/food/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/souvenir/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/blog/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/policy/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/editorial-policy/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/contact/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/contact/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/privacy/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/privacy/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/about/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/about/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/naqsh-e-jahan-square-isfahan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/naqsh-e-jahan-square-isfahan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/fin-garden/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/fin-garden/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/si-o-se-pol/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/si-o-se-pol/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/khaju-bridge/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/khaju-bridge/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/vank-cathedral/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/vank-cathedral/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/tehran/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/tehran/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/shemiranat/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/shemiranat/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/damavand/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/damavand/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/firuzkuh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/firuzkuh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/varamin/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/varamin/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/shahriar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/shahriar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/rey/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/rey/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/eslamshahr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/eslamshahr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/baharestan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/baharestan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/pakdasht/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/pakdasht/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/pardis/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/pardis/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/pishva/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/pishva/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/robat-karim/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/robat-karim/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/qods/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/qods/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/qarchak/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/qarchak/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/malard/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/malard/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/golestan-palace/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/golestan-palace/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/milad-tower/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/milad-tower/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/azadi-tower/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/azadi-tower/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/tochal-ski-resort/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/tochal-ski-resort/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/tangeh-vashi/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/tangeh-vashi/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/varamin-jameh-mosque/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/varamin-jameh-mosque/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/kuhrang-fritillaria-plain-guide/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/kuhrang-fritillaria-plain-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/sar-agha-seyed-village/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/sar-agha-seyed-village/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/tang-e-sayad-national-park/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/tang-e-sayad-national-park/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/ghaleh-dokhtar-boshruyeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/ghaleh-dokhtar-boshruyeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/bagh-golshan-tabas/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/bagh-golshan-tabas/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/tabas/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/tabas/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mashhad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/mashhad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/neyshabur/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/neyshabur/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/imam-reza-shrine/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/imam-reza-shrine/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/ferdowsi-tomb/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/ferdowsi-tomb/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/attar-tomb/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/attar-tomb/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/khayyam-tomb/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/khayyam-tomb/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/qasem-anvar-shrine/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/qasem-anvar-shrine/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/wooden-village-neyshabur/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/wooden-village-neyshabur/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/koohsangi-park/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/koohsangi-park/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/torqabeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/torqabeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/shandiz/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/shandiz/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/haft-hooz-park/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/haft-hooz-park/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/water-waves-land/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/water-waves-land/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/razavi-khorasan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/razavi-khorasan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khoshab/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khoshab/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sheshtamad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sheshtamad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/fariman/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/fariman/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/dargaz/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/dargaz/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/chenaran/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/chenaran/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/golbahar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/golbahar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/firuzeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/firuzeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sabzevar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sabzevar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/faruj/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/faruj/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/shirvan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/shirvan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kuhsorkh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kuhsorkh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/torbat-heydarieh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/torbat-heydarieh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mahvelat/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/mahvelat/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khalilabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khalilabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bardaskan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bardaskan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/roshtkhar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/roshtkhar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khaf/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khaf/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/qayenat/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/qayenat/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sarayan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sarayan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bajestan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bajestan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/north-khorasan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/north-khorasan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/samalqan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/samalqan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bojnord/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bojnord/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/raz-jargalan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/raz-jargalan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/maraveh-tappeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/maraveh-tappeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/esfarayen/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/esfarayen/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/garmeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/garmeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/maneh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/maneh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/jajarm/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/jajarm/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/minudasht/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/minudasht/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/galikash/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/galikash/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/zanjan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/zanjan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kharadere/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kharadere/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/soltaniyeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/soltaniyeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/takestan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/takestan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/abhar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/abhar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khodabandeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khodabandeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/zanjan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/zanjan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/tarom/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/tarom/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ejrud/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/ejrud/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mahneshan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/mahneshan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/east-azerbaijan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/east-azerbaijan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/tabriz/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/tabriz/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/miandoab/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/miandoab/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/jolfa/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/jolfa/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/azarshahr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/azarshahr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ahar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/ahar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bostanabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bostanabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bonab/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bonab/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/charoymaq/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/charoymaq/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khoda-afarin/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khoda-afarin/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sarab/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sarab/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/shabestar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/shabestar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ajabshir/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/ajabshir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mianeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/mianeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/malekan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/malekan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/varzaqan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/varzaqan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/heris/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/heris/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/hashtrud/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/hashtrud/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/hurand/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/hurand/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/maragheh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/maragheh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/marand/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/marand/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/osku/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/osku/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/givi/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/givi/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kaleybar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kaleybar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/torkamanchay/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/torkamanchay/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/baruq/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/baruq/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/meshgin-shahr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/meshgin-shahr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/west-azerbaijan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/west-azerbaijan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/chaypareh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/chaypareh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/salmas/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/salmas/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/naqadeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/naqadeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/shahin-dezh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/shahin-dezh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bijar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bijar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/divandarreh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/divandarreh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/saqqez/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/saqqez/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/maku/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/maku/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/showt/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/showt/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khoy/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khoy/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/poldasht/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/poldasht/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/chaldoran/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/chaldoran/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/urmia/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/urmia/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/piranshahr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/piranshahr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bukan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bukan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/chaharborj/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/chaharborj/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sardasht/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sardasht/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/takab/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/takab/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mirabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/mirabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mahabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/mahabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/ardabil/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/ardabil/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/sheikh-safi-ardabil/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/sheikh-safi-ardabil/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ardabil/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/ardabil/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/nir/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/nir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/alvarez-ski-resort-sareyn/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/alvarez-ski-resort-sareyn/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/aslanduz/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/aslanduz/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/germi/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/germi/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bileh-savar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bileh-savar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/talesh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/talesh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/angut/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/angut/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sarein/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sarein/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/parsabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/parsabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khalkhal/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khalkhal/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/namin/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/namin/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/isfahan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/isfahan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/semirom/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/semirom/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/nain/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/nain/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khur-biabanak/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khur-biabanak/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khomeyni-shahr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khomeyni-shahr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/najafabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/najafabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/lenjan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/lenjan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/falavarjan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/falavarjan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/shahin-shahr-meymeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/shahin-shahr-meymeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/shahreza/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/shahreza/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mobarakeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/mobarakeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/lordegan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/lordegan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/borkhar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/borkhar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/aran-bidgol/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/aran-bidgol/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/golpayegan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/golpayegan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/isfahan-city/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/isfahan-city/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/saman/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/saman/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/meymeh-vazvan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/meymeh-vazvan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/natanz/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/natanz/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kuhpayeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kuhpayeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kashan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kashan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ardestan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/ardestan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khansar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khansar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mahallat/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/mahallat/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khomeyn/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khomeyn/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/chadegan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/chadegan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/aligudarz/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/aligudarz/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/tiran-karvan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/tiran-karvan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/fereydunshahr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/fereydunshahr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/dehaqan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/dehaqan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/varzaneh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/varzaneh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/buin-miandasht/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/buin-miandasht/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/harand/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/harand/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/jarqavieh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/jarqavieh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/fereydan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/fereydan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/alborz/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/alborz/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/chaloos-road-karaj-dam/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/chaloos-road-karaj-dam/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/karaj/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/karaj/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/savojablogh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/savojablogh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/chaharbagh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/chaharbagh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/eshtehard/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/eshtehard/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/abyek/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/abyek/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/taleghan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/taleghan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/nazarabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/nazarabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/zarandieh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/zarandieh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/buin-zahra/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/buin-zahra/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ferdows/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/ferdows/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/ilam/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/ilam/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ilam/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/ilam/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/malekshahi/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/malekshahi/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/dehloran/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/dehloran/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/chardavol/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/chardavol/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sirvan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sirvan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mehran/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/mehran/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/abdanan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/abdanan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/darreh-shahr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/darreh-shahr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/badreh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/badreh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/chavar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/chavar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/halilan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/halilan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/eyvan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/eyvan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/rumeshkan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/rumeshkan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/pol-e-dokhtar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/pol-e-dokhtar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/bushehr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/bushehr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ganaveh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/ganaveh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/dashtestan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/dashtestan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/deylam/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/deylam/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bushehr-county/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bushehr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ahram/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/ahram/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/deyr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/deyr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/jam/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/jam/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/farashband/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/farashband/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/asaluyeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/asaluyeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bushehr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bushehr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khormoj/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khormoj/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kangan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kangan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/hendijan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/hendijan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/behbahan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/behbahan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/tehran/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/tehran/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/tehran-grand-bazaar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/tehran-grand-bazaar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/saadabad-complex/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/saadabad-complex/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/darband-darakeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/darband-darakeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/chitgar-lake/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/chitgar-lake/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/tabiat-bridge/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/tabiat-bridge/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/qom/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/qom/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/dizin-ski-resort/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/dizin-ski-resort/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/shemshak-ski-resort/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/shemshak-ski-resort/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/afjeh-carrot-plain/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/afjeh-carrot-plain/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/tar-havir-lakes/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/tar-havir-lakes/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/abali-ski-resort/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/abali-ski-resort/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/savadkuh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/savadkuh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/semnan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/semnan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/veresk-bridge/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/veresk-bridge/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/garmsar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/garmsar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/joughin-mound-shahriar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/joughin-mound-shahriar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/chaharmahal-bakhtiari/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/chaharmahal-bakhtiari/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sharekurd/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sharekurd/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kiar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kiar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kuhrang/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kuhrang/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ardal/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/ardal/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/south-khorasan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/south-khorasan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/birjand/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/birjand/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/boshruyeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/boshruyeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khusf/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khusf/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/darmiyan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/darmiyan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/zirkuh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/zirkuh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sarbisheh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sarbisheh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/nehbandan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/nehbandan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/eshqabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/eshqabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/hamun/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/hamun/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/nimruz/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/nimruz/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/shushtar-historical-hydraulic-system/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/shushtar-historical-hydraulic-system/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/shevi-waterfall-tele-zang/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/shevi-waterfall-tele-zang/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/rig-e-jenn-desert/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/rig-e-jenn-desert/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/persepolis-takht-jamshid/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/persepolis-takht-jamshid/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/pasargadae/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/pasargadae/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/eram-garden/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/eram-garden/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/bishapur/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/bishapur/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/naqsh-e-rostam/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/naqsh-e-rostam/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/vakil-complex/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/vakil-complex/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/shah-cheragh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/shah-cheragh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/margoon-falls/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/margoon-falls/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/khuzestan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/khuzestan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khorramshahr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khorramshahr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mahshahr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/mahshahr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/omidiyeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/omidiyeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/abadan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/abadan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ramhormoz/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/ramhormoz/",
+      "content_type": "text/html",
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/aghajari/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/aghajari/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/masjed-soleyman/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/masjed-soleyman/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/dezful/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/dezful/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/lali/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/lali/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/izeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/izeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/shush/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/shush/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/dezpart/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/dezpart/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/andika/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/andika/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/haftkel/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/haftkel/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/shushtar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/shushtar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ahvaz-city/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/ahvaz/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ahvaz/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/ahvaz/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bahmai/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bahmai/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/gachsaran/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/gachsaran/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/karkheh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/karkheh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/dasht-azadegan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/dasht-azadegan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/hoveyzeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/hoveyzeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/shadegan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/shadegan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/andimeshk/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/andimeshk/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/gotvand/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/gotvand/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bavi/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bavi/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/hamidiyeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/hamidiyeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/semnan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/semnan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/azadshahr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/azadshahr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/semnan-city/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/semnan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/shahrud/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/shahrud/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mehdishahr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/mehdishahr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/aradan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/aradan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/damghan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/damghan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/meyami/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/meyami/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sorkheh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sorkheh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/sistan-baluchestan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/sistan-baluchestan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/konarak/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/konarak/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/dashtiari/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/dashtiari/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bampur/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bampur/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/zahedan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/zahedan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khash/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khash/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sib-va-suran/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sib-va-suran/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/golshan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/golshan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/iranshahr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/iranshahr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mehrestan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/mehrestan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/nik-shahr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/nik-shahr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/qasr-e-qand/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/qasr-e-qand/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/rask/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/rask/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mirjaveh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/mirjaveh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/taftan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/taftan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/saravan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/saravan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/chabahar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/chabahar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/fanuj/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/fanuj/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/hirmand/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/hirmand/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/zabol/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/zabol/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/dalgan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/dalgan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/zarabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/zarabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sarbaz/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sarbaz/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/lashar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/lashar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/zehak/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/zehak/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/rudbar-e-jonubi/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/rudbar-e-jonubi/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/fars/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/fars/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/eqlid/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/eqlid/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/zarghan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/zarghan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/shiraz/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/shiraz/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khafr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khafr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/fasa/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/fasa/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/jooyom/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/jooyom/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kharameh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kharameh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/rostam/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/rostam/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sepidan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sepidan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kazerun/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kazerun/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/estahban/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/estahban/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/darab/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/darab/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sirjan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sirjan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khorrambid/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khorrambid/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/abarkuh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/abarkuh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/abadeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/abadeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/marvdasht/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/marvdasht/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khonj/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khonj/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/larestan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/larestan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mamasani/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/mamasani/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sarvestan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sarvestan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/firuzabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/firuzabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/jahrom/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/jahrom/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/arsanjan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/arsanjan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/evaz/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/evaz/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bakhtegan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bakhtegan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bavanat/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bavanat/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/beyza/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/beyza/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sarchahan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sarchahan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/qir-va-karzin/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/qir-va-karzin/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/lamerd/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/lamerd/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mehr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/mehr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/neyriz/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/neyriz/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/pasargad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/pasargad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/chenar-shahijan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/chenar-shahijan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kavar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kavar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/gerash/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/gerash/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/zarrin-dasht/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/zarrin-dasht/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/qazvin/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/qazvin/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/qazvin/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/qazvin/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/alborz-qazvin/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/alborz-qazvin/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/avaj/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/avaj/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/qom/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/qom/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/kurdistan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/kurdistan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sanandaj/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sanandaj/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ghorveh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/ghorveh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/marivan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/marivan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kamyaran/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kamyaran/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/paveh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/paveh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/javanrud/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/javanrud/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sarvabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sarvabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ravansar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/ravansar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/baneh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/baneh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/golestan-national-park-guide/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/golestan-national-park-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/masouleh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/masouleh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/rasht-municipality-square/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/rasht-municipality-square/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/rasht-grand-bazaar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/rasht-grand-bazaar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/saravan-forest-park-rasht/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/saravan-forest-park-rasht/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/rudkhan-castle-fuman/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/rudkhan-castle-fuman/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/anzali-palace-military-museum/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/anzali-palace-military-museum/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/anzali-aquarium/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/anzali-aquarium/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/anzali-international-wetland-guide/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/anzali-international-wetland-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/gisoum-beach-talesh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/gisoum-beach-talesh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/saqalaksar-lake-rasht/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/saqalaksar-lake-rasht/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/lahijan-estakhr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/lahijan-estakhr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/sheytan-kooh-lahijan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/sheytan-kooh-lahijan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/lahijan-ahrar-cable-car/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/lahijan-ahrar-cable-car/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/olsablangah-masal/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/olsablangah-masal/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/subatan-talesh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/subatan-talesh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/talesh-rail-sled/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/talesh-rail-sled/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/heyran-pass-astara/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/heyran-pass-astara/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/laton-waterfall-astara/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/laton-waterfall-astara/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/avishu-cave-masal/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/avishu-cave-masal/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/damash-rudbar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/damash-rudbar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/vistan-lake-rudbar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/vistan-lake-rudbar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/kermanshah/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/kermanshah/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/dalahu/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/dalahu/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/qasr-e-shirin/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/qasr-e-shirin/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sahneh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sahneh/",
+      "content_type": "text/html",
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sonqor/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sonqor/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/asadabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/asadabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/tuyserkan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/tuyserkan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/nahavand/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/nahavand/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/delfan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/delfan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/kohgiluyeh-boyer-ahmad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/kohgiluyeh-boyer-ahmad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/margoun/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/margoun/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/landeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/landeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/choram/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/choram/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/basht/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/basht/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/boyer-ahmad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/boyer-ahmad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kohgiluyeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kohgiluyeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/golestan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/golestan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/aqqala/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/aqqala/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kalaleh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kalaleh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kordkuy/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kordkuy/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/gonbad-e-kavus/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/gonbad-e-kavus/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ramian/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/ramian/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/aliabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/aliabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/torkaman/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/torkaman/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/gologah/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/gologah/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/behshahr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/behshahr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/gilan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/gilan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/astara/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/astara/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/astaneh-ye-ashrafiyeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/astaneh-ye-ashrafiyeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/langarud/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/langarud/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/siahkal/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/siahkal/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/rasht/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/rasht/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sowme-eh-sara/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sowme-eh-sara/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/masal/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/masal/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bandar-e-anzali/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bandar-e-anzali/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/shahdad-kaluts-lut-desert/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/shahdad-kaluts-lut-desert/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/falak-ol-aflak-castle-khorramabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/falak-ol-aflak-castle-khorramabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/bisheh-waterfall-dorud/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/bisheh-waterfall-dorud/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/nozhian-waterfall-khorramabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/nozhian-waterfall-khorramabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/gahar-lake-dorud/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/gahar-lake-dorud/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/nigah-valley-dorud/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/nigah-valley-dorud/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/aznadar-waterfall-doroud/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/aznadar-waterfall-doroud/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/tangeh-lili-gorge-doroud/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/tangeh-lili-gorge-doroud/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/azgan-wetland-dorud/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/azgan-wetland-dorud/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/babahur-forest-park-dorud/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/babahur-forest-park-dorud/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/mount-damavand-guide/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/mount-damavand-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sarpol-e-zahab/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sarpol-e-zahab/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/eslamabad-e-gharb/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/eslamabad-e-gharb/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/falard/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/falard/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/kerman/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/kerman/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/rafsanjan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/rafsanjan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khatam/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khatam/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/anar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/anar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bam/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bam/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/rabor/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/rabor/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/jiroft/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/jiroft/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/marvast/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/marvast/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mehriz/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/mehriz/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bardsir/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bardsir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/faryab/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/faryab/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/arzuiyeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/arzuiyeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/rigan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/rigan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/jazmurian/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/jazmurian/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kahnuj/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kahnuj/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kerman/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kerman/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/zarand/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/zarand/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/baft/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/baft/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bashagard/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bashagard/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/manujan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/manujan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/narmashir/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/narmashir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/qaleh-ganj/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/qaleh-ganj/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/rudan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/rudan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/minab/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/minab/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/fahraj/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/fahraj/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/gonbaki/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/gonbaki/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kuhbanan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kuhbanan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/hajjiabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/hajjiabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/shahr-e-babak/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/shahr-e-babak/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bafq/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bafq/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/lorestan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/lorestan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khorramabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khorramabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/shazand/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/shazand/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/borujerd/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/borujerd/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/azna/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/azna/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/chegeni/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/chegeni/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/selseleh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/selseleh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kuhdasht/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kuhdasht/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/dorud/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/dorud/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mamulan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/mamulan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/mazandaran/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/mazandaran/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sari/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sari/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/babol/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/babol/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/neka/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/neka/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/miandorud/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/miandorud/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bandar-e-gaz/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bandar-e-gaz/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/nur/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/nur/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/chalus/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/chalus/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/freydunkenar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/freydunkenar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/joybar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/joybar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mahmudabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/mahmudabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/amol/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/amol/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/nowshahr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/nowshahr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kelardasht/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kelardasht/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/qaemshahr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/qaemshahr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/tonekabon/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/tonekabon/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/rudsar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/rudsar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/babolsar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/babolsar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/savadkuh-shomali/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/savadkuh-shomali/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/abbasabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/abbasabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/markazi/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/markazi/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/tafresh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/tafresh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/arak/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/arak/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khondab/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khondab/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/malayer/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/malayer/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/komijan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/komijan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/farahan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/farahan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/delijan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/delijan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ashtian/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/ashtian/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bagh-e-malek/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bagh-e-malek/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/qeshm-stars-valley-geopark/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/qeshm-stars-valley-geopark/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/ali-sadr-cave-hamedan-guide/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/ali-sadr-cave-hamedan-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/hormozgan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/hormozgan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bandar-e-abbas/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bandar-e-abbas/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bandar-lengeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bandar-lengeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/qeshm/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/qeshm/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sirik/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sirik/",
+      "content_type": "text/html",
+      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/khamir/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/khamir/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/parsian/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/parsian/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/torbatjam/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/torbatjam/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/taybad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/taybad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/zaveh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/zaveh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bakharz/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bakharz/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kashmar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kashmar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/gonabad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/gonabad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/saleh-abad/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/saleh-abad/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/hamadan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/hamadan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/hamadan/",
+      "status_code": 404,
+      "final_url": "https://sarzaminaryan.ir/city/hamadan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/razan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/razan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/famenin/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/famenin/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/jovein/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/jovein/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/davarzan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/davarzan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/joghatai/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/joghatai/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/quchan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/quchan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kalat/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kalat/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mian-jolgeh/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/mian-jolgeh/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/sarakhs/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/sarakhs/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/binalud/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/binalud/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/zebarkhan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/zebarkhan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/fuman/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/fuman/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/shaft/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/shaft/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/rezvanshahr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/rezvanshahr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/gorgan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/gorgan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/gomishan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/gomishan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kermanshah/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kermanshah/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/kabutarahang/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/kabutarahang/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/hamedan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/hamedan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/dargazin/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/dargazin/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/province/yazd/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/province/yazd/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ardakan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/ardakan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ashkezar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/ashkezar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/taft/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/taft/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/meybod/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/meybod/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/yazd/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/yazd/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/yazd-city/",
+      "status_code": 404,
+      "final_url": "https://sarzaminaryan.ir/city/yazd-city/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/ashkezar-city/",
+      "status_code": 404,
+      "final_url": "https://sarzaminaryan.ir/city/ashkezar-city/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/mehriz-city/",
+      "status_code": 404,
+      "final_url": "https://sarzaminaryan.ir/city/mehriz-city/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/abarkuh-city/",
+      "status_code": 404,
+      "final_url": "https://sarzaminaryan.ir/city/abarkuh-city/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/ankle-sprain-first-aid/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/ankle-sprain-first-aid/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/children-outdoor-safety/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/children-outdoor-safety/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/water-safety-children/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/water-safety-children/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/choosing-campsite/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/choosing-campsite/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/essential-camping-equipment/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/essential-camping-equipment/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/camping-essential-checklist/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/camping-essential-checklist/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/camping-water-planning/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/camping-water-planning/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/emergency-water-purification/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/emergency-water-purification/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/safe-food-storage-outdoor/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/safe-food-storage-outdoor/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/how-to-choose-camping-tent/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/how-to-choose-camping-tent/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/sleeping-bag-guide/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/sleeping-bag-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/ground-insulation-sleeping/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/ground-insulation-sleeping/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/outdoor-clothing-guide/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/outdoor-clothing-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/hypothermia-first-aid/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/hypothermia-first-aid/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/gps-navigation-tools/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/gps-navigation-tools/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/lost-in-nature-guide/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/lost-in-nature-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/heatstroke-first-aid/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/heatstroke-first-aid/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/first-aid-kit-checklist/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/first-aid-kit-checklist/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/bear-encounter-guide/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/bear-encounter-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/how-to-extinguish-campfire/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/how-to-extinguish-campfire/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/snake-encounter-guide/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/snake-encounter-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/bahar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/bahar/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/ali-qapu-palace-isfahan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/ali-qapu-palace-isfahan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/attraction/chehel-sotoon-palace-isfahan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/attraction/chehel-sotoon-palace-isfahan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/borujen/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/borujen/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/farrokhshahr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/farrokhshahr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/snake-insect-bite-first-aid/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/snake-insect-bite-first-aid/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/rope-carabiner-guide/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/rope-carabiner-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/trash-bag-emergency-raincoat/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/trash-bag-emergency-raincoat/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/category/camping-survival/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/category/camping-survival/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/camping-lighting-guide/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/camping-lighting-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/diy-emergency-torch/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/diy-emergency-torch/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/outdoor-cooking-equipment/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/outdoor-cooking-equipment/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/diy-can-stove/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/diy-can-stove/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/portable-water-filter-review/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/portable-water-filter-review/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/professional-rescue-kit/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/professional-rescue-kit/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/multi-tool-knife-review/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/multi-tool-knife-review/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/diy-water-filter/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/diy-water-filter/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/drinking-water-in-nature/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/drinking-water-in-nature/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/camping-stove-review/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/camping-stove-review/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/how-to-start-campfire/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/how-to-start-campfire/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/newspaper-insulation-bed/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/newspaper-insulation-bed/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/diy-compass/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/diy-compass/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/diy-water-container/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/diy-water-container/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/plastic-bottle-shovel-funnel/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/plastic-bottle-shovel-funnel/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/pull-tab-tools-diy/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/pull-tab-tools-diy/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/rope-alternatives-outdoor/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/rope-alternatives-outdoor/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/self-rescue-drowning/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/self-rescue-drowning/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/unconscious-drowning-cpr/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/unconscious-drowning-cpr/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/cpr-complete-guide/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/cpr-complete-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/build-shelter-branches/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/build-shelter-branches/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/maintain-fire-in-rain/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/maintain-fire-in-rain/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/fire-without-lighter/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/fire-without-lighter/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/diy-bottle-lantern/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/diy-bottle-lantern/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/can-cookware-diy/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/can-cookware-diy/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/drowning-rescue-guide/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/drowning-rescue-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/overdose-rescue-guide/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/overdose-rescue-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/old-clothes-bandage-wick/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/old-clothes-bandage-wick/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/leg-fracture-first-aid/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/leg-fracture-first-aid/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/bleeding-wound-first-aid/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/bleeding-wound-first-aid/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/burn-injury-first-aid/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/burn-injury-first-aid/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/wild-boar-encounter/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/wild-boar-encounter/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/night-wildlife-defense/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/night-wildlife-defense/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/stray-dog-encounter/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/stray-dog-encounter/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/personal-hygiene-outdoor/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/personal-hygiene-outdoor/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/knot-tying-guide/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/knot-tying-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/outdoor-cooking-minimal/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/outdoor-cooking-minimal/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/diy-hammock-trees/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/diy-hammock-trees/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/navigation-by-sun/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/navigation-by-sun/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/rescue-signaling-guide/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/rescue-signaling-guide/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/paper-map-reading/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/paper-map-reading/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/international-distress-signals/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/international-distress-signals/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/travel-guide/navigation-by-stars/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/travel-guide/navigation-by-stars/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/lahijan/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/lahijan/",
+      "content_type": "text/html",
+      "error": null
+    },
+    {
+      "url": "https://sarzaminaryan.ir/city/rudbar/",
+      "status_code": 200,
+      "final_url": "https://sarzaminaryan.ir/city/rudbar/",
+      "content_type": "text/html",
+      "error": null
+    }
+  ]
+}
