@@ -20,25 +20,25 @@
   "with_rank_title": 681,
   "words_total": 1014928
 }
-  دستهٔ 1: 40 ردیف → import_id=2، جمع sent=40، upserted=40، بودجهٔ باقی=4560
-  دستهٔ 2: 40 ردیف → import_id=2، جمع sent=80، upserted=40، بودجهٔ باقی=4520
-  دستهٔ 3: 40 ردیف → import_id=2، جمع sent=120، upserted=40، بودجهٔ باقی=4480
-  دستهٔ 4: 40 ردیف → import_id=2، جمع sent=160، upserted=40، بودجهٔ باقی=4440
-  دستهٔ 5: 40 ردیف → import_id=2، جمع sent=200، upserted=40، بودجهٔ باقی=4400
-  دستهٔ 6: 40 ردیف → import_id=2، جمع sent=240، upserted=40، بودجهٔ باقی=4360
-  دستهٔ 7: 40 ردیف → import_id=2، جمع sent=280، upserted=40، بودجهٔ باقی=4320
-  دستهٔ 8: 40 ردیف → import_id=2، جمع sent=320، upserted=40، بودجهٔ باقی=4280
-  دستهٔ 9: 40 ردیف → import_id=2، جمع sent=360، upserted=40، بودجهٔ باقی=4240
-  دستهٔ 10: 40 ردیف → import_id=2، جمع sent=400، upserted=40، بودجهٔ باقی=4200
-  دستهٔ 11: 40 ردیف → import_id=2، جمع sent=440، upserted=40، بودجهٔ باقی=4160
-  دستهٔ 12: 40 ردیف → import_id=2، جمع sent=480، upserted=40، بودجهٔ باقی=4120
-  دستهٔ 13: 40 ردیف → import_id=2، جمع sent=520، upserted=40، بودجهٔ باقی=4080
-  دستهٔ 14: 40 ردیف → import_id=2، جمع sent=560، upserted=40، بودجهٔ باقی=4040
-  دستهٔ 15: 40 ردیف → import_id=2، جمع sent=600، upserted=40، بودجهٔ باقی=4000
-  دستهٔ 16: 40 ردیف → import_id=2، جمع sent=640، upserted=40، بودجهٔ باقی=3960
-  دستهٔ 17: 40 ردیف → import_id=2، جمع sent=680، upserted=40، بودجهٔ باقی=3920
-  دستهٔ 18: 1 ردیف → import_id=2، جمع sent=681، upserted=1، بودجهٔ باقی=3919
-پایان: 681 ردیف، import_id=2
+  دستهٔ 1: 40 ردیف → import_id=3، جمع sent=40، upserted=40، بودجهٔ باقی=3879
+  دستهٔ 2: 40 ردیف → import_id=3، جمع sent=80، upserted=40، بودجهٔ باقی=3839
+  دستهٔ 3: 40 ردیف → import_id=3، جمع sent=120، upserted=40، بودجهٔ باقی=3799
+  دستهٔ 4: 40 ردیف → import_id=3، جمع sent=160، upserted=40، بودجهٔ باقی=3759
+  دستهٔ 5: 40 ردیف → import_id=3، جمع sent=200، upserted=40، بودجهٔ باقی=3719
+  دستهٔ 6: 40 ردیف → import_id=3، جمع sent=240، upserted=40، بودجهٔ باقی=3679
+  دستهٔ 7: 40 ردیف → import_id=3، جمع sent=280، upserted=40، بودجهٔ باقی=3639
+  دستهٔ 8: 40 ردیف → import_id=3، جمع sent=320، upserted=40، بودجهٔ باقی=3599
+  دستهٔ 9: 40 ردیف → import_id=3، جمع sent=360، upserted=40، بودجهٔ باقی=3559
+  دستهٔ 10: 40 ردیف → import_id=3، جمع sent=400، upserted=40، بودجهٔ باقی=3519
+  دستهٔ 11: 40 ردیف → import_id=3، جمع sent=440، upserted=40، بودجهٔ باقی=3479
+  دستهٔ 12: 40 ردیف → import_id=3، جمع sent=480، upserted=40، بودجهٔ باقی=3439
+  دستهٔ 13: 40 ردیف → import_id=3، جمع sent=520، upserted=40، بودجهٔ باقی=3399
+  دستهٔ 14: 40 ردیف → import_id=3، جمع sent=560، upserted=40، بودجهٔ باقی=3359
+  دستهٔ 15: 40 ردیف → import_id=3، جمع sent=600، upserted=40، بودجهٔ باقی=3319
+  دستهٔ 16: 40 ردیف → import_id=3، جمع sent=640، upserted=40، بودجهٔ باقی=3279
+  دستهٔ 17: 40 ردیف → import_id=3، جمع sent=680، upserted=40، بودجهٔ باقی=3239
+  دستهٔ 18: 1 ردیف → import_id=3، جمع sent=681، upserted=1، بودجهٔ باقی=3238
+پایان: 681 ردیف، import_id=3
 ردیف‌ها: 681
 لینک‌ها: 4330 (یکتا 925) — داخلی 664
 بررسی HTTP روی 664 آدرس با 8 worker…
@@ -59,3 +59,10 @@
 گزارش: /tmp/links-report.json
   ثبت: {"ok": true, "links": 4330, "targets": 664}
 پایان ثبت لینک‌ها
+بارگذاری داده (CSV) …
+  ردیف‌ها: 681
+  اسناد واجد شرط (≥80 واژه): 679
+  جفت‌های کاندید: 134,532 (شی‌نگل‌های قالب کنارگذاشته‌شده: 18)
+  جفت‌های ≥70%: 0
+گزارش: tools/content-metadata/runs/dups-report.json
+HTTP 401 از https://yesseutgyatmxsaswghb.supabase.co/rest/v1/rpc/cm_ingest_dups: {"code":"42501","details":null,"hint":null,"message":"unauthorized"}
