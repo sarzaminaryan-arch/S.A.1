@@ -1,3 +1,15 @@
+# نوبت ۷ (۱۴ شهرستان) تحویل شد — شنگل صفر — ۲۰۲۶-۱۲-۱۲
+
+- **دامنه:** rostam, avaj, arsanjan, dena, kuhrang, khonj, hamun, sarbisheh, zirkuh, mahneshan, nain, rumeshkan, meyami, sarvestan — نگارش پژوهش‌محور (برگهٔ دادهٔ مالک یافت نشد؛ مجوز مالک طبق استثنای «مبدأ داده»).
+- **تحویل:** `batch7-counties.zip` (۱۴ زیپ) → پوشهٔ import-ready `1Ik3x0MCOzI8SkrXAmEngmBgfOsPWM0zg` — شناسهٔ زیپ مادر `1SMU9t_ErNIk00WJAX4chtphMgzOz6qvD` + ۱۴ زیپ تکی (rostam `1D3LeGXnFEvNsoVN8rWtuEig7eMfWLLgq` · avaj `1Gu4fxKrlPqBDOFXFFy2engudN7BoJujY` · arsanjan `1a_r-ipaEaXSZSRdhM-FhCTQWK0Qy9gsz` · dena `16iFUveKhkxZSZvVqXU5_riuIYFG6OFKb` · kuhrang `1HCSHB_SyxvbfoenQG_UOBBAuESys7RT5` · khonj `1lUQUOFt7lmX_4Lafv2VGEMNyPWiZcxld` · hamun `1uiSpn22xTUB1ZZa-qlEEq7K33g8LNxOH` · sarbisheh `1tFUTi3Q_u3-E8RwynpjqrPuGSrUk0cyA` · zirkuh `1P1aNFrizmFRZXritc7GlQp7scSrS12I8` · mahneshan `1oM9XUVvMGjbfrcDvH6_4btia7oVGxx22` · nain `1z5xvSDyZ35Bn1Ayp96RsHY35FYVDzzIb` · rumeshkan `1jcPJzsR59eSwU8GGLF4cCZhIXnkXbENK` · meyami `1aXT7yAieLEUKJkbpgA-hl0ZBZDt0Rqfk` · sarvestan `1s28cO0n2YyahCAEBmbSmk-5gousnLXr6`)؛ محلی `deliverables/county-import/batch7/`.
+- **کیفیت:** هر ۱۴ سبز (BAD: 0)، ۱٬۰۰۲–۱٬۰۱۴ واژه؛ منابع ۴تایی، FAQ ۵تایی، پیوند استان دقیقاً ۱؛ ساختار `batch7_data*.py` + `batch7_extra.py` + `build_batch7.py` (رفع گرام با replaceهای هدفمند در ۴ دور؛ `batch7_fix.py` بدون استفاده).
+- **ضدتکرار (شنگل ۶تایی، حذف h2/h3 قالبی پیش از شمارش):** **B7×corpus (batch1–6) = 0 و B7×B7 = 0** — گزارش `tools/wp-agent/out/b7-shingle.txt`.
+- **قیدها:** اختلاف جمعیت منابع↔رجیستری برای ۹ شهر (zirkuh, rumeshkan, arsanjan, rostam, avaj, dena, sarvestan, meyami, hamun)؛ فاصلهٔ تخمینی/میانه‌گزینی ۱۰ شهر؛ مختصات مدلی ۱۳ شهر — همه در filter-report هر زیپ.
+- **درس‌های تکراری:** (۱) رشته‌های چندوقوعی در چند شهر باید با ترتیب وقوع (occurrence-order در ترتیب data→data5→extra) و واریانت متفاوت جایگزین شوند؛ (۲) رشتهٔ کوتاه زیرمجموعهٔ بلندتر را همیشه بعد از بلندترها replace کن؛ (۳) جایگزین‌های جدید خودشان گرام تازه می‌سازند — هر دور build+shingle تا صفر؛ (۴) `run_shingle7.py` باید `extract(strip_h(html))` باشد (بدون strip_h، HTML خام گرام می‌سازد).
+- **بعدی:** نوبت ۸ (۱۱): khoshab, jajarm, ejrud, komijan, fereydunshahr, sarayan, khansar, khoda-afarin, bajestan, charoymaq, pasargad — طبق `county-import-sop-remaining-101.md`.
+
+---
+
 # نوبت ۶ (۱۴ شهرستان) تحویل شد — شنگل صفر — ۲۰۲۶-۱۲-۱۲ (شب)
 
 - **دامنه:** mahallat, jovein, delijan, bileh-savar, kiar, eyvan, faruj, fanuj, ardal, nimruz, abdanan, tarom, kaleybar, sirik — نگارش پژوهش‌محور (برگهٔ دادهٔ مالک یافت نشد؛ مجوز مالک طبق استثنای «مبدأ داده»).

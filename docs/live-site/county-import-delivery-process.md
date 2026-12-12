@@ -128,6 +128,15 @@
 - **زیپ‌های تکی:** `deliverables/county-import/batch6/<slug>.zip` (article.json + content.html + filter-report.md؛ همان‌ها در `tools/wp-agent/out/b6/`).
 - **زیپ ترکیبی:** `batch6-counties.zip` (۸۷ KB، ۱۴ فایل) — Drive **`1X113w5FjAk_0TbgxE8k9_UZqPIjJeGfk`** (در پوشهٔ درون‌ریزی `1Ik3x0MCOzI8SkrXAmEngmBgfOsPWM0zg`).
 
+### ۶.۸ نوبت ۷ (۱۴ شهرستان — چهارشنبه ۲۰/۹/۱۴۰۵)
+
+- **دامنه:** rostam, avaj, arsanjan, dena, kuhrang, khonj, hamun, sarbisheh, zirkuh, mahneshan, nain, rumeshkan, meyami, sarvestan — برگهٔ دادهٔ مالک یافت نشد؛ طبق استثنای «مبدأ داده» (مجوز پژوهش‌محور مالک)، نگارش پژوهش‌محور با منابع دست‌رس‌پذیر (ویکی فارسی + خبرگزاری‌ها + منابع رسمی؛ URL کامل در sa_sources هر شهر).
+- **روش:** engine `tools/wp-agent/build_batch7.py` (الگوی نوبت ۶؛ داده در `batch7_data.py` تا `batch7_data5.py` و مکمل‌های `batch7_extra.py`)؛ متای ۲۸ کلیدی از `master-catalog.json` (جمعیت از REG_POP؛ اختلاف ویکی/منابع↔رجیستری برای ۹ شهر — zirkuh, rumeshkan, arsanjan, rostam, avaj, dena, sarvestan, meyami, hamun — با قید در filter-report)؛ فاصلهٔ تا مرکز استانِ بدون منبع/متعارض برای ۱۰ شهر تخمینی یا میانه‌گزینی و قیددار؛ مختصات مدلیِ ۱۳ شهر با قید «راستی‌آزمایی در نقشه» (COORD_FLAGS).
+- **ضدتکرار:** رفع گرام با جایگزینی‌های هدفمند روی `batch7_data*.py`/`batch7_extra.py` (۴ دور، ≈۱۴۰ رشته؛ `batch7_fix.py` بدون استفاده ماند) — شنگل ۶تایی نهایی (حذف h2/h3 قالبی پیش از شمارش؛ معیار نوبت ۵): **B7×corpus (batch1–6) = 0 و B7×B7 = 0** (گزارش: `tools/wp-agent/out/b7-shingle.txt`).
+- **نتیجه:** هر ۱۴ سبز (BAD: 0)، ۱٬۰۰۲–۱٬۰۱۴ واژه؛ بدون placeholder ممنوع افزونه؛ لینک استان دقیقاً ۱؛ h2 ساده (`wp:heading -->`) و ۴ H3 مدرن اجباری مطابق کورپوس.
+- **زیپ‌های تکی:** `deliverables/county-import/batch7/<slug>.zip` (article.json + content.html + filter-report.md؛ همان‌ها در `tools/wp-agent/out/b7/`).
+- **زیپ ترکیبی:** `batch7-counties.zip` (۸۴ KB، ۱۴ فایل) — Drive **`1SMU9t_ErNIk00WJAX4chtphMgzOz6qvD`** (در پوشهٔ درون‌ریزی `1Ik3x0MCOzI8SkrXAmEngmBgfOsPWM0zg`).
+
 ## ۷) مبدأ داده
 
 فکت‌ها و برگهٔ دادهٔ هر شهرستان را **مالک** می‌دهد («مطالب ضروری»). نویسنده بدون دادهٔ مالک نمی‌نویسد؛ هر ادعا (وعده، پروژه، مشکل) باید منبعِ تاریخ‌دار داشته باشد. نمونهٔ کامل و معتبر: `jolfa-sample.zip` در همان پوشهٔ تحویل.
