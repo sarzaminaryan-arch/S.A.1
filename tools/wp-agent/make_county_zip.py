@@ -124,14 +124,27 @@ def article_from_page(page: f.Page, title: str | None, excerpt: str | None, stat
     return article, report
 
 
-def write_zip(out_dir: Path, page: f.Page, article: dict, report: str) -> Path:
+def write_zip(out_dir: Path, page: f.Page, article: dict, report: str,
+              embed: bool = False) -> Path:
+    """Write one article per ZIP.
+
+    `embed=True` writes a single `article.json` that carries the body in
+    `content_html` (the theme importer reads it, see county-import.php:183).
+    Owner report 2026-12-12: the dashboard add-on lists EVERY file inside the
+    archive, so `content.html` and `filter-report.md` showed up as two extra
+    "new draft" rows — the single-file form removes that ambiguity.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f'{page.slug}.zip'
     tmp = out_dir / f'{page.slug}.zip.part'
+    if embed:
+        article = dict(article)
+        article['content_html'] = page.html
     with zipfile.ZipFile(tmp, 'w', compression=zipfile.ZIP_DEFLATED) as z:
         z.writestr('article.json', json.dumps(article, ensure_ascii=False, indent=1))
-        z.writestr('content.html', page.html)
-        z.writestr('filter-report.md', report)
+        if not embed:
+            z.writestr('content.html', page.html)
+            z.writestr('filter-report.md', report)
     tmp.replace(path)
     return path
 
@@ -143,6 +156,8 @@ def main(argv=None) -> int:
     ap.add_argument('--corpus', help='export JSON for cross-page duplicate detection (default: --live)')
     ap.add_argument('--out', default=str(ROOT / 'tools' / 'wp-agent' / 'outbox' / 'zips'))
     ap.add_argument('--status', choices=('publish', 'draft'), default=None, help='pre-selected status in article.json (dashboard choice wins)')
+    ap.add_argument('--embed', action='store_true',
+                    help='ZIP تك‌فايل: بدنه داخل article.json (content_html) تا افزونهٔ پیشخوان فایل اضافه نبیند')
     ap.add_argument('--force', action='store_true', help='write the ZIP even when the filter fails (filter.passed=false)')
     ap.add_argument('--no-modern-reason', default='')
     args = ap.parse_args(argv)
@@ -182,7 +197,7 @@ def main(argv=None) -> int:
             print(report)
             print(f'--> ZIP ساخته نشد: «{page.slug}» {f.fa(len(fails))} خطا دارد؛ اول اصلاح کن.')
             continue
-        path = write_zip(out_dir, page, article, report)
+        path = write_zip(out_dir, page, article, report, embed=args.embed)
         made += 1
         print(f'{path} · اسلاگ {page.slug} · فیلتر: {"PASS" if not fails else "FAIL (force)"} · {f.fa(article["filter"]["words"])} واژه')
     print(f'\nZIP ساخته‌شده: {f.fa(made)} · برگردانده‌شده: {f.fa(refused)}')
