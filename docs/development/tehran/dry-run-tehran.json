@@ -1,0 +1,69 @@
+{
+  "schema": "sa-development-run/1.0-draft",
+  "run_id": "2026-12-12-tehran-00-dryrun",
+  "province": "tehran",
+  "as_of": "2026-12-12",
+  "run_status": "not_run",
+  "scope": {
+    "counties": [
+      "tehran-city",
+      "eslamshahr",
+      "baharestan",
+      "robat-karim",
+      "rey",
+      "shahriar",
+      "qods",
+      "qarchak",
+      "malard",
+      "varamin",
+      "pakdasht",
+      "pardis",
+      "pishva",
+      "damavand",
+      "shemiranat",
+      "firuzkuh"
+    ],
+    "domains": [
+      "health",
+      "culture",
+      "welfare_green",
+      "urban_roads",
+      "gas",
+      "road_network",
+      "public_transport",
+      "water_power",
+      "digital"
+    ]
+  },
+  "steps": {
+    "1": {
+      "status": "not_run",
+      "items": [],
+      "coverage": {
+        "requested": 153,
+        "filled": 0,
+        "not_published": 0
+      }
+    },
+    "2": {
+      "status": "not_run",
+      "items": []
+    },
+    "3": {
+      "status": "not_run",
+      "items": []
+    },
+    "4": {
+      "status": "not_run",
+      "items": []
+    }
+  },
+  "sources": [],
+  "conflicts": [],
+  "_meta": {
+    "is_dry_run": true,
+    "note": "پاکت خالی برای آزمون ساختاری؛ هیچ داده‌ای در آن نیست.",
+    "scope_file": "scope-tehran.json",
+    "generated_by": "tools/development/build_scope.py --run-skeleton"
+  }
+}

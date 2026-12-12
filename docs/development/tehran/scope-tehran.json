@@ -1,0 +1,360 @@
+{
+  "schema": "sa-province-scope/1.0",
+  "generated": "2026-12-12",
+  "generator": "tools/development/build_scope.py",
+  "province": {
+    "slug": "tehran",
+    "name": "تهران",
+    "en": "Tehran",
+    "center": "تهران",
+    "area_km2": 18814.0,
+    "climate": "نیمه‌خشک",
+    "population_1395": 13267637,
+    "population_estimate": 14425000,
+    "population_year": 1395,
+    "counties_count": 16,
+    "districts": 35,
+    "rural_districts": 72,
+    "cities": 49,
+    "settlements": 1051,
+    "map_year": 1402,
+    "neighbors": [
+      {
+        "direction": "شمال",
+        "places": [
+          "مازندران"
+        ]
+      },
+      {
+        "direction": "غرب",
+        "places": [
+          "البرز"
+        ]
+      },
+      {
+        "direction": "شرق",
+        "places": [
+          "سمنان"
+        ]
+      },
+      {
+        "direction": "جنوب",
+        "places": [
+          "قم"
+        ]
+      },
+      {
+        "direction": "جنوب غربی",
+        "places": [
+          "مرکزی"
+        ]
+      }
+    ]
+  },
+  "counties": [
+    {
+      "name": "تهران",
+      "slug": "tehran-city",
+      "live_slug": "tehran",
+      "aliases": [
+        "tehran",
+        "tehran-city"
+      ],
+      "live_path": "/city/tehran/",
+      "role": "capital",
+      "scope_tier": 1,
+      "scope_note": "کلان‌شهر پایتخت؛ دامنهٔ کامل در همهٔ گام‌ها"
+    },
+    {
+      "name": "اسلامشهر",
+      "slug": "eslamshahr",
+      "live_slug": "eslamshahr",
+      "aliases": [
+        "eslamshahr"
+      ],
+      "live_path": "/city/eslamshahr/",
+      "role": "urban",
+      "scope_tier": 2,
+      "scope_note": "شهرستان شهری/پیرامونی"
+    },
+    {
+      "name": "بهارستان",
+      "slug": "baharestan",
+      "live_slug": "baharestan",
+      "aliases": [
+        "baharestan"
+      ],
+      "live_path": "/city/baharestan/",
+      "role": "urban",
+      "scope_tier": 2,
+      "scope_note": "شهرستان شهری/پیرامونی"
+    },
+    {
+      "name": "رباط‌کریم",
+      "slug": "robat-karim",
+      "live_slug": "robat-karim",
+      "aliases": [
+        "robat-karim"
+      ],
+      "live_path": "/city/robat-karim/",
+      "role": "urban",
+      "scope_tier": 2,
+      "scope_note": "شهرستان شهری/پیرامونی"
+    },
+    {
+      "name": "ری",
+      "slug": "rey",
+      "live_slug": "rey",
+      "aliases": [
+        "rey"
+      ],
+      "live_path": "/city/rey/",
+      "role": "urban",
+      "scope_tier": 2,
+      "scope_note": "همسایهٔ کلان‌شهر؛ دامنهٔ شهری"
+    },
+    {
+      "name": "شهریار",
+      "slug": "shahriar",
+      "live_slug": "shahriar",
+      "aliases": [
+        "shahriar"
+      ],
+      "live_path": "/city/shahriar/",
+      "role": "urban",
+      "scope_tier": 2,
+      "scope_note": "شهرستان شهری/پیرامونی"
+    },
+    {
+      "name": "قدس",
+      "slug": "qods",
+      "live_slug": "qods",
+      "aliases": [
+        "qods"
+      ],
+      "live_path": "/city/qods/",
+      "role": "urban",
+      "scope_tier": 2,
+      "scope_note": "شهرستان شهری/پیرامونی"
+    },
+    {
+      "name": "قرچک",
+      "slug": "qarchak",
+      "live_slug": "qarchak",
+      "aliases": [
+        "qarchak"
+      ],
+      "live_path": "/city/qarchak/",
+      "role": "urban",
+      "scope_tier": 2,
+      "scope_note": "شهرستان شهری/پیرامونی"
+    },
+    {
+      "name": "ملارد",
+      "slug": "malard",
+      "live_slug": "malard",
+      "aliases": [
+        "malard"
+      ],
+      "live_path": "/city/malard/",
+      "role": "urban",
+      "scope_tier": 2,
+      "scope_note": "شهرستان شهری/پیرامونی"
+    },
+    {
+      "name": "ورامین",
+      "slug": "varamin",
+      "live_slug": "varamin",
+      "aliases": [
+        "varamin"
+      ],
+      "live_path": "/city/varamin/",
+      "role": "urban",
+      "scope_tier": 2,
+      "scope_note": "شهرستان شهری/پیرامونی"
+    },
+    {
+      "name": "پاکدشت",
+      "slug": "pakdasht",
+      "live_slug": "pakdasht",
+      "aliases": [
+        "pakdasht"
+      ],
+      "live_path": "/city/pakdasht/",
+      "role": "urban",
+      "scope_tier": 2,
+      "scope_note": "شهرستان شهری/پیرامونی"
+    },
+    {
+      "name": "پردیس",
+      "slug": "pardis",
+      "live_slug": "pardis",
+      "aliases": [
+        "pardis"
+      ],
+      "live_path": "/city/pardis/",
+      "role": "urban",
+      "scope_tier": 2,
+      "scope_note": "شهرستان شهری/پیرامونی"
+    },
+    {
+      "name": "پیشوا",
+      "slug": "pishva",
+      "live_slug": "pishva",
+      "aliases": [
+        "pishva"
+      ],
+      "live_path": "/city/pishva/",
+      "role": "urban",
+      "scope_tier": 2,
+      "scope_note": "شهرستان شهری/پیرامونی"
+    },
+    {
+      "name": "دماوند",
+      "slug": "damavand",
+      "live_slug": "damavand",
+      "aliases": [
+        "damavand"
+      ],
+      "live_path": "/city/damavand/",
+      "role": "mountain",
+      "scope_tier": 3,
+      "scope_note": "شهرستان کوهستانی/ییلاقی"
+    },
+    {
+      "name": "شمیرانات",
+      "slug": "shemiranat",
+      "live_slug": "shemiranat",
+      "aliases": [
+        "shemiranat"
+      ],
+      "live_path": "/city/shemiranat/",
+      "role": "mountain",
+      "scope_tier": 3,
+      "scope_note": "شهرستان کوهستانی/ییلاقی"
+    },
+    {
+      "name": "فیروزکوه",
+      "slug": "firuzkuh",
+      "live_slug": "firuzkuh",
+      "aliases": [
+        "firuzkuh"
+      ],
+      "live_path": "/city/firuzkuh/",
+      "role": "mountain",
+      "scope_tier": 3,
+      "scope_note": "شهرستان کم‌تراکم کوهستانی"
+    }
+  ],
+  "scope_policy": {
+    "closed_list": true,
+    "rule": "هیچ شهرستانی بیرون از این فهرست در دامنهٔ اجرا نیست؛ افزودن شهرستان فقط با به‌روزرسانی رجیستری.",
+    "tiers": {
+      "0": "اولویت تعریف‌نشده؛ پیش از گام ۳ در فایل پروژه تعیین شود",
+      "1": "پایتخت؛ همهٔ گام‌ها با جزئیات کامل",
+      "2": "شهرستان شهری/پیرامونی؛ گام ۳ با ۸–۱۲ پروژه",
+      "3": "کوهستانی/کم‌تراکم؛ گام ۳ با ۳–۵ پروژه و تمرکز بر دسترسی و ایمنی"
+    },
+    "tier_counts": {
+      "1": 1,
+      "2": 12,
+      "3": 3
+    }
+  },
+  "domains": [
+    {
+      "key": "health",
+      "label": "درمان و بیمارستان"
+    },
+    {
+      "key": "culture",
+      "label": "فرهنگ، هنر و سینما"
+    },
+    {
+      "key": "welfare_green",
+      "label": "رفاه، پارک و فضای سبز"
+    },
+    {
+      "key": "urban_roads",
+      "label": "معابر و آسفالت شهری"
+    },
+    {
+      "key": "gas",
+      "label": "گازرسانی شهری و روستایی"
+    },
+    {
+      "key": "road_network",
+      "label": "جاده، بزرگراه و راه‌های ارتباطی"
+    },
+    {
+      "key": "public_transport",
+      "label": "حمل‌ونقل عمومی، مترو و تاکسی"
+    },
+    {
+      "key": "water_power",
+      "label": "آب، برق و انرژی"
+    },
+    {
+      "key": "digital",
+      "label": "فناوری، ارتباطات و زیرساخت دیجیتال"
+    }
+  ],
+  "step1_matrix": {
+    "jurisdictions": 17,
+    "domains": 9,
+    "requested_cells": 153,
+    "note": "یک ستون استان + یک ستون برای هر شهرستان؛ سلول بی‌داده در coverage شمرده می‌شود، پر نمی‌شود."
+  },
+  "boundary_guard": {
+    "excluded": [
+      {
+        "slug": "karaj",
+        "name": "کرج",
+        "province": "alborz",
+        "reason": "کرج در رجیستری مخزن زیر استان البرز است، نه تهران؛ هر ردیف با این slug رد می‌شود."
+      }
+    ],
+    "neighbours": [
+      {
+        "slug": "mazandaran",
+        "name": "مازندران",
+        "counties_count": 22
+      },
+      {
+        "slug": "alborz",
+        "name": "البرز",
+        "counties_count": 7
+      },
+      {
+        "slug": "markazi",
+        "name": "مرکزی",
+        "counties_count": 12
+      },
+      {
+        "slug": "qom",
+        "name": "قم",
+        "counties_count": 3
+      },
+      {
+        "slug": "semnan",
+        "name": "سمنان",
+        "counties_count": 8
+      }
+    ],
+    "rules": [
+      "فیلتر همیشگی: province = tehran (نه نام فارسی، نه مرز تاریخی).",
+      "هر slug شهرستان باید در counties همین فایل باشد؛ در غیر این صورت خطای سخت.",
+      "دادهٔ تاریخی پیش از تغییر مرز فقط با برچسب سال و توضیح مرز قابل استفاده است.",
+      "شهرستان‌های استان‌های همسایه در هیچ ستونی جمع نمی‌شوند."
+    ]
+  },
+  "sources_in_repo": [
+    "wp-content/themes/sarzaminaryan-child/data/counties.php",
+    "wp-content/themes/sarzaminaryan-child/data/provinces.php",
+    "wp-content/themes/sarzaminaryan-child/data/province-profiles.json"
+  ],
+  "not_in_repo": [
+    "جمعیت و مساحت هر شهرستان (فقط جمعیت و مساحت استان موجود است)",
+    "هر شاخص امکانات یا پروژه — باید از منبع رسمی استخراج و ثبت شود"
+  ]
+}

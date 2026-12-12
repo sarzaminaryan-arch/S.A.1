@@ -23,6 +23,7 @@ python3 tools/wp-agent/test_build_gate.py
 python3 tools/wp-agent/test_changed_counties.py
 python3 tools/photos/test_import_photos.py
 python3 tools/photos/test_release_gate.py
+python3 tools/development/test_validate_development.py
 ```
 
 تست‌های قالب وردپرس علاوه بر Python به PHP CLI نیاز دارند؛ گردش‌کارهای GitHub Actions مرجع جزئیات اجرای آن‌ها هستند. هرگز اسرار را به مخزن اضافه نکنید و پیش از حذف فایل‌ها یا پشتیبان‌ها سیاست نگه‌داری و تأییدهای لازم را رعایت کنید.

@@ -198,9 +198,11 @@ data/development/        ← فقط دادهٔ تأییدشده (منبع ران
     changelog.json
 
 tools/development/
-    validate_development.py
-    merge_steps.py
-    build_report.py
+    build_scope.py              ← موجود؛ دامنهٔ بسته + نگهبان مرز + پاکت خالی
+    validate_development.py     ← موجود؛ اعتبارسنج قواعد
+    test_validate_development.py ← موجود؛ ۲۶ آزمون
+    merge_steps.py              (پیشنهادی، آینده)
+    build_report.py             (پیشنهادی، آینده)
 ```
 
 قواعد:
@@ -215,7 +217,7 @@ tools/development/
 
 ## ۶. اعتبارسنجی ماشینی
 
-`validate_development.py` (پیشنهاد، هنوز نوشته نشده) باید این‌ها را ببندد:
+`validate_development.py` (اکنون موجود و با ۲۶ آزمون پوشش داده شده) این‌ها را می‌بندد:
 
 1. schema و enumها.
 2. `source` موجود و URL معتبر/آرشیو دارد.
@@ -231,6 +233,18 @@ tools/development/
 12. تضاد حل‌نشده = خطای سخت.
 
 ---
+
+### ۶٫۱ وضعیت پیاده‌سازی
+
+| ابزار | وضعیت | آزمون |
+|---|---|---|
+| `build_scope.py` | پیاده‌شده؛ برای تهران اجرا شد | دامنهٔ ۱۶ شهرستانی + رد کرج |
+| `validate_development.py` | پیاده‌شده | خروجی ۰/۱/۲ برای سالم/خطا/مانع |
+| `test_validate_development.py` | پیاده‌شده | ۲۶ PASS / ۰ FAIL |
+| پاکت خالی تهران | ساخته‌شده | `ok: true` · `publish_ready: true` |
+
+اجرای داده هنوز انجام نشده است؛ دلیل در
+[`tehran/run-pack-tehran.md`](tehran/run-pack-tehran.md) §۰ آمده است.
 
 ## ۷. مدل دادهٔ افزوده
 
