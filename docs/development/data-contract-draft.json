@@ -1,0 +1,195 @@
+{
+  "_meta": {
+    "status": "draft_only_not_used_by_code",
+    "schema": "sa-development/1.0-draft",
+    "version_note": "قرارداد دادهٔ پیشنهادی — هیچ کد یا صفحه‌ای این فایل را نمی‌خواند.",
+    "created": "1405-09-21",
+    "owner_approval": "pending",
+    "companion_doc": "docs/development/proposal-development-scorecard.md",
+    "sample_warning": "همهٔ ردیف‌های این فایل نمونهٔ ساختاری‌اند (is_sample=true). هیچ ادعای واقعی دربارهٔ پروژه یا شاخصی در آن‌ها نیست و نباید منتشر شود.",
+    "rules": {
+      "null_not_unknown": "نبودِ داده با null ذخیره می‌شود؛ رشتهٔ «نامشخص» هرگز ذخیره یا چاپ نمی‌شود.",
+      "computed_not_stored": ["summary", "alert", "commitment_age_years"],
+      "years": "سال‌ها عدد صحیح جلالی؛ بازهٔ مجاز ۱۳۰۰–۱۴۱۰.",
+      "budget": "ریال، به قیمت جاری سال budget_year؛ جمع بودجهٔ سال‌های مختلف ممنوع.",
+      "publishable_verification": ["primary_document", "official_statement", "news_quote"],
+      "min_sources": 1,
+      "security": "security_sensitive=true ⇒ بدون مختصات و بدون جزئیات فنی حساس."
+    }
+  },
+  "jurisdiction": {
+    "level": "province",
+    "slug": "isfahan",
+    "name_fa": "اصفهان",
+    "name_en": "Isfahan",
+    "county_slug": null
+  },
+  "as_of": "1405-06-31",
+  "dataset_version": "1405Q2.0-draft",
+  "sources": [
+    {
+      "id": "src-001",
+      "publisher": "نمونهٔ ناشر رسمی",
+      "title": "نمونهٔ عنوان سند — جایگزین شود",
+      "type": "primary",
+      "published_year": 1403,
+      "url": "https://example.invalid/sample",
+      "archive_url": null,
+      "accessed": "1405-09-21",
+      "note": "نمونهٔ ساختاری؛ نشانی معتبر نیست."
+    }
+  ],
+  "summary": {
+    "_computed": true,
+    "completed_count": 0,
+    "in_progress_on_time_count": 0,
+    "in_progress_delayed_count": 0,
+    "planned_not_started_count": 0,
+    "total_count": 0,
+    "by_category": {}
+  },
+  "projects": [
+    {
+      "is_sample": true,
+      "id": "prj-isfahan-001",
+      "title": "نمونهٔ الف — پروژهٔ راه دسترسی (دادهٔ ساختگی برای نمایش ساختار)",
+      "category": "حمل‌ونقل و جاده‌سازی",
+      "status_group": "in_progress",
+      "start_year": 1398,
+      "initial_end_year": 1402,
+      "revised_end_year": 1405,
+      "actual_end_year": null,
+      "progress_percent": 65,
+      "progress_as_of": "1405-03-31",
+      "progress_basis": "official_statement",
+      "executive_body": "نمونهٔ دستگاه مجری",
+      "rationale": "نمونهٔ جملهٔ نیاز از سند؛ در دادهٔ واقعی باید عین سند و با quote_span بیاید.",
+      "budget_approved": null,
+      "budget_spent": null,
+      "budget_year": null,
+      "funding_source": "استانی",
+      "sources": ["src-001"],
+      "verification": "official_statement",
+      "claim_type": "progress",
+      "security_sensitive": false,
+      "last_checked": "1405-09-21",
+      "county_slug": null
+    },
+    {
+      "is_sample": true,
+      "id": "prj-isfahan-002",
+      "title": "نمونهٔ ب — پروژهٔ تکمیل‌شده (دادهٔ ساختگی برای نمایش ساختار)",
+      "category": "بهداشت و درمان",
+      "status_group": "completed",
+      "start_year": 1395,
+      "initial_end_year": 1400,
+      "revised_end_year": null,
+      "actual_end_year": 1401,
+      "progress_percent": 100,
+      "progress_as_of": "1401-12-29",
+      "progress_basis": "primary_document",
+      "executive_body": "نمونهٔ دستگاه مجری",
+      "rationale": null,
+      "budget_approved": 120000000000,
+      "budget_spent": null,
+      "budget_year": 1399,
+      "funding_source": "ملی",
+      "sources": ["src-001"],
+      "verification": "primary_document",
+      "claim_type": "completion",
+      "security_sensitive": false,
+      "last_checked": "1405-09-21",
+      "county_slug": "isfahan"
+    },
+    {
+      "is_sample": true,
+      "id": "prj-isfahan-003",
+      "title": "نمونهٔ ج — طرح آغازنشده (دادهٔ ساختگی برای نمایش ساختار)",
+      "category": "رفاهی و تفریحی",
+      "status_group": "planned_idea",
+      "start_year": null,
+      "initial_end_year": null,
+      "revised_end_year": null,
+      "actual_end_year": null,
+      "progress_percent": null,
+      "progress_as_of": null,
+      "progress_basis": null,
+      "executive_body": "نمونهٔ دستگاه مجری",
+      "rationale": null,
+      "budget_approved": null,
+      "budget_spent": null,
+      "budget_year": null,
+      "funding_source": null,
+      "sources": ["src-001"],
+      "verification": "news_quote",
+      "claim_type": "plan",
+      "commitment_year": 1400,
+      "security_sensitive": false,
+      "last_checked": "1405-09-21",
+      "county_slug": null
+    }
+  ],
+  "indicators": [
+    {
+      "is_sample": true,
+      "indicator_key": "hospital_beds_per_100k",
+      "jurisdiction": "province/isfahan",
+      "value": null,
+      "unit": "تخت",
+      "year": 1402,
+      "denominator": 5120850,
+      "denominator_year": 1395,
+      "source": "src-001",
+      "method_note": "نمونهٔ ساختاری؛ مقدار جایگزین نشده است.",
+      "access_km": null
+    },
+    {
+      "is_sample": true,
+      "indicator_key": "rail_connection",
+      "jurisdiction": "province/isfahan",
+      "value": null,
+      "unit": "بله/خیر",
+      "year": 1403,
+      "denominator": null,
+      "denominator_year": null,
+      "source": "src-001",
+      "method_note": null,
+      "access_km": null
+    },
+    {
+      "is_sample": true,
+      "indicator_key": "hotel_beds",
+      "jurisdiction": "province/isfahan",
+      "value": null,
+      "unit": "تخت",
+      "year": 1402,
+      "denominator": 5120850,
+      "denominator_year": 1395,
+      "source": "src-001",
+      "method_note": null,
+      "access_km": null
+    }
+  ],
+  "development_path": {
+    "period": "1395-1405",
+    "sector_share_basis": "project_count",
+    "sectors": [
+      { "category": "حمل‌ونقل و جاده‌سازی", "share_percent": null, "count": null },
+      { "category": "آب و انرژی", "share_percent": null, "count": null },
+      { "category": "بهداشت و درمان", "share_percent": null, "count": null }
+    ],
+    "milestones": [],
+    "narrative_status": "draft_pending_sources"
+  },
+  "commitments_ledger": {
+    "note": "تعهدهای راکد/آغازنشده؛ در فاز ۴ نمایش داده می‌شود.",
+    "items": []
+  },
+  "changelog": [
+    {
+      "dataset_version": "1405Q2.0-draft",
+      "date": "1405-09-21",
+      "change": "ساخت ساختار پیشنهادی؛ بدون دادهٔ واقعی."
+    }
+  ]
+}
