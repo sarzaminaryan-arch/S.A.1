@@ -9,13 +9,22 @@
     "sample_warning": "همهٔ ردیف‌های این فایل نمونهٔ ساختاری‌اند (is_sample=true). هیچ ادعای واقعی دربارهٔ پروژه یا شاخصی در آن‌ها نیست و نباید منتشر شود.",
     "rules": {
       "null_not_unknown": "نبودِ داده با null ذخیره می‌شود؛ رشتهٔ «نامشخص» هرگز ذخیره یا چاپ نمی‌شود.",
-      "computed_not_stored": ["summary", "alert", "commitment_age_years"],
+      "computed_not_stored": [
+        "summary",
+        "alert",
+        "commitment_age_years"
+      ],
       "years": "سال‌ها عدد صحیح جلالی؛ بازهٔ مجاز ۱۳۰۰–۱۴۱۰.",
       "budget": "ریال، به قیمت جاری سال budget_year؛ جمع بودجهٔ سال‌های مختلف ممنوع.",
-      "publishable_verification": ["primary_document", "official_statement", "news_quote"],
+      "publishable_verification": [
+        "primary_document",
+        "official_statement",
+        "news_quote"
+      ],
       "min_sources": 1,
       "security": "security_sensitive=true ⇒ بدون مختصات و بدون جزئیات فنی حساس."
-    }
+    },
+    "updated": "1405-12-12"
   },
   "jurisdiction": {
     "level": "province",
@@ -68,7 +77,9 @@
       "budget_spent": null,
       "budget_year": null,
       "funding_source": "استانی",
-      "sources": ["src-001"],
+      "sources": [
+        "src-001"
+      ],
       "verification": "official_statement",
       "claim_type": "progress",
       "security_sensitive": false,
@@ -94,7 +105,9 @@
       "budget_spent": null,
       "budget_year": 1399,
       "funding_source": "ملی",
-      "sources": ["src-001"],
+      "sources": [
+        "src-001"
+      ],
       "verification": "primary_document",
       "claim_type": "completion",
       "security_sensitive": false,
@@ -120,7 +133,9 @@
       "budget_spent": null,
       "budget_year": null,
       "funding_source": null,
-      "sources": ["src-001"],
+      "sources": [
+        "src-001"
+      ],
       "verification": "news_quote",
       "claim_type": "plan",
       "commitment_year": 1400,
@@ -174,9 +189,21 @@
     "period": "1395-1405",
     "sector_share_basis": "project_count",
     "sectors": [
-      { "category": "حمل‌ونقل و جاده‌سازی", "share_percent": null, "count": null },
-      { "category": "آب و انرژی", "share_percent": null, "count": null },
-      { "category": "بهداشت و درمان", "share_percent": null, "count": null }
+      {
+        "category": "حمل‌ونقل و جاده‌سازی",
+        "share_percent": null,
+        "count": null
+      },
+      {
+        "category": "آب و انرژی",
+        "share_percent": null,
+        "count": null
+      },
+      {
+        "category": "بهداشت و درمان",
+        "share_percent": null,
+        "count": null
+      }
     ],
     "milestones": [],
     "narrative_status": "draft_pending_sources"
@@ -191,5 +218,44 @@
       "date": "1405-09-21",
       "change": "ساخت ساختار پیشنهادی؛ بدون دادهٔ واقعی."
     }
-  ]
+  ],
+  "project_gate": {
+    "note": "افزودهٔ ۱۴۰۵-۱۲-۱۲: قرارداد قفل‌شدهٔ پروژه؛ مرجع کامل docs/development/prompt-projects-execution-1405.md",
+    "signs_required_together": [
+      "approval",
+      "execution",
+      "coverage"
+    ],
+    "approval_doc_types": [
+      "budget_attachment",
+      "planning_council",
+      "city_budget",
+      "provincial_trip",
+      "development_plan"
+    ],
+    "execution_signals": [
+      "groundbreaking",
+      "site_equipment",
+      "contractor_awarded",
+      "progress_reported"
+    ],
+    "execution_progress_floor_percent": 1,
+    "coverage_min_reports": 2,
+    "coverage_requires_official_source": true,
+    "use_states": [
+      "active_use",
+      "inaugurated_not_operational",
+      "under_construction"
+    ],
+    "use_blockers": [
+      "equipment",
+      "staff",
+      "utility_connection",
+      "missing_segment",
+      "funding",
+      "legal_permit",
+      "access_road"
+    ],
+    "paper_only_status_allowed": false
+  }
 }

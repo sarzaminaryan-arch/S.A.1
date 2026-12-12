@@ -7,6 +7,10 @@ validator enforces the rules in `docs/development/pipeline-multistep-agent.md`:
 - closed province/county scope from the theme registry (no Karaj in Tehran),
 - one source per numeric claim, with a quote span,
 - budget split (approved / allocated / estimated) with a year and a unit,
+- **project gate**: a project is only allowed in if it carries all three signs
+  (approval document, execution signal, provincial coverage); paper ideas are rejected,
+- **operational check**: every project says whether people actually use it
+  (active use / inaugurated but not operational / still under construction),
 - stopped projects carry a stop date, a reason and a source,
 - confidence A/B/C; only A/B can be published,
 - no "نامشخص"/"TODO"/"در حال تکمیل" strings in public fields,
@@ -49,6 +53,37 @@ CATEGORIES = {
 ASSET_TYPES = {"industry", "mine", "power", "corridor", "port", "tourism", "agriculture", "university"}
 GAP_AXES = {"province_vs_national", "center_vs_cities", "urban_vs_rural"}
 BENCHMARK_TYPES = {"mean", "median", "national_share", "policy_target"}
+# The three signs the owner locks the agent on. A project without all three is not in the run.
+APPROVAL_DOC_TYPES = {
+    "budget_attachment",       # پیوست بودجه / ردیف اعتباری
+    "planning_council",       # مصوبهٔ شورای برنامه‌ریزی و توسعهٔ استان
+    "city_budget",            # بودجهٔ عمرانی مصوب شورای شهر
+    "provincial_trip",        # مصوبهٔ سفر استانی / موافقت‌نامهٔ سازمان مدیریت
+    "development_plan",       # برنامهٔ توسعهٔ استان
+}
+EXEC_SIGNALS = {
+    "groundbreaking",         # کلنگ‌زنی
+    "site_equipment",         # تجهیز کارگاه
+    "contractor_awarded",     # انتخاب/قرارداد پیمانکار
+    "progress_reported",      # درصد پیشرفت فیزیکی ثبت‌شده (باید > ۱٪ باشد)
+}
+OUTLETS = {
+    "ostandari", "farmandari", "planning_org", "roads_housing", "regional_water",
+    "gas_company", "school_renovation", "medical_university", "municipality",
+    "irna", "isna", "mehr", "tasnim", "fars", "other_official", "other_news",
+}
+OFFICIAL_OUTLETS = {
+    "ostandari", "farmandari", "planning_org", "roads_housing", "regional_water",
+    "gas_company", "school_renovation", "medical_university", "municipality",
+    "other_official",
+}
+NEWS_OUTLETS = {"irna", "isna", "mehr", "tasnim", "fars", "other_news"}
+USE_STATES = {"active_use", "inaugurated_not_operational", "under_construction"}
+USE_BLOCKERS = {
+    "equipment", "staff", "utility_connection", "missing_segment", "funding",
+    "legal_permit", "access_road",
+}
+MIN_PROGRESS_FOR_EXECUTION = 1.0
 STEP_KINDS = {"1": {"indicator", "asset"}, "2": {"gap", "policy"}, "3": {"project"}, "4": {"info_gap"}}
 FORBIDDEN_PUBLIC = ("نامشخص", "TODO", "بررسی شود", "در حال تکمیل", "نیازمند بررسی")
 INTERNAL_KEYS = {"note_internal", "internal_note", "review_note", "note"}
@@ -135,6 +170,9 @@ def check_sources(data: dict, report: Report) -> dict[str, dict]:
         url = src.get("url")
         if url is not None and not str(url).startswith(("http://", "https://")):
             report.warn("SOURCE_URL_SUSPECT", path, "URL با http(s) شروع نمی‌شود.")
+        outlet = src.get("outlet")
+        if outlet is not None and outlet not in OUTLETS:
+            report.error("OUTLET_UNKNOWN", f"{path}.outlet", f"خروجی/نهاد ناشناخته: {outlet!r}")
     return by_id
 
 
@@ -191,7 +229,7 @@ def check_forbidden_text(data: dict, report: Report) -> None:
                 report.error("FORBIDDEN_TEXT", path, f"عبارت ممنوع در فیلد عمومی: «{bad}»")
 
 
-def check_budget(budget, path: str, report: Report, source_ids: set[str]) -> None:
+def check_budget(budget, path: str, report: Report, sources: dict[str, dict]) -> None:
     if budget is None:
         return
     if not isinstance(budget, dict):
@@ -218,7 +256,7 @@ def check_budget(budget, path: str, report: Report, source_ids: set[str]) -> Non
             report.warn("BUDGET_AMOUNT_EMPTY", f"{path}.{kind}", "مبلغ خالی است و توضیح ندارد.")
 
 
-def check_item(item: dict, step: str, path: str, report: Report, source_ids: set[str], scope: set[str], domains: set[str]) -> None:
+def check_item(item: dict, step: str, path: str, report: Report, sources: dict[str, dict], scope: set[str], domains: set[str], run_as_of: str = "") -> None:
     if not isinstance(item, dict):
         report.error("ITEM_NOT_OBJECT", path, "ردیف باید شیء باشد.")
         return
@@ -245,7 +283,7 @@ def check_item(item: dict, step: str, path: str, report: Report, source_ids: set
         report.error("ITEM_SOURCES_MISSING", f"{path}.sources", "حداقل یک منبع الزامی است.")
     else:
         for ref in refs:
-            if ref not in source_ids:
+            if ref not in sources:
                 report.error("SOURCE_REF_UNKNOWN", f"{path}.sources", f"منبع تعریف‌نشده: {ref!r}")
 
     quote = item.get("quote_span")
@@ -288,8 +326,8 @@ def check_item(item: dict, step: str, path: str, report: Report, source_ids: set
             report.error("TITLE_MISSING", f"{path}.title", "عنوان دارایی الزامی است.")
 
     if kind == "project":
-        check_project(item, path, report, scope)
-        check_budget(item.get("budget"), f"{path}.budget", report, source_ids)
+        check_project(item, path, report, scope, sources, run_as_of)
+        check_budget(item.get("budget"), f"{path}.budget", report, sources)
 
     if kind == "policy":
         if not item.get("title") or not item.get("goal"):
@@ -298,12 +336,187 @@ def check_item(item: dict, step: str, path: str, report: Report, source_ids: set
             report.error("YEAR_INVALID", f"{path}.year", "سال سیاست الزامی است.")
 
 
-def check_project(item: dict, path: str, report: Report, scope: set[str]) -> None:
+def _evidence_rows(gate: dict, path: str, report: Report, sources: dict[str, dict]) -> list[dict]:
+    """Validate one gate's evidence list; return normalized rows (source meta + outlet)."""
+    rows = []
+    evidence = gate.get("evidence")
+    if not isinstance(evidence, list) or not evidence:
+        report.error("GATE_EVIDENCE_MISSING", f"{path}.evidence", "هر نشانه باید حداقل یک شاهد با نقل‌قول داشته باشد.")
+        return rows
+    for i, ev in enumerate(evidence):
+        epath = f"{path}.evidence[{i}]"
+        if not isinstance(ev, dict):
+            report.error("GATE_EVIDENCE_NOT_OBJECT", epath, "شاهد باید شیء باشد.")
+            continue
+        sid = ev.get("source")
+        src = sources.get(sid) if isinstance(sid, str) else None
+        if src is None:
+            report.error("GATE_EVIDENCE_SOURCE_UNKNOWN", epath, f"منبع شاهد تعریف نشده: {sid!r}")
+            continue
+        quote = ev.get("quote_span")
+        if not isinstance(quote, str) or len(quote.strip()) < 10:
+            report.error("GATE_EVIDENCE_QUOTE", f"{epath}.quote_span", "نقل‌قول شاهد (حداقل ۱۰ نویسه) الزامی است.")
+        outlet = ev.get("outlet") or src.get("outlet")
+        if outlet is not None and outlet not in OUTLETS:
+            report.error("OUTLET_UNKNOWN", epath, f"خروجی/نهاد ناشناخته: {outlet!r}")
+        rows.append({"source": sid, "src": src, "outlet": outlet, "year": ev.get("year")})
+    return rows
+
+
+def check_gates(item: dict, path: str, report: Report, sources: dict[str, dict]) -> None:
+    """The owner's triple lock: approval + execution + provincial coverage, all three at once."""
+    gates = item.get("gates")
+    gpath = f"{path}.gates"
+    if not isinstance(gates, dict):
+        report.error(
+            "GATES_MISSING",
+            gpath,
+            "هر پروژه باید سه نشانهٔ «تصویب، ورود به اجرا، بازتاب استانی» را با شاهد داشته باشد.",
+        )
+        return
+
+    # --- sign 1: approval ---
+    approval = gates.get("approval")
+    apath = f"{gpath}.approval"
+    if not isinstance(approval, dict) or not approval.get("documented"):
+        report.error("GATE_APPROVAL_MISSING", apath, "نشانهٔ تصویب مستند نشده؛ ردیف باید حذف شود.")
+    else:
+        if approval.get("doc_type") not in APPROVAL_DOC_TYPES:
+            report.error("APPROVAL_DOC_TYPE_INVALID", f"{apath}.doc_type", "نوع سند تصویب از فهرست بسته نیست.")
+        _evidence_rows(approval, apath, report, sources)
+
+    # --- sign 2: execution ---
+    execution = gates.get("execution")
+    epath = f"{gpath}.execution"
+    if not isinstance(execution, dict) or not execution.get("documented"):
+        report.error("GATE_EXECUTION_MISSING", epath, "نشانهٔ ورود به فاز اجرا مستند نشده؛ ردیف باید حذف شود.")
+    else:
+        signals = execution.get("signals")
+        if not isinstance(signals, list) or not signals:
+            report.error("EXEC_SIGNAL_MISSING", f"{epath}.signals", "حداقل یک نشانهٔ میدانی اجرا لازم است.")
+        else:
+            for sig in signals:
+                if sig not in EXEC_SIGNALS:
+                    report.error("EXEC_SIGNAL_INVALID", f"{epath}.signals", f"نشانهٔ اجرای ناشناخته: {sig!r}")
+            if set(signals) == {"progress_reported"}:
+                percent = item.get("progress_percent")
+                if not is_num(percent) or percent <= MIN_PROGRESS_FOR_EXECUTION:
+                    report.error(
+                        "EXECUTION_PROGRESS_TOO_LOW",
+                        f"{epath}.signals",
+                        f"اگر تنها نشانهٔ اجرا درصد پیشرفت است، باید بالای {MIN_PROGRESS_FOR_EXECUTION:g}٪ باشد.",
+                    )
+            if execution.get("contractor") is not None and not isinstance(execution.get("contractor"), str):
+                report.error("CONTRACTOR_INVALID", f"{epath}.contractor", "نام پیمانکار باید متن باشد.")
+        rows = _evidence_rows(execution, epath, report, sources)
+        if rows and not is_year(execution.get("start_year", item.get("start_year"))):
+            report.warn("EXEC_START_YEAR_MISSING", f"{epath}.start_year", "سال شروع عملیات اجرایی ثبت نشده است.")
+
+    # --- sign 3: provincial coverage ---
+    coverage = gates.get("coverage")
+    cpath = f"{gpath}.coverage"
+    if not isinstance(coverage, dict) or not coverage.get("documented"):
+        report.error("GATE_COVERAGE_MISSING", cpath, "بازتاب استانی مستند نشده؛ ردیف باید حذف شود.")
+    else:
+        rows = _evidence_rows(coverage, cpath, report, sources)
+        outlets = {r["outlet"] for r in rows if r["outlet"]}
+        if len({r["source"] for r in rows}) < 2:
+            report.error("COVERAGE_TOO_THIN", cpath, "حداقل دو گزارش مستقل استانی لازم است.")
+        if not outlets & OFFICIAL_OUTLETS:
+            report.error("COVERAGE_NEEDS_OFFICIAL", cpath, "دست‌کم یک منبع رسمی (استانداری/اداره کل/شهرداری/سازمان) لازم است.")
+        if rows and not outlets & NEWS_OUTLETS:
+            report.warn("COVERAGE_NEEDS_NEWS", cpath, "هیچ خبرگزاری استانی در شاهدان نیست؛ بازتاب خبری تأیید نشده.")
+        if not is_year(coverage.get("last_report_year")):
+            report.error("LAST_REPORT_YEAR_INVALID", f"{cpath}.last_report_year", "سال آخرین گزارش استانی الزامی است.")
+        elif rows:
+            years = [r["year"] for r in rows if is_year(r["year"])]
+            if years and coverage.get("last_report_year") < max(years):
+                report.warn(
+                    "LAST_REPORT_YEAR_STALE",
+                    f"{cpath}.last_report_year",
+                    f"سال آخرین گزارش {coverage.get('last_report_year')} است ولی شاهدی با سال {max(years)} وجود دارد.",
+                )
+        declared = coverage.get("report_count")
+        if declared is not None and declared != len({r["source"] for r in rows}):
+            report.warn("REPORT_COUNT_MISMATCH", f"{cpath}.report_count", "report_count با شمارش شاهدان هم‌خوان نیست.")
+
+
+def check_use(item: dict, path: str, report: Report, sources: dict[str, dict], run_as_of: str) -> None:
+    """Operational check: does the public actually use it, or does it only look finished?"""
+    use = item.get("use")
+    upath = f"{path}.use"
+    if not isinstance(use, dict):
+        report.error("USE_MISSING", upath, "وضعیت کاربری واقعی برای هر پروژه الزامی است.")
+        return
+    state = use.get("state")
+    if state not in USE_STATES:
+        report.error("USE_STATE_INVALID", f"{upath}.state", "state باید active_use/inaugurated_not_operational/under_construction باشد.")
+        state = None
+    if not YEAR_RE.match(str(use.get("as_of", ""))):
+        report.error("USE_AS_OF_INVALID", f"{upath}.as_of", "تاریخ سنجش کاربری باید YYYY-MM-DD میلادی باشد.")
+    elif not 2015 <= int(str(use["as_of"])[:4]) <= 2045:
+        report.error(
+            "USE_AS_OF_NOT_GREGORIAN",
+            f"{upath}.as_of",
+            "تاریخ سنجش کاربری میلادی است (مثل 2026-11-20)؛ سال جلالی اینجا پذیرفته نیست.",
+        )
+    elif run_as_of and str(use["as_of"]) > run_as_of:
+        report.error("USE_AFTER_RUN", f"{upath}.as_of", f"تاریخ سنجش کاربری پس از as_of اجراست ({run_as_of}).")
+    if not is_year(use.get("last_report_year")):
+        report.error("USE_LAST_REPORT_YEAR", f"{upath}.last_report_year", "سال آخرین گزارش وضعیت الزامی است.")
+    why = use.get("why")
+    if not isinstance(why, str) or len(why.strip()) < 15:
+        report.error("USE_WHY_SHORT", f"{upath}.why", "توضیح کاربری (حداقل ۱۵ نویسه) الزامی است.")
+    if use.get("source") not in sources:
+        report.error("USE_SOURCE_UNKNOWN", f"{upath}.source", f"منبع وضعیت کاربری تعریف نشده: {use.get('source')!r}")
+
+    blockers = use.get("blockers")
+    if blockers is not None:
+        if not isinstance(blockers, list):
+            report.error("USE_BLOCKERS_NOT_LIST", f"{upath}.blockers", "blockers باید آرایه باشد.")
+            blockers = []
+        for b in blockers:
+            if b not in USE_BLOCKERS:
+                report.error("USE_BLOCKER_UNKNOWN", f"{upath}.blockers", f"مانع کاربری ناشناخته: {b!r}")
+
+    status = item.get("status")
+    if state == "active_use":
+        if status != "completed":
+            report.error("USE_STATUS_MISMATCH", upath, "کاربری کامل فقط با وضعیت completed سازگار است.")
+        if blockers:
+            report.error("USE_ACTIVE_WITH_BLOCKERS", f"{upath}.blockers", "کاربری کامل با مانع باقی‌مانده جمع نمی‌شود.")
+        if not is_year(item.get("actual_end_year")):
+            report.error("USE_ACTIVE_WITHOUT_DATE", f"{upath}.state", "کاربری کامل باید سال بهره‌برداری داشته باشد.")
+    elif state == "inaugurated_not_operational":
+        if status not in {"completed", "paused", "stopped"}:
+            report.error("USE_STATUS_MISMATCH", upath, "افتتاح ناقص فقط با completed/paused/stopped سازگار است.")
+        if not blockers:
+            report.error("USE_BLOCKERS_MISSING", f"{upath}.blockers", "افتتاح ناقص باید مانع مشخص داشته باشد (تجهیزات، نیرو، انشعاب…).")
+    elif state == "under_construction":
+        if status not in {"in_progress", "paused", "stopped"}:
+            report.error("USE_STATUS_MISMATCH", upath, "در حال اجرا فقط با in_progress/paused/stopped سازگار است.")
+        if status == "completed":
+            report.error("USE_STATUS_MISMATCH", upath, "پروژهٔ تکمیل‌شده نمی‌تواند «در حال اجرا» باشد.")
+
+
+def check_project(item: dict, path: str, report: Report, scope: set[str], sources: dict[str, dict], run_as_of: str = "") -> None:
     if not item.get("title"):
         report.error("TITLE_MISSING", f"{path}.title", "عنوان پروژه الزامی است.")
+    place = item.get("place") or item.get("location_text")
+    if not isinstance(place, str) or len(place.strip()) < 3:
+        report.error("PLACE_MISSING", f"{path}.place", "مکان دقیق پروژه (شهر/محله/محور/کیلومتر) الزامی است.")
+    elif not item.get("place"):
+        report.warn("PLACE_ALIAS", f"{path}.location_text", "کلید قدیمی location_text است؛ place جای آن را می‌گیرد.")
     if item.get("category") not in CATEGORIES:
         report.error("CATEGORY_INVALID", f"{path}.category", "دستهٔ پروژه نامعتبر است.")
+
+    check_gates(item, path, report, sources)
+    check_use(item, path, report, sources, run_as_of)
+
     status = item.get("status")
+    if status == "planned_idea":
+        report.error("PROJECT_PAPER_ONLY", f"{path}.status", "پروژهٔ روی کاغذ یا در حد ایده در خروجی نمی‌آید؛ حذف شود.")
+        return
     if status not in PROJECT_STATUS:
         report.error("STATUS_INVALID", f"{path}.status", "وضعیت پروژه نامعتبر است.")
         return
@@ -357,7 +570,8 @@ def validate_run(data: dict) -> Report:
     counties = load_counties()
     province, scope = check_envelope(data, report, provinces, counties)
     check_forbidden_text(data, report)
-    source_ids = set(check_sources(data, report))
+    sources = check_sources(data, report)
+    run_as_of = str(data.get("as_of", ""))
     domains = {d for d in ((data.get("scope") or {}).get("domains") or [])}
 
     steps = data.get("steps")
@@ -380,7 +594,7 @@ def validate_run(data: dict) -> Report:
             continue
         for i, item in enumerate(items):
             item_path = f"{path}.items[{i}]"
-            check_item(item, step_key, item_path, report, source_ids, scope, domains)
+            check_item(item, step_key, item_path, report, sources, scope, domains, run_as_of)
             if isinstance(item, dict) and item.get("id"):
                 iid = str(item["id"])
                 if iid in seen_ids:
@@ -401,6 +615,21 @@ def validate_run(data: dict) -> Report:
                 report.error("CONFLICT_RESOLUTION_INVALID", path, "resolution نامعتبر است.")
             if resolution == "unresolved":
                 report.blocker("CONFLICT_UNRESOLVED", path, "تضاد حل‌نشده؛ انتشار ممنوع.")
+
+    step3 = steps.get("3") or {}
+    step3_items = [i for i in (step3.get("items") or []) if isinstance(i, dict)]
+    if step3.get("status") == "complete":
+        states = {
+            str(i["use"].get("state"))
+            for i in step3_items
+            if isinstance(i.get("use"), dict)
+        }
+        for missing in sorted(USE_STATES - states):
+            report.warn(
+                "PROJECT_STATE_MISSING",
+                "steps.3.items",
+                f"گام ۳ کامل اعلام شده ولی هیچ پروژه‌ای در وضعیت {missing} نیست.",
+            )
 
     # Coverage is derived, never trusted from the file.
     step1 = steps.get("1") or {}

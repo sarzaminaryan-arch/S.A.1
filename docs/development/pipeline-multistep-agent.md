@@ -200,7 +200,7 @@ data/development/        ← فقط دادهٔ تأییدشده (منبع ران
 tools/development/
     build_scope.py              ← موجود؛ دامنهٔ بسته + نگهبان مرز + پاکت خالی
     validate_development.py     ← موجود؛ اعتبارسنج قواعد
-    test_validate_development.py ← موجود؛ ۲۶ آزمون
+    test_validate_development.py ← موجود؛ ۴۱ آزمون
     merge_steps.py              (پیشنهادی، آینده)
     build_report.py             (پیشنهادی، آینده)
 ```
@@ -217,7 +217,7 @@ tools/development/
 
 ## ۶. اعتبارسنجی ماشینی
 
-`validate_development.py` (اکنون موجود و با ۲۶ آزمون پوشش داده شده) این‌ها را می‌بندد:
+`validate_development.py` (اکنون موجود و با ۴۱ آزمون پوشش داده شده) این‌ها را می‌بندد:
 
 1. schema و enumها.
 2. `source` موجود و URL معتبر/آرشیو دارد.
@@ -240,7 +240,7 @@ tools/development/
 |---|---|---|
 | `build_scope.py` | پیاده‌شده؛ برای تهران اجرا شد | دامنهٔ ۱۶ شهرستانی + رد کرج |
 | `validate_development.py` | پیاده‌شده | خروجی ۰/۱/۲ برای سالم/خطا/مانع |
-| `test_validate_development.py` | پیاده‌شده | ۲۶ PASS / ۰ FAIL |
+| `test_validate_development.py` | پیاده‌شده | ۴۱ PASS / ۰ FAIL (شامل قفل سه نشانه و آزمون کاربری) |
 | پاکت خالی تهران | ساخته‌شده | `ok: true` · `publish_ready: true` |
 
 اجرای داده هنوز انجام نشده است؛ دلیل در

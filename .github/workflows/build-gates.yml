@@ -58,7 +58,7 @@ jobs:
       - name: 'Content metadata extractor (offline fake-server test, no secrets)'
         run: python3 tools/content-metadata/test_extract.py
 
-      - name: 'Development run validator (closed province scope, budget, stopped projects)'
+      - name: 'Development run validator (scope, three-sign project gate, operational use)'
         run: python3 tools/development/test_validate_development.py
 
       - name: 'Persian spelling filter (ماه میلادی، نیم‌فاصله، حروف عربی، ارقام عربی)'

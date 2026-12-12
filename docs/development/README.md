@@ -15,6 +15,8 @@
 | [`source-prompt-1405.md`](source-prompt-1405.md) | متن دست‌نخوردهٔ پرامپت و راهنمای مالک. **ویرایش نمی‌شود.** |
 | [`source-mirror-of-city-1405.md`](source-mirror-of-city-1405.md) | متن دست‌نخوردهٔ پیشنهاد دوم («آینهٔ وضعیت واقعی شهر»). |
 | [`source-multistep-pipeline-1405.md`](source-multistep-pipeline-1405.md) | متن دست‌نخوردهٔ پیشنهاد سوم (پایپ‌لاین چهارمرحله‌ای استخراج داده). |
+| [`source-project-triage-1405.md`](source-project-triage-1405.md) | متن دست‌نخوردهٔ پیشنهاد چهارم: «تقاطع سه نشانهٔ قطعی» و آزمون کاربری سه‌حالته. **ویرایش نمی‌شود.** |
+| [`prompt-projects-execution-1405.md`](prompt-projects-execution-1405.md) | **قرارداد قفل‌شدهٔ گام ۳:** سه نشانه (تصویب/اجرا/بازتاب)، آزمون کاربری سه‌حالته، منابع استانی، JSON و نقشهٔ کارت وضعیت. |
 | [`pipeline-multistep-agent.md`](pipeline-multistep-agent.md) | طراحی اجرایی پایپ‌لاین: چهار گام، پاکت JSON، بودجهٔ سه‌گانه، «متوقف‌شده»، اعتبارسنجی، حجم و پایلوت. |
 | [`proposal-development-scorecard.md`](proposal-development-scorecard.md) | سند اصلی: چهار لایه، معماری اطلاعات، مدل داده، خط تولید، ریسک‌ها، نقشهٔ راه، تصمیم‌ها. |
 | [`reconciliation-mirror-of-city.md`](reconciliation-mirror-of-city.md) | هم‌سنجی پیشنهاد دوم با مخزن: چه چیزی از قبل هست، چه چیزی تازه است، چه توصیه‌ای رد می‌شود و چرا. |
@@ -29,8 +31,8 @@
 | فایل | کار |
 |---|---|
 | `tools/development/build_scope.py` | ساخت دامنهٔ بستهٔ هر استان از رجیستری + نگهبان مرز + پاکت خالی (`--run-skeleton`). |
-| `tools/development/validate_development.py` | اعتبارسنج خروجی اجرا؛ خروجی ۰ سالم، ۱ خطای سخت، ۲ معتبر ولی منتشرنشدنی. |
-| `tools/development/test_validate_development.py` | ۲۶ آزمون رگرسیون قواعد (مرز، بودجه، توقف، درصد، تضاد، متن ممنوع…). |
+| `tools/development/validate_development.py` | اعتبارسنج خروجی اجرا؛ سه نشانهٔ پروژه + آزمون کاربری + مرز، بودجه، توقف، تضاد، متن ممنوع؛ خروجی ۰/۱/۲. |
+| `tools/development/test_validate_development.py` | ۴۱ آزمون رگرسیون قواعد، از جمله رد پروژهٔ روی کاغذ، افتتاح بدون کاربری و بودجهٔ بی‌سال. |
 
 ## خلاصهٔ پنج‌خطی
 
