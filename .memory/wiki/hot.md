@@ -1,3 +1,27 @@
+# نوبت ۶ (۱۴ شهرستان) تحویل شد — شنگل صفر — ۲۰۲۶-۱۲-۱۲ (شب)
+
+- **دامنه:** mahallat, jovein, delijan, bileh-savar, kiar, eyvan, faruj, fanuj, ardal, nimruz, abdanan, tarom, kaleybar, sirik — نگارش پژوهش‌محور (برگهٔ دادهٔ مالک یافت نشد؛ مجوز مالک طبق استثنای «مبدأ داده»).
+- **تحویل:** `batch6-counties.zip` (۱۴ زیپ) → پوشهٔ import-ready `1Ik3x0MCOzI8SkrXAmEngmBgfOsPWM0zg` — شناسهٔ زیپ مادر `1X113w5FjAk_0TbgxE8k9_UZqPIjJeGfk` + ۱۴ زیپ تکی (mahallat `1vpXaeD2EeatYX6vTrFzDnRzjuNEf8ne2` · jovein `1qZN3I4rlgDWTIpTL46Uo_QjNAu8vo3lX` · delijan `1Zh9Zu1QHD2eeYe0_BNLBoUv-rao0Yf9S` · bileh-savar `1LpFlawgAbm9RfUdRCuHPaX99kVOSw72r` · kiar `1vs0oQK0KLrg5HbpPt9Ey-QPLJG2d5i6p` · eyvan `1PzZEOwYWz7r2JkpLhV3lYPCmGMX-elyo` · faruj `1GvKr89glD6eukt23lE-_Vq6U3Norf9hG` · fanuj `1t40KlOYki_YlVwnRBoTiGep4JFVewGPy` · ardal `1U0kp69R_KcWCVbYlve5HVqyFcbyjKzU7` · nimruz `197_tUGupLzS6_uV5xZWwednISe1IYMt7` · abdanan `1NrjBeqIPlobfnAM5GK-yh_WpXPw-teCY` · tarom `1jYCoM0ln7qkGFeEFKJuBYBMfVS48QDhu` · kaleybar `1zOYSOdHeGcRVUN7STSxmvoPmJXWB-Zqi` · sirik `1xA_J7tM2sxV9H0LZ4RgvAp6oCFzUs3W5`)؛ محلی `deliverables/county-import/batch6/`.
+- **کیفیت:** هر ۱۴ سبز (BAD: 0)، ۱٬۰۰۰–۱٬۰۹۰ واژه؛ منابع ۴تایی، FAQ ۵تایی، پیوند استان دقیقاً ۱؛ ساختار `batch6_data*.py` + `batch6_extra.py` + `build_batch6.py` + `batch6_fix.py` (۹۳ رشته).
+- **ضدتکرار (شنگل ۶تایی، حذف h2/h3 قالبی پیش از شمارش):** **B6×corpus (batch1–5) = 0 و B6×B6 = 0** — گزارش `tools/wp-agent/out/b6-shingle.txt`.
+- **قیدها:** اختلاف جمعیت ویکی↔رجیستری برای ۶ شهر (kaleybar, fanuj, ardal, eyvan, jovein, tarom)؛ فاصلهٔ تخمینی/میانه‌گزینی ۱۱ شهر؛ مختصات مدلی ۹ شهر — همه در filter-report هر زیپ.
+- **درس‌های تکراری:** (۱) پاراگراف‌های ادامه داخل dict مدرن باید با `\n\n` به مقدار کلید قبلی ادغام شوند نه رشتهٔ بدون کلید (`fix_b6_syntax.py` نوشته شد)؛ (۲) ویرایش‌های ضدتکرار خودشان گرام تازه می‌سازند — بعد از هر دور، شنگل دوباره؛ (۳) old string نباید از مرز پاراگراف/تگ بگذرد (`str.replace` روی HTML با تگ کار می‌کند نه متن استخراج‌شده).
+- **بعدی:** نوبت ۷ (۱۴): rostam, avaj, arsanjan, dena, kuhrang, khonj, hamun, sarbisheh, zirkuh, mahneshan, nain, rumeshkan, meyami, sarvestan — طبق `county-import-sop-remaining-101.md`.
+
+---
+
+# نوبت ۲ (B6) تحویل شد — ۶ شهرستان خوزستان، شنگل صفر — ۲۲–۲۰۲۶-۱۲-۱۲ (شب)
+
+- **دستور مالک:** «بسته بعدی رو آماده کن، ۱۶ تای قبلی منتشر شدند» + قانون «همهٔ زیپ‌ها در یک زیپ ترکیبی».
+- **تحویل:** `batch2-counties.zip` (۶ زیپ کامل شهرستانی) → پوشهٔ import-ready `1Ik3x0MCOzI8SkrXAmEngmBgfOsPWM0zg` — شناسه `16yq4GO0lkckAEHyGQ4g2fPHmBIeOFALg`.
+- **کیفیت:** هر ۶ سبز (گتوند ۱٬۰۷۳ · رامشیر ۱٬۰۳۰ · اندیکا ۱٬۰۲۶ · هویزه ۱٬۰۲۲ · هندیجان ۱٬۰۳۲ · آغاجاری ۱٬۰۳۷ واژه)؛ ۴ H3 مو‌به‌مو، منابع ۳تایی، FAQ ۵تایی، پیوند استان دقیقاً ۱.
+- **ضدتکرار (قانون شنگل ≤۴):** کنترل ۵-گرم بدنه (بدون تیترهای اجباری قالب) بین ۶ مقالهٔ جدید و ۱۶ مقالهٔ منتشرشده: **B×B=0 و B×A=0** پس از ۴ دور اصلاح (`FINAL_FIX..FINAL_FIX4` + `REPL/REPL_ECON/PARA_REPL/SENT_REPL(2)` در `tools/wp-agent/batch2_data.py`).
+- **مکانیزم نوبت ۲ (درس بزرگ):** جمله‌های قالبی مشترک در ۶ شهرستان B در **سه جا** بودند: (۱) بدنهٔ `replace_src` (با `REPL/PARA_REPL/SENT_REPL` حل شد)، (۲) **متن‌های modern خودم در batch2_data** (پچ مستقیم)، (۳) هم‌پوشانی متن‌های خودم با هم (`FINAL_FIX..4`). موتور `build_batch2.py`: حذف جمله‌ای (نه پاراگرافی) تکرارها + `fixall` با seen درون‌بخشی + اعمال نوبتی واریانت‌ها.
+- **پایان‌بندی‌های فرمولی («رضایت مردم در دست نیست»/«سه خواستهٔ دیگر بی‌پاسخ مانده‌اند») در نوبت ۱ و ۲ تکرار شده بودند — در B همه واریانت‌دار شدند؛ A منتشرشده دست‌نخورده ماند.
+- **بعدی:** نوبت ۳ = ۱۲ شهرستان «بازسازی ساختاری نیمهٔ اول» (minudasht, jam, gomishan, dehloran, dehgolan, jolfa, maraveh-tappeh, chardavol, hamidiyeh, bafq, lali, khatam) — افزودن modern + حذف sa-cite + منابع + پیوند استان. الگوی موتور نوبت ۱/۲ قابل انتقال است.
+
+---
+
 # یتیم واقعی صفر — لینک قالبی اصلاح شد؛ ۲۸ شهر سالم‌اند — ۲۰۲۶-۱۲-۱۱
 
 - **دستور مالک:** «ابزار اندازه‌گیری اطلاعات غلط می‌داد؛ از این به بعد نتیجه را با چک کردن یک مقاله تست کن، و پیشوند/پسوند لینک‌ها را قبلش از داده دربیاور. بعد ۲۸ شهر بدون لینک را انجام بده و ببین جزو کدام شهرها هستند — ما ۲۳۸ شهر بازسازی کردیم، شاید این‌ها از باقی‌مانده‌ها باشند.»
@@ -498,3 +522,51 @@
 - **رفع باگ ابزار:** عنوان پیش‌نویس‌ها از H1 گرفته می‌شد که در بدنهٔ تولیدشده وجود ندارد؛ اکنون از فایل منبع «شهرستان <name>» ساخته می‌شود (`page_title` در `build_draft_bundle.py` + تست).
 - **درس مهم (۱۹–۲۰:۳۰):** مخزن «immutable releases» دارد؛ پس از انتشار، نه حذف دوباره‌ساخت و نه بارگذاری دارایی ممکن نیست (`HTTP 422: Cannot upload assets to an immutable release` / `tag_name was used by an immutable release`). گردش‌کار `drafts-bundle.yml` اکنون: ساخت **پیش‌نویس** Release → `upload --clobber` → `release edit --draft=false`. برای هر تحویل تازه یک `release_tag` نو (نسخه‌دار) بدهید؛ برچسب سوخته قابل استفادهٔ مجدد نیست. خطاها با `::error::` در annotations ثبت می‌شوند (لاگ Actions از این سندباکس واکشی نمی‌شود).
 - سیاست: هیچ `update`/`cache-purge`/probe نوشتنی؛ `wp-agent.yml` همچنان قفل است. شمارنده: **۱۴ منتشرشده (پیش از سیاست) + ۱۰ پیش‌نویس تازه = ۳۹ باقی‌ماندهٔ منتشرنشده**.
+
+# وضعیت فوری — ۲۰۲۶-۱۲-۱۲ — افزونهٔ یکپارچهٔ درون‌ریزی + مکان تحویل درایو
+
+- قانون کاهش سخت‌گیری نهایی: هر مقاله ۸۰۰–۱٬۰۰۰ واژه (بدون سهمیهٔ بخشی، بدون کف ۱٬۲۵۰)؛ بقیهٔ قواعد تمپلیت منتخب (۷ بخش + `sa:sec:*`، منابع ۲–۳تایی) برقرار.
+- افزونهٔ ایمپورت یک‌پارچه ساخته شد: `wp-content/plugins/sa-county-import/sa-county-import.php` (تاکنون فردوس + نطنز از w30؛ ۲ از ۲۰). zip نصب: `deliverables/county-import/sa-county-import.zip`.
+- **مکان تحویل درایو** (لینک‌های ثابت، با پایان هر موج به‌روز می‌شوند): پوشهٔ «افزونه درون‌ریزی شهرستان‌ها» `19Ya2y8a80JIHK4LfbSSoZCvOldGwnakN`؛ zip `1DDn10-NKUvcNR4dlPfm8104sY2mBH_g6`؛ php `1LJ9EOK8juh3Iz2SHaZOM1OHTrmGKpKbM`؛ راهنما (سند گوگل) `1YLTv0H14I2h1ztpJPau-DhAjIOehW-jLKfjqdssQd7I`.
+- جزئیات: `docs/live-site/county-relaxed-rules-import-plan-2026-12-11.md` §۵. مانده: لینک ۴۰ پیش‌نویس از مالک (وعده‌داده‌شده، هنوز نرسیده)، ادامهٔ w30 (۱۸ شهرستان)، سپس w31–w34.
+- **۲۰۲۶-۱۲-۱۲ (عصر): قانون تازهٔ «نسخهٔ ۱٬۵۰۰ واژه» (v4)** — مالک: طول مقاله **۱٬۰۰۰–۱٬۵۰۰ (هدف ۱٬۵۰۰)**، تمرکز بر زیرساخت‌های اخیر/وعده‌های ۱۰ سال گذشته (انجام‌شده؟ رضایت مردم؟)/مشکلات/نیازهای خواسته‌شده در برابر تأمین‌شده؛ تاریخ/فرهنگ/زبان/موقعیت = فرعی. داده‌ها را مالک تأمین می‌کند، من فقط ورودی افزونه را آماده می‌کنم. سند نگارش (خودکفا + بخش‌های اختیاری + برگهٔ داده + قالب خروجی + ضدتکرار): `docs/live-site/county-writing-spec-v4-1500.md` = گوگل‌داک `12og2sHKTY6nLP7J_NhbTKWpvQ8Clq0iV7prB-ePOQ50`. افزونه v1.2 (بازهٔ ۱٬۰۰۰–۱٬۵۰۰ در شمارشگر) parse-شده؛ لینک‌های تازه: zip `15kZ14B2HDUGaulN0h36gl7YlWgnkgYIi`، php `1M-w11il7bjovI8Y8VmorjnMu6Iy-P_lt` (نسخه‌های v1.1 به سطل رفتند). متاهای تازه در spec: `sa_cty_promises`/`sa_cty_problems`/`sa_cty_needs`. دو مقالهٔ نمونه (فردوس ۸۸۹/نطنز ۸۱۹) زیر کف تازه‌اند و با رسیدن دادهٔ مالک بازنویسی می‌شوند.
+
+## 2026-12-12 (عصر) — تشخیص علت ردشدن فایل‌های درون‌ریز + قاعدهٔ کلی + افزونه v1.3
+- **تشخیص قطعی (فایل‌های jolfa/jolfa-v2)**: قالب `sa-county-article/1.0` درست بود؛ تنها خطای سختِ درون‌ریز سایت = **۱۵ منبع** (قاعدهٔ سخت «۲ تا ۳ منبع» — خطای «مالک ۲ تا ۳ کافی می‌داند»). همهٔ چک‌های دیگر (تیترهای مو‌به‌مو، ترتیب بخش‌ها، بدون H1/sup/جدول/«باید»، ≥۱ پیوند /province/، کف واژه، FAQ≥3، مختصات) پاس بودند. صفحهٔ «تمپلیت منتخب (ZIP)» = قانون کلاسیک ۷بخشی (کف ۱٬۲۵۰) — نه قانون ۱٬۵۰۰.
+- **سه اشکال افزونهٔ من (v1.2)**: article.json (بدون content/content_html) ناشناخته؛ content.html/filter-report.md به‌عنوان مقاله با اسلاگ‌های جعلی؛ اجرای درون‌ریزی همه (شامل مقالات پیش‌فرض فردوس/نطنز) با هر بار اجرا = «دو مقالهٔ بی‌ربط».
+- **افزونه v1.3.0** (php معتبر با phply، ۲۶ statement): پارسر `sa-county-article/1.0` (article.json + content.html/content_html؛ sa_sources/sa_faq/seo→متا)؛ skip همیشگی filter-report/readme؛ نام‌های رزروشده (content/article/meta/…) هرگز اسلاگ نمی‌شوند؛ دکمه‌های جدا «فایل‌های بارگذاری‌شده»/«پیش‌فرض»؛ `sa_county_import_is_protected_meta` (_thumbnail_id, _edit_lock/_edit_last, sa_city_id, sa_province_id, sa_schema_contained_in + هر متای _-دار) هرگز بازنویسی نمی‌شوند؛ عکس شاخص دست نمی‌خورد؛ وضعیت انتشار حفظ.
+- **«قاعدهٔ کلی ساخت فایل درون‌ریزی»**: `docs/live-site/county-import-rule-sa-county-article-1-0.md` = قالب zip (article.json + content.html + filter-report.md) + قانون ۱٬۵۰۰ + منابع ۲–۳ + قاعدهٔ جایگزینی (اسلاگ/عکس/وضعیت/متاهای هویتی) + مسیر یکتای درون‌ریزی + چک‌لیست. Google Doc: `1xYM2vq0dn_ZmMqgRqDcEACHwxnxzYYrOlcWl0Yu1_oE`.
+- **درایو**: zip v1.3 `1YBDCL77JH8SC6F7YDigMaPiqnP47XEc-` + php v1.3 `1wRiuhjc4RwWUyrM0ucyLC-8hKmVL1TA-` (پوشهٔ تحویل `19Ya2y8a80JIHK4LfbSSoZCvOldGwnakN`)؛ v1.2ها به سطل رفتند؛ guide Doc `1YLTv0H14I2h1ztpJPau-DhAjIOehW-jLKfjqdssQd7I` همگام v1.3. در پوشهٔ تست کاربر `19bHGko7JvZHDGc5eCK4H76WM8qX9y5zU`: `jolfa-fixed-classic.zip` `1o6_KpUodLt3zkOJ311kj9kvatf1PPccA` (منابع ۱۵→۳؛ آمادهٔ درون‌ریز سایت با قانون کلاسیک).
+
+## 2026-12-12 (شب) — بازبینی و نهایی‌سازی پکیج «درون‌ریزی شهرستان‌ها» v2.0.1 (کدِ سازندهٔ بیرونی)
+- کدِ فرستاده‌شده (SA_County_Importer_Plugin v2.0.0) بازبینی شد؛ **۷ ایراد واقعی** اصلاح و به v2.0.1 رسانده شد: (۱) پارسر `.php` هیچ‌کار نمی‌کرد (همیشه []) → پارسر واقعی آرایه بدون eval پورت شد (php_unquote/block_end/parse_meta_block/entry_from_block)؛ (۲) `.md` خام وارد می‌شد → تبدیل به بلوک‌ها + مارکرهای sa:sec + استنتاج تیترها + منابع از «منبع:»؛ (۳) `wp_kses_post` نشانگرهای `<!-- wp: -->`/`sa:sec` را می‌بلعید → sanitize با شرط unfiltered_html؛ (۴) متن دقیق H3ها با spec نمی‌خواند → «وعده‌ها و پروژه‌های رفاهی: چه شد؟»/«مشکلات امروز شهرستان»/«مردم چه می‌خواهند؟» (spec سطر ۵۲–۶۰ = مرجع)؛ (۵) CSV array_combine روی ردیف‌های بلند → array_slice؛ (۶) نام‌های رزروشده + find_post_by_slug بدون trash؛ (۷) چک ترتیب بخش‌ها (modern آخر) + چک «حداکثر یک پیوند به هر مقصد» + فهرست کامل جای‌نگه‌دارها (همان فهرست inc/county-import.php).
+- **نمونهٔ jolfa-sample.zip** اصلاح شد: ترتیب بخش‌ها intro→map→history→economy→stay→modern؛ H3های دقیق؛ یک پیوند استان (نه دو تا)؛ بدنه به ۱٬۰۰۷ واژه رسید (شمارش واقعی نسخهٔ سازنده ≈۹۰۰ بود نه ۱٬۱۸۰) → شبیه‌سازی اعتبارسنجی = GREEN. نشانی‌های منابع نمونه آموزشی‌اند (در filter-report تذکر داده شد).
+- فایل‌ها در repo `deliverables/county-import/`: `sarzaminaryan-county-importer/` + `sarzaminaryan-county-importer.zip` (16,297 B) + `jolfa-sample/` + `jolfa-sample.zip` (6,730 B). درایو پوشهٔ تحویل `19Ya2y8a80JIHK4LfbSSoZCvOldGwnakN` آپلود شد.
+- نکتهٔ بهره‌برداری: افزونهٔ قدیمی sa-county-import (v1.x) را هنگام استفاده از این یکی غیرفعال کنید (دو منوی هم‌نام). قاعدهٔ کلی فایل‌ها همچنان = `docs/live-site/county-import-rule-sa-county-article-1-0.md` + Doc `1xYM2vq0dn_ZmMqgRqDcEACHwxnxzYYrOlcWl0Yu1_oE`.
+
+## 2026-12-12 (دیروقت) — قانونی‌شدن سازوکار تحویل + نوبت‌بندی ۱۳۵ شهرستان
+- **سند سازوکار رسمی** ثبت شد: `docs/live-site/county-import-delivery-process.md` (Google Doc `10EHcAPkTsej9tLZDMr-6bkzx66pGQcBkfHCDmmTsi1Q` در پوشهٔ تحویل). قاعده: هر مقاله = یک `<slug>.zip` کامل (article.json با هر ۵ فیلد seo + ۲–۳ منبع + ≥۳ faq + متا / content.html / filter-report.md) → پوشهٔ «بسته‌های آمادهٔ درون‌ریزی» ← مالک دانلود + افزونه v2.0.1. بدون نسخه‌بندی فایل؛ جایگزینی همان نام.
+- **پوشهٔ رسمی تحویل ZIPها در درایو ساخته شد:** «بسته‌های آمادهٔ درون‌ریزی (import-ready)» = `1Ik3x0MCOzI8SkrXAmEngmBgfOsPWM0zg` (زیرپوشهٔ `19Ya2y8a80JIHK4LfbSSoZCvOldGwnakN`)؛ `jolfa-sample.zip` به‌عنوان نمونه داخل آن است.
+- **نوبت‌بندی ۱۳۵ شهرستان باقی‌مانده (۱۳۷ − فردوس/نطنز) در ۱۱ نوبت** (در سند §۶): نوبت۱ = بسته‌بندی A(۱۶ آماده: sahneh…khomam)؛ نوبت۲ = وصلهٔ B(۶: gotvand,ramshir,andika,hoveyzeh,hendijan,aghajari)؛ نوبت۳–۴ = بازسازی C(۲۳: minudasht…zarach) با افزودن modern؛ نوبت۵ = باقی w27(۸: azna,zehak,asaluyeh,zarrin-dasht,tabas,dargaz,kordkuy,qir-va-karzin)+w28(۱۱)؛ نوبت۶ = w29(۱۴)؛ نوبت۷ = باقی w30(۱۴)؛ نوبت۸ = w31(۱۱)؛ نوبت۹ = w32(۱۴)؛ نوبت۱۰ = w33(۱۵)؛ نوبت۱۱ = w34(۳: zarghan,falard,marvast). w27-live=۱۱ (khalkhal,khormoj,ramian,sib-va-suran,kavar,takab,divandarreh,garmsar,germi,ahram,semirom) از فهرست کسر شدند؛ نام‌ها از رجیستری counties.php (۴۸۳) قطعی شد (dehgolan=دهگلان، zarach=زارچ).
+- شروع اجرا: نوبت ۱ (بسته‌بندی ۱۶ تای A) با داده‌های موجود — در انتظار «مطالب ضروری» مالک برای نوبت‌های نگارشی.
+
+## 2026-12-12 (شب-۲) — نوبت ۱ ساخته و تحویل شد (۱۶ بستهٔ ZIP)
+- **نوبت ۱ (گروه A) کامل شد**: ۱۶ بستهٔ `<slug>.zip` در `deliverables/county-import/batch1/` — هر کدام article.json (sa-county-article/1.0، seo کامل، ۲–۳ منبع با تاریخ، ۵ faq، متای وعده/مشکل/نیاز با سطرهای جداشده با |) + content.html (ترتیب کامل، ۴ زیربخش h3 قانونی، ۱ پیوند استان) + filter-report.md (PASS). **همهٔ ۱۶ سبز (green)**: واژه ۱٬۰۱۵–۱٬۱۷۶.
+- بدنه‌ها از `tools/wp-agent/replace_src/data/<slug>.json` (پیش‌نویس‌های ضدتکرار موج‌های قبلی) + بازنویسی دستی modern از همان فکت‌ها («باید» صفر). موتور ساخت: `tools/wp-agent/build_batch1.py` + `tools/wp-agent/batch1_data.py` (KEEP برای ۶ شهرستان کوتاه).
+- **آپلود درایو — سقف ۵ فایل در هر نوبت گفتگو**: رفته‌ها (۵): sahneh `1Mskmyw83o46hgMf_-McG3Mmccbfbnljx`، masal `1uoOXV7I71lSbUlsfVfi-GX13k3JjZEBQ`، shemiranat `1TjUi4Rfby0VBtY7qNU2h_fQkr2D9_ZOK`، amlash `19VJ4A1UirReMiH3p9_cvI9lt5fML1Sm5`، famenin `1LvbcpDGKvvjW-VaacnoG2ffR1KuDeC9t` (در پوشهٔ `1Ik3x0MCOzI8SkrXAmEngmBgfOsPWM0zg`).
+- **مانده (۱۱، آماده، فقط آپلود)**: dalahu, dehaqan, faryab, ashkezar, chadegan, kuhbanan, kuhpayeh, karkheh, jazmurian, gonbaki, khomam — هر پیام ≈۵ تا آپلود شود؛ صبر بین پیام‌ها اثر نداشت (سقف per-turn است).
+- **ارسال یک‌جا (درخواست کاربر)**: هر ۱۶ بسته در `batch1-counties.zip` (114,967 B) بسته‌بندی و در پوشهٔ import-ready آپلود شد: `1-Ua94sh0Ej7HhySMrzslog7uoAX4hYxO`. ۵ زیپ تکیِ آپلودشدهٔ قبلی در پوشه زائدند (داخل باندل هم هستند).
+
+## ۲۰۲۶-۱۲-۱۲ — نوبت ۳ (۱۲ شهرستان بازسازی ساختاری) تحویل شد
+- `batch3-counties.zip` (۱۲ زیپ کامل) → پوشهٔ import-ready `1Ik3x0MCOzI8SkrXAmEngmBgfOsPWM0zg` — شناسهٔ `1dHScCTSSrRBpnDN8jPgZ4qvSjLWd2ryi`.
+- شهرستان‌ها: minudasht, jam, gomishan, dehloran, dehgolan, jolfa, maraveh-tappeh, chardavol, hamidiyeh, bafq, lali, khatam — همه سبز ۱٬۲۷۱–۱٬۴۲۷ واژه؛ شنگل ۵تایی: صفر در همهٔ جهات (مقابل ۲۲ مقالهٔ نوبت ۱+۲ و درون نوبت ۳).
+- ساختار: modern (۴ زیربخش H3) افزوده شد؛ sa-cite وجود نداشت؛ منابع ۳تایی از ریجستری متا (outbox `sa_sources` + dict منابع JSON، اول amar، ≥۲ دامنه)؛ پیوند استان دقیقاً ۱؛ faq ≤۵.
+- ابزار: `batch3_data.py` + `batch3_fix.py` (FINAL3) + `build_batch3.py`. درس‌ها در SESSION-STATE.md §0.
+- **نوبت بعدی: نوبت ۴ = ۱۱ شهرستان (bashagard, choram, qasr-e-shirin, behabad, badreh, sirvan, jarqavieh, meymeh-vazvan, chavar, farrokhshahr, zarach)** — همان بازسازی ساختاری.
+- ۲۰۲۶-۱۲-۱۲ — «سند روش اجرایی تا آخرین شهر» ثبت شد: `docs/live-site/county-import-sop-remaining-101.md` (روش ۷ گام، ۱۰۱ شهر باقی‌مانده در نوبت ۴ تا ۱۱، قالب برگهٔ داده برای نوبت‌های از صفر، چک‌لیست بعد از هر نوبت). نوبت ۴ (۱۱ شهر، پیش‌نویس آماده) بی‌درنگ قابل اجراست.
+
+## ۲۰۲۶-۱۲-۱۲ (شب-۳) — نوبت ۴ (۱۱ شهرستانِ نیمهٔ دوم) تحویل شد
+- `batch4-counties.zip` (۱۱ زیپ کامل، ۸۱ KB) → پوشهٔ import-ready `1Ik3x0MCOzI8SkrXAmEngmBgfOsPWM0zg` — شناسهٔ `1vXyqFWdyUBgYBlzQTuFvNg6CpLMBPWkM`.
+- شهرستان‌ها: bashagard, choram, qasr-e-shirin, behabad, badreh, sirvan, jarqavieh, meymeh-vazvan, chavar, farrokhshahr, zarach — همه سبز ۱٬۳۲۳–۱٬۴۲۱ واژه؛ شنگل ۵تایی نهایی **۰/۰** (مقابل کورپوس نوبت ۱–۳ و درون نوبت ۴) در ۳ دور اصلاح (~۷۰ رشته).
+- درس‌های نوبت ۴: (۱) نگاشت استان فقط از `meta.sa_schema_contained_in` (farrokhshahr→chaharmahal-bakhtiari نه isfahan)؛ (۲) رشتهٔ اصلاحی باید **درون یک پاراگراف/یک بلوک** باشد — گرام‌های شنگل از مرز `</p>` می‌گذرند ولی old-string نه؛ (۳) توکن‌ساز نشانه‌گذاری را نگه می‌دارد («کباب» ≠ «کباب،») — هم فرصت است هم دام؛ (۴) تغییر فقط در هر پنجرهٔ ۵ توکنی یک «خانواده» را می‌کشد — همهٔ واریانت‌های یک خانواده + نسخه‌های corpus را با هم طراحی کن؛ (۵) `batch4_data.py` (DATA مدرن + PROVINCE + K4) + `batch4_fix.py` (FINAL4) + `build_batch4.py`.
+- **نوبت بعدی: نوبت ۵ (۱۹ شهر از صفر: azna…showt)** — طبق §7 سند تحویل، نوشتن فقط با «برگهٔ دادهٔ مالک»؛ ۹۰ شهر نوبت ۵–۱۱ درنگ مالکیتی دارند.
