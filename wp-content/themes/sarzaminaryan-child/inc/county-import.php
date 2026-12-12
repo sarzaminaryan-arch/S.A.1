@@ -624,6 +624,73 @@ function sa_county_zip_apply( $a, $status ) {
 }
 
 /**
+ * بازکردن ZIP بدون وابستگی به WP_Filesystem.
+ *
+ * گزارش مالک ۲۱ آذر ۱۴۰۵: صفحهٔ «ورود مقالات شهرستان (ZIP)» با پیام
+ * «بازکردن ZIP ممکن نشد؛ دسترسی به فایل‌سیستم امکان‌پذیر نیست» هر دو ZIP را
+ * برمی‌گرداند. علت، شکست `unzip_file()` در راه‌اندازی WP_Filesystem است
+ * (FS_METHOD غیر direct / مالکیت فایل). چون `ZipArchive` روی همین هاست برای
+ * «ورود بستهٔ پیش‌نویس» کار می‌کند، این‌جا مستقیم با آن باز می‌کنیم و فقط در
+ * نبودش به PclZip و در نهایت به `unzip_file()` برمی‌گردیم.
+ *
+ * @param string $zip_path مسیر فایل ZIP.
+ * @param string $to       پوشهٔ مقصد.
+ * @return true|WP_Error
+ */
+function sa_county_zip_extract( $zip_path, $to ) {
+	$zip_path = (string) $zip_path;
+	$to       = trailingslashit( (string) $to );
+	if ( ! is_readable( $zip_path ) ) {
+		return new WP_Error( 'sa_zip_unreadable', 'فایل ZIP خواندنی نیست.' );
+	}
+	if ( class_exists( 'ZipArchive' ) ) {
+		$zip = new ZipArchive();
+		if ( true !== $zip->open( $zip_path ) ) {
+			return new WP_Error( 'sa_zip_open', 'فایل ZIP معتبر نیست.' );
+		}
+		$failed = array();
+		for ( $i = 0; $i < $zip->numFiles; $i++ ) {
+			$name = str_replace( '\\', '/', (string) $zip->getNameIndex( $i ) );
+			if ( '' === $name || '/' === substr( $name, -1 ) || 0 === strpos( $name, '/' ) || false !== strpos( $name, '..' ) ) {
+				continue; // پوشه یا مسیر ناامن.
+			}
+			$dest = $to . $name;
+			wp_mkdir_p( dirname( $dest ) );
+			$in = $zip->getStream( $name );
+			if ( ! $in ) {
+				$failed[] = $name;
+				continue;
+			}
+			$out = fopen( $dest, 'wb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+			if ( ! $out ) {
+				fclose( $in ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+				$failed[] = $name;
+				continue;
+			}
+			stream_copy_to_stream( $in, $out );
+			fclose( $in ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+			fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+		}
+		$zip->close();
+		if ( $failed ) {
+			return new WP_Error( 'sa_zip_partial', 'بخشی از فایل‌های ZIP باز نشد: ' . implode( ', ', array_slice( $failed, 0, 3 ) ) );
+		}
+		return true;
+	}
+	require_once ABSPATH . 'wp-admin/includes/class-pclzip.php';
+	if ( class_exists( 'PclZip' ) ) {
+		$pcl = new PclZip( $zip_path );
+		$res = $pcl->extract( PCLZIP_OPT_PATH, $to );
+		if ( 0 === $res ) {
+			return new WP_Error( 'sa_zip_pclzip', 'بازکردن ZIP با PclZip ممکن نشد: ' . $pcl->errorInfo( true ) );
+		}
+		return true;
+	}
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	return unzip_file( $zip_path, $to );
+}
+
+/**
  * پردازش فایل‌های ZIP بارگذاری‌شده (تکی یا گروهی) و بازگرداندن نتیجهٔ هر ZIP.
  *
  * @param array  $files  آرایهٔ $_FILES (چندفایلی).
@@ -676,7 +743,7 @@ function sa_county_zip_process_files( $files, $status ) {
 			$results[] = $row;
 			continue;
 		}
-		$unzip = unzip_file( (string) $uploaded['file'], $tmp );
+		$unzip = sa_county_zip_extract( (string) $uploaded['file'], $tmp );
 		@unlink( $uploaded['file'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
 		if ( is_wp_error( $unzip ) ) {
 			$row['messages'][] = 'بازکردن ZIP ممکن نشد: ' . $unzip->get_error_message();
