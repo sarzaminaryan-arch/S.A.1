@@ -184,14 +184,18 @@ def render_modern(page: Page, title: str, blocks) -> None:
     verified paragraph is not passed in — no empty heading is ever written.
     """
     page.h2(title)
-    for head, paragraphs in blocks:
-        if not paragraphs:
+    for block in blocks:
+        head, paragraphs = block[0], block[1]
+        bullets = block[2] if len(block) > 2 else None
+        if not paragraphs and not bullets:
             continue                      # never an empty heading over nothing
         if head:
             page.h3(head)
         for item in paragraphs:
             text, urls = (item, ()) if isinstance(item, str) else (item[0], item[1:])
             page.p(text, *urls)
+        if bullets:
+            page.ul(bullets)
 
 
 def render_food(page: Page, title: str, paragraphs, list_items=None) -> None:

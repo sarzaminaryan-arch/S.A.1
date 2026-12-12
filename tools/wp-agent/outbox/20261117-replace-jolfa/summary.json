@@ -2,14 +2,15 @@
  {
   "id": 105,
   "slug": "jolfa",
-  "words_after": 1099,
+  "words_after": 1797,
   "sections": [
    "intro",
    "map",
    "history",
    "people",
    "economy",
-   "stay"
+   "stay",
+   "modern"
   ],
   "ok": true,
   "fa_lint": []

@@ -237,9 +237,16 @@ def build(data: dict) -> tuple[str, dict, list[str]]:
             continue
         if key == "modern":
             # blocks: [{"h": "زیرساخت", "p": ["…", {"p": "…", "sources": [...]}]}]
-            blocks = [(b.get("h", ""), [resolve(r, sources, f"{data['slug']}.modern")
-                                        for r in b.get("p") or []])
-                      for b in data["modern"] if b.get("p")]
+            blocks = []
+            for b in data["modern"]:
+                if not (b.get("p") or b.get("ul")):
+                    continue
+                paras = [resolve(r, sources, f"{data['slug']}.modern")
+                         for r in b.get("p") or []]
+                bullets = [resolve(r, sources, f"{data['slug']}.modern")
+                           for r in b.get("ul") or []]
+                blocks.append((b.get("h", ""), paras, bullets) if bullets
+                              else (b.get("h", ""), paras))
             if not blocks:
                 continue
             t.section("modern", blocks)
