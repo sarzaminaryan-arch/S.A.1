@@ -86,7 +86,7 @@
 ### نوبت ۷ — نگارش از صفر (۱۴) — باقی‌ماندهٔ w30
 رستم `rostam` · آوج `avaj` · ارسنجان `arsanjan` · دنا `dena` · کوهرنگ `kuhrang` · خنج `khonj` · هامون `hamun` · سربیشه `sarbisheh` · زیرکوه `zirkuh` · ماهنشان `mahneshan` · نایین `nain` · رومشکان `rumeshkan` · میامی `meyami` · سروستان `sarvestan`
 
-### نوبت ۸ — نگارش از صفر (۱۱) — w31
+### نوبت ۸ — نگارش از صفر (۱۱) — w31 — ✅ تحویل شد (§۶.۹)
 خوشاب `khoshab` · جاجرم `jajarm` · ایجرود `ejrud` · کمیجان `komijan` · فریدونشهر `fereydunshahr` · سرایان `sarayan` · خوانسار `khansar` · خداآفرین `khoda-afarin` · بجستان `bajestan` · چاراویماق `charoymaq` · پاسارگاد `pasargad`
 
 ### نوبت ۹ — نگارش از صفر (۱۴) — w32
@@ -136,6 +136,31 @@
 - **نتیجه:** هر ۱۴ سبز (BAD: 0)، ۱٬۰۰۲–۱٬۰۱۴ واژه؛ بدون placeholder ممنوع افزونه؛ لینک استان دقیقاً ۱؛ h2 ساده (`wp:heading -->`) و ۴ H3 مدرن اجباری مطابق کورپوس.
 - **زیپ‌های تکی:** `deliverables/county-import/batch7/<slug>.zip` (article.json + content.html + filter-report.md؛ همان‌ها در `tools/wp-agent/out/b7/`).
 - **زیپ ترکیبی:** `batch7-counties.zip` (۸۴ KB، ۱۴ فایل) — Drive **`1SMU9t_ErNIk00WJAX4chtphMgzOz6qvD`** (در پوشهٔ درون‌ریزی `1Ik3x0MCOzI8SkrXAmEngmBgfOsPWM0zg`).
+
+### ۶.۹ نوبت ۸ — ۲۰۲۶-۱۲-۱۳
+
+**نوبت ۸ تحویل شد (۲۰۲۶-۱۲-۱۳)** — ۱۱ شهرستان، [batch8-counties.zip](https://drive.google.com/file/d/1fOwbcQ_nn0_WiS7gZ5LndZVdCHE2cQip/view) و ۱۱ زیپ تکی در import-ready. آزمون PHP: ۱۱/۱۱؛ شنگل و امضای مشترک با نوبت‌های ۱–۷ و درون ۸: صفر. انتشار انجام نشد.
+
+- حجم فایل ترکیبی ۸۱٬۸۲۶ بایت؛ MD5: `4c056c750ee474b779588a937d8ad3fa`؛ هر ۱۲ checksum پاسخ درایو با نسخه محلی برابر بود. برای افزونه مخزن، ZIP بیرونی را باز و ۱۱ زیپ داخلی را انتخاب کنید.
+- ۲۸ کلید متا پیش از نرمال‌سازی، سه منبع در حداقل دو دامنه، پنج پرسش، پنج فیلد سئو و یک پیوند نسبی استان برای هر مقاله. قیدهای عددی در `filter-report.md` هر زیپ است. بررسی محلی با انتشار یا سنجش رضایت مردم فرق دارد.
+- **بازتولید:** هفت فایل اصلی `batch1-counties.zip` تا `batch7-counties.zip` را از پوشه تحویل به `google_drive/` در ریشه بگیرید. از ریشه `python3 tools/wp-agent/build_batch8.py` سپس `python3 tools/wp-agent/run_shingle8.py` و `php tools/wp-agent/verify_batch8.php` (PHP با zip و mbstring). منبع متن `tools/wp-agent/batch8/*.mdx`، داده و مأخذ `batch8_data.py` و `batch8_geo.py`، خروجی `deliverables/county-import/batch8/` است. بایگانی‌ها وارد Git نمی‌شوند.
+- ماژول مشترک `build_batch1.py` از روی HTML تحویلی بازسازی شد؛ HTML هر ۱۴ خروجی نوبت ۷ با اصل یکسان بود. بررسی جدید دامنه‌ها سخت‌گیرتر است. مبنای ضدتکرار نسخه‌های واقعی تحویل است، نه ساخت مجدد.
+
+| شهرستان | بسته | واژه بدون تیتر | شناسه درایو |
+|---|---|---:|---|
+| خوشاب | `khoshab.zip` | 1346 | `1oBgzwz2KQe5DXFDp_wTIh4x2o05hnefp` |
+| جاجرم | `jajarm.zip` | 1372 | `1_srnQKjt8PACIYsCXdOgxdhQQ7zpU4Hb` |
+| ایجرود | `ejrud.zip` | 1327 | `1XfQS3sXW-6ZsQ8pECTPeqvZoYQ5wqOAE` |
+| کمیجان | `komijan.zip` | 1352 | `1P2SNXk0DQ6A_VZeVHYS3sdYFc-e6Mi0J` |
+| فریدونشهر | `fereydunshahr.zip` | 1312 | `1GT4mM7Lte6vvmFERBmhjwuSXWOlius-0` |
+| سرایان | `sarayan.zip` | 1338 | `1ejAF5mUcbJGpFH0D4mut716sKvElndll` |
+| خوانسار | `khansar.zip` | 1328 | `1JT43cfkyIW2ykjhQz7-F1q9U4Sgrnqlg` |
+| خداآفرین | `khoda-afarin.zip` | 1313 | `13FBiXliQcLQgShQCwlRtokTiLePgtseB` |
+| بجستان | `bajestan.zip` | 1334 | `15bJSPDb44idc0ABpwgnwdjaaMuRMF-GI` |
+| چاراویماق | `charoymaq.zip` | 1310 | `1X08l8R96bOVTSWsk6Lkg7kt3EweX5eGD` |
+| پاسارگاد | `pasargad.zip` | 1357 | `1sLdy6knnGbe8Pbn8_e7ZuKJ9lKO22Com` |
+
+**بعدی: نوبت ۹ (w32) — ۱۴ شهرستان، سلطانیه تا باروق**؛ فهرست در `docs/live-site/county-import-sop-remaining-101.md`. مرجع ساخت و شناسه‌ها: `docs/live-site/county-import-delivery-process.md` §۶.۹. تعداد واقعی از روی آرشیوها: ۹۲ + ۱۱ = ۱۰۳ از ۱۳۵؛ ۳۲ باقی است.
 
 ## ۷) مبدأ داده
 

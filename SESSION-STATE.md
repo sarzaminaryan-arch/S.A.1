@@ -8,8 +8,11 @@
 
 ### 🔴 فعال — درون‌ریزی شهرستان‌ها (سازوکار v2، قانون تحویل زیپ)
 
-- **وضعیت نوبت‌ها (۲۰۲۶-۱۲-۱۲):** نوبت‌های ۱ تا ۷ **تحویل شده‌اند** (۱+۲+۳+۴+۵+۶+۷ = ۹۹ شهرستان). آخرین: نوبت ۷ (۱۴ شهر: rostam…sarvestan) — همه سبز (BAD: 0، ۱٬۰۰۲–۱٬۰۱۴ واژه)، شنگل ۶تایی ۰/۰؛ `batch7-counties.zip` = `1SMU9t_ErNIk00WJAX4chtphMgzOz6qvD` در پوشهٔ import-ready `1Ik3x0MCOzI8SkrXAmEngmBgfOsPWM0zg`. **نوبت بعدی: نوبت ۸ (۱۱ شهر: khoshab, jajarm, ejrud, komijan, fereydunshahr, sarayan, khansar, khoda-afarin, bajestan, charoymaq, pasargad)**.
-- **🎯 دستور مالک برای نشست بعد:** «ادامه به همین روش، به همین ترتیب، با همین کارکرد» — نشست بعد نوبت ۸ را **مو به مو** طبق `docs/live-site/county-import-runbook-batch8.md` اجرا می‌کند (همان مسیر نوبت ۷: recon → پژوهش → batch8_data*.py → build_batch8.py → EXTRA8 → حلقهٔ سبز → شنگل ۰/۰ → چک بن‌ها → بسته‌بندی/آپلود → ثبت اسناد → کامیت/گزارش؛ جدول REG_POP یازده شهر از قبل در برگه آماده است).
+**نوبت ۸ تحویل شد (۲۰۲۶-۱۲-۱۳)** — ۱۱ شهرستان، [batch8-counties.zip](https://drive.google.com/file/d/1fOwbcQ_nn0_WiS7gZ5LndZVdCHE2cQip/view) و ۱۱ زیپ تکی در import-ready. آزمون PHP: ۱۱/۱۱؛ شنگل و امضای مشترک با نوبت‌های ۱–۷ و درون ۸: صفر. انتشار انجام نشد.
+
+**بعدی: نوبت ۹ (w32) — ۱۴ شهرستان، سلطانیه تا باروق**؛ فهرست در `docs/live-site/county-import-sop-remaining-101.md`. مرجع ساخت و شناسه‌ها: `docs/live-site/county-import-delivery-process.md` §۶.۹. تعداد واقعی از روی آرشیوها: ۹۲ + ۱۱ = ۱۰۳ از ۱۳۵؛ ۳۲ باقی است.
+
+#### سوابق قدیمی تحویل (نه صف فعلی)
 
 - **مالک:** «نوبت بعدی رو انجام بده.» نوبت ۳ (۱۲ شهرستان بازسازی ساختاری: minudasht…khatam) **تحویل شد** — `batch3-counties.zip` (۱۲ زیپ کامل) در پوشهٔ import-ready `1Ik3x0MCOzI8SkrXAmEngmBgfOsPWM0zg` با شناسهٔ `1dHScCTSSrRBpnDN8jPgZ4qvSjLWd2ryi`. همه سبز (۱٬۲۷۱–۱٬۴۲۷ واژه)؛ شنگل ۵تایی بدنه در همهٔ جهات: صفر (مقابل corpus نوبت ۱+۲ و درون خود نوبت ۳).
 - **ابزار:** `tools/wp-agent/batch3_data.py` (PROVINCE/K3/DATA/REPL/MODERN_FIX) + `tools/wp-agent/batch3_fix.py` (FINAL3) + `tools/wp-agent/build_batch3.py` (موتور نوبت ۳ — خروجی هر شهرستان = `<slug>.zip` با article.json/content.html/filter-report.md، اسکیمای دقیق نوبت ۲: schema/registry_slug/post_type/excerpt/meta۲۸کلیدی/seo/sources/faq). موتورهای قبلی: `build_batch1.py` + `build_batch2.py`.

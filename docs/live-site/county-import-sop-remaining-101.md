@@ -89,10 +89,10 @@
 ### نوبت ۷ — نگارش از صفر (۱۴) — ✅ **تحویل شد ۲۰/۹/۱۴۰۵** (`1SMU9t_ErNIk00WJAX4chtphMgzOz6qvD`؛ شنگل ۰/۰)
 رستم `rostam` · آوج `avaj` · ارسنجان `arsanjan` · دنا `dena` · کوهرنگ `kuhrang` · خنج `khonj` · هامون `hamun` · سربیشه `sarbisheh` · زیرکوه `zirkuh` · ماهنشان `mahneshan` · نایین `nain` · رومشکان `rumeshkan` · میامی `meyami` · سروستان `sarvestan`
 
-### نوبت ۸ — نگارش از صفر (۱۱) — 🎯 **نوبت بعد؛ اجرای مو به مو: `docs/live-site/county-import-runbook-batch8.md`**
+### نوبت ۸ — نگارش از صفر (۱۱) — ✅ تحویل شد ۲۰۲۶-۱۲-۱۳ (`1fOwbcQ_nn0_WiS7gZ5LndZVdCHE2cQip`؛ §۶.۹ سند تحویل)
 خوشاب `khoshab` · جاجرم `jajarm` · ایجرود `ejrud` · کمیجان `komijan` · فریدونشهر `fereydunshahr` · سرایان `sarayan` · خوانسار `khansar` · خداآفرین `khoda-afarin` · بجستان `bajestan` · چاراویماق `charoymaq` · پاسارگاد `pasargad`
 
-### نوبت ۹ — نگارش از صفر (۱۴)
+### نوبت ۹ — نگارش از صفر (۱۴) — 🎯 بعدی؛ الگوی واقعی اجرا: سند تحویل §۶.۹
 سلطانیه `soltaniyeh` · بن `ben` · خوسف `khusf` · گرمه `garmeh` · تفرش `tafresh` · کوثر `givi` · داورزن `davarzan` · ملکشاهی `malekshahi` · خور و بیابانک `khur-biabanak` · طالقان `taleghan` · آشتیان `ashtian` · سرخه `sorkheh` · آرادان `aradan` · باروق `baruq`
 
 ### نوبت ۱۰ — نگارش از صفر (۱۵)

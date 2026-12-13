@@ -1,7 +1,10 @@
-# 🎯 نشست بعد = نوبت ۸ مو به مو — «برگهٔ روش» آماده است (دستور مالک ۱۴۰۵/۰۹/۲۱)
+# نوبت ۸ — ۲۰۲۶-۱۲-۱۳
 
-- **دستور مالک:** «ادامه به همین روش، به همین ترتیب، با همین کارکرد؛ مو به مو برای نشست بعد بگو چکار کنه.» → اجرا: **نوبت ۸ (۱۱ شهر: khoshab, jajarm, ejrud, komijan, fereydunshahr, sarayan, khansar, khoda-afarin, bajestan, charoymaq, pasargad)** دقیقاً طبق `docs/live-site/county-import-runbook-batch8.md` (گام ۱ تا ۱۲ + جدول دام‌ها) — همان مسیر نوبت ۷.
-- **آمادهٔ از قبل:** جدول REG_POP (۱۱/۱۱ از master-catalog) در گام ۱ برگه ثبت شد؛ توجه: `east-azerbaijan` باید به `PROV_FA` در build_batch8 اضافه شود. همهٔ دام‌های اثبات‌شده (strip_h، occurrence-order، بلندترها اول، کف واژه، ...) در §۱۲ برگه است.
+**نوبت ۸ تحویل شد (۲۰۲۶-۱۲-۱۳)** — ۱۱ شهرستان، [batch8-counties.zip](https://drive.google.com/file/d/1fOwbcQ_nn0_WiS7gZ5LndZVdCHE2cQip/view) و ۱۱ زیپ تکی در import-ready. آزمون PHP: ۱۱/۱۱؛ شنگل و امضای مشترک با نوبت‌های ۱–۷ و درون ۸: صفر. انتشار انجام نشد.
+
+**بعدی: نوبت ۹ (w32) — ۱۴ شهرستان، سلطانیه تا باروق**؛ فهرست در `docs/live-site/county-import-sop-remaining-101.md`. مرجع ساخت و شناسه‌ها: `docs/live-site/county-import-delivery-process.md` §۶.۹. تعداد واقعی از روی آرشیوها: ۹۲ + ۱۱ = ۱۰۳ از ۱۳۵؛ ۳۲ باقی است.
+
+برای نوبت ۹ هر هشت ZIP مرجع را از درایو بگیر. شنگل را با ۱۰۳ متن واقعی بسنج. علاوه بر شمارش فاصله‌ای، کف بخشی PHP و مجموع ۱۲۵۰ بدون modern را کنترل کن.
 
 ---
 
