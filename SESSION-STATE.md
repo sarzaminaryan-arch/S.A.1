@@ -8,9 +8,9 @@
 
 ### 🔴 فعال — درون‌ریزی شهرستان‌ها (سازوکار v2، قانون تحویل زیپ)
 
-**نوبت ۸ تحویل شد (۲۰۲۶-۱۲-۱۳)** — ۱۱ شهرستان، [batch8-counties.zip](https://drive.google.com/file/d/1fOwbcQ_nn0_WiS7gZ5LndZVdCHE2cQip/view) و ۱۱ زیپ تکی در import-ready. آزمون PHP: ۱۱/۱۱؛ شنگل و امضای مشترک با نوبت‌های ۱–۷ و درون ۸: صفر. انتشار انجام نشد.
+**نوبت ۹ تحویل شد (۲۰۲۶-۱۲-۱۳)** — [batch9-counties.zip](https://drive.google.com/file/d/1tCXx7RXm6HEaeGCxy4-bJ4hMZ3OJ_8te/view) و ۱۴ زیپ تکی در import-ready، تطبیق MD5 هر ۱۵ فایل. PHP: ۱۴/۱۴، شنگل شش‌تایی و امضا درون نوبت و نسبت به ۱۰۳ متن پیشین: صفر. بدون انتشار در سایت.
 
-**بعدی: نوبت ۹ (w32) — ۱۴ شهرستان، سلطانیه تا باروق**؛ فهرست در `docs/live-site/county-import-sop-remaining-101.md`. مرجع ساخت و شناسه‌ها: `docs/live-site/county-import-delivery-process.md` §۶.۹. تعداد واقعی از روی آرشیوها: ۹۲ + ۱۱ = ۱۰۳ از ۱۳۵؛ ۳۲ باقی است.
+**بعدی: نوبت ۱۰ — ۱۵ شهرستان، ورزنه تا بیضا**؛ فهرست در `docs/live-site/county-import-sop-remaining-101.md` و شناسه‌های نوبت ۹ در `docs/live-site/county-import-delivery-process.md` §۶.۱۰. از ۱۳۵ شهرستان، ۱۱۷ تحویل و ۱۸ باقی مانده است.
 
 #### سوابق قدیمی تحویل (نه صف فعلی)
 

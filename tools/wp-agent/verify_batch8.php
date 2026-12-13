@@ -1,5 +1,5 @@
 <?php
-/** CLI: test actual B8 packages with the theme's source policy and importer, no WP writes. */
+/** CLI: test actual B8/B9 packages with the theme's source policy and importer, no WP writes. */
 if ( PHP_SAPI !== 'cli' ) {
     exit;
 }
@@ -14,14 +14,20 @@ $root = dirname( __DIR__, 2 );
 require_once $root . '/wp-content/themes/sarzaminaryan-child/inc/template-tags.php';
 require_once $root . '/wp-content/themes/sarzaminaryan-child/inc/county-import.php';
 
-$dir = $root . '/deliverables/county-import/batch8/';
+$batch = $argv[1] ?? '8';
+$counts = array( '8' => 11, '9' => 14 );
+if ( ! isset( $counts[ $batch ] ) ) {
+    throw new RuntimeException( 'Choose batch 8 or 9' );
+}
+$count = $counts[ $batch ];
+$dir = $root . "/deliverables/county-import/batch{$batch}/";
 $outer = new ZipArchive();
-if ( true !== $outer->open( $dir . 'batch8-counties.zip' ) || 11 !== $outer->numFiles ) {
-    throw new RuntimeException( 'Expected 11 nested county ZIPs' );
+if ( true !== $outer->open( $dir . "batch{$batch}-counties.zip" ) || $count !== $outer->numFiles ) {
+    throw new RuntimeException( "Expected $count nested county ZIPs" );
 }
 $seen = array();
 $bad = 0;
-for ( $i = 0; $i < 11; $i++ ) {
+for ( $i = 0; $i < $count; $i++ ) {
     $file = $outer->getNameIndex( $i );
     if ( ! preg_match( '/^[a-z-]+\.zip$/D', $file ) || isset( $seen[ $file ] ) ||
          file_get_contents( $dir . $file ) !== $outer->getFromIndex( $i ) ) {

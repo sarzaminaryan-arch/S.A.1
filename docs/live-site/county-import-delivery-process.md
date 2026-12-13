@@ -160,7 +160,32 @@
 | چاراویماق | `charoymaq.zip` | 1310 | `1X08l8R96bOVTSWsk6Lkg7kt3EweX5eGD` |
 | پاسارگاد | `pasargad.zip` | 1357 | `1sLdy6knnGbe8Pbn8_e7ZuKJ9lKO22Com` |
 
-**بعدی: نوبت ۹ (w32) — ۱۴ شهرستان، سلطانیه تا باروق**؛ فهرست در `docs/live-site/county-import-sop-remaining-101.md`. مرجع ساخت و شناسه‌ها: `docs/live-site/county-import-delivery-process.md` §۶.۹. تعداد واقعی از روی آرشیوها: ۹۲ + ۱۱ = ۱۰۳ از ۱۳۵؛ ۳۲ باقی است.
+### ۶.۱۰ نوبت ۹ (w32) — ۲۰۲۶-۱۲-۱۳
+
+**نوبت ۹ تحویل شد (۲۰۲۶-۱۲-۱۳)** — [batch9-counties.zip](https://drive.google.com/file/d/1tCXx7RXm6HEaeGCxy4-bJ4hMZ3OJ_8te/view) و ۱۴ زیپ تکی در import-ready، تطبیق MD5 هر ۱۵ فایل. PHP: ۱۴/۱۴، شنگل شش‌تایی و امضا درون نوبت و نسبت به ۱۰۳ متن پیشین: صفر. بدون انتشار در سایت.
+
+- تجمیعی ۱۰۱٬۳۸۲ بایت؛ MD5 `892f81c5ffb28cc2a848a1ec01aa83d5`. سه گروه پنج‌تایی. هر تکی: ۲۸ متای خام، ۵ FAQ، ۵ فیلد SEO، ۳ منبع، ۱ پیوند استان. مجموع بدنه ۱۸٬۴۱۰ واژه بدون تیتر.
+- بازتولید از ریشه با `google_drive/batch{1..8}-counties.zip`: ابتدا `python tools/wp-agent/build_batch9.py` سپس `python tools/wp-agent/run_shingle8.py 9` و `php tools/wp-agent/verify_batch8.php 9` (اینجا php-wasm-cli با ZipArchive). پیش‌فرض دو ابزار آخر ۸ است؛ بازسازی ۸ همان MD5 قبلی را داد.
+- مراجع پژوهشی تکمیلی فقط در `batch9_data.py`، نه در فهرست عمومی. مختصات تقریبی مراکز؛ از جمله خور که کلید مستقیم نداشت. جمعیت خالی باروق با مجموع ۱۵۸۰۰ و ۶۵۸۵ در مرز کنونی (بخش سابق میاندوآب در ۱۳۹۵) جایگزین شد، نه آمار مستقل شهرستان در آن زمان؛ قید در متن، FAQ و گزارش. کاتالوگ تغییر نکرد. اختلاف آمار پروژه لاسجرد در گزارش سرخه ثبت شد.
+
+| شهرستان | فایل | واژه بدنه | Drive ID |
+|---|---|---:|---|
+| سلطانیه | `soltaniyeh.zip` | 1345 | `1p4n-deM3UmXZlbB5GghNIbh7LQxlJeF8` |
+| بن | `ben.zip` | 1319 | `1ur6EEz7JwFFbcTS32LaTZ9h2wi0QELFZ` |
+| خوسف | `khusf.zip` | 1305 | `10TXKb57Lx760XJ-emkKHsZvMbL7ICGH5` |
+| گرمه | `garmeh.zip` | 1303 | `11Pw3HNXp6x1hCXZIQfNE_4vkaK422wVR` |
+| تفرش | `tafresh.zip` | 1327 | `1uuJe2RAKafNDYowxvpqLyUbGDOoygci6` |
+| کوثر | `givi.zip` | 1320 | `1QMHQCaD3mHr-c-m30ku5JLKZq9ryJnog` |
+| داورزن | `davarzan.zip` | 1292 | `1qheZiggd9r5gEt1iz8k3amJrxZFQEoOg` |
+| ملکشاهی | `malekshahi.zip` | 1297 | `1LsOuRwV4SmH8zwX7AqIPPVpuQo5_M8cL` |
+| خور و بیابانک | `khur-biabanak.zip` | 1321 | `10c052QcA9XOBBFAn1TotX9owmXamctiJ` |
+| طالقان | `taleghan.zip` | 1305 | `1PI0E_jnjT8GZ-L0OqdY3TnCSeF7WXcjf` |
+| آشتیان | `ashtian.zip` | 1311 | `1IQmbyiA-Ogu6jKj4bncQBzZlXSMuw8TE` |
+| سرخه | `sorkheh.zip` | 1303 | `1_gH4uYZAra4dBIjrESI0JQTN2YAtsrYY` |
+| آرادان | `aradan.zip` | 1324 | `1B5BssbuS4IlIvab80OXATw_9KQdK4e-L` |
+| باروق | `baruq.zip` | 1338 | `1xlNM_VN6rsfe_z_Kf0X85zbFZqy7fIVq` |
+
+**بعدی: نوبت ۱۰ — ۱۵ شهرستان، ورزنه تا بیضا**؛ فهرست در `docs/live-site/county-import-sop-remaining-101.md` و شناسه‌های نوبت ۹ در `docs/live-site/county-import-delivery-process.md` §۶.۱۰. از ۱۳۵ شهرستان، ۱۱۷ تحویل و ۱۸ باقی مانده است.
 
 ## ۷) مبدأ داده
 

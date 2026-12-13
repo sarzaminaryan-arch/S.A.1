@@ -399,7 +399,39 @@ def load(slug):
     name = CATALOG[slug]["name"]
     prov, code = PROVINCE[slug]
     lat, lng = CENTERS.get(slug, COORDS[name])
-    raw = (HERE / "batch8" / f"{slug}.mdx").read_text(encoding="utf8").strip()
+    return read_county(
+        8,
+        slug,
+        name,
+        prov,
+        code,
+        lat,
+        lng,
+        CARDS[slug],
+        GEO[slug][:6],
+        DESCRIPTIONS[slug],
+        REG_POP[slug],
+        QUESTIONS[slug],
+        SOURCES[slug],
+    )
+
+
+def read_county(
+    batch,
+    slug,
+    name,
+    prov,
+    code,
+    lat,
+    lng,
+    card,
+    numbers,
+    description,
+    population,
+    specific,
+    sources,
+):
+    raw = (HERE / f"batch{batch}" / f"{slug}.mdx").read_text(encoding="utf8").strip()
     title, *body = re.split(r"^## (\w+)\n", raw, flags=re.MULTILINE)
     tagline = title.removeprefix("# ").strip()
     if not tagline.startswith(name + "؛") or body[::2] != [
@@ -420,7 +452,7 @@ def load(slug):
         label, f'<a href="/province/{code}/">{label}</a>', 1
     )
     center, climate, season, lang, job, old, nature, other, project, issue, need = (
-        CARDS[slug].split("|")
+        card.split("|")
     )
     meta = {
         "center": center,
@@ -440,7 +472,7 @@ def load(slug):
         "distance_center",
         "elevation",
     )
-    meta.update(zip(numeric, GEO[slug][:6], strict=True))
+    meta.update(zip(numeric, numbers, strict=True))
     modern = dict(
         zip(
             ("infra", "promises_txt", "problems_txt", "needs_txt"),
@@ -451,14 +483,14 @@ def load(slug):
         problems=issue,
         needs=need,
     )
-    desc = DESCRIPTIONS[slug]
-    pop = f"{REG_POP[slug]:,}".translate(str.maketrans("0123456789,", "۰۱۲۳۴۵۶۷۸۹٬"))
+    desc = description
+    pop = f"{population:,}".translate(str.maketrans("0123456789,", "۰۱۲۳۴۵۶۷۸۹٬"))
     questions = [
         (
             f"مرکز شهرستان {name} کجاست؟",
             f"شهر {center} در استان {prov} مرکز شهرستان است.",
         ),
-        *QUESTIONS[slug],
+        *specific,
         (
             f"جمعیت {name} در سال ۱۳۹۵ چقدر بود؟",
             f"جمعیت شهرستان در آن سرشماری {pop} نفر بود.",
@@ -479,7 +511,7 @@ def load(slug):
             "og_description": raw.split("## intro\n")[1].split(". ")[0] + ".",
         },
         faq=[{"q": q, "a": a} for q, a in questions],
-        sources=SOURCES[slug],
+        sources=sources,
     )
     return data
 

@@ -17,26 +17,30 @@ def strip_h(html):
     )
 
 
-def corpus():
+COUNTS = (16, 6, 12, 11, 19, 14, 14, 11, 14)
+
+
+def corpus(batch=8):
+    counts = COUNTS[: batch - 1]
     docs = {}
-    for i, count in enumerate([16, 6, 12, 11, 19, 14, 14], 1):
+    for i, count in enumerate(counts, 1):
         with ZipFile(ROOT / "google_drive" / f"batch{i}-counties.zip") as archive:
             members = archive.namelist()
-            if len(set(members)) != count:
+            if len(members) != count or len(set(members)) != count:
                 raise ValueError(archive.filename)
             for member in members:
                 with ZipFile(io.BytesIO(archive.read(member))) as z:
                     docs[f"b{i}/{Path(member).stem}"] = z.read("content.html").decode()
-    if len(docs) != 92:
+    if len(docs) != sum(counts):
         raise ValueError("incomplete comparison corpus")
     return docs
 
 
-def check(current):
-    if len(current) != 11:
-        raise ValueError("expected all eleven counties")
-    prior = corpus()
-    lines = [f"archives b1–b7: {len(prior)}; b8: {len(current)}"]
+def check(current, batch=8):
+    if len(current) != COUNTS[batch - 1]:
+        raise ValueError(f"incomplete batch {batch}")
+    prior = corpus(batch)
+    lines = [f"archives b1–b{batch - 1}: {len(prior)}; b{batch}: {len(current)}"]
     total = 0
     for label, tokens in [("six", lambda s: ngrams(s, 6)), ("signatures", runs)]:
         index = {}
@@ -50,19 +54,22 @@ def check(current):
         }
         total += len(hits)
         lines.append(
-            f"{label}: involving-b8={len(hits)}, internal={sum(len(o.intersection(current)) > 1 for o in hits.values())}, cross={sum(bool(o.intersection(prior)) for o in hits.values())}"
+            f"{label}: involving-b{batch}={len(hits)}, internal={sum(len(o.intersection(current)) > 1 for o in hits.values())}, cross={sum(bool(o.intersection(prior)) for o in hits.values())}"
         )
         lines.extend(f"{sorted(hits[g])}: {g}" for g in sorted(hits))
     report = "\n".join(lines) + "\n"
     print(report)
     (HERE / "out").mkdir(exist_ok=True)
-    (HERE / "out/b8-shingle.txt").write_text(report, encoding="utf8")
+    (HERE / f"out/b{batch}-shingle.txt").write_text(report, encoding="utf8")
     return total
 
 
 if __name__ == "__main__":
+    import sys
+
+    batch = int(sys.argv[1]) if len(sys.argv) > 1 else 8
     current = {}
-    for path in (HERE / "out/b8").glob("*.zip"):
+    for path in (HERE / f"out/b{batch}").glob("*.zip"):
         with ZipFile(path) as z:
             current[path.stem] = z.read("content.html").decode()
-    raise SystemExit(bool(check(current)))
+    raise SystemExit(bool(check(current, batch)))

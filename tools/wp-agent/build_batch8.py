@@ -19,8 +19,6 @@ from build_batch1 import (
 )
 from run_shingle8 import check, strip_h
 
-OUT = HERE / "out/b8"
-DEST = ROOT / "deliverables/county-import/batch8"
 TITLES = {
     "map": "شهرستان {n} کجاست؟ موقعیت، جغرافیا و همسایه‌ها",
     "history": "تاریخچه، پیشینه و میراث تاریخی {n}",
@@ -42,10 +40,19 @@ def archive(files):
 
 
 def build(slug):
-    d = load(slug)
+    return render(
+        slug,
+        load(slug),
+        PROVINCE[slug][1],
+        REG_POP[slug],
+        GEO[slug][6],
+        slug in CENTERS,
+    )
+
+
+def render(slug, d, code, population, note, city_point, population_note=None):
     name, m = d["name"], d["modern"]
     lat, lng = d["lat"], d["lng"]
-    code = PROVINCE[slug][1]
     blocks = [section("intro", d["tagline"], para_blocks(d["intro"]))]
     for key, title in TITLES.items():
         if key == "modern":
@@ -65,7 +72,7 @@ def build(slug):
         meta["sa_city_elevation"] = meta.pop("sa_cty_elevation")
     meta.update(
         sa_city_slug=slug,
-        sa_cty_population=REG_POP[slug],
+        sa_cty_population=population,
         sa_cty_census_year=1395,
         lat=lat,
         lng=lng,
@@ -130,11 +137,12 @@ def build(slug):
     report += [
         "",
         "## قیدها",
-        f"- جمعیت {REG_POP[slug]} از master-catalog برای ۱۳۹۵ است، نه برآورد امروز.",
+        population_note
+        or f"- جمعیت {population} از master-catalog برای ۱۳۹۵ است، نه برآورد امروز.",
         "- نقطه تقریبی مرکز شهرستان است، نه جاذبه."
-        if slug in CENTERS
+        if city_point
         else "- مختصات از region-facts.php برای نمایش کلی شهرستان است، نه ورودی جاذبه.",
-        "- " + GEO[slug][6],
+        "- " + note,
         "- فاصله، ارتفاع و تقسیمات فقط در صورت وجود پشتوانه درج شده‌اند. اعداد مسیر تقریبی‌اند.",
         "- وضعیت طرح‌ها تا تاریخ خبر است؛ نشانه اجرا به معنی نظرسنجی رضایت نیست.",
         "- شمارش اول با فاصله است؛ کف‌های بخشی از الگوی حروف یونیکد افزونه استفاده می‌کنند.",
@@ -144,9 +152,13 @@ def build(slug):
 
 def main():
     articles = {slug: build(slug) for slug in SOURCES}
+    package(articles, 8)
+
+
+def package(articles, batch):
     bad = sum(bool(v[3]) for v in articles.values())
     print("BAD:", bad)
-    if check({slug: v[1] for slug, v in articles.items()}) or bad:
+    if check({slug: v[1] for slug, v in articles.items()}, batch) or bad:
         raise SystemExit(1)
     files = {
         slug + ".zip": archive(
@@ -158,11 +170,12 @@ def main():
         )
         for slug, (a, html, report, _) in articles.items()
     }
-    for path in (OUT, DEST):
+    dest = ROOT / f"deliverables/county-import/batch{batch}"
+    for path in (HERE / f"out/b{batch}", dest):
         path.mkdir(parents=True, exist_ok=True)
         for fn, data in files.items():
             (path / fn).write_bytes(data)
-    (DEST / "batch8-counties.zip").write_bytes(archive(files))
+    (dest / f"batch{batch}-counties.zip").write_bytes(archive(files))
 
 
 if __name__ == "__main__":
