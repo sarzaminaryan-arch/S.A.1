@@ -452,11 +452,11 @@ function sa_protect_photo_credit_captions( $content, &$protected ) {
 		$prefix .= 'X';
 	}
 	$result = preg_replace_callback(
-		'#<figcaption\b[^>]*>.*?</figcaption\s*>#isu',
+		'#<details class="sa-image-licenses">.*?</details>|<figcaption\b[^>]*>.*?</figcaption\s*>#isu',
 		static function ( $match ) use ( &$protected, $prefix ) {
 			$caption = $match[0];
-			if ( ! preg_match( '#class=["\']sa-photo-credit-latin["\']#i', $caption ) ||
-				 ! preg_match( '#<a\b[^>]*\brel=["\'][^"\']*\blicense\b[^"\']*["\']#i', $caption ) ) {
+			if ( false === strpos( $caption, 'class="sa-image-licenses"' ) && ( ! preg_match( '#class=["\']sa-photo-credit-latin["\']#i', $caption ) ||
+				 ! preg_match( '#<a\b[^>]*\brel=["\'][^"\']*\blicense\b[^"\']*["\']#i', $caption ) ) ) {
 				return $caption;
 			}
 			$key = '<!-- ' . $prefix . count( $protected ) . ' -->';
@@ -1761,3 +1761,22 @@ function sa_wrap_uncontained_content_tables( $content ) {
 }
 add_filter( 'the_content', 'sa_wrap_uncontained_content_tables', 15 );
 
+
+/** Clean up display labels in previously imported atlas sections, without changing stored articles. */
+function sa_atlas_reader_labels( $html ) {
+	if ( false === strpos( $html, '-atlas' ) || is_admin() ) {
+		return $html;
+	}
+	return preg_replace_callback(
+		'~<section\b[^>]*\bclass=["\']sa-[a-z0-9_-]+-atlas["\'][^>]*>.*?</section>~is',
+		static function ( $section ) {
+			return str_replace(
+				array( '&#128205;', '&#۱۲۸۲۰۵;', '&amp;#128205;', '&amp;#۱۲۸۲۰۵;', ' (PDF)' ),
+				array( '📍', '📍', '📍', '📍', '' ),
+				$section[0]
+			);
+		},
+		$html
+	);
+}
+add_filter( 'the_content', 'sa_atlas_reader_labels', 7 );

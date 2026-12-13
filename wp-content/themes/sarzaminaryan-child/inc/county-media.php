@@ -795,13 +795,12 @@ function sa_photo_strip( $city_id = 0 ) {
 	if ( ! $ids ) {
 		return;
 	}
+	$credits = array();
 	$track = '';
 	$shown = 0;
 	foreach ( $ids as $id ) {
-		$line      = trim( (string) get_post_meta( $id, '_sa_photo_highlight', true ) );
 		$tag       = trim( (string) get_post_meta( $id, '_sa_photo_tag', true ) );
 		$label     = sa_photo_overlay_label( $id );
-		$area      = sa_photo_area( $id );
 		$mime      = function_exists( 'get_post_mime_type' ) ? (string) get_post_mime_type( $id ) : '';
 		$bytes     = (int) get_post_meta( $id, '_sa_photo_bytes', true );
 		$size_name = ( 'image/webp' === $mime && ( 0 === $bytes || $bytes <= 102400 ) ) ? 'full' : 'sa-gallery-card';
@@ -815,7 +814,7 @@ function sa_photo_strip( $city_id = 0 ) {
 		$track   .= '<div class="sa-slider__slide sa-strip__slide">';
 		$track   .= '<article class="sa-strip__tile">';
 		$track   .= '<div class="sa-strip__frame"'
-			. ( '' !== $full_url ? ' data-sa-zoom="' . esc_url( $full_url ) . '" data-sa-title="' . esc_attr( $label ) . '" data-sa-note="' . esc_attr( $line ) . '" data-sa-author="' . esc_attr( $credit['author'] ) . '" tabindex="0" role="button" aria-label="' . esc_attr( 'بزرگ‌نمایی تصویر ' . ( '' !== $label ? $label : get_the_title( $city_id ) ) ) . '"' : '' )
+			. ( '' !== $full_url ? ' data-sa-zoom="' . esc_url( $full_url ) . '" data-sa-title="' . esc_attr( $label ) . '" data-sa-author="' . esc_attr( $credit['author'] ) . '" tabindex="0" role="button" aria-label="' . esc_attr( 'بزرگ‌نمایی تصویر ' . ( '' !== $label ? $label : get_the_title( $city_id ) ) ) . '"' : '' )
 			. '>';
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ساخته‌شده با توابع escape داخلی.
 		$track .= $frame;
@@ -823,16 +822,11 @@ function sa_photo_strip( $city_id = 0 ) {
 			$track .= '<span class="sa-strip__tag">' . esc_html( $tag ) . '</span>';
 		}
 		$track .= '</div>';
-		$track .= '<div class="sa-strip__highlight">';
-		if ( '' !== $line ) {
-			$track .= '<p class="sa-strip__line">' . esc_html( $line ) . '</p>';
+		$track .= '</article></div>';
+		$credit_line = sa_photo_credit_line( $id, 'sa-strip__credit' );
+		if ( $credit_line ) {
+			$credits[] = '<li>' . esc_html( $label ) . $credit_line . '</li>';
 		}
-		if ( '' !== $area && false === strpos( $label, $area ) ) {
-			$track .= '<p class="sa-strip__area">' . esc_html( $area ) . '</p>';
-		}
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ساخته‌شده با توابع escape داخلی.
-		$track .= sa_photo_credit_line( $id, 'sa-strip__credit' );
-		$track .= '</div></article></div>';
 	}
 	if ( ! $shown ) {
 		return;
@@ -850,6 +844,9 @@ function sa_photo_strip( $city_id = 0 ) {
 		<?php
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ترک با توابع escape داخلی ساخته شده.
 		echo sa_photo_slider( $track, 'گالری تصاویر ' . $title_txt );
+		if ( $credits ) {
+			echo '<details><summary>منابع تصاویر</summary><ol>' . wp_kses_post( implode( '', $credits ) ) . '</ol></details>';
+		}
 		?>
 	</section>
 	<?php

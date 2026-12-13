@@ -1,6 +1,12 @@
 """Build the independent GeneratePress child without repackaging the legacy updater."""
 from pathlib import Path
 import hashlib
+import json
+
+if __package__:
+    from .delta import inventory
+else:
+    from delta import inventory
 import shutil
 import subprocess
 import tempfile
@@ -9,7 +15,7 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 THEMES = ROOT / 'wp-content/themes'
-VERSION = '2.46.3'
+VERSION = '2.46.10'
 
 
 def build(dest):
@@ -40,4 +46,11 @@ def build(dest):
 
 
 if __name__ == '__main__':
-    build(ROOT / 'deliverables' / f'sa-gp-child-{VERSION}.zip')
+    archive = ROOT / 'deliverables' / f'sa-gp-child-{VERSION}.zip'
+    build(archive)
+    baseline = HERE / 'baselines' / f'{VERSION}.json'
+    baseline.parent.mkdir(exist_ok=True)
+    result = inventory(archive)
+    if baseline.exists() and json.loads(baseline.read_text()) != result:
+        raise SystemExit('Existing release differs: bump the version instead of replacing the baseline.')
+    baseline.write_text(json.dumps(result, indent=2, sort_keys=True) + '\n')

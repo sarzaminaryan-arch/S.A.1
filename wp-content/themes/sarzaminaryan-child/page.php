@@ -40,8 +40,6 @@ if ( function_exists( 'sa_experience_is_form_request' ) && sa_experience_is_form
 		the_post();
 
 		$sa_page_id    = get_the_ID();
-		$sa_slug       = get_post_field( 'post_name', $sa_page_id );
-		$sa_code       = 'PGE-' . ( $sa_slug ? strtoupper( $sa_slug ) : $sa_page_id );
 		$sa_children   = get_pages(
 			array(
 				'child_of'    => $sa_page_id,
@@ -65,7 +63,6 @@ if ( function_exists( 'sa_experience_is_form_request' ) && sa_experience_is_form
 				<li aria-hidden="true">/</li>
 				<li aria-current="page" class="text-ink font-semibold"><?php echo esc_html( get_the_title() ); ?></li>
 			</ol>
-			<span class="font-mono text-[10px] text-slate-400 bg-canvas border border-line px-2 py-1 rounded-lg shrink-0 hidden sm:inline">SYS.ID // <?php echo esc_html( $sa_code ); ?></span>
 		</nav>
 
 		<header class="bg-surface rounded-3xl border border-line p-6 sm:p-8 lg:p-10 shadow-card space-y-3">
@@ -121,7 +118,6 @@ if ( function_exists( 'sa_experience_is_form_request' ) && sa_experience_is_form
 
 			<aside class="lg:col-span-4 space-y-5">
 				<div class="bg-petrol text-white rounded-3xl p-6 shadow-floating relative overflow-hidden grid-pattern space-y-4">
-					<span class="font-mono text-[10px] text-amber-200 bg-white/10 px-2.5 py-1 rounded-lg inline-block">SYS.ID // <?php echo esc_html( $sa_code ); ?></span>
 					<h2 class="text-lg font-extrabold leading-snug">جای این بخش، تجربهٔ شماست</h2>
 					<p class="text-xs text-white/80 leading-relaxed">
 						اگر اطلاعات این صفحه کهنه است یا تجربه‌ای برای افزودن دارید، آن را با تحریریه در میان بگذارید.

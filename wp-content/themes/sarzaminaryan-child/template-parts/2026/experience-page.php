@@ -47,7 +47,6 @@ if ( isset( $_GET['city'] ) ) { // phpcs:ignore WordPress.Security.NonceVerifica
 			<li aria-hidden="true">/</li>
 			<li aria-current="page" class="text-ink font-semibold">ثبت تجربه</li>
 		</ol>
-		<span class="font-mono text-[10px] text-slate-400 bg-canvas border border-line px-2 py-1 rounded-lg shrink-0 hidden sm:inline">FORM // EXPERIENCE</span>
 	</nav>
 
 	<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">

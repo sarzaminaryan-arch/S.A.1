@@ -551,6 +551,10 @@ function sa_citations_filter( $content ) {
 				return $m[3];
 			}
 			if ( function_exists( 'sa_is_google_source_url' ) && sa_is_google_source_url( $url ) ) {
+				// A Google Maps destination is a navigation control, not a citation.
+				if ( preg_match( '~^https://(?:www\.)?google\.com/maps/(?:search|dir)/\?api=1&(?:query|destination)=~i', $url ) ) {
+					return $m[0];
+				}
 				return $m[3];
 			}
 			$norm = function_exists( 'sa_normalize_source_url' ) ? sa_normalize_source_url( $url ) : strtolower( trim( $url ) );

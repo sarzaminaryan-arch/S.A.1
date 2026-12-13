@@ -122,7 +122,10 @@ foreach ( array( 'sa_2026_treasure_url', 'sa_2026_treasure_types', 'sa_2026_trea
 }
 
 $attraction = sa_design_file( 'single-attraction.php' );
-sa_design_assert( false !== strpos( $attraction, 'sa_2026_poi_code' ), 'attraction page prints the POI code' );
+foreach ( array( 'single-attraction.php', 'single-city.php', 'single-province.php', 'archive-attraction.php', 'archive-city.php', 'archive-province.php', 'search.php', 'page.php', 'template-parts/2026/guide-hub.php', 'template-parts/2026/experience-page.php', 'template-parts/county/section-identity.php', 'template-parts/entity/identity-attraction.php', 'template-parts/entity/province-identity.php' ) as $template ) {
+	$markup = sa_design_file( $template );
+	sa_design_assert( ! preg_match( '~SYS\.ID|sa_2026_poi_code|sa-cyber-grid__code|FORM // EXPERIENCE|\$sa_short\b~', $markup ), "no public registry badge: {$template}" );
+}
 sa_design_assert( false !== strpos( $attraction, 'گنجینه دیدنی‌های ایران' ), 'attraction breadcrumb uses the section name' );
 
 $nav = sa_design_file( 'inc/design-2026.php' );

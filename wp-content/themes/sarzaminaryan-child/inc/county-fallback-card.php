@@ -244,6 +244,5 @@ function sa_fallback_card_html( $post_id ) {
 	return '<figure class="sa-fallback-card">'
 		. '<img class="sa-fallback-card__img" src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '"'
 		. ' width="1200" height="630" loading="eager" fetchpriority="low" decoding="async" />'
-		. '<figcaption class="sa-fallback-card__caption">' . esc_html( 'تصویر موقت: برای این صفحه هنوز عکس ثبت نشده است.' ) . '</figcaption>'
 		. '</figure>';
 }

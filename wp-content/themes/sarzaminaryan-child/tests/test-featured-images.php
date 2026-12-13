@@ -279,7 +279,7 @@ $GLOBALS['t']['mods']['sa_show_featured_images'] = false;
 $figure = sa_attraction_featured_figure( 40 );
 sa_t_assert( false !== strpos( $figure, 'class="sa-attraction-cover"' ), 'the figure wraps the cover image' );
 sa_t_assert( false !== strpos( $figure, '<img' ), 'the figure prints the thumbnail' );
-sa_t_assert( false !== strpos( $figure, 'کارت تصویر شاخص آبشار بیشه' ), 'the figure carries the short caption' );
+sa_t_assert( false === strpos( $figure, '<figcaption' ), 'the cover never repeats alt as a caption' );
 sa_t_assert( '' === sa_attraction_featured_figure( 5 ), 'a non-attraction post never gets the figure' );
 $figure_no_caption = sa_attraction_featured_figure( 41 );
 sa_t_assert( false !== strpos( $figure_no_caption, '<img' ), 'an attraction without alt text still prints the image' );

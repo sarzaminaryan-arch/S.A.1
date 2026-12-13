@@ -16,7 +16,10 @@ function sa_gp_summary() {
 	<p>اتصال فقط از طریق پیوند است. به‌روزرسانی دستی با بستهٔ <bdi>sa-gp-child</bdi>، نه بستهٔ قدیمی.</p>
 	<p><a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=sarzaminaryan' ) ); ?>">مدیریت مقاله و سئو</a>
 	<?php if ( current_user_can( 'manage_options' ) ) : ?>
-		<a class="button button-primary" href="<?php echo esc_url( admin_url( 'admin.php?page=sa-article-zip' ) ); ?>">به‌روزرسانی با ZIP</a>
+		<a class="button button-primary" href="<?php echo esc_url( admin_url( 'admin.php?page=sa-article-zip' ) ); ?>">ورود مقاله با ZIP</a>
+		<?php if ( class_exists( 'SA_GP_Delta' ) && SA_GP_Delta::allowed() ) : ?>
+			<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=sa-gp-delta' ) ); ?>">به‌روزرسانی پوسته</a>
+		<?php endif; ?>
 	<?php endif; ?></p>
 	<?php
 }

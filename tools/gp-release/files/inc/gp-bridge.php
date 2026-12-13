@@ -111,3 +111,11 @@ function sa_gp_card_assets( $url, $original, $context ) {
     return esc_url( SA_CHILD_URI . 'assets/' ) . substr( $url, strlen( 'https://sarzaminaryan.ir/wp-content/themes/sarzaminaryan-child/assets/' ) );
 }
 add_filter( 'clean_url', 'sa_gp_card_assets', 10, 3 );
+
+require_once __DIR__ . '/visit-guide.php';
+require_once __DIR__ . '/visit-ratings.php';
+
+// No updater hooks, file checks or network calls on public requests.
+if ( is_admin() && ! wp_doing_ajax() ) {
+	require_once __DIR__ . '/gp-delta.php';
+}
