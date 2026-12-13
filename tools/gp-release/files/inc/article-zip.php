@@ -20,7 +20,7 @@ function sa_gp_read_zip( $path, &$budget, $nested = false ) {
 			$stat = $zip->statIndex( $i );
 			$name = $stat['name'] ?? '';
 			$batch = ! $nested && preg_match( '/^[a-zA-Z0-9_-]+\.zip$/D', $name );
-			sa_gp_require( ! isset( $files[ $name ] ) && ( $batch || in_array( $name, array( 'article.json', 'content.html', 'filter-report.md', 'filter-report.json' ), true ) ), 'فایل تکراری یا غیرمجاز: ' . $name );
+			sa_gp_require( ! isset( $files[ $name ] ) && ( $batch || in_array( $name, array( 'article.json', 'content.html', 'cover.jpg', 'filter-report.md', 'filter-report.json' ), true ) ), 'فایل تکراری یا غیرمجاز: ' . $name );
 			$budget -= $stat['size'];
 			sa_gp_require( $budget >= 0 && $stat['size'] <= 2097152, 'حجم بازشده بیش از حد مجاز است.' );
 			$raw = $zip->getFromIndex( $i, 2097153 );
@@ -45,10 +45,18 @@ function sa_gp_read_zip( $path, &$budget, $nested = false ) {
 		return $articles;
 	}
 	$data = json_decode( $files['article.json'] ?? '', true, 32 );
-	sa_gp_require( is_array( $data ), 'article.json معتبر در ریشه پیدا نشد.' );
+	sa_gp_require( is_array( $data ) && ! array_key_exists( 'cover', $data ) && ! array_key_exists( 'trip', $data ), 'article.json معتبر در ریشه پیدا نشد.' );
 	if ( isset( $files['content.html'] ) ) {
 		sa_gp_require( ! array_key_exists( 'content_html', $data ) || $files['content.html'] === $data['content_html'], 'دو متن متفاوت در بسته وجود دارد.' );
 		$data['content_html'] = $files['content.html'];
+	}
+	if ( 'sa-trip-draft/1' === ( $data['schema'] ?? '' ) ) {
+		sa_gp_require( isset( $files['filter-report.json'] ) && strlen( $files['filter-report.json'] ) <= 65536, 'گزارش نبض سفر لازم است.' );
+		$data['trip'] = json_decode( $files['filter-report.json'], true, 8 );
+	}
+	if ( isset( $files['cover.jpg'] ) ) {
+		sa_gp_require( isset( $data['trip'] ) && ! array_key_exists( 'featured_media', $data ), 'تصویر فقط برای بستهٔ نبض سفر و بدون شناسهٔ تصویر مجاز است.' );
+		$data['cover'] = $files['cover.jpg'];
 	}
 	return array( $data );
 }
@@ -134,7 +142,33 @@ function sa_gp_article_meta( $data, $type, $id = 0 ) {
 	return $meta;
 }
 
+/** Keep imported research separate from approved user votes. */
+function sa_gp_trip_json( $report ) {
+	$error = 'گزارش نبض سفر معتبر نیست.';
+	foreach ( array( 'intro', 'method', 'date' ) as $key ) {
+		sa_gp_require( is_string( $report[ $key ] ?? null ) && trim( $report[ $key ] ), $error );
+	}
+	$sources = $report['sources'] ?? null;
+	sa_gp_require( is_array( $sources ) && $sources && array_values( $sources ) === $sources && count( $sources ) <= 50, $error );
+	foreach ( $sources as $src ) {
+		sa_gp_require( is_array( $src ) && is_string( $src[0] ?? null ) && is_string( $src[1] ?? null ) && 0 === strpos( $src[1], 'https://' ) && wp_parse_url( $src[1], PHP_URL_HOST ), $error );
+	}
+	$scores = $report['scores'] ?? null;
+	sa_gp_require( is_array( $scores ) && count( $scores ) === count( sa_trip_axes() ), $error );
+	foreach ( sa_trip_axes() as $key => $label ) {
+		$row = $scores[ $key ] ?? null;
+		sa_gp_require( is_array( $row ) && is_numeric( $row[0] ?? null ) && $row[0] >= 1 && $row[0] <= 5 && is_string( $row[1] ?? null ) && trim( $row[1] ) && is_array( $row[2] ?? null ) && $row[2] && is_string( $row[3] ?? '' ), $error );
+		foreach ( $row[2] as $ref ) {
+			sa_gp_require( is_int( $ref ) && isset( $sources[ $ref - 1 ] ), $error );
+		}
+	}
+	return wp_json_encode( $report, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+}
+
 function sa_gp_plan( $data ) {
+	$trip = $data['trip'] ?? null;
+	$cover = $data['cover'] ?? null;
+	unset( $data['trip'], $data['cover'] );
 	$allowed = explode( ' ', 'schema slug registry_slug post_type name title excerpt content_html seo faq sources meta featured_media terms filter' );
 	sa_gp_require( ! array_diff( array_keys( $data ), $allowed ), 'فیلد ناشناخته: ' . implode( ', ', array_diff( array_keys( $data ), $allowed ) ) );
 	foreach ( $data as $key => $value ) {
@@ -152,6 +186,15 @@ function sa_gp_plan( $data ) {
 	sa_gp_require( current_user_can( 'manage_options' ) && current_user_can( 'edit_post', $id ) && ! wp_check_post_lock( $id ), 'دسترسی ندارید یا مقاله در حال ویرایش است.' );
 	sa_gp_require( ! isset( $data['filter'] ) || true === ( $data['filter']['passed'] ?? false ), 'فیلتر بسته تأیید نشده است.' );
 	$meta = sa_gp_article_meta( $data, $type, $id );
+	if ( 'sa-trip-draft/1' === ( $data['schema'] ?? '' ) ) {
+		sa_gp_require( 'attraction' === $type && 'draft' === $post->post_status && 'original' !== get_post_meta( $id, '_sa_visit_layout', true ), 'نبض سفر فقط برای پیش‌نویس تازهٔ دیدنی است.' );
+		$parts = explode( '<!--sa-trip-summary-->', $data['content_html'] ?? '' );
+		sa_gp_require( 2 === count( $parts ) && trim( $parts[0] ), 'متن مقاله ناقص است.' );
+		$data['content_html'] = trim( $parts[0] ); // Older builds display the static summary instead.
+		sa_gp_require( ! isset( $trip['alt'] ) || is_string( $trip['alt'] ), 'متن جایگزین تصویر معتبر نیست.' );
+		$meta['_sa_trip_report'] = sa_gp_trip_json( $trip );
+		$meta['_sa_visit_layout'] = 'compact';
+	}
 	if ( isset( $meta['sa_city_id'] ) || isset( $meta['sa_province_id'] ) ) {
 		$city = (int) ( $meta['sa_city_id'] ?? get_post_meta( $id, 'sa_city_id', true ) );
 		$province = (int) ( $meta['sa_province_id'] ?? get_post_meta( $id, 'sa_province_id', true ) );
@@ -192,16 +235,29 @@ function sa_gp_plan( $data ) {
 		sa_gp_require( 0 === $image || ( $image > 0 && wp_attachment_is_image( $image ) && current_user_can( 'read_post', $image ) ), 'تصویر شاخص نامعتبر است.' );
 		if ( (int) get_post_thumbnail_id( $id ) === $image ) { $image = null; }
 	}
-	return compact( 'post', 'fields', 'meta', 'terms', 'image', 'warnings' );
+	if ( null !== $cover ) {
+		sa_gp_require( current_user_can( 'upload_files' ) && 'sa-trip-draft/1' === $data['schema'], 'مجوز بارگذاری عکس لازم است.' );
+		$size = @getimagesizefromstring( $cover );
+		sa_gp_require( $size && IMAGETYPE_JPEG === $size[2] && $size[0] * $size[1] <= 12000000, 'تصویر شاخص باید JPEG سالم تا ۱۲ مگاپیکسل باشد.' );
+		$thumb = get_post_thumbnail_id( $id );
+		if ( $thumb && wp_get_attachment_image_src( $thumb, 'full' ) && hash( 'sha256', $cover ) === get_post_meta( $thumb, '_sa_cover_sha256', true ) ) {
+			$cover = null;
+		}
+	}
+	$alt = sanitize_text_field( $trip['alt'] ?? $fields['post_title'] ?? $post->post_title );
+	return compact( 'post', 'fields', 'meta', 'terms', 'image', 'warnings', 'cover', 'alt' );
 }
 
 function sa_gp_apply( $plan ) {
 	$post = $plan['post'];
 	$id = $post->ID;
-	sa_gp_require( current_user_can( 'manage_options' ) && current_user_can( 'edit_post', $id ) && ! wp_check_post_lock( $id ) && get_post( $id )->post_modified_gmt === $post->post_modified_gmt, 'مقصد تغییر کرده یا در حال ویرایش است.' );
-	if ( ! $plan['fields'] && ! $plan['meta'] && ! $plan['terms'] && null === $plan['image'] ) { return 0; }
+	sa_gp_require( current_user_can( 'manage_options' ) && current_user_can( 'edit_post', $id ) && ! wp_check_post_lock( $id ) && get_post_status( $id ) === $post->post_status && get_post( $id )->post_modified_gmt === $post->post_modified_gmt, 'مقصد تغییر کرده یا در حال ویرایش است.' );
+	if ( ! $plan['fields'] && ! $plan['meta'] && ! $plan['terms'] && null === $plan['image'] && null === $plan['cover'] ) { return 0; }
 	$before = sa_agent_snapshot_post( $id );
 	sa_gp_require( is_array( $before ), 'خواندن نسخهٔ پیشین ناموفق بود.' );
+	foreach ( array( '_sa_visit_layout', '_sa_trip_report' ) as $key ) {
+		if ( isset( $plan['meta'][ $key ] ) ) { $before['meta'][ $key ] = get_post_meta( $id, $key, false ); }
+	}
 	$old_rows = array();
 	foreach ( $plan['meta'] as $key => $value ) {
 		$old_rows[ $key ] = get_post_meta( $id, $key, false );
@@ -213,7 +269,21 @@ function sa_gp_apply( $plan ) {
 	}
 	$backup = sa_agent_create_backup( 'post', $id, $before, 'ورود مقاله از ZIP' );
 	sa_gp_require( ! is_wp_error( $backup ) && $backup, 'پشتیبان تأیید نشد.' );
+	$created = 0;
 	try {
+		if ( null !== $plan['cover'] ) {
+			$tmp = wp_tempnam( 'cover.jpg' );
+			sa_gp_require( $tmp, 'فضای موقت عکس در دسترس نیست.' );
+			try {
+				sa_gp_require( strlen( $plan['cover'] ) === file_put_contents( $tmp, $plan['cover'] ), 'ذخیرهٔ موقت عکس ناموفق بود.' );
+				$file = array( 'name' => $post->post_name . '.jpg', 'tmp_name' => $tmp, 'size' => strlen( $plan['cover'] ), 'error' => 0 );
+				$result = media_handle_sideload( $file, $id, null, array( 'post_title' => $plan['fields']['post_title'] ?? $post->post_title, 'post_excerpt' => '', 'post_content' => '' ) );
+				sa_gp_require( ! is_wp_error( $result ) && $result, 'ورود عکس به رسانه ممکن نشد.' );
+				$created = $plan['image'] = (int) $result;
+				update_post_meta( $created, '_sa_cover_sha256', hash( 'sha256', $plan['cover'] ) );
+				update_post_meta( $created, '_wp_attachment_image_alt', $plan['alt'] );
+			} finally { if ( file_exists( $tmp ) ) { unlink( $tmp ); } }
+		}
 		foreach ( $plan['meta'] as $key => $value ) {
 			if ( is_array( $value ) ) {
 				delete_post_meta( $id, $key );
@@ -256,6 +326,7 @@ function sa_gp_apply( $plan ) {
 			if ( $before['featured_media'] ) { set_post_thumbnail( $id, $before['featured_media'] ); }
 			else { delete_post_thumbnail( $id ); }
 		}
+		if ( $created ) { wp_delete_attachment( $created, true ); }
 		if ( isset( $saved ) && $saved === $id ) {
 			wp_update_post( wp_slash( array_intersect_key( $post->to_array(), array_flip( array( 'ID', 'post_name', 'post_status', 'post_title', 'post_content', 'post_excerpt' ) ) ) ), true );
 		}
@@ -273,7 +344,7 @@ function sa_gp_zip_screen() {
 	?>
 	<div class="wrap" dir="rtl"><h1>به‌روزرسانی مقاله با ZIP</h1>
 	<p>فقط مقصد موجود با نوع و نامک دقیق. نامک، وضعیت انتشار و فیلدهای غایب ثابت می‌مانند. مقدار خالی صریح می‌تواند اطلاعات قبلی را پاک کند.</p>
-	<p>در ریشهٔ هر بسته: <bdi>article.json</bdi> و در صورت نیاز <bdi>content.html</bdi>. نمونهٔ به‌روزرسانی سئو:</p>
+	<p>در ریشهٔ هر بسته: <bdi>article.json</bdi> و در صورت نیاز <bdi>content.html</bdi>. بستهٔ نبض سفر می‌تواند عکس شاخص <bdi>cover.jpg</bdi> هم داشته باشد. نمونهٔ به‌روزرسانی سئو:</p>
 	<pre dir="ltr" style="white-space:pre-wrap">{"post_type":"attraction","slug":"example","seo":{"title":"عنوان جدید"}}</pre>
 	<p>ابتدا بررسی کنید. برای ثبت، همان بسته را دوباره انتخاب کنید. حداکثر ۳۰ مقاله؛ هر مقاله پشتیبان مستقل دارد.</p>
 	<form method="post" enctype="multipart/form-data">
@@ -301,6 +372,7 @@ function sa_gp_zip_screen() {
 			}
 			foreach ( $plans as $id => $plan ) {
 				$keys = array_merge( array_keys( $plan['fields'] ), array_keys( $plan['meta'] ), array_keys( $plan['terms'] ) );
+				if ( null !== $plan['cover'] ) { $keys[] = 'ورود عکس و تنظیم تصویر شاخص'; }
 				if ( null !== $plan['image'] ) { $keys[] = 'featured_media'; }
 				printf( '<p><a href="%s">%s</a> · <bdi>%s</bdi></p>', esc_url( get_edit_post_link( $id ) ), esc_html( $plan['post']->post_type . '/' . $plan['post']->post_name ), esc_html( $keys ? implode( ', ', $keys ) : 'بدون تغییر' ) );
 				if ( $plan['warnings'] ) {

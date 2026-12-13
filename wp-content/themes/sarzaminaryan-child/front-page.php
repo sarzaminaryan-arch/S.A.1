@@ -27,6 +27,12 @@ if ( function_exists( 'sa_2026_render_legacy' ) && sa_2026_render_legacy( 'front
 get_header();
 
 $sa_stats     = sa_2026_site_stats();
+if ( function_exists( 'sa_live_totals' ) ) {
+	$sa_totals = sa_live_totals();
+	$sa_stats[2] = array( 'key' => 'attractions', 'label' => 'جاذبهٔ منتشرشده', 'value' => sa_2026_num( $sa_totals['attractions'] ) );
+	$sa_stats[3] = array( 'key' => 'reading', 'label' => 'راهنما و مقاله', 'value' => sa_2026_num( $sa_totals['reading'] ) );
+	$sa_stats[] = array( 'key' => 'online', 'label' => 'آنلاین تقریبی · ۳ دقیقهٔ اخیر', 'value' => '—' );
+}
 $sa_provinces = sa_2026_provinces( 0 );
 $sa_regions   = function_exists( 'sa_home_province_regions' ) ? sa_home_province_regions() : array();
 $sa_popular   = function_exists( 'sa_home_popular_treasures' ) ? sa_home_popular_treasures( 6 ) : array();
@@ -198,9 +204,9 @@ if ( function_exists( 'sa_guide_types' ) ) {
 					<div class="lg:col-span-5 space-y-4">
 						<dl class="grid grid-cols-2 gap-3 m-0">
 							<?php foreach ( $sa_stats as $sa_stat ) : ?>
-								<div class="bg-white/10 backdrop-blur-xs rounded-2xl p-3.5 border border-white/15">
+								<div class="bg-white/10 backdrop-blur-xs rounded-2xl p-3.5 border border-white/15"<?php if ( 'online' === ( $sa_stat['key'] ?? '' ) ) : ?> style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between"<?php endif; ?> >
 									<dt class="text-[11px] text-white/75"><?php echo esc_html( $sa_stat['label'] ); ?></dt>
-									<dd class="text-lg sm:text-xl font-extrabold text-white mt-0.5"><?php echo esc_html( $sa_stat['value'] ); ?></dd>
+									<dd class="text-lg sm:text-xl font-extrabold text-white mt-0.5"<?php if ( isset( $sa_stat['key'] ) ) : ?> data-sa-total="<?php echo esc_attr( $sa_stat['key'] ); ?>"<?php endif; ?> ><?php echo esc_html( $sa_stat['value'] ); ?></dd>
 								</div>
 							<?php endforeach; ?>
 						</dl>

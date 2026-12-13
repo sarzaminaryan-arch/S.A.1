@@ -143,19 +143,16 @@ if ( '' === $sa_map_url && '' !== $sa_lat && '' !== $sa_lng ) {
 
 $sa_province_cells = array(
 	array(
-		'code'  => '01 // EN_NAME',
 		'label' => 'نام انگلیسی استان',
 		'value' => '' !== $sa_en_full ? '<span class="sa-cyber-id__ltr" dir="ltr">' . esc_html( $sa_en_full ) . '</span>' : '',
 		'html'  => true,
 	),
 	array(
-		'code'  => '02 // CAPITAL',
 		'label' => 'مرکز استان',
 		'value' => $sa_cap_html,
 		'html'  => true,
 	),
 	array(
-		'code'  => '03 // POPULATION',
 		'label' => 'جمعیت استان',
 		'value' => $sa_pop_val,
 		'html'  => false,
@@ -167,25 +164,21 @@ $sa_province_cells = array(
 		'html'  => false,
 	),
 	array(
-		'code'  => '05 // DIVISIONS',
 		'label' => 'شهرستان‌ها و بخش‌ها',
 		'value' => $sa_div_val,
 		'html'  => false,
 	),
 	array(
-		'code'  => '06 // CITIES_RURAL',
 		'label' => 'شهرها، دهستان‌ها و آبادی‌ها',
 		'value' => $sa_settle_val,
 		'html'  => false,
 	),
 	array(
-		'code'  => '07 // CLIMATE',
 		'label' => 'اقلیم و آب‌وهوای غالب',
 		'value' => $sa_climate_val,
 		'html'  => false,
 	),
 	array(
-		'code'  => '08 // GEO_COORDS',
 		'label' => 'مختصات جغرافیایی مرکز',
 		'value' => '' !== $sa_coords_str ? '<span class="sa-cyber-id__ltr" dir="ltr">' . esc_html( $sa_coords_str ) . '</span>' : '',
 		'html'  => true,
@@ -199,13 +192,11 @@ $sa_neighbor_groups = isset( $sa_profile['neighbor_groups'] ) && is_array( $sa_p
 		<div class="sa-cyber-id__badges">
 			<span class="sa-cyber-id__badge">شناسنامه</span>
 			<span class="sa-cyber-id__type-tag">شناسنامه استان</span>
-			<span class="sa-cyber-id__sys-code" dir="ltr">SYS.ID // PRV-<?php echo esc_html( strtoupper( $sa_slug ? $sa_slug : 'IR' ) ); ?></span>
 		</div>
 		<div class="sa-cyber-id__hud-meta">
 			<?php if ( '' !== $sa_map_url ) : ?>
 				<a class="profile-link sa-cyber-id__hud-btn" href="<?php echo esc_url( $sa_map_url ); ?>" target="_blank" rel="noopener noreferrer">
 					<span>نقشه ماهواره‌ای</span>
-					<small dir="ltr">MAP</small>
 				</a>
 			<?php endif; ?>
 			<?php
@@ -232,7 +223,6 @@ $sa_neighbor_groups = isset( $sa_profile['neighbor_groups'] ) && is_array( $sa_p
 		<div class="sa-cyber-grid sa-cyber-grid--province">
 			<?php foreach ( $sa_province_cells as $sa_cell ) : ?>
 				<div class="profile-box sa-cyber-grid__cell">
-					<span class="sa-cyber-grid__code" dir="ltr"><?php echo esc_html( $sa_cell['code'] ); ?></span>
 					<span class="sa-cyber-grid__label"><?php echo esc_html( $sa_cell['label'] ); ?></span>
 					<strong class="sa-cyber-grid__value">
 						<?php echo sa_cyber_id_value_or_review( $sa_cell['value'], ! empty( $sa_cell['html'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -245,7 +235,6 @@ $sa_neighbor_groups = isset( $sa_profile['neighbor_groups'] ) && is_array( $sa_p
 	<div class="profile-box sa-cyber-id__subtable">
 		<div class="sa-cyber-id__subtable-head">
 			<span class="sa-cyber-id__subtable-title">همسایه‌ها و مرزهای پیرامونی استان</span>
-			<span class="sa-cyber-id__subtable-code" dir="ltr">BORDER &amp; NEIGHBOR MATRIX</span>
 		</div>
 		<?php if ( ! empty( $sa_neighbor_groups ) ) : ?>
 			<div class="sa-cyber-grid sa-cyber-grid--neighbors">

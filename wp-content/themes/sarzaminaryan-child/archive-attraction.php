@@ -56,7 +56,6 @@ $sa_cat_map   = array(
 			<li aria-hidden="true">/</li>
 			<li aria-current="page" class="text-ink font-semibold">گنجینه دیدنی‌های ایران</li>
 		</ol>
-		<span class="font-mono text-[10px] text-slate-400 bg-canvas border border-line px-2 py-1 rounded-lg shrink-0 hidden sm:inline">SYS.ID // POI-HUB</span>
 	</nav>
 
 	<section class="sa-3d-hero bg-brand-forest text-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-floating relative overflow-hidden grid-pattern space-y-5">
@@ -203,7 +202,6 @@ $sa_cat_map   = array(
 							<h2 class="text-base font-extrabold text-ink leading-snug">
 								<a href="<?php the_permalink(); ?>" class="group-hover:text-brand-forest transition-colors"><?php the_title(); ?></a>
 							</h2>
-							<p class="font-mono text-[10px] text-muted">SYS.ID // <?php echo esc_html( sa_2026_poi_code( $sa_att_id ) ); ?></p>
 						</div>
 						<div class="pt-2.5 border-t border-line/80 flex items-center justify-between gap-2 text-[11px] text-muted">
 							<span class="truncate"><?php echo esc_html( $sa_loc_label ); ?></span>

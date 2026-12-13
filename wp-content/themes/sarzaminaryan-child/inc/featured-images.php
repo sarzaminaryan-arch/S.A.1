@@ -469,9 +469,7 @@ function sa_get_featured_image( $size = 'post-thumbnail', $attr = array(), $post
 /**
  * تصویر شاخص داخل بدنهٔ مقالهٔ «دیدنی» (v2.18.16).
  *
- * تنها محلِ مجازِ نمایش تصویر شاخص دیدنی‌ها؛ بالای متن مقاله و با کپشنِ
- * کوتاه (متن جانشین). اگر تصویر نداشته باشد یا فایلش روی سرور نباشد، هیچ
- * خروجی‌ای تولید نمی‌شود.
+ * متن جایگزین فقط در ویژگی تصویر باقی می‌ماند.
  *
  * @param int    $post_id شناسهٔ نوشته (۰ = نوشتهٔ جاری).
  * @param string $size    اندازهٔ تصویر.
@@ -494,17 +492,7 @@ function sa_attraction_featured_figure( $post_id = 0, $size = '' ) {
 	if ( '' === $image ) {
 		return '';
 	}
-	$alt = trim( (string) get_post_meta( (int) get_post_thumbnail_id( $post_id ), '_wp_attachment_image_alt', true ) );
-	ob_start();
-	?>
-	<figure class="sa-attraction-cover">
-		<?php echo $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-		<?php if ( '' !== $alt ) : ?>
-			<figcaption class="sa-attraction-cover__caption"><?php echo esc_html( $alt ); ?></figcaption>
-		<?php endif; ?>
-	</figure>
-	<?php
-	return trim( (string) ob_get_clean() );
+	return '<figure class="sa-attraction-cover">' . $image . '</figure>';
 }
 
 /**
@@ -631,3 +619,42 @@ function sa_attraction_hero_media( $post_id = 0, $size = 'full' ) {
 		'credit_html' => function_exists( 'sa_2026_attachment_credit_caption' ) ? (string) sa_2026_attachment_credit_caption( $attachment_id ) : '',
 	);
 }
+
+/**
+ * Remove photo captions in stored posts as well as rendered blocks/shortcodes.
+ * Do not touch instructional cards, tables, video captions or map controls.
+ * Licensed photos keep a separate attribution list, outside the image layout.
+ */
+function sa_reader_photo_captions( $html ) {
+	if ( ( is_admin() && ! wp_doing_ajax() ) || false === stripos( $html, 'caption' ) ) {
+		return $html;
+	}
+	$credits = array();
+	$output  = preg_replace_callback(
+		'~<(pre|code|script|style|textarea)\b[^>]*>.*?</\1\s*>(*SKIP)(*F)'
+		. '|(?<image><img\b[^>]*>\s*(?:(?:</(?:picture|a|p)>|<br\s*/?>)\s*)*)<figcaption\b(?![^>]*(?:sa-map__caption|sa-guide-topic-card__body|sa-photo__caption))[^>]*>(?<text>.*?)</figcaption\s*>'
+		. '|<(?<tag>p|dd|figcaption)\b[^>]*\bclass=["\'][^"\']*\b(?:wp-caption-text|gallery-caption|blocks-gallery-caption|wp-block-gallery-caption)\b[^"\']*["\'][^>]*>(?<classic>.*?)</\k<tag>\s*>~isu',
+		static function ( $match ) use ( &$credits ) {
+			$caption = $match['classic'] ?? $match['text'];
+			if ( preg_match( '~\brel=["\'][^"\']*\blicense\b|creativecommons\.org/licenses/|\bCC BY\b~i', $caption ) ) {
+				// Exclude the editorial description and processing notes from attribution.
+				if ( preg_match( '~<small\b[^>]*sa-article-image-attribution[^>]*>(.*?)</small>~is', $caption, $attribution ) ) {
+					$caption = $attribution[1];
+				}
+				$credits[] = preg_replace( '~تغییر\s*:.*$~us', 'نسخهٔ ویرایش‌شده', $caption );
+			}
+			return $match['image'] ?? '';
+		},
+		$html
+	);
+	if ( null === $output ) {
+		return $html;
+	}
+	if ( $credits ) {
+		$output .= '<details class="sa-image-licenses"><summary>منابع تصاویر</summary><ol><li>'
+			. implode( '</li><li>', $credits ) . '</li></ol></details>';
+	}
+	return $output;
+}
+add_filter( 'the_content', 'sa_reader_photo_captions', 11 );
+add_filter( 'the_content_feed', 'sa_reader_photo_captions', 12 );

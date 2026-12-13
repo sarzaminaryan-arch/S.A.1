@@ -199,8 +199,7 @@
 			if (image.contributor) {
 				meta.push('ارسالی: ' + image.contributor);
 			}
-			var caption = image.caption || 'توضیحی برای این تصویر ثبت نشده است.';
-			descEl.textContent = (meta.length ? meta.join(' · ') + ' — ' : '') + caption;
+			descEl.textContent = meta.join(' · ');
 			downloadEl.href = image.download || image.full || image.src || '#';
 			if (image.noDownload) {
 				downloadEl.setAttribute('hidden', 'hidden');

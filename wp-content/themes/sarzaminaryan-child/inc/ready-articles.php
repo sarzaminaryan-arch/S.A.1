@@ -644,13 +644,15 @@ function sa_ready_articles_cover_log( $slug = null, $attachment_id = 0 ) {
 }
 
 /**
- * Build an escaped caption and optional linked image attribution.
+ * Keep only third-party attribution for the end-of-article credits.
  *
  * @param array<string,string> $item Image description and attribution fields.
  * @return string
  */
 function sa_ready_articles_caption( $item ) {
-	$description = isset( $item['caption'] ) ? trim( (string) $item['caption'] ) : '';
+	if ( empty( $item['license_name'] ) && empty( $item['license_url'] ) ) {
+		return '';
+	}
 	$attribution = array();
 
 	if ( ! empty( $item['credit'] ) ) {
@@ -672,21 +674,9 @@ function sa_ready_articles_caption( $item ) {
 		}
 	}
 	if ( ! empty( $item['edit_note'] ) ) {
-		$attribution[] = 'تغییر: ' . esc_html( (string) $item['edit_note'] );
+		$attribution[] = 'نسخهٔ ویرایش‌شده';
 	}
-
-	if ( '' === $description && empty( $attribution ) ) {
-		return '';
-	}
-
-	$html = '<figcaption>';
-	if ( '' !== $description ) {
-		$html .= '<span class="sa-article-image-caption">' . esc_html( $description ) . '</span>';
-	}
-	if ( ! empty( $attribution ) ) {
-		$html .= '<small class="sa-article-image-attribution">' . implode( ' <span aria-hidden="true">·</span> ', $attribution ) . '</small>';
-	}
-	return $html . '</figcaption>';
+	return '<figcaption><small class="sa-article-image-attribution">' . implode( ' · ', $attribution ) . '</small></figcaption>';
 }
 
 /**
@@ -697,7 +687,7 @@ function sa_ready_articles_caption( $item ) {
  */
 function sa_ready_articles_figure( $item, $post_id = 0 ) {
 	// تصویر بهینه‌شدهٔ همراه قالب (WebP پردازش‌شده در assets/img/articles/<slug>/).
-	// انتساب، صفحهٔ منبع، مجوز و یادداشت ویرایش در صورت وجود در زیرنویس دیده می‌شوند.
+	// اطلاعات مجوز در انتهای مقاله نمایش داده می‌شود، نه زیر عکس.
 	if ( ! empty( $item['theme_img'] ) ) {
 		$url     = SA_CHILD_URI . 'assets/img/articles/' . ltrim( (string) $item['theme_img'], '/' );
 		$alt     = empty( $item['alt'] ) ? '' : esc_attr( $item['alt'] );
@@ -732,14 +722,6 @@ function sa_ready_articles_figure( $item, $post_id = 0 ) {
 	}
 	if ( ! empty( $item['alt'] ) ) {
 		update_post_meta( $id, '_wp_attachment_image_alt', $item['alt'] );
-	}
-	if ( ! empty( $item['caption'] ) ) {
-		wp_update_post(
-			array(
-				'ID'           => $id,
-				'post_excerpt' => $item['caption'],
-			)
-		);
 	}
 	$caption = sa_ready_articles_caption( $item );
 	return '<figure class="wp-block-image size-large">' . $image . $caption . '</figure>';

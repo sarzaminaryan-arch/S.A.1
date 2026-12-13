@@ -206,7 +206,14 @@ function sa_content_fa_digits( $content ) {
 			if ( ! empty( $m[1] ) || ! empty( $m[2] ) ) {
 				return $m[0];
 			}
-			return sa_fa_digits( $m[3] );
+			// HTML references (including WordPress emoji) require ASCII digits.
+			return preg_replace_callback(
+				'/&(?:#[0-9]+|#x[0-9a-f]+|[a-z][a-z0-9]+);(*SKIP)(*F)|[0-9٠-٩]+/iu',
+				static function ( $digits ) {
+					return sa_fa_digits( $digits[0] );
+				},
+				$m[3]
+			);
 		},
 		$content
 	);

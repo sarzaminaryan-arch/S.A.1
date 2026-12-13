@@ -62,7 +62,6 @@ if ( '' !== $sa_search ) {
 			<?php endif; ?>
 			<li aria-current="page" class="text-ink font-semibold"><?php echo esc_html( $sa_title ); ?></li>
 		</ol>
-		<span class="font-mono text-[10px] text-slate-400 bg-canvas border border-line px-2 py-1 rounded-lg shrink-0 hidden sm:inline">SYS.ID // GUIDE-HUB</span>
 	</nav>
 
 	<section class="sa-3d-hero bg-petrol text-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-floating relative overflow-hidden grid-pattern space-y-5">
