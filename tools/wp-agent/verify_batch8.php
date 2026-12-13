@@ -1,5 +1,5 @@
 <?php
-/** CLI: test actual B8/B9 packages with the theme's source policy and importer, no WP writes. */
+/** CLI: test actual B8–B11 packages with the theme's source policy and importer, no WP writes. */
 if ( PHP_SAPI !== 'cli' ) {
     exit;
 }
@@ -15,9 +15,9 @@ require_once $root . '/wp-content/themes/sarzaminaryan-child/inc/template-tags.p
 require_once $root . '/wp-content/themes/sarzaminaryan-child/inc/county-import.php';
 
 $batch = $argv[1] ?? '8';
-$counts = array( '8' => 11, '9' => 14 );
+$counts = array( '8' => 11, '9' => 14, '10' => 9, '11' => 9 );
 if ( ! isset( $counts[ $batch ] ) ) {
-    throw new RuntimeException( 'Choose batch 8 or 9' );
+    throw new RuntimeException( 'Choose batch 8 to 11' );
 }
 $count = $counts[ $batch ];
 $dir = $root . "/deliverables/county-import/batch{$batch}/";

@@ -1,3 +1,12 @@
+## ۲۰۲۶-۱۲-۱۳ — تحویل نوبت‌های ۱۰ و ۱۱ و بستن صف
+
+**پایان صف تحویل شهرستان‌ها: ۱۳۵/۱۳۵، باقی‌مانده صفر (۲۰۲۶-۱۲-۱۳).** با دستور مالک ترتیب حفظ و دو نوبت آخر ۹+۹ شد.
+
+- نوبت ۱۰: [batch10-counties.zip](https://drive.google.com/file/d/1e9G_FhCgDHJ2wVkZshRJKwpInHdBGYvL/view) و ۹ تکی در import-ready؛ 12006 واژه بدنه، PHP ۹/۹، شنگل شش‌تایی و امضا درون دسته و مقابل 117 متن قبلی صفر. MD5 هر ده فایل مطابق نسخه محلی.
+- نوبت ۱۱: [batch11-counties.zip](https://drive.google.com/file/d/16zBBhKMWqrpt3FXiR_i0lgWEVMzhTBsF/view) و ۹ تکی در import-ready؛ 12069 واژه بدنه، PHP ۹/۹، شنگل شش‌تایی و امضا درون دسته و مقابل 126 متن قبلی صفر. MD5 هر ده فایل مطابق نسخه محلی.
+
+فقط بسته‌های درون‌ریزی تحویل شد؛ این دو نوبت روی سایت درون‌ریزی یا منتشر نشدند. شناسه‌ها و مبنای داده‌ها در `docs/live-site/county-import-delivery-process.md` §۶.۱۱ و §۶.۱۲.
+
 ## ۲۰۲۶-۱۲-۱۳ — تحویل w32
 
 **نوبت ۹ تحویل شد (۲۰۲۶-۱۲-۱۳)** — [batch9-counties.zip](https://drive.google.com/file/d/1tCXx7RXm6HEaeGCxy4-bJ4hMZ3OJ_8te/view) و ۱۴ زیپ تکی در import-ready، تطبیق MD5 هر ۱۵ فایل. PHP: ۱۴/۱۴، شنگل شش‌تایی و امضا درون نوبت و نسبت به ۱۰۳ متن پیشین: صفر. بدون انتشار در سایت.

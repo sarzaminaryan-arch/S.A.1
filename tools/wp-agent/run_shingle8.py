@@ -17,7 +17,7 @@ def strip_h(html):
     )
 
 
-COUNTS = (16, 6, 12, 11, 19, 14, 14, 11, 14)
+COUNTS = (16, 6, 12, 11, 19, 14, 14, 11, 14, 9, 9)
 
 
 def corpus(batch=8):

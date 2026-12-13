@@ -89,16 +89,16 @@
 ### نوبت ۸ — نگارش از صفر (۱۱) — w31 — ✅ تحویل شد (§۶.۹)
 خوشاب `khoshab` · جاجرم `jajarm` · ایجرود `ejrud` · کمیجان `komijan` · فریدونشهر `fereydunshahr` · سرایان `sarayan` · خوانسار `khansar` · خداآفرین `khoda-afarin` · بجستان `bajestan` · چاراویماق `charoymaq` · پاسارگاد `pasargad`
 
-### نوبت ۹ — نگارش از صفر (۱۴) — w32
+### نوبت ۹ — نگارش از صفر (۱۴) — w32 ✅ تحویل شد (§۶.۱۰)
 سلطانیه `soltaniyeh` · بن `ben` · خوسف `khusf` · گرمه `garmeh` · تفرش `tafresh` · کوثر `givi` · داورزن `davarzan` · ملکشاهی `malekshahi` · خور و بیابانک `khur-biabanak` · طالقان `taleghan` · آشتیان `ashtian` · سرخه `sorkheh` · آرادان `aradan` · باروق `baruq`
 
-### نوبت ۱۰ — نگارش از صفر (۱۵) — w33
-ورزنه `varzaneh` · هلیلان `halilan` · زبرخان `zebarkhan` · ششتمد `sheshtamad` · کوهسرخ `kuhsorkh` · بام و صفی‌آباد `bam-and-safiabad` · دزپارت `dezpart` · بمپور `bampur` · تفتان `taftan` · دشتیاری `dashtiari` · زرآباد `zarabad` · لاشار `lashar` · گلشن `golshan` · اوز `evaz` · بیضا `beyza`
+### نوبت ۱۰ — نگارش از صفر (۹) — w33 ✅ تحویل شد (§۶.۱۱ سند تحویل)
+ورزنه `varzaneh` · هلیلان `halilan` · زبرخان `zebarkhan` · ششتمد `sheshtamad` · کوهسرخ `kuhsorkh` · بام و صفی‌آباد `bam-and-safiabad` · دزپارت `dezpart` · بمپور `bampur` · تفتان `taftan`
 
-### نوبت ۱۱ — نگارش از صفر (۳) — w34
-زرقان `zarghan` · فلارد `falard` · مروست `marvast`
+### نوبت ۱۱ — نگارش از صفر (۹) — w33 + w34 ✅ تحویل شد (§۶.۱۲ سند تحویل)
+دشتیاری `dashtiari` · زرآباد `zarabad` · لاشار `lashar` · گلشن `golshan` · اوز `evaz` · بیضا `beyza` · زرقان `zarghan` · فلارد `falard` · مروست `marvast`
 
-**جمع: ۱۶ + ۶ + ۱۲ + ۱۱ + ۱۹ + ۱۴ + ۱۴ + ۱۱ + ۱۴ + ۱۵ + ۳ = ۱۳۵ شهرستان.**
+**جمع: ۱۶ + ۶ + ۱۲ + ۱۱ + ۱۹ + ۱۴ + ۱۴ + ۱۱ + ۱۴ + ۹ + ۹ = ۱۳۵ شهرستان.**
 
 ### ۶.۵ نوبت ۴ (۱۱ شهرستانِ نیمهٔ دوم — سه‌شنبه ۲۴/۹/۱۴۰۵)
 
@@ -185,7 +185,47 @@
 | آرادان | `aradan.zip` | 1324 | `1B5BssbuS4IlIvab80OXATw_9KQdK4e-L` |
 | باروق | `baruq.zip` | 1338 | `1xlNM_VN6rsfe_z_Kf0X85zbFZqy7fIVq` |
 
-**بعدی: نوبت ۱۰ — ۱۵ شهرستان، ورزنه تا بیضا**؛ فهرست در `docs/live-site/county-import-sop-remaining-101.md` و شناسه‌های نوبت ۹ در `docs/live-site/county-import-delivery-process.md` §۶.۱۰. از ۱۳۵ شهرستان، ۱۱۷ تحویل و ۱۸ باقی مانده است.
+### ۶.۱۱ — ✅ تحویل نوبت ۱۰ (۲۰۲۶-۱۲-۱۳)
+
+نوبت ۱۰: [batch10-counties.zip](https://drive.google.com/file/d/1e9G_FhCgDHJ2wVkZshRJKwpInHdBGYvL/view) و ۹ تکی در import-ready؛ 12006 واژه بدنه، PHP ۹/۹، شنگل شش‌تایی و امضا درون دسته و مقابل 117 متن قبلی صفر. MD5 هر ده فایل مطابق نسخه محلی.
+
+تجمیعی 66548 بایت، MD5 `81b47d4130916ffcb167c72c700d0507`.
+
+| شهرستان | فایل | واژه بدنه | جمعیت ۱۳۹۵ و اجزا | Drive ID |
+|---|---|---:|---|---|
+| [ورزنه](https://fa.wikipedia.org/wiki/شهرستان_ورزنه) | `varzaneh.zip` | 1336 | 27102 (18028 + 9074) | `1bv3i0q01wjuKK5Unmlja2yBKuovbiULZ` |
+| [هلیلان](https://fa.wikipedia.org/wiki/شهرستان_هلیلان) | `halilan.zip` | 1323 | 15276 (9447 + 5829) | `1ewgf34j5BM3zKzY3Ok1bkh8YEcznS5U7` |
+| [زبرخان](https://fa.wikipedia.org/wiki/شهرستان_زبرخان) | `zebarkhan.zip` | 1333 | 56635 (45401 + 11234) | `1qhqJZAA2aay1atTkDI6TLtCbidsOSObr` |
+| [ششتمد](https://en.wikipedia.org/wiki/Sheshtamad_District) | `sheshtamad.zip` | 1350 | 24261 (6871 + 4385 + 5771 + 4126 + 3108) | `1DR6-ya7WUJhYbrOXHRJM-9Vb9J_rtal8` |
+| [کوهسرخ](https://fa.wikipedia.org/wiki/شهرستان_کوهسرخ) | `kuhsorkh.zip` | 1342 | 25014 (17044 + 7970) | `1zENcUCNuU_vlgX6enY_YcVRwD0NSIzTQ` |
+| [بام و صفی‌آباد](https://fa.wikipedia.org/wiki/شهرستان_بام_و_صفی‌آباد) | `bam-and-safiabad.zip` | 1338 | 16887 (9985 + 6902) | `1VzfCXxCJMQFmJYv82QUqXCOt68F1wCMf` |
+| [دزپارت](https://fa.wikipedia.org/wiki/شهرستان_دزپارت) | `dezpart.zip` | 1329 | 19351 (13040 + 6311) | `1EQQhVrUL_cYGnKNDf8FV-StBx9ZX_aHw` |
+| [بمپور](https://fa.wikipedia.org/wiki/شهرستان_بمپور) | `bampur.zip` | 1324 | 60557 (43763 + 16794) | `1BAgl4Sy0M4b3Cb_157U-C-VGhB--PLJF` |
+| [تفتان](https://fa.wikipedia.org/wiki/شهرستان_تفتان) | `taftan.zip` | 1331 | 44176 (44176) | `1LBG_Al8JnJLZCrKvmaj9JO6vHQ6GdDs1` |
+
+### ۶.۱۲ — ✅ تحویل نوبت ۱۱ (۲۰۲۶-۱۲-۱۳)
+
+نوبت ۱۱: [batch11-counties.zip](https://drive.google.com/file/d/16zBBhKMWqrpt3FXiR_i0lgWEVMzhTBsF/view) و ۹ تکی در import-ready؛ 12069 واژه بدنه، PHP ۹/۹، شنگل شش‌تایی و امضا درون دسته و مقابل 126 متن قبلی صفر. MD5 هر ده فایل مطابق نسخه محلی.
+
+تجمیعی 65984 بایت، MD5 `ae7e03d4517a91457d7ffc7319024c1b`.
+
+| شهرستان | فایل | واژه بدنه | جمعیت ۱۳۹۵ و اجزا | Drive ID |
+|---|---|---:|---|---|
+| [دشتیاری](https://fa.wikipedia.org/wiki/شهرستان_دشتیاری) | `dashtiari.zip` | 1357 | 79911 (45163 + 34748) | `1kCRFnAQxnharxYQX59ltNNv0igeC4q6C` |
+| [زرآباد](https://fa.wikipedia.org/wiki/شهرستان_زرآباد) | `zarabad.zip` | 1351 | 20344 (11361 + 8983) | `10JdTOEeA4sT-VQBjYjEiGfPwmuVbFicx` |
+| [لاشار](https://fa.wikipedia.org/wiki/شهرستان_لاشار) | `lashar.zip` | 1344 | 35307 (19101 + 16206) | `1TJ1tJXkjwSrddjFLZ1gDiiz9rw-YPda0` |
+| [گلشن](https://fa.wikipedia.org/wiki/شهرستان_گلشن) | `golshan.zip` | 1343 | 29056 (22094 + 6962) | `1Eb-2T1NV3waXjE1S5PmpTaqvD9Vl10t8` |
+| [اوز](https://fa.wikipedia.org/wiki/شهرستان_اوز) | `evaz.zip` | 1331 | 40731 (29207 + 11524) | `1rdANVGuEg6M4PF8a7p-Atlwwv9jtWImy` |
+| [بیضا](https://en.wikipedia.org/wiki/Beyza_District) | `beyza.zip` | 1339 | 39883 (28471 + 11412) | `1Szyt4qScAElkxeYLqR0V9uFGaJAqCP2B` |
+| [زرقان](https://en.wikipedia.org/wiki/Zarqan_District) | `zarghan.zip` | 1336 | 56104 (7554 + 6212 + 1092 + 8985 + 32261) | `1dv0bmrhoxvIy0vgzGIICkeuH68XpKM3p` |
+| [فلارد](https://fa.wikipedia.org/wiki/شهرستان_فلارد) | `falard.zip` | 1332 | 33023 (23942 + 9081) | `1U-XusDSftBuvVs5dycqDz0bqPg04xnpG` |
+| [مروست](https://en.wikipedia.org/wiki/Marvast_District) | `marvast.zip` | 1336 | 15150 (12626 + 2524) | `1_ep0nZ_8-9XMm18LZL6BmJvAC7fHJs5p` |
+
+**یادداشت پژوهش دو نوبت:** جمعیت هر ۱۸ ردیف کاتالوگ خالی بود. پیوندهای جدول صرفاً مرجع داخلی محاسبه‌اند و در `sa_sources` درج نشده‌اند. آمار بازسازی محدوده از جداول بخش‌ها یا آمار بخش سابق است، نه سرشماری مستقل شهرستان جدید یا برآورد امروز. برای زرقان ملاک بخش سابق شیراز (۵۶۱۰۴) است نه جمع بازتخصیص‌یافتهٔ مرکزی و رحمت‌آباد (۵۵۳۹۹)؛ برای مروست مجموع شهر و دو دهستان قدیمی نیز ۱۵۱۵۰ است. قید محدوده در FAQ و گزارش بسته‌ها آمده و کاتالوگ عوض نشده است. در `final_geo.py` مبنای فاصله مستقیم، ارتفاع تقریبی ETOPO2 و مساحت مرزی OSM ثبت شده؛ مساحت بام و صفی‌آباد از گزارش محلی است. آزمون دامنهٔ منابع به معنی آزمون زندهٔ دسترسی همهٔ نشانی‌ها نیست.
+
+**بازتولید:** آرشیوهای قبلی تحویل‌شده را در `google_drive/` بگذارید. برای N برابر 10 و سپس 11 از ریشه `python tools/wp-agent/build_final.py N`، `python tools/wp-agent/run_shingle8.py N` و `php tools/wp-agent/verify_batch8.php N` را اجرا کنید. نوبت ۱۱ به آرشیو قطعی نوبت ۱۰ نیاز دارد. اعتبارسنجی محلی با php-wasm-cli و ZipArchive انجام شد. هر بسته ۲۸ کلید متا، ۵ سوال، ۳ منبع و پیوند استان دارد.
+
+**پایان تحویل: ۱۳۵/۱۳۵. هیچ درون‌ریزی یا انتشار زنده‌ای برای دو نوبت نهایی انجام نشد.**
 
 ## ۷) مبدأ داده
 
