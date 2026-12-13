@@ -86,10 +86,10 @@
 ### نوبت ۶ — نگارش از صفر (۱۴) — ✅ **تحویل شد ۲۱/۹/۱۴۰۵** (`1X113w5FjAk_0TbgxE8k9_UZqPIjJeGfk`؛ شنگل ۰/۰)
 محلات `mahallat` · جوین `jovein` · دلیجان `delijan` · بیله‌سوار `bileh-savar` · کیار `kiar` · ایوان `eyvan` · فاروج `faruj` · فنوج `fanuj` · اردل `ardal` · نیمروز `nimruz` · آبدانان `abdanan` · طارم `tarom` · کلیبر `kaleybar` · سیریک `sirik`
 
-### نوبت ۷ — نگارش از صفر (۱۴)
+### نوبت ۷ — نگارش از صفر (۱۴) — ✅ **تحویل شد ۲۰/۹/۱۴۰۵** (`1SMU9t_ErNIk00WJAX4chtphMgzOz6qvD`؛ شنگل ۰/۰)
 رستم `rostam` · آوج `avaj` · ارسنجان `arsanjan` · دنا `dena` · کوهرنگ `kuhrang` · خنج `khonj` · هامون `hamun` · سربیشه `sarbisheh` · زیرکوه `zirkuh` · ماهنشان `mahneshan` · نایین `nain` · رومشکان `rumeshkan` · میامی `meyami` · سروستان `sarvestan`
 
-### نوبت ۸ — نگارش از صفر (۱۱)
+### نوبت ۸ — نگارش از صفر (۱۱) — 🎯 **نوبت بعد؛ اجرای مو به مو: `docs/live-site/county-import-runbook-batch8.md`**
 خوشاب `khoshab` · جاجرم `jajarm` · ایجرود `ejrud` · کمیجان `komijan` · فریدونشهر `fereydunshahr` · سرایان `sarayan` · خوانسار `khansar` · خداآفرین `khoda-afarin` · بجستان `bajestan` · چاراویماق `charoymaq` · پاسارگاد `pasargad`
 
 ### نوبت ۹ — نگارش از صفر (۱۴)

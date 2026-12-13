@@ -1,3 +1,10 @@
+# 🎯 نشست بعد = نوبت ۸ مو به مو — «برگهٔ روش» آماده است (دستور مالک ۱۴۰۵/۰۹/۲۱)
+
+- **دستور مالک:** «ادامه به همین روش، به همین ترتیب، با همین کارکرد؛ مو به مو برای نشست بعد بگو چکار کنه.» → اجرا: **نوبت ۸ (۱۱ شهر: khoshab, jajarm, ejrud, komijan, fereydunshahr, sarayan, khansar, khoda-afarin, bajestan, charoymaq, pasargad)** دقیقاً طبق `docs/live-site/county-import-runbook-batch8.md` (گام ۱ تا ۱۲ + جدول دام‌ها) — همان مسیر نوبت ۷.
+- **آمادهٔ از قبل:** جدول REG_POP (۱۱/۱۱ از master-catalog) در گام ۱ برگه ثبت شد؛ توجه: `east-azerbaijan` باید به `PROV_FA` در build_batch8 اضافه شود. همهٔ دام‌های اثبات‌شده (strip_h، occurrence-order، بلندترها اول، کف واژه، ...) در §۱۲ برگه است.
+
+---
+
 # نوبت ۷ (۱۴ شهرستان) تحویل شد — شنگل صفر — ۲۰۲۶-۱۲-۱۲
 
 - **دامنه:** rostam, avaj, arsanjan, dena, kuhrang, khonj, hamun, sarbisheh, zirkuh, mahneshan, nain, rumeshkan, meyami, sarvestan — نگارش پژوهش‌محور (برگهٔ دادهٔ مالک یافت نشد؛ مجوز مالک طبق استثنای «مبدأ داده»).
