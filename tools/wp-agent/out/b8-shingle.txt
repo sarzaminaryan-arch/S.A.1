@@ -1,0 +1,3 @@
+archives b1–b7: 92; b8: 11
+six: involving-b8=0, internal=0, cross=0
+signatures: involving-b8=0, internal=0, cross=0
