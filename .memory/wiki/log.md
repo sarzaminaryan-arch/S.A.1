@@ -590,3 +590,6 @@
 - ۲۰۲۶-۱۲-۱۲ (پایان نشست) — به دستور مالک، «برگهٔ روش مو به موی نوبت ۸» نوشته شد: `docs/live-site/county-import-runbook-batch8.md` (گام ۱–۱۲ عین مسیر نوبت ۷ + جدول REG_POP آمادهٔ ۱۱ شهر + جدول دام‌های اثبات‌شده)؛ در SOP (`county-import-sop-remaining-101.md` تیک نوبت ۷ + اشاره‌گر نوبت ۸)، `SESSION-STATE.md` §۰ و `hot.md` گره خورد. نشست بعد نوبت ۸ (khoshab…pasargad) را مو به مو اجرا می‌کند.
 
 - **نوبت ۸ تحویل شد (۲۰۲۶-۱۲-۱۳)** — ۱۱ شهرستان، [batch8-counties.zip](https://drive.google.com/file/d/1fOwbcQ_nn0_WiS7gZ5LndZVdCHE2cQip/view) و ۱۱ زیپ تکی در import-ready. آزمون PHP: ۱۱/۱۱؛ شنگل و امضای مشترک با نوبت‌های ۱–۷ و درون ۸: صفر. انتشار انجام نشد. بعدی: نوبت ۹؛ §۶.۹ سند تحویل.
+
+### ۲۰۲۶-۱۲-۱۳ — فرزند GeneratePress ۲.۴۶.۳
+[درس‌ها و وضعیت V01–V39](../../docs/live-site/gp-2.46.3.md) · [بستهٔ مستقل و قرارداد ZIP](../../tools/gp-release/README.md). کد و آزمون محلی با نصب روی دامنه یکی نیست؛ پس از تأیید سایت سراغ جاذبه‌ها بروید.
