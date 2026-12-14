@@ -1,0 +1,25 @@
+name: SEO public evidence (GET only, no secrets)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seo-public-evidence-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bounded public HTTP snapshot
+        run: python3 tools/seo-analytics/public_audit.py --limit 35 --budget 130 --out public-evidence.json
+      - name: Store public-response metadata only
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-public-evidence
+          path: public-evidence.json
+          retention-days: 7

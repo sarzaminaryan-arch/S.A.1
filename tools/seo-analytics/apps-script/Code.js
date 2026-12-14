@@ -5,12 +5,14 @@ const HEADERS = ['message_id', 'received_utc', 'collected_utc', 'source', 'prope
 function classifyEmail(sender, subject, body) {
   const address = (sender.match(/<([^>]+)>/) || [null, sender])[1].trim().toLowerCase();
   const source = address === 'sc-noreply@google.com' ? 'GSC' :
-    address === 'analytics-noreply@google.com' ? 'GA4' : 'unknown';
+    address === 'analytics-noreply@google.com' ? 'GA4' :
+    address === 'bingwb@microsoft.com' ? 'Bing' :
+    address === 'maccount@microsoft.com' && /Clarity/i.test(subject) ? 'Clarity' : 'unknown';
   // Domain must be an exact URL host, not a tracking parameter or lookalike.
   const target = /https?:\/\/(?:www\.)?sarzaminaryan\.ir(?=[/\s<>"']|$)/i.test(subject + '\n' + body);
   // A brand title is evidence for manual review, NOT verified GA property identity.
   const status = target ? 'domain_present_review_required' :
-    /سرزمین\s*آریان/.test(body) ? 'brand_match_review_required' : 'quarantine_property_unknown';
+    /سرزمین\s*آریان|\bSarzaminaryan\b/i.test(subject + '\n' + body) ? 'brand_match_review_required' : 'quarantine_property_unknown';
   const issues = ['Crawled - currently not indexed', 'Page with redirect',
     'Duplicate, Google chose different canonical than user', 'Duplicate without user-selected canonical',
     "Excluded by 'noindex' tag", 'Not found (404)', 'Discovered - currently not indexed'];
@@ -80,7 +82,8 @@ function syncAnalyticsInbox() {
     // Fixed search, paginated backfill. No unread filter: reading never marks mail read.
     // Include all GA performance emails because many omit the website domain.
     const q = '(from:sc-noreply@google.com "sarzaminaryan.ir") OR ' +
-      '(from:analytics-noreply@google.com subject:"performance report")';
+      '(from:analytics-noreply@google.com subject:"performance report") OR ' +
+      'from:bingwb@microsoft.com OR (from:maccount@microsoft.com subject:Clarity)';
     const start = Date.now();
     let token = props.getProperty('PAGE_TOKEN') || undefined;
     let added = 0;

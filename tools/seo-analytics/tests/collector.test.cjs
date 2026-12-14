@@ -68,3 +68,10 @@ test('noindex issue is captured without treating it as permission to change robo
   const r = classify('sc-noreply@google.com', "We're validating", "checking for 'Excluded by 'noindex' tag', 30 pages");
   assert.equal(r.issue, "Excluded by 'noindex' tag"); assert.equal(r.validation,'started');
 });
+
+test('Bing scan and Clarity are collected but unrelated properties stay quarantined', () => {
+  assert.equal(classify('Bing <bingwb@microsoft.com>', 'Scan', 'https://sarzaminaryan.ir/').source,'Bing');
+  assert.match(classify('bingwb@microsoft.com','Scan','https://qpedia.ir/').status,/^quarantine/);
+  assert.equal(classify('maccount@microsoft.com','Clarity Sarzaminaryan','Finish setup').status,'brand_match_review_required');
+  assert.equal(classify('maccount@microsoft.com','Other Microsoft mail','').source,'unknown');
+});

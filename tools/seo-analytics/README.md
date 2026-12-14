@@ -60,3 +60,23 @@ GA4 hostname/property، landing page × channel × device، engagement و key ev
 node --test tools/seo-analytics/tests/collector.test.cjs
 ```
 آزمون محلی نصب Apps Script، OAuth، quota یا موفقیت trigger را اثبات نمی‌کند.
+
+## ممیزی عمومی از runner (Google/Bing index نیست)
+
+`public_audit.py` فقط GET محدود به HTTPS همین دامنه می‌زند؛ robots.txt، فهرست sitemap
+و نمونه‌های HTML را برای status، canonical، meta robots و X-Robots-Tag می‌خواند.
+نه به‌جای Googlebot/Bingbot جا می‌زند، نه به حساب موتور جست‌وجو وارد می‌شود، نه sitemap
+یا درخواست ایندکس ارسال می‌کند. پاسخ عمومی وب **اثبات ایندکس‌شدن نزد موتور جست‌وجو نیست**.
+TLS فعال، redirect خودکار خاموش، سقف پاسخ و زمان و تعداد URL برقرار است؛ پوشش ناقص صریح ثبت می‌شود.
+فقط متادیتای عمومی در artifact کوتاه‌عمر می‌رود؛ HTML خام یا اطلاعات حساب در CI نیست.
+
+اجرای دستی از شاخهٔ جاری (بدون secret و بدون deploy سایت):
+
+```sh
+gh workflow run seo-public-audit.yml --ref <current-branch>
+python3 -m unittest discover -s tools/seo-analytics/tests -p 'test_*.py' -v
+```
+
+Gmail collector اکنون فرستندهٔ دقیق Bing Webmaster و ایمیل‌های Clarity را نیز پوشش می‌دهد.
+کلید/گذرواژه از متن ایمیل استخراج یا در CI مصرف نمی‌شود. اخطار تاریخی Bing یا پیام تکمیل
+نصب Clarity بدون دادهٔ حساب/زمان تازه، شاهد وضعیت فعلی خزیدن یا آمار بازدید نیست.
