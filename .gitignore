@@ -117,3 +117,7 @@ tools/content-metadata/runs/*
 !tools/content-metadata/runs/dups-report.json
 !tools/content-metadata/runs/seo-audit.json
 !tools/content-metadata/runs/db-truth.json
+
+# SEO analytics: mailbox evidence and business metrics stay outside the public repo.
+/tools/seo-analytics/private/
+/tools/seo-analytics/.clasp.json

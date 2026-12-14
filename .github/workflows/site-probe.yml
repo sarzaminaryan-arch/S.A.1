@@ -13,6 +13,11 @@ on:
         description: 'نشانی پایه برای کاوش'
         required: false
         default: 'https://sarzaminaryan.ir'
+      mode:
+        description: 'Standard URL probe or bounded SEO evidence (both GET-only)'
+        type: choice
+        options: [standard, seo-evidence]
+        default: standard
   push:
     branches:
       - main
@@ -24,7 +29,7 @@ permissions:
 jobs:
   probe:
     # روی هر push اجرا نشود؛ فقط اجرای دستی یا وقتی فایل probe تغییر کند.
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.mode != 'seo-evidence'
     runs-on: ubuntu-22.04
     timeout-minutes: 10
     steps:
@@ -59,3 +64,21 @@ jobs:
             cat probe.txt 2>/dev/null || echo 'خروجی تولید نشد'
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+  seo-evidence:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'seo-evidence'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bounded public evidence (no secrets or site writes)
+        run: python3 tools/seo-analytics/public_audit.py --annotations --limit 35 --budget 130 --out public-evidence.json
+      - name: Upload public metadata, never raw HTML
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-public-evidence
+          path: public-evidence.json
+          retention-days: 7
