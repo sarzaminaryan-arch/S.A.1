@@ -4,6 +4,15 @@
 
 ---
 
+[LEARN-20261214-02] php-wasm، ویکی‌انبار/OSM از سندباکس، و سخت‌گیری fa_lint برای متن نمایان جاذبه
+
+· دسته: Tooling / PHP / Network / Content gates
+· محتوا: (۱) PHP محلی در این سندباکس نصب نمی‌شود؛ راه اثبات‌شده `@php-wasm/node@3.1.54` + `@php-wasm/universal` + `@resvg/resvg-js@2.6.2` در `/tmp/maptest` است (غیرماندگار). در wasm `PHP_SAPI === 'wasm'` و `STDERR` در دسترس نیست؛ `loadNodeRuntime('8.3',{emscriptenOptions:{processId:1}})` و خروج با `process.exit(out.exitCode)`. (۲) گارد `if ('cli' !== PHP_SAPI) exit;` در `tools/visit-lab/preview.php` زیر wasm بی‌صدا ۰ بایت و rc=0 می‌دهد؛ برای هارنس wasm باید `cli` و `wasm` هر دو پذیرفته شوند. (۳) `curl` مستقیم به `upload.wikimedia.org`/`commons.wikimedia.org` از سندباکس شکست می‌خورد (rc=35/000)؛ API ویکی‌انبار فقط با `fetch_page` (`action=query&titles=File:…&prop=imageinfo&iiprop=url|extmetadata|size`). `image_search` نام دقیق فایل را هدف نمی‌گیرد ولی گاهی فایل کامل Commons را برمی‌گرداند؛ برچسب نتایج را با خواندن تصویر بسنجید. (۴) Overpass API در این محیط کار نمی‌کند؛ فقط Nominatim با `viewbox=…&bounded=1` (وگرنه نام‌های تکراری مثل «فندقلو» به شهرستان میانه می‌افتند) و `lookup?osm_ids=W…`. (۵) `fa_lint.py` فهرست لاتین سخت‌گیرتری از `prose_guard.py` دارد؛ متن نمایان جاذبه عملاً باید بی‌لاتین باشد و `check()` پروزگارد روی متن سرهم‌شده اجرا شود.
+· شرایط کاربرد: ساخت پایلوت‌های جاذبه (`tools/attraction-lab/`)، هر آزمون PHP بدون php-cli، یا هر جست‌وجوی عکس/مختصات از سندباکس.
+· منبع/تجربه: نشست‌های ۲۰۲۶-۱۲-۱۴ (t10–t20)؛ `/tmp/dbg.php` (۱۳٬۴۵۷ بایت، ۴۰ رادیو)؛ API ویکی‌انبار (Shorabil/Ardebil/Namin)؛ Nominatim bounded فندقلو و نمین.
+
+---
+
 [LEARN-20261214-01] تفکیک «۴۰۳/خطای وب‌سرور برای یک IP» از «خرابی سایت»؛ VPN و لایت‌اسپید
 
 · دسته: Ops / Hosting / Diagnosing
