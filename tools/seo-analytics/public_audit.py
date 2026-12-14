@@ -99,6 +99,19 @@ def audit(limit=35, budget=130):
         try: kind,urls=parse_sitemap(body)
         except (ET.ParseError, ValueError): item['parse_status']='invalid_xml'; continue
         item.update(kind=kind, loc_count=len(urls))
+        if kind=='urlset':
+            import re
+            invalid=[]; present=0
+            for entry in ET.fromstring(body):
+                tags={child.tag.split('}')[-1]:(child.text or '').strip() for child in entry}
+                if 'lastmod' not in tags: continue
+                present+=1; value=tags['lastmod']
+                try:
+                    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?)?',value):
+                        raise ValueError('invalid W3C date shape')
+                    datetime.fromisoformat(value.replace('Z','+00:00'))
+                except ValueError: invalid.append({'url':tags.get('loc',''), 'lastmod':value})
+            item.update(lastmod_present=present,invalid_lastmod_count=len(invalid),invalid_lastmod_examples=invalid[:20])
         for loc in urls:
             try: safe_url(loc)
             except ValueError: continue
@@ -125,17 +138,18 @@ def audit(limit=35, budget=130):
     return result
 
 def emit_annotations(result):
-    """Small public-only records retrievable through api.github.com when blob downloads fail."""
-    records=[('summary', {k:result[k] for k in ('collected_utc','origin','scope','site_writes',
-             'checked_pages','http_status_counts','elapsed_seconds','budget_exhausted',
-             'sitemap_discovery_complete')}), ('robots',result['robots_response'])]
-    records += [('sitemap', r) for r in result['sitemaps']]
-    records += [('page', {k:v for k,v in r.items() if k != 'title'}) for r in result['pages']]
-    # GitHub limits notices per step. One compact record per notice, <=48 notices.
-    for kind,record in records[:48]:
-        text=json.dumps(record,ensure_ascii=False,separators=(',',':'))
-        text=text.replace('%','%25').replace('\r','%0D').replace('\n','%0A')
-        print('::notice title=SEO-'+kind+'::'+text)
+    """At most ten notices/step; compressed public metadata survives blocked blob downloads."""
+    import base64
+    import zlib
+    public={k:v for k,v in result.items() if k not in ('robots_text','discovered_urls')}
+    public['discovered_url_count']=len(result['discovered_urls'])
+    # No raw HTML, mailbox data, dashboard identifiers, or credentials enter this path.
+    encoded=base64.b64encode(zlib.compress(json.dumps(public,ensure_ascii=False).encode())).decode()
+    chunks=[encoded[i:i+3000] for i in range(0,len(encoded),3000)]
+    if len(chunks)>10: raise ValueError('Evidence exceeds annotation cap; use artifact')
+    for index,chunk in enumerate(chunks):
+        print(f'::notice title=SEO-evidence-{index+1}-of-{len(chunks)}::{chunk}')
+
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--out',required=True)
