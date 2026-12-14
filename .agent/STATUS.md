@@ -2,7 +2,7 @@
 
 - **مسیر تازه:** کانکتور GSC وجود ندارد. با سرویس‌اکانت پیاده شد: `tools/ops/gsc_credentials.py` (اعتبارسنجی راز بدون چاپ، نوشتن در `$RUNNER_TEMP` با 0600) + `tools/ops/gsc_search_analytics.py` (Search Analytics API → `content-catalog/data/gsc-<تاریخ>.json` با همان کلیدهای اسنپ‌شات فعلی) + `.github/workflows/gsc-sync.yml` (دستی، فقط‌خواندنی، بدون راز → notice) + سند راه‌اندازی `docs/live-site/gsc-api-sync-setup.md`.
 - **گارد محلی سبز:** `check_workflows_yaml.py` (۲۱ فایل) · `test_gsc_search_analytics.py` (۲۳) · `test_ci_coverage.py` · `test_workflow_safety.py` · `test_gsc_wave_index_audit.py` · `git diff --check`. **CI گیت‌هاب اجرا نشده؛ ادعای سبز نیست.**
-- **بدهی مالک:** ثبت Secret `GSC_SERVICE_ACCOUNT_JSON` (پروژه GCP + Google Search Console API + سرویس‌اکانت `gsc-readonly` + کاربر Restricted در GSC). ایجنت به Secrets دسترسی ندارد (403). «سرزمین دانلود» در Gmail/Drive/مخزن پیدا نشد؛ پروژه سرزمین آریان است. هیچ نوشتن زنده/شمارنده‌ای تغییر نکرد.
+- **بدهی مالک:** ثبت Secret `GSC_SERVICE_ACCOUNT_JSON` (پروژه GCP + Google Search Console API + سرویس‌اکانت `gsc-readonly` + کاربر Restricted در GSC). ایجنت به Secrets دسترسی ندارد (403). پروژه سرزمین آریان است؛ هیچ سرویس/فایل مرتبط با سایت دوم در Gmail/Drive/مخزن نبود. هیچ نوشتن زنده/شمارنده‌ای تغییر نکرد.
 
 ---
 

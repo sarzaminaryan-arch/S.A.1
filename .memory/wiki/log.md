@@ -1,7 +1,13 @@
+## ۲۰۲۶-۱۲-۱۴ — حذف نام سایت بی‌ربط از مخزن و حافظه (دستور مالک)
+
+- **دستور مالک:** سایت بی‌ربطی که مالکیتش با ما نیست باید کامل از پروژه/حافظه حذف شود (نامش هم نگه داشته نشود).
+- **بازرسی کامل (فقط‌خواندنی):** در کل مخزن (tracked و untracked) و تاریخچهٔ شاخه، تنها ارجاع، سه یادداشت پایان‌نشست در `.memory/wiki/hot.md`، `.memory/wiki/log.md` و `.agent/STATUS.md` بود (نتیجهٔ جست‌وجوی Gmail/Drive در نشست قبل، بدون هیچ فایل یا تنظیماتی). Gmail (شامل Drafts/Sent/Spam/Trash)، Drive (فایل‌های active و trashed)، GitHub Issues/PRها و فایل‌های مخزن هیچ فایل/پیام/تنظیمی مرتبط نداشتند؛ در سایت و سرور هم چیزی از این پروژه نبود.
+- **انجام‌شده:** همهٔ ارجاعات نام از `hot.md`، `log.md` و `STATUS.md` حذف/بی‌نام شد؛ گاردهای حافظه سبز (به‌زودی تأیید می‌شود). هیچ فایلی در Gmail/Drive/GitHub برای حذف پیدا نشد و هیچ نوشتن زنده‌ای انجام نشد.
+
 ## ۲۰۲۶-۱۲-۱۴ — اتصال مستقیم Search Console به GitHub (بدون کانکتور، با سرویس‌اکانت)
 
-- **پرسش مالک:** (۱) Search Console مستقیماً به GitHub وصل شود تا دادهٔ سرچ تحلیل شود؛ (۲) آیا «سرزمین دانلود» به کانکتور Gmail وصل است؟
-- **یافتهٔ بازرسی (فقط‌خواندنی):** کانکتور `google_search_console`/`searchconsole` در Arena پشتیبانی نمی‌شود (فقط gmail/google_drive/google_sheets/google_docs/google_slides/google_calendar/linear/notion/supabase فعال‌اند). در Gmail (حساب `sarzaminaryan@gmail.com`، بدون alias)، Drive (همهٔ درایوها، فارسی و لاتین) و مخزن هیچ اثری از «سرزمین دانلود» نیست؛ پروژه **سرزمین آریان** (`sarzaminaryan.ir`) است. ایمیل تأیید/اعلان Search Console وجود ندارد؛ دادهٔ GSC از دو مسیر می‌رسد: شیت اشتراکی `1qoV_r3Z7IU-gtDc0YcrqTxrZG246Lc0eo0LSyNnKSvY` (مالک همکار) و ۴۶ فایل ZIP خروجی در Drive (آخرین: Performance `1aqBEgELXrg0K3kUa9YsP5EnyhYoIW2qp` ۲۰۲۶-۱۲-۱۱).
+- **پرسش مالک:** (۱) Search Console مستقیماً به GitHub وصل شود تا دادهٔ سرچ تحلیل شود؛ (۲) بررسی کانکتور Gmail برای یک سایت دوم (که مالکیت آن با ما نیست؛ در این ثبت نام برده نمی‌شود).
+- **یافتهٔ بازرسی (فقط‌خواندنی):** کانکتور `google_search_console`/`searchconsole` در Arena پشتیبانی نمی‌شود (فقط gmail/google_drive/google_sheets/google_docs/google_slides/google_calendar/linear/notion/supabase فعال‌اند). در Gmail (حساب `sarzaminaryan@gmail.com`، بدون alias)، Drive (همهٔ درایوها) و مخزن هیچ سرویس/فایل مرتبط با آن سایت دوم نبود؛ پروژه **سرزمین آریان** (`sarzaminaryan.ir`) است. ایمیل تأیید/اعلان Search Console وجود ندارد؛ دادهٔ GSC از دو مسیر می‌رسد: شیت اشتراکی `1qoV_r3Z7IU-gtDc0YcrqTxrZG246Lc0eo0LSyNnKSvY` (مالک همکار) و ۴۶ فایل ZIP خروجی در Drive (آخرین: Performance `1aqBEgELXrg0K3kUa9YsP5EnyhYoIW2qp` ۲۰۲۶-۱۲-۱۱).
 - **تحویل (کد + سند، بدون هیچ نوشتن زنده یا راز):**
   - `tools/ops/gsc_credentials.py` — اعتبارسنجی `GSC_SERVICE_ACCOUNT_JSON` (JSON یا base64)، نوشتن کلید در مسیر بیرون مخزن با مجوز 0600، بدون چاپ راز؛ با نبود راز `ready=false`.
   - `tools/ops/gsc_search_analytics.py` — دریافت مستقیم Search Analytics API (page و query، صفحه‌بندی کامل، بازهٔ پیش‌فرض ۲۸ روز تا امروز−۲) و ساخت `content-catalog/data/gsc-<تاریخ>.json` با همان کلیدهای `gsc-2026-12-08.json` + گزارش خوانای فارسی.
