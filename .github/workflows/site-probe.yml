@@ -75,7 +75,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Bounded public evidence (no secrets or site writes)
-        run: python3 tools/seo-analytics/public_audit.py --limit 35 --budget 130 --out public-evidence.json
+        run: python3 tools/seo-analytics/public_audit.py --annotations --limit 35 --budget 130 --out public-evidence.json
       - name: Upload public metadata, never raw HTML
         uses: actions/upload-artifact@v4
         with:

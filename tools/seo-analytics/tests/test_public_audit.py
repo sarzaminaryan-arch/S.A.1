@@ -16,6 +16,18 @@ class AuditTests(unittest.TestCase):
                           '<link rel="canonical" href="/b"><title>A &amp; B</title>')
         self.assertEqual(p.robots,[{'agent':'googlebot','content':'noindex'}])
         self.assertEqual(p.canonicals,['/a','/b']);self.assertEqual(p.title,'A & B')
+    def test_annotations_escape_workflow_commands(self):
+        import io
+        from contextlib import redirect_stdout
+        result={'collected_utc':'now','origin':m.ORIGIN,'scope':'public','site_writes':0,
+                'checked_pages':0,'http_status_counts':{},'elapsed_seconds':0,'budget_exhausted':False,
+                'sitemap_discovery_complete':True,'robots_response':{'location':'%\n::error::not a command'},
+                'sitemaps':[],'pages':[]}
+        out=io.StringIO()
+        with redirect_stdout(out):m.emit_annotations(result)
+        self.assertEqual(len(out.getvalue().splitlines()),2)
+        self.assertIn('%25',out.getvalue())
+
     def test_xml_namespace_and_type(self):
         kind, urls=m.parse_sitemap('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://sarzaminaryan.ir/</loc></url></urlset>')
         self.assertEqual(kind,'urlset');self.assertEqual(urls,[m.ORIGIN+'/'])

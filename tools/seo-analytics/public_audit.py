@@ -124,14 +124,29 @@ def audit(limit=35, budget=130):
     result['elapsed_seconds']=round(time.monotonic()-start,2)
     return result
 
+def emit_annotations(result):
+    """Small public-only records retrievable through api.github.com when blob downloads fail."""
+    records=[('summary', {k:result[k] for k in ('collected_utc','origin','scope','site_writes',
+             'checked_pages','http_status_counts','elapsed_seconds','budget_exhausted',
+             'sitemap_discovery_complete')}), ('robots',result['robots_response'])]
+    records += [('sitemap', r) for r in result['sitemaps']]
+    records += [('page', {k:v for k,v in r.items() if k != 'title'}) for r in result['pages']]
+    # GitHub limits notices per step. One compact record per notice, <=48 notices.
+    for kind,record in records[:48]:
+        text=json.dumps(record,ensure_ascii=False,separators=(',',':'))
+        text=text.replace('%','%25').replace('\r','%0D').replace('\n','%0A')
+        print('::notice title=SEO-'+kind+'::'+text)
+
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--out',required=True)
     ap.add_argument('--limit',type=int,default=35); ap.add_argument('--budget',type=int,default=130)
+    ap.add_argument('--annotations',action='store_true')
     args=ap.parse_args()
     if not 1<=args.limit<=80 or not 15<=args.budget<=150: ap.error('limit 1..80; budget 15..150 seconds')
     result=audit(args.limit,args.budget)
     Path(args.out).parent.mkdir(parents=True,exist_ok=True)
     Path(args.out).write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+    if args.annotations: emit_annotations(result)
     print(json.dumps({k:result[k] for k in ('checked_pages','http_status_counts','elapsed_seconds','budget_exhausted')}))
     return 0
 if __name__=='__main__': raise SystemExit(main())
