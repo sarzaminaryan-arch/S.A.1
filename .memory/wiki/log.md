@@ -1,3 +1,16 @@
+## ۲۰۲۶-۱۲-۱۴ — اتصال مستقیم Search Console به GitHub (بدون کانکتور، با سرویس‌اکانت)
+
+- **پرسش مالک:** (۱) Search Console مستقیماً به GitHub وصل شود تا دادهٔ سرچ تحلیل شود؛ (۲) آیا «سرزمین دانلود» به کانکتور Gmail وصل است؟
+- **یافتهٔ بازرسی (فقط‌خواندنی):** کانکتور `google_search_console`/`searchconsole` در Arena پشتیبانی نمی‌شود (فقط gmail/google_drive/google_sheets/google_docs/google_slides/google_calendar/linear/notion/supabase فعال‌اند). در Gmail (حساب `sarzaminaryan@gmail.com`، بدون alias)، Drive (همهٔ درایوها، فارسی و لاتین) و مخزن هیچ اثری از «سرزمین دانلود» نیست؛ پروژه **سرزمین آریان** (`sarzaminaryan.ir`) است. ایمیل تأیید/اعلان Search Console وجود ندارد؛ دادهٔ GSC از دو مسیر می‌رسد: شیت اشتراکی `1qoV_r3Z7IU-gtDc0YcrqTxrZG246Lc0eo0LSyNnKSvY` (مالک همکار) و ۴۶ فایل ZIP خروجی در Drive (آخرین: Performance `1aqBEgELXrg0K3kUa9YsP5EnyhYoIW2qp` ۲۰۲۶-۱۲-۱۱).
+- **تحویل (کد + سند، بدون هیچ نوشتن زنده یا راز):**
+  - `tools/ops/gsc_credentials.py` — اعتبارسنجی `GSC_SERVICE_ACCOUNT_JSON` (JSON یا base64)، نوشتن کلید در مسیر بیرون مخزن با مجوز 0600، بدون چاپ راز؛ با نبود راز `ready=false`.
+  - `tools/ops/gsc_search_analytics.py` — دریافت مستقیم Search Analytics API (page و query، صفحه‌بندی کامل، بازهٔ پیش‌فرض ۲۸ روز تا امروز−۲) و ساخت `content-catalog/data/gsc-<تاریخ>.json` با همان کلیدهای `gsc-2026-12-08.json` + گزارش خوانای فارسی.
+  - `tools/ops/test_gsc_search_analytics.py` — ۲۳ تست آفلاین (endpoint کدگذاری‌شده، صفحه‌بندی، جمع وزن‌دار جایگاه، قرارداد کلیدها با فایل موجود، رد کلید نامعتبر، ممنوعیت نوشتن در مخزن) و ثبت در `build-gates.yml` گام «GSC Search Analytics sync».
+  - `.github/workflows/gsc-sync.yml` — دستی (`workflow_dispatch`) با ورودی‌های days/site_url/dry_run؛ فقط‌خواندنی؛ بدون راز با notice رد می‌شود؛ اسنپ‌شات تازه را (به‌جز dry_run) کامیت می‌کند؛ کلید را در پایان پاک می‌کند.
+  - `docs/live-site/gsc-api-sync-setup.md` — راهنمای یک‌بارهٔ مالک: پروژهٔ GCP، فعال‌سازی Google Search Console API، سرویس‌اکانت `gsc-readonly`، نقش Restricted در GSC، ثبت Secret با نام `GSC_SERVICE_ACCOUNT_JSON`، و مسیر جایگزین ZIP/CSV.
+- **گاردهای اجراشده:** `check_workflows_yaml.py` ✓ (۲۱ فایل) · `test_check_workflows_yaml.py` ✓ · `test_gsc_search_analytics.py` ✓ (۲۳) · `test_gsc_wave_index_audit.py` ✓ · `test_ci_coverage.py` ✓ · `test_workflow_safety.py` ✓ · `git diff --check` ✓. **ادعای CI سبز روی GitHub نمی‌شود** (اجرا نشده؛ قبل از merge باید PR در `main` سبز شود).
+- **محدودیت:** ایجنت به Actions Secrets دسترسی ندارد (`gh secret list` → 403)؛ ثبت راز `GSC_SERVICE_ACCOUNT_JSON` فقط با مالک است. شمارنده‌ها و سایت دست‌نخورده.
+
 ## ۲۰۲۶-۱۲-۱۳ | وضعیت نهایی این مرحله
 
 بازنویسی شهرستان‌ها پایان یافت؛ ۱۳۵/۱۳۵ در سه تطبیق تأیید شد. استخراج ۶۷۴ مقاله تمام، تحلیل سایت در جریان است. [مرجع مشترک](../../docs/live-site/audit-2026-12-13/)؛ ۳۹ ردیف باز، ابتدا V01 و V02. گزارش علائم است، نه دستور تغییر. داده خام و عکس پیشخوان عمومی نشود.

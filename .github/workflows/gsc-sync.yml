@@ -1,0 +1,130 @@
+name: GSC sync (Search Console API → content catalog, read-only)
+
+# چرا این گردش‌کار: دادهٔ Search Console تا امروز دستی از Google Sheets/Derive
+# می‌آمد (کانکتور Search Console وجود ندارد). با این گردش‌کار، هر بار که مالک
+# اجرا کند، دادهٔ عملکرد جست‌وجوی ۲۸ روز آخر مستقیماً از Search Analytics API
+# خوانده می‌شود و اسنپ‌شات تازه در `content-catalog/data/gsc-<تاریخ>.json`
+# می‌نشیند — همان ساختاری که `tools/catalog/build_catalog.py` می‌خواند.
+#
+# امنیت: فقط خواندن (scope: webmasters.readonly). کلید سرویس‌اکانت از
+# `secrets.GSC_SERVICE_ACCOUNT_JSON` می‌آید، در `$RUNNER_TEMP` (بیرون از مخزن)
+# نوشته می‌شود، هرگز چاپ نمی‌شود و در پایان همان اجرا پاک می‌شود.
+# بدون راز، گردش‌کار با شکست نمی‌بندد؛ با notice رد می‌شود.
+#
+# راه‌اندازی یک‌باره در `docs/live-site/gsc-api-sync-setup.md` آمده است.
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'طول بازهٔ گزارش (روز)'
+        required: false
+        default: '28'
+        type: string
+      site_url:
+        description: 'ملک Search Console (مثل https://sarzaminaryan.ir/)'
+        required: false
+        default: 'https://sarzaminaryan.ir/'
+        type: string
+      dry_run:
+        description: 'فقط گزارش در Summary، بدون کامیت'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gsc-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Fetch Search Analytics → content-catalog
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install google-auth
+        run: python3 -m pip install --quiet "google-auth>=2.30,<3"
+
+      - name: Offline guard (tools parse; tests pass without network)
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/ops/gsc_credentials.py tools/ops/gsc_search_analytics.py tools/ops/gsc_wave_index_audit.py
+          python3 tools/ops/test_gsc_search_analytics.py
+          python3 tools/ops/test_gsc_wave_index_audit.py
+
+      - name: Prepare service-account key (never printed, outside the repo)
+        id: creds
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+        run: |
+          set -uo pipefail
+          OUT="$(python3 tools/ops/gsc_credentials.py --write "${RUNNER_TEMP}/gsc-sa.json")" || { echo "bad-format"; exit 1; }
+          echo "$OUT" >> "$GITHUB_OUTPUT"
+          while IFS='=' read -r k v; do
+            if [ "$k" = "ready" ] && [ "$v" != "true" ]; then
+              echo "::notice title=GSC secret not set::راز GSC_SERVICE_ACCOUNT_JSON تنظیم نشده است؛ راه‌اندازی: docs/live-site/gsc-api-sync-setup.md"
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+            fi
+          done <<< "$OUT"
+
+      - name: Fetch Search Analytics snapshot
+        if: steps.creds.outputs.skip != 'true'
+        env:
+          SA_PATH: ${{ steps.creds.outputs.path }}
+          SITE_URL: ${{ inputs.site_url }}
+          DAYS: ${{ inputs.days }}
+        run: |
+          set -euo pipefail
+          python3 tools/ops/gsc_search_analytics.py \
+            --service-account "$SA_PATH" \
+            --site-url "${SITE_URL:-https://sarzaminaryan.ir/}" \
+            --days "${DAYS:-28}" \
+            | tee "${RUNNER_TEMP}/gsc-summary.md"
+
+      - name: Put summary in the job summary
+        if: always() && steps.creds.outputs.skip != 'true'
+        run: |
+          {
+            echo '## همگام‌سازی دادهٔ Search Console'
+            echo ''
+            cat "${RUNNER_TEMP}/gsc-summary.md" 2>/dev/null || echo 'خلاصه‌ای تولید نشد'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit the snapshot (only the new gsc-*.json)
+        if: steps.creds.outputs.skip != 'true' && !inputs.dry_run
+        run: |
+          set -euo pipefail
+          git config user.name  'gsc-sync[bot]'
+          git config user.email 'gsc-sync@users.noreply.github.com'
+          # فقط فایل‌های اسنپ‌شات gsc-*.json زیر content-catalog/data؛ هیچ چیز دیگری.
+          shopt -s nullglob
+          files=(content-catalog/data/gsc-*.json)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "هیچ اسنپ‌شات تازه‌ای ساخته نشد." >&2
+            exit 1
+          fi
+          git add -- "${files[@]}"
+          if git diff --cached --quiet; then
+            echo "دادهٔ تازه‌ای نسبت به کامیت قبل نیست."
+            exit 0
+          fi
+          git commit -m "chore(gsc): اسنپ‌شات تازهٔ Search Console ($(date -u +%Y-%m-%d))"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: Remove the key file (always)
+        if: always()
+        run: rm -f "${RUNNER_TEMP}/gsc-sa.json"

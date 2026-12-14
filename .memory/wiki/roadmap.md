@@ -1,3 +1,10 @@
+## ۲۰۲۶-۱۲-۱۴ | اتصال Search Console به GitHub (بدون کانکتور)
+
+- [x] کد و گارد آفلاین مسیر Search Analytics API: `tools/ops/gsc_credentials.py`، `tools/ops/gsc_search_analytics.py`، `tools/ops/test_gsc_search_analytics.py` (سبز محلی، ۲۳ تست) + ثبت در `build-gates.yml`.
+- [x] گردش‌کار دستی `.github/workflows/gsc-sync.yml` + سند `docs/live-site/gsc-api-sync-setup.md`؛ روش جایگزین ZIP/CSV هم در سند آمده است.
+- [ ] **کار مالک:** ساخت سرویس‌اکانت و ثبت Secret `GSC_SERVICE_ACCOUNT_JSON` (ایجنت دسترسی Secrets ندارد؛ 403) → سپس اجرای دستی `GSC sync` برای اولین اسنپ‌شات. تا آن زمان دادهٔ GSC از شیت/درایو همان مسیر قبلی است.
+- [ ] ادغام PR در `main` و سبز شدن CI روی همان SHA (ادعای CI سبز داده نشده).
+
 ## ۲۰۲۶-۱۲-۱۳ | پایان بازنویسی شهرستان‌ها ← ممیزی کل سایت
 
 - [x] بازنویسی ۴۸۳ شهرستان بسته شد؛ صف نهایی ۱۳۵/۱۳۵ در ۱۱ نوبت، باقی‌مانده صفر. متن HTML، عنوان سئوی ذخیره‌شده و FAQ این ۱۳۵ مورد با بسته‌ها تطبیق داشت. این نتیجه تأیید تمام فیلدها یا داده‌های جغرافیایی نیست.

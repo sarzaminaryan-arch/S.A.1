@@ -1,3 +1,9 @@
+## ۲۰۲۶-۱۲-۱۴ | اتصال مستقیم Search Console به GitHub (کد آماده، منتظر Secret مالک)
+
+- کانکتور Search Console وجود ندارد؛ مسیر مستقیم با Service Account پیاده شد: `tools/ops/gsc_credentials.py` + `tools/ops/gsc_search_analytics.py` + `.github/workflows/gsc-sync.yml` + سند `docs/live-site/gsc-api-sync-setup.md` (گام‌های یک‌بارهٔ مالک: پروژه GCP، Google Search Console API، سرویس‌اکانت `gsc-readonly`، Restricted در GSC، Secret `GSC_SERVICE_ACCOUNT_JSON`).
+- «سرزمین دانلود» در Gmail/Drive/مخزن نیست؛ پروژه **سرزمین آریان** (`sarzaminaryan.ir`) است. ایمیل تأیید GSC هم وجود ندارد.
+- تا ثبت Secret، گردش‌کار با notice رد می‌شود (شکست نمی‌خورد). پس از ادغام PR در `main` و ثبت راز، اجرای دستی → اسنپ‌شات `content-catalog/data/gsc-<تاریخ>.json`. هیچ نوشتن زنده‌ای انجام نشد.
+
 ## اولویت فعلی | پایان نشست ۲۰۲۶-۱۲-۱۳
 
 [از اینجا شروع کن: جاذبه‌ها و لحن جدید](../../docs/live-site/attraction-tracker/NEXT.md). فقط پروندهٔ جلفا باز است: قالب ۲.۴۶.۱۰ فعال، نمایش قدیمی و نبود عکس حل نشده. پیش از مقصد بعدی، بررسی همان صفحه و تأیید مالک. دستورهای تاریخی پایین اولویت فعلی نیستند.

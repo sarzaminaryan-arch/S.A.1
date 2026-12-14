@@ -191,6 +191,9 @@ jobs:
       - name: 'GSC wave index audit tool (60-URL export + ZIP/CSV/API parser)'
         run: python3 tools/ops/test_gsc_wave_index_audit.py
 
+      - name: 'GSC Search Analytics sync (endpoint/aggregation/key-handling; offline)'
+        run: python3 tools/ops/test_gsc_search_analytics.py
+
       - name: 'Offline site link-graph builder (internal/external edges, neighbors, wave guards)'
         run: python3 tools/wp-agent/test_link_graph.py
 
