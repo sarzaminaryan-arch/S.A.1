@@ -12,7 +12,7 @@ function classifyEmail(sender, subject, body) {
   const target = /https?:\/\/(?:www\.)?sarzaminaryan\.ir(?=[/\s<>"']|$)/i.test(subject + '\n' + body);
   // A brand title is evidence for manual review, NOT verified GA property identity.
   const status = target ? 'domain_present_review_required' :
-    /سرزمین\s*آریان|\bSarzaminaryan\b/i.test(subject + '\n' + body) ? 'brand_match_review_required' : 'quarantine_property_unknown';
+    /سرزمین\s*آریان|(?:^|\s)Sarzaminaryan(?=\s|$|[!:،])/i.test(subject + '\n' + body) ? 'brand_match_review_required' : 'quarantine_property_unknown';
   const issues = ['Crawled - currently not indexed', 'Page with redirect',
     'Duplicate, Google chose different canonical than user', 'Duplicate without user-selected canonical',
     "Excluded by 'noindex' tag", 'Not found (404)', 'Discovered - currently not indexed'];
