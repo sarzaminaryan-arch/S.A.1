@@ -4,6 +4,24 @@
 
 ---
 
+[LEARN-20261214-02] php-wasm، ویکی‌انبار/OSM از سندباکس، و سخت‌گیری fa_lint برای متن نمایان جاذبه
+
+· دسته: Tooling / PHP / Network / Content gates
+· محتوا: (۱) PHP محلی در این سندباکس نصب نمی‌شود؛ راه اثبات‌شده `@php-wasm/node@3.1.54` + `@php-wasm/universal` + `@resvg/resvg-js@2.6.2` در `/tmp/maptest` است (غیرماندگار). در wasm `PHP_SAPI === 'wasm'` و `STDERR` در دسترس نیست؛ `loadNodeRuntime('8.3',{emscriptenOptions:{processId:1}})` و خروج با `process.exit(out.exitCode)`. (۲) گارد `if ('cli' !== PHP_SAPI) exit;` در `tools/visit-lab/preview.php` زیر wasm بی‌صدا ۰ بایت و rc=0 می‌دهد؛ برای هارنس wasm باید `cli` و `wasm` هر دو پذیرفته شوند. (۳) `curl` مستقیم به `upload.wikimedia.org`/`commons.wikimedia.org` از سندباکس شکست می‌خورد (rc=35/000)؛ API ویکی‌انبار فقط با `fetch_page` (`action=query&titles=File:…&prop=imageinfo&iiprop=url|extmetadata|size`). `image_search` نام دقیق فایل را هدف نمی‌گیرد ولی گاهی فایل کامل Commons را برمی‌گرداند؛ برچسب نتایج را با خواندن تصویر بسنجید. (۴) Overpass API در این محیط کار نمی‌کند؛ فقط Nominatim با `viewbox=…&bounded=1` (وگرنه نام‌های تکراری مثل «فندقلو» به شهرستان میانه می‌افتند) و `lookup?osm_ids=W…`. (۵) `fa_lint.py` فهرست لاتین سخت‌گیرتری از `prose_guard.py` دارد؛ متن نمایان جاذبه عملاً باید بی‌لاتین باشد و `check()` پروزگارد روی متن سرهم‌شده اجرا شود.
+· شرایط کاربرد: ساخت پایلوت‌های جاذبه (`tools/attraction-lab/`)، هر آزمون PHP بدون php-cli، یا هر جست‌وجوی عکس/مختصات از سندباکس.
+· منبع/تجربه: نشست‌های ۲۰۲۶-۱۲-۱۴ (t10–t20)؛ `/tmp/dbg.php` (۱۳٬۴۵۷ بایت، ۴۰ رادیو)؛ API ویکی‌انبار (Shorabil/Ardebil/Namin)؛ Nominatim bounded فندقلو و نمین.
+
+---
+
+[LEARN-20261214-01] تفکیک «۴۰۳/خطای وب‌سرور برای یک IP» از «خرابی سایت»؛ VPN و لایت‌اسپید
+
+· دسته: Ops / Hosting / Diagnosing
+· محتوا: وقتی اسکرین‌شات یک بازدیدکننده «403 — Access to this resource on the server is denied!» نشان می‌دهد: (۱) این متن صفحهٔ پیش‌فرض **LiteSpeed** (و Apache) در cPanel است و یعنی درخواست پیش از وردپرس رد شده — نه خطای قالب/افزونهٔ وردپرس. (۲) اگر نشان VPN در نوار وضعیت روشن است، همان IP مشترک خروجی VPN برای همهٔ مرورگرهای آن دستگاه یکی است؛ «همهٔ مرورگرها ۴۰۳ می‌دهند» پس دلیل بلاک IP نیست. تست قطعی: خاموش‌کردن VPN یا اینترنت موبایل دیگر. (۳) پیش از هر توصیهٔ `.htaccess`/افزونه، با `site-probe.yml` دستی (رانر GitHub) کد وضعیت واقعی را بگیرید؛ اگر ۲۰۰/۳۰۱/۴۰۴/۴۰۱ سالم و صفر ۴۰۳ بود، سایت سالم است. (۴) روی این سایت افزونهٔ امنیتی خارجی (Wordfence/iThemes) نیست؛ لایه‌ها: `inc/security.php` + LiteSpeed Cache + Rank Math + فایروال میزبان (IP Blocker سی‌پنل / Imunify360 / CSF / ModSecurity) + `.htaccess` روی هاست (در Git نیست). (۵) `tools/ops/probe_urls.py` نشانهٔ «Access to this resource on the server is denied» را با برچسب «۴۰۳ سی‌پنل/mod_security» می‌شناسد. (۶) اسکرین‌شات نشان داد نشانی فقط دامنهٔ اصلی است — یعنی ۴۰۳ حتی روی `/` و سراسری برای آن اتصال است، نه مخصوص `/wp-admin` یا یک برگه.
+· شرایط کاربرد: هر گزارش «سایت ۴۰۳ می‌دهد» یا «باز نمی‌شود» با اسکرین‌شات/گوشی؛ پیش از هر تغییر هاست یا کد.
+· منبع/تجربه: حادثهٔ ۲۰۲۶-۱۲-14 (گوشی با VPN؛ اسکرین‌شات) و run `49402932348` `site-probe.yml` (۳۱/۳۸ ۲۰۰، صفر ۴۰۳).
+
+---
+
 [LEARN-20261208-02] قواعد فراخوانی بدون‌خطای کانکتورهای Arena، اسنپ‌شات فضای کاری و قفل `jobs↔results`
 
 · دسته: Arena Platform / Connectors / Repo Hygiene
