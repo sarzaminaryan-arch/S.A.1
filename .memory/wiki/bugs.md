@@ -1,5 +1,20 @@
 # ثبت باگ‌ها و راه‌حل‌ها (Bugs & Root Causes)
 
+
+[BUG-20261214-01] ۴۰۳ «Access to this resource on the server is denied!» برای یک گوشی با VPN در حالی که سایت از بیرون سالم است
+
+· وضعیت: **سایت سالم است؛ بلاک روی IP همان اتصال (خروجی VPN) محتمل‌ترین علت است — منتظر نتیجهٔ تست بدون VPN و پاسخ پشتیبانی میزبان**
+· علائم: اسکرین‌شات گوشی در ۱۴۰۵/۰۹/۲۳ ۲۲:۱۸ با VPN روشن: صفحهٔ `403 Forbidden — Access to this resource on the server is denied!` روی دامنهٔ اصلی؛ همهٔ مرورگرهای همان گوشی همین را می‌دهند.
+· سنجش همان روز (رانر GitHub، `site-probe.yml`، run `49402932348`، job `probe` `152057379062`، ۲۱:۵۷–۲۱:۵۸ UTC): **۳۱ از ۳۸ مسیر ۲۰۰**، صفر ۴۰۳، صفر نشانهٔ «Access … denied»؛ پنج ۳۰۱ عمدی (`/ostan/tehran/`، `/city/bushehr-city/`، `/city/borazjan/`، `/?p=2246`، `/policy/`)، یک ۴۰۱ عادی برای ping بی‌احراز هویت ایجنت، `/this-page-should-be-404-xyz/` → ۴۰۴ درست. `/`، `/wp-login.php` (۲۰۰ noindex)، `/wp-json/`، `/province/tehran/`، `/city/tabriz/`، `/travel-guide/`، `/wp-sitemap.xml` سالم. DNS: `A → 88.135.68.12`، بدون AAAA.
+· علت ریشه‌ای (تشخیص محتمل، نه قطعی): صفحهٔ ۴۰۳ پیش‌فرض **LiteSpeed** در cPanel پیش از وردپرس برگشته؛ محتمل‌ترین لایه‌ها: IP Blocker سی‌پنل یا Imunify360/CSF/ModSecurity میزبان برای IP خروجی VPN، قاعدهٔ `Deny`/`[F]` در `.htaccess` هاست، یا per-client throttle لایت‌اسپید. Wordfence/iThemes روی سایت نیست و کد قالب هیچ ۴۰۳ صفحه‌ای نمی‌سازد؛ جست‌وجوی `Deny from`/`Require all denied` در مخزن فقط `.htaccess` پوشهٔ پشتیبان `inc/guide-migrate.php` (`wp-content/sa-guide-backups/`) را نشان می‌دهد که بی‌ربط به ریشه است.
+· مسیرهایی که امتحان شد و شکست خورد: —
+· راه‌حل پیشنهادی (دستور کار مالک، `docs/ops/403-BLOCKED-VISITOR-2026-12-14.md`): ۱) تست بدون VPN؛ ۲) دیدن IP لحظهٔ بلاک (بدون ارسال در چت)؛ ۳) سی‌پنل ← Security → IP Blocker؛ ۴) Metrics → Errors برای ModSecurity/Rule ID؛ ۵) تیکت به میزبان‌فا (`91001379 - 021`) با زمان/IP و اسکرین‌شات. `site-probe.yml` دستی ابزار «سایت سالم است یا نه» با کد وضعیت واقعی است.
+· فایل/خط درگیر: `docs/ops/403-BLOCKED-VISITOR-2026-12-14.md`، `tools/ops/probe_urls.py`، `.github/workflows/site-probe.yml`
+· منبع: اسکرین‌شات مالک (۲۰۲۶-۱۲-۱۴) + run `49402932348` + DNS گوگل DoH
+· تاریخ: ۲۰۲۶-۱۲-۱۴
+
+---
+
 [BUG-20261208-07] ماندن `active['intent']` گام قبلی در `job_state.py` و شکار نشدن `TimeoutError` در `Client.call()` مانع بازآزمایی خودکار تایم‌اوت `GET` شد
 
 · وضعیت: **رفع شد در PR #407 (`d4dbede`) و تأییدشده در runهای `48224828504` و `48225487159`**
