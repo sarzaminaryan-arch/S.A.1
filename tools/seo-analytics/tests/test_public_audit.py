@@ -38,11 +38,13 @@ class AuditTests(unittest.TestCase):
     def test_bounded_audit_never_stores_html_or_proves_indexed(self):
         def fake(url,**kw):
             if url.endswith('/robots.txt'): return {'status':200,'content_type':'text/plain','url':url},'User-agent: *\nDisallow: /city/'
-            if url.endswith('.xml'): return {'status':200,'truncated':False,'url':url},'<urlset><url><loc>https://sarzaminaryan.ir/city/andika/</loc></url></urlset>'
+            if url.endswith('.xml'): return {'status':200,'truncated':False,'url':url},'<urlset><url><loc>https://sarzaminaryan.ir/city/andika/</loc><lastmod>0000-00-00</lastmod></url></urlset>'
             return {'status':200,'content_type':'text/html','url':url},'<title>Public</title><meta name="robots" content="noindex">'
         with patch.object(m,'fetch',fake),patch.object(m.time,'sleep'):
             r=m.audit(limit=2,budget=30)
         self.assertEqual(r['checked_pages'],2);self.assertEqual(r['site_writes'],0)
         self.assertFalse(r['pages'][1]['robots_txt_allow']['Googlebot'])
         self.assertNotIn('<title>',str(r));self.assertIn('NOT search-engine',r['scope'])
+        self.assertEqual(r['sitemaps'][0]['invalid_lastmod_count'],1)
+        self.assertEqual(r['sitemaps'][0]['lastmod_present'],1)
 if __name__=='__main__': unittest.main()

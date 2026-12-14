@@ -73,10 +73,17 @@ TLS فعال، redirect خودکار خاموش، سقف پاسخ و زمان و
 اجرای دستی از شاخهٔ جاری (بدون secret و بدون deploy سایت):
 
 ```sh
-gh workflow run seo-public-audit.yml --ref <current-branch>
+gh workflow run site-probe.yml --ref <current-branch> -f mode=seo-evidence
 python3 -m unittest discover -s tools/seo-analytics/tests -p 'test_*.py' -v
 ```
 
 Gmail collector اکنون فرستندهٔ دقیق Bing Webmaster و ایمیل‌های Clarity را نیز پوشش می‌دهد.
 کلید/گذرواژه از متن ایمیل استخراج یا در CI مصرف نمی‌شود. اخطار تاریخی Bing یا پیام تکمیل
 نصب Clarity بدون دادهٔ حساب/زمان تازه، شاهد وضعیت فعلی خزیدن یا آمار بازدید نیست.
+
+مسیر `site-probe.yml` روی شاخهٔ جاری قابل dispatch است؛ workflow تازهٔ
+`seo-public-audit.yml` ممکن است تا ثبت‌شدن روی شاخهٔ پیش‌فرض با404 روبه‌رو شود.
+اگر دانلود artifact به میزبان blob در محیط محدود مسدود شد، `--annotations`
+همان متادیتای عمومی (بدون متن robots/HTML خام) را فشرده در حداکثر10notice می‌گذارد؛
+پاسخ API check-run قابل بازسازی با base64+zlib است. هیچ دادهٔ خصوصی حساب وارد این مسیر نشود.
+آزمون lastmod فعلی، قالب تاریخ و اعتبار تقویمی است نه تطبیق زمان واقعی ویرایش یا نتیجهٔ گوگل.
