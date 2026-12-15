@@ -1,3 +1,10 @@
+## ۲۰۲۶-۱۲-۱۶ | رتبه‌بندی ملی: دلتای ۲.۵۰.۰ → ۲.۵۰.۱ تحویل شد (سایت زنده روی ۲.۵۰.۰)
+
+- **تحویل‌شده:** دلتا در درایو (`1rP4gDUZycDtAnnrAM_v7TJt1d3K2lwG4`، SHA-256 `0a2c28816a36c8e804f10a42951a2626cd63114cd212fc7d3dbbecd3f3b6f5e4`)، `tools/gp-release/baselines/2.50.1.json`، گزارش `docs/live-site/rankings-2.50.1-status.md`.
+- **منتظر مالک:** پشتیبان، نصب دلتا، پاک‌کردن کش، بررسی دیداری `/rankings/`، صفحهٔ استان و موبایل.
+- **منتظر تصمیم:** ادغام شاخهٔ `arena/dfebbd05-s-a-1` در `main` با PR.
+- **شمارنده‌های سایت زنده بدون تغییر:** ۳۴۰/۴۸۳ شهرستان؛ موج `w29` در ۷ از ۲۰.
+
 ## ۲۰۲۶-۱۲-۱۵ | رتبه‌بندی ملی: دلتای ۲.۴۹.۲ → ۲.۵۰.۰ تحویل شد (سایت زنده هنوز ۲.۴۹.۲)
 
 - **تحویل‌شده:** دلتا در درایو (`1KiTNKUk1vcWXtfkZOMqvabWv1lFOiWY2`، SHA-256 `fc9b95d9da8ab6ab8d78779bbf2b99b0cfef2cb504b910d7469f85bd3b6fbf6c`)، `tools/gp-release/baselines/2.50.0.json`، گزارش `docs/live-site/rankings-2.50-status.md`.

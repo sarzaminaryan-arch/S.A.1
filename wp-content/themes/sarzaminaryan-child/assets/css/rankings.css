@@ -585,3 +585,229 @@
 .sa-rank-page .sa-rank__method {
 	margin-block-start: 1.5rem;
 }
+
+/* Jump-bar anchor to the ranking section --------------------------------- */
+
+/*
+ * The «رتبه در ایران» link of the sticky jump bar on city and province pages. The owner asked
+ * for a yellow, eye-catching chip (v2.50.1). `a` + class beats the single-class utilities of
+ * sa-2026.css whatever the enqueue order, and the hover / focus / scroll-spy states stay
+ * yellow (the scroll-spy adds `text-white` and `bg-petrol` to the active link).
+ */
+a.sa-jump-rank {
+	background-color: #facc15;
+	color: #1c1917;
+	font-weight: 800;
+	box-shadow: inset 0 0 0 1px #ca8a04, 0 1px 2px rgba(28, 25, 23, 0.16);
+}
+
+a.sa-jump-rank:hover,
+a.sa-jump-rank:focus-visible,
+a.sa-jump-rank.is-active {
+	background-color: #fde047;
+	color: #1c1917;
+}
+
+/* The table embedded in the content of a page the owner built ------------- */
+
+.sa-rank-embed {
+	margin-block: 1.5rem;
+}
+
+.sa-rank-embed > .sa-rank__lead {
+	max-width: 62ch;
+	margin: 0 0 1rem;
+}
+
+/*
+ * A ranking block placed in the content of a page sits inside `.sa-2026-prose`, whose heading
+ * and table rules would otherwise restyle it (red-pill or bottom-bordered headings, a border
+ * on every cell). These keep the component's own look there — for the injected block and for
+ * the shortcodes alike. The selectors carry `body` so they also beat the `.site-main …`
+ * heading rules of m3.css.
+ */
+body .sa-2026-prose .sa-rank .sa-rank__title,
+body .sa-2026-prose .sa-rank .sa-rank__method-group,
+body .sa-2026-prose .sa-rank .sa-rank__board-title {
+	display: block;
+	width: auto;
+	max-width: none;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--sa-rank-ink);
+	font-weight: 800;
+	line-height: 1.6;
+	letter-spacing: 0;
+	text-transform: none;
+	text-wrap: auto;
+}
+
+body .sa-2026-prose .sa-rank .sa-rank__title {
+	margin: 0.25rem 0 0;
+	font-size: 1.25rem;
+}
+
+@media (min-width: 640px) {
+	body .sa-2026-prose .sa-rank .sa-rank__title {
+		font-size: 1.5rem;
+	}
+}
+
+body .sa-2026-prose .sa-rank .sa-rank__method-group {
+	margin: 1.25rem 0 0.5rem;
+	font-size: 0.95rem;
+}
+
+body .sa-2026-prose .sa-rank .sa-rank__board-title {
+	margin: 0 0 0.75rem;
+	font-size: 1rem;
+}
+
+.sa-2026-prose .sa-rank .sa-rank__pager a {
+	text-decoration: none !important;
+}
+
+/* From 640px up the table is a real table; below that the stacked layout has its own rules. */
+@media (min-width: 640px) {
+	.sa-2026-prose .sa-rank .sa-rank__scroll .sa-rank__table {
+		border: 0;
+		border-radius: 0;
+		overflow: visible;
+	}
+
+	.sa-2026-prose .sa-rank .sa-rank__scroll .sa-rank__table th,
+	.sa-2026-prose .sa-rank .sa-rank__scroll .sa-rank__table td {
+		border: 0;
+		border-block-end: 1px solid var(--sa-rank-line);
+	}
+
+	.sa-2026-prose .sa-rank .sa-rank__scroll .sa-rank__table tbody th {
+		background: transparent;
+		color: inherit;
+	}
+}
+
+/* Responsive table ------------------------------------------------------- */
+
+/*
+ * Between 640px and 1023px the comparison bar (decorative, aria-hidden) is dropped so the
+ * table fits without scrolling sideways.
+ */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+	.sa-rank .sa-rank__scroll .sa-rank__table .sa-rank__col-bar {
+		display: none;
+	}
+}
+
+/*
+ * Below 640px every row becomes a compact card: the rank badge and the name on the first
+ * line, one «label: value» line per cell (`data-label`), then the bar. Nothing scrolls.
+ */
+@media (max-width: 639.98px) {
+	.sa-rank .sa-rank__scroll {
+		position: relative;
+		overflow: visible;
+		border: 0;
+		border-radius: 0;
+	}
+
+	.sa-rank .sa-rank__scroll .sa-rank__table,
+	.sa-rank .sa-rank__scroll .sa-rank__table tbody {
+		display: block;
+	}
+
+	.sa-rank .sa-rank__scroll .sa-rank__table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.sa-rank .sa-rank__scroll .sa-rank__table tbody tr {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 0.4rem 0.75rem;
+		align-items: center;
+		padding: 0.85rem 1rem;
+		margin-block-end: 0.6rem;
+		border: 1px solid var(--sa-rank-line);
+		border-radius: 0.9rem;
+		background: var(--sa-rank-surface);
+	}
+
+	.sa-rank .sa-rank__scroll .sa-rank__table tbody tr:last-child {
+		margin-block-end: 0;
+	}
+
+	.sa-rank .sa-rank__scroll .sa-rank__table tbody tr.is-current {
+		background: var(--sa-rank-brand-soft);
+		border-color: var(--sa-rank-brand);
+	}
+
+	.sa-rank .sa-rank__scroll .sa-rank__table tbody th,
+	.sa-rank .sa-rank__scroll .sa-rank__table tbody td {
+		display: block;
+		padding: 0;
+		border: 0;
+	}
+
+	.sa-rank .sa-rank__scroll .sa-rank__table tbody td.sa-rank__col-rank:first-child {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-inline-size: 2.1rem;
+		block-size: 2.1rem;
+		padding-inline: 0.4rem;
+		border-radius: 999px;
+		background: var(--sa-rank-brand-soft);
+		color: var(--sa-rank-brand);
+		font-size: 0.85rem;
+		font-weight: 800;
+	}
+
+	.sa-rank .sa-rank__scroll .sa-rank__table tbody th[scope="row"] {
+		font-size: 1rem;
+		line-height: 1.6;
+	}
+
+	.sa-rank .sa-rank__scroll .sa-rank__table tbody td[data-label] {
+		grid-column: 1 / -1;
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		font-size: 0.82rem;
+	}
+
+	.sa-rank .sa-rank__scroll .sa-rank__table tbody td[data-label]::before {
+		content: attr(data-label);
+		color: var(--sa-rank-muted);
+		font-weight: 400;
+	}
+
+	.sa-rank .sa-rank__scroll .sa-rank__table tbody td.sa-rank__col-bar {
+		grid-column: 1 / -1;
+		inline-size: auto;
+		min-inline-size: 0;
+	}
+}
+
+/* The indicator list of the card on narrow screens ------------------------ */
+
+@media (max-width: 479.98px) {
+	.sa-rank__dl-row {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.sa-rank__dl-term {
+		grid-column: 1 / -1;
+	}
+}

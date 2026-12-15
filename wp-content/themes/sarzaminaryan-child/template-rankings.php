@@ -6,7 +6,7 @@
  * The rankings dashboard: a filterable league table of Iran's provinces and counties on the
  * 1395 census indicators (population, age structure, economic activity, literacy).
  *
- * Every view is a plain URL (`?level=…&indicator=…&province=…&q=…&dir=…&p=…`), so the page
+ * Every view is a plain URL (`?level=…&indicator=…&province=…&q=…&dir=…&rank_page=…`), so the page
  * works without JavaScript (the form has a submit button) and each filtered view can be
  * linked. The only script it relies on is the site's own `assets/js/sa-2026.js`, which
  * auto-submits the selects marked `data-sa-auto-submit`. Filtered views are marked
@@ -41,13 +41,7 @@ while ( have_posts() ) :
 	if ( ! $sa_rank_title ) {
 		$sa_rank_title = 'رتبه‌بندی شهرستان‌ها و استان‌های ایران';
 	}
-	$sa_rank_lead = sprintf(
-		'مقایسهٔ %s شهرستان و %s استان ایران در %s شاخص %s: جمعیت، ساختار سنی، فعالیت اقتصادی و سطح سواد. سطح، شاخص، استان و ترتیب را از فهرست‌های زیر انتخاب کنید.',
-		sa_rankings_number( count( sa_rankings_rows( 'county' ) ) ),
-		sa_rankings_number( count( sa_rankings_rows( 'province' ) ) ),
-		sa_rankings_number( count( sa_rankings_indicators() ) ),
-		'سرشماری ۱۳۹۵'
-	);
+	$sa_rank_lead = sa_rankings_page_lead();
 	?>
 
 	<main id="primary" class="sa-rank-page" dir="rtl" tabindex="-1">

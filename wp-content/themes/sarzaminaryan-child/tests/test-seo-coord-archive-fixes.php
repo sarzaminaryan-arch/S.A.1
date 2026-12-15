@@ -614,7 +614,7 @@ scaf_eq( 'نامک-ناموجود', $unknown['label'], 'an unknown neighbour sti
 
 $functions = (string) file_get_contents( SA_SCAF_DIR . 'functions.php' );
 $style     = (string) file_get_contents( SA_SCAF_DIR . 'style.css' );
-scaf_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.50.0' )" ), 'functions.php carries the current version' );
+scaf_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.50.1' )" ), 'functions.php carries the current version' );
 scaf_assert( false !== strpos( $style, 'Version: 2.50.0' ), 'style.css carries the same version' );
 
 if ( $GLOBALS['scaf']['failures'] > 0 ) {

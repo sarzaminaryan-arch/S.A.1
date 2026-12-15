@@ -262,7 +262,7 @@ function sa_dashboard_repair() {
  * The rankings page (v2.50.0): a draft page with the league-table template assigned.
  *
  * It is created as a draft on purpose — publishing new content is the owner's call (rule 12) — and
- * an existing page is never re-published or renamed here; only its template is kept in place.
+ * a page that already exists is never re-published, renamed or re-templated here.
  *
  * @return void
  */
@@ -280,6 +280,7 @@ function sa_rankings_repair() {
 		}
 	}
 
+	$created = false;
 	if ( ! $id ) {
 		$new = wp_insert_post(
 			array(
@@ -291,7 +292,8 @@ function sa_rankings_repair() {
 			)
 		);
 		if ( $new && ! is_wp_error( $new ) ) {
-			$id = (int) $new;
+			$id      = (int) $new;
+			$created = true;
 		}
 	}
 
@@ -301,7 +303,13 @@ function sa_rankings_repair() {
 
 	$ids['rankings'] = $id;
 	update_option( 'sa_default_pages', $ids, false );
-	update_post_meta( $id, '_wp_page_template', 'template-rankings.php' );
+
+	// v2.50.1: only the page the theme creates itself gets the template. A page the owner
+	// already has (their own design, builder or template) is left exactly as it is; the
+	// league table is added to its content by `sa_rankings_page_content()` instead.
+	if ( $created ) {
+		update_post_meta( $id, '_wp_page_template', 'template-rankings.php' );
+	}
 }
 
 /**

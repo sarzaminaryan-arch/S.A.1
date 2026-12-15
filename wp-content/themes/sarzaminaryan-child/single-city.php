@@ -102,7 +102,7 @@ while ( have_posts() ) :
 				<span class="text-muted ml-1 shrink-0 hidden sm:inline">فهرست سریع:</span>
 				<a href="#identity-section" class="jump-link is-active shrink-0 px-3 py-1.5 rounded-lg bg-petrol text-white transition-colors">شناسنامه و موقعیت</a>
 				<?php if ( function_exists( 'sa_rankings_county_has_data' ) && sa_rankings_county_has_data( $sa_id ) ) : ?>
-					<a href="#ranking-section" class="jump-link shrink-0 px-3 py-1.5 rounded-lg bg-surface text-slate-700 hover:bg-petrolSoft hover:text-petrol border border-line transition-colors">رتبه در ایران</a>
+					<a href="#ranking-section" class="jump-link sa-jump-rank shrink-0 px-3 py-1.5 rounded-lg bg-surface text-slate-700 hover:bg-petrolSoft hover:text-petrol border border-line transition-colors">رتبه در ایران</a>
 				<?php endif; ?>
 				<a href="#story-section" class="jump-link shrink-0 px-3 py-1.5 rounded-lg bg-surface text-slate-700 hover:bg-petrolSoft hover:text-petrol border border-line transition-colors">راهنمای جامع و نقشه</a>
 				<?php if ( $sa_seasons ) : ?>

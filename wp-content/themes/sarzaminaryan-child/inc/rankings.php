@@ -542,6 +542,40 @@ function sa_rankings_page_url( $args = array() ) {
 }
 
 /**
+ * Whether a post is the rankings page.
+ *
+ * Found by its `rankings` slug, by the id stored in `sa_default_pages`, or by the page
+ * template — so the league table also reaches a page the owner built themselves.
+ *
+ * @param int $post_id Post ID (0 = the queried object).
+ * @return bool
+ */
+function sa_rankings_is_page( $post_id = 0 ) {
+	if ( ! function_exists( 'get_post' ) || ! function_exists( 'get_queried_object_id' ) ) {
+		return false;
+	}
+
+	$post_id = $post_id ? (int) $post_id : (int) get_queried_object_id();
+	$post    = get_post( $post_id );
+	if ( ! $post || ! isset( $post->post_type ) || 'page' !== $post->post_type ) {
+		return false;
+	}
+
+	if ( isset( $post->post_name ) && 'rankings' === $post->post_name ) {
+		return true;
+	}
+
+	if ( function_exists( 'get_option' ) ) {
+		$ids = (array) get_option( 'sa_default_pages', array() );
+		if ( ! empty( $ids['rankings'] ) && (int) $ids['rankings'] === (int) $post->ID ) {
+			return true;
+		}
+	}
+
+	return function_exists( 'get_page_template_slug' ) && 'template-rankings.php' === get_page_template_slug( $post->ID );
+}
+
+/**
  * A rankings-page URL with only the non-default arguments kept.
  *
  * @param string $base Base URL.
@@ -572,7 +606,8 @@ function sa_rankings_request_args() {
 	$province  = isset( $get['province'] ) ? sanitize_text_field( wp_unslash( $get['province'] ) ) : '';
 	$search    = isset( $get['q'] ) ? sanitize_text_field( wp_unslash( $get['q'] ) ) : '';
 	$direction = isset( $get['dir'] ) ? sanitize_text_field( wp_unslash( $get['dir'] ) ) : 'desc';
-	$page      = isset( $get['p'] ) ? (int) $get['p'] : 1;
+	// `rank_page`, not `p`: WordPress reads `p` as a post ID and canonicalises it away.
+	$page      = isset( $get['rank_page'] ) ? (int) $get['rank_page'] : 1;
 	$highlight = isset( $get['county'] ) ? sanitize_text_field( wp_unslash( $get['county'] ) ) : '';
 
 	return array(
@@ -697,7 +732,7 @@ function sa_rankings_detail_html( $level, $slug, array $row ) {
 				array(
 					'level'     => $level,
 					'indicator' => $key,
-					'p'         => (int) ceil( $rank['position'] / sa_rankings_per_page() ),
+					'rank_page' => (int) ceil( $rank['position'] / sa_rankings_per_page() ),
 					'county'    => $slug,
 				)
 			) . '#sa-rank-row-' . $slug;
@@ -922,8 +957,8 @@ function sa_rankings_province_board_html( $province_slug ) {
 		$out .= '<tr>';
 		$out .= '<td class="sa-rank__col-rank">' . esc_html( sa_rankings_number( $in_province[ $item['slug'] ] ) ) . '</td>';
 		$out .= '<th scope="row">' . $name . '</th>';
-		$out .= '<td class="sa-rank__col-value">' . esc_html( sa_rankings_number( $item['value'] ) ) . '</td>';
-		$out .= '<td class="sa-rank__col-rank">' . esc_html( sa_rankings_ordinal( $item['rank'], $national ) ) . '</td>';
+		$out .= '<td class="sa-rank__col-value" data-label="جمعیت">' . esc_html( sa_rankings_number( $item['value'] ) ) . '</td>';
+		$out .= '<td class="sa-rank__col-rank" data-label="رتبه در کشور">' . esc_html( sa_rankings_ordinal( $item['rank'], $national ) ) . '</td>';
 		$out .= '</tr>';
 	}
 	$out .= '</tbody></table></div>';
@@ -961,6 +996,7 @@ function sa_rankings_table_html( $args = array() ) {
 	if ( ! sa_rankings_enabled() ) {
 		return '';
 	}
+	sa_rankings_table_printed( true );
 
 	$args = array_merge(
 		array(
@@ -1122,13 +1158,13 @@ function sa_rankings_table_html( $args = array() ) {
 		$out .= '<td class="sa-rank__col-rank">' . esc_html( sa_rankings_number( $item['rank'] ) ) . '</td>';
 		$out .= '<th scope="row">' . $name . '</th>';
 		if ( 'county' === $level ) {
-			$out .= '<td>' . esc_html( sa_rankings_province_name( $item['province'] ) ) . '</td>';
+			$out .= '<td data-label="استان">' . esc_html( sa_rankings_province_name( $item['province'] ) ) . '</td>';
 		}
 		if ( '' !== $province ) {
 			$in_province = sa_rankings_province_rank( $item['slug'], $indicator, $direction );
-			$out        .= '<td class="sa-rank__col-rank">' . esc_html( $in_province ? sa_rankings_number( $in_province['rank'] ) : '—' ) . '</td>';
+			$out        .= '<td class="sa-rank__col-rank" data-label="رتبه در استان">' . esc_html( $in_province ? sa_rankings_number( $in_province['rank'] ) : '—' ) . '</td>';
 		}
-		$out .= '<td class="sa-rank__col-value">' . esc_html( sa_rankings_value_label( $indicator, $item['value'] ) ) . '</td>';
+		$out .= '<td class="sa-rank__col-value" data-label="' . esc_attr( $def['label'] ) . '">' . esc_html( sa_rankings_value_label( $indicator, $item['value'] ) ) . '</td>';
 		$out .= '<td class="sa-rank__col-bar" aria-hidden="true"><span class="sa-rank__bar"><i style="width:' . esc_attr( $width ) . '%"></i></span></td>';
 		$out .= '</tr>';
 	}
@@ -1151,7 +1187,7 @@ function sa_rankings_table_html( $args = array() ) {
 				$out .= '<span class="is-current" aria-current="page">' . esc_html( $link[1] ) . '</span>';
 				continue;
 			}
-			$url  = sa_rankings_url( $base, $query + array( 'p' => $link[0] ) );
+			$url  = sa_rankings_url( $base, $query + array( 'rank_page' => $link[0] ) );
 			$out .= '<a href="' . esc_url( $url ) . '">' . esc_html( $link[1] ) . '</a>';
 		}
 		$out .= '</nav>';
@@ -1159,6 +1195,78 @@ function sa_rankings_table_html( $args = array() ) {
 
 	return $out . '</div>';
 }
+
+/**
+ * Whether the league table has already been rendered in this request.
+ *
+ * @param bool $set Mark it as rendered.
+ * @return bool
+ */
+function sa_rankings_table_printed( $set = false ) {
+	if ( $set ) {
+		$GLOBALS['sa_rankings_table_printed'] = true;
+	}
+
+	return ! empty( $GLOBALS['sa_rankings_table_printed'] );
+}
+
+/**
+ * The intro sentence of the rankings page.
+ *
+ * @return string
+ */
+function sa_rankings_page_lead() {
+	return sprintf(
+		'مقایسهٔ %s شهرستان و %s استان ایران در %s شاخص %s: جمعیت، ساختار سنی، فعالیت اقتصادی و سطح سواد. سطح، شاخص، استان و ترتیب را از فهرست‌های زیر انتخاب کنید.',
+		sa_rankings_number( count( sa_rankings_rows( 'county' ) ) ),
+		sa_rankings_number( count( sa_rankings_rows( 'province' ) ) ),
+		sa_rankings_number( count( sa_rankings_indicators() ) ),
+		'سرشماری ۱۳۹۵'
+	);
+}
+
+/**
+ * Add the league table to the content of the rankings page.
+ *
+ * `template-rankings.php` prints the table itself and never calls `the_content()`, so this
+ * filter only runs when the page is rendered by another template — a page the owner built
+ * (their own design or page builder) under the `rankings` slug. A content that already
+ * carries the shortcode is left alone.
+ *
+ * @param string $content Post content.
+ * @return string
+ */
+function sa_rankings_page_content( $content ) {
+	static $done = false;
+
+	if ( $done || ! sa_rankings_enabled() || ! function_exists( 'is_singular' ) || ! function_exists( 'in_the_loop' ) ) {
+		return $content;
+	}
+	if ( ! is_singular( 'page' ) || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+
+	$post_id = (int) get_the_ID();
+	if ( ! sa_rankings_is_page( $post_id ) ) {
+		return $content;
+	}
+	if ( function_exists( 'has_shortcode' ) && has_shortcode( (string) $content, 'sa_rankings' ) ) {
+		return $content;
+	}
+	if ( sa_rankings_table_printed() ) {
+		return $content;
+	}
+
+	$done = true;
+	$out  = '<div class="sa-rank-embed">';
+	$out .= '<p class="sa-rank__lead">' . esc_html( sa_rankings_page_lead() ) . '</p>';
+	$out .= sa_rankings_table_html( array_merge( sa_rankings_request_args(), array( 'base_url' => get_permalink( $post_id ) ) ) );
+	$out .= sa_rankings_methodology_html();
+	$out .= '</div>';
+
+	return $content . $out;
+}
+add_filter( 'the_content', 'sa_rankings_page_content', 20 );
 
 /**
  * Indicator definitions, notes and the source line.
@@ -1366,7 +1474,7 @@ function sa_rankings_assets() {
 		sa_child_asset_version( 'assets/css/rankings.css' )
 	);
 
-	if ( is_singular( array( 'city', 'province' ) ) || is_page_template( 'template-rankings.php' ) ) {
+	if ( is_singular( array( 'city', 'province' ) ) || is_page_template( 'template-rankings.php' ) || ( function_exists( 'is_page' ) && is_page() && sa_rankings_is_page() ) ) {
 		wp_enqueue_style( 'sa-rankings' );
 	}
 }
@@ -1379,7 +1487,7 @@ add_action( 'wp_enqueue_scripts', 'sa_rankings_assets', 27 );
  * @return array
  */
 function sa_rankings_robots( $robots ) {
-	if ( ! function_exists( 'is_page_template' ) || ! is_page_template( 'template-rankings.php' ) ) {
+	if ( ! function_exists( 'is_page' ) || ! is_page() || ! sa_rankings_is_page() ) {
 		return $robots;
 	}
 
