@@ -1,0 +1,19 @@
+[
+ {
+  "id": 156,
+  "slug": "semirom",
+  "words_after": 2050,
+  "sections": [
+   "intro",
+   "map",
+   "history",
+   "people",
+   "economy",
+   "stay",
+   "modern",
+   "food"
+  ],
+  "ok": true,
+  "fa_lint": []
+ }
+]

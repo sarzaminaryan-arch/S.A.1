@@ -71,7 +71,7 @@ $sa_year       = function_exists( 'sa_jalali_year' ) ? sa_jalali_year() : '۱۴�
 
 			<div class="md:col-span-4 space-y-2.5">
 				<h2 class="text-xs font-bold text-ink uppercase tracking-wider">کاوش در دانشنامه</h2>
-				<ul class="grid grid-cols-2 gap-2 text-xs sm:text-sm text-slate-600">
+				<ul class="grid grid-cols-2 gap-1 text-xs sm:text-sm text-slate-700 font-bold">
 					<?php foreach ( $sa_explore as $sa_link ) : ?>
 						<li><a href="<?php echo esc_url( $sa_link['url'] ); ?>" class="hover:text-petrol transition-colors"><?php echo esc_html( $sa_link['label'] ); ?></a></li>
 					<?php endforeach; ?>
@@ -80,7 +80,7 @@ $sa_year       = function_exists( 'sa_jalali_year' ) ? sa_jalali_year() : '۱۴�
 
 			<div class="md:col-span-3 space-y-2.5">
 				<h2 class="text-xs font-bold text-ink uppercase tracking-wider">اعتماد و ارتباط</h2>
-				<ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+				<ul class="space-y-0 text-xs sm:text-sm text-slate-700 font-bold">
 					<?php
 					/*
 					 * 2.22.73 rule (kept by tests/test-trust-bundle.php): only published pages are

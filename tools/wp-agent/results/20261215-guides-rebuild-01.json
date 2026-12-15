@@ -1,0 +1,46 @@
+{
+  "job": "tools/wp-agent/jobs/20261215-guides-rebuild-01.json",
+  "started_utc": "2026-12-15T02:28:51+00:00",
+  "note": "بازسازی بخش آموزش و مهارت کمپینگ — دستور مالک ۲۴ آذر ۱۴۰۵ («مقالات را مستقیم جایگزین و به‌روز کن و تازه‌ها را خودت منتشر کن؛ قبلش نشانه‌های ماشینی را پاک کن»): ارتقای قالب فرزند به 2.46.2 (۶۸ راهنما، ۲۰۷ کارت)، همگام‌سازی پشتیبان‌دار ۶۷ راهنمای زنده با نسخهٔ پاک‌سازی‌شدهٔ مخزن (فقط تفاوت‌ها نوشته می‌شود)، ساخت و انتشار راهنمای تازهٔ backpack-packing-guide در نوع guide، پاک‌سازی کش و پروب.",
+  "ok": false,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.46.10",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-12-15T02:28:52+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "theme-update",
+      "error": "HTTP 500 on POST /theme-update: {\"code\":\"sa_agent_no_updater\",\"message\":\"\\u0628\\u0647\\u200c\\u0631\\u0648\\u0632\\u0631\\u0633\\u0627\\u0646 \\u06af\\u06cc\\u062a\\u200c\\u0647\\u0627\\u0628 \\u0642\\u0627\\u0644\\u0628 \\u0628\\u0627\\u0631 \\u0646\\u0634\\u062f\\u0647.\",\"data\":{\"status\":500}}",
+      "attempts": [
+        {
+          "attempt": 1,
+          "error": "HTTP 500 on POST /theme-update: {\"code\":\"sa_agent_no_updater\",\"message\":\"\\u0628\\u0647\\u200c\\u0631\\u0648\\u0632\\u0631\\u0633\\u0627\\u0646 \\u06af\\u06cc\\u062a\\u200c\\u0647\\u0627\\u0628 \\u0642\\u0627\\u0644\\u0628 \\u0628\\u0627\\u0631 \\u0646\\u0634\\u062f\\u0647.\",\"data\":{\"status\":500}}",
+          "wait_seconds": 0
+        }
+      ]
+    }
+  ],
+  "recovery": "manual reconciliation required: write outcome unknown",
+  "finished_utc": "2026-12-15T02:29:33+00:00"
+}

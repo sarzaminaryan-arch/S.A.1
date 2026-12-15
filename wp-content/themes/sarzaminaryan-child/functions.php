@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.47.0' );
+define( 'SA_CHILD_VERSION', '2.50.0' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
 define( 'SA_MODEL_VERSION', '1.3' );
@@ -147,12 +147,41 @@ function sa_child_asset_version( $relative_path ) {
  * Enqueue the child stylesheet after the parent stylesheet and load front-end
  * scripts only where their templates need them.
  */
+/**
+ * فاز ۶ (Core Web Vitals): اگر نسخهٔ مینیفای هم‌گام (`*.min.css` با سرآیند source-sha256
+ * برابر با SHA منبع) موجود باشد، همان بارگذاری می‌شود؛ با SCRIPT_DEBUG یا فایل کهنه، منبع.
+ * نتیجهٔ مقایسه در transient با کلید mtime نگه داشته می‌شود تا هر درخواست فایل ۲۹۰KB را نخواند.
+ *
+ * @param string $relative مسیر نسبی برگهٔ منبع، مثل assets/css/child.css
+ * @return string مسیر نسبی برگه‌ای که باید enqueue شود.
+ */
+function sa_child_css_path( $relative ) {
+	if ( ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) || substr( $relative, -4 ) !== '.css' ) {
+		return $relative;
+	}
+	$min = substr( $relative, 0, -4 ) . '.min.css';
+	$src_file = SA_CHILD_DIR . $relative;
+	$min_file = SA_CHILD_DIR . $min;
+	if ( ! file_exists( $min_file ) || ! file_exists( $src_file ) ) {
+		return $relative;
+	}
+	$key    = 'sa_cssmin_' . md5( $relative . '|' . filemtime( $src_file ) . '|' . filemtime( $min_file ) );
+	$cached = get_transient( $key );
+	if ( false === $cached ) {
+		$head   = (string) file_get_contents( $min_file, false, null, 0, 120 );
+		$cached = ( preg_match( '/source-sha256:([0-9a-f]{64})/', $head, $m ) && hash_file( 'sha256', $src_file ) === $m[1] ) ? 'min' : 'src';
+		set_transient( $key, $cached, DAY_IN_SECONDS );
+	}
+	return 'min' === $cached ? $min : $relative;
+}
+
 function sa_child_assets() {
+	$sa_child_css = sa_child_css_path( 'assets/css/child.css' );
 	wp_enqueue_style(
 		'sarzaminaryan-child',
-		SA_CHILD_URI . 'assets/css/child.css',
+		SA_CHILD_URI . $sa_child_css,
 		array( 'sarzaminaryan-style' ),
-		sa_child_asset_version( 'assets/css/child.css' )
+		sa_child_asset_version( $sa_child_css )
 	);
 	wp_enqueue_script(
 		'sarzaminaryan-child',
@@ -207,6 +236,43 @@ function sa_child_assets() {
 add_action( 'wp_enqueue_scripts', 'sa_child_assets', 20 );
 
 /**
+ * 2.47.0 — لایهٔ Material Design 3 (استاندارد گوگل) روی همهٔ صفحات؛ آخر از همه
+ * بار می‌شود تا روی child.css و sa-2026.css بنشیند (تصمیم مالک ۲۴ آذر ۱۴۰۵).
+ */
+function sa_child_m3_assets() {
+	if ( is_admin() ) {
+		return;
+	}
+	$sa_m3_css = sa_child_css_path( 'assets/css/m3.css' );
+	wp_enqueue_style(
+		'sarzaminaryan-m3',
+		SA_CHILD_URI . $sa_m3_css,
+		wp_style_is( 'sa-2026', 'enqueued' ) ? array( 'sarzaminaryan-child', 'sa-2026' ) : array( 'sarzaminaryan-child' ),
+		sa_child_asset_version( $sa_m3_css )
+	);
+}
+add_action( 'wp_enqueue_scripts', 'sa_child_m3_assets', 30 );
+
+/**
+ * فاز ۲ M3 — طرح رنگ روی <html>: "light" (پیش‌فرض)، "auto" (پیروی از سیستم)
+ * یا "dark". توکن‌های تاریک در assets/css/m3.css فقط با این ویژگی فعال می‌شوند؛
+ * برای روشن‌کردن: add_filter( 'sa_m3_color_scheme', fn() => 'auto' );
+ */
+function sa_child_m3_color_scheme() {
+	$scheme = apply_filters( 'sa_m3_color_scheme', 'light' );
+	return in_array( $scheme, array( 'light', 'auto', 'dark' ), true ) ? $scheme : 'light';
+}
+
+function sa_child_m3_language_attributes( $output ) {
+	if ( is_admin() ) {
+		return $output;
+	}
+	return $output . ' data-sa-color-scheme="' . esc_attr( sa_child_m3_color_scheme() ) . '"';
+}
+add_filter( 'language_attributes', 'sa_child_m3_language_attributes', 20 );
+
+
+/**
  * Preload the Bold Vazirmatn face on every front-end page.
  *
  * The parent theme preloads only the Regular face, but page and hero titles
@@ -218,12 +284,99 @@ add_action( 'wp_enqueue_scripts', 'sa_child_assets', 20 );
  * parent's Regular preload (priority 1).
  */
 function sa_child_preload_bold_font() {
+	// فاز ۴ M3 (2.47.4): اگر قلم متغیر در قالب فرزند هست، فقط همان یک فایل preload می‌شود
+	// (همهٔ وزن‌ها در یک درخواست)؛ وگرنه رفتار قدیمی: Bold والد.
+	$variable = 'assets/fonts/fa/Vazirmatn-Variable.woff2';
+	if ( file_exists( SA_CHILD_DIR . $variable ) ) {
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+			esc_url( SA_CHILD_URI . $variable )
+		);
+		return;
+	}
 	printf(
 		'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
 		esc_url( get_template_directory_uri() . '/assets/fonts/fa/Vazirmatn-Bold.woff2' )
 	);
 }
 add_action( 'wp_head', 'sa_child_preload_bold_font', 2 );
+
+/**
+ * 2.49.2 — صفحهٔ نخست مینیمال (مشخصات مالک ۲۵ آذر ۱۴۰۵).
+ * فقط روی صفحهٔ نخست: assets/home.css (بعد از generate-style اگر ثبت باشد، وگرنه بعد از
+ * آخرین برگهٔ فرزند) و assets/home.js (defer، بدون jQuery). نسخه = filemtime.
+ */
+function sa_home_front_assets() {
+	if ( ! is_front_page() || is_admin() ) {
+		return;
+	}
+	if ( function_exists( 'sa_2026_design_enabled' ) && ! sa_2026_design_enabled() ) {
+		return;
+	}
+	$css  = SA_CHILD_DIR . 'assets/home.css';
+	$js   = SA_CHILD_DIR . 'assets/home.js';
+	$deps = array();
+	foreach ( array( 'generate-style', 'sarzaminaryan-child', 'sarzaminaryan-m3' ) as $handle ) {
+		if ( wp_style_is( $handle, 'registered' ) || wp_style_is( $handle, 'enqueued' ) ) {
+			$deps[] = $handle;
+		}
+	}
+	if ( file_exists( $css ) ) {
+		wp_enqueue_style( 'sa-home', SA_CHILD_URI . 'assets/home.css', $deps, (string) filemtime( $css ) );
+	}
+	if ( file_exists( $js ) ) {
+		wp_enqueue_script( 'sa-home', SA_CHILD_URI . 'assets/home.js', array(), (string) filemtime( $js ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'sa_home_front_assets', 40 );
+
+/**
+ * GeneratePress (رایگان، ۳.۵.x) — نام hookها از سورس قالب تأیید شده‌اند:
+ * inc/structure/header.php → add_action( 'generate_header', 'generate_construct_header' )
+ * inc/structure/navigation.php → add_action( 'generate_after_header', 'generate_add_navigation_after_header', 5 )
+ * inc/structure/footer.php → add_action( 'generate_footer', 'generate_construct_footer' ),
+ *                            add_action( 'generate_credits', 'generate_add_footer_info' ), filter generate_copyright
+ * inc/theme-functions.php → apply_filters( 'generate_sidebar_layout', $layout )
+ * اعتبار قالب در کل سایت حذف می‌شود؛ هدر/ناوبری/فوتر GP فقط روی صفحهٔ نخست برداشته می‌شوند
+ * (این فرزند header.php/footer.php خودش را دارد، پس این‌ها لایهٔ ایمنی‌اند).
+ */
+function sa_home_strip_gp_credits() {
+	remove_action( 'generate_credits', 'generate_add_footer_info' );
+	add_filter( 'generate_copyright', '__return_empty_string' );
+}
+add_action( 'after_setup_theme', 'sa_home_strip_gp_credits', 20 );
+
+function sa_home_strip_gp_chrome() {
+	if ( ! is_front_page() || is_admin() ) {
+		return;
+	}
+	remove_action( 'generate_header', 'generate_construct_header' );
+	remove_action( 'generate_after_header', 'generate_add_navigation_after_header', 5 );
+	remove_action( 'generate_footer', 'generate_construct_footer' );
+	remove_action( 'generate_footer', 'generate_construct_footer_widgets', 5 );
+}
+add_action( 'wp', 'sa_home_strip_gp_chrome' );
+
+function sa_home_sidebar_layout( $layout ) {
+	return is_front_page() ? 'no-sidebar' : $layout;
+}
+add_filter( 'generate_sidebar_layout', 'sa_home_sidebar_layout' );
+
+/**
+ * فاز ۴ M3: برگهٔ قلم خودِ فرزند (assets/css/fonts.css — Vazirmatn متغیر) جایگزین برگهٔ قلم والد می‌شود
+ * تا سه فایل ایستا بارگذاری نشوند. روی GeneratePress، gp-bridge همین برگه را مستقیم enqueue می‌کند.
+ */
+function sa_child_variable_font_style() {
+	if ( is_admin() || ! file_exists( SA_CHILD_DIR . 'assets/css/fonts.css' ) ) {
+		return;
+	}
+	if ( wp_style_is( 'sarzaminaryan-fonts', 'registered' ) ) {
+		wp_deregister_style( 'sarzaminaryan-fonts' );
+	}
+	wp_register_style( 'sarzaminaryan-fonts', SA_CHILD_URI . 'assets/css/fonts.css', array(), sa_child_asset_version( 'assets/css/fonts.css' ) );
+	wp_enqueue_style( 'sarzaminaryan-fonts' );
+}
+add_action( 'wp_enqueue_scripts', 'sa_child_variable_font_style', 11 );
 
 /**
  * Add the shared profile-page scope only to province, county and attraction

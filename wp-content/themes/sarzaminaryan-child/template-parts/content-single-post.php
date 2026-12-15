@@ -18,7 +18,7 @@ $sa_cats    = get_the_category( $sa_id );
 $sa_tags    = get_the_tags( $sa_id );
 $sa_byline  = trim( (string) get_post_meta( $sa_id, 'sa_byline', true ) );
 $sa_risk    = trim( (string) get_post_meta( $sa_id, 'sa_risk_level', true ) );
-$sa_policy  = get_page_by_path( 'editorial-policy' );
+
 $sa_hub_url = function_exists( 'sa_guide_url' ) ? sa_guide_url() : home_url( '/travel-guide/' );
 $sa_minutes = function_exists( 'sa_guide_reading_time' ) ? sa_guide_reading_time( $sa_id ) : 0;
 ?>
@@ -56,9 +56,7 @@ $sa_minutes = function_exists( 'sa_guide_reading_time' ) ? sa_guide_reading_time
 			<?php if ( '' !== $sa_risk ) : ?>
 				<span class="sa-article__risk">سطح ریسک: <?php echo esc_html( $sa_risk ); ?></span>
 			<?php endif; ?>
-			<?php if ( $sa_policy && 'publish' === $sa_policy->post_status ) : ?>
-				<a class="sa-article__policy" href="<?php echo esc_url( get_permalink( $sa_policy ) ); ?>">روش تهیهٔ مقالات</a>
-			<?php endif; ?>
+			<?php /* 2.46.4: «روش تهیهٔ مقالات» به دستور مالک از کادر سرآغاز حذف شد؛ برگه سر جایش است. */ ?>
 		</p>
 	</header>
 

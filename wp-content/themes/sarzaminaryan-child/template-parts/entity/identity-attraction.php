@@ -96,25 +96,21 @@ if ( '' === $sa_map_url && '' !== $sa_lat && '' !== $sa_lng ) {
 
 $sa_tier_a_cells = array(
 	array(
-		'code'  => '01 // EN_NAME',
 		'label' => 'نام انگلیسی مکان',
 		'value' => '' !== $sa_en ? '<span class="sa-cyber-id__ltr" dir="ltr">' . esc_html( $sa_en ) . '</span>' : '',
 		'html'  => true,
 	),
 	array(
-		'code'  => '02 // LOCATION',
 		'label' => 'استان و شهرستان',
 		'value' => $sa_loc_html,
 		'html'  => true,
 	),
 	array(
-		'code'  => '03 // CATEGORY',
 		'label' => 'نوع جاذبه',
 		'value' => $sa_kind_val,
 		'html'  => false,
 	),
 	array(
-		'code'  => '04 // BEST_SEASON',
 		'label' => 'بهترین فصل بازدید',
 		'value' => $sa_season_val,
 		'html'  => false,
@@ -123,38 +119,32 @@ $sa_tier_a_cells = array(
 
 $sa_tier_b_cells = array(
 	array(
-		'code'  => '05 // ERA_AGE',
 		'label' => 'قدمت / دوره',
 		'value' => $sa_age_val,
 		'html'  => false,
 	),
 	array(
-		'code'  => '06 // AREA_SCALE',
 		'label' => 'مساحت / گستره',
 		'value' => $sa_area_val,
 		'html'  => false,
 	),
 	array(
-		'code'  => '07 // ELEVATION',
 		'label' => 'ارتفاع از سطح دریا',
 		'value' => $sa_elev_val,
 		'html'  => false,
 	),
 	array(
-		'code'  => '08 // DURATION',
 		'label' => 'مدت زمان بازدید',
 		'value' => $sa_duration_val,
 		'html'  => false,
 	),
 	array(
-		'code'  => '09 // ACCESS_LEVEL',
 		'label' => 'سطح دشواری و دسترسی',
 		'value' => $sa_access_val,
 		'html'  => false,
 	),
 	array(
-		'code'  => '10 // GPS_COORDS',
-		'label' => 'مختصات جغرافیایی (GPS)',
+		'label' => 'مختصات جغرافیایی',
 		'value' => '' !== $sa_coords_str ? '<span class="sa-cyber-id__ltr" dir="ltr">' . esc_html( $sa_coords_str ) . '</span>' : '',
 		'html'  => true,
 	),
@@ -178,7 +168,6 @@ $sa_en_loc_ribbon = implode(
 				<div class="sa-cyber-id__badges">
 					<span class="sa-cyber-id__badge">شناسنامه</span>
 					<span class="sa-cyber-id__type-tag">شناسنامه دیدنی</span>
-					<span class="sa-cyber-id__sys-code" dir="ltr">SYS.ID // ATR-<?php echo esc_html( strtoupper( $sa_slug ? $sa_slug : 'IR' ) ); ?></span>
 				</div>
 				<div class="sa-cyber-id__hud-meta">
 					<?php if ( '' !== $sa_city_url ) : ?>
@@ -196,7 +185,6 @@ $sa_en_loc_ribbon = implode(
 					<?php if ( '' !== $sa_map_url ) : ?>
 						<a class="profile-link sa-cyber-id__hud-btn" href="<?php echo esc_url( $sa_map_url ); ?>" target="_blank" rel="noopener noreferrer">
 							<span>نقشه گوگل</span>
-							<small dir="ltr">GPS</small>
 						</a>
 					<?php endif; ?>
 					<?php
@@ -226,7 +214,6 @@ $sa_en_loc_ribbon = implode(
 				<div class="sa-cyber-grid sa-cyber-grid--attraction-top">
 					<?php foreach ( $sa_tier_a_cells as $sa_cell ) : ?>
 						<div class="profile-box sa-cyber-grid__cell">
-							<span class="sa-cyber-grid__code" dir="ltr"><?php echo esc_html( $sa_cell['code'] ); ?></span>
 							<span class="sa-cyber-grid__label"><?php echo esc_html( $sa_cell['label'] ); ?></span>
 							<strong class="sa-cyber-grid__value">
 								<?php echo sa_cyber_id_value_or_review( $sa_cell['value'], ! empty( $sa_cell['html'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -238,7 +225,6 @@ $sa_en_loc_ribbon = implode(
 				<div class="sa-cyber-grid sa-cyber-grid--attraction-specs">
 					<?php foreach ( $sa_tier_b_cells as $sa_cell ) : ?>
 						<div class="profile-box sa-cyber-grid__cell">
-							<span class="sa-cyber-grid__code" dir="ltr"><?php echo esc_html( $sa_cell['code'] ); ?></span>
 							<span class="sa-cyber-grid__label"><?php echo esc_html( $sa_cell['label'] ); ?></span>
 							<strong class="sa-cyber-grid__value">
 								<?php echo sa_cyber_id_value_or_review( $sa_cell['value'], ! empty( $sa_cell['html'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -249,14 +235,12 @@ $sa_en_loc_ribbon = implode(
 
 				<div class="sa-cyber-grid sa-cyber-grid--attraction-footer">
 					<div class="profile-box sa-cyber-grid__cell sa-cyber-grid__cell--route">
-						<span class="sa-cyber-grid__code" dir="ltr">11 // ROUTE_SPEC</span>
 						<span class="sa-cyber-grid__label">مسیر و نحوهٔ دسترسی</span>
 						<strong class="sa-cyber-grid__value">
 							<?php echo sa_cyber_id_value_or_review( $sa_trail_val, false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</strong>
 					</div>
 					<div class="profile-box sa-cyber-grid__cell sa-cyber-grid__cell--safety">
-						<span class="sa-cyber-grid__code" dir="ltr">12 // SAFETY_PROTOCOL</span>
 						<span class="sa-cyber-grid__label">نکتهٔ حیاتی و ایمنی بازدید</span>
 						<strong class="sa-cyber-grid__value">
 							<?php echo sa_cyber_id_value_or_review( $sa_safety_val, false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

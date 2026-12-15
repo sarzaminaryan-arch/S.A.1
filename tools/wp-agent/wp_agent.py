@@ -157,7 +157,11 @@ def read_json(path: str | None) -> dict:
     return {} if not path else json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def check_banned(*texts: str | None, fa: bool = True) -> None:
+def check_banned(*texts: str | None, fa: bool = True, allow_tables: bool = False) -> None:
+    """`allow_tables` (۲۰۲۶-۱۲-۱۵): فقط برای راهنماهای آموزشی (`guide`). استاندارد مقالهٔ
+    آموزش کمپینگ (ARTICLE-STANDARD §۷) جدول تصمیم را لازم می‌داند و همهٔ ۶۷ راهنمای زنده
+    جدول دارند؛ قاعدهٔ «هیچ جدولی» نگهبان نثر برای متن شهرستان/جاذبه است. در این حالت
+    بلوک‌های <table> پیش از سنجش نثر برداشته می‌شوند؛ واژه‌های ممنوع و فیلتر املا پابرجا هستند."""
     for t in texts:
         for phrase in BANNED:
             if t and phrase.lower() in t.lower():
@@ -182,6 +186,9 @@ def check_banned(*texts: str | None, fa: bool = True) -> None:
         # نگهبان نثر آن را «الگوی ماشینی» می‌خواند — خطایی که ساختهٔ خودِ ابزار است،
         # نه متن. `replace_src/check_template.py` هم همین کار را می‌کند.
         plain = _re.sub(r'<sup class="sa-cite">.*?</sup>', "", t or "", flags=_re.S)
+        if allow_tables:
+            plain = _re.sub(r'<figure class="wp-block-table[^"]*">.*?</figure>', "", plain, flags=_re.S)
+            plain = _re.sub(r"<table\b.*?</table>", "", plain, flags=_re.S)
         result = prose_check(plain)
         if not result["ok"]:
             raise AgentError("نگهبان نثر: " + " | ".join(result["problems"][:4]))
@@ -725,7 +732,9 @@ def seo_scan(urls: list[str], workers: int = 4) -> list[dict]:
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description="direct WordPress access for the agent (drafts only, backup first)")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("ping")
+    p = sub.add_parser("ping")
+    p.add_argument("--require-theme", default=None,
+                   help="refuse (stop the job before any write) unless the live theme reports exactly this version")
     p = sub.add_parser("list")
     p.add_argument("--type", default="post")
     p.add_argument("--status", default="")
@@ -1076,7 +1085,11 @@ def run_featured_photo_set(a: argparse.Namespace, c: "Client") -> dict:
 def run(a: argparse.Namespace, c: "Client"):
     """Run one command and return its JSON result (raises AgentError on refusal)."""
     if a.cmd == "ping":
-        return c.call("GET", "/ping")
+        info = c.call("GET", "/ping")
+        want = getattr(a, "require_theme", None)
+        if want and str(info.get("theme") or "") != str(want):
+            raise AgentError(f"live theme is {info.get('theme') or '?'}, job requires {want}: install the theme delta first, then rerun")
+        return info
     elif a.cmd == "list":
         return c.call("GET", "/posts", {"type": a.type, "status": a.status, "search": a.search, "slug": a.slug,
                                          "modified_after": a.modified_after, "per_page": a.per_page, "page": a.page})
@@ -1154,7 +1167,7 @@ def run(a: argparse.Namespace, c: "Client"):
         return data
     elif a.cmd == "draft":
         content = read_text(a.content_file) or ""
-        check_banned(a.title, content, a.excerpt)
+        check_banned(a.title, content, a.excerpt, allow_tables=(a.type == "guide"))
         draft_meta = read_json(a.meta_file)
         from replace_src.fa_lint import scan_meta as fa_scan_meta
         meta_problems = fa_scan_meta(draft_meta)

@@ -1,0 +1,586 @@
+{
+  "note": "بازسازی بخش آموزش و مهارت کمپینگ — اجرای دوم (job ۰۱ در گام theme-update ایستاد: قالب زندهٔ sa-gp-child به‌روزرسان گیت‌هاب ندارد؛ به‌جای آن اصلاحیهٔ sa-delta-2.46.10-to-2.46.11.zip از پیشخوان نصب می‌شود). پیش‌شرط: ping باید قالب 2.46.11 را گزارش کند، وگرنه هیچ نوشتنی انجام نمی‌شود. سپس همگام‌سازی پشتیبان‌دار ۶۷ راهنمای زنده با نسخهٔ پاک‌سازی‌شدهٔ مخزن (فقط تفاوت‌ها)، انتشار راهنمای تازهٔ backpack-packing-guide، پاک‌سازی کش و پروب. دستور مالک ۲۴ آذر ۱۴۰۵.",
+  "rollback_on_fail": true,
+  "retry_attempts": 5,
+  "retry_delays": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "steps": [
+    {
+      "cmd": "ping",
+      "require_theme": "2.46.11"
+    },
+    {
+      "cmd": "update",
+      "id": 2726,
+      "expected_slug": "camping-lighting-guide",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «camping-lighting-guide» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2788,
+      "expected_slug": "first-aid-kit-checklist",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «first-aid-kit-checklist» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2912,
+      "expected_slug": "leg-fracture-first-aid",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «leg-fracture-first-aid» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2830,
+      "expected_slug": "unconscious-drowning-cpr",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «unconscious-drowning-cpr» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2892,
+      "expected_slug": "wild-boar-encounter",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «wild-boar-encounter» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2809,
+      "expected_slug": "ankle-sprain-first-aid",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «ankle-sprain-first-aid» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2871,
+      "expected_slug": "bear-encounter-guide",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «bear-encounter-guide» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2812,
+      "expected_slug": "bleeding-wound-first-aid",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «bleeding-wound-first-aid» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2847,
+      "expected_slug": "build-shelter-branches",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «build-shelter-branches» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2815,
+      "expected_slug": "burn-injury-first-aid",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «burn-injury-first-aid» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2723,
+      "expected_slug": "camping-essential-checklist",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «camping-essential-checklist» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2729,
+      "expected_slug": "camping-stove-review",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «camping-stove-review» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2732,
+      "expected_slug": "camping-water-planning",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «camping-water-planning» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2846,
+      "expected_slug": "can-cookware-diy",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «can-cookware-diy» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2873,
+      "expected_slug": "children-outdoor-safety",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «children-outdoor-safety» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2875,
+      "expected_slug": "choosing-campsite",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «choosing-campsite» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2818,
+      "expected_slug": "cpr-complete-guide",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «cpr-complete-guide» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2849,
+      "expected_slug": "diy-bottle-lantern",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «diy-bottle-lantern» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2734,
+      "expected_slug": "diy-can-stove",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «diy-can-stove» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2737,
+      "expected_slug": "diy-compass",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «diy-compass» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2740,
+      "expected_slug": "diy-emergency-torch",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «diy-emergency-torch» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2869,
+      "expected_slug": "diy-hammock-trees",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «diy-hammock-trees» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2877,
+      "expected_slug": "diy-water-container",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «diy-water-container» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2742,
+      "expected_slug": "diy-water-filter",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «diy-water-filter» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2745,
+      "expected_slug": "drinking-water-in-nature",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «drinking-water-in-nature» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2747,
+      "expected_slug": "drowning-rescue-guide",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «drowning-rescue-guide» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2749,
+      "expected_slug": "emergency-water-purification",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «emergency-water-purification» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2754,
+      "expected_slug": "essential-camping-equipment",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «essential-camping-equipment» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2756,
+      "expected_slug": "fire-without-lighter",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «fire-without-lighter» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2779,
+      "expected_slug": "gps-navigation-tools",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «gps-navigation-tools» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2879,
+      "expected_slug": "ground-insulation-sleeping",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «ground-insulation-sleeping» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2843,
+      "expected_slug": "heatstroke-first-aid",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «heatstroke-first-aid» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2782,
+      "expected_slug": "how-to-choose-camping-tent",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «how-to-choose-camping-tent» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2791,
+      "expected_slug": "how-to-extinguish-campfire",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «how-to-extinguish-campfire» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2758,
+      "expected_slug": "how-to-start-campfire",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «how-to-start-campfire» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2806,
+      "expected_slug": "hypothermia-first-aid",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «hypothermia-first-aid» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2884,
+      "expected_slug": "international-distress-signals",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «international-distress-signals» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2886,
+      "expected_slug": "knot-tying-guide",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «knot-tying-guide» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2910,
+      "expected_slug": "lost-in-nature-guide",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «lost-in-nature-guide» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2794,
+      "expected_slug": "maintain-fire-in-rain",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «maintain-fire-in-rain» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2785,
+      "expected_slug": "multi-tool-knife-review",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «multi-tool-knife-review» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2881,
+      "expected_slug": "navigation-by-stars",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «navigation-by-stars» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2904,
+      "expected_slug": "navigation-by-sun",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «navigation-by-sun» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2857,
+      "expected_slug": "newspaper-insulation-bed",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «newspaper-insulation-bed» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2890,
+      "expected_slug": "night-wildlife-defense",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «night-wildlife-defense» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2855,
+      "expected_slug": "old-clothes-bandage-wick",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «old-clothes-bandage-wick» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2776,
+      "expected_slug": "outdoor-clothing-guide",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «outdoor-clothing-guide» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2773,
+      "expected_slug": "outdoor-cooking-equipment",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «outdoor-cooking-equipment» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2902,
+      "expected_slug": "outdoor-cooking-minimal",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «outdoor-cooking-minimal» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2821,
+      "expected_slug": "overdose-rescue-guide",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «overdose-rescue-guide» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2908,
+      "expected_slug": "paper-map-reading",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «paper-map-reading» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2906,
+      "expected_slug": "personal-hygiene-outdoor",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «personal-hygiene-outdoor» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2853,
+      "expected_slug": "plastic-bottle-shovel-funnel",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «plastic-bottle-shovel-funnel» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2770,
+      "expected_slug": "portable-water-filter-review",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «portable-water-filter-review» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2767,
+      "expected_slug": "professional-rescue-kit",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «professional-rescue-kit» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2851,
+      "expected_slug": "pull-tab-tools-diy",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «pull-tab-tools-diy» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2900,
+      "expected_slug": "rescue-signaling-guide",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «rescue-signaling-guide» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2764,
+      "expected_slug": "rope-alternatives-outdoor",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «rope-alternatives-outdoor» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2761,
+      "expected_slug": "rope-carabiner-guide",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «rope-carabiner-guide» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2898,
+      "expected_slug": "safe-food-storage-outdoor",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «safe-food-storage-outdoor» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2824,
+      "expected_slug": "self-rescue-drowning",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «self-rescue-drowning» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2751,
+      "expected_slug": "sleeping-bag-guide",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «sleeping-bag-guide» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2888,
+      "expected_slug": "snake-encounter-guide",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «snake-encounter-guide» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2827,
+      "expected_slug": "snake-insect-bite-first-aid",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «snake-insect-bite-first-aid» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2896,
+      "expected_slug": "stray-dog-encounter",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «stray-dog-encounter» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2848,
+      "expected_slug": "trash-bag-emergency-raincoat",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «trash-bag-emergency-raincoat» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "update",
+      "id": 2894,
+      "expected_slug": "water-safety-children",
+      "sync_ready_article": true,
+      "owner_approved_live_edit": true,
+      "reason": "بازسازی بخش آموزش کمپینگ (دستور مالک ۲۴ آذر ۱۴۰۵): همگام‌سازی راهنمای «water-safety-children» با نسخهٔ پاک‌سازی‌شدهٔ مخزن"
+    },
+    {
+      "cmd": "draft",
+      "type": "guide",
+      "title": "چیدمان اصولی کوله‌پشتی کوهنوردی؛ چطور بار را درست بچینیم که کمرمان درد نگیرد؟",
+      "excerpt": "راهنمای ساده و قدم‌به‌قدم چیدمان کوله‌پشتی؛ وسایل سنگین نزدیک کمر، سبک‌ها بالا، دسترسی سریع برای ضروری‌ها و تنظیم بندها بدون فشار اضافه.",
+      "slug": "backpack-packing-guide",
+      "content_file": "tools/wp-agent/outbox/20261215-guides-rebuild/backpack-packing-guide.html",
+      "meta_file": "tools/wp-agent/outbox/20261215-guides-rebuild/backpack-packing-guide.meta.json",
+      "category": [
+        "camping-survival"
+      ],
+      "upsert_slug": true
+    },
+    {
+      "cmd": "publish-draft",
+      "slug": "backpack-packing-guide",
+      "type": "guide",
+      "owner_approved_publish": true,
+      "reason": "انتشار راهنمای تازهٔ «چیدمان اصولی کوله‌پشتی کوهنوردی» (دستور مالک ۲۴ آذر ۱۴۰۵: انتشار مستقیم مقالات تازهٔ بازسازی)"
+    },
+    {
+      "cmd": "cache-purge",
+      "all": true
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/travel-guide/",
+        "/travel-guide/backpack-packing-guide/",
+        "/travel-guide/camping-lighting-guide/",
+        "/travel-guide/wild-boar-encounter/"
+      ]
+    }
+  ]
+}

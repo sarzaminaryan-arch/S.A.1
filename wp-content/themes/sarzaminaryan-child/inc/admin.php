@@ -91,7 +91,7 @@ function sa_admin_dashboard_page() {
 	$edu_term     = function_exists( 'sa_education_category' ) ? sa_education_category() : get_term_by( 'slug', $edu_slug, 'category' );
 	$edu_pub      = ( $edu_term && ! is_wp_error( $edu_term ) ) ? (int) $edu_term->count : 0;
 	$ready_attr   = function_exists( 'sa_ready_attractions_data' ) ? count( sa_ready_attractions_data() ) : 28;
-	$ready_guides = function_exists( 'sa_ready_guides_data' ) ? count( sa_ready_guides_data() ) : 67;
+	$ready_guides = function_exists( 'sa_ready_guides_data' ) ? count( sa_ready_guides_data() ) : 68;
 
 	echo '<div class="wrap sa-dash"><h1>سرزمین آریان — داشبورد محتوا (۴ بخش اصلی سایت)</h1>';
 	echo '<p>تقسیم‌بندی اصلی سایت: <strong>۱) استان‌ها</strong> · <strong>۲) شهرستان‌ها</strong> · <strong>۳) دیدنی‌ها</strong> · <strong>۴) آموزش (طبیعت‌گردی و بقا)</strong> (در بخش نوشته‌ها) — قالب فرزند نسخه ' . esc_html( sa_fa_digits( SA_CHILD_VERSION ) ) . ' · حالت دروازه‌ی انتشار: <strong>' . ( 'hard' === sa_gate_mode() ? 'سخت‌گیر (اختیاری)' : 'یادآوری — شرط انتشار فقط تأیید مالک است' ) . '</strong></p>';

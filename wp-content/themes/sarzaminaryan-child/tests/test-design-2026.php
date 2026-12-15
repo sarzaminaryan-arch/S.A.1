@@ -122,7 +122,10 @@ foreach ( array( 'sa_2026_treasure_url', 'sa_2026_treasure_types', 'sa_2026_trea
 }
 
 $attraction = sa_design_file( 'single-attraction.php' );
-sa_design_assert( false !== strpos( $attraction, 'sa_2026_poi_code' ), 'attraction page prints the POI code' );
+foreach ( array( 'single-attraction.php', 'single-city.php', 'single-province.php', 'archive-attraction.php', 'archive-city.php', 'archive-province.php', 'search.php', 'page.php', 'template-parts/2026/guide-hub.php', 'template-parts/2026/experience-page.php', 'template-parts/county/section-identity.php', 'template-parts/entity/identity-attraction.php', 'template-parts/entity/province-identity.php' ) as $template ) {
+	$markup = sa_design_file( $template );
+	sa_design_assert( ! preg_match( '~SYS\.ID|sa_2026_poi_code|sa-cyber-grid__code|FORM // EXPERIENCE|\$sa_short\b~', $markup ), "no public registry badge: {$template}" );
+}
 sa_design_assert( false !== strpos( $attraction, 'گنجینه دیدنی‌های ایران' ), 'attraction breadcrumb uses the section name' );
 
 $nav = sa_design_file( 'inc/design-2026.php' );
@@ -208,20 +211,23 @@ sa_design_assert(
 );
 $front_tpl = sa_design_file( 'front-page.php' );
 /*
- * v2.31.0: the featured-provinces rail became the popular-treasures rail, so the
- * page now carries ONE stretched-link card grid (treasures). The latest rail is
- * deliberately a card grid where each whole card is one link (owner order for
- * v2.32.0), so it needs no stretched anchor — the second assertion pins that.
+ * v2.48.0: minimal M3 front page. Every card/row is ONE whole-surface anchor
+ * (no stretched-link pseudo elements), the hero is text-only (LCP = heading),
+ * and the dedicated stylesheet is token-only.
  */
 sa_design_assert(
-	false !== strpos( $front_tpl, 'class="sa-card-linked' )
-		&& 1 === substr_count( $front_tpl, 'class="sa-stretched-link"' ),
-	'front-page treasure cards place the anchor strictly on card titles via sa-stretched-link'
+	false !== strpos( $front_tpl, 'class="sa-fp-row"' )
+		&& false === strpos( $front_tpl, 'sa-stretched-link' ),
+	'front-page rows are whole-surface links without stretched anchors'
 );
 sa_design_assert(
-	false !== strpos( $front_tpl, 'class="sa-recent__link"' )
-		&& false === strpos( $front_tpl, 'sa-recent__link" data-sa-stretched' ),
-	'front-page recent rail links the whole title row, without a second stretched anchor'
+	false === strpos( $front_tpl, '<img' ),
+	'front-page is text-only: no image anywhere in the template (2.49.0 owner spec)'
+);
+$home_css = sa_design_file( 'assets/home.css' );
+sa_design_assert(
+	false === strpos( $home_css, '!important' ) && false !== strpos( $home_css, '--sa-acc: #e8472f' ) && false !== strpos( $home_css, 'prefers-reduced-motion: reduce' ),
+	'home.css defines the --sa-* tokens, honours reduced motion and has no !important'
 );
 sa_design_assert(
 	false !== strpos( $child_css, '.sa-card-linked' )

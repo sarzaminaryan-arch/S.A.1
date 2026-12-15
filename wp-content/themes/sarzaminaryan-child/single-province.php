@@ -54,7 +54,6 @@ while ( have_posts() ) :
 	$sa_pop_year     = isset( $sa_profile['population_year'] ) ? (int) $sa_profile['population_year'] : 1395;
 	$sa_area         = isset( $sa_fact['area'] ) ? (float) $sa_fact['area'] : 0;
 	$sa_climate      = isset( $sa_fact['climate'] ) ? (string) $sa_fact['climate'] : '';
-	$sa_short_id     = 'PRV-' . strtoupper( substr( preg_replace( '/[^a-z]/', '', $sa_slug ), 0, 3 ) );
 	$sa_excerpt      = function_exists( 'sa_summary' ) ? sa_summary( get_post(), 70 ) : '';
 	?>
 
@@ -67,9 +66,6 @@ while ( have_posts() ) :
 				<span aria-hidden="true">/</span>
 				<span class="text-ink font-semibold" aria-current="page"><?php echo esc_html( get_the_title() ); ?></span>
 			</nav>
-			<span class="hidden sm:inline-block font-mono text-[11px] text-muted bg-slate-100 px-2 py-0.5 rounded">
-				SYS.ID // <?php echo esc_html( $sa_short_id ); ?>
-			</span>
 		</div>
 	</div>
 
@@ -119,7 +115,6 @@ while ( have_posts() ) :
 							</svg>
 							<span>شناسنامه و داده‌های کلیدی استان</span>
 						</h2>
-						<span class="font-mono text-[11px] text-muted"><?php echo esc_html( $sa_short_id ); ?></span>
 					</div>
 
 					<dl class="grid grid-cols-2 gap-3 text-xs sm:text-sm">

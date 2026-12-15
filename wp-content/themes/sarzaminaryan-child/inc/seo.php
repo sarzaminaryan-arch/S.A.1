@@ -895,7 +895,18 @@ function sa_seo_head() {
 		echo '<meta property="article:published_time" content="' . esc_attr( get_the_date( 'c' ) ) . '">' . "\n";
 		echo '<meta property="article:modified_time" content="' . esc_attr( get_the_modified_date( 'c' ) ) . '">' . "\n";
 	}
-	echo '<meta name="theme-color" content="#2a4262">' . "\n";
+	// فاز ۷ (2.47.7): رنگ نوار مرورگر = سطح M3 (md.sys.color.surface)، هماهنگ با هدر روشن سایت؛
+	// در حالت تاریک (وقتی sa_m3_color_scheme به auto/dark برود) سطح تاریک.
+	$sa_scheme = function_exists( 'sa_child_m3_color_scheme' ) ? sa_child_m3_color_scheme() : 'light';
+	if ( 'dark' === $sa_scheme ) {
+		echo '<meta name="theme-color" content="#1a1c1e">' . "\n";
+	} else {
+		echo '<meta name="theme-color" content="#faf9fd">' . "\n";
+		if ( 'auto' === $sa_scheme ) {
+			echo '<meta name="theme-color" content="#1a1c1e" media="(prefers-color-scheme: dark)">' . "\n";
+		}
+	}
+	echo '<meta name="color-scheme" content="' . ( 'auto' === $sa_scheme ? 'light dark' : $sa_scheme ) . '">' . "\n";
 }
 add_action( 'wp_head', 'sa_seo_head', 2 );
 

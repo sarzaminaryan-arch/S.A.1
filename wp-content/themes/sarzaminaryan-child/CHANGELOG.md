@@ -1,3 +1,102 @@
+## 2.49.2 — تثبیت: منوی موبایل فقط تیتر، فوتر فشرده و بولد (۲۵ آذر ۱۴۰۵)
+
+- `header.php`: توضیح کوتاه زیر عنوان کارت‌های منوی همبرگری حذف شد؛ کارت‌ها کوتاه (۵۲px) و منظم (`m3.css`).
+- فوتر: پیوندهای فهرست‌های «کاوش در دانشنامه» و «اعتماد و ارتباط» بولد (۷۰۰)، بدون زیرخط، فاصلهٔ عمودی از ۴۸px+gap به ۴۰px با padding (لمس همچنان ≥ ۴۰px)؛ کلاس‌های فاصله در `footer.php` به `gap-1`/`space-y-0`.
+
+## 2.49.1 — اصلاح پس از بازبینی مالک روی موبایل (۲۵ آذر ۱۴۰۵)
+
+- **فقط روشن:** بلوک `prefers-color-scheme: dark` حذف شد (گوشی مالک در حالت تیره بود و کارت‌ها تیره روی زمینهٔ روشن می‌افتادند؛ تیتر‌ها ناخوانا). پالت تیره فقط با `html[data-theme="dark"]` صریح.
+- **برخورد نام کلاس‌ها:** `.sa-home`, `.sa-hero`, `.sa-card`, `.sa-stats`, `.sa-section` در `child.css` از قبل تعریف شده‌اند (قاب سفید دور main، پس‌زمینهٔ آبی با خطوط مورب روی هیرو). همهٔ کلاس‌های صفحهٔ نخست به پیشوند `sa-fp-` منتقل شدند و کانتینرهای والد روی `body.home` reset شدند.
+- **منوی موبایل:** قاعدهٔ «فقط دو آیتم اول زیر 640px» با specificity کافی (`body.home .sa-fp-nav ul > li:nth-child(n+3)`) تا روی `li`های `wp_nav_menu` اعمال شود؛ دکمهٔ همبرگری حالا واقعاً بقیهٔ آیتم‌ها را باز/بسته می‌کند و به ضربدر تبدیل می‌شود.
+- **سه صفحهٔ هیرو:** برچسب «استان / شهرستان / جاذبه» روی لایه‌ها تا معنی‌دار باشند (همچنان تزیینی و `aria-hidden`).
+
+## 2.49.0 — صفحهٔ نخست طبق مشخصات کامل مالک: مینیمال، بدون تصویر، سه‌بعدی نرم (۲۵ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- `front-page.php` از نو: `get_header( 'home' )` / `get_footer( 'home' )` → `header-home.php` و `footer-home.php` مینیمال (لوگو + نقطهٔ قرمز برند، منوی `wp_nav_menu( primary )` با fallback فهرست قالب، دکمهٔ منوی موبایل با `aria-expanded` بدون jQuery؛ فوتر = خط، لوگو، چیپ‌های منوی `footer`/`primary`، یک جمله). `wp_head`/`wp_footer` سالم؛ هیچ CTA، مودال «ثبت تجربه»، کارت «درباره»، خبرنامه یا بنر. محتوا در `<main id="main" class="sa-home">`؛ یک h1 «دانشنامه سفر و شناخت ایران زمین».
+- ساختار: هیرو دو ستونی با صحنهٔ سه‌بعدی CSS (`.sa-rig` + سه `.sa-pl`، sway ۱۴s / lift ۶s / نبض نقطهٔ قرمز، خاموش در reduced-motion) و فرم جست‌وجوی pill (همان جست‌وجوی آنی)؛ ۴ باکس آمار از `wp_count_posts` با `data-n` و count-up ۱٫۴s easeOutCubic با ارقام فارسی (`assets/home.js`)؛ چهار مسیر اصلی به‌صورت ردیف لینک `.sa-row` دوستونی؛ ۶ دیدنی منتخب (عنوان + شهرستان/میراث جهانی، بدون thumbnail) + «مشاهده همه دیدنی‌ها»؛ کارت‌های پهنه با چیپ استان‌ها + «فهرست کامل استان‌ها»؛ ۶ مقالهٔ تازه با زمان مطالعه + چیپ‌های «دیدن همه مقالات» و «همه راهنماهای سفر».
+- `assets/home.css` (توکن‌های `--sa-*` روی `.sa-home`، حالت تیره با `prefers-color-scheme` و `[data-theme="dark"]`، reset کانتینرهای GP روی `body.home`، logical properties، safe-area، صفر `!important`) فقط روی صفحهٔ نخست با `wp_enqueue_style( 'sa-home', …, filemtime )`؛ `assets/home.js` با `strategy => defer`. فونت Vazirmatn متغیر self-host قبلی (۴۰۰/۶۰۰/۸۰۰ پوشش داده می‌شود).
+- GeneratePress: نام hookها از سورس GP 3.5.1 تأیید شد؛ `generate_credits`/`generate_add_footer_info` و فیلتر `generate_copyright` در کل سایت حذف؛ `generate_header`/`generate_after_header`/`generate_footer` فقط با `is_front_page()`؛ فیلتر `generate_sidebar_layout` → `no-sidebar` روی خانه. (این فرزند header/footer خودش را دارد؛ این‌ها لایهٔ ایمنی‌اند.)
+- حذف `assets/css/home-m3.css` و `sa_child_inline_home_css()` (۲.۴۸.۰). آزمون‌های خانه با ساختار تازه هم‌خوان شدند.
+
+## 2.48.0 — صفحهٔ نخست از نو: Material Design 3 مینیمال (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- تصمیم مالک: رنگ‌ها و شکل‌های قبلی خانه بی‌اعتبار؛ معیار فقط استاندارد گوگل (M3 + Core Web Vitals). `front-page.php` از ۵۲۶ خط به ~۲۲۰ خط بازنویسی شد: هیرو **متنی** (LCP = تیتر، بدون تصویر بالای تا)، نوار جست‌وجوی M3 (همان `data-sa-search-form/input` و `#sa-search-index` برای جست‌وجوی آنی)، ۴ آمار، ۴ مسیر کاوش (استان/شهرستان/دیدنی/راهنما) به‌صورت کارت‌های tonal با آیکون، ۶ گنجینهٔ محبوب، ۳۱ استان در پهنه‌ها به‌صورت chip، ۴ راهنما، ۸ به‌روزرسانی اخیر (فهرست دوستونی)، درباره + مشارکت. داشبورد و «ترین‌ها» فقط به‌صورت chip (در صورت وجود صفحه).
+- کارت‌ها و ردیف‌ها لینک تمام‌سطح (بدون `sa-stretched-link`)؛ تصاویر فقط زیر تا، `loading="lazy"` + ابعاد صریح + `aspect-ratio` رزروشده (CLS صفر).
+- `assets/css/home-m3.css` (~۶KiB، فقط توکن‌های md.sys، صفر `!important`، صفر رنگ ثابت) توسط `sa_child_inline_home_css()` فقط در صفحهٔ نخست به‌صورت `<style>` در head تزریق می‌شود؛ هیچ درخواست CSS تازه‌ای ساخته نمی‌شود. شبکه‌ها از `--md-sys-layout-cards` (Compact ۱ / Medium ۲ / Expanded ۳).
+- `sa_child_preload_hero_image()` (۲.۴۷.۹) حذف شد چون دیگر تصویر هیرویی وجود ندارد؛ hunk `front-page.php` و WebP‌های هیرو از بستهٔ GP نیز برداشته شد (بستهٔ کوچک‌تر).
+- آزمون‌های `test-dashboard-home.php` و `test-design-2026.php` با ساختار تازه هم‌خوان شدند (کارت پترولی وجود ندارد؛ هیروی بدون تصویر؛ home-m3.css بدون رنگ ثابت).
+
+## 2.47.9 — پس از QA: preload تصویر LCP خانه (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- PageSpeed موبایل خانه پس از فازهای ۱–۷: امتیاز ۹۵، LCP ۱.۸s، CLS ۰، TBT ۴۰ms. گلوگاه باقی‌مانده «Resource load delay» تصویر هیرو (۱٬۴۹۰ms). `functions.php` → `sa_child_preload_hero_image()` در صفحهٔ خانه `<link rel="preload" as="image" imagesrcset … fetchpriority="high">` با همان srcset/sizes مارک‌آپ می‌نویسد.
+
+## 2.47.8 — فاز ۸ نقشهٔ راه: QA نهایی (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- `assets/css/m3.css` اکنون **صفر `!important`** دارد: سه مورد باقی‌مانده (عنوان فهرست مطالب، لینک‌های منابع/پاورقی موبایل) حذف شد و دو `!important` متناظر در `child.css` (بلوک `.sa-guide .sa-footnotes__item > a`) برداشته شد تا ترتیب بارگذاری (m3 آخر) به‌تنهایی تصمیم بگیرد.
+- ممیزی انتخابگرها: همهٔ کلاس‌های m3.css در قالب‌ها/JS/دادهٔ راهنماها وجود دارند؛ انتخابگر مردهٔ `sa-related-guides__media` حذف و `sa-card__eyebrow` به کلاس واقعی `sa-card__meta` اصلاح شد.
+- اجرای همهٔ ۵۴ آزمون قالب: ۵۰ سبز؛ ۴ آزمون (`font-loading`, `guide-hub`, `internal-links`, `og-card`) فقط در سندباکس php-wasm به‌دلیل مسیرهای خارج از پوشهٔ قالب می‌شکنند و روی main هم همین‌طورند (CI واقعی با PHP سبز است). گزارش کامل: `docs/live-site/m3-roadmap-qa.md`.
+
+## 2.47.7 — فاز ۷ نقشهٔ راه: SEO موبایل و JSON-LD (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- `inc/schema.php`: تصویر Article/موجودیت‌ها طبق راهنمای گوگل در سه نسبت ۱۶:۹ / ۴:۳ / ۱:۱ (اندازه‌های موجود `sa-attraction-id`, `sa-square`؛ فقط وقتی ساخته شده‌اند)؛ Article با `thumbnailUrl`, `wordCount`, `articleSection` (دستهٔ اول), `isAccessibleForFree`, `isPartOf → #website`.
+- `inc/seo.php`: `theme-color` از رنگ قدیمی `#2a4262` به سطح M3 `#faf9fd` (هماهنگ با هدر روشن)؛ با `auto/dark` نسخهٔ تاریک `#1a1c1e` با `media`؛ متای `color-scheme`.
+- ممیزی بدون تغییر: viewport با `viewport-fit=cover`، canonical، OG/Twitter با ابعاد تصویر، `article:published/modified_time`، `max-image-preview:large`، BreadcrumbList، Organization با لوگو/sameAs، WebSite+SearchAction، FAQPage فقط ۱:۱ با پرسش‌های رندرشده، تاریخ به‌روزرسانی مرئی هماهنگ با `dateModified`.
+
+## 2.47.6 — فاز ۶ نقشهٔ راه: Core Web Vitals (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- CSS مینیفای: `assets/css/child.min.css` (۲۹۱ → ۱۹۵ KB) و `m3.min.css` (۴۷ → ۳۴ KB) با `tools/dev/minify-css.py`؛ `functions.php` → `sa_child_css_path()` فقط وقتی سرآیند `source-sha256` با منبع برابر است فایل مینیفای را بار می‌کند (با SCRIPT_DEBUG یا فایل کهنه: منبع)، نتیجه در transient. آزمون `tests/test-css-min.php` + گام CI؛ `build.py` بستهٔ GP مینیفای را پس از الحاق gp-access دوباره می‌سازد.
+- `assets/css/m3.css`: رزرو فضای تصاویر کارت/هیرو (`aspect-ratio 16/9` + `object-fit`) و `height:auto` برای تصاویر با ابعاد صریح → CLS≈۰؛ `content-visibility:auto` برای مقالات مرتبط، منابع، دیدگاه‌ها و فوتر (رندر اولیهٔ سبک‌تر → INP/TBT)؛ حذف `translateY` هاور کارت‌ها (فقط لایهٔ حالت و سایه).
+- بررسی و تأیید بدون تغییر: همهٔ اسکریپت‌ها `defer`، شنونده‌های scroll در motion.js `passive`، تصویر هیرو خانه `fetchpriority="high"`، تصاویر فهرست `loading="lazy" decoding="async"`، WebP در خروجی ویرایشگر، نقشه‌های سنگین فقط در داشبورد.
+
+## 2.47.5 — فاز ۵ نقشهٔ راه: دسترس‌پذیری WCAG 2.2 AA در کل سایت (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- `assets/css/m3.css`: حلقهٔ فوکوس دوتایی (2.4.7/2.4.13) که روی زمینهٔ روشن، تیره و تصویر دیده می‌شود؛ هدف لمسی ۴۸×۴۸ برای دکمهٔ منو/جست‌وجو، صفحه‌بندی، دکمه‌ها، summary پرسش‌ها، لینک‌های ناوبری هدر/فوتر و «بازگشت به بالا» (2.5.8)؛ لینک‌های متن و فوتر با زیرخط (1.4.1)؛ متن‌های کمکی روی on-surface-variant (کنتراست ≥ ۴.۵:۱)؛ کارت‌ها/آکاردئون بدون ارتفاع ثابت برای متن ۲۰۰٪ و فاصله‌گذاری کاربر (1.4.4/1.4.12)؛ اسکرول نرم فقط با `prefers-reduced-motion: no-preference` و خاموشی انیمیشن‌ها/لایه‌های حالت در حالت کاهش حرکت (2.3.3)؛ وضعیت فعال/فشرده با شکل، نه فقط رنگ (1.3.1)؛ فیلدهای فرم ۴۸px با مرز outline ≥ ۳:۱ (1.4.11)؛ `.screen-reader-text` استاندارد با `clip-path`. بدون `!important`.
+- ساختار ARIA موجود (aria-expanded/controls، Escape، بازگشت فوکوس به دکمهٔ منو، aria-current، skip-link) بررسی و بدون تغییر تأیید شد.
+
+## 2.47.4 — فاز ۴ نقشهٔ راه: قلم Vazirmatn متغیر محلی (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- `assets/fonts/fa/Vazirmatn-Variable.woff2` (۱۱۱ KB، وزن ۱۰۰–۹۰۰، نسخهٔ ۳۳.۰.۳، SIL OFL) + `assets/css/fonts.css` فرزند: یک فایل به‌جای سه فایل ایستای Regular/Medium/Bold (۱۵۳ KB)؛ وزن‌های ۵۰۰/۶۰۰/۸۰۰ که در ۱۱۶ قانون `child.css` و تایپ‌اسکیل M3 استفاده می‌شوند، دیگر bold مصنوعی نیستند. `font-display: swap`، بدون درخواست خارجی.
+- `functions.php`: فقط همان یک فایل preload می‌شود (به‌جای Regular + Bold)؛ برگهٔ قلم فرزند جایگزین برگهٔ والد می‌شود. بستهٔ GeneratePress (`gp-bridge.php`, `build.py`) هماهنگ شد؛ `tests/test-font-loading.php` شرط‌های قلم متغیر را می‌سنجد.
+
+## 2.47.3 — فاز ۳ نقشهٔ راه: چیدمان تطبیقی M3 در کل سایت (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- `assets/css/m3.css`: توکن‌های window size class (Compact <600: حاشیه/گاتر ۱۶px، ۱ ستون کارت؛ Medium 600–839: ۲۴px، ۲ ستون؛ Expanded 840+: ۳ ستون و پهنای خواندن ۷۲ch؛ Large 1200+: ۴ ستون). همهٔ شبکه‌های سایت (`.sa-grid-cards`, `.sa-pop-grid`, `.sa-regions-grid`, `.sa-related-guides__list`, `.sa-mobile-glass__grid`, مقالات مرتبط) و حاشیهٔ قاب‌های اصلی (`.sa-home`, `.sa-main--entity`, `.site-content`) از این توکن‌ها می‌خوانند؛ `--sa-box-inline-space`/`--sa-box-padding` قدیمی به آن‌ها نگاشت شدند. فاصلهٔ عمودی `.sa-section` تابع کلاس اندازه است. بدون `!important`.
+- تصمیم مالک: گزینهٔ «ب» — حالت تاریک فعلاً روشن می‌ماند؛ ادامهٔ فازها پیش‌تأیید شده و سراسر سایت اعمال می‌شود.
+
+## 2.47.2 — فاز ۲ نقشهٔ راه: state layers و حالت تاریک M3 (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- `assets/css/m3.css`: لایهٔ حالت رسمی M3 (hover ۸٪ / focus ۱۲٪ / pressed ۱۲٪) با شبه‌عنصر `::after` برای دکمه‌ها، چیپ‌ها، کارت‌ها، صفحه‌بندی و لینک‌های فهرست؛ هک `filter: brightness` حذف شد؛ روی لمس (`hover: none`) حالت hover گیر نمی‌کند.
+- توکن‌های کامل حالت تاریک (md.sys.color dark از `tools/dev/m3-scheme.json` + نگاشت `--sa-*`) زیر `html[data-sa-color-scheme="dark"]` و `@media (prefers-color-scheme: dark)` برای `"auto"`.
+- `functions.php`: فیلتر `sa_m3_color_scheme` (`light` پیش‌فرض / `auto` / `dark`) ویژگی `data-sa-color-scheme` را روی `<html>` می‌گذارد. پیش‌فرض روشن می‌ماند تا ممیزی ۱۴۵ رنگ ثابت `child.css` (فاز ۲ب) تمام شود؛ فعال‌سازی یک خطی است.
+
+## 2.47.1 — فاز ۱ نقشهٔ راه: علت واقعی «جدول شکسته» و تثبیت M3 (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- ریشهٔ مشکل جدول‌ها CSS نبود: فیلتر `sa_2026_tables_to_text` (`inc/content-2026.php`، اولویت ۱۲) هر جدول را به `<dl class="sa-facts-list">` بدون استایل تبدیل می‌کرد و سرستون‌ها را با «—» می‌چسباند. حالا جدول‌های `class="sa-table"` (جدول‌های داده/مقایسهٔ راهنماها) دست‌نخورده می‌مانند و در قاب پیمایشی نمایش می‌یابند؛ جدول‌های سادهٔ دوستونه همچنان فهرست می‌شوند و `m3.css` برای `.sa-facts-list` استایل M3 list (ردیف ۴۸px، جداکنندهٔ outline-variant، تک‌ستونه زیر ۶۰۰px) دارد.
+- آزمون تازهٔ `tests/test-tables-to-text.php` + گام آن در `release-child-theme.yml`.
+
+## 2.47.0 — لایهٔ Material Design 3 (استاندارد گوگل) برای کل سایت (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- تصمیم مالک: ظاهر سایت را استاندارد گوگل تعیین می‌کند؛ دستورهای رنگی/شکلی قبلی بی‌اعتبارند. `assets/css/m3.css` (بار آخر، اولویت ۳۰) با نقش‌های `md.sys.color` تولیدشده با الگوریتم رسمی HCT (`@material/material-color-utilities`، seed = رنگ برند `#2a4262`، custom color `#f03f2b`) — خروجی در `tools/dev/m3-scheme.json`؛ مقیاس `md.sys.typescale`، شکل `md.sys.shape`، ارتفاع `md.sys.elevation`.
+- نگاشت متغیرهای قدیمی `--sa-*` و `--sa-navy-*` به نقش‌های M3 تا Tailwind و قطعات قدیمی هم‌رنگ شوند؛ تیترها بدون کادر و رنگ دلخواه (on-surface، زیرخط outline-variant)؛ سرآغاز primary-container؛ کادر پاسخ secondary-container و هشدار error-container؛ کارت‌ها surface-container-lowest با outline-variant؛ تراشه‌ها assist-chip ۳۲px؛ دکمه‌ها ۴۰px گرد؛ فهرست مطالب کانتینر با عنوان خوانا و هدف لمسی ۴۸px؛ جدول‌ها data-table داخل قاب پیمایشی.
+- رفع سرریز افقی کل سایت: `overflow-x: clip` روی html/body، `overflow-wrap: anywhere` در متن، سقف عرض رسانه‌ها؛ حذف قاعدهٔ اشتباه `display:block` روی `table.sa-table` (۲.۴۶.۳) که سلول‌ها را زیر هم می‌چید.
+- حذف بلوک‌های رنگی ۲.۴۶.۳/۲.۴۶.۴ (تیترهای قرمز، قاب زرد) از `child.css`؛ چیدمان کارت تصویری موبایل (تصویر + تیتر کنار هم، توضیح زیر) حفظ شد.
+
+## 2.46.4 — بازخورد مالک روی موبایل (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- `template-parts/content-single-post.php`: لینک «روش تهیهٔ مقالات» از کادر سرآغاز راهنما حذف شد (برگه پابرجاست).
+- `assets/css/child.css` (بلوک «2.46.4»): عنوان «فهرست مطالب» همیشه تیره (روی کپسول روشن سفید می‌افتاد)؛ کادر تیترهای بخش قرمز شفاف با متن مشکی (h3/h4 همچنان قرمز)؛ کارت تصویری در موبایل: عکس نیمهٔ کادر، کنارش فقط تیتر کوتاه، توضیح کامل زیر کادر در قاب زرد شفاف خط‌چین (`figcaption{display:contents}`).
+
+## 2.46.3 — صفحهٔ راهنما در موبایل: آموزش‌های مرتبط فشرده، منابع دکمه‌ای، تیترهای قرمز، فهرست جادارتر، کارت‌های تصویری دوستونه (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- `inc/template-tags.php` — `sa_guide_related()`: ۸ راهنمای هم‌رده به‌جای ۳؛ بدون تصویر و خلاصه؛ هر مورد یک کادر سفید نرم سه‌بعدی که کل سطح آن لینک است، عنوان بولد و برچسب موضوع (نخستین تگ، وگرنه رده) کوچک و قرمز در گوشه (`.sa-related-guides`).
+- `assets/css/child.css` (بلوک پایانی «2.46.3»): منابع در موبایل بدون شماره و هر منبع یک دکمهٔ گرد جمع‌وجور؛ تیترهای بدنه/پرسش‌ها/منابع/بخش‌ها بولد و قرمز شفاف؛ فهرست مطالب همان آکاردئون با عرض کامل و خط‌های بلندتر (ویژگی بالاتر از `gp-access.css`)؛ کارت‌های تصویری در موبایل تصویر نیمهٔ کادر (پوشش کامل) و قاب زرد شفاف خط‌چین با متن مشکی کنار آن؛ جدول‌های `.sa-table` بدون پوشش دیگر از کادر بیرون نمی‌زنند (پیمایش افقی)، متن راست‌چین بدون justify و حاشیهٔ یکنواخت بلوک‌ها.
+
+## 2.46.2 — بازسازی بخش آموزش کمپینگ: راهنمای تازهٔ «چیدمان اصولی کوله‌پشتی» و پاک‌سازی لحن ۵ راهنما (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- `data/ready-guides.php` از ۶۷ به ۶۸ رکورد رسید: راهنمای `backpack-packing-guide` (شاخهٔ تجهیزات کمپینگ) با سه کارت موضوعی ۷۲۰×۵۴۰ در `assets/img/guides/topic-cards/backpack-packing-guide-{zones,quick-access,weight}.webp` (۲۰۷ کارت یکتا).
+- پاک‌سازی اختلاط لحن «تو/شما» در پنج راهنمای `camping-lighting-guide`، `first-aid-kit-checklist`، `leg-fracture-first-aid`، `unconscious-drowning-cpr` و `wild-boar-encounter` (فیلتر محتوا: ۰ هشدار و ۰ نشانهٔ ماشینی در ۶۸ مقاله).
+- `tests/test-ready-guides.php`: بلوک آزمون پایلوت بازسازی و شمارنده‌های ۶۸/۲۰۷؛ `inc/admin.php`: مقدار پیش‌فرض شمارندهٔ آموزش‌ها ۶۸.
+
 ## 2.46.1 — رفع نشت کدهای CSS در کارت نتایج جست‌وجوی داشبورد، افزودن ۶۷ مهارت سفر به جست‌وجو و بازطراحی سه‌بعدی صفحهٔ جست‌وجو (۱۸ آذر ۱۴۰۵ / ۸ دسامبر ۲۰۲۶)
 
 - **رفع کامل نمایش `:root{ --navy-900:#061B3D; ...` روی کارت برگهٔ داشبورد در نتایج جست‌وجو (`inc/helpers.php`, `inc/activation.php`, `inc/seo.php`, `template-parts/card-entity.php`, `tests/test-dashboard-home.php`):**

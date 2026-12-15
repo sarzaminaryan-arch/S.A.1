@@ -1,0 +1,121 @@
+name: Content metadata ingest (Drive CSV → Supabase, one shot)
+
+# چرا push-trigger و نه workflow_dispatch: در GitHub، dispatch فقط برای
+# گردش‌کارهایی کار می‌کند که روی شاخهٔ پیش‌فرض (main) باشند؛ این شاخه هنوز
+# مرج نشده. پس با یک فایل کوچک «تریگر» در مسیر زیر اجرا می‌شود:
+#
+#   tools/content-metadata/trigger/ingest.json   (کامیت → اجرا)
+#
+# داده: IR_posts.csv که مالک در Drive گذاشته و «هر کسی با لینک» خواندنش را
+# دارد. فایل ۱۳ مگابایتی در گیت ذخیره نمی‌شود؛ فقط در /tmp رانر می‌ماند.
+#
+# مسیر: Drive → CSV (md5) → RPC «cm_ingest_csv» (پنجرهٔ ingest) → لینک‌ها +
+# بررسی HTTP → RPC «cm_ingest_links». کلید استفاده‌شده کلید عمومی Supabase است
+# (publishable؛ عمومی و بی‌خطر) و نوشتن فقط وقتی ممکن است که پنجره در
+# cm_config باز باشد.
+
+on:
+  push:
+    branches:
+      - main
+      - "arena/**"
+    paths:
+      - "tools/content-metadata/trigger/ingest.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: content-metadata-ingest
+  cancel-in-progress: false
+
+env:
+  SUPABASE_URL: "https://yesseutgyatmxsaswghb.supabase.co"
+  # کلید عمومی Supabase (publishable). اجازهٔ نوشتن مستقیم روی جدول‌ها ندارد؛
+  # فقط RPCهای security-definer و فقط در پنجرهٔ ingest کار می‌کند.
+  SUPABASE_INGEST_KEY: "sb_publishable_1pzbVrxMNXuSUgk03qRqyg_bRr73Om4"
+  DRIVE_FILE_ID: "1D1UTNKWjhi__qJkG-QMXSxcSTkQfM7Ll"
+  EXPECTED_MD5: "2ded469a57243061205d612dec88a7b4"
+
+jobs:
+  ingest:
+    name: Download, import, link-audit
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Byte-compile + offline tests (no network)
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/content-metadata/import_csv.py \
+            tools/content-metadata/analyze_links.py \
+            tools/content-metadata/dup_check.py
+          python3 tools/content-metadata/test_extract.py
+
+      - name: Ingest posts + meta into Supabase
+        run: |
+          set -uo pipefail
+          mkdir -p tools/content-metadata/runs
+          python3 tools/content-metadata/import_csv.py --batch 40 --keep-csv /tmp/IR_posts.csv \
+            2>&1 | tee tools/content-metadata/runs/ingest-last.log
+
+      - name: Extract links and check HTTP statuses
+        run: |
+          set -uo pipefail
+          python3 tools/content-metadata/analyze_links.py \
+            --from-file /tmp/IR_posts.csv --check --all-links --workers 8 --report /tmp/links-report.json \
+            2>&1 | tee -a tools/content-metadata/runs/ingest-last.log
+
+      - name: Duplicate content check (word 4-shingles + Jaccard)
+        run: |
+          set -uo pipefail
+          python3 tools/content-metadata/dup_check.py \
+            --from-file /tmp/IR_posts.csv --threshold 0.70 --min-words 80 --push \
+            --report tools/content-metadata/runs/dups-report.json \
+            2>&1 | tee -a tools/content-metadata/runs/ingest-last.log
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## ورود دادهٔ IR_posts.csv"
+            echo ""
+            echo "- منبع: Drive \`$DRIVE_FILE_ID\` (md5 \`$EXPECTED_MD5\`)"
+            echo "- مقصد: Supabase \`yesseutgyatmxsaswghb\` (جداول \`cm_*\`)"
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit run log (readable from the repository)
+        if: always()
+        run: |
+          set -euo pipefail
+          cp /tmp/links-report.json tools/content-metadata/runs/links-report.json 2>/dev/null || true
+          git config user.name "content-metadata[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f tools/content-metadata/runs/ingest-last.log \
+            tools/content-metadata/runs/links-report.json \
+            tools/content-metadata/runs/dups-report.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no log to commit"; exit 0; fi
+          git commit -m "chore(content-metadata): ingest run log (${{ github.run_id }})"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-metadata-ingest-${{ github.run_id }}
+          path: |
+            /tmp/links-report.json
+            tools/content-metadata/runs/dups-report.json
+          retention-days: 30
+          if-no-files-found: warn

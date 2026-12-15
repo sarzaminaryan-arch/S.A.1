@@ -1,0 +1,1 @@
+Sarzamin Aryan GeneratePress migration 2.46.3, 2026-12-13. Derived from Sarzamin Aryan Child 2.46.1 plus local assets, sidebar and index from Sarzamin Aryan 1.1.0. GPL v2 or later; font licenses retained. For existing sites only. Legacy theme setup, cleanup and old GitHub updater not run. Use a staging copy first.

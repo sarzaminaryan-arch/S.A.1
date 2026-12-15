@@ -21,6 +21,11 @@ if ( post_password_required() ) {
 $sa_comment_count = (int) get_comments_number();
 $sa_comments_open = comments_open();
 $sa_has_comments  = have_comments();
+// The inline trip panel already includes a moderated guest form.
+if ( function_exists( 'sa_trip_report' ) && sa_trip_report( get_the_ID() ) ) {
+	$sa_comments_open = false;
+	$sa_trip_form = true;
+}
 
 // Nothing to show and no form: print nothing at all (keeps pages tight).
 if ( ! $sa_has_comments && ! $sa_comments_open ) {
@@ -76,7 +81,7 @@ if ( ! $sa_has_comments && ! $sa_comments_open ) {
 			)
 		);
 		?>
-	<?php else : ?>
+	<?php elseif ( empty( $sa_trip_form ) ) : ?>
 		<p class="sa-comments__closed">دیدگاه‌ها برای این صفحه بسته است.</p>
 	<?php endif; ?>
 </section>

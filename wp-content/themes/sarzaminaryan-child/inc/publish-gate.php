@@ -368,9 +368,19 @@ function sa_gate_is_advisory() {
  * @param string[] $warnings Reminders.
  * @return array{0:string[],1:string[]} [blocking, warnings]
  */
-function sa_gate_apply_policy( $blocking, $warnings ) {
+function sa_gate_apply_policy( $blocking, $warnings, $type = '' ) {
 	$blocking = array_values( (array) $blocking );
 	$warnings = array_values( (array) $warnings );
+	if ( $blocking && 'attraction' === $type && function_exists( 'sa_visit_template' ) ) {
+		// Missing data is optional even in strict mode; keep the editorial hygiene policy.
+		foreach ( $blocking as $index => $issue ) {
+			if ( 0 !== strpos( $issue, 'بهداشت محتوا:' ) ) {
+				$warnings[] = $issue;
+				unset( $blocking[ $index ] );
+			}
+		}
+		$blocking = array_values( $blocking );
+	}
 	if ( $blocking && sa_gate_is_advisory() ) {
 		$warnings = array_merge( $blocking, $warnings );
 		$blocking = array();
@@ -396,7 +406,7 @@ function sa_gate_evaluate( $post_id ) {
 	$missing = sa_gate_missing( $post_id, $type, null );
 	list( $blocking, $advisory ) = sa_gate_split( $missing );
 	$warnings = array_merge( sa_gate_warnings( $post_id, $type, null ), $advisory );
-	list( $blocking, $warnings ) = sa_gate_apply_policy( $blocking, $warnings );
+	list( $blocking, $warnings ) = sa_gate_apply_policy( $blocking, $warnings, $type );
 
 	// صفحهٔ منتشرشده هرگز پایین نمی‌آید (v2.11.42)؛ پس برای آن هم «مانع» معنا ندارد.
 	if ( $blocking && 'publish' === (string) get_post_status( $post_id ) && (bool) apply_filters( 'sa_gate_protect_published', true ) ) {
@@ -487,7 +497,7 @@ function sa_gate_filter( $data, $postarr ) {
 	 * یادآوری تبدیل و روی نوشته ثبت می‌شوند. حالت «سخت‌گیر» فقط با انتخاب صریح
 	 * در سفارشی‌ساز فعال می‌شود.
 	 */
-	list( $blocking, $warnings ) = sa_gate_apply_policy( $blocking, $warnings );
+	list( $blocking, $warnings ) = sa_gate_apply_policy( $blocking, $warnings, $data['post_type'] );
 
 	$user = get_current_user_id();
 
@@ -628,7 +638,7 @@ function sa_gate_render_report_box( $post ) {
 	$time     = isset( $report['time'] ) ? (int) $report['time'] : 0;
 
 	// v2.12.7 — در حالت یادآوری، گزارش‌های قدیمیِ ذخیره‌شده هم مانع نشان داده نمی‌شوند.
-	list( $blocking, $warnings ) = sa_gate_apply_policy( $blocking, $warnings );
+	list( $blocking, $warnings ) = sa_gate_apply_policy( $blocking, $warnings, $post->post_type );
 
 	echo '<div class="sa-box sa-stack">';
 	if ( sa_gate_is_advisory() ) {
@@ -752,7 +762,7 @@ function sa_gate_badge( $post_id ) {
 	$warnings = array_merge( $warnings, $advisory );
 
 	// v2.12.7 — در حالت یادآوری هیچ مانعی وجود ندارد؛ همه‌چیز «قابل بهبود» است.
-	list( $blocking, $warnings ) = sa_gate_apply_policy( $blocking, $warnings );
+	list( $blocking, $warnings ) = sa_gate_apply_policy( $blocking, $warnings, $type );
 
 	$extra = $warnings ? ' <span class="sa-badge sa-badge--stale" title="' . esc_attr( implode( ' · ', $warnings ) ) . '">' . esc_html( sa_fa_digits( count( $warnings ) ) ) . ' یادآوری</span>' : '';
 

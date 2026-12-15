@@ -194,7 +194,6 @@ $sa_prov_hub_url    = function_exists( 'sa_archive_url' ) ? sa_archive_url( 'pro
 			<li aria-hidden="true">/</li>
 			<li aria-current="page" class="text-ink font-semibold">شهرستان‌های ایران</li>
 		</ol>
-		<span class="font-mono text-[10px] text-slate-400 bg-canvas border border-line px-2 py-1 rounded-lg shrink-0 hidden sm:inline">SYS.ID // COUNTY-DIR</span>
 	</nav>
 
 	<section class="sa-3d-hero bg-petrol text-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-floating relative overflow-hidden grid-pattern space-y-6">

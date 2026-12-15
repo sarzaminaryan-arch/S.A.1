@@ -204,7 +204,8 @@ sa_fc_assert( '' === sa_fallback_card_url( 901 ), 'a county still gets no card u
 $sa_fc_html = sa_fallback_card_html( 910 );
 sa_fc_assert( false !== strpos( $sa_fc_html, '<figure class="sa-fallback-card">' ), 'the figure markup is produced' );
 sa_fc_assert( false !== strpos( $sa_fc_html, 'alt="شکستگی پا' ), 'the alt text names the page (not a generic alt)' );
-sa_fc_assert( false !== strpos( $sa_fc_html, 'تصویر موقت' ), 'the caption says the image is temporary' );
+/* 2.46.2: کارت بدون figcaption چاپ می‌شود (متن «تصویر موقت» از نشانه‌گذاری حذف شده)؛ ابعاد og:image روی خود img می‌ماند. */
+sa_fc_assert( false === strpos( $sa_fc_html, '<figcaption' ) && false !== strpos( $sa_fc_html, 'width="1200" height="630"' ), 'the card prints a bare 1200x630 figure without a caption' );
 sa_fc_assert( '' === sa_fallback_card_html( 912 ), 'a post with a real cover prints nothing' );
 
 if ( 0 === $sa_fc_fail ) {

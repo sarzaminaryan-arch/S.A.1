@@ -1,0 +1,38 @@
+/* 2.46.3: mobile, keyboard and RTL corrections. */
+body.sa-2026 .sa-hf-brand__dot { animation: none; }
+body.sa-2026 main :focus-visible { outline: 3px solid #b45c07; outline-offset: 3px; }
+body.sa-2026 main :target { scroll-margin-top: 7rem; }
+body.sa-2026 #sa-toc .sa-toc__summary { background: #123d48; color: white; display:flex; align-items:center; gap:.6rem; }
+body.sa-2026 #sa-toc .sa-toc__title { color:white; margin:0; font-size:1rem; }
+body.sa-2026 #sa-toc .sa-toc__badge { margin-inline-start:auto; background:#fff; color:#123d48; }
+body.sa-2026 #sa-toc .sa-toc__link { display:flex; align-items:baseline; gap:.6rem; min-height:32px; }
+body.sa-2026 #sa-map .sa-map__actions-list, body.sa-2026 #sa-map .sa-map__actions-list li { list-style:none; padding:0; margin:0; }
+#sa-map .sa-map__actions-list li::marker { content:''; }
+#sa-map .sa-map__actions-list { display:flex; flex-wrap:wrap; gap:.6rem; }
+#sa-map .sa-map__caption bdi { display:inline-block; white-space:nowrap; }
+body.sa-2026 .sa-slider__dots button.sa-slider__dot { box-sizing:content-box; padding:10px; background-clip:content-box; min-height:8px; }
+body.sa-2026 .sa-slider__dots button.sa-slider__dot:not(.is-active) { background-color:#657589; }
+.sa-archive__seo-index .sa-province-index { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:.7rem; padding:0; list-style:none; }
+body #sa-province-hub-search { color:#102f41; background:#fff; }
+body #sa-province-hub-search::placeholder, body #hero-search-input::placeholder { color:#475569; opacity:1; }
+body #hero-search-input { min-width:0; width:0; flex:1; }
+body.sa-2026 #sa-contact-form { color:#172f40; overflow-wrap:anywhere; }
+body.sa-2026 #sa-contact-form :is(input,select,textarea) { width:100%; min-width:0; max-width:100%; font-size:16px; color:#172f40; background:white; }
+body.sa-2026 .sa-2026-prose a[href^="mailto:"], body.sa-2026 #sa-contact-form .sa-contact__lead b { background:#fff; color:#173d55; overflow-wrap:anywhere; }
+body.sa-dash--framed .sa-dash-page { background:var(--bg); color:var(--txt); }
+body .sa-dash-page .sa-subnav { background:transparent; display:flex; flex-wrap:wrap; }
+body .sa-dash-page .sa-subnav a { white-space:normal; color:var(--txt); background:var(--panel-2); }
+body .sa-dash-page .sa-stage-tabs { display:flex; flex-wrap:wrap; background:var(--panel-2); }
+body .sa-dash-page .sa-stage-tab { min-width:0; white-space:normal; }
+@media (max-width:600px) {
+ body.admin-bar.sa-2026 .sa-site-header { top:0; }
+ body .sa-tarin-filter-row .sa-tarin-chips--scroll { flex-wrap:wrap; overflow:visible; }
+ body .sa-dash-page .sa-stage-tab { flex:1 1 100%; }
+ body.sa-2026 .sa-census-note, body.sa-2026 .sa-map__caption { font-size:.8125rem; }
+ body.sa-2026 .sa-mobile-glass__sheet { background:#fff; }
+ body.page .sa-2026-prose { overflow-wrap:anywhere; }
+ body.sa-2026 #sa-contact-form { padding:1rem; margin-inline:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+ body.sa-2026 .sa-reveal { opacity:1; transform:none; transition:none; }
+}

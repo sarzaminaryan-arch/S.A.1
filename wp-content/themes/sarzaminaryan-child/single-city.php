@@ -32,7 +32,6 @@ while ( have_posts() ) :
 	};
 
 	$sa_census = sa_2026_census_label( $sa_get( 'population' ), $sa_get( 'population_year' ) );
-	$sa_county_en = $sa_get( 'name_en' ) ? strtoupper( (string) $sa_get( 'name_en' ) ) : strtoupper( get_post_field( 'post_name', $sa_id ) );
 	$sa_prov_name = $sa_get( 'province_name' );
 	$sa_prov_url  = $sa_get( 'province_url' );
 	$sa_center    = $sa_get( 'center_fa' ) ? $sa_get( 'center_fa' ) : $sa_get( 'main_city' );
@@ -93,9 +92,6 @@ while ( have_posts() ) :
 				<span class="text-[11px] text-muted">
 					<?php echo esc_html( 'به‌روزرسانی: ' . get_the_modified_date() ); ?>
 				</span>
-				<span class="font-mono text-[11px] text-petrol bg-petrolSoft px-2.5 py-0.5 rounded-md font-semibold">
-					SYS.ID // CTY-<?php echo esc_html( $sa_county_en ); ?>
-				</span>
 			</div>
 		</div>
 	</div>
@@ -148,9 +144,6 @@ while ( have_posts() ) :
 							<span class="text-[11px] text-muted bg-slate-100 px-2.5 py-1 rounded-full sm:hidden">
 								<?php echo esc_html( 'به‌روزرسانی: ' . get_the_modified_date() ); ?>
 							</span>
-							<span class="font-mono text-xs text-muted bg-slate-100 px-2.5 py-1 rounded-full">
-								SYS.ID // CTY-<?php echo esc_html( $sa_county_en ); ?>
-							</span>
 						</div>
 
 						<div class="space-y-1.5">
@@ -199,11 +192,6 @@ while ( have_posts() ) :
 										fetchpriority="high"
 										decoding="async">
 								</div>
-								<?php
-								if ( ! empty( $sa_hero['credit_html'] ) ) {
-									echo wp_kses_post( $sa_hero['credit_html'] );
-								}
-								?>
 							</figure>
 						<?php endif; ?>
 
@@ -745,6 +733,9 @@ while ( have_posts() ) :
 
 		<?php sa_comments_2026_render(); ?>
 
+		<?php if ( ! empty( $sa_hero['credit_html'] ) ) : ?>
+			<details><summary>منبع تصویر شاخص</summary><?php echo wp_kses_post( $sa_hero['credit_html'] ); ?></details>
+		<?php endif; ?>
 	</main>
 
 	<?php

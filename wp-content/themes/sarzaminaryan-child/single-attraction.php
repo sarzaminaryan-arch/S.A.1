@@ -51,8 +51,6 @@ while ( have_posts() ) :
 	$sa_summary = function_exists( 'sa_summary' ) ? sa_summary( get_post(), 55 ) : '';
 	$sa_terms   = get_the_terms( $sa_id, 'attraction_type' );
 	$sa_type    = ( $sa_terms && ! is_wp_error( $sa_terms ) ) ? $sa_terms[0]->name : 'جاذبه دیدنی';
-	// Owner brief: a stable public code in the POI-<COUNTY>-<NNN> shape.
-	$sa_short     = function_exists( 'sa_2026_poi_code' ) ? sa_2026_poi_code( $sa_id ) : 'POI-' . $sa_id;
 	$sa_cover     = sa_2026_cover( $sa_id, 'large' );
 	/*
 	 * v2.30.0 (دستور مالک): تصویر شاخص دیدنی همه‌جا کامل باز است — از جمله
@@ -144,9 +142,6 @@ while ( have_posts() ) :
 			</nav>
 			<div class="hidden sm:flex items-center gap-2 shrink-0">
 				<span class="text-[11px] text-muted"><?php echo esc_html( 'به‌روزرسانی: ' . get_the_modified_date() ); ?></span>
-				<span class="font-mono text-[11px] text-brand-forest bg-brand-forestSoft px-2.5 py-0.5 rounded-md font-semibold">
-					SYS.ID // <?php echo esc_html( $sa_short ); ?>
-				</span>
 			</div>
 		</div>
 	</div>
@@ -246,11 +241,6 @@ while ( have_posts() ) :
 							<?php endif; ?>
 						</div>
 					</div>
-					<?php
-					if ( ! empty( $sa_hero['credit_html'] ) ) {
-						echo wp_kses_post( $sa_hero['credit_html'] );
-					}
-					?>
 				</figure>
 			</div>
 		</section>
@@ -272,9 +262,6 @@ while ( have_posts() ) :
 						sa_facts_checked_note( $sa_id );
 					}
 					?>
-					<span class="font-mono font-bold bg-canvas px-2.5 py-1 rounded-lg border border-line">
-						<?php echo esc_html( $sa_short ); ?>
-					</span>
 				</div>
 			</div>
 
@@ -373,6 +360,9 @@ while ( have_posts() ) :
 
 		<?php sa_comments_2026_render(); ?>
 
+		<?php if ( ! empty( $sa_hero['credit_html'] ) ) : ?>
+			<details><summary>منبع تصویر شاخص</summary><?php echo wp_kses_post( $sa_hero['credit_html'] ); ?></details>
+		<?php endif; ?>
 	</main>
 
 	<?php

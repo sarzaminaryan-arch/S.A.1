@@ -356,91 +356,81 @@ if ( '' !== $sa_main_city['en'] ) {
 
 $sa_county_cells = array(
 	array(
-		'code'  => '01 // EN_NAME',
 		'label' => 'نام انگلیسی شهرستان',
 		'value' => '' !== $sa_en_county ? '<span class="sa-cyber-id__ltr" dir="ltr">' . esc_html( $sa_en_county ) . '</span>' : '',
 		'html'  => true,
 		'span'  => '',
 	),
 	array(
-		'code'  => '02 // PROVINCE',
 		'label' => 'استان',
 		'value' => $sa_prov_html,
 		'html'  => true,
 		'span'  => '',
 	),
 	array(
-		'code'  => '03 // CENTER_CITY',
 		'label' => 'مرکز شهرستان',
 		'value' => $sa_center_html,
 		'html'  => true,
 		'span'  => '',
 	),
 	array(
-		'code'  => '04 // POPULATION',
 		'label' => 'جمعیت شهرستان',
 		'value' => $sa_pop_val,
 		'html'  => false,
 		'span'  => '',
 	),
 	array(
-		'code'  => '05 // ELEV_AREA',
 		'label' => 'ارتفاع و مساحت',
 		'value' => $sa_elev_area_val,
 		'html'  => false,
 		'span'  => '',
 	),
 	array(
-		'code'  => '06 // GEO_COORDS',
 		'label' => 'مختصات جغرافیایی',
 		'value' => '' !== $sa_coords_str ? '<span class="sa-cyber-id__ltr" dir="ltr">' . esc_html( $sa_coords_str ) . '</span>' : '',
 		'html'  => true,
 		'span'  => '',
 	),
 	array(
-		'code'  => '07 // DIVISIONS',
 		'label' => 'تقسیمات کشوری',
 		'value' => $sa_div_val,
 		'html'  => false,
 		'span'  => 'wide',
 	),
 	array(
-		'code'  => '08 // CLIMATE_SEASON',
 		'label' => 'اقلیم و بهترین فصل سفر',
 		'value' => $sa_clim_season_val,
 		'html'  => false,
 		'span'  => 'wide',
 	),
 	array(
-		'code'  => '09 // CULTURE_ECONOMY',
 		'label' => 'زبان و معیشت غالب',
 		'value' => $sa_cult_val,
 		'html'  => false,
 		'span'  => 'wide',
 	),
 	array(
-		'code'  => '10 // ACCESS_NEIGHBORS',
 		'label' => 'راه‌های دسترسی و همسایه‌های شهرستان',
 		'value' => $sa_acc_nb_val,
 		'html'  => true,
 		'span'  => 'full',
 	),
 	array(
-		'code'  => '11 // MAIN_CITY',
+		'key'   => '11 // MAIN_CITY',
 		'label' => 'مهم‌ترین شهر شهرستان',
 		'value' => $sa_main_city_html,
 		'html'  => true,
 		'span'  => '',
 	),
 	array(
-		'code'  => '12 // LICENSE_PLATE',
+		'key'   => '12 // LICENSE_PLATE',
 		'label' => 'شماره پلاک خودرو',
 		'value' => trim( (string) $sa_pget( 'plate_code' ) ),
 		'html'  => false,
 		'span'  => '',
 	),
 	array(
-		'code'  => '13 // AREA_CODE',
+		'key'   => '13 // AREA_CODE',
 		'label' => 'پیش‌شماره تلفن ثابت',
 		'value' => trim( (string) $sa_pget( 'phone_code' ) ),
 		'html'  => false,
@@ -470,7 +460,6 @@ $sa_sibling_cities = function_exists( 'sa_county_profile_sibling_cities' ) ? sa_
 		<div class="sa-cyber-id__badges">
 			<span class="sa-cyber-id__badge">شناسنامه</span>
 			<span class="sa-cyber-id__type-tag">شناسنامه شهرستان</span>
-			<span class="sa-cyber-id__sys-code" dir="ltr">SYS.ID // CTY-<?php echo esc_html( strtoupper( $sa_slug ? $sa_slug : 'IR' ) ); ?></span>
 		</div>
 		<div class="sa-cyber-id__hud-meta">
 			<?php if ( $sa_prov_id && 'publish' === get_post_status( $sa_prov_id ) ) : ?>
@@ -489,12 +478,10 @@ $sa_sibling_cities = function_exists( 'sa_county_profile_sibling_cities' ) ? sa_
 			<?php if ( $sa_map_on_page ) : ?>
 				<a class="profile-link sa-cyber-id__hud-btn" href="#sa-map">
 					<span>موقعیت روی نقشه</span>
-					<small dir="ltr">MAP</small>
 				</a>
 			<?php elseif ( '' !== $sa_map_url ) : ?>
 				<a class="profile-link sa-cyber-id__hud-btn" href="<?php echo esc_url( $sa_map_url ); ?>" target="_blank" rel="noopener noreferrer">
 					<span>نقشه</span>
-					<small dir="ltr">MAP</small>
 				</a>
 			<?php endif; ?>
 			<?php
@@ -537,7 +524,6 @@ $sa_sibling_cities = function_exists( 'sa_county_profile_sibling_cities' ) ? sa_
 				}
 				?>
 				<div class="<?php echo esc_attr( $sa_cell_cls ); ?>">
-					<span class="sa-cyber-grid__code" dir="ltr"><?php echo esc_html( $sa_cell['code'] ); ?></span>
 					<span class="sa-cyber-grid__label"><?php echo esc_html( $sa_cell['label'] ); ?></span>
 					<strong class="sa-cyber-grid__value">
 						<?php echo sa_cyber_id_value_or_review( $sa_cell['value'], ! empty( $sa_cell['html'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

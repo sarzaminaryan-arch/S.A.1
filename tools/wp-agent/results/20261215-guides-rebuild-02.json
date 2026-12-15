@@ -1,0 +1,1591 @@
+{
+  "job": "tools/wp-agent/jobs/20261215-guides-rebuild-02.json",
+  "started_utc": "2026-12-15T09:40:40+00:00",
+  "note": "بازسازی بخش آموزش و مهارت کمپینگ — اجرای دوم (job ۰۱ در گام theme-update ایستاد: قالب زندهٔ sa-gp-child به‌روزرسان گیت‌هاب ندارد؛ به‌جای آن اصلاحیهٔ sa-delta-2.46.10-to-2.46.11.zip از پیشخوان نصب می‌شود). پیش‌شرط: ping باید قالب 2.46.11 را گزارش کند، وگرنه هیچ نوشتنی انجام نمی‌شود. سپس همگام‌سازی پشتیبان‌دار ۶۷ راهنمای زنده با نسخهٔ پاک‌سازی‌شدهٔ مخزن (فقط تفاوت‌ها)، انتشار راهنمای تازهٔ backpack-packing-guide، پاک‌سازی کش و پروب. دستور مالک ۲۴ آذر ۱۴۰۵.",
+  "ok": true,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.46.11",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-12-15T09:40:42+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "update",
+      "slug": "camping-lighting-guide",
+      "result": {
+        "id": 2726,
+        "backup_id": 8090,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:40:45",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 3,
+      "cmd": "update",
+      "slug": "first-aid-kit-checklist",
+      "result": {
+        "id": 2788,
+        "backup_id": 8092,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:40:48",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [
+            "sa_faq"
+          ],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 4,
+      "cmd": "update",
+      "slug": "leg-fracture-first-aid",
+      "result": {
+        "id": 2912,
+        "backup_id": 8094,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:40:51",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [
+            "sa_faq"
+          ],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 5,
+      "cmd": "update",
+      "slug": "unconscious-drowning-cpr",
+      "result": {
+        "id": 2830,
+        "backup_id": 8096,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:40:54",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 6,
+      "cmd": "update",
+      "slug": "wild-boar-encounter",
+      "result": {
+        "id": 2892,
+        "backup_id": 8098,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:40:56",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 7,
+      "cmd": "update",
+      "slug": "ankle-sprain-first-aid",
+      "result": {
+        "id": 2809,
+        "backup_id": 8100,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:40:59",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 8,
+      "cmd": "update",
+      "slug": "bear-encounter-guide",
+      "result": {
+        "id": 2871,
+        "backup_id": 8102,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:02",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 9,
+      "cmd": "update",
+      "slug": "bleeding-wound-first-aid",
+      "result": {
+        "id": 2812,
+        "backup_id": 8104,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:04",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 10,
+      "cmd": "update",
+      "slug": "build-shelter-branches",
+      "result": {
+        "id": 2847,
+        "backup_id": 8106,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:06",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 11,
+      "cmd": "update",
+      "slug": "burn-injury-first-aid",
+      "result": {
+        "id": 2815,
+        "backup_id": 8108,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:09",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 12,
+      "cmd": "update",
+      "slug": "camping-essential-checklist",
+      "result": {
+        "id": 2723,
+        "backup_id": 8110,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:11",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 13,
+      "cmd": "update",
+      "slug": "camping-stove-review",
+      "result": {
+        "id": 2729,
+        "backup_id": 8112,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:13",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 14,
+      "cmd": "update",
+      "slug": "camping-water-planning",
+      "result": {
+        "id": 2732,
+        "backup_id": 8114,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:16",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 15,
+      "cmd": "update",
+      "slug": "can-cookware-diy",
+      "result": {
+        "id": 2846,
+        "backup_id": 8116,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:18",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 16,
+      "cmd": "update",
+      "slug": "children-outdoor-safety",
+      "result": {
+        "id": 2873,
+        "backup_id": 8118,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:20",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 17,
+      "cmd": "update",
+      "slug": "choosing-campsite",
+      "result": {
+        "id": 2875,
+        "backup_id": 8120,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:23",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 18,
+      "cmd": "update",
+      "slug": "cpr-complete-guide",
+      "result": {
+        "id": 2818,
+        "backup_id": 8122,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:25",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 19,
+      "cmd": "update",
+      "slug": "diy-bottle-lantern",
+      "result": {
+        "id": 2849,
+        "backup_id": 8124,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:27",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 20,
+      "cmd": "update",
+      "slug": "diy-can-stove",
+      "result": {
+        "id": 2734,
+        "backup_id": 8126,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:29",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 21,
+      "cmd": "update",
+      "slug": "diy-compass",
+      "result": {
+        "id": 2737,
+        "backup_id": 8128,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:32",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 22,
+      "cmd": "update",
+      "slug": "diy-emergency-torch",
+      "result": {
+        "id": 2740,
+        "backup_id": 8130,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:35",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 23,
+      "cmd": "update",
+      "slug": "diy-hammock-trees",
+      "result": {
+        "id": 2869,
+        "backup_id": 8132,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:37",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 24,
+      "cmd": "update",
+      "slug": "diy-water-container",
+      "result": {
+        "id": 2877,
+        "backup_id": 8134,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:39",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 25,
+      "cmd": "update",
+      "slug": "diy-water-filter",
+      "result": {
+        "id": 2742,
+        "backup_id": 8136,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:42",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 26,
+      "cmd": "update",
+      "slug": "drinking-water-in-nature",
+      "result": {
+        "id": 2745,
+        "backup_id": 8138,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:45",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 27,
+      "cmd": "update",
+      "slug": "drowning-rescue-guide",
+      "result": {
+        "id": 2747,
+        "backup_id": 8140,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:47",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 28,
+      "cmd": "update",
+      "slug": "emergency-water-purification",
+      "result": {
+        "id": 2749,
+        "backup_id": 8142,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:49",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 29,
+      "cmd": "update",
+      "slug": "essential-camping-equipment",
+      "result": {
+        "id": 2754,
+        "backup_id": 8144,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:52",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 30,
+      "cmd": "update",
+      "slug": "fire-without-lighter",
+      "result": {
+        "id": 2756,
+        "backup_id": 8146,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:54",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 31,
+      "cmd": "update",
+      "slug": "gps-navigation-tools",
+      "result": {
+        "id": 2779,
+        "backup_id": 8148,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:56",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 32,
+      "cmd": "update",
+      "slug": "ground-insulation-sleeping",
+      "result": {
+        "id": 2879,
+        "backup_id": 8150,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:41:58",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 33,
+      "cmd": "update",
+      "slug": "heatstroke-first-aid",
+      "result": {
+        "id": 2843,
+        "backup_id": 8152,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:00",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 34,
+      "cmd": "update",
+      "slug": "how-to-choose-camping-tent",
+      "result": {
+        "id": 2782,
+        "backup_id": 8154,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:02",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 35,
+      "cmd": "update",
+      "slug": "how-to-extinguish-campfire",
+      "result": {
+        "id": 2791,
+        "backup_id": 8156,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:04",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 36,
+      "cmd": "update",
+      "slug": "how-to-start-campfire",
+      "result": {
+        "id": 2758,
+        "backup_id": 8158,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:07",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 37,
+      "cmd": "update",
+      "slug": "hypothermia-first-aid",
+      "result": {
+        "id": 2806,
+        "backup_id": 8160,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:10",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 38,
+      "cmd": "update",
+      "slug": "international-distress-signals",
+      "result": {
+        "id": 2884,
+        "backup_id": 8162,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:12",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 39,
+      "cmd": "update",
+      "slug": "knot-tying-guide",
+      "result": {
+        "id": 2886,
+        "backup_id": 8164,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:14",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 40,
+      "cmd": "update",
+      "slug": "lost-in-nature-guide",
+      "result": {
+        "id": 2910,
+        "backup_id": 8166,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:16",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 41,
+      "cmd": "update",
+      "slug": "maintain-fire-in-rain",
+      "result": {
+        "id": 2794,
+        "backup_id": 8168,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:19",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 42,
+      "cmd": "update",
+      "slug": "multi-tool-knife-review",
+      "result": {
+        "id": 2785,
+        "backup_id": 8170,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:21",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 43,
+      "cmd": "update",
+      "slug": "navigation-by-stars",
+      "result": {
+        "id": 2881,
+        "backup_id": 8172,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:24",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 44,
+      "cmd": "update",
+      "slug": "navigation-by-sun",
+      "result": {
+        "id": 2904,
+        "backup_id": 8174,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:26",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 45,
+      "cmd": "update",
+      "slug": "newspaper-insulation-bed",
+      "result": {
+        "id": 2857,
+        "backup_id": 8176,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:29",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 46,
+      "cmd": "update",
+      "slug": "night-wildlife-defense",
+      "result": {
+        "id": 2890,
+        "backup_id": 8178,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:31",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 47,
+      "cmd": "update",
+      "slug": "old-clothes-bandage-wick",
+      "result": {
+        "id": 2855,
+        "backup_id": 8180,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:33",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 48,
+      "cmd": "update",
+      "slug": "outdoor-clothing-guide",
+      "result": {
+        "id": 2776,
+        "backup_id": 8182,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:36",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 49,
+      "cmd": "update",
+      "slug": "outdoor-cooking-equipment",
+      "result": {
+        "id": 2773,
+        "backup_id": 8184,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:38",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 50,
+      "cmd": "update",
+      "slug": "outdoor-cooking-minimal",
+      "result": {
+        "id": 2902,
+        "backup_id": 8186,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:40",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 51,
+      "cmd": "update",
+      "slug": "overdose-rescue-guide",
+      "result": {
+        "id": 2821,
+        "backup_id": 8188,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:42",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 52,
+      "cmd": "update",
+      "slug": "paper-map-reading",
+      "result": {
+        "id": 2908,
+        "backup_id": 8190,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:45",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 53,
+      "cmd": "update",
+      "slug": "personal-hygiene-outdoor",
+      "result": {
+        "id": 2906,
+        "backup_id": 8192,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:48",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 54,
+      "cmd": "update",
+      "slug": "plastic-bottle-shovel-funnel",
+      "result": {
+        "id": 2853,
+        "backup_id": 8194,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:50",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 55,
+      "cmd": "update",
+      "slug": "portable-water-filter-review",
+      "result": {
+        "id": 2770,
+        "backup_id": 8196,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:53",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 56,
+      "cmd": "update",
+      "slug": "professional-rescue-kit",
+      "result": {
+        "id": 2767,
+        "backup_id": 8198,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:56",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 57,
+      "cmd": "update",
+      "slug": "pull-tab-tools-diy",
+      "result": {
+        "id": 2851,
+        "backup_id": 8200,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:42:58",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 58,
+      "cmd": "update",
+      "slug": "rescue-signaling-guide",
+      "result": {
+        "id": 2900,
+        "backup_id": 8202,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:43:01",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 59,
+      "cmd": "update",
+      "slug": "rope-alternatives-outdoor",
+      "result": {
+        "id": 2764,
+        "backup_id": 8204,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:43:03",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 60,
+      "cmd": "update",
+      "slug": "rope-carabiner-guide",
+      "result": {
+        "id": 2761,
+        "backup_id": 8206,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:43:06",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 61,
+      "cmd": "update",
+      "slug": "safe-food-storage-outdoor",
+      "result": {
+        "id": 2898,
+        "backup_id": 8208,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:43:09",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 62,
+      "cmd": "update",
+      "slug": "self-rescue-drowning",
+      "result": {
+        "id": 2824,
+        "backup_id": 8210,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:43:11",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 63,
+      "cmd": "update",
+      "slug": "sleeping-bag-guide",
+      "result": {
+        "id": 2751,
+        "backup_id": 8212,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:43:14",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 64,
+      "cmd": "update",
+      "slug": "snake-encounter-guide",
+      "result": {
+        "id": 2888,
+        "backup_id": 8214,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:43:16",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 65,
+      "cmd": "update",
+      "slug": "snake-insect-bite-first-aid",
+      "result": {
+        "id": 2827,
+        "backup_id": 8216,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:43:18",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 66,
+      "cmd": "update",
+      "slug": "stray-dog-encounter",
+      "result": {
+        "id": 2896,
+        "backup_id": 8218,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:43:21",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 67,
+      "cmd": "update",
+      "slug": "trash-bag-emergency-raincoat",
+      "result": {
+        "id": 2848,
+        "backup_id": 8220,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:43:23",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 68,
+      "cmd": "update",
+      "slug": "water-safety-children",
+      "result": {
+        "id": 2894,
+        "backup_id": 8222,
+        "status": "publish",
+        "modified_gmt": "2026-12-15 09:43:25",
+        "changed": {
+          "fields": [
+            "post_content"
+          ],
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 69,
+      "cmd": "draft",
+      "result": {
+        "id": 8224,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8224&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8224&preview=true"
+      }
+    },
+    {
+      "n": 70,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8224,
+        "backup_id": 8225,
+        "status": "publish",
+        "post": {
+          "id": 8224,
+          "type": "guide",
+          "status": "publish",
+          "slug": "backpack-packing-guide",
+          "title": "چیدمان اصولی کوله‌پشتی کوهنوردی؛ چطور بار را درست بچینیم که کمرمان درد نگیرد؟",
+          "content": "<div class=\"sa-callout sa-callout--answer\">\n<p><strong>پاسخ سریع:</strong> وسایل سنگین را نزدیک کمر و وسط کوله بگذار، سبک و حجیم را بالا، و ضروری‌های دم‌دست را در جیب‌های کناری. کمربند را اول سفت کن، بعد بندهای شانه را تنظیم کن؛ شانه‌ها برای تعادل‌اند، نه تحمل وزن. اگر کوله خیلی سنگین است، اول از وسایل رفاهی کم کن، نه از آب و عایق.</p>\n</div>\n<div class=\"sa-callout sa-callout--warning\" role=\"note\">\n<p class=\"sa-callout__title\">⚠️ نکتهٔ ایمنی</p>\n<p>کولهٔ بیش از حد سنگین یا بدتنظیم، کمر و زانو را خسته می‌کند و تعادل را به هم می‌زند. وزن را با توان خودت بسنج؛ اگر نمی‌توانی کوله را راحت بلند کنی و بپوشی، بار را کم کن یا برنامه را کوتاه کن. هیچ وسیلهٔ گرمایشی سوخت‌سوز را داخل کوله یا چادر روشن نکن.</p>\n</div>\n<h2>مقدمه</h2>\n<p>فرض کن کوله روی زمین باز است، وسایل دورش پخش شده و هر بار که چیزی می‌گذاری، حس می‌کنی کمرت از همین‌جا درد گرفته. این مقاله همان راهنمای ساده‌ای است که دوست داری یک نفر با حوصله برایت توضیح بدهد: چه چیزی کجا برود، بندها چطور تنظیم شوند و قبل از حرکت چه چیزی را چک کنی.</p>\n<h2>پیش‌نیازها و شرایط</h2>\n<ul>\n<li>نوع سفر را مشخص کن: پیاده‌روی یک‌روزه، کمپ یک‌شبه یا پیمایش چندروزه؛ چیدمان هر کدام فرق دارد.</li>\n<li>وزن قابل حمل را واقع‌بینانه بسنج؛ کولهٔ سنگین‌تر از توان، خودش خطر است.</li>\n<li>وسایل تازه را قبل از سفر در خانه امتحان کن؛ چادر و اجاق را یک بار باز و بسته کن.</li>\n<li>پیش‌بینی هوا و دمای شب مقصد را ببین؛ لباس گرم و عایق بر همین اساس انتخاب می‌شود.</li>\n<li>مسیر و زمان برگشت را به یک نفر خارج از گروه اطلاع بده.</li>\n</ul>\n<h2>جدول تصمیم: هر وسیله کجا برود؟</h2>\n<figure class=\"wp-block-table sa-table-wrap\"><table class=\"sa-table\">\n<thead><tr><th>ناحیه</th><th>چه چیزی</th><th>چرا</th></tr></thead>\n<tbody>\n<tr><td>پایین و نزدیک کمر</td><td>آب، غذا، وسایل سنگین</td><td>مرکز ثقل پایین و نزدیک بدن می‌ماند</td></tr>\n<tr><td>بالا</td><td>کیسه‌خواب، لباس گرم، وسایل سبک و حجیم</td><td>وزن کم بالا، تعادل بهتر</td></tr>\n<tr><td>جیب‌های کناری و درب</td><td>چراغ، کمک‌های اولیه، بارانی، نقشه</td><td>دسترسی سریع بدون بازکردن کوله</td></tr>\n<tr><td>جیب کمری</td><td>خوراکی انرژی‌زا، دستمال، سوت</td><td>دم دست، بدون توقف طولانی</td></tr>\n</tbody></table></figure>\n<h2>روش چیدمان کوله‌پشتی</h2>\n<ul class=\"sa-steps-meta\">\n<li><strong>مناسب برای:</strong> پیاده‌روی، کوهنوردی سبک و کمپ؛ نه صعود فنی یا سفر زمستانی سنگین.</li>\n<li><strong>لازم داری:</strong> کولهٔ سالم با کمربند و بندهای قابل تنظیم، کیسهٔ محافظ آب برای وسایل حساس و نیم ساعت وقت برای چیدن و امتحان کردن.</li>\n<li><strong>زمان:</strong> برای سفر اول، چیدن و آزمایش را به شب قبل موکول نکن؛ یک بار در خانه تمرین کن.</li>\n<li><strong>هشدار:</strong> وسایل تیز و خطرناک را در غلاف و دور از دسترس بچه‌ها بگذار؛ باتری و پاوربانک را خشک و دور از گرما نگه دار.</li>\n</ul>\n<h3 class=\"sa-step\"><span class=\"sa-step__n\">۱</span> اول سنگین‌ها، بعد سبک‌ها</h3>\n<p>اول وسایل سنگین را بگذار: آب، غذا و هر چیزی که وزن دارد. این‌ها باید پایین و نزدیک کمر باشند تا کوله به عقب کشیده نشود. بعد وسایل سبک و حجیم مثل کیسه‌خواب و لباس را بالا بگذار. اگر برعکس کنی، کوله از بالا سنگین می‌شود و تعادلت را به هم می‌زند.</p>\n<figure class=\"sa-guide-topic-card\"><div class=\"sa-guide-topic-card__media\"><img src=\"https://sarzaminaryan.ir/wp-content/themes/sarzaminaryan-child/assets/img/guides/topic-cards/backpack-packing-guide-zones.webp\" alt=\"کوله‌پشتی باز از نمای بالا با وسایل سنگین پایین و وسایل سبک بالا\" width=\"720\" height=\"540\" loading=\"lazy\" decoding=\"async\" /></div><figcaption class=\"sa-guide-topic-card__body\"><strong class=\"sa-guide-topic-card__title\">سنگین پایین، سبک بالا</strong><span class=\"sa-guide-topic-card__description\">وسایل سنگین نزدیک کمر و وسط کوله، سبک‌ها بالا؛ این چیدمان تعادل را بهتر نگه می‌دارد.</span></figcaption></figure>\n<h3 class=\"sa-step\"><span class=\"sa-step__n\">۲</span> ضروری‌ها دم دست باشند</h3>\n<p>چراغ، کمک‌های اولیه، بارانی و نقشه را در جیب‌های کناری یا درب کوله بگذار تا بدون بازکردن کل کوله به آن‌ها برسی. خوراکی انرژی‌زا و سوت را هم در جیب کمری بگذار. این کار هم وقتت را می‌خرد، هم در باران و سرما لازم نیست همه‌چیز را خیس کنی.</p>\n<figure class=\"sa-guide-topic-card\"><div class=\"sa-guide-topic-card__media\"><img src=\"https://sarzaminaryan.ir/wp-content/themes/sarzaminaryan-child/assets/img/guides/topic-cards/backpack-packing-guide-quick-access.webp\" alt=\"جیب کناری کوله‌پشتی با چراغ، جعبهٔ کمک‌های اولیه و بارانی\" width=\"720\" height=\"540\" loading=\"lazy\" decoding=\"async\" /></div><figcaption class=\"sa-guide-topic-card__body\"><strong class=\"sa-guide-topic-card__title\">ضروری‌ها دم دست</strong><span class=\"sa-guide-topic-card__description\">چراغ و کمک‌های اولیه در جیب کناری؛ بدون بازکردن کوله به آن‌ها می‌رسی.</span></figcaption></figure>\n<h3 class=\"sa-step\"><span class=\"sa-step__n\">۳</span> بندها را درست تنظیم کن</h3>\n<p>اول کمربند را سفت کن تا وزن روی لگن بنشیند، بعد بندهای شانه را تنظیم کن؛ بندها نباید خیلی سفت باشند که شانه را فشار بدهند. بند سینه‌ای را هم طوری ببند که کوله به عقب نرود، نه آن‌قدر سفت که نفس را تنگ کند. کوله باید به بدن بچسبد، نه این‌که لق بزند.</p>\n<p><strong>جایگزین خلاقانه:</strong> اگر کیسهٔ ضدآب نداری، یک کیسهٔ تمیز و ضخیم فقط برای محافظت کوتاه‌مدت از لباس خشک کافی است، نه جای کیسهٔ مناسب در باران شدید. وسایل را در دو لایه بپیچ و زیپ‌ها را به سمت بالا ببند. اگر بارانی نداری، مسیر را کوتاه کن و به پناهگاه برگرد؛ خیس‌شدن در سرما خطرناک است.</p>\n<figure class=\"sa-guide-topic-card\"><div class=\"sa-guide-topic-card__media\"><img src=\"https://sarzaminaryan.ir/wp-content/themes/sarzaminaryan-child/assets/img/guides/topic-cards/backpack-packing-guide-weight.webp\" alt=\"فردی با کوله‌پشتی تنظیم‌شده روی مسیر کوهستانی با کمربند بسته\" width=\"720\" height=\"540\" loading=\"lazy\" decoding=\"async\" /></div><figcaption class=\"sa-guide-topic-card__body\"><strong class=\"sa-guide-topic-card__title\">وزن روی لگن، نه شانه</strong><span class=\"sa-guide-topic-card__description\">کمربند اول سفت می‌شود تا وزن روی لگن بنشیند؛ شانه‌ها فقط تعادل را نگه می‌دارند.</span></figcaption></figure>\n<h2>نکات ایمنی</h2>\n<ol>\n<li>کوله را قبل از حرکت در خانه بپوش و چند قدم راه برو؛ اگر شانه یا کمر درد گرفت، بندها را تنظیم کن یا بار را کم کن.</li>\n<li>وسایل حساس به آب مثل لباس خشک و مدارک را در کیسهٔ محافظ آب بگذار؛ یک بارش باران کافی است همه‌چیز را خیس کند.</li>\n<li>چاقو و ابزار تیز را در غلاف بگذار و در جایی بگذار که به بدن آسیب نزند؛ در جیب کناریِ در دسترس بچه‌ها نگذار.</li>\n<li>باتری، پاوربانک و کابل را خشک و دور از گرما نگه دار؛ هنگام شارژ زیر کیسه‌خواب یا پارچه نباشند.</li>\n<li>اگر کوله خیلی سنگین است، اول وسایل رفاهی و ظرف‌های اضافی را کم کن، نه آب، عایق و چراغ را.</li>\n</ol>\n<h2>باور غلط و واقعیت</h2>\n<p><strong>باور غلط:</strong> هرچه کوله بزرگ‌تر باشد، بهتر است.</p>\n<p><strong>واقعیت:</strong> کولهٔ بزرگ وسوسه می‌کند همه‌چیز را ببری؛ هرچه بیشتر ببری، سنگین‌تر راه می‌روی. اندازهٔ کوله باید به اندازهٔ سفر باشد، نه بزرگ‌ترین مدل فروشگاه.</p>\n<p><strong>باور غلط:</strong> بندهای شانه باید خیلی سفت باشند تا کوله محکم شود.</p>\n<p><strong>واقعیت:</strong> وزن باید روی لگن بنشیند؛ بندهای شانهٔ خیلی سفت شانه و گردن را خسته می‌کنند. اول کمربند، بعد شانه‌ها.</p>\n<p><strong>باور غلط:</strong> همه‌چیز را می‌شود در یک کیسهٔ بزرگ ریخت و بعد پیدا کرد.</p>\n<p><strong>واقعیت:</strong> بدون نظم، وسط مسیر مجبوری همه‌چیز را بیرون بریزی تا یک چراغ پیدا کنی. ناحیه‌بندی ساده، وقت و اعصابت را نگه می‌دارد.</p>\n<h2>عیب‌یابی و علائم خطر</h2>\n<ul>\n<li><strong>کوله به عقب کشیده می‌شود:</strong> وسایل سنگین را پایین‌تر و نزدیک‌تر به کمر بگذار؛ اگر درست نشد، بار را کم کن.</li>\n<li><strong>شانه‌ها درد گرفته:</strong> کمربند را سفت‌تر کن و بندهای شانه را شل‌تر؛ اگر درد ادامه داشت، توقف کن و بار را سبک کن.</li>\n<li><strong>چیزی جا مانده:</strong> کارکرد وسیلهٔ جا‌مانده را بسنج؛ گوشی جای چراغ اصلی نیست. اگر آب، عایق یا نور کافی نداری و تهیه‌اش ممکن نیست، سفر را کوتاه کن.</li>\n<li><strong>علائم خطر و زمان تماس با امداد:</strong> درد شدید کمر یا زانو، سرگیجه یا تنگی نفس را جدی بگیر. در پناه توقف کن، بار را زمین بگذار و اگر بهتر نشد با ۱۱۵ یا امداد محلی تماس بگیر.</li>\n</ul>\n<h2>پیشگیری و کیت</h2>\n<ul>\n<li>یک فهرست چاپی ثابت در جیب کوله نگه دار و بعد از هر سفر چیزهایی را که کم آوردی به آن اضافه کن.</li>\n<li>کیت کوچک «همیشه در کوله»: چراغ کوچک، سوت، چسب زخم، باند، کیسهٔ زباله، چند متر بند غیرحیاتی و کپی مدارک.</li>\n<li>وسایل تازه‌خریده را قبل از سفر در خانه امتحان کن؛ چادر را یک بار برپا کن و باتری چراغ را چک کن.</li>\n<li>آب و خوراکی را کمی بیشتر از نیاز تخمینی ببر و بخشی را به عنوان ذخیرهٔ اضطراری کنار بگذار.</li>\n</ul>\n<h2>چک‌لیست جمع‌بندی</h2>\n<p>قبل از بستن زیپ کوله، این‌ها را مرور کن:</p>\n<ul class=\"sa-checklist\">\n<li><strong>سنگین‌ها پایین:</strong> آب و غذا نزدیک کمر.</li>\n<li><strong>سبک‌ها بالا:</strong> کیسه‌خواب و لباس گرم.</li>\n<li><strong>دم‌دست‌ها جدا:</strong> چراغ، کمک‌های اولیه، بارانی در جیب کناری.</li>\n<li><strong>بندها تنظیم:</strong> اول کمربند، بعد شانه‌ها.</li>\n<li><strong>حساس‌ها محافظت‌شده:</strong> لباس خشک و مدارک در کیسهٔ ضدآب.</li>\n</ul>\n<h2>لینک‌های مرتبط</h2>\n<ul>\n<li><a href=\"/camping-essential-checklist/\">چک‌لیست کامل وسایل ضروری کمپینگ</a> — برای این‌که چه چیزی ببری</li>\n<li><a href=\"/how-to-choose-camping-tent/\">راهنمای انتخاب چادر مناسب</a> — برای پناهگاه و خواب</li>\n<li><a href=\"/first-aid-kit-checklist/\">کیف کمک‌های اولیه</a> — برای این‌که چه چیزی در کیت باشد</li>\n<li><a href=\"/category/camping-survival/\">هاب آموزش‌های کمپینگ</a></li>\n</ul>\n<h2>پیام پایانی</h2>\n<p>رفیق، کولهٔ درست‌چیده یعنی کمر راحت‌تر و سفر لذت‌بخش‌تر. عجله نکن، یک بار در خانه تمرین کن و بعد با خیال راحت راه بیفت.</p>\n<p>یادت نره قبل از رفتن، به خانواده‌ت بگی کجا میری و کی برمی‌گردی.</p>\n<p>مراقب خودت و دوستات باش و ردپات رو از طبیعت پاک کن.</p>\n<p>سفر بی‌خطری داشته باشی!</p>\n<p class=\"sa-article__note\">این مقاله جنبهٔ آموزشی دارد و جایگزین توصیهٔ پزشکی، راهنمای محلی، آموزش عملی یا دستور سازندهٔ محصولات نیست.</p>",
+          "excerpt": "راهنمای ساده و قدم‌به‌قدم چیدمان کوله‌پشتی؛ وسایل سنگین نزدیک کمر، سبک‌ها بالا، دسترسی سریع برای ضروری‌ها و تنظیم بندها بدون فشار اضافه.",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/travel-guide/backpack-packing-guide/",
+          "meta": {
+            "sa_seo_title": "چیدمان اصولی کوله‌پشتی کوهنوردی؛ چطور بار را درست بچینیم؟",
+            "sa_seo_description": "کوله‌پشتی را چطور بچینیم که کمر درد نگیریم؟ این راهنمای ساده و قدم‌به‌قدم، چیدمان وسایل، تنظیم بندها و چک‌لیست قبل از حرکت را توضیح می‌دهد.",
+            "sa_focus_keyword": "چیدمان کوله‌پشتی کوهنوردی",
+            "sa_byline": "تیم تحریریه آموزش‌های بقا",
+            "sa_risk_level": "متوسط؛ آسیب کمر و زانو از بارگذاری نادرست",
+            "sa_sources": "راهنمای رسمی سازندهٔ کوله‌پشتی دربارهٔ تنظیم بندها و توزیع وزن؛ دستور همان محصول را دنبال کن\nراهنمای عمومی کوهنوردی دربارهٔ چیدمان بار و پیشگیری از آسیب کمر؛ اصول کلی، نه جایگزین آموزش حضوری",
+            "sa_faq": "[{\"q\": \"کولهٔ چند لیتری برای یک روز کافی است؟\", \"a\": \"برای پیاده‌روی یک‌روزه معمولاً کولهٔ کوچک‌تر کافی است؛ آب، غذا، لباس گرم و ضروری‌ها باید جا شوند، نه بیشتر. اگر کوله خیلی بزرگ است، وسوسه می‌شوی بیشتر ببری و سنگین‌تر راه بروی.\"}, {\"q\": \"وسایل سنگین را کجا بگذارم؟\", \"a\": \"نزدیک کمر و وسط کوله؛ پایین‌تر از وسایل سبک. این‌طوری مرکز ثقل پایین می‌ماند و تعادلت بهتر حفظ می‌شود.\"}, {\"q\": \"چرا کمرم بعد از راه‌رفتن درد می‌گیرد؟\", \"a\": \"معمولاً چون وزن روی شانه‌ها افتاده، نه روی لگن. کمربند را اول سفت کن و بندهای شانه را تنظیم کن؛ اگر بار خیلی سنگین است، آن را کم کن.\"}, {\"q\": \"چراغ و کمک‌های اولیه را کجا بگذارم؟\", \"a\": \"در جیب کناری یا درب کوله تا بدون بازکردن کل کوله به آن‌ها برسی. در باران و سرما این کار خیلی مهم است.\"}, {\"q\": \"اگر کوله خیلی سنگین شد چه کنم؟\", \"a\": \"اول وسایل رفاهی و ظرف‌های اضافی را کم کن، نه آب و عایق را. اگر هنوز سنگین است، برنامه را کوتاه کن یا به محل امن برگرد؛ اصرار روی بار سنگین خطرناک است.\"}]"
+          },
+          "terms": {
+            "category": [
+              "camping-survival"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "n": 71,
+      "cmd": "cache-purge",
+      "result": {
+        "purged": "all"
+      }
+    },
+    {
+      "n": 72,
+      "cmd": "probe",
+      "result": {
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/travel-guide/",
+            "status": 200,
+            "ms": 2482,
+            "location": "",
+            "cache": "miss",
+            "content_type": "text/html; charset=UTF-8",
+            "title": "مهارت‌های طبیعت‌گردی، کمپینگ و سفر | سرزمین آریان",
+            "robots": "max-image-preview:large, index, follow, max-snippet:-1, max-video-preview:-1",
+            "canonical": "https://sarzaminaryan.ir/travel-guide/",
+            "desc": "فهرست کامل راهنماهای سفر ایران در سرزمین آریان، همراه با اطلاعات کلیدی و راهنمای بازدید.",
+            "h1": 1,
+            "og": {
+              "og:locale": "fa_IR",
+              "og:type": "website",
+              "og:site_name": "سرزمین آریان",
+              "og:title": "راهنماهای سفر ایران | سرزمین آریان",
+              "og:description": "فهرست کامل راهنماهای سفر ایران در سرزمین آریان، همراه با اطلاعات کلیدی و راهنمای بازدید.",
+              "og:url": "https://sarzaminaryan.ir/travel-guide/",
+              "og:image": "https://sarzaminaryan.ir/wp-content/uploads/sa-og/site-9ce498ad72.jpg",
+              "og:image:width": "1200",
+              "og:image:height": "630",
+              "og:image:type": "image/jpeg",
+              "og:image:alt": "راهنماهای سفر ایران | سرزمین آریان",
+              "twitter:card": "summary_large_image",
+              "twitter:title": "راهنماهای سفر ایران | سرزمین آریان"
+            },
+            "county_cover_figures": 0,
+            "county_cover_images": 0,
+            "county_cover_image_srcs": [],
+            "photo_spotlight": 0,
+            "photo_spotlight_credits": 0,
+            "photo_strip_tiles": 0,
+            "photo_strip_credits": 0,
+            "county_gallery": 0,
+            "county_gallery_slides": 0,
+            "county_zoom_frames": 0,
+            "county_accordions": 0,
+            "county_accordions_open": 0,
+            "county_accordion_summaries": 0,
+            "photo_credit_texts": [],
+            "experience_block": 0,
+            "experience_facts": 0,
+            "experience_seasons": 0,
+            "experience_places": 0,
+            "experience_tips": 0,
+            "identity_cells": 0,
+            "identity_fold_buttons": 0,
+            "traveller_h3": 0,
+            "traveller_h4": 0,
+            "traveller_numbered": 0,
+            "jsonld": [
+              "BreadcrumbList",
+              "CollectionPage",
+              "ImageObject",
+              "ListItem",
+              "Organization",
+              "WebSite"
+            ],
+            "jsonld_images": [],
+            "map_iframes": 0,
+            "map_frame_buttons": 0,
+            "map_coords": false,
+            "og_image_fetch": {
+              "status": 200,
+              "type": "image/jpeg",
+              "bytes": 46573,
+              "width": 1200,
+              "height": 630
+            }
+          },
+          {
+            "url": "https://sarzaminaryan.ir/travel-guide/backpack-packing-guide/",
+            "status": 200,
+            "ms": 1557,
+            "location": "",
+            "cache": "miss",
+            "content_type": "text/html; charset=UTF-8",
+            "title": "چیدمان اصولی کوله‌پشتی کوهنوردی؛ چطور بار را درست بچینیم؟",
+            "robots": "max-image-preview:large, index, follow, max-snippet:-1, max-video-preview:-1",
+            "canonical": "https://sarzaminaryan.ir/travel-guide/backpack-packing-guide/",
+            "desc": "کوله‌پشتی را چطور بچینیم که کمر درد نگیریم؟ این راهنمای ساده و قدم‌به‌قدم، چیدمان وسایل، تنظیم بندها و چک‌لیست قبل از حرکت را توضیح می‌دهد.",
+            "h1": 1,
+            "og": {
+              "og:locale": "fa_IR",
+              "og:type": "article",
+              "og:site_name": "سرزمین آریان",
+              "og:title": "چیدمان اصولی کوله‌پشتی کوهنوردی؛ چطور بار را درست بچینیم؟",
+              "og:description": "کوله‌پشتی را چطور بچینیم که کمر درد نگیریم؟ این راهنمای ساده و قدم‌به‌قدم، چیدمان وسایل، تنظیم بندها و چک‌لیست قبل از حرکت را توضیح می‌دهد.",
+              "og:url": "https://sarzaminaryan.ir/travel-guide/backpack-packing-guide/",
+              "og:image": "https://sarzaminaryan.ir/wp-content/uploads/sa-og/guide-8224-1e4d92bd90.jpg",
+              "og:image:width": "1200",
+              "og:image:height": "630",
+              "og:image:type": "image/jpeg",
+              "og:image:alt": "چیدمان اصولی کوله‌پشتی کوهنوردی؛ چطور بار را درست بچینیم؟",
+              "twitter:card": "summary_large_image",
+              "twitter:title": "چیدمان اصولی کوله‌پشتی کوهنوردی؛ چطور بار را درست بچینیم؟"
+            },
+            "county_cover_figures": 0,
+            "county_cover_images": 0,
+            "county_cover_image_srcs": [],
+            "photo_spotlight": 0,
+            "photo_spotlight_credits": 0,
+            "photo_strip_tiles": 0,
+            "photo_strip_credits": 0,
+            "county_gallery": 0,
+            "county_gallery_slides": 0,
+            "county_zoom_frames": 0,
+            "county_accordions": 1,
+            "county_accordions_open": 0,
+            "county_accordion_summaries": 1,
+            "photo_credit_texts": [],
+            "experience_block": 0,
+            "experience_facts": 0,
+            "experience_seasons": 0,
+            "experience_places": 0,
+            "experience_tips": 0,
+            "identity_cells": 0,
+            "identity_fold_buttons": 0,
+            "traveller_h3": 0,
+            "traveller_h4": 0,
+            "traveller_numbered": 0,
+            "jsonld": [
+              "Article",
+              "BreadcrumbList",
+              "ImageObject",
+              "ListItem",
+              "Organization",
+              "WebSite"
+            ],
+            "jsonld_images": [],
+            "map_iframes": 0,
+            "map_frame_buttons": 0,
+            "map_coords": false,
+            "og_image_fetch": {
+              "status": 200,
+              "type": "image/jpeg",
+              "bytes": 61869,
+              "width": 1200,
+              "height": 630
+            }
+          },
+          {
+            "url": "https://sarzaminaryan.ir/travel-guide/camping-lighting-guide/",
+            "status": 200,
+            "ms": 1511,
+            "location": "",
+            "cache": "miss",
+            "content_type": "text/html; charset=UTF-8",
+            "title": "وسایل روشنایی کمپ | راهنمای خرید چراغ قوه، هدلایت و فانوس",
+            "robots": "max-image-preview:large, index, follow, max-snippet:-1, max-video-preview:-1",
+            "canonical": "https://sarzaminaryan.ir/travel-guide/camping-lighting-guide/",
+            "desc": "شب تو طبیعت تاریکی مطلقه. تو این مقاله یاد می‌گیری چه وسایل روشنایی‌ای برای کمپینگ نیاز داری، چطور هدلایت و چراغ قوه انتخاب کنی و تو تاریکی کم نیاری.",
+            "h1": 1,
+            "og": {
+              "og:locale": "fa_IR",
+              "og:type": "article",
+              "og:site_name": "سرزمین آریان",
+              "og:title": "وسایل روشنایی کمپ | راهنمای خرید چراغ قوه، هدلایت و فانوس",
+              "og:description": "شب تو طبیعت تاریکی مطلقه. تو این مقاله یاد می‌گیری چه وسایل روشنایی‌ای برای کمپینگ نیاز داری، چطور هدلایت و چراغ قوه انتخاب کنی و تو تاریکی کم نیاری.",
+              "og:url": "https://sarzaminaryan.ir/travel-guide/camping-lighting-guide/",
+              "og:image": "https://sarzaminaryan.ir/wp-content/uploads/sa-og/guide-2726-48c3ed146f.jpg",
+              "og:image:width": "1200",
+              "og:image:height": "630",
+              "og:image:type": "image/jpeg",
+              "og:image:alt": "وسایل روشنایی کمپ | راهنمای خرید چراغ قوه، هدلایت و فانوس",
+              "twitter:card": "summary_large_image",
+              "twitter:title": "وسایل روشنایی کمپ | راهنمای خرید چراغ قوه، هدلایت و فانوس"
+            },
+            "county_cover_figures": 0,
+            "county_cover_images": 0,
+            "county_cover_image_srcs": [],
+            "photo_spotlight": 0,
+            "photo_spotlight_credits": 0,
+            "photo_strip_tiles": 0,
+            "photo_strip_credits": 0,
+            "county_gallery": 0,
+            "county_gallery_slides": 0,
+            "county_zoom_frames": 0,
+            "county_accordions": 1,
+            "county_accordions_open": 0,
+            "county_accordion_summaries": 1,
+            "photo_credit_texts": [],
+            "experience_block": 0,
+            "experience_facts": 0,
+            "experience_seasons": 0,
+            "experience_places": 0,
+            "experience_tips": 0,
+            "identity_cells": 0,
+            "identity_fold_buttons": 0,
+            "traveller_h3": 0,
+            "traveller_h4": 0,
+            "traveller_numbered": 0,
+            "jsonld": [
+              "Article",
+              "BreadcrumbList",
+              "ImageObject",
+              "ListItem",
+              "Organization",
+              "WebSite"
+            ],
+            "jsonld_images": [],
+            "map_iframes": 0,
+            "map_frame_buttons": 0,
+            "map_coords": false,
+            "og_image_fetch": {
+              "status": 200,
+              "type": "image/jpeg",
+              "bytes": 66777,
+              "width": 1200,
+              "height": 630
+            }
+          },
+          {
+            "url": "https://sarzaminaryan.ir/travel-guide/wild-boar-encounter/",
+            "status": 200,
+            "ms": 1296,
+            "location": "",
+            "cache": "miss",
+            "content_type": "text/html; charset=UTF-8",
+            "title": "مواجهه با گراز در طبیعت | رفتار ایمن هنگام دیدن گراز وحشی",
+            "robots": "max-image-preview:large, index, follow, max-snippet:-1, max-video-preview:-1",
+            "canonical": "https://sarzaminaryan.ir/travel-guide/wild-boar-encounter/",
+            "desc": "گراز وحشی معمولاً فرار می‌کنه، ولی مادر با بچه و گوشه‌گیری‌اش خطرناکه. تو این راهنما یاد می‌گیری فاصله نگه داری، آرام کنار بکشی و کمپ رو از بوی غذا پاک",
+            "h1": 1,
+            "og": {
+              "og:locale": "fa_IR",
+              "og:type": "article",
+              "og:site_name": "سرزمین آریان",
+              "og:title": "مواجهه با گراز در طبیعت | رفتار ایمن هنگام دیدن گراز وحشی",
+              "og:description": "گراز وحشی معمولاً فرار می‌کنه، ولی مادر با بچه و گوشه‌گیری‌اش خطرناکه. تو این راهنما یاد می‌گیری فاصله نگه داری، آرام کنار بکشی و کمپ رو از بوی غذا پاک نگه داری.",
+              "og:url": "https://sarzaminaryan.ir/travel-guide/wild-boar-encounter/",
+              "og:image": "https://sarzaminaryan.ir/wp-content/uploads/sa-og/guide-2892-d9e78142e4.jpg",
+              "og:image:width": "1200",
+              "og:image:height": "630",
+              "og:image:type": "image/jpeg",
+              "og:image:alt": "مواجهه با گراز در طبیعت | رفتار ایمن هنگام دیدن گراز وحشی",
+              "twitter:card": "summary_large_image",
+              "twitter:title": "مواجهه با گراز در طبیعت | رفتار ایمن هنگام دیدن گراز وحشی"
+            },
+            "county_cover_figures": 0,
+            "county_cover_images": 0,
+            "county_cover_image_srcs": [],
+            "photo_spotlight": 0,
+            "photo_spotlight_credits": 0,
+            "photo_strip_tiles": 0,
+            "photo_strip_credits": 0,
+            "county_gallery": 0,
+            "county_gallery_slides": 0,
+            "county_zoom_frames": 0,
+            "county_accordions": 1,
+            "county_accordions_open": 0,
+            "county_accordion_summaries": 1,
+            "photo_credit_texts": [],
+            "experience_block": 0,
+            "experience_facts": 0,
+            "experience_seasons": 0,
+            "experience_places": 0,
+            "experience_tips": 0,
+            "identity_cells": 0,
+            "identity_fold_buttons": 0,
+            "traveller_h3": 0,
+            "traveller_h4": 0,
+            "traveller_numbered": 0,
+            "jsonld": [
+              "Article",
+              "BreadcrumbList",
+              "ImageObject",
+              "ListItem",
+              "Organization",
+              "WebSite"
+            ],
+            "jsonld_images": [],
+            "map_iframes": 0,
+            "map_frame_buttons": 0,
+            "map_coords": false,
+            "og_image_fetch": {
+              "status": 200,
+              "type": "image/jpeg",
+              "bytes": 61889,
+              "width": 1200,
+              "height": 630
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "finished_utc": "2026-12-15T09:43:44+00:00"
+}

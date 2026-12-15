@@ -1,0 +1,11 @@
+/* قلم محلی «سرزمین آریان» — Vazirmatn متغیر (SIL OFL 1.1، ../fonts/fa/OFL.txt). بدون درخواست خارجی.
+   فاز ۴ M3: یک فایل متغیر (وزن ۱۰۰ تا ۹۰۰) جای سه فایل ایستا؛ وزن‌های ۵۰۰/۶۰۰/۸۰۰ واقعی رندر می‌شوند
+   (بدون bold مصنوعی)، یک preload به‌جای دو، و font-display: swap طبق توصیهٔ Core Web Vitals. */
+@font-face {
+	font-family: 'Vazirmatn';
+	src: url('../fonts/fa/Vazirmatn-Variable.woff2') format('woff2-variations'),
+		url('../fonts/fa/Vazirmatn-Variable.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}

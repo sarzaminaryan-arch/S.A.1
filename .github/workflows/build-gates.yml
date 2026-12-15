@@ -52,6 +52,10 @@ jobs:
           python3 -m py_compile tools/wp-agent/*.py
           python3 -m py_compile tools/wp-agent/replace_src/*.py
           python3 -m py_compile tools/photos/*.py
+          python3 -m py_compile tools/content-metadata/*.py
+
+      - name: 'Content metadata extractor (offline fake-server test, no secrets)'
+        run: python3 tools/content-metadata/test_extract.py
 
       - name: 'Persian spelling filter (ماه میلادی، نیم‌فاصله، حروف عربی، ارقام عربی)'
         run: python3 tools/wp-agent/test_fa_lint.py
