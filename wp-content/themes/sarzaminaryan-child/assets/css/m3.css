@@ -1530,3 +1530,63 @@ body > footer li a {
 	clip-path: none;
 	white-space: normal;
 }
+
+/* ==========================================================================
+   ۱۵) فاز ۶ — Core Web Vitals
+   ========================================================================== */
+
+/* CLS: هر تصویر کارت/هیرو جای خود را پیش از بارگذاری رزرو می‌کند */
+.site-main .sa-card__media,
+.site-main .sa-related-guides__media,
+.site-main .sa-guide-topic-card__media,
+.sa-home-hero picture,
+.sa-home-hero img {
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background: var(--md-sys-color-surface-container);
+}
+
+.site-main .sa-card__media img,
+.site-main .sa-related-guides__media img,
+.site-main .sa-guide-topic-card__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.site-main .entry-content img[width][height] {
+	height: auto;
+}
+
+/* CLS: جای فهرست مطالب/ردیف‌های اعلان پیش از اجرای JS ثابت است */
+.sa-reading-progress {
+	height: 3px;
+	contain: strict;
+}
+
+/* رندر: بخش‌های پایین صفحه تا رسیدن به viewport چیده نمی‌شوند (INP/TBT کمتر) */
+#related-articles,
+.sa-related-guides,
+.site-main .sa-sources,
+.site-main .sa-footnotes,
+.site-main .sa-comments,
+#comments,
+body > footer,
+.sa-hf-foot {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 600px;
+}
+
+/* INP: انیمیشن فقط روی transform/opacity (بدون layout) */
+.sa-card,
+.sa-related-guides__card,
+.sa-mobile-glass,
+.sa-nav-toggle__bars {
+	will-change: auto;
+}
+
+.sa-card:hover,
+.sa-related-guides__card:hover {
+	transform: none;
+}

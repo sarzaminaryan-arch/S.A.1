@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.47.5' );
+define( 'SA_CHILD_VERSION', '2.47.6' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
 define( 'SA_MODEL_VERSION', '1.3' );
@@ -146,12 +146,41 @@ function sa_child_asset_version( $relative_path ) {
  * Enqueue the child stylesheet after the parent stylesheet and load front-end
  * scripts only where their templates need them.
  */
+/**
+ * فاز ۶ (Core Web Vitals): اگر نسخهٔ مینیفای هم‌گام (`*.min.css` با سرآیند source-sha256
+ * برابر با SHA منبع) موجود باشد، همان بارگذاری می‌شود؛ با SCRIPT_DEBUG یا فایل کهنه، منبع.
+ * نتیجهٔ مقایسه در transient با کلید mtime نگه داشته می‌شود تا هر درخواست فایل ۲۹۰KB را نخواند.
+ *
+ * @param string $relative مسیر نسبی برگهٔ منبع، مثل assets/css/child.css
+ * @return string مسیر نسبی برگه‌ای که باید enqueue شود.
+ */
+function sa_child_css_path( $relative ) {
+	if ( ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) || substr( $relative, -4 ) !== '.css' ) {
+		return $relative;
+	}
+	$min = substr( $relative, 0, -4 ) . '.min.css';
+	$src_file = SA_CHILD_DIR . $relative;
+	$min_file = SA_CHILD_DIR . $min;
+	if ( ! file_exists( $min_file ) || ! file_exists( $src_file ) ) {
+		return $relative;
+	}
+	$key    = 'sa_cssmin_' . md5( $relative . '|' . filemtime( $src_file ) . '|' . filemtime( $min_file ) );
+	$cached = get_transient( $key );
+	if ( false === $cached ) {
+		$head   = (string) file_get_contents( $min_file, false, null, 0, 120 );
+		$cached = ( preg_match( '/source-sha256:([0-9a-f]{64})/', $head, $m ) && hash_file( 'sha256', $src_file ) === $m[1] ) ? 'min' : 'src';
+		set_transient( $key, $cached, DAY_IN_SECONDS );
+	}
+	return 'min' === $cached ? $min : $relative;
+}
+
 function sa_child_assets() {
+	$sa_child_css = sa_child_css_path( 'assets/css/child.css' );
 	wp_enqueue_style(
 		'sarzaminaryan-child',
-		SA_CHILD_URI . 'assets/css/child.css',
+		SA_CHILD_URI . $sa_child_css,
 		array( 'sarzaminaryan-style' ),
-		sa_child_asset_version( 'assets/css/child.css' )
+		sa_child_asset_version( $sa_child_css )
 	);
 	wp_enqueue_script(
 		'sarzaminaryan-child',
@@ -213,11 +242,12 @@ function sa_child_m3_assets() {
 	if ( is_admin() ) {
 		return;
 	}
+	$sa_m3_css = sa_child_css_path( 'assets/css/m3.css' );
 	wp_enqueue_style(
 		'sarzaminaryan-m3',
-		SA_CHILD_URI . 'assets/css/m3.css',
+		SA_CHILD_URI . $sa_m3_css,
 		wp_style_is( 'sa-2026', 'enqueued' ) ? array( 'sarzaminaryan-child', 'sa-2026' ) : array( 'sarzaminaryan-child' ),
-		sa_child_asset_version( 'assets/css/m3.css' )
+		sa_child_asset_version( $sa_m3_css )
 	);
 }
 add_action( 'wp_enqueue_scripts', 'sa_child_m3_assets', 30 );
