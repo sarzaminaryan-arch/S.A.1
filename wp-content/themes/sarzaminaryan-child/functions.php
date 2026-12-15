@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.46.4' );
+define( 'SA_CHILD_VERSION', '2.47.0' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
 define( 'SA_MODEL_VERSION', '1.3' );
@@ -204,6 +204,24 @@ function sa_child_assets() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'sa_child_assets', 20 );
+
+/**
+ * 2.47.0 — لایهٔ Material Design 3 (استاندارد گوگل) روی همهٔ صفحات؛ آخر از همه
+ * بار می‌شود تا روی child.css و sa-2026.css بنشیند (تصمیم مالک ۲۴ آذر ۱۴۰۵).
+ */
+function sa_child_m3_assets() {
+	if ( is_admin() ) {
+		return;
+	}
+	wp_enqueue_style(
+		'sarzaminaryan-m3',
+		SA_CHILD_URI . 'assets/css/m3.css',
+		wp_style_is( 'sa-2026', 'enqueued' ) ? array( 'sarzaminaryan-child', 'sa-2026' ) : array( 'sarzaminaryan-child' ),
+		sa_child_asset_version( 'assets/css/m3.css' )
+	);
+}
+add_action( 'wp_enqueue_scripts', 'sa_child_m3_assets', 30 );
+
 
 /**
  * Preload the Bold Vazirmatn face on every front-end page.

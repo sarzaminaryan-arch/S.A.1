@@ -11671,19 +11671,6 @@ html.sa-mobile-nav-open {
 	}
 }
 
-/* --- تیترها: بولد، قرمز شفاف --- */
-.sa-guide .entry-content h2,
-.sa-guide .entry-content h3,
-.sa-guide .entry-content h4,
-.sa-guide .entry-content h3.sa-step,
-.sa-guide .sa-faq-section > h2,
-.sa-guide .sa-footnotes > h2,
-.sa-guide .sa-sources > h2,
-.sa-guide .sa-section__title {
-	color: rgba(190, 30, 45, .82);
-	font-weight: 800;
-}
-
 /* --- فهرست مطالب: همان آکاردئون، فقط جادارتر (ویژگی بالاتر از gp-access.css) --- */
 body .sa-guide #sa-toc.sa-toc {
 	width: 100%;
@@ -11765,10 +11752,7 @@ body .sa-guide #sa-toc.sa-toc .sa-toc__num {
 		gap: .3rem;
 		margin: .45rem;
 		padding: .6rem .65rem;
-		border: 1.5px dashed rgba(201, 151, 0, .55);
 		border-radius: 10px;
-		background: rgba(255, 221, 87, .16);
-		color: #111;
 	}
 
 	.sa-guide .entry-content .sa-guide-topic-card__title {
@@ -11794,16 +11778,6 @@ body .sa-guide #sa-toc.sa-toc .sa-toc__num {
 .sa-guide .entry-content > * {
 	max-width: 100%;
 	box-sizing: border-box;
-}
-
-.sa-guide .entry-content table.sa-table {
-	display: block;
-	width: 100%;
-	max-width: 100%;
-	margin: 1.2rem 0 1.5rem;
-	overflow-x: auto;
-	-webkit-overflow-scrolling: touch;
-	border-collapse: collapse;
 }
 
 .sa-guide .entry-content table.sa-table th,
@@ -11838,103 +11812,5 @@ body .sa-guide #sa-toc.sa-toc .sa-toc__num {
 	.sa-guide .entry-content table.sa-table td {
 		min-width: 6rem;
 		font-size: .86rem;
-	}
-}
-
-/* ==========================================================================
-   2.46.4 — بازخورد مالک روی موبایل: عنوان فهرست خوانا، کادر تیترها قرمز با
-   متن مشکی، کارت تصویری: تیتر کنار عکس و توضیح زیر کادر.
-   ========================================================================== */
-
-/* عنوان فهرست مطالب روی کپسول روشن سفید می‌افتاد؛ همیشه تیره. */
-body .sa-guide #sa-toc.sa-toc .sa-toc__summary .sa-toc__title,
-body.sa-2026 .sa-guide #sa-toc .sa-toc__title {
-	color: #0f2a33 !important;
-}
-
-/* کادر تیترهای بخش: قرمز شفاف مثل بقیهٔ سایت، نوشته مشکی. */
-.sa-guide .entry-content h2,
-.sa-guide .sa-faq-section > h2,
-.sa-guide .sa-footnotes > h2,
-.sa-guide .sa-sources > h2,
-.sa-guide .sa-section > .sa-section__title {
-	color: #111 !important;
-	background: linear-gradient(155deg, rgba(190, 30, 45, .1) 0%, rgba(190, 30, 45, .2) 100%);
-	border: 1px solid rgba(190, 30, 45, .35);
-	border-inline-start: 5px solid rgba(190, 30, 45, .85);
-	text-shadow: none;
-}
-
-.sa-guide .entry-content h3,
-.sa-guide .entry-content h3.sa-step,
-.sa-guide .entry-content h4 {
-	color: rgba(190, 30, 45, .88);
-	border-inline-start-color: rgba(190, 30, 45, .45);
-}
-
-/* کارت تصویری در موبایل: عکس نیمهٔ کادر، کنارش فقط تیتر کوتاه؛
-   توضیح کامل زیر کادر در قاب زرد شفاف خط‌چین با متن مشکی. */
-@media (max-width: 640px) {
-	.sa-guide .entry-content .sa-guide-topic-card {
-		flex-wrap: wrap;
-		height: auto;
-		min-height: 0;
-		overflow: visible;
-		border: 0;
-		border-radius: 0;
-		background: transparent;
-		box-shadow: none;
-	}
-
-	.sa-guide .entry-content .sa-guide-topic-card__media {
-		flex: 0 0 50%;
-		min-height: 9rem;
-		overflow: hidden;
-		border-radius: 14px 0 0 14px;
-		box-shadow: 0 12px 28px rgba(31, 39, 57, .16);
-	}
-
-	.sa-guide .entry-content .sa-guide-topic-card__body {
-		display: contents;
-	}
-
-	.sa-guide .entry-content .sa-guide-topic-card__title {
-		display: flex;
-		flex: 1 1 50%;
-		align-items: center;
-		box-sizing: border-box;
-		min-height: 9rem;
-		margin: 0;
-		padding: .75rem .85rem;
-		border: 1px solid rgba(183, 178, 164, .22);
-		border-inline-start: 0;
-		border-radius: 0 14px 14px 0;
-		background: #fff;
-		box-shadow: 0 12px 28px rgba(31, 39, 57, .12);
-		color: #111;
-		direction: rtl;
-		font-size: .98rem;
-		font-weight: 800;
-		line-height: 1.5;
-		text-align: right;
-		-webkit-line-clamp: unset;
-	}
-
-	.sa-guide .entry-content .sa-guide-topic-card__description {
-		display: block;
-		flex: 1 1 100%;
-		box-sizing: border-box;
-		margin: .55rem 0 0;
-		padding: .6rem .8rem;
-		border: 1.5px dashed rgba(201, 151, 0, .6);
-		border-radius: 10px;
-		background: rgba(255, 221, 87, .16);
-		color: #111;
-		direction: rtl;
-		font-size: .86rem;
-		line-height: 1.7;
-		overflow: visible;
-		text-align: right;
-		-webkit-line-clamp: unset;
 	}
 }

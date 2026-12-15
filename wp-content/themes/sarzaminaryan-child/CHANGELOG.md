@@ -1,3 +1,10 @@
+## 2.47.0 — لایهٔ Material Design 3 (استاندارد گوگل) برای کل سایت (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- تصمیم مالک: ظاهر سایت را استاندارد گوگل تعیین می‌کند؛ دستورهای رنگی/شکلی قبلی بی‌اعتبارند. `assets/css/m3.css` (بار آخر، اولویت ۳۰) با نقش‌های `md.sys.color` تولیدشده با الگوریتم رسمی HCT (`@material/material-color-utilities`، seed = رنگ برند `#2a4262`، custom color `#f03f2b`) — خروجی در `tools/dev/m3-scheme.json`؛ مقیاس `md.sys.typescale`، شکل `md.sys.shape`، ارتفاع `md.sys.elevation`.
+- نگاشت متغیرهای قدیمی `--sa-*` و `--sa-navy-*` به نقش‌های M3 تا Tailwind و قطعات قدیمی هم‌رنگ شوند؛ تیترها بدون کادر و رنگ دلخواه (on-surface، زیرخط outline-variant)؛ سرآغاز primary-container؛ کادر پاسخ secondary-container و هشدار error-container؛ کارت‌ها surface-container-lowest با outline-variant؛ تراشه‌ها assist-chip ۳۲px؛ دکمه‌ها ۴۰px گرد؛ فهرست مطالب کانتینر با عنوان خوانا و هدف لمسی ۴۸px؛ جدول‌ها data-table داخل قاب پیمایشی.
+- رفع سرریز افقی کل سایت: `overflow-x: clip` روی html/body، `overflow-wrap: anywhere` در متن، سقف عرض رسانه‌ها؛ حذف قاعدهٔ اشتباه `display:block` روی `table.sa-table` (۲.۴۶.۳) که سلول‌ها را زیر هم می‌چید.
+- حذف بلوک‌های رنگی ۲.۴۶.۳/۲.۴۶.۴ (تیترهای قرمز، قاب زرد) از `child.css`؛ چیدمان کارت تصویری موبایل (تصویر + تیتر کنار هم، توضیح زیر) حفظ شد.
+
 ## 2.46.4 — بازخورد مالک روی موبایل (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
 
 - `template-parts/content-single-post.php`: لینک «روش تهیهٔ مقالات» از کادر سرآغاز راهنما حذف شد (برگه پابرجاست).
