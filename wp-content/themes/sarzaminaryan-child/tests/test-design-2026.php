@@ -216,18 +216,18 @@ $front_tpl = sa_design_file( 'front-page.php' );
  * and the dedicated stylesheet is token-only.
  */
 sa_design_assert(
-	false !== strpos( $front_tpl, 'class="sa-home-m3__card-link"' )
+	false !== strpos( $front_tpl, 'class="sa-row"' )
 		&& false === strpos( $front_tpl, 'sa-stretched-link' ),
-	'front-page cards are whole-surface links without stretched anchors'
+	'front-page rows are whole-surface links without stretched anchors'
 );
 sa_design_assert(
-	false === strpos( $front_tpl, '<img' ) || false === strpos( substr( $front_tpl, 0, strpos( $front_tpl, 'paths-heading' ) ), '<img' ),
-	'front-page hero is text-only: no image above the fold'
+	false === strpos( $front_tpl, '<img' ),
+	'front-page is text-only: no image anywhere in the template (2.49.0 owner spec)'
 );
-$home_css = sa_design_file( 'assets/css/home-m3.css' );
+$home_css = sa_design_file( 'assets/home.css' );
 sa_design_assert(
-	false === strpos( $home_css, '!important' ) && false === strpos( $home_css, '#' ),
-	'home-m3.css uses only md.sys tokens, no literal colours and no !important'
+	false === strpos( $home_css, '!important' ) && false !== strpos( $home_css, '--sa-acc: #e8472f' ) && false !== strpos( $home_css, 'prefers-reduced-motion: reduce' ),
+	'home.css defines the --sa-* tokens, honours reduced motion and has no !important'
 );
 sa_design_assert(
 	false !== strpos( $child_css, '.sa-card-linked' )

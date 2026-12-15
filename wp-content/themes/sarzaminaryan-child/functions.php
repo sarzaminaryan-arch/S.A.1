@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.48.0' );
+define( 'SA_CHILD_VERSION', '2.49.0' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
 define( 'SA_MODEL_VERSION', '1.3' );
@@ -301,26 +301,65 @@ function sa_child_preload_bold_font() {
 add_action( 'wp_head', 'sa_child_preload_bold_font', 2 );
 
 /**
- * 2.48.0 — صفحهٔ نخست از نو (M3، مینیمال). هیرو متنی است (LCP = تیتر)، پس preload تصویر حذف شد.
- * برگهٔ کوچک home-m3.css (~۶KiB) فقط روی صفحهٔ نخست و به‌صورت inline تزریق می‌شود تا نه
- * درخواست render-blocking تازه‌ای بسازد و نه به child.css عمومی اضافه شود.
+ * 2.49.0 — صفحهٔ نخست مینیمال (مشخصات مالک ۲۵ آذر ۱۴۰۵).
+ * فقط روی صفحهٔ نخست: assets/home.css (بعد از generate-style اگر ثبت باشد، وگرنه بعد از
+ * آخرین برگهٔ فرزند) و assets/home.js (defer، بدون jQuery). نسخه = filemtime.
  */
-function sa_child_inline_home_css() {
+function sa_home_front_assets() {
 	if ( ! is_front_page() || is_admin() ) {
 		return;
 	}
 	if ( function_exists( 'sa_2026_design_enabled' ) && ! sa_2026_design_enabled() ) {
 		return;
 	}
-	$file = SA_CHILD_DIR . 'assets/css/home-m3.css';
-	if ( ! file_exists( $file ) ) {
+	$css  = SA_CHILD_DIR . 'assets/home.css';
+	$js   = SA_CHILD_DIR . 'assets/home.js';
+	$deps = array();
+	foreach ( array( 'generate-style', 'sarzaminaryan-child', 'sarzaminaryan-m3' ) as $handle ) {
+		if ( wp_style_is( $handle, 'registered' ) || wp_style_is( $handle, 'enqueued' ) ) {
+			$deps[] = $handle;
+		}
+	}
+	if ( file_exists( $css ) ) {
+		wp_enqueue_style( 'sa-home', SA_CHILD_URI . 'assets/home.css', $deps, (string) filemtime( $css ) );
+	}
+	if ( file_exists( $js ) ) {
+		wp_enqueue_script( 'sa-home', SA_CHILD_URI . 'assets/home.js', array(), (string) filemtime( $js ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'sa_home_front_assets', 40 );
+
+/**
+ * GeneratePress (رایگان، ۳.۵.x) — نام hookها از سورس قالب تأیید شده‌اند:
+ * inc/structure/header.php → add_action( 'generate_header', 'generate_construct_header' )
+ * inc/structure/navigation.php → add_action( 'generate_after_header', 'generate_add_navigation_after_header', 5 )
+ * inc/structure/footer.php → add_action( 'generate_footer', 'generate_construct_footer' ),
+ *                            add_action( 'generate_credits', 'generate_add_footer_info' ), filter generate_copyright
+ * inc/theme-functions.php → apply_filters( 'generate_sidebar_layout', $layout )
+ * اعتبار قالب در کل سایت حذف می‌شود؛ هدر/ناوبری/فوتر GP فقط روی صفحهٔ نخست برداشته می‌شوند
+ * (این فرزند header.php/footer.php خودش را دارد، پس این‌ها لایهٔ ایمنی‌اند).
+ */
+function sa_home_strip_gp_credits() {
+	remove_action( 'generate_credits', 'generate_add_footer_info' );
+	add_filter( 'generate_copyright', '__return_empty_string' );
+}
+add_action( 'after_setup_theme', 'sa_home_strip_gp_credits', 20 );
+
+function sa_home_strip_gp_chrome() {
+	if ( ! is_front_page() || is_admin() ) {
 		return;
 	}
-	$css = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-	$css = preg_replace( '#/\*.*?\*/#s', '', $css );
-	echo '<style id="sa-home-m3">' . trim( preg_replace( '/\s*\n\s*/', '', $css ) ) . "</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	remove_action( 'generate_header', 'generate_construct_header' );
+	remove_action( 'generate_after_header', 'generate_add_navigation_after_header', 5 );
+	remove_action( 'generate_footer', 'generate_construct_footer' );
+	remove_action( 'generate_footer', 'generate_construct_footer_widgets', 5 );
 }
-add_action( 'wp_head', 'sa_child_inline_home_css', 40 );
+add_action( 'wp', 'sa_home_strip_gp_chrome' );
+
+function sa_home_sidebar_layout( $layout ) {
+	return is_front_page() ? 'no-sidebar' : $layout;
+}
+add_filter( 'generate_sidebar_layout', 'sa_home_sidebar_layout' );
 
 /**
  * فاز ۴ M3: برگهٔ قلم خودِ فرزند (assets/css/fonts.css — Vazirmatn متغیر) جایگزین برگهٔ قلم والد می‌شود
