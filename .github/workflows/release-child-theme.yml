@@ -146,6 +146,10 @@ jobs:
         shell: bash
         run: php "$THEME_DIR/tests/test-tables-to-text.php"
 
+      - name: 'Run css-min sync tests (برگه‌های مینیفای با منبع هم‌گام‌اند)'
+        shell: bash
+        run: php "$THEME_DIR/tests/test-css-min.php"
+
       - name: 'Run experience-form tests (صفحهٔ «ثبت تجربه»، ارسال به پیشخوان، دیدگاه‌ها)'
         shell: bash
         run: php "$THEME_DIR/tests/test-experience-form.php"

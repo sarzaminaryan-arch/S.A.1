@@ -8,6 +8,7 @@ if __package__:
 else:
     from delta import inventory
 import shutil
+import sys
 import subprocess
 import tempfile
 import zipfile
@@ -15,7 +16,7 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 THEMES = ROOT / 'wp-content/themes'
-VERSION = '2.47.5'
+VERSION = '2.47.6'
 
 
 def build(dest):
@@ -35,6 +36,15 @@ def build(dest):
         with (child / 'assets/css/child.css').open('ab') as stream:
             stream.write(b'\n' + css.read_bytes())
         css.unlink()
+        # فاز ۶: child.css بسته با gp-access تغییر کرده؛ نسخهٔ مینیفای هم‌گام دوباره ساخته می‌شود.
+        sys.path.insert(0, str(HERE.parent / 'dev'))
+        import importlib
+        minify_css = importlib.import_module('minify-css')
+        for name in ('child.css', 'm3.css'):
+            src = child / 'assets/css' / name
+            data = src.read_bytes()
+            (child / 'assets/css' / name.replace('.css', '.min.css')).write_text(
+                minify_css.header(data) + minify_css.minify(data.decode('utf-8')), 'utf-8', newline='\n')
         header = (child / 'style.css').read_text()
         assert 'Template: generatepress\n' in header and f'Version: {VERSION}\n' in header
         assert f"define( 'SA_CHILD_VERSION', '{VERSION}' );" in (child / 'functions.php').read_text()
