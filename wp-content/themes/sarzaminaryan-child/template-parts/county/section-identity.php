@@ -416,6 +416,7 @@ $sa_county_cells = array(
 		'span'  => 'full',
 	),
 	array(
+		'key'   => '11 // MAIN_CITY',
 		'label' => 'مهم‌ترین شهر شهرستان',
 		'value' => $sa_main_city_html,
 		'html'  => true,
