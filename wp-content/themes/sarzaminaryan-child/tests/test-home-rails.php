@@ -159,26 +159,26 @@ $css = (string) file_get_contents( SA_CHILD_DIR . 'assets/css/child.css' );
 
 /* 4 — the template: six-card rail (3×2 on wide screens), pastel card grid, view-all link after it. */
 $tpl = (string) file_get_contents( SA_CHILD_DIR . 'front-page.php' );
-hr_assert( false !== strpos( $tpl, 'گنجینه‌های محبوب' ), 'the rail is titled «گنجینه‌های محبوب» (2.48.0 minimal heading)' );
+hr_assert( false !== strpos( $tpl, 'دیدنی‌های منتخب' ), 'the rail is titled «دیدنی‌های منتخب» (2.49.0)' );
 hr_assert( false === strpos( $tpl, 'استان‌های شاخص برای شروع کاوش' ), 'the featured-provinces title is gone' );
 hr_assert( false !== strpos( $tpl, 'sa_home_popular_treasures( 6 )' ), 'the home page asks for six treasures' );
 hr_assert( false === strpos( $tpl, 'پنج دیدنیِ شاخص' ) && false !== strpos( $tpl, 'sa_home_popular_treasures( 6 )' ), 'v2.48.0: the rail still asks for six treasures (subtitle removed in the minimal layout)' );
 hr_assert( (bool) preg_match( '~@media \(min-width: 64rem\) \{\s*\.sa-pop-grid\s*\{\s*grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\)~s', $css ), 'v2.38.1: six treasures line up 3×2 on wide screens (not 4+2)' );
-hr_assert( false !== strpos( $tpl, 'sa_home_recent_articles( 8 )' ), '2.48.0: the home page asks for eight recent articles' );
+hr_assert( false !== strpos( $tpl, 'sa_home_recent_articles( 6 )' ), '2.49.0: the home page asks for six recent articles' );
 
 $latest_start = strpos( $tpl, 'id="recent-heading"' );
-$recent_pos   = strpos( $tpl, 'class="sa-home-m3__list"' );
+$recent_pos   = strpos( $tpl, 'foreach ( $sa_recent as $sa_post )' );
 hr_assert( false !== $latest_start && false !== $recent_pos && $latest_start < $recent_pos, '2.48.0: the recent list renders inside its own labelled section' );
 hr_assert( false === strpos( substr( $tpl, $recent_pos, 2000 ), '<img' ), 'the recent rail renders no image at all' );
 hr_assert( false === strpos( $tpl, 'ترتیب: تازه‌ترین به‌روزرسانی اول' ), 'v2.38.0 (owner order 2026-12-02): the ordering note is no longer printed — it described the layout to the reader, not content' );
 hr_assert( false === strpos( $tpl, 'ده مقالهٔ آخر در کادرهای هم‌اندازه' ), 'v2.38.0 (owner order 2026-12-02): the layout description under «مقالات اخیر دانشنامه» is gone' );
-hr_assert( false !== strpos( $tpl, 'به‌روزرسانی‌های اخیر' ), 'the section heading itself stays' );
+hr_assert( false !== strpos( $tpl, 'راهنماها و مقالات تازه' ), 'the section heading itself stays' );
 
 /* 4b — v2.32.0 owner order: the date is replaced by the article category in red. */
 $recent_block = substr( $tpl, $recent_pos, 3000 );
 hr_assert( false === strpos( $recent_block, 'sa-recent__date' ) && false === strpos( $recent_block, 'sa_home_updated_label' ), 'the date label is gone from the recent cards' );
-hr_assert( false !== strpos( $recent_block, 'sa_type_badge' ) && false !== strpos( $recent_block, 'sa-home-m3__muted' ), '2.48.0: each row carries the article category from sa_type_badge' );
-hr_assert( false !== strpos( $recent_block, 'sa_type_badge' ), 'the category comes from the real post type, not a made-up label' );
+hr_assert( false !== strpos( $recent_block, 'sa_read_minutes( $sa_post )' ), '2.49.0: each row carries the reading time' );
+hr_assert( false === strpos( $recent_block, 'sa_type_badge' ) && false !== strpos( $recent_block, 'دقیقه مطالعه' ), '2.49.0: rows show reading time instead of a category label' );
 $recent_pos = strpos( $tpl, '$sa_tone_cycle = array(' );
 hr_assert( false === strpos( $tpl, 'sa-recent--' ), '2.48.0: no pastel tone cycling; rows use M3 surface tokens only' );
 hr_assert( (bool) preg_match( '~\.sa-recent__kind\s*\{[^}]*color:\s*rgb\(var\(--sa-accent\)\)~s', $css, $m ), 'the category is printed in the brand red' );

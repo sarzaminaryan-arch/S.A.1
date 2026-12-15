@@ -199,7 +199,7 @@ sa_dh_assert( false !== strpos( $home, 'role="search"' ) && false !== strpos( $h
 /* 6) v2.24.13 — the 2026 home page carries the cyber dashboard block again. */
 /* 2.48.0: minimal M3 front page — the dashboard is a chip under "از کجا شروع کنیم؟", shown only when the page exists. */
 sa_dh_assert( false !== strpos( $front, 'sa_dashboard_page_url()' ), 'front page reads the real dashboard URL' );
-sa_dh_assert( false !== strpos( $front, 'if ( $sa_dash ) : ?><a class="sa-chip"' ), 'the dashboard chip is skipped when no published page exists' );
+sa_dh_assert( false !== strpos( $front, '<?php if ( $sa_dash ) : ?><li><a href="<?php echo esc_url( $sa_dash ); ?>">' ), 'the dashboard chip is skipped when no published page exists' );
 sa_dh_assert( false !== strpos( $front, 'نقشهٔ تعاملی ایران' ), 'the chip links into the dedicated dashboard page' );
 sa_dh_assert( false === strpos( $front, 'bg-petrol' ) && false === strpos( $front, 'spotlight-card-title' ), 'no legacy petrol/spotlight cards remain on the front page' );
 /* v2.24.14 — owner: «دو کارت را ترکیب کن و یکی بذار». */

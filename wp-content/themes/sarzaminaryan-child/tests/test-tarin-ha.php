@@ -168,7 +168,7 @@ sa_th_assert( false !== strpos( $js, 'countyItem.el.hidden = ( countyShown === 0
 sa_th_assert( false === strpos( $front, 'id="tarin-section"' ), '18a: the home page no longer renders the entry card' );
 sa_th_assert( false === strpos( $front, 'sa-tarin-hero' ), '18b: no hero markup or class is left in the home page' );
 sa_th_assert( false !== strpos( $front, 'sa_tarin_ha_page_url' ), '18c: the link target still comes from the page itself, never a guessed URL' );
-sa_th_assert( false !== strpos( $front, 'if ( $sa_tarin ) : ?><a class="sa-chip" href="<?php echo esc_url( $sa_tarin ); ?>">ترین‌های ایران</a>' ), '18d: the tarin chip links to $sa_tarin and is skipped when the page is missing' );
+sa_th_assert( false !== strpos( $front, '<?php if ( $sa_tarin ) : ?><li><a href="<?php echo esc_url( $sa_tarin ); ?>">' ), '18d: the tarin chip links to $sa_tarin and is skipped when the page is missing' );
 sa_th_assert( strpos( $front, 'نقشهٔ تعاملی ایران' ) < strpos( $front, 'ترین‌های ایران' ), '18f: the tarin chip sits after the dashboard chip' );
 sa_th_assert( false === strpos( $css, '.sa-tarin-hero' ), '18h: no dead hero CSS block in tarin-ha.css' );
 sa_th_assert( false === strpos( $module, 'is_front_page()' ), '18i: tarin-ha assets are never enqueued on the front page' );
