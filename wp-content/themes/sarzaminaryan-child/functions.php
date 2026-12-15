@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.47.8' );
+define( 'SA_CHILD_VERSION', '2.47.9' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
 define( 'SA_MODEL_VERSION', '1.3' );
@@ -299,6 +299,34 @@ function sa_child_preload_bold_font() {
 	);
 }
 add_action( 'wp_head', 'sa_child_preload_bold_font', 2 );
+
+/**
+ * فاز ۸ (2.47.9) — PSI: «Resource load delay» تصویر LCP خانه ۱٬۴۹۰ms بود چون مرورگر آن را
+ * فقط بعد از پارس HTML/CSS پیدا می‌کرد. preload با همان srcset/sizes مارک‌آپ هیرو، کشف را به
+ * سرآیند می‌آورد. اگر نسخه‌های webp در فرزند نباشند (قالب والد قدیمی)، همان JPG preload می‌شود.
+ */
+function sa_child_preload_hero_image() {
+	if ( ! is_front_page() || is_admin() ) {
+		return;
+	}
+	$small = 'assets/img/home-792.webp';
+	$large = 'assets/img/home-1584.webp';
+	if ( file_exists( SA_CHILD_DIR . $small ) && file_exists( SA_CHILD_DIR . $large ) ) {
+		printf(
+			'<link rel="preload" as="image" type="image/webp" imagesrcset="%1$s 792w, %2$s 1584w" imagesizes="(min-width:1024px) 52vw, 100vw" fetchpriority="high">' . "\n",
+			esc_url( SA_CHILD_URI . $small ),
+			esc_url( SA_CHILD_URI . $large )
+		);
+		return;
+	}
+	if ( file_exists( SA_CHILD_DIR . 'assets/img/home-iran-landscape.jpg' ) ) {
+		printf(
+			'<link rel="preload" as="image" href="%s" fetchpriority="high">' . "\n",
+			esc_url( SA_CHILD_URI . 'assets/img/home-iran-landscape.jpg' )
+		);
+	}
+}
+add_action( 'wp_head', 'sa_child_preload_hero_image', 3 );
 
 /**
  * فاز ۴ M3: برگهٔ قلم خودِ فرزند (assets/css/fonts.css — Vazirmatn متغیر) جایگزین برگهٔ قلم والد می‌شود

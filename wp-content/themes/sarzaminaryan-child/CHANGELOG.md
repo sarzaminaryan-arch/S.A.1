@@ -1,3 +1,7 @@
+## 2.47.9 — پس از QA: preload تصویر LCP خانه (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- PageSpeed موبایل خانه پس از فازهای ۱–۷: امتیاز ۹۵، LCP ۱.۸s، CLS ۰، TBT ۴۰ms. گلوگاه باقی‌مانده «Resource load delay» تصویر هیرو (۱٬۴۹۰ms). `functions.php` → `sa_child_preload_hero_image()` در صفحهٔ خانه `<link rel="preload" as="image" imagesrcset … fetchpriority="high">` با همان srcset/sizes مارک‌آپ می‌نویسد.
+
 ## 2.47.8 — فاز ۸ نقشهٔ راه: QA نهایی (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
 
 - `assets/css/m3.css` اکنون **صفر `!important`** دارد: سه مورد باقی‌مانده (عنوان فهرست مطالب، لینک‌های منابع/پاورقی موبایل) حذف شد و دو `!important` متناظر در `child.css` (بلوک `.sa-guide .sa-footnotes__item > a`) برداشته شد تا ترتیب بارگذاری (m3 آخر) به‌تنهایی تصمیم بگیرد.
