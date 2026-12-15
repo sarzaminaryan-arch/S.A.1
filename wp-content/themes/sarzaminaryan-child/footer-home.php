@@ -16,32 +16,32 @@ $sa_brand = function_exists( 'sa_brand_name' ) ? sa_brand_name() : get_bloginfo(
 $sa_logo  = function_exists( 'sa_brand_logo' ) ? sa_brand_logo( 'dark', 600 ) : array( 'url' => '', 'width' => 600, 'height' => 250 );
 $sa_loc   = has_nav_menu( 'footer' ) ? 'footer' : ( has_nav_menu( 'primary' ) ? 'primary' : '' );
 ?>
-<footer class="sa-home-footer">
-	<div class="sa-home-footer__in">
-		<a class="sa-home-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( $sa_brand ); ?>">
+<footer class="sa-fp-footer">
+	<div class="sa-fp-footer__in">
+		<a class="sa-fp-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( $sa_brand ); ?>">
 			<?php if ( ! empty( $sa_logo['url'] ) ) : ?>
-				<img class="sa-home-brand__logo" src="<?php echo esc_url( $sa_logo['url'] ); ?>" alt="" width="<?php echo (int) round( $sa_logo['width'] / 6 ); ?>" height="<?php echo (int) round( $sa_logo['height'] / 6 ); ?>" loading="lazy" decoding="async">
+				<img class="sa-fp-brand__logo" src="<?php echo esc_url( $sa_logo['url'] ); ?>" alt="" width="<?php echo (int) round( $sa_logo['width'] / 6 ); ?>" height="<?php echo (int) round( $sa_logo['height'] / 6 ); ?>" loading="lazy" decoding="async">
 			<?php else : ?>
-				<strong class="sa-home-brand__name"><?php echo esc_html( $sa_brand ); ?></strong>
+				<strong class="sa-fp-brand__name"><?php echo esc_html( $sa_brand ); ?></strong>
 			<?php endif; ?>
-			<span class="sa-home-brand__dot" aria-hidden="true"></span>
+			<span class="sa-fp-brand__dot" aria-hidden="true"></span>
 		</a>
 
-		<nav class="sa-home-footer__nav" aria-label="<?php esc_attr_e( 'پیوندهای پابرگ', 'sarzaminaryan-child' ); ?>">
+		<nav class="sa-fp-footer__nav" aria-label="<?php esc_attr_e( 'پیوندهای پابرگ', 'sarzaminaryan-child' ); ?>">
 			<?php
 			if ( $sa_loc ) {
 				wp_nav_menu(
 					array(
 						'theme_location' => $sa_loc,
 						'container'      => false,
-						'menu_class'     => 'sa-chips',
+						'menu_class'     => 'sa-fp-chips',
 						'depth'          => 1,
 						'fallback_cb'    => false,
 					)
 				);
 			} else {
 				$sa_links = function_exists( 'sa_2026_footer_explore' ) ? sa_2026_footer_explore() : array();
-				echo '<ul class="sa-chips">';
+				echo '<ul class="sa-fp-chips">';
 				foreach ( $sa_links as $sa_link ) {
 					printf( '<li><a href="%s">%s</a></li>', esc_url( $sa_link['url'] ), esc_html( $sa_link['label'] ) );
 				}
@@ -50,7 +50,7 @@ $sa_loc   = has_nav_menu( 'footer' ) ? 'footer' : ( has_nav_menu( 'primary' ) ? 
 			?>
 		</nav>
 
-		<p class="sa-home-footer__tag"><?php echo esc_html( $sa_brand ); ?> — <?php esc_html_e( 'دانشنامه سفر و شناخت ایران زمین؛ مرجع مستقل استان‌ها، شهرستان‌ها و دیدنی‌های ایران.', 'sarzaminaryan-child' ); ?></p>
+		<p class="sa-fp-footer__tag"><?php echo esc_html( $sa_brand ); ?> — <?php esc_html_e( 'دانشنامه سفر و شناخت ایران زمین؛ مرجع مستقل استان‌ها، شهرستان‌ها و دیدنی‌های ایران.', 'sarzaminaryan-child' ); ?></p>
 	</div>
 </footer>
 

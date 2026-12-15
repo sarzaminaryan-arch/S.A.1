@@ -104,14 +104,14 @@ v232_assert( (bool) preg_match( '~\\.sa-dashcard\\s*\\{[^}]*background-color:\\s
 v232_assert( false === stripos( $css, '--sa-dashboard: rgb(240 63 43' ), 'the dashboard was not turned into a pink card' );
 
 /* 5 — four compact pastel pillars ------------------------------------------ */
-v232_assert( false !== strpos( $home, 'class="sa-rows sa-rows--2"' ), '2.49.0: the four main paths render as two-column link rows' );
+v232_assert( false !== strpos( $home, 'class="sa-fp-rows sa-rows--2"' ), '2.49.0: the four main paths render as two-column link rows' );
 v232_assert( 4 === preg_match_all( "~'sub'\\s*=>~", $home ), 'exactly four paths are configured' );
 v232_assert( false !== strpos( $home, 'foreach ( $sa_paths as $sa_path )' ), 'one path markup renders inside the loop, so all four share it' );
 v232_assert( false === strpos( $home, 'grid grid-cols-1 md:grid-cols-2 gap-6' ), 'the old tall two-column pillar grid is gone' );
 foreach ( array( 'استان‌های ایران', 'شهرستان‌ها', 'جاذبه‌های گردشگری', 'آموزش و مهارت در طبیعت' ) as $v232_label ) {
 	v232_assert( false !== strpos( $home, $v232_label ), 'pillar label «' . $v232_label . '» is present' );
 }
-v232_assert( false === strpos( $home, 'sa-tile' ) && false !== strpos( $home, '<a class="sa-row" href="<?php echo esc_url( $sa_path[\'url\'] ); ?>">' ), 'every path is ONE anchor row (no inner links)' );
+v232_assert( false === strpos( $home, 'sa-tile' ) && false !== strpos( $home, '<a class="sa-fp-row" href="<?php echo esc_url( $sa_path[\'url\'] ); ?>">' ), 'every path is ONE anchor row (no inner links)' );
 v232_assert( false === strpos( $home, 'sa-pillars-note' ), '2.48.0: no shared description box; each path carries its own one-line description' );
 v232_assert( (bool) preg_match( '~\\.sa-tiles\\s*\\{[^}]*grid-template-columns:\\s*repeat\\(2,~s', $css ), 'phones get a two-up compact grid' );
 v232_assert( (bool) preg_match( '~@media \\(min-width: 64rem\\)\\s*\\{\\s*\\.sa-tiles\\s*\\{[^}]*repeat\\(4,~s', $css ), 'desktops get four in a row' );

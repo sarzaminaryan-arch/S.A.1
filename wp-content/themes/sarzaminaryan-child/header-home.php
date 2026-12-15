@@ -28,37 +28,37 @@ $sa_logo  = function_exists( 'sa_brand_logo' ) ? sa_brand_logo( 'dark', 600 ) : 
 
 <a class="skip-link screen-reader-text" href="#main"><?php esc_html_e( 'پرش به محتوا', 'sarzaminaryan-child' ); ?></a>
 
-<header class="sa-home-header">
-	<div class="sa-home-header__in">
-		<a class="sa-home-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( $sa_brand ); ?>">
+<header class="sa-fp-header">
+	<div class="sa-fp-header__in">
+		<a class="sa-fp-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( $sa_brand ); ?>">
 			<?php if ( ! empty( $sa_logo['url'] ) ) : ?>
-				<img class="sa-home-brand__logo" src="<?php echo esc_url( $sa_logo['url'] ); ?>" alt="" width="<?php echo (int) round( $sa_logo['width'] / 6 ); ?>" height="<?php echo (int) round( $sa_logo['height'] / 6 ); ?>" decoding="async" fetchpriority="high">
+				<img class="sa-fp-brand__logo" src="<?php echo esc_url( $sa_logo['url'] ); ?>" alt="" width="<?php echo (int) round( $sa_logo['width'] / 6 ); ?>" height="<?php echo (int) round( $sa_logo['height'] / 6 ); ?>" decoding="async" fetchpriority="high">
 			<?php else : ?>
-				<strong class="sa-home-brand__name"><?php echo esc_html( $sa_brand ); ?></strong>
+				<strong class="sa-fp-brand__name"><?php echo esc_html( $sa_brand ); ?></strong>
 			<?php endif; ?>
-			<span class="sa-home-brand__dot" aria-hidden="true"></span>
+			<span class="sa-fp-brand__dot" aria-hidden="true"></span>
 		</a>
 
-		<button type="button" class="sa-home-menu-btn" data-sa-home-menu aria-controls="sa-home-nav" aria-expanded="false">
+		<button type="button" class="sa-fp-menu-btn" data-sa-home-menu aria-controls="sa-fp-nav" aria-expanded="false">
 			<span class="screen-reader-text"><?php esc_html_e( 'منو', 'sarzaminaryan-child' ); ?></span>
 			<span aria-hidden="true"></span><span aria-hidden="true"></span>
 		</button>
 
-		<nav id="sa-home-nav" class="sa-home-nav" aria-label="<?php esc_attr_e( 'منوی اصلی', 'sarzaminaryan-child' ); ?>">
+		<nav id="sa-fp-nav" class="sa-fp-nav" aria-label="<?php esc_attr_e( 'منوی اصلی', 'sarzaminaryan-child' ); ?>">
 			<?php
 			if ( has_nav_menu( 'primary' ) ) {
 				wp_nav_menu(
 					array(
 						'theme_location' => 'primary',
 						'container'      => false,
-						'menu_class'     => 'sa-home-nav__list',
+						'menu_class'     => 'sa-fp-nav__list',
 						'depth'          => 1,
 						'fallback_cb'    => false,
 					)
 				);
 			} else {
 				$sa_items = function_exists( 'sa_2026_nav_items' ) ? sa_2026_nav_items() : array();
-				echo '<ul class="sa-home-nav__list">';
+				echo '<ul class="sa-fp-nav__list">';
 				foreach ( $sa_items as $sa_item ) {
 					printf( '<li><a href="%s">%s</a></li>', esc_url( $sa_item['url'] ), esc_html( $sa_item['label'] ) );
 				}

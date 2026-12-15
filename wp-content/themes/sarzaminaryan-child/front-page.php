@@ -2,8 +2,8 @@
 /**
  * Front page — minimal, text-only, soft 3D (v2.49.0).
  *
- * مشخصات مالک (۲۵ آذر ۱۴۰۵): هیچ تصویری جز لوگوی هدر؛ توکن‌های --sa-* روی .sa-home؛
- * ردیف‌های لینک .sa-row؛ صحنهٔ سه‌بعدی CSS در هیرو؛ آمار از دیتابیس با count-up؛
+ * مشخصات مالک (۲۵ آذر ۱۴۰۵): هیچ تصویری جز لوگوی هدر؛ توکن‌های --sa-* روی .sa-fp (نام sa-home در child.css اشغال است و قاب/حاشیه می‌دهد)؛
+ * ردیف‌های لینک .sa-fp-row؛ صحنهٔ سه‌بعدی CSS در هیرو؛ آمار از دیتابیس با count-up؛
  * بدون بنر/خبرنامه/CTA؛ هدر و فوتر مینیمال اختصاصی (header-home.php / footer-home.php)
  * که wp_head/wp_footer را سالم نگه می‌دارند. یک h1. داده‌ها از پست‌تایپ‌های واقعی.
  *
@@ -106,20 +106,20 @@ if ( function_exists( 'sa_guide_types' ) ) {
 }
 ?>
 
-<main id="main" class="sa-home">
+<main id="main" class="sa-fp">
 
-	<section class="sa-hero" aria-labelledby="hero-heading">
-		<div class="sa-hero__scene" aria-hidden="true">
+	<section class="sa-fp-hero" aria-labelledby="hero-heading">
+		<div class="sa-fp-hero__scene" aria-hidden="true">
 			<div class="sa-rig">
-				<div class="sa-pl sa-pl--1"></div>
-				<div class="sa-pl sa-pl--2"></div>
-				<div class="sa-pl sa-pl--3"></div>
+				<div class="sa-pl sa-pl--1"><?php esc_html_e( 'استان', $sa_td ); ?></div>
+				<div class="sa-pl sa-pl--2"><?php esc_html_e( 'شهرستان', $sa_td ); ?></div>
+				<div class="sa-pl sa-pl--3"><?php esc_html_e( 'جاذبه', $sa_td ); ?></div>
 			</div>
 		</div>
-		<div class="sa-hero__text">
+		<div class="sa-fp-hero__text">
 			<h1 id="hero-heading"><?php esc_html_e( 'دانشنامه سفر و شناخت ایران زمین', $sa_td ); ?></h1>
 			<p><?php esc_html_e( 'استان‌ها، شهرستان‌ها و دیدنی‌های ایران را با داده‌های مستند بشناسید و برای سفر برنامه بچینید.', $sa_td ); ?></p>
-			<form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" class="sa-search" data-sa-search-form>
+			<form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" class="sa-fp-search" data-sa-search-form>
 				<label for="hero-search-input" class="screen-reader-text"><?php esc_html_e( 'جست‌وجو در دانشنامه', $sa_td ); ?></label>
 				<input id="hero-search-input" type="search" name="s" autocomplete="off" enterkeyhint="search" placeholder="<?php esc_attr_e( 'جست‌وجوی استان، شهرستان یا دیدنی', $sa_td ); ?>" data-sa-search-input>
 				<button type="submit"><?php esc_html_e( 'جست‌وجو', $sa_td ); ?></button>
@@ -127,26 +127,26 @@ if ( function_exists( 'sa_guide_types' ) ) {
 		</div>
 	</section>
 
-	<section class="sa-stats" aria-label="<?php esc_attr_e( 'آمار دانشنامه', $sa_td ); ?>">
+	<section class="sa-fp-stats" aria-label="<?php esc_attr_e( 'آمار دانشنامه', $sa_td ); ?>">
 		<?php foreach ( $sa_stats as $sa_stat ) : ?>
-			<div class="sa-stat">
-				<strong class="sa-stat__n" data-n="<?php echo (int) $sa_stat['n']; ?>"><?php echo esc_html( $sa_fa( number_format_i18n( (int) $sa_stat['n'] ) ) ); ?></strong>
+			<div class="sa-fp-stat">
+				<strong class="sa-fp-stat__n" data-n="<?php echo (int) $sa_stat['n']; ?>"><?php echo esc_html( $sa_fa( number_format_i18n( (int) $sa_stat['n'] ) ) ); ?></strong>
 				<span><?php echo esc_html( $sa_stat['label'] ); ?></span>
 			</div>
 		<?php endforeach; ?>
 	</section>
 
-	<section class="sa-section" aria-labelledby="paths-heading">
+	<section class="sa-fp-section" aria-labelledby="paths-heading">
 		<h2 id="paths-heading"><?php esc_html_e( 'چهار مسیر اصلی', $sa_td ); ?></h2>
-		<div class="sa-rows sa-rows--2">
+		<div class="sa-fp-rows sa-rows--2">
 			<?php foreach ( $sa_paths as $sa_path ) : ?>
-				<a class="sa-row" href="<?php echo esc_url( $sa_path['url'] ); ?>">
+				<a class="sa-fp-row" href="<?php echo esc_url( $sa_path['url'] ); ?>">
 					<span><?php echo esc_html( $sa_path['title'] ); ?><small><?php echo esc_html( $sa_path['sub'] ); ?></small></span>
 				</a>
 			<?php endforeach; ?>
 		</div>
 		<?php if ( $sa_dash || $sa_tarin ) : ?>
-			<ul class="sa-chips">
+			<ul class="sa-fp-chips">
 				<?php if ( $sa_dash ) : ?><li><a href="<?php echo esc_url( $sa_dash ); ?>"><?php esc_html_e( 'نقشهٔ تعاملی ایران', $sa_td ); ?></a></li><?php endif; ?>
 				<?php if ( $sa_tarin ) : ?><li><a href="<?php echo esc_url( $sa_tarin ); ?>"><?php esc_html_e( 'ترین‌های ایران', $sa_td ); ?></a></li><?php endif; ?>
 			</ul>
@@ -154,11 +154,11 @@ if ( function_exists( 'sa_guide_types' ) ) {
 	</section>
 
 	<?php if ( ! empty( $sa_popular ) ) : ?>
-		<section class="sa-section" aria-labelledby="popular-heading">
+		<section class="sa-fp-section" aria-labelledby="popular-heading">
 			<h2 id="popular-heading"><?php esc_html_e( 'دیدنی‌های منتخب', $sa_td ); ?></h2>
-			<div class="sa-rows">
+			<div class="sa-fp-rows">
 				<?php foreach ( $sa_popular as $sa_item ) : ?>
-					<a class="sa-row" href="<?php echo esc_url( $sa_item['url'] ); ?>">
+					<a class="sa-fp-row" href="<?php echo esc_url( $sa_item['url'] ); ?>">
 						<span><?php echo esc_html( $sa_item['title'] ); ?>
 							<?php
 							$sa_meta = array_filter( array( (string) ( $sa_item['county'] ?? '' ), (string) ( $sa_item['badge'] ?? '' ) ) );
@@ -170,19 +170,19 @@ if ( function_exists( 'sa_guide_types' ) ) {
 					</a>
 				<?php endforeach; ?>
 			</div>
-			<p class="sa-more"><a href="<?php echo esc_url( $sa_url_attraction ); ?>"><?php esc_html_e( 'مشاهده همه دیدنی‌ها', $sa_td ); ?></a></p>
+			<p class="sa-fp-more"><a href="<?php echo esc_url( $sa_url_attraction ); ?>"><?php esc_html_e( 'مشاهده همه دیدنی‌ها', $sa_td ); ?></a></p>
 		</section>
 	<?php endif; ?>
 
 	<?php if ( ! empty( $sa_regions ) ) : ?>
-		<section class="sa-section" aria-labelledby="regions-heading">
+		<section class="sa-fp-section" aria-labelledby="regions-heading">
 			<h2 id="regions-heading"><?php esc_html_e( 'استان‌ها بر پایهٔ پهنهٔ جغرافیایی', $sa_td ); ?></h2>
-			<div class="sa-cards">
+			<div class="sa-fp-cards">
 				<?php foreach ( $sa_regions as $sa_region ) : ?>
-					<article class="sa-card">
+					<article class="sa-fp-card">
 						<h3><?php echo esc_html( $sa_region['title'] ); ?></h3>
 						<?php if ( ! empty( $sa_region['subtitle'] ) ) : ?><p><?php echo esc_html( $sa_region['subtitle'] ); ?></p><?php endif; ?>
-						<ul class="sa-chips">
+						<ul class="sa-fp-chips">
 							<?php foreach ( $sa_region['items'] as $sa_prov ) : ?>
 								<li><a href="<?php echo esc_url( $sa_prov['url'] ); ?>"><?php echo esc_html( $sa_prov['name'] ); ?></a></li>
 							<?php endforeach; ?>
@@ -190,21 +190,21 @@ if ( function_exists( 'sa_guide_types' ) ) {
 					</article>
 				<?php endforeach; ?>
 			</div>
-			<p class="sa-more"><a href="<?php echo esc_url( $sa_url_province ); ?>"><?php esc_html_e( 'فهرست کامل استان‌ها', $sa_td ); ?></a></p>
+			<p class="sa-fp-more"><a href="<?php echo esc_url( $sa_url_province ); ?>"><?php esc_html_e( 'فهرست کامل استان‌ها', $sa_td ); ?></a></p>
 		</section>
 	<?php endif; ?>
 
 	<?php if ( ! empty( $sa_recent ) ) : ?>
-		<section class="sa-section" aria-labelledby="recent-heading">
+		<section class="sa-fp-section" aria-labelledby="recent-heading">
 			<h2 id="recent-heading"><?php esc_html_e( 'راهنماها و مقالات تازه', $sa_td ); ?></h2>
-			<div class="sa-rows">
+			<div class="sa-fp-rows">
 				<?php foreach ( $sa_recent as $sa_post ) : ?>
-					<a class="sa-row" href="<?php echo esc_url( get_permalink( $sa_post ) ); ?>">
+					<a class="sa-fp-row" href="<?php echo esc_url( get_permalink( $sa_post ) ); ?>">
 						<span><?php echo esc_html( get_the_title( $sa_post ) ); ?><small><?php echo esc_html( sprintf( __( '%s دقیقه مطالعه', $sa_td ), $sa_fa( $sa_read_minutes( $sa_post ) ) ) ); ?></small></span>
 					</a>
 				<?php endforeach; ?>
 			</div>
-			<ul class="sa-chips">
+			<ul class="sa-fp-chips">
 				<?php if ( $sa_url_posts ) : ?><li><a href="<?php echo esc_url( $sa_url_posts ); ?>"><?php esc_html_e( 'دیدن همه مقالات', $sa_td ); ?></a></li><?php endif; ?>
 				<li><a href="<?php echo esc_url( $sa_url_guide ); ?>"><?php esc_html_e( 'همه راهنماهای سفر', $sa_td ); ?></a></li>
 			</ul>

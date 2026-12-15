@@ -216,7 +216,7 @@ $front_tpl = sa_design_file( 'front-page.php' );
  * and the dedicated stylesheet is token-only.
  */
 sa_design_assert(
-	false !== strpos( $front_tpl, 'class="sa-row"' )
+	false !== strpos( $front_tpl, 'class="sa-fp-row"' )
 		&& false === strpos( $front_tpl, 'sa-stretched-link' ),
 	'front-page rows are whole-surface links without stretched anchors'
 );
