@@ -1,3 +1,9 @@
+## 2.47.8 — فاز ۸ نقشهٔ راه: QA نهایی (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- `assets/css/m3.css` اکنون **صفر `!important`** دارد: سه مورد باقی‌مانده (عنوان فهرست مطالب، لینک‌های منابع/پاورقی موبایل) حذف شد و دو `!important` متناظر در `child.css` (بلوک `.sa-guide .sa-footnotes__item > a`) برداشته شد تا ترتیب بارگذاری (m3 آخر) به‌تنهایی تصمیم بگیرد.
+- ممیزی انتخابگرها: همهٔ کلاس‌های m3.css در قالب‌ها/JS/دادهٔ راهنماها وجود دارند؛ انتخابگر مردهٔ `sa-related-guides__media` حذف و `sa-card__eyebrow` به کلاس واقعی `sa-card__meta` اصلاح شد.
+- اجرای همهٔ ۵۴ آزمون قالب: ۵۰ سبز؛ ۴ آزمون (`font-loading`, `guide-hub`, `internal-links`, `og-card`) فقط در سندباکس php-wasm به‌دلیل مسیرهای خارج از پوشهٔ قالب می‌شکنند و روی main هم همین‌طورند (CI واقعی با PHP سبز است). گزارش کامل: `docs/live-site/m3-roadmap-qa.md`.
+
 ## 2.47.7 — فاز ۷ نقشهٔ راه: SEO موبایل و JSON-LD (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
 
 - `inc/schema.php`: تصویر Article/موجودیت‌ها طبق راهنمای گوگل در سه نسبت ۱۶:۹ / ۴:۳ / ۱:۱ (اندازه‌های موجود `sa-attraction-id`, `sa-square`؛ فقط وقتی ساخته شده‌اند)؛ Article با `thumbnailUrl`, `wordCount`, `articleSection` (دستهٔ اول), `isAccessibleForFree`, `isPartOf → #website`.

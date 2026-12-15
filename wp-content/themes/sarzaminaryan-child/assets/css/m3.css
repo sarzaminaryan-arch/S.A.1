@@ -417,7 +417,7 @@ body *:focus-visible {
 }
 
 .sa-related-guides__topic,
-.sa-card__eyebrow {
+.sa-card__meta {
 	color: var(--md-sys-color-primary);
 	font: var(--md-sys-typescale-label-medium);
 	letter-spacing: .02em;
@@ -545,7 +545,7 @@ body.sa-2026 .site-main #sa-toc .sa-toc__title {
 	border: 0;
 	background: none;
 	box-shadow: none;
-	color: var(--md-sys-color-on-surface) !important;
+	color: var(--md-sys-color-on-surface);
 	font: var(--md-sys-typescale-title-medium);
 	line-height: 1.5;
 }
@@ -732,9 +732,9 @@ body .site-main #sa-toc .sa-toc__item--l2 .sa-toc__link {
 		border-radius: var(--md-sys-shape-corner-small);
 		background: var(--md-sys-color-surface-container-lowest);
 		box-shadow: none;
-		color: var(--md-sys-color-on-surface) !important;
+		color: var(--md-sys-color-on-surface);
 		font: var(--md-sys-typescale-label-large);
-		text-decoration: none !important;
+		text-decoration: none;
 	}
 }
 
@@ -1412,8 +1412,6 @@ body > footer li a {
 }
 
 .site-main .sa-footnotes__host,
-.site-main .sa-card__eyebrow,
-.site-main .sa-meta,
 .site-main .entry-meta,
 .site-main time {
 	color: var(--md-sys-color-on-surface-variant);
@@ -1537,7 +1535,6 @@ body > footer li a {
 
 /* CLS: هر تصویر کارت/هیرو جای خود را پیش از بارگذاری رزرو می‌کند */
 .site-main .sa-card__media,
-.site-main .sa-related-guides__media,
 .site-main .sa-guide-topic-card__media,
 .sa-home-hero picture,
 .sa-home-hero img {
@@ -1547,7 +1544,6 @@ body > footer li a {
 }
 
 .site-main .sa-card__media img,
-.site-main .sa-related-guides__media img,
 .site-main .sa-guide-topic-card__media img {
 	width: 100%;
 	height: 100%;
