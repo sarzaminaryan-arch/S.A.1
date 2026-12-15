@@ -11528,3 +11528,315 @@ html.sa-mobile-nav-open {
 }
 
 
+
+/* ==========================================================================
+   2.46.3 — صفحهٔ راهنما (دستور مالک ۲۴ آذر ۱۴۰۵): آموزش‌های مرتبط فشرده،
+   منابع دکمه‌ای در موبایل، تیترهای بولد قرمز شفاف، فهرست مطالب بزرگ‌تر،
+   کارت‌های تصویری دوستونه در موبایل و رفع سرریز جدول/بلوک‌ها.
+   ========================================================================== */
+
+/* --- آموزش‌های مرتبط: کادر سفید نرم سه‌بعدی، کل کادر لینک، موضوع قرمز کوچک در گوشه --- */
+.sa-guide .sa-related-guides__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+	gap: .8rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sa-guide .sa-related-guides__item {
+	margin: 0;
+	padding: 0;
+}
+
+.sa-guide .sa-related-guides__card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: .3rem;
+	min-height: 4.6rem;
+	box-sizing: border-box;
+	padding: 1.35rem .95rem .85rem;
+	border: 1px solid rgba(183, 178, 164, .22);
+	border-radius: 14px;
+	background: linear-gradient(180deg, #fff 0%, #f7f6f2 100%);
+	box-shadow: 0 10px 24px rgba(31, 39, 57, .12), 0 2px 5px rgba(31, 39, 57, .08), inset 0 1px 0 #fff;
+	color: #131f33;
+	text-decoration: none;
+	transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.sa-guide .sa-related-guides__card:hover,
+.sa-guide .sa-related-guides__card:focus-visible {
+	transform: translateY(-2px);
+	box-shadow: 0 16px 32px rgba(31, 39, 57, .16), 0 3px 8px rgba(31, 39, 57, .1), inset 0 1px 0 #fff;
+	color: #131f33;
+	text-decoration: none;
+}
+
+.sa-guide .sa-related-guides__topic {
+	position: absolute;
+	top: .45rem;
+	inset-inline-start: .7rem;
+	max-width: calc(100% - 1.4rem);
+	overflow: hidden;
+	font-size: .68rem;
+	font-weight: 700;
+	line-height: 1.4;
+	letter-spacing: .01em;
+	color: rgba(190, 30, 45, .9);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sa-guide .sa-related-guides__title {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	font-size: .98rem;
+	font-weight: 800;
+	line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+	.sa-guide .sa-related-guides__list {
+		grid-template-columns: 1fr;
+		gap: .55rem;
+	}
+
+	.sa-guide .sa-related-guides__card {
+		min-height: 0;
+		padding: 1.15rem .8rem .65rem;
+		border-radius: 12px;
+	}
+
+	.sa-guide .sa-related-guides__title {
+		font-size: .9rem;
+		line-height: 1.45;
+	}
+}
+
+/* --- منابع در موبایل: بدون شماره، هر منبع یک دکمهٔ جمع‌وجور --- */
+@media (max-width: 640px) {
+	.sa-guide .sa-footnotes__list,
+	.sa-guide .sa-sources__list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .45rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: none;
+	}
+
+	.sa-guide .sa-footnotes__item,
+	.sa-guide .sa-sources__list > li {
+		display: inline-flex;
+		max-width: 100%;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+	}
+
+	.sa-guide .sa-footnotes__item::before,
+	.sa-guide .sa-sources__list > li::before,
+	.sa-guide .sa-footnotes__n,
+	.sa-guide .sa-footnotes__host,
+	.sa-guide .sa-sources__sep {
+		display: none !important;
+	}
+
+	.sa-guide .sa-footnotes__item > a,
+	.sa-guide .sa-sources__list > li > a {
+		display: inline-block;
+		max-width: 100%;
+		overflow: hidden;
+		box-sizing: border-box;
+		padding: .45rem .85rem;
+		border: 1px solid rgba(31, 39, 57, .14);
+		border-radius: 999px;
+		background: #fff;
+		box-shadow: 0 3px 8px rgba(31, 39, 57, .08);
+		color: #131f33 !important;
+		font-size: .82rem;
+		font-weight: 700;
+		line-height: 1.4;
+		text-decoration: none !important;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
+
+/* --- تیترها: بولد، قرمز شفاف --- */
+.sa-guide .entry-content h2,
+.sa-guide .entry-content h3,
+.sa-guide .entry-content h4,
+.sa-guide .entry-content h3.sa-step,
+.sa-guide .sa-faq-section > h2,
+.sa-guide .sa-footnotes > h2,
+.sa-guide .sa-sources > h2,
+.sa-guide .sa-section__title {
+	color: rgba(190, 30, 45, .82);
+	font-weight: 800;
+}
+
+/* --- فهرست مطالب: همان آکاردئون، فقط جادارتر (ویژگی بالاتر از gp-access.css) --- */
+body .sa-guide #sa-toc.sa-toc {
+	width: 100%;
+	max-width: none;
+	padding: 0;
+	overflow: hidden;
+}
+
+body .sa-guide #sa-toc.sa-toc .sa-toc__summary {
+	padding: 1rem 1.15rem;
+	font-size: 1.05rem;
+}
+
+body .sa-guide #sa-toc.sa-toc .sa-toc__title {
+	font-size: 1.12rem;
+	font-weight: 800;
+}
+
+body .sa-guide #sa-toc.sa-toc .sa-toc__badge {
+	padding: .25rem .7rem;
+	font-size: .84rem;
+}
+
+body .sa-guide #sa-toc.sa-toc .sa-toc__list {
+	max-height: none;
+	padding: .6rem 1rem 1rem;
+	gap: 2px;
+}
+
+body .sa-guide #sa-toc.sa-toc .sa-toc__link {
+	min-height: 40px;
+	padding: .5rem .6rem;
+	font-size: 1rem;
+	line-height: 1.65;
+}
+
+body .sa-guide #sa-toc.sa-toc .sa-toc__num {
+	width: 1.65rem;
+	height: 1.65rem;
+	font-size: .8rem;
+}
+
+@media (max-width: 640px) {
+	body .sa-guide #sa-toc.sa-toc .sa-toc__summary {
+		padding: .9rem .95rem;
+	}
+
+	body .sa-guide #sa-toc.sa-toc .sa-toc__title {
+		font-size: 1.02rem;
+	}
+
+	body .sa-guide #sa-toc.sa-toc .sa-toc__link {
+		font-size: .95rem;
+	}
+}
+
+/* --- کارت‌های تصویری در موبایل: تصویر نیمهٔ کادر، قاب زرد شفاف خط‌چین کنار آن --- */
+@media (max-width: 640px) {
+	.sa-guide .entry-content .sa-guide-topic-card {
+		height: auto;
+		min-height: 9rem;
+		border-radius: 14px;
+	}
+
+	.sa-guide .entry-content .sa-guide-topic-card__media {
+		flex: 0 0 50%;
+		min-height: 9rem;
+	}
+
+	.sa-guide .entry-content .sa-guide-topic-card__media img {
+		height: 100%;
+		min-height: 9rem;
+		object-fit: cover;
+		object-position: center;
+	}
+
+	.sa-guide .entry-content .sa-guide-topic-card__body {
+		flex: 1 1 50%;
+		gap: .3rem;
+		margin: .45rem;
+		padding: .6rem .65rem;
+		border: 1.5px dashed rgba(201, 151, 0, .55);
+		border-radius: 10px;
+		background: rgba(255, 221, 87, .16);
+		color: #111;
+	}
+
+	.sa-guide .entry-content .sa-guide-topic-card__title {
+		-webkit-line-clamp: 2;
+		color: #111;
+		font-size: .9rem;
+		line-height: 1.4;
+	}
+
+	.sa-guide .entry-content .sa-guide-topic-card__description {
+		-webkit-line-clamp: 3;
+		color: #222;
+		font-size: .78rem;
+		line-height: 1.55;
+	}
+}
+
+/* --- پاسخ‌گویی و حاشیهٔ بلوک‌ها: جدول بدون پوشش، بلوک‌های عریض، آغاز جمله‌ها --- */
+.sa-guide .entry-content {
+	overflow-wrap: anywhere;
+}
+
+.sa-guide .entry-content > * {
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+.sa-guide .entry-content table.sa-table {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	margin: 1.2rem 0 1.5rem;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	border-collapse: collapse;
+}
+
+.sa-guide .entry-content table.sa-table th,
+.sa-guide .entry-content table.sa-table td {
+	min-width: 7rem;
+	padding: .55rem .7rem;
+	text-align: right;
+	vertical-align: top;
+}
+
+.sa-guide .entry-content p,
+.sa-guide .entry-content li {
+	text-align: right;
+	text-justify: none;
+}
+
+.sa-guide .entry-content ul:not(.sa-checklist):not(.sa-steps-meta),
+.sa-guide .entry-content ol:not(.sa-toc__list) {
+	margin: .8rem 0 1.2rem;
+	padding-inline-start: 1.4rem;
+}
+
+@media (max-width: 640px) {
+	.sa-guide .entry-content .sa-callout,
+	.sa-guide .entry-content .sa-steps-meta,
+	.sa-guide .entry-content .sa-checklist {
+		margin-inline: 0;
+		padding-inline: .85rem;
+	}
+
+	.sa-guide .entry-content table.sa-table th,
+	.sa-guide .entry-content table.sa-table td {
+		min-width: 6rem;
+		font-size: .86rem;
+	}
+}
