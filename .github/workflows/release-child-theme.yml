@@ -142,6 +142,10 @@ jobs:
         shell: bash
         run: php "$THEME_DIR/tests/test-county-insights.php"
 
+      - name: 'Run tables-to-text tests (جدول‌های sa-table دست‌نخورده، جدول‌های ساده → فهرست)'
+        shell: bash
+        run: php "$THEME_DIR/tests/test-tables-to-text.php"
+
       - name: 'Run experience-form tests (صفحهٔ «ثبت تجربه»، ارسال به پیشخوان، دیدگاه‌ها)'
         shell: bash
         run: php "$THEME_DIR/tests/test-experience-form.php"
