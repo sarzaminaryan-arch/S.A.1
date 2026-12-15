@@ -162,9 +162,6 @@ $sa_cta     = function_exists( 'sa_2026_experience_cta' ) ? sa_2026_experience_c
 								<?php echo ! empty( $sa_item['active'] ) ? 'aria-current="page"' : ''; ?>>
 								<span class="sa-mobile-glass__card-body">
 									<strong class="sa-mobile-glass__card-title"><?php echo esc_html( $sa_item['label'] ); ?></strong>
-									<?php if ( ! empty( $sa_item['sub'] ) ) : ?>
-										<span class="sa-mobile-glass__card-sub"><?php echo esc_html( $sa_item['sub'] ); ?></span>
-									<?php endif; ?>
 								</span>
 								<span class="sa-mobile-glass__card-arrow" aria-hidden="true">←</span>
 							</a>

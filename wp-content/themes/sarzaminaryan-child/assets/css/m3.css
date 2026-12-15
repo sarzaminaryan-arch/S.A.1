@@ -1405,10 +1405,32 @@ body > footer li a {
 
 /* 1.4.1 / 1.4.3: لینک‌های داخل متن فقط با رنگ متمایز نمی‌شوند (زیرخط)، کنتراست ≥ ۴.۵:۱ */
 .site-main .entry-content a:not(.sa-btn):not(.sa-chip):not(.sa-related-guides__card):not(.sa-guide-topic-card),
-body > footer p a,
-body > footer li a {
+body > footer p a {
 	text-decoration-line: underline;
 	text-underline-offset: 3px;
+}
+
+/* 2.49.2 (مالک): پیوندهای فهرست فوتر فشرده و بولد، بدون زیرخط؛ لمس ≥ ۴۰px با padding. */
+.site-footer li a,
+body > footer li a {
+	min-height: 40px;
+	padding-block: 6px;
+	font-weight: 700;
+	text-decoration-line: none;
+}
+.site-footer li,
+body > footer li {
+	margin-block: 0;
+	line-height: 1.5;
+}
+
+/* 2.49.2 (مالک): منوی موبایل فقط تیتر؛ کارت‌ها کوتاه و منظم. */
+.sa-mobile-glass__card {
+	min-height: 52px;
+	padding-block: 10px;
+}
+.sa-mobile-glass__card-title {
+	font-size: 0.95rem;
 }
 
 .site-main .sa-footnotes__host,
