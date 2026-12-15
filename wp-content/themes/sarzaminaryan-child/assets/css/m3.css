@@ -1227,3 +1227,114 @@ html[data-sa-color-scheme="dark"] video {
 	z-index: 1;
 	color: var(--md-sys-color-on-surface);
 }
+
+/* ==========================================================================
+   ۱۳) فاز ۳ — چیدمان تطبیقی M3 (window size classes)
+   Compact < 600 | Medium 600–839 | Expanded 840–1199 | Large 1200+
+   توکن‌های چیدمان یک‌جا تعریف می‌شوند و همهٔ شبکه‌ها/حاشیه‌های سایت از آن‌ها
+   می‌خوانند؛ هیچ breakpoint تازه‌ای در جای دیگر لازم نیست.
+   ========================================================================== */
+:root {
+	--md-sys-layout-margin: 16px;
+	--md-sys-layout-gutter: 16px;
+	--md-sys-layout-columns: 4;
+	--md-sys-layout-cards: 1;
+	--md-sys-layout-pane-max: 100%;
+	/* نگاشت به متغیرهای قاب قدیمی سایت */
+	--sa-box-inline-space: calc(var(--md-sys-layout-margin) * 2);
+	--sa-box-padding: 8px;
+}
+
+@media (min-width: 600px) {
+	:root {
+		--md-sys-layout-margin: 24px;
+		--md-sys-layout-gutter: 24px;
+		--md-sys-layout-columns: 8;
+		--md-sys-layout-cards: 2;
+		--sa-box-padding: 12px;
+	}
+}
+
+@media (min-width: 840px) {
+	:root {
+		--md-sys-layout-margin: 24px;
+		--md-sys-layout-columns: 12;
+		--md-sys-layout-cards: 3;
+		--md-sys-layout-pane-max: 72ch;
+		--sa-box-padding: 16px;
+	}
+}
+
+@media (min-width: 1200px) {
+	:root {
+		--md-sys-layout-cards: 4;
+		--sa-box-width: 1240px;
+	}
+}
+
+/* حاشیهٔ داخلی محتوا = margin کلاس اندازه */
+.sa-home,
+.sa-main--entity,
+main.site-main.container,
+.container.site-content {
+	padding-inline: var(--md-sys-layout-margin);
+}
+
+/* ستون‌های خواندن: در Expanded+ پهنای متن محدود (۷۲ch)، در Compact/Medium تمام‌عرض */
+.sa-entity__layout .entry-content,
+.sa-article .entry-content,
+.sa-archive__desc {
+	max-width: var(--md-sys-layout-pane-max);
+}
+
+@media (min-width: 840px) {
+	.sa-entity__layout {
+		display: block;
+		max-width: none;
+	}
+
+	.sa-entity__layout .entry-content,
+	.sa-article .entry-content {
+		margin-inline: auto;
+	}
+}
+
+/* شبکه‌های کارت سراسر سایت: تعداد ستون از کلاس اندازه، فاصله = gutter */
+.sa-grid-cards,
+.sa-grid-cards--2,
+.sa-pop-grid,
+.sa-regions-grid,
+.sa-guide .sa-related-guides__list,
+.sa-mobile-glass__grid,
+#related-articles .sa-grid-cards {
+	display: grid;
+	grid-template-columns: repeat(var(--md-sys-layout-cards), minmax(0, 1fr));
+	gap: var(--md-sys-layout-gutter);
+}
+
+/* شش گنجینهٔ محبوب: ۳×۲ در Expanded+ (نه ۴+۲) */
+@media (min-width: 840px) {
+	.sa-pop-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+/* نقشهٔ مناطق: ۲ ستون در Medium، ۳ در Expanded، ۶ (۳+۳ کارت‌های دوبرابر) در Large */
+@media (min-width: 1200px) {
+	.sa-regions-grid {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+}
+
+/* کارت‌های کوچکِ منوی موبایل: دو ستون حتی در Compact */
+@media (max-width: 599px) {
+	.sa-mobile-glass__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+	}
+}
+
+/* فاصلهٔ عمودی بخش‌ها بر اساس کلاس اندازه */
+.sa-section {
+	margin-block: calc(var(--md-sys-layout-margin) * 2);
+}
