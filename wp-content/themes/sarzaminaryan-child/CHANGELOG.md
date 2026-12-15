@@ -1,3 +1,9 @@
+## 2.47.7 — فاز ۷ نقشهٔ راه: SEO موبایل و JSON-LD (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- `inc/schema.php`: تصویر Article/موجودیت‌ها طبق راهنمای گوگل در سه نسبت ۱۶:۹ / ۴:۳ / ۱:۱ (اندازه‌های موجود `sa-attraction-id`, `sa-square`؛ فقط وقتی ساخته شده‌اند)؛ Article با `thumbnailUrl`, `wordCount`, `articleSection` (دستهٔ اول), `isAccessibleForFree`, `isPartOf → #website`.
+- `inc/seo.php`: `theme-color` از رنگ قدیمی `#2a4262` به سطح M3 `#faf9fd` (هماهنگ با هدر روشن)؛ با `auto/dark` نسخهٔ تاریک `#1a1c1e` با `media`؛ متای `color-scheme`.
+- ممیزی بدون تغییر: viewport با `viewport-fit=cover`، canonical، OG/Twitter با ابعاد تصویر، `article:published/modified_time`، `max-image-preview:large`، BreadcrumbList، Organization با لوگو/sameAs، WebSite+SearchAction، FAQPage فقط ۱:۱ با پرسش‌های رندرشده، تاریخ به‌روزرسانی مرئی هماهنگ با `dateModified`.
+
 ## 2.47.6 — فاز ۶ نقشهٔ راه: Core Web Vitals (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
 
 - CSS مینیفای: `assets/css/child.min.css` (۲۹۱ → ۱۹۵ KB) و `m3.min.css` (۴۷ → ۳۴ KB) با `tools/dev/minify-css.py`؛ `functions.php` → `sa_child_css_path()` فقط وقتی سرآیند `source-sha256` با منبع برابر است فایل مینیفای را بار می‌کند (با SCRIPT_DEBUG یا فایل کهنه: منبع)، نتیجه در transient. آزمون `tests/test-css-min.php` + گام CI؛ `build.py` بستهٔ GP مینیفای را پس از الحاق gp-access دوباره می‌سازد.

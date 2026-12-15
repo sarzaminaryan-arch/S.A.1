@@ -97,12 +97,30 @@ function sa_schema_image( $post_id ) {
 	if ( ! $img ) {
 		return null;
 	}
-	return array(
+	$cover = array(
 		'@type'  => 'ImageObject',
 		'url'    => $img[0],
 		'width'  => $img[1],
 		'height' => $img[2],
 	);
+	/*
+	 * فاز ۷ (2.47.7) — راهنمای گوگل برای Article: تصویر در سه نسبت ۱۶:۹، ۴:۳ و ۱:۱ با پهنای ≥ ۱۲۰۰px
+	 * ترجیح دارد. اندازه‌های ثبت‌شدهٔ قالب (sa-attraction-id ۴:۳، sa-square ۱:۱) فقط وقتی اضافه
+	 * می‌شوند که واقعاً ساخته شده و با کاور فرق داشته باشند؛ وگرنه همان یک ImageObject می‌ماند.
+	 */
+	$images = array( $cover );
+	foreach ( array( 'sa-attraction-id', 'sa-square' ) as $sa_size ) {
+		$alt = wp_get_attachment_image_src( $sa_thumb_id, $sa_size );
+		if ( $alt && ! empty( $alt[3] ) && $alt[0] !== $img[0] ) {
+			$images[] = array(
+				'@type'  => 'ImageObject',
+				'url'    => $alt[0],
+				'width'  => $alt[1],
+				'height' => $alt[2],
+			);
+		}
+	}
+	return count( $images ) > 1 ? $images : $cover;
 }
 
 /**
@@ -363,12 +381,27 @@ function sa_schema_article( $post ) {
 	}
 	$img = sa_schema_image( $post->ID );
 	if ( $img ) {
-		$node['image'] = $img;
+		$node['image']        = $img;
+		$node['thumbnailUrl'] = isset( $img['url'] ) ? $img['url'] : $img[0]['url'];
 	}
 	$desc = sa_summary( $post, 40 );
 	if ( $desc ) {
 		$node['description'] = $desc;
 	}
+	// فاز ۷ (2.47.7): ویژگی‌های توصیه‌شدهٔ Article — wordCount، articleSection، دسترسی رایگان، ناشر با @id.
+	$sa_words = str_word_count( wp_strip_all_tags( strip_shortcodes( (string) $post->post_content ) ) );
+	if ( $sa_words < 1 ) {
+		$sa_words = count( preg_split( '/\s+/u', trim( wp_strip_all_tags( strip_shortcodes( (string) $post->post_content ) ) ), -1, PREG_SPLIT_NO_EMPTY ) );
+	}
+	if ( $sa_words > 0 ) {
+		$node['wordCount'] = (int) $sa_words;
+	}
+	$node['isAccessibleForFree'] = true;
+	$sa_terms = get_the_terms( $post, 'category' ); // راهنماها هم روی همان دسته‌های post نشسته‌اند (guide-cpt.php).
+	if ( is_array( $sa_terms ) && ! empty( $sa_terms ) ) {
+		$node['articleSection'] = $sa_terms[0]->name;
+	}
+	$node['isPartOf'] = array( '@id' => home_url( '/#website' ) );
 	return $node;
 }
 
