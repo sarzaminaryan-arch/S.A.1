@@ -90,6 +90,13 @@ while ( have_posts() ) :
 						<p class="text-slate-600 text-sm sm:text-base leading-relaxed"><?php echo esc_html( $sa_excerpt ); ?></p>
 					<?php endif; ?>
 
+					<?php
+					// v2.50.3 (owner): خلاصهٔ رتبه در بالای صفحهٔ استان.
+					if ( function_exists( 'sa_rankings_strip_html' ) ) {
+						echo sa_rankings_strip_html( 'province', $sa_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					}
+					?>
+
 					<div class="pt-2 flex flex-wrap items-center gap-2 text-xs font-medium">
 						<span class="text-muted ml-1">دسترسی سریع:</span>
 						<a href="#counties-section" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-petrolSoft hover:text-petrol transition-colors">شهرستان‌های استان</a>

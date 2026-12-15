@@ -155,6 +155,70 @@ function sa_2026_assets() {
 add_action( 'wp_enqueue_scripts', 'sa_2026_assets', 21 );
 
 /**
+ * The rankings page as a navigation entry (v2.50.3).
+ *
+ * Empty while the rankings page is not published or the feature is switched off, so no
+ * navigation ever links to a missing page.
+ *
+ * @param string $label Link text.
+ * @param string $sub   Second line of the mobile card.
+ * @return array{label:string,sub:string,url:string,key:string,active:bool}|array{}
+ */
+function sa_2026_rankings_item( $label = 'رتبه‌بندی', $sub = '' ) {
+	if ( ! function_exists( 'sa_rankings_page_url' ) || ! function_exists( 'sa_rankings_enabled' ) || ! sa_rankings_enabled() ) {
+		return array();
+	}
+
+	$url = sa_rankings_page_url();
+	if ( '' === $url ) {
+		return array();
+	}
+
+	return array(
+		'label'  => $label,
+		'sub'    => $sub,
+		'url'    => $url,
+		'key'    => 'rankings',
+		'active' => function_exists( 'sa_rankings_is_page' ) && sa_rankings_is_page(),
+	);
+}
+
+/**
+ * Add the rankings page to a WordPress menu of the front-page header or footer (v2.50.3).
+ *
+ * The front page prints the owner's WordPress menu when one is assigned, so the theme's own
+ * list is not shown there. This appends the rankings entry to that menu — unless the menu
+ * already links to the rankings page, in which case nothing is added.
+ *
+ * @param string $items Menu HTML.
+ * @param object $args  `wp_nav_menu()` arguments.
+ * @return string
+ */
+function sa_2026_menu_rankings_item( $items, $args ) {
+	$location = ( is_object( $args ) && isset( $args->theme_location ) ) ? (string) $args->theme_location : '';
+	if ( ! in_array( $location, array( 'primary', 'footer' ), true ) ) {
+		return $items;
+	}
+
+	$entry = sa_2026_rankings_item();
+	if ( ! $entry ) {
+		return $items;
+	}
+
+	$url = html_entity_decode( $entry['url'], ENT_QUOTES, 'UTF-8' );
+	if ( false !== strpos( (string) $items, $url ) ) {
+		return $items;
+	}
+
+	return $items . sprintf(
+		'<li class="menu-item sa-2026-nav-rankings"><a href="%s">%s</a></li>',
+		esc_url( $entry['url'] ),
+		esc_html( $entry['label'] )
+	);
+}
+add_filter( 'wp_nav_menu_items', 'sa_2026_menu_rankings_item', 20, 2 );
+
+/**
  * Primary navigation of the 2026 header (desktop bar).
  *
  * Includes the 4 core encyclopedia pillars plus live-verified interactive tools
@@ -183,6 +247,17 @@ function sa_2026_nav_items() {
 			'active' => function_exists( 'is_post_type_archive' ) && ( is_post_type_archive( 'attraction' ) || is_singular( 'attraction' ) ),
 		),
 	);
+
+	// v2.50.3 (owner): the rankings page sits next to the counties it ranks.
+	$rankings = sa_2026_rankings_item();
+	if ( $rankings ) {
+		$items[] = array(
+			'label'  => $rankings['label'],
+			'url'    => $rankings['url'],
+			'key'    => $rankings['key'],
+			'active' => $rankings['active'],
+		);
+	}
 
 	$map_url = function_exists( 'sa_dashboard_nav_url' ) ? sa_dashboard_nav_url() : '';
 	if ( '' !== $map_url ) {
@@ -256,6 +331,12 @@ function sa_2026_mobile_nav_groups() {
 			'active' => function_exists( 'is_post_type_archive' ) && ( is_post_type_archive( 'attraction' ) || is_singular( 'attraction' ) ),
 		),
 	);
+
+	// v2.50.3 (owner): the rankings page, right after the counties and provinces it ranks.
+	$rankings = sa_2026_rankings_item( 'رتبه‌بندی شهرستان‌ها', 'رتبهٔ شهرستان‌ها و استان‌ها در شاخص‌های سرشماری' );
+	if ( $rankings ) {
+		$primary[] = $rankings;
+	}
 
 	$map_url = function_exists( 'sa_dashboard_nav_url' ) ? sa_dashboard_nav_url() : '';
 	if ( '' !== $map_url ) {
@@ -370,6 +451,15 @@ function sa_2026_footer_explore() {
 		$links[] = array(
 			'label' => 'ترین‌های سرزمین آریان',
 			'url'   => $tarin_url,
+		);
+	}
+
+	// v2.50.3 (owner): the rankings page in the footer column too.
+	$rankings = sa_2026_rankings_item( 'رتبه‌بندی شهرستان‌ها و استان‌ها' );
+	if ( $rankings ) {
+		$links[] = array(
+			'label' => $rankings['label'],
+			'url'   => $rankings['url'],
 		);
 	}
 

@@ -156,6 +156,13 @@ while ( have_posts() ) :
 						</div>
 
 						<?php
+						// v2.50.3 (owner): خلاصهٔ رتبه در بالای صفحه؛ شهرستان‌های بدون ردیف سرشماری «بدون داده» می‌گیرند.
+						if ( function_exists( 'sa_rankings_strip_html' ) ) {
+							echo sa_rankings_strip_html( 'county', $sa_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						}
+						?>
+
+						<?php
 						$sa_lead = $sa_get( 'history_now' );
 						if ( ! $sa_lead && function_exists( 'sa_summary' ) ) {
 							$sa_lead = sa_summary( get_post(), 58 );

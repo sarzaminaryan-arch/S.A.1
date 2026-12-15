@@ -15,7 +15,10 @@
  *   4. the templates, stylesheet, shortcodes, the draft-only page repair and the table on the
  *      owner's own rankings page are wired;
  *   5. a county can be picked from a list or by name, its ranks come up above the table and
- *      every ratio is explained in plain words.
+ *      every ratio is explained in plain words;
+ *   6. every figure shown is a whole number, two or three counties can be compared side by
+ *      side, every province and county is linked, the rank summary sits at the top of a
+ *      province or county page, and the rankings page is in every menu.
  *
  * The cross-check against `tools/wp-agent/data/county-population-1395.csv` and the upstream CSVs
  * lives in the generator (`tools/rankings/build_rankings.py`), which cannot run inside this file.
@@ -82,16 +85,56 @@ function get_post( $post = 0 ) {
 	return null;
 }
 
-/** Two published pages exist in the fixture: one county and the rankings page. */
-function get_page_by_path( $path, $output = OBJECT, $post_type = 'page' ) {
-	$pages = array(
-		'rankings'     => array( 'post_type' => 'page', 'post_status' => 'publish', 'url' => 'https://sarzaminaryan.ir/rankings/' ),
-		'bileh-savar'  => array( 'post_type' => 'city', 'post_status' => 'publish', 'url' => 'https://sarzaminaryan.ir/city/bileh-savar/' ),
+/**
+ * The pages of the fixture: the rankings page, two counties, one county without a census row,
+ * one draft county and one province.
+ *
+ * `tehran` stands for a page whose slug is not the registry slug (`tehran-city` in the data).
+ *
+ * @return array<string,array>
+ */
+function sa_rank_fixture_pages() {
+	return array(
+		'rankings'    => array( 'id' => 8227, 'post_type' => 'page', 'post_status' => 'publish', 'url' => 'https://sarzaminaryan.ir/rankings/' ),
+		'bileh-savar' => array( 'id' => 501, 'post_type' => 'city', 'post_status' => 'publish', 'url' => 'https://sarzaminaryan.ir/city/bileh-savar/' ),
+		'torkamanchay' => array( 'id' => 502, 'post_type' => 'city', 'post_status' => 'publish', 'url' => 'https://sarzaminaryan.ir/city/torkamanchay/' ),
+		'tehran'      => array( 'id' => 503, 'post_type' => 'city', 'post_status' => 'publish', 'url' => 'https://sarzaminaryan.ir/city/tehran/' ),
+		'givi'        => array( 'id' => 505, 'post_type' => 'city', 'post_status' => 'draft', 'url' => 'https://sarzaminaryan.ir/city/givi/' ),
+		'ardabil'     => array( 'id' => 601, 'post_type' => 'province', 'post_status' => 'publish', 'url' => 'https://sarzaminaryan.ir/province/ardabil/' ),
 	);
+}
+
+/** One page of the fixture, by slug. */
+function get_page_by_path( $path, $output = OBJECT, $post_type = 'page' ) {
+	$pages = sa_rank_fixture_pages();
 	if ( ! isset( $pages[ $path ] ) || $pages[ $path ]['post_type'] !== $post_type ) {
 		return null;
 	}
 	return (object) $pages[ $path ];
+}
+
+/** Every page of one type and status — how the directory reads the site (v2.50.3). */
+function get_posts( $args = array() ) {
+	$type   = isset( $args['post_type'] ) ? $args['post_type'] : 'post';
+	$status = isset( $args['post_status'] ) ? $args['post_status'] : 'publish';
+	$out    = array();
+	foreach ( sa_rank_fixture_pages() as $slug => $page ) {
+		if ( $page['post_type'] !== $type || $page['post_status'] !== $status ) {
+			continue;
+		}
+		$out[] = (object) array_merge( array( 'post_name' => $slug ), $page );
+	}
+	return $out;
+}
+
+/** A field of a fixture page, by id. */
+function get_post_field( $field, $post_id = 0 ) {
+	foreach ( sa_rank_fixture_pages() as $slug => $page ) {
+		if ( $page['id'] === (int) $post_id ) {
+			return 'post_name' === $field ? $slug : '';
+		}
+	}
+	return '';
 }
 function get_permalink( $post = 0 ) { return isset( $post->url ) ? $post->url : ( 8227 === (int) $post ? 'https://sarzaminaryan.ir/rankings/' : '' ); }
 
@@ -277,9 +320,25 @@ sa_rank_assert( 1 === count( sa_rankings_ranked( 'province', 'population', array
 /* 3 — formatting and rendered blocks ------------------------------------------------ */
 
 sa_rank_assert( '۵۱٬۴۰۴ نفر' === sa_rankings_value_label( 'population', 51404 ), 'population label' );
-sa_rank_assert( '۱۲٫۶٪' === sa_rankings_value_label( 'unemployment_rate', 12.6 ), 'rate label' );
+// v2.50.3 (owner): every figure a ranking block shows is a whole number.
+sa_rank_assert( '۱۳٪' === sa_rankings_value_label( 'unemployment_rate', 12.6 ), 'a rate is rounded to a whole percent (12.6 → ۱۳٪)' );
+sa_rank_assert( '۱۲٪' === sa_rankings_value_label( 'unemployment_rate', 12.4 ) && '۱۳٪' === sa_rankings_value_label( 'unemployment_rate', 12.5 ), 'rounding is to the nearest whole number' );
 sa_rank_assert( '۱۲ درصد' === sa_rankings_value_label( 'urban_share', 12.0, true ), 'whole rates drop the decimal and take the long unit' );
-sa_rank_assert( '۳۱٫۵ سال' === sa_rankings_value_label( 'median_age', 31.5 ), 'median age label' );
+sa_rank_assert( '۳۲ سال' === sa_rankings_value_label( 'median_age', 31.5 ) && '۳۰ سال' === sa_rankings_value_label( 'median_age', 30.4 ), 'median age is rounded to a whole year' );
+sa_rank_assert( '۱۰۳' === sa_rankings_value_label( 'sex_ratio', 102.7 ), 'the sex ratio is rounded too' );
+$sa_decimal_labels = 0;
+foreach ( array( 'province' => $provinces, 'county' => $counties ) as $sa_level => $sa_rows ) {
+	foreach ( $sa_rows as $sa_slug => $sa_row ) {
+		foreach ( array_keys( $indicators ) as $sa_key ) {
+			$sa_label = sa_rankings_value_label( $sa_key, $sa_row[ $sa_key ] );
+			if ( '' === $sa_label || false !== strpos( $sa_label, '٫' ) ) {
+				++$sa_decimal_labels;
+			}
+		}
+	}
+}
+sa_rank_assert( 0 === $sa_decimal_labels, 'no label of any province or county carries a decimal separator (' . $sa_decimal_labels . ' do)' );
+sa_rank_assert( false === strpos( sa_rankings_plain( 'median_age', $national['median_age'] ), '٫' ), 'the plain reading of the median age has no decimal either' );
 sa_rank_assert( 'رتبهٔ ۳۱۱ از ۴۲۹' === sa_rankings_ordinal( 311, 429 ), 'ordinal label' );
 sa_rank_assert( 100.0 === sa_rankings_share( 1, 429 ) && 0.0 === sa_rankings_share( 429, 429 ), 'share runs from 100 (first) to 0 (last)' );
 sa_rank_assert( 'bileh-savar' === sa_rankings_clean_slug( ' Bileh-Savar ' ) && '' === sa_rankings_clean_slug( '../..' ) && 'etc' === sa_rankings_clean_slug( '../etc' ), 'slug cleaning strips everything but lowercase letters, digits and dashes' );
@@ -320,7 +379,15 @@ sa_rank_assert( false !== strpos( $sa_table, '<table' ) && false !== strpos( $sa
 sa_rank_assert( 11 === substr_count( $sa_table, '<tr>' ), 'page 2 holds 10 rows' );
 sa_rank_assert( false !== strpos( $sa_table, 'rank_page=3' ) && false !== strpos( $sa_table, 'aria-current="page"' ), 'pager links the next page and marks the current one' );
 sa_rank_assert( false !== strpos( $sa_table, 'نمایش ۱۱ تا ۲۰ از ۴۲۹ شهرستان' ), 'summary line' );
-sa_rank_assert( false !== strpos( $sa_table, 'رقم کشوری' ) && false !== strpos( $sa_table, '۱۲٫۶٪' ), 'national figure in the summary strip' );
+sa_rank_assert( false !== strpos( $sa_table, 'رقم کشوری' ) && false !== strpos( $sa_table, '۱۳٪' ) && false === strpos( $sa_table, '۱۲٫۶٪' ), 'national figure in the summary strip, rounded' );
+$sa_dep       = sa_rankings_indicator( 'dependency_ratio' );
+$sa_dep_table = sa_rankings_table_html( array( 'level' => 'county', 'indicator' => 'dependency_ratio', 'per_page' => 5, 'base_url' => 'https://sarzaminaryan.ir/rankings/' ) );
+sa_rank_assert(
+	false !== strpos( $sa_dep_table, '>' . $sa_dep['label'] . ' (' . $sa_dep['unit_long'] . ')<' )
+		&& false !== strpos( $sa_table, '>نرخ بیکاری (٪)<' )
+		&& false !== strpos( sa_rank_file( 'assets/css/rankings.css' ), 'thead th.sa-rank__col-value' ),
+	'the value column header names the unit, and its cell is allowed to wrap'
+);
 sa_rank_assert( false === strpos( $sa_table, 'sa-rank__col-rank">رتبه در استان' ), 'no in-province column without a province filter' );
 $sa_filtered = sa_rankings_table_html( array( 'level' => 'county', 'indicator' => 'population', 'province' => 'ardabil', 'base_url' => 'https://sarzaminaryan.ir/rankings/' ) );
 sa_rank_assert( false !== strpos( $sa_filtered, 'رتبه در استان' ) && 11 === substr_count( $sa_filtered, '<tr>' ), 'province filter adds the in-province column and keeps 10 counties' );
@@ -491,21 +558,105 @@ $sa_args = sa_rankings_request_args();
 sa_rank_assert( 1 === $sa_args['page'], 'the WordPress `p` query var (a post id) is never read as a page number' );
 $_GET = array();
 
+/* 3c — competition, directory, page-top strip (v2.50.3) --------------------------- */
+
+// The site is read once per level; a draft page is never linked.
+$sa_city_map = sa_rankings_entity_map( 'county' );
+$sa_prov_map = sa_rankings_entity_map( 'province' );
+sa_rank_assert(
+	array( 'bileh-savar', 'torkamanchay', 'tehran' ) === array_keys( $sa_city_map ) && array( 'ardabil' ) === array_keys( $sa_prov_map ),
+	'the page map holds the published pages of the level only'
+);
+sa_rank_assert( 'https://sarzaminaryan.ir/city/tehran/' === sa_rankings_entity_url( 'tehran-city', 'county' ), 'a page slug that drops the `-city` suffix is found' );
+sa_rank_assert( '' === sa_rankings_entity_url( 'givi', 'county' ) && '' === sa_rankings_entity_url( 'nope', 'province' ) && '' === sa_rankings_entity_url( '', 'county' ), 'a draft page, an unknown slug and an empty slug have no link' );
+sa_rank_assert( 'tehran-city' === sa_rankings_dataset_slug( 'county', 'tehran' ) && 'tehran-city' === sa_rankings_dataset_slug( 'county', 'tehran-city' ), 'a page slug resolves to the dataset slug' );
+sa_rank_assert( 'torkamanchay' === sa_rankings_dataset_slug( 'county', 'torkamanchay' ) && '' === sa_rankings_dataset_slug( 'county', 'nope' ) && '' === sa_rankings_dataset_slug( 'province', 'bileh-savar' ), 'a county without a census row resolves; an unknown or misplaced slug does not' );
+
+$_GET    = array( 'c1' => 'بیله سوار', 'c2' => 'تهران', 'c3' => 'بیله‌سوار', 'cdir' => 'asc' );
+$sa_args = sa_rankings_request_args();
+sa_rank_assert( array( 'bileh-savar', 'tehran-city' ) === $sa_args['compare'] && array( 'بیله سوار', 'تهران', 'بیله‌سوار' ) === $sa_args['compare_query'], 'two or three typed names become the comparison, a repeated county once' );
+sa_rank_assert( 'asc' === $sa_args['compare_dir'], 'the comparison direction passes through' );
+$sa_compare = sa_rankings_compare_html( $sa_args, 'https://sarzaminaryan.ir/rankings/' );
+sa_rank_assert( false !== strpos( $sa_compare, 'id="sa-rank-compare"' ) && 1 === substr_count( $sa_compare, '<form' ), 'the competition block is one form' );
+sa_rank_assert(
+	1 === substr_count( $sa_compare, 'name="c1"' ) && 1 === substr_count( $sa_compare, 'name="c2"' ) && 1 === substr_count( $sa_compare, 'name="c3"' ) && 3 === substr_count( $sa_compare, 'data-sa-rank-compare' ),
+	'it has three county fields, each marked for the live list'
+);
+preg_match( '/<datalist.*?<\\/datalist>/s', $sa_compare, $sa_cmp_list );
+sa_rank_assert( 483 === substr_count( $sa_cmp_list[0], '<option value="' ), 'the live list offers all 483 counties' );
+sa_rank_assert( false !== strpos( $sa_compare, 'value="بیله‌سوار"' ) && false !== strpos( $sa_compare, 'value="تهران"' ), 'a resolved field shows the county name' );
+sa_rank_assert( false !== strpos( substr( $sa_compare, (int) strpos( $sa_compare, 'name="c3"' ), 500 ), 'این شهرستان در ستون دیگری هم انتخاب شده است.' ), 'the same county twice is reported' );
+sa_rank_assert( 16 === substr_count( $sa_compare, '<tr>' ) && 15 === substr_count( $sa_compare, '<th scope="row">' ), 'the comparison table has a header, 14 indicators and a footer' );
+sa_rank_assert( false !== strpos( $sa_compare, '<tr><th scope="row">جمعیت</th><td class="is-top" data-label="بیله‌سوار">' ), 'ascending: the smaller county leads the population row' );
+$sa_bileh_asc  = sa_rankings_rank( 'county', 'bileh-savar', 'population', 'asc' );
+$sa_tehran_asc = sa_rankings_rank( 'county', 'tehran-city', 'population', 'asc' );
+sa_rank_assert(
+	119 === $sa_bileh_asc['rank'] && 429 === $sa_tehran_asc['rank']
+		&& false !== strpos( $sa_compare, sa_rankings_ordinal( $sa_bileh_asc['rank'], 429 ) )
+		&& false !== strpos( $sa_compare, sa_rankings_ordinal( $sa_tehran_asc['rank'], 429 ) )
+		&& false !== strpos( $sa_compare, 'استان تهران' ),
+	'each cell carries the value and the rank in the chosen direction'
+);
+sa_rank_assert( substr_count( $sa_compare, 'class="is-top" data-label=' ) >= 15, 'every indicator marks the leading county, and the footer marks the overall lead' );
+sa_rank_assert( false !== strpos( $sa_compare, 'رتبهٔ ۱ یعنی کمترین مقدار.' ), 'the note explains the direction' );
+
+$sa_compare_desc = sa_rankings_compare_table_html( array( 'bileh-savar', 'tehran-city' ), 'desc' );
+sa_rank_assert( false !== strpos( $sa_compare_desc, '<tr><th scope="row">جمعیت</th><td data-label="بیله‌سوار">' ) && false !== strpos( $sa_compare_desc, '<td class="is-top" data-label="تهران">' ), 'descending: the larger county leads the population row' );
+sa_rank_assert( false !== strpos( $sa_compare_desc, 'رتبهٔ ۳۱۱ از ۴۲۹' ) && false !== strpos( $sa_compare_desc, 'رتبهٔ ۱ از ۴۲۹' ) && false !== strpos( $sa_compare_desc, 'رتبهٔ ۱ یعنی بیشترین مقدار.' ), 'descending: the national ranks and the note' );
+sa_rank_assert( '' === sa_rankings_compare_table_html( array( 'bileh-savar' ) ) && '' === sa_rankings_compare_table_html( array( 'bileh-savar', 'bileh-savar' ) ) && '' === sa_rankings_compare_table_html( array( 'bileh-savar', 'nope' ) ), 'a comparison needs two different known counties' );
+$sa_compare_missing = sa_rankings_compare_table_html( array( 'bileh-savar', 'torkamanchay' ) );
+sa_rank_assert( 14 === substr_count( $sa_compare_missing, 'sa-rank__cmp-empty' ) && false !== strpos( $sa_compare_missing, 'برای ترکمانچای ردیفی در' ), 'a county without a census row is compared as «no data» and explained' );
+$sa_compare_hint = sa_rankings_compare_html( array() );
+sa_rank_assert( false !== strpos( $sa_compare_hint, 'برای دیدن جدول، دست‌کم دو شهرستان را انتخاب کنید.' ) && false === strpos( $sa_compare_hint, '<table' ), 'an empty comparison invites the visitor to pick two counties' );
+$_GET            = array( 'c1' => '"><script>alert(1)</script>', 'c2' => 'تهران' );
+$sa_compare_xss  = sa_rankings_compare_html( sa_rankings_request_args(), 'https://sarzaminaryan.ir/rankings/' );
+sa_rank_assert( false === strpos( $sa_compare_xss, '<script>' ) && false !== strpos( $sa_compare_xss, 'شهرستانی با این نام پیدا نشد.' ), 'an unknown name in a competition field is reported and escaped' );
+$_GET = array();
+
+$sa_dir = sa_rankings_directory_html();
+sa_rank_assert( false !== strpos( $sa_dir, 'رتبهٔ همهٔ ۳۱ استان و ۴۸۳ شهرستان ایران' ), 'the directory heading counts the provinces and the counties' );
+sa_rank_assert( 31 === substr_count( $sa_dir, 'sa-rank__dir-prov"' ) && 483 === substr_count( $sa_dir, '<li' ), 'the directory lists all 31 provinces and all 483 counties' );
+sa_rank_assert(
+	false !== strpos( $sa_dir, '<h3 class="sa-rank__dir-name"><a href="https://sarzaminaryan.ir/province/ardabil/">استان اردبیل</a></h3>' )
+		&& false !== strpos( $sa_dir, '<li><a href="https://sarzaminaryan.ir/city/bileh-savar/">بیله‌سوار</a></li>' )
+		&& false !== strpos( $sa_dir, '<li><a href="https://sarzaminaryan.ir/city/tehran/">تهران</a></li>' ),
+	'a published province and county link to their own pages'
+);
+sa_rank_assert(
+	false !== strpos( $sa_dir, '<li><a href="https://sarzaminaryan.ir/rankings/?county=givi#sa-rank-panel">کوثر</a></li>' )
+		&& false === strpos( $sa_dir, 'https://sarzaminaryan.ir/city/givi/' ),
+	'a county without a page links to its ranks, never to a missing or draft page'
+);
+sa_rank_assert( 31 === substr_count( $sa_dir, 'sa-rank__dir-meta' ), 'every province shows its population rank' );
+
+$sa_strip = sa_rankings_strip_html( 'county', 501 );
+sa_rank_assert( false !== strpos( $sa_strip, 'href="#ranking-section"' ) && false !== strpos( $sa_strip, 'جمعیت: <b>رتبهٔ ۳۱۱ از ۴۲۹</b>' ) && 4 === substr_count( $sa_strip, 'sa-rank-strip__chip' ), 'the strip of a county shows its four headline ranks' );
+sa_rank_assert( false !== strpos( sa_rankings_strip_html( 'county', 503 ), 'جمعیت: <b>رتبهٔ ۱ از ۴۲۹</b>' ), 'the strip resolves a page slug that is not the dataset slug' );
+sa_rank_assert( false !== strpos( sa_rankings_strip_html( 'county', 502 ), 'بدون دادهٔ سرشماری عمومی نفوس و مسکن ۱۳۹۵' ), 'a county without a census row says so in the strip' );
+sa_rank_assert( '' === sa_rankings_strip_html( 'county', 999 ) && '' === sa_rankings_strip_html( 'county', 0 ) && '' === sa_rankings_strip_html( 'province', 501 ), 'no strip for an unknown place or the wrong level' );
+sa_rank_assert( false !== strpos( sa_rankings_strip_html( 'province', 601 ), 'جمعیت: <b>رتبهٔ ۲۲ از ۳۱</b>' ), 'the strip of a province shows its ranks' );
+sa_rank_assert( sa_rankings_county_has_data( 501 ) && sa_rankings_county_has_data( 503 ) && ! sa_rankings_county_has_data( 502 ) && ! sa_rankings_county_has_data( 999 ), 'the jump-bar link shows for a ranked county only' );
+ob_start();
+sa_rankings_county_section( 503 );
+$sa_section = (string) ob_get_clean();
+sa_rank_assert( false !== strpos( $sa_section, 'id="ranking-section"' ) && false !== strpos( $sa_section, 'جایگاه تهران در میان ۴۲۹ شهرستان ایران' ), 'the county card renders from the page slug when the post meta names no county' );
+
 $sa_method = sa_rankings_methodology_html();
 sa_rank_assert( false !== strpos( $sa_method, 'تعریف شاخص‌ها و روش محاسبه' ) && 14 === substr_count( $sa_method, '<dt>' ), 'methodology defines all 14 indicators' );
+sa_rank_assert( false !== strpos( $sa_method, 'به نزدیک‌ترین عدد صحیح گرد شده‌اند' ), 'the methodology says the figures are rounded' );
 sa_rank_assert( false !== strpos( $sa_method, 'sa-rank__source' ), 'methodology carries the source line' );
 sa_rank_assert( 14 === substr_count( $sa_method, 'sa-rank__def-example' ) && false !== strpos( $sa_method, 'مثال' ), 'every indicator definition comes with an example' );
 sa_rank_assert( false !== strpos( $sa_method, 'به ازای هر ۱۰۰ زن، حدود ۱۰۳ مرد' ) && false !== strpos( $sa_method, 'پرجمعیت‌ترین شهرستان' ), 'the examples read in plain words' );
 
 // No inline attribution (rule 14) in the source files or in what they render.
 $sa_banned = array( 'به گفته', 'به گزارش', 'به نقل از', 'به روایت', 'خبرگزاری', 'طبق گزارش', 'بر اساس گزارش', 'در گزارش', 'همان منبع', 'همین منبع', 'معرفی سایت' );
-foreach ( array( 'inc/rankings.php', 'template-rankings.php', 'data/rankings.php', sa_rank_file( 'assets/js/rankings.js' ), $gadget, $sa_province_gadget, $sa_table, $sa_method, $sa_panel_table, $sa_ambiguous, $sa_xss2 ) as $sa_text ) {
+foreach ( array( 'inc/rankings.php', 'template-rankings.php', 'data/rankings.php', sa_rank_file( 'assets/js/rankings.js' ), $gadget, $sa_province_gadget, $sa_table, $sa_method, $sa_panel_table, $sa_ambiguous, $sa_xss2, $sa_compare, $sa_compare_desc, $sa_compare_missing, $sa_compare_xss, $sa_dir, $sa_strip ) as $sa_text ) {
 	foreach ( $sa_banned as $sa_phrase ) {
 		sa_rank_assert( false === strpos( $sa_text, $sa_phrase ), "no «{$sa_phrase}» in the rankings" );
 	}
 }
 
-foreach ( array( 'gadget' => $gadget, 'province gadget' => $sa_province_gadget, 'empty card' => $sa_missing, 'table' => $sa_table, 'ascending table' => $sa_asc_table, 'filtered table' => $sa_filtered, 'search with no match' => $sa_xss, 'methodology' => $sa_method, 'picker table' => $sa_finder_table, 'county ranks' => $sa_panel_table, 'county without a row' => $sa_missing_panel, 'suggestions' => $sa_ambiguous, 'unknown name' => $sa_xss2 ) as $sa_label => $sa_html ) {
+foreach ( array( 'gadget' => $gadget, 'province gadget' => $sa_province_gadget, 'empty card' => $sa_missing, 'table' => $sa_table, 'ascending table' => $sa_asc_table, 'filtered table' => $sa_filtered, 'search with no match' => $sa_xss, 'methodology' => $sa_method, 'picker table' => $sa_finder_table, 'county ranks' => $sa_panel_table, 'county without a row' => $sa_missing_panel, 'suggestions' => $sa_ambiguous, 'unknown name' => $sa_xss2, 'comparison' => $sa_compare, 'comparison, descending' => $sa_compare_desc, 'comparison with a county without a row' => $sa_compare_missing, 'comparison with an unknown name' => $sa_compare_xss, 'directory' => $sa_dir, 'strip' => $sa_strip ) as $sa_label => $sa_html ) {
 	$sa_unbalanced = sa_rank_tag_balance( $sa_html );
 	sa_rank_assert( '' === $sa_unbalanced, "{$sa_label}: markup is balanced" . ( $sa_unbalanced ? ' (' . $sa_unbalanced . ')' : '' ) );
 }
@@ -585,6 +736,20 @@ sa_rank_assert( false !== strpos( $sa_css, '.sa-rank__banner' ) && false !== str
 sa_rank_assert( false !== strpos( $sa_css, '.sa-rank__finder' ) && false !== strpos( $sa_css, '.sa-rank__panel' ) && false !== strpos( $sa_css, '.sa-rank__dl-plain' ), 'rankings.css styles the pickers, the ranks panel and the plain readings' );
 $sa_js = sa_rank_file( 'assets/js/rankings.js' );
 sa_rank_assert( false !== strpos( $sa_js, 'sa-rank__finder-form' ) && false !== strpos( $sa_js, 'requestSubmit' ) && false === strpos( $sa_js, 'http' ), 'rankings.js submits a picker on choice and loads nothing external' );
+sa_rank_assert( false !== strpos( $sa_js, 'data-sa-rank-compare' ) && false !== strpos( $sa_js, 'sa-rank__cmp-suggest' ), 'rankings.js drives the live list under the competition fields' );
+sa_rank_assert( false !== strpos( $sa_template, 'sa_rankings_compare_html' ) && false !== strpos( $sa_template, 'sa_rankings_directory_html' ) && false !== strpos( $sa_template, "'jump' => true" ), 'the template prints the competition and the directory after the table, with the section links' );
+sa_rank_assert(
+	false !== strpos( $sa_city, "sa_rankings_strip_html( 'county', \$sa_id )" ) && false !== strpos( $sa_prov_tpl, "sa_rankings_strip_html( 'province', \$sa_id )" )
+		&& strpos( $sa_city, 'id="county-title"' ) < strpos( $sa_city, 'sa_rankings_strip_html(' )
+		&& strpos( $sa_prov_tpl, 'id="province-title"' ) < strpos( $sa_prov_tpl, 'sa_rankings_strip_html(' ),
+	'both templates print the rank summary right under the title'
+);
+sa_rank_assert( false !== strpos( $sa_css, '.sa-rank__cmp' ) && false !== strpos( $sa_css, '.sa-rank__dir' ) && false !== strpos( $sa_css, '.sa-rank-strip' ) && false !== strpos( $sa_css, '.sa-rank__jump' ), 'rankings.css styles the competition, the directory, the strip and the section links' );
+preg_match_all( '/font-size: ([0-9.]+)rem/', $sa_css, $sa_sizes );
+sa_rank_assert( max( array_map( 'floatval', $sa_sizes[1] ) ) <= 1.5, 'no ranking font is larger than 1.5rem (' . max( array_map( 'floatval', $sa_sizes[1] ) ) . 'rem)' );
+$sa_design = sa_rank_file( 'inc/design-2026.php' );
+sa_rank_assert( false !== strpos( $sa_design, 'function sa_2026_rankings_item(' ) && false !== strpos( $sa_design, "add_filter( 'wp_nav_menu_items', 'sa_2026_menu_rankings_item', 20, 2 )" ), 'the navigation entry for the rankings page exists and joins WordPress menus' );
+sa_rank_assert( 4 === substr_count( $sa_design, '= sa_2026_rankings_item(' ), 'the desktop bar, the mobile menu, the footer and WordPress menus all use the entry' );
 sa_rank_assert( false !== strpos( sa_rank_file( 'inc/rankings.php' ), 'wp_register_script(' ) && false !== strpos( sa_rank_file( 'inc/rankings.php' ), 'assets/js/rankings.js' ), 'the picker script is registered with the stylesheet' );
 sa_rank_assert( false === strpos( $sa_template, 'sa-rank-page__lead' ), 'the page template leaves the lead to the ranking header' );
 sa_rank_assert( false === strpos( $sa_css, 'http' ) && false === strpos( $sa_template, 'http' ) && false === strpos( sa_rank_file( 'inc/rankings.php' ), 'cdn.' ), 'no external resource is loaded' );
