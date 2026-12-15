@@ -1,3 +1,9 @@
+## 2.46.2 — بازسازی بخش آموزش کمپینگ: راهنمای تازهٔ «چیدمان اصولی کوله‌پشتی» و پاک‌سازی لحن ۵ راهنما (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- `data/ready-guides.php` از ۶۷ به ۶۸ رکورد رسید: راهنمای `backpack-packing-guide` (شاخهٔ تجهیزات کمپینگ) با سه کارت موضوعی ۷۲۰×۵۴۰ در `assets/img/guides/topic-cards/backpack-packing-guide-{zones,quick-access,weight}.webp` (۲۰۷ کارت یکتا).
+- پاک‌سازی اختلاط لحن «تو/شما» در پنج راهنمای `camping-lighting-guide`، `first-aid-kit-checklist`، `leg-fracture-first-aid`، `unconscious-drowning-cpr` و `wild-boar-encounter` (فیلتر محتوا: ۰ هشدار و ۰ نشانهٔ ماشینی در ۶۸ مقاله).
+- `tests/test-ready-guides.php`: بلوک آزمون پایلوت بازسازی و شمارنده‌های ۶۸/۲۰۷؛ `inc/admin.php`: مقدار پیش‌فرض شمارندهٔ آموزش‌ها ۶۸.
+
 ## 2.46.1 — رفع نشت کدهای CSS در کارت نتایج جست‌وجوی داشبورد، افزودن ۶۷ مهارت سفر به جست‌وجو و بازطراحی سه‌بعدی صفحهٔ جست‌وجو (۱۸ آذر ۱۴۰۵ / ۸ دسامبر ۲۰۲۶)
 
 - **رفع کامل نمایش `:root{ --navy-900:#061B3D; ...` روی کارت برگهٔ داشبورد در نتایج جست‌وجو (`inc/helpers.php`, `inc/activation.php`, `inc/seo.php`, `template-parts/card-entity.php`, `tests/test-dashboard-home.php`):**

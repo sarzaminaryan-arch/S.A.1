@@ -416,18 +416,21 @@ $sa_county_cells = array(
 		'span'  => 'full',
 	),
 	array(
+		'key'   => '11 // MAIN_CITY',
 		'label' => 'مهم‌ترین شهر شهرستان',
 		'value' => $sa_main_city_html,
 		'html'  => true,
 		'span'  => '',
 	),
 	array(
+		'key'   => '12 // LICENSE_PLATE',
 		'label' => 'شماره پلاک خودرو',
 		'value' => trim( (string) $sa_pget( 'plate_code' ) ),
 		'html'  => false,
 		'span'  => '',
 	),
 	array(
+		'key'   => '13 // AREA_CODE',
 		'label' => 'پیش‌شماره تلفن ثابت',
 		'value' => trim( (string) $sa_pget( 'phone_code' ) ),
 		'html'  => false,

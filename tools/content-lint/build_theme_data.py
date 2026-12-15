@@ -44,7 +44,7 @@ BRANCHES: Dict[str, Tuple[str, str, List[str]]] = {
     'camping-gear': ('تجهیزات کمپینگ', 'Camping gear', [
         'camping-essential-checklist', 'essential-camping-equipment', 'how-to-choose-camping-tent', 'sleeping-bag-guide',
         'outdoor-clothing-guide', 'first-aid-kit-checklist', 'outdoor-cooking-equipment', 'camping-lighting-guide',
-        'build-shelter-branches']),
+        'build-shelter-branches', 'backpack-packing-guide']),
     'pro-gear': ('تجهیزات حرفه‌ای', 'Professional gear', [
         'portable-water-filter-review', 'camping-stove-review', 'multi-tool-knife-review', 'gps-navigation-tools',
         'rope-carabiner-guide', 'professional-rescue-kit']),
@@ -76,6 +76,7 @@ BRANCHES: Dict[str, Tuple[str, str, List[str]]] = {
 
 ENGLISH: Dict[str, str] = {
     'camping-essential-checklist': 'Camping Essentials Checklist',
+    'backpack-packing-guide': 'Backpack Packing Guide',
     'essential-camping-equipment': 'Essential Camping Equipment',
     'how-to-choose-camping-tent': 'How to Choose a Camping Tent',
     'sleeping-bag-guide': 'Sleeping Bag Guide',

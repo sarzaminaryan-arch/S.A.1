@@ -244,3 +244,10 @@ is_orphan = not inbound.get(wp_id) and wp_id not in tpl
 
 آزمون رگرسیون: `tools/content-metadata/test_seo_audit.py` (۲۰ بررسی، ALL PASS)
 
+
+## ۲۰۲۶-۱۲-۱۵ | دو مسیر انتشار قالب را قاطی نکن؛ آزمون‌های PHP را محلی بگذران
+
+- قالب زندهٔ سایت `sa-gp-child` (GeneratePress) است و **به‌روزرسان گیت‌هاب ندارد**؛ گام `theme-update` در job های wp-agent برای آن همیشه با `sa_agent_no_updater` می‌ایستد. مسیر درست: `tools/gp-release/build.py` + `delta.py` → دلتا به درایو → نصب دستی مالک از پیشخوان. در job، به‌جای theme-update از `{"cmd":"ping","require_theme":"x.y.z"}` استفاده کن تا پیش از هر نوشتن نسخه بررسی شود.
+- `theme.patch` بستهٔ GP به متن دقیق فایل‌های قالب قدیمی گره خورده است (شمارهٔ نسخه و حتی عدد `67` راهنما در `inc/admin.php`)؛ هر تغییر قالب قدیمی ممکن است `git apply` را بشکند — خطای دقیق را از خروجی build بخوان، نه فقط traceback.
+- آزمون‌های PHP قالب را پیش از push با `node tools/dev/php-wasm-runner.mjs tests/<t>.php` بگذران (نصب غیرماندگار `@php-wasm/node@3.1.54` در `/tmp/phpwasm`). در wasm، `STDERR`/`STDOUT` تعریف نشده‌اند: Fatal «Undefined constant STDERR» یعنی assert شکست خورده و پیام آن را باید از stack trace (`sa_*_assert(false, '...')`) درآورد. سه آزمون قدیمی ناهمخوان با قالب از ۱۳ دسامبر main را قرمز نگه داشته بودند.
+- `gh run view --log-failed` روی این مخزن EOF می‌دهد؛ `wait_run.py <run-id>` نام گام شکست‌خورده را می‌دهد و همان کافی است.
