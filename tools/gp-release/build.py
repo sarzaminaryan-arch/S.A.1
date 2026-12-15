@@ -15,7 +15,7 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 THEMES = ROOT / 'wp-content/themes'
-VERSION = '2.47.3'
+VERSION = '2.47.4'
 
 
 def build(dest):
@@ -26,6 +26,9 @@ def build(dest):
         for name in ('index.php', 'sidebar.php'):
             shutil.copyfile(parent / name, child / name)
         shutil.copytree(parent / 'assets', child / 'assets', dirs_exist_ok=True)
+        # فاز ۴ (2.47.4): فایل‌های خودِ فرزند بر نسخهٔ والد مقدم‌اند (برگهٔ قلم متغیر).
+        for own in ('assets/css/fonts.css',):
+            shutil.copyfile(THEMES / 'sarzaminaryan-child' / own, child / own)
         subprocess.run(['git', 'apply', '--whitespace=nowarn', str(HERE / 'theme.patch')], cwd=child, check=True)
         shutil.copytree(HERE / 'files', child, dirs_exist_ok=True)
         css = child / 'assets/css/gp-access.css'
