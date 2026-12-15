@@ -744,7 +744,7 @@ function sa_guide_related( $post_id ) {
 		array(
 			'post_type'      => $type ? $type : 'post',
 			'post_status'    => 'publish',
-			'posts_per_page' => 3,
+			'posts_per_page' => 8,
 			'orderby'        => 'rand',
 			'post__not_in'   => array( (int) $post_id ),
 			'category__in'   => array_map( 'intval', $cats ),
@@ -755,7 +755,33 @@ function sa_guide_related( $post_id ) {
 	}
 	$cat  = get_category( (int) $cats[0] );
 	$more = $cat && ! is_wp_error( $cat ) ? get_category_link( $cat ) : '';
-	sa_cards_section( $posts, 'آموزش‌های مرتبط', $more, 'related-guides' );
+	/*
+	 * 2.46.3 (owner, 2026-12-15): more items, no image and no excerpt — a soft white 3-D
+	 * tile whose whole surface is the link, a bold title and a small red topic label in the
+	 * corner. Kept compact enough to stay on one or two lines on a phone.
+	 */
+	echo '<section class="sa-section sa-related-guides" id="related-guides">';
+	echo '<div class="sa-section__head"><h2 class="sa-section__title">آموزش‌های مرتبط</h2>';
+	if ( $more ) {
+		echo '<a class="sa-section__more" href="' . esc_url( $more ) . '">مشاهده همه ←</a>';
+	}
+	echo '</div><ul class="sa-related-guides__list">';
+	foreach ( $posts as $p ) {
+		$topic  = '';
+		$p_tags = get_the_tags( $p->ID );
+		if ( $p_tags && ! is_wp_error( $p_tags ) ) {
+			$topic = $p_tags[0]->name;
+		} elseif ( $cat && ! is_wp_error( $cat ) ) {
+			$topic = $cat->name;
+		}
+		echo '<li class="sa-related-guides__item"><a class="sa-related-guides__card" href="' . esc_url( get_permalink( $p ) ) . '">';
+		if ( '' !== $topic ) {
+			echo '<span class="sa-related-guides__topic">' . esc_html( $topic ) . '</span>';
+		}
+		echo '<strong class="sa-related-guides__title">' . esc_html( get_the_title( $p ) ) . '</strong>';
+		echo '</a></li>';
+	}
+	echo '</ul></section>';
 }
 
 /**
