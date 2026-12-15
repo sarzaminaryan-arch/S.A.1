@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.47.1' );
+define( 'SA_CHILD_VERSION', '2.47.2' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
 define( 'SA_MODEL_VERSION', '1.3' );
@@ -221,6 +221,24 @@ function sa_child_m3_assets() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'sa_child_m3_assets', 30 );
+
+/**
+ * فاز ۲ M3 — طرح رنگ روی <html>: "light" (پیش‌فرض)، "auto" (پیروی از سیستم)
+ * یا "dark". توکن‌های تاریک در assets/css/m3.css فقط با این ویژگی فعال می‌شوند؛
+ * برای روشن‌کردن: add_filter( 'sa_m3_color_scheme', fn() => 'auto' );
+ */
+function sa_child_m3_color_scheme() {
+	$scheme = apply_filters( 'sa_m3_color_scheme', 'light' );
+	return in_array( $scheme, array( 'light', 'auto', 'dark' ), true ) ? $scheme : 'light';
+}
+
+function sa_child_m3_language_attributes( $output ) {
+	if ( is_admin() ) {
+		return $output;
+	}
+	return $output . ' data-sa-color-scheme="' . esc_attr( sa_child_m3_color_scheme() ) . '"';
+}
+add_filter( 'language_attributes', 'sa_child_m3_language_attributes', 20 );
 
 
 /**

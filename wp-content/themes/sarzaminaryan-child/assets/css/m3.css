@@ -973,3 +973,257 @@ body .site-main #sa-toc .sa-toc__item--l2 .sa-toc__link {
 		gap: 2px;
 	}
 }
+
+
+/* ==========================================================================
+   ۱۱) فاز ۲ — state layers رسمی M3 (hover 8% / focus 12% / pressed 12%)
+   لایهٔ حالت با شبه‌عنصر روی سطح تعاملی می‌نشیند؛ رنگ آن از رنگ متن همان
+   عنصر (on-*) گرفته می‌شود، پس برای دکمهٔ پر، تونال، چیپ و لینک TOC یکی است.
+   ========================================================================== */
+.sa-btn,
+.sa-section__more,
+.sa-guide-crumb__back,
+.sa-mobile-glass__cta,
+.sa-chip,
+.sa-card,
+.sa-related-guides__card,
+.sa-pagination .page-numbers,
+body .site-main #sa-toc .sa-toc__link {
+	position: relative;
+	isolation: isolate;
+	transition: box-shadow .2s ease, background-color .2s ease;
+}
+
+.sa-btn::after,
+.sa-section__more::after,
+.sa-guide-crumb__back::after,
+.sa-mobile-glass__cta::after,
+.sa-chip::after,
+.sa-card::after,
+.sa-related-guides__card::after,
+.sa-pagination .page-numbers::after,
+body .site-main #sa-toc .sa-toc__link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	background: currentColor;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity .15s ease;
+}
+
+.sa-btn:hover::after,
+.sa-section__more:hover::after,
+.sa-guide-crumb__back:hover::after,
+.sa-mobile-glass__cta:hover::after,
+.sa-chip:hover::after,
+.sa-card:hover::after,
+.sa-related-guides__card:hover::after,
+.sa-pagination .page-numbers:hover::after,
+body .site-main #sa-toc .sa-toc__link:hover::after {
+	opacity: var(--md-sys-state-hover);
+}
+
+.sa-btn:focus-visible::after,
+.sa-section__more:focus-visible::after,
+.sa-guide-crumb__back:focus-visible::after,
+.sa-mobile-glass__cta:focus-visible::after,
+.sa-chip:focus-visible::after,
+.sa-card:focus-within::after,
+.sa-related-guides__card:focus-within::after,
+.sa-pagination .page-numbers:focus-visible::after,
+body .site-main #sa-toc .sa-toc__link:focus-visible::after {
+	opacity: var(--md-sys-state-focus);
+}
+
+.sa-btn:active::after,
+.sa-section__more:active::after,
+.sa-guide-crumb__back:active::after,
+.sa-mobile-glass__cta:active::after,
+.sa-chip:active::after,
+.sa-pagination .page-numbers:active::after,
+body .site-main #sa-toc .sa-toc__link:active::after {
+	opacity: var(--md-sys-state-pressed);
+}
+
+/* لایهٔ حالت جایگزین هک brightness و رنگ‌های hover دستی می‌شود */
+.sa-btn:hover,
+.sa-section__more:hover,
+.sa-guide-crumb__back:hover {
+	filter: none;
+}
+
+.sa-chip:hover,
+body .site-main #sa-toc .sa-toc__link:hover {
+	background-color: transparent;
+}
+
+body .site-main #sa-toc .sa-toc__link:hover {
+	background: none;
+}
+
+@media (hover: none) {
+	/* روی لمس، hover معنی ندارد؛ فقط pressed می‌ماند تا حالت گیر نکند */
+	.sa-btn:hover::after,
+	.sa-section__more:hover::after,
+	.sa-guide-crumb__back:hover::after,
+	.sa-chip:hover::after,
+	.sa-card:hover::after,
+	.sa-related-guides__card:hover::after,
+	body .site-main #sa-toc .sa-toc__link:hover::after {
+		opacity: 0;
+	}
+}
+
+/* ==========================================================================
+   ۱۲) فاز ۲ — حالت تاریک M3 (md.sys.color dark از tools/dev/m3-scheme.json)
+   فعال‌سازی: <html data-sa-color-scheme="auto"> (پیروی از سیستم) یا "dark".
+   این ویژگی را functions.php با فیلتر sa_m3_color_scheme می‌گذارد؛ پیش‌فرض
+   "light" است تا تا پایان ممیزی رنگ‌های ثابت child.css روشن بماند.
+   ========================================================================== */
+html[data-sa-color-scheme="auto"] {
+	color-scheme: light dark;
+}
+
+html[data-sa-color-scheme="dark"] {
+	color-scheme: dark;
+}
+
+html[data-sa-color-scheme="dark"] {
+	--md-sys-color-primary: #a4c9ff;
+	--md-sys-color-on-primary: #00315d;
+	--md-sys-color-primary-container: #004884;
+	--md-sys-color-on-primary-container: #d4e3ff;
+	--md-sys-color-secondary: #bcc7db;
+	--md-sys-color-on-secondary: #263141;
+	--md-sys-color-secondary-container: #3d4758;
+	--md-sys-color-on-secondary-container: #d8e3f8;
+	--md-sys-color-tertiary: #d9bde3;
+	--md-sys-color-on-tertiary: #3d2946;
+	--md-sys-color-tertiary-container: #543f5e;
+	--md-sys-color-on-tertiary-container: #f6d9ff;
+	--md-sys-color-error: #ffb4ab;
+	--md-sys-color-on-error: #690005;
+	--md-sys-color-error-container: #93000a;
+	--md-sys-color-on-error-container: #ffb4ab;
+	--md-sys-color-background: #1a1c1e;
+	--md-sys-color-on-background: #e3e2e6;
+	--md-sys-color-surface: #1a1c1e;
+	--md-sys-color-on-surface: #e3e2e6;
+	--md-sys-color-surface-variant: #43474e;
+	--md-sys-color-on-surface-variant: #c3c6cf;
+	--md-sys-color-outline: #8d9199;
+	--md-sys-color-outline-variant: #43474e;
+	--md-sys-color-inverse-surface: #e3e2e6;
+	--md-sys-color-inverse-on-surface: #2f3033;
+	--md-sys-color-inverse-primary: #1b60a5;
+	--md-sys-color-surface-dim: #121416;
+	--md-sys-color-surface-bright: #38393c;
+	--md-sys-color-surface-container-lowest: #0d0e11;
+	--md-sys-color-surface-container-low: #1a1c1e;
+	--md-sys-color-surface-container: #1e2022;
+	--md-sys-color-surface-container-high: #282a2d;
+	--md-sys-color-surface-container-highest: #333538;
+	--md-custom-color-accent: #ffb4a8;
+	--md-custom-color-on-accent: #690003;
+	--md-custom-color-accent-container: #8e1309;
+	--md-custom-color-on-accent-container: #ffdad4;
+	--md-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, .5), 0 1px 3px 1px rgba(0, 0, 0, .3);
+	--md-sys-elevation-2: 0 1px 2px rgba(0, 0, 0, .5), 0 2px 6px 2px rgba(0, 0, 0, .3);
+	--md-sys-elevation-3: 0 1px 3px rgba(0, 0, 0, .5), 0 4px 8px 3px rgba(0, 0, 0, .3);
+	/* نگاشت متغیرهای قدیمی (RGB سه‌تایی) */
+	--sa-brand: 164 201 255;
+	--sa-brand-dark: 212 227 255;
+	--sa-brand-light: 0 72 132;
+	--sa-brand-soft: 0 72 132;
+	--sa-accent: 255 180 168;
+	--sa-accent-dark: 255 218 212;
+	--sa-accent-soft: 142 19 9;
+	--sa-line: 67 71 78;
+	--sa-surface: 30 32 34;
+	--sa-canvas: 26 28 30;
+	--sa-ink: 227 226 230;
+	--sa-muted: 195 198 207;
+	--sa-sand: 40 42 45;
+}
+
+@media (prefers-color-scheme: dark) {
+	html[data-sa-color-scheme="auto"] {
+	--md-sys-color-primary: #a4c9ff;
+	--md-sys-color-on-primary: #00315d;
+	--md-sys-color-primary-container: #004884;
+	--md-sys-color-on-primary-container: #d4e3ff;
+	--md-sys-color-secondary: #bcc7db;
+	--md-sys-color-on-secondary: #263141;
+	--md-sys-color-secondary-container: #3d4758;
+	--md-sys-color-on-secondary-container: #d8e3f8;
+	--md-sys-color-tertiary: #d9bde3;
+	--md-sys-color-on-tertiary: #3d2946;
+	--md-sys-color-tertiary-container: #543f5e;
+	--md-sys-color-on-tertiary-container: #f6d9ff;
+	--md-sys-color-error: #ffb4ab;
+	--md-sys-color-on-error: #690005;
+	--md-sys-color-error-container: #93000a;
+	--md-sys-color-on-error-container: #ffb4ab;
+	--md-sys-color-background: #1a1c1e;
+	--md-sys-color-on-background: #e3e2e6;
+	--md-sys-color-surface: #1a1c1e;
+	--md-sys-color-on-surface: #e3e2e6;
+	--md-sys-color-surface-variant: #43474e;
+	--md-sys-color-on-surface-variant: #c3c6cf;
+	--md-sys-color-outline: #8d9199;
+	--md-sys-color-outline-variant: #43474e;
+	--md-sys-color-inverse-surface: #e3e2e6;
+	--md-sys-color-inverse-on-surface: #2f3033;
+	--md-sys-color-inverse-primary: #1b60a5;
+	--md-sys-color-surface-dim: #121416;
+	--md-sys-color-surface-bright: #38393c;
+	--md-sys-color-surface-container-lowest: #0d0e11;
+	--md-sys-color-surface-container-low: #1a1c1e;
+	--md-sys-color-surface-container: #1e2022;
+	--md-sys-color-surface-container-high: #282a2d;
+	--md-sys-color-surface-container-highest: #333538;
+	--md-custom-color-accent: #ffb4a8;
+	--md-custom-color-on-accent: #690003;
+	--md-custom-color-accent-container: #8e1309;
+	--md-custom-color-on-accent-container: #ffdad4;
+	--md-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, .5), 0 1px 3px 1px rgba(0, 0, 0, .3);
+	--md-sys-elevation-2: 0 1px 2px rgba(0, 0, 0, .5), 0 2px 6px 2px rgba(0, 0, 0, .3);
+	--md-sys-elevation-3: 0 1px 3px rgba(0, 0, 0, .5), 0 4px 8px 3px rgba(0, 0, 0, .3);
+	/* نگاشت متغیرهای قدیمی (RGB سه‌تایی) */
+	--sa-brand: 164 201 255;
+	--sa-brand-dark: 212 227 255;
+	--sa-brand-light: 0 72 132;
+	--sa-brand-soft: 0 72 132;
+	--sa-accent: 255 180 168;
+	--sa-accent-dark: 255 218 212;
+	--sa-accent-soft: 142 19 9;
+	--sa-line: 67 71 78;
+	--sa-surface: 30 32 34;
+	--sa-canvas: 26 28 30;
+	--sa-ink: 227 226 230;
+	--sa-muted: 195 198 207;
+	--sa-sand: 40 42 45;
+	}
+}
+
+html[data-sa-color-scheme="dark"] img:not([src$=".svg"]),
+html[data-sa-color-scheme="dark"] video {
+	filter: brightness(.9);
+}
+
+@media (prefers-color-scheme: dark) {
+	html[data-sa-color-scheme="auto"] img:not([src$=".svg"]),
+	html[data-sa-color-scheme="auto"] video {
+		filter: brightness(.9);
+	}
+}
+
+/* کارت: لایهٔ حالت روی کل کارت (شامل تصویر) طبق M3؛ بدون گرفتن کلیک */
+.sa-card::after,
+.sa-related-guides__card::after {
+	z-index: 1;
+	color: var(--md-sys-color-on-surface);
+}
