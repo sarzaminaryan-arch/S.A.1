@@ -75,8 +75,8 @@
  	exit;
  }
  
--define( 'SA_CHILD_VERSION', '2.46.1' );
-+define( 'SA_CHILD_VERSION', '2.46.10' );
+-define( 'SA_CHILD_VERSION', '2.46.2' );
++define( 'SA_CHILD_VERSION', '2.46.11' );
  define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
  define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
  define( 'SA_MODEL_VERSION', '1.3' );
@@ -160,7 +160,7 @@
 -	$edu_term     = function_exists( 'sa_education_category' ) ? sa_education_category() : get_term_by( 'slug', $edu_slug, 'category' );
 -	$edu_pub      = ( $edu_term && ! is_wp_error( $edu_term ) ) ? (int) $edu_term->count : 0;
 -	$ready_attr   = function_exists( 'sa_ready_attractions_data' ) ? count( sa_ready_attractions_data() ) : 28;
--	$ready_guides = function_exists( 'sa_ready_guides_data' ) ? count( sa_ready_guides_data() ) : 67;
+-	$ready_guides = function_exists( 'sa_ready_guides_data' ) ? count( sa_ready_guides_data() ) : 68;
 -
 -	echo '<div class="wrap sa-dash"><h1>سرزمین آریان — داشبورد محتوا (۴ بخش اصلی سایت)</h1>';
 -	echo '<p>تقسیم‌بندی اصلی سایت: <strong>۱) استان‌ها</strong> · <strong>۲) شهرستان‌ها</strong> · <strong>۳) دیدنی‌ها</strong> · <strong>۴) آموزش (طبیعت‌گردی و بقا)</strong> (در بخش نوشته‌ها) — قالب فرزند نسخه ' . esc_html( sa_fa_digits( SA_CHILD_VERSION ) ) . ' · حالت دروازه‌ی انتشار: <strong>' . ( 'hard' === sa_gate_mode() ? 'سخت‌گیر (اختیاری)' : 'یادآوری — شرط انتشار فقط تأیید مالک است' ) . '</strong></p>';
@@ -591,11 +591,11 @@
  Author: محمدرضا لک
  Author URI: https://sarzaminaryan.ir
  Description: قالب فرزند «سرزمین آریان» — تمام امکانات پروژه‌ی دانشنامه‌ی سفر ایران در همین قالب پیاده شده و به هیچ افزونه‌ای نیاز ندارد: ۶ نوع محتوای اختصاصی (استان، شهر، جاذبه، مسیر سفر، غذای محلی، سوغات) طبق مدل داده v1.0، طبقه‌بندی‌ها با ۳۱ استان از پیش تعریف‌شده، جعبه‌های اطلاعات و روابط، دروازه‌ی انتشار (Level 7)، سئوی داخلی (عنوان/توضیح/کنونیکال/OG)، JSON-LD برای هر موجودیت، بردکرامب، تاریخ شمسی، اعداد فارسی، سخت‌سازی امنیتی و بهینه‌سازی کارایی. صفحه‌ی اول، هدر، فوتر دو ستونه‌ی مینیمال و همه‌ی قالب‌ها راست‌چین و واکنش‌گرا هستند. سامانهٔ مشارکت مردمی «شهر من» (ورود با کد پیامکی، امتیازدهی ۷ ستاره، فرم مشارکت، پنل نظارت و جدول برترین‌ها) و گالری آلبومی استان‌ها با بهینه‌ساز WebP نیز داخلیِ همین قالب است.
--Version: 2.46.1
+-Version: 2.46.2
 -Update URI: https://github.com/sarzaminaryan-arch/S.A.1
 -Requires at least: 6.4
 -Tested up to: 7.1
-+Version: 2.46.10
++Version: 2.46.11
 +Update URI: false
 +Requires at least: 6.5
  Requires PHP: 7.4
