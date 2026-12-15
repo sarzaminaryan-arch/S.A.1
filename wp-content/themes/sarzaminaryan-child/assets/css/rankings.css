@@ -353,7 +353,7 @@
 
 @media (min-width: 1024px) {
 	.sa-rank__form {
-		grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+		grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
 		align-items: end;
 	}
 }
@@ -614,11 +614,6 @@ a.sa-jump-rank.is-active {
 	margin-block: 1.5rem;
 }
 
-.sa-rank-embed > .sa-rank__lead {
-	max-width: 62ch;
-	margin: 0 0 1rem;
-}
-
 /*
  * A ranking block placed in the content of a page sits inside `.sa-2026-prose`, whose heading
  * and table rules would otherwise restyle it (red-pill or bottom-bordered headings, a border
@@ -810,4 +805,199 @@ body .sa-2026-prose .sa-rank .sa-rank__board-title {
 	.sa-rank__dl-term {
 		grid-column: 1 / -1;
 	}
+}
+
+/* Ranking header, county pickers and the selected county's ranks (v2.50.2) ----- */
+
+/* The ranking header: one navy block, yellow text. Filters and pickers follow it. */
+.sa-rank .sa-rank__banner {
+	margin-block-end: 1.25rem;
+	padding: 1.25rem 1.5rem;
+	border-radius: 1.25rem;
+	background: #0f2b4d;
+	color: #facc15;
+}
+
+@media (min-width: 640px) {
+	.sa-rank .sa-rank__banner {
+		padding: 1.5rem 2rem;
+	}
+}
+
+.sa-rank .sa-rank__banner-kicker {
+	display: block;
+	font-size: 0.75rem;
+	font-weight: 700;
+	color: #fde047;
+}
+
+.sa-rank .sa-rank__banner .sa-rank__title,
+body .sa-2026-prose .sa-rank .sa-rank__banner .sa-rank__title {
+	margin: 0.25rem 0 0;
+	color: #facc15;
+}
+
+.sa-rank .sa-rank__banner-lead,
+body .sa-2026-prose .sa-rank .sa-rank__banner-lead {
+	margin: 0.5rem 0 0;
+	font-size: 0.9rem;
+	line-height: 1.9;
+	color: #fde68a;
+}
+
+/* County pickers ----------------------------------------------------------- */
+
+.sa-rank__finder {
+	display: grid;
+	gap: 0.75rem;
+	margin-block-end: 1.25rem;
+	padding: 1rem;
+	border: 1px solid var(--sa-rank-line);
+	border-radius: 1rem;
+	background: var(--sa-rank-canvas);
+}
+
+@media (min-width: 1024px) {
+	.sa-rank__finder {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem 1.5rem;
+	}
+}
+
+.sa-rank__finder-form {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 0.5rem;
+	align-items: end;
+}
+
+.sa-rank__finder-hint {
+	grid-column: 1 / -1;
+	margin: 0;
+	font-size: 0.72rem;
+	line-height: 1.8;
+	color: var(--sa-rank-muted);
+}
+
+.sa-rank .sa-rank__finder-msg {
+	margin: 0 0 1.25rem;
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--sa-rank-line);
+	border-inline-start: 4px solid var(--sa-rank-accent);
+	border-radius: 0.75rem;
+	background: var(--sa-rank-canvas);
+	font-size: 0.85rem;
+	line-height: 1.9;
+}
+
+.sa-rank .sa-rank__finder-msg p {
+	margin: 0;
+}
+
+.sa-rank .sa-rank__finder-suggestions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sa-rank .sa-rank__finder-suggestions a {
+	display: inline-block;
+	padding: 0.3rem 0.75rem;
+	border: 1px solid var(--sa-rank-line);
+	border-radius: 999px;
+	background: var(--sa-rank-surface);
+	color: var(--sa-rank-brand);
+	font-size: 0.8rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.sa-rank .sa-rank__finder-suggestions a:hover,
+.sa-rank .sa-rank__finder-suggestions a:focus-visible {
+	border-color: var(--sa-rank-brand);
+}
+
+/* The selected county's ranks ----------------------------------------------- */
+
+.sa-rank__panel {
+	margin-block-end: 1.25rem;
+	padding: 1.25rem;
+	border: 2px solid var(--sa-rank-brand);
+	border-radius: 1.25rem;
+	background: var(--sa-rank-surface);
+	scroll-margin-top: 8rem;
+}
+
+.sa-rank__panel-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+	margin-block-end: 1rem;
+}
+
+.sa-rank .sa-rank__panel-title,
+body .sa-2026-prose .sa-rank .sa-rank__panel-title {
+	margin: 0;
+	font-size: 1.1rem;
+	font-weight: 800;
+	line-height: 1.6;
+	color: var(--sa-rank-brand);
+}
+
+.sa-rank .sa-rank__panel-sub {
+	margin: 0.25rem 0 0;
+	font-size: 0.78rem;
+	color: var(--sa-rank-muted);
+}
+
+.sa-rank .sa-rank__panel-clear {
+	font-size: 0.78rem;
+	font-weight: 700;
+	color: var(--sa-rank-accent);
+}
+
+.sa-rank .sa-rank__panel-note {
+	margin: 0;
+	font-size: 0.85rem;
+	line-height: 2;
+}
+
+/* Plain-language readings --------------------------------------------------- */
+
+.sa-rank__dl-plain {
+	grid-column: 1 / -1;
+	margin: 0;
+	font-size: 0.74rem;
+	line-height: 1.9;
+	color: var(--sa-rank-muted);
+}
+
+.sa-rank__method-intro {
+	margin: 0.5rem 0 0;
+	font-size: 0.82rem;
+	line-height: 2;
+	color: var(--sa-rank-muted);
+}
+
+.sa-rank__def dd.sa-rank__def-example {
+	margin: 0.5rem 0 0;
+	padding: 0.5rem 0.75rem;
+	border-inline-start: 3px solid var(--sa-rank-brand);
+	border-radius: 0.5rem;
+	background: var(--sa-rank-surface);
+	color: var(--sa-rank-ink);
+}
+
+.sa-rank__def-example strong {
+	color: var(--sa-rank-brand);
+}
+
+/* A row reached by an indicator link lands below the sticky header. */
+.sa-rank .sa-rank__scroll .sa-rank__table tr {
+	scroll-margin-top: 8rem;
 }

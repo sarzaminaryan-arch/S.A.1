@@ -431,6 +431,228 @@ function sa_rankings_value_label( $key, $value, $long = false ) {
 }
 
 /**
+ * «حدود ۶۸ نفر», «کمتر از ۱ نفر» or «هیچ نفر» — the people count of a «per 100» reading.
+ *
+ * @param float $value Count out of 100.
+ * @return string
+ */
+function sa_rankings_people( $value ) {
+	$value = (float) $value;
+	$count = (int) round( $value );
+	if ( $count <= 0 ) {
+		return ( $value > 0 ) ? 'کمتر از ۱ نفر' : 'هیچ نفر';
+	}
+
+	return 'حدود ' . sa_rankings_number( $count ) . ' نفر';
+}
+
+/**
+ * A plain-language reading of one value, for readers who do not read a ratio at a glance.
+ *
+ * Every sentence is arithmetic on the given value (this file stores no number of its own):
+ * a share becomes «out of every 100 people …», a ratio becomes «for every 100 women …».
+ *
+ * @param string    $key   Indicator key.
+ * @param int|float $value Value.
+ * @return string Sentence, or an empty string when the indicator needs none.
+ */
+function sa_rankings_plain( $key, $value ) {
+	if ( ! is_numeric( $value ) ) {
+		return '';
+	}
+	$value = $value + 0;
+
+	switch ( $key ) {
+		case 'urban_share':
+			return sprintf(
+				'یعنی از هر ۱۰۰ نفر جمعیت، %s در شهرها زندگی می‌کنند؛ بقیه (%s) بیرون از شهرها (روستاها و نقاط غیرساکن) هستند.',
+				sa_rankings_people( $value ),
+				sa_rankings_people( 100 - $value )
+			);
+		case 'sex_ratio':
+			$men = $value / ( $value + 100 ) * 100;
+			return sprintf(
+				'یعنی به ازای هر ۱۰۰ زن، حدود %s مرد وجود دارد؛ به بیان دیگر از هر ۱۰۰ نفر جمعیت، %s مرد و %s زن هستند.',
+				sa_rankings_number( round( $value ) ),
+				sa_rankings_people( $men ),
+				sa_rankings_people( 100 - $men )
+			);
+		case 'median_age':
+			return sprintf( 'یعنی نیمی از جمعیت کمتر از %s سال و نیمی بیشتر از آن دارند.', sa_rankings_number( $value, 1 ) );
+		case 'youth_share':
+			return sprintf( 'یعنی از هر ۱۰۰ نفر جمعیت، %s زیر ۱۵ سال هستند.', sa_rankings_people( $value ) );
+		case 'elderly_share':
+			return sprintf( 'یعنی از هر ۱۰۰ نفر جمعیت، %s ۶۵ ساله یا بیشتر هستند.', sa_rankings_people( $value ) );
+		case 'dependency_ratio':
+			return sprintf( 'یعنی به ازای هر ۱۰۰ نفر ۱۵ تا ۶۴ ساله، %s زیر ۱۵ سال یا ۶۵ ساله و بیشتر وجود دارد.', sa_rankings_people( $value ) );
+		case 'unemployment_rate':
+			return sprintf( 'یعنی از هر ۱۰۰ نفرِ فعال ۱۵ ساله و بیشتر (شاغل یا جویای کار)، %s بیکار هستند.', sa_rankings_people( $value ) );
+		case 'male_unemployment_rate':
+			return sprintf( 'یعنی از هر ۱۰۰ مردِ فعال (شاغل یا جویای کار)، %s بیکار هستند.', sa_rankings_people( $value ) );
+		case 'female_unemployment_rate':
+			return sprintf( 'یعنی از هر ۱۰۰ زنِ فعال (شاغل یا جویای کار)، %s بیکار هستند.', sa_rankings_people( $value ) );
+		case 'participation_rate':
+			return sprintf( 'یعنی از هر ۱۰۰ نفرِ ۱۵ ساله و بیشتر، %s شاغل‌اند یا جویای کار (جمعیت فعال).', sa_rankings_people( $value ) );
+		case 'female_participation_rate':
+			return sprintf( 'یعنی از هر ۱۰۰ زنِ ۱۵ ساله و بیشتر، %s شاغل‌اند یا جویای کار.', sa_rankings_people( $value ) );
+		case 'literacy_rate':
+			return sprintf( 'یعنی از هر ۱۰۰ نفرِ ۱۵ ساله و بیشتر، %s سواد خواندن و نوشتن دارند.', sa_rankings_people( $value ) );
+		case 'higher_education_share':
+			return sprintf( 'یعنی از هر ۱۰۰ نفرِ ۱۵ ساله و بیشتر، %s تحصیلات عالی (دانشگاهی) دارند.', sa_rankings_people( $value ) );
+	}
+
+	return '';
+}
+
+/**
+ * A sortable key for a Persian name (alphabetical order, ignoring ZWNJ and spaces).
+ *
+ * @param string $text Name.
+ * @return string
+ */
+function sa_rankings_name_key( $text ) {
+	static $alphabet = 'ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی';
+
+	$key   = '';
+	$chars = preg_split( '//u', sa_rankings_search_key( $text ), -1, PREG_SPLIT_NO_EMPTY );
+	foreach ( (array) $chars as $char ) {
+		$pos  = strpos( $alphabet, $char );
+		$key .= ( false === $pos ) ? 'zz' . $char : str_pad( base_convert( (string) (int) ( $pos / 2 ), 10, 36 ), 2, '0', STR_PAD_LEFT );
+	}
+
+	return $key;
+}
+
+/**
+ * Every county the site knows — with and without a census row — sorted by name.
+ *
+ * @return array[] List of `slug`, `name`, `province`, `province_name`, `ranked`, `key`.
+ */
+function sa_rankings_county_index() {
+	static $index = null;
+
+	if ( null !== $index ) {
+		return $index;
+	}
+
+	$index = array();
+	foreach ( sa_rankings_rows( 'county' ) as $slug => $row ) {
+		$index[] = array( 'slug' => (string) $slug, 'name' => (string) $row['name'], 'province' => (string) $row['province'], 'ranked' => true );
+	}
+	foreach ( sa_rankings_missing_rows() as $slug => $item ) {
+		$index[] = array( 'slug' => (string) $slug, 'name' => (string) $item['name'], 'province' => (string) $item['province'], 'ranked' => false );
+	}
+	foreach ( $index as $i => $item ) {
+		$index[ $i ]['province_name'] = sa_rankings_province_name( $item['province'] );
+		$index[ $i ]['key']           = sa_rankings_name_key( $item['name'] );
+	}
+	usort(
+		$index,
+		static function ( $a, $b ) {
+			return strcmp( $a['key'], $b['key'] );
+		}
+	);
+
+	return $index;
+}
+
+/**
+ * Alternative county names (the census name and the site's name where they differ).
+ *
+ * @return array<string,string> Search key => county slug.
+ */
+function sa_rankings_county_aliases() {
+	static $map = null;
+
+	if ( null !== $map ) {
+		return $map;
+	}
+
+	$map  = array();
+	$data = sa_rankings_data();
+	foreach ( (array) ( isset( $data['aliases'] ) ? $data['aliases'] : array() ) as $alias ) {
+		if ( ! is_array( $alias ) || empty( $alias['slug'] ) || ! sa_rankings_row( 'county', $alias['slug'] ) ) {
+			continue;
+		}
+		foreach ( array( 'census', 'site' ) as $field ) {
+			if ( ! empty( $alias[ $field ] ) ) {
+				$map[ sa_rankings_search_key( $alias[ $field ] ) ] = (string) $alias['slug'];
+			}
+		}
+	}
+
+	return $map;
+}
+
+/**
+ * Resolve what a visitor typed or linked to a county slug.
+ *
+ * Accepts a registry slug, a county name (ZWNJ, spaces and Arabic letter variants are
+ * ignored), the census or site name, or «name — province». A partial name resolves when it
+ * fits exactly one county; otherwise the candidates come back for a suggestion list.
+ *
+ * @param string $text Raw query.
+ * @return array `slug` (empty when unresolved) and `matches` (candidate slugs).
+ */
+function sa_rankings_find_county( $text ) {
+	$text = trim( (string) $text );
+	if ( '' === $text ) {
+		return array( 'slug' => '', 'matches' => array() );
+	}
+
+	$slug    = sa_rankings_clean_slug( $text );
+	$missing = sa_rankings_missing_rows();
+	if ( '' !== $slug && ( sa_rankings_row( 'county', $slug ) || isset( $missing[ $slug ] ) ) ) {
+		return array( 'slug' => $slug, 'matches' => array() );
+	}
+
+	$index = sa_rankings_county_index();
+	$keys  = array();
+	foreach ( $index as $item ) {
+		$keys[ $item['slug'] ] = array( sa_rankings_search_key( $item['name'] ) );
+	}
+	foreach ( sa_rankings_county_aliases() as $alias_key => $alias_slug ) {
+		$keys[ $alias_slug ][] = $alias_key;
+	}
+
+	$parts = preg_split( '/\s*[—–\-:()،,]\s*/u', $text, 2 );
+	$name  = isset( $parts[0] ) ? sa_rankings_search_key( $parts[0] ) : '';
+	$prov  = isset( $parts[1] ) ? sa_rankings_search_key( preg_replace( '/\s*\(.*$/u', '', $parts[1] ) ) : '';
+	if ( '' === $name ) {
+		return array( 'slug' => '', 'matches' => array() );
+	}
+
+	$exact   = array();
+	$partial = array();
+	foreach ( $index as $item ) {
+		if ( '' !== $prov && sa_rankings_search_key( $item['province_name'] ) !== $prov ) {
+			continue;
+		}
+		if ( $keys[ $item['slug'] ][0] === $name ) {
+			$exact[] = $item['slug'];
+			continue;
+		}
+		foreach ( $keys[ $item['slug'] ] as $key ) {
+			if ( $key === $name ) {
+				$exact[] = $item['slug'];
+				break;
+			}
+			if ( false !== strpos( $key, $name ) ) {
+				$partial[] = $item['slug'];
+				break;
+			}
+		}
+	}
+
+	$matches = $exact ? $exact : $partial;
+	if ( 1 === count( $matches ) ) {
+		return array( 'slug' => $matches[0], 'matches' => array() );
+	}
+
+	return array( 'slug' => '', 'matches' => array_slice( array_values( array_unique( $matches ) ), 0, 8 ) );
+}
+
+/**
  * «رتبهٔ ۳۱۲ از ۴۲۹».
  *
  * @param int $rank  Rank.
@@ -609,6 +831,7 @@ function sa_rankings_request_args() {
 	// `rank_page`, not `p`: WordPress reads `p` as a post ID and canonicalises it away.
 	$page      = isset( $get['rank_page'] ) ? (int) $get['rank_page'] : 1;
 	$highlight = isset( $get['county'] ) ? sanitize_text_field( wp_unslash( $get['county'] ) ) : '';
+	$found     = sa_rankings_find_county( $highlight );
 
 	return array(
 		'level'     => ( 'province' === $level ) ? 'province' : 'county',
@@ -617,7 +840,11 @@ function sa_rankings_request_args() {
 		'search'    => $search,
 		'direction' => ( 'asc' === $direction ) ? 'asc' : 'desc',
 		'page'      => max( 1, $page ),
-		'highlight' => sa_rankings_clean_slug( $highlight ),
+		'highlight' => $found['slug'],
+		'query'     => $highlight,
+		'matches'   => $found['matches'],
+		// Without an explicit `rank_page`, the table opens on the page that holds the county.
+		'auto_page' => ! isset( $get['rank_page'] ),
 	);
 }
 
@@ -703,16 +930,18 @@ function sa_rankings_tiles_html( $level, $slug, array $row ) {
  * @param string $level `county` or `province`.
  * @param string $slug  Registry slug.
  * @param array  $row   Dataset row.
+ * @param bool   $open  Render the list expanded.
+ * @param bool   $plain Add a plain-language reading under every ratio.
  * @return string
  */
-function sa_rankings_detail_html( $level, $slug, array $row ) {
+function sa_rankings_detail_html( $level, $slug, array $row, $open = false, $plain = false ) {
 	$indicators = sa_rankings_indicators();
 	if ( ! $indicators ) {
 		return '';
 	}
 
 	$base = sa_rankings_page_url();
-	$out  = '<details class="sa-rank__more">';
+	$out  = '<details class="sa-rank__more"' . ( $open ? ' open' : '' ) . '>';
 	$out .= '<summary class="sa-rank__more-summary">' . esc_html( sprintf( 'رتبه در همهٔ %s شاخص', sa_rankings_number( count( $indicators ) ) ) ) . '</summary>';
 	$out .= '<dl class="sa-rank__dl">';
 
@@ -752,7 +981,14 @@ function sa_rankings_detail_html( $level, $slug, array $row ) {
 				$out .= esc_html( 'رتبهٔ ' . sa_rankings_number( $in_province['rank'] ) . ' از ' . sa_rankings_number( $in_province['total'] ) . ' در استان' );
 			}
 		}
-		$out .= '</dd></div>';
+		$out .= '</dd>';
+		if ( $plain ) {
+			$reading = sa_rankings_plain( $key, $row[ $key ] );
+			if ( '' !== $reading ) {
+				$out .= '<dd class="sa-rank__dl-plain">' . esc_html( $reading ) . '</dd>';
+			}
+		}
+		$out .= '</div>';
 	}
 
 	return $out . '</dl></details>';
@@ -862,10 +1098,10 @@ function sa_rankings_gadget_html( $args = array() ) {
 		$out .= sa_rankings_province_board_html( $slug );
 	}
 
-	$full = sa_rankings_page_url();
+	$full = sa_rankings_page_url( ( 'province' === $level ) ? array() : array( 'county' => $slug ) );
 	if ( '' !== $full ) {
 		$label = ( 'province' === $level ) ? 'جدول کامل رتبه‌بندی استان‌ها' : 'جدول کامل رتبه‌بندی شهرستان‌ها';
-		$out  .= '<p class="sa-rank__link"><a href="' . esc_url( $full ) . '">' . esc_html( $label ) . '</a></p>';
+		$out  .= '<p class="sa-rank__link"><a href="' . esc_url( $full . ( 'province' === $level ? '' : '#sa-rank-panel' ) ) . '">' . esc_html( $label ) . '</a></p>';
 	}
 
 	$out .= sa_rankings_source_html();
@@ -986,10 +1222,173 @@ function sa_rankings_province_board_html( $province_slug ) {
  * ---------------------------------------------------------------------- */
 
 /**
+ * The county pickers: a list grouped by province and a live search by name.
+ *
+ * Each picker is its own GET form — the level is always `county` and the province filter is
+ * dropped so the chosen county's row is in the table — so the block works without JavaScript.
+ * `assets/js/rankings.js` only submits a picker as soon as a county is chosen.
+ *
+ * @param string $base      Rankings page URL.
+ * @param string $indicator Current indicator key.
+ * @param string $direction Current direction.
+ * @param string $highlight Selected county slug.
+ * @param string $typed     Raw text typed into the search box.
+ * @return string
+ */
+function sa_rankings_finder_html( $base, $indicator, $direction, $highlight = '', $typed = '' ) {
+	$index = sa_rankings_county_index();
+	$value = $typed;
+	foreach ( $index as $item ) {
+		if ( $item['slug'] === $highlight ) {
+			$value = $item['name'];
+			break;
+		}
+	}
+
+	$id     = sa_rankings_instance_id();
+	$action = $base . '#sa-rank-panel';
+	$hidden = '<input type="hidden" name="level" value="county">';
+	if ( 'population' !== $indicator ) {
+		$hidden .= '<input type="hidden" name="indicator" value="' . esc_attr( $indicator ) . '">';
+	}
+	if ( 'asc' === $direction ) {
+		$hidden .= '<input type="hidden" name="dir" value="asc">';
+	}
+
+	$out = '<div class="sa-rank__finder">';
+
+	$out .= '<form class="sa-rank__finder-form" method="get" action="' . esc_url( $action ) . '">' . $hidden;
+	$out .= '<div class="sa-rank__field"><label for="sa-rank-county-select-' . esc_attr( $id ) . '">انتخاب شهرستان از فهرست</label>';
+	$out .= '<select id="sa-rank-county-select-' . esc_attr( $id ) . '" name="county" data-sa-rank-county-select>';
+	$out .= '<option value="">— یک شهرستان انتخاب کنید —</option>';
+	foreach ( sa_rankings_rows( 'province' ) as $province_slug => $province_row ) {
+		$options = '';
+		foreach ( $index as $item ) {
+			if ( $item['province'] !== $province_slug ) {
+				continue;
+			}
+			$options .= '<option value="' . esc_attr( $item['slug'] ) . '"' . ( $item['slug'] === $highlight ? ' selected="selected"' : '' ) . '>'
+				. esc_html( $item['name'] . ( $item['ranked'] ? '' : ' (بدون دادهٔ سرشماری)' ) ) . '</option>';
+		}
+		if ( '' !== $options ) {
+			$out .= '<optgroup label="' . esc_attr( $province_row['name'] ) . '">' . $options . '</optgroup>';
+		}
+	}
+	$out .= '</select></div>';
+	$out .= '<button type="submit" class="sa-rank__submit">نمایش رتبه‌ها</button>';
+	$out .= '</form>';
+
+	$out .= '<form class="sa-rank__finder-form" method="get" action="' . esc_url( $action ) . '">' . $hidden;
+	$out .= '<div class="sa-rank__field"><label for="sa-rank-county-search-' . esc_attr( $id ) . '">یا نام شهرستان را بنویسید</label>';
+	$out .= '<input type="search" id="sa-rank-county-search-' . esc_attr( $id ) . '" name="county" value="' . esc_attr( $value ) . '" list="sa-rank-county-list-' . esc_attr( $id ) . '" placeholder="مثلاً: بیله‌سوار" autocomplete="off" data-sa-rank-county-search>';
+	$out .= '<datalist id="sa-rank-county-list-' . esc_attr( $id ) . '">';
+	foreach ( $index as $item ) {
+		$out .= '<option value="' . esc_attr( $item['name'] ) . '" label="' . esc_attr( $item['province_name'] ) . '"></option>';
+	}
+	$out .= '</datalist></div>';
+	$out .= '<button type="submit" class="sa-rank__submit">جست‌وجو</button>';
+	$out .= '</form>';
+
+	$out .= '<p class="sa-rank__finder-hint">با انتخاب شهرستان، رتبه‌های آن در همهٔ شاخص‌ها بالای جدول می‌آید و ردیف آن در جدول مشخص می‌شود.</p>';
+	$out .= '</div>';
+
+	return $out;
+}
+
+/**
+ * What the pickers say when the typed name is ambiguous or unknown.
+ *
+ * @param string   $base    Rankings page URL.
+ * @param string   $typed   Raw text typed into the search box.
+ * @param string[] $matches Candidate slugs.
+ * @return string
+ */
+function sa_rankings_finder_message_html( $base, $typed, $matches ) {
+	$missing = sa_rankings_missing_rows();
+
+	if ( $matches ) {
+		$out = '<div class="sa-rank__finder-msg"><p>چند شهرستان با این نام پیدا شد؛ یکی را انتخاب کنید:</p><ul class="sa-rank__finder-suggestions">';
+		foreach ( $matches as $slug ) {
+			$row  = sa_rankings_row( 'county', $slug );
+			$item = $row ? $row : ( isset( $missing[ $slug ] ) ? $missing[ $slug ] : array() );
+			if ( ! $item ) {
+				continue;
+			}
+			$url  = sa_rankings_url( $base, array( 'level' => 'county', 'county' => $slug ) ) . '#sa-rank-panel';
+			$out .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $item['name'] . ' — ' . sa_rankings_province_name( $item['province'] ) ) . '</a></li>';
+		}
+
+		return $out . '</ul></div>';
+	}
+
+	if ( '' !== $typed ) {
+		return '<p class="sa-rank__finder-msg">شهرستانی با نام «' . esc_html( $typed ) . '» پیدا نشد. نام را کامل‌تر بنویسید یا از فهرست بالا انتخاب کنید.</p>';
+	}
+
+	return '';
+}
+
+/**
+ * The selected county's ranks in every indicator, printed above the league table.
+ *
+ * @param string $slug  County slug.
+ * @param string $clear URL of the same view without the county selection.
+ * @return string
+ */
+function sa_rankings_county_panel_html( $slug, $clear = '' ) {
+	$row     = sa_rankings_row( 'county', $slug );
+	$missing = sa_rankings_missing_rows();
+	if ( ! $row && ! isset( $missing[ $slug ] ) ) {
+		return '';
+	}
+
+	$meta     = sa_rankings_meta();
+	$item     = $row ? $row : $missing[ $slug ];
+	$census   = isset( $meta['census_label'] ) ? $meta['census_label'] : '';
+	$province = sa_rankings_province_name( isset( $item['province'] ) ? $item['province'] : '' );
+
+	$out  = '<section id="sa-rank-panel" class="sa-rank__panel' . ( $row ? '' : ' sa-rank__panel--empty' ) . '" aria-labelledby="sa-rank-panel-title">';
+	$out .= '<header class="sa-rank__panel-head"><div>';
+	$out .= '<h3 id="sa-rank-panel-title" class="sa-rank__panel-title">' . esc_html( 'رتبه‌های شهرستان ' . $item['name'] ) . '</h3>';
+	$out .= '<p class="sa-rank__panel-sub">' . esc_html( sprintf( 'استان %s · %s', $province, $census ) ) . '</p>';
+	$out .= '</div>';
+	if ( '' !== $clear ) {
+		$out .= '<a class="sa-rank__panel-clear" href="' . esc_url( $clear ) . '">حذف این انتخاب</a>';
+	}
+	$out .= '</header>';
+
+	if ( $row ) {
+		$out .= sa_rankings_tiles_html( 'county', $slug, $row );
+		$out .= sa_rankings_detail_html( 'county', $slug, $row, true, true );
+		if ( ! empty( $row['note'] ) ) {
+			$out .= '<p class="sa-rank__note">' . esc_html( (string) $row['note'] ) . '</p>';
+		}
+	} else {
+		$out .= '<p class="sa-rank__panel-note">' . esc_html(
+			sprintf(
+				'برای %s ردیفی در %s وجود ندارد؛ رتبه‌بندی میان %s شهرستانِ آن سرشماری انجام شده است.',
+				$item['name'],
+				$census,
+				sa_rankings_number( count( sa_rankings_rows( 'county' ) ) )
+			)
+		) . '</p>';
+		if ( ! empty( $item['covered_by'] ) ) {
+			$owner = sa_rankings_row( 'county', $item['covered_by'] );
+			if ( $owner && ! empty( $owner['note'] ) ) {
+				$out .= '<p class="sa-rank__note">' . esc_html( (string) $owner['note'] ) . '</p>';
+			}
+		}
+	}
+
+	return $out . '</section>';
+}
+
+/**
  * The filterable league table.
  *
  * @param array $args `level`, `indicator`, `province`, `search`, `direction`, `page`, `per_page`,
- *                    `highlight`, `controls`, `base_url`, `heading`.
+ *                    `highlight`, `query` (raw county text), `matches`, `auto_page`, `controls`,
+ *                    `base_url`, `heading`.
  * @return string
  */
 function sa_rankings_table_html( $args = array() ) {
@@ -1008,6 +1407,9 @@ function sa_rankings_table_html( $args = array() ) {
 			'page'      => 1,
 			'per_page'  => sa_rankings_per_page(),
 			'highlight' => '',
+			'query'     => '',
+			'matches'   => array(),
+			'auto_page' => false,
 			'controls'  => true,
 			'base_url'  => '',
 			'heading'   => '',
@@ -1021,6 +1423,8 @@ function sa_rankings_table_html( $args = array() ) {
 	$province  = ( 'county' === $level && sa_rankings_row( 'province', $args['province'] ) ) ? (string) $args['province'] : '';
 	$search    = trim( (string) $args['search'] );
 	$highlight = sa_rankings_clean_slug( $args['highlight'] );
+	$typed     = trim( (string) $args['query'] );
+	$matches   = (array) $args['matches'];
 	$per_page  = max( 1, min( 200, (int) $args['per_page'] ) );
 	$base      = (string) $args['base_url'];
 	if ( '' === $base && function_exists( 'get_permalink' ) && function_exists( 'get_the_ID' ) ) {
@@ -1032,7 +1436,16 @@ function sa_rankings_table_html( $args = array() ) {
 	$full  = sa_rankings_full_ranking( $level, $indicator, $direction );
 	$total = count( $list );
 	$pages = max( 1, (int) ceil( $total / $per_page ) );
-	$page  = min( max( 1, (int) $args['page'] ), $pages );
+	$page  = max( 1, (int) $args['page'] );
+	if ( ! empty( $args['auto_page'] ) && '' !== $highlight && 'county' === $level ) {
+		foreach ( $list as $i => $item ) {
+			if ( $item['slug'] === $highlight ) {
+				$page = (int) floor( $i / $per_page ) + 1;
+				break;
+			}
+		}
+	}
+	$page  = min( $page, $pages );
 	$slice = array_slice( $list, ( $page - 1 ) * $per_page, $per_page );
 	$unit  = ( 'province' === $level ) ? 'استان' : 'شهرستان';
 
@@ -1045,16 +1458,28 @@ function sa_rankings_table_html( $args = array() ) {
 		'county'    => $highlight,
 	);
 
-	$out = '<div class="sa-rank sa-rank--table">';
+	$meta = sa_rankings_meta();
+	$out  = '<div class="sa-rank sa-rank--table">';
 
 	$heading = (string) $args['heading'];
 	if ( '' === $heading ) {
 		$heading = sprintf( '%s — %s', $def['title'], ( 'province' === $level ) ? 'استان‌ها' : 'شهرستان‌ها' );
 	}
+	$out .= '<header class="sa-rank__banner">';
+	$out .= '<span class="sa-rank__banner-kicker">رتبه‌بندی ملی · ' . esc_html( isset( $meta['census_label'] ) ? $meta['census_label'] : '' ) . '</span>';
 	$out .= '<h2 class="sa-rank__title">' . esc_html( $heading ) . '</h2>';
+	$out .= '<p class="sa-rank__banner-lead">' . esc_html( sa_rankings_page_lead() ) . '</p>';
+	$out .= '</header>';
 
 	if ( $args['controls'] ) {
+		// Filters. A selected county is kept while they change; a row filter stays as a hidden field.
 		$out .= '<form class="sa-rank__form" method="get" action="' . esc_url( $base ) . '">';
+		if ( '' !== $highlight ) {
+			$out .= '<input type="hidden" name="county" value="' . esc_attr( $highlight ) . '">';
+		}
+		if ( '' !== $search ) {
+			$out .= '<input type="hidden" name="q" value="' . esc_attr( $search ) . '">';
+		}
 		$out .= '<div class="sa-rank__field"><label for="sa-rank-level">سطح</label><select id="sa-rank-level" name="level" data-sa-auto-submit>';
 		foreach ( array( 'county' => 'شهرستان‌ها', 'province' => 'استان‌ها' ) as $value => $label ) {
 			$out .= '<option value="' . esc_attr( $value ) . '"' . ( $level === $value ? ' selected="selected"' : '' ) . '>' . esc_html( $label ) . '</option>';
@@ -1088,9 +1513,20 @@ function sa_rankings_table_html( $args = array() ) {
 		$out .= '<option value="asc"' . ( 'asc' === $direction ? ' selected="selected"' : '' ) . '>کمترین</option>';
 		$out .= '</select></div>';
 
-		$out .= '<div class="sa-rank__field sa-rank__field--search"><label for="sa-rank-q">جست‌وجوی نام</label><input type="search" id="sa-rank-q" name="q" value="' . esc_attr( $search ) . '" placeholder="مثلاً: اردبیل"></div>';
 		$out .= '<button type="submit" class="sa-rank__submit">نمایش</button>';
 		$out .= '</form>';
+
+		$out .= sa_rankings_finder_html( $base, $indicator, $direction, $highlight, $typed );
+	}
+
+	if ( '' !== $highlight ) {
+		$clear = array_merge(
+			array_diff_key( $query, array( 'county' => '' ) ),
+			array( 'level' => ( 'county' === $level ) ? '' : $level )
+		);
+		$out  .= sa_rankings_county_panel_html( $highlight, sa_rankings_url( $base, $clear ) );
+	} elseif ( $matches || '' !== $typed ) {
+		$out .= sa_rankings_finder_message_html( $base, $typed, $matches );
 	}
 
 	// Summary strip.
@@ -1217,7 +1653,7 @@ function sa_rankings_table_printed( $set = false ) {
  */
 function sa_rankings_page_lead() {
 	return sprintf(
-		'مقایسهٔ %s شهرستان و %s استان ایران در %s شاخص %s: جمعیت، ساختار سنی، فعالیت اقتصادی و سطح سواد. سطح، شاخص، استان و ترتیب را از فهرست‌های زیر انتخاب کنید.',
+		'مقایسهٔ %s شهرستان و %s استان ایران در %s شاخص %s: جمعیت، ساختار سنی، فعالیت اقتصادی و سطح سواد. سطح، شاخص، استان و ترتیب را از فهرست‌های زیر انتخاب کنید یا نام شهرستان را جست‌وجو کنید.',
 		sa_rankings_number( count( sa_rankings_rows( 'county' ) ) ),
 		sa_rankings_number( count( sa_rankings_rows( 'province' ) ) ),
 		sa_rankings_number( count( sa_rankings_indicators() ) ),
@@ -1259,7 +1695,6 @@ function sa_rankings_page_content( $content ) {
 
 	$done = true;
 	$out  = '<div class="sa-rank-embed">';
-	$out .= '<p class="sa-rank__lead">' . esc_html( sa_rankings_page_lead() ) . '</p>';
 	$out .= sa_rankings_table_html( array_merge( sa_rankings_request_args(), array( 'base_url' => get_permalink( $post_id ) ) ) );
 	$out .= sa_rankings_methodology_html();
 	$out .= '</div>';
@@ -1280,21 +1715,36 @@ function sa_rankings_methodology_html() {
 		return '';
 	}
 
-	$out = '<section class="sa-rank sa-rank__method" aria-labelledby="sa-rank-method-title">';
+	$national = sa_rankings_national();
+
+	$out  = '<section class="sa-rank sa-rank__method" aria-labelledby="sa-rank-method-title">';
 	$out .= '<h2 id="sa-rank-method-title" class="sa-rank__title">تعریف شاخص‌ها و روش محاسبه</h2>';
+	$out .= '<p class="sa-rank__method-intro">هر نسبت با یک مثال ساده («از هر ۱۰۰ نفر…») توضیح داده شده است تا عددها بدون دانستن فرمول هم قابل فهم باشند.</p>';
 	foreach ( sa_rankings_groups() as $group_key => $group_label ) {
 		$rows = array();
-		foreach ( $indicators as $def ) {
+		foreach ( $indicators as $key => $def ) {
 			if ( $def['group'] === $group_key ) {
-				$rows[] = $def;
+				$rows[ $key ] = $def;
 			}
 		}
 		if ( ! $rows ) {
 			continue;
 		}
 		$out .= '<h3 class="sa-rank__method-group">' . esc_html( $group_label ) . '</h3><dl class="sa-rank__defs">';
-		foreach ( $rows as $def ) {
-			$out .= '<div class="sa-rank__def"><dt>' . esc_html( $def['title'] ) . '</dt><dd>' . esc_html( $def['definition'] ) . '</dd></div>';
+		foreach ( $rows as $key => $def ) {
+			$example = '';
+			$reading = isset( $national[ $key ] ) ? sa_rankings_plain( $key, $national[ $key ] ) : '';
+			if ( '' !== $reading ) {
+				$example = '<dd class="sa-rank__def-example"><strong>مثال — رقم کشوری ' . esc_html( sa_rankings_value_label( $key, $national[ $key ] ) ) . ':</strong> ' . esc_html( $reading ) . '</dd>';
+			} elseif ( 'population' === $key ) {
+				$top = sa_rankings_full_ranking( 'county', 'population', 'desc' );
+				if ( $top ) {
+					$example = '<dd class="sa-rank__def-example"><strong>مثال:</strong> ' . esc_html(
+						sprintf( 'رتبهٔ ۱ یعنی پرجمعیت‌ترین شهرستان؛ در این سرشماری %s با %s.', $top[0]['name'], sa_rankings_value_label( 'population', $top[0]['value'] ) )
+					) . '</dd>';
+				}
+			}
+			$out .= '<div class="sa-rank__def"><dt>' . esc_html( $def['title'] ) . '</dt><dd>' . esc_html( $def['definition'] ) . '</dd>' . $example . '</div>';
 		}
 		$out .= '</dl>';
 	}
@@ -1455,6 +1905,9 @@ function sa_rankings_enqueue_style() {
 	if ( function_exists( 'wp_style_is' ) && wp_style_is( 'sa-rankings', 'registered' ) ) {
 		wp_enqueue_style( 'sa-rankings' );
 	}
+	if ( function_exists( 'wp_script_is' ) && wp_script_is( 'sa-rankings', 'registered' ) ) {
+		wp_enqueue_script( 'sa-rankings' );
+	}
 }
 
 /**
@@ -1473,9 +1926,20 @@ function sa_rankings_assets() {
 		array( 'sarzaminaryan-child' ),
 		sa_child_asset_version( 'assets/css/rankings.css' )
 	);
+	wp_register_script(
+		'sa-rankings',
+		SA_CHILD_URI . 'assets/js/rankings.js',
+		array(),
+		sa_child_asset_version( 'assets/js/rankings.js' ),
+		true
+	);
 
-	if ( is_singular( array( 'city', 'province' ) ) || is_page_template( 'template-rankings.php' ) || ( function_exists( 'is_page' ) && is_page() && sa_rankings_is_page() ) ) {
+	$on_rankings_page = is_page_template( 'template-rankings.php' ) || ( function_exists( 'is_page' ) && is_page() && sa_rankings_is_page() );
+	if ( is_singular( array( 'city', 'province' ) ) || $on_rankings_page ) {
 		wp_enqueue_style( 'sa-rankings' );
+	}
+	if ( $on_rankings_page ) {
+		wp_enqueue_script( 'sa-rankings' );
 	}
 }
 add_action( 'wp_enqueue_scripts', 'sa_rankings_assets', 27 );
@@ -1492,7 +1956,7 @@ function sa_rankings_robots( $robots ) {
 	}
 
 	$request = sa_rankings_request_args();
-	$default = array( 'level' => 'county', 'indicator' => 'population', 'province' => '', 'search' => '', 'direction' => 'desc', 'page' => 1, 'highlight' => '' );
+	$default = array( 'level' => 'county', 'indicator' => 'population', 'province' => '', 'search' => '', 'direction' => 'desc', 'page' => 1, 'highlight' => '', 'query' => '', 'matches' => array(), 'auto_page' => true );
 	if ( $request === $default ) {
 		return $robots;
 	}

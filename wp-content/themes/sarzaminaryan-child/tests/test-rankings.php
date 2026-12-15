@@ -13,7 +13,9 @@
  *   2. ranks follow the documented rule — equal values share a rank, filtering never renumbers;
  *   3. the rendered blocks escape their inputs, carry the source line and no inline attribution;
  *   4. the templates, stylesheet, shortcodes, the draft-only page repair and the table on the
- *      owner's own rankings page are wired.
+ *      owner's own rankings page are wired;
+ *   5. a county can be picked from a list or by name, its ranks come up above the table and
+ *      every ratio is explained in plain words.
  *
  * The cross-check against `tools/wp-agent/data/county-population-1395.csv` and the upstream CSVs
  * lives in the generator (`tools/rankings/build_rankings.py`), which cannot run inside this file.
@@ -327,6 +329,78 @@ $sa_highlight = sa_rankings_table_html( array( 'level' => 'county', 'indicator' 
 sa_rank_assert( false !== strpos( $sa_highlight, 'id="sa-rank-row-bileh-savar" class="is-current"' ), 'highlighted row carries its anchor' );
 sa_rank_assert( false !== strpos( $sa_table, 'data-label="استان"' ) && false !== strpos( $sa_table, 'data-label="نرخ بیکاری"' ), 'table cells carry the label the stacked mobile layout prints' );
 sa_rank_assert( false !== strpos( $sa_province_gadget, 'data-label="جمعیت"' ) && false !== strpos( $sa_province_gadget, 'data-label="رتبه در کشور"' ), 'province board cells carry their labels' );
+sa_rank_assert( false !== strpos( $gadget, 'https://sarzaminaryan.ir/rankings/?county=bileh-savar#sa-rank-panel' ), 'the card links straight to the county\'s ranks on the rankings page' );
+
+/* 3b — county pickers, the selected county's ranks, plain-language readings --------------- */
+
+sa_rank_assert( 'bileh-savar' === sa_rankings_find_county( 'بیله‌سوار' )['slug'], 'a county name resolves to its slug' );
+sa_rank_assert( 'bileh-savar' === sa_rankings_find_county( 'بیله سوار' )['slug'] && 'bileh-savar' === sa_rankings_find_county( '  بيله سوار  ' )['slug'], 'spaces, ZWNJ and Arabic letter variants are ignored' );
+sa_rank_assert( 'bileh-savar' === sa_rankings_find_county( 'Bileh-Savar' )['slug'], 'a registry slug resolves' );
+sa_rank_assert( 'bandar-e-anzali' === sa_rankings_find_county( 'بندرانزلی' )['slug'] && 'bandar-e-anzali' === sa_rankings_find_county( 'انزلی' )['slug'], 'the census name and the site name both resolve' );
+sa_rank_assert( 'torkamanchay' === sa_rankings_find_county( 'ترکمانچای' )['slug'], 'a county without a census row resolves too' );
+sa_rank_assert( 'bileh-savar' === sa_rankings_find_county( 'بیله‌سوار — اردبیل' )['slug'] && '' === sa_rankings_find_county( 'بیله‌سوار — تهران' )['slug'], '«name — province» narrows the lookup' );
+$sa_found = sa_rankings_find_county( 'آباد' );
+sa_rank_assert( '' === $sa_found['slug'] && count( $sa_found['matches'] ) > 1, 'an ambiguous name comes back as suggestions' );
+sa_rank_assert( '' === sa_rankings_find_county( 'zzz' )['slug'] && array() === sa_rankings_find_county( 'zzz' )['matches'] && '' === sa_rankings_find_county( '' )['slug'], 'an unknown or empty query resolves to nothing' );
+$sa_index        = sa_rankings_county_index();
+$sa_keys         = array_column( $sa_index, 'key' );
+$sa_sorted_keys  = $sa_keys;
+sort( $sa_sorted_keys );
+sa_rank_assert( 483 === count( $sa_index ) && $sa_keys === $sa_sorted_keys, 'the pickers list all 483 counties in alphabetical order' );
+sa_rank_assert(
+	strcmp( sa_rankings_name_key( 'آباد' ), sa_rankings_name_key( 'بابل' ) ) < 0
+		&& strcmp( sa_rankings_name_key( 'یزد' ), sa_rankings_name_key( 'هیچ' ) ) > 0
+		&& strcmp( sa_rankings_name_key( 'بیله‌سوار' ), sa_rankings_name_key( 'بیله سوار' ) ) === 0,
+	'Persian alphabetical order, ZWNJ and spaces ignored'
+);
+
+$sa_plain = sa_rankings_plain( 'sex_ratio', 109.4 );
+sa_rank_assert( false !== strpos( $sa_plain, 'به ازای هر ۱۰۰ زن، حدود ۱۰۹ مرد' ) && false !== strpos( $sa_plain, 'حدود ۵۲ نفر مرد و حدود ۴۸ نفر زن' ), 'a sex ratio reads in plain words (109.4 → 109 men per 100 women; 52 of every 100 people are men)' );
+sa_rank_assert( false !== strpos( sa_rankings_plain( 'unemployment_rate', 12.6 ), 'حدود ۱۳ نفر بیکار' ), 'an unemployment rate reads in plain words' );
+sa_rank_assert( false !== strpos( sa_rankings_plain( 'urban_share', 0.4 ), 'کمتر از ۱ نفر' ), 'a share below one in a hundred says so' );
+sa_rank_assert( '' === sa_rankings_plain( 'population', 51404 ) && '' === sa_rankings_plain( 'nope', 1 ) && '' === sa_rankings_plain( 'urban_share', 'x' ), 'a count, an unknown indicator and a non-number get no reading' );
+foreach ( array_keys( $indicators ) as $sa_key ) {
+	if ( 'population' !== $sa_key ) {
+		sa_rank_assert( '' !== sa_rankings_plain( $sa_key, $national[ $sa_key ] ), "{$sa_key}: the national figure has a plain reading" );
+	}
+}
+
+$sa_finder_table = sa_rankings_table_html( array( 'base_url' => 'https://sarzaminaryan.ir/rankings/' ) );
+sa_rank_assert( false !== strpos( $sa_finder_table, 'sa-rank__banner' ) && false !== strpos( $sa_finder_table, 'sa-rank__finder' ), 'the ranking block opens with its header and the county pickers' );
+sa_rank_assert(
+	strpos( $sa_finder_table, 'sa-rank__banner' ) < strpos( $sa_finder_table, 'sa-rank__form' )
+		&& strpos( $sa_finder_table, 'sa-rank__form' ) < strpos( $sa_finder_table, 'sa-rank__finder' )
+		&& strpos( $sa_finder_table, 'sa-rank__finder' ) < strpos( $sa_finder_table, 'sa-rank__kpis' ),
+	'header, then filters, then the pickers, then the table'
+);
+sa_rank_assert( false !== strpos( $sa_finder_table, 'data-sa-rank-county-select' ) && false !== strpos( $sa_finder_table, 'data-sa-rank-county-search' ) && false !== strpos( $sa_finder_table, '<datalist' ), 'the pickers are a list and a live search' );
+sa_rank_assert( 3 === substr_count( $sa_finder_table, '<form' ) && 2 === substr_count( $sa_finder_table, 'class="sa-rank__finder-form"' ), 'filters plus the two pickers = three forms' );
+preg_match( '/<div class="sa-rank__finder">.*?<\/datalist>/s', $sa_finder_table, $sa_finder_match );
+sa_rank_assert( 31 === substr_count( $sa_finder_match[0], '<optgroup' ) && 967 === substr_count( $sa_finder_match[0], '<option value="' ), 'the list is grouped by the 31 provinces and holds all 483 counties (plus the placeholder)' );
+sa_rank_assert( false === strpos( $sa_finder_table, 'name="q"' ) && false !== strpos( $sa_finder_table, 'name="county"' ), 'the pickers replaced the old name filter' );
+
+$_GET    = array( 'county' => 'بیله سوار' );
+$sa_args = sa_rankings_request_args();
+sa_rank_assert( 'bileh-savar' === $sa_args['highlight'] && 'بیله سوار' === $sa_args['query'] && true === $sa_args['auto_page'], 'a typed county name becomes the selection' );
+$sa_panel_table = sa_rankings_table_html( array_merge( $sa_args, array( 'base_url' => 'https://sarzaminaryan.ir/rankings/' ) ) );
+sa_rank_assert( false !== strpos( $sa_panel_table, 'id="sa-rank-panel"' ) && false !== strpos( $sa_panel_table, 'رتبه‌های شهرستان بیله‌سوار' ) && false !== strpos( $sa_panel_table, 'استان اردبیل' ), 'the selected county\'s ranks come up above the table' );
+sa_rank_assert( strpos( $sa_panel_table, 'id="sa-rank-panel"' ) < strpos( $sa_panel_table, 'sa-rank__kpis' ), 'the ranks sit above the summary strip and the table' );
+sa_rank_assert( false !== strpos( $sa_panel_table, 'id="sa-rank-row-bileh-savar" class="is-current"' ) && false !== strpos( $sa_panel_table, 'aria-current="page">۷<' ), 'the table opens on the page that holds the county\'s row' );
+sa_rank_assert( false !== strpos( $sa_panel_table, '<details class="sa-rank__more" open>' ) && 14 === substr_count( $sa_panel_table, 'sa-rank__dl-row' ) && 13 === substr_count( $sa_panel_table, 'sa-rank__dl-plain' ), 'the panel lists all 14 indicators, expanded, with a plain reading for each ratio' );
+sa_rank_assert( false !== strpos( $sa_panel_table, '<input type="hidden" name="county" value="bileh-savar">' ), 'the filter form keeps the selection' );
+sa_rank_assert( false !== strpos( $sa_panel_table, 'class="sa-rank__panel-clear" href="https://sarzaminaryan.ir/rankings/"' ), 'the panel offers a link that clears the selection' );
+
+$_GET             = array( 'county' => 'ترکمانچای' );
+$sa_missing_panel = sa_rankings_table_html( array_merge( sa_rankings_request_args(), array( 'base_url' => 'https://sarzaminaryan.ir/rankings/' ) ) );
+sa_rank_assert( false !== strpos( $sa_missing_panel, 'sa-rank__panel--empty' ) && false !== strpos( $sa_missing_panel, 'ردیفی در' ) && false === strpos( $sa_missing_panel, 'sa-rank__dl-row' ), 'a county without a census row gets the explanation instead of ranks' );
+$_GET         = array( 'county' => 'آباد' );
+$sa_ambiguous = sa_rankings_table_html( array_merge( sa_rankings_request_args(), array( 'base_url' => 'https://sarzaminaryan.ir/rankings/' ) ) );
+sa_rank_assert( false !== strpos( $sa_ambiguous, 'چند شهرستان با این نام پیدا شد' ) && false !== strpos( $sa_ambiguous, 'sa-rank__finder-suggestions' ) && false === strpos( $sa_ambiguous, 'id="sa-rank-panel"' ), 'an ambiguous name lists suggestions' );
+$_GET    = array( 'county' => '"><script>alert(1)</script>' );
+$sa_args = sa_rankings_request_args();
+$sa_xss2 = sa_rankings_table_html( array_merge( $sa_args, array( 'base_url' => 'https://sarzaminaryan.ir/rankings/' ) ) );
+sa_rank_assert( false === strpos( $sa_xss2, '<script>' ) && false !== strpos( $sa_xss2, 'پیدا نشد' ), 'an unknown name is reported and escaped' );
+$_GET = array();
 
 $sa_desc_full = sa_rankings_full_ranking( 'county', 'population', 'desc' );
 $sa_top       = $sa_desc_full[0];
@@ -369,16 +443,18 @@ $_GET = array();
 $sa_method = sa_rankings_methodology_html();
 sa_rank_assert( false !== strpos( $sa_method, 'تعریف شاخص‌ها و روش محاسبه' ) && 14 === substr_count( $sa_method, '<dt>' ), 'methodology defines all 14 indicators' );
 sa_rank_assert( false !== strpos( $sa_method, 'sa-rank__source' ), 'methodology carries the source line' );
+sa_rank_assert( 14 === substr_count( $sa_method, 'sa-rank__def-example' ) && false !== strpos( $sa_method, 'مثال' ), 'every indicator definition comes with an example' );
+sa_rank_assert( false !== strpos( $sa_method, 'به ازای هر ۱۰۰ زن، حدود ۱۰۳ مرد' ) && false !== strpos( $sa_method, 'پرجمعیت‌ترین شهرستان' ), 'the examples read in plain words' );
 
 // No inline attribution (rule 14) in the source files or in what they render.
 $sa_banned = array( 'به گفته', 'به گزارش', 'به نقل از', 'به روایت', 'خبرگزاری', 'طبق گزارش', 'بر اساس گزارش', 'در گزارش', 'همان منبع', 'همین منبع', 'معرفی سایت' );
-foreach ( array( 'inc/rankings.php', 'template-rankings.php', 'data/rankings.php', $gadget, $sa_province_gadget, $sa_table, $sa_method ) as $sa_text ) {
+foreach ( array( 'inc/rankings.php', 'template-rankings.php', 'data/rankings.php', sa_rank_file( 'assets/js/rankings.js' ), $gadget, $sa_province_gadget, $sa_table, $sa_method, $sa_panel_table, $sa_ambiguous, $sa_xss2 ) as $sa_text ) {
 	foreach ( $sa_banned as $sa_phrase ) {
 		sa_rank_assert( false === strpos( $sa_text, $sa_phrase ), "no «{$sa_phrase}» in the rankings" );
 	}
 }
 
-foreach ( array( 'gadget' => $gadget, 'province gadget' => $sa_province_gadget, 'empty card' => $sa_missing, 'table' => $sa_table, 'ascending table' => $sa_asc_table, 'filtered table' => $sa_filtered, 'search with no match' => $sa_xss, 'methodology' => $sa_method ) as $sa_label => $sa_html ) {
+foreach ( array( 'gadget' => $gadget, 'province gadget' => $sa_province_gadget, 'empty card' => $sa_missing, 'table' => $sa_table, 'ascending table' => $sa_asc_table, 'filtered table' => $sa_filtered, 'search with no match' => $sa_xss, 'methodology' => $sa_method, 'picker table' => $sa_finder_table, 'county ranks' => $sa_panel_table, 'county without a row' => $sa_missing_panel, 'suggestions' => $sa_ambiguous, 'unknown name' => $sa_xss2 ) as $sa_label => $sa_html ) {
 	$sa_unbalanced = sa_rank_tag_balance( $sa_html );
 	sa_rank_assert( '' === $sa_unbalanced, "{$sa_label}: markup is balanced" . ( $sa_unbalanced ? ' (' . $sa_unbalanced . ')' : '' ) );
 }
@@ -419,6 +495,9 @@ sa_rank_assert( isset( $sa_robots['index'] ) && ! isset( $sa_robots['noindex'] )
 $_GET = array( 'indicator' => 'median_age' );
 $sa_robots = sa_rankings_robots( array( 'index' => true, 'follow' => true ) );
 sa_rank_assert( ! isset( $sa_robots['index'] ) && ! empty( $sa_robots['noindex'] ) && ! empty( $sa_robots['follow'] ), 'filtered views are noindex,follow' );
+$_GET      = array( 'county' => 'bileh-savar' );
+$sa_robots = sa_rankings_robots( array( 'index' => true, 'follow' => true ) );
+sa_rank_assert( ! isset( $sa_robots['index'] ) && ! empty( $sa_robots['noindex'] ), 'a county view is noindex,follow' );
 $_GET = array();
 $GLOBALS['sa_rank_page'] = false;
 
@@ -451,6 +530,12 @@ sa_rank_assert( false !== strpos( $sa_template, 'get_header()' ) && false !== st
 sa_rank_assert( strlen( $sa_css ) > 2000 && false !== strpos( $sa_css, '.sa-rank__tile' ), 'rankings.css ships the component styles' );
 sa_rank_assert( false !== strpos( $sa_css, 'a.sa-jump-rank' ) && false !== strpos( $sa_css, '#facc15' ), 'rankings.css paints the ranking anchor yellow' );
 sa_rank_assert( false !== strpos( $sa_css, '@media (max-width: 639.98px)' ) && false !== strpos( $sa_css, 'td[data-label]::before' ), 'rankings.css stacks the table rows on small screens' );
+sa_rank_assert( false !== strpos( $sa_css, '.sa-rank__banner' ) && false !== strpos( $sa_css, '#0f2b4d' ) && false !== strpos( $sa_css, '#facc15' ), 'rankings.css paints the ranking header navy with yellow text' );
+sa_rank_assert( false !== strpos( $sa_css, '.sa-rank__finder' ) && false !== strpos( $sa_css, '.sa-rank__panel' ) && false !== strpos( $sa_css, '.sa-rank__dl-plain' ), 'rankings.css styles the pickers, the ranks panel and the plain readings' );
+$sa_js = sa_rank_file( 'assets/js/rankings.js' );
+sa_rank_assert( false !== strpos( $sa_js, 'sa-rank__finder-form' ) && false !== strpos( $sa_js, 'requestSubmit' ) && false === strpos( $sa_js, 'http' ), 'rankings.js submits a picker on choice and loads nothing external' );
+sa_rank_assert( false !== strpos( sa_rank_file( 'inc/rankings.php' ), 'wp_register_script(' ) && false !== strpos( sa_rank_file( 'inc/rankings.php' ), 'assets/js/rankings.js' ), 'the picker script is registered with the stylesheet' );
+sa_rank_assert( false === strpos( $sa_template, 'sa-rank-page__lead' ), 'the page template leaves the lead to the ranking header' );
 sa_rank_assert( false === strpos( $sa_css, 'http' ) && false === strpos( $sa_template, 'http' ) && false === strpos( sa_rank_file( 'inc/rankings.php' ), 'cdn.' ), 'no external resource is loaded' );
 
 sa_rank_assert( false !== strpos( $sa_activation, 'function sa_rankings_repair(' ) && false !== strpos( $sa_activation, 'sa_rankings_repair();' ), 'the upgrade routine repairs the rankings page' );
