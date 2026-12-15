@@ -211,20 +211,23 @@ sa_design_assert(
 );
 $front_tpl = sa_design_file( 'front-page.php' );
 /*
- * v2.31.0: the featured-provinces rail became the popular-treasures rail, so the
- * page now carries ONE stretched-link card grid (treasures). The latest rail is
- * deliberately a card grid where each whole card is one link (owner order for
- * v2.32.0), so it needs no stretched anchor — the second assertion pins that.
+ * v2.48.0: minimal M3 front page. Every card/row is ONE whole-surface anchor
+ * (no stretched-link pseudo elements), the hero is text-only (LCP = heading),
+ * and the dedicated stylesheet is token-only.
  */
 sa_design_assert(
-	false !== strpos( $front_tpl, 'class="sa-card-linked' )
-		&& 1 === substr_count( $front_tpl, 'class="sa-stretched-link"' ),
-	'front-page treasure cards place the anchor strictly on card titles via sa-stretched-link'
+	false !== strpos( $front_tpl, 'class="sa-home-m3__card-link"' )
+		&& false === strpos( $front_tpl, 'sa-stretched-link' ),
+	'front-page cards are whole-surface links without stretched anchors'
 );
 sa_design_assert(
-	false !== strpos( $front_tpl, 'class="sa-recent__link"' )
-		&& false === strpos( $front_tpl, 'sa-recent__link" data-sa-stretched' ),
-	'front-page recent rail links the whole title row, without a second stretched anchor'
+	false === strpos( $front_tpl, '<img' ) || false === strpos( substr( $front_tpl, 0, strpos( $front_tpl, 'paths-heading' ) ), '<img' ),
+	'front-page hero is text-only: no image above the fold'
+);
+$home_css = sa_design_file( 'assets/css/home-m3.css' );
+sa_design_assert(
+	false === strpos( $home_css, '!important' ) && false === strpos( $home_css, '#' ),
+	'home-m3.css uses only md.sys tokens, no literal colours and no !important'
 );
 sa_design_assert(
 	false !== strpos( $child_css, '.sa-card-linked' )
