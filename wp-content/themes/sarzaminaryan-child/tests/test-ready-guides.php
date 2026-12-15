@@ -344,8 +344,34 @@ foreach ( array( 'راه‌حل کماندوها', 'حدود ۵۰ گرم', '۳ �
 	sa_guides_expect( false === strpos( $cooking_text, $claim ), "cooking: no unsafe or invented claim: {$claim}" );
 }
 
+/* 2.46.2: rebuild pilot — backpack packing guide, three cards inside their exact steps. */
+$rebuild_pilot = array(
+	'backpack-packing-guide' => array( 1 => 'zones', 2 => 'quick-access', 3 => 'weight' ),
+);
+foreach ( $rebuild_pilot as $slug => $topics ) {
+	sa_guides_expect( isset( $guides[ $slug ] ), "{$slug}: rebuild pilot guide is present" );
+	$content = (string) $guides[ $slug ]['content'];
+	sa_guides_expect( 3 === substr_count( $content, '<figure class="sa-guide-topic-card">' ), "{$slug}: exactly three rebuild-pilot cards" );
+	preg_match_all( '/<h3 class="sa-step"><span class="sa-step__n">([^<]+)<\/span>.*?(?=<h3 class="sa-step">|<h2>|$)/su', $content, $matches, PREG_SET_ORDER );
+	$steps = array();
+	foreach ( $matches as $match ) {
+		$steps[ (int) strtr( $match[1], array( '۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5' ) ) ] = $match[0];
+	}
+	foreach ( $topics as $number => $topic ) {
+		$file = 'guides/topic-cards/' . $slug . '-' . $topic . '.webp';
+		$image = SA_CHILD_DIR . 'assets/img/' . $file;
+		sa_guides_expect( isset( $steps[ $number ] ) && 1 === substr_count( $steps[ $number ], $file ), "{$slug}: {$topic} in its exact step {$number}" );
+		sa_guides_expect( 1 === substr_count( $content, $file ), "{$slug}: {$topic} is rendered once" );
+		sa_guides_expect( is_file( $image ) && filesize( $image ) > 10 * 1024 && filesize( $image ) < 200 * 1024, "{$slug}: {$topic} asset size" );
+		$dimensions = getimagesize( $image );
+		sa_guides_expect( is_array( $dimensions ) && 720 === $dimensions[0] && 540 === $dimensions[1] && 'image/webp' === $dimensions['mime'], "{$slug}: {$topic} is 720x540 WebP" );
+	}
+	sa_guides_expect( 5 === count( $guides[ $slug ]['faq'] ), "{$slug}: five FAQ rows" );
+	sa_guides_expect( isset( $guides[ $slug ]['tags']['camping-gear'] ), "{$slug}: tagged as camping gear" );
+}
+
 /* Final inventory is deliberate: all guides are carded, without a global cover-policy change. */
-sa_guides_expect( 67 === count( $guides ), 'final collection has exactly 67 guides' );
+sa_guides_expect( 68 === count( $guides ), 'final collection has exactly 68 guides' );
 $final_refs = array();
 $final_removed = 0;
 foreach ( $guides as $slug => $guide ) {
@@ -356,7 +382,7 @@ foreach ( $guides as $slug => $guide ) {
 	$final_refs = array_merge( $final_refs, $matches[1] );
 	$final_removed += ! empty( $guide['remove_featured_image'] ) ? 1 : 0;
 }
-sa_guides_expect( 204 === count( $final_refs ) && 204 === count( array_unique( $final_refs ) ), 'exactly 204 unique topic-card references' );
+sa_guides_expect( 207 === count( $final_refs ) && 207 === count( array_unique( $final_refs ) ), 'exactly 207 unique topic-card references' );
 sa_guides_expect( 27 === $covers && 10 === $final_removed, 'keep exactly 27 covers and ten per-item removal flags' );
 $final_assets = array_map( 'basename', glob( SA_CHILD_DIR . 'assets/img/guides/topic-cards/*.webp' ) );
 sort( $final_refs );

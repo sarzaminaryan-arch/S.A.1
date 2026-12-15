@@ -157,7 +157,11 @@ def read_json(path: str | None) -> dict:
     return {} if not path else json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def check_banned(*texts: str | None, fa: bool = True) -> None:
+def check_banned(*texts: str | None, fa: bool = True, allow_tables: bool = False) -> None:
+    """`allow_tables` (۲۰۲۶-۱۲-۱۵): فقط برای راهنماهای آموزشی (`guide`). استاندارد مقالهٔ
+    آموزش کمپینگ (ARTICLE-STANDARD §۷) جدول تصمیم را لازم می‌داند و همهٔ ۶۷ راهنمای زنده
+    جدول دارند؛ قاعدهٔ «هیچ جدولی» نگهبان نثر برای متن شهرستان/جاذبه است. در این حالت
+    بلوک‌های <table> پیش از سنجش نثر برداشته می‌شوند؛ واژه‌های ممنوع و فیلتر املا پابرجا هستند."""
     for t in texts:
         for phrase in BANNED:
             if t and phrase.lower() in t.lower():
@@ -182,6 +186,9 @@ def check_banned(*texts: str | None, fa: bool = True) -> None:
         # نگهبان نثر آن را «الگوی ماشینی» می‌خواند — خطایی که ساختهٔ خودِ ابزار است،
         # نه متن. `replace_src/check_template.py` هم همین کار را می‌کند.
         plain = _re.sub(r'<sup class="sa-cite">.*?</sup>', "", t or "", flags=_re.S)
+        if allow_tables:
+            plain = _re.sub(r'<figure class="wp-block-table[^"]*">.*?</figure>', "", plain, flags=_re.S)
+            plain = _re.sub(r"<table\b.*?</table>", "", plain, flags=_re.S)
         result = prose_check(plain)
         if not result["ok"]:
             raise AgentError("نگهبان نثر: " + " | ".join(result["problems"][:4]))
@@ -1154,7 +1161,7 @@ def run(a: argparse.Namespace, c: "Client"):
         return data
     elif a.cmd == "draft":
         content = read_text(a.content_file) or ""
-        check_banned(a.title, content, a.excerpt)
+        check_banned(a.title, content, a.excerpt, allow_tables=(a.type == "guide"))
         draft_meta = read_json(a.meta_file)
         from replace_src.fa_lint import scan_meta as fa_scan_meta
         meta_problems = fa_scan_meta(draft_meta)
