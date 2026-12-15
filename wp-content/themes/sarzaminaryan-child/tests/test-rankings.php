@@ -365,6 +365,57 @@ foreach ( array_keys( $indicators ) as $sa_key ) {
 	}
 }
 
+/* The two halves of an «out of 100» reading must add up to 100. Rounding each half on its own
+ * printed «۴۶ نفر … ۵۵ نفر» for 45.5, so the second half is 100 minus the rounded first. */
+sa_rank_assert(
+	false !== strpos( sa_rankings_plain( 'urban_share', 45.5 ), 'حدود ۴۶ نفر در شهرها' )
+		&& false !== strpos( sa_rankings_plain( 'urban_share', 45.5 ), 'حدود ۵۴ نفر' ),
+	'45.5 in a hundred reads 46 + 54, never 46 + 55'
+);
+sa_rank_assert(
+	false !== strpos( sa_rankings_plain( 'urban_share', 99.5 ), 'حدود ۱۰۰ نفر در شهرها' )
+		&& false !== strpos( sa_rankings_plain( 'urban_share', 99.5 ), 'هیچ نفر' )
+		&& false !== strpos( sa_rankings_plain( 'urban_share', 0.5 ), 'حدود ۱ نفر در شهرها' )
+		&& false !== strpos( sa_rankings_plain( 'urban_share', 0.5 ), 'حدود ۹۹ نفر' )
+		&& false !== strpos( sa_rankings_plain( 'urban_share', 0.4 ), 'کمتر از ۱ نفر' )
+		&& false !== strpos( sa_rankings_plain( 'urban_share', 0.4 ), 'حدود ۱۰۰ نفر' ),
+	'the two ends of the scale stay consistent (100 + none, 1 + 99, less than 1 + 100)'
+);
+
+$sa_digits = array( '۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9' );
+$sa_splits = array();
+foreach ( array( 'national' => array( $national ), 'province' => $provinces, 'county' => $counties ) as $sa_level => $sa_rows ) {
+	foreach ( $sa_rows as $sa_slug => $sa_row ) {
+		foreach ( array( 'urban_share', 'sex_ratio' ) as $sa_key ) {
+			$sa_splits[] = array( "{$sa_level} {$sa_slug}/{$sa_key}", $sa_key, $sa_row[ $sa_key ] );
+		}
+	}
+}
+// A men share of exactly 50.5 (ratio 102.02…) and other boundaries, on top of the real rows.
+foreach ( array( 0, 0.4, 0.5, 45.5, 99.5, 99.6, 100 ) as $sa_i => $sa_value ) {
+	$sa_splits[] = array( "edge {$sa_i}/urban_share", 'urban_share', $sa_value );
+}
+foreach ( array( 50, 100, 101, 102.02020202020202, 109.4, 392.5, 500 ) as $sa_i => $sa_value ) {
+	$sa_splits[] = array( "edge {$sa_i}/sex_ratio", 'sex_ratio', $sa_value );
+}
+$sa_bad = array();
+foreach ( $sa_splits as $sa_split ) {
+	list( $sa_label, $sa_key, $sa_value ) = $sa_split;
+	$sa_text = strtr( sa_rankings_plain( $sa_key, $sa_value ), $sa_digits );
+	preg_match_all( '/(حدود (\d+) نفر|کمتر از 1 نفر|هیچ نفر)/', $sa_text, $sa_matches );
+	$sa_sum = 0;
+	foreach ( $sa_matches[2] as $sa_count ) {
+		$sa_sum += ( '' === $sa_count ) ? 0 : (int) $sa_count;
+	}
+	if ( 2 !== count( $sa_matches[2] ) || 100 !== $sa_sum ) {
+		$sa_bad[] = $sa_label . ' => ' . $sa_text;
+	}
+}
+sa_rank_assert(
+	0 === count( $sa_bad ) && 2 * ( 1 + 31 + 429 ) + 14 === count( $sa_splits ),
+	'every split of a hundred adds up to a hundred (' . count( $sa_splits ) . ' readings' . ( $sa_bad ? '; bad: ' . implode( ' | ', array_slice( $sa_bad, 0, 3 ) ) : '' ) . ')'
+);
+
 $sa_finder_table = sa_rankings_table_html( array( 'base_url' => 'https://sarzaminaryan.ir/rankings/' ) );
 sa_rank_assert( false !== strpos( $sa_finder_table, 'sa-rank__banner' ) && false !== strpos( $sa_finder_table, 'sa-rank__finder' ), 'the ranking block opens with its header and the county pickers' );
 sa_rank_assert(

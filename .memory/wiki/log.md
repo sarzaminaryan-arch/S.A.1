@@ -2,8 +2,9 @@
 
 - **دستور کار:** سه خواستهٔ مالک پس از نصب ۲.۵۰.۱ (انتخاب شهرستان و نمایش رتبه‌هایش بالای جدول، مثال برای نسبت‌های عددی، سربرگ سرمه‌ای با نوشتهٔ زرد و پس از آن فیلترها و جست‌وجوی پویا).
 - **روش:** خواندن صفحهٔ زندهٔ `/rankings/` با `fetch_page` (تأیید نصب ۲.۵۰.۱)؛ بررسی ساختار داده و کد؛ افزودن `sa_rankings_finder_html()`، `sa_rankings_county_panel_html()`، `sa_rankings_finder_message_html()`، `sa_rankings_plain()`، `sa_rankings_find_county()`، `sa_rankings_county_index()`؛ `assets/js/rankings.js`؛ سربرگ و استایل‌ها؛ به‌روزرسانی گاردها؛ bump؛ `build.py` و `delta.py`؛ تطبیق هش با درایو.
-- **خروجی:** `sa-gp-child-2.50.2.zip` (SHA-256 `f9ad645b…`)، `sa-delta-2.50.1-to-2.50.2.zip` (SHA-256 `808210eba7da56f9f7b4a0da4f2c764de973dde556b91040f381c8fa113b6d55`، درایو `1_vW9Ng4eAxS_H8Gkr5As4yP0SthKKBzi`)، `tools/gp-release/baselines/2.50.2.json`، `docs/live-site/rankings-2.50.2-status.md`، ورودی ۲.۵۰.۲ در `CHANGELOG.md` قالب.
+- **خروجی:** `sa-gp-child-2.50.2.zip` (SHA-256 `113e7138…`)، `sa-delta-2.50.1-to-2.50.2.zip` (SHA-256 `4ce94d470a814b61a08f60a0243198e91fc06e59ca4160334d6be5e851f902f6`، درایو `18KhZXohXUgYmJ0IJp-xCGoZDgs-xSERS`)، `tools/gp-release/baselines/2.50.2.json`، `docs/live-site/rankings-2.50.2-status.md`، ورودی ۲.۵۰.۲ در `CHANGELOG.md` قالب.
 - **نکته‌ها:** اجرای دوبارهٔ کل تست‌ها پس از bump، گارد قرمز `test-seo-coord-archive-fixes.php` را نشان داد (پین `style.css` در ۲.۵۰.۱ جا مانده بود)؛ اصلاح شد. تاریخ برچسب‌های ۲.۵۰.۱ به ۲۴ آذر ۱۴۰۵ اصلاح شد.
+- **نکتهٔ تحویل:** نخستین بارگذاری دلتا (شناسهٔ `1_vW9Ng4eAxS_H8Gkr5As4yP0SthKKBzi`) به دلیل خطای گرد کردن در مثال‌ها (۴۶ + ۵۵ برای ۴۵٫۵) به سطل زباله رفت و با فایل درست جایگزین شد؛ بستهٔ محلی و baseline دوباره ساخته شدند.
 - **وضعیت سایت زنده:** روی ۲.۵۰.۱؛ هیچ نوشتنی روی وردپرس انجام نشد.
 
 ## ۲۰۲۶-۱۲-۱۵ | رتبه‌بندی ملی ۲.۵۰.۱ — دلتای ۲.۵۰.۰ → ۲.۵۰.۱ تحویل شد؛ نصب با مالک

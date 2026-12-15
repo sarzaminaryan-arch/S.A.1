@@ -1,6 +1,6 @@
 ## ۲۰۲۶-۱۲-۱۵ | رتبه‌بندی ملی: دلتای ۲.۵۰.۱ → ۲.۵۰.۲ تحویل شد (سایت زنده روی ۲.۵۰.۱)
 
-- **تحویل‌شده:** دلتا در درایو (`1_vW9Ng4eAxS_H8Gkr5As4yP0SthKKBzi`، SHA-256 `808210eba7da56f9f7b4a0da4f2c764de973dde556b91040f381c8fa113b6d55`)، `tools/gp-release/baselines/2.50.2.json`، گزارش `docs/live-site/rankings-2.50.2-status.md`.
+- **تحویل‌شده:** دلتا در درایو (`18KhZXohXUgYmJ0IJp-xCGoZDgs-xSERS`، SHA-256 `4ce94d470a814b61a08f60a0243198e91fc06e59ca4160334d6be5e851f902f6`)، `tools/gp-release/baselines/2.50.2.json`، گزارش `docs/live-site/rankings-2.50.2-status.md`.
 - **منتظر مالک:** پشتیبان، نصب دلتا، پاک‌کردن کش، بررسی دیداری سربرگ سرمه‌ای، انتخابگر شهرستان و مثال‌های نسبت‌ها.
 - **منتظر تصمیم:** ادغام شاخهٔ `arena/dfebbd05-s-a-1` در `main` با PR.
 - **شمارنده‌های سایت زنده بدون تغییر:** ۳۴۰/۴۸۳ شهرستان؛ موج `w29` در ۷ از ۲۰.

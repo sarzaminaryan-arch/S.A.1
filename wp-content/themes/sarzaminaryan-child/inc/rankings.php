@@ -447,6 +447,18 @@ function sa_rankings_people( $value ) {
 }
 
 /**
+ * The other part of an «out of 100» reading, so that the two parts always add up to 100.
+ *
+ * Rounding each part on its own can print 46 + 55 for 45.5, because PHP rounds both halves up.
+ *
+ * @param float|int|string $value The part that is already printed.
+ * @return string
+ */
+function sa_rankings_people_rest( $value ) {
+	return sa_rankings_people( 100 - (int) round( (float) $value ) );
+}
+
+/**
  * A plain-language reading of one value, for readers who do not read a ratio at a glance.
  *
  * Every sentence is arithmetic on the given value (this file stores no number of its own):
@@ -467,7 +479,7 @@ function sa_rankings_plain( $key, $value ) {
 			return sprintf(
 				'یعنی از هر ۱۰۰ نفر جمعیت، %s در شهرها زندگی می‌کنند؛ بقیه (%s) بیرون از شهرها (روستاها و نقاط غیرساکن) هستند.',
 				sa_rankings_people( $value ),
-				sa_rankings_people( 100 - $value )
+				sa_rankings_people_rest( $value )
 			);
 		case 'sex_ratio':
 			$men = $value / ( $value + 100 ) * 100;
@@ -475,7 +487,7 @@ function sa_rankings_plain( $key, $value ) {
 				'یعنی به ازای هر ۱۰۰ زن، حدود %s مرد وجود دارد؛ به بیان دیگر از هر ۱۰۰ نفر جمعیت، %s مرد و %s زن هستند.',
 				sa_rankings_number( round( $value ) ),
 				sa_rankings_people( $men ),
-				sa_rankings_people( 100 - $men )
+				sa_rankings_people_rest( $men )
 			);
 		case 'median_age':
 			return sprintf( 'یعنی نیمی از جمعیت کمتر از %s سال و نیمی بیشتر از آن دارند.', sa_rankings_number( $value, 1 ) );

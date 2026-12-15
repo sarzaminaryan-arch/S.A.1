@@ -1913,8 +1913,8 @@
       31954
     ],
     "inc/rankings.php": [
-      "5576acdf68505fe2346a0a5162e165c4d8497d6869d32f44642850997fbda644",
-      70411
+      "1464c666f11a174663656d3931e79cdad080da595846547ca0c2992c448a6b98",
+      70812
     ],
     "inc/ready-articles.php": [
       "d9485b5ed5762efe1b311d64a9748cda1bc0cf22e7f31e6f82dc2f37f1d557e3",
@@ -2357,7 +2357,7 @@
       4548
     ]
   },
-  "sha256": "f9ad645bca7a724c00cb91d7a6d3d391aa96a76404e3ed8345ff9f9312acb2d6",
+  "sha256": "113e7138a4d0d78cfb66837661b40133d05eb16f0af6706783ee8efbf4603f34",
   "theme": "sa-gp-child/",
   "version": "2.50.2"
 }
