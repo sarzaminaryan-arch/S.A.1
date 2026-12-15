@@ -11661,11 +11661,11 @@ html.sa-mobile-nav-open {
 		border-radius: 999px;
 		background: #fff;
 		box-shadow: 0 3px 8px rgba(31, 39, 57, .08);
-		color: #131f33 !important;
+		color: #131f33; /* 2.47.8: !important حذف شد — لایهٔ M3 (m3.css) با همان ویژگی بعدتر می‌آید */
 		font-size: .82rem;
 		font-weight: 700;
 		line-height: 1.4;
-		text-decoration: none !important;
+		text-decoration: none;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
