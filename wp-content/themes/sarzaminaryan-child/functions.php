@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.47.3' );
+define( 'SA_CHILD_VERSION', '2.47.4' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
 define( 'SA_MODEL_VERSION', '1.3' );
@@ -253,12 +253,38 @@ add_filter( 'language_attributes', 'sa_child_m3_language_attributes', 20 );
  * parent's Regular preload (priority 1).
  */
 function sa_child_preload_bold_font() {
+	// فاز ۴ M3 (2.47.4): اگر قلم متغیر در قالب فرزند هست، فقط همان یک فایل preload می‌شود
+	// (همهٔ وزن‌ها در یک درخواست)؛ وگرنه رفتار قدیمی: Bold والد.
+	$variable = 'assets/fonts/fa/Vazirmatn-Variable.woff2';
+	if ( file_exists( SA_CHILD_DIR . $variable ) ) {
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+			esc_url( SA_CHILD_URI . $variable )
+		);
+		return;
+	}
 	printf(
 		'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
 		esc_url( get_template_directory_uri() . '/assets/fonts/fa/Vazirmatn-Bold.woff2' )
 	);
 }
 add_action( 'wp_head', 'sa_child_preload_bold_font', 2 );
+
+/**
+ * فاز ۴ M3: برگهٔ قلم خودِ فرزند (assets/css/fonts.css — Vazirmatn متغیر) جایگزین برگهٔ قلم والد می‌شود
+ * تا سه فایل ایستا بارگذاری نشوند. روی GeneratePress، gp-bridge همین برگه را مستقیم enqueue می‌کند.
+ */
+function sa_child_variable_font_style() {
+	if ( is_admin() || ! file_exists( SA_CHILD_DIR . 'assets/css/fonts.css' ) ) {
+		return;
+	}
+	if ( wp_style_is( 'sarzaminaryan-fonts', 'registered' ) ) {
+		wp_deregister_style( 'sarzaminaryan-fonts' );
+	}
+	wp_register_style( 'sarzaminaryan-fonts', SA_CHILD_URI . 'assets/css/fonts.css', array(), sa_child_asset_version( 'assets/css/fonts.css' ) );
+	wp_enqueue_style( 'sarzaminaryan-fonts' );
+}
+add_action( 'wp_enqueue_scripts', 'sa_child_variable_font_style', 11 );
 
 /**
  * Add the shared profile-page scope only to province, county and attraction

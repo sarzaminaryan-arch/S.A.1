@@ -1,3 +1,8 @@
+## 2.47.4 — فاز ۴ نقشهٔ راه: قلم Vazirmatn متغیر محلی (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- `assets/fonts/fa/Vazirmatn-Variable.woff2` (۱۱۱ KB، وزن ۱۰۰–۹۰۰، نسخهٔ ۳۳.۰.۳، SIL OFL) + `assets/css/fonts.css` فرزند: یک فایل به‌جای سه فایل ایستای Regular/Medium/Bold (۱۵۳ KB)؛ وزن‌های ۵۰۰/۶۰۰/۸۰۰ که در ۱۱۶ قانون `child.css` و تایپ‌اسکیل M3 استفاده می‌شوند، دیگر bold مصنوعی نیستند. `font-display: swap`، بدون درخواست خارجی.
+- `functions.php`: فقط همان یک فایل preload می‌شود (به‌جای Regular + Bold)؛ برگهٔ قلم فرزند جایگزین برگهٔ والد می‌شود. بستهٔ GeneratePress (`gp-bridge.php`, `build.py`) هماهنگ شد؛ `tests/test-font-loading.php` شرط‌های قلم متغیر را می‌سنجد.
+
 ## 2.47.3 — فاز ۳ نقشهٔ راه: چیدمان تطبیقی M3 در کل سایت (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
 
 - `assets/css/m3.css`: توکن‌های window size class (Compact <600: حاشیه/گاتر ۱۶px، ۱ ستون کارت؛ Medium 600–839: ۲۴px، ۲ ستون؛ Expanded 840+: ۳ ستون و پهنای خواندن ۷۲ch؛ Large 1200+: ۴ ستون). همهٔ شبکه‌های سایت (`.sa-grid-cards`, `.sa-pop-grid`, `.sa-regions-grid`, `.sa-related-guides__list`, `.sa-mobile-glass__grid`, مقالات مرتبط) و حاشیهٔ قاب‌های اصلی (`.sa-home`, `.sa-main--entity`, `.site-content`) از این توکن‌ها می‌خوانند؛ `--sa-box-inline-space`/`--sa-box-padding` قدیمی به آن‌ها نگاشت شدند. فاصلهٔ عمودی `.sa-section` تابع کلاس اندازه است. بدون `!important`.

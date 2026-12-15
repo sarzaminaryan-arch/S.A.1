@@ -50,6 +50,16 @@ sa_font_assert( file_exists( $bold_font ), 'parent theme bundles Vazirmatn-Bold.
 sa_font_assert( false !== strpos( $functions, 'function sa_child_preload_bold_font()' ), 'Bold preload function exists' );
 sa_font_assert( false !== strpos( $functions, "add_action( 'wp_head', 'sa_child_preload_bold_font', 2 )" ), 'Bold preload is hooked to wp_head' );
 sa_font_assert( false !== strpos( $functions, "get_template_directory_uri() . '/assets/fonts/fa/Vazirmatn-Bold.woff2'" ), 'Bold preload points at the parent font file' );
+
+// فاز ۴ M3 (2.47.4): قلم متغیر محلی — یک فایل، همهٔ وزن‌ها، swap، یک preload.
+$variable_font = $theme_dir . '/assets/fonts/fa/Vazirmatn-Variable.woff2';
+$fonts_css     = file_get_contents( $theme_dir . '/assets/css/fonts.css' );
+sa_font_assert( file_exists( $variable_font ) && filesize( $variable_font ) > 50000, 'child bundles Vazirmatn-Variable.woff2' );
+sa_font_assert( false !== strpos( $fonts_css, 'Vazirmatn-Variable.woff2' ) && false !== strpos( $fonts_css, 'font-weight: 100 900;' ), 'child fonts.css declares the variable face for weights 100-900' );
+sa_font_assert( false !== strpos( $fonts_css, 'font-display: swap;' ), 'variable face uses font-display: swap' );
+sa_font_assert( false === strpos( $fonts_css, 'googleapis' ) && false === strpos( $fonts_css, 'http' ), 'fonts.css makes no external requests' );
+sa_font_assert( false !== strpos( $functions, "SA_CHILD_URI . \$variable" ), 'preload prefers the child variable font' );
+sa_font_assert( false !== strpos( $functions, "add_action( 'wp_enqueue_scripts', 'sa_child_variable_font_style', 11 );" ), 'child fonts.css replaces the parent stylesheet' );
 sa_font_assert( false !== strpos( $functions, 'rel="preload"' ) && false !== strpos( $functions, 'as="font"' ), 'Bold preload uses rel=preload as=font' );
 
 // 3. Metric-matched fallback face (values measured from the bundled fonts).

@@ -88,6 +88,9 @@ function sa_gp_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'sa_gp_assets', 10 );
 function sa_gp_regular_font() {
+    if ( file_exists( SA_CHILD_DIR . 'assets/fonts/fa/Vazirmatn-Variable.woff2' ) ) {
+        return; // فاز ۴: قلم متغیر را functions.php (sa_child_preload_bold_font) preload می‌کند.
+    }
     printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( SA_CHILD_URI . 'assets/fonts/fa/Vazirmatn-Regular.woff2' ) );
 }
 add_action( 'wp_head', 'sa_gp_regular_font', 1 );
