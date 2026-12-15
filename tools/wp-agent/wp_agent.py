@@ -732,7 +732,9 @@ def seo_scan(urls: list[str], workers: int = 4) -> list[dict]:
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description="direct WordPress access for the agent (drafts only, backup first)")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("ping")
+    p = sub.add_parser("ping")
+    p.add_argument("--require-theme", default=None,
+                   help="refuse (stop the job before any write) unless the live theme reports exactly this version")
     p = sub.add_parser("list")
     p.add_argument("--type", default="post")
     p.add_argument("--status", default="")
@@ -1083,7 +1085,11 @@ def run_featured_photo_set(a: argparse.Namespace, c: "Client") -> dict:
 def run(a: argparse.Namespace, c: "Client"):
     """Run one command and return its JSON result (raises AgentError on refusal)."""
     if a.cmd == "ping":
-        return c.call("GET", "/ping")
+        info = c.call("GET", "/ping")
+        want = getattr(a, "require_theme", None)
+        if want and str(info.get("theme") or "") != str(want):
+            raise AgentError(f"live theme is {info.get('theme') or '?'}, job requires {want}: install the theme delta first, then rerun")
+        return info
     elif a.cmd == "list":
         return c.call("GET", "/posts", {"type": a.type, "status": a.status, "search": a.search, "slug": a.slug,
                                          "modified_after": a.modified_after, "per_page": a.per_page, "page": a.page})
