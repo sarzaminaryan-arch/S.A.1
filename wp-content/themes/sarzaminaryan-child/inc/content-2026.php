@@ -73,10 +73,19 @@ function sa_2026_tables_to_text( $content ) {
 	}
 
 	$out = preg_replace_callback(
-		'#<table\b[^>]*>(.*?)</table>#is',
+		'#<table\b([^>]*)>(.*?)</table>#is',
 		static function ( $table ) {
+			/*
+			 * 2.47.1 — جدول‌های دادهٔ راهنماها (class="sa-table": مقایسه/تصمیم با چند ستون
+			 * هم‌ارزش) به فهرست تبدیل نمی‌شوند؛ تبدیل، سرستون‌ها را به «چه چیزی — چرا» می‌چسباند
+			 * و معنا را می‌برد. این جدول‌ها در قاب پیمایشی (sa_wrap_uncontained_content_tables)
+			 * می‌مانند. جدول‌های دوستونهٔ شناسنامه‌ای همچنان فهرست می‌شوند.
+			 */
+			if ( preg_match( '/\bclass\s*=\s*["\'][^"\']*\bsa-table\b/i', (string) $table[1] ) ) {
+				return $table[0];
+			}
 			$rows = array();
-			if ( preg_match_all( '#<tr\b[^>]*>(.*?)</tr>#is', $table[1], $row_matches ) ) {
+			if ( preg_match_all( '#<tr\b[^>]*>(.*?)</tr>#is', $table[2], $row_matches ) ) {
 				foreach ( $row_matches[1] as $row_html ) {
 					if ( ! preg_match_all( '#<t[dh]\b[^>]*>(.*?)</t[dh]>#is', $row_html, $cell_matches ) ) {
 						continue;

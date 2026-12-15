@@ -920,3 +920,56 @@ body .site-main #sa-toc .sa-toc__item--l2 .sa-toc__link {
 		transition: none;
 	}
 }
+
+/* ==========================================================================
+   ۱۰) فهرست حقایق (جدول‌های دوستونه که به <dl> تبدیل می‌شوند): M3 list
+   ========================================================================== */
+.site-main .sa-facts-list {
+	display: block;
+	margin: 16px 0 24px;
+	padding: 0;
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-medium);
+	background: var(--md-sys-color-surface-container-lowest);
+	overflow: hidden;
+}
+
+.site-main .sa-facts-list__row {
+	display: grid;
+	grid-template-columns: minmax(7rem, 35%) 1fr;
+	gap: 8px 16px;
+	align-items: start;
+	min-height: 48px;
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.site-main .sa-facts-list__row:last-child {
+	border-bottom: 0;
+}
+
+.site-main .sa-facts-list__row--label {
+	grid-template-columns: 1fr;
+	background: var(--md-sys-color-surface-container);
+}
+
+.site-main .sa-facts-list dt {
+	margin: 0;
+	color: var(--md-sys-color-on-surface-variant);
+	font: var(--md-sys-typescale-title-small);
+	line-height: 1.7;
+}
+
+.site-main .sa-facts-list dd {
+	margin: 0;
+	color: var(--md-sys-color-on-surface);
+	font: var(--md-sys-typescale-body-medium);
+	line-height: 1.8;
+}
+
+@media (max-width: 599px) {
+	.site-main .sa-facts-list__row {
+		grid-template-columns: 1fr;
+		gap: 2px;
+	}
+}
