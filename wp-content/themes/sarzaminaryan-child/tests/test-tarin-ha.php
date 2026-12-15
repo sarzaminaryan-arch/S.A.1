@@ -164,33 +164,14 @@ sa_th_assert( false !== strpos( $tpl, 'نتیجه‌ای یافت نشد' ) && f
 sa_th_assert( false !== strpos( $js, 'normalizeFa' ) && false !== strpos( $js, '180' ), '13g: JS implements Persian/Arabic normalization and 180ms search debounce' );
 sa_th_assert( false !== strpos( $js, 'countyItem.el.hidden = ( countyShown === 0 )' ) && false !== strpos( $js, 'provItem.el.hidden = ( provShown === 0 )' ), '13h: JS hides empty county and province headings automatically' );
 
-/* 18a–18l — home page dashboard card link to /tarin-ha/ stays intact. */
-$sa_th_dash_start = strpos( $front, 'id="dashboard-section"' );
-$sa_th_dash_end   = false !== $sa_th_dash_start ? strpos( $front, '</section>', $sa_th_dash_start ) : false;
-$sa_th_dash       = ( false !== $sa_th_dash_start && false !== $sa_th_dash_end )
-	? substr( $front, $sa_th_dash_start, $sa_th_dash_end - $sa_th_dash_start )
-	: '';
-$sa_th_btn_pos    = strpos( $sa_th_dash, 'ورود به داشبورد تعاملی' );
-$sa_th_link_pos   = strpos( $sa_th_dash, 'sa-dashcard__tarin' );
-
+/* 18a–18g — home page (2.48.0 minimal M3): the tarin link is a chip next to the dashboard chip. */
 sa_th_assert( false === strpos( $front, 'id="tarin-section"' ), '18a: the home page no longer renders the entry card' );
 sa_th_assert( false === strpos( $front, 'sa-tarin-hero' ), '18b: no hero markup or class is left in the home page' );
 sa_th_assert( false !== strpos( $front, 'sa_tarin_ha_page_url' ), '18c: the link target still comes from the page itself, never a guessed URL' );
-sa_th_assert( '' !== $sa_th_dash && false !== $sa_th_link_pos && false !== strpos( $sa_th_dash, 'href="<?php echo esc_url( $sa_tarin ); ?>"' ), '18d: the dashboard card carries the tarin link (sa-dashcard__tarin) to $sa_tarin' );
-sa_th_assert( false !== $sa_th_link_pos && (bool) preg_match( '~class="sa-dashcard__tarin[^"]*\btext-ochre\b~', $sa_th_dash ), '18e: the tarin link is red (text-ochre = the site accent)' );
-sa_th_assert( false !== $sa_th_btn_pos && false !== $sa_th_link_pos && $sa_th_btn_pos < $sa_th_link_pos, '18f: the tarin link sits under the dashboard button' );
-sa_th_assert( false !== strpos( $sa_th_dash, 'یا کاوش در فهرست استان‌ها' ) && false !== strpos( $front, 'if ( \'\' !== $sa_tarin ) :' ), '18g: «کاوش در فهرست استان‌ها» survives only as the fallback when the tarin page is missing' );
+sa_th_assert( false !== strpos( $front, 'if ( $sa_tarin ) : ?><a class="sa-chip" href="<?php echo esc_url( $sa_tarin ); ?>">ترین‌های ایران</a>' ), '18d: the tarin chip links to $sa_tarin and is skipped when the page is missing' );
+sa_th_assert( strpos( $front, 'نقشهٔ تعاملی ایران' ) < strpos( $front, 'ترین‌های ایران' ), '18f: the tarin chip sits after the dashboard chip' );
 sa_th_assert( false === strpos( $css, '.sa-tarin-hero' ), '18h: no dead hero CSS block in tarin-ha.css' );
 sa_th_assert( false === strpos( $module, 'is_front_page()' ), '18i: tarin-ha assets are never enqueued on the front page' );
-
-$sa_th_link_tag = '';
-if ( preg_match( '~<a href="<\?php echo esc_url\( \$sa_tarin \); \?>" class="[^"]*">~', $sa_th_dash, $sa_th_m ) ) {
-	$sa_th_link_tag = $sa_th_m[0];
-}
-$sa_th_child = (string) file_get_contents( $theme . '/assets/css/child.css' );
-sa_th_assert( false !== strpos( $sa_th_link_tag, 'bg-white' ) && false === strpos( $sa_th_link_tag, 'hover:text-white' ), '18j: the tarin link is a white box and its font stays red on hover' );
-sa_th_assert( (bool) preg_match( '~\.sa-dashcard__tarin\s*\{[^}]*background-color:\s*#fff[^}]*color:\s*rgb\(var\(--sa-accent\)\)~s', $sa_th_child ), '18k: child.css paints the box white with the red accent font' );
-sa_th_assert( (bool) preg_match( '~\.sa-dashcard__tarin\s*\{[^}]*box-shadow:(?:[^;]*,){3,}~s', $sa_th_child ) && false !== strpos( $sa_th_child, '.sa-dashcard__tarin:active' ), '18l: the box wears a deep multi-layer shadow and presses down on :active (3D feel)' );
 
 /* 19 & 20 — dashboard frame & source picker intact. */
 sa_th_assert( false !== strpos( (string) file_get_contents( $theme . '/template-dashboard.php' ), 'get_header()' ), '19a: the dashboard has the site header' );

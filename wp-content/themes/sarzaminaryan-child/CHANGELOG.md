@@ -1,3 +1,11 @@
+## 2.48.0 — صفحهٔ نخست از نو: Material Design 3 مینیمال (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
+
+- تصمیم مالک: رنگ‌ها و شکل‌های قبلی خانه بی‌اعتبار؛ معیار فقط استاندارد گوگل (M3 + Core Web Vitals). `front-page.php` از ۵۲۶ خط به ~۲۲۰ خط بازنویسی شد: هیرو **متنی** (LCP = تیتر، بدون تصویر بالای تا)، نوار جست‌وجوی M3 (همان `data-sa-search-form/input` و `#sa-search-index` برای جست‌وجوی آنی)، ۴ آمار، ۴ مسیر کاوش (استان/شهرستان/دیدنی/راهنما) به‌صورت کارت‌های tonal با آیکون، ۶ گنجینهٔ محبوب، ۳۱ استان در پهنه‌ها به‌صورت chip، ۴ راهنما، ۸ به‌روزرسانی اخیر (فهرست دوستونی)، درباره + مشارکت. داشبورد و «ترین‌ها» فقط به‌صورت chip (در صورت وجود صفحه).
+- کارت‌ها و ردیف‌ها لینک تمام‌سطح (بدون `sa-stretched-link`)؛ تصاویر فقط زیر تا، `loading="lazy"` + ابعاد صریح + `aspect-ratio` رزروشده (CLS صفر).
+- `assets/css/home-m3.css` (~۶KiB، فقط توکن‌های md.sys، صفر `!important`، صفر رنگ ثابت) توسط `sa_child_inline_home_css()` فقط در صفحهٔ نخست به‌صورت `<style>` در head تزریق می‌شود؛ هیچ درخواست CSS تازه‌ای ساخته نمی‌شود. شبکه‌ها از `--md-sys-layout-cards` (Compact ۱ / Medium ۲ / Expanded ۳).
+- `sa_child_preload_hero_image()` (۲.۴۷.۹) حذف شد چون دیگر تصویر هیرویی وجود ندارد؛ hunk `front-page.php` و WebP‌های هیرو از بستهٔ GP نیز برداشته شد (بستهٔ کوچک‌تر).
+- آزمون‌های `test-dashboard-home.php` و `test-design-2026.php` با ساختار تازه هم‌خوان شدند (کارت پترولی وجود ندارد؛ هیروی بدون تصویر؛ home-m3.css بدون رنگ ثابت).
+
 ## 2.47.9 — پس از QA: preload تصویر LCP خانه (۲۴ آذر ۱۴۰۵ / ۱۵ دسامبر ۲۰۲۶)
 
 - PageSpeed موبایل خانه پس از فازهای ۱–۷: امتیاز ۹۵، LCP ۱.۸s، CLS ۰، TBT ۴۰ms. گلوگاه باقی‌مانده «Resource load delay» تصویر هیرو (۱٬۴۹۰ms). `functions.php` → `sa_child_preload_hero_image()` در صفحهٔ خانه `<link rel="preload" as="image" imagesrcset … fetchpriority="high">` با همان srcset/sizes مارک‌آپ می‌نویسد.

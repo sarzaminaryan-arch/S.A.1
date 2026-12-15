@@ -29,40 +29,6 @@
  					other.classList.remove('is-active', 'bg-petrol', 'text-white', 'font-bold');
  					other.classList.add('bg-surface', 'text-slate-700', 'font-semibold', 'border', 'border-line');
  				});
---- a/front-page.php
-+++ b/front-page.php
-@@ -129,7 +129,7 @@
- 										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/>
- 									</svg>
- 									<input id="hero-search-input" type="search" name="s" autocomplete="off"
--										placeholder="نام استان، شهرستان، دیدنی یا مهارت سفر (مثلاً: شیراز، تبریز، تخت جمشید، چادر...)"
-+										placeholder="جست‌وجو در ایران"نام استان، شهرستان، دیدنی یا مهارت سفر (مثلاً: شیراز، تبریز، تخت جمشید، چادر...)"
- 										class="w-full bg-transparent px-3 py-2.5 text-sm sm:text-base text-ink placeholder:text-muted/80 focus:outline-none"
- 										data-sa-search-input>
- 								</span>
-@@ -143,15 +143,18 @@
- 
- 				<div class="lg:col-span-5 relative z-10">
- 					<figure class="sa-hero-visual m-0 relative rounded-2xl overflow-hidden border border-line bg-sand aspect-[16/10] lg:aspect-[4/3]">
--						<img
-+						<picture class="block w-full h-full">
-+							<source type="image/webp" srcset="<?php echo esc_url( SA_CHILD_URI . 'assets/img/home-792.webp' ); ?> 792w, <?php echo esc_url( SA_CHILD_URI . 'assets/img/home-1584.webp' ); ?> 1584w" sizes="(min-width:1024px) 52vw, 100vw">
-+							<img
- 							src="<?php echo esc_url( $sa_hero_img ); ?>"
- 							alt="چشم‌انداز طبیعت و کوهستان‌های ایران زمین در سرزمین آریان"
--							width="960"
--							height="720"
--							fetchpriority="high"
-+							width="1584"
-+							height="672"
-+							loading="eager" data-no-lazy="1" fetchpriority="high"
- 							decoding="async"
- 							class="w-full h-full object-cover"
- 						>
-+						</picture>
- 						<figcaption class="sa-hero-visual__caption">
- 							<span class="sa-hero-visual__badge">ایرانِ چهارفصل</span>
- 							<span class="sa-hero-visual__text">از قله‌های البرز و زاگرس تا کویر مرکزی و سواحل خلیج فارس و مکران</span>
 --- a/functions.php
 +++ b/functions.php
 @@ -1,4 +1,5 @@
@@ -75,8 +41,8 @@
  	exit;
  }
  
--define( 'SA_CHILD_VERSION', '2.47.9' );
-+define( 'SA_CHILD_VERSION', '2.47.9' );
+-define( 'SA_CHILD_VERSION', '2.48.0' );
++define( 'SA_CHILD_VERSION', '2.48.0' );
  define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
  define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
  define( 'SA_MODEL_VERSION', '1.3' );
@@ -582,11 +548,11 @@
  Author: محمدرضا لک
  Author URI: https://sarzaminaryan.ir
  Description: قالب فرزند «سرزمین آریان» — تمام امکانات پروژه‌ی دانشنامه‌ی سفر ایران در همین قالب پیاده شده و به هیچ افزونه‌ای نیاز ندارد: ۶ نوع محتوای اختصاصی (استان، شهر، جاذبه، مسیر سفر، غذای محلی، سوغات) طبق مدل داده v1.0، طبقه‌بندی‌ها با ۳۱ استان از پیش تعریف‌شده، جعبه‌های اطلاعات و روابط، دروازه‌ی انتشار (Level 7)، سئوی داخلی (عنوان/توضیح/کنونیکال/OG)، JSON-LD برای هر موجودیت، بردکرامب، تاریخ شمسی، اعداد فارسی، سخت‌سازی امنیتی و بهینه‌سازی کارایی. صفحه‌ی اول، هدر، فوتر دو ستونه‌ی مینیمال و همه‌ی قالب‌ها راست‌چین و واکنش‌گرا هستند. سامانهٔ مشارکت مردمی «شهر من» (ورود با کد پیامکی، امتیازدهی ۷ ستاره، فرم مشارکت، پنل نظارت و جدول برترین‌ها) و گالری آلبومی استان‌ها با بهینه‌ساز WebP نیز داخلیِ همین قالب است.
--Version: 2.47.9
+-Version: 2.48.0
 -Update URI: https://github.com/sarzaminaryan-arch/S.A.1
 -Requires at least: 6.4
 -Tested up to: 7.1
-+Version: 2.47.9
++Version: 2.48.0
 +Update URI: false
 +Requires at least: 6.5
  Requires PHP: 7.4

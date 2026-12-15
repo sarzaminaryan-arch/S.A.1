@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.47.9' );
+define( 'SA_CHILD_VERSION', '2.48.0' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
 define( 'SA_MODEL_VERSION', '1.3' );
@@ -301,32 +301,26 @@ function sa_child_preload_bold_font() {
 add_action( 'wp_head', 'sa_child_preload_bold_font', 2 );
 
 /**
- * فاز ۸ (2.47.9) — PSI: «Resource load delay» تصویر LCP خانه ۱٬۴۹۰ms بود چون مرورگر آن را
- * فقط بعد از پارس HTML/CSS پیدا می‌کرد. preload با همان srcset/sizes مارک‌آپ هیرو، کشف را به
- * سرآیند می‌آورد. اگر نسخه‌های webp در فرزند نباشند (قالب والد قدیمی)، همان JPG preload می‌شود.
+ * 2.48.0 — صفحهٔ نخست از نو (M3، مینیمال). هیرو متنی است (LCP = تیتر)، پس preload تصویر حذف شد.
+ * برگهٔ کوچک home-m3.css (~۶KiB) فقط روی صفحهٔ نخست و به‌صورت inline تزریق می‌شود تا نه
+ * درخواست render-blocking تازه‌ای بسازد و نه به child.css عمومی اضافه شود.
  */
-function sa_child_preload_hero_image() {
+function sa_child_inline_home_css() {
 	if ( ! is_front_page() || is_admin() ) {
 		return;
 	}
-	$small = 'assets/img/home-792.webp';
-	$large = 'assets/img/home-1584.webp';
-	if ( file_exists( SA_CHILD_DIR . $small ) && file_exists( SA_CHILD_DIR . $large ) ) {
-		printf(
-			'<link rel="preload" as="image" type="image/webp" imagesrcset="%1$s 792w, %2$s 1584w" imagesizes="(min-width:1024px) 52vw, 100vw" fetchpriority="high">' . "\n",
-			esc_url( SA_CHILD_URI . $small ),
-			esc_url( SA_CHILD_URI . $large )
-		);
+	if ( function_exists( 'sa_2026_design_enabled' ) && ! sa_2026_design_enabled() ) {
 		return;
 	}
-	if ( file_exists( SA_CHILD_DIR . 'assets/img/home-iran-landscape.jpg' ) ) {
-		printf(
-			'<link rel="preload" as="image" href="%s" fetchpriority="high">' . "\n",
-			esc_url( SA_CHILD_URI . 'assets/img/home-iran-landscape.jpg' )
-		);
+	$file = SA_CHILD_DIR . 'assets/css/home-m3.css';
+	if ( ! file_exists( $file ) ) {
+		return;
 	}
+	$css = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+	$css = preg_replace( '#/\*.*?\*/#s', '', $css );
+	echo '<style id="sa-home-m3">' . trim( preg_replace( '/\s*\n\s*/', '', $css ) ) . "</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 }
-add_action( 'wp_head', 'sa_child_preload_hero_image', 3 );
+add_action( 'wp_head', 'sa_child_inline_home_css', 40 );
 
 /**
  * فاز ۴ M3: برگهٔ قلم خودِ فرزند (assets/css/fonts.css — Vazirmatn متغیر) جایگزین برگهٔ قلم والد می‌شود
