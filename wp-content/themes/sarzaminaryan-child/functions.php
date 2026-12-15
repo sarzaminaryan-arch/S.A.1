@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.49.0' );
+define( 'SA_CHILD_VERSION', '2.49.1' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
 define( 'SA_MODEL_VERSION', '1.3' );
@@ -301,7 +301,7 @@ function sa_child_preload_bold_font() {
 add_action( 'wp_head', 'sa_child_preload_bold_font', 2 );
 
 /**
- * 2.49.0 — صفحهٔ نخست مینیمال (مشخصات مالک ۲۵ آذر ۱۴۰۵).
+ * 2.49.1 — صفحهٔ نخست مینیمال (مشخصات مالک ۲۵ آذر ۱۴۰۵).
  * فقط روی صفحهٔ نخست: assets/home.css (بعد از generate-style اگر ثبت باشد، وگرنه بعد از
  * آخرین برگهٔ فرزند) و assets/home.js (defer، بدون jQuery). نسخه = filemtime.
  */

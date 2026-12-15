@@ -12,7 +12,7 @@
 	}
 
 	/* count-up */
-	var nodes = document.querySelectorAll('.sa-home .sa-stat__n[data-n]');
+	var nodes = document.querySelectorAll('.sa-fp .sa-fp-stat__n[data-n]');
 	if (nodes.length && !reduce && 'IntersectionObserver' in window) {
 		var run = function (el) {
 			var target = parseInt(el.getAttribute('data-n'), 10) || 0;
