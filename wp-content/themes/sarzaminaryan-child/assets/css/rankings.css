@@ -279,22 +279,28 @@
 	border-radius: 1rem;
 }
 
-.sa-rank__table {
+/*
+ * The table is always wrapped in `.sa-rank > .sa-rank__scroll`. Naming both ancestors keeps
+ * these rules ahead of the generic content-table rules in m3.css (`.site-main .entry-content
+ * table …`), which otherwise restyle the table when `[sa_rankings]` is placed inside a page's
+ * content — the row highlight and the compact numeric cells would be lost there.
+ */
+.sa-rank .sa-rank__scroll .sa-rank__table {
 	width: 100%;
 	border-collapse: collapse;
 	font-size: 0.82rem;
 	background: var(--sa-rank-surface);
 }
 
-.sa-rank__table th,
-.sa-rank__table td {
+.sa-rank .sa-rank__scroll .sa-rank__table th,
+.sa-rank .sa-rank__scroll .sa-rank__table td {
 	padding: 0.6rem 0.75rem;
 	text-align: start;
 	vertical-align: middle;
 	border-block-end: 1px solid var(--sa-rank-line);
 }
 
-.sa-rank__table thead th {
+.sa-rank .sa-rank__scroll .sa-rank__table thead th {
 	background: var(--sa-rank-canvas);
 	font-size: 0.75rem;
 	font-weight: 700;
@@ -302,16 +308,16 @@
 	white-space: nowrap;
 }
 
-.sa-rank__table tbody tr:last-child th,
-.sa-rank__table tbody tr:last-child td {
+.sa-rank .sa-rank__scroll .sa-rank__table tbody tr:last-child th,
+.sa-rank .sa-rank__scroll .sa-rank__table tbody tr:last-child td {
 	border-block-end: 0;
 }
 
-.sa-rank__table tbody th {
+.sa-rank .sa-rank__scroll .sa-rank__table tbody th {
 	font-weight: 700;
 }
 
-.sa-rank__table tr.is-current {
+.sa-rank .sa-rank__scroll .sa-rank__table tr.is-current {
 	background: var(--sa-rank-brand-soft);
 }
 

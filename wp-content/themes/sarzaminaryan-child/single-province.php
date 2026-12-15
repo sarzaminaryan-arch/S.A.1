@@ -250,7 +250,7 @@ while ( have_posts() ) :
 		</section>
 
 		<?php
-		// v2.47.0: کارت «رتبه در ایران» و جدول شهرستان‌های استان در رتبه‌بندی ملی.
+		// v2.50.0: کارت «رتبه در ایران» و جدول شهرستان‌های استان در رتبه‌بندی ملی.
 		if ( function_exists( 'sa_rankings_province_section' ) ) {
 			sa_rankings_province_section( $sa_id );
 		}

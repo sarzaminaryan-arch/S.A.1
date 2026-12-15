@@ -16,7 +16,7 @@
  * Switch: define `SA_RANKINGS` as false (or filter `sa_rankings_enabled`) to hide every block.
  *
  * @package Sarzaminaryan_Child
- * @since   2.47.0
+ * @since   2.50.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

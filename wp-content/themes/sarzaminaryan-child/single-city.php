@@ -398,7 +398,7 @@ while ( have_posts() ) :
 		</section>
 
 		<?php
-		// v2.47.0: کارت «رتبه در ایران» (سرشماری ۱۳۹۵) — بعد از شناسنامه و قبل از راهنمای جامع.
+		// v2.50.0: کارت «رتبه در ایران» (سرشماری ۱۳۹۵) — بعد از شناسنامه و قبل از راهنمای جامع.
 		if ( function_exists( 'sa_rankings_county_section' ) ) {
 			sa_rankings_county_section( $sa_id );
 		}

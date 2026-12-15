@@ -13,7 +13,7 @@
  * `noindex,follow` in `inc/rankings.php`; the clean URL stays indexable.
  *
  * @package Sarzaminaryan_Child
- * @since   2.47.0
+ * @since   2.50.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

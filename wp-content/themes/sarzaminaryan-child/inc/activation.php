@@ -259,7 +259,7 @@ function sa_dashboard_repair() {
 }
 
 /**
- * The rankings page (v2.47.0): a draft page with the league-table template assigned.
+ * The rankings page (v2.50.0): a draft page with the league-table template assigned.
  *
  * It is created as a draft on purpose — publishing new content is the owner's call (rule 12) — and
  * an existing page is never re-published or renamed here; only its template is kept in place.
