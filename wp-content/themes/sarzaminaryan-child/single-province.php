@@ -97,6 +97,9 @@ while ( have_posts() ) :
 					<div class="pt-2 flex flex-wrap items-center gap-2 text-xs font-medium">
 						<span class="text-muted ml-1">دسترسی سریع:</span>
 						<a href="#counties-section" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-petrolSoft hover:text-petrol transition-colors">شهرستان‌های استان</a>
+						<?php if ( function_exists( 'sa_rankings_enabled' ) && sa_rankings_enabled() ) : ?>
+							<a href="#ranking-section" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-petrolSoft hover:text-petrol transition-colors">رتبه در ایران</a>
+						<?php endif; ?>
 						<a href="#story-section" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-petrolSoft hover:text-petrol transition-colors">راهنمای سفر</a>
 						<?php if ( $sa_routes ) : ?>
 							<a href="#routes-section" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-petrolSoft hover:text-petrol transition-colors">مسیرهای پیشنهادی سفر</a>
@@ -250,6 +253,13 @@ while ( have_posts() ) :
 				<p class="text-sm text-muted bg-surface border border-line rounded-2xl p-5">فهرست شهرستان‌های این استان در حال تکمیل است.</p>
 			<?php endif; ?>
 		</section>
+
+		<?php
+		// v2.47.0: کارت «رتبه در ایران» و جدول شهرستان‌های استان در رتبه‌بندی ملی.
+		if ( function_exists( 'sa_rankings_province_section' ) ) {
+			sa_rankings_province_section( $sa_id );
+		}
+		?>
 
 		<section id="story-section" aria-labelledby="story-heading" class="scroll-mt-32 bg-surface rounded-3xl border border-line p-6 sm:p-8 lg:p-10 shadow-sm space-y-5">
 			<div class="border-b border-line pb-4">

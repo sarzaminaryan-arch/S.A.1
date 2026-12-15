@@ -1,0 +1,581 @@
+/*!
+ * Rankings — the national league table of Iran's provinces and counties (1395 census).
+ *
+ * Scoped under `.sa-rank` / `.sa-rank-page`. Colours come from the child theme's tokens
+ * (`:root` and `body.sa-palette--*`), so the block follows the active palette; the fallbacks
+ * keep it readable if a token is missing. No external font, image or script.
+ */
+
+.sa-rank,
+.sa-rank-page {
+	--sa-rank-ink: rgb(var(--sa-ink, 22 35 58));
+	--sa-rank-muted: rgb(var(--sa-muted, 85 96 122));
+	--sa-rank-line: rgb(var(--sa-line, 216 210 196));
+	--sa-rank-surface: rgb(var(--sa-surface, 255 255 255));
+	--sa-rank-canvas: rgb(var(--sa-canvas, 250 249 245));
+	--sa-rank-brand: rgb(var(--sa-brand, 42 66 98));
+	--sa-rank-brand-soft: rgb(var(--sa-brand-soft, 231 227 214));
+	--sa-rank-accent: rgb(var(--sa-accent, 240 63 43));
+}
+
+.sa-rank {
+	background: var(--sa-rank-surface);
+	border: 1px solid var(--sa-rank-line);
+	border-radius: 1.5rem;
+	padding: 1.5rem;
+	color: var(--sa-rank-ink);
+	scroll-margin-top: 8rem;
+}
+
+@media (min-width: 640px) {
+	.sa-rank {
+		padding: 2rem;
+	}
+}
+
+.sa-rank + .sa-rank {
+	margin-block-start: 1.5rem;
+}
+
+.sa-rank .screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+.sa-rank__head {
+	margin-block-end: 1.25rem;
+}
+
+.sa-rank__kicker {
+	display: inline-block;
+	font-size: 0.75rem;
+	font-weight: 700;
+	color: var(--sa-rank-accent);
+}
+
+.sa-rank__title {
+	margin: 0.25rem 0 0;
+	font-size: 1.25rem;
+	font-weight: 800;
+	line-height: 1.6;
+	color: var(--sa-rank-ink);
+}
+
+@media (min-width: 640px) {
+	.sa-rank__title {
+		font-size: 1.5rem;
+	}
+}
+
+.sa-rank__lead {
+	margin: 0.5rem 0 0;
+	font-size: 0.9rem;
+	line-height: 2;
+	color: var(--sa-rank-muted);
+}
+
+/* Tiles ------------------------------------------------------------------ */
+
+.sa-rank__tiles {
+	display: grid;
+	gap: 0.75rem;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 480px) {
+	.sa-rank__tiles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1024px) {
+	.sa-rank__tiles {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.sa-rank__tile {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	padding: 1rem;
+	border: 1px solid var(--sa-rank-line);
+	border-radius: 1rem;
+	background: var(--sa-rank-canvas);
+}
+
+.sa-rank__tile-label {
+	font-size: 0.75rem;
+	color: var(--sa-rank-muted);
+}
+
+.sa-rank__tile-value {
+	font-size: 1.25rem;
+	font-weight: 800;
+	line-height: 1.5;
+	color: var(--sa-rank-ink);
+}
+
+.sa-rank__tile-rank {
+	font-size: 0.8rem;
+	font-weight: 700;
+	color: var(--sa-rank-brand);
+}
+
+.sa-rank__tile-bar,
+.sa-rank__bar {
+	display: block;
+	block-size: 0.375rem;
+	border-radius: 999px;
+	background: var(--sa-rank-brand-soft);
+	overflow: hidden;
+}
+
+.sa-rank__tile-bar i,
+.sa-rank__bar i {
+	display: block;
+	block-size: 100%;
+	border-radius: inherit;
+	background: var(--sa-rank-brand);
+}
+
+.sa-rank__tile-sub {
+	font-size: 0.72rem;
+	color: var(--sa-rank-muted);
+}
+
+/* All indicators --------------------------------------------------------- */
+
+.sa-rank__more {
+	margin-block-start: 1rem;
+	border: 1px solid var(--sa-rank-line);
+	border-radius: 1rem;
+	background: var(--sa-rank-surface);
+}
+
+.sa-rank__more-summary {
+	cursor: pointer;
+	padding: 0.75rem 1rem;
+	font-size: 0.85rem;
+	font-weight: 700;
+	color: var(--sa-rank-brand);
+}
+
+.sa-rank__more[open] .sa-rank__more-summary {
+	border-block-end: 1px solid var(--sa-rank-line);
+}
+
+.sa-rank__dl {
+	margin: 0;
+	padding: 0.5rem 1rem 1rem;
+}
+
+.sa-rank__dl-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.2fr);
+	gap: 0.25rem 0.5rem;
+	align-items: baseline;
+	padding-block: 0.5rem;
+	border-block-end: 1px dashed var(--sa-rank-line);
+	font-size: 0.8rem;
+}
+
+.sa-rank__dl-row:last-child {
+	border-block-end: 0;
+}
+
+.sa-rank__dl-term {
+	font-weight: 700;
+	color: var(--sa-rank-ink);
+}
+
+.sa-rank__dl-val,
+.sa-rank__dl-rank,
+.sa-rank__dl-prov {
+	margin: 0;
+}
+
+.sa-rank__dl-rank {
+	font-weight: 700;
+	color: var(--sa-rank-brand);
+}
+
+.sa-rank__dl-prov {
+	grid-column: 1 / -1;
+	font-size: 0.72rem;
+	color: var(--sa-rank-muted);
+}
+
+.sa-rank__dl-prov:empty {
+	display: none;
+}
+
+.sa-rank__dl a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+/* Notes, source, links --------------------------------------------------- */
+
+.sa-rank__note {
+	margin: 1rem 0 0;
+	padding: 0.75rem 1rem;
+	font-size: 0.78rem;
+	line-height: 2;
+	color: var(--sa-rank-muted);
+	background: var(--sa-rank-canvas);
+	border-inline-start: 3px solid var(--sa-rank-accent);
+	border-radius: 0.5rem;
+}
+
+.sa-rank__source {
+	margin: 1rem 0 0;
+	font-size: 0.72rem;
+	line-height: 2;
+	color: var(--sa-rank-muted);
+}
+
+.sa-rank__source a,
+.sa-rank__link a,
+.sa-rank__table a {
+	color: var(--sa-rank-brand);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.sa-rank__link {
+	margin: 1rem 0 0;
+	font-size: 0.82rem;
+	font-weight: 700;
+}
+
+.sa-rank--empty .sa-rank__lead {
+	color: var(--sa-rank-ink);
+}
+
+/* Board and league table ------------------------------------------------- */
+
+.sa-rank__board {
+	margin-block-start: 1.5rem;
+}
+
+.sa-rank__board-title {
+	margin: 0 0 0.75rem;
+	font-size: 1rem;
+	font-weight: 800;
+}
+
+.sa-rank__scroll {
+	overflow-x: auto;
+	border: 1px solid var(--sa-rank-line);
+	border-radius: 1rem;
+}
+
+.sa-rank__table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.82rem;
+	background: var(--sa-rank-surface);
+}
+
+.sa-rank__table th,
+.sa-rank__table td {
+	padding: 0.6rem 0.75rem;
+	text-align: start;
+	vertical-align: middle;
+	border-block-end: 1px solid var(--sa-rank-line);
+}
+
+.sa-rank__table thead th {
+	background: var(--sa-rank-canvas);
+	font-size: 0.75rem;
+	font-weight: 700;
+	color: var(--sa-rank-muted);
+	white-space: nowrap;
+}
+
+.sa-rank__table tbody tr:last-child th,
+.sa-rank__table tbody tr:last-child td {
+	border-block-end: 0;
+}
+
+.sa-rank__table tbody th {
+	font-weight: 700;
+}
+
+.sa-rank__table tr.is-current {
+	background: var(--sa-rank-brand-soft);
+}
+
+.sa-rank__col-rank,
+.sa-rank__col-value {
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+.sa-rank__col-value {
+	font-weight: 700;
+}
+
+.sa-rank__col-bar {
+	inline-size: 8rem;
+	min-inline-size: 5rem;
+}
+
+/* Controls --------------------------------------------------------------- */
+
+.sa-rank__form {
+	display: grid;
+	gap: 0.75rem;
+	margin-block: 1rem 1.25rem;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+	.sa-rank__form {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1024px) {
+	.sa-rank__form {
+		grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+		align-items: end;
+	}
+}
+
+.sa-rank__field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+}
+
+.sa-rank__field label {
+	font-size: 0.72rem;
+	font-weight: 700;
+	color: var(--sa-rank-muted);
+}
+
+.sa-rank__field select,
+.sa-rank__field input {
+	inline-size: 100%;
+	padding: 0.55rem 0.7rem;
+	font: inherit;
+	font-size: 0.85rem;
+	color: var(--sa-rank-ink);
+	background: var(--sa-rank-canvas);
+	border: 1px solid var(--sa-rank-line);
+	border-radius: 0.75rem;
+}
+
+.sa-rank__submit {
+	padding: 0.6rem 1.25rem;
+	font: inherit;
+	font-size: 0.85rem;
+	font-weight: 700;
+	color: #fff;
+	background: var(--sa-rank-brand);
+	border: 0;
+	border-radius: 0.75rem;
+	cursor: pointer;
+}
+
+.sa-rank__field select:focus-visible,
+.sa-rank__field input:focus-visible,
+.sa-rank__submit:focus-visible,
+.sa-rank__pager a:focus-visible,
+.sa-rank__more-summary:focus-visible {
+	outline: 2px solid var(--sa-rank-brand);
+	outline-offset: 2px;
+}
+
+/* Summary strip ---------------------------------------------------------- */
+
+.sa-rank__kpis {
+	display: grid;
+	gap: 0.75rem;
+	margin-block-end: 1rem;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+	.sa-rank__kpis {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1024px) {
+	.sa-rank__kpis {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.sa-rank__kpi {
+	padding: 0.85rem 1rem;
+	border: 1px solid var(--sa-rank-line);
+	border-radius: 1rem;
+	background: var(--sa-rank-canvas);
+}
+
+.sa-rank__kpi-label {
+	display: block;
+	font-size: 0.72rem;
+	color: var(--sa-rank-muted);
+}
+
+.sa-rank__kpi-value {
+	display: block;
+	margin-block-start: 0.25rem;
+	font-size: 0.95rem;
+	font-weight: 800;
+	line-height: 1.6;
+}
+
+.sa-rank__summary {
+	margin: 0 0 0.5rem;
+	font-size: 0.75rem;
+	color: var(--sa-rank-muted);
+}
+
+.sa-rank__empty {
+	margin: 1rem 0 0;
+	padding: 1.5rem;
+	text-align: center;
+	border: 1px dashed var(--sa-rank-line);
+	border-radius: 1rem;
+	color: var(--sa-rank-muted);
+}
+
+.sa-rank__pager {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin-block-start: 1rem;
+}
+
+.sa-rank__pager a,
+.sa-rank__pager span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-inline-size: 2.25rem;
+	padding: 0.4rem 0.7rem;
+	font-size: 0.8rem;
+	font-weight: 700;
+	text-decoration: none;
+	color: var(--sa-rank-brand);
+	background: var(--sa-rank-surface);
+	border: 1px solid var(--sa-rank-line);
+	border-radius: 0.6rem;
+}
+
+.sa-rank__pager .is-current {
+	color: #fff;
+	background: var(--sa-rank-brand);
+	border-color: var(--sa-rank-brand);
+}
+
+/* Methodology ------------------------------------------------------------ */
+
+.sa-rank__method-group {
+	margin: 1.25rem 0 0.5rem;
+	font-size: 0.95rem;
+	font-weight: 800;
+}
+
+.sa-rank__defs {
+	display: grid;
+	gap: 0.5rem;
+	margin: 0;
+}
+
+.sa-rank__def {
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--sa-rank-line);
+	border-radius: 0.75rem;
+	background: var(--sa-rank-canvas);
+}
+
+.sa-rank__def dt {
+	font-size: 0.82rem;
+	font-weight: 700;
+}
+
+.sa-rank__def dd {
+	margin: 0.25rem 0 0;
+	font-size: 0.78rem;
+	line-height: 2;
+	color: var(--sa-rank-muted);
+}
+
+.sa-rank__notes {
+	margin: 1rem 0 0;
+	padding-inline-start: 1.25rem;
+	list-style: disc;
+	font-size: 0.78rem;
+	line-height: 2;
+	color: var(--sa-rank-muted);
+}
+
+/* Page shell ------------------------------------------------------------- */
+
+/* Same container rhythm as the 2026 page template (`max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-10`). */
+.sa-rank-page {
+	max-width: 80rem;
+	margin-inline: auto;
+	padding: 1.5rem 1rem 2.5rem;
+}
+
+@media (min-width: 640px) {
+	.sa-rank-page {
+		padding-inline: 1.5rem;
+	}
+}
+
+@media (min-width: 1024px) {
+	.sa-rank-page {
+		padding-inline: 2rem;
+	}
+}
+
+.sa-rank-page__crumb {
+	margin-block-end: 1rem;
+	font-size: 0.75rem;
+	color: var(--sa-rank-muted);
+}
+
+.sa-rank-page__crumb a {
+	color: inherit;
+}
+
+.sa-rank-page__head {
+	margin-block-end: 1.5rem;
+}
+
+.sa-rank-page__title {
+	margin: 0;
+	font-size: 1.75rem;
+	font-weight: 800;
+	line-height: 1.5;
+	color: var(--sa-rank-ink);
+}
+
+.sa-rank-page__lead {
+	max-width: 62ch;
+	margin: 0.5rem 0 0;
+	font-size: 0.95rem;
+	line-height: 2;
+	color: var(--sa-rank-muted);
+}
+
+.sa-rank-page .sa-rank__method {
+	margin-block-start: 1.5rem;
+}
