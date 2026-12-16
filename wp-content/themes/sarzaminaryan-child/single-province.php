@@ -90,9 +90,19 @@ while ( have_posts() ) :
 						<p class="text-slate-600 text-sm sm:text-base leading-relaxed"><?php echo esc_html( $sa_excerpt ); ?></p>
 					<?php endif; ?>
 
+					<?php
+					// v2.50.3 (owner): خلاصهٔ رتبه در بالای صفحهٔ استان.
+					if ( function_exists( 'sa_rankings_strip_html' ) ) {
+						echo sa_rankings_strip_html( 'province', $sa_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					}
+					?>
+
 					<div class="pt-2 flex flex-wrap items-center gap-2 text-xs font-medium">
 						<span class="text-muted ml-1">دسترسی سریع:</span>
 						<a href="#counties-section" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-petrolSoft hover:text-petrol transition-colors">شهرستان‌های استان</a>
+						<?php if ( function_exists( 'sa_rankings_enabled' ) && sa_rankings_enabled() ) : ?>
+							<a href="#ranking-section" class="sa-jump-rank px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-petrolSoft hover:text-petrol transition-colors">رتبه در ایران</a>
+						<?php endif; ?>
 						<a href="#story-section" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-petrolSoft hover:text-petrol transition-colors">راهنمای سفر</a>
 						<?php if ( $sa_routes ) : ?>
 							<a href="#routes-section" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-petrolSoft hover:text-petrol transition-colors">مسیرهای پیشنهادی سفر</a>
@@ -198,41 +208,32 @@ while ( have_posts() ) :
 			</div>
 
 			<?php if ( $sa_counties ) : ?>
-				<div class="bg-surface p-4 rounded-2xl border border-line shadow-sm">
+				<div class="bg-surface p-3 rounded-2xl border border-line shadow-sm">
 					<div class="relative">
 						<label for="county-search" class="sr-only">جست‌وجو در شهرستان‌ها</label>
 						<input type="text" id="county-search" data-sa-county-search
-							placeholder="نام شهرستان یا جاذبه را بنویسید…"
-							class="w-full pl-10 pr-4 py-2.5 text-sm bg-canvas border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-petrol/30 focus:border-petrol transition-all">
+							placeholder="نام شهرستان را بنویسید…"
+							class="w-full pl-10 pr-4 py-2 text-sm bg-canvas border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-petrol/30 focus:border-petrol transition-all">
 						<svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
 						</svg>
 					</div>
 				</div>
 
-				<div id="counties-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+				<?php // v2.50.1 (دستور مالک): نام شهرستان‌ها کوتاه، فقط نام، کنار هم و بدون کاور و توضیح. ?>
+				<ul id="counties-grid" class="flex flex-wrap gap-2 list-none" aria-label="<?php echo esc_attr( 'شهرستان‌های ' . get_the_title() ); ?>">
 					<?php foreach ( $sa_counties as $sa_county ) : ?>
-						<article
-							data-sa-county-card
-							data-sa-county-name="<?php echo esc_attr( $sa_county['title'] ); ?>"
-							class="sa-card-linked sa-reveal group bg-surface rounded-2xl border border-line p-4 hover:border-petrol hover:shadow-sm transition-all flex flex-col justify-between">
-							<div class="space-y-2">
-								<h3 class="text-base font-extrabold text-ink group-hover:text-petrol transition-colors">
-									<a href="<?php echo esc_url( $sa_county['url'] ); ?>" data-sa-relation class="sa-stretched-link"><?php echo esc_html( $sa_county['title'] ); ?></a>
-								</h3>
-								<?php if ( $sa_county['summary'] ) : ?>
-									<p class="text-xs text-slate-600 leading-relaxed line-clamp-2"><?php echo esc_html( $sa_county['summary'] ); ?></p>
-								<?php endif; ?>
-							</div>
-							<span aria-hidden="true" class="mt-4 pt-3 border-t border-line/70 text-xs font-bold text-petrol inline-flex items-center justify-between">
-								<span>راهنمای سفر</span>
-								<svg class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-								</svg>
-							</span>
-						</article>
+						<?php
+						$sa_county_name = trim( (string) preg_replace( '/^شهرستان\s+/u', '', (string) $sa_county['title'] ) );
+						if ( '' === $sa_county_name ) {
+							$sa_county_name = (string) $sa_county['title'];
+						}
+						?>
+						<li data-sa-county-card data-sa-county-name="<?php echo esc_attr( $sa_county['title'] ); ?>">
+							<a href="<?php echo esc_url( $sa_county['url'] ); ?>" data-sa-relation class="inline-flex items-center px-3 py-1.5 rounded-lg bg-surface border border-line text-sm font-bold text-ink hover:bg-petrolSoft hover:text-petrol hover:border-petrol transition-colors"><?php echo esc_html( $sa_county_name ); ?></a>
+						</li>
 					<?php endforeach; ?>
-				</div>
+				</ul>
 
 				<div id="empty-state" class="hidden bg-surface rounded-2xl border border-line p-8 text-center space-y-3">
 					<p class="text-base font-bold text-ink">شهرستانی با این مشخصات پیدا نشد</p>
@@ -245,6 +246,13 @@ while ( have_posts() ) :
 				<p class="text-sm text-muted bg-surface border border-line rounded-2xl p-5">فهرست شهرستان‌های این استان در حال تکمیل است.</p>
 			<?php endif; ?>
 		</section>
+
+		<?php
+		// v2.50.0: کارت «رتبه در ایران» و جدول شهرستان‌های استان در رتبه‌بندی ملی.
+		if ( function_exists( 'sa_rankings_province_section' ) ) {
+			sa_rankings_province_section( $sa_id );
+		}
+		?>
 
 		<section id="story-section" aria-labelledby="story-heading" class="scroll-mt-32 bg-surface rounded-3xl border border-line p-6 sm:p-8 lg:p-10 shadow-sm space-y-5">
 			<div class="border-b border-line pb-4">

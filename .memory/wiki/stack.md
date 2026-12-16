@@ -11,6 +11,7 @@
   - دانشنامهٔ «ترین‌های سرزمین آریان» (`/tarin-ha/` — `template-tarin-ha.php`, `inc/tarin-ha.php`, `assets/css/tarin-ha.css`, `assets/js/tarin-ha.js`) با ۱۳۶ چهره در ۲۳ استان، فیلتر قطعی دورهٔ زمانی (`sa_tarin_ha_resolve_era`: `pre + post === 136`) و جست‌وجوی آنی فارسی.
   - بازنشستگی کامل ریچ‌ریزالت منسوخ `FAQPage` مطابق استاندارد می ۲۰۲۶ گوگل (با حفظ نمایش آکاردئونی پرسش‌ها در UI) و مهاجرت کامل ۶۷/۶۷ راهنمای سفر به پست‌تایپ مستقل `guide` (`/travel-guide/<slug>/`).
   - دروازهٔ ۷۰۰ واژه (`SA_COUNTY_MIN_INDEX_WORDS` در `inc/helpers.php`)، تبصرهٔ سرشماری رسمی ۱۳۹۵ (`sa_2026_census_note`) و کریدیت تصاویر مجوزدار (`.sa-license-credit`).
+  - رتبه‌بندی ملی شهرستان‌ها و استان‌ها (`inc/rankings.php`, `data/rankings.php`, `assets/css/rankings.css`, `template-rankings.php`, `tests/test-rankings.php` — نسخهٔ مخزن `2.50.3`؛ دلتای ۲.۵۰.۲→۲.۵۰.۳ تحویل شده و نصب با مالک است، سایت روی ۲.۵۰.۲): ۴۲۹ شهرستان و ۳۱ استان در ۱۴ شاخص سرشماری ۱۳۹۵؛ داده با `tools/rankings/build_rankings.py` (نیازمند `xlrd==2.0.1`) از پروندهٔ `jalilian/iran2016census` ساخته می‌شود؛ کلید خاموشی `SA_RANKINGS`.
 - **مدل داده:** `SA_MODEL_VERSION = '1.3'`.
 - **نوع‌های محتوای اختصاصی (CPT) و طبقه‌بندی‌ها (`inc/post-types.php`, `inc/taxonomies.php`, `inc/guide-cpt.php`):**
   - فعال: `province`, `city`, `attraction`, `guide` (`/travel-guide/`), `travel_route`, `local_food`, `souvenir`.

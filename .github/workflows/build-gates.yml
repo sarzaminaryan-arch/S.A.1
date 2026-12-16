@@ -167,6 +167,9 @@ jobs:
       - name: 'ترین‌های سرزمین آریان (card contract: no empty fields, linked birthplace, boxed source, whole-card responsive)'
         run: php wp-content/themes/sarzaminaryan-child/tests/test-tarin-ha.php
 
+      - name: 'رتبه‌بندی ملی (1395 census dataset, ranking rule, rendered blocks, compare, wiring)'
+        run: php wp-content/themes/sarzaminaryan-child/tests/test-rankings.php
+
       - name: Changed county detection regression tests
         run: python3 tools/wp-agent/test_changed_counties.py
 

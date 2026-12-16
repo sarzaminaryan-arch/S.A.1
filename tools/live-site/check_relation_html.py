@@ -24,19 +24,28 @@ class Links(HTMLParser):
         self.marked = Counter()
         self.article = Counter()
         self.in_main = False
+        # `#ranking-section` (added in v2.50.0) is a standalone census-rankings
+        # widget inside `<main>`, not the editorial body or `#counties-grid`.
+        # Its plain county links are excluded from `article` duplicate counts,
+        # while any `data-sa-relation` link anywhere on the page is still counted.
+        self.ranking_depth = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == 'main':
             self.in_main = True
+        if tag == 'section' and (self.ranking_depth > 0 or attrs.get('id') == 'ranking-section'):
+            self.ranking_depth += 1
         if tag == 'a' and 'href' in attrs:
             dest = key(urljoin(self.source, attrs['href'] or ''))
             if 'data-sa-relation' in attrs:
                 self.marked[dest] += 1
-            if dest in self.wanted and (self.in_main or 'data-sa-relation' in attrs):
+            if dest in self.wanted and ((self.in_main and self.ranking_depth == 0) or 'data-sa-relation' in attrs):
                 self.article[dest] += 1
 
     def handle_endtag(self, tag):
+        if tag == 'section' and self.ranking_depth > 0:
+            self.ranking_depth -= 1
         if tag == 'main':
             self.in_main = False
 

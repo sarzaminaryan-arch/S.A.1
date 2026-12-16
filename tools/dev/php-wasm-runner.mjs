@@ -33,7 +33,19 @@ const php = new PHP(await loadNodeRuntime(process.env.PHPWASM_VERSION || '8.3', 
 await php.mount('/t', createNodeFsMountHandler(theme));
 php.chdir('/t/tests');
 const rel = file.replace(/^\/+/, '');
-const res = await php.run({ code: `<?php $argv = ${JSON.stringify([rel, ...rest])}; require ${JSON.stringify('/t/' + rel)};` });
-if (res.errors) process.stderr.write(res.errors);
-process.stdout.write(res.text);
-process.exit(res.exitCode || 0);
+try {
+	const res = await php.run({ code: `<?php $argv = ${JSON.stringify([rel, ...rest])}; require ${JSON.stringify('/t/' + rel)};` });
+	if (res.errors) process.stderr.write(res.errors);
+	process.stdout.write(res.text);
+	process.exit(res.exitCode || 0);
+} catch (err) {
+	// A script that ends in `exit(1)` (a failing guard) is thrown as an error whose `response`
+	// holds everything the script printed. Without this the report is lost in a stack dump.
+	const res = err && err.response;
+	if (!res) {
+		throw err;
+	}
+	if (res.errors) process.stderr.write(res.errors);
+	process.stdout.write(res.text);
+	process.exit(res.exitCode || 1);
+}
