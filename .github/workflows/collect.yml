@@ -2,11 +2,21 @@ name: Collect search and analytics reports
 
 on:
   workflow_dispatch:
+    inputs:
+      strict:
+        description: 'Fail if any source is missing required secrets'
+        type: boolean
+        required: false
+        default: false
   schedule:
     - cron: '30 4 * * 1'
 
 permissions:
   contents: read
+
+concurrency:
+  group: collect-reports
+  cancel-in-progress: false
 
 jobs:
   collect:
@@ -19,8 +29,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
 
-      - run: python -m pip install -r requirements.txt
+      - name: Install collector dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
 
       - name: Collect reports
         env:
@@ -29,9 +42,21 @@ jobs:
           GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
           BING_API_KEY: ${{ secrets.BING_API_KEY }}
           BING_SITE_URL: ${{ secrets.BING_SITE_URL }}
+          COLLECT_STRICT: ${{ inputs.strict || false }}
         run: python scripts/collect.py
 
-      - if: always()
+      - name: Publish step summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f reports/summary.md ]; then
+            cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No reports/summary.md generated; inspect the Collect reports step output." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload report artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: site-reports-${{ github.run_id }}
