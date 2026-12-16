@@ -54,6 +54,7 @@ jobs:
           python3 -m py_compile tools/photos/*.py
           python3 -m py_compile tools/content-metadata/*.py
           python3 -m py_compile scripts/*.py
+          python3 -m py_compile tools/gp-release/build.py tools/gp-release/delta.py tools/gp-release/test_v01_and_build.py
 
       - name: 'Analytics collector (offline secret isolation & redaction tests)'
         run: python3 scripts/test_collect.py
@@ -173,6 +174,9 @@ jobs:
 
       - name: 'رتبه‌بندی ملی (1395 census dataset, ranking rule, rendered blocks, compare, wiring)'
         run: php wp-content/themes/sarzaminaryan-child/tests/test-rankings.php
+
+      - name: 'GP child baseline & V01/V02 regression (telegram-bot recursion + no error display)'
+        run: python3 tools/gp-release/test_v01_and_build.py --require-php
 
       - name: Changed county detection regression tests
         run: python3 tools/wp-agent/test_changed_counties.py
