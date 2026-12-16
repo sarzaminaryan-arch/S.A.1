@@ -1,3 +1,11 @@
+## ۲۰۲۶-۱۲-۱۶ | فاز ۱ — همگام‌سازی رتبه‌بندی ملی `2.50.3` و رفع ۴ مثبت کاذب `test_no_array_cast.py`
+
+- **دستور کار:** اجرای فاز ۱ از برنامهٔ ۴فازی: آوردن کار رتبه‌بندی ملی `2.50.3` (`arena/dfebbd05-s-a-1`) روی `main`، رفع ۴ خطای `Array to string` در CI و باز کردن PR (با پژوهش در گیت‌هاب/گوگل برای راهکار بهتر و سریع‌تر).
+- **یافته:** هر ۴ خطای `inc/rankings.php` (۱۴۸۰، ۱۷۶۸، ۱۸۸۰، ۱۸۹۴) در run `49663288693` مثبت کاذبِ `tools/live-site/test_no_array_cast.py` بودند؛ تمام ۱۰۸ فراخوانی `esc_*` و ورودی‌های `$_GET` (از مسیر `sanitize_text_field`) بازبینی شدند. ۲۷ فایل خام `county-*.txt` (~۲ مگابایت از موج `w28/w29` در ۱۰ دسامبر، دارای نسخه در Google Docs) و `tools/content-metadata/runs/ingest-last.log` عمداً روی `arena/dfebbd05-s-a-1` نگه داشته شدند تا ریشهٔ `main` با فایل‌های خام آلوده نشود و چیزی حذف نگردد.
+- **تغییرات:** انتقال ۳۴ فایل رتبه‌بندی `2.50.0–2.50.3` (شامل `.memory/wiki/learnings.md` و `decisions.md` و `stack.md`) بدون تغییر در درخت `wp-content/themes/sarzaminaryan-child/`؛ ارتقای `tools/live-site/test_no_array_cast.py` (پوشاندن HTML/رشته/توضیح/heredoc، حوزهٔ تابع، پیش‌فرض پارامتر، `global` و `use(...)`، تفکیک سه‌تایی امن از `?:` و `??`، پیش‌فیلتر `RISKY`) و افزودن ۱۷ سنجه به `tools/live-site/test_no_array_cast_selftest.py`.
+- **راستی‌آزمایی محلی:** `build.py` بستهٔ `sa-gp-child-2.50.3.zip` را با همان `SHA-256 78424a9c9a08ec00624cdc40f7679c7da7c780768821a19992505f6a87057631` و تطابق دقیق `baselines/2.50.3.json` ساخت؛ `test_no_array_cast.py` (۰ خطا، ~۰٫۵۵ ثانیه)؛ `test_no_array_cast_selftest.py` (۱۷/۱۷ سبز)؛ `node --check` برای `rankings.js` و `php-wasm-runner.mjs`؛ آزمون‌های پایتونِ `test_memory_protocol`، `test_ci_coverage`، `test_workflow_safety`، `test_build_gate`، `test_changed_counties`، `test_relation_html`، `test_render_fanout` همگی سبز.
+- **وضعیت سایت زنده:** هیچ نوشتنی روی وردپرس انجام نشد.
+
 ## ۲۰۲۶-۱۲-۱۵ | بازسازی بخش آموزش کمپینگ — متن‌ها پاک، قالب‌ها منتشر، اجرای زنده منتظر نصب دلتا
 
 - پوشهٔ درایو «آموزش و بقا» (۱۰ فایل) خوانده شد؛ گزارش `docs/camping-education/REBUILD-REPORT-2026-12-15.md`، بریف یکپارچه، مقالهٔ تازهٔ `backpack-packing-guide` (۵ FAQ، ۳ کارت WebP تولیدی). رد ماشینی از ۶۸ مقاله پاک شد (۵ مقاله ویرایش لحن)؛ لینت ۰ هشدار؛ `ready-guides.php` ۶۸ راهنما.
