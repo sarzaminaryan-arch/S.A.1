@@ -614,8 +614,14 @@ scaf_eq( 'نامک-ناموجود', $unknown['label'], 'an unknown neighbour sti
 
 $functions = (string) file_get_contents( SA_SCAF_DIR . 'functions.php' );
 $style     = (string) file_get_contents( SA_SCAF_DIR . 'style.css' );
-scaf_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.49.2' )" ), 'functions.php carries the current version' );
-scaf_assert( false !== strpos( $style, 'Version: 2.49.2' ), 'style.css carries the same version' );
+scaf_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.50.3' )" ), 'functions.php carries the current version' );
+// The style.css version is read from functions.php, so the two pins cannot drift apart
+// (the 2.50.1 bump updated only the first line and this guard went red unnoticed).
+if ( preg_match( "/define\( 'SA_CHILD_VERSION', '([^']+)' \)/", $functions, $scaf_ver ) ) {
+	scaf_assert( false !== strpos( $style, 'Version: ' . $scaf_ver[1] ), 'style.css carries the same version' );
+} else {
+	scaf_assert( false, 'functions.php defines SA_CHILD_VERSION' );
+}
 
 if ( $GLOBALS['scaf']['failures'] > 0 ) {
 	fwrite( STDERR, $GLOBALS['scaf']['failures'] . " assertion(s) failed\n" );

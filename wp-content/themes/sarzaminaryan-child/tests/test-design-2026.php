@@ -198,11 +198,15 @@ $pill = strstr( $child_css, 'body.sa-2026 .sa-2026-prose h2 {' );
 sa_design_assert( false !== $pill && false === strpos( substr( $pill, 0, 600 ), 'text-overflow: ellipsis' ) && false === strpos( substr( $pill, 0, 600 ), 'white-space: nowrap' ), 'section-heading pill never clips heading text (no nowrap/ellipsis — full text, wraps if needed)' );
 
 /* 6 — focused card anchor text with stretched-link hit targets (v2.24.17) */
+/*
+ * v2.50.1 (owner instruction): the province page lists its counties as compact name-only
+ * chips — no card, no summary — so the county list has no stretched-link card any more.
+ */
 sa_design_assert(
-	false !== strpos( $province_tpl, 'class="sa-card-linked' )
-		&& false !== strpos( $province_tpl, 'data-sa-relation class="sa-stretched-link"' )
-		&& false === strpos( $province_tpl, '<a href="<?php echo esc_url( $sa_county[\'url\'] ); ?>" data-sa-relation' . "\n\t\t\t\t\t\t\tdata-sa-county-card" ),
-	'single-province county cards place the anchor strictly on the heading title via sa-stretched-link'
+	false !== strpos( $province_tpl, '<ul id="counties-grid" class="flex flex-wrap' )
+		&& false === strpos( $province_tpl, "\$sa_county['summary']" )
+		&& false === strpos( $province_tpl, 'data-sa-relation class="sa-stretched-link"' ),
+	'single-province lists its counties as compact name-only chips (v2.50.1)'
 );
 sa_design_assert(
 	false !== strpos( $city, 'class="sa-card-linked' )

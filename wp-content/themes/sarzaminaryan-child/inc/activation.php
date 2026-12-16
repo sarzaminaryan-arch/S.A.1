@@ -55,6 +55,7 @@ function sa_maybe_upgrade() {
 		sa_home_v2_setup();
 		sa_dashboard_repair();
 		sa_tarin_ha_repair();
+		sa_rankings_repair();
 		sa_gate_policy_migrate();
 		sa_seo_cleanup_v240();
 		update_option( 'sa_child_version', SA_CHILD_VERSION, false );
@@ -254,6 +255,60 @@ function sa_dashboard_repair() {
 	// داشبورد نباید برگهٔ نوشته‌ها باشد؛ وگرنه /dashboard فهرست مقالات نشان می‌دهد.
 	if ( (int) get_option( 'page_for_posts' ) === $id ) {
 		update_option( 'page_for_posts', ! empty( $ids['blog'] ) ? (int) $ids['blog'] : 0 );
+	}
+}
+
+/**
+ * The rankings page (v2.50.0): a draft page with the league-table template assigned.
+ *
+ * It is created as a draft on purpose — publishing new content is the owner's call (rule 12) — and
+ * a page that already exists is never re-published, renamed or re-templated here.
+ *
+ * @return void
+ */
+function sa_rankings_repair() {
+	$ids  = (array) get_option( 'sa_default_pages', array() );
+	$page = get_page_by_path( 'rankings' );
+	$id   = 0;
+
+	if ( $page && 'page' === $page->post_type ) {
+		$id = (int) $page->ID;
+	} elseif ( ! empty( $ids['rankings'] ) ) {
+		$known = get_post( (int) $ids['rankings'] );
+		if ( $known && 'page' === $known->post_type ) {
+			$id = (int) $known->ID;
+		}
+	}
+
+	$created = false;
+	if ( ! $id ) {
+		$new = wp_insert_post(
+			array(
+				'post_type'    => 'page',
+				'post_title'   => 'رتبه‌بندی شهرستان‌ها و استان‌های ایران',
+				'post_name'    => 'rankings',
+				'post_status'  => 'draft',
+				'post_content' => '',
+			)
+		);
+		if ( $new && ! is_wp_error( $new ) ) {
+			$id      = (int) $new;
+			$created = true;
+		}
+	}
+
+	if ( ! $id ) {
+		return;
+	}
+
+	$ids['rankings'] = $id;
+	update_option( 'sa_default_pages', $ids, false );
+
+	// v2.50.1: only the page the theme creates itself gets the template. A page the owner
+	// already has (their own design, builder or template) is left exactly as it is; the
+	// league table is added to its content by `sa_rankings_page_content()` instead.
+	if ( $created ) {
+		update_post_meta( $id, '_wp_page_template', 'template-rankings.php' );
 	}
 }
 

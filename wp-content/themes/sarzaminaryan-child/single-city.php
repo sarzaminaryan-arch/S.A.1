@@ -101,6 +101,9 @@ while ( have_posts() ) :
 			<nav aria-label="بخش‌های صفحه شهرستان" class="flex items-center gap-1.5 sm:gap-2 py-2.5 overflow-x-auto no-scrollbar text-xs font-semibold">
 				<span class="text-muted ml-1 shrink-0 hidden sm:inline">فهرست سریع:</span>
 				<a href="#identity-section" class="jump-link is-active shrink-0 px-3 py-1.5 rounded-lg bg-petrol text-white transition-colors">شناسنامه و موقعیت</a>
+				<?php if ( function_exists( 'sa_rankings_county_has_data' ) && sa_rankings_county_has_data( $sa_id ) ) : ?>
+					<a href="#ranking-section" class="jump-link sa-jump-rank shrink-0 px-3 py-1.5 rounded-lg bg-surface text-slate-700 hover:bg-petrolSoft hover:text-petrol border border-line transition-colors">رتبه در ایران</a>
+				<?php endif; ?>
 				<a href="#story-section" class="jump-link shrink-0 px-3 py-1.5 rounded-lg bg-surface text-slate-700 hover:bg-petrolSoft hover:text-petrol border border-line transition-colors">راهنمای جامع و نقشه</a>
 				<?php if ( $sa_seasons ) : ?>
 					<a href="#weather-section" class="jump-link shrink-0 px-3 py-1.5 rounded-lg bg-surface text-slate-700 hover:bg-petrolSoft hover:text-petrol border border-line transition-colors">آب‌وهوا و فصل سفر</a>
@@ -151,6 +154,13 @@ while ( have_posts() ) :
 								<p class="text-xs sm:text-sm font-semibold text-petrol">راهنمای جامع جغرافیا، مسیرهای دسترسی و جاذبه‌های شاخص</p>
 							<?php endif; ?>
 						</div>
+
+						<?php
+						// v2.50.3 (owner): خلاصهٔ رتبه در بالای صفحه؛ شهرستان‌های بدون ردیف سرشماری «بدون داده» می‌گیرند.
+						if ( function_exists( 'sa_rankings_strip_html' ) ) {
+							echo sa_rankings_strip_html( 'county', $sa_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						}
+						?>
 
 						<?php
 						$sa_lead = $sa_get( 'history_now' );
@@ -393,6 +403,13 @@ while ( have_posts() ) :
 				</div>
 			</div>
 		</section>
+
+		<?php
+		// v2.50.0: کارت «رتبه در ایران» (سرشماری ۱۳۹۵) — بعد از شناسنامه و قبل از راهنمای جامع.
+		if ( function_exists( 'sa_rankings_county_section' ) ) {
+			sa_rankings_county_section( $sa_id );
+		}
+		?>
 
 		<section id="story-section" aria-labelledby="story-heading" class="scroll-mt-32 bg-surface rounded-3xl border border-line p-6 sm:p-8 lg:p-10 shadow-sm space-y-5">
 			<div class="border-b border-line pb-4">
