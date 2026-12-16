@@ -1,3 +1,11 @@
+## ۲۰۲۶-۱۲-۱۶ | برنامهٔ ۴فازی تثبیت و همگام‌سازی — فاز ۱ ادغام و فاز ۲ تکمیل شد
+
+- **فاز ۱ (ادغام‌شده ✅):** PR #471 در `main` (`534dc854`) ادغام شد؛ ریلیز **`sarzaminaryan-child-v2.50.3`** منتشر شد (`49919385310`) و `Build gates` روی `main` سبز شد (`49919385417`). بدهی‌های فنی در `docs/ops/TECH-DEBT.md` (`TD-01`–`TD-07`) ثبت شدند.
+- **فاز ۲ (انجام‌شده روی `arena/ae176ff8-s-a-1`):** مقاوم‌سازی `scripts/collect.py` و `.github/workflows/collect.yml`، افزودن `docs/ops/ANALYTICS-COLLECT-SETUP.md` و ۱۰ آزمون آفلاین در `scripts/test_collect.py` (متصل به `build-gates.yml`).
+- **منتظر مالک (سایت زنده / Secrets):** (۱) نصب دلتای `2.50.2 → 2.50.3` (`TD-07`)؛ (۲) تنظیم ۵ Secret در GitHub Actions طبق `docs/ops/ANALYTICS-COLLECT-SETUP.md` و اجرای دستی `collect.yml` پس از ادغام PR فاز ۲.
+- **فاز ۳ (بعدی):** رفع `V01` (`inc/telegram-bot.php` ذخیرهٔ بازگشتی کلید)، `V02` (stack trace پنل مدیریت) و بررسی فقط‌خواندنی جلفا (`asiab-kharabe-waterfall-jolfa`).
+- **فاز ۴ (در صف):** پالایش کامل `SESSION-STATE.md` / `.memory/wiki/hot.md` و اسناد وضعیت، و تریاژ PRها (از جمله `#446` — `TD-06`)، Issueها و شاخهٔ `arena/dfebbd05-s-a-1` (`TD-02`).
+
 ## ۲۰۲۶-۱۲-۱۶ | برنامهٔ ۴فازی تثبیت و همگام‌سازی — فاز ۱ تکمیل شد
 
 - **فاز ۱ (انجام‌شده روی `arena/ae176ff8-s-a-1`):** همگام‌سازی رتبه‌بندی ملی `2.50.3` با `main` (همراه با `baselines/2.50.{0..3}.json` و بدون انتقال ۲۷ فایل خام `county-*.txt` و `ingest-last.log` به ریشهٔ `main`) + ارتقای `tools/live-site/test_no_array_cast.py` به سطح حوزهٔ تابع و شرط سه‌تایی (رفع ۴ مثبت کاذب `inc/rankings.php` بدون دست‌زدن به کد سالم و بدون شکستن هش `2.50.3`) + ۱۷ سنجه در `test_no_array_cast_selftest.py`.

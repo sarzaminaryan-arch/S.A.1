@@ -1,3 +1,9 @@
+## ۲۰۲۶-۱۲-۱۶ | فاز ۱ ادغام شد (`v2.50.3`) · بدهی فنی ثبت شد · فاز ۲ (`collect.py`) در PR (بدون تغییر سایت زنده)
+
+- **فاز ۱ ✅:** PR #471 در `main` (`534dc854`) ادغام شد؛ ریلیز `sarzaminaryan-child-v2.50.3` منتشر (`49919385310`) و `Build gates` روی `main` سبز شد (`49919385417`). دفترچهٔ بدهی فنی: `docs/ops/TECH-DEBT.md` (`TD-01`–`TD-07`).
+- **فاز ۲ (PR روی `arena/ae176ff8-s-a-1`):** رفع `[BUG-20261216-01]` در `scripts/collect.py` و `.github/workflows/collect.yml` + ۱۰ آزمون آفلاین (`scripts/test_collect.py`) متصل به `build-gates.yml` + راهنمای `docs/ops/ANALYTICS-COLLECT-SETUP.md`.
+- **گام بعد:** تأیید/ادغام PR فاز ۲، سپس **فاز ۳** (`V01`/`V02` و جلفا) و **فاز ۴** (پالایش کامل همین سند و تریاژ PR/Issueها و `arena/dfebbd05-s-a-1`).
+
 ## ۲۰۲۶-۱۲-۱۶ | فاز ۱ — همگام‌سازی رتبه‌بندی ملی `2.50.3` با `main` (PR در جریان؛ بدون تغییر سایت زنده)
 
 - **انجام‌شده:** انتقال فایل‌های رتبه‌بندی `2.50.0–2.50.3` (از `arena/dfebbd05-s-a-1`، `dbd65c0`) به `arena/ae176ff8-s-a-1` (بر پایهٔ `main` / `01a33f2`) + اصلاح ۴ مثبت کاذب `tools/live-site/test_no_array_cast.py` با تفکیک حوزهٔ تابع و شرط سه‌تایی (بدون تغییر در `inc/rankings.php`؛ تطابق ۱۰۰٪ با `baselines/2.50.3.json` و `SHA-256 78424a9c9a08ec00624cdc40f7679c7da7c780768821a19992505f6a87057631`). ۲۷ فایل خام `county-*.txt` (~۲ مگابایت، موج `w28/w29`) و `ingest-last.log` عمداً روی `arena/dfebbd05-s-a-1` دست‌نخورده ماندند.

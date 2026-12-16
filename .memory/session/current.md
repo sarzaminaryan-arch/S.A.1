@@ -1,3 +1,10 @@
+# نشست جاری — ۲۰۲۶-۱۲-۱۶ — ادغام فاز ۱ (`v2.50.3`)، ثبت بدهی فنی و تکمیل فاز ۲
+
+- **فاز ۱:** PR #471 در `main` (`534dc854`) ادغام شد؛ ریلیز `sarzaminaryan-child-v2.50.3` منتشر شد (`49919385310`) و `Build gates` روی `main` (`49919385417`) سبز شد. بدهی‌های فنی در `docs/ops/TECH-DEBT.md` (`TD-01`–`TD-07`) ثبت شدند.
+- **فاز ۲:** `scripts/collect.py` و `.github/workflows/collect.yml` برای جداسازی منابع، اعتبارسنجی امن رازها (JSON و base64)، عدم نشت `apikey`/راز، بازآزمایی و تولید همیشگی `summary.json`/`summary.md` و `GITHUB_STEP_SUMMARY` اصلاح شدند؛ ۱۰ آزمون آفلاین (`scripts/test_collect.py`) به `build-gates.yml` متصل و راهنمای `docs/ops/ANALYTICS-COLLECT-SETUP.md` نوشته شد.
+- **گام بعد:** بررسی CI و ادغام PR فاز ۲؛ سپس شروع فاز ۳ (`V01`، `V02` و بررسی فقط‌خواندنی جلفا).
+
+---
 # نشست جاری — ۲۰۲۶-۱۲-۱۶ — فاز ۱: همگام‌سازی رتبه‌بندی ملی `2.50.3` با `main` و رفع ۴ مثبت کاذب CI
 
 - **کار انجام‌شده:** فایل‌های رتبه‌بندی ملی `2.50.0–2.50.3` از `arena/dfebbd05-s-a-1` (`dbd65c0`) بدون ۲۷ فایل خام `county-*.txt` و `ingest-last.log` به `arena/ae176ff8-s-a-1` (بر پایهٔ `main` / `01a33f2`) منتقل شدند. `tools/live-site/test_no_array_cast.py` به سطح حوزهٔ تابع و شرط سه‌تایی ارتقا یافت تا ۴ مثبت کاذب `inc/rankings.php` (خط‌های ۱۴۸۰، ۱۷۶۸، ۱۸۸۰، ۱۸۹۴) بدون دست‌زدن به کد سالم `2.50.3` برطرف شوند، و ۱۷ سنجه در `test_no_array_cast_selftest.py` ثبت شد.
