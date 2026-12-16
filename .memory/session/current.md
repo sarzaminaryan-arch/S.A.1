@@ -1,8 +1,10 @@
-# نشست جاری — ۲۰۲۶-۱۲-۱۶ — ادغام فاز ۱ (`v2.50.3`)، ثبت بدهی فنی و تکمیل فاز ۲
+# نشست جاری — ۲۰۲۶-۱۲-۱۶ — تکمیل هر ۴ فاز تثبیت (بدون تغییر سایت زنده)
 
-- **فاز ۱:** PR #471 در `main` (`534dc854`) ادغام شد؛ ریلیز `sarzaminaryan-child-v2.50.3` منتشر شد (`49919385310`) و `Build gates` روی `main` (`49919385417`) سبز شد. بدهی‌های فنی در `docs/ops/TECH-DEBT.md` (`TD-01`–`TD-07`) ثبت شدند.
-- **فاز ۲:** `scripts/collect.py` و `.github/workflows/collect.yml` برای جداسازی منابع، اعتبارسنجی امن رازها (JSON و base64)، عدم نشت `apikey`/راز، بازآزمایی و تولید همیشگی `summary.json`/`summary.md` و `GITHUB_STEP_SUMMARY` اصلاح شدند؛ ۱۰ آزمون آفلاین (`scripts/test_collect.py`) به `build-gates.yml` متصل و راهنمای `docs/ops/ANALYTICS-COLLECT-SETUP.md` نوشته شد.
-- **گام بعد:** بررسی CI و ادغام PR فاز ۲؛ سپس شروع فاز ۳ (`V01`، `V02` و بررسی فقط‌خواندنی جلفا).
+- **فاز ۱ ✅:** PR #471 (`534dc854`) ادغام و `sarzaminaryan-child-v2.50.3` منتشر (`49919385310`)؛ نصب زندهٔ `sa-gp-child 2.50.3` روی `/rankings/` و `/city/bileh-savar/` تأیید شد (`TD-07` بسته).
+- **فاز ۲ ✅:** PR #472 (`8dde0fec`) ادغام و `Build gates` روی `main` سبز (`49921675947`)؛ اجرای فقط‌خواندنی `collect.yml` (`49921692965`) تأیید کرد **۰/۵ Secret** تنظیم شده است (`docs/ops/ANALYTICS-COLLECT-SETUP.md`).
+- **فاز ۳ ✅:** `V01` در `sa-gp-child` (`theme.patch`) تأیید و با `test-v01-telegram-bot.php` + `test_v01_and_build.py` به `build-gates.yml` متصل شد (`TD-08` برای upstream در `2.50.4`)؛ چک‌لیست `V02` در `docs/ops/V02-PHP-ERROR-DISPLAY-CHECKLIST.md` (`S80` خصوصی)؛ جلفا (`8086`، `publish`) در `docs/live-site/attraction-tracker/NEXT.md` مستند شد.
+- **فاز ۴ ✅:** `docs/ops/TRIAGE-2026-12-16.md`، `docs/ops/TECH-DEBT.md` (`TD-01`–`TD-08`)، `PROJECT_STATUS.md`، `tools/gp-release/README.md` (`2.50.3`)، `docs/live-site/rankings-2.50.3-status.md` و اسناد وضعیت به‌روزرسانی شدند.
+- **منتظر مالک:** ادغام PR فاز ۳–۴، تنظیم ۵ Secret، بررسی `V02` روی هاست، تصمیم دربارهٔ بستن ۶ PR منسوخ و PR #304 و Issueهای `#426/#427` و شاخهٔ `arena/dfebbd05-s-a-1`، و انتخاب مسیر جلفا (`8086`).
 
 ---
 # نشست جاری — ۲۰۲۶-۱۲-۱۶ — فاز ۱: همگام‌سازی رتبه‌بندی ملی `2.50.3` با `main` و رفع ۴ مثبت کاذب CI

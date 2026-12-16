@@ -1,10 +1,10 @@
-## ۲۰۲۶-۱۲-۱۶ | برنامهٔ ۴فازی تثبیت و همگام‌سازی — فاز ۱ ادغام و فاز ۲ تکمیل شد
+## ۲۰۲۶-۱۲-۱۶ | برنامهٔ ۴فازی تثبیت و همگام‌سازی — هر ۴ فاز تکمیل شد ✅
 
-- **فاز ۱ (ادغام‌شده ✅):** PR #471 در `main` (`534dc854`) ادغام شد؛ ریلیز **`sarzaminaryan-child-v2.50.3`** منتشر شد (`49919385310`) و `Build gates` روی `main` سبز شد (`49919385417`). بدهی‌های فنی در `docs/ops/TECH-DEBT.md` (`TD-01`–`TD-07`) ثبت شدند.
-- **فاز ۲ (انجام‌شده روی `arena/ae176ff8-s-a-1`):** مقاوم‌سازی `scripts/collect.py` و `.github/workflows/collect.yml`، افزودن `docs/ops/ANALYTICS-COLLECT-SETUP.md` و ۱۰ آزمون آفلاین در `scripts/test_collect.py` (متصل به `build-gates.yml`).
-- **منتظر مالک (سایت زنده / Secrets):** (۱) نصب دلتای `2.50.2 → 2.50.3` (`TD-07`)؛ (۲) تنظیم ۵ Secret در GitHub Actions طبق `docs/ops/ANALYTICS-COLLECT-SETUP.md` و اجرای دستی `collect.yml` پس از ادغام PR فاز ۲.
-- **فاز ۳ (بعدی):** رفع `V01` (`inc/telegram-bot.php` ذخیرهٔ بازگشتی کلید)، `V02` (stack trace پنل مدیریت) و بررسی فقط‌خواندنی جلفا (`asiab-kharabe-waterfall-jolfa`).
-- **فاز ۴ (در صف):** پالایش کامل `SESSION-STATE.md` / `.memory/wiki/hot.md` و اسناد وضعیت، و تریاژ PRها (از جمله `#446` — `TD-06`)، Issueها و شاخهٔ `arena/dfebbd05-s-a-1` (`TD-02`).
+- **فاز ۱ (ادغام‌شده و زنده ✅):** PR #471 (`534dc854`)، ریلیز `sarzaminaryan-child-v2.50.3` (`49919385310`)؛ نصب زندهٔ `sa-gp-child 2.50.3` در ۲۰۲۶-۱۲-۱۶ تأیید شد (`TD-07` بسته).
+- **فاز ۲ (ادغام‌شده و آزموده‌شده ✅):** PR #472 (`8dde0fec`)، `Build gates` روی `main` (`49921675947`) سبز؛ اجرای فقط‌خواندنی `collect.yml` (`49921692965`) نشان داد **۰/۵ Secret** تنظیم شده است.
+- **فاز ۳ (تکمیل‌شده در PR روی `arena/ae176ff8-s-a-1` ✅):** تأیید رفع `V01` در `sa-gp-child` + اتصال `test_v01_and_build.py` و `test-v01-telegram-bot.php` به `build-gates.yml` (`TD-08` برای `2.50.4`)؛ چک‌لیست `V02` (`docs/ops/V02-PHP-ERROR-DISPLAY-CHECKLIST.md`)؛ بررسی فقط‌خواندنی جلفا (`8086`، `publish`، `docs/live-site/attraction-tracker/NEXT.md`).
+- **فاز ۴ (تکمیل‌شده در PR روی `arena/ae176ff8-s-a-1` ✅):** پالایش اسناد وضعیت (`SESSION-STATE.md`، `.agent/STATUS.md`، `.memory/wiki/hot.md`، `PROJECT_STATUS.md`، `tools/gp-release/README.md`، `rankings-2.50.3-status.md`) و تریاژ کامل PR/Issueها و `arena/dfebbd05-s-a-1` در `docs/ops/TRIAGE-2026-12-16.md`.
+- **اولویت‌های بعدی (پس از تأیید مالک):** (۱) تنظیم ۵ Secret آنالیتیکس؛ (۲) چک‌لیست `V02` روی هاست؛ (۳) بستن PRهای منسوخ و تعیین تکلیف `#304`، `#426/#427` و `arena/dfebbd05-s-a-1`؛ (۴) تصمیم دربارهٔ جلفا (`8086`)؛ (۵) رفع سریع ۵ لینک شکسته (`#433`) و سپس `#429` (۱۰ جاذبهٔ شاخص) و `#432` (متاها)؛ (۶) در bump بعدی `2.50.4`: بسته شدن `TD-05` و `TD-08`.
 
 ## ۲۰۲۶-۱۲-۱۶ | برنامهٔ ۴فازی تثبیت و همگام‌سازی — فاز ۱ تکمیل شد
 
