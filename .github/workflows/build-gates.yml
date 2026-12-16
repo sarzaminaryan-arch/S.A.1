@@ -53,6 +53,10 @@ jobs:
           python3 -m py_compile tools/wp-agent/replace_src/*.py
           python3 -m py_compile tools/photos/*.py
           python3 -m py_compile tools/content-metadata/*.py
+          python3 -m py_compile scripts/*.py
+
+      - name: 'Analytics collector (offline secret isolation & redaction tests)'
+        run: python3 scripts/test_collect.py
 
       - name: 'Content metadata extractor (offline fake-server test, no secrets)'
         run: python3 tools/content-metadata/test_extract.py

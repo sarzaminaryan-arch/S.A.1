@@ -1,6 +1,17 @@
 # ثبت باگ‌ها و راه‌حل‌ها (Bugs & Root Causes)
 
 
+[BUG-20261216-01] شکست `collect.yml` (run `49787061836`) در ۱۹ ثانیه با پوشهٔ خالی `reports/`
+
+· وضعیت: **رفع شد در فاز ۲ (شاخهٔ `arena/ae176ff8-s-a-1`) — منتظر ادغام و تنظیم/تأیید Secrets**
+· علائم: اجرای دستی `Collect search and analytics reports` (`49787061836`) در ۱۹ ثانیه با کد خروج `1` متوقف شد؛ هیچ فایل `*-ERROR.txt` یا گزارشی در `reports/` ساخته نشد و `upload-artifact` هم روی `if-no-files-found: error` شکست خورد.
+· علت ریشه‌ای: `scripts/collect.py` (PR #470) تابع `google_credentials()` را پیش از حلقهٔ `try/except` صدا می‌زد. در GitHub Actions رازِ تنظیم‌نشده به‌صورت رشتهٔ خالی `""` وارد `env` می‌شود؛ نبود یا خرابی `GOOGLE_SERVICE_ACCOUNT_JSON` باعث کرش فوری پیش از اجرای Bing و پیش از ساخت هر `*-ERROR.txt` می‌شد. علاوه بر این، `os.environ['...']` رشتهٔ خالی را رد نمی‌کرد، فقط JSON خام پذیرفته می‌شد، بازآزمایی/تایم‌اوت سوکت Google نبود و `str(exc)` در خطای Bing می‌توانست `apikey` داخل URL را دربر گیرد.
+· راه‌حل: بارگذاری تنبل و کش‌شدهٔ `google_credentials()` درون `try/except`، بررسی وجود/غیرخالی‌بودن ۵ راز (صرفاً بولی، بدون چاپ مقدار)، پشتیبانی از JSON خام (با حذف BOM) و `base64` و اعتبارسنجی فیلدها، نرمال‌سازی `GA4_PROPERTY_ID`، `socket.setdefaulttimeout(60)` و `num_retries=3` برای GSC/GA4، بازآزمایی ۳نوبته و جداسازی ۴ endpoint برای Bing با پیام خطای امن (بدون `apikey`)، تولید همیشگی `summary.json`/`summary.md` و انتشار در `GITHUB_STEP_SUMMARY`، و ۱۰ آزمون آفلاین در `scripts/test_collect.py` (متصل به `build-gates.yml`). راهنما: `docs/ops/ANALYTICS-COLLECT-SETUP.md`.
+· فایل: `scripts/collect.py`، `scripts/test_collect.py`، `.github/workflows/collect.yml`، `.github/workflows/build-gates.yml`، `docs/ops/ANALYTICS-COLLECT-SETUP.md`
+· تاریخ: ۲۰۲۶-۱۲-۱۶
+
+---
+
 [BUG-20261214-01] ۴۰۳ «Access to this resource on the server is denied!» برای یک گوشی با VPN در حالی که سایت از بیرون سالم است
 
 · وضعیت: **سایت سالم است؛ بلاک روی IP همان اتصال (خروجی VPN) محتمل‌ترین علت است — منتظر نتیجهٔ تست بدون VPN و پاسخ پشتیبانی میزبان**

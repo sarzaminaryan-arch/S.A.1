@@ -1,3 +1,10 @@
+## ۲۰۲۶-۱۲-۱۶ | ادغام فاز ۱ (`v2.50.3`)، ثبت بدهی فنی و تکمیل فاز ۲ (`collect.py` / `collect.yml`)
+
+- **تکمیل و ادغام فاز ۱:** در نخستین اجرای CI روی PR #471 (`49916938026`)، پس از سبز شدن `no-array-cast`، گام `render-contract-fixture` روی تکرار پیوند استان←شهرستان در `#ranking-section` خطا داد (`[article]: expected 1, found 2`). با کامیت `c49a5900` پیوندهای سادهٔ درون `<section id="ranking-section">` در `tools/live-site/check_relation_html.py` از شمارش تکرار `[article]` مستثنا شدند (با تست در `test_relation_html.py` و مستندسازی در `docs/live-site/province-links/standard.md`). پس از سبز شدن `Protect Critical Files` (`49917680723`) و `Build gates` (`49917680696` و `49917664502`)، PR #471 در `main` (`534dc854`) ادغام شد. `Release child theme` (`49919385310`) ریلیز `sarzaminaryan-child-v2.50.3` را منتشر کرد و `Build gates` روی `main` (`49919385417`) سبز شد.
+- **ثبت بدهی فنی:** دفترچهٔ `docs/ops/TECH-DEBT.md` با ۷ مورد (`TD-01` تا `TD-07`) ایجاد شد.
+- **فاز ۲ (`scripts/collect.py` و `.github/workflows/collect.yml`):** پس از پژوهش روی GitHub Actions secrets، `googleapiclient.http` (`num_retries` و `socket.setdefaulttimeout`) و Bing Webmaster API، کل اسکریپت `scripts/collect.py` مقاوم‌سازی شد (بارگذاری تنبل و کش‌شدهٔ `google_credentials()` درون `try/except`، JSON خام/BOM و `base64`، نرمال‌سازی `GA4_PROPERTY_ID`، پیام خطای امن بدون نشت راز/`apikey`، بازآزمایی، تولید همیشگی `summary.json`/`summary.md` و `GITHUB_STEP_SUMMARY`). ۱۰ آزمون آفلاین در `scripts/test_collect.py` نوشته و به `build-gates.yml` متصل شدند. راهنمای `docs/ops/ANALYTICS-COLLECT-SETUP.md` ایجاد شد.
+- **وضعیت سایت زنده:** هیچ نوشتنی روی وردپرس انجام نشد.
+
 ## ۲۰۲۶-۱۲-۱۶ | فاز ۱ — همگام‌سازی رتبه‌بندی ملی `2.50.3` و رفع ۴ مثبت کاذب `test_no_array_cast.py`
 
 - **دستور کار:** اجرای فاز ۱ از برنامهٔ ۴فازی: آوردن کار رتبه‌بندی ملی `2.50.3` (`arena/dfebbd05-s-a-1`) روی `main`، رفع ۴ خطای `Array to string` در CI و باز کردن PR (با پژوهش در گیت‌هاب/گوگل برای راهکار بهتر و سریع‌تر).
