@@ -166,6 +166,10 @@ jobs:
         shell: bash
         run: php "$THEME_DIR/tests/test-seo-coord-archive-fixes.php"
 
+      - name: 'Run national rankings tests (رتبه‌بندی ملی سرشماری ۱۳۹۵، مقایسه و سیم‌کشی قالب)'
+        shell: bash
+        run: php "$THEME_DIR/tests/test-rankings.php"
+
       - name: 'Run Persian spelling filter tests (ماه میلادی، نیم‌فاصله، حروف عربی)'
         shell: bash
         run: python3 tools/wp-agent/test_fa_lint.py
