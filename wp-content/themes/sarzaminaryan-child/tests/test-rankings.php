@@ -221,7 +221,7 @@ sa_rank_assert( isset( $data['schema'] ) && 'sa-rankings/1' === $data['schema'],
 sa_rank_assert( 429 === count( $counties ), '429 counties with a census row (' . count( $counties ) . ')' );
 sa_rank_assert( 31 === count( $provinces ), '31 provinces (' . count( $provinces ) . ')' );
 sa_rank_assert( 54 === count( $missing ), '54 registered counties without a census row (' . count( $missing ) . ')' );
-sa_rank_assert( 14 === count( $indicators ), '14 indicators (' . count( $indicators ) . ')' );
+sa_rank_assert( 15 === count( $indicators ), '15 indicators — 14 census + the labour-force survey rate (' . count( $indicators ) . ')' );
 sa_rank_assert( 11 === count( $data['aliases'] ), '11 census/site name aliases (' . count( $data['aliases'] ) . ')' );
 sa_rank_assert( 79926270 === $national['population'], 'national population is the official 79,926,270' );
 sa_rank_assert( 429 + 54 === 483, 'census rows + counties without a row = the 483-county registry' );
@@ -232,6 +232,10 @@ foreach ( $counties as $sa_slug => $sa_row ) {
 	$sa_rank_sum += $sa_row['population'];
 	sa_rank_assert( isset( $provinces[ $sa_row['province'] ] ), "{$sa_slug}: province exists" );
 	foreach ( array_keys( $indicators ) as $sa_key ) {
+		// v2.50.4: an indicator is only required on the levels its definition allows.
+		if ( ! empty( $indicators[ $sa_key ]['levels'] ) && ! in_array( 'county', $indicators[ $sa_key ]['levels'], true ) ) {
+			continue;
+		}
 		sa_rank_assert( isset( $sa_row[ $sa_key ] ) && is_numeric( $sa_row[ $sa_key ] ), "{$sa_slug}: {$sa_key} is numeric" );
 	}
 }
@@ -241,6 +245,9 @@ $sa_rank_sum = 0;
 foreach ( $provinces as $sa_slug => $sa_row ) {
 	$sa_rank_sum += $sa_row['population'];
 	foreach ( array_keys( $indicators ) as $sa_key ) {
+		if ( ! empty( $indicators[ $sa_key ]['levels'] ) && ! in_array( 'province', $indicators[ $sa_key ]['levels'], true ) ) {
+			continue;
+		}
 		sa_rank_assert( isset( $sa_row[ $sa_key ] ) && is_numeric( $sa_row[ $sa_key ] ), "province {$sa_slug}: {$sa_key} is numeric" );
 	}
 }
@@ -282,6 +289,9 @@ sa_rank_assert( array( 1, 2, 3, 3 ) === array_column( $sa_asc, 'rank' ), 'ascend
 
 foreach ( array( 'county', 'province' ) as $sa_level ) {
 	foreach ( array_keys( $indicators ) as $sa_key ) {
+		if ( ! empty( $indicators[ $sa_key ]['levels'] ) && ! in_array( $sa_level, $indicators[ $sa_key ]['levels'], true ) ) {
+			continue;
+		}
 		$sa_list = sa_rankings_full_ranking( $sa_level, $sa_key, 'desc' );
 		sa_rank_assert( count( $sa_list ) === count( 'county' === $sa_level ? $counties : $provinces ), "{$sa_level}/{$sa_key}: every row is ranked once" );
 		$sa_prev_value = null;
@@ -330,6 +340,15 @@ $sa_decimal_labels = 0;
 foreach ( array( 'province' => $provinces, 'county' => $counties ) as $sa_level => $sa_rows ) {
 	foreach ( $sa_rows as $sa_slug => $sa_row ) {
 		foreach ( array_keys( $indicators ) as $sa_key ) {
+			// The owner's whole-number rule holds for every census figure; an indicator flagged
+			// `precise` (the labour-force survey rate) is the sanctioned exception and is
+			// covered by its own decimals assertions in tests/test-rankings-lfs.php.
+			if ( ! empty( $indicators[ $sa_key ]['precise'] ) ) {
+				continue;
+			}
+			if ( ! empty( $indicators[ $sa_key ]['levels'] ) && ! in_array( $sa_level, $indicators[ $sa_key ]['levels'], true ) ) {
+				continue;
+			}
 			$sa_label = sa_rankings_value_label( $sa_key, $sa_row[ $sa_key ] );
 			if ( '' === $sa_label || false !== strpos( $sa_label, '٫' ) ) {
 				++$sa_decimal_labels;
@@ -337,7 +356,7 @@ foreach ( array( 'province' => $provinces, 'county' => $counties ) as $sa_level 
 		}
 	}
 }
-sa_rank_assert( 0 === $sa_decimal_labels, 'no label of any province or county carries a decimal separator (' . $sa_decimal_labels . ' do)' );
+sa_rank_assert( 0 === $sa_decimal_labels, 'no label of any census figure carries a decimal separator (' . $sa_decimal_labels . ' do)' );
 sa_rank_assert( false === strpos( sa_rankings_plain( 'median_age', $national['median_age'] ), '٫' ), 'the plain reading of the median age has no decimal either' );
 sa_rank_assert( 'رتبهٔ ۳۱۱ از ۴۲۹' === sa_rankings_ordinal( 311, 429 ), 'ordinal label' );
 sa_rank_assert( 100.0 === sa_rankings_share( 1, 429 ) && 0.0 === sa_rankings_share( 429, 429 ), 'share runs from 100 (first) to 0 (last)' );
@@ -642,10 +661,10 @@ $sa_section = (string) ob_get_clean();
 sa_rank_assert( false !== strpos( $sa_section, 'id="ranking-section"' ) && false !== strpos( $sa_section, 'جایگاه تهران در میان ۴۲۹ شهرستان ایران' ), 'the county card renders from the page slug when the post meta names no county' );
 
 $sa_method = sa_rankings_methodology_html();
-sa_rank_assert( false !== strpos( $sa_method, 'تعریف شاخص‌ها و روش محاسبه' ) && 14 === substr_count( $sa_method, '<dt>' ), 'methodology defines all 14 indicators' );
+sa_rank_assert( false !== strpos( $sa_method, 'تعریف شاخص‌ها و روش محاسبه' ) && 15 === substr_count( $sa_method, '<dt>' ), 'methodology defines all 15 indicators' );
 sa_rank_assert( false !== strpos( $sa_method, 'به نزدیک‌ترین عدد صحیح گرد شده‌اند' ), 'the methodology says the figures are rounded' );
 sa_rank_assert( false !== strpos( $sa_method, 'sa-rank__source' ), 'methodology carries the source line' );
-sa_rank_assert( 14 === substr_count( $sa_method, 'sa-rank__def-example' ) && false !== strpos( $sa_method, 'مثال' ), 'every indicator definition comes with an example' );
+sa_rank_assert( 15 === substr_count( $sa_method, 'sa-rank__def-example' ) && false !== strpos( $sa_method, 'مثال' ), 'every indicator definition comes with an example' );
 sa_rank_assert( false !== strpos( $sa_method, 'به ازای هر ۱۰۰ زن، حدود ۱۰۳ مرد' ) && false !== strpos( $sa_method, 'پرجمعیت‌ترین شهرستان' ), 'the examples read in plain words' );
 
 // No inline attribution (rule 14) in the source files or in what they render.

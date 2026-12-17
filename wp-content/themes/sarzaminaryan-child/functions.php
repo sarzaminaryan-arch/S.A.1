@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.50.3' );
+define( 'SA_CHILD_VERSION', '2.50.4' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
 define( 'SA_MODEL_VERSION', '1.3' );
@@ -74,6 +74,7 @@ $sa_child_includes = array(
 	'inc/dashboard.php', // داشبورد جامع گردشگری ایران (قالب صفحه‌ی جدا)
 	'inc/tarin-ha.php', // v2.33.0: «ترین‌های سرزمین آریان» — کارت شناسنامهٔ چهره‌ها به تفکیک استان و شهرستان
 	'inc/rankings.php', // v2.50.0: رتبه‌بندی ملی استان‌ها و شهرستان‌ها (سرشماری ۱۳۹۵) — گجت، جدول و صفحهٔ رتبه‌بندی
+	'inc/rankings-lfs.php', // v2.50.4: بخش نرخ بیکاری استان‌ها (طرح نیروی کار) — جست‌وجو، کارت، نقشه، فهرست، CSV، بازخورد
 	// 'inc/draft-zip-import.php' — درون‌ریز آزمایشی ۲.۳۸.۲ (ساختِ پیش‌نویسِ تازه) بارگذاری نمی‌شود؛ تنها مسیر ورود ZIP
 	// «ورود مقالات شهرستان (ZIP)» در inc/county-import.php است (دستور مالک: بازنویسی روی همان اسلاگ، یک مسیر).
 	'inc/ready-articles.php', // مقالات آمادهٔ دیدنی‌ها — درج فقط پیش‌نویس + کارت سفید تصویر شاخص
