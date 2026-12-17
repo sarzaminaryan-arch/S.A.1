@@ -3,7 +3,7 @@
 
 [BUG-20261216-01] شکست `collect.yml` (run `49787061836`) در ۱۹ ثانیه با پوشهٔ خالی `reports/`
 
-· وضعیت: **رفع شد در فاز ۲ (شاخهٔ `arena/ae176ff8-s-a-1`) — منتظر ادغام و تنظیم/تأیید Secrets**
+· وضعیت: **رفع و در `main` ادغام شد (`PR #472` / `8dde0fec`) — اجرای زندهٔ `49921692965` نشان داد ۰/۵ Secret تنظیم است**
 · علائم: اجرای دستی `Collect search and analytics reports` (`49787061836`) در ۱۹ ثانیه با کد خروج `1` متوقف شد؛ هیچ فایل `*-ERROR.txt` یا گزارشی در `reports/` ساخته نشد و `upload-artifact` هم روی `if-no-files-found: error` شکست خورد.
 · علت ریشه‌ای: `scripts/collect.py` (PR #470) تابع `google_credentials()` را پیش از حلقهٔ `try/except` صدا می‌زد. در GitHub Actions رازِ تنظیم‌نشده به‌صورت رشتهٔ خالی `""` وارد `env` می‌شود؛ نبود یا خرابی `GOOGLE_SERVICE_ACCOUNT_JSON` باعث کرش فوری پیش از اجرای Bing و پیش از ساخت هر `*-ERROR.txt` می‌شد. علاوه بر این، `os.environ['...']` رشتهٔ خالی را رد نمی‌کرد، فقط JSON خام پذیرفته می‌شد، بازآزمایی/تایم‌اوت سوکت Google نبود و `str(exc)` در خطای Bing می‌توانست `apikey` داخل URL را دربر گیرد.
 · راه‌حل: بارگذاری تنبل و کش‌شدهٔ `google_credentials()` درون `try/except`، بررسی وجود/غیرخالی‌بودن ۵ راز (صرفاً بولی، بدون چاپ مقدار)، پشتیبانی از JSON خام (با حذف BOM) و `base64` و اعتبارسنجی فیلدها، نرمال‌سازی `GA4_PROPERTY_ID`، `socket.setdefaulttimeout(60)` و `num_retries=3` برای GSC/GA4، بازآزمایی ۳نوبته و جداسازی ۴ endpoint برای Bing با پیام خطای امن (بدون `apikey`)، تولید همیشگی `summary.json`/`summary.md` و انتشار در `GITHUB_STEP_SUMMARY`، و ۱۰ آزمون آفلاین در `scripts/test_collect.py` (متصل به `build-gates.yml`). راهنما: `docs/ops/ANALYTICS-COLLECT-SETUP.md`.
