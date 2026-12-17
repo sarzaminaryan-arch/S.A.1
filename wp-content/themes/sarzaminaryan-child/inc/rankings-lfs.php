@@ -94,7 +94,7 @@ function sa_rankings_lfs_province( $slug ) {
 		'rank'    => (int) $found['rank'],
 		'total'   => (int) $found['total'],
 		'value'   => $found['value'],
-		'better'  => (int) $found['total'] - (int) $found['rank'],
+		'better'  => max( 0, (int) $found['total'] - (int) $found['rank'] - count( $peers ) ),
 		'peers'   => $peers,
 	);
 }
@@ -249,12 +249,19 @@ function sa_rankings_lfs_payload() {
 	$provinces  = array();
 	$sa_lfs_all = sa_rankings_lfs_full();
 	$sa_lfs_tot = count( $sa_lfs_all );
+	$val_counts = array();
 	foreach ( $sa_lfs_all as $item ) {
+		$vk                = number_format( (float) $item['value'], 4, '.', '' );
+		$val_counts[ $vk ] = isset( $val_counts[ $vk ] ) ? $val_counts[ $vk ] + 1 : 1;
+	}
+	foreach ( $sa_lfs_all as $item ) {
+		$vk    = number_format( (float) $item['value'], 4, '.', '' );
+		$peers = max( 0, $val_counts[ $vk ] - 1 );
 		$provinces[ $item['slug'] ] = array(
 			$item['name'],
 			(int) $item['rank'],
 			$item['value'] + 0,
-			$sa_lfs_tot - (int) $item['rank'],
+			max( 0, $sa_lfs_tot - (int) $item['rank'] - $peers ),
 			sa_rankings_entity_url( $item['slug'], 'province' ),
 		);
 	}
@@ -390,7 +397,7 @@ function sa_rankings_lfs_card_html( $slug ) {
 	$out  = '<section id="sa-lfs-card" class="sa-lfs__card is-selected" data-sa-lfs-card data-province="' . esc_attr( $slug ) . '">';
 	$out .= '<p class="sa-lfs__card-kicker">رتبهٔ استان شما · ' . esc_html( $period ) . '</p>';
 	$out .= '<h2 class="sa-lfs__card-title">استان ' . esc_html( $info['name'] ) . ': رتبهٔ ' . esc_html( sa_rankings_number( $info['rank'] ) ) . ' از ' . esc_html( sa_rankings_number( $total ) ) . '</h2>';
-	$out .= '<p class="sa-lfs__card-sentence">نرخ بیکاری ' . esc_html( $info['name'] ) . ' ' . esc_html( $value ) . ' است؛ ' . esc_html( $better_sentence ) . ( $peer_sentence ? ' ' . $peer_sentence : '' ) . '</p>';
+	$out .= '<p class="sa-lfs__card-sentence">نرخ بیکاری ' . esc_html( $info['name'] ) . ' ' . esc_html( $value ) . ' است؛ ' . esc_html( $better_sentence ) . $peer_sentence . '</p>';
 	$out .= '<dl class="sa-lfs__card-facts">';
 	$out .= '<div><dt>رتبه</dt><dd>' . esc_html( sa_rankings_number( $info['rank'] ) ) . ' از ' . esc_html( sa_rankings_number( $total ) ) . '</dd></div>';
 	$out .= '<div><dt>نرخ بیکاری استان</dt><dd>' . esc_html( $value ) . '</dd></div>';
@@ -456,12 +463,14 @@ function sa_rankings_lfs_map_html( $slug ) {
 	foreach ( sa_rankings_lfs_full() as $item ) {
 		$full[ $item['slug'] ] = $item;
 	}
-	$total = count( $full );
+	$total  = count( $full );
+	$meta   = sa_rankings_meta();
+	$period = ( isset( $meta['lfs_period'] ) && '' !== (string) $meta['lfs_period'] ) ? (string) $meta['lfs_period'] : 'تابستان ۱۴۰۴';
 
 	$out  = '<section class="sa-lfs__map" aria-labelledby="sa-lfs-map-title">';
 	$out .= '<h2 id="sa-lfs-map-title" class="sa-lfs__section-title">نقشهٔ استان‌ها — رنگ از نرخ بیکاری</h2>';
 	$out .= '<div class="sa-lfs__map-frame">';
-	$out .= '<svg class="sa-lfs__svg" viewBox="' . esc_attr( $map['viewBox'] ) . '" role="img" aria-label="نقشهٔ ۳۱ استان ایران، رنگ‌آمیزی بر پایهٔ نرخ بیکاری تابستان ۱۴۰۴">';
+	$out .= '<svg class="sa-lfs__svg" viewBox="' . esc_attr( $map['viewBox'] ) . '" role="img" aria-label="' . esc_attr( 'نقشهٔ ۳۱ استان ایران، رنگ‌آمیزی بر پایهٔ نرخ بیکاری ' . $period ) . '">';
 	foreach ( $map['groups'] as $group_slug => $d ) {
 		if ( ! isset( $full[ $group_slug ] ) ) {
 			continue;
@@ -489,6 +498,7 @@ function sa_rankings_lfs_map_html( $slug ) {
 		$out .= '<li class="sa-lfs__' . esc_attr( $q ) . '"><span class="sa-lfs__swatch" aria-hidden="true"></span>' . esc_html( $label ) . '</li>';
 	}
 	$out .= '</ul>';
+	$out .= '<p class="sa-lfs__attrib">مرزهای نقشه: © مشارکت‌کنندگان OpenStreetMap (پروانهٔ ODbL).</p>';
 	$out .= '</section>';
 
 	return $out;
@@ -660,10 +670,18 @@ function sa_rankings_lfs_maybe_csv() {
 		return;
 	}
 
+	if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+		define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
+	}
+	if ( function_exists( 'do_action' ) ) {
+		do_action( 'litespeed_control_set_nocache', 'sa_lfs_csv' );
+	}
+
 	if ( ! headers_sent() ) {
 		header( 'Content-Type: text/csv; charset=utf-8' );
 		header( 'Content-Disposition: attachment; filename="iran-province-unemployment-summer-1404.csv"' );
-		header( 'Cache-Control: no-store' );
+		header( 'Cache-Control: no-store, no-cache, must-revalidate' );
+		header( 'X-Robots-Tag: noindex, nofollow', true );
 	}
 
 	$out = fopen( 'php://output', 'w' );
@@ -672,9 +690,10 @@ function sa_rankings_lfs_maybe_csv() {
 	}
 	// BOM — تا اکسل فارسی را درست بخواند.
 	fwrite( $out, "\xEF\xBB\xBF" );
-	fputcsv( $out, array( 'رتبه', 'نامک', 'استان', 'نرخ بیکاری (٪)', 'شاخص', 'دوره', 'منبع' ) );
+	// v2.50.5: explicit $escape parameter prevents PHP 8.4 deprecation notices inside the CSV.
+	fputcsv( $out, array( 'رتبه', 'نامک', 'استان', 'نرخ بیکاری (٪)', 'شاخص', 'دوره', 'منبع' ), ',', '"', '' );
 	foreach ( $rows as $row ) {
-		fputcsv( $out, $row );
+		fputcsv( $out, $row, ',', '"', '' );
 	}
 	fclose( $out );
 	exit;

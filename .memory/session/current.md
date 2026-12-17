@@ -1,3 +1,10 @@
+# نشست جاری — ۲۰۲۶-۱۲-۱۷ — عملیات ۰.۱: F12–F15 بسته ✅ و تحویل دلتای `2.50.4 → 2.50.5` (`F16 ⏳`)
+
+- **تأیید و ممیزی `2.50.4` (F12–F14 ✅):** نصب زندهٔ `sa-gp-child 2.50.4` با `style.css` و کار فقط‌خواندنی `wp-agent` (`20261217-f13-rankings-probe.json`، PR #481، اجرای `50076331897`) تأیید شد. ۷ ایراد واقعی کشف و در `docs/live-site/rankings-2.50.4-status.md` و `[BUG-20261217-01]` ثبت شد (خرابی CSV با هشدار `Deprecated: fputcsv()` PHP 8.4 + کش LiteSpeed، نبود `.sa-rank-page` در مسیر `page.php`، حذف `.sa-lfs__hero` در `lfsSelect()`، `<h1>` انگلیسی `Rankings`، نبود ODbL در HTML، `index,follow` ماندن `?lfs=`/`?indicator=population`، خطای `better` در تساوی‌ها ۲۳→۲۱ و ۱۲→۱۱).
+- **تحویل `2.50.5` (F15 ✅ / F16 ⏳):** پس از تکمیل F14، هر ۷ ایراد + `placeholder` تکراری `template-dashboard.php` + بنر معرفی HTML+CSS خالص بالای صفحهٔ نخست (`.sa-fp-rank-banner` بدون `<img>`) و چیپ در «چهار مسیر اصلی» در PR #482 پیاده و با CI سبز (`50078046548`) آزموده شد (`test-rankings-lfs.php` هم به `build-gates.yml` وصل شد). دلتای **`sa-delta-2.50.4-to-2.50.5.zip`** (۱۰ فایل، ۲۵۰٬۳۱۹ B، SHA-256 `98cd12b03bcd2bef1d0f0faf1fc9e6a55c0744fe5aa35a89ef9cd5da9e8504f4`، MD5 `0ef085b6fe03588d2937290b702a0505`) در درایو (`1v7PFb2XO97dvOGA06NWEX4ciCh7g7xgN`) بارگذاری و هش‌چک شد. سند: `docs/live-site/rankings-2.50.5-status.md`. کار پروب پس‌از‌نصب آماده است: `tools/wp-agent/jobs/20261217-f16-rankings-2.50.5-probe.json`.
+- **وضعیت:** **F16 ⏳ منتظر نصب دستی مالک** + `Purge All` کش LiteSpeed؛ پس از اعلام «نصب شد»، اجرای پروب آماده و بستن F16 و F17. توصیهٔ امنیتی هاست (`V02`): خاموش‌کردن `display_errors` / `WP_DEBUG_DISPLAY` روی PHP 8.4.
+
+---
 # نشست جاری — ۲۰۲۶-۱۲-۱۷ — عملیات ۰.۱: F12 ریشه‌یابی، تصحیح نسخهٔ زنده (`2.50.3`) و تحویل دلتای `2.50.3 → 2.50.4`
 
 - **ریشه‌یابی و تصحیح نسخهٔ زنده:** تأیید شد `sa-gp-child` عمداً `inc/github-updater.php` و مسیر REST دلتا ندارد؛ پس `theme-update` همیشه `sa_agent_no_updater` می‌دهد. پوستهٔ فعال زنده با سه شاهد (`theme-mods`، `sa-gp-child/style.css` و اسکرین‌شات پیشخوان مالک) **`sa-gp-child 2.50.3`** است (`TD-07` دقیق بود)؛ `2.46.1` مربوط به پوستهٔ قدیمیِ غیرفعال `sarzaminaryan-child` بود.

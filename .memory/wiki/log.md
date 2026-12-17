@@ -1,3 +1,9 @@
+## ۲۰۲۶-۱۲-۱۷ | عملیات ۰.۱ — F12–F15 ✅، رفع ۷ ایراد زندهٔ F13 + بنر F15، و تحویل دلتای `2.50.4 → 2.50.5`
+
+- **F12 ✅:** نصب زندهٔ `sa-gp-child 2.50.4` با `style.css` و `wp-agent ping` (`50076331897`، PR #481) تأیید شد.
+- **F13/F14 ✅:** پروب فقط‌خواندنی `20261217-f13-rankings-probe.json` (`50076331897`) و ممیزی کد ۷ ایراد واقعی روی `2.50.4` یافت (`[BUG-20261217-01]`: هشدار `Deprecated: fputcsv()` PHP 8.4 درون CSV کش‌شده، نبود `.sa-rank-page` در مسیر `page.php`، حذف `.sa-lfs__hero` در `lfsSelect()`، `<h1>` انگلیسی، نبود ODbL در HTML، `index,follow` ماندن `?lfs=`/`?indicator=population`، و خطای شمارش `better` در تساوی‌ها ۲۳→۲۱ و ۱۲→۱۱). گزارش کامل فارسی در `docs/live-site/rankings-2.50.4-status.md` ثبت شد.
+- **F15 ✅ و F16 ⏳ (`2.50.5`، PR #482):** پس از F14، هر ۷ ایراد رفع شد + بنر معرفی HTML+CSS خالص `.sa-fp-rank-banner` (بدون `<img>`) و چیپ در «چهار مسیر اصلی» + حذف `placeholder` تکراری `template-dashboard.php` + اتصال `test-rankings-lfs.php` به `build-gates.yml` (CI سبز `50078046548`). دلتای `sa-delta-2.50.4-to-2.50.5.zip` (۱۰ فایل، ۲۵۰٬۳۱۹ B، SHA-256 `98cd12b03bcd2bef1d0f0faf1fc9e6a55c0744fe5aa35a89ef9cd5da9e8504f4`، MD5 `0ef085b6fe03588d2937290b702a0505`) در درایو (`1v7PFb2XO97dvOGA06NWEX4ciCh7g7xgN`) بارگذاری و هش‌چک شد. گزارش: `docs/live-site/rankings-2.50.5-status.md`. کار پروب پس‌از‌نصب آماده است (`20261217-f16-rankings-2.50.5-probe.json`).
+
 ## ۲۰۲۶-۱۲-۱۷ | عملیات ۰.۱ — F12: تصحیح نسخهٔ زنده (`sa-gp-child 2.50.3`) و تحویل دلتای `2.50.3 → 2.50.4` به درایو
 
 - **ریشه‌یابی شکست F12:** بررسی `theme.patch`، `inc/agent-ops.php`، `inc/agent-bridge.php` و `tools/gp-release/files/inc/gp-delta.php` تأیید کرد `sa-gp-child` عمداً `inc/github-updater.php` را بار نمی‌کند (بنابراین `theme-update` همیشه `sa_agent_no_updater` می‌دهد) و `SA_GP_Delta` هیچ مسیر REST در `sa-agent/v1` ندارد (فقط پیشخوان مدیر).

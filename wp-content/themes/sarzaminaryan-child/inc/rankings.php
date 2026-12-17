@@ -2327,6 +2327,10 @@ function sa_rankings_page_content( $content ) {
 			$args['direction'] = 'asc';
 		}
 		$sa_lfs_out = sa_rankings_lfs_sections_html( sa_rankings_lfs_resolve() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( '' !== $sa_lfs_out ) {
+			// v2.50.5: all `.sa-lfs__*` selectors scope under `.sa-rank-page`.
+			$sa_lfs_out = '<div class="sa-rank-page sa-rank-page--embed">' . $sa_lfs_out . '</div>';
+		}
 	}
 
 	$out  = '<div class="sa-rank-embed">';
@@ -2339,6 +2343,65 @@ function sa_rankings_page_content( $content ) {
 	return $content . $sa_lfs_out . $out;
 }
 add_filter( 'the_content', 'sa_rankings_page_content', 20 );
+
+/**
+ * Use `template-rankings.php` for an empty default-template `rankings` page (v2.50.5).
+ *
+ * Keeps custom templates and any page where the owner placed their own content untouched
+ * (same pattern as `sa_dashboard_template_include()` in `inc/dashboard.php`).
+ *
+ * @param string $template Resolved template path.
+ * @return string
+ */
+function sa_rankings_template_include( $template ) {
+	if ( ! sa_rankings_enabled() || ! function_exists( 'is_page' ) || ! is_page() || ! sa_rankings_is_page() ) {
+		return $template;
+	}
+
+	$post_id = function_exists( 'get_queried_object_id' ) ? (int) get_queried_object_id() : 0;
+	if ( $post_id <= 0 ) {
+		return $template;
+	}
+	if ( function_exists( 'get_page_template_slug' ) && '' !== (string) get_page_template_slug( $post_id ) ) {
+		return $template;
+	}
+	$content = function_exists( 'get_post_field' ) ? (string) get_post_field( 'post_content', $post_id ) : '';
+	if ( '' !== trim( $content ) ) {
+		return $template;
+	}
+
+	$rankings_tpl = function_exists( 'locate_template' ) ? locate_template( array( 'template-rankings.php' ) ) : '';
+	return $rankings_tpl ? $rankings_tpl : $template;
+}
+add_filter( 'template_include', 'sa_rankings_template_include', 99 );
+
+/**
+ * Replace a legacy English `Rankings` page title with the Persian heading (v2.50.5).
+ *
+ * Only runs inside the main page loop on the rankings page so wp-admin and other pages
+ * stay untouched.
+ *
+ * @param string $title   Post title.
+ * @param int    $post_id Post ID.
+ * @return string
+ */
+function sa_rankings_filter_title( $title, $post_id = 0 ) {
+	if ( ( function_exists( 'is_admin' ) && is_admin() ) || ! function_exists( 'is_page' ) || ! is_page() ) {
+		return $title;
+	}
+	if ( ! function_exists( 'in_the_loop' ) || ! in_the_loop() || ! function_exists( 'is_main_query' ) || ! is_main_query() ) {
+		return $title;
+	}
+	if ( ! sa_rankings_is_page( (int) $post_id ) ) {
+		return $title;
+	}
+	if ( 'rankings' === strtolower( trim( (string) $title ) ) ) {
+		return 'رتبه‌بندی نرخ بیکاری استان‌های ایران';
+	}
+
+	return $title;
+}
+add_filter( 'the_title', 'sa_rankings_filter_title', 10, 2 );
 
 /**
  * Indicator definitions, notes and the source line.
@@ -2603,9 +2666,24 @@ function sa_rankings_robots( $robots ) {
 		return $robots;
 	}
 
+	// v2.50.5: any explicit ranking/LFS query parameter marks the URL noindex,follow while
+	// keeping the clean `/rankings/` URL (and `sa_rankings_request_args()`) unchanged.
+	$get       = ( isset( $_GET ) && is_array( $_GET ) ) ? $_GET : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$has_query = false;
+	foreach ( array( 'lfs', 'sa_lfs_csv', 'level', 'indicator', 'province', 'q', 'dir', 'rank_page', 'county', 'c1', 'c2', 'c3', 'cdir' ) as $param ) {
+		if ( ! isset( $get[ $param ] ) ) {
+			continue;
+		}
+		if ( is_scalar( $get[ $param ] ) && '' === trim( (string) wp_unslash( $get[ $param ] ) ) ) {
+			continue;
+		}
+		$has_query = true;
+		break;
+	}
+
 	$request = sa_rankings_request_args();
 	$default = array( 'level' => 'county', 'indicator' => 'population', 'province' => '', 'search' => '', 'direction' => 'desc', 'page' => 1, 'highlight' => '', 'query' => '', 'matches' => array(), 'auto_page' => true, 'compare' => array(), 'compare_query' => array( '', '', '' ), 'compare_dir' => 'desc' );
-	if ( $request === $default ) {
+	if ( ! $has_query && $request === $default ) {
 		return $robots;
 	}
 

@@ -270,6 +270,13 @@ sa_lfs_assert( 15 === $sa_fars['better'], 'Fars is better than 15 provinces (31 
 sa_lfs_assert( array() === $sa_fars['peers'], 'Fars has no tie at 7.5' );
 $sa_tehran = sa_rankings_lfs_province( 'tehran' );
 sa_lfs_assert( 2 === count( $sa_tehran['peers'] ) && in_array( 'مازندران', $sa_tehran['peers'], true ) && in_array( 'خراسان جنوبی', $sa_tehran['peers'], true ), 'Tehran names its two 6.4 peers' );
+sa_lfs_assert( 21 === $sa_tehran['better'], 'Tehran (rank 8, 2 peers) is strictly better than 21 provinces (31 - 8 - 2)' );
+$sa_ea = sa_rankings_lfs_province( 'east-azerbaijan' );
+sa_lfs_assert( 11 === $sa_ea['better'] && 1 === count( $sa_ea['peers'] ), 'East Azerbaijan (rank 19, 1 peer) is strictly better than 11 provinces' );
+$sa_wa = sa_rankings_lfs_province( 'west-azerbaijan' );
+sa_lfs_assert( 30 === $sa_wa['better'], 'West Azerbaijan (rank 1, untied) is better than 30 provinces' );
+$sa_payload_check = sa_rankings_lfs_payload();
+sa_lfs_assert( 21 === $sa_payload_check['provinces']['tehran'][3] && 11 === $sa_payload_check['provinces']['gilan'][3], 'JS payload `better` counts match PHP tie math' );
 $sa_khz = sa_rankings_lfs_province( 'khuzestan' );
 sa_lfs_assert( 0 === $sa_khz['better'] && 31 === $sa_khz['rank'], 'Khuzestan is better than nobody (last rank)' );
 
@@ -452,6 +459,39 @@ sa_lfs_assert( false !== strpos( $sa_lfs_table, '۱۰٫۶٪' ) || false !== strp
 sa_lfs_assert( false !== strpos( $sa_lfs_table, 'amar.org.ir' ), 'the table carries the LFS source line' );
 
 $_GET = array();
+
+/* 8 — v2.50.5 F13 regressions & F15 front-page banner ----------------------------------- */
+
+$sa_map_rendered = sa_rankings_lfs_map_html( '' );
+sa_lfs_assert( false !== strpos( $sa_map_rendered, 'OpenStreetMap' ) && false !== strpos( $sa_map_rendered, 'ODbL' ), 'rendered map HTML prints the required OpenStreetMap ODbL attribution' );
+
+$sa_card_tehran = sa_rankings_lfs_card_html( 'tehran' );
+sa_lfs_assert( false !== strpos( $sa_card_tehran, '۲۱ استان دیگر' ) && false === strpos( $sa_card_tehran, '  با ' ), 'Tehran card prints ۲۱ (not ۲۳) with no double space before peer sentence' );
+
+sa_lfs_assert( 2 === substr_count( $sa_lfs_inc, ", ',', '\"', '' )" ), 'both fputcsv() calls pass explicit empty $escape for PHP 8.4 safety' );
+sa_lfs_assert( false !== strpos( $sa_lfs_inc, 'X-Robots-Tag: noindex, nofollow' ) && false !== strpos( $sa_lfs_inc, 'litespeed_control_set_nocache' ), 'CSV endpoint sets X-Robots-Tag and disables LiteSpeed caching' );
+
+$sa_rankings_inc = sa_lfs_file( 'inc/rankings.php' );
+sa_lfs_assert( false !== strpos( $sa_rankings_inc, 'sa-rank-page sa-rank-page--embed' ) && false !== strpos( $sa_rankings_inc, 'function sa_rankings_template_include(' ) && false !== strpos( $sa_rankings_inc, 'function sa_rankings_filter_title(' ), 'rankings.php wraps embedded LFS HTML, binds template-rankings for empty pages, and filters English Rankings title' );
+
+$GLOBALS['sa_rank_page'] = true;
+$_GET = array();
+$sa_r_clean = sa_rankings_robots( array( 'index' => true, 'follow' => true ) );
+sa_lfs_assert( ! empty( $sa_r_clean['index'] ) && empty( $sa_r_clean['noindex'] ), 'robots keeps clean /rankings/ indexable' );
+foreach ( array( array( 'lfs' => 'fars' ), array( 'sa_lfs_csv' => '1' ), array( 'indicator' => 'population' ), array( 'lfs' => array( 'x' ) ) ) as $sa_q ) {
+	$_GET   = $sa_q;
+	$sa_rq  = sa_rankings_robots( array( 'index' => true, 'follow' => true ) );
+	sa_lfs_assert( ! isset( $sa_rq['index'] ) && ! empty( $sa_rq['noindex'] ) && ! empty( $sa_rq['follow'] ), 'robots marks filtered/LFS URL as noindex,follow' );
+}
+sa_lfs_assert( 'رتبه‌بندی نرخ بیکاری استان‌های ایران' === sa_rankings_filter_title( 'Rankings', 8227 ), 'filter_title replaces legacy English Rankings heading on page 8227' );
+sa_lfs_assert( 'درباره ما' === sa_rankings_filter_title( 'درباره ما', 5 ), 'filter_title leaves other pages untouched' );
+$_GET = array();
+$GLOBALS['sa_rank_page'] = false;
+
+sa_lfs_assert( false !== strpos( $sa_js, "insertAdjacentHTML( 'afterend', html )" ), 'lfsSelect inserts the first card after .sa-lfs__hero instead of replacing it' );
+
+$sa_front = sa_lfs_file( 'front-page.php' );
+sa_lfs_assert( false !== strpos( $sa_front, 'class="sa-fp-rank-banner"' ) && false !== strpos( $sa_front, 'sa_rankings_page_url()' ) && false === strpos( $sa_front, '<img' ), 'F15 front-page banner links via helper, stays pure HTML/CSS with zero <img>' );
 
 /* Report -------------------------------------------------------------------------------- */
 

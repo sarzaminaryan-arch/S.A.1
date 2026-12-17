@@ -4,6 +4,15 @@
 
 ---
 
+[LEARN-20261217-02] هاست تولیدی روی PHP 8.4 با `display_errors=On` اجرا می‌شود؛ `fputcsv()` چهارآرگومانی CSV را خراب می‌کند و `fetch_page` آن را ۵۰۰ گزارش می‌دهد
+
+· دسته: PHP 8.4 / Ops / Verification
+· محتوا: در راستی‌آزمایی فاز F13، ابزار `fetch_page` برای `/rankings/?sa_lfs_csv=1` خطای `HTTP 500` برگرداند، اما پروب واقعیِ فقط‌خواندنی `wp-agent` (اجرای `50076331897`) نشان داد سرور `HTTP 200` (`text/csv`، `cache: hit`، `11,278` B) می‌فرستد و چون PHP 8.4 است و `display_errors=On`، هر فراخوانی `fputcsv()` بدون پارامتر پنجم `$escape` یک خط HTML هشدار `Deprecated` (همراه مسیر فیزیکی سرور) درون فایل CSV چاپ می‌کند و LiteSpeed هم آن را کش کرده است. همیشه `fputcsv($out, $row, ',', '"', '')` بنویسید و روی خروجی‌های دانلودی `DONOTCACHEPAGE` + `litespeed_control_set_nocache` + `X-Robots-Tag: noindex, nofollow` بگذارید. همچنین هر آزمون PHP جدید (مثل `test-rankings-lfs.php`) باید صریحاً به `.github/workflows/build-gates.yml` اضافه شود.
+· شرایط کاربرد: هر خروجی CSV/دانلودی در قالب، هر بررسی وضعیت خام HTTP که `fetch_page` با آن مشکل دارد، و هر آزمون تازه در `tests/`.
+· منبع/تجربه: فاز F13 عملیات ۰.۱ (`2026-12-17`)؛ `tools/wp-agent/results/20261217-f13-rankings-probe.json` و PR #482.
+
+---
+
 [LEARN-20261217-01] روی سایت زنده دو پوشهٔ قالب فرزند هست؛ نسخهٔ فعال را همیشه از `sa-gp-child` بخوانید نه `sarzaminaryan-child`
 
 · دسته: Ops / Release / Theme

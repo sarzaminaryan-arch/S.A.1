@@ -1436,6 +1436,11 @@ body .sa-2026-prose .sa-rank .sa-rank__dir-name {
  * Scoped under `.sa-rank-page` with the same tokens as the league table.
  * ------------------------------------------------------------------------ */
 
+.sa-rank-page.sa-rank-page--embed {
+	max-width: none;
+	padding: 0;
+}
+
 .sa-rank-page .sa-lfs__hero {
 	margin-block: 0 1.5rem;
 	padding: 1.5rem;
@@ -1609,7 +1614,7 @@ body .sa-2026-prose .sa-rank .sa-rank__dir-name {
 
 .sa-rank-page .sa-lfs__card-facts {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
 	gap: .75rem;
 	margin: 0 0 1rem;
 }
@@ -1721,6 +1726,13 @@ body .sa-2026-prose .sa-rank .sa-rank__dir-name {
 	display: inline-flex;
 	align-items: center;
 	gap: .4rem;
+}
+
+.sa-rank-page .sa-lfs__attrib {
+	margin: .65rem 0 0;
+	font-size: .8rem;
+	line-height: 1.7;
+	color: var(--sa-rank-muted, rgb(85 96 122));
 }
 
 .sa-rank-page .sa-lfs__swatch {
@@ -1875,6 +1887,7 @@ body .sa-2026-prose .sa-rank .sa-rank__dir-name {
 
 .sa-rank-page .sa-lfs__report textarea {
 	width: 100%;
+	box-sizing: border-box;
 	padding: .6rem .8rem;
 	font-size: 1rem;
 	line-height: 1.8;

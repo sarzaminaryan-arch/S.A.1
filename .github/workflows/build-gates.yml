@@ -175,6 +175,9 @@ jobs:
       - name: 'رتبه‌بندی ملی (1395 census dataset, ranking rule, rendered blocks, compare, wiring)'
         run: php wp-content/themes/sarzaminaryan-child/tests/test-rankings.php
 
+      - name: 'رتبه‌بندی نرخ بیکاری استان‌ها (LFS layer, ties, CSV escape, ODbL, robots, F15 banner)'
+        run: php wp-content/themes/sarzaminaryan-child/tests/test-rankings-lfs.php
+
       - name: 'GP child baseline & V01/V02 regression (telegram-bot recursion + no error display)'
         run: python3 tools/gp-release/test_v01_and_build.py --require-php
 
