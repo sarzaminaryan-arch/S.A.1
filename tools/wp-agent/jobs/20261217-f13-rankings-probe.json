@@ -1,0 +1,27 @@
+{
+  "note": "فاز F13 عملیات ۰.۱ — راستی‌آزمایی فقط‌خواندنی زنده پس از نصب دلتای sa-gp-child 2.50.4 (تأیید نسخه/WP/PHP با ping، بررسی robots نمای پاک در برابر فیلتر lfs/indicator، و بررسی وضعیت/هدر/سرآغاز واقعی خروجی CSV).",
+  "acknowledge_reconciled_job": "20261217-f12-theme-2.50.4.json",
+  "steps": [
+    {
+      "cmd": "ping",
+      "require_theme": "2.50.4"
+    },
+    {
+      "cmd": "get",
+      "id": 8227
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/rankings/",
+        "/rankings/?lfs=fars",
+        "/rankings/?indicator=population",
+        "/rankings/?sa_lfs_csv=1",
+        "/rank/",
+        "/",
+        "/wp-content/themes/sa-gp-child/assets/css/rankings.css",
+        "/wp-content/themes/sa-gp-child/assets/js/rankings.js"
+      ]
+    }
+  ]
+}
