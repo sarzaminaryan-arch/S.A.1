@@ -1,0 +1,8 @@
+{
+  "note": "F12 عملیات ۰.۱: نصب قالب فرزند 2.50.4 از ریلیز گیتهاب (پشتیبان theme-update-pre، purge کش، probe با cache-bust، rollback مسلح به 2.46.1 = وضعیت دیسک زنده). دستور مالک ۲۰۲۶-۱۲-۱۷ (ادامهٔ خودکار فازبه‌فاز، انتشار مجاز).",
+  "steps": [
+    { "cmd": "theme-mods" },
+    { "cmd": "theme-update", "owner_approved_theme_update": true, "expected_version": "2.50.4", "rollback_to": "2.46.1", "probe": ["/", "/rankings/"] },
+    { "cmd": "probe", "url": ["/rankings/", "/"] }
+  ]
+}
