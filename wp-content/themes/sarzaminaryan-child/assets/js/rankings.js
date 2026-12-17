@@ -29,7 +29,9 @@
 			.replace( /[أإآ]/g, 'ا' )
 			.replace( /ة/g, 'ه' )
 			.replace( /ؤ/g, 'و' )
-			.replace( /ۀ/g, 'ه' );
+			.replace( /ۀ/g, 'ه' )
+			// v2.50.4: kashida (ـ) and Arabic harakat never separate two spellings of one name.
+			.replace( /[\u0640\u064b-\u0652\u0670]+/g, '' );
 	}
 
 	/**
@@ -277,9 +279,376 @@
 		} );
 	}
 
+	/* -----------------------------------------------------------------------
+	 * v2.50.4 — نرخ بیکاری استان‌ها: تکمیل خودکار نام استان/شهر، کارت بی‌درنگ
+	 * (بدون رفرش)، انتخاب از نقشه و بازخورد ناشناس. بدون این فایل همهٔ این‌ها
+	 * با فرم GET و لینک‌های سروری کار می‌کنند؛ اینجا فقط سرعت اضافه می‌شود.
+	 * -------------------------------------------------------------------- */
+
+	var lfsData = null;
+
+	/**
+	 * Format a number with Persian digits and the Persian decimal separator («۱۰٫۶»).
+	 *
+	 * @param {number} value Number.
+	 * @param {number} decimals Digits after the separator.
+	 * @return {string} Persian-formatted number.
+	 */
+	function faNumber( value, decimals ) {
+		var text = Number( value ).toFixed( undefined === decimals ? 1 : decimals );
+		return text
+			.replace( '.', '\u066b' )
+			.replace( /\d/g, function ( d ) { return '\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9'[ Number( d ) ]; } );
+	}
+
+	/**
+	 * The card's HTML for one province — mirrors sa_rankings_lfs_card_html().
+	 *
+	 * @param {string} slug Province slug.
+	 * @return {string} HTML.
+	 */
+	function lfsCardHtml( slug ) {
+		var p = lfsData.provinces[ slug ];
+		if ( ! p ) {
+			return '';
+		}
+		var name = p[ 0 ],
+			rank = p[ 1 ],
+			value = p[ 2 ],
+			better = p[ 3 ],
+			url = p[ 4 ],
+			total = Object.keys( lfsData.provinces ).length,
+			key;
+		var peers = [];
+		for ( key in lfsData.provinces ) {
+			if ( key !== slug && lfsData.provinces[ key ][ 2 ] === value ) {
+				peers.push( lfsData.provinces[ key ][ 0 ] );
+			}
+		}
+		var betterSentence = better > 0
+			? 'وضعش از ' + faNumber( better, 0 ) + ' استان دیگر بهتر است.'
+			: 'از هیچ استان دیگری بهتر نیست — آخرین رتبهٔ فهرست است.';
+		var peerSentence = peers.length ? ' با ' + peers.join( '، ' ) + ' هم‌رتبه است.' : '';
+		var national = lfsData.national ? '<div><dt>رقم کشوری</dt><dd>' + faNumber( lfsData.national, 1 ) + '٪</dd></div>' : '';
+		var links = '';
+		if ( url ) {
+			links += '<a class="sa-lfs__card-link" href="' + url + '">صفحهٔ استان ' + name + '</a>';
+		}
+		if ( lfsData.csv ) {
+			links += '<a class="sa-lfs__card-link" href="' + lfsData.csv + '" download>دانلود جدول کامل (CSV)</a>';
+		}
+		links += '<a class="sa-lfs__card-link sa-lfs__card-link--clear" href="' + lfsData.page + '#sa-lfs-hero-title">جست‌وجوی دیگر</a>';
+
+		return '<section id="sa-lfs-card" class="sa-lfs__card is-selected" data-sa-lfs-card data-province="' + slug + '">' +
+			'<p class="sa-lfs__card-kicker">رتبهٔ استان شما · ' + lfsData.period + '</p>' +
+			'<h2 class="sa-lfs__card-title">استان ' + name + ': رتبهٔ ' + faNumber( rank, 0 ) + ' از ' + faNumber( total, 0 ) + '</h2>' +
+			'<p class="sa-lfs__card-sentence">نرخ بیکاری ' + name + ' ' + faNumber( value, 1 ) + '٪ است؛ ' + betterSentence + peerSentence + '</p>' +
+			'<dl class="sa-lfs__card-facts">' +
+				'<div><dt>رتبه</dt><dd>' + faNumber( rank, 0 ) + ' از ' + faNumber( total, 0 ) + '</dd></div>' +
+				'<div><dt>نرخ بیکاری استان</dt><dd>' + faNumber( value, 1 ) + '٪</dd></div>' +
+				national +
+				'<div><dt>دوره</dt><dd>' + lfsData.period + '</dd></div>' +
+			'</dl>' +
+			'<p class="sa-lfs__card-links">' + links + '</p>' +
+			'</section>';
+	}
+
+	/**
+	 * Show the card for a province without reloading, highlight it on map/list,
+	 * and keep the URL shareable.
+	 *
+	 * @param {string} slug Province slug.
+	 * @return {void}
+	 */
+	function lfsSelect( slug ) {
+		if ( ! lfsData || ! lfsData.provinces[ slug ] ) {
+			return;
+		}
+		var html = lfsCardHtml( slug );
+		if ( ! html ) {
+			return;
+		}
+		var anchor = document.getElementById( 'sa-lfs-card' ) ||
+			document.querySelector( '.sa-lfs__message' ) ||
+			document.querySelector( '.sa-lfs__hero' );
+		if ( anchor ) {
+			anchor.outerHTML = html;
+		}
+		var nodes = document.querySelectorAll( '.sa-lfs__p[data-province], .sa-lfs__row[data-province]' ),
+			i;
+		for ( i = 0; i < nodes.length; i++ ) {
+			if ( nodes[ i ].getAttribute( 'data-province' ) === slug ) {
+				nodes[ i ].classList.add( 'is-selected' );
+			} else {
+				nodes[ i ].classList.remove( 'is-selected' );
+			}
+		}
+		var card = document.getElementById( 'sa-lfs-card' );
+		if ( card && anchor !== card ) {
+			card.scrollIntoView( { block: 'nearest' } );
+		}
+		if ( window.history && window.history.replaceState && lfsData.page ) {
+			window.history.replaceState( null, '', lfsData.page + '?lfs=' + encodeURIComponent( slug ) + '#sa-lfs-card' );
+		}
+		var input = document.querySelector( '[data-sa-lfs-search]' );
+		if ( input && lfsData.provinces[ slug ] ) {
+			input.value = lfsData.provinces[ slug ][ 0 ];
+		}
+	}
+
+	/**
+	 * Boot the hero search: instant suggestions from the embedded name index.
+	 *
+	 * @return {void}
+	 */
+	function initLfsSearch() {
+		var input = document.querySelector( '[data-sa-lfs-search]' ),
+			list = document.querySelector( '[data-sa-lfs-suggest]' );
+		if ( ! input || ! list || ! lfsData ) {
+			return;
+		}
+		var shown = [],
+			active = -1;
+
+		function close() {
+			list.hidden = true;
+			input.setAttribute( 'aria-expanded', 'false' );
+			shown = [];
+			active = -1;
+		}
+
+		function pick( slug ) {
+			close();
+			lfsSelect( slug );
+		}
+
+		function render( matches ) {
+			shown = matches;
+			active = -1;
+			list.innerHTML = '';
+			if ( ! matches.length ) {
+				close();
+				return;
+			}
+			matches.forEach( function ( match ) {
+				var li = document.createElement( 'li' ),
+					button = document.createElement( 'button' );
+				button.type = 'button';
+				button.textContent = match.name;
+				button.addEventListener( 'click', function () {
+					pick( match.slug );
+				} );
+				li.appendChild( button );
+				list.appendChild( li );
+			} );
+			list.hidden = false;
+			input.setAttribute( 'aria-expanded', 'true' );
+		}
+
+		function search() {
+			var query = normalize( input.value );
+			if ( ! query ) {
+				close();
+				return;
+			}
+			var starts = [],
+				contains = [];
+			lfsData.places.forEach( function ( place ) {
+				var name = normalize( place[ 0 ] );
+				if ( 0 === name.indexOf( query ) ) {
+					starts.push( { slug: place[ 1 ], name: place[ 0 ] } );
+				} else if ( -1 !== name.indexOf( query ) ) {
+					contains.push( { slug: place[ 1 ], name: place[ 0 ] } );
+				}
+			} );
+			var matches = starts.concat( contains ).slice( 0, 8 );
+			render( matches );
+		}
+
+		input.addEventListener( 'input', search );
+		input.addEventListener( 'focus', function () {
+			if ( input.value && normalize( input.value ) ) {
+				search();
+			}
+		} );
+		input.addEventListener( 'blur', function () {
+			window.setTimeout( close, 150 );
+		} );
+		input.addEventListener( 'keydown', function ( event ) {
+			if ( list.hidden || ! shown.length ) {
+				if ( 'Escape' === event.key ) {
+					close();
+				}
+				return;
+			}
+			var buttons = list.querySelectorAll( 'button' );
+			if ( 'ArrowDown' === event.key ) {
+				event.preventDefault();
+				active = active + 1 >= shown.length ? 0 : active + 1;
+			} else if ( 'ArrowUp' === event.key ) {
+				event.preventDefault();
+				active = active <= 0 ? shown.length - 1 : active - 1;
+			} else if ( 'Enter' === event.key && active >= 0 ) {
+				event.preventDefault();
+				pick( shown[ active ].slug );
+				return;
+			} else if ( 'Escape' === event.key || 'Tab' === event.key ) {
+				close();
+				return;
+			} else {
+				return;
+			}
+			for ( var i = 0; i < buttons.length; i++ ) {
+				buttons[ i ].classList.toggle( 'is-active', i === active );
+			}
+		} );
+	}
+
+	/**
+	 * Map and list are clickable everywhere (mouse and keyboard).
+	 *
+	 * @return {void}
+	 */
+	function initLfsPicks() {
+		var nodes = document.querySelectorAll( '.sa-lfs__p[data-province]' ),
+			i;
+		for ( i = 0; i < nodes.length; i++ ) {
+			( function ( node ) {
+				var slug = node.getAttribute( 'data-province' );
+				node.addEventListener( 'click', function () {
+					lfsSelect( slug );
+				} );
+				node.addEventListener( 'keydown', function ( event ) {
+					if ( 'Enter' === event.key || ' ' === event.key ) {
+						event.preventDefault();
+						lfsSelect( slug );
+					}
+				} );
+			} )( nodes[ i ] );
+		}
+		var rows = document.querySelectorAll( '.sa-lfs__row[data-province]' );
+		for ( i = 0; i < rows.length; i++ ) {
+			( function ( row ) {
+				row.addEventListener( 'click', function ( event ) {
+					if ( event.target.closest( 'a' ) ) {
+						return;
+					}
+					lfsSelect( row.getAttribute( 'data-province' ) );
+				} );
+			} )( rows[ i ] );
+		}
+	}
+
+	/**
+	 * Feedback: two votes and an optional report — sent to admin-ajax, no identity.
+	 *
+	 * @return {void}
+	 */
+	function initLfsFeedback() {
+		var section = document.querySelector( '[data-sa-lfs-feedback]' );
+		if ( ! section ) {
+			return;
+		}
+		var nonceEl = document.getElementById( 'sa-lfs-nonce' ),
+			nonce = '';
+		try {
+			nonce = nonceEl ? ( JSON.parse( nonceEl.textContent ).nonce || '' ) : '';
+		} catch ( err ) {
+			nonce = '';
+		}
+		var status = section.querySelector( '[data-sa-lfs-status]' ),
+			form = section.querySelector( '[data-sa-lfs-report-form]' ),
+			ajax = ( lfsData && lfsData.ajax ) || '/wp-admin/admin-ajax.php';
+
+		function showStatus( text ) {
+			if ( status ) {
+				status.textContent = text;
+				status.hidden = false;
+			}
+		}
+
+		function post( action, fields, done ) {
+			var body = new FormData();
+			body.append( 'action', action );
+			body.append( 'nonce', nonce );
+			Object.keys( fields ).forEach( function ( key ) {
+				body.append( key, fields[ key ] );
+			} );
+			fetch( ajax, { method: 'POST', credentials: 'same-origin', body: body } )
+				.then( function ( response ) { return response.json(); } )
+				.then( function ( result ) { done( !!( result && result.success ) ); } )
+				.catch( function () { done( false ); } );
+		}
+
+		var votes = section.querySelectorAll( '[data-sa-lfs-vote]' );
+		for ( var i = 0; i < votes.length; i++ ) {
+			votes[ i ].addEventListener( 'click', function () {
+				var vote = this.getAttribute( 'data-sa-lfs-vote' );
+				post( 'sa_lfs_vote', { vote: vote }, function ( ok ) {
+					showStatus( ok ? 'ممنون از بازخورد شما.' : 'ارسال نشد؛ بعداً دوباره تلاش کنید.' );
+				} );
+			} );
+		}
+		var open = section.querySelector( '[data-sa-lfs-report-open]' ),
+			cancel = section.querySelector( '[data-sa-lfs-report-cancel]' );
+		if ( open && form ) {
+			open.addEventListener( 'click', function () {
+				form.hidden = false;
+				var textarea = form.querySelector( '[data-sa-lfs-report-text]' );
+				if ( textarea ) {
+					textarea.focus();
+				}
+			} );
+		}
+		if ( cancel && form ) {
+			cancel.addEventListener( 'click', function () {
+				form.hidden = true;
+			} );
+		}
+		if ( form ) {
+			form.addEventListener( 'submit', function ( event ) {
+				event.preventDefault();
+				var textarea = form.querySelector( '[data-sa-lfs-report-text]' ),
+					msg = textarea ? textarea.value.trim() : '';
+				if ( ! msg ) {
+					showStatus( 'متنی بنویسید تا ارسال شود.' );
+					return;
+				}
+				post( 'sa_lfs_report', { msg: msg.slice( 0, 500 ) }, function ( ok ) {
+					showStatus( ok ? 'گزارش شما ثبت شد؛ ممنون.' : 'ارسال نشد؛ بعداً دوباره تلاش کنید.' );
+					if ( ok ) {
+						form.hidden = true;
+						if ( textarea ) {
+							textarea.value = '';
+						}
+					}
+				} );
+			} );
+		}
+	}
+
+	function initLfs() {
+		var dataEl = document.getElementById( 'sa-lfs-data' );
+		if ( ! dataEl ) {
+			return;
+		}
+		try {
+			lfsData = JSON.parse( dataEl.textContent );
+		} catch ( err ) {
+			lfsData = null;
+		}
+		if ( ! lfsData || ! lfsData.provinces ) {
+			return;
+		}
+		initLfsSearch();
+		initLfsPicks();
+		initLfsFeedback();
+	}
+
 	function boot() {
 		init();
 		initCompare();
+		initLfs();
 	}
 
 	if ( 'loading' === document.readyState ) {

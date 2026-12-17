@@ -61,6 +61,31 @@ function sa_rankings_data() {
 			$data = $loaded;
 		}
 	}
+
+	// v2.50.4: the labour-force-survey layer (data/rankings-lfs.php) rides on top of the
+	// generated census dataset — indicators, groups, national figures and per-province values.
+	// It is a separate hand-maintained file so the generated data file stays untouched and a
+	// new indicator (or a newer survey period) enters by editing data only, never code.
+	$overlay = SA_CHILD_DIR . 'data/rankings-lfs.php';
+	if ( is_readable( $overlay ) ) {
+		$extra = include $overlay;
+		if ( is_array( $extra ) ) {
+			foreach ( array( 'groups', 'indicators', 'national', 'meta' ) as $layer_key ) {
+				if ( isset( $extra[ $layer_key ] ) && is_array( $extra[ $layer_key ] ) ) {
+					$base_layer          = isset( $data[ $layer_key ] ) && is_array( $data[ $layer_key ] ) ? $data[ $layer_key ] : array();
+					$data[ $layer_key ]  = array_merge( $base_layer, $extra[ $layer_key ] );
+				}
+			}
+			if ( isset( $extra['provinces'] ) && is_array( $extra['provinces'] ) ) {
+				foreach ( $extra['provinces'] as $slug => $values ) {
+					if ( isset( $data['provinces'][ $slug ] ) && is_array( $values ) && is_array( $data['provinces'][ $slug ] ) ) {
+						$data['provinces'][ $slug ] = array_merge( $data['provinces'][ $slug ], $values );
+					}
+				}
+			}
+		}
+	}
+
 	if ( function_exists( 'apply_filters' ) ) {
 		$data = (array) apply_filters( 'sa_rankings_data', $data );
 	}
@@ -466,8 +491,22 @@ function sa_rankings_value_label( $key, $value, $long = false ) {
 		return '';
 	}
 
-	$number = sa_rankings_number( round( (float) $value ) );
-	$unit   = isset( $def[ $long ? 'unit_long' : 'unit' ] ) ? (string) $def[ $long ? 'unit_long' : 'unit' ] : '';
+	// v2.50.3 owner rule: census figures print as whole numbers. An indicator flagged
+	// `precise` (the labour-force survey rates) keeps its decimals instead — «۱۰٫۶٪»,
+	// because a 0.1 gap is exactly what separates two ranks there. The digits are built
+	// here rather than through sa_number(), whose whole-value shortcut would turn 6.0
+	// into «۶» and break the column's one-decimal rhythm.
+	if ( ! empty( $def['precise'] ) ) {
+		$decimals   = isset( $def['decimals'] ) ? max( 0, min( 3, (int) $def['decimals'] ) ) : 1;
+		$formatted  = number_format( (float) $value, $decimals, '.', '' );
+		$persian    = function_exists( 'sa_digits_enabled' ) && sa_digits_enabled();
+		$number     = $persian
+			? sa_fa_digits( str_replace( '.', '٫', $formatted ) )
+			: $formatted;
+	} else {
+		$number = sa_rankings_number( round( (float) $value ) );
+	}
+	$unit = isset( $def[ $long ? 'unit_long' : 'unit' ] ) ? (string) $def[ $long ? 'unit_long' : 'unit' ] : '';
 	if ( '' === $unit ) {
 		return $number;
 	}
@@ -544,6 +583,10 @@ function sa_rankings_plain( $key, $value ) {
 			return sprintf( 'یعنی به ازای هر ۱۰۰ نفر ۱۵ تا ۶۴ ساله، %s زیر ۱۵ سال یا ۶۵ ساله و بیشتر وجود دارد.', sa_rankings_people( $value ) );
 		case 'unemployment_rate':
 			return sprintf( 'یعنی از هر ۱۰۰ نفرِ فعال ۱۵ ساله و بیشتر (شاغل یا جویای کار)، %s بیکار هستند.', sa_rankings_people( $value ) );
+		case 'lfs_unemployment':
+			// v2.50.4: the survey rate reads like the census one; the plain prose stays whole-numbered
+			// (the owner's rule) even though the table itself prints one decimal.
+			return sprintf( 'یعنی در تابستان ۱۴۰۴، از هر ۱۰۰ نفرِ فعال ۱۵ ساله و بیشتر (شاغل یا جویای کار)، %s بیکار بوده‌اند.', sa_rankings_people( $value ) );
 		case 'male_unemployment_rate':
 			return sprintf( 'یعنی از هر ۱۰۰ مردِ فعال (شاغل یا جویای کار)، %s بیکار هستند.', sa_rankings_people( $value ) );
 		case 'female_unemployment_rate':
@@ -759,6 +802,8 @@ function sa_rankings_search_key( $text ) {
 		array( 'ی', 'ی', 'ک', 'ه', 'ا', 'ا', 'ا', 'و', 'ه' ),
 		(string) $text
 	);
+	// v2.50.4: kashida (ـ) and Arabic harakat never separate two spellings of one name.
+	$text = (string) preg_replace( '/[\x{0640}\x{064b}-\x{0652}\x{0670}]+/u', '', $text );
 
 	return (string) preg_replace( '/[\s\x{200c}\x{200f}\x{200e}]+/u', '', $text );
 }
@@ -961,9 +1006,26 @@ function sa_rankings_request_args() {
 
 	$level     = isset( $get['level'] ) ? sanitize_text_field( wp_unslash( $get['level'] ) ) : 'county';
 	$indicator = isset( $get['indicator'] ) ? sanitize_text_field( wp_unslash( $get['indicator'] ) ) : 'population';
+	$indicator = sa_rankings_indicator( $indicator ) ? $indicator : 'population';
 	$province  = isset( $get['province'] ) ? sanitize_text_field( wp_unslash( $get['province'] ) ) : '';
 	$search    = isset( $get['q'] ) ? sanitize_text_field( wp_unslash( $get['q'] ) ) : '';
-	$direction = isset( $get['dir'] ) ? sanitize_text_field( wp_unslash( $get['dir'] ) ) : 'desc';
+	$direction = isset( $get['dir'] ) ? sanitize_text_field( wp_unslash( $get['dir'] ) ) : '';
+	// v2.50.4: an indicator may declare its own default direction (unemployment ranks from
+	// the lowest value up); an explicit `dir` in the URL still wins.
+	$indicator_def = sa_rankings_indicator( $indicator );
+	// Level compatibility: an indicator only exists at the levels its definition allows.
+	// A URL that names the indicator but not the level follows the indicator (province);
+	// a URL that names both keeps the level and falls back to the default indicator.
+	if ( $indicator_def && ! empty( $indicator_def['levels'] ) && ! in_array( $level, $indicator_def['levels'], true ) ) {
+		if ( ! isset( $get['level'] ) ) {
+			$level = $indicator_def['levels'][0];
+		} else {
+			$indicator    = 'population';
+			$indicator_def = sa_rankings_indicator( $indicator );
+		}
+	}
+	$default_dir = ( $indicator_def && isset( $indicator_def['direction'] ) && 'asc' === $indicator_def['direction'] ) ? 'asc' : 'desc';
+	$direction   = ( 'asc' === $direction || 'desc' === $direction ) ? $direction : $default_dir;
 	// `rank_page`, not `p`: WordPress reads `p` as a post ID and canonicalises it away.
 	$page      = isset( $get['rank_page'] ) ? (int) $get['rank_page'] : 1;
 	$highlight = isset( $get['county'] ) ? sanitize_text_field( wp_unslash( $get['county'] ) ) : '';
@@ -1010,12 +1072,36 @@ function sa_rankings_request_args() {
 /**
  * The source line printed under every ranking block.
  *
+ * @param string $indicator Indicator key the block shows; a labour-force-survey indicator
+ *                          (v2.50.4) prints its own source and period instead of the census.
  * @return string
  */
-function sa_rankings_source_html() {
+function sa_rankings_source_html( $indicator = '' ) {
 	$meta = sa_rankings_meta();
 	if ( ! $meta ) {
 		return '';
+	}
+
+	$def      = $indicator ? sa_rankings_indicator( $indicator ) : null;
+	$national = sa_rankings_national();
+	if ( $def && isset( $def['source'] ) && 'lfs' === $def['source'] && ! empty( $meta['lfs_source_title'] ) ) {
+		$text = sprintf(
+			'منبع داده: %s — %s (منتشرشده %s). %s دورهٔ داده: %s؛ رقم کشوری %s درصد (فاصلهٔ اطمینان %s).',
+			isset( $meta['lfs_source_org'] ) ? $meta['lfs_source_org'] : '',
+			$meta['lfs_source_title'],
+			isset( $meta['lfs_source_date'] ) ? $meta['lfs_source_date'] : '',
+			isset( $meta['lfs_retrieval'] ) ? $meta['lfs_retrieval'] . '.' : '',
+			isset( $meta['lfs_period'] ) ? $meta['lfs_period'] : '',
+			( isset( $national[ $indicator ] ) && is_numeric( $national[ $indicator ] ) ) ? sa_rankings_number( (float) $national[ $indicator ], 1 ) : '—',
+			isset( $meta['lfs_national_ci'] ) ? $meta['lfs_national_ci'] : ''
+		);
+		$out  = '<p class="sa-rank__source">' . esc_html( $text );
+		if ( ! empty( $meta['lfs_source_url'] ) ) {
+			$rel  = function_exists( 'sa_source_rel' ) ? sa_source_rel( $meta['lfs_source_url'] ) : 'nofollow noopener external';
+			$out .= ' <a href="' . esc_url( $meta['lfs_source_url'] ) . '" rel="' . esc_attr( $rel ) . '" target="_blank">PDF مرکز آمار</a>.';
+		}
+
+		return $out . '</p>';
 	}
 
 	$text = sprintf(
@@ -1095,9 +1181,18 @@ function sa_rankings_detail_html( $level, $slug, array $row, $open = false, $pla
 		return '';
 	}
 
+	// v2.50.4: the summary counts what this row can actually show — a county row has no
+	// province-level indicator (and vice versa), so the figure must match the list below.
+	$shown = 0;
+	foreach ( $indicators as $check_key => $check_def ) {
+		if ( isset( $row[ $check_key ] ) && ( empty( $check_def['levels'] ) || in_array( $level, $check_def['levels'], true ) ) ) {
+			++$shown;
+		}
+	}
+
 	$base = sa_rankings_page_url();
 	$out  = '<details class="sa-rank__more"' . ( $open ? ' open' : '' ) . '>';
-	$out .= '<summary class="sa-rank__more-summary">' . esc_html( sprintf( 'رتبه در همهٔ %s شاخص', sa_rankings_number( count( $indicators ) ) ) ) . '</summary>';
+	$out .= '<summary class="sa-rank__more-summary">' . esc_html( sprintf( 'رتبه در همهٔ %s شاخص', sa_rankings_number( $shown ) ) ) . '</summary>';
 	$out .= '<dl class="sa-rank__dl">';
 
 	foreach ( $indicators as $key => $def ) {
@@ -1621,10 +1716,14 @@ function sa_rankings_table_html( $args = array() ) {
 	if ( '' === $heading ) {
 		$heading = sprintf( '%s — %s', $def['title'], ( 'province' === $level ) ? 'استان‌ها' : 'شهرستان‌ها' );
 	}
-	$out .= '<header class="sa-rank__banner">';
-	$out .= '<span class="sa-rank__banner-kicker">رتبه‌بندی ملی · ' . esc_html( isset( $meta['census_label'] ) ? $meta['census_label'] : '' ) . '</span>';
+	$lfs_block = isset( $def['source'] ) && 'lfs' === $def['source'];
+	$out      .= '<header class="sa-rank__banner">';
+	$kicker    = $lfs_block && ! empty( $meta['lfs_period'] )
+		? 'طرح آمارگیری نیروی کار · ' . $meta['lfs_period']
+		: 'رتبه‌بندی ملی · ' . ( isset( $meta['census_label'] ) ? $meta['census_label'] : '' );
+	$out .= '<span class="sa-rank__banner-kicker">' . esc_html( $kicker ) . '</span>';
 	$out .= '<h2 class="sa-rank__title">' . esc_html( $heading ) . '</h2>';
-	$out .= '<p class="sa-rank__banner-lead">' . esc_html( sa_rankings_page_lead() ) . '</p>';
+	$out .= '<p class="sa-rank__banner-lead">' . esc_html( sa_rankings_page_lead( $indicator ) ) . '</p>';
 	if ( $args['jump'] ) {
 		// Links to the sections the page template prints after this block.
 		$out .= '<nav class="sa-rank__jump" aria-label="بخش‌های صفحهٔ رتبه‌بندی">'
@@ -1653,14 +1752,27 @@ function sa_rankings_table_html( $args = array() ) {
 
 		$out .= '<div class="sa-rank__field"><label for="sa-rank-indicator">شاخص</label><select id="sa-rank-indicator" name="indicator" data-sa-auto-submit>';
 		foreach ( sa_rankings_groups() as $group_key => $group_label ) {
-			$out .= '<optgroup label="' . esc_attr( $group_label ) . '">';
+			// v2.50.4: an indicator only appears at the levels its definition allows
+			// (the labour-force rate is province-level), and empty groups are dropped.
+			$options = '';
 			foreach ( sa_rankings_indicators() as $key => $indicator_def ) {
 				if ( $indicator_def['group'] !== $group_key ) {
 					continue;
 				}
-				$out .= '<option value="' . esc_attr( $key ) . '"' . ( $indicator === $key ? ' selected="selected"' : '' ) . '>' . esc_html( $indicator_def['label'] ) . '</option>';
+				if ( ! empty( $indicator_def['levels'] ) && ! in_array( $level, $indicator_def['levels'], true ) ) {
+					continue;
+				}
+				// v2.50.4: `hidden` indicators stay out of the dropdown but render fine when
+				// the URL names them — how the data-file-only acceptance indicator is wired.
+				if ( ! empty( $indicator_def['hidden'] ) ) {
+					continue;
+				}
+				$options .= '<option value="' . esc_attr( $key ) . '"' . ( $indicator === $key ? ' selected="selected"' : '' ) . '>' . esc_html( $indicator_def['label'] ) . '</option>';
 			}
-			$out .= '</optgroup>';
+			if ( '' === $options ) {
+				continue;
+			}
+			$out .= '<optgroup label="' . esc_attr( $group_label ) . '">' . $options . '</optgroup>';
 		}
 		$out .= '</select></div>';
 
@@ -1772,6 +1884,10 @@ function sa_rankings_table_html( $args = array() ) {
 		$out .= '</tr>';
 	}
 	$out .= '</tbody></table></div>';
+
+	if ( $lfs_block ) {
+		$out .= sa_rankings_source_html( $indicator );
+	}
 
 	if ( $pages > 1 ) {
 		$out  .= '<nav class="sa-rank__pager" aria-label="صفحه‌بندی جدول رتبه‌بندی">';
@@ -1957,6 +2073,10 @@ function sa_rankings_compare_table_html( array $slugs, $direction = 'desc' ) {
 
 	$wins = array_fill( 0, count( $columns ), 0 );
 	foreach ( sa_rankings_indicators() as $key => $def ) {
+		// v2.50.4: county comparisons only use indicators that exist at county level.
+		if ( ! empty( $def['levels'] ) && ! in_array( 'county', $def['levels'], true ) ) {
+			continue;
+		}
 		$cells = array();
 		$best  = PHP_INT_MAX;
 		foreach ( $columns as $i => $column ) {
@@ -2139,7 +2259,18 @@ function sa_rankings_strip_html( $level = 'county', $post_id = 0 ) {
  *
  * @return string
  */
-function sa_rankings_page_lead() {
+function sa_rankings_page_lead( $indicator = 'population' ) {
+	$def = sa_rankings_indicator( $indicator );
+	if ( $def && isset( $def['source'] ) && 'lfs' === $def['source'] ) {
+		$meta = sa_rankings_meta();
+
+		return sprintf(
+			'رتبهٔ ۳۱ استان ایران از نظر نرخ بیکاری — دورهٔ %s، منبع: %s. کمترین نرخ یعنی رتبهٔ ۱. استان خود را از نقشه یا جست‌وجو پیدا کنید یا همهٔ ردیف‌ها را در جدول ببینید.',
+			isset( $meta['lfs_period'] ) ? $meta['lfs_period'] : '',
+			isset( $meta['lfs_source_org'] ) ? $meta['lfs_source_org'] : ''
+		);
+	}
+
 	return sprintf(
 		'مقایسهٔ %s شهرستان و %s استان ایران در %s شاخص %s: جمعیت، ساختار سنی، فعالیت اقتصادی و سطح سواد. سطح، شاخص، استان و ترتیب را از فهرست‌های زیر انتخاب کنید یا نام شهرستان را جست‌وجو کنید.',
 		sa_rankings_number( count( sa_rankings_rows( 'county' ) ) ),
@@ -2184,6 +2315,20 @@ function sa_rankings_page_content( $content ) {
 	$done = true;
 	$args = sa_rankings_request_args();
 	$base = get_permalink( $post_id );
+
+	// v2.50.4: the labour-force sections ride along this fallback path too (a page that
+	// lost its template still gets the full ranking view), with the same clean-URL default.
+	$sa_lfs_out = '';
+	if ( function_exists( 'sa_rankings_lfs_indicator_key' ) && '' !== sa_rankings_lfs_indicator_key() ) {
+		$sa_lfs_key = sa_rankings_lfs_indicator_key();
+		if ( ! isset( $_GET['level'] ) && ! isset( $_GET['indicator'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$args['level']     = 'province';
+			$args['indicator'] = $sa_lfs_key;
+			$args['direction'] = 'asc';
+		}
+		$sa_lfs_out = sa_rankings_lfs_sections_html( sa_rankings_lfs_resolve() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+
 	$out  = '<div class="sa-rank-embed">';
 	$out .= sa_rankings_table_html( array_merge( $args, array( 'base_url' => $base, 'jump' => true ) ) );
 	$out .= sa_rankings_compare_html( $args, $base );
@@ -2191,7 +2336,7 @@ function sa_rankings_page_content( $content ) {
 	$out .= sa_rankings_methodology_html();
 	$out .= '</div>';
 
-	return $content . $out;
+	return $content . $sa_lfs_out . $out;
 }
 add_filter( 'the_content', 'sa_rankings_page_content', 20 );
 

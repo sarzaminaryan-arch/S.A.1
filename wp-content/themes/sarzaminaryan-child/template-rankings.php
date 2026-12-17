@@ -44,7 +44,23 @@ while ( have_posts() ) :
 	$sa_rank_args  = sa_rankings_request_args();
 	$sa_rank_title = get_the_title();
 	if ( ! $sa_rank_title ) {
-		$sa_rank_title = 'رتبه‌بندی شهرستان‌ها و استان‌های ایران';
+		$sa_rank_title = 'رتبه‌بندی نرخ بیکاری استان‌های ایران';
+	}
+	// v2.50.4: a legacy English title on the page would defeat the SEO title chosen from
+	// search; show the Persian title in the H1 until the page title itself is updated.
+	if ( 'rankings' === strtolower( trim( (string) $sa_rank_title ) ) ) {
+		$sa_rank_title = 'رتبه‌بندی نرخ بیکاری استان‌های ایران';
+	}
+
+	$sa_lfs_key = function_exists( 'sa_rankings_lfs_indicator_key' ) ? sa_rankings_lfs_indicator_key() : '';
+	$sa_lfs_sel = ( '' !== $sa_lfs_key && function_exists( 'sa_rankings_lfs_resolve' ) ) ? sa_rankings_lfs_resolve() : array( 'slug' => '', 'matches' => array(), 'typed' => '', 'via' => '' );
+
+	// Landing on the clean URL opens the page's own topic — the province unemployment
+	// ranking — while any explicit ?level=/indicator= link keeps the old behaviour.
+	if ( '' !== $sa_lfs_key && ! isset( $_GET['level'] ) && ! isset( $_GET['indicator'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$sa_rank_args['level']     = 'province';
+		$sa_rank_args['indicator'] = $sa_lfs_key;
+		$sa_rank_args['direction'] = 'asc';
 	}
 	?>
 
@@ -61,6 +77,9 @@ while ( have_posts() ) :
 		</header>
 
 		<?php
+		if ( '' !== $sa_lfs_key ) {
+			echo sa_rankings_lfs_sections_html( $sa_lfs_sel ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
 		echo sa_rankings_table_html( array_merge( $sa_rank_args, array( 'base_url' => get_permalink(), 'jump' => true ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo sa_rankings_compare_html( $sa_rank_args, get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo sa_rankings_directory_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
