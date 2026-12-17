@@ -3,7 +3,7 @@
 - **قالب زنده:** `sa-gp-child 2.50.3` روی سایت زنده تأیید شد (`/rankings/` و `/city/bileh-savar/`، `2026-12-16`)؛ `main` همگام با PR #471 (`534dc854`) و ریلیز `sarzaminaryan-child-v2.50.3` (`49919385310`).
 - **آنالیتیکس:** PR #472 (`8dde0fec`) ادغام شد؛ اجرای زندهٔ فقط‌خواندنی `collect.yml` (`49921692965`) نشان داد **۰/۵ Secret** تنظیم شده است (`docs/ops/ANALYTICS-COLLECT-SETUP.md`).
 - **`V01`/`V02` و جلفا:** `V01` در `sa-gp-child` از `2.46.3` رفع و اکنون با `tools/gp-release/test_v01_and_build.py` + `test-v01-telegram-bot.php` در `build-gates.yml` محافظت شده (هم‌ترازی قالب پایه در `TD-08`). چک‌لیست هاست `V02`: `docs/ops/V02-PHP-ERROR-DISPLAY-CHECKLIST.md` (`S80` خصوصی ماند). جلفا: نوشتهٔ `8086` در وضعیت `publish` و با HTML قدیمی است (`docs/live-site/attraction-tracker/NEXT.md`).
-- **بدهی فنی و تریاژ:** `docs/ops/TECH-DEBT.md` (`TD-01`–`TD-08`) و `docs/ops/TRIAGE-2026-12-16.md` (۷ PR باز، ۵ Issue باز، شاخهٔ `arena/dfebbd05-s-a-1`).
+- **بدهی فنی و تریاژ:** `docs/ops/TECH-DEBT.md` (`TD-01`–`TD-13`) و `docs/ops/TRIAGE-2026-12-16.md` (PR #473 ادغام، تمام ۷ PR بازِ پیشین و ۵ Issue باز بسته و به بدهی منتقل شدند؛ صف ۰/۰).
 
 ## ۲۰۲۶-۱۲-۱۴ | برنامهٔ اختصاصی الگوی جاذبه‌ها — تصمیم مالک، ۳ پایلوت و پژوهش لنگرها (بدون تغییر سایت)
 

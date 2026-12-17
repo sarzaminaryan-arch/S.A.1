@@ -4,7 +4,7 @@
 - **فاز ۲ ✅:** PR #472 (`8dde0fec`) ادغام و `Build gates` روی `main` سبز (`49921675947`)؛ اجرای فقط‌خواندنی `collect.yml` (`49921692965`) تأیید کرد **۰/۵ Secret** تنظیم شده است (`docs/ops/ANALYTICS-COLLECT-SETUP.md`).
 - **فاز ۳ ✅:** `V01` در `sa-gp-child` (`theme.patch`) تأیید و با `test-v01-telegram-bot.php` + `test_v01_and_build.py` به `build-gates.yml` متصل شد (`TD-08` برای upstream در `2.50.4`)؛ چک‌لیست `V02` در `docs/ops/V02-PHP-ERROR-DISPLAY-CHECKLIST.md` (`S80` خصوصی)؛ جلفا (`8086`، `publish`) در `docs/live-site/attraction-tracker/NEXT.md` مستند شد.
 - **فاز ۴ ✅:** `docs/ops/TRIAGE-2026-12-16.md`، `docs/ops/TECH-DEBT.md` (`TD-01`–`TD-08`)، `PROJECT_STATUS.md`، `tools/gp-release/README.md` (`2.50.3`)، `docs/live-site/rankings-2.50.3-status.md` و اسناد وضعیت به‌روزرسانی شدند.
-- **بسته‌شدن چرخه (۲۰۲۶-۱۲-۱۶):** PR #473 (`06cd3ee`) ادغام و ۶ PR منسوخ (`#446/#423/#421/#389/#373/#179`) بسته شدند؛ تمام موارد باقی‌مانده در `docs/ops/TECH-DEBT.md` (`TD-01`–`TD-13`) ثبت شدند و اجرا تا دستور بعدی مالک متوقف است.
+- **بسته‌شدن چرخه (۲۰۲۶-۱۲-۱۶):** PR #473 (`06cd3ee`) ادغام و تمام ۷ PR بازِ پیشین و ۵ Issue باز بسته شدند؛ با ادغام PR #474 صف PR و Issue خالی (**۰/۰**) است و همهٔ موارد باقی‌مانده در `docs/ops/TECH-DEBT.md` (`TD-01`–`TD-13`) ثبت شده‌اند. اجرا تا دستور بعدی مالک متوقف است.
 
 ---
 # نشست جاری — ۲۰۲۶-۱۲-۱۶ — فاز ۱: همگام‌سازی رتبه‌بندی ملی `2.50.3` با `main` و رفع ۴ مثبت کاذب CI
