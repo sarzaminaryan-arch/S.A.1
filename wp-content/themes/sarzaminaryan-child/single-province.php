@@ -161,7 +161,7 @@ while ( have_posts() ) :
 								<dt class="text-muted text-xs mb-0.5">جمعیت</dt>
 								<dd class="font-bold text-ink">
 									<?php echo esc_html( sa_2026_num( round( $sa_population / 1000 ) * 1000 ) . ' نفر' ); ?>
-									<span class="text-xs font-normal text-muted"><?php echo esc_html( '(' . sa_2026_num( $sa_pop_year ) . ')' ); ?></span>
+									<span class="text-xs font-normal text-muted"><?php echo esc_html( '(' . ( function_exists( 'sa_fa_digits' ) ? sa_fa_digits( (string) $sa_pop_year ) : (string) $sa_pop_year ) . ')' ); ?></span>
 								</dd>
 								<p class="sa-census-note text-[11px] text-muted mt-1 leading-relaxed">
 									<?php
