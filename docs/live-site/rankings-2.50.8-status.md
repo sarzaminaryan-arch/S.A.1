@@ -24,10 +24,10 @@
 | ۷ | ویرگول هزارگان در سال سرشماری `(۱٬۳۹۵)` | استفاده از `sa_fa_digits()` به‌جای `sa_2026_num()` | `single-province.php` |
 | ۸ | نبود اسکیمای `Dataset` | `sa_rankings_dataset_schema()` روی `wp_head` (اولویت ۳۵)، فقط در نشانی پاک `/rankings/` | `inc/rankings.php` |
 
-## بسته‌های دلتا
+## بسته‌های دلتا (پوشهٔ درایو `1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`)
 
-- **پیشنهادی (نصب یک‌ضرب از زندهٔ `2.50.7` بدون نیاز به Restore):** `sa-delta-2.50.7-to-2.50.8.zip` — ۱۰ فایل (۷ ویرایش + حذف `assets/css/ui-refresh.css`، `patterns/sa-banner-community.php`، `patterns/sa-banner-explore.php`) — `233,908` بایت — SHA-256 `6016d82e8bffbe13a541fe23793849675b1433234fd191fffa805eeae599cccd` — MD5 `dc437421fa068ab5d6fc8004f52a7daf`
-- **پشتیبان (اگر قبلاً Restore به `2.50.6` زده‌اید):** `sa-delta-2.50.6-to-2.50.8.zip` — ۷ فایل — `233,731` بایت — SHA-256 `68e17c8fbaee40eb1536775d32d1ea5c041f547da545a9c877fdf3973c50da56` — MD5 `61ec5a9c88b3bdbdf5a54bfc42bae3b2`
+- **پیشنهادی (نصب یک‌ضرب از زندهٔ `2.50.7` بدون نیاز به Restore):** `sa-delta-2.50.7-to-2.50.8.zip` — درایو [`1_5fMlLSyq2LWVtOdik2U-8Wscheg9wVL`](https://drive.google.com/file/d/1_5fMlLSyq2LWVtOdik2U-8Wscheg9wVL/view) — ۱۰ فایل (۷ ویرایش + حذف `assets/css/ui-refresh.css`، `patterns/sa-banner-community.php`، `patterns/sa-banner-explore.php`) — `233,908` بایت — SHA-256 `6016d82e8bffbe13a541fe23793849675b1433234fd191fffa805eeae599cccd` — MD5 `dc437421fa068ab5d6fc8004f52a7daf`
+- **پشتیبان (اگر قبلاً Restore به `2.50.6` زده‌اید):** `sa-delta-2.50.6-to-2.50.8.zip` — درایو [`1GmgWzP7rsdz6LTahoNX35ysTOn7Nla44`](https://drive.google.com/file/d/1GmgWzP7rsdz6LTahoNX35ysTOn7Nla44/view) — ۷ فایل — `233,731` بایت — SHA-256 `68e17c8fbaee40eb1536775d32d1ea5c041f547da545a9c877fdf3973c50da56` — MD5 `61ec5a9c88b3bdbdf5a54bfc42bae3b2`
 
 ## راستی‌آزمایی زنده (پس از نصب)
 
