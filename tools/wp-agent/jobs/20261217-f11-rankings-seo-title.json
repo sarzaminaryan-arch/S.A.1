@@ -1,0 +1,9 @@
+{
+  "note": "F11 عملیات ۰.۱: عنوان فارسی صفحهٔ /rankings/ از راه متای sa_seo_title (تغییر post_title با 409 سایت رد می‌شود؛ متا آزاد است) + پاک‌سازی کش + راستی‌آزمایی probe. دستور مالک ۲۰۲۶-۱۲-۱۷.",
+  "steps": [
+    { "cmd": "get", "id": 8227 },
+    { "cmd": "update", "id": 8227, "meta_file": "tools/wp-agent/outbox/8227.seo-title.meta.json", "reason": "دستور مالک ۲۰۲۶-۱۲-۱۷ — فاز F11 عملیات ۰.۱: عنوان «رتبه‌بندی نرخ بیکاری استان‌های ایران» برای صفحهٔ رتبه‌بندی" },
+    { "cmd": "cache-purge", "all": true },
+    { "cmd": "probe", "url": ["/rankings/"] }
+  ]
+}
