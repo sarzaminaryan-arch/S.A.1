@@ -1,6 +1,18 @@
 # ثبت باگ‌ها و راه‌حل‌ها (Bugs & Root Causes)
 
 
+[BUG-20261217-01] هفت ایراد زنده روی `/rankings/` پس از نصب `sa-gp-child 2.50.4` (فاز F13)
+
+· وضعیت: **ثبت و در حال رفع در `2.50.5` (همراه افزودن `test-rankings-lfs.php` به `build-gates.yml`)**
+· علائم: در پروب زندهٔ `20261217-f13-rankings-probe.json` (اجرای `50076331897`) و ممیزی کد: (۱) `/rankings/?sa_lfs_csv=1` با `11,278` B و `cache: hit` ۳۲ خط HTML هشدار `Deprecated: fputcsv(): the $escape parameter must be provided...` (PHP 8.4 با `display_errors=On`) درون CSV چاپ کرد و مسیر فیزیکی سرور را افشا نمود؛ (۲) برگهٔ `8227` با `page.php` رندر شد و بدون `.sa-rank-page` هر ۱۰۱ قاعدهٔ `.sa-lfs__*` غیرفعال ماند؛ (۳) `lfsSelect()` در `rankings.js` در اولین انتخاب روی `.sa-lfs__hero` دستور `outerHTML = html` زد و کادر جست‌وجو را پاک کرد؛ (۴) `<h1>` انگلیسی `Rankings` ماند؛ (۵) نسبت‌دهی ODbL نقشه فقط در کامنت PHP بود و رندر نمی‌شد؛ (۶) `/rankings/?lfs=fars` و `/rankings/?indicator=population` با `robots: index, follow` ماندند؛ (۷) شمارش `better` در تساوی‌ها هم‌رتبه‌ها را کم نمی‌کرد (تهران ۲۳ به‌جای ۲۱؛ آذربایجان شرقی/گیلان ۱۲ به‌جای ۱۱).
+· علت ریشه‌ای: (۱) PHP 8.4 پارامتر پنجم `$escape` را در `fputcsv()` الزامی کرده و هاست `display_errors=On` دارد (مرتبط با `V02`)؛ (۲) `sa_rankings_page_content()` بدون کلاس `.sa-rank-page` و بدون `template_include` برای برگهٔ خالی بود؛ (۳) اشتباه جایگزینی `outerHTML` به‌جای `insertAdjacentHTML('afterend', html)`؛ (۴) نبودن `template-rankings.php` روی `8227` و نبود فیلتر `the_title`؛ (۵) جاافتادن `<p class="sa-lfs__attrib">` و نبود تست رندر HTML در `test-rankings-lfs.php`؛ (۶) خارج‌ماندن `lfs`/`sa_lfs_csv` از `sa_rankings_robots()`؛ (۷) فرمول `total - rank` به‌جای `max(0, total - rank - count($peers))`. ضمن آن‌که `test-rankings-lfs.php` اصلاً در `build-gates.yml` اجرا نمی‌شد.
+· راه‌حل: (۱) `fputcsv(..., ',', '"', '')` + `DONOTCACHEPAGE` + `litespeed_control_set_nocache` + `X-Robots-Tag: noindex, nofollow` (و یادآوری خاموش‌کردن `display_errors` هاست به مالک)؛ (۲) `sa_rankings_template_include()` برای برگهٔ خالی بدون قالب اختصاصی (الگوی `inc/dashboard.php`) + پوشش `.sa-rank-page.sa-rank-page--embed` در `sa_rankings_page_content()`؛ (۳) `insertAdjacentHTML('afterend', html)` وقتی کارت/پیام قبلی نیست؛ (۴) `sa_rankings_filter_title()`؛ (۵) افزودن خط ODbL داخل `sa_rankings_lfs_map_html()`؛ (۶) بررسی صریح `lfs`/`sa_lfs_csv` و پارامترهای کوئری رتبه‌بندی در `sa_rankings_robots()` بدون دست‌زدن به `sa_rankings_request_args()`؛ (۷) کم‌کردن هم‌رتبه‌ها در PHP و payload JS؛ و افزودن تست‌های رگرسیون به `test-rankings-lfs.php` + اتصال آن به `build-gates.yml`.
+· فایل: `inc/rankings-lfs.php`، `inc/rankings.php`، `assets/js/rankings.js`، `assets/css/rankings.css`، `tests/test-rankings-lfs.php`، `.github/workflows/build-gates.yml`
+· تاریخ: ۲۰۲۶-۱۲-۱۷
+
+---
+
+
 [BUG-20261216-01] شکست `collect.yml` (run `49787061836`) در ۱۹ ثانیه با پوشهٔ خالی `reports/`
 
 · وضعیت: **رفع و در `main` ادغام شد (`PR #472` / `8dde0fec`) — اجرای زندهٔ `49921692965` نشان داد ۰/۵ Secret تنظیم است**
