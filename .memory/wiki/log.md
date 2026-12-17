@@ -1,3 +1,10 @@
+## ۲۰۲۶-۱۲-۱۷ | عملیات ۰.۱ — F12: تصحیح نسخهٔ زنده (`sa-gp-child 2.50.3`) و تحویل دلتای `2.50.3 → 2.50.4` به درایو
+
+- **ریشه‌یابی شکست F12:** بررسی `theme.patch`، `inc/agent-ops.php`، `inc/agent-bridge.php` و `tools/gp-release/files/inc/gp-delta.php` تأیید کرد `sa-gp-child` عمداً `inc/github-updater.php` را بار نمی‌کند (بنابراین `theme-update` همیشه `sa_agent_no_updater` می‌دهد) و `SA_GP_Delta` هیچ مسیر REST در `sa-agent/v1` ندارد (فقط پیشخوان مدیر).
+- **تصحیح نسخهٔ زنده:** ادعای قبلی `2.46.1` اشتباه خواندن پوستهٔ غیرفعال `sarzaminaryan-child` بود. پوستهٔ فعال زنده با سه شاهد (`theme-mods` نتیجهٔ `20261217-f12`، واکشی زندهٔ `sa-gp-child/style.css` و اسکرین‌شات پیشخوان مالک) **`sa-gp-child 2.50.3`** تأیید شد (`TD-07` درست بود).
+- **تحویل دلتا:** `build.py` (تطابق ۱۰۰٪ با `baselines/2.50.4.json`، ۵۹۲ فایل، SHA-256 `56fd310d21ff49e5ff450020fc5759f943276b0cca993301e482bdd8be7e7e8b`) + `delta.py` ← `sa-delta-2.50.3-to-2.50.4.zip` (۱۰ فایل، ۲۵۶٬۸۲۵ بایت، SHA-256 `ed58d9eafe045bd1d71ea5eab3f99982503977dd11aa86aeacfb36e9a33b7a1a`، MD5 `7e2275742ed3b37e9f1f336ef630651e`). در پوشهٔ درایو `رتبه بندی شهرهای ایران` (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`) با شناسهٔ `1WNL7gBjCd_EWRHh03_YkU1EK7hJClJpx` بارگذاری و تطابق حجم/MD5/SHA-256 تأیید شد. سند: `docs/live-site/rankings-2.50.4-status.md`. (یادداشت: در این حساب درایو، پوشهٔ قدیمی `1bIiDR-TxvYuB2_kpNzcL06sj9Nmh1M_h` وجود نداشت.)
+- **وضعیت:** هیچ نوشتنی روی سایت انجام نشد؛ **F12 منتظر نصب دستی مالک** از «سرزمین آریان ← به‌روزرسانی پوسته»، سپس F13–F17.
+
 ## ۲۰۲۶-۱۲-۱۷ | عملیات ۰.۱ (ادامه): F9–F11 کامل شد، F12 با sa_agent_no_updater مسدود — توقف دستوری مالک تا همین‌جا
 
 - **F9 ✅:** گیت‌های `ecbfc8d` سبز → `gh pr merge 475 --merge` → `386d20a`.

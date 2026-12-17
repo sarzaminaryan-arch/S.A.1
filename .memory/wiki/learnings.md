@@ -4,6 +4,15 @@
 
 ---
 
+[LEARN-20261217-01] روی سایت زنده دو پوشهٔ قالب فرزند هست؛ نسخهٔ فعال را همیشه از `sa-gp-child` بخوانید نه `sarzaminaryan-child`
+
+· دسته: Ops / Release / Theme
+· محتوا: پس از مهاجرت به GeneratePress، دو پوستهٔ فرزند هم‌زمان روی هاست وجود دارند: (۱) `sa-gp-child` (پوستهٔ **فعال**، `Template: generatepress`، روی `2.50.3`)؛ (۲) `sarzaminaryan-child` (پوستهٔ **قدیمیِ غیرفعال**، `Template: sarzaminaryan`، مانده روی `2.46.1`). خواندن `wp-content/themes/sarzaminaryan-child/style.css` در بررسی F12 باعث تشخیص غلط «نسخهٔ زنده `2.46.1` است و TD-07 مثبت کاذب بوده» شد، در حالی که پاسخ `theme-mods` همان job (`stylesheet: sa-gp-child, version: 2.50.3`)، فایل زندهٔ `sa-gp-child/style.css` و پیشخوان وردپرس همه `2.50.3` را نشان می‌دادند. علاوه بر این، `SA_GP_Delta` (`tools/gp-release/files/inc/gp-delta.php`) فقط در پیشخوان بار می‌شود (`is_admin() && ! wp_doing_ajax()`) و هیچ مسیر REST جایگزینی ندارد؛ پس `theme-update` روی `sa-gp-child` همیشه `sa_agent_no_updater` می‌دهد.
+· شرایط کاربرد: هر بررسی نسخهٔ قالب زنده یا انتخاب مبنای دلتا پیش از اجرای `tools/gp-release/delta.py`.
+· منبع/تجربه: فاز F12 عملیات ۰.۱ (`2026-12-17`)؛ `tools/wp-agent/results/20261217-f12-theme-2.50.4.json` و واکشی زندهٔ هر دو `style.css`.
+
+---
+
 [LEARN-20261216-01] نگهبان `test_no_array_cast.py` پیش‌تر سراسری و بدون درک سه‌تایی بود؛ حفظ baseline `2.50.3` با اصلاح گارد به‌جای دست‌زدن به کد سالم
 
 · دسته: CI / Static Analysis / Release
