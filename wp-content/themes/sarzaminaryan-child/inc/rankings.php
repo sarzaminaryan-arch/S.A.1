@@ -2396,7 +2396,7 @@ function sa_rankings_filter_title( $title, $post_id = 0 ) {
 		return $title;
 	}
 	if ( 'rankings' === strtolower( trim( (string) $title ) ) ) {
-		return 'رتبه‌بندی نرخ بیکاری استان‌های ایران';
+		return 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران';
 	}
 
 	return $title;
@@ -2687,10 +2687,11 @@ function sa_rankings_robots( $robots ) {
 		return $robots;
 	}
 
-	unset( $robots['index'] );
+	unset( $robots['index'], $robots['max-image-preview'], $robots['max-snippet'], $robots['max-video-preview'] );
 	$robots['noindex'] = true;
 	$robots['follow']  = true;
 
 	return $robots;
 }
-add_filter( 'wp_robots', 'sa_rankings_robots' );
+// Priority 30 runs after `sa_seo_robots` (priority 20 in inc/seo.php) so filtered URLs emit pure `noindex, follow`.
+add_filter( 'wp_robots', 'sa_rankings_robots', 30 );

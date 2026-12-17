@@ -112,9 +112,9 @@ if ( function_exists( 'sa_guide_types' ) ) {
 	<?php if ( $sa_rankings ) : ?>
 		<a class="sa-fp-rank-banner" href="<?php echo esc_url( $sa_rankings ); ?>">
 			<span class="sa-fp-rank-banner__body">
-				<span class="sa-fp-rank-banner__tag"><span class="sa-fp-rank-banner__dot" aria-hidden="true"></span><?php esc_html_e( 'تازه · تابستان ۱۴۰۴', $sa_td ); ?></span>
-				<strong class="sa-fp-rank-banner__title"><?php esc_html_e( 'رتبه‌بندی نرخ بیکاری استان‌های ایران', $sa_td ); ?></strong>
-				<span class="sa-fp-rank-banner__sub"><?php esc_html_e( 'رتبهٔ استان یا شهرتان را روی نقشهٔ ۳۱ استان و جدول مرکز آمار ببینید (رقم کشوری ۷٫۴٪).', $sa_td ); ?></span>
+				<span class="sa-fp-rank-banner__tag"><span class="sa-fp-rank-banner__dot" aria-hidden="true"></span><?php esc_html_e( 'تازه · ۳۱ استان و ۴۲۹ شهرستان', $sa_td ); ?></span>
+				<strong class="sa-fp-rank-banner__title"><?php esc_html_e( 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران', $sa_td ); ?></strong>
+				<span class="sa-fp-rank-banner__sub"><?php esc_html_e( 'مقایسهٔ جمعیت، اقتصاد، اشتغال و تحصیلات دو یا سه شهر روی نقشه و جدول (با آمار تابستان ۱۴۰۴).', $sa_td ); ?></span>
 			</span>
 			<span class="sa-fp-rank-banner__viz" aria-hidden="true">
 				<i class="sa-fp-rank-bar sa-fp-rank-bar--1"></i>
@@ -124,7 +124,7 @@ if ( function_exists( 'sa_guide_types' ) ) {
 				<i class="sa-fp-rank-bar sa-fp-rank-bar--5"></i>
 				<i class="sa-fp-rank-bar sa-fp-rank-bar--6"></i>
 			</span>
-			<span class="sa-fp-rank-banner__cta" aria-hidden="true"><?php esc_html_e( 'دیدن رتبه ←', $sa_td ); ?></span>
+			<span class="sa-fp-rank-banner__cta" aria-hidden="true"><?php esc_html_e( 'مشاهده و مقایسه ←', $sa_td ); ?></span>
 		</a>
 	<?php endif; ?>
 
@@ -167,7 +167,7 @@ if ( function_exists( 'sa_guide_types' ) ) {
 		</div>
 		<?php if ( $sa_dash || $sa_tarin || $sa_rankings ) : ?>
 			<ul class="sa-fp-chips">
-				<?php if ( $sa_rankings ) : ?><li><a href="<?php echo esc_url( $sa_rankings ); ?>"><?php esc_html_e( 'رتبه‌بندی نرخ بیکاری استان‌ها', $sa_td ); ?></a></li><?php endif; ?>
+				<?php if ( $sa_rankings ) : ?><li><a href="<?php echo esc_url( $sa_rankings ); ?>"><?php esc_html_e( 'رتبه‌بندی و مقایسهٔ شهرهای ایران', $sa_td ); ?></a></li><?php endif; ?>
 				<?php if ( $sa_dash ) : ?><li><a href="<?php echo esc_url( $sa_dash ); ?>"><?php esc_html_e( 'نقشهٔ تعاملی ایران', $sa_td ); ?></a></li><?php endif; ?>
 				<?php if ( $sa_tarin ) : ?><li><a href="<?php echo esc_url( $sa_tarin ); ?>"><?php esc_html_e( 'ترین‌های ایران', $sa_td ); ?></a></li><?php endif; ?>
 			</ul>

@@ -44,12 +44,12 @@ while ( have_posts() ) :
 	$sa_rank_args  = sa_rankings_request_args();
 	$sa_rank_title = get_the_title();
 	if ( ! $sa_rank_title ) {
-		$sa_rank_title = 'رتبه‌بندی نرخ بیکاری استان‌های ایران';
+		$sa_rank_title = 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران';
 	}
-	// v2.50.4: a legacy English title on the page would defeat the SEO title chosen from
-	// search; show the Persian title in the H1 until the page title itself is updated.
+	// v2.50.6: show the broad multi-indicator Persian title when the page still carries
+	// the legacy English `Rankings` post_title (owner directive 2026-12-17).
 	if ( 'rankings' === strtolower( trim( (string) $sa_rank_title ) ) ) {
-		$sa_rank_title = 'رتبه‌بندی نرخ بیکاری استان‌های ایران';
+		$sa_rank_title = 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران';
 	}
 
 	$sa_lfs_key = function_exists( 'sa_rankings_lfs_indicator_key' ) ? sa_rankings_lfs_indicator_key() : '';

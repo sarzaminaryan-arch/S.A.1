@@ -422,7 +422,7 @@ sa_lfs_assert( false !== strpos( sa_lfs_file( 'inc/rankings.php' ), 'sa_rankings
 $sa_template = sa_lfs_file( 'template-rankings.php' );
 sa_lfs_assert( false !== strpos( $sa_template, 'sa_rankings_lfs_sections_html' ), 'the template prints the LFS sections' );
 sa_lfs_assert( false !== strpos( $sa_template, "['indicator'] = \$sa_lfs_key" ), 'the template defaults the clean URL to the LFS indicator' );
-sa_lfs_assert( false !== strpos( $sa_template, 'رتبه‌بندی نرخ بیکاری استان‌های ایران' ), 'the template falls back to the Persian page title' );
+sa_lfs_assert( false !== strpos( $sa_template, 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران' ), 'the template falls back to the broad Persian page title' );
 $sa_js = sa_lfs_file( 'assets/js/rankings.js' );
 sa_lfs_assert( false !== strpos( $sa_js, 'function initLfs(' ) && false !== strpos( $sa_js, 'sa-lfs-data' ) && false !== strpos( $sa_js, 'sa_lfs_vote' ), 'rankings.js drives the instant card, the suggestions and the feedback' );
 sa_lfs_assert( false === strpos( $sa_js, 'http://' ) && false === strpos( $sa_js, 'https://' ), 'the script loads nothing external' );
@@ -480,10 +480,11 @@ $sa_r_clean = sa_rankings_robots( array( 'index' => true, 'follow' => true ) );
 sa_lfs_assert( ! empty( $sa_r_clean['index'] ) && empty( $sa_r_clean['noindex'] ), 'robots keeps clean /rankings/ indexable' );
 foreach ( array( array( 'lfs' => 'fars' ), array( 'sa_lfs_csv' => '1' ), array( 'indicator' => 'population' ), array( 'lfs' => array( 'x' ) ) ) as $sa_q ) {
 	$_GET   = $sa_q;
-	$sa_rq  = sa_rankings_robots( array( 'index' => true, 'follow' => true ) );
-	sa_lfs_assert( ! isset( $sa_rq['index'] ) && ! empty( $sa_rq['noindex'] ) && ! empty( $sa_rq['follow'] ), 'robots marks filtered/LFS URL as noindex,follow' );
+	$sa_rq  = sa_rankings_robots( array( 'index' => true, 'follow' => true, 'max-image-preview' => 'large', 'max-snippet' => '-1', 'max-video-preview' => '-1' ) );
+	sa_lfs_assert( ! isset( $sa_rq['index'], $sa_rq['max-image-preview'], $sa_rq['max-snippet'], $sa_rq['max-video-preview'] ) && ! empty( $sa_rq['noindex'] ) && ! empty( $sa_rq['follow'] ), 'robots marks filtered/LFS URL as pure noindex,follow' );
 }
-sa_lfs_assert( 'رتبه‌بندی نرخ بیکاری استان‌های ایران' === sa_rankings_filter_title( 'Rankings', 8227 ), 'filter_title replaces legacy English Rankings heading on page 8227' );
+sa_lfs_assert( false !== strpos( $sa_rankings_inc, "add_filter( 'wp_robots', 'sa_rankings_robots', 30 )" ), 'sa_rankings_robots runs at priority 30 after sa_seo_robots (20)' );
+sa_lfs_assert( 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران' === sa_rankings_filter_title( 'Rankings', 8227 ), 'filter_title replaces legacy English Rankings heading on page 8227' );
 sa_lfs_assert( 'درباره ما' === sa_rankings_filter_title( 'درباره ما', 5 ), 'filter_title leaves other pages untouched' );
 $_GET = array();
 $GLOBALS['sa_rank_page'] = false;
@@ -492,6 +493,7 @@ sa_lfs_assert( false !== strpos( $sa_js, "insertAdjacentHTML( 'afterend', html )
 
 $sa_front = sa_lfs_file( 'front-page.php' );
 sa_lfs_assert( false !== strpos( $sa_front, 'class="sa-fp-rank-banner"' ) && false !== strpos( $sa_front, 'sa_rankings_page_url()' ) && false === strpos( $sa_front, '<img' ), 'F15 front-page banner links via helper, stays pure HTML/CSS with zero <img>' );
+sa_lfs_assert( false === strpos( $sa_front, 'رتبه‌بندی نرخ بیکاری' ) && false !== strpos( $sa_front, 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران' ), 'front-page banner uses the broad multi-indicator title instead of unemployment-only' );
 
 /* Report -------------------------------------------------------------------------------- */
 

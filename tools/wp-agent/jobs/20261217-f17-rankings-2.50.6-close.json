@@ -1,0 +1,34 @@
+{
+  "note": "فاز F17 عملیات ۰.۱ — پس از نصب sa-gp-child 2.50.6: به‌روزرسانی sa_seo_title و sa_seo_description برگهٔ ۸۲۲۷ به تیتر جامع (دستور مالک ۲۰۲۶-۱۲-۱۷)، پاک‌سازی کش LiteSpeed، و پروب نهایی برای تأیید robots خالص noindex, follow روی فیلترها و پاکی CSV.",
+  "acknowledge_reconciled_job": "20261217-f12-theme-2.50.4.json",
+  "steps": [
+    {
+      "cmd": "ping",
+      "require_theme": "2.50.6"
+    },
+    {
+      "cmd": "get",
+      "id": 8227
+    },
+    {
+      "cmd": "update",
+      "id": 8227,
+      "meta_file": "tools/wp-agent/outbox/8227.seo-v2506.meta.json",
+      "reason": "دستور مالک ۲۰۲۶-۱۲-۱۷ — حذف تیتر محدود «نرخ بیکاری» و تنظیم عنوان/توضیح جامع برای صفحهٔ رتبه‌بندی (2.50.6)"
+    },
+    {
+      "cmd": "cache-purge",
+      "all": true
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/rankings/",
+        "/rankings/?lfs=fars",
+        "/rankings/?indicator=population",
+        "/rankings/?sa_lfs_csv=1",
+        "/"
+      ]
+    }
+  ]
+}
