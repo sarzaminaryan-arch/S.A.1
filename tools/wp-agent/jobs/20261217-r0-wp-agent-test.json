@@ -1,0 +1,27 @@
+{
+  "note": "فاز ۰-الف — آزمون فقط‌خواندنی اتصال زندهٔ wp-agent و ثبت وضعیت پیش از بازگشت sa-gp-child از 2.50.7 به 2.50.6 (ping بدون require_theme، دریافت برگهٔ 8227، پروب مسیرهای کلیدی و ui-refresh.css).",
+  "acknowledge_reconciled_job": "20261217-f12-theme-2.50.4.json",
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "get",
+      "id": 8227
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/",
+        "/rankings/",
+        "/rankings/?lfs=fars",
+        "/rankings/?indicator=population",
+        "/rankings/?sa_lfs_csv=1",
+        "/rank/",
+        "/province/fars/",
+        "/city/shiraz/",
+        "/wp-content/themes/sa-gp-child/assets/css/ui-refresh.css"
+      ]
+    }
+  ]
+}

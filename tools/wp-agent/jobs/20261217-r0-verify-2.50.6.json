@@ -1,0 +1,26 @@
+{
+  "note": "فاز ۰-الف — راستی‌آزمایی زنده پس از بازگشت sa-gp-child از 2.50.7 به 2.50.6 (تأیید ping با require_theme=2.50.6، پاک‌سازی کامل کش LiteSpeed، و پروب نبود ui-refresh.css و سلامت /rankings/).",
+  "acknowledge_reconciled_job": "20261217-f12-theme-2.50.4.json",
+  "steps": [
+    {
+      "cmd": "ping",
+      "require_theme": "2.50.6"
+    },
+    {
+      "cmd": "cache-purge",
+      "all": true
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/",
+        "/rankings/",
+        "/rankings/?lfs=fars",
+        "/rankings/?indicator=population",
+        "/rankings/?sa_lfs_csv=1",
+        "/wp-content/themes/sa-gp-child/style.css",
+        "/wp-content/themes/sa-gp-child/assets/css/ui-refresh.css"
+      ]
+    }
+  ]
+}
