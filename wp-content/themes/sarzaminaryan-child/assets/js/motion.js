@@ -144,10 +144,19 @@
 		doc.body.appendChild( button );
 
 		var ticking = false;
+		var lastScrollY = window.pageYOffset;
+		var scrollDirection = 'down';
 
 		function toggle() {
 			ticking = false;
-			if ( window.pageYOffset > window.innerHeight * 2 ) {
+			var currentScrollY = Math.max( 0, window.pageYOffset );
+			var delta = currentScrollY - lastScrollY;
+			if ( Math.abs( delta ) > 2 ) {
+				scrollDirection = delta < 0 ? 'up' : 'down';
+			}
+			lastScrollY = currentScrollY;
+
+			if ( currentScrollY > window.innerHeight * 2 && 'up' === scrollDirection ) {
 				button.classList.add( 'is-visible' );
 			} else {
 				button.classList.remove( 'is-visible' );

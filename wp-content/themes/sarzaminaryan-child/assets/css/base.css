@@ -1,0 +1,111 @@
+/* Shared mobile-first foundation for the child theme. */
+html {
+	direction: rtl;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	scroll-padding-block-start: 5rem;
+	scroll-behavior: smooth;
+}
+
+body {
+	min-inline-size: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--font-fa);
+	font-size: 1rem;
+	line-height: 1.9;
+	text-align: start;
+}
+
+body,
+body * {
+	box-sizing: border-box;
+}
+
+.site-content,
+.content-area,
+.site-main,
+#primary,
+.entry-content,
+.sa-main--entity,
+.sa-entity__layout,
+.sa-2026-prose {
+	min-inline-size: 0;
+}
+
+.site-main,
+#primary {
+	inline-size: 100%;
+	max-inline-size: var(--page-max);
+	margin-inline: auto;
+	padding-inline: var(--page-gutter);
+}
+
+.site-main img,
+.site-main video,
+.site-main iframe,
+.site-main svg,
+.site-main figure,
+.site-main pre,
+.site-main table {
+	max-inline-size: 100%;
+}
+
+.site-main img,
+.site-main video {
+	block-size: auto;
+}
+
+.site-main p,
+.site-main li,
+.site-main blockquote {
+	text-align: start;
+	text-justify: none;
+	hyphens: manual;
+	font-size: 1rem;
+	line-height: 1.9;
+}
+
+.site-main p,
+.site-main li,
+.sa-2026-prose p,
+.sa-2026-prose li,
+.sa-2026-prose blockquote {
+	max-inline-size: var(--reading-measure);
+}
+
+.site-main a,
+.site-main button,
+.site-main input,
+.site-main select,
+.site-main textarea,
+.site-header a,
+.site-footer a {
+	-webkit-tap-highlight-color: transparent;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 3px solid var(--brand);
+	outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: .01ms;
+		animation-iteration-count: 1;
+		scroll-behavior: auto;
+		transition-duration: .01ms;
+	}
+}
+
+@media (max-width: 22.5rem) {
+	:root {
+		--page-gutter: var(--sp-4);
+	}
+}

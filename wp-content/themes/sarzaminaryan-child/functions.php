@@ -255,6 +255,38 @@ function sa_child_m3_assets() {
 add_action( 'wp_enqueue_scripts', 'sa_child_m3_assets', 30 );
 
 /**
+ * Mobile redesign layers — child-theme CSS only, loaded after the existing theme
+ * and M3 layers. Asset mtimes provide cache-busting without changing markup.
+ */
+function sa_child_mobile_redesign_assets() {
+	if ( is_admin() ) {
+		return;
+	}
+
+	$styles = array(
+		'sa-design-tokens'     => array( 'assets/css/tokens.css', array( 'sarzaminaryan-m3' ) ),
+		'sa-design-base'       => array( 'assets/css/base.css', array( 'sa-design-tokens' ) ),
+		'sa-design-components' => array( 'assets/css/components.css', array( 'sa-design-base' ) ),
+		'sa-design-templates'  => array( 'assets/css/templates.css', array( 'sa-design-components' ) ),
+	);
+
+	foreach ( $styles as $handle => $style ) {
+		$relative_path = $style[0];
+		$absolute_path = SA_CHILD_DIR . $relative_path;
+		if ( ! file_exists( $absolute_path ) ) {
+			continue;
+		}
+		wp_enqueue_style(
+			$handle,
+			SA_CHILD_URI . $relative_path,
+			$style[1],
+			(string) filemtime( $absolute_path )
+		);
+	}
+}
+add_action( 'wp_enqueue_scripts', 'sa_child_mobile_redesign_assets', 45 );
+
+/**
  * فاز ۲ M3 — طرح رنگ روی <html>: "light" (پیش‌فرض)، "auto" (پیروی از سیستم)
  * یا "dark". توکن‌های تاریک در assets/css/m3.css فقط با این ویژگی فعال می‌شوند؛
  * برای روشن‌کردن: add_filter( 'sa_m3_color_scheme', fn() => 'auto' );
