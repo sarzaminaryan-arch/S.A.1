@@ -30,6 +30,7 @@ $sa_stats     = sa_2026_site_stats();
 $sa_provinces = sa_2026_provinces( 0 );
 $sa_regions   = function_exists( 'sa_home_province_regions' ) ? sa_home_province_regions() : array();
 $sa_popular   = function_exists( 'sa_home_popular_treasures' ) ? sa_home_popular_treasures( 6 ) : array();
+$sa_featured_attraction = ! empty( $sa_popular[0] ) && is_array( $sa_popular[0] ) ? $sa_popular[0] : array();
 $sa_guides    = function_exists( 'sa_home_featured_guides' ) ? sa_home_featured_guides( 4 ) : array();
 $sa_recent    = function_exists( 'sa_home_recent_articles' ) ? sa_home_recent_articles( 10 ) : array();
 
@@ -290,6 +291,31 @@ if ( function_exists( 'sa_guide_types' ) ) {
 			<strong>جاذبه‌های گردشگری</strong> هر دیدنی را با ساعت بازدید، مسیر دسترسی و دیدنی‌های نزدیک معرفی می‌کند؛ و
 			<strong>آموزش و مهارت در طبیعت و جاده</strong> راهنمای برنامه‌ریزی، بسته‌بندی، کمپینگ ایمن و سفر جاده‌ای است.
 		</p>
+	</section>
+
+	<section id="attraction-banner-section" aria-labelledby="attraction-banner-heading" class="space-y-4 scroll-mt-24">
+		<div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+			<div>
+				<span class="text-xs font-bold text-ochreDark uppercase tracking-wider">برای سفر بعدی‌تان</span>
+				<h2 id="attraction-banner-heading" class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">یک جاذبه را انتخاب کنید و راه بیفتید</h2>
+			</div>
+		</div>
+		<a class="sa-home-attraction-banner" href="<?php echo esc_url( ! empty( $sa_featured_attraction['url'] ) ? $sa_featured_attraction['url'] : $sa_archive_a ); ?>">
+			<?php if ( ! empty( $sa_featured_attraction['cover'] ) ) : ?>
+				<img class="sa-home-attraction-banner__image" src="<?php echo esc_url( $sa_featured_attraction['cover'] ); ?>" alt="" loading="lazy" decoding="async">
+			<?php endif; ?>
+			<span class="sa-home-attraction-banner__shade" aria-hidden="true"></span>
+			<span class="sa-home-attraction-banner__content">
+				<span class="sa-home-attraction-banner__eyebrow">پیشنهاد سرزمین آریان</span>
+				<strong class="sa-home-attraction-banner__title"><?php echo esc_html( ! empty( $sa_featured_attraction['title'] ) ? $sa_featured_attraction['title'] : 'گنجینهٔ دیدنی‌های ایران را کشف کنید' ); ?></strong>
+				<?php if ( ! empty( $sa_featured_attraction['county'] ) ) : ?>
+					<span class="sa-home-attraction-banner__location"><?php echo esc_html( $sa_featured_attraction['county'] ); ?></span>
+				<?php else : ?>
+					<span class="sa-home-attraction-banner__location">میراث تاریخی، طبیعت و مقصدهای تازه</span>
+				<?php endif; ?>
+				<span class="sa-home-attraction-banner__cta">دیدن جاذبه‌ها <span aria-hidden="true">←</span></span>
+			</span>
+		</a>
 	</section>
 
 	<section id="spotlight-section" aria-labelledby="spotlight-heading" class="space-y-6 scroll-mt-24">

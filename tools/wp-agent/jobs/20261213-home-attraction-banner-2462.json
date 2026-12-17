@@ -1,0 +1,21 @@
+{
+  "note": "انتشار مستقیم نسخهٔ 2.46.2 برای افزودن بنر منتخب جاذبه‌ها در صفحهٔ نخست؛ بررسی صفحهٔ اصلی، آرشیو جاذبه‌ها و یک صفحهٔ داخلی و بازگشت به 2.46.1 در صورت ناسالم بودن خروجی.",
+  "rollback_on_fail": true,
+  "retry_attempts": 3,
+  "retry_delays": [10, 20, 40],
+  "steps": [
+    { "cmd": "ping" },
+    {
+      "cmd": "theme-update",
+      "version": "2.46.2",
+      "expected_version": "2.46.2",
+      "wait_for_release": 480,
+      "owner_approved_theme_update": true,
+      "allow_without_backup": true,
+      "probe": ["/", "/attraction/", "/travel-guide/"],
+      "rollback_to": "2.46.1"
+    },
+    { "cmd": "cache-purge", "all": true },
+    { "cmd": "probe", "url": ["/", "/attraction/", "/travel-guide/"] }
+  ]
+}

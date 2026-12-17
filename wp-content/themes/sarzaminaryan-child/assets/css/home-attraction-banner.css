@@ -1,0 +1,121 @@
+/* Homepage-only attraction feature banner; layout is intentionally isolated. */
+.sa-home-attraction-banner {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	min-height: clamp(15rem, 30vw, 22rem);
+	overflow: hidden;
+	align-items: flex-end;
+	border: 1px solid var(--sa-line-color, #e5e7eb);
+	border-radius: var(--sa-radius-card, 16px);
+	background: var(--sa-blue-heading, #071e3d);
+	color: var(--sa-white, #ffffff);
+	text-decoration: none;
+	box-shadow: var(--sa-shadow-sm, 0 1px 2px rgb(0 0 0 / 0.05), 0 2px 8px rgb(0 0 0 / 0.04));
+}
+
+.sa-home-attraction-banner__image,
+.sa-home-attraction-banner__shade {
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.sa-home-attraction-banner__image {
+	object-fit: cover;
+	transition: transform 0.45s ease;
+}
+
+.sa-home-attraction-banner__shade {
+	background: linear-gradient(90deg, rgb(var(--sa-blue-heading-rgb, 7 30 61) / 0.94) 0%, rgb(var(--sa-blue-heading-rgb, 7 30 61) / 0.76) 46%, rgb(var(--sa-blue-heading-rgb, 7 30 61) / 0.12) 100%), linear-gradient(0deg, rgb(var(--sa-blue-heading-rgb, 7 30 61) / 0.34), transparent 72%);
+}
+
+.sa-home-attraction-banner__content {
+	display: flex;
+	width: min(100%, 46rem);
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.65rem;
+	padding: clamp(1.25rem, 4vw, 2.75rem);
+}
+
+.sa-home-attraction-banner__eyebrow {
+	color: var(--sa-amber, #fbbf24);
+	font-size: 0.8rem;
+	font-weight: 800;
+}
+
+.sa-home-attraction-banner__title {
+	max-width: 25ch;
+	color: var(--sa-white, #ffffff);
+	font-size: clamp(1.5rem, 3.4vw, 2.35rem);
+	font-weight: 900;
+	line-height: 1.45;
+}
+
+.sa-home-attraction-banner__location {
+	color: rgb(var(--sa-white-rgb, 255 255 255) / 0.84);
+	font-size: 0.95rem;
+}
+
+.sa-home-attraction-banner__cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	margin-top: 0.35rem;
+	padding: 0.65rem 1rem;
+	border-radius: var(--sa-radius-cta, 22px);
+	background: var(--sa-amber, #fbbf24);
+	color: var(--sa-blue-heading, #071e3d);
+	font-size: 0.9rem;
+	font-weight: 800;
+	transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.sa-home-attraction-banner:hover .sa-home-attraction-banner__image {
+	transform: scale(1.035);
+}
+
+.sa-home-attraction-banner:hover .sa-home-attraction-banner__cta {
+	background: var(--sa-amber-hover, #d99a00);
+	transform: translateY(-1px);
+}
+
+.sa-home-attraction-banner:focus-visible {
+	outline: 3px solid var(--sa-blue, #0051c3);
+	outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+	.sa-home-attraction-banner {
+		min-height: 15rem;
+		border-radius: var(--sa-radius-card, 16px);
+	}
+
+	.sa-home-attraction-banner__shade {
+		background: linear-gradient(90deg, rgb(var(--sa-blue-heading-rgb, 7 30 61) / 0.9), rgb(var(--sa-blue-heading-rgb, 7 30 61) / 0.42)), linear-gradient(0deg, rgb(var(--sa-blue-heading-rgb, 7 30 61) / 0.3), transparent 75%);
+	}
+
+	.sa-home-attraction-banner__content {
+		gap: 0.5rem;
+		padding: 1.2rem;
+	}
+
+	.sa-home-attraction-banner__location {
+		font-size: 0.85rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sa-home-attraction-banner__image,
+	.sa-home-attraction-banner__cta {
+		transition: none;
+	}
+
+	.sa-home-attraction-banner:hover .sa-home-attraction-banner__image,
+	.sa-home-attraction-banner:hover .sa-home-attraction-banner__cta {
+		transform: none;
+	}
+}

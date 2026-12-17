@@ -144,6 +144,15 @@ function sa_2026_assets() {
 		function_exists( 'sa_child_asset_version' ) ? sa_child_asset_version( 'assets/css/sa-2026.css' ) : SA_CHILD_VERSION
 	);
 
+	if ( is_front_page() ) {
+		wp_enqueue_style(
+			'sa-home-attraction-banner',
+			SA_CHILD_URI . 'assets/css/home-attraction-banner.css',
+			array( 'sa-2026' ),
+			function_exists( 'sa_child_asset_version' ) ? sa_child_asset_version( 'assets/css/home-attraction-banner.css' ) : SA_CHILD_VERSION
+		);
+	}
+
 	wp_enqueue_script(
 		'sa-2026',
 		SA_CHILD_URI . 'assets/js/sa-2026.js',
