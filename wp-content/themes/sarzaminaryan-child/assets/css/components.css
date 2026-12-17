@@ -1,190 +1,76 @@
-/* White, raised surfaces and accessible controls. Keep one surface per component. */
-.sa-card,
-.sa-card-linked,
-.sa-3d-card,
-.sa-related-guides__card,
-.sa-city-hub-chip,
-.sa-facts-list,
-.sa-entity__lead,
-.sa-sources,
-.sa-footnotes,
-.sa-faq-section,
-.sa-callout {
-	border: 0;
-	border-radius: var(--r-md);
-	background: var(--surface);
-	box-shadow: var(--shadow-1);
+/* Typographic hierarchy and touch dimensions; colors, borders and surfaces inherit. */
+.site-main h1,
+.site-main .entry-title,
+.entry-header .entry-title,
+.sa-entity__title,
+.sa-guide-hero .entry-title {
+	font-size: var(--sa-mobile-h1-size);
+	line-height: 1.4;
 }
 
-.sa-card,
-.sa-card-linked,
-.sa-3d-card,
-.sa-related-guides__card,
-.sa-city-hub-chip {
-	transition: transform var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
+.site-main .entry-content h2,
+.site-main .sa-2026-prose h2,
+.site-main .sa-section__title,
+.sa-guide__layout h2 {
+	font-size: var(--sa-mobile-h2-size);
+	line-height: 1.5;
 }
 
-.sa-card:hover,
-.sa-card:focus-within,
-.sa-card-linked:hover,
-.sa-card-linked:focus-within,
-.sa-3d-card:hover,
-.sa-3d-card:focus-within,
-.sa-related-guides__card:hover,
-.sa-related-guides__card:focus-within,
-.sa-city-hub-chip:hover,
-.sa-city-hub-chip:focus-visible {
-	box-shadow: var(--shadow-2);
+.site-main .entry-content h3,
+.site-main .sa-2026-prose h3,
+.sa-guide__layout h3 {
+	font-size: var(--sa-mobile-h3-size);
+	line-height: 1.5;
 }
 
-.sa-card:active,
-.sa-card-linked:active,
-.sa-3d-card:active,
-.sa-related-guides__card:active,
-.sa-city-hub-chip:active {
-	transform: translateY(1px);
-	box-shadow: var(--shadow-1);
+.site-main .entry-content h4,
+.site-main .sa-2026-prose h4,
+.sa-guide__layout h4 {
+	font-size: var(--sa-mobile-h4-size);
+	line-height: 1.55;
 }
 
-:where(.sa-btn, .sa-button, .button, button, input[type="button"], input[type="submit"], input[type="reset"], .sa-section__more, .sa-mobile-glass__cta) {
-	min-block-size: var(--tap-size);
-	border: 1px solid var(--line);
-	border-radius: var(--r-sm);
-	box-shadow: var(--shadow-1);
-	transition: transform var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
-}
-
-:where(.sa-btn, .sa-button, .button, button, input[type="button"], input[type="submit"], input[type="reset"], .sa-section__more, .sa-mobile-glass__cta):active {
-	transform: translateY(1px);
-	box-shadow: none;
-}
-
-:where(input[type="text"], input[type="search"], input[type="email"], input[type="url"], input[type="tel"], input[type="number"], select, textarea) {
-	min-inline-size: 0;
-	max-inline-size: 100%;
-	min-block-size: var(--tap-size);
-	border: 1px solid #667085;
-	border-radius: var(--r-sm);
-	background: var(--surface);
-	color: var(--text);
-	font: inherit;
-	font-size: 1rem;
-	box-shadow: var(--shadow-1);
-}
-
-.sa-site-header {
-	position: sticky;
-	inset-block-start: 0;
-	z-index: 70;
-	background: var(--surface);
-	box-shadow: var(--shadow-1);
-}
-
-body.admin-bar .sa-site-header {
-	inset-block-start: 32px;
-}
-
-.sa-site-header .sa-hf-searchbtn,
-.sa-site-header [data-sa-toggle-nav] {
-	inline-size: var(--tap-size);
-	min-inline-size: var(--tap-size);
-	block-size: var(--tap-size);
-	min-block-size: var(--tap-size);
-}
-
-.sa-mobile-glass__card,
-.sa-mobile-glass__links a,
-.sa-hf-foot a,
-.sa-hf-foot button {
-	min-block-size: var(--tap-size);
-}
-
-/* TOC: one clean white surface, full-row summary/link targets, no red title frame. */
-body .site-main #sa-toc.sa-toc,
-body.sa-2026 .site-main #sa-toc {
-	inline-size: 100%;
-	max-inline-size: none;
-	margin-inline: 0;
-	padding: 0;
-	border: 1px solid var(--line);
-	border-radius: var(--r-md);
-	background: var(--surface);
-	box-shadow: var(--shadow-1);
-	overflow: clip;
+.site-main .entry-content small,
+.site-main .entry-content figcaption,
+.sa-2026-prose small,
+.sa-article__byline {
+	font-size: var(--sa-mobile-caption-size);
+	line-height: 1.6;
 }
 
 body .site-main #sa-toc .sa-toc__summary,
 body.sa-2026 .site-main #sa-toc .sa-toc__summary {
-	min-block-size: var(--tap-size);
-	padding: var(--sp-2) var(--sp-4);
-	border: 0;
-	border-radius: 0;
-	background: var(--surface);
-	color: var(--text);
-	text-align: start;
+	min-block-size: var(--sa-mobile-tap-size);
+	font-size: 1rem;
+	line-height: 1.5;
 }
 
 body .site-main #sa-toc .sa-toc__title,
 body.sa-2026 .site-main #sa-toc .sa-toc__title {
-	margin: 0;
-	padding: 0;
-	border: 0;
-	border-radius: 0;
-	background: transparent;
-	box-shadow: none;
-	color: var(--text);
 	font-size: 1rem;
-	font-weight: 700;
-	line-height: 1.4;
-}
-
-body .site-main #sa-toc .sa-toc__list,
-body.sa-2026 .site-main #sa-toc .sa-toc__list {
-	max-block-size: none;
-	margin: 0;
-	padding: var(--sp-2);
+	line-height: 1.5;
 }
 
 body .site-main #sa-toc .sa-toc__link,
 body.sa-2026 .site-main #sa-toc .sa-toc__link {
-	min-block-size: var(--tap-size);
-	padding: var(--sp-2) var(--sp-3);
-	border-radius: var(--r-sm);
-	color: var(--text);
-	font-size: 1rem;
+	min-block-size: var(--sa-mobile-tap-size);
+	font-size: .9375rem;
 	line-height: 1.6;
 }
 
-.sa-to-top {
-	inline-size: var(--tap-size);
-	block-size: var(--tap-size);
-	inset-inline-end: var(--sp-4);
-	inset-block-end: max(var(--sp-4), env(safe-area-inset-bottom));
-	border: 1px solid var(--line);
-	background: var(--surface);
-	color: var(--brand);
-	box-shadow: var(--shadow-1);
+/* Normalize the two existing header controls' hit area without restyling them. */
+.sa-site-header .sa-hf-searchbtn,
+.sa-site-header [data-sa-toggle-nav] {
+	box-sizing: border-box;
+	inline-size: var(--sa-mobile-tap-size);
+	min-inline-size: var(--sa-mobile-tap-size);
+	block-size: var(--sa-mobile-tap-size);
+	min-block-size: var(--sa-mobile-tap-size);
 }
 
-.sa-to-top:active {
-	transform: translateY(1px);
-	box-shadow: none;
-}
-
-@media (max-width: 22.5rem) {
-	.sa-mobile-glass__grid,
-	.sa-mobile-glass__links {
-		grid-template-columns: minmax(0, 1fr);
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.sa-card,
-	.sa-card-linked,
-	.sa-3d-card,
-	.sa-related-guides__card,
-	.sa-city-hub-chip,
-	.sa-to-top {
-		transition: none;
+@media (max-width: 30rem) {
+	body .site-main #sa-toc .sa-toc__link,
+	body.sa-2026 .site-main #sa-toc .sa-toc__link {
+		font-size: .9375rem;
 	}
 }

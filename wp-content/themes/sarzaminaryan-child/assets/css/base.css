@@ -1,111 +1,65 @@
-/* Shared mobile-first foundation for the child theme. */
-html {
-	direction: rtl;
-	-webkit-text-size-adjust: 100%;
-	text-size-adjust: 100%;
-	scroll-padding-block-start: 5rem;
-	scroll-behavior: smooth;
-}
-
-body {
-	min-inline-size: 0;
-	background: var(--bg);
-	color: var(--text);
-	font-family: var(--font-fa);
-	font-size: 1rem;
-	line-height: 1.9;
-	text-align: start;
-}
-
-body,
-body * {
-	box-sizing: border-box;
-}
-
-.site-content,
-.content-area,
+/* Reading rhythm and overflow safety only; inherit the existing theme appearance. */
 .site-main,
 #primary,
 .entry-content,
-.sa-main--entity,
+.sa-2026-prose,
 .sa-entity__layout,
-.sa-2026-prose {
+.sa-guide__layout,
+.sa-article__layout {
 	min-inline-size: 0;
 }
 
-.site-main,
-#primary {
-	inline-size: 100%;
-	max-inline-size: var(--page-max);
-	margin-inline: auto;
-	padding-inline: var(--page-gutter);
+.site-main p,
+.site-main li,
+.site-main blockquote,
+.entry-content p,
+.entry-content li,
+.entry-content blockquote,
+.sa-2026-prose p,
+.sa-2026-prose li,
+.sa-2026-prose blockquote {
+	font-size: var(--sa-mobile-body-size);
+	line-height: var(--sa-mobile-body-line);
+	text-align: start;
+	max-inline-size: var(--sa-mobile-reading-measure);
+	overflow-wrap: anywhere;
 }
 
 .site-main img,
 .site-main video,
 .site-main iframe,
 .site-main svg,
-.site-main figure,
 .site-main pre,
-.site-main table {
+.site-main table,
+.entry-content img,
+.entry-content video,
+.entry-content iframe,
+.entry-content pre,
+.entry-content table {
 	max-inline-size: 100%;
 }
 
 .site-main img,
-.site-main video {
+.site-main video,
+.entry-content img,
+.entry-content video {
 	block-size: auto;
 }
 
-.site-main p,
-.site-main li,
-.site-main blockquote {
-	text-align: start;
-	text-justify: none;
-	hyphens: manual;
-	font-size: 1rem;
-	line-height: 1.9;
-}
-
-.site-main p,
-.site-main li,
-.sa-2026-prose p,
-.sa-2026-prose li,
-.sa-2026-prose blockquote {
-	max-inline-size: var(--reading-measure);
-}
-
-.site-main a,
-.site-main button,
-.site-main input,
-.site-main select,
-.site-main textarea,
-.site-header a,
-.site-footer a {
-	-webkit-tap-highlight-color: transparent;
-}
-
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-	outline: 3px solid var(--brand);
-	outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	html {
-		scroll-behavior: auto;
+@media (max-width: 30rem) {
+	.site-main,
+	#primary,
+	.entry-content,
+	.sa-2026-prose {
+		min-inline-size: 0;
 	}
 
-	*,
-	*::before,
-	*::after {
-		animation-duration: .01ms;
-		animation-iteration-count: 1;
-		scroll-behavior: auto;
-		transition-duration: .01ms;
-	}
-}
-
-@media (max-width: 22.5rem) {
-	:root {
-		--page-gutter: var(--sp-4);
+	.site-main p,
+	.site-main li,
+	.entry-content p,
+	.entry-content li,
+	.sa-2026-prose p,
+	.sa-2026-prose li {
+		line-height: 1.8;
 	}
 }

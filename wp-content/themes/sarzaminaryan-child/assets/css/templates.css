@@ -1,204 +1,80 @@
-/* Full-width template rails with comfortable, readable text measure. */
-.site-main,
-#primary {
-	inline-size: 100%;
-	max-inline-size: var(--page-max);
-	margin-inline: auto;
-	padding-inline: var(--page-gutter);
-}
-
-.sa-main--entity,
-.sa-entity__layout,
+/* Article and table sizing only; preserve existing template colors and surfaces. */
+.site-main .entry-content,
 .sa-2026-prose,
-.sa-guide__layout,
-.sa-article__layout {
-	inline-size: 100%;
-	max-inline-size: none;
+.sa-guide__layout .entry-content,
+.sa-article__layout .entry-content {
 	min-inline-size: 0;
-	margin-inline: 0;
-}
-
-.sa-entity__layout {
-	padding-inline: 0;
-}
-
-.sa-entity__layout .entry-content,
-.sa-2026-prose {
-	inline-size: 100%;
-	max-inline-size: none;
-	margin-inline: 0;
-	padding-inline: 0;
-}
-
-.sa-2026-prose > p,
-.sa-2026-prose > ul,
-.sa-2026-prose > ol,
-.sa-2026-prose > blockquote,
-.sa-entity__layout .entry-content > p,
-.sa-entity__layout .entry-content > ul,
-.sa-entity__layout .entry-content > ol,
-.sa-entity__layout .entry-content > blockquote {
-	max-inline-size: var(--reading-measure);
+	max-inline-size: var(--sa-mobile-reading-measure);
 	margin-inline: auto;
-}
-
-.site-main h1,
-.site-main .entry-title,
-.sa-guide-hero .entry-title,
-.sa-entity__title {
-	margin-block: 0 var(--sp-4);
-	padding: 0;
-	border: 0;
-	border-radius: 0;
-	background: transparent;
-	box-shadow: none;
-	color: var(--text);
-	font-size: clamp(1.5rem, 1.28rem + 1vw, 1.75rem);
-	font-weight: 700;
-	line-height: 1.4;
-	text-align: start;
-}
-
-.site-main .entry-content h2,
-.site-main .sa-2026-prose h2,
-.site-main .sa-section > .sa-section__title,
-.site-main .sa-faq-section > h2,
-.site-main .sa-sources > h2,
-.site-main .sa-footnotes > h2 {
-	position: relative;
-	margin-block: var(--sp-7) var(--sp-4);
-	padding-block: 0;
-	padding-inline-start: var(--sp-3);
-	padding-inline-end: 0;
-	border: 0;
-	border-inline-start: 3px solid var(--brand-blue);
-	border-radius: 0;
-	background: transparent;
-	box-shadow: none;
-	color: var(--text);
-	font-size: clamp(1.25rem, 1.15rem + .35vw, 1.375rem);
-	font-weight: 700;
-	line-height: 1.4;
-	text-align: start;
-}
-
-.site-main .entry-content h3,
-.site-main .sa-2026-prose h3 {
-	margin-block: var(--sp-6) var(--sp-3);
-	padding: 0;
-	border: 0;
-	background: transparent;
-	box-shadow: none;
-	color: var(--text);
-	font-size: 1.125rem;
-	font-weight: 700;
-	line-height: 1.4;
-}
-
-.site-main .sa-entity__lead {
-	max-inline-size: var(--reading-measure);
-	margin: 0 auto var(--sp-5);
-	padding: var(--sp-4) var(--sp-5);
-	border: 0;
-	border-inline-start: 3px solid var(--brand-blue);
-	border-radius: var(--r-md);
-	background: var(--surface);
-	box-shadow: var(--shadow-1);
-	color: var(--text);
-	font-size: 1rem;
-	line-height: 1.9;
-}
-
-/* Province and county pages: neutralize inner shell spacing that caused a
-   right/left mismatch; preserve the single outer 16px page gutter. */
-.profile-page .sa-entity__layout,
-.profile-page .sa-id-card-wrap,
-.profile-page .sa-id-card-wrap > .container {
-	inline-size: 100%;
-	max-inline-size: none;
-	margin-inline: 0;
-	padding-inline: 0;
-	background: transparent;
-	box-shadow: none;
-}
-
-.profile-page .sa-entity__layout > *,
-.profile-page .sa-id-card-wrap > .container > * {
-	min-inline-size: 0;
-}
-
-.profile-page .profile-box {
-	border: 0;
-	border-radius: var(--r-md);
-	background: var(--surface);
-	box-shadow: var(--shadow-1);
-}
-
-.profile-page .profile-box .profile-box {
-	padding: 0;
-	border: 0;
-	border-radius: 0;
-	background: transparent;
-	box-shadow: none;
-}
-
-.profile-page dl.grid,
-.profile-page .sa-ranking-strip,
-.profile-page .sa-rankings-strip {
-	min-inline-size: 0;
-}
-
-.profile-page dl.grid > * {
-	min-inline-size: 0;
-	max-inline-size: 100%;
-	padding: var(--sp-3);
-	border: 0;
-	border-radius: var(--r-sm);
-	background: var(--surface);
-	box-shadow: var(--shadow-1);
-	font-size: 1rem;
-}
-
-.profile-page dl.grid dt,
-.profile-page dl.grid .text-muted,
-.profile-page dl.grid small {
-	color: var(--muted);
-	font-size: .875rem;
-}
-
-.profile-page dl.grid dd {
-	margin: 0;
-	color: var(--text);
-	font-size: 1rem;
-	font-weight: 700;
 	overflow-wrap: anywhere;
 }
 
-.sa-2026-prose img,
-.site-main .entry-content figure img {
+.site-main .entry-content p,
+.site-main .entry-content li,
+.site-main .entry-content blockquote,
+.sa-2026-prose p,
+.sa-2026-prose li,
+.sa-2026-prose blockquote,
+.sa-guide__layout .entry-content p,
+.sa-guide__layout .entry-content li,
+.sa-article__layout .entry-content p,
+.sa-article__layout .entry-content li {
+	font-size: var(--sa-mobile-body-size);
+	line-height: var(--sa-mobile-body-line);
+}
+
+.site-main .entry-content ul,
+.site-main .entry-content ol,
+.sa-2026-prose ul,
+.sa-2026-prose ol {
 	max-inline-size: 100%;
-	block-size: auto;
+	padding-inline-start: 1.5em;
 }
 
-@media (max-width: 22.5rem) {
-	.profile-page dl.grid.grid-cols-2 {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.site-main .entry-content h2,
-	.site-main .sa-2026-prose h2 {
-		margin-block-start: var(--sp-6);
-	}
+.site-main .entry-content li + li,
+.sa-2026-prose li + li {
+	margin-block-start: .35em;
 }
 
-@media (min-width: 48rem) {
-	:root {
-		--page-gutter: var(--sp-5);
-	}
+/* Keep wide data tables usable on small screens without changing their theme. */
+.site-main .entry-content table,
+.sa-2026-prose table,
+.sa-guide__layout .entry-content table {
+	display: block;
+	inline-size: 100%;
+	max-inline-size: 100%;
+	overflow-x: auto;
+	font-size: .9375rem;
+	line-height: 1.55;
 }
 
-@media (min-width: 80rem) {
-	:root {
-		--page-gutter: var(--sp-6);
+.site-main .entry-content th,
+.site-main .entry-content td,
+.sa-2026-prose th,
+.sa-2026-prose td {
+	font-size: .9375rem;
+	line-height: 1.55;
+	vertical-align: top;
+}
+
+@media (max-width: 30rem) {
+	.site-main .entry-content,
+	.sa-2026-prose,
+	.sa-guide__layout .entry-content,
+	.sa-article__layout .entry-content {
+		inline-size: 100%;
+	}
+
+	.site-main .entry-content table,
+	.sa-2026-prose table,
+	.sa-guide__layout .entry-content table {
+		font-size: .875rem;
+	}
+
+	.site-main .entry-content th,
+	.site-main .entry-content td,
+	.sa-2026-prose th,
+	.sa-2026-prose td {
+		font-size: .875rem;
 	}
 }

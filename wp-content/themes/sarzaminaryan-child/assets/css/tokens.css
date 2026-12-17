@@ -1,44 +1,22 @@
-/*
- * White-volume design tokens — child theme only.
- * Brand hues intentionally match the current theme palette.
- */
+/* Responsive type and reading-measure tokens; no palette or surface tokens. */
 :root {
-	color-scheme: light;
+	--sa-mobile-body-size: 1rem;
+	--sa-mobile-body-line: 1.85;
+	--sa-mobile-reading-measure: 72ch;
+	--sa-mobile-caption-size: .875rem;
+	--sa-mobile-h1-size: clamp(1.5rem, 1.35rem + .8vw, 1.75rem);
+	--sa-mobile-h2-size: clamp(1.25rem, 1.15rem + .5vw, 1.5rem);
+	--sa-mobile-h3-size: clamp(1.125rem, 1.05rem + .35vw, 1.25rem);
+	--sa-mobile-h4-size: 1rem;
+	--sa-mobile-tap-size: 48px;
+}
 
-	--bg: #F6F7F9;
-	--surface: #FFFFFF;
-	--text: #1B2430;
-	--muted: #5B6675;
-	--line: rgba(16, 24, 40, .10);
-
-	/* Existing brand colors retained as tokens; no brand recoloring. */
-	--brand-blue: #2A4262;
-	--brand-red: #F03F2B;
-	--brand-gold: #D97706;
-	--brand: var(--brand-blue);
-	--accent: var(--brand-red);
-	--highlight: var(--brand-gold);
-
-	--r-sm: 12px;
-	--r-md: 16px;
-	--r-lg: 24px;
-
-	--sp-1: 4px;
-	--sp-2: 8px;
-	--sp-3: 12px;
-	--sp-4: 16px;
-	--sp-5: 24px;
-	--sp-6: 32px;
-	--sp-7: 48px;
-
-	--shadow-1: 0 1px 2px rgba(16, 24, 40, .06), 0 2px 6px rgba(16, 24, 40, .06);
-	--shadow-2: 0 4px 12px rgba(16, 24, 40, .08), 0 12px 28px rgba(16, 24, 40, .08);
-	--shadow-3: 0 8px 24px rgba(16, 24, 40, .12), 0 24px 48px rgba(16, 24, 40, .10);
-
-	--font-fa: 'Vazirmatn', 'Vazirmatn Fallback', Tahoma, Arial, sans-serif;
-	--page-gutter: var(--sp-4);
-	--page-max: 80rem;
-	--reading-measure: 72ch;
-	--tap-size: 48px;
-	--motion-fast: 150ms;
+@media (min-width: 48rem) {
+	:root {
+		--sa-mobile-body-size: 1.0625rem;
+		--sa-mobile-h1-size: 1.875rem;
+		--sa-mobile-h2-size: 1.5rem;
+		--sa-mobile-h3-size: 1.25rem;
+		--sa-mobile-h4-size: 1.125rem;
+	}
 }
