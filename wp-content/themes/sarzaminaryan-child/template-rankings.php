@@ -55,6 +55,17 @@ while ( have_posts() ) :
 	$sa_lfs_key = function_exists( 'sa_rankings_lfs_indicator_key' ) ? sa_rankings_lfs_indicator_key() : '';
 	$sa_lfs_sel = ( '' !== $sa_lfs_key && function_exists( 'sa_rankings_lfs_resolve' ) ) ? sa_rankings_lfs_resolve() : array( 'slug' => '', 'matches' => array(), 'typed' => '', 'via' => '' );
 
+	// v2.50.8: when the visitor asks for a specific level/indicator/county/comparison view,
+	// put the requested table and comparison first and keep the LFS spotlight below it.
+	// On the clean URL (or `?lfs=` only), avoid printing the 31-province table twice.
+	$sa_has_table_filter = false;
+	foreach ( array( 'level', 'indicator', 'province', 'county', 'q', 'c1', 'c2', 'c3', 'rank_page', 'dir' ) as $sa_param ) {
+		if ( isset( $_GET[ $sa_param ] ) && is_scalar( $_GET[ $sa_param ] ) && '' !== trim( (string) wp_unslash( $_GET[ $sa_param ] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$sa_has_table_filter = true;
+			break;
+		}
+	}
+
 	// Landing on the clean URL opens the page's own topic — the province unemployment
 	// ranking — while any explicit ?level=/indicator= link keeps the old behaviour.
 	if ( '' !== $sa_lfs_key && ! isset( $_GET['level'] ) && ! isset( $_GET['indicator'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -62,6 +73,8 @@ while ( have_posts() ) :
 		$sa_rank_args['indicator'] = $sa_lfs_key;
 		$sa_rank_args['direction'] = 'asc';
 	}
+	$sa_lfs_html  = ( '' !== $sa_lfs_key ) ? sa_rankings_lfs_sections_html( $sa_lfs_sel ) : '';
+	$sa_show_rows = ( '' === $sa_lfs_html || $sa_lfs_key !== $sa_rank_args['indicator'] || 'desc' === $sa_rank_args['direction'] );
 	?>
 
 	<main id="primary" class="sa-rank-page" dir="rtl" tabindex="-1">
@@ -77,11 +90,14 @@ while ( have_posts() ) :
 		</header>
 
 		<?php
-		if ( '' !== $sa_lfs_key ) {
-			echo sa_rankings_lfs_sections_html( $sa_lfs_sel ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( '' !== $sa_lfs_html && ! $sa_has_table_filter ) {
+			echo $sa_lfs_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
-		echo sa_rankings_table_html( array_merge( $sa_rank_args, array( 'base_url' => get_permalink(), 'jump' => true ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo sa_rankings_table_html( array_merge( $sa_rank_args, array( 'base_url' => get_permalink(), 'jump' => true, 'show_table' => $sa_show_rows ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo sa_rankings_compare_html( $sa_rank_args, get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( '' !== $sa_lfs_html && $sa_has_table_filter ) {
+			echo $sa_lfs_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
 		echo sa_rankings_directory_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo sa_rankings_methodology_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		?>

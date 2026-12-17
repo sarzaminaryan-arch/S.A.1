@@ -58,6 +58,7 @@ function esc_attr( $text ) { return htmlspecialchars( (string) $text, ENT_QUOTES
 function esc_url( $url ) { return str_replace( array( '"', "'", '<', '>' ), array( '&quot;', '&#039;', '&lt;', '&gt;' ), (string) $url ); }
 function home_url( $path = '' ) { return 'https://sarzaminaryan.ir' . $path; }
 function add_query_arg( $args, $url = '' ) { return $url . ( false === strpos( $url, '?' ) ? '?' : '&' ) . http_build_query( $args ); }
+function wp_json_encode( $value, $flags = 0 ) { return json_encode( $value, $flags | JSON_UNESCAPED_UNICODE ); }
 function number_format_i18n( $number, $decimals = 0 ) { return number_format( (float) $number, $decimals ); }
 function sanitize_text_field( $text ) { return trim( strip_tags( (string) $text ) ); }
 function wp_unslash( $value ) { return $value; }
@@ -370,7 +371,8 @@ sa_rank_assert( false !== strpos( $gadget, '۵۱٬۴۰۴ نفر' ), 'gadget show
 sa_rank_assert( false !== strpos( $gadget, 'رتبهٔ ۷ از ۱۰ در استان اردبیل' ), 'gadget shows the in-province rank' );
 sa_rank_assert( 4 === substr_count( $gadget, 'sa-rank__tile"' ), 'gadget has four tiles' );
 sa_rank_assert( 14 === substr_count( $gadget, 'sa-rank__dl-row' ), 'gadget lists all 14 indicators' );
-sa_rank_assert( false !== strpos( $gadget, 'indicator=unemployment_rate' ) && false !== strpos( $gadget, 'rank_page=2' ) && false !== strpos( $gadget, 'county=bileh-savar' ), 'indicator links open the table on the county\'s page' );
+// v2.50.8: unemployment_rate defaults to `asc` (lowest = rank 1); Bileh Savar (15.8%) sits at rank 354/429 (page 8 of 50).
+sa_rank_assert( false !== strpos( $gadget, 'indicator=unemployment_rate' ) && false !== strpos( $gadget, 'rank_page=8' ) && false !== strpos( $gadget, 'county=bileh-savar' ), 'indicator links open the table on the county\'s page' );
 sa_rank_assert( false === strpos( $gadget, '?p=' ) && false === strpos( $gadget, '&p=' ), 'no link uses the WordPress `p` query var for the page number' );
 sa_rank_assert( false !== strpos( $gadget, 'https://sarzaminaryan.ir/rankings/' ), 'gadget links to the rankings page' );
 sa_rank_assert( false !== strpos( $gadget, '#sa-rank-row-bileh-savar' ), 'indicator links land on the highlighted row' );
@@ -786,6 +788,47 @@ if ( preg_match( "/define\\( 'SA_CHILD_VERSION', '([^']+)' \\)/", $sa_functions,
 } else {
 	sa_rank_assert( false, 'SA_CHILD_VERSION is defined' );
 }
+
+/* v2.50.8 regression guards (Pre-Phase 0-الف) ---------------------------------------- */
+sa_rank_assert( 'asc' === sa_rankings_indicator_direction( 'unemployment_rate' ), 'v2.50.8: unemployment_rate defaults to asc' );
+sa_rank_assert( 'asc' === sa_rankings_indicator_direction( 'male_unemployment_rate' ), 'v2.50.8: male_unemployment_rate defaults to asc' );
+sa_rank_assert( 'asc' === sa_rankings_indicator_direction( 'female_unemployment_rate' ), 'v2.50.8: female_unemployment_rate defaults to asc' );
+sa_rank_assert( 'desc' === sa_rankings_indicator_direction( 'population' ), 'v2.50.8: population defaults to desc' );
+sa_rank_assert( 'isfahan-city' === sa_rankings_find_county( 'isfahan' )['slug'], 'v2.50.8: bare isfahan slug resolves to isfahan-city' );
+sa_rank_assert( 'tehran-city' === sa_rankings_find_county( 'tehran' )['slug'], 'v2.50.8: bare tehran slug resolves to tehran-city' );
+
+$_GET = array();
+sa_rank_assert( 'auto' === sa_rankings_request_args()['compare_dir'], 'v2.50.8: compare_dir defaults to auto' );
+$_GET = array( 'indicator' => 'unemployment_rate' );
+sa_rank_assert( 'asc' === sa_rankings_request_args()['direction'], 'v2.50.8: unemployment_rate request defaults to asc' );
+$_GET = array();
+
+$sa_cmp_auto = sa_rankings_compare_table_html( array( 'tehran-city', 'isfahan-city', 'shiraz' ) );
+sa_rank_assert( false !== strpos( $sa_cmp_auto, '(کمتر = بهتر)' ), 'v2.50.8: auto compare marks lower-is-better rows' );
+sa_rank_assert( 1 === preg_match( '/نرخ بیکاری<span class="sa-rank__cmp-dir"> \(کمتر = بهتر\)<\/span><\/th><td class="is-top" data-label="تهران">/u', $sa_cmp_auto ), 'v2.50.8: Tehran wins over Isfahan and Shiraz on unemployment_rate in auto compare' );
+
+$sa_lead_v8 = sa_rankings_page_lead( 'population' );
+sa_rank_assert( false !== strpos( $sa_lead_v8, '۱۴ شاخص سرشماری ۱۳۹۵' ) && false === strpos( $sa_lead_v8, '۱۵ شاخص سرشماری ۱۳۹۵' ), 'v2.50.8: lead counts 14 census indicators accurately' );
+
+$sa_no_tbl = sa_rankings_table_html( array( 'level' => 'province', 'indicator' => 'population', 'show_table' => false, 'jump' => true ) );
+sa_rank_assert( false === strpos( $sa_no_tbl, '<table' ) && false !== strpos( $sa_no_tbl, '#sa-lfs-list' ), 'v2.50.8: show_table=false omits duplicate table and links jump to #sa-lfs-list' );
+
+sa_rank_assert( false !== strpos( sa_rank_file( 'single-province.php' ), 'sa_fa_digits( (string) $sa_pop_year )' ), 'v2.50.8: single-province formats census year without thousands separator' );
+
+$GLOBALS['sa_rank_page'] = true;
+$_GET                    = array();
+ob_start();
+sa_rankings_dataset_schema();
+$sa_ds_clean = (string) ob_get_clean();
+sa_rank_assert( 1 === preg_match( '/<script type="application\/ld\+json">(.*?)<\/script>/s', $sa_ds_clean, $sa_ds_m ), 'v2.50.8: clean /rankings/ emits JSON-LD script' );
+$sa_ds_data = isset( $sa_ds_m[1] ) ? json_decode( $sa_ds_m[1], true ) : null;
+sa_rank_assert( is_array( $sa_ds_data ) && isset( $sa_ds_data['@type'] ) && 'Dataset' === $sa_ds_data['@type'] && isset( $sa_ds_data['inLanguage'] ) && 'fa-IR' === $sa_ds_data['inLanguage'], 'v2.50.8: clean /rankings/ emits valid Dataset JSON-LD' );
+$_GET = array( 'indicator' => 'population' );
+ob_start();
+sa_rankings_dataset_schema();
+sa_rank_assert( '' === (string) ob_get_clean(), 'v2.50.8: filtered /rankings/ omits Dataset JSON-LD' );
+$_GET                    = array();
+$GLOBALS['sa_rank_page'] = false;
 
 if ( $sa_rank_failures > 0 ) {
 	echo "\n{$sa_rank_failures} ranking guard(s) failed\n";

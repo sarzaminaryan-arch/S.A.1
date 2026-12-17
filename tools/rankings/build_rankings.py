@@ -253,6 +253,7 @@ INDICATORS = [
         "unit_long": "درصد",
         "decimals": 1,
         "group": "economy",
+        "direction": "asc",
         "definition": "نسبت جمعیت بیکار به جمعیت فعال ۱۵ ساله و بیشتر، ضربدر ۱۰۰.",
     },
     {
@@ -263,6 +264,7 @@ INDICATORS = [
         "unit_long": "درصد",
         "decimals": 1,
         "group": "economy",
+        "direction": "asc",
         "definition": "نسبت مردان بیکار به مردان فعال ۱۵ ساله و بیشتر، ضربدر ۱۰۰.",
     },
     {
@@ -273,6 +275,7 @@ INDICATORS = [
         "unit_long": "درصد",
         "decimals": 1,
         "group": "economy",
+        "direction": "asc",
         "definition": "نسبت زنان بیکار به زنان فعال ۱۵ ساله و بیشتر، ضربدر ۱۰۰.",
     },
     {

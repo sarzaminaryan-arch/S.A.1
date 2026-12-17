@@ -495,6 +495,18 @@ $sa_front = sa_lfs_file( 'front-page.php' );
 sa_lfs_assert( false !== strpos( $sa_front, 'class="sa-fp-rank-banner"' ) && false !== strpos( $sa_front, 'sa_rankings_page_url()' ) && false === strpos( $sa_front, '<img' ), 'F15 front-page banner links via helper, stays pure HTML/CSS with zero <img>' );
 sa_lfs_assert( false === strpos( $sa_front, 'رتبه‌بندی نرخ بیکاری' ) && false !== strpos( $sa_front, 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران' ), 'front-page banner uses the broad multi-indicator title instead of unemployment-only' );
 
+/* v2.50.8: LFS disambiguation, lead accuracy, single table & Dataset distribution ------- */
+$sa_fars_detail = sa_rankings_detail_html( 'province', 'fars', (array) sa_rankings_row( 'province', 'fars' ), true );
+sa_lfs_assert( false !== strpos( $sa_fars_detail, '(سرشماری ۱۳۹۵)' ) && false !== strpos( $sa_fars_detail, '(تابستان ۱۴۰۴)' ), 'v2.50.8: province detail labels census vs LFS unemployment rows' );
+$sa_lead_lfs = sa_rankings_page_lead( 'population' );
+sa_lfs_assert( false !== strpos( $sa_lead_lfs, '۱۴ شاخص سرشماری ۱۳۹۵ و ۱ شاخص طرح آمارگیری نیروی کار' ), 'v2.50.8: lead distinguishes 14 census + 1 LFS indicator' );
+$_GET                                 = array();
+$GLOBALS['sa_rankings_table_printed'] = false;
+$GLOBALS['sa_rank_page']              = true;
+$sa_clean_page_out                    = sa_rankings_page_content( '' );
+sa_lfs_assert( 1 === substr_count( $sa_clean_page_out, '<table' ), 'v2.50.8: clean fallback /rankings/ renders the 31-province LFS table only once' );
+$GLOBALS['sa_rank_page']              = false;
+
 /* Report -------------------------------------------------------------------------------- */
 
 if ( $sa_lfs_failures > 0 ) {

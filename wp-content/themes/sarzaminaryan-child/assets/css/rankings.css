@@ -1921,3 +1921,11 @@ body .sa-2026-prose .sa-rank .sa-rank__dir-name {
 		display: none;
 	}
 }
+
+.sa-rank__period,
+.sa-rank__cmp-dir {
+	font-size: 0.78rem;
+	font-weight: 400;
+	opacity: 0.78;
+	margin-inline-start: 0.25rem;
+}
