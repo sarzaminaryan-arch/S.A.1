@@ -37,8 +37,9 @@ if ( function_exists( 'sa_education_category' ) ) {
 if ( '' === $sa_url_posts && (int) get_option( 'page_for_posts' ) ) {
 	$sa_url_posts = (string) get_permalink( (int) get_option( 'page_for_posts' ) );
 }
-$sa_dash  = function_exists( 'sa_dashboard_nav_url' ) ? sa_dashboard_nav_url() : ( function_exists( 'sa_dashboard_page_url' ) ? sa_dashboard_page_url() : '' );
-$sa_tarin = function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : '';
+$sa_dash     = function_exists( 'sa_dashboard_nav_url' ) ? sa_dashboard_nav_url() : ( function_exists( 'sa_dashboard_page_url' ) ? sa_dashboard_page_url() : '' );
+$sa_tarin    = function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : '';
+$sa_rankings = ( function_exists( 'sa_rankings_enabled' ) && sa_rankings_enabled() && function_exists( 'sa_rankings_page_url' ) ) ? sa_rankings_page_url() : '';
 
 /* ---- Stats straight from the database (wp_count_posts) ---- */
 $sa_count = static function ( $type ) {
@@ -108,6 +109,25 @@ if ( function_exists( 'sa_guide_types' ) ) {
 
 <main id="main" class="sa-fp">
 
+	<?php if ( $sa_rankings ) : ?>
+		<a class="sa-fp-rank-banner" href="<?php echo esc_url( $sa_rankings ); ?>">
+			<span class="sa-fp-rank-banner__body">
+				<span class="sa-fp-rank-banner__tag"><span class="sa-fp-rank-banner__dot" aria-hidden="true"></span><?php esc_html_e( 'تازه · تابستان ۱۴۰۴', $sa_td ); ?></span>
+				<strong class="sa-fp-rank-banner__title"><?php esc_html_e( 'رتبه‌بندی نرخ بیکاری استان‌های ایران', $sa_td ); ?></strong>
+				<span class="sa-fp-rank-banner__sub"><?php esc_html_e( 'رتبهٔ استان یا شهرتان را روی نقشهٔ ۳۱ استان و جدول مرکز آمار ببینید (رقم کشوری ۷٫۴٪).', $sa_td ); ?></span>
+			</span>
+			<span class="sa-fp-rank-banner__viz" aria-hidden="true">
+				<i class="sa-fp-rank-bar sa-fp-rank-bar--1"></i>
+				<i class="sa-fp-rank-bar sa-fp-rank-bar--2"></i>
+				<i class="sa-fp-rank-bar sa-fp-rank-bar--3"></i>
+				<i class="sa-fp-rank-bar sa-fp-rank-bar--4"></i>
+				<i class="sa-fp-rank-bar sa-fp-rank-bar--5"></i>
+				<i class="sa-fp-rank-bar sa-fp-rank-bar--6"></i>
+			</span>
+			<span class="sa-fp-rank-banner__cta" aria-hidden="true"><?php esc_html_e( 'دیدن رتبه ←', $sa_td ); ?></span>
+		</a>
+	<?php endif; ?>
+
 	<section class="sa-fp-hero" aria-labelledby="hero-heading">
 		<div class="sa-fp-hero__scene" aria-hidden="true">
 			<div class="sa-rig">
@@ -145,8 +165,9 @@ if ( function_exists( 'sa_guide_types' ) ) {
 				</a>
 			<?php endforeach; ?>
 		</div>
-		<?php if ( $sa_dash || $sa_tarin ) : ?>
+		<?php if ( $sa_dash || $sa_tarin || $sa_rankings ) : ?>
 			<ul class="sa-fp-chips">
+				<?php if ( $sa_rankings ) : ?><li><a href="<?php echo esc_url( $sa_rankings ); ?>"><?php esc_html_e( 'رتبه‌بندی نرخ بیکاری استان‌ها', $sa_td ); ?></a></li><?php endif; ?>
 				<?php if ( $sa_dash ) : ?><li><a href="<?php echo esc_url( $sa_dash ); ?>"><?php esc_html_e( 'نقشهٔ تعاملی ایران', $sa_td ); ?></a></li><?php endif; ?>
 				<?php if ( $sa_tarin ) : ?><li><a href="<?php echo esc_url( $sa_tarin ); ?>"><?php esc_html_e( 'ترین‌های ایران', $sa_td ); ?></a></li><?php endif; ?>
 			</ul>

@@ -91,6 +91,125 @@ body.home .sa-fp-menu-btn { display: none; }
 	body.home .sa-fp-menu-btn[aria-expanded="true"] span:last-of-type { transform: translateY(-3.5px) rotate(-45deg); }
 }
 
+/* ---- Rankings intro banner (v2.50.5, F15 — pure HTML + CSS, no <img>) ---- */
+body.home .sa-fp-rank-banner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px 24px;
+	margin: 12px 0 4px;
+	padding: 18px 22px;
+	border-radius: 28px;
+	border: 1px solid var(--sa-line);
+	background: linear-gradient(135deg, var(--sa-pl-a), var(--sa-pl-b));
+	box-shadow: var(--sa-sh);
+	color: var(--sa-ink);
+	overflow: hidden;
+	transition: transform .25s, box-shadow .25s;
+}
+body.home .sa-fp-rank-banner:hover,
+body.home .sa-fp-rank-banner:focus-visible {
+	transform: translateY(-2px);
+	color: var(--sa-ink);
+}
+.sa-fp-rank-banner__body {
+	flex: 1 1 260px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.sa-fp-rank-banner__tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	align-self: flex-start;
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: var(--sa-card);
+	border: 1px solid var(--sa-line);
+	font-size: 12px;
+	font-weight: 800;
+	color: var(--sa-blue);
+}
+.sa-fp-rank-banner__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--sa-acc);
+	box-shadow: 0 0 0 0 rgba(232, 71, 47, .35);
+	animation: sa-pulse 2.4s ease-out infinite;
+}
+.sa-fp-rank-banner__title {
+	font-size: clamp(18px, 2.6vw, 22px);
+	font-weight: 800;
+	line-height: 1.45;
+	color: var(--sa-ink);
+}
+.sa-fp-rank-banner__sub {
+	font-size: 14px;
+	line-height: 1.75;
+	color: var(--sa-mute);
+}
+.sa-fp-rank-banner__viz {
+	display: inline-flex;
+	align-items: flex-end;
+	gap: 6px;
+	height: 52px;
+	padding: 8px 12px;
+	border-radius: 18px;
+	background: var(--sa-card);
+	border: 1px solid var(--sa-line);
+	flex: none;
+}
+.sa-fp-rank-bar {
+	display: block;
+	width: 10px;
+	border-radius: 6px 6px 3px 3px;
+	transform-origin: bottom;
+	animation: sa-rank-rise 3.6s ease-in-out infinite;
+}
+.sa-fp-rank-bar--1 { height: 38%; background: #1f9d55; animation-delay: 0s; }
+.sa-fp-rank-bar--2 { height: 50%; background: #7ac943; animation-delay: -.4s; }
+.sa-fp-rank-bar--3 { height: 62%; background: #d9d94a; animation-delay: -.8s; }
+.sa-fp-rank-bar--4 { height: 74%; background: #ffb74d; animation-delay: -1.2s; }
+.sa-fp-rank-bar--5 { height: 86%; background: #f4773f; animation-delay: -1.6s; }
+.sa-fp-rank-bar--6 { height: 100%; background: #d64545; animation-delay: -2s; }
+.sa-fp-rank-banner__cta {
+	display: inline-flex;
+	align-items: center;
+	padding: 10px 18px;
+	border-radius: 999px;
+	background: var(--sa-blue);
+	color: #fff;
+	font-size: 14px;
+	font-weight: 800;
+	white-space: nowrap;
+	flex: none;
+	transition: transform .25s;
+}
+.sa-fp-rank-banner:hover .sa-fp-rank-banner__cta {
+	transform: translateX(-3px);
+}
+html[data-theme="dark"] .sa-fp-rank-banner__cta {
+	color: #12161d;
+}
+@keyframes sa-rank-rise {
+	0%, 100% { transform: scaleY(1); }
+	50% { transform: scaleY(.76); }
+}
+@media (max-width: 479.98px) {
+	body.home .sa-fp-rank-banner {
+		padding: 16px;
+		border-radius: 22px;
+	}
+	.sa-fp-rank-banner__cta {
+		width: 100%;
+		justify-content: center;
+	}
+}
+
 /* ---- Hero ---- */
 body.home .sa-fp-hero { display: grid; gap: 24px; align-items: center; padding: 24px 0 8px; background: none; border: 0; box-shadow: none; }
 body.home .sa-fp-hero::before, body.home .sa-fp-hero::after { content: none; }

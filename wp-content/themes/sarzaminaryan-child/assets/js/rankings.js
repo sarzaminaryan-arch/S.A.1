@@ -368,11 +368,16 @@
 		if ( ! html ) {
 			return;
 		}
-		var anchor = document.getElementById( 'sa-lfs-card' ) ||
-			document.querySelector( '.sa-lfs__message' ) ||
-			document.querySelector( '.sa-lfs__hero' );
-		if ( anchor ) {
-			anchor.outerHTML = html;
+		var existing = document.getElementById( 'sa-lfs-card' ) ||
+			document.querySelector( '.sa-lfs__message' );
+		if ( existing ) {
+			existing.outerHTML = html;
+		} else {
+			// v2.50.5: keep the search hero intact when inserting the first card.
+			var hero = document.querySelector( '.sa-lfs__hero' );
+			if ( hero ) {
+				hero.insertAdjacentHTML( 'afterend', html );
+			}
 		}
 		var nodes = document.querySelectorAll( '.sa-lfs__p[data-province], .sa-lfs__row[data-province]' ),
 			i;
@@ -384,7 +389,7 @@
 			}
 		}
 		var card = document.getElementById( 'sa-lfs-card' );
-		if ( card && anchor !== card ) {
+		if ( card ) {
 			card.scrollIntoView( { block: 'nearest' } );
 		}
 		if ( window.history && window.history.replaceState && lfsData.page ) {
