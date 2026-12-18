@@ -891,6 +891,12 @@ function sa_seo_head() {
 		echo '<meta name="twitter:card" content="summary">' . "\n";
 	}
 	echo '<meta name="twitter:title" content="' . esc_attr( $og_title ) . '">' . "\n";
+	if ( $og_desc ) {
+		echo '<meta name="twitter:description" content="' . esc_attr( wp_strip_all_tags( $og_desc ) ) . '">' . "\n";
+	}
+	if ( $og_image ) {
+		echo '<meta name="twitter:image" content="' . esc_url( $og_image ) . '">' . "\n";
+	}
 	if ( is_singular( 'post' ) || ( function_exists( 'sa_guide_types' ) && is_singular( sa_guide_types() ) ) ) {
 		echo '<meta property="article:published_time" content="' . esc_attr( get_the_date( 'c' ) ) . '">' . "\n";
 		echo '<meta property="article:modified_time" content="' . esc_attr( get_the_modified_date( 'c' ) ) . '">' . "\n";
@@ -1369,6 +1375,18 @@ function sa_llms_txt_content() {
 		'- [شهرستان‌های ایران](' . $archive( 'city', '/city/' ) . '): شناسنامه و راهنمای سفر شهرستان‌ها.',
 		'- [دیدنی‌های ایران](' . $archive( 'attraction', '/attraction/' ) . '): جاذبه‌های طبیعی، تاریخی و فرهنگی.',
 	);
+	if ( function_exists( 'sa_rankings_enabled' ) && sa_rankings_enabled() && function_exists( 'sa_rankings_page_url' ) ) {
+		$rank_url = (string) sa_rankings_page_url();
+		if ( '' !== $rank_url ) {
+			$lines[] = '- [رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران](' . $rank_url . '): جدول، نقشه و خروجی CSV شاخص‌های رسمی جمعیت، مساحت، تراکم، رشد، اشتغال و سواد (مرکز آمار ایران).';
+		}
+		if ( function_exists( 'sa_rankings_methodology_page_url' ) ) {
+			$method_url = (string) sa_rankings_methodology_page_url();
+			if ( '' !== $method_url ) {
+				$lines[] = '- [روش‌شناسی و منابع رتبه‌بندی](' . $method_url . '): فرمول‌های امتیازدهی، روش تساوی، هم‌ترازی مرزها، درجه‌های اطمینان و پروانهٔ داده‌ها.';
+			}
+		}
+	}
 	// v2.22.73 — بخشی که هنوز هیچ محتوای منتشرشده‌ای ندارد معرفی نمی‌شود (پیوند به صفحهٔ خالی نه).
 	foreach ( array(
 		array( 'travel_route', '/route/', 'مسیرهای سفر', 'مسیرهای پیشنهادی سفر در ایران.' ),

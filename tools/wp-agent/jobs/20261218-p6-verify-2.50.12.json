@@ -1,0 +1,50 @@
+{
+  "note": "فاز ۶ — انتشار و راستی‌آزمایی زنده پس از نصب sa-gp-child 2.50.12: تأیید ping با require_theme=2.50.12، ساخت و انتشار بدون تکرار برگهٔ عمومی /rankings/methodology/ (فرزند برگهٔ ۸۲۲۷) با شورت‌کد [sa_rankings_methodology]، پاک‌سازی کامل کش LiteSpeed، و پروب /rankings/ (Dataset ارتقایافته + twitter:description/image)، /rankings/methodology/ (200، indexable)، فیلتر noindex، دو نمونه CSV سرشماری، سایت‌مپ XML (lastmod تازه)، /llms.txt، /robots.txt، صفحه‌های استان و شهرستان و style.css.",
+  "acknowledge_reconciled_job": "20261217-f12-theme-2.50.4.json",
+  "steps": [
+    {
+      "cmd": "ping",
+      "require_theme": "2.50.12"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "روش‌شناسی و منابع رتبه‌بندی شهرها و استان‌های ایران",
+      "slug": "methodology",
+      "parent": 8227,
+      "excerpt": "فرمول‌های امتیازدهی، روش تساوی، جدول ستاره و رنگ، هم‌ترازی مرزها، درجه‌های اطمینان و منابع رسمی رتبه‌بندی استان‌ها و شهرستان‌های ایران.",
+      "content_file": "tools/wp-agent/outbox/rankings-methodology.content.html",
+      "meta_file": "tools/wp-agent/outbox/rankings-methodology.meta.json",
+      "upsert_slug": true
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "methodology",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ عمومی روش‌شناسی رتبه‌بندی (فاز ۶ نقشهٔ راه — نسخهٔ 2.50.12، بدون تکرار)"
+    },
+    {
+      "cmd": "cache-purge",
+      "all": true
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/",
+        "/rankings/",
+        "/rankings/methodology/",
+        "/rankings/?indicator=population",
+        "/rankings/?sa_rank_csv=1&level=county&indicator=literacy_rate",
+        "/rankings/?sa_rank_csv=1&level=county&indicator=median_age",
+        "/wp-sitemap.xml",
+        "/wp-sitemap-posts-page-1.xml",
+        "/llms.txt",
+        "/robots.txt",
+        "/province/tehran/",
+        "/city/shiraz/",
+        "/wp-content/themes/sa-gp-child/style.css"
+      ]
+    }
+  ]
+}

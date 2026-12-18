@@ -26,6 +26,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+if ( ! defined( 'SA_RANKINGS_DATA_UPDATED' ) ) {
+	define( 'SA_RANKINGS_DATA_UPDATED', '2026-12-18T13:47:00+00:00' );
+}
+
 /* -------------------------------------------------------------------------
  * Dataset.
  * ---------------------------------------------------------------------- */
@@ -1017,6 +1021,10 @@ function sa_rankings_explore_html( array $args = array(), $base = '' ) {
 		$out .= '<div class="sa-rank__explore-group"><p class="sa-rank__explore-gtitle">' . esc_html( (string) $glabel ) . '</p><ul>' . $items . '</ul></div>';
 	}
 	$out .= '</div></details>';
+	$method_url = sa_rankings_methodology_url();
+	if ( '' !== $method_url && ! sa_rankings_is_methodology_page() ) {
+		$out .= '<div class="sa-rank__explore-meta"><a class="sa-rank__method-link" href="' . esc_url( $method_url ) . '">روش‌شناسی، فرمول‌ها و منابع داده ←</a></div>';
+	}
 	$out .= '</nav>';
 
 	return $out;
@@ -2038,6 +2046,66 @@ function sa_rankings_is_page( $post_id = 0 ) {
 }
 
 /**
+ * Permalink of the published standalone rankings methodology page (`/rankings/methodology/`),
+ * or an empty string when that page has not been published yet (never guesses a 404).
+ *
+ * @since 2.50.12
+ * @return string
+ */
+function sa_rankings_methodology_page_url() {
+	if ( ! function_exists( 'get_page_by_path' ) || ! function_exists( 'get_permalink' ) ) {
+		return '';
+	}
+	$page = get_page_by_path( 'rankings/methodology', OBJECT, 'page' );
+	if ( $page && isset( $page->post_status ) && 'publish' === $page->post_status ) {
+		return (string) get_permalink( $page );
+	}
+
+	return '';
+}
+
+/**
+ * Best public URL for the methodology guide: standalone page when published, otherwise the
+ * in-page `#sa-rank-method` anchor on `/rankings/`.
+ *
+ * @since 2.50.12
+ * @return string
+ */
+function sa_rankings_methodology_url() {
+	$standalone = sa_rankings_methodology_page_url();
+	if ( '' !== $standalone ) {
+		return $standalone;
+	}
+	$base = sa_rankings_page_url();
+	return '' !== $base ? $base . '#sa-rank-method' : '';
+}
+
+/**
+ * Whether a post is the standalone rankings methodology child page (`/rankings/methodology/`).
+ *
+ * @since 2.50.12
+ * @param int $post_id Post ID (0 = queried object).
+ * @return bool
+ */
+function sa_rankings_is_methodology_page( $post_id = 0 ) {
+	if ( ! function_exists( 'get_post' ) || ! function_exists( 'get_queried_object_id' ) ) {
+		return false;
+	}
+
+	$post_id = $post_id ? (int) $post_id : (int) get_queried_object_id();
+	if ( $post_id <= 0 ) {
+		return false;
+	}
+	$post = get_post( $post_id );
+	if ( ! $post || ! isset( $post->post_type, $post->post_name ) || 'page' !== $post->post_type || 'methodology' !== (string) $post->post_name ) {
+		return false;
+	}
+	$parent_id = isset( $post->post_parent ) ? (int) $post->post_parent : 0;
+
+	return $parent_id > 0 && sa_rankings_is_page( $parent_id );
+}
+
+/**
  * A rankings-page URL with only the non-default arguments kept.
  *
  * @param string $base Base URL.
@@ -2163,7 +2231,7 @@ function sa_rankings_source_html( $indicator = '' ) {
 			$out .= ' <a href="' . esc_url( $meta['lfs_source_url'] ) . '" rel="' . esc_attr( $rel ) . '" target="_blank">PDF مرکز آمار</a>.';
 		}
 
-		return $out . '</p>';
+		return $out . sa_rankings_source_method_suffix() . '</p>';
 	}
 
 	if ( $def && isset( $def['source'] ) && 'irangeo' === $def['source'] ) {
@@ -2183,7 +2251,7 @@ function sa_rankings_source_html( $indicator = '' ) {
 			$out .= ' <a href="' . esc_url( $def['source_url'] ) . '" rel="' . esc_attr( $rel ) . '" target="_blank">درگاه منبع</a>.';
 		}
 
-		return $out . '</p>';
+		return $out . sa_rankings_source_method_suffix() . '</p>';
 	}
 
 	$text = sprintf(
@@ -2197,7 +2265,26 @@ function sa_rankings_source_html( $indicator = '' ) {
 		$out .= ' پروندهٔ داده: <a href="' . esc_url( $meta['repository'] ) . '" rel="' . esc_attr( $rel ) . '" target="_blank" dir="ltr">jalilian/iran2016census</a> (GPL-3.0).';
 	}
 
-	return $out . '</p>';
+	return $out . sa_rankings_source_method_suffix() . '</p>';
+}
+
+/**
+ * Compact trailing link to the methodology guide inside source lines (omitted on the
+ * standalone methodology page itself to avoid self-linking).
+ *
+ * @since 2.50.12
+ * @return string
+ */
+function sa_rankings_source_method_suffix() {
+	if ( sa_rankings_is_methodology_page() ) {
+		return '';
+	}
+	$method_url = sa_rankings_methodology_url();
+	if ( '' === $method_url ) {
+		return '';
+	}
+
+	return ' <span aria-hidden="true">·</span> <a href="' . esc_url( $method_url ) . '">روش‌شناسی</a>';
 }
 
 /**
@@ -3657,7 +3744,8 @@ function sa_rankings_filter_title( $title, $post_id = 0 ) {
 	if ( ( function_exists( 'is_admin' ) && is_admin() ) || ! function_exists( 'is_page' ) || ! is_page() ) {
 		return $title;
 	}
-	if ( ! function_exists( 'in_the_loop' ) || ! in_the_loop() || ! function_exists( 'is_main_query' ) || ! is_main_query() ) {
+	$on_child_method = sa_rankings_is_methodology_page();
+	if ( ! $on_child_method && ( ! function_exists( 'in_the_loop' ) || ! in_the_loop() || ! function_exists( 'is_main_query' ) || ! is_main_query() ) ) {
 		return $title;
 	}
 	if ( ! sa_rankings_is_page( (int) $post_id ) ) {
@@ -3674,21 +3762,38 @@ add_filter( 'the_title', 'sa_rankings_filter_title', 10, 2 );
 /**
  * Indicator definitions, notes and the source line.
  *
+ * @param array $args Optional display flags (`standalone` => bool).
  * @return string
  */
-function sa_rankings_methodology_html() {
+function sa_rankings_methodology_html( array $args = array() ) {
 	$meta       = sa_rankings_meta();
 	$indicators = sa_rankings_indicators();
 	if ( ! $indicators ) {
 		return '';
 	}
 
-	$national = sa_rankings_national();
+	$standalone = ! empty( $args['standalone'] );
+	$national   = sa_rankings_national();
 
-	$out  = '<section class="sa-rank sa-rank__method" aria-labelledby="sa-rank-method-title">';
+	$out  = '<section id="sa-rank-method" class="sa-rank sa-rank__method" aria-labelledby="sa-rank-method-title">';
 	$out .= '<h2 id="sa-rank-method-title" class="sa-rank__title">تعریف شاخص‌ها و روش محاسبه</h2>';
 	$out .= '<p class="sa-rank__method-intro">هر نسبت با یک مثال ساده («از هر ۱۰۰ نفر…») توضیح داده شده است تا عددها بدون دانستن فرمول هم قابل فهم باشند.</p>';
-	$out .= '<p class="sa-rank__round-note">عددهای این صفحه به نزدیک‌ترین عدد صحیح گرد شده‌اند؛ رتبه بر پایهٔ مقدار دقیقِ هر شاخص محاسبه می‌شود.</p>';
+	$out .= '<p class="sa-rank__round-note">عددهای شاخص‌های پایهٔ سرشماری ۱۳۹۵ به نزدیک‌ترین عدد صحیح گرد شده‌اند، و نرخ بیکاری طرح نیروی کار و شاخص‌های تکمیلی و محاسبه‌شده با ۱ یا ۲ رقم اعشار نمایش داده می‌شوند؛ در همهٔ موارد رتبه بر پایهٔ مقدار دقیقِ هر شاخص محاسبه می‌شود.</p>';
+	if ( ! $standalone ) {
+		$method_page = sa_rankings_methodology_page_url();
+		$out        .= '<div class="sa-rank-method__summary">';
+		$out        .= '<ul class="sa-rank-method__rules">';
+		$out        .= '<li><strong>روش تساوی:</strong> مقدارهای برابر رتبهٔ یکسان می‌گیرند و رتبهٔ بعدی به اندازهٔ تعداد برابرها پرش می‌کند (روش <span dir="ltr">min</span>). فیلتر استان یا جست‌وجو رتبهٔ ملی را تغییر نمی‌دهد.</li>';
+		$out        .= '<li><strong>دادهٔ ناکافی و صفر:</strong> مقدار صفر واقعی با «دادهٔ ناکافی» یکی نیست. ۵۴ شهرستانی که پس از سرشماری ۱۳۹۵ ایجاد شده‌اند برای شاخص‌های ۱۳۹۵ بدون داده ثبت می‌شوند و جریمه نمی‌گیرند.</li>';
+		$out        .= '<li><strong>پالت رنگ و اطمینان:</strong> شاخص‌های توصیفی با طیف ترتیبی آبی و شاخص‌های هنجاری با طیف معنایی سبز تا قرمز نمایش داده می‌شوند. همهٔ ۲۴ شاخص فعلی درجهٔ اطمینان <strong>A</strong> (دادهٔ رسمی مستقیم) دارند.</li>';
+		$out        .= '</ul>';
+		$out        .= '<div class="sa-rank-method__summary-foot">';
+		$out        .= '<span class="sa-rank-method__rev">آخرین بازنگری روش‌شناسی و داده: ۲۷ آذر ۱۴۰۵</span>';
+		if ( '' !== $method_page ) {
+			$out .= '<a class="sa-rank__method-btn" href="' . esc_url( $method_page ) . '">راهنمای کامل روش‌شناسی و فرمول‌ها ←</a>';
+		}
+		$out .= '</div></div>';
+	}
 	foreach ( sa_rankings_groups() as $group_key => $group_label ) {
 		$rows = array();
 		foreach ( $indicators as $key => $def ) {
@@ -3727,6 +3832,179 @@ function sa_rankings_methodology_html() {
 	}
 
 	return $out . sa_rankings_source_html() . '</section>';
+}
+
+/**
+ * Full public methodology and transparency document rendered by `[sa_rankings_methodology]`
+ * on the standalone `/rankings/methodology/` page (v2.50.12, Phase 6).
+ *
+ * Keeps indicator definitions synced with `sa_rankings_methodology_html()` and mirrors the
+ * exact formulas, star bands, tiers, outlier rules and confidence badges in `irangeo`.
+ *
+ * @since 2.50.12
+ * @return string
+ */
+function sa_rankings_methodology_page_html() {
+	if ( ! sa_rankings_enabled() ) {
+		return '';
+	}
+
+	$indicators    = sa_rankings_indicators();
+	$census_count  = 0;
+	$lfs_count     = 0;
+	$irangeo_count = 0;
+	foreach ( $indicators as $def ) {
+		if ( ! is_array( $def ) || ! empty( $def['hidden'] ) ) {
+			continue;
+		}
+		if ( isset( $def['source'] ) && 'lfs' === $def['source'] ) {
+			++$lfs_count;
+		} elseif ( isset( $def['source'] ) && 'irangeo' === $def['source'] ) {
+			++$irangeo_count;
+		} else {
+			++$census_count;
+		}
+	}
+	$total_count = $census_count + $lfs_count + $irangeo_count;
+	$prov_count  = count( sa_rankings_rows( 'province' ) );
+	$co_count    = count( sa_rankings_rows( 'county' ) );
+	$meta        = sa_rankings_meta();
+	$lfs_period  = ! empty( $meta['lfs_period'] ) ? (string) $meta['lfs_period'] : 'تابستان ۱۴۰۴';
+	$rank_url    = sa_rankings_page_url();
+	$version     = defined( 'SA_CHILD_VERSION' ) ? (string) SA_CHILD_VERSION : '2.50.12';
+	$updated_iso = substr( (string) SA_RANKINGS_DATA_UPDATED, 0, 10 );
+
+	$out  = '<div class="sa-rank-page sa-rank-page--method" dir="rtl">';
+	$out .= '<div class="sa-rank-method__meta-bar">';
+	$out .= '<div class="sa-rank-method__meta-items">';
+	$out .= '<span><strong>شاخص‌های فعال:</strong> ' . esc_html( sprintf( '%s شاخص (%s سرشماری، %s نیروی کار، %s تکمیلی و محاسبه‌شده)', sa_rankings_number( $total_count ), sa_rankings_number( $census_count ), sa_rankings_number( $lfs_count ), sa_rankings_number( $irangeo_count ) ) ) . '</span>';
+	$out .= '<span><strong>پوشش سرشماری:</strong> ' . esc_html( sprintf( '%s استان و %s شهرستان', sa_rankings_number( $prov_count ), sa_rankings_number( $co_count ) ) ) . '</span>';
+	$out .= '<span><strong>نسخهٔ داده:</strong> <span dir="ltr">' . esc_html( $version ) . '</span></span>';
+	$out .= '<span><strong>آخرین بازنگری:</strong> <time datetime="' . esc_attr( $updated_iso ) . '">۲۷ آذر ۱۴۰۵</time></span>';
+	$out .= '</div>';
+	if ( '' !== $rank_url ) {
+		$out .= '<a class="sa-rank__method-btn" href="' . esc_url( $rank_url ) . '">← بازگشت به جدول و نقشهٔ رتبه‌بندی</a>';
+	}
+	$out .= '</div>';
+
+	$out .= '<nav class="sa-rank-method__toc" aria-label="فهرست بخش‌های روش‌شناسی">';
+	$out .= '<p class="sa-rank-method__toc-title">در این صفحه:</p>';
+	$out .= '<ul>';
+	$out .= '<li><a href="#method-rules">قواعد رتبه‌بندی و تساوی</a></li>';
+	$out .= '<li><a href="#method-scoring">روش‌های امتیازدهی ۰ تا ۱۰۰</a></li>';
+	$out .= '<li><a href="#method-bands">جدول ستاره، نشان و رنگ</a></li>';
+	$out .= '<li><a href="#method-coverage">پوشش، دادهٔ ناکافی و هم‌ترازی مرزها</a></li>';
+	$out .= '<li><a href="#method-confidence">درجه‌های اطمینان داده</a></li>';
+	$out .= '<li><a href="#method-sources">منابع و پروانه‌ها</a></li>';
+	$out .= '<li><a href="#method-faq">پرسش‌های متداول</a></li>';
+	$out .= '<li><a href="#sa-rank-method">تعریف همهٔ شاخص‌ها</a></li>';
+	$out .= '</ul></nav>';
+
+	$out .= '<section id="method-rules" class="sa-rank sa-rank-method__sec">';
+	$out .= '<h2>۱. قواعد رتبه‌بندی، جهت طبیعی و روش تساوی</h2>';
+	$out .= '<ul class="sa-rank-method__list">';
+	$out .= '<li><strong>جهت طبیعی هر شاخص:</strong> برای شاخص‌هایی که عدد کمتر نشانگر وضعیت بهتر است (مانند نرخ بیکاری کل و بیکاری تحصیلات عالی)، کمترین مقدار رتبهٔ ۱ می‌گیرد (<span dir="ltr">asc</span>). برای سایر شاخص‌ها بیشترین مقدار رتبهٔ ۱ است (<span dir="ltr">desc</span>). در بالای هر جدول می‌توانید ترتیب نمایش را برعکس کنید.</li>';
+	$out .= '<li><strong>روش تساوی (<span dir="ltr">method=min</span>):</strong> اگر دو یا چند استان یا شهرستان مقدار دقیقاً برابر داشته باشند، همگی رتبهٔ مشترک می‌گیرند و رتبهٔ بعدی به اندازهٔ تعداد برابرها پرش می‌کند (برای نمونه، اگر سه استان هم‌امتیازِ رتبهٔ ۸ باشند، استان بعدی رتبهٔ ۱۱ می‌گیرد).</li>';
+	$out .= '<li><strong>ثبات رتبهٔ ملی هنگام فیلتر:</strong> انتخاب یک استان یا جست‌وجوی نام شهرستان فقط ردیف‌های نمایش‌داده‌شده را محدود می‌کند و رتبهٔ ملی هر شهرستان تغییر نمی‌کند.</li>';
+	$out .= '<li><strong>دقت محاسبه در برابر نمایش:</strong> رتبه و امتیاز همواره از مقدار کامل و گردنشدهٔ شاخص محاسبه می‌شود. شاخص‌های پایهٔ سرشماری ۱۳۹۵ برای خوانایی به نزدیک‌ترین عدد صحیح و شاخص‌های نیروی کار و شاخص‌های تکمیلی با ۱ یا ۲ رقم اعشار نمایش داده می‌شوند.</li>';
+	$out .= '<li><strong>تجمیع استانی از مجموع خام:</strong> رقم کشوری و استانیِ نسبت‌ها (مانند تراکم جمعیت، نرخ رشد، نرخ بیکاری تحصیلات عالی و شاخص سالمندی) هیچ‌گاه از میانگین سادهٔ شهرستان‌ها ساخته نمی‌شود؛ بلکه از نسبت مجموع خام صورت به مجموع خام مخرج به‌دست می‌آید (برای نمونه، تراکم کل کشور از تقسیم ۷۹٬۹۲۶٬۲۷۰ نفر بر ۱٬۶۲۸٬۷۷۱ کم² برابر <strong>۴۹٫۱ نفر/کم²</strong> است).</li>';
+	$out .= '</ul></section>';
+
+	$out .= '<section id="method-scoring" class="sa-rank sa-rank-method__sec">';
+	$out .= '<h2>۲. روش‌های نرمال‌سازی و امتیازدهی ۰ تا ۱۰۰</h2>';
+	$out .= '<p>برای شاخص‌های تکمیلی و محاسبه‌شده (تولیدشده در پایپ‌لاین آفلاین و قطعی)، کنار رتبه یک امتیاز قابل مقایسه در بازهٔ ۰ تا ۱۰۰ هم ارائه می‌شود. روش نرمال‌سازی متناسب با توزیع آماری هر شاخص انتخاب و در شناسنامهٔ همان شاخص ثبت شده است:</p>';
+	$out .= '<div class="sa-rank-method__table-wrap"><table class="sa-rank-method__table">';
+	$out .= '<thead><tr><th>روش</th><th>کاربرد اصلی</th><th>منطق محاسبه</th><th>نمونه در سایت</th></tr></thead><tbody>';
+	$out .= '<tr><td><code dir="ltr">percentile</code></td><td>توزیع‌های نسبتاً متعادل یا دارای مقدار منفی</td><td>تبدیل رتبهٔ صدکی به بازهٔ ۰ تا ۱۰۰ (مقاوم در برابر مقادیر بسیار بزرگ یا کوچک)</td><td>رشد سالانه، شاخص سالمندی، باسوادی زنان، بیکاری تحصیلات عالی</td></tr>';
+	$out .= '<tr><td><code dir="ltr">log_minmax</code></td><td>شاخص‌های به‌شدت چوله با دامنهٔ چندصدبرابری</td><td>تبدیل <span dir="ltr">ln(x + c)</span> و سپس مقیاس‌دهی خطی بین کمینه و بیشینه تا یک نقطهٔ بسیار بزرگ بقیه را فشرده نکند</td><td>تراکم جمعیت، مساحت استان‌ها، سهم از جمعیت کل</td></tr>';
+	$out .= '<tr><td><code dir="ltr">winsor_minmax</code></td><td>شاخص‌های دارای چند مقدار دورافتادهٔ محدود</td><td>برش نرم کران‌های صدکی پایین و بالا پیش از مقیاس‌دهی خطی ۰ تا ۱۰۰</td><td>شاخص‌های موج‌های آتی</td></tr>';
+	$out .= '<tr><td><code dir="ltr">target</code></td><td>شاخص‌هایی که عدد بهینه در میانه قرار دارد</td><td>کاهش امتیاز متناسب با فاصله از مقدار هدف تعریف‌شده</td><td>نسبت‌های تعادلی آتی</td></tr>';
+	$out .= '<tr><td><code dir="ltr">year_age</code></td><td>شاخص‌های مبتنی بر قدمت یا سال ثبت</td><td>تبدیل سال مرجع به بازهٔ سنی و نگاشت خطی یا صدکی به ۰ تا ۱۰۰</td><td>قدمت ثبت‌های رسمی آتی</td></tr>';
+	$out .= '</tbody></table></div>';
+	$out .= '<p class="sa-rank-method__note"><strong>تشخیص غیرمخرب دورافتاده‌ها:</strong> در پردازش آفلاین، نقاط دورافتاده با نمرهٔ <span dir="ltr">Z</span> تعدیل‌شده (<span dir="ltr">|x − median| / (1.4826 × MAD) &gt; 3.5</span>) پرچم‌گذاری می‌شوند؛ اما هیچ مقدار رسمی و معتبر برای زیباتر شدن نمودار حذف نمی‌شود. برای شاخص‌های با جهت <span dir="ltr">asc</span> امتیاز خام معکوس می‌شود (<span dir="ltr">100 − s</span>).</p>';
+	$out .= '</section>';
+
+	$out .= '<section id="method-bands" class="sa-rank sa-rank-method__sec">';
+	$out .= '<h2>۳. جدول تبدیل امتیاز به ستاره، نشان رتبه و پالت رنگ</h2>';
+	$out .= '<div class="sa-rank-method__grid">';
+	$out .= '<div><h3>بازه‌های امتیاز و ستاره</h3><div class="sa-rank-method__table-wrap"><table class="sa-rank-method__table">';
+	$out .= '<thead><tr><th>بازهٔ امتیاز</th><th>ستاره</th><th>برچسب</th></tr></thead><tbody>';
+	$out .= '<tr><td>۹۰ تا ۱۰۰</td><td>★★★★★ (۵)</td><td>سرآمد ملی</td></tr>';
+	$out .= '<tr><td>۷۵ تا ۸۹٫۹</td><td>★★★★ (۴)</td><td>قوی</td></tr>';
+	$out .= '<tr><td>۶۰ تا ۷۴٫۹</td><td>★★★ (۳)</td><td>بالای میانگین</td></tr>';
+	$out .= '<tr><td>۴۰ تا ۵۹٫۹</td><td>★★ (۲)</td><td>متوسط</td></tr>';
+	$out .= '<tr><td>۰ تا ۳۹٫۹</td><td>★ (۱)</td><td>ضعیف</td></tr>';
+	$out .= '</tbody></table></div></div>';
+	$out .= '<div><h3>نشان رتبه (نسبت رتبه به کل)</h3><div class="sa-rank-method__table-wrap"><table class="sa-rank-method__table">';
+	$out .= '<thead><tr><th>نسبت <span dir="ltr">رتبه / کل</span></th><th>کد</th><th>برچسب</th></tr></thead><tbody>';
+	$out .= '<tr><td>۱٪ یا کمتر</td><td><code dir="ltr">top1</code></td><td>برترین ۱٪</td></tr>';
+	$out .= '<tr><td>۵٪ یا کمتر</td><td><code dir="ltr">top5</code></td><td>برترین ۵٪</td></tr>';
+	$out .= '<tr><td>۲۰٪ یا کمتر</td><td><code dir="ltr">top20</code></td><td>برترین ۲۰٪</td></tr>';
+	$out .= '<tr><td>۸۰٪ یا کمتر</td><td><code dir="ltr">mid</code></td><td>میانه</td></tr>';
+	$out .= '<tr><td>بیش از ۸۰٪</td><td><code dir="ltr">low</code></td><td>پایینی‌ها</td></tr>';
+	$out .= '</tbody></table></div></div>';
+	$out .= '</div>';
+	$out .= '<p class="sa-rank-method__note"><strong>دو پالت رنگ در نقشه و میله‌ها:</strong> شاخص‌های <strong>توصیفی</strong> که «بیشتر» در آن‌ها لزوماً «بهتر» نیست (مانند مساحت، جمعیت، تراکم، رشد سالانه و شاخص سالمندی) با طیف <strong>ترتیبی آبی</strong>ِ سازگار با کوررنگی رنگ‌آمیزی می‌شوند. شاخص‌های <strong>هنجاری</strong> (مانند نرخ بیکاری، بیکاری تحصیلات عالی و باسوادی زنان) با طیف <strong>معنایی سبز تا قرمز</strong> هم‌راستا با جهت طبیعی نمایش داده می‌شوند. استان یا شهرستانی که داده ندارد همواره با خاکستری خنثی نمایش داده می‌شود.</p>';
+	$out .= '</section>';
+
+	$out .= '<section id="method-coverage" class="sa-rank sa-rank-method__sec">';
+	$out .= '<h2>۴. پوشش، حداقل جمعیت، دادهٔ ناکافی و هم‌ترازی مرزها</h2>';
+	$out .= '<ul class="sa-rank-method__list">';
+	$out .= '<li><strong>۴۲۹ شهرستان سرشماری در برابر ۴۸۳ شهرستان ثبت‌شده:</strong> فهرست مرجع سایت شامل ۵۱۴ واحد رسمی (۳۱ استان و ۴۸۳ شهرستان) است. ۵۴ شهرستانی که پس از سرشماری ۱۳۹۵ تشکیل یا تفکیک شده‌اند در جداول سرشماری ۱۳۹۵ ردیف مستقل ندارند؛ بنابراین برای این واحدها «دادهٔ ناکافی» نمایش داده می‌شود و هرگز عدد صفر یا رتبهٔ آخر ثبت نمی‌گردد.</li>';
+	$out .= '<li><strong>حداقل پوشش و هشدار شفافیت:</strong> در نوار بالای هر جدول، نسبت پوشش (مثلاً ۴۲۹ از ۴۸۳ = ۸۹٪) ذکر می‌شود. اگر پوشش یک شاخص زیر ۶۰٪ باشد، هشدار صریح نمایش داده می‌شود تا مقایسهٔ ناقص تعبیر نشود. همچنین در شناسنامهٔ هر شاخص امکان تعیین کف جمعیت (<span dir="ltr">min_population</span>) برای جلوگیری از نوسان آماری واحدهای بسیار کم‌جمعیت وجود دارد.</li>';
+	$out .= '<li><strong>هم‌ترازی مرزهای استانی (مساحت و رشد جمعیت):</strong> مجموع مساحت ۳۱ استان برابر <strong>۱٬۶۲۸٬۷۷۱ کم²</strong> بر پایهٔ مرزهای رسمی مرکز آمار ایران پس از تفکیک استان البرز از تهران (۱۳۸۹) و انتقال شهرستان طبس (اسفند ۱۳۹۱) است. در محاسبهٔ متوسط نرخ رشد مرکب سالانه ۱۳۹۰ تا ۱۳۹۵، جمعیت شهرستان طبس در سرشماری ۱۳۹۰ (<strong>۶۹٬۶۵۸ نفر</strong>) از استان یزد کسر و به استان خراسان جنوبی افزوده شده تا تغییر مرز اداری به اشتباه به‌عنوان رشد یا افت جمعیت محاسبه نشود.</li>';
+	$out .= '</ul></section>';
+
+	$out .= '<section id="method-confidence" class="sa-rank sa-rank-method__sec">';
+	$out .= '<h2>۵. درجه‌های اطمینان داده</h2>';
+	$out .= '<div class="sa-rank-method__conf-grid">';
+	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--a"><strong>درجهٔ A — رسمی مستقیم</strong><p>استخراج‌شده یا محاسبه‌شدهٔ مستقیم از جداول و چکیدهٔ نتایج رسمی مرکز آمار ایران یا نهاد مرجع ملی با تطبیق عددی کامل. همهٔ شاخص‌های فعلی در این رده قرار دارند.</p></div>';
+	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--b"><strong>درجهٔ B — ترکیبی معتبر</strong><p>حاصل تطبیق دو منبع معتبر رسمی یا هم‌ترازی مکانی/نام‌گذاری مستند با حاشیهٔ خطای ناچیز و مشخص.</p></div>';
+	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--c"><strong>درجهٔ C — برآوردی (≈ تقریبی)</strong><p>دادهٔ تقریبی یا دارای پوشش محدود؛ در رابط کاربری همواره با برچسب آشکار «≈ تقریبی» کنار مقدار و امتیاز نمایش داده می‌شود.</p></div>';
+	$out .= '</div></section>';
+
+	$out .= '<section id="method-sources" class="sa-rank sa-rank-method__sec">';
+	$out .= '<h2>۶. منابع، پروانه‌ها و بازتولیدپذیری</h2>';
+	$out .= '<ul class="sa-rank-method__list">';
+	$out .= '<li><strong>سرشماری عمومی نفوس و مسکن ۱۳۹۰ و ۱۳۹۵:</strong> مرکز آمار ایران (نتایج تفصیلی، جدول‌های ۱ و ۵؛ کل کشور ۱۳۹۰: ۷۵٬۱۴۹٬۶۶۹ نفر، ۱۳۹۵: ۷۹٬۹۲۶٬۲۷۰ نفر). دسترسی و بازتولید از طریق مخزن باز <a href="https://github.com/jalilian/iran2016census" rel="nofollow noopener external" target="_blank" dir="ltr">jalilian/iran2016census</a> با پروانهٔ <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="nofollow noopener external" target="_blank" dir="ltr">GPL-3.0</a>.</li>';
+	$out .= '<li><strong>طرح آمارگیری نیروی کار (' . esc_html( $lfs_period ) . '):</strong> مرکز آمار ایران — چکیدهٔ نتایج نرخ بیکاری ۳۱ استان (منتشرشده ۱۴۰۴/۰۷/۱۶؛ رقم کشوری ۷٫۴٪ با فاصلهٔ اطمینان ۷٫۰ تا ۷٫۷٪).</li>';
+	$out .= '<li><strong>مرزهای نقشهٔ استان‌ها:</strong> © مشارکت‌کنندگان OpenStreetMap با پروانهٔ <span dir="ltr">ODbL</span>.</li>';
+	$out .= '<li><strong>خروجی آزاد CSV:</strong> هر شاخص و هر سطح (استان یا شهرستان) دکمهٔ مستقیم «دانلود CSV» با کدگذاری UTF-8 (همراه با BOM برای نمایش درست فارسی در اکسل) دارد و هیچ عددی به‌صورت دستی درون صفحه وارد نشده است.</li>';
+	$out .= '</ul></section>';
+
+	$out .= '<section id="method-faq" class="sa-rank sa-rank-method__sec">';
+	$out .= '<h2>۷. پرسش‌های متداول</h2>';
+	$faqs = array(
+		array(
+			'چرا برای برخی شهرستان‌ها در جدول سرشماری ۱۳۹۵ عددی ثبت نشده است؟',
+			'۵۴ شهرستان پس از سرشماری ۱۳۹۵ از شهرستان‌های مادر تفکیک شده‌اند و هنوز سرشماری عمومی جدیدی برای آن‌ها منتشر نشده است. برای پرهیز از عددسازی یا جریمه، این واحدها با برچسب «دادهٔ ناکافی» نشان داده می‌شوند.',
+		),
+		array(
+			'چرا نرخ بیکاری استان‌ها در نمای نخست با جدول نرخ بیکاری سرشماری ۱۳۹۵ متفاوت است؟',
+			'نمای نخست صفحه بر پایهٔ جدیدترین دورهٔ طرح آمارگیری نیروی کار (' . $lfs_period . '، ویژهٔ ۳۱ استان) است. شاخص نرخ بیکاری در سطح ۴۲۹ شهرستان متعلق به سرشماری ۱۳۹۵ است و تاریخ هر دو کنار عنوان و در نوار متادیتا درج شده است.',
+		),
+		array(
+			'چرا در شاخص تراکم جمعیت یا مساحت، فاصلهٔ امتیازها با فاصلهٔ عدد خام متناسب نیست؟',
+			'تراکم جمعیت استان‌ها از ۵٫۱ در خراسان جنوبی تا ۹۶۹٫۰ نفر/کم² در تهران گسترده است (تقریباً ۱۹۰ برابر). در مقیاس خطی ساده، بیشتر استان‌ها زیر ۱۰ جمع می‌شدند؛ بنابراین از روش لگاریتمی (log_minmax) استفاده شده تا تفاوت واقعی میان استان‌های میانی هم دیده شود.',
+		),
+		array(
+			'چرا فایل CSV با ارقام انگلیسی و علامت منفی استاندارد ذخیره می‌شود؟',
+			'برای نمایش در صفحه از ارقام فارسی و علامت منهای خوانا در راست‌به‌چپ استفاده می‌کنیم، اما در فایل CSV ارقام لاتین و ممیز نقطه‌ای استاندارد با کدگذاری UTF-8 (BOM) قرار می‌گیرد تا در اکسل، پایتون و گوگل‌شیت بدون خطای فرمول باز و تحلیل شود.',
+		),
+		array(
+			'آیا اعداد سایت دست‌کاری یا از منابع تأییدنشده تکمیل می‌شوند؟',
+			'خیر. هر شاخص پیش از انتشار در یک فایل شناسنامهٔ مستقل تعریف می‌شود، با منبع رسمی مطابقت می‌یابد و فقط در صورت عبور از آزمون‌های خودکار جمع کل و سازگاری منتشر می‌شود.',
+		),
+	);
+	foreach ( $faqs as $item ) {
+		$out .= '<details class="sa-rank-method__faq-item"><summary>' . esc_html( $item[0] ) . '</summary><p>' . esc_html( $item[1] ) . '</p></details>';
+	}
+	$out .= '</section>';
+
+	$out .= sa_rankings_methodology_html( array( 'standalone' => true ) );
+	$out .= '</div>';
+
+	return $out;
 }
 
 /* -------------------------------------------------------------------------
@@ -3883,6 +4161,57 @@ function sa_rankings_gadget_shortcode( $atts ) {
 add_shortcode( 'sa_ranking_gadget', 'sa_rankings_gadget_shortcode' );
 
 /**
+ * `[sa_rankings_methodology]` — full public methodology & scoring guide (v2.50.12).
+ *
+ * Loads only the rankings stylesheet (no JS required).
+ *
+ * @since 2.50.12
+ * @return string
+ */
+function sa_rankings_methodology_shortcode() {
+	if ( ! sa_rankings_enabled() ) {
+		return '';
+	}
+	if ( function_exists( 'wp_style_is' ) && wp_style_is( 'sa-rankings', 'registered' ) && function_exists( 'wp_enqueue_style' ) ) {
+		wp_enqueue_style( 'sa-rankings' );
+	}
+
+	return sa_rankings_methodology_page_html();
+}
+add_shortcode( 'sa_rankings_methodology', 'sa_rankings_methodology_shortcode' );
+
+/**
+ * Append the full methodology guide to the standalone `/rankings/methodology/` child page
+ * automatically (same pattern as `sa_rankings_page_content()`), so the stored `post_content`
+ * can stay clean Persian prose with zero shortcode tags and never duplicate an explicit one.
+ *
+ * @since 2.50.12
+ * @param string $content Post content.
+ * @return string
+ */
+function sa_rankings_methodology_page_content( $content ) {
+	static $done = false;
+
+	if ( $done || ! sa_rankings_enabled() || ! function_exists( 'is_singular' ) || ! function_exists( 'in_the_loop' ) ) {
+		return $content;
+	}
+	if ( ! is_singular( 'page' ) || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+	$post_id = (int) get_the_ID();
+	if ( ! sa_rankings_is_methodology_page( $post_id ) ) {
+		return $content;
+	}
+	if ( function_exists( 'has_shortcode' ) && has_shortcode( (string) $content, 'sa_rankings_methodology' ) ) {
+		return $content;
+	}
+
+	$done = true;
+	return $content . sa_rankings_methodology_page_html();
+}
+add_filter( 'the_content', 'sa_rankings_methodology_page_content', 20 );
+
+/**
  * Enqueue the stylesheet (registered on `wp_enqueue_scripts`).
  *
  * @return void
@@ -3921,7 +4250,8 @@ function sa_rankings_assets() {
 	);
 
 	$on_rankings_page = is_page_template( 'template-rankings.php' ) || ( function_exists( 'is_page' ) && is_page() && sa_rankings_is_page() );
-	if ( is_singular( array( 'city', 'province' ) ) || $on_rankings_page ) {
+	$on_method_page   = function_exists( 'is_page' ) && is_page() && sa_rankings_is_methodology_page();
+	if ( is_singular( array( 'city', 'province' ) ) || $on_rankings_page || $on_method_page ) {
 		wp_enqueue_style( 'sa-rankings' );
 	}
 	if ( $on_rankings_page ) {
@@ -4024,18 +4354,45 @@ function sa_rankings_dataset_schema() {
 		$based_on[] = (string) $meta['lfs_source_url'];
 	}
 
+	$version      = defined( 'SA_CHILD_VERSION' ) ? (string) SA_CHILD_VERSION : '2.50.12';
+	$updated_date = substr( (string) SA_RANKINGS_DATA_UPDATED, 0, 10 );
+	$method_url   = sa_rankings_methodology_url();
+	$census_label = ! empty( $meta['census_label'] ) ? (string) $meta['census_label'] : 'سرشماری ۱۳۹۵';
+	$lfs_period   = ! empty( $meta['lfs_period'] ) ? (string) $meta['lfs_period'] : 'تابستان ۱۴۰۴';
+
 	$schema = array(
 		'@context'            => 'https://schema.org',
 		'@type'               => 'Dataset',
+		'identifier'          => $url . '#dataset',
 		'name'                => 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران',
 		'description'         => 'مجموعه‌دادهٔ رسمی ۳۱ استان و ۴۲۹ شهرستان ایران شامل ۲۴ شاخص: ۱۴ شاخص سرشماری ۱۳۹۵ (جمعیت، ساختار سنی، فعالیت اقتصادی و سواد)، ۹ شاخص تکمیلی و محاسبه‌شده (مساحت، تراکم، سهم جمعیت، رشد سالانه ۱۳۹۰–۱۳۹۵ با هم‌ترازی مرز طبس، تعداد شهرستان ۱۳۹۵، جمعیت در سن کار، شاخص سالمندی، بیکاری تحصیلات عالی و باسوادی زنان) و نرخ بیکاری ۳۱ استان از طرح آمارگیری نیروی کار تابستان ۱۴۰۴ مرکز آمار ایران.',
 		'url'                 => $url,
+		'version'             => $version,
+		'dateModified'        => $updated_date,
 		'inLanguage'          => 'fa-IR',
 		'isAccessibleForFree' => true,
+		'keywords'            => array(
+			'رتبه‌بندی استان‌های ایران',
+			'رتبه‌بندی شهرستان‌های ایران',
+			'مقایسهٔ شهرهای ایران',
+			'سرشماری ۱۳۹۵',
+			'نرخ بیکاری استان‌ها',
+			'تراکم جمعیت ایران',
+			'نرخ رشد جمعیت ایران',
+			'شاخص سالمندی',
+			'بیکاری تحصیلات عالی',
+			'باسوادی زنان',
+			'مرکز آمار ایران',
+		),
 		'temporalCoverage'    => '2011/2025-09',
 		'spatialCoverage'     => array(
-			'@type' => 'Place',
-			'name'  => 'ایران',
+			'@type'   => 'Place',
+			'name'    => 'ایران',
+			'sameAs'  => 'https://www.wikidata.org/wiki/Q794',
+			'address' => array(
+				'@type'          => 'PostalAddress',
+				'addressCountry' => 'IR',
+			),
 		),
 		'creator'             => array(
 			'@type' => 'Organization',
@@ -4050,51 +4407,55 @@ function sa_rankings_dataset_schema() {
 		'license'             => 'https://www.gnu.org/licenses/gpl-3.0.html',
 		'variableMeasured'    => $variables,
 	);
+	if ( '' !== $method_url ) {
+		$schema['measurementTechnique'] = $method_url;
+	}
 	if ( $based_on ) {
 		$schema['isBasedOn'] = $based_on;
 	}
 	$distributions = array();
+	$seen_urls     = array();
+	$lfs_key       = function_exists( 'sa_rankings_lfs_indicator_key' ) ? sa_rankings_lfs_indicator_key() : '';
 	if ( function_exists( 'sa_rankings_lfs_csv_url' ) ) {
 		$csv_url = (string) sa_rankings_lfs_csv_url();
 		if ( '' !== $csv_url ) {
-			$distributions[] = array(
+			$seen_urls[ $csv_url ] = true;
+			$distributions[]       = array(
 				'@type'          => 'DataDownload',
-				'name'           => 'نرخ بیکاری استان‌های ایران — تابستان ۱۴۰۴ (CSV)',
+				'name'           => 'نرخ بیکاری استان‌های ایران — ' . $lfs_period . ' (CSV)',
 				'encodingFormat' => 'text/csv',
+				'inLanguage'     => 'fa-IR',
 				'contentUrl'     => $csv_url,
 			);
 		}
 	}
-	$pop_csv = sa_rankings_csv_url( 'county', 'population', '', 'desc', $url );
-	if ( '' !== $pop_csv ) {
-		$distributions[] = array(
-			'@type'          => 'DataDownload',
-			'name'           => 'جمعیت شهرستان‌های ایران — سرشماری ۱۳۹۵ (CSV)',
-			'encodingFormat' => 'text/csv',
-			'contentUrl'     => $pop_csv,
-		);
-	}
-	// v2.50.11 (Phase 5): advertise the CSV export of every visible live irangeo indicator.
-	foreach ( sa_rankings_indicators() as $ind_key => $ind_def ) {
-		if ( ! is_array( $ind_def ) || ! empty( $ind_def['hidden'] ) || 'irangeo' !== ( isset( $ind_def['source'] ) ? $ind_def['source'] : '' ) ) {
+	// v2.50.12 (Phase 6): advertise the primary-level CSV export of every visible live indicator.
+	foreach ( $indicators as $ind_key => $ind_def ) {
+		if ( ! is_array( $ind_def ) || ! empty( $ind_def['hidden'] ) || ( '' !== $lfs_key && $ind_key === $lfs_key ) ) {
+			continue;
+		}
+		if ( isset( $ind_def['source'] ) && 'lfs' === $ind_def['source'] ) {
 			continue;
 		}
 		if ( isset( $ind_def['status'] ) && 'live' !== $ind_def['status'] ) {
 			continue;
 		}
-		$ind_levels = ( ! empty( $ind_def['levels'] ) && is_array( $ind_def['levels'] ) ) ? $ind_def['levels'] : array( 'province' );
+		$ind_levels = ( ! empty( $ind_def['levels'] ) && is_array( $ind_def['levels'] ) ) ? $ind_def['levels'] : array( 'county', 'province' );
 		$dl_level   = in_array( 'county', $ind_levels, true ) ? 'county' : 'province';
-		$dl_dir     = ( isset( $ind_def['direction'] ) && 'asc' === $ind_def['direction'] ) ? 'asc' : 'desc';
+		$dl_dir     = sa_rankings_indicator_direction( (string) $ind_key );
 		$dl_url     = sa_rankings_csv_url( $dl_level, (string) $ind_key, '', $dl_dir, $url );
-		if ( '' === $dl_url ) {
+		if ( '' === $dl_url || isset( $seen_urls[ $dl_url ] ) ) {
 			continue;
 		}
-		$dl_title        = isset( $ind_def['title'] ) ? (string) $ind_def['title'] : (string) $ind_def['label'];
-		$dl_period       = ! empty( $ind_def['period_label'] ) ? ' — ' . (string) $ind_def['period_label'] : '';
-		$distributions[] = array(
+		$seen_urls[ $dl_url ] = true;
+		$dl_title             = isset( $ind_def['title'] ) ? (string) $ind_def['title'] : (string) $ind_def['label'];
+		$dl_scope             = ( 'county' === $dl_level ) ? 'شهرستان‌های ایران' : 'استان‌های ایران';
+		$dl_period            = ! empty( $ind_def['period_label'] ) ? (string) $ind_def['period_label'] : $census_label;
+		$distributions[]      = array(
 			'@type'          => 'DataDownload',
-			'name'           => $dl_title . $dl_period . ' (CSV)',
+			'name'           => $dl_title . ' (' . $dl_scope . ') — ' . $dl_period . ' (CSV)',
 			'encodingFormat' => 'text/csv',
+			'inLanguage'     => 'fa-IR',
 			'contentUrl'     => $dl_url,
 		);
 	}
@@ -4108,3 +4469,37 @@ function sa_rankings_dataset_schema() {
 	}
 }
 add_action( 'wp_head', 'sa_rankings_dataset_schema', 35 );
+
+/**
+ * Keep the core XML sitemap `<lastmod>` for `/rankings/` and `/rankings/methodology/`
+ * at least as fresh as `SA_RANKINGS_DATA_UPDATED` whenever dataset updates ship inside
+ * the theme (since the WordPress `post_modified` column stays unchanged on theme deploys).
+ *
+ * Runs at priority 25, after `sa_seo_sitemap_sanitize_lastmod` (20).
+ *
+ * @since 2.50.12
+ * @param array   $entry     Sitemap entry.
+ * @param WP_Post $post      Post object.
+ * @param string  $post_type Post type.
+ * @return array
+ */
+function sa_rankings_sitemap_lastmod( $entry, $post, $post_type ) {
+	if ( 'page' !== (string) $post_type || ! is_array( $entry ) || ! is_object( $post ) || empty( $post->ID ) ) {
+		return $entry;
+	}
+	$pid = (int) $post->ID;
+	if ( ! sa_rankings_is_page( $pid ) && ! sa_rankings_is_methodology_page( $pid ) ) {
+		return $entry;
+	}
+	$data_ts = strtotime( (string) SA_RANKINGS_DATA_UPDATED );
+	if ( ! $data_ts ) {
+		return $entry;
+	}
+	$cur_ts = ( ! empty( $entry['lastmod'] ) ) ? strtotime( (string) $entry['lastmod'] ) : false;
+	if ( ! $cur_ts || $data_ts > $cur_ts ) {
+		$entry['lastmod'] = (string) SA_RANKINGS_DATA_UPDATED;
+	}
+
+	return $entry;
+}
+add_filter( 'wp_sitemaps_posts_entry', 'sa_rankings_sitemap_lastmod', 25, 3 );
