@@ -8,9 +8,9 @@
 
 - `registry/` — رجیستری مرجع (`masters.json`: ۳۱ استان + ۴۸۳ شهرستان = ۵۱۴ موجودیت)، جدول نگاشت دقیق (`aliases.json` — **بدون تطبیق تقریبی/fuzzy**)، بارگذار (`__init__.py`) و سازندهٔ بازتولیدپذیر (`build.py`).
 - `specs/` — مشخصات YAML هر شاخص (الگوی `_template.yaml` + ۱۵ شاخص زندهٔ کنونی: ۱۴ شاخص سرشماری ۱۳۹۵ و ۱ شاخص نیروی کار تابستان ۱۴۰۴).
-- `engine/` — رزرو برای فاز `1` (موتور رتبه‌بندی و نرمال‌سازی پایتون).
-- `scripts/` — ابزارهای خط فرمان (`validate.py`).
-- `raw/` و `data/` — مسیر ورودی‌های خامِ دارای منبع و خروجی‌های تولیدشده (بدون فایل محرمانه یا دودویی حجیم).
+- `engine/` — موتور رتبه‌بندی و امتیازدهی `0..100` (فاز `1`): ۵ روش نرمال‌سازی (`percentile`، `log_minmax`، `winsor_minmax`، `target`، `year_age`)، ۸ قانون سند ۱۲، تجمیع استانی از مجموع خام، درجهٔ اطمینان `A/B/C` و هشدار پرت غیرمخرب MAD.
+- `scripts/` — ابزارهای خط فرمان (`validate.py`، `rank.py`) قابل فراخوانی با `python3 -m irangeo <rank|validate|build-registry>`.
+- `raw/` و `data/out/` — ورودی‌های خامِ دارای منبع و خروجی‌های JSON/CSV بازتولیدپذیر (بدون برچسب زمان، بایت‌به‌بایت تکرارپذیر؛ شامل ۲ خروجی پایلوت `lfs_unemployment_province.json` و `population_province.json`).
 - `tests/` — آزمون‌های واحد (سازگار با هر دو `unittest` و `pytest`).
 
 ## قرارداد `geo_id`
@@ -26,6 +26,13 @@
 ```bash
 # بازسازی masters.json و aliases.json از منابع مخزن
 python3 -m irangeo.registry.build
+
+# رتبه‌بندی و امتیازدهی یک شاخص از CSV به JSON/CSV
+python3 -m irangeo rank \
+  --spec lfs_unemployment --level province \
+  --input irangeo/raw/lfs_unemployment_1404_q2.csv \
+  --out irangeo/data/out/lfs_unemployment_province.json \
+  --strict-coverage
 
 # اعتبارسنجی کامل رجیستری، همگامی ساخت، نگاشت‌ها و ۱۵ شاخص زنده
 python3 -m irangeo.scripts.validate --check-build
