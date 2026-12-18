@@ -8,7 +8,7 @@
   - ارقام کلیدی: کشوری `79,926,270 / 1,628,771 =` **`49.1` نفر/کم²**؛ تهران `#1` `969.0` (`100.0`)، البرز `#2` `529.6` (`88.1`)، گیلان `#3` `180.2`، مازندران `#4` `137.7`، فارس `#23` `39.6`، سمنان `#30` `7.2`، خراسان جنوبی `#31` `5.1` (`0.0`). مساحت شهرستان‌ها `0` ← فقط `province`.
   - `inc/rankings.php`: بارگذاری `data/rankings-irangeo.php` (شامل `scores` پیش‌محاسبه‌شده)، `sa_rankings_score()`، `sa_rankings_is_preview_request()` (`?ranking_preview=1` فقط مدیر + `DONOTCACHEPAGE`/`litespeed_control_set_nocache`/`noindex, follow`)، خوانش ساده/منبع/کیکر/مقدمه (`14+1+1`)/برچسب دورهٔ استان و توضیح `Dataset`.
   - `24/24` آزمون پایتون سبز، `ruff` پاک؛ `baselines/2.50.9.json` (`593` فایل)؛ کار `tools/wp-agent/jobs/20261218-p3-verify-2.50.9.json` آماده.
-- **بستهٔ دلتا در درایو (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`):** `sa-delta-2.50.8-to-2.50.9.zip` — ID **`16oNtY8NqBxU5tkzIEPvQCMF_MZr3LIof`** (`5` فایل، `52,863` B، SHA-256 `0055f30138d193a95b317d06f795302abcc62f5599698b474784a89020322a50`، MD5 `3b33d7ba4af2d170a6efb41ed7f16b92`). گزارش: `docs/live-site/rankings-2.50.9-status.md`.
+- **بستهٔ دلتا در درایو (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`):** `sa-delta-2.50.8-to-2.50.9.zip` — ID **`1akVA8mh00MGq-7eYN9JtkYTy6aKqjoEi`** (`6` فایل، `236,730` B، SHA-256 `59540623f4776b3835ebd8584707e8f1a91cd921f9d5c6322727bf9557bcabbf`، MD5 `97c129a6a05aa8509ccd5e7216fe13da`). گزارش: `docs/live-site/rankings-2.50.9-status.md`.
 - **قدم بعدی:** پس از «نصب شد» مالک ← اجرای `20261218-p3-verify-2.50.9.json` روی `main` ← بستن فاز `3` (**۴/۸**) ← ورود به **فاز `4` (لایهٔ نمایش)** (**۴ فاز فعال باقی‌مانده: `4, 5, 6, 7`**).
 
 ## ۲۰۲۶-۱۲-۱۸ | فاز `1` ✅ (`irangeo/engine/` — موتور رتبه‌بندی پایتون) · پیشرفت: **۳ از ۸ فاز فعال**

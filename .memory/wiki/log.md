@@ -3,7 +3,7 @@
 - PR #490 (فاز `1`) در `6e23541` ادغام و `Build gates` push **`50270963787`** سبز شد.
 - در ممیزی سند ۱۲، `[BUG-20261218-01]` کشف و رفع شد: مساحت ۷ استان در `data/region-facts.php` (`1,638,053` ← `1,628,771` کم²، از جمله تهران `18,814→13,692` و البرز `5,833→5,122`) با جدول رسمی مرکز آمار هم‌تراز و در CI قفل شد.
 - `population_density.yaml` + CSV خام + خروجی‌های JSON/CSV + `irangeo/scripts/export_php.py` (`export-php` و `diff` با **۰ اختلاف**) + لایهٔ قطعی `data/rankings-irangeo.php` ساخته و بدون پلاگین در `inc/rankings.php` (همراه `sa_rankings_score()` و قفل پیش‌نمایش مدیر `?ranking_preview=1`) متصل شد (`DEC-20261218-03`).
-- `24/24` آزمون پایتون سبز، `ruff` پاک؛ دلتای ۵فایلی `sa-delta-2.50.8-to-2.50.9.zip` (`52,863` B، SHA-256 `0055f301…0322a50`، MD5 `3b33d7ba4af2d170a6efb41ed7f16b92`) در درایو (`16oNtY8NqBxU5tkzIEPvQCMF_MZr3LIof`) آپلود شد. منتظر نصب مالک ← اجرای `20261218-p3-verify-2.50.9.json` ← شروع فاز `4`.
+- `24/24` آزمون پایتون سبز، `ruff` پاک؛ دلتای ۶فایلی `sa-delta-2.50.8-to-2.50.9.zip` (`236,730` B، SHA-256 `59540623…57bcabbf`، MD5 `97c129a6a05aa8509ccd5e7216fe13da`) در درایو (`1akVA8mh00MGq-7eYN9JtkYTy6aKqjoEi`) آپلود شد. منتظر نصب مالک ← اجرای `20261218-p3-verify-2.50.9.json` ← شروع فاز `4`.
 
 ## ۲۰۲۶-۱۲-۱۸ | تکمیل فاز `1` (`irangeo/engine/` ✅ — ۳ از ۸ فاز فعال)
 

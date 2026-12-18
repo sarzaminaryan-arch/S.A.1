@@ -13,22 +13,23 @@
 |---|---|
 | پوشهٔ مقصد | `رتبه بندی شهرهای ایران` (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`) |
 | نام فایل | **`sa-delta-2.50.8-to-2.50.9.zip`** |
-| شناسهٔ فایل (Drive ID) | `16oNtY8NqBxU5tkzIEPvQCMF_MZr3LIof` |
-| پیوند مستقیم | https://drive.google.com/file/d/16oNtY8NqBxU5tkzIEPvQCMF_MZr3LIof/view?usp=drivesdk |
-| حجم دقیق | **`52,863` بایت** (حدود ۵۱٫۶ کیلوبایت) |
-| **SHA-256** | `0055f30138d193a95b317d06f795302abcc62f5599698b474784a89020322a50` |
-| **MD5** (تطبیق با گوگل‌درایو ✅) | `3b33d7ba4af2d170a6efb41ed7f16b92` |
-| SHA-256 بستهٔ کامل `sa-gp-child-2.50.9.zip` (`28,449,690` B) | `278f1a63f13f9a95f5a6d997b9aead56167114e1cea896431bf379b9288019f9` |
+| شناسهٔ فایل (Drive ID) | `1akVA8mh00MGq-7eYN9JtkYTy6aKqjoEi` |
+| پیوند مستقیم | https://drive.google.com/file/d/1akVA8mh00MGq-7eYN9JtkYTy6aKqjoEi/view?usp=drivesdk |
+| حجم دقیق | **`236,730` بایت** (حدود ۲۳۱٫۲ کیلوبایت) |
+| **SHA-256** | `59540623f4776b3835ebd8584707e8f1a91cd921f9d5c6322727bf9557bcabbf` |
+| **MD5** (تطبیق با گوگل‌درایو ✅) | `97c129a6a05aa8509ccd5e7216fe13da` |
+| SHA-256 بستهٔ کامل `sa-gp-child-2.50.9.zip` (`28,450,697` B) | `e1c2a53d2e2b2cbd368b7b8d08ec79c90ef78677a3e345668c3660246f76a543` |
 
-### محتوای `manifest.json` (`sa-gp-delta/1` — فقط ۵ فایل)
+### محتوای `manifest.json` (`sa-gp-delta/1` — ۶ فایل)
 
 | # | مسیر داخل `sa-gp-child` | وضعیت | توضیح |
 |---|---|---|---|
-| ۱ | `data/rankings-irangeo.php` | جدید | لایهٔ خروجی قطعی و خودکار `irangeo` (`population_density` + امتیازهای پیش‌محاسبه‌شدهٔ `log_minmax`) |
-| ۲ | `data/region-facts.php` | تغییر | اصلاح مساحت ۷ استان به جدول رسمی مرکز آمار ایران (مجموع دقیق `1,628,771` کیلومتر مربع) |
-| ۳ | `functions.php` | تغییر | افزایش `SA_CHILD_VERSION` به `2.50.9` |
-| ۴ | `inc/rankings.php` | تغییر | بارگذاری `data/rankings-irangeo.php` کنار `data/rankings-lfs.php`، قفل پیش‌نمایش مدیر `?ranking_preview=1`، `sa_rankings_score()`، خوانش ساده/منبع/مقدمه/کیکر/جزئیات استان/روبوتز `noindex, follow` و توضیح `Dataset` |
-| ۵ | `style.css` | تغییر | افزایش `Version: 2.50.9` |
+| ۱ | `CHANGELOG.md` | تغییر | ثبت گزارش تغییرات نسخهٔ `2.50.9` |
+| ۲ | `data/rankings-irangeo.php` | جدید | لایهٔ خروجی قطعی و خودکار `irangeo` (`population_density` + امتیازهای پیش‌محاسبه‌شدهٔ `log_minmax`) |
+| ۳ | `data/region-facts.php` | تغییر | اصلاح مساحت ۷ استان به جدول رسمی مرکز آمار ایران (مجموع دقیق `1,628,771` کیلومتر مربع) |
+| ۴ | `functions.php` | تغییر | افزایش `SA_CHILD_VERSION` به `2.50.9` |
+| ۵ | `inc/rankings.php` | تغییر | بارگذاری `data/rankings-irangeo.php` کنار `data/rankings-lfs.php`، قفل پیش‌نمایش مدیر `?ranking_preview=1`، `sa_rankings_score()`، خوانش ساده/منبع/مقدمه/کیکر/جزئیات استان/روبوتز `noindex, follow` و توضیح `Dataset` |
+| ۶ | `style.css` | تغییر | افزایش `Version: 2.50.9` |
 
 ---
 
@@ -68,8 +69,8 @@
 
 ## ۴. دستورالعمل نصب و برنامهٔ بازگشت (Rollback)
 
-1. فایل **`sa-delta-2.50.8-to-2.50.9.zip`** را از گوگل‌درایو دانلود کنید و در صورت تمایل SHA-256 (`0055f301…0322a50`) را بررسی کنید.
+1. فایل **`sa-delta-2.50.8-to-2.50.9.zip`** را از گوگل‌درایو دانلود کنید و در صورت تمایل SHA-256 (`59540623…57bcabbf`) را بررسی کنید.
 2. در پیشخوان وردپرس بروید به: **`سرزمین آریان ← به‌روزرسانی پوسته`** (`wp-admin/admin.php?page=sa-gp-delta`).
 3. فایل ZIP را انتخاب کرده و روی **نصب بستهٔ به‌روزرسانی** کلیک کنید (`SA_GP_Delta` به‌صورت خودکار OPcache و کش LiteSpeed را پاک می‌کند و نسخهٔ پشتیبان HMAC را در `sa_gp_last_delta_v1` نگه می‌دارد).
 4. پس از نصب، در همین گفتگو بنویسید: **«نصب شد»** تا کار راستی‌آزمایی `tools/wp-agent/jobs/20261218-p3-verify-2.50.9.json` اجرا و نتیجه گزارش شود.
-5. **بازگشت فوری در صورت نیاز (Rollback):** در همان صفحهٔ `wp-admin/admin.php?page=sa-gp-delta` روی دکمهٔ **«بازگردانی فایل‌ها»** کلیک کنید تا ۴ فایل تغییریافته به `2.50.8` برگردند و `data/rankings-irangeo.php` حذف شود (همراه با پاک‌سازی کش LiteSpeed).
+5. **بازگشت فوری در صورت نیاز (Rollback):** در همان صفحهٔ `wp-admin/admin.php?page=sa-gp-delta` روی دکمهٔ **«بازگردانی فایل‌ها»** کلیک کنید تا ۵ فایل تغییریافته به `2.50.8` برگردند و `data/rankings-irangeo.php` حذف شود (همراه با پاک‌سازی کش LiteSpeed).

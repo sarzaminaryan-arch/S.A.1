@@ -18,10 +18,10 @@
 
 ## بستهٔ دلتای آماده برای نصب (`2.50.8 → 2.50.9`)
 
-- **فایل:** `sa-delta-2.50.8-to-2.50.9.zip` (`5` فایل، `52,863` بایت)
-- **گوگل‌درایو:** `16oNtY8NqBxU5tkzIEPvQCMF_MZr3LIof` (پوشهٔ `1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`)
-- **SHA-256:** `0055f30138d193a95b317d06f795302abcc62f5599698b474784a89020322a50`
-- **MD5:** `3b33d7ba4af2d170a6efb41ed7f16b92`
+- **فایل:** `sa-delta-2.50.8-to-2.50.9.zip` (`6` فایل، `236,730` بایت)
+- **گوگل‌درایو:** `1akVA8mh00MGq-7eYN9JtkYTy6aKqjoEi` (پوشهٔ `1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`)
+- **SHA-256:** `59540623f4776b3835ebd8584707e8f1a91cd921f9d5c6322727bf9557bcabbf`
+- **MD5:** `97c129a6a05aa8509ccd5e7216fe13da`
 
 ## گام فوری بعدی
 

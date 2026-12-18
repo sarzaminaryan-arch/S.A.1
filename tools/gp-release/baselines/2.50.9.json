@@ -5,8 +5,8 @@
       1264
     ],
     "CHANGELOG.md": [
-      "7e1e3c9307478e16f920c98f7e7a313714c81e712e792a240e3ba1c24836a937",
-      626242
+      "7e58019340cb2d358f4da9acbde4598c2b9925fb9d68fb2c0b82c53e53ef9838",
+      629296
     ],
     "SA-NOTICE.txt": [
       "ed252241208d8b421e1e8b44818b93b74be62fa08ca1d7a9225396b809a33596",
@@ -2373,7 +2373,7 @@
       4548
     ]
   },
-  "sha256": "278f1a63f13f9a95f5a6d997b9aead56167114e1cea896431bf379b9288019f9",
+  "sha256": "e1c2a53d2e2b2cbd368b7b8d08ec79c90ef78677a3e345668c3660246f76a543",
   "theme": "sa-gp-child/",
   "version": "2.50.9"
 }
