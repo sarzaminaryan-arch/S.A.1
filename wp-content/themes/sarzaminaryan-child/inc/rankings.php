@@ -1849,7 +1849,7 @@ function sa_rankings_county_map_html( $indicator, $direction = '', array $args =
 	}
 	$out .= '<li class="sa-rank__map-b0"><span class="sa-rank__map-swatch" aria-hidden="true"></span>بدون دادهٔ سرشماری ۱۳۹۵ / تازه‌تأسیس</li>';
 	$out .= '</ul>';
-	$out .= '<p class="sa-rank__map-note">' . esc_html( $scale_note ) . ' ۴۷۸ مرز شهرستانی (۴۷۷ منطبق با فهرست ۴۸۳ شهرستان؛ ۶ شهرستان بدون چندضلعی جداگانه در نقشه از جمله پلدختر و ۵ شهرستان تازه‌تأسیس در جدول زیر آمده‌اند). با کلیک روی هر شهرستان به صفحه یا ردیف آن می‌روید.</p>';
+	$out .= '<p class="sa-rank__map-note">' . esc_html( $scale_note ) . ' ۴۷۸ مرز شهرستانی (۴۷۷ منطبق با فهرست ۴۸۳ شهرستان؛ ۴۲۷ از ۴۲۹ شهرستان کددار سرشماری رنگی و ۵۱ چندضلعی بدون داده خاکستری؛ ۶ شهرستان بدون چندضلعی جداگانه در نقشه شامل پلدختر، مانه و ۴ شهرستان تازه‌تأسیس در جدول زیر آمده‌اند). با کلیک روی هر شهرستان به صفحه یا ردیف آن می‌روید.</p>';
 	$out .= '<p class="sa-rank__map-attrib">مرزهای نقشهٔ شهرستان‌ها: <code class="sa-rank-code" dir="ltr">iran-map-core</code> (<code class="sa-rank-code" dir="ltr">MIT</code>) · © OpenStreetMap (<code class="sa-rank-code" dir="ltr">ODbL</code>) · GeoNames (<code class="sa-rank-code" dir="ltr">CC BY 4.0</code>).</p>';
 	$out .= '</section>';
 
@@ -4605,10 +4605,9 @@ function sa_rankings_strip_html( $level = 'county', $post_id = 0 ) {
 		if ( '' !== $prov_slug ) {
 			$pname = sa_rankings_province_name( $prov_slug );
 			if ( '' !== $pname ) {
-				$purl       = sa_rankings_entity_url( $prov_slug, 'province' );
-				$loc_bits[] = ( '' !== $purl )
-					? '<span class="sa-rank-strip__loc-item">استان: <a href="' . esc_url( $purl ) . '">' . esc_html( $pname ) . '</a></span>'
-					: '<span class="sa-rank-strip__loc-item">استان: <strong>' . esc_html( $pname ) . '</strong></span>';
+				// Keep province name as plain text here: single-city already carries the
+				// single reciprocal <a href="/province/..."> link required by the link contract.
+				$loc_bits[] = '<span class="sa-rank-strip__loc-item">استان: <strong>' . esc_html( $pname ) . '</strong></span>';
 			}
 		}
 		if ( $row && isset( $row['distance_to_tehran_km'] ) && is_numeric( $row['distance_to_tehran_km'] ) ) {

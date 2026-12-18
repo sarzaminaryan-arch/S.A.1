@@ -314,6 +314,14 @@ function sa_dashboard_attractions_with_articles( $items ) {
 			$as = (string) $ready['by_name'][ $key ];
 		} elseif ( '' !== $slug && isset( $ready['by_slug'][ $slug ] ) ) {
 			$as = (string) $ready['by_slug'][ $slug ];
+		} elseif ( isset( $item['aliases'] ) && is_array( $item['aliases'] ) ) {
+			foreach ( $item['aliases'] as $alias ) {
+				$alias_str = is_scalar( $alias ) ? trim( (string) $alias ) : '';
+				if ( '' !== $alias_str && isset( $ready['by_slug'][ $alias_str ] ) ) {
+					$as = (string) $ready['by_slug'][ $alias_str ];
+					break;
+				}
+			}
 		}
 		$item['article_slug'] = $as;
 		$item['article_url']  = ( '' !== $as && isset( $ready['urls'][ $as ] ) ) ? (string) $ready['urls'][ $as ] : '';

@@ -1176,6 +1176,11 @@ foreach ( array( 'distance_to_tehran_km', 'distance_to_capital_km', 'latitude_de
 sa_rank_assert( isset( $national['household_count_1395'] ) && 24196035 === (int) round( (float) $national['household_count_1395'] ), 'v2.50.16: national household_count_1395 equals 24,196,035' );
 sa_rank_assert( ! isset( $national['distance_to_tehran_km'] ) && ! isset( $national['latitude_deg'] ), 'v2.50.16: geo metrics do not emit summed national values' );
 sa_rank_assert( false !== strpos( $sa_strip, 'sa-rank-strip__loc' ) && false !== strpos( $sa_strip, 'تا تهران' ) && false !== strpos( $sa_strip, '۱۴۰۵' ) && '' === sa_rank_tag_balance( $sa_strip ), 'v2.50.16: county strip includes compact location & 1405 census note with balanced tags' );
+$sa_loc_only = '';
+if ( preg_match( '/<div class="sa-rank-strip__loc">.*?<\/div>/s', $sa_strip, $sa_lm ) ) {
+	$sa_loc_only = $sa_lm[0];
+}
+sa_rank_assert( '' !== $sa_loc_only && false === strpos( $sa_loc_only, '<a ' ), 'v2.50.16: county strip location row adds no duplicate anchor inside article' );
 $sa_strip_prov = sa_rankings_strip_html( 'province', 0 );
 sa_rank_assert( '' === sa_rank_tag_balance( $sa_strip_prov ), 'v2.50.16: province strip tag balance valid' );
 $sa_attr_p8 = include dirname( __DIR__ ) . '/data/attractions.php';
