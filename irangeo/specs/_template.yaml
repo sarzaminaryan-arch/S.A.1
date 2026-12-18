@@ -1,0 +1,38 @@
+# الگوی فایل مشخصات شاخص (metric-spec)
+# پیش از افزودن هر شاخص جدید، یک نسخه از این فایل با نام `<key>.yaml` بسازید
+# و با دستور `python3 -m irangeo.scripts.validate` اعتبارسنجی کنید.
+#
+# قوانین:
+# - `direction`: `desc` (بیشتر = رتبهٔ ۱) یا `asc` (کمتر = رتبهٔ ۱ / بهتر)
+# - `kind`: absolute | rate | share | ratio | per_capita | density | median | composite
+# - `status`: draft | preview | live | retired
+# - بدون منبع رسمی (`source_name`/`source_url`/`source_doc`) و `data_year` شاخص مجاز نیست.
+
+key: example_metric_key
+label_fa: نام کوتاه شاخص
+title_fa: عنوان کامل شاخص
+group: economy
+levels:
+  - province
+  - county
+kind: per_capita
+unit_fa: مورد در ۱۰۰ هزار نفر
+unit_long_fa: مورد به ازای هر ۱۰۰ هزار نفر
+decimals: 1
+direction: desc
+scale: 100000
+min_population: 20000
+min_coverage: 0.6
+data_year: 1404
+period_label_fa: سال ۱۴۰۴
+population_basis_year: 1395
+source_id: sci-example
+source_name: مرکز آمار ایران
+source_url: https://www.amar.org.ir/
+source_doc: نام دقیق گزارش و شماره جدول
+license: "دادهٔ پایه: مرکز آمار ایران."
+neutral_phrase_fa: بیشترین مقدار / کمترین مقدار
+definition_fa: تعریف دقیق آماری و فرمول محاسبه شاخص.
+status: draft
+precise: false
+notes_fa: null

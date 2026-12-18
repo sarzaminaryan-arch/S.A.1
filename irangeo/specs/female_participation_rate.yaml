@@ -1,0 +1,26 @@
+key: female_participation_rate
+label_fa: "مشارکت زنان"
+title_fa: "نرخ مشارکت اقتصادی زنان ۱۵ ساله و بیشتر"
+group: economy
+levels: [province, county]
+kind: rate
+unit_fa: "٪"
+unit_long_fa: "درصد"
+decimals: 1
+direction: desc
+scale: 100
+min_population: 0
+min_coverage: 0.6
+data_year: 1395
+period_label_fa: "سرشماری ۱۳۹۵"
+population_basis_year: 1395
+source_id: sci-census-1395
+source_name: "مرکز آمار ایران"
+source_url: "https://www.amar.org.ir/%D8%B3%D8%B1%D8%B4%D9%85%D8%A7%D8%B1%DB%8C-%D8%B9%D9%85%D9%88%D9%85%DB%8C-%D9%86%D9%81%D9%88%D8%B3-%D9%88-%D9%85%D8%B3%DA%A9%D9%86/%D9%86%D8%AA%D8%A7%DB%8C%D8%AC-%D8%B3%D8%B1%D8%B4%D9%85%D8%A7%D8%B1%DB%8C/%D9%86%D8%AA%D8%A7%DB%8C%D8%AC-%D8%AA%D9%81%D8%B5%DB%8C%D9%84%DB%8C-%D8%B3%D8%B1%D8%B4%D9%85%D8%A7%D8%B1%DB%8C-1395-%D8%B4%D9%87%D8%B1%D8%B3%D8%AA%D8%A7%D9%86/%D8%AC%D8%AF%D9%88%D9%84-1-%D8%AC%D9%85%D8%B9%D9%8A%D8%AA"
+source_doc: "نتایج تفصیلی سرشماری عمومی نفوس و مسکن ۱۳۹۵ — جدول ۱ (جمعیت) و جدول ۵ (فعالیت اقتصادی و سطح سواد)"
+license: "پروندهٔ داده: GPL-3.0 (مخزن بالادستی)؛ دادهٔ پایه: مرکز آمار ایران."
+neutral_phrase_fa: "بیشترین مقدار / کمترین مقدار"
+definition_fa: "نسبت زنان فعال به کل زنان ۱۵ ساله و بیشتر، ضربدر ۱۰۰."
+status: live
+precise: false
+notes_fa: "پوشش ۴۲۹ شهرستان سرشماری ۱۳۹۵ و ۳۱ استان (۵۴ شهرستان جدیدتر دارای مقدار نیستند)."
