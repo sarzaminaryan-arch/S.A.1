@@ -114,7 +114,13 @@ if ( function_exists( 'sa_guide_types' ) ) {
 			<span class="sa-fp-rank-banner__body">
 				<span class="sa-fp-rank-banner__tag"><span class="sa-fp-rank-banner__dot" aria-hidden="true"></span><?php esc_html_e( 'تازه · ۳۱ استان و ۴۲۹ شهرستان', $sa_td ); ?></span>
 				<strong class="sa-fp-rank-banner__title"><?php esc_html_e( 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران', $sa_td ); ?></strong>
-				<span class="sa-fp-rank-banner__sub"><?php esc_html_e( 'مقایسهٔ جمعیت، اقتصاد، اشتغال و تحصیلات دو یا سه شهر روی نقشه و جدول (با آمار تابستان ۱۴۰۴).', $sa_td ); ?></span>
+				<?php
+				$sa_fp_lfs_period = function_exists( 'sa_rankings_lfs_period_label' ) ? sa_rankings_lfs_period_label() : '';
+				$sa_fp_rank_sub   = '' !== $sa_fp_lfs_period
+					? sprintf( 'مقایسهٔ جمعیت، اقتصاد، اشتغال و تحصیلات دو یا سه شهر روی نقشه و جدول (با آمار %s).', $sa_fp_lfs_period )
+					: __( 'مقایسهٔ جمعیت، اقتصاد، اشتغال و تحصیلات دو یا سه شهر روی نقشه و جدول.', $sa_td );
+				?>
+				<span class="sa-fp-rank-banner__sub"><?php echo esc_html( $sa_fp_rank_sub ); ?></span>
 			</span>
 			<span class="sa-fp-rank-banner__viz" aria-hidden="true">
 				<i class="sa-fp-rank-bar sa-fp-rank-bar--1"></i>

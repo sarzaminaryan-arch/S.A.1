@@ -1,3 +1,18 @@
+## 2.50.21 — زیرساخت کامل فاز `10` (`ingest-lfs` و LFS داینامیک، سرشماری ۱۴۰۵ ۸شاخصه + هم‌ترازی ۵۴ شهرستان، شبیه‌ساز آفلاین `SIS v2`) (۲۷ آذر ۱۴۰۵ / ۱۸ دسامبر ۲۰۲۶)
+
+- **خط‌لولهٔ `ingest-lfs` و یکپارچه‌سازی پویا با `data/rankings-lfs.php` (حفظ دادهٔ زنده روی تابستان ۱۴۰۴ درجهٔ `A`):**
+  - افزودن `irangeo/scripts/ingest_lfs.py` (دستور `python3 -m irangeo ingest-lfs --template | --validate | --apply | --check`؛ متصل به `validate --check-build`) و آزمون‌های `irangeo/tests/test_lfs.py` برای تولید اتمیک و بررسی تطابق `4` فایل LFS (CSV خام، YAML، JSON/CSV رتبه‌بندی‌شده و `data/rankings-lfs.php`) با کنترل `ci_low <= national <= ci_high` و پشتیبانی از ارقام فارسی/عربی.
+  - افزودن کلیدهای متادیتای اختیاری `lfs_confidence` (`'A'`), `lfs_prev_period` و `lfs_prev_national` در `data/rankings-lfs.php` (بدون تغییر حتی یک عدد از تابستان ۱۴۰۴ تا زمان دریافت مستقیم PDF رسمی تابستان ۱۴۰۵ از مالک).
+  - حذف تمام رشته‌های ثابت «تابستان ۱۴۰۴ / ۱۴۰۴/۰۷/۱۶ / ۷٫۴٪ / ۷٫۰ تا ۷٫۷» از `front-page.php`، `template-rankings.php`، `inc/rankings-lfs.php` و `inc/rankings.php` (توضیح فارسی ساده، نمای چاپی، کارت‌ها، §6 روش‌شناسی و `Dataset` JSON-LD) و خواندن متمرکز از `sa_rankings_lfs_period_label()` — همراه با نشان شفاف موقت برای درجهٔ غیر از `A` (`sa_rankings_lfs_confidence_badge_html()`) و نمایش اختیاری تغییر نرخ کشوری نسبت به دورهٔ قبل. *(۳ سطر مربوط به سهم سفرهای دیدار اقوام تابستان ۱۴۰۴ در بخش گردشگری دست‌نخورده باقی ماندند.)*
+- **گسترش خط‌لولهٔ سرشماری ۱۴۰۵ (`ingest_census_1405.py`) + نمایش گسست روشی و بخش `§8`:**
+  - توسعه از `2` به **`8` شاخص رسمی** (`population`, `households`, `urban_share`, `sex_ratio`, `median_age`, `literacy_rate`, `unemployment_rate`, `participation_rate`) با جهت رتبه‌بندی دقیق (`unemployment_rate` صعودی)، بارگذاری خودکار پایهٔ ۱۳۹۵ از `data/rankings.php`، گزینهٔ `--all-metrics` (۱۷ قالب CSV شامل `split_counties_1395_to_1405.template.csv`)، و محاسبهٔ شاخص‌های مشتق (`population_share`, `population_density`, `household_size`, `population_growth_1395_1405` CAGR).
+  - افزودن `load_split_map()` و `reconcile_split_counties()` برای هم‌ترازی مرزهای ۵۴ شهرستان جدید صرفاً بر پایهٔ `covers_slugs` تأییدشده (`2` مورد: میمه و وزوان، سملقان) و فایل رسمی اختیاری `--split-map` — با هشدار صریح برای ۵۲ شهرستان جدیدِ بدون تطبیق (صفر حدس/عددسازی).
+  - پشتیبانی UI از `methodology_break` و `boundary_adjusted` در `sa_rankings_rank_delta()` / `sa_rankings_delta_badge_html()` و سرستون پویای `sa_rankings_rank_delta_meta()` (حفظ دقیق `تغییر (۹۰←۹۵)` برای ۱۳۹۰→۱۳۹۵ و تبدیل خودکار به `تغییر (۹۵←۰۵)` + ستاره و یادداشت گسست روشی در ۱۴۰۵).
+  - افزودن بخش **`۸. نقشهٔ راه سرشماری ۱۴۰۵ (ثبتی‌مبنا) و بازنگری SIS v2`** (`#method-census-1405`) و پیوند فهرست آن به `/rankings/methodology/` (و جابه‌جایی پرسش‌های متداول به بخش ۹).
+- **پیش‌نویس و شبیه‌ساز حساسیت آفلاین `SIS v2` (بدون تغییر در `SIS v1` زنده تا `2027-03-18`):**
+  - افزودن `irangeo/drafts/sis_v2_draft.json` (خارج از `irangeo/specs/` تا `36` شاخص زنده دست‌نخورده بماند) و `irangeo/scripts/simulate_sis_v2.py` (`python3 -m irangeo simulate-sis-v2 --write | --check`) و آزمون‌های `irangeo/tests/test_sis_v2.py`.
+  - تولید گزارش بازتولیدپذیر `docs/iran-city-ranking/06-SIS-V2-SENSITIVITY-REPORT.md` شامل مقایسهٔ دو گزینهٔ `v2_doc05` (`Spearman ρ = 0.9593`) و `v2_dedup` بدون هم‌پوشانی (`Spearman ρ = 0.9355`)، آزمون حساسیت وزن خوشهٔ میراث و گردشگری (`8% / 12% / 16%`) و جدول کامل ۳۱ استان.
+
 ## 2.50.20 — تکمیل بخش‌های داخل قالب فاز `12` (آزمونک ۲۴سؤالی، هم‌ترازی جدول مقایسه، `role="note"` نوار چهره‌های نامدار) (۲۷ آذر ۱۴۰۵ / ۱۸ دسامبر ۲۰۲۶)
 
 - **ویجت تعاملی ۱سؤالی آزمونک «ایران را چقدر می‌شناسید؟» (`#sa-rank-quiz`):**

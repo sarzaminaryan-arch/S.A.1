@@ -1,6 +1,6 @@
 # نقشهٔ اجرای سرشماری ۱۴۰۵ و بازنگری `SIS v2` (فاز ۱۰)
 
-**تاریخ تهیه:** ۱۴۰۵/۰۹/۲۷ (`2026-12-18`) — هم‌زمان با انتشار `sa-gp-child 2.50.19`  
+**تاریخ تهیه:** ۱۴۰۵/۰۹/۲۷ (`2026-12-18`) — به‌روزرسانی‌شده در `sa-gp-child 2.50.21`  
 **وضعیت دادهٔ سرشماری ۱۴۰۵:** **در انتظار انتشار رسمی مرکز آمار ایران** (هیچ عدد پیش‌دستانه یا تخمینی در مخزن و سایت وجود ندارد).
 
 ---
@@ -19,20 +19,26 @@
 ابزار `irangeo/scripts/ingest_census_1405.py` (تست‌شده با `irangeo/tests/test_census_1405.py`) پیشاپیش در خط‌لوله نصب و قفل شده است:
 
 ```bash
-# ۱) ساخت قالب‌های خالی CSV (۳۱ استان و ۴۸۳ شهرستان شامل ۵۴ شهرستان جدید)
-python3 -m irangeo ingest-census-1405 --template /tmp/census1405
+# ۱) ساخت قالب‌های خالی CSV (۸ شاخص × ۲ سطح + قالب تطبیق ۵۴ شهرستان جدید = ۱۷ فایل)
+python3 -m irangeo ingest-census-1405 --template /tmp/census1405 --all-metrics
 
 # ۲) پس از وارد کردن اعداد رسمی از درگاه amar.org.ir — اعتبارسنجی خشک (بدون بازنویسی)
 python3 -m irangeo ingest-census-1405 \
   --validate /tmp/census1405/population_1405_province.csv \
-  --level province --metric population --dry-run
+  --level province --metric population --compute-derived --dry-run
+
+# ۲-ب) در سطح شهرستان (هم‌ترازی مرزهای ۵۴ شهرستان جدید با جدول تطبیق رسمی)
+python3 -m irangeo ingest-census-1405 \
+  --validate /tmp/census1405/population_1405_county.csv \
+  --level county --metric population --reconcile-splits \
+  --split-map /tmp/census1405/split_counties_1395_to_1405.csv --dry-run
 
 # ۳) اعمال نهایی پس از بررسی هشدارهای |CAGR| > 10%
 python3 -m irangeo ingest-census-1405 \
   --validate /tmp/census1405/population_1405_province.csv \
   --level province --metric population --apply
 
-# ۴) بازتولید خروجی‌ها و بررسی صحت کامل
+# ۴) بازتولید خروجی‌ها و بررسی صحت کامل (شامل parity نیروی کار و شبیه‌ساز SIS v2)
 python3 -m irangeo validate --check-build
 python3 -m unittest discover -s irangeo/tests
 ```
@@ -45,8 +51,19 @@ python3 -m unittest discover -s irangeo/tests
 
 ## ۳. وضعیت طرح آمارگیری نیروی کار (LFS) — تابستان ۱۴۰۵
 
-- نتایج **تابستان ۱۴۰۵** مرکز آمار ایران در آذر ۱۴۰۵ منتشر شده است (نرخ بیکاری کل کشور `۷٫۸٪`، بالاترین البرز `۱۱٫۶٪`، پایین‌ترین خراسان جنوبی `۳٫۸٪`).
-- جدول ۳۱ استان فعلی سایت روی **تابستان ۱۴۰۴** (نرخ کشوری `۷٫۴٪`، استخراج‌شده از PDF رسمی `nirooyekar04-02.pdf`) باقی مانده است تا فایل PDF رسمی `nirooyekar05-02.pdf` از `https://amar.org.ir/work` مستقیماً دریافت و فاصلهٔ اطمینان `۹۵٪` هر عدد در آن تأیید شود (در حال حاضر دسترس‌پذیری مستقیم این PDF از محیط ساخت با `HTTP 500` مواجه است).
+- نتایج **تابستان ۱۴۰۵** مرکز آمار ایران در آذر ۱۴۰۵ منتشر شده است (نرخ بیکاری کل کشور `۷٫۸٪`، فاصلهٔ اطمینان `۷٫۴٪ تا ۸٫۲٪`؛ بالاترین البرز `۱۱٫۶٪`، پایین‌ترین خراسان جنوبی `۳٫۸٪`).
+- جدول ۳۱ استان فعلی سایت به تصمیم صریح مالک روی **تابستان ۱۴۰۴** (نرخ کشوری `۷٫۴٪`، درجهٔ `A`) باقی مانده است تا فایل PDF رسمی (`nirooyekar05-02.pdf` یا آینهٔ خبرگزاری مهر `https://media.mehrnews.com/d/2026/12/17/0/6305050.pdf` که فونت فارسی آن فاقد جدول `ToUnicode` برای استخراج خودکار متنی است) یا تصویر خوانای جدول ۲ مستقیماً توسط مالک بررسی و ارائه شود.
+- پس از دریافت تصویر/PDF، با یک دستور تمام ۴ فایل LFS (CSV خام، YAML، JSON/CSV رتبه‌بندی‌شده و `data/rankings-lfs.php`) بدون نیاز به تغییر کد قالب به‌روز می‌شوند:
+
+```bash
+python3 -m irangeo ingest-lfs --template /tmp/lfs_1405_q2.template.csv
+python3 -m irangeo ingest-lfs --validate /tmp/lfs_1405_q2.csv \
+  --period-key 1405_q2 --period-fa "تابستان ۱۴۰۵" --data-year 1405 \
+  --national 7.8 --ci-low 7.4 --ci-high 8.2 \
+  --source-date "۱۴۰۵/۰۹/۱۱" \
+  --source-url "https://www.amar.org.ir/Portals/0/Articles/nirooyekar05-02.pdf" \
+  --confidence A --apply
+```
 
 ---
 
@@ -64,3 +81,6 @@ python3 -m unittest discover -s irangeo/tests
 | جغرافیا و دسترس‌پذیری | ۱۰٪ | ۱۰٪ | فاصله تا تهران/مرکز، هم‌مرزی، ارتفاع (در فاز ۱۱) |
 | **میراث و گردشگری (جدید)** | — | **۱۲٪** | `world_honors_total`، `unesco_wh_dossiers_count`، `unesco_biosphere_count` (با هم‌ترازی سطح شهرستان در فاز ۱۱) |
 | **مجموع** | **۱۰۰٪** | **۱۰۰٪** | — |
+
+- **پیش‌نویس ماشین‌خوان:** `irangeo/drafts/sis_v2_draft.json` (خارج از `irangeo/specs/` تا `36` شاخص زنده دست‌نخورده بمانند).
+- **گزارش شبیه‌سازی حساسیت:** [`06-SIS-V2-SENSITIVITY-REPORT.md`](./06-SIS-V2-SENSITIVITY-REPORT.md) (بازتولید با `python3 -m irangeo simulate-sis-v2 --check`).

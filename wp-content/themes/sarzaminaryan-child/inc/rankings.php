@@ -257,7 +257,7 @@ function sa_rankings_peer_rank( $slug, $indicator ) {
  * @param string $level     `province` or `county`.
  * @param string $slug      Entity slug.
  * @param string $indicator Indicator key.
- * @return array|null `{prev, now, delta, prev_label, now_label}`
+ * @return array|null `{prev, now, delta, prev_label, now_label, methodology_break, boundary_adjusted, merged_children}`
  */
 function sa_rankings_rank_delta( $level, $slug, $indicator ) {
 	$data = sa_rankings_data();
@@ -266,14 +266,106 @@ function sa_rankings_rank_delta( $level, $slug, $indicator ) {
 	}
 	$block = $data['rank_delta'][ $level ][ $indicator ];
 	$row   = $block['rows'][ $slug ];
+	$break = '';
+	if ( ! empty( $row['methodology_break'] ) ) {
+		$break = (string) $row['methodology_break'];
+	} elseif ( ! empty( $block['methodology_break'] ) ) {
+		$break = (string) $block['methodology_break'];
+	}
 
 	return array(
-		'prev'       => (int) $row['prev'],
-		'now'        => (int) $row['now'],
-		'delta'      => (int) $row['delta'],
-		'prev_label' => isset( $block['prev_label'] ) ? (string) $block['prev_label'] : '۱۳۹۰',
-		'now_label'  => isset( $block['now_label'] ) ? (string) $block['now_label'] : '۱۳۹۵',
+		'prev'              => (int) $row['prev'],
+		'now'               => (int) $row['now'],
+		'delta'             => (int) $row['delta'],
+		'prev_label'        => isset( $block['prev_label'] ) ? (string) $block['prev_label'] : '۱۳۹۰',
+		'now_label'         => isset( $block['now_label'] ) ? (string) $block['now_label'] : '۱۳۹۵',
+		'methodology_break' => $break,
+		'boundary_adjusted' => ! empty( $row['boundary_adjusted'] ),
+		'merged_children'   => ( isset( $row['merged_children'] ) && is_array( $row['merged_children'] ) ) ? $row['merged_children'] : array(),
 	);
+}
+
+/**
+ * Dynamic metadata for a rank-delta block (period labels, header text, methodology-break flag).
+ *
+ * Returns `تغییر (۹۰←۹۵)` for the 1390→1395 baseline and `تغییر (۹۵←۰۵)` for 1395→1405.
+ *
+ * @since 2.50.21
+ * @param string $level     `province` or `county`.
+ * @param string $indicator Indicator key.
+ * @return array `{prev_label, now_label, header, methodology_break, boundary_adjusted_count}`
+ */
+function sa_rankings_rank_delta_meta( $level, $indicator ) {
+	$data  = sa_rankings_data();
+	$block = ( isset( $data['rank_delta'][ $level ][ $indicator ] ) && is_array( $data['rank_delta'][ $level ][ $indicator ] ) )
+		? $data['rank_delta'][ $level ][ $indicator ]
+		: array();
+	$prev  = ! empty( $block['prev_label'] ) ? (string) $block['prev_label'] : '۱۳۹۰';
+	$now   = ! empty( $block['now_label'] ) ? (string) $block['now_label'] : '۱۳۹۵';
+	$p2    = preg_match( '/(.{2})$/u', $prev, $mp ) ? $mp[1] : $prev;
+	$n2    = preg_match( '/(.{2})$/u', $now, $mn ) ? $mn[1] : $now;
+
+	return array(
+		'prev_label'              => $prev,
+		'now_label'               => $now,
+		'header'                  => sprintf( 'تغییر (%s←%s)', $p2, $n2 ),
+		'methodology_break'       => ! empty( $block['methodology_break'] ) ? (string) $block['methodology_break'] : '',
+		'boundary_adjusted_count' => isset( $block['boundary_adjusted_count'] ) ? (int) $block['boundary_adjusted_count'] : 0,
+	);
+}
+
+/**
+ * Human-readable Persian label for a `methodology_break` tag (empty when identical method).
+ *
+ * @since 2.50.21
+ * @param string $break Machine tag such as `1405_register_based_vs_1395_traditional`.
+ * @return string
+ */
+function sa_rankings_methodology_break_note( $break ) {
+	if ( '' === (string) $break ) {
+		return '';
+	}
+	if ( '1405_register_based_vs_1395_traditional' === (string) $break ) {
+		return 'توجه به تغییر روش: سرشماری ۱۴۰۵ به شیوهٔ ثبتی‌مبنا و سرشماری ۱۳۹۵ به شیوهٔ میدانی/حضوری اجرا شده است؛ بخشی از تغییر رتبه می‌تواند ناشی از تفاوت روش شمارش باشد.';
+	}
+
+	return 'توجه به تغییر روش‌شناسی میان دو دورهٔ مقایسه‌شده.';
+}
+
+/**
+ * Active Labour Force Survey period label from `rankings-lfs.php` metadata (single fallback).
+ *
+ * @since 2.50.21
+ * @return string
+ */
+function sa_rankings_lfs_period_label() {
+	$meta = sa_rankings_meta();
+	if ( is_array( $meta ) && ! empty( $meta['lfs_period'] ) ) {
+		return (string) $meta['lfs_period'];
+	}
+
+	return 'آخرین دوره';
+}
+
+/**
+ * Transparent badge HTML when LFS data is provisional (confidence grade B or C).
+ *
+ * Returns empty string for verified grade A official PDF releases.
+ *
+ * @since 2.50.21
+ * @return string
+ */
+function sa_rankings_lfs_confidence_badge_html() {
+	$meta = sa_rankings_meta();
+	$conf = ( is_array( $meta ) && ! empty( $meta['lfs_confidence'] ) ) ? strtoupper( (string) $meta['lfs_confidence'] ) : 'A';
+	if ( 'A' === $conf ) {
+		return '';
+	}
+	$label = ( 'B' === $conf )
+		? 'درجهٔ B (تلفیق موقت — در انتظار PDF رسمی)'
+		: 'درجهٔ ' . $conf . ' (موقت)';
+
+	return '<span class="sa-lfs__conf-badge" title="پس از انتشار مستقیم PDF مرکز آمار ایران، داده به درجهٔ A ارتقا و راستی‌آزمایی می‌شود.">' . esc_html( $label ) . '</span>';
 }
 
 /**
@@ -299,10 +391,12 @@ function sa_rankings_has_rank_delta( $level, $indicator ) {
  * @return string
  */
 function sa_rankings_delta_badge_html( array $delta, $palette = 'sequential' ) {
-	$d = isset( $delta['delta'] ) ? (int) $delta['delta'] : 0;
-	$p = isset( $delta['prev'] ) ? (int) $delta['prev'] : 0;
-	$n = isset( $delta['now'] ) ? (int) $delta['now'] : 0;
-	$pl = isset( $delta['prev_label'] ) ? (string) $delta['prev_label'] : '۱۳۹۰';
+	$d     = isset( $delta['delta'] ) ? (int) $delta['delta'] : 0;
+	$p     = isset( $delta['prev'] ) ? (int) $delta['prev'] : 0;
+	$n     = isset( $delta['now'] ) ? (int) $delta['now'] : 0;
+	$pl    = isset( $delta['prev_label'] ) ? (string) $delta['prev_label'] : '۱۳۹۰';
+	$break = isset( $delta['methodology_break'] ) ? (string) $delta['methodology_break'] : '';
+	$adj   = ! empty( $delta['boundary_adjusted'] );
 	if ( $d > 0 ) {
 		$cls   = ( 'semantic' === $palette ) ? 'sa-rank__delta sa-rank__delta--up' : 'sa-rank__delta sa-rank__delta--up-seq';
 		$text  = '▲ ' . sa_rankings_number( $d );
@@ -315,6 +409,15 @@ function sa_rankings_delta_badge_html( array $delta, $palette = 'sequential' ) {
 		$cls   = 'sa-rank__delta sa-rank__delta--same';
 		$text  = '= ' . sa_rankings_number( 0 );
 		$title = sprintf( 'بدون تغییر رتبه نسبت به سرشماری %s (رتبهٔ %s)', $pl, sa_rankings_number( $n ) );
+	}
+	if ( '' !== $break ) {
+		$cls   .= ' sa-rank__delta--break';
+		$text  .= '*';
+		$title .= ' — ' . sa_rankings_methodology_break_note( $break );
+	}
+	if ( $adj ) {
+		$cls   .= ' sa-rank__delta--adj';
+		$title .= ' — مرز هم‌ترازشده با شهرستان مادر دورهٔ پایه.';
 	}
 
 	return '<span class="' . esc_attr( $cls ) . '" title="' . esc_attr( $title ) . '" aria-label="' . esc_attr( $title ) . '">' . esc_html( $text ) . '</span>';
@@ -1124,7 +1227,7 @@ function sa_rankings_pdf_document_html( $level, $indicator, $province = '', $dir
 
 	$period = ! empty( $def['period_label'] ) ? (string) $def['period_label'] : ( ! empty( $meta['census_label'] ) ? (string) $meta['census_label'] : 'سرشماری ۱۳۹۵' );
 	if ( isset( $def['source'] ) && 'lfs' === $def['source'] ) {
-		$period = ! empty( $meta['lfs_period'] ) ? 'طرح نیروی کار ' . (string) $meta['lfs_period'] : 'تابستان ۱۴۰۴';
+		$period = 'طرح نیروی کار ' . sa_rankings_lfs_period_label();
 	}
 	$source_org = isset( $def['source_name'] ) && '' !== (string) $def['source_name']
 		? (string) $def['source_name']
@@ -1255,8 +1358,9 @@ function sa_rankings_pdf_document_html( $level, $indicator, $province = '', $dir
 	if ( $has_scores ) {
 		$out .= '<th class="num">امتیاز (از ۱۰۰)</th>';
 	}
+	$delta_meta = $has_delta ? sa_rankings_rank_delta_meta( $level, $indicator ) : array();
 	if ( $has_delta ) {
-		$out .= '<th class="num">تغییر (۹۰←۹۵)</th>';
+		$out .= '<th class="num">' . esc_html( $delta_meta['header'] ) . '</th>';
 	}
 	$out .= '</tr></thead>';
 	$out .= '<tfoot><tr><td colspan="' . esc_attr( (string) $colspan ) . '">مرجع رسمی رتبه‌بندی: سرزمین آریان (sarzaminaryan.ir) — بازنشر و استفاده با ذکر نام سرزمین آریان مجاز است.</td></tr></tfoot>';
@@ -1419,7 +1523,7 @@ function sa_rankings_section_hub_html( $args = array(), $base = '' ) {
 	$active_ind = ( is_array( $args ) && isset( $args['indicator'] ) ) ? (string) $args['indicator'] : '';
 	$method_url = sa_rankings_methodology_url();
 	$meta       = sa_rankings_meta();
-	$lfs_period = ! empty( $meta['lfs_period'] ) ? (string) $meta['lfs_period'] : 'تابستان ۱۴۰۴';
+	$lfs_period = sa_rankings_lfs_period_label();
 
 	$cards = array(
 		array(
@@ -1982,7 +2086,7 @@ function sa_rankings_explore_html( array $args = array(), $base = '' ) {
 	$short_label = static function ( $key, $def ) use ( $meta ) {
 		$label = (string) $def['label'];
 		if ( isset( $def['source'] ) && 'lfs' === $def['source'] ) {
-			return $label . ' (' . ( ! empty( $meta['lfs_period'] ) ? (string) $meta['lfs_period'] : '۱۴۰۴' ) . ')';
+			return $label . ' (' . sa_rankings_lfs_period_label() . ')';
 		}
 		if ( 'unemployment_rate' === $key ) {
 			return $label . ' (۱۳۹۵)';
@@ -2629,9 +2733,9 @@ function sa_rankings_plain( $key, $value ) {
 		case 'unemployment_rate':
 			return sprintf( 'یعنی از هر ۱۰۰ نفرِ فعال ۱۵ ساله و بیشتر (شاغل یا جویای کار)، %s بیکار هستند.', sa_rankings_people( $value ) );
 		case 'lfs_unemployment':
-			// v2.50.4: the survey rate reads like the census one; the plain prose stays whole-numbered
-			// (the owner's rule) even though the table itself prints one decimal.
-			return sprintf( 'یعنی در تابستان ۱۴۰۴، از هر ۱۰۰ نفرِ فعال ۱۵ ساله و بیشتر (شاغل یا جویای کار)، %s بیکار بوده‌اند.', sa_rankings_people( $value ) );
+			// v2.50.4/2.50.21: the survey rate reads like the census one; the plain prose stays
+			// whole-numbered while the period label tracks `rankings-lfs.php` metadata.
+			return sprintf( 'یعنی در %s، از هر ۱۰۰ نفرِ فعال ۱۵ ساله و بیشتر (شاغل یا جویای کار)، %s بیکار بوده‌اند.', sa_rankings_lfs_period_label(), sa_rankings_people( $value ) );
 		case 'male_unemployment_rate':
 			return sprintf( 'یعنی از هر ۱۰۰ مردِ فعال (شاغل یا جویای کار)، %s بیکار هستند.', sa_rankings_people( $value ) );
 		case 'female_unemployment_rate':
@@ -4251,8 +4355,9 @@ function sa_rankings_table_html( $args = array() ) {
 	if ( $has_scores ) {
 		$out .= '<th scope="col" class="sa-rank__col-score">امتیاز (از ۱۰۰)</th>';
 	}
+	$delta_meta = $has_delta ? sa_rankings_rank_delta_meta( $level, $indicator ) : array();
 	if ( $has_delta ) {
-		$out .= '<th scope="col" class="sa-rank__col-delta">تغییر (۹۰←۹۵)</th>';
+		$out .= '<th scope="col" class="sa-rank__col-delta">' . esc_html( $delta_meta['header'] ) . '</th>';
 	}
 	$out .= '<th scope="col" class="sa-rank__col-bar"><span class="screen-reader-text">مقایسه با بیشترین مقدار</span></th>';
 	$out .= '</tr></thead><tbody>';
@@ -4302,12 +4407,15 @@ function sa_rankings_table_html( $args = array() ) {
 		}
 		if ( $has_delta ) {
 			$item_delta = sa_rankings_rank_delta( $level, (string) $item['slug'], $indicator );
-			$out       .= '<td class="sa-rank__col-delta" data-label="تغییر (۹۰←۹۵)">' . ( is_array( $item_delta ) ? sa_rankings_delta_badge_html( $item_delta, $palette ) : '—' ) . '</td>';
+			$out       .= '<td class="sa-rank__col-delta" data-label="' . esc_attr( $delta_meta['header'] ) . '">' . ( is_array( $item_delta ) ? sa_rankings_delta_badge_html( $item_delta, $palette ) : '—' ) . '</td>';
 		}
 		$out .= '<td class="sa-rank__col-bar" aria-hidden="true"><span class="' . esc_attr( $bar_class ) . '"><i style="width:' . esc_attr( $width ) . '%"></i></span></td>';
 		$out .= '</tr>';
 	}
 	$out .= '</tbody></table></div>';
+	if ( $has_delta && ! empty( $delta_meta['methodology_break'] ) ) {
+		$out .= '<p class="sa-rank__delta-note" role="note">* ' . esc_html( sa_rankings_methodology_break_note( $delta_meta['methodology_break'] ) ) . '</p>';
+	}
 
 	if ( '' === $search && ( ! empty( $args['controls'] ) || '' !== $base ) ) {
 		$out .= sa_rankings_export_footer_html( $level, $indicator, $province, $direction, $base, $peer, $csv_url );
@@ -5459,7 +5567,13 @@ function sa_rankings_methodology_page_html() {
 	$prov_count  = count( sa_rankings_rows( 'province' ) );
 	$co_count    = count( sa_rankings_rows( 'county' ) );
 	$meta        = sa_rankings_meta();
-	$lfs_period  = ! empty( $meta['lfs_period'] ) ? (string) $meta['lfs_period'] : 'تابستان ۱۴۰۴';
+	$lfs_period  = sa_rankings_lfs_period_label();
+	$lfs_nat     = sa_rankings_national();
+	$lfs_nat_str = ( isset( $lfs_nat['lfs_unemployment'] ) && is_numeric( $lfs_nat['lfs_unemployment'] ) )
+		? sa_rankings_number( (float) $lfs_nat['lfs_unemployment'], 1 ) . '٪'
+		: '—';
+	$lfs_date    = ! empty( $meta['lfs_source_date'] ) ? (string) $meta['lfs_source_date'] : '';
+	$lfs_ci      = ! empty( $meta['lfs_national_ci'] ) ? (string) $meta['lfs_national_ci'] : '';
 	$rank_url    = sa_rankings_page_url();
 	$version     = defined( 'SA_CHILD_VERSION' ) ? (string) SA_CHILD_VERSION : '2.50.15';
 	$updated_iso = substr( (string) SA_RANKINGS_DATA_UPDATED, 0, 10 );
@@ -5493,6 +5607,7 @@ function sa_rankings_methodology_page_html() {
 	$out .= '<li><a href="#method-confidence">درجه‌های اطمینان داده</a></li>';
 	$out .= '<li><a href="#method-sources">منابع و پروانه‌ها</a></li>';
 	$out .= '<li><a href="#method-evolution">شاخص ترکیبی SIS، هم‌گروه‌ها و تغییر رتبه</a></li>';
+	$out .= '<li><a href="#method-census-1405">نقشهٔ راه سرشماری ۱۴۰۵ و بازنگری SIS v2</a></li>';
 	$out .= '<li><a href="#method-faq">پرسش‌های متداول</a></li>';
 	$out .= '<li><a href="#sa-rank-method">تعریف همهٔ شاخص‌ها</a></li>';
 	$out .= '</ul></nav>';
@@ -5577,7 +5692,12 @@ function sa_rankings_methodology_page_html() {
 	$out .= '<h2>۶. منابع، پروانه‌ها و بازتولیدپذیری</h2>';
 	$out .= '<ul class="sa-rank-method__list">';
 	$out .= '<li><strong>سرشماری عمومی نفوس و مسکن ۱۳۹۰ و ۱۳۹۵:</strong> مرکز آمار ایران (نتایج تفصیلی، جدول‌های ۱ و ۵؛ کل کشور ۱۳۹۰: ۷۵٬۱۴۹٬۶۶۹ نفر، ۱۳۹۵: ۷۹٬۹۲۶٬۲۷۰ نفر). دسترسی و بازتولید از طریق مخزن باز <a href="https://github.com/jalilian/iran2016census" rel="nofollow noopener external" target="_blank" dir="ltr"><code class="sa-rank-code" dir="ltr">jalilian/iran2016census</code></a> با پروانهٔ <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="nofollow noopener external" target="_blank" dir="ltr"><code class="sa-rank-code" dir="ltr">GPL-3.0</code></a>.</li>';
-	$out .= '<li><strong>طرح آمارگیری نیروی کار (' . esc_html( $lfs_period ) . '):</strong> مرکز آمار ایران — چکیدهٔ نتایج نرخ بیکاری ۳۱ استان (منتشرشده ۱۴۰۴/۰۷/۱۶؛ رقم کشوری ۷٫۴٪ با فاصلهٔ اطمینان ۷٫۰ تا ۷٫۷٪).</li>';
+	$lfs_bits = array();
+	if ( '' !== $lfs_date ) {
+		$lfs_bits[] = 'منتشرشده ' . $lfs_date;
+	}
+	$lfs_bits[] = 'رقم کشوری ' . $lfs_nat_str . ( '' !== $lfs_ci ? ' با فاصلهٔ اطمینان ' . $lfs_ci . '٪' : '' );
+	$out       .= '<li><strong>طرح آمارگیری نیروی کار (' . esc_html( $lfs_period ) . '):</strong> مرکز آمار ایران — چکیدهٔ نتایج نرخ بیکاری ۳۱ استان (' . esc_html( implode( '؛ ', $lfs_bits ) ) . ').' . sa_rankings_lfs_confidence_badge_html() . '</li>';
 	$out .= '<li><strong>تعداد و بُعد خانوار ۱۳۹۵:</strong> مرکز آمار ایران — تعداد کل خانوار ۳۱ استان (مجموع دقیق کشوری: ۲۴٬۱۹۶٬۰۳۵ خانوار؛ راستی‌آزمایی و قفل‌شده با سالنامه‌های رسمی استانی از جمله تهران ۴٬۲۸۸٬۵۶۳ خانوار) و بُعد خانوار حاصل از نسبت کل جمعیت به کل خانوار (میانگین کشوری ۳٫۳۰ نفر).</li>';
 	$out .= '<li><strong>مرزهای نقشهٔ استان‌ها و شهرستان‌ها و مختصات:</strong> استان‌ها: © مشارکت‌کنندگان OpenStreetMap (<code class="sa-rank-code" dir="ltr">ODbL</code>). مرز ۴۷۸ شهرستان و مختصات مرکز شهرها: <code class="sa-rank-code" dir="ltr">Msameim181/iran-map-core</code> (<code class="sa-rank-code" dir="ltr">MIT</code> © Sima Mojtahedi)، © OpenStreetMap (<code class="sa-rank-code" dir="ltr">ODbL</code>) و <code class="sa-rank-code" dir="ltr">GeoNames</code> (<code class="sa-rank-code" dir="ltr">CC BY 4.0</code>). فواصل هوایی با فرمول هاورساین (شعاع ۶٬۳۷۱٫۰۰۸۸ کیلومتر) در پایتون محاسبه شده‌اند و مسافت جاده‌ای نیستند.</li>';
 	$out .= '<li><strong>افتخارات جهانی یونسکو و UN Tourism (۲۰۲۶):</strong> مرکز میراث جهانی یونسکو پس از اجلاس چهل‌وهشتم (بوسان، ژوئیهٔ ۲۰۲۶؛ ۱٬۲۷۳ اثر جهانی، ایران با ۳۰ پرونده — ۲۲ تک‌استانی و ۸ چنداستانی/سریالی)، دفتر منطقه‌ای یونسکو در تهران و پورتال تنوع زیستی (۳ ژئوپارک جهانی، ۶ شهر خلاق شامل کاشان ۲۰۲۵، ۱۴ ذخیره‌گاه زیست‌کره شامل دالانکوه–قمیشلو ۲۰۲۶)، و بیانیهٔ رسمی ۱۰ دسامبر ۲۰۲۶ سازمان جهانی گردشگری (۶ روستای دارای نشان رسمی شامل قلعه‌بالا + ۱ عضو برنامهٔ ارتقا: موئیل).</li>';
@@ -5607,8 +5727,30 @@ function sa_rankings_methodology_page_html() {
 	$out      .= '<li><strong>برنامهٔ بازنگری ۹۰روزه و پایش سلامت:</strong> وزن‌های <code class="sa-rank-code" dir="ltr">SIS v1</code> پس از پایلوت ۱۸ دسامبر ۲۰۲۶، در موعد <strong>' . esc_html( $review_fa ) . '</strong> (<code class="sa-rank-code" dir="ltr">2027-03-18</code>) بازنگری عمومی می‌شوند. همچنین پایش خودکار پوشش شاخص‌ها، ۵۴ شهرستان جدید، تراز جمع کل و بودجهٔ حجم فایل‌ها در هر انتشار اجرا می‌شود.</li>';
 	$out      .= '</ul></section>';
 
+	$out .= '<section id="method-census-1405" class="sa-rank sa-rank-method__sec">';
+	$out .= '<h2>۸. نقشهٔ راه سرشماری ۱۴۰۵ (ثبتی‌مبنا) و بازنگری <code class="sa-rank-code" dir="ltr">SIS v2</code></h2>';
+	$out .= '<p><span class="sa-rank-method__badge-status">وضعیت: در انتظار انتشار رسمی</span> زیرساخت فنی، اعتبارسنجی خودکار و شبیه‌ساز حساسیت فاز ۱۰ آماده شده است، اما <strong>هیچ عدد پیش‌دستانه یا تخمینی</strong> پیش از انتشار جدول‌های رسمی مرکز آمار ایران در سایت منتشر نمی‌شود.</p>';
+	$out .= '<ul class="sa-rank-method__list">';
+	$out .= '<li><strong>جدول زمانی رسمی سرشماری ۱۴۰۵:</strong> پایان عملیات میدانی (آذر ۱۴۰۵) ← انتشار نتایج اولیهٔ <strong>۳۱ استان</strong> (اواخر بهمن تا اوایل اسفند ۱۴۰۵) ← انتشار جداول تفصیلی <strong>۴۸۳ شهرستان</strong> شامل ۵۴ شهرستان جدید (اوایل ۱۴۰۶).</li>';
+	$out .= '<li><strong>گسست روش‌شناختی (<code class="sa-rank-code" dir="ltr">methodology_break</code>):</strong> سرشماری ۱۴۰۵ نخستین سرشماری <strong>ثبتی‌مبنا</strong>ی ایران است، در حالی که سرشماری ۱۳۹۵ به شیوهٔ سنتی/حضوری اجرا شد. به همین دلیل، هر تغییر رتبهٔ ۱۰ساله (<span dir="ltr">۱۳۹۵→۱۴۰۵</span>) در جدول‌ها با برچسب صریح <code class="sa-rank-code" dir="ltr">1405_register_based_vs_1395_traditional</code> و نشانهٔ ستاره (<code>*</code>) متمایز می‌شود تا با تغییر رتبهٔ هم‌روش (<span dir="ltr">۱۳۹۰→۱۳۹۵</span>) اشتباه نشود.</li>';
+	$out .= '<li><strong>هم‌ترازی مرزهای ۵۴ شهرستان جدید:</strong> در جدول خام ۱۴۰۵ هر ۴۸۳ شهرستان با کد رسمی <code class="sa-rank-code" dir="ltr">geo_id</code> نمایش داده می‌شوند. برای محاسبهٔ عادلانهٔ <strong>تغییر رتبه نسبت به ۱۳۹۵</strong>، فقط بر پایهٔ جدول تطبیق رسمی وزارت کشور و مرکز آمار، شهرستان‌های تفکیک‌شده به شهرستان مادر ۱۳۹۵ بازگردانده می‌شوند و بدون حدس و گمان، هیچ پیوند تأییدنشده‌ای ساخته نمی‌شود.</li>';
+	$out .= '<li><strong>به‌روزرسانی فصلی نیروی کار (<code class="sa-rank-code" dir="ltr">LFS</code>):</strong> نمای نرخ بیکاری ۳۱ استان هم‌زمان با دریافت و راستی‌آزمایی فایل PDF رسمی هر فصل (درجهٔ اطمینان <code class="sa-rank-code" dir="ltr">A</code>) از طریق خط‌لولهٔ <code class="sa-rank-code" dir="ltr">ingest-lfs</code> به‌طور یکپارچه در کل سایت به‌روز می‌شود.</li>';
+	$out .= '</ul>';
+	$out .= '<div class="sa-rank-method__table-wrap"><table class="sa-rank-method__table">';
+	$out .= '<thead><tr><th>خوشه</th><th>وزن زنده (<code class="sa-rank-code" dir="ltr">SIS v1</code>)</th><th>پیشنهاد بازنگری (<code class="sa-rank-code" dir="ltr">SIS v2</code>)</th><th>تغییر</th></tr></thead><tbody>';
+	$out .= '<tr><td>بازار کار و اشتغال</td><td>۲۰٪</td><td>۱۸٪</td><td>−۲٪</td></tr>';
+	$out .= '<tr><td>سواد و آموزش</td><td>۲۰٪</td><td>۱۸٪</td><td>−۲٪</td></tr>';
+	$out .= '<tr><td>ساختار سنی و سن کار</td><td>۲۰٪</td><td>۱۵٪</td><td>−۵٪</td></tr>';
+	$out .= '<tr><td>مشارکت و فرصت زنان</td><td>۱۵٪</td><td>۱۴٪</td><td>−۱٪</td></tr>';
+	$out .= '<tr><td>مقیاس و شهرنشینی</td><td>۱۵٪</td><td>۱۳٪</td><td>−۲٪</td></tr>';
+	$out .= '<tr><td>گسترهٔ سرزمینی</td><td>۱۰٪</td><td>۱۰٪</td><td>بدون تغییر</td></tr>';
+	$out .= '<tr><td>میراث و گردشگری (جدید)</td><td>—</td><td>۱۲٪</td><td>+۱۲٪ (افتخارات یونسکو و <span dir="ltr">UN Tourism</span>)</td></tr>';
+	$out .= '</tbody></table></div>';
+	$out .= '<p class="sa-rank__note"><strong>قفل ۹۰روزه:</strong> وزن‌های <code class="sa-rank-code" dir="ltr">SIS v1</code> تا تاریخ <strong>' . esc_html( $review_fa ) . '</strong> (<code class="sa-rank-code" dir="ltr">2027-03-18</code>) قفل هستند. پیش از هرگونه تغییر، نتایج شبیه‌سازی حساسیت (ضرایب همبستگی رتبه‌ای <span dir="ltr">Spearman</span> و <span dir="ltr">Kendall</span> در وزن‌های ۸٪، ۱۲٪ و ۱۶٪ و مقایسهٔ دو گزینهٔ با و بدون هم‌پوشانی شاخص‌ها) مبنای تصمیم‌گیری شفاف خواهد بود.</p>';
+	$out .= '</section>';
+
 	$out .= '<section id="method-faq" class="sa-rank sa-rank-method__sec">';
-	$out .= '<h2>۸. پرسش‌های متداول</h2>';
+	$out .= '<h2>۹. پرسش‌های متداول</h2>';
 	$faqs = array(
 		array(
 			'چرا برای برخی شهرستان‌ها در جدول سرشماری ۱۳۹۵ عددی ثبت نشده است؟',
@@ -6024,14 +6166,14 @@ function sa_rankings_dataset_schema() {
 	$updated_date = substr( (string) SA_RANKINGS_DATA_UPDATED, 0, 10 );
 	$method_url   = sa_rankings_methodology_url();
 	$census_label = ! empty( $meta['census_label'] ) ? (string) $meta['census_label'] : 'سرشماری ۱۳۹۵';
-	$lfs_period   = ! empty( $meta['lfs_period'] ) ? (string) $meta['lfs_period'] : 'تابستان ۱۴۰۴';
+	$lfs_period   = sa_rankings_lfs_period_label();
 
 	$schema = array(
 		'@context'            => 'https://schema.org',
 		'@type'               => 'Dataset',
 		'identifier'          => $url . '#dataset',
 		'name'                => 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران',
-		'description'         => 'مجموعه‌دادهٔ رسمی ۳۱ استان و ۴۲۹ شهرستان ایران شامل ۳۶ شاخص: ۱۴ شاخص سرشماری ۱۳۹۵ (جمعیت، ساختار سنی، فعالیت اقتصادی و سواد)، ۱۱ شاخص تکمیلی و خانوار (مساحت، تراکم، سهم جمعیت، رشد سالانه ۱۳۹۰–۱۳۹۵ با هم‌ترازی مرز طبس، تعداد شهرستان ۱۳۹۵، تعداد و بُعد خانوار ۱۳۹۵ با جمع دقیق ۲۴٬۱۹۶٬۰۳۵ خانوار، جمعیت در سن کار، شاخص سالمندی، بیکاری تحصیلات عالی و باسوادی زنان)، ۵ شاخص بومی جغرافیایی (فاصلهٔ هوایی تا تهران و مرکز استان، عرض و طول جغرافیایی، تعداد استان‌های هم‌مرز)، ۴ شاخص افتخارات جهانی و گردشگری ۲۰۲۶ (پرونده‌های میراث جهانی کل و تک‌استانی، ذخیره‌گاه‌های زیست‌کره و مجموع عناوین جهانی یونسکو و UN Tourism)، شاخص ترکیبی سرزمین (SIS نسخهٔ ۱ با ۶ خوشه و وزن‌های اعلام‌شده) همراه با گروه‌های همتای جمعیتی و تغییر رتبه ۱۳۹۰ تا ۱۳۹۵، و نرخ بیکاری ۳۱ استان از طرح آمارگیری نیروی کار تابستان ۱۴۰۴ مرکز آمار ایران.',
+		'description'         => 'مجموعه‌دادهٔ رسمی ۳۱ استان و ۴۲۹ شهرستان ایران شامل ۳۶ شاخص: ۱۴ شاخص سرشماری ۱۳۹۵ (جمعیت، ساختار سنی، فعالیت اقتصادی و سواد)، ۱۱ شاخص تکمیلی و خانوار (مساحت، تراکم، سهم جمعیت، رشد سالانه ۱۳۹۰–۱۳۹۵ با هم‌ترازی مرز طبس، تعداد شهرستان ۱۳۹۵، تعداد و بُعد خانوار ۱۳۹۵ با جمع دقیق ۲۴٬۱۹۶٬۰۳۵ خانوار، جمعیت در سن کار، شاخص سالمندی، بیکاری تحصیلات عالی و باسوادی زنان)، ۵ شاخص بومی جغرافیایی (فاصلهٔ هوایی تا تهران و مرکز استان، عرض و طول جغرافیایی، تعداد استان‌های هم‌مرز)، ۴ شاخص افتخارات جهانی و گردشگری ۲۰۲۶ (پرونده‌های میراث جهانی کل و تک‌استانی، ذخیره‌گاه‌های زیست‌کره و مجموع عناوین جهانی یونسکو و UN Tourism)، شاخص ترکیبی سرزمین (SIS نسخهٔ ۱ با ۶ خوشه و وزن‌های اعلام‌شده) همراه با گروه‌های همتای جمعیتی و تغییر رتبه ۱۳۹۰ تا ۱۳۹۵، و نرخ بیکاری ۳۱ استان از طرح آمارگیری نیروی کار ' . $lfs_period . ' مرکز آمار ایران.',
 		'url'                 => $url,
 		'version'             => $version,
 		'dateModified'        => $updated_date,

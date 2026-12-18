@@ -9,8 +9,10 @@ from .scripts import build_evolution as evolution_cli
 from .scripts import build_phase12 as phase12_cli
 from .scripts import export_php as export_php_cli
 from .scripts import ingest_census_1405 as census_1405_cli
+from .scripts import ingest_lfs as lfs_cli
 from .scripts import monitor as monitor_cli
 from .scripts import rank as rank_cli
+from .scripts import simulate_sis_v2 as sis_v2_cli
 from .scripts import validate as validate_cli
 
 COMMANDS = {
@@ -22,7 +24,9 @@ COMMANDS = {
     "validate": validate_cli.main,
     "build-registry": registry_build.main,
     "ingest-census-1405": census_1405_cli.main,
+    "ingest-lfs": lfs_cli.main,
     "build-phase12": phase12_cli.main,
+    "simulate-sis-v2": sis_v2_cli.main,
 }
 
 
