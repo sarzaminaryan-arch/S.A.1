@@ -57,6 +57,11 @@ $sa_minutes = function_exists( 'sa_guide_reading_time' ) ? sa_guide_reading_time
 				<span class="sa-article__risk">سطح ریسک: <?php echo esc_html( $sa_risk ); ?></span>
 			<?php endif; ?>
 			<?php /* 2.46.4: «روش تهیهٔ مقالات» به دستور مالک از کادر سرآغاز حذف شد؛ برگه سر جایش است. */ ?>
+			<?php
+			if ( function_exists( 'sa_share_render_button' ) ) {
+				sa_share_render_button();
+			}
+			?>
 		</p>
 	</header>
 

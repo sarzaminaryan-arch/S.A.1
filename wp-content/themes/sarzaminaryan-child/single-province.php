@@ -77,9 +77,16 @@ while ( have_posts() ) :
 
 			<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 				<div class="lg:col-span-7 space-y-4">
-					<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ochreSoft text-ochre text-xs font-semibold">
-						<span class="w-1.5 h-1.5 rounded-full bg-ochre"></span>
-						<span>راهنمای جامع استان</span>
+					<div class="flex flex-wrap items-center justify-between gap-2">
+						<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ochreSoft text-ochre text-xs font-semibold">
+							<span class="w-1.5 h-1.5 rounded-full bg-ochre"></span>
+							<span>راهنمای جامع استان</span>
+						</div>
+						<?php
+						if ( function_exists( 'sa_share_render_button' ) ) {
+							sa_share_render_button();
+						}
+						?>
 					</div>
 
 					<h1 id="province-title" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink leading-tight">

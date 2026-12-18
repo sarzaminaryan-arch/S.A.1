@@ -45,5 +45,8 @@ $sa_hero_image = function_exists( 'sa_featured_image_available' ) && sa_featured
 			<p class="sa-entity__kicker"><?php echo esc_html( $sa_kicker ); ?></p>
 		<?php endif; ?>
 		<h1 class="entry-title sa-entity__title"><?php echo esc_html( $sa_title ); ?></h1>
+		<?php if ( function_exists( 'sa_share_button_html' ) ) : ?>
+			<div class="sa-share-slot"><?php sa_share_render_button( array( 'title' => $sa_title ) ); ?></div>
+		<?php endif; ?>
 	</div>
 </header>

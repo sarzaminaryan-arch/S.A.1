@@ -414,7 +414,7 @@ function sa_rankings_lfs_card_html( $slug ) {
 	}
 	$csv = sa_rankings_lfs_csv_url();
 	if ( $csv ) {
-		$links .= '<a class="sa-lfs__card-link" href="' . esc_url( $csv ) . '" download>دانلود جدول کامل (CSV)</a>';
+		$links .= '<a class="sa-lfs__card-link" href="' . esc_url( $csv ) . '" download rel="nofollow">دانلود جدول کامل (CSV)</a>';
 	}
 	$clear = sa_rankings_page_url() . '#sa-lfs-hero-title';
 	$links .= '<a class="sa-lfs__card-link sa-lfs__card-link--clear" href="' . esc_url( $clear ) . '">جست‌وجوی دیگر</a>';
@@ -528,7 +528,7 @@ function sa_rankings_lfs_list_html( $slug ) {
 	$out .= '<h2 id="sa-lfs-list-title" class="sa-lfs__section-title">همهٔ ' . esc_html( sa_rankings_number( count( $full ) ) ) . ' استان — ' . esc_html( $period ) . '</h2>';
 	$csv  = sa_rankings_lfs_csv_url();
 	if ( $csv ) {
-		$out .= '<a class="sa-lfs__csv" href="' . esc_url( $csv ) . '" download>دانلود CSV</a>';
+		$out .= '<a class="sa-lfs__csv" href="' . esc_url( $csv ) . '" download rel="nofollow">دانلود CSV</a>';
 	}
 	$out .= '</div>';
 	$out .= '<div class="sa-lfs__table-wrap"><table class="sa-lfs__table">';
@@ -549,6 +549,9 @@ function sa_rankings_lfs_list_html( $slug ) {
 		$out     .= '</tr>';
 	}
 	$out .= '</tbody></table></div>';
+	if ( function_exists( 'sa_rankings_export_footer_html' ) ) {
+		$out .= sa_rankings_export_footer_html( 'province', $key, '', 'asc', sa_rankings_page_url(), '', $csv );
+	}
 	$out .= sa_rankings_source_html( $key );
 	$out .= '</section>';
 

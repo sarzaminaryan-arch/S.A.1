@@ -175,6 +175,11 @@ while ( have_posts() ) :
 						<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-forestSoft text-brand-forest text-xs font-semibold">
 							گنجینه دیدنی‌های ایران
 						</span>
+						<?php
+						if ( function_exists( 'sa_share_render_button' ) ) {
+							sa_share_render_button();
+						}
+						?>
 					</div>
 
 					<h1 id="poi-title" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink leading-tight">

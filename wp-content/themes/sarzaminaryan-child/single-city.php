@@ -144,6 +144,11 @@ while ( have_posts() ) :
 							<span class="text-[11px] text-muted bg-slate-100 px-2.5 py-1 rounded-full sm:hidden">
 								<?php echo esc_html( 'به‌روزرسانی: ' . get_the_modified_date() ); ?>
 							</span>
+							<?php
+							if ( function_exists( 'sa_share_render_button' ) ) {
+								sa_share_render_button();
+							}
+							?>
 						</div>
 
 						<div class="space-y-1.5">
