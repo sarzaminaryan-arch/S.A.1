@@ -1,0 +1,30 @@
+key: household_size_1395
+label_fa: "بُعد خانوار"
+title_fa: "متوسط بُعد خانوار (سرشماری ۱۳۹۵)"
+group: population
+levels: [province]
+kind: ratio
+unit_fa: "نفر/خانوار"
+unit_long_fa: "نفر در هر خانوار"
+decimals: 2
+direction: desc
+scale: 1
+min_population: 0
+min_coverage: 0.6
+data_year: 1395
+period_label_fa: "سرشماری ۱۳۹۵"
+population_basis_year: 1395
+source_id: sci-census-1395-households
+source_name: "مرکز آمار ایران"
+source_url: "https://www.amar.org.ir/"
+source_doc: "محاسبهٔ نسبت کل جمعیت (۷۹٬۹۲۶٬۲۷۰ نفر) به کل خانوار (۲۴٬۱۹۶٬۰۳۵ خانوار) در سرشماری ۱۳۹۵؛ میانگین کشوری ۳٫۳۰ نفر"
+license: "دادهٔ رسمی مرکز آمار ایران."
+neutral_phrase_fa: "بزرگ‌ترین / کوچک‌ترین بُعد خانوار"
+definition_fa: "میانگین تعداد اعضای هر خانوار در استان (جمعیت کل تقسیم بر تعداد کل خانوار در سرشماری ۱۳۹۵). رقم کشوری از نسبت مجموع جمعیت به مجموع خانوارها (۳٫۳۰ نفر) محاسبه شده است."
+status: live
+precise: true
+normalization: percentile
+default_confidence: A
+palette: sequential
+national_value: 3.30328
+notes_fa: "بُعد خانوار پایین‌تر (مانند گیلان و مازندران) معمولاً با کوچک‌تر شدن خانواده و میانگین سنی بالاتر همراه است."

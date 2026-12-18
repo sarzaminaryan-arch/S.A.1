@@ -6,7 +6,7 @@
     "input_read_date": "2026-10-08",
     "map_source_as_stated": "دفتر نقشه و اطلاعات مکانی؛ www.amar.org.ir",
     "map_source_index_url": "https://amar.org.ir/map-province",
-    "source_verification": "pending_direct_human_verification",
+    "source_verification": "partial_census_1395_and_county_counts_verified",
     "source_note": "The supplied documents say the division counts and boundaries come from maps for 1402 or 1403, varying by province. Population and household values are explicitly marked 1395 in every province record. The official map payload could not be independently retrieved during this implementation; source values are therefore not labelled as the latest official statistics.",
     "population_year": 1395,
     "household_year": 1395,
@@ -14,7 +14,12 @@
     "province_record_count": 31,
     "area_and_climate_note": "Area and climate are drawn from the theme’s existing data/region-facts.php and displayed as concise approximate visitor facts without discrepancy notices.",
     "population_estimate_document": "Google Drive: جمعیت استانها.md",
-    "population_estimate_note": "Rounded province-level estimate supplied for visitor-facing scale; the page rounds this again to 100,000-person increments and does not show census-level precision."
+    "population_estimate_note": "Rounded province-level estimate supplied for visitor-facing scale; the page rounds this again to 100,000-person increments and does not show census-level precision.",
+    "census_1395_verification_date": "2026-12-18",
+    "census_1395_verification_note": "Phase 8 (v2.50.16, BUG-20261218-02): population (sum 79,926,270; Zanjan 1,057,611->1,057,461), household_count (sum 24,196,035; 9 provinces corrected including Tehran 4,748,863->4,288,563), and county_count (sum 483; aligned with data/counties.php: East Azerbaijan 23->22, Khuzestan 30->29) are verified and CI-locked in irangeo/scripts/validate.py. Sub-county division counts (district_count, rural_district_count, city_count, settlement_count) remain mixed 1402/1403 map_year and population_estimate remains a rounded visitor estimate pending direct SCI verification.",
+    "national_population_1395": 79926270,
+    "national_household_count_1395": 24196035,
+    "national_county_count_canonical": 483
   },
   "provinces": {
     "yazd": {
@@ -397,7 +402,7 @@
         "rural_district_count": 13,
         "city_count": 7,
         "settlement_count": 360,
-        "household_count": 378923,
+        "household_count": 383532,
         "population": 1292283,
         "population_estimate": 1454000
       },
@@ -493,7 +498,7 @@
         "rural_district_count": 232,
         "city_count": 114,
         "settlement_count": 8582,
-        "household_count": 1443073,
+        "household_count": 1443027,
         "population": 4851274,
         "population_estimate": 5136000
       },
@@ -534,12 +539,12 @@
       "population_year": 1395,
       "household_year": 1395,
       "stats": {
-        "county_count": 30,
+        "county_count": 29,
         "district_count": 71,
         "rural_district_count": 169,
         "city_count": 80,
         "settlement_count": 6225,
-        "household_count": 1268750,
+        "household_count": 1280645,
         "population": 4710509,
         "population_estimate": 5115000
       },
@@ -586,8 +591,8 @@
         "rural_district_count": 50,
         "city_count": 21,
         "settlement_count": 1212,
-        "household_count": 328983,
-        "population": 1057611,
+        "household_count": 321983,
+        "population": 1057461,
         "population_estimate": 1119000
       },
       "neighbor_groups": [
@@ -643,7 +648,7 @@
         "rural_district_count": 64,
         "city_count": 24,
         "settlement_count": 1108,
-        "household_count": 241582,
+        "household_count": 254747,
         "population": 863092,
         "population_estimate": 875000
       },
@@ -687,7 +692,7 @@
         "rural_district_count": 72,
         "city_count": 49,
         "settlement_count": 1051,
-        "household_count": 4748863,
+        "household_count": 4288563,
         "population": 13267637,
         "population_estimate": 14425000
       },
@@ -737,7 +742,7 @@
         "rural_district_count": 31,
         "city_count": 18,
         "settlement_count": 490,
-        "household_count": 861266,
+        "household_count": 856116,
         "population": 2712400,
         "population_estimate": 3028000
       },
@@ -781,7 +786,7 @@
         "rural_district_count": 57,
         "city_count": 28,
         "settlement_count": 1185,
-        "household_count": 159370,
+        "household_count": 159310,
         "population": 580158,
         "population_estimate": 597000
       },
@@ -1091,7 +1096,7 @@
       "population_year": 1395,
       "household_year": 1395,
       "stats": {
-        "county_count": 23,
+        "county_count": 22,
         "district_count": 51,
         "rural_district_count": 150,
         "city_count": 73,
@@ -1485,7 +1490,7 @@
         "rural_district_count": 70,
         "city_count": 30,
         "settlement_count": 1655,
-        "household_count": 374737,
+        "household_count": 377423,
         "population": 1270420,
         "population_estimate": 1299000
       },

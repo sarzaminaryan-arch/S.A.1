@@ -15,13 +15,14 @@ from ..registry import (
     CENSUS_1395_COUNTY_COUNT,
     COUNTY_COUNT,
     NATIONAL_AREA_KM2_1395,
+    NATIONAL_HOUSEHOLDS_1395,
     NATIONAL_POPULATION_1395,
     PROVINCE_COUNT,
     GeoRegistry,
 )
 from ..registry import build as registry_build
 from ..specs import SPECS_DIR, load_all_specs, load_spec, validate_spec_dict
-from . import build_evolution, export_php
+from . import build_evolution, build_phase8, export_php
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 THEME_DATA = REPO_ROOT / "wp-content" / "themes" / "sarzaminaryan-child" / "data"
@@ -97,6 +98,47 @@ def validate_registry(reg: GeoRegistry) -> list[str]:
     if a_sum != NATIONAL_AREA_KM2_1395:
         errors.append(f"Province area sum {a_sum} != {NATIONAL_AREA_KM2_1395}")
 
+    # Phase 8 CI lock (BUG-20261218-02): verified SCI 1395 household/population totals and
+    # canonical 483-county counts inside theme data/province-profiles.json.
+    profiles_path = THEME_DATA / "province-profiles.json"
+    if profiles_path.is_file():
+        import json
+        from collections import Counter
+
+        pdata = json.loads(profiles_path.read_text(encoding="utf-8"))
+        provs_map = pdata.get("provinces", {})
+        if len(provs_map) != PROVINCE_COUNT:
+            errors.append(
+                f"province-profiles.json has {len(provs_map)} provinces, expected {PROVINCE_COUNT}"
+            )
+        else:
+            pp_pop = sum(int(v["stats"]["population"]) for v in provs_map.values())
+            pp_hh = sum(int(v["stats"]["household_count"]) for v in provs_map.values())
+            pp_cc = sum(int(v["stats"]["county_count"]) for v in provs_map.values())
+            if pp_pop != NATIONAL_POPULATION_1395:
+                errors.append(
+                    f"province-profiles.json population sum {pp_pop} != {NATIONAL_POPULATION_1395}"
+                )
+            if pp_hh != NATIONAL_HOUSEHOLDS_1395:
+                errors.append(
+                    f"province-profiles.json household_count sum {pp_hh} "
+                    f"!= {NATIONAL_HOUSEHOLDS_1395}"
+                )
+            if pp_cc != COUNTY_COUNT:
+                errors.append(
+                    f"province-profiles.json county_count sum {pp_cc} != {COUNTY_COUNT}"
+                )
+            reg_cc = Counter(c.province_slug for c in reg.counties)
+            for p_ent in reg.provinces:
+                p_stats = provs_map.get(p_ent.slug, {}).get("stats", {})
+                if int(p_stats.get("population", -1)) != int(p_ent.population_1395 or -2):
+                    errors.append(f"province-profiles.json population mismatch for {p_ent.slug}")
+                if int(p_stats.get("county_count", -1)) != reg_cc[p_ent.slug]:
+                    errors.append(
+                        f"province-profiles.json county_count mismatch for {p_ent.slug}: "
+                        f"{p_stats.get('county_count')} != {reg_cc[p_ent.slug]}"
+                    )
+
     return errors
 
 
@@ -159,6 +201,9 @@ def main(argv: list[str] | None = None) -> int:
         if rc != 0:
             return rc
         rc = build_evolution.main(["--check"])
+        if rc != 0:
+            return rc
+        rc = build_phase8.main(["--check"])
         if rc != 0:
             return rc
         rc = export_php.main(["--check"])

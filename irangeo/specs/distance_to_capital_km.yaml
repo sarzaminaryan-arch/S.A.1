@@ -1,0 +1,29 @@
+key: distance_to_capital_km
+label_fa: "فاصله تا مرکز استان"
+title_fa: "فاصلهٔ هوایی تا مرکز استان"
+group: geography
+levels: [county]
+kind: median
+unit_fa: "کیلومتر"
+unit_long_fa: "کیلومتر (خط مستقیم)"
+decimals: 0
+direction: asc
+scale: 1
+min_population: 0
+min_coverage: 0.6
+data_year: 1405
+period_label_fa: "مختصات جغرافیایی ۱۴۰۵"
+population_basis_year: null
+source_id: geonames-wgs84-1405
+source_name: "GeoNames / OpenStreetMap"
+source_url: "https://www.geonames.org/"
+source_doc: "محاسبهٔ مستقیم هاورساین از مختصات WGS84 مرکز هر شهرستان تا مرکز استان متبوع (۴۲۹ شهرستان دارای کد سرشماری ۱۳۹۵)"
+license: "GeoNames (CC BY 4.0) و مرزهای iran-map-core (MIT / OSM ODbL)."
+neutral_phrase_fa: "نزدیک‌ترین / دورترین به مرکز استان"
+definition_fa: "فاصلهٔ مستقیم هوایی (نه جاده‌ای) از مرکز هر شهرستان تا شهر مرکز استان خود بر حسب کیلومتر. شهرستان‌های مرکز استان مقدار ۰ دارند."
+status: live
+precise: false
+normalization: percentile
+default_confidence: A
+palette: sequential
+notes_fa: "برای استان کهگیلویه و بویراحمد، شهرستان بویراحمد (مرکز: یاسوج) مبناست. برای ۵۴ شهرستان تازه‌تأسیس پس از ۱۳۹۵ در کارت موقعیت صفحهٔ شهرستان مقدار تقریبی جغرافیایی نمایش داده می‌شود."

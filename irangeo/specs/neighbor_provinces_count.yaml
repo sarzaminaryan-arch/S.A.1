@@ -1,0 +1,29 @@
+key: neighbor_provinces_count
+label_fa: "استان‌های هم‌مرز"
+title_fa: "تعداد استان‌های هم‌مرز"
+group: geography
+levels: [province]
+kind: median
+unit_fa: "استان"
+unit_long_fa: "استان هم‌مرز زمینی"
+decimals: 0
+direction: desc
+scale: 1
+min_population: 0
+min_coverage: 0.6
+data_year: 1405
+period_label_fa: "مرزهای رسمی ۳۱ استان"
+population_basis_year: null
+source_id: osm-province-borders-1405
+source_name: "OpenStreetMap / تقسیمات رسمی"
+source_url: "https://www.openstreetmap.org/"
+source_doc: "شمارش گراف همسایگی زمینی ۳۱ استان (متقارن و هم‌ترازشده با مرزهای واقعی نقشه در data/region-facts.php)"
+license: "© مشارکت‌کنندگان OpenStreetMap (پروانهٔ ODbL)."
+neutral_phrase_fa: "بیشترین / کمترین استان هم‌مرز"
+definition_fa: "تعداد استان‌های داخلی ایران که با استان مورد نظر مرز زمینی مشترک دارند (بدون احتساب مرز آبی یا کشورهای همسایه). تقارن دوطرفهٔ کل گراف به‌طور خودکار در آزمون‌های مخزن کنترل می‌شود."
+status: live
+precise: false
+normalization: percentile
+default_confidence: A
+palette: sequential
+notes_fa: "مرزهای آبی و کشورهای خارجی در این شاخص شمرده نشده‌اند؛ اصفهان با ۹ استان هم‌مرز و سمنان با ۸ استان هم‌مرز در صدر قرار دارند."
