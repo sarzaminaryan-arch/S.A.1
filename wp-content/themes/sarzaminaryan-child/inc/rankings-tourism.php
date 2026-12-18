@@ -53,8 +53,37 @@ function sa_rankings_tourism_key( $value ) {
 }
 
 /**
- * Build a safe internal city URL without relying on WordPress permalink helpers that
- * may be unstubbed in offline tests.
+ * Format a calendar year in Persian digits without thousands separators (e.g. 2017 → ۲۰۱۷).
+ *
+ * @since 2.50.19
+ * @param int|string $year Year value.
+ * @return string
+ */
+function sa_rankings_tourism_year( $year ) {
+	$raw = (string) abs( (int) $year );
+	if ( '0' === $raw ) {
+		return '';
+	}
+	return strtr(
+		$raw,
+		array(
+			'0' => '۰',
+			'1' => '۱',
+			'2' => '۲',
+			'3' => '۳',
+			'4' => '۴',
+			'5' => '۵',
+			'6' => '۶',
+			'7' => '۷',
+			'8' => '۸',
+			'9' => '۹',
+		)
+	);
+}
+
+/**
+ * Build a safe internal city URL, delegating to sa_rankings_entity_url() when available
+ * so registry slugs (e.g. `ardabil-city`) resolve directly to live permalinks (`/city/ardabil/`).
  *
  * @since 2.50.18
  * @param string $slug County slug.
@@ -65,11 +94,17 @@ function sa_rankings_tourism_city_url( $slug ) {
 	if ( '' === $clean ) {
 		return '';
 	}
+	if ( function_exists( 'sa_rankings_entity_url' ) && function_exists( 'get_posts' ) ) {
+		$resolved = (string) sa_rankings_entity_url( $clean, 'county' );
+		if ( '' !== $resolved ) {
+			return $resolved;
+		}
+	}
 	return rtrim( (string) home_url( '/' ), '/' ) . '/city/' . $clean . '/';
 }
 
 /**
- * Build a safe internal province URL.
+ * Build a safe internal province URL, preferring published permalinks via sa_rankings_entity_url().
  *
  * @since 2.50.18
  * @param string $slug Province slug.
@@ -79,6 +114,12 @@ function sa_rankings_tourism_province_url( $slug ) {
 	$clean = sa_rankings_tourism_key( (string) $slug );
 	if ( '' === $clean ) {
 		return '';
+	}
+	if ( function_exists( 'sa_rankings_entity_url' ) && function_exists( 'get_posts' ) ) {
+		$resolved = (string) sa_rankings_entity_url( $clean, 'province' );
+		if ( '' !== $resolved ) {
+			return $resolved;
+		}
 	}
 	return rtrim( (string) home_url( '/' ), '/' ) . '/province/' . $clean . '/';
 }
@@ -288,7 +329,7 @@ function sa_rankings_global_unesco_html( $base = '' ) {
 		if ( ! is_array( $gp ) ) {
 			continue;
 		}
-		$out .= '<li><a href="' . esc_url( sa_rankings_tourism_city_url( (string) ( $gp['county'] ?? '' ) ) ) . '">' . esc_html( (string) ( $gp['name_fa'] ?? '' ) ) . '</a> <span class="sa-p9-meta">' . esc_html( sa_rankings_number( (int) ( $gp['year'] ?? 0 ) ) ) . '</span></li>';
+		$out .= '<li><a href="' . esc_url( sa_rankings_tourism_city_url( (string) ( $gp['county'] ?? '' ) ) ) . '">' . esc_html( (string) ( $gp['name_fa'] ?? '' ) ) . '</a> <span class="sa-p9-meta">' . esc_html( sa_rankings_tourism_year( (int) ( $gp['year'] ?? 0 ) ) ) . '</span></li>';
 	}
 	$out .= '</ul></div>';
 
@@ -297,7 +338,7 @@ function sa_rankings_global_unesco_html( $base = '' ) {
 		if ( ! is_array( $cc ) ) {
 			continue;
 		}
-		$out .= '<li><a href="' . esc_url( sa_rankings_tourism_city_url( (string) ( $cc['county'] ?? '' ) ) ) . '">' . esc_html( (string) ( $cc['name_fa'] ?? '' ) ) . '</a> — ' . esc_html( (string) ( $cc['field_fa'] ?? '' ) ) . ' <span class="sa-p9-meta">' . esc_html( sa_rankings_number( (int) ( $cc['year'] ?? 0 ) ) ) . '</span></li>';
+		$out .= '<li><a href="' . esc_url( sa_rankings_tourism_city_url( (string) ( $cc['county'] ?? '' ) ) ) . '">' . esc_html( (string) ( $cc['name_fa'] ?? '' ) ) . '</a> — ' . esc_html( (string) ( $cc['field_fa'] ?? '' ) ) . ' <span class="sa-p9-meta">' . esc_html( sa_rankings_tourism_year( (int) ( $cc['year'] ?? 0 ) ) ) . '</span></li>';
 	}
 	$out .= '</ul></div>';
 
@@ -307,7 +348,7 @@ function sa_rankings_global_unesco_html( $base = '' ) {
 			continue;
 		}
 		$is_upg = ( 'upgrade' === (string) ( $bv['tier'] ?? '' ) );
-		$out   .= '<li><a href="' . esc_url( sa_rankings_tourism_city_url( (string) ( $bv['county'] ?? '' ) ) ) . '">' . esc_html( (string) ( $bv['name_fa'] ?? '' ) ) . '</a> <span class="sa-p9-meta">' . esc_html( sa_rankings_number( (int) ( $bv['year'] ?? 0 ) ) ) . '</span> ' . ( $is_upg ? '<span class="sa-p9-pill sa-p9-pill--muted">برنامهٔ ارتقا</span>' : '<span class="sa-p9-pill">نشان رسمی</span>' ) . '</li>';
+		$out   .= '<li><a href="' . esc_url( sa_rankings_tourism_city_url( (string) ( $bv['county'] ?? '' ) ) ) . '">' . esc_html( (string) ( $bv['name_fa'] ?? '' ) ) . '</a> <span class="sa-p9-meta">' . esc_html( sa_rankings_tourism_year( (int) ( $bv['year'] ?? 0 ) ) ) . '</span> ' . ( $is_upg ? '<span class="sa-p9-pill sa-p9-pill--muted">برنامهٔ ارتقا</span>' : '<span class="sa-p9-pill">نشان رسمی</span>' ) . '</li>';
 	}
 	$out .= '</ul><p class="sa-p9-note">بر اساس بیانیهٔ رسمی ۱۰ دسامبر ۲۰۲۶ سازمان جهانی گردشگری (بوئنوس‌آیرس)، «قلعه‌بالا» نشان رسمی Best Tourism Village و «موئیل» عضویت در برنامهٔ ارتقا (Upgrade Programme) را دریافت کردند.</p></div>';
 
@@ -657,15 +698,16 @@ function sa_rankings_destination_finder_html( $base = '' ) {
 
 			$out .= '<article class="sa-finder-card">';
 			$out .= '<div class="sa-finder-card__top">';
-			$out .= '<h3 class="sa-finder-card__title"><a href="' . esc_url( $city_base . $slug . '/' ) . '">' . esc_html( $name ) . '</a></h3>';
-			$out .= '<a class="sa-finder-card__prov" href="' . esc_url( $prov_base . $pslug . '/' ) . '">' . esc_html( $pname ) . '</a>';
+			$out .= '<h3 class="sa-finder-card__title"><a href="' . esc_url( sa_rankings_tourism_city_url( $slug ) ) . '">' . esc_html( $name ) . '</a></h3>';
+			$out .= '<a class="sa-finder-card__prov" href="' . esc_url( sa_rankings_tourism_province_url( $pslug ) ) . '">' . esc_html( $pname ) . '</a>';
 			$out .= '</div>';
 			$out .= '<div class="sa-finder-card__meta">';
 			if ( '' !== $cl_lbl ) {
 				$out .= '<span>' . esc_html( $cl_lbl ) . '</span>';
 			}
 			if ( null !== $dt_val ) {
-				$out .= '<span>' . esc_html( sa_rankings_number( $dt_val ) ) . ' کم تا تهران</span>';
+				$dist_text = ( 0 === $dt_val ) ? 'پایتخت' : ( sa_rankings_number( $dt_val ) . ' کم تا تهران' );
+				$out      .= '<span>' . esc_html( $dist_text ) . '</span>';
 			}
 			if ( ! empty( $se_lbls ) ) {
 				$out .= '<span>' . esc_html( implode( '، ', $se_lbls ) ) . '</span>';
@@ -694,8 +736,23 @@ function sa_rankings_destination_finder_html( $base = '' ) {
 		$out .= '<div class="sa-finder-more"><button type="button" class="sa-p9-btn sa-p9-btn--ghost" data-sa-finder-more hidden="hidden">نمایش ۲۴ مقصد بیشتر</button></div>';
 	}
 
+	$json_items = $items;
+	if ( function_exists( 'sa_rankings_entity_url' ) && function_exists( 'get_posts' ) ) {
+		foreach ( $json_items as $idx => $it ) {
+			if ( ! is_array( $it ) || empty( $it['s'] ) ) {
+				continue;
+			}
+			$s_raw    = (string) $it['s'];
+			$default  = $city_base . $s_raw . '/';
+			$resolved = (string) sa_rankings_entity_url( $s_raw, 'county' );
+			if ( '' !== $resolved && $resolved !== $default ) {
+				$json_items[ $idx ]['u'] = $resolved;
+			}
+		}
+	}
+
 	$json_flags = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP;
-	$json_body  = function_exists( 'wp_json_encode' ) ? wp_json_encode( $items, $json_flags ) : json_encode( $items, $json_flags );
+	$json_body  = function_exists( 'wp_json_encode' ) ? wp_json_encode( $json_items, $json_flags ) : json_encode( $json_items, $json_flags );
 	$out       .= '<script type="application/json" id="sa-finder-data">' . ( is_string( $json_body ) ? $json_body : '[]' ) . '</script>';
 	$out .= '<p class="sa-p9-source">فاصله‌ها بر پایهٔ فاصلهٔ مستقیم هوایی (Haversine) تا مرکز تهران است. برای ۳۸ شهرستان پرتقاضا، فصل‌های پیشنهادی از مدل تقاضای فصلی (score.py) و برای سایر شهرستان‌ها بر پایهٔ اقلیم استان تعیین شده است.</p>';
 	$out .= '</section>';

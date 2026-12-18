@@ -4167,3 +4167,107 @@ body.sa-2026 .sa-2026-prose .sa-rank-method__list li {
 .sa-rank-hub__card--globe { --sa-hub-accent: #0f766e; }
 .sa-rank-hub__card--finder { --sa-hub-accent: #0284c7; }
 .sa-rank-hub__card--season { --sa-hub-accent: #b45309; }
+
+/* v2.50.19 (Phase 12): pure-SVG SIS radar, Numbeo-style compare summary & /tarin-ha/ notable strip. */
+.sa-rank__cmp-summary {
+	margin: 1rem 0 0.75rem;
+	padding: 0.75rem 1rem;
+	background: #f0fdfa;
+	border-inline-start: 3px solid #0f766e;
+	border-radius: 0.5rem;
+	color: #134e4a;
+	font-size: 0.94rem;
+	line-height: 1.75;
+}
+.sa-rank-radar {
+	margin: 1.25rem auto 0.75rem;
+	padding: 0.9rem 1rem 0.75rem;
+	max-width: 28rem;
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 0.75rem;
+	text-align: center;
+}
+.sa-rank-radar__title {
+	font-weight: 700;
+	font-size: 0.95rem;
+	color: #0f172a;
+	margin-bottom: 0.4rem;
+}
+.sa-rank-radar__scale {
+	font-weight: 400;
+	font-size: 0.8rem;
+	color: #64748b;
+}
+.sa-rank-radar__svg {
+	display: block;
+	width: 100%;
+	max-width: 22.5rem;
+	height: auto;
+	margin: 0 auto;
+}
+.sa-rank-radar__label {
+	font-family: inherit;
+	font-weight: 600;
+}
+.sa-rank-radar__legend {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.65rem 1.1rem;
+	list-style: none;
+	margin: 0.35rem 0 0;
+	padding: 0;
+	font-size: 0.85rem;
+	color: #334155;
+}
+.sa-rank-radar__leg-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+}
+.sa-rank-radar__swatch {
+	width: 0.7rem;
+	height: 0.7rem;
+	border-radius: 9999px;
+	display: inline-block;
+}
+.sa-rank-notables {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.45rem 0.8rem;
+	margin: 0.9rem 0 0.5rem;
+	padding: 0.65rem 0.9rem;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 0.65rem;
+	font-size: 0.88rem;
+	color: #334155;
+}
+.sa-rank-notables__head {
+	font-weight: 700;
+	color: #0f172a;
+}
+.sa-rank-notables__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem 0.75rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.sa-rank-notables__field {
+	color: #64748b;
+	font-size: 0.82rem;
+}
+.sa-rank-notables__more {
+	margin-inline-start: auto;
+	color: #0f766e;
+	font-weight: 600;
+	text-decoration: none;
+}
+.sa-rank-notables__more:hover,
+.sa-rank-notables__more:focus-visible {
+	text-decoration: underline;
+}

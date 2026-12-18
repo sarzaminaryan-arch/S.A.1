@@ -42,7 +42,7 @@ from pathlib import Path
 from typing import Any
 
 from ..registry import PROVINCE_COUNT, GeoRegistry
-from .build_phase8 import EXTRA_COUNTY_COORDS, TEHRAN_CENTER_COORDS
+from .build_phase8 import TEHRAN_CENTER_COORDS, _load_county_coords
 from .export_php import _php_escape, _php_scalar
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -53,7 +53,6 @@ THEME_DIR = REPO_ROOT / "wp-content" / "themes" / "sarzaminaryan-child"
 THEME_DATA = THEME_DIR / "data"
 REGION_FACTS_PHP = THEME_DATA / "region-facts.php"
 ATTRACTIONS_PHP = THEME_DATA / "attractions.php"
-COUNTY_SHAPES_JS = THEME_DIR / "assets" / "js" / "iran-counties-map.js"
 EVOLUTION_META_JSON = DATA_OUT_DIR / "evolution_meta.json"
 SEASON_SCORE_PY = REPO_ROOT / "tools" / "season-priority" / "score.py"
 
@@ -915,19 +914,6 @@ def _load_province_climates() -> dict[str, tuple[str, str]]:
         if label in CLIMATE_MAP:
             out[slug] = (CLIMATE_MAP[label], label)
     return out
-
-
-def _load_county_coords() -> dict[str, tuple[float, float]]:
-    text = COUNTY_SHAPES_JS.read_text(encoding="utf-8")
-    coords: dict[str, tuple[float, float]] = {}
-    for m in re.finditer(
-        r'"([a-z0-9-]+)"\s*:\s*\{[^{}]*"lat"\s*:\s*(-?\d+(?:\.\d+)?)[^{}]*"lng"\s*:\s*(-?\d+(?:\.\d+)?)',
-        text,
-    ):
-        coords[m.group(1)] = (float(m.group(2)), float(m.group(3)))
-    coords.update(EXTRA_COUNTY_COORDS)
-    coords["tehran-city"] = TEHRAN_CENTER_COORDS
-    return coords
 
 
 def _load_attraction_counts(reg: GeoRegistry) -> dict[str, int]:

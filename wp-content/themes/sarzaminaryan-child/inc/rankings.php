@@ -3584,6 +3584,24 @@ function sa_rankings_gadget_html( $args = array() ) {
 	$out .= sa_rankings_tiles_html( $level, $slug, $row );
 	$out .= sa_rankings_detail_html( $level, $slug, $row );
 
+	// v2.50.19 (Phase 12): pure-SVG 6-cluster SIS radar + notable people strip from /tarin-ha/.
+	$place_name = isset( $row['name'] ) ? (string) $row['name'] : '';
+	if ( '' !== $place_name ) {
+		$out .= sa_rankings_sis_radar_svg(
+			$level,
+			array(
+				array(
+					'slug'  => $slug,
+					'label' => $place_name,
+				),
+			),
+			array(
+				'title' => sprintf( 'پروفایل شش‌خوشه‌ای SIS — %s', $place_name ),
+			)
+		);
+		$out .= sa_rankings_notable_people_html( $level, $place_name );
+	}
+
 	if ( ! empty( $row['note'] ) ) {
 		$out .= '<p class="sa-rank__note">' . esc_html( (string) $row['note'] ) . '</p>';
 	}
@@ -4488,7 +4506,10 @@ function sa_rankings_compare_table_html( array $slugs, $direction = 'auto' ) {
 	}
 	$out .= '</tr></thead><tbody>';
 
-	$wins = array_fill( 0, count( $columns ), 0 );
+	$wins         = array_fill( 0, count( $columns ), 0 );
+	$norm_wins    = array_fill( 0, count( $columns ), 0 );
+	$norm_total   = 0;
+	$rank_gaps    = array();
 	foreach ( sa_rankings_indicators() as $key => $def ) {
 		// v2.50.4: county comparisons only use indicators that exist at county level.
 		if ( ! empty( $def['levels'] ) && ! in_array( 'county', $def['levels'], true ) ) {
@@ -4497,12 +4518,29 @@ function sa_rankings_compare_table_html( array $slugs, $direction = 'auto' ) {
 		$row_dir = ( 'auto' === $direction ) ? sa_rankings_indicator_direction( $key ) : $direction;
 		$cells   = array();
 		$best    = PHP_INT_MAX;
+		$worst   = 0;
+		$present = 0;
 		foreach ( $columns as $i => $column ) {
 			$rank         = $column['row'] ? sa_rankings_rank( 'county', $column['slug'], $key, $row_dir ) : null;
 			$cells[ $i ]  = $rank;
-			if ( $rank && (int) $rank['rank'] < $best ) {
-				$best = (int) $rank['rank'];
+			if ( $rank ) {
+				++$present;
+				if ( (int) $rank['rank'] < $best ) {
+					$best = (int) $rank['rank'];
+				}
+				if ( (int) $rank['rank'] > $worst ) {
+					$worst = (int) $rank['rank'];
+				}
 			}
+		}
+
+		$is_neutral = function_exists( 'sa_rankings_indicator_hides_stars' ) && sa_rankings_indicator_hides_stars( $key );
+		if ( ! $is_neutral && $present >= 2 && $worst > $best ) {
+			++$norm_total;
+			$rank_gaps[] = array(
+				'label' => (string) $def['label'],
+				'gap'   => $worst - $best,
+			);
 		}
 
 		$dir_hint = ( 'auto' === $direction && 'asc' === $row_dir ) ? '<span class="sa-rank__cmp-dir"> (کمتر = بهتر)</span>' : '';
@@ -4515,6 +4553,9 @@ function sa_rankings_compare_table_html( array $slugs, $direction = 'auto' ) {
 			$is_top = ( $best < PHP_INT_MAX && (int) $rank['rank'] === $best );
 			if ( $is_top ) {
 				++$wins[ $i ];
+				if ( ! $is_neutral && $present >= 2 && $worst > $best ) {
+					++$norm_wins[ $i ];
+				}
 			}
 			$out .= '<td' . ( $is_top ? ' class="is-top"' : '' ) . ' data-label="' . esc_attr( $columns[ $i ]['name'] ) . '">'
 				. '<strong class="sa-rank__cmp-value">' . esc_html( sa_rankings_value_label( $key, $rank['value'] ) ) . '</strong>'
@@ -4532,6 +4573,56 @@ function sa_rankings_compare_table_html( array $slugs, $direction = 'auto' ) {
 		$out .= '<td' . ( $count > 0 && $count === $most ? ' class="is-top"' : '' ) . ' data-label="' . esc_attr( $columns[ $i ]['name'] ) . '">' . esc_html( sa_rankings_number( $count ) ) . '</td>';
 	}
 	$out .= '</tr></tfoot></table></div>';
+
+	// v2.50.19 (Phase 12): Numbeo-style auto summary + overlaid 6-cluster SIS radar SVG.
+	$summary_parts = array();
+	if ( $norm_total > 0 ) {
+		foreach ( $columns as $i => $column ) {
+			if ( $column['row'] ) {
+				$summary_parts[] = sprintf( '%s در %s شاخص', $column['name'], sa_rankings_number( $norm_wins[ $i ] ) );
+			}
+		}
+		if ( count( $summary_parts ) >= 2 ) {
+			$lead_line = sprintf(
+				'خلاصهٔ مقایسه (از %s شاخص غیرتساوی و غیرجغرافیایی): %s رتبهٔ بالاتری دارند.',
+				sa_rankings_number( $norm_total ),
+				implode( ' و ', $summary_parts )
+			);
+			usort(
+				$rank_gaps,
+				static function ( $a, $b ) {
+					return $b['gap'] <=> $a['gap'];
+				}
+			);
+			$top_gaps = array();
+			foreach ( array_slice( $rank_gaps, 0, 2 ) as $g_item ) {
+				$top_gaps[] = $g_item['label'];
+			}
+			if ( $top_gaps ) {
+				$lead_line .= ' بیشترین فاصلهٔ رتبه در «' . implode( '» و «', $top_gaps ) . '» دیده می‌شود.';
+			}
+			$out .= '<p class="sa-rank__cmp-summary">' . esc_html( $lead_line ) . '</p>';
+		}
+	}
+
+	$radar_series = array();
+	foreach ( $columns as $column ) {
+		if ( $column['row'] ) {
+			$radar_series[] = array(
+				'slug'  => $column['slug'],
+				'label' => $column['name'],
+			);
+		}
+	}
+	if ( count( $radar_series ) >= 2 ) {
+		$out .= sa_rankings_sis_radar_svg(
+			'county',
+			$radar_series,
+			array(
+				'title' => 'مقایسهٔ بصری شش خوشهٔ SIS',
+			)
+		);
+	}
 
 	$note = 'خانهٔ زرد: رتبهٔ بالاتر (نزدیک‌تر به ۱) در آن شاخص. ';
 	if ( 'auto' === $direction ) {
@@ -4557,6 +4648,219 @@ function sa_rankings_compare_table_html( array $slugs, $direction = 'auto' ) {
 			)
 		) . '</p>';
 	}
+
+	return $out;
+}
+
+/**
+ * Pure-SVG 6-cluster SIS radar chart for one place (gadget) or 2–3 overlaid places (compare).
+ *
+ * Uses explicit closing tags on every SVG primitive so sa_rank_tag_balance() passes offline,
+ * and requires zero external libraries or JavaScript.
+ *
+ * @since 2.50.19
+ * @param string $level  `province` or `county`.
+ * @param array  $series List of `array( 'slug' => string, 'label' => string )` (max 3).
+ * @param array  $args   Optional `title`.
+ * @return string
+ */
+function sa_rankings_sis_radar_svg( $level, array $series, $args = array() ) {
+	$meta = sa_rankings_sis_meta();
+	if ( empty( $meta['clusters'] ) || ! is_array( $meta['clusters'] ) ) {
+		return '';
+	}
+	$data = sa_rankings_data();
+	$cmap = ( isset( $data['sis_clusters'][ $level ] ) && is_array( $data['sis_clusters'][ $level ] ) )
+		? $data['sis_clusters'][ $level ]
+		: array();
+	if ( ! $cmap ) {
+		return '';
+	}
+
+	$clusters = array();
+	foreach ( $meta['clusters'] as $cdef ) {
+		if ( is_array( $cdef ) && ! empty( $cdef['key'] ) ) {
+			$clusters[] = array(
+				'key'   => (string) $cdef['key'],
+				'short' => (string) ( $cdef['short'] ?? $cdef['label'] ?? $cdef['key'] ),
+			);
+		}
+	}
+	$n = count( $clusters );
+	if ( $n < 3 ) {
+		return '';
+	}
+
+	$valid_series = array();
+	foreach ( array_slice( $series, 0, 3 ) as $item ) {
+		if ( ! is_array( $item ) || empty( $item['slug'] ) ) {
+			continue;
+		}
+		$slug = (string) $item['slug'];
+		if ( empty( $cmap[ $slug ] ) || ! is_array( $cmap[ $slug ] ) ) {
+			continue;
+		}
+		$scores  = array();
+		$has_any = false;
+		foreach ( $clusters as $c ) {
+			$val = isset( $cmap[ $slug ][ $c['key'] ] ) && is_numeric( $cmap[ $slug ][ $c['key'] ] )
+				? max( 0.0, min( 100.0, (float) $cmap[ $slug ][ $c['key'] ] ) )
+				: 0.0;
+			if ( isset( $cmap[ $slug ][ $c['key'] ] ) && is_numeric( $cmap[ $slug ][ $c['key'] ] ) ) {
+				$has_any = true;
+			}
+			$scores[] = $val;
+		}
+		if ( $has_any ) {
+			$valid_series[] = array(
+				'label'  => (string) ( $item['label'] ?? $slug ),
+				'scores' => $scores,
+			);
+		}
+	}
+	if ( ! $valid_series ) {
+		return '';
+	}
+
+	$palette = array(
+		array( 'stroke' => '#0f766e', 'fill' => 'rgba(15, 118, 110, 0.22)' ),
+		array( 'stroke' => '#b45309', 'fill' => 'rgba(180, 83, 9, 0.18)' ),
+		array( 'stroke' => '#1d4ed8', 'fill' => 'rgba(29, 78, 216, 0.16)' ),
+	);
+
+	$cx = 180.0;
+	$cy = 148.0;
+	$r  = 96.0;
+
+	$svg = '<svg class="sa-rank-radar__svg" viewBox="0 0 360 296" role="img" aria-label="' . esc_attr( 'نمودار رادار شش خوشهٔ SIS: ' . implode( '، ', array_column( $valid_series, 'label' ) ) ) . '" xmlns="http://www.w3.org/2000/svg">';
+
+	// Concentric reference rings (25 / 50 / 75 / 100).
+	foreach ( array( 25, 50, 75, 100 ) as $ring ) {
+		$pts = array();
+		$rr  = $r * ( $ring / 100.0 );
+		for ( $i = 0; $i < $n; $i++ ) {
+			$ang   = ( 2.0 * M_PI * $i / $n ) - ( M_PI / 2.0 );
+			$pts[] = sprintf( '%.1f,%.1f', $cx + ( $rr * cos( $ang ) ), $cy + ( $rr * sin( $ang ) ) );
+		}
+		$dash = ( 50 === $ring ) ? ' stroke-dasharray="3 3"' : '';
+		$svg .= '<polygon class="sa-rank-radar__ring" points="' . esc_attr( implode( ' ', $pts ) ) . '" fill="none" stroke="#cbd5e1" stroke-width="1"' . $dash . '></polygon>';
+	}
+
+	// Spokes and axis labels.
+	for ( $i = 0; $i < $n; $i++ ) {
+		$ang    = ( 2.0 * M_PI * $i / $n ) - ( M_PI / 2.0 );
+		$x2     = $cx + ( $r * cos( $ang ) );
+		$y2     = $cy + ( $r * sin( $ang ) );
+		$lx     = $cx + ( ( $r + 24.0 ) * cos( $ang ) );
+		$ly     = $cy + ( ( $r + 20.0 ) * sin( $ang ) ) + 4.0;
+		$anchor = 'middle';
+		if ( cos( $ang ) > 0.25 ) {
+			$anchor = 'start';
+		} elseif ( cos( $ang ) < -0.25 ) {
+			$anchor = 'end';
+		}
+		$svg .= '<line x1="' . esc_attr( sprintf( '%.1f', $cx ) ) . '" y1="' . esc_attr( sprintf( '%.1f', $cy ) ) . '" x2="' . esc_attr( sprintf( '%.1f', $x2 ) ) . '" y2="' . esc_attr( sprintf( '%.1f', $y2 ) ) . '" stroke="#e2e8f0" stroke-width="1"></line>';
+		$svg .= '<text class="sa-rank-radar__label" x="' . esc_attr( sprintf( '%.1f', $lx ) ) . '" y="' . esc_attr( sprintf( '%.1f', $ly ) ) . '" text-anchor="' . esc_attr( $anchor ) . '" fill="#334155" font-size="11">' . esc_html( $clusters[ $i ]['short'] ) . '</text>';
+	}
+
+	// Data polygons.
+	foreach ( $valid_series as $idx => $s ) {
+		$col = $palette[ $idx % count( $palette ) ];
+		$pts = array();
+		for ( $i = 0; $i < $n; $i++ ) {
+			$ang   = ( 2.0 * M_PI * $i / $n ) - ( M_PI / 2.0 );
+			$rr    = $r * ( $s['scores'][ $i ] / 100.0 );
+			$pts[] = sprintf( '%.1f,%.1f', $cx + ( $rr * cos( $ang ) ), $cy + ( $rr * sin( $ang ) ) );
+		}
+		$svg .= '<polygon points="' . esc_attr( implode( ' ', $pts ) ) . '" fill="' . esc_attr( $col['fill'] ) . '" stroke="' . esc_attr( $col['stroke'] ) . '" stroke-width="2"></polygon>';
+		for ( $i = 0; $i < $n; $i++ ) {
+			$ang  = ( 2.0 * M_PI * $i / $n ) - ( M_PI / 2.0 );
+			$rr   = $r * ( $s['scores'][ $i ] / 100.0 );
+			$px   = $cx + ( $rr * cos( $ang ) );
+			$py   = $cy + ( $rr * sin( $ang ) );
+			$svg .= '<circle cx="' . esc_attr( sprintf( '%.1f', $px ) ) . '" cy="' . esc_attr( sprintf( '%.1f', $py ) ) . '" r="3" fill="' . esc_attr( $col['stroke'] ) . '"></circle>';
+		}
+	}
+	$svg .= '</svg>';
+
+	$title  = ( is_array( $args ) && ! empty( $args['title'] ) ) ? (string) $args['title'] : 'پروفایل شش‌خوشه‌ای SIS';
+	$legend = '';
+	foreach ( $valid_series as $idx => $s ) {
+		$col     = $palette[ $idx % count( $palette ) ];
+		$legend .= '<li class="sa-rank-radar__leg-item"><span class="sa-rank-radar__swatch" style="background:' . esc_attr( $col['stroke'] ) . '"></span>' . esc_html( $s['label'] ) . '</li>';
+	}
+
+	$out  = '<figure class="sa-rank-radar">';
+	$out .= '<figcaption class="sa-rank-radar__title">' . esc_html( $title ) . ' <span class="sa-rank-radar__scale">(امتیاز ۰ تا ۱۰۰؛ خط‌چین = ۵۰)</span></figcaption>';
+	$out .= $svg;
+	$out .= '<ul class="sa-rank-radar__legend">' . $legend . '</ul>';
+	$out .= '</figure>';
+
+	return $out;
+}
+
+/**
+ * Compact strip linking up to 3 notable figures of a province/county to /tarin-ha/.
+ *
+ * Intentionally emits no extra /province/ anchor so county-page relation contracts stay intact.
+ *
+ * @since 2.50.19
+ * @param string $level   `province` or `county`.
+ * @param string $name_fa Persian province or county name.
+ * @return string
+ */
+function sa_rankings_notable_people_html( $level, $name_fa ) {
+	if ( ! function_exists( 'sa_tarin_ha_people' ) ) {
+		return '';
+	}
+	$target = trim( (string) $name_fa );
+	if ( '' === $target ) {
+		return '';
+	}
+	$people = sa_tarin_ha_people();
+	if ( ! is_array( $people ) || ! $people ) {
+		return '';
+	}
+
+	$matches = array();
+	foreach ( $people as $person ) {
+		if ( ! is_array( $person ) || empty( $person['name'] ) ) {
+			continue;
+		}
+		if ( 'province' === $level ) {
+			if ( trim( (string) ( $person['province'] ?? '' ) ) === $target ) {
+				$matches[] = $person;
+			}
+		} else {
+			$county = trim( (string) ( $person['county'] ?? '' ) );
+			$city   = trim( (string) ( $person['city'] ?? '' ) );
+			if ( $county === $target || $city === $target ) {
+				$matches[] = $person;
+			}
+		}
+		if ( count( $matches ) >= 3 ) {
+			break;
+		}
+	}
+	if ( ! $matches ) {
+		return '';
+	}
+
+	$tarin_url = rtrim( (string) home_url( '/' ), '/' ) . '/tarin-ha/';
+	$items     = '';
+	foreach ( $matches as $person ) {
+		$field  = trim( (string) ( $person['field'] ?? '' ) );
+		$items .= '<li class="sa-rank-notables__item"><strong>' . esc_html( (string) $person['name'] ) . '</strong>'
+			. ( '' !== $field ? ' <span class="sa-rank-notables__field">(' . esc_html( $field ) . ')</span>' : '' )
+			. '</li>';
+	}
+
+	$heading = ( 'province' === $level ) ? 'چهره‌های نامدار استان' : 'چهره‌های نامدار شهرستان';
+	$out     = '<aside class="sa-rank-notables" aria-label="' . esc_attr( $heading ) . '">';
+	$out    .= '<span class="sa-rank-notables__head">' . esc_html( $heading ) . ':</span>';
+	$out    .= '<ul class="sa-rank-notables__list">' . $items . '</ul>';
+	$out    .= '<a class="sa-rank-notables__more" href="' . esc_url( $tarin_url ) . '">مشاهدهٔ همه در «ترین‌ها»</a>';
+	$out    .= '</aside>';
 
 	return $out;
 }
@@ -5248,7 +5552,7 @@ function sa_rankings_methodology_page_html() {
 	$out .= '<section id="method-confidence" class="sa-rank sa-rank-method__sec">';
 	$out .= '<h2>۵. درجه‌های اطمینان داده</h2>';
 	$out .= '<div class="sa-rank-method__conf-grid">';
-	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--a"><strong>درجهٔ A — رسمی مستقیم</strong><p>استخراج‌شده یا محاسبه‌شدهٔ مستقیم از جداول و چکیدهٔ نتایج رسمی مرکز آمار ایران یا مختصات/مرزهای مرجع ملی با تطبیق عددی کامل. همهٔ ۳۱ شاخص پایه در این رده قرار دارند.</p></div>';
+	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--a"><strong>درجهٔ A — رسمی مستقیم</strong><p>استخراج‌شده یا محاسبه‌شدهٔ مستقیم از جداول و چکیدهٔ نتایج رسمی مرکز آمار ایران، فهرست‌های رسمی یونسکو و UN Tourism، یا مختصات/مرزهای مرجع ملی با تطبیق عددی کامل. همهٔ ۳۵ شاخص پایه در این رده قرار دارند.</p></div>';
 	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--b"><strong>درجهٔ B — ترکیبی معتبر</strong><p>حاصل ترکیب شاخص‌های رسمی معتبر با وزن‌های اعلام‌شده و فرمول شفاف (مانند شاخص ترکیبی <code class="sa-rank-code" dir="ltr">SIS v1</code>) یا هم‌ترازی مستند دو منبع معتبر.</p></div>';
 	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--c"><strong>درجهٔ C — برآوردی (≈ تقریبی)</strong><p>دادهٔ تقریبی یا دارای پوشش محدود؛ در رابط کاربری همواره با برچسب آشکار «≈ تقریبی» کنار مقدار و امتیاز نمایش داده می‌شود.</p></div>';
 	$out .= '</div></section>';
@@ -5260,6 +5564,8 @@ function sa_rankings_methodology_page_html() {
 	$out .= '<li><strong>طرح آمارگیری نیروی کار (' . esc_html( $lfs_period ) . '):</strong> مرکز آمار ایران — چکیدهٔ نتایج نرخ بیکاری ۳۱ استان (منتشرشده ۱۴۰۴/۰۷/۱۶؛ رقم کشوری ۷٫۴٪ با فاصلهٔ اطمینان ۷٫۰ تا ۷٫۷٪).</li>';
 	$out .= '<li><strong>تعداد و بُعد خانوار ۱۳۹۵:</strong> مرکز آمار ایران — تعداد کل خانوار ۳۱ استان (مجموع دقیق کشوری: ۲۴٬۱۹۶٬۰۳۵ خانوار؛ راستی‌آزمایی و قفل‌شده با سالنامه‌های رسمی استانی از جمله تهران ۴٬۲۸۸٬۵۶۳ خانوار) و بُعد خانوار حاصل از نسبت کل جمعیت به کل خانوار (میانگین کشوری ۳٫۳۰ نفر).</li>';
 	$out .= '<li><strong>مرزهای نقشهٔ استان‌ها و شهرستان‌ها و مختصات:</strong> استان‌ها: © مشارکت‌کنندگان OpenStreetMap (<code class="sa-rank-code" dir="ltr">ODbL</code>). مرز ۴۷۸ شهرستان و مختصات مرکز شهرها: <code class="sa-rank-code" dir="ltr">Msameim181/iran-map-core</code> (<code class="sa-rank-code" dir="ltr">MIT</code> © Sima Mojtahedi)، © OpenStreetMap (<code class="sa-rank-code" dir="ltr">ODbL</code>) و <code class="sa-rank-code" dir="ltr">GeoNames</code> (<code class="sa-rank-code" dir="ltr">CC BY 4.0</code>). فواصل هوایی با فرمول هاورساین (شعاع ۶٬۳۷۱٫۰۰۸۸ کیلومتر) در پایتون محاسبه شده‌اند و مسافت جاده‌ای نیستند.</li>';
+	$out .= '<li><strong>افتخارات جهانی یونسکو و UN Tourism (۲۰۲۶):</strong> مرکز میراث جهانی یونسکو پس از اجلاس چهل‌وهشتم (بوسان، ژوئیهٔ ۲۰۲۶؛ ۱٬۲۷۳ اثر جهانی، ایران با ۳۰ پرونده — ۲۲ تک‌استانی و ۸ چنداستانی/سریالی)، دفتر منطقه‌ای یونسکو در تهران و پورتال تنوع زیستی (۳ ژئوپارک جهانی، ۶ شهر خلاق شامل کاشان ۲۰۲۵، ۱۴ ذخیره‌گاه زیست‌کره شامل دالانکوه–قمیشلو ۲۰۲۶)، و بیانیهٔ رسمی ۱۰ دسامبر ۲۰۲۶ سازمان جهانی گردشگری (۶ روستای دارای نشان رسمی شامل قلعه‌بالا + ۱ عضو برنامهٔ ارتقا: موئیل).</li>';
+	$out .= '<li><strong>تقاضای فصلی سفر (درجهٔ B):</strong> امتیازدهی ترکیبی شفاف روی ۳۸ شهرستان بر پایهٔ ۴۰ شهر برتر نوروز ۱۴۰۴ (ستاد اجرایی خدمات سفر) و ۱۰ استان نخست سفر با اقامت شبانه (طرح ملی آمارگیری گردشگری مرکز آمار ایران)، با افشای صریح سهم بالای سفرهای «دیدار اقوام و آشنایان» (۵۲٪ در تابستان ۱۴۰۴ و ۵۹٪ در بهار ۱۴۰۳).</li>';
 	$out .= '<li><strong>خروجی آزاد CSV:</strong> هر شاخص و هر سطح (استان یا شهرستان) دکمهٔ مستقیم «دانلود CSV» با کدگذاری <code class="sa-rank-code" dir="ltr">UTF-8</code> (همراه با BOM برای نمایش درست فارسی در اکسل) دارد و هیچ عددی به‌صورت دستی درون صفحه وارد نشده است.</li>';
 	$out .= '</ul></section>';
 
@@ -5709,7 +6015,7 @@ function sa_rankings_dataset_schema() {
 		'@type'               => 'Dataset',
 		'identifier'          => $url . '#dataset',
 		'name'                => 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران',
-		'description'         => 'مجموعه‌دادهٔ رسمی ۳۱ استان و ۴۲۹ شهرستان ایران شامل ۳۲ شاخص: ۱۴ شاخص سرشماری ۱۳۹۵ (جمعیت، ساختار سنی، فعالیت اقتصادی و سواد)، ۱۱ شاخص تکمیلی و خانوار (مساحت، تراکم، سهم جمعیت، رشد سالانه ۱۳۹۰–۱۳۹۵ با هم‌ترازی مرز طبس، تعداد شهرستان ۱۳۹۵، تعداد و بُعد خانوار ۱۳۹۵ با جمع دقیق ۲۴٬۱۹۶٬۰۳۵ خانوار، جمعیت در سن کار، شاخص سالمندی، بیکاری تحصیلات عالی و باسوادی زنان)، ۵ شاخص بومی جغرافیایی (فاصلهٔ هوایی تا تهران و مرکز استان، عرض و طول جغرافیایی، تعداد استان‌های هم‌مرز)، شاخص ترکیبی سرزمین (SIS نسخهٔ ۱ با ۶ خوشه و وزن‌های اعلام‌شده) همراه با گروه‌های همتای جمعیتی و تغییر رتبه ۱۳۹۰ تا ۱۳۹۵، و نرخ بیکاری ۳۱ استان از طرح آمارگیری نیروی کار تابستان ۱۴۰۴ مرکز آمار ایران.',
+		'description'         => 'مجموعه‌دادهٔ رسمی ۳۱ استان و ۴۲۹ شهرستان ایران شامل ۳۶ شاخص: ۱۴ شاخص سرشماری ۱۳۹۵ (جمعیت، ساختار سنی، فعالیت اقتصادی و سواد)، ۱۱ شاخص تکمیلی و خانوار (مساحت، تراکم، سهم جمعیت، رشد سالانه ۱۳۹۰–۱۳۹۵ با هم‌ترازی مرز طبس، تعداد شهرستان ۱۳۹۵، تعداد و بُعد خانوار ۱۳۹۵ با جمع دقیق ۲۴٬۱۹۶٬۰۳۵ خانوار، جمعیت در سن کار، شاخص سالمندی، بیکاری تحصیلات عالی و باسوادی زنان)، ۵ شاخص بومی جغرافیایی (فاصلهٔ هوایی تا تهران و مرکز استان، عرض و طول جغرافیایی، تعداد استان‌های هم‌مرز)، ۴ شاخص افتخارات جهانی و گردشگری ۲۰۲۶ (پرونده‌های میراث جهانی کل و تک‌استانی، ذخیره‌گاه‌های زیست‌کره و مجموع عناوین جهانی یونسکو و UN Tourism)، شاخص ترکیبی سرزمین (SIS نسخهٔ ۱ با ۶ خوشه و وزن‌های اعلام‌شده) همراه با گروه‌های همتای جمعیتی و تغییر رتبه ۱۳۹۰ تا ۱۳۹۵، و نرخ بیکاری ۳۱ استان از طرح آمارگیری نیروی کار تابستان ۱۴۰۴ مرکز آمار ایران.',
 		'url'                 => $url,
 		'version'             => $version,
 		'dateModified'        => $updated_date,

@@ -1542,7 +1542,7 @@
 					var top = el( 'div', 'sa-finder-card__top' );
 					var h3 = el( 'h3', 'sa-finder-card__title' );
 					var a = el( 'a', '', it.n );
-					a.setAttribute( 'href', cityBase + encodeURIComponent( it.s ) + '/' );
+					a.setAttribute( 'href', it.u ? String( it.u ) : ( cityBase + encodeURIComponent( it.s ) + '/' ) );
 					h3.appendChild( a );
 					top.appendChild( h3 );
 					var pa = el( 'a', 'sa-finder-card__prov', it.pn );
@@ -1555,7 +1555,7 @@
 						meta.appendChild( el( 'span', '', clMap[ it.cl ] ) );
 					}
 					if ( it.dt !== null && it.dt !== undefined ) {
-						meta.appendChild( el( 'span', '', toFaNum( it.dt ) + ' کم تا تهران' ) );
+						meta.appendChild( el( 'span', '', 0 === Number( it.dt ) ? 'پایتخت' : ( toFaNum( it.dt ) + ' کم تا تهران' ) ) );
 					}
 					if ( it.se ) {
 						var sLbls = String( it.se ).split( ',' ).map( function ( k ) { return seMap[ k ] || ''; } ).filter( Boolean );
