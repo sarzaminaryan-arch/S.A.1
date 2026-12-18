@@ -759,3 +759,123 @@ function sa_rankings_destination_finder_html( $base = '' ) {
 
 	return $out;
 }
+
+/**
+ * Load deterministic v2 Phase 12 quiz items from `data/rankings-quiz.php`.
+ *
+ * @since 2.50.20
+ * @return array
+ */
+function sa_rankings_quiz_data() {
+	static $cache = null;
+	if ( is_array( $cache ) ) {
+		return $cache;
+	}
+	$path = dirname( __DIR__ ) . '/data/rankings-quiz.php';
+	if ( ! is_readable( $path ) ) {
+		$cache = array();
+		return $cache;
+	}
+	$loaded = require $path;
+	$cache  = ( is_array( $loaded ) && ! empty( $loaded['items'] ) && is_array( $loaded['items'] ) ) ? $loaded : array();
+	return $cache;
+}
+
+/**
+ * Render the single-question interactive Iran-knowledge quiz widget on `/rankings/`.
+ *
+ * Ships the question of the day via SSR with a zero-JS `<details>` reveal fallback,
+ * then progressively enhances with a 4-option client loop in `rankings.js`.
+ *
+ * @since 2.50.20
+ * @return string
+ */
+function sa_rankings_quiz_html() {
+	$data = sa_rankings_quiz_data();
+	if ( empty( $data['items'] ) || ! is_array( $data['items'] ) ) {
+		return '';
+	}
+	$items = array_values( $data['items'] );
+	$total = count( $items );
+	if ( $total < 1 ) {
+		return '';
+	}
+
+	$start_idx = abs( (int) gmdate( 'z' ) ) % $total;
+	$first     = $items[ $start_idx ];
+	$ans_idx   = isset( $first['answer_idx'] ) ? (int) $first['answer_idx'] : 0;
+	$opts      = ( isset( $first['options'] ) && is_array( $first['options'] ) ) ? array_values( $first['options'] ) : array();
+	$ans_text  = isset( $opts[ $ans_idx ] ) ? (string) $opts[ $ans_idx ] : '';
+	$total_fa  = sa_rankings_tourism_year( $total );
+	$cat       = isset( $first['cat'] ) ? (string) $first['cat'] : 'ایران‌شناسی';
+	$prompt    = isset( $first['prompt'] ) ? (string) $first['prompt'] : '';
+	$explain   = isset( $first['explain'] ) ? (string) $first['explain'] : '';
+	$source    = isset( $first['source'] ) ? (string) $first['source'] : '';
+	$link      = isset( $first['link'] ) ? (string) $first['link'] : '/rankings/';
+
+	$out  = '<section id="sa-rank-quiz" class="sa-rank sa-quiz" aria-labelledby="sa-rank-quiz-title" data-sa-quiz-start="' . esc_attr( (string) $start_idx ) . '">';
+	$out .= '<div class="sa-quiz__head">';
+	$out .= '<div>';
+	$out .= '<span class="sa-rank__kicker">آزمونک کوتاه · ' . esc_html( $total_fa ) . ' سؤال رسمی و مستند</span>';
+	$out .= '<h2 id="sa-rank-quiz-title" class="sa-rank__title">ایران را چقدر می‌شناسید؟</h2>';
+	$out .= '<p class="sa-rank__lead">هر سؤال مستقیم از داده‌های رسمی همین سامانه (سرشماری ۱۳۹۵، جغرافیا و یونسکو ۲۰۲۶) و کارت‌های تأییدشده ساخته شده است.</p>';
+	$out .= '</div>';
+	$out .= '<div class="sa-quiz__meta" aria-live="polite">';
+	$out .= '<span class="sa-quiz__progress" data-sa-quiz-progress>سؤال ۱ از ' . esc_html( $total_fa ) . '</span>';
+	$out .= '<span class="sa-quiz__score" data-sa-quiz-score>امتیاز: ۰ از ۰</span>';
+	$out .= '</div>';
+	$out .= '</div>';
+
+	$out .= '<div class="sa-quiz__card">';
+	$out .= '<span class="sa-quiz__cat" data-sa-quiz-cat>' . esc_html( $cat ) . '</span>';
+	$out .= '<p class="sa-quiz__prompt" data-sa-quiz-prompt>' . esc_html( $prompt ) . '</p>';
+	$out .= '<div class="sa-quiz__options" role="group" aria-label="گزینه‌های پاسخ" data-sa-quiz-options>';
+	foreach ( $opts as $opt_i => $opt_label ) {
+		$out .= '<button type="button" class="sa-quiz__opt" data-sa-quiz-opt="' . esc_attr( (string) $opt_i ) . '">'
+			. '<span class="sa-quiz__opt-num">' . esc_html( sa_rankings_tourism_year( $opt_i + 1 ) ) . '</span>'
+			. '<span class="sa-quiz__opt-txt">' . esc_html( (string) $opt_label ) . '</span>'
+			. '</button>';
+	}
+	$out .= '</div>';
+
+	$out .= '<div class="sa-quiz__feedback" data-sa-quiz-feedback aria-live="polite" hidden>';
+	$out .= '<p class="sa-quiz__verdict" data-sa-quiz-verdict></p>';
+	$out .= '<p class="sa-quiz__explain" data-sa-quiz-explain></p>';
+	$out .= '<p class="sa-quiz__source" data-sa-quiz-source></p>';
+	$out .= '<div class="sa-quiz__actions">';
+	$out .= '<a class="sa-quiz__link" data-sa-quiz-link href="' . esc_url( $link ) . '">مشاهده در جدول رسمی</a>';
+	$out .= '<button type="button" class="sa-quiz__next" data-sa-quiz-next>سؤال بعدی ←</button>';
+	$out .= '</div>';
+	$out .= '</div>';
+
+	$out .= '<details class="sa-quiz__fallback">';
+	$out .= '<summary>نمایش پاسخ و منبع (بدون جاوااسکریپت)</summary>';
+	$out .= '<p><strong>پاسخ درست: ' . esc_html( $ans_text ) . '</strong> — ' . esc_html( $explain ) . '</p>';
+	$out .= '<p class="sa-quiz__source">منبع: ' . esc_html( $source ) . '</p>';
+	$out .= '<p><a href="' . esc_url( $link ) . '">مشاهده در جدول رسمی</a></p>';
+	$out .= '</details>';
+	$out .= '</div>';
+
+	$payload    = array();
+	foreach ( $items as $it ) {
+		if ( ! is_array( $it ) ) {
+			continue;
+		}
+		$payload[] = array(
+			'id' => isset( $it['id'] ) ? (string) $it['id'] : '',
+			'c'  => isset( $it['cat'] ) ? (string) $it['cat'] : '',
+			'p'  => isset( $it['prompt'] ) ? (string) $it['prompt'] : '',
+			'o'  => ( isset( $it['options'] ) && is_array( $it['options'] ) ) ? array_values( $it['options'] ) : array(),
+			'a'  => isset( $it['answer_idx'] ) ? (int) $it['answer_idx'] : 0,
+			'e'  => isset( $it['explain'] ) ? (string) $it['explain'] : '',
+			's'  => isset( $it['source'] ) ? (string) $it['source'] : '',
+			'u'  => isset( $it['link'] ) ? (string) $it['link'] : '/rankings/',
+		);
+	}
+	$json_flags = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP;
+	$json_body  = function_exists( 'wp_json_encode' ) ? wp_json_encode( $payload, $json_flags ) : json_encode( $payload, $json_flags );
+	$out       .= '<script type="application/json" id="sa-quiz-data">' . ( is_string( $json_body ) ? $json_body : '[]' ) . '</script>';
+	$out       .= '</section>';
+
+	return $out;
+}

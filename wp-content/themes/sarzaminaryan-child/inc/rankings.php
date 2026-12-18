@@ -1495,6 +1495,15 @@ function sa_rankings_section_hub_html( $args = array(), $base = '' ) {
 			'nofollow' => false,
 		),
 		array(
+			'key'      => 'quiz',
+			'tone'     => 'quiz',
+			'badge'    => 'آزمونک',
+			'title'    => 'ایران‌شناسی سریع',
+			'desc'     => '۲۴ سؤال ۴گزینه‌ای از داده‌های رسمی و یونسکو',
+			'href'     => '#sa-rank-quiz',
+			'nofollow' => false,
+		),
+		array(
 			'key'      => 'methodology',
 			'tone'     => 'method',
 			'badge'    => 'مرجع رسمی',
@@ -4543,19 +4552,22 @@ function sa_rankings_compare_table_html( array $slugs, $direction = 'auto' ) {
 			);
 		}
 
-		$dir_hint = ( 'auto' === $direction && 'asc' === $row_dir ) ? '<span class="sa-rank__cmp-dir"> (کمتر = بهتر)</span>' : '';
+		if ( $is_neutral ) {
+			$dir_hint = '<span class="sa-rank__cmp-neutral"> (توصیفی)</span>';
+		} else {
+			$dir_hint = ( 'auto' === $direction && 'asc' === $row_dir ) ? '<span class="sa-rank__cmp-dir"> (کمتر = بهتر)</span>' : '';
+		}
 		$out     .= '<tr><th scope="row">' . esc_html( $def['label'] ) . $dir_hint . '</th>';
 		foreach ( $cells as $i => $rank ) {
 			if ( ! $rank ) {
 				$out .= '<td class="sa-rank__cmp-empty" data-label="' . esc_attr( $columns[ $i ]['name'] ) . '"><span class="screen-reader-text">بدون داده</span>—</td>';
 				continue;
 			}
-			$is_top = ( $best < PHP_INT_MAX && (int) $rank['rank'] === $best );
+			$is_decisive = ( ! $is_neutral && $present >= 2 && $worst > $best );
+			$is_top      = ( $is_decisive && $best < PHP_INT_MAX && (int) $rank['rank'] === $best );
 			if ( $is_top ) {
 				++$wins[ $i ];
-				if ( ! $is_neutral && $present >= 2 && $worst > $best ) {
-					++$norm_wins[ $i ];
-				}
+				++$norm_wins[ $i ];
 			}
 			$out .= '<td' . ( $is_top ? ' class="is-top"' : '' ) . ' data-label="' . esc_attr( $columns[ $i ]['name'] ) . '">'
 				. '<strong class="sa-rank__cmp-value">' . esc_html( sa_rankings_value_label( $key, $rank['value'] ) ) . '</strong>'
@@ -4567,9 +4579,9 @@ function sa_rankings_compare_table_html( array $slugs, $direction = 'auto' ) {
 	}
 	$out .= '</tbody>';
 
-	$most = max( $wins );
-	$out .= '<tfoot><tr><th scope="row">شاخص‌های با رتبهٔ بالاتر</th>';
-	foreach ( $wins as $i => $count ) {
+	$most = max( $norm_wins );
+	$out .= '<tfoot><tr><th scope="row">شاخص‌های با رتبهٔ بالاتر (غیرجغرافیایی)</th>';
+	foreach ( $norm_wins as $i => $count ) {
 		$out .= '<td' . ( $count > 0 && $count === $most ? ' class="is-top"' : '' ) . ' data-label="' . esc_attr( $columns[ $i ]['name'] ) . '">' . esc_html( sa_rankings_number( $count ) ) . '</td>';
 	}
 	$out .= '</tr></tfoot></table></div>';
@@ -4630,7 +4642,8 @@ function sa_rankings_compare_table_html( array $slugs, $direction = 'auto' ) {
 	} else {
 		$note .= ( 'asc' === $direction ) ? 'رتبهٔ ۱ یعنی کمترین مقدار.' : 'رتبهٔ ۱ یعنی بیشترین مقدار.';
 	}
-	$out .= '<p class="sa-rank__cmp-note">' . esc_html( $note ) . '</p>';
+	$note .= ' شاخص‌های توصیفی/جغرافیایی و ردیف‌های مساوی در جمع برتری شمرده نمی‌شوند.';
+	$out  .= '<p class="sa-rank__cmp-note">' . esc_html( $note ) . '</p>';
 
 	$without = array();
 	foreach ( $columns as $column ) {
@@ -4856,11 +4869,11 @@ function sa_rankings_notable_people_html( $level, $name_fa ) {
 	}
 
 	$heading = ( 'province' === $level ) ? 'چهره‌های نامدار استان' : 'چهره‌های نامدار شهرستان';
-	$out     = '<aside class="sa-rank-notables" aria-label="' . esc_attr( $heading ) . '">';
+	$out     = '<div class="sa-rank-notables" role="note" aria-label="' . esc_attr( $heading ) . '">';
 	$out    .= '<span class="sa-rank-notables__head">' . esc_html( $heading ) . ':</span>';
 	$out    .= '<ul class="sa-rank-notables__list">' . $items . '</ul>';
 	$out    .= '<a class="sa-rank-notables__more" href="' . esc_url( $tarin_url ) . '">مشاهدهٔ همه در «ترین‌ها»</a>';
-	$out    .= '</aside>';
+	$out    .= '</div>';
 
 	return $out;
 }
@@ -5228,6 +5241,9 @@ function sa_rankings_page_content( $content ) {
 	$out       = '<div class="sa-rank-embed">';
 	$out      .= sa_rankings_table_html( array_merge( $args, array( 'base_url' => $base, 'jump' => true, 'show_table' => $show_rows ) ) );
 	$out      .= sa_rankings_compare_html( $args, $base );
+	if ( function_exists( 'sa_rankings_quiz_html' ) ) {
+		$out .= sa_rankings_quiz_html();
+	}
 	$out      .= sa_rankings_directory_html();
 	$out      .= sa_rankings_methodology_html();
 	$out      .= '</div>';
