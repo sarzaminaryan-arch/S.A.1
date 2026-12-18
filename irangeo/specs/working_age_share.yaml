@@ -1,0 +1,30 @@
+key: working_age_share
+label_fa: "جمعیت در سن کار"
+title_fa: "سهم جمعیت در سن کار (۱۵ تا ۶۴ ساله)"
+group: population
+levels: [province, county]
+kind: share
+unit_fa: "٪"
+unit_long_fa: "درصد"
+decimals: 1
+direction: desc
+scale: 100
+min_population: 0
+min_coverage: 0.6
+data_year: 1395
+period_label_fa: "سرشماری ۱۳۹۵"
+population_basis_year: 1395
+source_id: sci-census-1395-t1
+source_name: "مرکز آمار ایران"
+source_url: "https://www.amar.org.ir/"
+source_doc: "نتایج تفصیلی سرشماری عمومی نفوس و مسکن ۱۳۹۵ — جدول ۱ (جمعیت برحسب گروه‌های سنی تک‌ساله)"
+license: "دادهٔ پایه: مرکز آمار ایران؛ پروندهٔ جدول ۱: GPL-3.0 (jalilian/iran2016census)."
+neutral_phrase_fa: "بیشترین / کمترین سهم جمعیت در سن کار"
+definition_fa: "نسبت جمعیت ۱۵ تا ۶۴ ساله به کل جمعیت (نقاط شهری، روستایی و غیرساکن) در سرشماری ۱۳۹۵، ضربدر ۱۰۰. رقم کشوری (۶۹٫۹٪) و رقم استان‌ها از مجموع خام نفرها محاسبه شده است."
+status: live
+precise: true
+normalization: percentile
+default_confidence: A
+palette: sequential
+national_value: 69.892023
+notes_fa: "مکمل مستقیم «زیر ۱۵ سال» و «۶۵ سال و بیشتر» است (جمع سه گروه دقیقاً ۱۰۰٪ می‌شود). در شهرستان‌های کارگاهی و نظامی مانند عسلویه و ابوموسی، به‌دلیل حضور نیروی کار غیربومی، این سهم بسیار بالاست."

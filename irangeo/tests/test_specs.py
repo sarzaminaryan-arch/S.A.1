@@ -20,20 +20,32 @@ class TestSpecs(unittest.TestCase):
         self.assertEqual(validate_specs(SPECS_DIR, check_live_parity=True), [])
         specs = load_all_specs(SPECS_DIR)
         live = {k: s for k, s in specs.items() if s.status == "live"}
-        self.assertEqual(len(live), 16)
+        self.assertEqual(len(live), 24)
 
         # Unemployment indicators must be ascending (lower = rank 1).
         for key in (
             "unemployment_rate",
             "male_unemployment_rate",
             "female_unemployment_rate",
+            "graduate_unemployment_rate",
             "lfs_unemployment",
         ):
             self.assertEqual(live[key].direction, "asc", msg=key)
             self.assertFalse(live[key].higher_is_better)
 
         # Population and literacy must be descending (higher = rank 1).
-        for key in ("population", "literacy_rate", "higher_education_share"):
+        for key in (
+            "population",
+            "literacy_rate",
+            "female_literacy_rate",
+            "higher_education_share",
+            "area_km2",
+            "county_count_1395",
+            "population_share",
+            "population_growth_1390_1395",
+            "working_age_share",
+            "aging_index",
+        ):
             self.assertEqual(live[key].direction, "desc", msg=key)
             self.assertTrue(live[key].higher_is_better)
 
@@ -47,6 +59,16 @@ class TestSpecs(unittest.TestCase):
         self.assertEqual(live["population_density"].normalization, "log_minmax")
         self.assertEqual(live["population_density"].levels, ("province",))
         self.assertEqual(live["population_density"].data_year, 1395)
+
+        # Wave 1 specs (Phase 5): verify palettes, negative-value permission, and levels.
+        self.assertEqual(live["area_km2"].group, "geography")
+        self.assertEqual(live["area_km2"].palette, "sequential")
+        self.assertTrue(live["population_growth_1390_1395"].allow_negative)
+        self.assertEqual(live["population_growth_1390_1395"].palette, "sequential")
+        self.assertEqual(live["graduate_unemployment_rate"].palette, "semantic")
+        self.assertEqual(live["graduate_unemployment_rate"].levels, ("province", "county"))
+        self.assertEqual(live["female_literacy_rate"].palette, "semantic")
+        self.assertEqual(live["female_literacy_rate"].levels, ("province", "county"))
 
     def test_template_is_valid_draft(self) -> None:
         text = (SPECS_DIR / "_template.yaml").read_text(encoding="utf-8")

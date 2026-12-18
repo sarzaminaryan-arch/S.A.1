@@ -1,0 +1,29 @@
+key: county_count_1395
+label_fa: "تعداد شهرستان"
+title_fa: "تعداد شهرستان‌های هر استان (سرشماری ۱۳۹۵)"
+group: geography
+levels: [province]
+kind: absolute
+unit_fa: "شهرستان"
+unit_long_fa: "شهرستان"
+decimals: 0
+direction: desc
+scale: 1
+min_population: 0
+min_coverage: 0.6
+data_year: 1395
+period_label_fa: "سرشماری ۱۳۹۵"
+population_basis_year: 1395
+source_id: sci-census-1395
+source_name: "مرکز آمار ایران"
+source_url: "https://www.amar.org.ir/"
+source_doc: "نتایج تفصیلی سرشماری عمومی نفوس و مسکن ۱۳۹۵ — شمارش شهرستان‌های رسمی دارای کد چهاررقمی در هر استان (مجموع ۴۲۹ شهرستان)"
+license: "دادهٔ پایه: مرکز آمار ایران؛ پروندهٔ کدهای سرشماری: GPL-3.0 (jalilian/iran2016census)."
+neutral_phrase_fa: "بیشترین / کمترین تعداد شهرستان"
+definition_fa: "شمار شهرستان‌های رسمی ثبت‌شده در هر استان در زمان سرشماری ۱۳۹۵. رقم کشوری برابر ۴۲۹ شهرستان است. ۵۴ شهرستانِ ایجادشده پس از ۱۳۹۵ برای حفظ یکدستی سال در این شاخص نیامده‌اند."
+status: live
+precise: false
+normalization: percentile
+default_confidence: A
+palette: sequential
+notes_fa: "در سال ۱۳۹۵ استان قم یک شهرستان (قم) داشت؛ شهرستان‌های جدیدتر (کهک، جعفرآباد و سایر ارتقاهای پس از ۱۳۹۵) در موج ۲ پس از راستی‌آزمایی مستقیم فهرست رسمی تقسیمات کشوری اضافه می‌شوند."

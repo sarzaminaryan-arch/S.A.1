@@ -489,8 +489,110 @@ class TestEngineRules(unittest.TestCase):
         self.assertEqual(cli_main(["export-php", "--check"]), 0)
         errors, n_metrics, n_rows = diff_php_export(php_path=DEFAULT_OUT_PHP)
         self.assertEqual(errors, [])
-        self.assertEqual((n_metrics, n_rows), (1, 31))
+        # 9 irangeo live metrics: 5 province-only (155) + 4 province+county (1840) = 1995 rows.
+        self.assertEqual((n_metrics, n_rows), (9, 1995))
         self.assertEqual(cli_main(["diff"]), 0)
+
+    def test_wave1_indicators_reproducible_and_verified(self) -> None:
+        from irangeo.__main__ import main as cli_main
+        from irangeo.registry import NATIONAL_AREA_KM2_1395, NATIONAL_POPULATION_1395
+        from irangeo.scripts.export_php import build_export_payload
+
+        wave1_inputs = [
+            ("area_km2", "province", "area_km2_1395_province.csv", 31),
+            ("county_count_1395", "province", "county_count_1395_province.csv", 31),
+            ("population_share", "province", "population_share_1395_province.csv", 31),
+            (
+                "population_growth_1390_1395",
+                "province",
+                "population_growth_1390_1395_province.csv",
+                31,
+            ),
+            ("working_age_share", "province", "working_age_share_1395_province.csv", 31),
+            ("working_age_share", "county", "working_age_share_1395_county.csv", 429),
+            ("aging_index", "province", "aging_index_1395_province.csv", 31),
+            ("aging_index", "county", "aging_index_1395_county.csv", 429),
+            (
+                "graduate_unemployment_rate",
+                "province",
+                "graduate_unemployment_rate_1395_province.csv",
+                31,
+            ),
+            (
+                "graduate_unemployment_rate",
+                "county",
+                "graduate_unemployment_rate_1395_county.csv",
+                429,
+            ),
+            ("female_literacy_rate", "province", "female_literacy_rate_1395_province.csv", 31),
+            ("female_literacy_rate", "county", "female_literacy_rate_1395_county.csv", 429),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            for key, level, raw_name, expected_n in wave1_inputs:
+                raw_csv = IRANGEO_DIR / "raw" / raw_name
+                obs = load_observations_csv(raw_csv)
+                self.assertEqual(len(obs), expected_n, msg=raw_name)
+                self.assertEqual({o.year for o in obs}, {1395}, msg=raw_name)
+                out_json = IRANGEO_DIR / "data" / "out" / f"{key}_{level}.json"
+                out_csv = IRANGEO_DIR / "data" / "out" / f"{key}_{level}.csv"
+                tmp_json = tmp_dir / f"{key}_{level}.json"
+                tmp_csv = tmp_dir / f"{key}_{level}.csv"
+                rc = cli_main(
+                    [
+                        "rank",
+                        "--spec",
+                        key,
+                        "--level",
+                        level,
+                        "--input",
+                        str(raw_csv),
+                        "--out",
+                        str(tmp_json),
+                        "--csv-out",
+                        str(tmp_csv),
+                        "--strict-coverage",
+                    ]
+                )
+                self.assertEqual(rc, 0, msg=f"{key}/{level}")
+                self.assertEqual(tmp_json.read_bytes(), out_json.read_bytes(), msg=f"{key}/{level}")
+                self.assertEqual(tmp_csv.read_bytes(), out_csv.read_bytes(), msg=f"{key}/{level}")
+
+        payload = build_export_payload()
+        nat = payload["national"]
+        self.assertEqual(nat["area_km2"], float(NATIONAL_AREA_KM2_1395))
+        self.assertEqual(nat["county_count_1395"], 429.0)
+        self.assertEqual(nat["population_share"], 100.0)
+        self.assertAlmostEqual(
+            sum(payload["provinces"][s]["population_share"] for s in payload["provinces"]),
+            100.0,
+            places=4,
+        )
+        self.assertAlmostEqual(
+            nat["population_growth_1390_1395"],
+            ((NATIONAL_POPULATION_1395 / 75_149_669) ** 0.2 - 1.0) * 100.0,
+            places=6,
+        )
+        self.assertAlmostEqual(nat["working_age_share"], 69.892023, places=6)
+        self.assertAlmostEqual(nat["aging_index"], 25.382186, places=6)
+        self.assertAlmostEqual(nat["graduate_unemployment_rate"], 18.258628, places=6)
+        self.assertAlmostEqual(nat["female_literacy_rate"], 81.960917, places=6)
+
+        # Tabas-adjusted 1390-1395 growth ranks: Yazd #1 (+2.53%), Hamadan #31 (-0.23%).
+        g_rows = {
+            r["slug"]: r
+            for r in json.loads(
+                (IRANGEO_DIR / "data" / "out" / "population_growth_1390_1395_province.json")
+                .read_text(encoding="utf-8")
+            )["rows"]
+        }
+        self.assertEqual(g_rows["yazd"]["rank_country"], 1)
+        self.assertAlmostEqual(g_rows["yazd"]["value"], 2.53, places=2)
+        self.assertAlmostEqual(g_rows["south-khorasan"]["value"], 0.98, places=2)
+        self.assertEqual(g_rows["north-khorasan"]["rank_country"], 30)
+        self.assertAlmostEqual(g_rows["north-khorasan"]["value"], -0.11, places=2)
+        self.assertEqual(g_rows["hamadan"]["rank_country"], 31)
+        self.assertAlmostEqual(g_rows["hamadan"]["value"], -0.23, places=2)
 
 
 if __name__ == "__main__":

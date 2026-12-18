@@ -191,6 +191,9 @@ def _compute_national_value(
         return round((num / den) * scale, VALUE_DECIMALS) if den > 0 else None
     if spec.kind == "absolute":
         return round(sum(float(r["value"]) for r in ranked), VALUE_DECIMALS)
+    if spec.national_value is not None:
+        # Verified weighted aggregate computed strictly from raw sums/CAGR in the upstream builder.
+        return round(float(spec.national_value), VALUE_DECIMALS)
     return None
 
 
@@ -264,6 +267,8 @@ def build_export_payload(
             "levels": list(spec.levels),
             "definition": spec.definition_fa,
         }
+        if spec.palette is not None:
+            ind_def["palette"] = spec.palette
         if spec.notes_fa:
             ind_def["notes"] = spec.notes_fa
         indicators[spec.key] = ind_def

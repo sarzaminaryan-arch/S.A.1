@@ -29,6 +29,7 @@ VALID_NORMALIZATIONS = frozenset(
     {"percentile", "log_minmax", "winsor_minmax", "target", "year_age"}
 )
 VALID_CONFIDENCES = frozenset({"A", "B", "C"})
+VALID_PALETTES = frozenset({"sequential", "semantic"})
 KEY_RE = re.compile(r"^[a-z][a-z0-9_]{1,63}$")
 
 REQUIRED_FIELDS = frozenset(
@@ -70,6 +71,8 @@ OPTIONAL_FIELDS = frozenset(
         "winsor_high",
         "allow_negative",
         "default_confidence",
+        "palette",
+        "national_value",
     }
 )
 ALL_FIELDS = REQUIRED_FIELDS | OPTIONAL_FIELDS
@@ -240,6 +243,8 @@ class MetricSpec:
     winsor_high: float = 95.0
     allow_negative: bool = False
     default_confidence: str = "A"
+    palette: str | None = None
+    national_value: float | None = None
 
     @property
     def higher_is_better(self) -> bool:
@@ -406,6 +411,25 @@ def validate_spec_dict(raw: dict[str, Any], *, expected_key: str | None = None) 
             f"Invalid default_confidence {default_confidence!r}; expected A, B, or C"
         )
 
+    palette = raw.get("palette")
+    if palette is not None and palette not in VALID_PALETTES:
+        raise SpecValidationError(
+            f"Invalid palette {palette!r}; expected one of {sorted(VALID_PALETTES)} or null"
+        )
+
+    national_value = raw.get("national_value")
+    if national_value is not None:
+        if isinstance(national_value, bool) or not isinstance(national_value, int | float):
+            raise SpecValidationError(
+                f"Invalid national_value {national_value!r}; expected number or null"
+            )
+        if national_value != national_value or national_value in (float("inf"), float("-inf")):
+            raise SpecValidationError(f"Non-finite national_value {national_value!r}")
+        if not allow_negative and national_value < 0:
+            raise SpecValidationError(
+                f"Negative national_value {national_value!r} requires allow_negative: true"
+            )
+
     return MetricSpec(
         key=key,
         label_fa=raw["label_fa"].strip(),
@@ -440,6 +464,8 @@ def validate_spec_dict(raw: dict[str, Any], *, expected_key: str | None = None) 
         winsor_high=float(winsor_high),
         allow_negative=allow_negative,
         default_confidence=str(default_confidence),
+        palette=None if palette is None else str(palette),
+        national_value=None if national_value is None else float(national_value),
     )
 
 
