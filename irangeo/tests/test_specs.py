@@ -20,7 +20,7 @@ class TestSpecs(unittest.TestCase):
         self.assertEqual(validate_specs(SPECS_DIR, check_live_parity=True), [])
         specs = load_all_specs(SPECS_DIR)
         live = {k: s for k, s in specs.items() if s.status == "live"}
-        self.assertEqual(len(live), 25)
+        self.assertEqual(len(live), 32)
 
         # Unemployment indicators must be ascending (lower = rank 1).
         for key in (

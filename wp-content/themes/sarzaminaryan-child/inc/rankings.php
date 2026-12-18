@@ -1427,7 +1427,7 @@ function sa_rankings_section_hub_html( $args = array(), $base = '' ) {
 			'tone'     => 'cmp',
 			'badge'    => 'دو یا سه شهر',
 			'title'    => 'مقایسهٔ شهرستان‌ها',
-			'desc'     => 'رقابت رودررو در همهٔ ۲۵ شاخص',
+			'desc'     => 'رقابت رودررو در همهٔ ' . sa_rankings_number( count( sa_rankings_indicators() ) ) . ' شاخص',
 			'href'     => '#sa-rank-compare',
 			'nofollow' => false,
 		),
@@ -1669,6 +1669,188 @@ function sa_rankings_province_map_html( $indicator, $direction = '', array $args
 	$out .= '</ul>';
 	$out .= '<p class="sa-rank__map-note">' . esc_html( $scale_note ) . ' با کلیک روی هر استان به ردیف آن در جدول می‌روید.</p>';
 	$out .= '<p class="sa-rank__map-attrib">مرزهای نقشه: © مشارکت‌کنندگان OpenStreetMap (پروانهٔ ODbL).</p>';
+	$out .= '</section>';
+
+	return $out;
+}
+
+/**
+ * Lazy-loaded 478-county SVG choropleth container for the `/rankings/` county view.
+ *
+ * Keeps `assets/js/iran-counties-map.js` (367 KB) out of the initial province view:
+ * the script URL is only emitted here and fetched lazily by `initCountyMaps()` in
+ * `assets/js/rankings.js`. The 429 SCI 1395 counties are colored with the exact same
+ * 5-bucket palette as `sa_rankings_province_map_html()`; newer/unranked polygons render
+ * in neutral gray (`sa-rank__map-b0`). Auto-zooms to `$province` when filtered.
+ *
+ * @since 2.50.16
+ * @param string $indicator Active indicator key.
+ * @param string $direction Active sort direction (`asc` or `desc`).
+ * @param array  $args      Optional `province` (slug filter), `highlight` (county slug).
+ * @return string
+ */
+function sa_rankings_county_map_html( $indicator, $direction = '', array $args = array() ) {
+	$def = sa_rankings_indicator( $indicator );
+	if ( ! $def || 'lfs_unemployment' === $indicator ) {
+		return '';
+	}
+	if ( ! empty( $def['levels'] ) && ! in_array( 'county', $def['levels'], true ) ) {
+		return '';
+	}
+
+	$natural_dir = sa_rankings_indicator_direction( $indicator );
+	$rank_dir    = ( 'asc' === $direction || 'desc' === $direction ) ? $direction : $natural_dir;
+	$full_list   = sa_rankings_full_ranking( 'county', $indicator, $rank_dir );
+	if ( ! $full_list ) {
+		return '';
+	}
+
+	$values = array();
+	foreach ( $full_list as $item ) {
+		$values[] = (float) $item['value'];
+	}
+	sort( $values, SORT_NUMERIC );
+	$total      = count( $full_list );
+	$palette    = sa_rankings_indicator_palette( $indicator );
+	$has_scores = ( null !== sa_rankings_score( 'county', $full_list[0]['slug'], $indicator ) );
+	$province   = isset( $args['province'] ) ? sa_rankings_clean_slug( (string) $args['province'] ) : '';
+	$highlight  = isset( $args['highlight'] ) ? sa_rankings_clean_slug( (string) $args['highlight'] ) : '';
+	$info       = sa_rankings_indicator_meta( 'county', $indicator, $full_list );
+
+	$legend     = array();
+	$scale_note = '';
+	$payload    = array();
+
+	if ( $has_scores ) {
+		$norm_label = ( 'log_minmax' === $info['normalization'] )
+			? 'امتیاز لگاریتمی ۰ تا ۱۰۰'
+			: 'امتیاز نرمال‌شدهٔ ۰ تا ۱۰۰';
+		$scale_note = 'مقیاس رنگ: ۵ بازهٔ ' . $norm_label . '.';
+		$ranges     = array(
+			1 => '۰ تا ۳۹',
+			2 => '۴۰ تا ۵۹',
+			3 => '۶۰ تا ۷۴',
+			4 => '۷۵ تا ۸۹',
+			5 => '۹۰ تا ۱۰۰',
+		);
+		foreach ( $ranges as $b => $range_fa ) {
+			$legend[ $b ] = $range_fa . ' — ' . sa_rankings_band_label( $b, $palette );
+		}
+		foreach ( $full_list as $item ) {
+			$slug             = (string) $item['slug'];
+			$sc               = sa_rankings_score( 'county', $slug, $indicator );
+			$bucket           = ( is_array( $sc ) && isset( $sc['stars'] ) ) ? max( 1, min( 5, (int) $sc['stars'] ) ) : 0;
+			$score_fa         = ( is_array( $sc ) && isset( $sc['score'] ) ) ? sa_rankings_number( (float) $sc['score'], 1 ) : '';
+			$payload[ $slug ] = array(
+				'b' => $bucket,
+				'v' => sa_rankings_value_label( $indicator, $item['value'] ),
+				'r' => sa_rankings_number( (int) $item['rank'] ),
+				's' => $score_fa,
+				'u' => sa_rankings_entity_url( $slug, 'county' ),
+			);
+		}
+	} else {
+		$n          = count( $values );
+		$cuts       = array(
+			$values[ min( $n - 1, (int) floor( $n * 0.2 ) ) ],
+			$values[ min( $n - 1, (int) floor( $n * 0.4 ) ) ],
+			$values[ min( $n - 1, (int) floor( $n * 0.6 ) ) ],
+			$values[ min( $n - 1, (int) floor( $n * 0.8 ) ) ],
+		);
+		$invert     = ( 'semantic' === $palette && 'asc' === $natural_dir );
+		$fmt        = static function ( $v ) use ( $indicator ) {
+			return sa_rankings_value_label( $indicator, $v );
+		};
+		$raw_labels = array(
+			1 => 'کمتر از ' . $fmt( $cuts[0] ),
+			2 => ( $fmt( $cuts[0] ) === $fmt( $cuts[1] ) ) ? $fmt( $cuts[0] ) : $fmt( $cuts[0] ) . ' تا ' . $fmt( $cuts[1] ),
+			3 => ( $fmt( $cuts[1] ) === $fmt( $cuts[2] ) ) ? $fmt( $cuts[1] ) : $fmt( $cuts[1] ) . ' تا ' . $fmt( $cuts[2] ),
+			4 => ( $fmt( $cuts[2] ) === $fmt( $cuts[3] ) ) ? $fmt( $cuts[2] ) : $fmt( $cuts[2] ) . ' تا ' . $fmt( $cuts[3] ),
+			5 => $fmt( $cuts[3] ) . ' و بیشتر',
+		);
+		for ( $rb = 1; $rb <= 5; ++$rb ) {
+			$b            = $invert ? ( 6 - $rb ) : $rb;
+			$legend[ $b ] = $raw_labels[ $rb ];
+		}
+		$scale_note = 'مقیاس رنگ: تقسیم‌بندی پنجکی (در هر رنگ حدود یک‌پنجم شهرستان‌ها). ' . $info['direction_label'] . '.';
+		foreach ( $full_list as $item ) {
+			$slug = (string) $item['slug'];
+			$val  = (float) $item['value'];
+			if ( $val < $cuts[0] ) {
+				$rb = 1;
+			} elseif ( $val < $cuts[1] ) {
+				$rb = 2;
+			} elseif ( $val < $cuts[2] ) {
+				$rb = 3;
+			} elseif ( $val < $cuts[3] ) {
+				$rb = 4;
+			} else {
+				$rb = 5;
+			}
+			$payload[ $slug ] = array(
+				'b' => $invert ? ( 6 - $rb ) : $rb,
+				'v' => sa_rankings_value_label( $indicator, $item['value'] ),
+				'r' => sa_rankings_number( (int) $item['rank'] ),
+				's' => '',
+				'u' => sa_rankings_entity_url( $slug, 'county' ),
+			);
+		}
+	}
+
+	$js_ver = function_exists( 'sa_child_asset_version' ) ? (string) sa_child_asset_version( 'assets/js/iran-counties-map.js' ) : '2.50.16';
+	$js_uri = ( defined( 'SA_CHILD_URI' ) ? rtrim( (string) SA_CHILD_URI, '/' ) : '' ) . '/assets/js/iran-counties-map.js?ver=' . rawurlencode( $js_ver );
+
+	$cfg = array(
+		'total'     => sa_rankings_number( $total ),
+		'province'  => $province,
+		'highlight' => $highlight,
+		'label'     => (string) $def['label'],
+		'rows'      => $payload,
+	);
+	$json = function_exists( 'wp_json_encode' )
+		? wp_json_encode( $cfg, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES )
+		: json_encode( $cfg, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+	if ( ! is_string( $json ) ) {
+		return '';
+	}
+	$json = str_replace( '</', '<\/', $json );
+
+	$id        = sa_rankings_instance_id();
+	$title_id  = 'sa-rank-cmap-title-' . $id;
+	$prov_name = ( '' !== $province ) ? sa_rankings_province_name( $province ) : '';
+	$heading   = ( '' !== $prov_name )
+		? sprintf( 'نقشهٔ شهرستان‌های استان %s — %s', $prov_name, (string) $def['label'] )
+		: sprintf( 'نقشهٔ شهرستان‌های ایران — %s', (string) $def['label'] );
+	$aria_map  = sprintf( 'نقشهٔ شهرستان‌های ایران بر پایهٔ %s (%s)', (string) $def['label'], $info['period'] );
+
+	$out  = '<section class="sa-rank__map sa-rank__map--county sa-rank__map--' . esc_attr( $palette ) . '" aria-labelledby="' . esc_attr( $title_id ) . '">';
+	$out .= '<div class="sa-rank__map-head">';
+	$out .= '<h3 id="' . esc_attr( $title_id ) . '" class="sa-rank__map-title">' . esc_html( $heading ) . '</h3>';
+	$out .= '<div class="sa-rank__map-actions">';
+	if ( '' !== $province ) {
+		$out .= '<button type="button" class="sa-rank__map-reset" data-sa-cmap-reset>نمای کل ایران</button>';
+	}
+	if ( '' !== $info['period'] ) {
+		$out .= '<span class="sa-rank__map-period">' . esc_html( $info['period'] ) . '</span>';
+	}
+	$out .= '</div></div>';
+
+	$out .= '<div class="sa-rank__map-frame sa-rank__map-frame--county" data-sa-cmap-frame data-sa-cmap-src="' . esc_attr( $js_uri ) . '" data-sa-cmap-province="' . esc_attr( $province ) . '">';
+	$out .= '<div class="sa-rank__map-loading" data-sa-cmap-status>در حال بارگذاری نقشهٔ ۴۷۸ شهرستان…</div>';
+	$out .= '<svg class="sa-rank__map-svg sa-rank__map-svg--county" viewBox="-12.4 20.7 997.1 777.0" role="img" aria-label="' . esc_attr( $aria_map ) . '" data-sa-cmap-svg></svg>';
+	$out .= '<div class="sa-rank__map-tip" role="tooltip" hidden data-sa-map-tip></div>';
+	$out .= '<script type="application/json" data-sa-cmap-data>' . $json . '</script>';
+	$out .= '</div>';
+
+	$out .= '<ul class="sa-rank__map-legend">';
+	ksort( $legend );
+	foreach ( $legend as $b => $label ) {
+		$out .= '<li class="sa-rank__map-b' . (int) $b . '"><span class="sa-rank__map-swatch" aria-hidden="true"></span>' . esc_html( $label ) . '</li>';
+	}
+	$out .= '<li class="sa-rank__map-b0"><span class="sa-rank__map-swatch" aria-hidden="true"></span>بدون دادهٔ سرشماری ۱۳۹۵ / تازه‌تأسیس</li>';
+	$out .= '</ul>';
+	$out .= '<p class="sa-rank__map-note">' . esc_html( $scale_note ) . ' ۴۷۸ مرز شهرستانی (۴۷۷ منطبق با فهرست ۴۸۳ شهرستان؛ ۴۲۷ از ۴۲۹ شهرستان کددار سرشماری رنگی و ۵۱ چندضلعی بدون داده خاکستری؛ ۶ شهرستان بدون چندضلعی جداگانه در نقشه شامل پلدختر، مانه و ۴ شهرستان تازه‌تأسیس در جدول زیر آمده‌اند). با کلیک روی هر شهرستان به صفحه یا ردیف آن می‌روید.</p>';
+	$out .= '<p class="sa-rank__map-attrib">مرزهای نقشهٔ شهرستان‌ها: <code class="sa-rank-code" dir="ltr">iran-map-core</code> (<code class="sa-rank-code" dir="ltr">MIT</code>) · © OpenStreetMap (<code class="sa-rank-code" dir="ltr">ODbL</code>) · GeoNames (<code class="sa-rank-code" dir="ltr">CC BY 4.0</code>).</p>';
 	$out .= '</section>';
 
 	return $out;
@@ -2432,6 +2614,22 @@ function sa_rankings_plain( $key, $value ) {
 				$sis_raw
 			);
 			return sprintf( 'یعنی امتیاز ترکیبی این واحد از میانگین وزنی خوشه‌های رسمی سرشماری ۱۳۹۵ برابر %s از ۱۰۰ است.', $sis_fa );
+		case 'distance_to_tehran_km':
+			return sprintf( 'یعنی فاصلهٔ مستقیم هوایی (نه جاده‌ای) تا مرکز شهر تهران برابر %s کیلومتر است.', sa_rankings_number( round( (float) $value ) ) );
+		case 'distance_to_capital_km':
+			return ( round( (float) $value ) <= 0 )
+				? 'یعنی این شهرستان مرکز استان است و فاصلهٔ هوایی آن تا مرکز استان صفر کیلومتر است.'
+				: sprintf( 'یعنی فاصلهٔ مستقیم هوایی (نه جاده‌ای) تا مرکز استان برابر %s کیلومتر است.', sa_rankings_number( round( (float) $value ) ) );
+		case 'latitude_deg':
+			return sprintf( 'یعنی در عرض %s درجهٔ شمالی خط استوا قرار دارد (عدد بزرگ‌تر = شمالی‌تر).', sa_rankings_number( (float) $value, 2 ) );
+		case 'longitude_deg':
+			return sprintf( 'یعنی در طول %s درجهٔ شرقی نصف‌النهار مبدأ قرار دارد (عدد بزرگ‌تر = شرقی‌تر و طلوع زودتر).', sa_rankings_number( (float) $value, 2 ) );
+		case 'neighbor_provinces_count':
+			return sprintf( 'یعنی با %s استان داخلی ایران مرز زمینی مشترک دارد (بدون مرز آبی یا خارجی).', sa_rankings_number( (int) round( (float) $value ) ) );
+		case 'household_count_1395':
+			return sprintf( 'یعنی در سرشماری ۱۳۹۵ در مجموع %s خانوار در این محدوده ثبت شده است.', sa_rankings_number( (int) round( (float) $value ) ) );
+		case 'household_size_1395':
+			return sprintf( 'یعنی به‌طور میانگین %s نفر در هر خانوار زندگی می‌کرده‌اند (نسبت کل جمعیت به کل خانوار).', sa_rankings_number( (float) $value, 2 ) );
 	}
 
 	return '';
@@ -3889,6 +4087,15 @@ function sa_rankings_table_html( $args = array() ) {
 
 	if ( 'province' === $level && ! empty( $args['controls'] ) && 'lfs_unemployment' !== $indicator && '' === $search && $full ) {
 		$out .= sa_rankings_province_map_html( $indicator, $direction, array( 'highlight' => $highlight ) );
+	} elseif ( 'county' === $level && ! empty( $args['controls'] ) && 'lfs_unemployment' !== $indicator && '' === $search && $full ) {
+		$out .= sa_rankings_county_map_html(
+			$indicator,
+			$direction,
+			array(
+				'province'  => $province,
+				'highlight' => $highlight,
+			)
+		);
 	}
 
 	$first_row = ( $page - 1 ) * $per_page + 1;
@@ -4382,7 +4589,107 @@ function sa_rankings_strip_html( $level = 'county', $post_id = 0 ) {
 		return '';
 	}
 
-	$out  = '<div class="sa-rank-strip" role="group" aria-label="رتبه در ایران">';
+	$out  = '<div class="sa-rank-strip" role="group" aria-label="رتبه و موقعیت در ایران">';
+
+	// Phase 8 (v2.50.16): compact location & census summary row answering high-CTR
+	// search intents («کجاست؟» and «جمعیت») while keeping the exact 4 `.sa-rank-strip__chip`
+	// rank links below untouched.
+	$loc_bits = array();
+	if ( 'county' === $level ) {
+		$prov_slug = '';
+		if ( $row && ! empty( $row['province'] ) ) {
+			$prov_slug = (string) $row['province'];
+		} elseif ( isset( $missing[ $slug ]['province'] ) ) {
+			$prov_slug = (string) $missing[ $slug ]['province'];
+		}
+		if ( '' !== $prov_slug ) {
+			$pname = sa_rankings_province_name( $prov_slug );
+			if ( '' !== $pname ) {
+				// Keep province name as plain text here: single-city already carries the
+				// single reciprocal <a href="/province/..."> link required by the link contract.
+				$loc_bits[] = '<span class="sa-rank-strip__loc-item">استان: <strong>' . esc_html( $pname ) . '</strong></span>';
+			}
+		}
+		if ( $row && isset( $row['distance_to_tehran_km'] ) && is_numeric( $row['distance_to_tehran_km'] ) ) {
+			$dt = (int) round( (float) $row['distance_to_tehran_km'] );
+			if ( $dt > 0 ) {
+				$loc_bits[] = '<span class="sa-rank-strip__loc-item">تا تهران: <strong>' . esc_html( sa_rankings_number( $dt ) . ' کیلومتر' ) . '</strong> <small>(هوایی)</small></span>';
+			} else {
+				$loc_bits[] = '<span class="sa-rank-strip__loc-item">موقعیت: <strong>پایتخت ایران</strong></span>';
+			}
+		} elseif ( '' !== $prov_slug && defined( 'SA_CHILD_DIR' ) ) {
+			static $sa_rf_cache = null;
+			if ( null === $sa_rf_cache ) {
+				$rf_file     = rtrim( (string) SA_CHILD_DIR, '/' ) . '/data/region-facts.php';
+				$rf_loaded   = is_readable( $rf_file ) ? include $rf_file : array();
+				$sa_rf_cache = is_array( $rf_loaded ) ? $rf_loaded : array();
+			}
+			$c_name = isset( $missing[ $slug ]['name'] ) ? (string) $missing[ $slug ]['name'] : '';
+			$rf_map = isset( $sa_rf_cache['counties'][ $prov_slug ] ) && is_array( $sa_rf_cache['counties'][ $prov_slug ] ) ? $sa_rf_cache['counties'][ $prov_slug ] : array();
+			$found_rf = isset( $rf_map[ $slug ] ) ? $rf_map[ $slug ] : null;
+			if ( ! $found_rf && '' !== $c_name ) {
+				foreach ( $rf_map as $cand ) {
+					if ( is_array( $cand ) && isset( $cand['name'] ) && (string) $cand['name'] === $c_name ) {
+						$found_rf = $cand;
+						break;
+					}
+				}
+			}
+			if ( is_array( $found_rf ) && isset( $found_rf['lat'], $found_rf['lng'] ) ) {
+				$p1   = deg2rad( (float) $found_rf['lat'] );
+				$p2   = deg2rad( 35.6892 );
+				$dp   = deg2rad( 35.6892 - (float) $found_rf['lat'] );
+				$dl   = deg2rad( 51.3890 - (float) $found_rf['lng'] );
+				$hav  = sin( $dp / 2 ) * sin( $dp / 2 ) + cos( $p1 ) * cos( $p2 ) * sin( $dl / 2 ) * sin( $dl / 2 );
+				$dist = (int) round( 2 * 6371.0088 * asin( min( 1.0, sqrt( $hav ) ) ) );
+				if ( $dist > 0 ) {
+					$loc_bits[] = '<span class="sa-rank-strip__loc-item">تا تهران: <strong>≈ ' . esc_html( sa_rankings_number( $dist ) . ' کیلومتر' ) . '</strong> <small>(هوایی)</small></span>';
+				}
+			}
+		}
+		if ( $row && isset( $row['distance_to_capital_km'] ) && is_numeric( $row['distance_to_capital_km'] ) ) {
+			$dc = (int) round( (float) $row['distance_to_capital_km'] );
+			if ( $dc > 0 ) {
+				$loc_bits[] = '<span class="sa-rank-strip__loc-item">تا مرکز استان: <strong>' . esc_html( sa_rankings_number( $dc ) . ' کیلومتر' ) . '</strong></span>';
+			}
+		}
+		if ( $row && isset( $row['population'] ) && is_numeric( $row['population'] ) ) {
+			$loc_bits[] = '<span class="sa-rank-strip__loc-item">جمعیت ۱۳۹۵: <strong>' . esc_html( sa_rankings_number( (int) $row['population'] ) . ' نفر' ) . '</strong></span>';
+		}
+		if ( defined( 'SA_CHILD_DIR' ) ) {
+			static $sa_plates_cache = null;
+			if ( null === $sa_plates_cache ) {
+				$pf              = rtrim( (string) SA_CHILD_DIR, '/' ) . '/data/county-plates.php';
+				$pl              = is_readable( $pf ) ? include $pf : array();
+				$sa_plates_cache = is_array( $pl ) ? $pl : array();
+			}
+			if ( isset( $sa_plates_cache[ $slug ] ) && '' !== (string) $sa_plates_cache[ $slug ] ) {
+				$loc_bits[] = '<span class="sa-rank-strip__loc-item">پلاک: <strong>' . esc_html( (string) $sa_plates_cache[ $slug ] ) . '</strong></span>';
+			}
+		}
+	} elseif ( $row ) {
+		if ( isset( $row['population'] ) && is_numeric( $row['population'] ) ) {
+			$loc_bits[] = '<span class="sa-rank-strip__loc-item">جمعیت ۱۳۹۵: <strong>' . esc_html( sa_rankings_number( (int) $row['population'] ) . ' نفر' ) . '</strong></span>';
+		}
+		if ( isset( $row['household_count_1395'] ) && is_numeric( $row['household_count_1395'] ) ) {
+			$loc_bits[] = '<span class="sa-rank-strip__loc-item">خانوار: <strong>' . esc_html( sa_rankings_number( (int) $row['household_count_1395'] ) ) . '</strong></span>';
+		}
+		if ( isset( $row['neighbor_provinces_count'] ) && is_numeric( $row['neighbor_provinces_count'] ) ) {
+			$loc_bits[] = '<span class="sa-rank-strip__loc-item">هم‌مرز: <strong>' . esc_html( sa_rankings_number( (int) $row['neighbor_provinces_count'] ) . ' استان' ) . '</strong></span>';
+		}
+		if ( isset( $row['distance_to_tehran_km'] ) && is_numeric( $row['distance_to_tehran_km'] ) ) {
+			$dt = (int) round( (float) $row['distance_to_tehran_km'] );
+			if ( $dt > 0 ) {
+				$loc_bits[] = '<span class="sa-rank-strip__loc-item">مرکز استان تا تهران: <strong>' . esc_html( sa_rankings_number( $dt ) . ' کیلومتر' ) . '</strong></span>';
+			}
+		}
+	}
+
+	if ( $loc_bits ) {
+		$out .= '<div class="sa-rank-strip__loc">' . implode( '', $loc_bits ) . '<span class="sa-rank-strip__note">آمار ۱۴۰۵ پس از اعلام رسمی مرکز آمار به‌روز می‌شود</span></div>';
+	}
+
+	$out .= '<div class="sa-rank-strip__ranks">';
 	$out .= '<a class="sa-rank-strip__label" href="#ranking-section">رتبه در ایران</a>';
 	if ( $row ) {
 		foreach ( sa_rankings_tiles() as $key ) {
@@ -4398,7 +4705,7 @@ function sa_rankings_strip_html( $level = 'county', $post_id = 0 ) {
 		$out .= '<span class="sa-rank-strip__chip">' . esc_html( 'بدون دادهٔ ' . ( isset( $meta['census_label'] ) ? $meta['census_label'] : 'سرشماری ۱۳۹۵' ) ) . '</span>';
 	}
 
-	return $out . '</div>';
+	return $out . '</div></div>';
 }
 
 /**
@@ -4672,6 +4979,19 @@ function sa_rankings_methodology_html( array $args = array() ) {
 						sprintf( 'رتبهٔ ۱ یعنی پرجمعیت‌ترین شهرستان؛ در این سرشماری %s با %s.', $top[0]['name'], sa_rankings_value_label( 'population', $top[0]['value'] ) )
 					) . '</dd>';
 				}
+			} else {
+				$ex_lvl = ( ! empty( $def['levels'] ) && in_array( 'province', $def['levels'], true ) ) ? 'province' : 'county';
+				$ex_dir = sa_rankings_indicator_direction( $key );
+				$top    = sa_rankings_full_ranking( $ex_lvl, $key, $ex_dir );
+				if ( $top ) {
+					$unit_lbl = ( 'province' === $ex_lvl ) ? 'استان' : 'شهرستان';
+					$dir_lbl  = ! empty( $def['direction_label'] )
+						? (string) $def['direction_label']
+						: ( 'asc' === $ex_dir ? 'کمتر = رتبهٔ ۱' : 'بیشتر = رتبهٔ ۱' );
+					$example  = '<dd class="sa-rank__def-example"><strong>مثال:</strong> ' . esc_html(
+						sprintf( 'رتبهٔ ۱ در این شاخص (%s): %s %s با %s.', $dir_lbl, $unit_lbl, $top[0]['name'], sa_rankings_value_label( $key, $top[0]['value'] ) )
+					) . '</dd>';
+				}
 			}
 			$out .= '<div class="sa-rank__def"><dt>' . sa_rankings_esc_ascii_tokens( $def['title'] ) . '</dt><dd>' . sa_rankings_esc_ascii_tokens( $def['definition'] ) . '</dd>' . $example . '</div>';
 		}
@@ -4856,7 +5176,7 @@ function sa_rankings_methodology_page_html() {
 	$out .= '<section id="method-confidence" class="sa-rank sa-rank-method__sec">';
 	$out .= '<h2>۵. درجه‌های اطمینان داده</h2>';
 	$out .= '<div class="sa-rank-method__conf-grid">';
-	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--a"><strong>درجهٔ A — رسمی مستقیم</strong><p>استخراج‌شده یا محاسبه‌شدهٔ مستقیم از جداول و چکیدهٔ نتایج رسمی مرکز آمار ایران یا نهاد مرجع ملی با تطبیق عددی کامل. همهٔ ۲۴ شاخص پایه در این رده قرار دارند.</p></div>';
+	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--a"><strong>درجهٔ A — رسمی مستقیم</strong><p>استخراج‌شده یا محاسبه‌شدهٔ مستقیم از جداول و چکیدهٔ نتایج رسمی مرکز آمار ایران یا مختصات/مرزهای مرجع ملی با تطبیق عددی کامل. همهٔ ۳۱ شاخص پایه در این رده قرار دارند.</p></div>';
 	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--b"><strong>درجهٔ B — ترکیبی معتبر</strong><p>حاصل ترکیب شاخص‌های رسمی معتبر با وزن‌های اعلام‌شده و فرمول شفاف (مانند شاخص ترکیبی <code class="sa-rank-code" dir="ltr">SIS v1</code>) یا هم‌ترازی مستند دو منبع معتبر.</p></div>';
 	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--c"><strong>درجهٔ C — برآوردی (≈ تقریبی)</strong><p>دادهٔ تقریبی یا دارای پوشش محدود؛ در رابط کاربری همواره با برچسب آشکار «≈ تقریبی» کنار مقدار و امتیاز نمایش داده می‌شود.</p></div>';
 	$out .= '</div></section>';
@@ -4866,7 +5186,8 @@ function sa_rankings_methodology_page_html() {
 	$out .= '<ul class="sa-rank-method__list">';
 	$out .= '<li><strong>سرشماری عمومی نفوس و مسکن ۱۳۹۰ و ۱۳۹۵:</strong> مرکز آمار ایران (نتایج تفصیلی، جدول‌های ۱ و ۵؛ کل کشور ۱۳۹۰: ۷۵٬۱۴۹٬۶۶۹ نفر، ۱۳۹۵: ۷۹٬۹۲۶٬۲۷۰ نفر). دسترسی و بازتولید از طریق مخزن باز <a href="https://github.com/jalilian/iran2016census" rel="nofollow noopener external" target="_blank" dir="ltr"><code class="sa-rank-code" dir="ltr">jalilian/iran2016census</code></a> با پروانهٔ <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="nofollow noopener external" target="_blank" dir="ltr"><code class="sa-rank-code" dir="ltr">GPL-3.0</code></a>.</li>';
 	$out .= '<li><strong>طرح آمارگیری نیروی کار (' . esc_html( $lfs_period ) . '):</strong> مرکز آمار ایران — چکیدهٔ نتایج نرخ بیکاری ۳۱ استان (منتشرشده ۱۴۰۴/۰۷/۱۶؛ رقم کشوری ۷٫۴٪ با فاصلهٔ اطمینان ۷٫۰ تا ۷٫۷٪).</li>';
-	$out .= '<li><strong>مرزهای نقشهٔ استان‌ها:</strong> © مشارکت‌کنندگان OpenStreetMap با پروانهٔ <code class="sa-rank-code" dir="ltr">ODbL</code>.</li>';
+	$out .= '<li><strong>تعداد و بُعد خانوار ۱۳۹۵:</strong> مرکز آمار ایران — تعداد کل خانوار ۳۱ استان (مجموع دقیق کشوری: ۲۴٬۱۹۶٬۰۳۵ خانوار؛ راستی‌آزمایی و قفل‌شده با سالنامه‌های رسمی استانی از جمله تهران ۴٬۲۸۸٬۵۶۳ خانوار) و بُعد خانوار حاصل از نسبت کل جمعیت به کل خانوار (میانگین کشوری ۳٫۳۰ نفر).</li>';
+	$out .= '<li><strong>مرزهای نقشهٔ استان‌ها و شهرستان‌ها و مختصات:</strong> استان‌ها: © مشارکت‌کنندگان OpenStreetMap (<code class="sa-rank-code" dir="ltr">ODbL</code>). مرز ۴۷۸ شهرستان و مختصات مرکز شهرها: <code class="sa-rank-code" dir="ltr">Msameim181/iran-map-core</code> (<code class="sa-rank-code" dir="ltr">MIT</code> © Sima Mojtahedi)، © OpenStreetMap (<code class="sa-rank-code" dir="ltr">ODbL</code>) و <code class="sa-rank-code" dir="ltr">GeoNames</code> (<code class="sa-rank-code" dir="ltr">CC BY 4.0</code>). فواصل هوایی با فرمول هاورساین (شعاع ۶٬۳۷۱٫۰۰۸۸ کیلومتر) در پایتون محاسبه شده‌اند و مسافت جاده‌ای نیستند.</li>';
 	$out .= '<li><strong>خروجی آزاد CSV:</strong> هر شاخص و هر سطح (استان یا شهرستان) دکمهٔ مستقیم «دانلود CSV» با کدگذاری <code class="sa-rank-code" dir="ltr">UTF-8</code> (همراه با BOM برای نمایش درست فارسی در اکسل) دارد و هیچ عددی به‌صورت دستی درون صفحه وارد نشده است.</li>';
 	$out .= '</ul></section>';
 
@@ -5316,7 +5637,7 @@ function sa_rankings_dataset_schema() {
 		'@type'               => 'Dataset',
 		'identifier'          => $url . '#dataset',
 		'name'                => 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران',
-		'description'         => 'مجموعه‌دادهٔ رسمی ۳۱ استان و ۴۲۹ شهرستان ایران شامل ۲۵ شاخص: ۱۴ شاخص سرشماری ۱۳۹۵ (جمعیت، ساختار سنی، فعالیت اقتصادی و سواد)، ۹ شاخص تکمیلی و محاسبه‌شده (مساحت، تراکم، سهم جمعیت، رشد سالانه ۱۳۹۰–۱۳۹۵ با هم‌ترازی مرز طبس، تعداد شهرستان ۱۳۹۵، جمعیت در سن کار، شاخص سالمندی، بیکاری تحصیلات عالی و باسوادی زنان)، شاخص ترکیبی سرزمین (SIS نسخهٔ ۱ با ۶ خوشه و وزن‌های اعلام‌شده) همراه با گروه‌های همتای جمعیتی و تغییر رتبه ۱۳۹۰ تا ۱۳۹۵، و نرخ بیکاری ۳۱ استان از طرح آمارگیری نیروی کار تابستان ۱۴۰۴ مرکز آمار ایران.',
+		'description'         => 'مجموعه‌دادهٔ رسمی ۳۱ استان و ۴۲۹ شهرستان ایران شامل ۳۲ شاخص: ۱۴ شاخص سرشماری ۱۳۹۵ (جمعیت، ساختار سنی، فعالیت اقتصادی و سواد)، ۱۱ شاخص تکمیلی و خانوار (مساحت، تراکم، سهم جمعیت، رشد سالانه ۱۳۹۰–۱۳۹۵ با هم‌ترازی مرز طبس، تعداد شهرستان ۱۳۹۵، تعداد و بُعد خانوار ۱۳۹۵ با جمع دقیق ۲۴٬۱۹۶٬۰۳۵ خانوار، جمعیت در سن کار، شاخص سالمندی، بیکاری تحصیلات عالی و باسوادی زنان)، ۵ شاخص بومی جغرافیایی (فاصلهٔ هوایی تا تهران و مرکز استان، عرض و طول جغرافیایی، تعداد استان‌های هم‌مرز)، شاخص ترکیبی سرزمین (SIS نسخهٔ ۱ با ۶ خوشه و وزن‌های اعلام‌شده) همراه با گروه‌های همتای جمعیتی و تغییر رتبه ۱۳۹۰ تا ۱۳۹۵، و نرخ بیکاری ۳۱ استان از طرح آمارگیری نیروی کار تابستان ۱۴۰۴ مرکز آمار ایران.',
 		'url'                 => $url,
 		'version'             => $version,
 		'dateModified'        => $updated_date,

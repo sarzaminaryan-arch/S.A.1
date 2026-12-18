@@ -489,8 +489,8 @@ class TestEngineRules(unittest.TestCase):
         self.assertEqual(cli_main(["export-php", "--check"]), 0)
         errors, n_metrics, n_rows = diff_php_export(php_path=DEFAULT_OUT_PHP)
         self.assertEqual(errors, [])
-        # 10 irangeo live metrics: 5 province-only (155) + 5 province+county (2300) = 2455 rows.
-        self.assertEqual((n_metrics, n_rows), (10, 2455))
+        # 17 irangeo live metrics (10 v1 + 7 Phase 8) = 4,357 rows.
+        self.assertEqual((n_metrics, n_rows), (17, 4357))
         self.assertEqual(cli_main(["diff"]), 0)
 
     def test_wave1_indicators_reproducible_and_verified(self) -> None:
@@ -641,7 +641,7 @@ class TestEngineRules(unittest.TestCase):
         bands = evo["peer_groups"]["bands"]
         counts = (bands["small"]["count"], bands["medium"]["count"], bands["large"]["count"])
         self.assertEqual(counts, (113, 228, 88))
-        self.assertEqual(len(evo["peer_groups"]["ranks"]), 19)
+        self.assertEqual(len(evo["peer_groups"]["ranks"]), 23)
 
         pop_delta = evo["rank_delta"]["province"]["population"]
         self.assertEqual(pop_delta["shifted_count"], 10)
@@ -652,7 +652,7 @@ class TestEngineRules(unittest.TestCase):
 
         report = build_report()
         self.assertTrue(report["ok"])
-        self.assertEqual(report["live_metrics_count"], 25)
+        self.assertEqual(report["live_metrics_count"], 32)
         self.assertEqual(cli_main(["report", "--strict"]), 0)
 
 

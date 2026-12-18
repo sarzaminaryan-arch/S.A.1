@@ -181,7 +181,7 @@ function sa_dashboard_dataset() {
 			'population_period'   => 'سرشماری عمومی نفوس و مسکن ۱۳۹۵ (۲۰۱۶)',
 			'population_note'     => 'مجموع جمعیت ۳۱ استان با رقم رسمی سرشماری ۱۳۹۵ دقیقاً برابر است؛ رتبه‌ها و درصدها از همین داده گرفته شده‌اند.',
 			'area_total_official' => 1648195,
-			'area_note'           => 'مجموع مساحت داده‌های استانی کمی کمتر از رقم رسمی کشور است (اختلاف پوشش جزایر/پهنه‌های آبی در داده‌ی مبدأ).',
+			'area_note'           => 'مجموع مساحت ۳۱ استان با جدول رسمی مرکز آمار ایران (مرزهای پس از تفکیک البرز ۱۳۸۹ و انتقال طبس ۱۳۹۱؛ دقیقاً ۱٬۶۲۸٬۷۷۱ کیلومتر مربع، بدون پهنهٔ آبی خزر) هم‌تراز است.',
 			'counties_date'       => '۱۴۰۵/۰۷/۱۰',
 			'counties_note'       => 'شمار شهرستان‌ها از فهرست رسمی ۴۸۳تایی مخزن گرفته شده است.',
 			'attractions_note'    => isset( $attr['note'] ) ? $attr['note'] : '',
@@ -193,7 +193,9 @@ function sa_dashboard_dataset() {
 		'kpis'        => array(
 			'provinces'   => count( $provinces ),
 			'counties'    => is_array( $registry ) ? count( $registry ) : 0,
-			'attractions' => is_array( $attr['items'] ) ? count( $attr['items'] ) : 0,
+			'attractions'   => is_array( $attr['items'] ) ? count( $attr['items'] ) : 0,
+			'attractions_published' => ( function_exists( 'wp_count_posts' ) && isset( wp_count_posts( 'attraction' )->publish ) ) ? (int) wp_count_posts( 'attraction' )->publish : 0,
+			'unesco_total'  => isset( $attr['unesco_summary']['world_heritage'] ) ? (int) $attr['unesco_summary']['world_heritage'] : 30,
 			'article_ready' => count( array_filter( sa_dashboard_attractions_with_articles( (array) $attr['items'] ), function ( $row ) { return ! empty( $row['has_article'] ); } ) ),
 			'area'        => $area_total,
 			'population'  => $pop_total,
@@ -312,6 +314,14 @@ function sa_dashboard_attractions_with_articles( $items ) {
 			$as = (string) $ready['by_name'][ $key ];
 		} elseif ( '' !== $slug && isset( $ready['by_slug'][ $slug ] ) ) {
 			$as = (string) $ready['by_slug'][ $slug ];
+		} elseif ( isset( $item['aliases'] ) && is_array( $item['aliases'] ) ) {
+			foreach ( $item['aliases'] as $alias ) {
+				$alias_str = is_scalar( $alias ) ? trim( (string) $alias ) : '';
+				if ( '' !== $alias_str && isset( $ready['by_slug'][ $alias_str ] ) ) {
+					$as = (string) $ready['by_slug'][ $alias_str ];
+					break;
+				}
+			}
 		}
 		$item['article_slug'] = $as;
 		$item['article_url']  = ( '' !== $as && isset( $ready['urls'][ $as ] ) ) ? (string) $ready['urls'][ $as ] : '';

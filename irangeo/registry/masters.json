@@ -137,7 +137,7 @@
       "lat": 37.9874,
       "lng": 46.4219,
       "divisions": {
-        "county_count": 23,
+        "county_count": 22,
         "district_count": 51,
         "rural_district_count": 150,
         "city_count": 73,
@@ -233,12 +233,12 @@
       "lat": 31.6871,
       "lng": 48.9617,
       "divisions": {
-        "county_count": 30,
+        "county_count": 29,
         "district_count": 71,
         "rural_district_count": 169,
         "city_count": 80,
         "settlement_count": 6225,
-        "household_count": 1268750
+        "household_count": 1280645
       },
       "census_note": null,
       "covers_slugs": []
@@ -270,7 +270,7 @@
         "rural_district_count": 232,
         "city_count": 114,
         "settlement_count": 8582,
-        "household_count": 1443073
+        "household_count": 1443027
       },
       "census_note": null,
       "covers_slugs": []
@@ -558,7 +558,7 @@
         "rural_district_count": 57,
         "city_count": 28,
         "settlement_count": 1185,
-        "household_count": 159370
+        "household_count": 159310
       },
       "census_note": null,
       "covers_slugs": []
@@ -654,7 +654,7 @@
         "rural_district_count": 50,
         "city_count": 21,
         "settlement_count": 1212,
-        "household_count": 328983
+        "household_count": 321983
       },
       "census_note": null,
       "covers_slugs": []
@@ -782,7 +782,7 @@
         "rural_district_count": 72,
         "city_count": 49,
         "settlement_count": 1051,
-        "household_count": 4748863
+        "household_count": 4288563
       },
       "census_note": null,
       "covers_slugs": []
@@ -814,7 +814,7 @@
         "rural_district_count": 70,
         "city_count": 30,
         "settlement_count": 1655,
-        "household_count": 374737
+        "household_count": 377423
       },
       "census_note": null,
       "covers_slugs": []
@@ -846,7 +846,7 @@
         "rural_district_count": 13,
         "city_count": 7,
         "settlement_count": 360,
-        "household_count": 378923
+        "household_count": 383532
       },
       "census_note": null,
       "covers_slugs": []
@@ -942,7 +942,7 @@
         "rural_district_count": 64,
         "city_count": 24,
         "settlement_count": 1108,
-        "household_count": 241582
+        "household_count": 254747
       },
       "census_note": null,
       "covers_slugs": []
@@ -1006,7 +1006,7 @@
         "rural_district_count": 31,
         "city_count": 18,
         "settlement_count": 490,
-        "household_count": 861266
+        "household_count": 856116
       },
       "census_note": null,
       "covers_slugs": []

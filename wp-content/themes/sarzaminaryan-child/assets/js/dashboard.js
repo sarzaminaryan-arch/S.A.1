@@ -358,7 +358,7 @@
 		var cards = [
 			{ key: 'provinces', label: 'استان‌های فعال', value: faN( list.length ), unit: 'استان', share: share( list.length, PROVINCES.length ), tip: 'شمار استان‌های داخل فیلتر جاری' },
 			{ key: 'counties', label: 'شهرستان‌های کشور', value: faN( counties ), unit: 'شهرستان', share: share( counties, TOTAL_COUNTIES ), tip: 'مجموع شهرستان‌های استان‌های فیلترشده از فهرست رسمی ۴۸۳تایی' },
-			{ key: 'attractions', label: 'جاذبه‌های شاخص', value: faN( attrs ), unit: 'پرونده', share: share( attrs, TOTAL_ATTR ), tip: 'گزینش تحریریه؛ ' + faN( readyArticles() ) + ' جاذبه در این فهرست مقالهٔ کامل دارد' },
+			{ key: 'attractions', label: 'جاذبه‌های شاخص', value: faN( attrs ), unit: 'پرونده', share: share( attrs, TOTAL_ATTR ), tip: 'گزینش تحریریه (شامل هر ' + faN( ( data.kpis && data.kpis.unesco_total ) || 30 ) + ' پروندهٔ میراث جهانی یونسکو)؛ ' + faN( readyArticles() ) + ' مورد مقالهٔ کامل دارد' + ( data.kpis && data.kpis.attractions_published ? ' · کل برگه‌های دیدنی منتشرشده در سایت: ' + faN( data.kpis.attractions_published ) : '' ) },
 			{ key: 'area', label: 'مساحت کل پهنه', value: faN( area ), unit: 'km²', share: share( area, TOTAL_AREA ), tip: 'مجموع مساحت استان‌های فیلترشده' },
 			{ key: 'population', label: 'جمعیت ثبت‌شده', value: faN( pop ), unit: 'نفر', share: share( pop, TOTAL_POP ), tip: 'مجموع جمعیت استان‌های فیلترشده؛ مبنا سرشماری ۱۳۹۵' }
 		];

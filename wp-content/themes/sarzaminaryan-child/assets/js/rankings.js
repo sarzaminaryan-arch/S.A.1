@@ -1112,11 +1112,273 @@
 		} );
 	}
 
+	function initCountyMaps() {
+		var frames = document.querySelectorAll( '[data-sa-cmap-frame]' );
+		if ( ! frames.length ) {
+			return;
+		}
+		var NATIONAL_VB = '-12.4 20.7 997.1 777.0';
+		var loaderPromise = null;
+
+		function loadShapes( src ) {
+			if ( window.SA_COUNTY_SHAPES ) {
+				return Promise.resolve( window.SA_COUNTY_SHAPES );
+			}
+			if ( loaderPromise ) {
+				return loaderPromise;
+			}
+			loaderPromise = new Promise( function ( resolve, reject ) {
+				var existing = document.querySelector( 'script[data-sa-cmap-lib]' );
+				if ( existing ) {
+					existing.addEventListener( 'load', function () {
+						resolve( window.SA_COUNTY_SHAPES || null );
+					} );
+					existing.addEventListener( 'error', reject );
+					return;
+				}
+				var sc = document.createElement( 'script' );
+				sc.src = src;
+				sc.async = true;
+				sc.setAttribute( 'data-sa-cmap-lib', '1' );
+				sc.onload = function () {
+					resolve( window.SA_COUNTY_SHAPES || null );
+				};
+				sc.onerror = reject;
+				document.head.appendChild( sc );
+			} );
+			return loaderPromise;
+		}
+
+		function renderFrame( frame ) {
+			if ( frame.getAttribute( 'data-sa-cmap-ready' ) ) {
+				return;
+			}
+			frame.setAttribute( 'data-sa-cmap-ready', 'loading' );
+			var src = frame.getAttribute( 'data-sa-cmap-src' ) || '';
+			var svg = frame.querySelector( '[data-sa-cmap-svg]' );
+			var dataEl = frame.querySelector( '[data-sa-cmap-data]' );
+			var statusEl = frame.querySelector( '[data-sa-cmap-status]' );
+			var tip = frame.querySelector( '[data-sa-map-tip]' );
+			if ( ! src || ! svg || ! dataEl ) {
+				return;
+			}
+			var cfg = null;
+			try {
+				cfg = JSON.parse( dataEl.textContent || '{}' );
+			} catch ( err ) {
+				if ( statusEl ) {
+					statusEl.textContent = 'خطا در خواندن دادهٔ نقشه.';
+				}
+				return;
+			}
+			var rows = ( cfg && cfg.rows ) || {};
+			var totalFa = ( cfg && cfg.total ) || '';
+			var activeProv = ( cfg && cfg.province ) || '';
+			var highlight = ( cfg && cfg.highlight ) || '';
+
+			loadShapes( src ).then( function ( shapes ) {
+				if ( ! shapes ) {
+					if ( statusEl ) {
+						statusEl.textContent = 'مرزهای نقشه بارگذاری نشد.';
+					}
+					return;
+				}
+				var frag = document.createDocumentFragment();
+				var provKeys = Object.keys( shapes );
+				for ( var i = 0; i < provKeys.length; i++ ) {
+					var pSlug = provKeys[ i ];
+					var pObj = shapes[ pSlug ];
+					if ( ! pObj || ! Array.isArray( pObj.counties ) ) {
+						continue;
+					}
+					var dimmed = activeProv && pSlug !== activeProv;
+					for ( var j = 0; j < pObj.counties.length; j++ ) {
+						var c = pObj.counties[ j ];
+						if ( ! c || ! c.path ) {
+							continue;
+						}
+						var rec = rows[ c.slug ] || null;
+						var bucket = ( rec && rec.b >= 1 && rec.b <= 5 ) ? rec.b : 0;
+						var path = document.createElementNS( svg.namespaceURI, 'path' );
+						path.setAttribute( 'd', c.path );
+						var cls = 'sa-rank__map-c sa-rank__map-b' + bucket;
+						if ( dimmed ) {
+							cls += ' is-dimmed';
+						}
+						if ( highlight && c.slug === highlight ) {
+							cls += ' is-selected';
+						}
+						path.setAttribute( 'class', cls );
+						path.setAttribute( 'data-slug', c.slug );
+						path.setAttribute( 'data-name', c.fa || c.slug );
+						path.setAttribute( 'data-prov', pObj.fa || pSlug );
+						if ( rec ) {
+							path.setAttribute( 'data-val', rec.v || '' );
+							path.setAttribute( 'data-rank', rec.r || '' );
+							if ( rec.s ) {
+								path.setAttribute( 'data-score', rec.s );
+							}
+							if ( rec.u ) {
+								path.setAttribute( 'data-url', rec.u );
+							}
+							path.setAttribute( 'tabindex', '0' );
+							path.setAttribute( 'role', 'button' );
+							path.setAttribute( 'aria-label', 'شهرستان ' + ( c.fa || c.slug ) + ' (' + ( pObj.fa || pSlug ) + ') — ' + ( rec.v || '' ) + '، رتبهٔ ' + ( rec.r || '' ) + ' از ' + totalFa );
+						} else {
+							path.setAttribute( 'aria-label', 'شهرستان ' + ( c.fa || c.slug ) + ' (' + ( pObj.fa || pSlug ) + ') — بدون دادهٔ سرشماری ۱۳۹۵' );
+						}
+						frag.appendChild( path );
+					}
+				}
+				svg.appendChild( frag );
+
+				if ( activeProv && shapes[ activeProv ] && shapes[ activeProv ].viewBox ) {
+					svg.setAttribute( 'viewBox', shapes[ activeProv ].viewBox );
+				} else {
+					svg.setAttribute( 'viewBox', NATIONAL_VB );
+				}
+
+				var section = frame.closest( '.sa-rank__map--county' );
+				var resetBtn = section ? section.querySelector( '[data-sa-cmap-reset]' ) : null;
+				if ( resetBtn ) {
+					resetBtn.addEventListener( 'click', function () {
+						svg.setAttribute( 'viewBox', NATIONAL_VB );
+						var dims = svg.querySelectorAll( '.sa-rank__map-c.is-dimmed' );
+						for ( var k = 0; k < dims.length; k++ ) {
+							dims[ k ].classList.remove( 'is-dimmed' );
+						}
+						resetBtn.hidden = true;
+					} );
+				}
+
+				function placeTip( cx, cy ) {
+					if ( ! tip ) {
+						return;
+					}
+					var rect = frame.getBoundingClientRect();
+					var tw = tip.offsetWidth || 180;
+					var th = tip.offsetHeight || 44;
+					var x = cx - rect.left + 12;
+					var y = cy - rect.top - th - 12;
+					if ( x + tw > rect.width - 8 ) {
+						x = Math.max( 8, cx - rect.left - tw - 12 );
+					}
+					if ( y < 8 ) {
+						y = Math.min( rect.height - th - 8, cy - rect.top + 14 );
+					}
+					tip.style.left = Math.round( Math.max( 8, x ) ) + 'px';
+					tip.style.top = Math.round( Math.max( 8, y ) ) + 'px';
+				}
+
+				function showTip( target, ev ) {
+					if ( ! tip || ! target || ! target.classList || ! target.classList.contains( 'sa-rank__map-c' ) ) {
+						return;
+					}
+					var name = target.getAttribute( 'data-name' ) || '';
+					var prov = target.getAttribute( 'data-prov' ) || '';
+					var val = target.getAttribute( 'data-val' ) || '';
+					var rank = target.getAttribute( 'data-rank' ) || '';
+					var score = target.getAttribute( 'data-score' ) || '';
+					var parts = [ 'شهرستان ' + name + ' (' + prov + ')' ];
+					if ( val ) {
+						parts.push( val );
+						if ( rank && totalFa ) {
+							parts.push( 'رتبهٔ ' + rank + ' از ' + totalFa );
+						}
+						if ( score ) {
+							parts.push( 'امتیاز ' + score + ' از ۱۰۰' );
+						}
+					} else {
+						parts.push( 'بدون دادهٔ سرشماری ۱۳۹۵' );
+					}
+					tip.textContent = parts.join( ' · ' );
+					tip.hidden = false;
+					if ( ev && typeof ev.clientX === 'number' && ( ev.clientX || ev.clientY ) ) {
+						placeTip( ev.clientX, ev.clientY );
+					} else {
+						var b = target.getBoundingClientRect();
+						placeTip( b.left + b.width / 2, b.top + b.height / 2 );
+					}
+				}
+
+				svg.addEventListener( 'mousemove', function ( ev ) {
+					showTip( ev.target, ev );
+				} );
+				svg.addEventListener( 'mouseleave', function () {
+					if ( tip ) {
+						tip.hidden = true;
+					}
+				} );
+				svg.addEventListener( 'focusin', function ( ev ) {
+					showTip( ev.target, ev );
+				} );
+				svg.addEventListener( 'focusout', function () {
+					if ( tip ) {
+						tip.hidden = true;
+					}
+				} );
+
+				function activate( target ) {
+					if ( ! target || ! target.classList || ! target.classList.contains( 'sa-rank__map-c' ) ) {
+						return;
+					}
+					var slug = target.getAttribute( 'data-slug' ) || '';
+					var row = slug ? document.getElementById( 'sa-rank-row-' + slug ) : null;
+					if ( row ) {
+						row.scrollIntoView( { behavior: 'smooth', block: 'center' } );
+						row.classList.add( 'is-current' );
+						return;
+					}
+					var url = target.getAttribute( 'data-url' ) || '';
+					if ( url ) {
+						window.location.href = url;
+					}
+				}
+
+				svg.addEventListener( 'click', function ( ev ) {
+					activate( ev.target );
+				} );
+				svg.addEventListener( 'keydown', function ( ev ) {
+					if ( 'Enter' === ev.key || ' ' === ev.key ) {
+						ev.preventDefault();
+						activate( ev.target );
+					}
+				} );
+
+				if ( statusEl ) {
+					statusEl.hidden = true;
+				}
+				frame.setAttribute( 'data-sa-cmap-ready', '1' );
+			} ).catch( function () {
+				if ( statusEl ) {
+					statusEl.textContent = 'امکان بارگذاری نقشهٔ شهرستان‌ها فراهم نشد؛ فهرست کامل در جدول زیر در دسترس است.';
+				}
+			} );
+		}
+
+		if ( typeof window.IntersectionObserver === 'function' ) {
+			var io = new window.IntersectionObserver( function ( entries ) {
+				for ( var i = 0; i < entries.length; i++ ) {
+					if ( entries[ i ].isIntersecting ) {
+						io.unobserve( entries[ i ].target );
+						renderFrame( entries[ i ].target );
+					}
+				}
+			}, { rootMargin: '240px 0px' } );
+			Array.prototype.forEach.call( frames, function ( f ) {
+				io.observe( f );
+			} );
+		} else {
+			Array.prototype.forEach.call( frames, renderFrame );
+		}
+	}
+
 	function boot() {
 		init();
 		initCompare();
 		initLfs();
 		initMapTooltips();
+		initCountyMaps();
 		initSisSliders();
 		initMethodActions();
 	}

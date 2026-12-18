@@ -3713,3 +3713,164 @@ body.sa-2026 .sa-2026-prose .sa-rank-method__list li {
 		background: transparent;
 	}
 }
+
+/* ==========================================================================
+   Phase 8 (v2.50.16): Lazy 478-county choropleth & compact rank+location card
+   ========================================================================== */
+
+.sa-rank__map-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.sa-rank__map-reset {
+	font: inherit;
+	font-size: 0.78rem;
+	font-weight: 700;
+	padding: 0.25rem 0.65rem;
+	border-radius: 999px;
+	border: 1px solid var(--sa-rank-line, #d8d2c4);
+	background: var(--sa-rank-surface, #fff);
+	color: var(--sa-rank-ink, #14171c);
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sa-rank__map-reset:hover,
+.sa-rank__map-reset:focus-visible {
+	background: var(--sa-rank-brand, #2a4262);
+	border-color: var(--sa-rank-brand, #2a4262);
+	color: #fff;
+}
+
+.sa-rank__map-frame--county {
+	min-height: 260px;
+}
+
+.sa-rank__map-loading {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--sa-rank-muted, #5c636e);
+	background: rgba(250, 249, 245, 0.78);
+	z-index: 1;
+}
+
+.sa-rank__map-loading[hidden] {
+	display: none;
+}
+
+.sa-rank__map-svg--county {
+	max-height: 520px;
+}
+
+.sa-rank__map-c {
+	stroke: #fff;
+	stroke-width: 0.65;
+	vector-effect: non-scaling-stroke;
+	transition: opacity 0.12s ease, stroke-width 0.12s ease;
+	cursor: pointer;
+}
+
+.sa-rank__map-c.sa-rank__map-b0 {
+	fill: #cbd5e1;
+	cursor: default;
+}
+
+.sa-rank__map--sequential .sa-rank__map-c.sa-rank__map-b1 { fill: #dbeafe; }
+.sa-rank__map--sequential .sa-rank__map-c.sa-rank__map-b2 { fill: #93c5fd; }
+.sa-rank__map--sequential .sa-rank__map-c.sa-rank__map-b3 { fill: #3b82f6; }
+.sa-rank__map--sequential .sa-rank__map-c.sa-rank__map-b4 { fill: #1d4ed8; }
+.sa-rank__map--sequential .sa-rank__map-c.sa-rank__map-b5 { fill: #0f2b4d; }
+
+.sa-rank__map--semantic .sa-rank__map-c.sa-rank__map-b1 { fill: #ef4444; }
+.sa-rank__map--semantic .sa-rank__map-c.sa-rank__map-b2 { fill: #f97316; }
+.sa-rank__map--semantic .sa-rank__map-c.sa-rank__map-b3 { fill: #eab308; }
+.sa-rank__map--semantic .sa-rank__map-c.sa-rank__map-b4 { fill: #22c55e; }
+.sa-rank__map--semantic .sa-rank__map-c.sa-rank__map-b5 { fill: #15803d; }
+
+.sa-rank__map-c:hover,
+.sa-rank__map-c:focus-visible {
+	stroke: #14171c;
+	stroke-width: 1.8;
+	outline: none;
+}
+
+.sa-rank__map-c.is-dimmed {
+	opacity: 0.22;
+}
+
+.sa-rank__map-c.is-selected {
+	stroke: #f59e0b;
+	stroke-width: 2.4;
+}
+
+/* Compact rank + location card on single-city / single-province */
+.sa-rank-strip {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0.55rem;
+}
+
+.sa-rank-strip__loc {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem 0.9rem;
+	padding-bottom: 0.45rem;
+	border-bottom: 1px dashed var(--sa-rank-line, #d8d2c4);
+	font-size: 0.86rem;
+	color: var(--sa-rank-ink, #14171c);
+}
+
+.sa-rank-strip__loc-item {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.25rem;
+}
+
+.sa-rank-strip__loc-item strong {
+	font-weight: 700;
+	color: var(--sa-rank-brand, #2a4262);
+}
+
+.sa-rank-strip__loc-item small {
+	font-size: 0.74rem;
+	color: var(--sa-rank-muted, #5c636e);
+}
+
+.sa-rank-strip__loc-item a {
+	font-weight: 700;
+	color: var(--sa-rank-brand, #2a4262);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.sa-rank-strip__note {
+	margin-inline-start: auto;
+	font-size: 0.74rem;
+	color: var(--sa-rank-muted, #5c636e);
+}
+
+.sa-rank-strip__ranks {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+@media (max-width: 640px) {
+	.sa-rank-strip__note {
+		margin-inline-start: 0;
+		width: 100%;
+	}
+	.sa-rank__map-svg--county {
+		max-height: 340px;
+	}
+}

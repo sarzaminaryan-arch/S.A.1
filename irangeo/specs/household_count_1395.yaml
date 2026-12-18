@@ -1,0 +1,29 @@
+key: household_count_1395
+label_fa: "تعداد خانوار"
+title_fa: "تعداد خانوارهای هر استان (سرشماری ۱۳۹۵)"
+group: population
+levels: [province]
+kind: absolute
+unit_fa: "خانوار"
+unit_long_fa: "خانوار"
+decimals: 0
+direction: desc
+scale: 1
+min_population: 0
+min_coverage: 0.6
+data_year: 1395
+period_label_fa: "سرشماری ۱۳۹۵"
+population_basis_year: 1395
+source_id: sci-census-1395-households
+source_name: "مرکز آمار ایران"
+source_url: "https://www.amar.org.ir/"
+source_doc: "نتایج سرشماری عمومی نفوس و مسکن ۱۳۹۵ — تعداد کل خانوار ۳۱ استان (مجموع دقیق کشوری: ۲۴٬۱۹۶٬۰۳۵ خانوار)"
+license: "دادهٔ رسمی مرکز آمار ایران."
+neutral_phrase_fa: "بیشترین / کمترین تعداد خانوار"
+definition_fa: "شمار کل خانوارهای سرشماری‌شده در هر استان در آبان ۱۳۹۵ (شامل معمولی ساکن، غیرساکن، گروهی و مؤسسه‌ای). مجموع ۳۱ استان دقیقاً برابر رقم رسمی ۲۴٬۱۹۶٬۰۳۵ خانوار است."
+status: live
+precise: false
+normalization: log_minmax
+default_confidence: A
+palette: sequential
+notes_fa: "در فاز ۸ با سالنامه‌های رسمی استانی و کل رسمی ۲۴٬۱۹۶٬۰۳۵ خانوار راستی‌آزمایی و قفل شد (اصلاح ۹ استان از جمله تهران: ۴٬۲۸۸٬۵۶۳ خانوار)."
