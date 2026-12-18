@@ -395,14 +395,22 @@ function sa_rankings_lfs_card_html( $slug ) {
 	}
 
 	$out  = '<section id="sa-lfs-card" class="sa-lfs__card is-selected" data-sa-lfs-card data-province="' . esc_attr( $slug ) . '">';
-	$out .= '<p class="sa-lfs__card-kicker">رتبهٔ استان شما · ' . esc_html( $period ) . '</p>';
+	$out .= '<p class="sa-lfs__card-kicker">رتبهٔ استان شما · ' . esc_html( $period ) . ( function_exists( 'sa_rankings_lfs_confidence_badge_html' ) ? ' ' . sa_rankings_lfs_confidence_badge_html() : '' ) . '</p>';
 	$out .= '<h2 class="sa-lfs__card-title">استان ' . esc_html( $info['name'] ) . ': رتبهٔ ' . esc_html( sa_rankings_number( $info['rank'] ) ) . ' از ' . esc_html( sa_rankings_number( $total ) ) . '</h2>';
 	$out .= '<p class="sa-lfs__card-sentence">نرخ بیکاری ' . esc_html( $info['name'] ) . ' ' . esc_html( $value ) . ' است؛ ' . esc_html( $better_sentence ) . $peer_sentence . '</p>';
 	$out .= '<dl class="sa-lfs__card-facts">';
 	$out .= '<div><dt>رتبه</dt><dd>' . esc_html( sa_rankings_number( $info['rank'] ) ) . ' از ' . esc_html( sa_rankings_number( $total ) ) . '</dd></div>';
 	$out .= '<div><dt>نرخ بیکاری استان</dt><dd>' . esc_html( $value ) . '</dd></div>';
 	if ( null !== $national ) {
-		$out .= '<div><dt>رقم کشوری</dt><dd>' . esc_html( sa_rankings_value_label( $key, $national ) ) . '</dd></div>';
+		$nat_text = sa_rankings_value_label( $key, $national );
+		$prev_p   = isset( $meta['lfs_prev_period'] ) ? (string) $meta['lfs_prev_period'] : '';
+		$prev_n   = isset( $meta['lfs_prev_national'] ) ? $meta['lfs_prev_national'] : null;
+		if ( '' !== $prev_p && null !== $prev_n && is_numeric( $prev_n ) ) {
+			$diff_pp   = round( (float) $national - (float) $prev_n, 1 );
+			$sign      = $diff_pp > 0 ? '+' : ( $diff_pp < 0 ? '−' : '' );
+			$nat_text .= sprintf( ' (%s%s نسبت به %s)', $sign, sa_rankings_number( abs( $diff_pp ), 1 ), $prev_p );
+		}
+		$out .= '<div><dt>رقم کشوری</dt><dd>' . esc_html( $nat_text ) . '</dd></div>';
 	}
 	$out .= '<div><dt>دوره</dt><dd>' . esc_html( $period ) . '</dd></div>';
 	$out .= '</dl>';
@@ -464,8 +472,7 @@ function sa_rankings_lfs_map_html( $slug ) {
 		$full[ $item['slug'] ] = $item;
 	}
 	$total  = count( $full );
-	$meta   = sa_rankings_meta();
-	$period = ( isset( $meta['lfs_period'] ) && '' !== (string) $meta['lfs_period'] ) ? (string) $meta['lfs_period'] : 'تابستان ۱۴۰۴';
+	$period = function_exists( 'sa_rankings_lfs_period_label' ) ? sa_rankings_lfs_period_label() : 'آخرین دوره';
 
 	$out  = '<section class="sa-lfs__map" aria-labelledby="sa-lfs-map-title">';
 	$out .= '<h2 id="sa-lfs-map-title" class="sa-lfs__section-title">نقشهٔ استان‌ها — رنگ از نرخ بیکاری</h2>';

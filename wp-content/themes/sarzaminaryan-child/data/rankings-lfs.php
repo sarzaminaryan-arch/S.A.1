@@ -35,8 +35,11 @@ return array(
 		'lfs_source_title' => 'چکیدهٔ نتایج طرح آمارگیری نیروی کار — تابستان ۱۴۰۴',
 		'lfs_source_url'   => 'https://www.amar.org.ir/Portals/0/Articles/nirooyekar04-02.pdf',
 		'lfs_source_date'  => '۱۴۰۴/۰۷/۱۶',
-		'lfs_retrieval'    => 'بازیابی ۱۴۰۵/۰۸ از جست‌وجوی وب؛ تطبیق با اخبار رسمی (مطابقت ۱۳+ مقدار و فهرست کامل تابستان ۱۴۰۳)',
-		'lfs_national_ci'  => '۷٫۰ تا ۷٫۷',
+		'lfs_retrieval'     => 'بازیابی ۱۴۰۵/۰۸ از جست‌وجوی وب؛ تطبیق با اخبار رسمی (مطابقت ۱۳+ مقدار و فهرست کامل تابستان ۱۴۰۳)',
+		'lfs_national_ci'   => '۷٫۰ تا ۷٫۷',
+		'lfs_confidence'    => 'A',
+		'lfs_prev_period'   => '',
+		'lfs_prev_national' => null,
 	),
 	'groups'     => array(
 		'lfs' => 'بازار کار — طرح آمارگیری نیروی کار',

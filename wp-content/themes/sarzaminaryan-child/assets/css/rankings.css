@@ -2835,6 +2835,46 @@ body .sa-2026-prose .sa-rank .sa-rank__dir-name {
 	color: rgb(71 85 105);
 }
 
+.sa-rank__delta--break {
+	border: 1px dashed rgb(180 83 9 / 45%);
+	cursor: help;
+}
+
+.sa-rank__delta-note {
+	margin: 0.55rem 0 0;
+	padding: 0.45rem 0.7rem;
+	border-inline-start: 3px solid rgb(217 119 6);
+	background: rgb(254 243 199 / 45%);
+	border-radius: 0.4rem;
+	font-size: 0.82rem;
+	color: rgb(120 53 15);
+	line-height: 1.6;
+}
+
+.sa-lfs__conf-badge {
+	display: inline-block;
+	margin-inline-start: 0.4rem;
+	padding: 0.08rem 0.5rem;
+	border-radius: 999px;
+	font-size: 0.72rem;
+	font-weight: 700;
+	background: rgb(254 243 199);
+	color: rgb(146 64 14);
+	border: 1px solid rgb(245 158 11 / 45%);
+	vertical-align: middle;
+}
+
+.sa-rank-method__badge-status {
+	display: inline-block;
+	margin-inline-end: 0.45rem;
+	padding: 0.12rem 0.55rem;
+	border-radius: 999px;
+	font-size: 0.76rem;
+	font-weight: 700;
+	background: rgb(219 234 254);
+	color: rgb(30 64 175);
+}
+
 .sa-rank__peer-tag {
 	display: inline-block;
 	margin-inline-start: 0.4rem;

@@ -1,0 +1,172 @@
+{
+  "schema": "irangeo-sis-draft/1",
+  "status": "draft",
+  "version": "2.0-draft",
+  "locked_until_review": true,
+  "review_date_iso": "2027-03-18",
+  "review_date_fa": "۲۷ اسفند ۱۴۰۵",
+  "min_weight_coverage": 0.6,
+  "min_metrics": 5,
+  "note_fa": "پیش‌نویس غیرزنده برای شبیه‌سازی حساسیت و تصمیم‌گیری عمومی در ۲۷ اسفند ۱۴۰۵. وزن‌های SIS v1 زنده تا آن تاریخ قفل و بدون تغییر می‌مانند.",
+  "variants": {
+    "v2_doc05": {
+      "label_fa": "پیش‌نویس سند ۰۵ (۳ شاخص میراث/گردشگری)",
+      "description_fa": "دقیقاً مطابق جدول بخش ۴ سند 05-CENSUS-1405-AND-SIS-V2-PLAN.md؛ خوشهٔ جدید میراث و گردشگری ۱۲٪ (سه شاخص زندهٔ یونسکو و UN Tourism).",
+      "clusters": [
+        {
+          "key": "labor",
+          "label_fa": "بازار کار و اشتغال",
+          "weight": 18,
+          "v1_weight": 20,
+          "metrics": [
+            {"key": "unemployment_rate", "direction": "asc", "normalization": "percentile"},
+            {"key": "graduate_unemployment_rate", "direction": "asc", "normalization": "percentile"},
+            {"key": "participation_rate", "direction": "desc", "normalization": "percentile"}
+          ]
+        },
+        {
+          "key": "education",
+          "label_fa": "سواد و آموزش",
+          "weight": 18,
+          "v1_weight": 20,
+          "metrics": [
+            {"key": "literacy_rate", "direction": "desc", "normalization": "percentile"},
+            {"key": "higher_education_share", "direction": "desc", "normalization": "percentile"}
+          ]
+        },
+        {
+          "key": "demographics",
+          "label_fa": "ساختار سنی و سن کار",
+          "weight": 15,
+          "v1_weight": 20,
+          "metrics": [
+            {"key": "working_age_share", "direction": "desc", "normalization": "percentile"},
+            {"key": "dependency_ratio", "direction": "asc", "normalization": "percentile"}
+          ]
+        },
+        {
+          "key": "women",
+          "label_fa": "مشارکت و فرصت زنان",
+          "weight": 14,
+          "v1_weight": 15,
+          "metrics": [
+            {"key": "female_participation_rate", "direction": "desc", "normalization": "percentile"},
+            {"key": "female_unemployment_rate", "direction": "asc", "normalization": "percentile"},
+            {"key": "female_literacy_rate", "direction": "desc", "normalization": "percentile"}
+          ]
+        },
+        {
+          "key": "urban_scale",
+          "label_fa": "مقیاس و شهرنشینی",
+          "weight": 13,
+          "v1_weight": 15,
+          "metrics": [
+            {"key": "population", "direction": "desc", "normalization": "log_minmax"},
+            {"key": "urban_share", "direction": "desc", "normalization": "percentile"}
+          ]
+        },
+        {
+          "key": "geography",
+          "label_fa": "گسترهٔ سرزمینی",
+          "weight": 10,
+          "v1_weight": 10,
+          "metrics": [
+            {"key": "area_km2", "direction": "desc", "normalization": "log_minmax"},
+            {"key": "county_count_1395", "direction": "desc", "normalization": "percentile"},
+            {"key": "population_density", "direction": "desc", "normalization": "log_minmax"}
+          ]
+        },
+        {
+          "key": "heritage_tourism",
+          "label_fa": "میراث و گردشگری",
+          "weight": 12,
+          "v1_weight": 0,
+          "metrics": [
+            {"key": "world_honors_total", "direction": "desc", "normalization": "percentile"},
+            {"key": "unesco_wh_dossiers_count", "direction": "desc", "normalization": "percentile"},
+            {"key": "unesco_biosphere_count", "direction": "desc", "normalization": "percentile"}
+          ]
+        }
+      ]
+    },
+    "v2_dedup": {
+      "label_fa": "پیش‌نویس بدون هم‌پوشانی (۱ شاخص کل افتخارات جهانی)",
+      "description_fa": "برای رعایت کامل اصل «عدم دوباره‌شماری»، چون world_honors_total خودش مجموع میراث جهانی و ذخیره‌گاه زیست‌کره (به‌علاوهٔ ژئوپارک، شهر خلاق و روستاهای UN Tourism) است، تنها همان شاخص در خوشهٔ ۱۲٪ قرار می‌گیرد.",
+      "clusters": [
+        {
+          "key": "labor",
+          "label_fa": "بازار کار و اشتغال",
+          "weight": 18,
+          "v1_weight": 20,
+          "metrics": [
+            {"key": "unemployment_rate", "direction": "asc", "normalization": "percentile"},
+            {"key": "graduate_unemployment_rate", "direction": "asc", "normalization": "percentile"},
+            {"key": "participation_rate", "direction": "desc", "normalization": "percentile"}
+          ]
+        },
+        {
+          "key": "education",
+          "label_fa": "سواد و آموزش",
+          "weight": 18,
+          "v1_weight": 20,
+          "metrics": [
+            {"key": "literacy_rate", "direction": "desc", "normalization": "percentile"},
+            {"key": "higher_education_share", "direction": "desc", "normalization": "percentile"}
+          ]
+        },
+        {
+          "key": "demographics",
+          "label_fa": "ساختار سنی و سن کار",
+          "weight": 15,
+          "v1_weight": 20,
+          "metrics": [
+            {"key": "working_age_share", "direction": "desc", "normalization": "percentile"},
+            {"key": "dependency_ratio", "direction": "asc", "normalization": "percentile"}
+          ]
+        },
+        {
+          "key": "women",
+          "label_fa": "مشارکت و فرصت زنان",
+          "weight": 14,
+          "v1_weight": 15,
+          "metrics": [
+            {"key": "female_participation_rate", "direction": "desc", "normalization": "percentile"},
+            {"key": "female_unemployment_rate", "direction": "asc", "normalization": "percentile"},
+            {"key": "female_literacy_rate", "direction": "desc", "normalization": "percentile"}
+          ]
+        },
+        {
+          "key": "urban_scale",
+          "label_fa": "مقیاس و شهرنشینی",
+          "weight": 13,
+          "v1_weight": 15,
+          "metrics": [
+            {"key": "population", "direction": "desc", "normalization": "log_minmax"},
+            {"key": "urban_share", "direction": "desc", "normalization": "percentile"}
+          ]
+        },
+        {
+          "key": "geography",
+          "label_fa": "گسترهٔ سرزمینی",
+          "weight": 10,
+          "v1_weight": 10,
+          "metrics": [
+            {"key": "area_km2", "direction": "desc", "normalization": "log_minmax"},
+            {"key": "county_count_1395", "direction": "desc", "normalization": "percentile"},
+            {"key": "population_density", "direction": "desc", "normalization": "log_minmax"}
+          ]
+        },
+        {
+          "key": "heritage_tourism",
+          "label_fa": "میراث و گردشگری",
+          "weight": 12,
+          "v1_weight": 0,
+          "metrics": [
+            {"key": "world_honors_total", "direction": "desc", "normalization": "percentile"}
+          ]
+        }
+      ]
+    }
+  },
+  "sensitivity_weights_heritage": [8, 12, 16]
+}

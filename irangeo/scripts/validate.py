@@ -22,7 +22,14 @@ from ..registry import (
 )
 from ..registry import build as registry_build
 from ..specs import SPECS_DIR, load_all_specs, load_spec, validate_spec_dict
-from . import build_evolution, build_phase8, build_phase9, export_php
+from . import (
+    build_evolution,
+    build_phase8,
+    build_phase9,
+    export_php,
+    ingest_lfs,
+    simulate_sis_v2,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 THEME_DATA = REPO_ROOT / "wp-content" / "themes" / "sarzaminaryan-child" / "data"
@@ -125,9 +132,7 @@ def validate_registry(reg: GeoRegistry) -> list[str]:
                     f"!= {NATIONAL_HOUSEHOLDS_1395}"
                 )
             if pp_cc != COUNTY_COUNT:
-                errors.append(
-                    f"province-profiles.json county_count sum {pp_cc} != {COUNTY_COUNT}"
-                )
+                errors.append(f"province-profiles.json county_count sum {pp_cc} != {COUNTY_COUNT}")
             reg_cc = Counter(c.province_slug for c in reg.counties)
             for p_ent in reg.provinces:
                 p_stats = provs_map.get(p_ent.slug, {}).get("stats", {})
@@ -213,6 +218,12 @@ def main(argv: list[str] | None = None) -> int:
         if rc != 0:
             return rc
         rc = export_php.diff_main([])
+        if rc != 0:
+            return rc
+        rc = ingest_lfs.main(["--check"])
+        if rc != 0:
+            return rc
+        rc = simulate_sis_v2.main(["--check"])
         if rc != 0:
             return rc
 

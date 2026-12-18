@@ -1270,6 +1270,26 @@ sa_rank_assert( false !== strpos( $sa_cmp_19, 'شاخص‌های با رتبهٔ
 $sa_rank_src_20 = file_get_contents( dirname( __DIR__ ) . '/inc/rankings.php' );
 sa_rank_assert( is_string( $sa_rank_src_20 ) && false !== strpos( $sa_rank_src_20, '<div class="sa-rank-notables" role="note"' ) && false === strpos( $sa_rank_src_20, '<aside class="sa-rank-notables"' ), 'v2.50.20: notable people strip uses <div role="note"> instead of <aside>' );
 
+/* v2.50.21 (Phase 10 prep: dynamic LFS, methodology_break badge, methodology §8) -------- */
+sa_rank_assert( 'تابستان ۱۴۰۴' === sa_rankings_lfs_period_label() && '' === sa_rankings_lfs_confidence_badge_html(), 'v2.50.21: LFS period label resolves dynamically and grade A emits no provisional badge' );
+$sa_dm_pop = sa_rankings_rank_delta_meta( 'province', 'population' );
+sa_rank_assert( 'تغییر (۹۰←۹۵)' === $sa_dm_pop['header'] && '' === $sa_dm_pop['methodology_break'], 'v2.50.21: 1390->1395 delta header stays تغییر (۹۰←۹۵) with no methodology break' );
+$sa_brk_badge = sa_rankings_delta_badge_html(
+	array(
+		'prev'              => 5,
+		'now'               => 3,
+		'delta'             => 2,
+		'prev_label'        => '۱۳۹۵',
+		'now_label'         => '۱۴۰۵',
+		'methodology_break' => '1405_register_based_vs_1395_traditional',
+		'boundary_adjusted' => true,
+	),
+	'semantic'
+);
+sa_rank_assert( '' === sa_rank_tag_balance( $sa_brk_badge ) && false !== strpos( $sa_brk_badge, 'sa-rank__delta--break' ) && false !== strpos( $sa_brk_badge, 'sa-rank__delta--adj' ) && false !== strpos( $sa_brk_badge, 'ثبتی‌مبنا' ) && false !== strpos( $sa_brk_badge, '▲ ۲*' ), 'v2.50.21: methodology_break & boundary_adjusted render distinct accessible badge markers' );
+sa_rank_assert( false !== strpos( $sa_method_19, 'id="method-census-1405"' ) && false !== strpos( $sa_method_19, '۸. نقشهٔ راه سرشماری ۱۴۰۵' ) && false !== strpos( $sa_method_19, '۹. پرسش‌های متداول' ) && false !== strpos( $sa_method_19, 'href="#method-census-1405"' ) && false !== strpos( $sa_method_19, '1405_register_based_vs_1395_traditional' ), 'v2.50.21: methodology page includes §8 Census 1405 / SIS v2 roadmap and shifts FAQ to §9' );
+sa_rank_assert( false !== strpos( $sa_rank_src_20, 'sa_rankings_lfs_period_label()' ) && false === strpos( $sa_rank_src_20, 'در تابستان ۱۴۰۴، از هر ۱۰۰' ) && false === strpos( $sa_rank_src_20, 'نیروی کار تابستان ۱۴۰۴ مرکز' ) && false !== strpos( $sa_rank_src_20, '۵۲٪ در تابستان ۱۴۰۴' ), 'v2.50.21: LFS prose & JSON-LD drop hardcoded Summer 1404 literals while keeping tourism VFR line' );
+
 if ( $sa_rank_failures > 0 ) {
 	echo "\n{$sa_rank_failures} ranking guard(s) failed\n";
 	exit( 1 );

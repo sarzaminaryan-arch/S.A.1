@@ -126,8 +126,7 @@ while ( have_posts() ) :
 		if ( '' !== $sa_lfs_html && $sa_has_table_filter ) {
 			echo $sa_lfs_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		} elseif ( $sa_skip_lfs_below ) {
-			$sa_lfs_meta   = sa_rankings_meta();
-			$sa_lfs_period = ! empty( $sa_lfs_meta['lfs_period'] ) ? (string) $sa_lfs_meta['lfs_period'] : 'تابستان ۱۴۰۴';
+			$sa_lfs_period = function_exists( 'sa_rankings_lfs_period_label' ) ? sa_rankings_lfs_period_label() : 'آخرین دوره';
 			?>
 			<section class="sa-rank sa-rank--lfs-link" aria-labelledby="sa-rank-lfs-link-title">
 				<div>

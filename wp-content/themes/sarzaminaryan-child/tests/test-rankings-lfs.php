@@ -494,6 +494,12 @@ sa_lfs_assert( false !== strpos( $sa_js, "insertAdjacentHTML( 'afterend', html )
 $sa_front = sa_lfs_file( 'front-page.php' );
 sa_lfs_assert( false !== strpos( $sa_front, 'class="sa-fp-rank-banner"' ) && false !== strpos( $sa_front, 'sa_rankings_page_url()' ) && false === strpos( $sa_front, '<img' ), 'F15 front-page banner links via helper, stays pure HTML/CSS with zero <img>' );
 sa_lfs_assert( false === strpos( $sa_front, 'رتبه‌بندی نرخ بیکاری' ) && false !== strpos( $sa_front, 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران' ), 'front-page banner uses the broad multi-indicator title instead of unemployment-only' );
+sa_lfs_assert( false === strpos( $sa_front, 'تابستان ۱۴۰۴' ) && false !== strpos( $sa_front, 'sa_rankings_lfs_period_label' ), 'v2.50.21: front-page banner reads LFS period dynamically instead of hardcoding Summer 1404' );
+$sa_lfs_src_21 = sa_lfs_file( 'inc/rankings-lfs.php' );
+$sa_tpl_src_21 = sa_lfs_file( 'template-rankings.php' );
+sa_lfs_assert( false === strpos( $sa_lfs_src_21, 'تابستان ۱۴۰۴' ) && false === strpos( $sa_tpl_src_21, 'تابستان ۱۴۰۴' ), 'v2.50.21: inc/rankings-lfs.php and template-rankings.php contain zero hardcoded Summer 1404 literals' );
+$sa_lfs_meta_21 = sa_rankings_lfs_meta();
+sa_lfs_assert( 'A' === (string) ( $sa_lfs_meta_21['lfs_confidence'] ?? '' ) && array_key_exists( 'lfs_prev_period', $sa_lfs_meta_21 ) && array_key_exists( 'lfs_prev_national', $sa_lfs_meta_21 ), 'v2.50.21: rankings-lfs.php exposes lfs_confidence=A and optional prev_period/prev_national keys' );
 
 /* v2.50.8: LFS disambiguation, lead accuracy, single table & Dataset distribution ------- */
 $sa_fars_detail = sa_rankings_detail_html( 'province', 'fars', (array) sa_rankings_row( 'province', 'fars' ), true );
