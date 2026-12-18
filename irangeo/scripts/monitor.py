@@ -106,7 +106,11 @@ def build_report() -> dict[str, Any]:
             "review_date_fa": SIS_REVIEW_DATE_FA,
             "peer_bands": {k: v.get("count", 0) for k, v in pg.items()},
             "rank_delta_shifts": {k: v.get("shifted_count", 0) for k, v in rd.items()},
-            "global_top10": "deferred_pending_verified_source",
+            "global_top10": (
+                "live_unesco_2026_48com"
+                if (DATA_OUT_DIR / "tourism_phase9.json").is_file()
+                else "deferred_pending_verified_source"
+            ),
         }
     else:
         warnings.append("Missing evolution_meta.json; run python3 -m irangeo build-evolution")

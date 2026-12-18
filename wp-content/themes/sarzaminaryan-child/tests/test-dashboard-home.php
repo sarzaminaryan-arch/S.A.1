@@ -207,4 +207,13 @@ $module = (string) file_get_contents( SA_CHILD_DIR . 'inc/dashboard.php' );
 sa_dh_assert( false !== strpos( $module, 'function sa_dashboard_ensure_page()' ), 'a missing dashboard page is restored for administrators' );
 sa_dh_assert( false !== strpos( $module, "add_action( 'admin_init', 'sa_dashboard_ensure_page'" ), 'that repair runs in wp-admin only' );
 
+/* 7) v2.50.18 — هم‌ترازی اسلاگ iran-map، پرهیز از سایه‌اندازی روی برگهٔ واقعی و ریدایرکت ۳۰۱ از /dashboard/. */
+$GLOBALS['t']['is_page'] = 'iran-map';
+sa_dh_assert( sa_is_dashboard_request(), 'v2.50.18: is_dashboard_request recognizes the iran-map slug' );
+sa_dh_assert( false !== strpos( $module, 'function sa_dashboard_redirect_legacy_slug()' ), 'v2.50.18: legacy /dashboard/ 301 redirect handler is registered' );
+$act_src = (string) file_get_contents( SA_CHILD_DIR . 'inc/activation.php' );
+sa_dh_assert( false !== strpos( $act_src, "get_page_by_path( 'iran-map' )" ), 'v2.50.18: sa_dashboard_repair prefers existing iran-map page before dashboard' );
+$seo_src = (string) file_get_contents( SA_CHILD_DIR . 'inc/seo.php' );
+sa_dh_assert( false !== strpos( $seo_src, "home_url( '/iran-map/' )" ), 'v2.50.18: seo canonical fallback points to /iran-map/' );
+
 echo "PASS: dashboard self-heal and landing page navigation\n";

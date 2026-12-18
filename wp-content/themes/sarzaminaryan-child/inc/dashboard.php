@@ -366,19 +366,22 @@ function sa_dashboard_page_url() {
 	$ids = get_option( 'sa_default_pages', array() );
 	$id  = ! empty( $ids['dashboard'] ) ? (int) $ids['dashboard'] : 0;
 	if ( ! $id || 'publish' !== get_post_status( $id ) ) {
-		$page = get_page_by_path( 'dashboard' );
-		$id   = ( $page && 'publish' === get_post_status( $page ) ) ? (int) $page->ID : 0;
+		$page = get_page_by_path( 'iran-map' );
+		if ( ! $page || 'publish' !== get_post_status( $page ) ) {
+			$page = get_page_by_path( 'dashboard' );
+		}
+		$id = ( $page && 'publish' === get_post_status( $page ) ) ? (int) $page->ID : 0;
 	}
 	if ( ! $id || 'publish' !== get_post_status( $id ) ) {
 		return '';
 	}
-	// v2.22.54: برگهٔ داشبورد با متای قالب شناخته می‌شود؛ اگر متا پاک شده بود،
-	// خودِ اسلاگ «dashboard» کافی است — قالب با فیلتر template_include بسته
-	// می‌شود و sa_dashboard_repair هنگام ارتقای قالب متا را برمی‌گرداند.
+	// v2.22.54 / v2.50.18: برگهٔ داشبورد با متای قالب یا اسلاگ `iran-map` / `dashboard`
+	// شناخته می‌شود — قالب با فیلتر template_include بسته می‌شود و sa_dashboard_repair
+	// هنگام ارتقای قالب متا را برمی‌گرداند.
 	$is_dash = 'template-dashboard.php' === get_page_template_slug( $id );
 	if ( ! $is_dash && function_exists( 'get_post' ) ) {
 		$post    = get_post( $id );
-		$is_dash = $post && 'page' === $post->post_type && 'dashboard' === $post->post_name;
+		$is_dash = $post && 'page' === $post->post_type && in_array( (string) $post->post_name, array( 'iran-map', 'dashboard' ), true );
 	}
 	if ( ! $is_dash ) {
 		return '';
@@ -401,7 +404,7 @@ function sa_is_dashboard_request() {
 	if ( function_exists( 'is_page_template' ) && is_page_template( 'template-dashboard.php' ) ) {
 		return true;
 	}
-	if ( function_exists( 'is_page' ) && is_page( 'dashboard' ) ) {
+	if ( function_exists( 'is_page' ) && ( is_page( 'iran-map' ) || is_page( 'dashboard' ) ) ) {
 		return true;
 	}
 	if ( function_exists( 'get_query_var' ) && get_query_var( 'sa_iran_map' ) ) {
@@ -447,10 +450,48 @@ function sa_dashboard_register_map_alias() {
 	if ( ! sa_dashboard_enabled() || ! function_exists( 'add_rewrite_rule' ) ) {
 		return;
 	}
-	add_rewrite_rule( '^iran-map/?$', 'index.php?sa_iran_map=1', 'top' );
+	// v2.50.18: if a real published WordPress page already owns the `iran-map` slug,
+	// do not shadow it with a `top` virtual rewrite rule — otherwise is_singular()
+	// stays false and the page's custom SEO title/description are bypassed.
+	$real_page = function_exists( 'get_page_by_path' ) ? get_page_by_path( 'iran-map' ) : null;
+	if ( ! $real_page || ( function_exists( 'get_post_status' ) && 'publish' !== get_post_status( $real_page ) ) ) {
+		add_rewrite_rule( '^iran-map/?$', 'index.php?sa_iran_map=1', 'top' );
+	}
 	add_rewrite_rule( '^interactive-map/?$', 'index.php?sa_iran_map=1', 'top' );
 }
 add_action( 'init', 'sa_dashboard_register_map_alias', 7 );
+
+/**
+ * v2.50.18 — Redirect legacy `/dashboard/` requests to `/iran-map/` (301) only when
+ * `/dashboard/` is no longer an active page and `/iran-map/` is published.
+ *
+ * @return void
+ */
+function sa_dashboard_redirect_legacy_slug() {
+	if ( ! sa_dashboard_enabled() || ( function_exists( 'is_admin' ) && is_admin() ) || ( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() ) ) {
+		return;
+	}
+	if ( ! function_exists( 'is_404' ) || ! is_404() || ! function_exists( 'wp_safe_redirect' ) ) {
+		return;
+	}
+	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	$path = ( '' !== $uri ) ? (string) parse_url( 'http://example.invalid/' . ltrim( $uri, '/' ), PHP_URL_PATH ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url
+	if ( '/dashboard' !== '/' . trim( $path, '/' ) ) {
+		return;
+	}
+	$target_page = function_exists( 'get_page_by_path' ) ? get_page_by_path( 'iran-map' ) : null;
+	if ( ! $target_page || ( function_exists( 'get_post_status' ) && 'publish' !== get_post_status( $target_page ) ) ) {
+		return;
+	}
+	$target = function_exists( 'get_permalink' ) ? (string) get_permalink( (int) $target_page->ID ) : (string) home_url( '/iran-map/' );
+	if ( '' !== $target ) {
+		wp_safe_redirect( $target, 301 );
+		exit;
+	}
+}
+if ( function_exists( 'add_action' ) ) {
+	add_action( 'template_redirect', 'sa_dashboard_redirect_legacy_slug', 5 );
+}
 
 /**
  * ثبت متغیر کوئری `sa_iran_map`.

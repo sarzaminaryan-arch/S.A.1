@@ -1,0 +1,29 @@
+key: unesco_biosphere_count
+label_fa: "ذخیره‌گاه زیست‌کره یونسکو"
+title_fa: "تعداد ذخیره‌گاه‌های زیست‌کره یونسکو"
+group: tourism
+levels: [province]
+kind: median
+unit_fa: "ذخیره‌گاه"
+unit_long_fa: "ذخیره‌گاه زیست‌کره (MAB)"
+decimals: 0
+direction: desc
+scale: 1
+min_population: 0
+min_coverage: 0.6
+data_year: 1405
+period_label_fa: "برنامهٔ MAB یونسکو ۲۰۲۶"
+population_basis_year: null
+source_id: unesco-mab-iran-2026
+source_name: "برنامهٔ انسان و کرهٔ مسکون یونسکو (MAB)"
+source_url: "https://biodiversity.unesco.org/profile/country/IRN"
+source_doc: "پروفایل رسمی تنوع زیستی ایران در یونسکو (۱۴ ذخیره‌گاه زیست‌کره، شامل دالانکوه–قمیشلو ثبت ۲۰۲۶)."
+license: "دادهٔ عمومی رسمی سازمان یونسکو (biodiversity.unesco.org)."
+neutral_phrase_fa: "بیشترین / کمترین ذخیره‌گاه"
+definition_fa: "تعداد ذخیره‌گاه‌های زیست‌کرهٔ ثبت‌شده در شبکهٔ جهانی یونسکو (MAB) که بخش اصلی آن‌ها در استان قرار دارد. ذخیره‌گاه‌های مشترک مرزی (مانند دریاچهٔ ارومیه میان آذربایجان غربی و شرقی) با یادداشت در جدول تفصیلی میراث جهانی مشخص شده‌اند."
+status: live
+precise: false
+normalization: percentile
+default_confidence: A
+palette: sequential
+notes_fa: "ایران در مجموع ۱۴ ذخیره‌گاه زیست‌کرهٔ یونسکو دارد؛ آخرین مورد، دالانکوه و قمیشلو در استان اصفهان (۲۰۲۶) است."

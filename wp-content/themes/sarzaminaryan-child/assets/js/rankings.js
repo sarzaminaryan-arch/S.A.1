@@ -1373,6 +1373,250 @@
 		}
 	}
 
+	function initPhase9Tabs() {
+		var groups = document.querySelectorAll( '[data-sa-tab-group]' );
+		if ( ! groups.length ) {
+			return;
+		}
+		Array.prototype.forEach.call( groups, function ( group ) {
+			var tabs = group.querySelectorAll( '[data-sa-tab]' );
+			var panels = group.querySelectorAll( '[data-sa-panel]' );
+			function activate( key ) {
+				Array.prototype.forEach.call( tabs, function ( btn ) {
+					var on = btn.getAttribute( 'data-sa-tab' ) === key;
+					btn.classList.toggle( 'is-active', on );
+					btn.setAttribute( 'aria-selected', on ? 'true' : 'false' );
+				} );
+				Array.prototype.forEach.call( panels, function ( pnl ) {
+					var on = pnl.getAttribute( 'data-sa-panel' ) === key;
+					if ( on ) {
+						pnl.removeAttribute( 'hidden' );
+					} else {
+						pnl.setAttribute( 'hidden', 'hidden' );
+					}
+				} );
+			}
+			Array.prototype.forEach.call( tabs, function ( btn ) {
+				btn.addEventListener( 'click', function () {
+					activate( btn.getAttribute( 'data-sa-tab' ) || '' );
+				} );
+			} );
+		} );
+	}
+
+	function initDestinationFinder() {
+		var root = document.querySelector( '[data-sa-finder]' );
+		var dataEl = document.getElementById( 'sa-finder-data' );
+		if ( ! root || ! dataEl ) {
+			return;
+		}
+		var items;
+		try {
+			items = JSON.parse( dataEl.textContent || '[]' );
+		} catch ( e ) {
+			return;
+		}
+		if ( ! Array.isArray( items ) ) {
+			return;
+		}
+		var form = root.querySelector( '[data-sa-finder-form]' );
+		var grid = root.querySelector( '[data-sa-finder-grid]' );
+		var countEl = root.querySelector( '[data-sa-finder-count]' );
+		var moreBtn = root.querySelector( '[data-sa-finder-more]' );
+		var resetBtn = root.querySelector( '[data-sa-finder-reset]' );
+		if ( ! form || ! grid ) {
+			return;
+		}
+		var cityBase = root.getAttribute( 'data-city-base' ) || '/city/';
+		var provBase = root.getAttribute( 'data-prov-base' ) || '/province/';
+		var seMap = { sp: 'بهار', su: 'تابستان', au: 'پاییز', wi: 'زمستان' };
+		var clMap = {
+			caspian: 'معتدل خزری',
+			cold_mountain: 'سرد کوهستانی',
+			mild_mountain: 'معتدل کوهستانی',
+			semiarid: 'نیمه‌خشک',
+			arid: 'خشک و کویری',
+			humid_south: 'گرم و شرجی'
+		};
+		var hMap = {
+			wh: 'میراث جهانی',
+			gp: 'ژئوپارک جهانی',
+			cc: 'شهر خلاق',
+			btv: 'روستای جهانی'
+		};
+		var faDigits = [ '۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹' ];
+		function toFaNum( n ) {
+			return String( n ).replace( /\B(?=(\d{3})+(?!\d))/g, '٬' ).replace( /\d/g, function ( d ) {
+				return faDigits[ Number( d ) ];
+			} );
+		}
+		function el( tag, cls, text ) {
+			var node = document.createElement( tag );
+			if ( cls ) {
+				node.className = cls;
+			}
+			if ( text !== undefined && text !== null ) {
+				node.textContent = String( text );
+			}
+			return node;
+		}
+		function valOf( key ) {
+			var sel = form.querySelector( '[data-sa-f="' + key + '"]' );
+			return sel ? String( sel.value || '' ) : '';
+		}
+		function honorCount( it ) {
+			if ( ! it.h ) {
+				return 0;
+			}
+			return String( it.h ).split( ',' ).filter( function ( t ) {
+				return t && t !== 'br';
+			} ).length;
+		}
+
+		var limit = 12;
+		function render() {
+			var se = valOf( 'se' );
+			var cl = valOf( 'cl' );
+			var band = valOf( 'b' );
+			var honor = valOf( 'h' );
+			var dist = Number( valOf( 'dt' ) || 0 );
+			var sort = valOf( 'sort' ) || 'seasonal';
+
+			var list = items.filter( function ( it ) {
+				if ( se && ( ',' + ( it.se || '' ) + ',' ).indexOf( ',' + se + ',' ) === -1 ) {
+					return false;
+				}
+				if ( cl && it.cl !== cl ) {
+					return false;
+				}
+				if ( band && it.b !== band ) {
+					return false;
+				}
+				if ( honor && ( ',' + ( it.h || '' ) + ',' ).indexOf( ',' + honor + ',' ) === -1 ) {
+					return false;
+				}
+				if ( dist > 0 && ( it.dt === null || it.dt === undefined || Number( it.dt ) > dist ) ) {
+					return false;
+				}
+				return true;
+			} );
+
+			if ( sort === 'near' ) {
+				list.sort( function ( a, b ) {
+					return ( a.dt === null ? 999999 : a.dt ) - ( b.dt === null ? 999999 : b.dt );
+				} );
+			} else if ( sort === 'honors' ) {
+				list.sort( function ( a, b ) {
+					return ( honorCount( b ) - honorCount( a ) ) || ( ( b.ac || 0 ) - ( a.ac || 0 ) );
+				} );
+			} else if ( sort === 'pop_desc' ) {
+				list.sort( function ( a, b ) {
+					return ( b.pop || 0 ) - ( a.pop || 0 );
+				} );
+			} else if ( sort === 'pop_asc' ) {
+				list.sort( function ( a, b ) {
+					return ( a.pop === null ? 999999999 : a.pop ) - ( b.pop === null ? 999999999 : b.pop );
+				} );
+			}
+
+			var shown = list.slice( 0, limit );
+			while ( grid.firstChild ) {
+				grid.removeChild( grid.firstChild );
+			}
+			if ( countEl ) {
+				while ( countEl.firstChild ) {
+					countEl.removeChild( countEl.firstChild );
+				}
+				countEl.appendChild( document.createTextNode( 'نمایش ' ) );
+				countEl.appendChild( el( 'strong', '', toFaNum( shown.length ) ) );
+				countEl.appendChild( document.createTextNode( ' از ' ) );
+				countEl.appendChild( el( 'strong', '', toFaNum( list.length ) ) );
+				countEl.appendChild( document.createTextNode( ' شهرستان منطبق' ) );
+			}
+			if ( ! shown.length ) {
+				grid.appendChild( el( 'p', 'sa-finder-empty', 'شهرستانی با این ترکیب فیلتر پیدا نشد. یکی از محدودیت‌ها را بردارید.' ) );
+			} else {
+				var frag = document.createDocumentFragment();
+				shown.forEach( function ( it ) {
+					var card = el( 'article', 'sa-finder-card' );
+					var top = el( 'div', 'sa-finder-card__top' );
+					var h3 = el( 'h3', 'sa-finder-card__title' );
+					var a = el( 'a', '', it.n );
+					a.setAttribute( 'href', cityBase + encodeURIComponent( it.s ) + '/' );
+					h3.appendChild( a );
+					top.appendChild( h3 );
+					var pa = el( 'a', 'sa-finder-card__prov', it.pn );
+					pa.setAttribute( 'href', provBase + encodeURIComponent( it.p ) + '/' );
+					top.appendChild( pa );
+					card.appendChild( top );
+
+					var meta = el( 'div', 'sa-finder-card__meta' );
+					if ( clMap[ it.cl ] ) {
+						meta.appendChild( el( 'span', '', clMap[ it.cl ] ) );
+					}
+					if ( it.dt !== null && it.dt !== undefined ) {
+						meta.appendChild( el( 'span', '', toFaNum( it.dt ) + ' کم تا تهران' ) );
+					}
+					if ( it.se ) {
+						var sLbls = String( it.se ).split( ',' ).map( function ( k ) { return seMap[ k ] || ''; } ).filter( Boolean );
+						if ( sLbls.length ) {
+							meta.appendChild( el( 'span', '', sLbls.join( '، ' ) ) );
+						}
+					}
+					card.appendChild( meta );
+
+					if ( it.h ) {
+						var badges = el( 'div', 'sa-finder-card__badges' );
+						var added = 0;
+						String( it.h ).split( ',' ).forEach( function ( k ) {
+							if ( hMap[ k ] ) {
+								badges.appendChild( el( 'span', 'sa-p9-pill', hMap[ k ] ) );
+								added += 1;
+							}
+						} );
+						if ( added > 0 ) {
+							card.appendChild( badges );
+						}
+					}
+					frag.appendChild( card );
+				} );
+				grid.appendChild( frag );
+			}
+			if ( moreBtn ) {
+				if ( list.length > limit ) {
+					moreBtn.removeAttribute( 'hidden' );
+				} else {
+					moreBtn.setAttribute( 'hidden', 'hidden' );
+				}
+			}
+		}
+
+		form.addEventListener( 'submit', function ( ev ) {
+			ev.preventDefault();
+			limit = 12;
+			render();
+		} );
+		form.addEventListener( 'change', function () {
+			limit = 12;
+			render();
+		} );
+		if ( moreBtn ) {
+			moreBtn.addEventListener( 'click', function () {
+				limit += 24;
+				render();
+			} );
+		}
+		if ( resetBtn ) {
+			resetBtn.addEventListener( 'click', function () {
+				Array.prototype.forEach.call( form.querySelectorAll( 'select' ), function ( sel ) {
+					sel.value = sel.getAttribute( 'data-sa-f' ) === 'dt' ? '0' : ( sel.getAttribute( 'data-sa-f' ) === 'sort' ? 'seasonal' : '' );
+				} );
+				limit = 12;
+				render();
+			} );
+		}
+	}
+
 	function boot() {
 		init();
 		initCompare();
@@ -1381,6 +1625,8 @@
 		initCountyMaps();
 		initSisSliders();
 		initMethodActions();
+		initPhase9Tabs();
+		initDestinationFinder();
 	}
 
 	if ( 'loading' === document.readyState ) {

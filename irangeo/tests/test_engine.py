@@ -489,8 +489,8 @@ class TestEngineRules(unittest.TestCase):
         self.assertEqual(cli_main(["export-php", "--check"]), 0)
         errors, n_metrics, n_rows = diff_php_export(php_path=DEFAULT_OUT_PHP)
         self.assertEqual(errors, [])
-        # 17 irangeo live metrics (10 v1 + 7 Phase 8) = 4,357 rows.
-        self.assertEqual((n_metrics, n_rows), (17, 4357))
+        # 21 irangeo live metrics (10 v1 + 7 Phase 8 + 4 Phase 9) = 4,481 rows.
+        self.assertEqual((n_metrics, n_rows), (21, 4481))
         self.assertEqual(cli_main(["diff"]), 0)
 
     def test_wave1_indicators_reproducible_and_verified(self) -> None:
@@ -652,7 +652,7 @@ class TestEngineRules(unittest.TestCase):
 
         report = build_report()
         self.assertTrue(report["ok"])
-        self.assertEqual(report["live_metrics_count"], 32)
+        self.assertEqual(report["live_metrics_count"], 36)
         self.assertEqual(cli_main(["report", "--strict"]), 0)
 
 
