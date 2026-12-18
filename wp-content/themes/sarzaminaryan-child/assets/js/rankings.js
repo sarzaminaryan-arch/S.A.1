@@ -1080,12 +1080,45 @@
 		} );
 	}
 
+	function initMethodActions() {
+		document.querySelectorAll( '[data-sa-copy-cite]' ).forEach( function ( btn ) {
+			var box = btn.closest( '.sa-rank-method__cite' );
+			var status = box ? box.querySelector( '[data-sa-cite-status]' ) : null;
+			btn.addEventListener( 'click', function () {
+				var text = btn.getAttribute( 'data-cite-text' ) || '';
+				if ( ! text ) {
+					return;
+				}
+				var done = function () {
+					if ( status ) {
+						status.textContent = 'متن استناد کپی شد.';
+						window.setTimeout( function () {
+							status.textContent = '';
+						}, 3000 );
+					}
+				};
+				if ( navigator.clipboard && typeof navigator.clipboard.writeText === 'function' ) {
+					navigator.clipboard.writeText( text ).then( done ).catch( function () {} );
+				}
+			} );
+		} );
+
+		document.querySelectorAll( '[data-sa-rank-print]' ).forEach( function ( btn ) {
+			btn.addEventListener( 'click', function () {
+				if ( typeof window.print === 'function' ) {
+					window.print();
+				}
+			} );
+		} );
+	}
+
 	function boot() {
 		init();
 		initCompare();
 		initLfs();
 		initMapTooltips();
 		initSisSliders();
+		initMethodActions();
 	}
 
 	if ( 'loading' === document.readyState ) {

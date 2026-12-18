@@ -96,9 +96,12 @@ class CC_UI {
 		echo '<input class="cc-hp" name="website" tabindex="-1" autocomplete="off">';
 		echo '<button type="submit" class="cc-btn cc-btn--primary">ارسال برای بررسی</button> <button type="button" class="cc-btn cc-btn--ghost" data-cc-close>انصراف</button>';
 		echo '<p data-cc-message role="status"></p></form>';
-		$url  = get_permalink();
-		$text = 'دیدنی ' . $county_name . ' را ببین و عکس بفرست: ' . get_permalink();
-		echo '<div class="cc-share" data-url="' . esc_attr( $url ) . '" data-text="' . esc_attr( $text ) . '"><span class="cc-share__label">این شهرستان را با دوستان خود به اشتراک بگذارید:</span><button type="button" data-cc-share>ارسال برای دوستان</button><button type="button" data-cc-copy>کپی لینک</button><a href="https://t.me/share/url?url=' . rawurlencode( $url ) . '&text=' . rawurlencode( $text ) . '" target="_blank" rel="noopener">تلگرام</a><a href="https://wa.me/?text=' . rawurlencode( $text ) . '" target="_blank" rel="noopener">واتساپ</a></div>';
+		// v2.50.15: when the single unified yellow Share button is active, suppress the duplicate block.
+		if ( ! function_exists( 'sa_share_button_html' ) ) {
+			$url  = get_permalink();
+			$text = 'دیدنی ' . $county_name . ' را ببین و عکس بفرست: ' . get_permalink();
+			echo '<div class="cc-share" data-url="' . esc_attr( $url ) . '" data-text="' . esc_attr( $text ) . '"><span class="cc-share__label">این شهرستان را با دوستان خود به اشتراک بگذارید:</span><button type="button" data-cc-share>ارسال برای دوستان</button><button type="button" data-cc-copy>کپی لینک</button><a href="https://t.me/share/url?url=' . rawurlencode( $url ) . '&text=' . rawurlencode( $text ) . '" target="_blank" rel="noopener">تلگرام</a><a href="https://wa.me/?text=' . rawurlencode( $text ) . '" target="_blank" rel="noopener">واتساپ</a></div>';
+		}
 		echo '</section>';
 	}
 

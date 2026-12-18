@@ -1008,6 +1008,23 @@ function sa_seo_robots( $robots ) {
 add_filter( 'wp_robots', 'sa_seo_robots', 20 );
 
 /**
+ * Emit `X-Robots-Tag: noindex, follow` HTTP header on internal WordPress search results
+ * (`/?s=`, `/search/...`) so search views never enter Google's index even if cached or linked (v2.50.15).
+ *
+ * @since 2.50.15
+ * @return void
+ */
+function sa_seo_send_search_noindex_header() {
+	if ( headers_sent() || ! function_exists( 'is_search' ) ) {
+		return;
+	}
+	if ( is_search() ) {
+		header( 'X-Robots-Tag: noindex, follow', true );
+	}
+}
+add_action( 'template_redirect', 'sa_seo_send_search_noindex_header', 4 );
+
+/**
  * Sitemaps: drop thin helper taxonomies, redirecting province_tax (/ostan/*), retired empty CPTs and users.
  *
  * v2.40.0: removing `province_tax` eliminates all 31 redirecting /ostan/* URLs from /wp-sitemap.xml.

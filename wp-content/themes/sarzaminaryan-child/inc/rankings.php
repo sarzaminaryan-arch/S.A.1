@@ -978,6 +978,489 @@ function sa_rankings_maybe_csv() {
 add_action( 'template_redirect', 'sa_rankings_maybe_csv', 2 );
 
 /**
+ * Build the plugin-free print-to-PDF URL (`?sa_rank_pdf=1`) for a ranking view (v2.50.15).
+ *
+ * @since 2.50.15
+ * @param string $level     `province` or `county`.
+ * @param string $indicator Indicator key.
+ * @param string $province  Optional province slug filter (county level).
+ * @param string $direction `asc`, `desc`, or empty.
+ * @param string $base      Rankings page URL.
+ * @param string $peer      Optional peer-band slug (`small`, `medium`, `large`).
+ * @return string
+ */
+function sa_rankings_pdf_url( $level, $indicator, $province = '', $direction = '', $base = '', $peer = '' ) {
+	$level     = ( 'province' === $level ) ? 'province' : 'county';
+	$indicator = sa_rankings_clean_key( $indicator );
+	if ( '' === $indicator || ! sa_rankings_indicator( $indicator ) ) {
+		return '';
+	}
+	$base = (string) $base;
+	if ( '' === $base ) {
+		$base = sa_rankings_page_url();
+	}
+	if ( '' === $base ) {
+		return '';
+	}
+	$params = array(
+		'sa_rank_pdf' => '1',
+		'level'       => $level,
+		'indicator'   => $indicator,
+	);
+	$province = ( 'county' === $level ) ? sa_rankings_clean_slug( $province ) : '';
+	if ( '' !== $province && sa_rankings_row( 'province', $province ) ) {
+		$params['province'] = $province;
+	}
+	$peer = ( 'county' === $level && in_array( (string) $peer, array( 'small', 'medium', 'large' ), true ) ) ? (string) $peer : '';
+	if ( '' !== $peer ) {
+		$params['peer'] = $peer;
+	}
+	if ( 'asc' === $direction || 'desc' === $direction ) {
+		$params['dir'] = $direction;
+	}
+
+	return sa_rankings_url( $base, $params );
+}
+
+/**
+ * Render the standalone, print-ready, watermarked HTML document saved as PDF via `?sa_rank_pdf=1` (v2.50.15).
+ *
+ * Uses the theme's own local `Vazirmatn-Variable.woff2` stylesheet for crisp Persian shaping
+ * with zero external requests and zero WordPress plugins. Includes a repeating diagonal
+ * `سرزمین آریان · sarzaminaryan.ir` watermark across every printed page.
+ *
+ * @since 2.50.15
+ * @param string $level     `province` or `county`.
+ * @param string $indicator Indicator key.
+ * @param string $province  Optional province slug filter.
+ * @param string $direction Optional sort direction (`asc` / `desc`).
+ * @param string $peer      Optional peer-band slug (`small` / `medium` / `large`).
+ * @return string Empty string if no rows exist.
+ */
+function sa_rankings_pdf_document_html( $level, $indicator, $province = '', $direction = '', $peer = '' ) {
+	$level     = ( 'province' === $level ) ? 'province' : 'county';
+	$indicator = sa_rankings_clean_key( $indicator );
+	$def       = sa_rankings_indicator( $indicator );
+	if ( ! $def ) {
+		return '';
+	}
+	if ( ! empty( $def['levels'] ) && ! in_array( $level, $def['levels'], true ) ) {
+		$level = (string) $def['levels'][0];
+	}
+	$direction = ( 'asc' === $direction || 'desc' === $direction ) ? $direction : sa_rankings_indicator_direction( $indicator );
+	$province  = ( 'county' === $level && sa_rankings_row( 'province', $province ) ) ? sa_rankings_clean_slug( $province ) : '';
+	$peer      = ( 'county' === $level && in_array( (string) $peer, array( 'small', 'medium', 'large' ), true ) ) ? (string) $peer : '';
+
+	$list = sa_rankings_ranked(
+		$level,
+		$indicator,
+		array(
+			'province'  => $province,
+			'peer'      => $peer,
+			'direction' => $direction,
+		)
+	);
+	if ( ! $list ) {
+		return '';
+	}
+
+	$full       = sa_rankings_full_ranking( $level, $indicator, $direction );
+	$has_scores = ( ! empty( $full ) && null !== sa_rankings_score( $level, (string) $full[0]['slug'], $indicator ) );
+	$has_delta  = ( 'province' === $level && ! empty( $full ) && null !== sa_rankings_rank_delta( $level, (string) $full[0]['slug'], $indicator ) );
+	$meta       = sa_rankings_meta();
+	$title      = isset( $def['title'] ) ? (string) $def['title'] : (string) $def['label'];
+	$label      = isset( $def['label'] ) ? (string) $def['label'] : $title;
+	$level_fa   = ( 'province' === $level ) ? 'استان‌های ایران' : 'شهرستان‌های ایران';
+	$unit_fa    = ( 'province' === $level ) ? 'استان' : 'شهرستان';
+	$peer_names = array(
+		'small'  => 'زیر ۵۰ هزار نفر',
+		'medium' => '۵۰ تا ۲۰۰ هزار نفر',
+		'large'  => 'بیش از ۲۰۰ هزار نفر',
+	);
+	$scope_bits = array( $level_fa );
+	if ( '' !== $province ) {
+		$scope_bits[] = 'استان ' . sa_rankings_province_name( $province );
+	}
+	if ( '' !== $peer && isset( $peer_names[ $peer ] ) ) {
+		$scope_bits[] = 'هم‌گروه: ' . $peer_names[ $peer ];
+	}
+	$scope_text = implode( ' · ', $scope_bits );
+
+	$period = ! empty( $def['period_label'] ) ? (string) $def['period_label'] : ( ! empty( $meta['census_label'] ) ? (string) $meta['census_label'] : 'سرشماری ۱۳۹۵' );
+	if ( isset( $def['source'] ) && 'lfs' === $def['source'] ) {
+		$period = ! empty( $meta['lfs_period'] ) ? 'طرح نیروی کار ' . (string) $meta['lfs_period'] : 'تابستان ۱۴۰۴';
+	}
+	$source_org = isset( $def['source_name'] ) && '' !== (string) $def['source_name']
+		? (string) $def['source_name']
+		: ( ! empty( $meta['source_org'] ) ? (string) $meta['source_org'] : 'مرکز آمار ایران' );
+
+	$page_url   = sa_rankings_page_url();
+	$site_url   = function_exists( 'home_url' ) ? (string) home_url( '/' ) : 'https://sarzaminaryan.ir/';
+	$fonts_url  = defined( 'SA_CHILD_URI' ) ? SA_CHILD_URI . 'assets/css/fonts.css' : '';
+	$doc_title  = sprintf( '%s (%s) — سرزمین آریان', $label, $scope_text );
+	$first_item = $list[0];
+	$last_item  = $list[ count( $list ) - 1 ];
+	$national   = sa_rankings_national();
+	$nat_text   = ( isset( $national[ $indicator ] ) && is_numeric( $national[ $indicator ] ) )
+		? sa_rankings_value_label( $indicator, $national[ $indicator ], true )
+		: '—';
+	$version    = defined( 'SA_CHILD_VERSION' ) ? (string) SA_CHILD_VERSION : '2.50.15';
+	$exported   = function_exists( 'wp_date' ) ? wp_date( 'Y-m-d' ) : gmdate( 'Y-m-d' );
+
+	$wm_tiles = '';
+	for ( $i = 0; $i < 18; $i++ ) {
+		$wm_tiles .= '<span>سرزمین آریان · sarzaminaryan.ir</span>';
+	}
+
+	$out  = '<!DOCTYPE html><html lang="fa-IR" dir="rtl"><head><meta charset="utf-8">';
+	$out .= '<meta name="viewport" content="width=device-width, initial-scale=1">';
+	$out .= '<meta name="robots" content="noindex, nofollow">';
+	$out .= '<title>' . esc_html( $doc_title ) . '</title>';
+	if ( '' !== $page_url ) {
+		$out .= '<link rel="canonical" href="' . esc_url( $page_url ) . '">';
+	}
+	if ( '' !== $fonts_url ) {
+		$out .= '<link rel="stylesheet" href="' . esc_url( $fonts_url ) . '">';
+	}
+	$out .= '<style>';
+	$out .= '@page{size:A4 portrait;margin:14mm 12mm 16mm 12mm;}';
+	$out .= '*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}';
+	$out .= 'body{margin:0;background:#f4f2ec;color:#16233a;font-family:"Vazirmatn","Vazir","Tahoma",sans-serif;font-size:12px;line-height:1.6;}';
+	$out .= '.sa-pdf-bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;background:#16233a;color:#fff;box-shadow:0 4px 14px rgba(15,23,42,.2);}';
+	$out .= '.sa-pdf-bar__txt{font-size:12.5px;line-height:1.5;}';
+	$out .= '.sa-pdf-bar__actions{display:flex;flex-wrap:wrap;gap:8px;}';
+	$out .= '.sa-pdf-btn{appearance:none;border:0;border-radius:999px;padding:8px 18px;font:700 12.5px/1.3 inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}';
+	$out .= '.sa-pdf-btn--primary{background:#facc15;color:#16233a;}';
+	$out .= '.sa-pdf-btn--ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);}';
+	$out .= '.sa-pdf-wm{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:190px;align-items:center;justify-items:center;}';
+	$out .= '.sa-pdf-wm span{transform:rotate(-32deg);font-size:15px;font-weight:800;letter-spacing:.03em;color:rgba(42,66,98,.075);white-space:nowrap;user-select:none;}';
+	$out .= '.sa-pdf-sheet{position:relative;z-index:1;max-width:210mm;margin:16px auto;background:#fff;border:1px solid #d8d2c4;border-radius:14px;padding:20px 22px;box-shadow:0 12px 32px rgba(22,35,58,.08);}';
+	$out .= '.sa-pdf-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px;margin-bottom:14px;border-bottom:2px solid #2a4262;}';
+	$out .= '.sa-pdf-brand{font-size:15px;font-weight:900;color:#2a4262;margin:0 0 2px;}';
+	$out .= '.sa-pdf-brand-sub{font-size:10.5px;color:#55607a;margin:0;}';
+	$out .= '.sa-pdf-meta{text-align:left;font-size:10.5px;color:#475569;line-height:1.7;}';
+	$out .= '.sa-pdf-title{margin:0 0 4px;font-size:18px;font-weight:900;color:#16233a;}';
+	$out .= '.sa-pdf-scope{margin:0 0 12px;font-size:11.5px;color:#475569;font-weight:600;}';
+	$out .= '.sa-pdf-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px;}';
+	$out .= '.sa-pdf-kpi{background:#faf9f5;border:1px solid #d8d2c4;border-radius:10px;padding:8px 10px;}';
+	$out .= '.sa-pdf-kpi small{display:block;font-size:10px;color:#55607a;margin-bottom:2px;}';
+	$out .= '.sa-pdf-kpi strong{font-size:12px;color:#16233a;font-weight:800;}';
+	$out .= 'table{width:100%;border-collapse:collapse;font-size:10.5px;}';
+	$out .= 'thead{display:table-header-group;}';
+	$out .= 'tfoot{display:table-footer-group;}';
+	$out .= 'th,td{padding:6px 7px;border-bottom:1px solid #e5e0d5;text-align:right;vertical-align:middle;}';
+	$out .= 'thead th{background:#2a4262;color:#fff;font-weight:700;font-size:10px;white-space:nowrap;}';
+	$out .= 'tbody tr:nth-child(even){background:rgba(250,249,245,.82);}';
+	$out .= 'tbody tr{break-inside:avoid;page-break-inside:avoid;}';
+	$out .= '.num{text-align:center;font-weight:700;white-space:nowrap;}';
+	$out .= '.sa-pdf-foot{margin-top:16px;padding-top:10px;border-top:1.5px solid #d8d2c4;font-size:10px;color:#475569;line-height:1.75;}';
+	$out .= '.sa-pdf-foot strong{color:#16233a;}';
+	$out .= 'tfoot td{border:0;padding-top:8px;font-size:9px;color:#64748b;text-align:center;border-top:1px dashed #d8d2c4;}';
+	$out .= '@media(max-width:640px){.sa-pdf-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}.sa-pdf-meta{text-align:right;}.sa-pdf-sheet{margin:8px;padding:12px;border-radius:10px;}}';
+	$out .= '@media print{body{background:#fff;}.sa-pdf-bar{display:none !important;}.sa-pdf-sheet{max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;}.sa-pdf-wm span{color:rgba(42,66,98,.08);}}';
+	$out .= '</style></head><body>';
+
+	$out .= '<div class="sa-pdf-wm" aria-hidden="true">' . $wm_tiles . '</div>';
+	$out .= '<div class="sa-pdf-bar no-print">';
+	$out .= '<div class="sa-pdf-bar__txt"><strong>نسخهٔ آمادهٔ ذخیره به‌عنوان PDF</strong> — در پنجرهٔ چاپ، مقصد را روی <em>Save as PDF / ذخیره به‌عنوان PDF</em> بگذارید و گزینهٔ Background graphics را روشن نگه دارید.</div>';
+	$out .= '<div class="sa-pdf-bar__actions">';
+	$out .= '<button type="button" class="sa-pdf-btn sa-pdf-btn--primary" id="sa-pdf-print-btn">دانلود / ذخیرهٔ PDF</button>';
+	if ( '' !== $page_url ) {
+		$out .= '<a class="sa-pdf-btn sa-pdf-btn--ghost" href="' . esc_url( $page_url ) . '">بازگشت به سایت</a>';
+	}
+	$out .= '</div></div>';
+
+	$out .= '<main class="sa-pdf-sheet">';
+	$out .= '<header class="sa-pdf-head">';
+	$out .= '<div><p class="sa-pdf-brand">سرزمین آریان — sarzaminaryan.ir</p><p class="sa-pdf-brand-sub">دانشنامهٔ سفر و مرجع رسمی رتبه‌بندی شهرها و استان‌های ایران</p></div>';
+	$out .= '<div class="sa-pdf-meta"><div>دوره: ' . esc_html( $period ) . '</div><div>نسخهٔ داده: <span dir="ltr">' . esc_html( $version ) . '</span> · استخراج: <span dir="ltr">' . esc_html( $exported ) . '</span></div></div>';
+	$out .= '</header>';
+
+	$out .= '<h1 class="sa-pdf-title">' . esc_html( $title ) . '</h1>';
+	$out .= '<p class="sa-pdf-scope">' . esc_html( sprintf( '%s — مجموعاً %s %s', $scope_text, sa_rankings_number( count( $list ) ), $unit_fa ) ) . '</p>';
+
+	$out .= '<section class="sa-pdf-kpis" aria-label="خلاصهٔ شاخص">';
+	$out .= '<div class="sa-pdf-kpi"><small>تعداد ردیف‌ها</small><strong>' . esc_html( sa_rankings_number( count( $list ) ) . ' ' . $unit_fa ) . '</strong></div>';
+	$out .= '<div class="sa-pdf-kpi"><small>رقم مرجع کشوری</small><strong>' . esc_html( $nat_text ) . '</strong></div>';
+	$out .= '<div class="sa-pdf-kpi"><small>نفر اول جدول</small><strong>' . esc_html( $first_item['name'] . ' (' . sa_rankings_value_label( $indicator, $first_item['value'] ) . ')' ) . '</strong></div>';
+	$out .= '<div class="sa-pdf-kpi"><small>آخرین ردیف</small><strong>' . esc_html( $last_item['name'] . ' (' . sa_rankings_value_label( $indicator, $last_item['value'] ) . ')' ) . '</strong></div>';
+	$out .= '</section>';
+
+	$colspan = 3;
+	if ( 'county' === $level ) {
+		++$colspan;
+	}
+	if ( '' !== $province ) {
+		++$colspan;
+	}
+	if ( '' !== $peer && 'county' === $level ) {
+		++$colspan;
+	}
+	if ( $has_scores ) {
+		++$colspan;
+	}
+	if ( $has_delta ) {
+		++$colspan;
+	}
+
+	$out .= '<table><thead><tr>';
+	$out .= '<th class="num">رتبهٔ ملی</th>';
+	$out .= '<th>' . esc_html( 'province' === $level ? 'استان' : 'شهرستان' ) . '</th>';
+	if ( 'county' === $level ) {
+		$out .= '<th>استان</th>';
+	}
+	if ( '' !== $province ) {
+		$out .= '<th class="num">رتبه در استان</th>';
+	}
+	if ( '' !== $peer && 'county' === $level ) {
+		$out .= '<th class="num">رتبه در هم‌گروه</th>';
+	}
+	$out .= '<th class="num">' . esc_html( $label ) . '</th>';
+	if ( $has_scores ) {
+		$out .= '<th class="num">امتیاز (از ۱۰۰)</th>';
+	}
+	if ( $has_delta ) {
+		$out .= '<th class="num">تغییر (۹۰←۹۵)</th>';
+	}
+	$out .= '</tr></thead>';
+	$out .= '<tfoot><tr><td colspan="' . esc_attr( (string) $colspan ) . '">مرجع رسمی رتبه‌بندی: سرزمین آریان (sarzaminaryan.ir) — بازنشر و استفاده با ذکر نام سرزمین آریان مجاز است.</td></tr></tfoot>';
+	$out .= '<tbody>';
+
+	foreach ( $list as $item ) {
+		$out .= '<tr>';
+		$out .= '<td class="num">' . esc_html( sa_rankings_number( $item['rank'] ) ) . '</td>';
+		$out .= '<td>' . esc_html( $item['name'] ) . '</td>';
+		if ( 'county' === $level ) {
+			$out .= '<td>' . esc_html( sa_rankings_province_name( $item['province'] ) ) . '</td>';
+		}
+		if ( '' !== $province ) {
+			$in_prov = sa_rankings_province_rank( $item['slug'], $indicator, $direction );
+			$out    .= '<td class="num">' . esc_html( $in_prov ? sa_rankings_number( $in_prov['rank'] ) : '—' ) . '</td>';
+		}
+		if ( '' !== $peer && 'county' === $level ) {
+			$in_peer = sa_rankings_peer_rank( (string) $item['slug'], $indicator );
+			$out    .= '<td class="num">' . esc_html( $in_peer ? sa_rankings_number( $in_peer['rank'] ) : '—' ) . '</td>';
+		}
+		$out .= '<td class="num">' . esc_html( sa_rankings_value_label( $indicator, $item['value'] ) ) . '</td>';
+		if ( $has_scores ) {
+			$sc   = sa_rankings_score( $level, (string) $item['slug'], $indicator );
+			$out .= '<td class="num">' . esc_html( ( is_array( $sc ) && isset( $sc['score'] ) ) ? sa_rankings_number( number_format( (float) $sc['score'], 1, '.', '' ) ) : '—' ) . '</td>';
+		}
+		if ( $has_delta ) {
+			$dl     = sa_rankings_rank_delta( $level, (string) $item['slug'], $indicator );
+			$dl_txt = '—';
+			if ( is_array( $dl ) && isset( $dl['delta'] ) ) {
+				$dval = (int) $dl['delta'];
+				if ( $dval > 0 ) {
+					$dl_txt = '▲ ' . sa_rankings_number( $dval );
+				} elseif ( $dval < 0 ) {
+					$dl_txt = '▼ ' . sa_rankings_number( abs( $dval ) );
+				} else {
+					$dl_txt = '= ثابت';
+				}
+			}
+			$out .= '<td class="num">' . esc_html( $dl_txt ) . '</td>';
+		}
+		$out .= '</tr>';
+	}
+
+	$out .= '</tbody></table>';
+	$out .= '<footer class="sa-pdf-foot">';
+	$site_host = rtrim( (string) preg_replace( '#^https?://#', '', $site_url ), '/' );
+	$out      .= '<div><strong>مالکیت روش‌شناسی و مرجع رسمی رتبه‌بندی:</strong> سرزمین آریان (<span dir="ltr">' . esc_html( $site_host ) . '</span>).</div>';
+	$out .= '<div><strong>منبع دادهٔ خام پایه:</strong> ' . esc_html( $source_org . ' — ' . $period ) . '.</div>';
+	$out .= '<div><strong>شرایط استفاده:</strong> استفاده، نقل‌قول و بازنشر رتبه‌ها، امتیازها و جداول این سند برای رسانه‌ها، پژوهشگران و کاربران <strong>با ذکر صریح نام سرزمین آریان</strong> مجاز است.</div>';
+	$out .= '</footer>';
+	$out .= '</main>';
+	$out .= '<script>(function(){var b=document.getElementById("sa-pdf-print-btn");if(b){b.addEventListener("click",function(){window.print();});}if(window.matchMedia&&!window.location.search.includes("noprint=1")){var go=function(){setTimeout(function(){window.print();},320);};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go);}else{window.addEventListener("load",go);}}})();</script>';
+	$out .= '</body></html>';
+
+	return $out;
+}
+
+/**
+ * Serve the standalone watermarked PDF print view for `?sa_rank_pdf=1` without caching or indexing (v2.50.15).
+ *
+ * @since 2.50.15
+ * @return void
+ */
+function sa_rankings_maybe_pdf() {
+	if ( ! sa_rankings_enabled() ) {
+		return;
+	}
+	$get = ( isset( $_GET ) && is_array( $_GET ) ) ? $_GET : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( ! isset( $get['sa_rank_pdf'] ) || ! is_scalar( $get['sa_rank_pdf'] ) || '1' !== (string) $get['sa_rank_pdf'] ) {
+		return;
+	}
+
+	$level     = isset( $get['level'] ) && is_scalar( $get['level'] ) ? sanitize_text_field( wp_unslash( (string) $get['level'] ) ) : 'county';
+	$indicator = isset( $get['indicator'] ) && is_scalar( $get['indicator'] ) ? sa_rankings_clean_key( wp_unslash( (string) $get['indicator'] ) ) : 'population';
+	$province  = isset( $get['province'] ) && is_scalar( $get['province'] ) ? sa_rankings_clean_slug( wp_unslash( (string) $get['province'] ) ) : '';
+	$peer      = isset( $get['peer'] ) && is_scalar( $get['peer'] ) ? sa_rankings_clean_key( wp_unslash( (string) $get['peer'] ) ) : '';
+	$direction = isset( $get['dir'] ) && is_scalar( $get['dir'] ) ? sanitize_text_field( wp_unslash( (string) $get['dir'] ) ) : '';
+
+	$html = sa_rankings_pdf_document_html( $level, $indicator, $province, $direction, $peer );
+	if ( '' === $html ) {
+		return;
+	}
+
+	if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+		define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
+	}
+	if ( function_exists( 'do_action' ) ) {
+		do_action( 'litespeed_control_set_nocache', 'sa_rank_pdf' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+	}
+	if ( ! headers_sent() ) {
+		header( 'Content-Type: text/html; charset=utf-8' );
+		header( 'Cache-Control: no-store, no-cache, must-revalidate' );
+		header( 'X-Robots-Tag: noindex, nofollow', true );
+	}
+
+	echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	exit;
+}
+add_action( 'template_redirect', 'sa_rankings_maybe_pdf', 2 );
+
+/**
+ * Footer export bar placed at the end of every rankings table (watermarked PDF + CSV + reuse note).
+ *
+ * @since 2.50.15
+ * @param string $level     `province` or `county`.
+ * @param string $indicator Indicator key.
+ * @param string $province  Optional province slug filter.
+ * @param string $direction Optional direction.
+ * @param string $base      Rankings page URL.
+ * @param string $peer      Optional peer-band slug.
+ * @param string $csv_url   Optional pre-computed CSV URL.
+ * @return string
+ */
+function sa_rankings_export_footer_html( $level, $indicator, $province = '', $direction = '', $base = '', $peer = '', $csv_url = '' ) {
+	$pdf_url = sa_rankings_pdf_url( $level, $indicator, $province, $direction, $base, $peer );
+	if ( '' === $csv_url ) {
+		$csv_url = sa_rankings_csv_url( $level, $indicator, $province, $direction, $base, $peer );
+	}
+	if ( '' === $pdf_url && '' === $csv_url ) {
+		return '';
+	}
+
+	$pdf_icon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 18 15 15"></polyline></svg>';
+	$out      = '<div class="sa-rank__export-bar">';
+	$out     .= '<div class="sa-rank__export-copy">';
+	$out     .= '<strong>خروجی کامل جدول رتبه‌بندی</strong>';
+	$out     .= '<span>نسخهٔ PDF شامل نام «سرزمین آریان» و واترمارک رسمی روی تمام صفحات است؛ استفاده با ذکر نام سایت مجاز است.</span>';
+	$out     .= '</div>';
+	$out     .= '<div class="sa-rank__export-actions">';
+	if ( '' !== $pdf_url ) {
+		$out .= '<a class="sa-rank__pdf-btn" href="' . esc_url( $pdf_url ) . '" target="_blank" rel="nofollow noopener">' . $pdf_icon . '<span>دانلود PDF (با واترمارک)</span></a>';
+	}
+	if ( '' !== $csv_url ) {
+		$out .= '<a class="sa-rank__csv" href="' . esc_url( $csv_url ) . '" download rel="nofollow">دانلود CSV</a>';
+	}
+	$out .= '</div></div>';
+
+	return $out;
+}
+
+/**
+ * Animated HTML/CSS section entry banners inviting visitors into each rankings section (v2.50.15).
+ *
+ * Pure semantic HTML + CSS animations (honoring `prefers-reduced-motion: reduce`), zero JS/plugins.
+ * Filtered links carry `rel="nofollow"` so search/filter combinations stay out of Google's index.
+ *
+ * @since 2.50.15
+ * @param array  $args Active request arguments.
+ * @param string $base Clean `/rankings/` permalink.
+ * @return string
+ */
+function sa_rankings_section_hub_html( $args = array(), $base = '' ) {
+	if ( ! sa_rankings_enabled() ) {
+		return '';
+	}
+	$base = ( '' !== (string) $base ) ? (string) $base : sa_rankings_page_url();
+	if ( '' === $base ) {
+		return '';
+	}
+	$active_ind = ( is_array( $args ) && isset( $args['indicator'] ) ) ? (string) $args['indicator'] : '';
+	$method_url = sa_rankings_methodology_url();
+	$meta       = sa_rankings_meta();
+	$lfs_period = ! empty( $meta['lfs_period'] ) ? (string) $meta['lfs_period'] : 'تابستان ۱۴۰۴';
+
+	$cards = array(
+		array(
+			'key'      => 'lfs_unemployment',
+			'tone'     => 'jobs',
+			'badge'    => $lfs_period,
+			'title'    => 'بازار کار و بیکاری',
+			'desc'     => 'جدول، نقشه و جست‌وجوی سریع ۳۱ استان',
+			'href'     => $base . '#sa-lfs-hero-title',
+			'nofollow' => false,
+		),
+		array(
+			'key'      => 'sis',
+			'tone'     => 'sis',
+			'badge'    => 'وزن دلخواه',
+			'title'    => 'شاخص ترکیبی SIS',
+			'desc'     => 'امتیاز ۰ تا ۱۰۰ در ۶ خوشهٔ رسمی',
+			'href'     => sa_rankings_url( $base, array( 'level' => 'province', 'indicator' => 'sis' ) ) . '#sa-rank-table',
+			'nofollow' => true,
+		),
+		array(
+			'key'      => 'population_density',
+			'tone'     => 'pop',
+			'badge'    => '۴۲۹ شهرستان',
+			'title'    => 'جمعیت و تراکم',
+			'desc'     => 'جمعیت، مساحت، رشد و تغییر رتبه ۹۰←۹۵',
+			'href'     => sa_rankings_url( $base, array( 'level' => 'province', 'indicator' => 'population_density' ) ) . '#sa-rank-table',
+			'nofollow' => true,
+		),
+		array(
+			'key'      => 'literacy_rate',
+			'tone'     => 'edu',
+			'badge'    => 'آموزش و زنان',
+			'title'    => 'سواد و تحصیلات عالی',
+			'desc'     => 'باسوادی کل، زنان و بیکاری دانشگاهی',
+			'href'     => sa_rankings_url( $base, array( 'level' => 'county', 'indicator' => 'literacy_rate' ) ) . '#sa-rank-table',
+			'nofollow' => true,
+		),
+		array(
+			'key'      => 'compare',
+			'tone'     => 'cmp',
+			'badge'    => 'دو یا سه شهر',
+			'title'    => 'مقایسهٔ شهرستان‌ها',
+			'desc'     => 'رقابت رودررو در همهٔ ۲۵ شاخص',
+			'href'     => '#sa-rank-compare',
+			'nofollow' => false,
+		),
+		array(
+			'key'      => 'methodology',
+			'tone'     => 'method',
+			'badge'    => 'مرجع رسمی',
+			'title'    => 'روش‌شناسی و استناد',
+			'desc'     => 'فرمول‌ها، مالکیت روش و منابع رسمی',
+			'href'     => ( '' !== $method_url ) ? $method_url : '#sa-rank-method',
+			'nofollow' => false,
+		),
+	);
+
+	$out  = '<section class="sa-rank-hub" aria-label="ورود سریع به بخش‌های رتبه‌بندی">';
+	$out .= '<div class="sa-rank-hub__head"><span class="sa-rank-hub__kicker">بخش‌های سامانهٔ رتبه‌بندی</span><span class="sa-rank-hub__hint">برای ورود به هر بخش کلیک کنید</span></div>';
+	$out .= '<div class="sa-rank-hub__grid">';
+	foreach ( $cards as $card ) {
+		$is_act = ( '' !== $active_ind && $card['key'] === $active_ind );
+		$rel    = ! empty( $card['nofollow'] ) ? ' rel="nofollow"' : '';
+		$out   .= '<a class="sa-rank-hub__card sa-rank-hub__card--' . esc_attr( $card['tone'] ) . ( $is_act ? ' is-active' : '' ) . '" href="' . esc_url( $card['href'] ) . '"' . $rel . '>';
+		$out   .= '<span class="sa-rank-hub__shine" aria-hidden="true"></span>';
+		$out   .= '<span class="sa-rank-hub__top"><span class="sa-rank-hub__badge"><i class="sa-rank-hub__dot" aria-hidden="true"></i>' . esc_html( $card['badge'] ) . '</span><span class="sa-rank-hub__arrow" aria-hidden="true">←</span></span>';
+		$out   .= '<strong class="sa-rank-hub__title">' . esc_html( $card['title'] ) . '</strong>';
+		$out   .= '<span class="sa-rank-hub__desc">' . esc_html( $card['desc'] ) . '</span>';
+		$out   .= '</a>';
+	}
+	$out .= '</div></section>';
+
+	return $out;
+}
+
+/**
  * Interactive 31-province SVG choropleth map for any province-level indicator.
  *
  * Uses precomputed Python (`irangeo`) 1..5 score bands when present, otherwise 5 quantile
@@ -1267,7 +1750,9 @@ function sa_rankings_explore_html( array $args = array(), $base = '' ) {
 	$out .= '<ul class="sa-rank__explore-pills">';
 	foreach ( $featured as $key => $def ) {
 		$is_act = ( $key === $active_ind );
-		$out   .= '<li><a class="sa-rank__pill' . ( $is_act ? ' is-active' : '' ) . '" href="' . esc_url( $link_for( $key, $def ) ) . '"' . ( $is_act ? ' aria-current="true"' : '' ) . '>' . esc_html( $short_label( $key, $def ) ) . '</a></li>';
+		$href   = $link_for( $key, $def );
+		$rel    = ( false !== strpos( $href, '?' ) ) ? ' rel="nofollow"' : '';
+		$out   .= '<li><a class="sa-rank__pill' . ( $is_act ? ' is-active' : '' ) . '" href="' . esc_url( $href ) . '"' . $rel . ( $is_act ? ' aria-current="true"' : '' ) . '>' . esc_html( $short_label( $key, $def ) ) . '</a></li>';
 	}
 	$out .= '</ul>';
 	$out .= '</div>';
@@ -1284,7 +1769,9 @@ function sa_rankings_explore_html( array $args = array(), $base = '' ) {
 			$is_act        = ( $key === $active_ind );
 			$province_only = ( ! empty( $def['levels'] ) && array( 'province' ) === array_values( (array) $def['levels'] ) );
 			$tag           = $province_only ? ' <span class="sa-rank__pill-tag">استان</span>' : '';
-			$items        .= '<li><a class="sa-rank__pill sa-rank__pill--sm' . ( $is_act ? ' is-active' : '' ) . '" href="' . esc_url( $link_for( $key, $def ) ) . '"' . ( $is_act ? ' aria-current="true"' : '' ) . '>' . esc_html( $short_label( $key, $def ) ) . $tag . '</a></li>';
+			$href          = $link_for( $key, $def );
+			$rel           = ( false !== strpos( $href, '?' ) ) ? ' rel="nofollow"' : '';
+			$items        .= '<li><a class="sa-rank__pill sa-rank__pill--sm' . ( $is_act ? ' is-active' : '' ) . '" href="' . esc_url( $href ) . '"' . $rel . ( $is_act ? ' aria-current="true"' : '' ) . '>' . esc_html( $short_label( $key, $def ) ) . $tag . '</a></li>';
 		}
 		if ( '' === $items ) {
 			continue;
@@ -2565,15 +3052,16 @@ function sa_rankings_source_html( $indicator = '' ) {
  * @return string
  */
 function sa_rankings_source_method_suffix() {
+	$credit = ' <span aria-hidden="true">·</span> <span class="sa-rank__reuse-note">مرجع رتبه‌بندی: سرزمین آریان (استفاده با ذکر نام سایت مجاز است)</span>';
 	if ( sa_rankings_is_methodology_page() ) {
-		return '';
+		return $credit;
 	}
 	$method_url = sa_rankings_methodology_url();
 	if ( '' === $method_url ) {
-		return '';
+		return $credit;
 	}
 
-	return ' <span aria-hidden="true">·</span> <a href="' . esc_url( $method_url ) . '">روش‌شناسی</a>';
+	return $credit . ' <span aria-hidden="true">·</span> <a href="' . esc_url( $method_url ) . '">روش‌شناسی</a>';
 }
 
 /**
@@ -3451,7 +3939,7 @@ function sa_rankings_table_html( $args = array() ) {
 		$sort_arrow = ( 'asc' === $direction ) ? '▲' : '▼';
 		$sort_aria  = ( 'asc' === $direction ) ? 'مرتب‌سازی از بیشترین به کمترین' : 'مرتب‌سازی از کمترین به بیشترین';
 		$aria_sort  = ( 'asc' === $direction ) ? 'ascending' : 'descending';
-		$out       .= '<th scope="col" class="sa-rank__col-value" aria-sort="' . esc_attr( $aria_sort ) . '"><a class="sa-rank__sort" href="' . esc_url( $sort_url ) . '" title="' . esc_attr( $sort_aria ) . '"><span>' . esc_html( $value_label ) . '</span><span class="sa-rank__sort-icon" aria-hidden="true">' . $sort_arrow . '</span></a></th>';
+		$out       .= '<th scope="col" class="sa-rank__col-value" aria-sort="' . esc_attr( $aria_sort ) . '"><a class="sa-rank__sort" href="' . esc_url( $sort_url ) . '" rel="nofollow" title="' . esc_attr( $sort_aria ) . '"><span>' . esc_html( $value_label ) . '</span><span class="sa-rank__sort-icon" aria-hidden="true">' . $sort_arrow . '</span></a></th>';
 	} else {
 		$out .= '<th scope="col" class="sa-rank__col-value">' . esc_html( $value_label ) . '</th>';
 	}
@@ -3515,6 +4003,10 @@ function sa_rankings_table_html( $args = array() ) {
 	}
 	$out .= '</tbody></table></div>';
 
+	if ( '' === $search && ( ! empty( $args['controls'] ) || '' !== $base ) ) {
+		$out .= sa_rankings_export_footer_html( $level, $indicator, $province, $direction, $base, $peer, $csv_url );
+	}
+
 	$out .= sa_rankings_source_html( $indicator );
 
 	if ( $pages > 1 ) {
@@ -3535,7 +4027,7 @@ function sa_rankings_table_html( $args = array() ) {
 				continue;
 			}
 			$url  = sa_rankings_url( $base, $query + array( 'rank_page' => $link[0] ) );
-			$out .= '<a href="' . esc_url( $url ) . '">' . esc_html( $link[1] ) . '</a>';
+			$out .= '<a href="' . esc_url( $url ) . '" rel="nofollow">' . esc_html( $link[1] ) . '</a>';
 		}
 		$out .= '</nav>';
 	}
@@ -3594,7 +4086,7 @@ function sa_rankings_compare_html( $args = array(), $base = '' ) {
 	$list   = 'sa-rank-cmp-list-' . $id;
 
 	$out  = '<section id="sa-rank-compare" class="sa-rank sa-rank__cmp" aria-labelledby="sa-rank-cmp-title-' . esc_attr( $id ) . '">';
-	$out .= '<header class="sa-rank__head"><span class="sa-rank__kicker">رقابت رتبه‌ای</span>';
+	$out .= '<header class="sa-rank__head sa-rank__head--anim"><span class="sa-rank__kicker"><i class="sa-rank-pulse" aria-hidden="true"></i> رقابت رتبه‌ای</span>';
 	$out .= '<h2 id="sa-rank-cmp-title-' . esc_attr( $id ) . '" class="sa-rank__title">مقایسهٔ رتبهٔ دو یا سه شهرستان</h2>';
 	$out .= '<p class="sa-rank__lead">نام دو یا سه شهرستان را بنویسید تا رتبهٔ آن‌ها در همهٔ شاخص‌ها کنار هم بیاید.</p></header>';
 
@@ -3660,7 +4152,7 @@ function sa_rankings_compare_html( $args = array(), $base = '' ) {
 		$is_pair_active = ( 2 === count( $slugs ) && in_array( $pair[0], $slugs, true ) && in_array( $pair[1], $slugs, true ) );
 		$pair_url       = sa_rankings_url( $preset_base, array( 'c1' => $pair[0], 'c2' => $pair[1] ) ) . '#sa-rank-compare';
 		$pair_label     = sprintf( '%s و %s', (string) $row_a['name'], (string) $row_b['name'] );
-		$preset_items  .= '<li><a class="sa-rank__pill sa-rank__pill--sm' . ( $is_pair_active ? ' is-active' : '' ) . '" href="' . esc_url( $pair_url ) . '"' . ( $is_pair_active ? ' aria-current="true"' : '' ) . '>' . esc_html( $pair_label ) . '</a></li>';
+		$preset_items  .= '<li><a class="sa-rank__pill sa-rank__pill--sm' . ( $is_pair_active ? ' is-active' : '' ) . '" href="' . esc_url( $pair_url ) . '" rel="nofollow"' . ( $is_pair_active ? ' aria-current="true"' : '' ) . '>' . esc_html( $pair_label ) . '</a></li>';
 	}
 	if ( '' !== $preset_items ) {
 		$out .= '<div class="sa-rank__cmp-presets"><span class="sa-rank__cmp-presets-label">مقایسه‌های سریع:</span><ul>' . $preset_items . '</ul></div>';
@@ -3814,7 +4306,7 @@ function sa_rankings_directory_html() {
 
 	$base = sa_rankings_page_url();
 	$out  = '<section id="sa-rank-directory" class="sa-rank sa-rank__dir" aria-labelledby="sa-rank-dir-title">';
-	$out .= '<header class="sa-rank__head"><span class="sa-rank__kicker">پیوندهای موضوعی</span>';
+	$out .= '<header class="sa-rank__head sa-rank__head--anim"><span class="sa-rank__kicker"><i class="sa-rank-pulse" aria-hidden="true"></i> پیوندهای موضوعی</span>';
 	$out .= '<h2 id="sa-rank-dir-title" class="sa-rank__title">' . esc_html(
 		sprintf(
 			'رتبهٔ همهٔ %s استان و %s شهرستان ایران',
@@ -3842,12 +4334,15 @@ function sa_rankings_directory_html() {
 
 		$out .= '<ul class="sa-rank__dir-counties">';
 		foreach ( $by_province[ $province_slug ] as $item ) {
-			$url = sa_rankings_entity_url( $item['slug'], 'county' );
+			$url         = sa_rankings_entity_url( $item['slug'], 'county' );
+			$is_fallback = false;
 			if ( '' === $url && '' !== $base ) {
-				$url = sa_rankings_url( $base, array( 'county' => $item['slug'] ) ) . '#sa-rank-panel';
+				$url         = sa_rankings_url( $base, array( 'county' => $item['slug'] ) ) . '#sa-rank-panel';
+				$is_fallback = true;
 			}
+			$rel  = $is_fallback ? ' rel="nofollow"' : '';
 			$out .= $url
-				? '<li><a href="' . esc_url( $url ) . '">' . esc_html( $item['name'] ) . '</a></li>'
+				? '<li><a href="' . esc_url( $url ) . '"' . $rel . '>' . esc_html( $item['name'] ) . '</a></li>'
 				: '<li>' . esc_html( $item['name'] ) . '</li>';
 		}
 		$out .= '</ul></div>';
@@ -4045,6 +4540,7 @@ function sa_rankings_page_content( $content ) {
 	}
 
 	$show_rows = ( '' === $sa_lfs_out || $sa_lfs_key !== $args['indicator'] || 'desc' === $args['direction'] );
+	$hub       = sa_rankings_section_hub_html( $args, $base );
 	$explore   = sa_rankings_explore_html( $args, $base );
 	$out       = '<div class="sa-rank-embed">';
 	$out      .= sa_rankings_table_html( array_merge( $args, array( 'base_url' => $base, 'jump' => true, 'show_table' => $show_rows ) ) );
@@ -4053,7 +4549,7 @@ function sa_rankings_page_content( $content ) {
 	$out      .= sa_rankings_methodology_html();
 	$out      .= '</div>';
 
-	return $content . $explore . $sa_lfs_out . $out;
+	return $content . $hub . $explore . $sa_lfs_out . $out;
 }
 add_filter( 'the_content', 'sa_rankings_page_content', 20 );
 
@@ -4134,7 +4630,8 @@ function sa_rankings_methodology_html( array $args = array() ) {
 	$national   = sa_rankings_national();
 
 	$out  = '<section id="sa-rank-method" class="sa-rank sa-rank__method" aria-labelledby="sa-rank-method-title">';
-	$out .= '<h2 id="sa-rank-method-title" class="sa-rank__title">تعریف شاخص‌ها و روش محاسبه</h2>';
+	$out .= '<div class="sa-rank__head sa-rank__head--anim"><span class="sa-rank__kicker"><i class="sa-rank-pulse" aria-hidden="true"></i> راهنمای شاخص‌ها</span>';
+	$out .= '<h2 id="sa-rank-method-title" class="sa-rank__title">تعریف شاخص‌ها و روش محاسبه</h2></div>';
 	$out .= '<p class="sa-rank__method-intro">هر نسبت با یک مثال ساده («از هر ۱۰۰ نفر…») توضیح داده شده است تا عددها بدون دانستن فرمول هم قابل فهم باشند.</p>';
 	$out .= '<p class="sa-rank__round-note">عددهای شاخص‌های پایهٔ سرشماری ۱۳۹۵ به نزدیک‌ترین عدد صحیح گرد شده‌اند، و نرخ بیکاری طرح نیروی کار و شاخص‌های تکمیلی و محاسبه‌شده با ۱ یا ۲ رقم اعشار نمایش داده می‌شوند؛ در همهٔ موارد رتبه بر پایهٔ مقدار دقیقِ هر شاخص محاسبه می‌شود.</p>';
 	if ( ! $standalone ) {
@@ -4252,10 +4749,12 @@ function sa_rankings_methodology_page_html() {
 	$meta        = sa_rankings_meta();
 	$lfs_period  = ! empty( $meta['lfs_period'] ) ? (string) $meta['lfs_period'] : 'تابستان ۱۴۰۴';
 	$rank_url    = sa_rankings_page_url();
-	$version     = defined( 'SA_CHILD_VERSION' ) ? (string) SA_CHILD_VERSION : '2.50.14';
+	$version     = defined( 'SA_CHILD_VERSION' ) ? (string) SA_CHILD_VERSION : '2.50.15';
 	$updated_iso = substr( (string) SA_RANKINGS_DATA_UPDATED, 0, 10 );
+	$cite_text   = 'منبع: سامانهٔ رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران، سرزمین آریان (sarzaminaryan.ir/rankings/) — بر پایهٔ داده‌های رسمی مرکز آمار ایران.';
 
 	$out  = '<div class="sa-rank-page sa-rank-page--method" dir="rtl">';
+	$out .= '<div class="sa-method-print-wm" aria-hidden="true"><span>سرزمین آریان · sarzaminaryan.ir</span><span>سرزمین آریان · sarzaminaryan.ir</span><span>سرزمین آریان · sarzaminaryan.ir</span><span>سرزمین آریان · sarzaminaryan.ir</span><span>سرزمین آریان · sarzaminaryan.ir</span><span>سرزمین آریان · sarzaminaryan.ir</span></div>';
 	$out .= '<div class="sa-rank-method__meta-bar">';
 	$out .= '<div class="sa-rank-method__meta-items">';
 	$out .= '<span><strong>شاخص‌های فعال:</strong> ' . esc_html( sprintf( '%s شاخص (%s سرشماری، %s نیروی کار، %s تکمیلی و محاسبه‌شده)', sa_rankings_number( $total_count ), sa_rankings_number( $census_count ), sa_rankings_number( $lfs_count ), sa_rankings_number( $irangeo_count ) ) ) . '</span>';
@@ -4263,14 +4762,18 @@ function sa_rankings_methodology_page_html() {
 	$out .= '<span><strong>نسخهٔ داده:</strong> <span dir="ltr">' . esc_html( $version ) . '</span></span>';
 	$out .= '<span><strong>آخرین بازنگری:</strong> <time datetime="' . esc_attr( $updated_iso ) . '">۲۷ آذر ۱۴۰۵</time></span>';
 	$out .= '</div>';
+	$out .= '<div class="sa-rank-method__meta-actions">';
+	$out .= '<button type="button" class="sa-rank__pdf-btn sa-rank__pdf-btn--sm" data-sa-rank-print>ذخیرهٔ PDF روش‌شناسی</button>';
 	if ( '' !== $rank_url ) {
 		$out .= '<a class="sa-rank__method-btn" href="' . esc_url( $rank_url ) . '">← بازگشت به جدول و نقشهٔ رتبه‌بندی</a>';
 	}
+	$out .= '</div>';
 	$out .= '</div>';
 
 	$out .= '<nav class="sa-rank-method__toc" aria-label="فهرست بخش‌های روش‌شناسی">';
 	$out .= '<p class="sa-rank-method__toc-title">در این صفحه:</p>';
 	$out .= '<ul>';
+	$out .= '<li><a href="#method-ownership">مالکیت روش و حقوق استفاده</a></li>';
 	$out .= '<li><a href="#method-rules">قواعد رتبه‌بندی و تساوی</a></li>';
 	$out .= '<li><a href="#method-scoring">روش‌های امتیازدهی ۰ تا ۱۰۰</a></li>';
 	$out .= '<li><a href="#method-bands">جدول ستاره، نشان و رنگ</a></li>';
@@ -4281,6 +4784,19 @@ function sa_rankings_methodology_page_html() {
 	$out .= '<li><a href="#method-faq">پرسش‌های متداول</a></li>';
 	$out .= '<li><a href="#sa-rank-method">تعریف همهٔ شاخص‌ها</a></li>';
 	$out .= '</ul></nav>';
+
+	$out .= '<section id="method-ownership" class="sa-rank sa-rank-method__sec sa-rank-method__sec--owner">';
+	$out .= '<span class="sa-rank-method__badge"><i class="sa-rank-pulse" aria-hidden="true"></i> مرجع رسمی و انحصاری روش رتبه‌بندی</span>';
+	$out .= '<h2>مالکیت روش‌شناسی، مرجع رسمی و شرایط استفاده</h2>';
+	$out .= '<p>تمامی چارچوب روش‌شناسی، مدل امتیازدهی ۰ تا ۱۰۰، ساختار شش‌خوشه‌ای و وزن‌دهی شاخص ترکیبی سرزمین (<code class="sa-rank-code" dir="ltr">SIS v1</code>)، الگوی هم‌گروه‌بندی جمعیتی، قواعد هم‌ترازی مرزها و شیوهٔ دسته‌بندی و ارائهٔ این رتبه‌بندی‌ها <strong>متعلق به وب‌سایت «سرزمین آریان» (<code class="sa-rank-code" dir="ltr">sarzaminaryan.ir</code>)</strong> است و «سرزمین آریان» <strong>تنها مرجع رسمی</strong> انتشار و استناد به این روش‌شناسی و امتیازها به‌شمار می‌رود.</p>';
+	$out .= '<p>داده‌های خام پایه از مراجع رسمی آماری و باز (مرکز آمار ایران و مشارکت‌کنندگان OpenStreetMap) دریافت و با حفظ کامل صحت عدد پایه و ذکر منبع، بر اساس متدولوژی اختصاصی سرزمین آریان پردازش و رتبه‌بندی می‌شوند.</p>';
+	$out .= '<p class="sa-rank-method__reuse"><strong>اجازهٔ بازنشر و استفاده:</strong> استفاده، نقل‌قول و بهره‌برداری از اطلاعات، رتبه‌ها، امتیازها و جداول این سایت در مقالات، گزارش‌های خبری، پژوهش‌ها و شبکه‌های اجتماعی، <strong>به شرط ذکر صریح نام «سرزمین آریان»</strong> مجاز و مورد استقبال است.</p>';
+	$out .= '<div class="sa-rank-method__cite">';
+	$out .= '<span class="sa-rank-method__cite-label">نمونهٔ متن آماده برای استناد:</span>';
+	$out .= '<p class="sa-rank-method__cite-text" id="sa-rank-cite-text">' . esc_html( $cite_text ) . '</p>';
+	$out .= '<button type="button" class="sa-rank-method__cite-btn" data-sa-copy-cite data-cite-text="' . esc_attr( $cite_text ) . '">کپی متن استناد</button>';
+	$out .= '<span class="sa-rank-method__cite-status" role="status" aria-live="polite" data-sa-cite-status></span>';
+	$out .= '</div></section>';
 
 	$out .= '<section id="method-rules" class="sa-rank sa-rank-method__sec">';
 	$out .= '<h2>۱. قواعد رتبه‌بندی، جهت طبیعی و روش تساوی</h2>';
@@ -4658,7 +5174,7 @@ function sa_rankings_assets() {
 	if ( is_singular( array( 'city', 'province' ) ) || $on_rankings_page || $on_method_page ) {
 		wp_enqueue_style( 'sa-rankings' );
 	}
-	if ( $on_rankings_page ) {
+	if ( $on_rankings_page || $on_method_page ) {
 		wp_enqueue_script( 'sa-rankings' );
 	}
 }
@@ -4672,7 +5188,13 @@ add_action( 'wp_enqueue_scripts', 'sa_rankings_assets', 27 );
  */
 function sa_rankings_is_filtered_request() {
 	$get = ( isset( $_GET ) && is_array( $_GET ) ) ? $_GET : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	foreach ( array( 'lfs', 'sa_lfs_csv', 'sa_rank_csv', 'ranking_preview', 'level', 'indicator', 'province', 'peer', 'q', 'dir', 'rank_page', 'county', 'c1', 'c2', 'c3', 'cdir' ) as $param ) {
+	// Search query keys trigger `noindex` even when submitted empty (e.g. `?q=` or `?search=`).
+	foreach ( array( 'q', 's', 'search' ) as $search_param ) {
+		if ( array_key_exists( $search_param, $get ) ) {
+			return true;
+		}
+	}
+	foreach ( array( 'lfs', 'sa_lfs_csv', 'sa_rank_csv', 'sa_rank_pdf', 'ranking_preview', 'level', 'indicator', 'province', 'peer', 'filter', 'sort', 'order', 'dir', 'rank_page', 'page', 'paged', 'county', 'compare', 'c1', 'c2', 'c3', 'cdir' ) as $param ) {
 		if ( ! isset( $get[ $param ] ) ) {
 			continue;
 		}
@@ -4689,18 +5211,24 @@ function sa_rankings_is_filtered_request() {
 }
 
 /**
- * Keep filtered views of the rankings page out of the index; the clean URL stays indexable.
+ * Keep filtered and search views of `/rankings/` and `/rankings/methodology/` out of Google's index.
+ *
+ * Clean canonical URLs stay indexable.
  *
  * @param array $robots Robots directives.
  * @return array
  */
 function sa_rankings_robots( $robots ) {
-	if ( ! function_exists( 'is_page' ) || ! is_page() || ! sa_rankings_is_page() ) {
+	if ( ! function_exists( 'is_page' ) || ! is_page() ) {
+		return $robots;
+	}
+	$is_target = sa_rankings_is_page() || sa_rankings_is_methodology_page();
+	if ( ! $is_target ) {
 		return $robots;
 	}
 
-	// v2.50.5: any explicit ranking/LFS query parameter marks the URL noindex,follow while
-	// keeping the clean `/rankings/` URL (and `sa_rankings_request_args()`) unchanged.
+	// v2.50.5/2.50.15: any ranking/LFS/search/filter query parameter marks the URL noindex,follow
+	// while keeping clean `/rankings/` and `/rankings/methodology/` indexable.
 	if ( ! sa_rankings_is_filtered_request() ) {
 		return $robots;
 	}
@@ -4713,6 +5241,25 @@ function sa_rankings_robots( $robots ) {
 }
 // Priority 30 runs after `sa_seo_robots` (priority 20 in inc/seo.php) so filtered URLs emit pure `noindex, follow`.
 add_filter( 'wp_robots', 'sa_rankings_robots', 30 );
+
+/**
+ * Send HTTP `X-Robots-Tag: noindex, follow` on filtered/search ranking & methodology HTML views (v2.50.15).
+ *
+ * Complements `<meta name="robots">` so search/filter URLs stay out of Google's index without
+ * blocking crawlability via `robots.txt` (which would stop Google from seeing `noindex`).
+ *
+ * @since 2.50.15
+ * @return void
+ */
+function sa_rankings_send_noindex_header() {
+	if ( headers_sent() || ! function_exists( 'is_page' ) || ! is_page() ) {
+		return;
+	}
+	if ( ( sa_rankings_is_page() || sa_rankings_is_methodology_page() ) && sa_rankings_is_filtered_request() ) {
+		header( 'X-Robots-Tag: noindex, follow', true );
+	}
+}
+add_action( 'template_redirect', 'sa_rankings_send_noindex_header', 3 );
 
 /**
  * Output schema.org Dataset JSON-LD on the clean, canonical `/rankings/` page only (v2.50.8).
@@ -4758,7 +5305,7 @@ function sa_rankings_dataset_schema() {
 		$based_on[] = (string) $meta['lfs_source_url'];
 	}
 
-	$version      = defined( 'SA_CHILD_VERSION' ) ? (string) SA_CHILD_VERSION : '2.50.14';
+	$version      = defined( 'SA_CHILD_VERSION' ) ? (string) SA_CHILD_VERSION : '2.50.15';
 	$updated_date = substr( (string) SA_RANKINGS_DATA_UPDATED, 0, 10 );
 	$method_url   = sa_rankings_methodology_url();
 	$census_label = ! empty( $meta['census_label'] ) ? (string) $meta['census_label'] : 'سرشماری ۱۳۹۵';

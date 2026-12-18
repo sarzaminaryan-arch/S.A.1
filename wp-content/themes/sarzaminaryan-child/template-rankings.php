@@ -92,11 +92,29 @@ while ( have_posts() ) :
 			<span aria-current="page"><?php echo esc_html( $sa_rank_title ); ?></span>
 		</nav>
 
-		<header class="sa-rank-page__head">
-			<h1 class="sa-rank-page__title"><?php echo esc_html( $sa_rank_title ); ?></h1>
+		<header class="sa-rank-page__head sa-rank-page__head--hero">
+			<div class="sa-rank-page__head-row">
+				<div class="sa-rank-page__head-copy">
+					<span class="sa-rank-page__eyebrow"><i class="sa-rank-pulse" aria-hidden="true"></i> مرجع رسمی رتبه‌بندی و مقایسه · سرزمین آریان</span>
+					<h1 class="sa-rank-page__title"><?php echo esc_html( $sa_rank_title ); ?></h1>
+				</div>
+				<?php
+				if ( function_exists( 'sa_share_render_button' ) ) {
+					sa_share_render_button(
+						array(
+							'url'   => get_permalink(),
+							'title' => $sa_rank_title,
+						)
+					);
+				}
+				?>
+			</div>
 		</header>
 
 		<?php
+		if ( function_exists( 'sa_rankings_section_hub_html' ) ) {
+			echo sa_rankings_section_hub_html( $sa_rank_args, get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
 		if ( function_exists( 'sa_rankings_explore_html' ) ) {
 			echo sa_rankings_explore_html( $sa_rank_args, get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}

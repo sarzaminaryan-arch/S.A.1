@@ -654,7 +654,7 @@ sa_rank_assert(
 	'a published province and county link to their own pages'
 );
 sa_rank_assert(
-	false !== strpos( $sa_dir, '<li><a href="https://sarzaminaryan.ir/rankings/?county=givi#sa-rank-panel">کوثر</a></li>' )
+	false !== strpos( $sa_dir, '<li><a href="https://sarzaminaryan.ir/rankings/?county=givi#sa-rank-panel" rel="nofollow">کوثر</a></li>' )
 		&& false === strpos( $sa_dir, 'https://sarzaminaryan.ir/city/givi/' ),
 	'a county without a page links to its ranks, never to a missing or draft page'
 );
@@ -1111,6 +1111,53 @@ sa_rank_assert( false !== strpos( $sa_sis_peer_tbl, 'peer=small' ) && false !== 
 $sa_peer_csv = sa_rankings_csv_rows( 'county', 'sis', '', 'desc', 'small' );
 sa_rank_assert( 113 === count( $sa_peer_csv['rows'] ) && 'iran-county-sis-peer-small.csv' === $sa_peer_csv['filename'] && in_array( 'رتبه در هم‌گروه', $sa_peer_csv['headers'], true ), 'v2.50.14: peer CSV export filters to 113 small counties and includes in-band rank column' );
 sa_rank_assert( false !== strpos( $sa_mp, '<code class="sa-rank-code" dir="ltr">UTF-8 (BOM)</code>' ) && false !== strpos( $sa_mp, '<code class="sa-rank-code" dir="ltr">SIS v1</code>' ) && false !== strpos( $sa_mp, '<code class="sa-rank-code" dir="ltr">log_minmax</code>' ), 'v2.50.14: methodology definitions and FAQ wrap UTF-8 (BOM), SIS v1 and log_minmax in <code>' );
+
+/* v2.50.15 regression guards (pre-v2 UX, responsive, SEO noindex, ownership, watermarked PDF & single yellow Share button) --- */
+$sa_hub_html = sa_rankings_section_hub_html( array( 'indicator' => 'sis' ), 'https://sarzaminaryan.ir/rankings/' );
+sa_rank_assert( false !== strpos( $sa_hub_html, 'sa-rank-hub__card' ) && false !== strpos( $sa_hub_html, 'sa-rank-hub__shine' ) && false !== strpos( $sa_hub_html, 'rel="nofollow"' ), 'v2.50.15: animated section hub renders entry cards with shimmer and nofollow on filtered links' );
+sa_rank_assert( '' === sa_rank_tag_balance( $sa_hub_html ), 'v2.50.15: animated section hub markup is balanced' );
+
+sa_rank_assert( false !== strpos( $sa_sis_peer_tbl, 'sa-rank__export-bar' ) && false !== strpos( $sa_sis_peer_tbl, 'sa_rank_pdf=1' ) && false !== strpos( $sa_sis_peer_tbl, 'peer=small' ) && false !== strpos( $sa_sis_peer_tbl, 'دانلود PDF (با واترمارک)' ), 'v2.50.15: table footer renders watermarked PDF download button preserving active peer filter' );
+
+$sa_pdf_doc = sa_rankings_pdf_document_html( 'county', 'sis', '', 'desc', 'small' );
+sa_rank_assert( false !== strpos( $sa_pdf_doc, 'sa-pdf-wm' ) && false !== strpos( $sa_pdf_doc, 'سرزمین آریان · sarzaminaryan.ir' ) && false !== strpos( $sa_pdf_doc, 'Vazirmatn' ) && false !== strpos( $sa_pdf_doc, 'noindex, nofollow' ), 'v2.50.15: PDF print document includes repeating watermark, site name, Vazirmatn font and noindex,nofollow' );
+sa_rank_assert( 113 === substr_count( $sa_pdf_doc, '<tbody>' ) ? false : ( 113 === substr_count( strstr( $sa_pdf_doc, '<tbody>' ), '<tr>' ) ), 'v2.50.15: PDF print document includes all 113 small-peer counties (not only one page)' );
+
+$sa_pdf_lfs = sa_rankings_pdf_document_html( 'province', 'lfs_unemployment', '', 'asc', '' );
+sa_rank_assert( '' !== $sa_pdf_lfs && false !== strpos( $sa_pdf_lfs, 'سرزمین آریان' ), 'v2.50.15: PDF print document renders province LFS unemployment ranking' );
+
+sa_rank_assert( false !== strpos( $sa_mp, 'method-ownership' ) && false !== strpos( $sa_mp, 'تنها مرجع رسمی' ) && false !== strpos( $sa_mp, 'به شرط ذکر صریح نام «سرزمین آریان»' ) && false !== strpos( $sa_mp, 'data-sa-copy-cite' ) && false !== strpos( $sa_mp, 'sa-method-print-wm' ), 'v2.50.15: methodology page declares ownership, reuse note with attribution, copyable citation and print watermark' );
+sa_rank_assert( false !== strpos( sa_rankings_source_html(), 'استفاده با ذکر نام سایت مجاز است' ), 'v2.50.15: source line includes subtle reuse-with-attribution note' );
+
+// Search/filter indexing lock (empty ?q=, ?sa_rank_pdf=1, ?search=, methodology query).
+$GLOBALS['sa_rank_page'] = true;
+foreach ( array( array( 'q' => '' ), array( 's' => 'تهران' ), array( 'search' => '' ), array( 'sa_rank_pdf' => '1' ), array( 'compare' => '1' ), array( 'sort' => 'asc' ) ) as $sa_fq ) {
+	$_GET  = $sa_fq;
+	$sa_rr = sa_rankings_robots( array( 'index' => true, 'follow' => true, 'max-image-preview' => 'large' ) );
+	sa_rank_assert( sa_rankings_is_filtered_request() && ! empty( $sa_rr['noindex'] ) && ! isset( $sa_rr['index'] ), 'v2.50.15: search/filter/pdf query is marked noindex (' . implode( ',', array_keys( $sa_fq ) ) . ')' );
+}
+$_GET = array();
+$GLOBALS['sa_rank_page'] = false;
+
+$sa_css_src = sa_rank_file( 'assets/css/rankings.css' );
+sa_rank_assert( 0 === preg_match( '/(?<!rgb\()var\(--sa-(line|canvas|surface|ink|muted|petrol|brand|brand-soft|accent)\b/', $sa_css_src ), 'v2.50.15: rankings.css has zero bare raw RGB-triplet var(--sa-*) references' );
+sa_rank_assert( false !== strpos( $sa_css_src, '.sa-page--methodology' ) && false !== strpos( $sa_css_src, 'grid-template-columns: minmax(0, 1fr)' ) && false !== strpos( $sa_css_src, 'prefers-reduced-motion: reduce' ), 'v2.50.15: rankings.css enforces grid min-width/full-width methodology and reduced-motion support' );
+
+$sa_page_tpl = sa_rank_file( 'page.php' );
+sa_rank_assert( false !== strpos( $sa_page_tpl, 'min-w-0' ) && false !== strpos( $sa_page_tpl, 'sa-page--methodology' ), 'v2.50.15: page.php adds min-w-0 anti-overflow guard and full-width methodology hook' );
+
+require_once dirname( __DIR__ ) . '/inc/share.php';
+sa_share_state( false );
+$sa_sh1 = sa_share_button_html( array( 'url' => 'https://sarzaminaryan.ir/city/tehran-city/', 'title' => 'تهران' ) );
+$sa_sh2 = sa_share_button_html( array( 'url' => 'https://sarzaminaryan.ir/city/tehran-city/', 'title' => 'تهران' ) );
+$sa_shd = sa_share_dialog_html();
+sa_rank_assert( false !== strpos( $sa_sh1, 'sa-share-trigger' ) && '' === $sa_sh2, 'v2.50.15: single yellow Share button renders strictly once per request' );
+sa_rank_assert( false !== strpos( $sa_shd, 't.me/share/url' ) && false !== strpos( $sa_shd, 'wa.me/?text=' ) && false !== strpos( $sa_shd, 'eitaa.com/share/url' ) && false !== strpos( $sa_shd, 'ble.ir/share?' ) && false !== strpos( $sa_shd, 'linkedin.com/sharing' ) && false !== strpos( $sa_shd, 'data-sa-share-native' ), 'v2.50.15: share dialog exposes native Web Share + Telegram/WhatsApp/Eitaa/Bale/LinkedIn/etc.' );
+$sa_share_js = sa_rank_file( 'assets/js/share.js' );
+sa_rank_assert( false === strpos( $sa_share_js, 'innerHTML' ), 'v2.50.15: share.js uses zero innerHTML' );
+$sa_cc_ui = sa_rank_file( 'inc/city-contrib/includes/class-cc-ui.php' );
+sa_rank_assert( false !== strpos( $sa_cc_ui, "! function_exists( 'sa_share_button_html' )" ), 'v2.50.15: legacy .cc-share block suppressed when single Share button is active' );
+sa_share_state( false );
 
 if ( $sa_rank_failures > 0 ) {
 	echo "\n{$sa_rank_failures} ranking guard(s) failed\n";

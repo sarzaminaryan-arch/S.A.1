@@ -53,22 +53,36 @@ if ( function_exists( 'sa_experience_is_form_request' ) && sa_experience_is_form
 		$sa_summary    = function_exists( 'sa_summary' ) ? sa_summary( get_post(), 42 ) : '';
 		?>
 
+		<?php
+		$sa_is_method_page = function_exists( 'sa_rankings_is_methodology_page' ) && sa_rankings_is_methodology_page( get_the_ID() );
+		$sa_parent_label   = $sa_parent_url ? (string) get_the_title( $sa_parent_id ) : '';
+		if ( 'rankings' === strtolower( trim( $sa_parent_label ) ) ) {
+			$sa_parent_label = 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران';
+		}
+		?>
 		<nav aria-label="مسیر صفحه" class="flex items-center justify-between gap-3 text-[11px] sm:text-xs text-muted border-b border-line pb-3">
 			<ol class="flex items-center gap-1.5 flex-wrap">
 				<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="hover:text-petrol transition-colors">خانه</a></li>
 				<?php if ( $sa_parent_url ) : ?>
 					<li aria-hidden="true">/</li>
-					<li><a href="<?php echo esc_url( $sa_parent_url ); ?>" class="hover:text-petrol transition-colors"><?php echo esc_html( get_the_title( $sa_parent_id ) ); ?></a></li>
+					<li><a href="<?php echo esc_url( $sa_parent_url ); ?>" class="hover:text-petrol transition-colors"><?php echo esc_html( $sa_parent_label ); ?></a></li>
 				<?php endif; ?>
 				<li aria-hidden="true">/</li>
 				<li aria-current="page" class="text-ink font-semibold"><?php echo esc_html( get_the_title() ); ?></li>
 			</ol>
 		</nav>
 
-		<header class="bg-surface rounded-3xl border border-line p-6 sm:p-8 lg:p-10 shadow-card space-y-3">
-			<h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight leading-[1.3]">
-				<?php the_title(); ?>
-			</h1>
+		<header class="bg-surface rounded-3xl border border-line p-5 sm:p-8 lg:p-10 shadow-card space-y-3<?php echo $sa_is_method_page ? ' sa-page-head--methodology' : ''; ?>">
+			<div class="flex flex-wrap items-start justify-between gap-3">
+				<h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight leading-[1.3]">
+					<?php the_title(); ?>
+				</h1>
+				<?php
+				if ( function_exists( 'sa_share_render_button' ) && ! ( function_exists( 'is_front_page' ) && is_front_page() ) ) {
+					sa_share_render_button();
+				}
+				?>
+			</div>
 			<?php if ( $sa_summary ) : ?>
 				<p class="text-sm sm:text-base text-muted leading-relaxed max-w-3xl"><?php echo esc_html( $sa_summary ); ?></p>
 			<?php endif; ?>
@@ -81,8 +95,8 @@ if ( function_exists( 'sa_experience_is_form_request' ) && sa_experience_is_form
 		</header>
 
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-			<article id="post-<?php the_ID(); ?>" <?php post_class( 'lg:col-span-8 bg-surface rounded-3xl border border-line p-6 sm:p-8 shadow-card' ); ?>>
-				<div class="sa-2026-prose">
+			<article id="post-<?php the_ID(); ?>" <?php post_class( ( $sa_is_method_page ? 'sa-page--methodology p-3 sm:p-6 ' : 'lg:col-span-8 p-5 sm:p-8 ' ) . 'min-w-0 bg-surface rounded-3xl border border-line shadow-card' ); ?>>
+				<div class="sa-2026-prose min-w-0">
 					<?php
 					the_content();
 
@@ -116,7 +130,8 @@ if ( function_exists( 'sa_experience_is_form_request' ) && sa_experience_is_form
 				<?php endif; ?>
 			</article>
 
-			<aside class="lg:col-span-4 space-y-5">
+			<?php if ( ! $sa_is_method_page ) : ?>
+			<aside class="lg:col-span-4 min-w-0 space-y-5">
 				<div class="bg-petrol text-white rounded-3xl p-6 shadow-floating relative overflow-hidden grid-pattern space-y-4">
 					<h2 class="text-lg font-extrabold leading-snug">جای این بخش، تجربهٔ شماست</h2>
 					<p class="text-xs text-white/80 leading-relaxed">
@@ -148,6 +163,7 @@ if ( function_exists( 'sa_experience_is_form_request' ) && sa_experience_is_form
 					</div>
 				<?php endif; ?>
 			</aside>
+			<?php endif; ?>
 		</div>
 
 		<?php
