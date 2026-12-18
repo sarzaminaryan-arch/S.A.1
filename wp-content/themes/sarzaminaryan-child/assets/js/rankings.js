@@ -650,10 +650,143 @@
 		initLfsFeedback();
 	}
 
+	/**
+	 * Floating RTL hover/focus tooltip and row-jump click handler for both the generic
+	 * choropleth map (`.sa-rank__map-frame`) and the LFS map (`.sa-lfs__map-frame`).
+	 *
+	 * Uses `textContent` only (no HTML interpolation) and honours `prefers-reduced-motion`.
+	 *
+	 * @return {void}
+	 */
+	function initMapTooltips() {
+		var frames = document.querySelectorAll( '[data-sa-map-frame], .sa-lfs__map-frame' );
+		if ( ! frames.length ) {
+			return;
+		}
+		var reduced = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+
+		Array.prototype.forEach.call( frames, function ( frame ) {
+			var tip = frame.querySelector( '[data-sa-map-tip]' );
+			if ( ! tip ) {
+				tip = document.createElement( 'div' );
+				tip.className = 'sa-rank__map-tip';
+				tip.setAttribute( 'role', 'tooltip' );
+				tip.hidden = true;
+				frame.appendChild( tip );
+			}
+			var shapes = frame.querySelectorAll( '.sa-rank__map-p, .sa-lfs__p' );
+
+			function hide() {
+				tip.hidden = true;
+			}
+
+			function place( clientX, clientY ) {
+				var rect = frame.getBoundingClientRect();
+				var tipW = tip.offsetWidth || 160;
+				var tipH = tip.offsetHeight || 44;
+				var x = clientX - rect.left + 12;
+				var y = clientY - rect.top - tipH - 12;
+				if ( x + tipW > rect.width - 8 ) {
+					x = Math.max( 8, clientX - rect.left - tipW - 12 );
+				}
+				if ( y < 8 ) {
+					y = Math.min( rect.height - tipH - 8, clientY - rect.top + 14 );
+				}
+				tip.style.left = Math.round( Math.max( 8, x ) ) + 'px';
+				tip.style.top = Math.round( Math.max( 8, y ) ) + 'px';
+			}
+
+			function showFor( shape, event ) {
+				var text = shape.getAttribute( 'aria-label' );
+				var name = shape.getAttribute( 'data-name' );
+				var val = shape.getAttribute( 'data-value' );
+				var rank = shape.getAttribute( 'data-rank' );
+				var total = shape.getAttribute( 'data-total' );
+				var score = shape.getAttribute( 'data-score' );
+				if ( name && val ) {
+					var parts = [ 'استان ' + name + ': ' + val ];
+					if ( rank && total ) {
+						parts.push( 'رتبهٔ ' + rank + ' از ' + total );
+					}
+					if ( score ) {
+						parts.push( 'امتیاز ' + score + ' از ۱۰۰' );
+					}
+					tip.textContent = parts.join( ' · ' );
+				} else if ( text ) {
+					tip.textContent = text;
+				} else {
+					return;
+				}
+				tip.hidden = false;
+				if ( event && typeof event.clientX === 'number' && ( event.clientX || event.clientY ) ) {
+					place( event.clientX, event.clientY );
+				} else {
+					var box = shape.getBoundingClientRect();
+					place( box.left + box.width / 2, box.top + box.height / 2 );
+				}
+			}
+
+			function jump( shape ) {
+				var href = shape.getAttribute( 'data-href' );
+				if ( ! href || '#' !== href.charAt( 0 ) ) {
+					return;
+				}
+				var target = document.querySelector( href );
+				if ( ! target ) {
+					return;
+				}
+				var prev = frame.querySelectorAll( '.sa-rank__map-p.is-selected' );
+				for ( var k = 0; k < prev.length; k++ ) {
+					prev[ k ].classList.remove( 'is-selected' );
+				}
+				shape.classList.add( 'is-selected' );
+				var prevRows = document.querySelectorAll( '.sa-rank__table tr.is-current' );
+				for ( var r = 0; r < prevRows.length; r++ ) {
+					prevRows[ r ].classList.remove( 'is-current' );
+				}
+				target.classList.add( 'is-current' );
+				target.scrollIntoView( { behavior: reduced ? 'auto' : 'smooth', block: 'center' } );
+			}
+
+			Array.prototype.forEach.call( shapes, function ( shape ) {
+				shape.addEventListener( 'pointerenter', function ( event ) {
+					if ( 'touch' !== event.pointerType ) {
+						showFor( shape, event );
+					}
+				} );
+				shape.addEventListener( 'pointermove', function ( event ) {
+					if ( ! tip.hidden && 'touch' !== event.pointerType ) {
+						place( event.clientX, event.clientY );
+					}
+				} );
+				shape.addEventListener( 'pointerleave', hide );
+				shape.addEventListener( 'focus', function () { showFor( shape, null ); } );
+				shape.addEventListener( 'blur', hide );
+				if ( shape.classList.contains( 'sa-rank__map-p' ) ) {
+					shape.addEventListener( 'click', function () {
+						hide();
+						jump( shape );
+					} );
+					shape.addEventListener( 'keydown', function ( event ) {
+						if ( 'Enter' === event.key || ' ' === event.key ) {
+							event.preventDefault();
+							hide();
+							jump( shape );
+						} else if ( 'Escape' === event.key ) {
+							hide();
+						}
+					} );
+				}
+			} );
+			frame.addEventListener( 'pointerleave', hide );
+		} );
+	}
+
 	function boot() {
 		init();
 		initCompare();
 		initLfs();
+		initMapTooltips();
 	}
 
 	if ( 'loading' === document.readyState ) {

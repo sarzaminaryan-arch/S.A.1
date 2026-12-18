@@ -1,3 +1,9 @@
+## ۲۰۲۶-۱۲-۱۸ | بستن فاز `3` (`2.50.9` ✅) و آمادهٔ نصب شدن فاز `4` (`sa-gp-child 2.50.10` — ۴ از ۸ بسته)
+
+- **بستن فاز `3`:** PR #491 در `19d95ab` ادغام (`Build gates` `50274341863` و `Release child theme` `50274341570` سبز). پس از نصب دلتا توسط مالک، `wp-agent.yml` **`50275574721`** (`e445726`) سبز شد (`theme=2.50.9`، `cache-purge: all`، ۱۴/۱۴ پروب HTTP `200`). ۸ صفحهٔ زنده بازبینی و `docs/live-site/rankings-2.50.9-status.md` بسته شد.
+- **تکمیل فنی فاز `4` (`DEC-20261218-04`):** ارتقای لایهٔ نمایش بدون‌پلاگین `/rankings/` در `inc/rankings.php`، `template-rankings.php`، `assets/js/rankings.js` و `assets/css/rankings.css` (نوار کاوش، نقشهٔ عمومی ۳۱ استان با `data/rankings-map.php` و پالت‌های `sequential`/`semantic` + تولتیپ شناور RTL، حذف تکرار LFS روی فیلترها، امتیاز/ستاره/نشان `≈ تقریبی` فقط برای `C`، نوار متادیتا و هشدار پوشش `<60%`، مرتب‌سازی SSR با `aria-sort`، CSV عمومی `?sa_rank_csv=1`، ۱۲ جفت مقایسهٔ سریع، کارت اشتراک‌گذاری `layout="card"` ۳۲۰×۴۲۰ + JSON، `DataDownload` در `Dataset`، و به‌روزرسانی متای سئوی `8227` به «۱۶ شاخص رسمی»). بدون تغییر در `inc/rankings-lfs.php` و `front-page.php`.
+- **آزمون و تحویل:** `test-rankings.php` (`27,400`)، `test-rankings-lfs.php` (`141`)، `test-seo-coord-archive-fixes.php`، `node --check`، `test_live_write_policy.py` (`5/5`) و `test_v01_and_build.py` (`baselines/2.50.10.json`، `593` فایل) سبز؛ دلتای ۷فایلی `sa-delta-2.50.9-to-2.50.10.zip` (`252,490` B، SHA-256 `6ed29b38…f77c9`، MD5 `3e91fa8571ea271657330012c7a52d73`) در درایو (`1wJ7LY9xzTZbHzsyhhIVEjBL1YuiMWncX`) آپلود و تطبیق MD5 شد. منتظر «نصب شد» مالک ← اجرای `20261218-p4-verify-2.50.10.json` ← بستن فاز `4` ← شروع فاز `5`.
+
 ## ۲۰۲۶-۱۲-۱۸ | فاز `3` ⏳ آمادهٔ نصب (`sa-gp-child 2.50.9` — پایلوت تراکم جمعیت ۳۱ استان)
 
 - PR #490 (فاز `1`) در `6e23541` ادغام و `Build gates` push **`50270963787`** سبز شد.

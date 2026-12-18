@@ -73,8 +73,15 @@ while ( have_posts() ) :
 		$sa_rank_args['indicator'] = $sa_lfs_key;
 		$sa_rank_args['direction'] = 'asc';
 	}
-	$sa_lfs_html  = ( '' !== $sa_lfs_key ) ? sa_rankings_lfs_sections_html( $sa_lfs_sel ) : '';
-	$sa_show_rows = ( '' === $sa_lfs_html || $sa_lfs_key !== $sa_rank_args['indicator'] || 'desc' === $sa_rank_args['direction'] );
+	$sa_show_rows       = ( '' === $sa_lfs_key || $sa_lfs_key !== $sa_rank_args['indicator'] || 'desc' === $sa_rank_args['direction'] );
+	// v2.50.10 (Phase 4): on filtered views of other indicators (e.g. population_density),
+	// keep a single choropleth map and compact payload instead of duplicating the full LFS
+	// unemployment spotlight below; show a concise link card back to it instead.
+	$sa_skip_lfs_below  = $sa_has_table_filter && $sa_show_rows && $sa_lfs_key !== $sa_rank_args['indicator'] && '' === $sa_lfs_sel['slug'] && '' === $sa_lfs_sel['typed'];
+	$sa_lfs_html        = ( '' !== $sa_lfs_key && ! $sa_skip_lfs_below ) ? sa_rankings_lfs_sections_html( $sa_lfs_sel ) : '';
+	if ( '' === $sa_lfs_html && ! $sa_skip_lfs_below ) {
+		$sa_show_rows = true;
+	}
 	?>
 
 	<main id="primary" class="sa-rank-page" dir="rtl" tabindex="-1">
@@ -90,6 +97,9 @@ while ( have_posts() ) :
 		</header>
 
 		<?php
+		if ( function_exists( 'sa_rankings_explore_html' ) ) {
+			echo sa_rankings_explore_html( $sa_rank_args, get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
 		if ( '' !== $sa_lfs_html && ! $sa_has_table_filter ) {
 			echo $sa_lfs_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
@@ -97,6 +107,19 @@ while ( have_posts() ) :
 		echo sa_rankings_compare_html( $sa_rank_args, get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		if ( '' !== $sa_lfs_html && $sa_has_table_filter ) {
 			echo $sa_lfs_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		} elseif ( $sa_skip_lfs_below ) {
+			$sa_lfs_meta   = sa_rankings_meta();
+			$sa_lfs_period = ! empty( $sa_lfs_meta['lfs_period'] ) ? (string) $sa_lfs_meta['lfs_period'] : 'تابستان ۱۴۰۴';
+			?>
+			<section class="sa-rank sa-rank--lfs-link" aria-labelledby="sa-rank-lfs-link-title">
+				<div>
+					<span class="sa-rank__kicker">طرح آمارگیری نیروی کار · <?php echo esc_html( $sa_lfs_period ); ?></span>
+					<h2 id="sa-rank-lfs-link-title" class="sa-rank__title">رتبه‌بندی و نقشهٔ نرخ بیکاری ۳۱ استان</h2>
+					<p class="sa-rank__lead">برای جست‌وجوی مستقیم استان، مشاهدهٔ نقشهٔ نرخ بیکاری و دانلود فایل CSV آخرین دوره به نمای اصلی صفحه برگردید.</p>
+				</div>
+				<a class="sa-rank__csv" href="<?php echo esc_url( get_permalink() ); ?>">مشاهدهٔ نمای نرخ بیکاری</a>
+			</section>
+			<?php
 		}
 		echo sa_rankings_directory_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo sa_rankings_methodology_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
