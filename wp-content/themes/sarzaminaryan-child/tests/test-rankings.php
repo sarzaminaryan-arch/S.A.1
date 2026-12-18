@@ -38,8 +38,11 @@ if ( ! defined( 'OBJECT' ) ) {
 
 /* WordPress surface used by inc/helpers.php and inc/rankings.php ---------------------- */
 
-$GLOBALS['sa_rank_shortcodes'] = array();
-$GLOBALS['sa_rank_page']       = false;
+$GLOBALS['sa_rank_shortcodes']  = array();
+$GLOBALS['sa_rank_page']        = false;
+$GLOBALS['sa_rank_method_id']   = 0;
+$GLOBALS['sa_rank_method_loop'] = false;
+$GLOBALS['sa_rank_method_pub']  = false;
 
 function add_action( $hook, $callback, $priority = 10, $args = 1 ) {}
 function add_filter( $hook, $callback, $priority = 10, $args = 1 ) {}
@@ -64,12 +67,12 @@ function sanitize_text_field( $text ) { return trim( strip_tags( (string) $text 
 function wp_unslash( $value ) { return $value; }
 function get_theme_mod( $key, $default ) { return $default; }
 function is_page_template( $template = '' ) { return (bool) $GLOBALS['sa_rank_page']; }
-function is_page() { return (bool) $GLOBALS['sa_rank_page']; }
-function is_singular( $post_type = '' ) { return (bool) $GLOBALS['sa_rank_page']; }
-function in_the_loop() { return (bool) $GLOBALS['sa_rank_page']; }
+function is_page() { return (bool) $GLOBALS['sa_rank_page'] || ! empty( $GLOBALS['sa_rank_method_id'] ); }
+function is_singular( $post_type = '' ) { return (bool) $GLOBALS['sa_rank_page'] || ! empty( $GLOBALS['sa_rank_method_loop'] ); }
+function in_the_loop() { return (bool) $GLOBALS['sa_rank_page'] || ! empty( $GLOBALS['sa_rank_method_loop'] ); }
 function is_main_query() { return true; }
-function get_the_ID() { return $GLOBALS['sa_rank_page'] ? 8227 : 0; }
-function get_queried_object_id() { return $GLOBALS['sa_rank_page'] ? 8227 : 0; }
+function get_the_ID() { return $GLOBALS['sa_rank_page'] ? 8227 : (int) $GLOBALS['sa_rank_method_id']; }
+function get_queried_object_id() { return $GLOBALS['sa_rank_page'] ? 8227 : (int) $GLOBALS['sa_rank_method_id']; }
 function get_option( $name, $default = false ) { return $default; }
 function get_page_template_slug( $post_id = 0 ) { return ''; }
 function has_shortcode( $content, $tag ) { return false !== strpos( (string) $content, '[' . $tag ); }
@@ -78,10 +81,13 @@ function has_shortcode( $content, $tag ) { return false !== strpos( (string) $co
 function get_post( $post = 0 ) {
 	$id = (int) $post;
 	if ( 8227 === $id ) {
-		return (object) array( 'ID' => 8227, 'post_type' => 'page', 'post_name' => 'rankings' );
+		return (object) array( 'ID' => 8227, 'post_type' => 'page', 'post_name' => 'rankings', 'post_parent' => 0 );
+	}
+	if ( 8299 === $id ) {
+		return (object) array( 'ID' => 8299, 'post_type' => 'page', 'post_name' => 'methodology', 'post_parent' => 8227 );
 	}
 	if ( $id > 0 ) {
-		return (object) array( 'ID' => $id, 'post_type' => 'page', 'post_name' => 'about' );
+		return (object) array( 'ID' => $id, 'post_type' => 'page', 'post_name' => 'about', 'post_parent' => 0 );
 	}
 	return null;
 }
@@ -95,7 +101,7 @@ function get_post( $post = 0 ) {
  * @return array<string,array>
  */
 function sa_rank_fixture_pages() {
-	return array(
+	$pages = array(
 		'rankings'    => array( 'id' => 8227, 'post_type' => 'page', 'post_status' => 'publish', 'url' => 'https://sarzaminaryan.ir/rankings/' ),
 		'bileh-savar' => array( 'id' => 501, 'post_type' => 'city', 'post_status' => 'publish', 'url' => 'https://sarzaminaryan.ir/city/bileh-savar/' ),
 		'torkamanchay' => array( 'id' => 502, 'post_type' => 'city', 'post_status' => 'publish', 'url' => 'https://sarzaminaryan.ir/city/torkamanchay/' ),
@@ -103,6 +109,10 @@ function sa_rank_fixture_pages() {
 		'givi'        => array( 'id' => 505, 'post_type' => 'city', 'post_status' => 'draft', 'url' => 'https://sarzaminaryan.ir/city/givi/' ),
 		'ardabil'     => array( 'id' => 601, 'post_type' => 'province', 'post_status' => 'publish', 'url' => 'https://sarzaminaryan.ir/province/ardabil/' ),
 	);
+	if ( ! empty( $GLOBALS['sa_rank_method_pub'] ) ) {
+		$pages['rankings/methodology'] = array( 'id' => 8299, 'post_type' => 'page', 'post_status' => 'publish', 'url' => 'https://sarzaminaryan.ir/rankings/methodology/' );
+	}
+	return $pages;
 }
 
 /** One page of the fixture, by slug. */
@@ -966,6 +976,81 @@ $sa_gr_tbl = sa_rankings_table_html( array( 'level' => 'province', 'indicator' =
 sa_rank_assert( '' === sa_rank_tag_balance( $sa_gr_tbl ) && false !== strpos( $sa_gr_tbl, 'sa-rank__map--sequential' ), 'v2.50.11: growth rate table + sequential map is tag-balanced' );
 sa_rank_assert( false !== strpos( $sa_prov_gadget, 'طبس' ) && false !== strpos( $sa_prov_gadget, '۲۴ شاخص' ), 'v2.50.11: province gadget mentions 24 indicators and Tabas boundary note' );
 sa_rank_assert( isset( $sa_ds_data['temporalCoverage'] ) && '2011/2025-09' === $sa_ds_data['temporalCoverage'], 'v2.50.11: Dataset JSON-LD temporalCoverage spans 2011/2025-09' );
+
+/* v2.50.12 regression guards (Phase 6: SEO, Dataset JSON-LD & public methodology) ------ */
+sa_rank_assert( defined( 'SA_RANKINGS_DATA_UPDATED' ) && 1 === preg_match( '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/', SA_RANKINGS_DATA_UPDATED ), 'v2.50.12: SA_RANKINGS_DATA_UPDATED is valid ISO 8601' );
+sa_rank_assert( isset( $GLOBALS['sa_rank_shortcodes']['sa_rankings_methodology'] ), 'v2.50.12: [sa_rankings_methodology] shortcode is registered' );
+sa_rank_assert( '' === sa_rankings_methodology_page_url() && 'https://sarzaminaryan.ir/rankings/#sa-rank-method' === sa_rankings_methodology_url(), 'v2.50.12: methodology URL falls back to #sa-rank-method when standalone page is unpublished' );
+sa_rank_assert( false !== strpos( $sa_method, 'id="sa-rank-method"' ) && false !== strpos( $sa_method, 'با ۱ یا ۲ رقم اعشار' ) && false === strpos( $sa_method, '/rankings/methodology/' ), 'v2.50.12: embedded methodology carries anchor, accurate rounding note, and no 404 link when unpublished' );
+$GLOBALS['sa_rank_method_pub'] = true;
+sa_rank_assert( 'https://sarzaminaryan.ir/rankings/methodology/' === sa_rankings_methodology_page_url() && 'https://sarzaminaryan.ir/rankings/methodology/' === sa_rankings_methodology_url(), 'v2.50.12: methodology URL points to standalone page once published' );
+sa_rank_assert( sa_rankings_is_methodology_page( 8299 ) && ! sa_rankings_is_methodology_page( 8227 ) && ! sa_rankings_is_page( 8299 ), 'v2.50.12: is_methodology_page identifies child page without colliding with rankings page' );
+$GLOBALS['sa_rank_page']      = false;
+$GLOBALS['sa_rank_method_id'] = 8299;
+sa_rank_assert( 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران' === sa_rankings_filter_title( 'Rankings', 8227 ), 'v2.50.12: filter_title translates parent English Rankings title outside the loop on methodology page' );
+ob_start();
+sa_rankings_dataset_schema();
+sa_rank_assert( '' === (string) ob_get_clean(), 'v2.50.12: methodology page does not emit duplicate Dataset JSON-LD' );
+$GLOBALS['sa_rank_method_id'] = 0;
+
+$sa_mp = sa_rankings_methodology_page_html();
+sa_rank_assert( '' === sa_rank_tag_balance( $sa_mp ), 'v2.50.12: standalone methodology page HTML is tag-balanced' );
+sa_rank_assert( 24 === substr_count( $sa_mp, '<dt>' ), 'v2.50.12: standalone methodology page defines all 24 indicators' );
+foreach ( array( 'method=min', 'percentile', 'log_minmax', 'winsor_minmax', 'target', 'year_age', '۱٬۶۲۸٬۷۷۱', 'طبس', '۶۹٬۶۵۸', '۴۹٫۱ نفر/کم²', 'سرآمد ملی', 'MAD', 'درجهٔ A', 'درجهٔ B', 'درجهٔ C', 'GPL-3.0', 'ODbL', 'بازگشت به جدول' ) as $sa_mp_tok ) {
+	sa_rank_assert( false !== strpos( $sa_mp, $sa_mp_tok ), "v2.50.12: methodology page documents «{$sa_mp_tok}»" );
+}
+foreach ( $sa_banned as $sa_phrase ) {
+	sa_rank_assert( false === strpos( $sa_mp, $sa_phrase ), "v2.50.12: no banned «{$sa_phrase}» in standalone methodology page" );
+}
+
+$sa_ds_desc_len = function_exists( 'mb_strlen' ) ? mb_strlen( (string) ( $sa_ds_data['description'] ?? '' ), 'UTF-8' ) : strlen( (string) ( $sa_ds_data['description'] ?? '' ) );
+sa_rank_assert( $sa_ds_desc_len >= 50 && $sa_ds_desc_len <= 5000, 'v2.50.12: Dataset description length satisfies 50..5000 Google guideline' );
+sa_rank_assert( isset( $sa_ds_data['identifier'] ) && 'https://sarzaminaryan.ir/rankings/#dataset' === $sa_ds_data['identifier'], 'v2.50.12: Dataset carries stable identifier' );
+sa_rank_assert( isset( $sa_ds_data['version'], $sa_ds_data['dateModified'] ) && '2026-12-18' === $sa_ds_data['dateModified'], 'v2.50.12: Dataset carries version and dateModified' );
+sa_rank_assert( isset( $sa_ds_data['keywords'] ) && is_array( $sa_ds_data['keywords'] ) && count( $sa_ds_data['keywords'] ) >= 8, 'v2.50.12: Dataset carries Persian keywords' );
+sa_rank_assert( isset( $sa_ds_data['spatialCoverage']['sameAs'], $sa_ds_data['spatialCoverage']['address']['addressCountry'] ) && 'IR' === $sa_ds_data['spatialCoverage']['address']['addressCountry'], 'v2.50.12: Dataset spatialCoverage includes Wikidata sameAs and IR country code' );
+sa_rank_assert( isset( $sa_ds_data['license'] ) && 'https://www.gnu.org/licenses/gpl-3.0.html' === $sa_ds_data['license'], 'v2.50.12: Dataset license stays canonical GPL-3.0 URL' );
+sa_rank_assert( isset( $sa_ds_data['variableMeasured'] ) && 24 === count( $sa_ds_data['variableMeasured'] ), 'v2.50.12: Dataset variableMeasured covers all 24 indicators' );
+sa_rank_assert( isset( $sa_ds_data['distribution'] ) && 23 === count( $sa_ds_data['distribution'] ), 'v2.50.12: Dataset distribution lists all 23 non-LFS CSV downloads (+1 LFS when rankings-lfs.php loads = 24)' );
+$sa_dl_urls = array();
+foreach ( $sa_ds_data['distribution'] as $sa_dl ) {
+	sa_rank_assert( 'DataDownload' === $sa_dl['@type'] && 'text/csv' === $sa_dl['encodingFormat'] && 'fa-IR' === ( $sa_dl['inLanguage'] ?? '' ) && ! empty( $sa_dl['contentUrl'] ), 'v2.50.12: Dataset DataDownload entry has text/csv, fa-IR and contentUrl' );
+	$sa_dl_urls[] = $sa_dl['contentUrl'];
+}
+sa_rank_assert( count( $sa_dl_urls ) === count( array_unique( $sa_dl_urls ) ), 'v2.50.12: Dataset distribution contentUrls are unique' );
+sa_rank_assert( false === strpos( $sa_ds_clean, 'FAQPage' ) && false === strpos( $sa_ds_clean, '"Table"' ), 'v2.50.12: Dataset JSON-LD makes no FAQPage or Table rich-result claim' );
+
+$GLOBALS['sa_rank_page'] = true;
+$_GET                    = array();
+ob_start();
+sa_rankings_dataset_schema();
+$sa_ds_pub = (string) ob_get_clean();
+sa_rank_assert( false !== strpos( $sa_ds_pub, '"measurementTechnique":"https://sarzaminaryan.ir/rankings/methodology/"' ), 'v2.50.12: Dataset measurementTechnique points to published methodology page' );
+$GLOBALS['sa_rank_page']       = false;
+$GLOBALS['sa_rank_method_pub'] = false;
+
+$GLOBALS['sa_rank_method_id']   = 8299;
+$GLOBALS['sa_rank_method_loop'] = true;
+$sa_mp_with_sc = sa_rankings_methodology_page_content( '<p>مقدمه</p>[sa_rankings_methodology]' );
+sa_rank_assert( '<p>مقدمه</p>[sa_rankings_methodology]' === $sa_mp_with_sc, 'v2.50.12: methodology the_content filter never duplicates an explicit shortcode' );
+$sa_mp_appended = sa_rankings_methodology_page_content( '<p>مقدمه</p>' );
+sa_rank_assert( false !== strpos( $sa_mp_appended, '<p>مقدمه</p>' ) && false !== strpos( $sa_mp_appended, 'sa-rank-page--method' ), 'v2.50.12: methodology the_content filter appends standalone guide to plain prose' );
+sa_rank_assert( '<p>تکرار</p>' === sa_rankings_methodology_page_content( '<p>تکرار</p>' ), 'v2.50.12: methodology the_content filter runs at most once per request' );
+$GLOBALS['sa_rank_method_loop'] = false;
+$GLOBALS['sa_rank_method_id']   = 0;
+
+$sa_sm_old   = sa_rankings_sitemap_lastmod( array( 'loc' => 'https://sarzaminaryan.ir/rankings/', 'lastmod' => '2026-12-15T23:22:39+03:30' ), get_post( 8227 ), 'page' );
+$sa_sm_new   = sa_rankings_sitemap_lastmod( array( 'loc' => 'https://sarzaminaryan.ir/rankings/', 'lastmod' => '2027-01-01T00:00:00+00:00' ), get_post( 8227 ), 'page' );
+$sa_sm_meth  = sa_rankings_sitemap_lastmod( array( 'loc' => 'https://sarzaminaryan.ir/rankings/methodology/', 'lastmod' => '2026-12-10T00:00:00+00:00' ), get_post( 8299 ), 'page' );
+$sa_sm_other = sa_rankings_sitemap_lastmod( array( 'loc' => 'https://sarzaminaryan.ir/about/', 'lastmod' => '2026-10-19T13:34:15+03:30' ), get_post( 5 ), 'page' );
+sa_rank_assert( SA_RANKINGS_DATA_UPDATED === $sa_sm_old['lastmod'], 'v2.50.12: sitemap lastmod advances stale /rankings/ entry to SA_RANKINGS_DATA_UPDATED' );
+sa_rank_assert( '2027-01-01T00:00:00+00:00' === $sa_sm_new['lastmod'], 'v2.50.12: sitemap lastmod keeps newer timestamp untouched' );
+sa_rank_assert( SA_RANKINGS_DATA_UPDATED === $sa_sm_meth['lastmod'], 'v2.50.12: sitemap lastmod advances /rankings/methodology/ entry' );
+sa_rank_assert( '2026-10-19T13:34:15+03:30' === $sa_sm_other['lastmod'], 'v2.50.12: sitemap lastmod leaves unrelated pages untouched' );
+
+$sa_seo_src = sa_rank_file( 'inc/seo.php' );
+sa_rank_assert( false !== strpos( $sa_seo_src, 'twitter:description' ) && false !== strpos( $sa_seo_src, 'twitter:image' ), 'v2.50.12: inc/seo.php outputs twitter:description and twitter:image meta tags' );
+sa_rank_assert( false !== strpos( $sa_seo_src, 'sa_rankings_page_url' ) && false !== strpos( $sa_seo_src, 'sa_rankings_methodology_page_url' ), 'v2.50.12: llms.txt links rankings and published methodology page' );
 
 if ( $sa_rank_failures > 0 ) {
 	echo "\n{$sa_rank_failures} ranking guard(s) failed\n";
