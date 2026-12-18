@@ -1242,6 +1242,20 @@ $_GET = $sa_orig_get;
 $sa_hub_p9 = sa_rankings_section_hub_html( array(), 'https://sarzaminaryan.ir/rankings/' );
 sa_rank_assert( false !== strpos( $sa_hub_p9, '#sa-rank-global' ) && false !== strpos( $sa_hub_p9, '#sa-rank-finder' ) && false !== strpos( $sa_hub_p9, '#sa-rank-seasonal' ), 'v2.50.18: section hub links to global UNESCO, finder, and seasonal blocks' );
 
+/* v2.50.19 (Phase 9 live polish + Phase 10 prep + Phase 12 radar/summary/notables) --- */
+sa_rank_assert( '۲۰۱۷' === sa_rankings_tourism_year( 2017 ) && '۲۰۲۶' === sa_rankings_tourism_year( 2026 ), 'v2.50.19: tourism_year outputs Persian digits without thousands separator' );
+sa_rank_assert( false !== strpos( $sa_p9_global, '۲۰۱۷' ) && false === strpos( $sa_p9_global, '۲٬۰۱۷' ) && false === strpos( $sa_p9_global, '۲٬۰۲۶' ), 'v2.50.19: global UNESCO lists render Gregorian years without commas' );
+sa_rank_assert( false !== strpos( $sa_p9_finder, 'کم تا تهران' ) && false !== strpos( $sa_p9_finder, 'پایتخت' ) && false === strpos( $sa_p9_finder, '۰ کم تا تهران' ), 'v2.50.19: finder displays non-Tehran distances and labels Tehran as پایتخت' );
+$sa_wh_tot_def = sa_rankings_indicator( 'world_honors_total' );
+sa_rank_assert( is_array( $sa_wh_tot_def ) && '.' !== substr( rtrim( (string) ( $sa_wh_tot_def['source_doc'] ?? '' ) ), -1 ), 'v2.50.19: world_honors_total source_doc has no trailing double-period source dot' );
+$sa_radar_one = sa_rankings_sis_radar_svg( 'province', array( array( 'slug' => 'tehran', 'label' => 'تهران' ) ) );
+sa_rank_assert( '' !== $sa_radar_one && '' === sa_rank_tag_balance( $sa_radar_one ) && false !== strpos( $sa_radar_one, '</polygon>' ) && false !== strpos( $sa_radar_one, 'تهران' ), 'v2.50.19: single-series SIS radar SVG renders with balanced closing tags' );
+$sa_cmp_19 = sa_rankings_compare_table_html( array( 'tehran-city', 'isfahan-city' ), 'auto' );
+sa_rank_assert( '' === sa_rank_tag_balance( $sa_cmp_19 ) && false !== strpos( $sa_cmp_19, 'sa-rank__cmp-summary' ) && false !== strpos( $sa_cmp_19, 'sa-rank-radar__svg' ) && false !== strpos( $sa_cmp_19, 'بیشترین فاصلهٔ رتبه' ), 'v2.50.19: compare table renders balanced Numbeo-style summary and 2-city SIS radar SVG' );
+$sa_method_19 = sa_rankings_methodology_page_html();
+sa_rank_assert( false !== strpos( $sa_method_19, 'همهٔ ۳۵ شاخص پایه' ) && false !== strpos( $sa_method_19, 'اجلاس چهل‌وهشتم' ) && false !== strpos( $sa_method_19, 'تقاضای فصلی سفر' ), 'v2.50.19: methodology §5 states 35 base indicators and §6 cites UNESCO/UN Tourism & seasonal demand' );
+sa_rank_assert( isset( $sa_ds_data['description'] ) && false !== strpos( (string) $sa_ds_data['description'], 'شامل ۳۶ شاخص' ), 'v2.50.19: Dataset JSON-LD description reflects 36 indicators' );
+
 if ( $sa_rank_failures > 0 ) {
 	echo "\n{$sa_rank_failures} ranking guard(s) failed\n";
 	exit( 1 );

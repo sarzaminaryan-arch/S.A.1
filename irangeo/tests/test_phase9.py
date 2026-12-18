@@ -50,6 +50,11 @@ class Phase9Tests(unittest.TestCase):
         self.assertEqual(len(items), 483)
         by_slug = {x["s"]: x for x in items}
         self.assertEqual(by_slug["tehran-city"]["dt"], 0)
+        with_dt = sum(1 for item in by_slug.values() if item.get("dt") is not None)
+        self.assertGreaterEqual(with_dt, 478, f"Expected >=478 counties with dt, got {with_dt}")
+        self.assertTrue(700 <= by_slug["mashhad"]["dt"] <= 780)
+        self.assertTrue(640 <= by_slug["shiraz"]["dt"] <= 720)
+        self.assertTrue(310 <= by_slug["isfahan-city"]["dt"] <= 370)
         self.assertIn("wh", by_slug["qazvin-city"]["h"].split(","))
         self.assertIn("cc", by_slug["kashan"]["h"].split(","))
         self.assertIn("gp", by_slug["qeshm"]["h"].split(","))

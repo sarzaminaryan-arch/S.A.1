@@ -7,6 +7,7 @@ import sys
 from .registry import build as registry_build
 from .scripts import build_evolution as evolution_cli
 from .scripts import export_php as export_php_cli
+from .scripts import ingest_census_1405 as census_1405_cli
 from .scripts import monitor as monitor_cli
 from .scripts import rank as rank_cli
 from .scripts import validate as validate_cli
@@ -19,6 +20,7 @@ COMMANDS = {
     "report": monitor_cli.main,
     "validate": validate_cli.main,
     "build-registry": registry_build.main,
+    "ingest-census-1405": census_1405_cli.main,
 }
 
 
