@@ -1101,6 +1101,17 @@ $sa_js_src = sa_rank_file( 'assets/js/rankings.js' );
 $sa_sis_js = strstr( $sa_js_src, 'function initSisSliders()' );
 sa_rank_assert( false !== $sa_sis_js && false === strpos( $sa_sis_js, 'innerHTML' ), 'v2.50.13: rankings.js defines initSisSliders without innerHTML' );
 
+/* v2.50.14 regression guards (Phase 7 follow-up polish) --- */
+$sa_sis_ptbl_kpi = sa_rankings_table_html( array( 'level' => 'province', 'indicator' => 'sis', 'controls' => true, 'base_url' => 'https://sarzaminaryan.ir/rankings/' ) );
+sa_rank_assert( false !== strpos( $sa_sis_ptbl_kpi, 'میانگین استان‌ها' ), 'v2.50.14: province SIS KPI strip labels province mean' );
+$sa_sis_peer_tbl = sa_rankings_table_html( array( 'level' => 'county', 'indicator' => 'sis', 'peer' => 'small', 'controls' => true, 'base_url' => 'https://sarzaminaryan.ir/rankings/' ) );
+sa_rank_assert( false !== strpos( $sa_sis_peer_tbl, 'میانگین شهرستان‌ها' ) && false === strpos( $sa_sis_peer_tbl, 'رقم کشوری</span><strong class="sa-rank__kpi-value">۵۶' ), 'v2.50.14: county SIS KPI strip shows county mean instead of province mean' );
+sa_rank_assert( false !== strpos( $sa_sis_peer_tbl, 'بیشترین در هم‌گروه</span><strong class="sa-rank__kpi-value">ابوموسی' ) && false !== strpos( $sa_sis_peer_tbl, 'کمترین در هم‌گروه' ), 'v2.50.14: peer-filtered KPI strip scopes min/max to the active peer band' );
+sa_rank_assert( false !== strpos( $sa_sis_peer_tbl, 'peer=small' ) && false !== strpos( $sa_sis_peer_tbl, 'sa_rank_csv=1' ), 'v2.50.14: CSV download link preserves active peer filter' );
+$sa_peer_csv = sa_rankings_csv_rows( 'county', 'sis', '', 'desc', 'small' );
+sa_rank_assert( 113 === count( $sa_peer_csv['rows'] ) && 'iran-county-sis-peer-small.csv' === $sa_peer_csv['filename'] && in_array( 'رتبه در هم‌گروه', $sa_peer_csv['headers'], true ), 'v2.50.14: peer CSV export filters to 113 small counties and includes in-band rank column' );
+sa_rank_assert( false !== strpos( $sa_mp, '<code class="sa-rank-code" dir="ltr">UTF-8 (BOM)</code>' ) && false !== strpos( $sa_mp, '<code class="sa-rank-code" dir="ltr">SIS v1</code>' ) && false !== strpos( $sa_mp, '<code class="sa-rank-code" dir="ltr">log_minmax</code>' ), 'v2.50.14: methodology definitions and FAQ wrap UTF-8 (BOM), SIS v1 and log_minmax in <code>' );
+
 if ( $sa_rank_failures > 0 ) {
 	echo "\n{$sa_rank_failures} ranking guard(s) failed\n";
 	exit( 1 );

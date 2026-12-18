@@ -783,16 +783,18 @@ function sa_rankings_clean_key( $key ) {
  * @param string $province  Optional province slug filter (county level).
  * @param string $direction `asc`, `desc`, or empty (indicator default).
  * @param string $base      Optional base URL (defaults to `sa_rankings_page_url()`).
+ * @param string $peer      Optional peer-band slug filter (`small`, `medium`, `large`; county level).
  * @return string
  */
-function sa_rankings_csv_url( $level, $indicator, $province = '', $direction = '', $base = '' ) {
+function sa_rankings_csv_url( $level, $indicator, $province = '', $direction = '', $base = '', $peer = '' ) {
 	$level     = ( 'province' === $level ) ? 'province' : 'county';
 	$indicator = sa_rankings_clean_key( $indicator );
 	if ( '' === $indicator || ! sa_rankings_indicator( $indicator ) ) {
 		return '';
 	}
 	$province = ( 'county' === $level ) ? sa_rankings_clean_slug( $province ) : '';
-	if ( 'lfs_unemployment' === $indicator && 'province' === $level && '' === $province && 'desc' !== $direction && function_exists( 'sa_rankings_lfs_csv_url' ) ) {
+	$peer     = ( 'county' === $level && in_array( (string) $peer, array( 'small', 'medium', 'large' ), true ) ) ? (string) $peer : '';
+	if ( 'lfs_unemployment' === $indicator && 'province' === $level && '' === $province && '' === $peer && 'desc' !== $direction && function_exists( 'sa_rankings_lfs_csv_url' ) ) {
 		return (string) sa_rankings_lfs_csv_url();
 	}
 
@@ -811,6 +813,9 @@ function sa_rankings_csv_url( $level, $indicator, $province = '', $direction = '
 	if ( '' !== $province && sa_rankings_row( 'province', $province ) ) {
 		$params['province'] = $province;
 	}
+	if ( '' !== $peer ) {
+		$params['peer'] = $peer;
+	}
 	if ( 'asc' === $direction || 'desc' === $direction ) {
 		$params['dir'] = $direction;
 	}
@@ -828,9 +833,10 @@ function sa_rankings_csv_url( $level, $indicator, $province = '', $direction = '
  * @param string $indicator Indicator key.
  * @param string $province  Optional province slug filter (county level).
  * @param string $direction `asc`, `desc`, or empty (indicator default).
+ * @param string $peer      Optional peer-band slug filter (`small`, `medium`, `large`; county level).
  * @return array Empty array when the view has no rows.
  */
-function sa_rankings_csv_rows( $level, $indicator, $province = '', $direction = '' ) {
+function sa_rankings_csv_rows( $level, $indicator, $province = '', $direction = '', $peer = '' ) {
 	$level     = ( 'province' === $level ) ? 'province' : 'county';
 	$indicator = sa_rankings_clean_key( $indicator );
 	$def       = sa_rankings_indicator( $indicator );
@@ -842,8 +848,9 @@ function sa_rankings_csv_rows( $level, $indicator, $province = '', $direction = 
 	}
 	$direction = ( 'asc' === $direction || 'desc' === $direction ) ? $direction : sa_rankings_indicator_direction( $indicator );
 	$province  = ( 'county' === $level && sa_rankings_row( 'province', $province ) ) ? sa_rankings_clean_slug( $province ) : '';
+	$peer      = ( 'county' === $level && in_array( (string) $peer, array( 'small', 'medium', 'large' ), true ) ) ? (string) $peer : '';
 
-	$list = sa_rankings_ranked( $level, $indicator, array( 'province' => $province, 'direction' => $direction ) );
+	$list = sa_rankings_ranked( $level, $indicator, array( 'province' => $province, 'peer' => $peer, 'direction' => $direction ) );
 	if ( ! $list ) {
 		return array();
 	}
@@ -856,7 +863,12 @@ function sa_rankings_csv_rows( $level, $indicator, $province = '', $direction = 
 	$unit       = ( '' !== $def['unit'] ) ? (string) $def['unit'] : ( isset( $def['unit_long'] ) ? (string) $def['unit_long'] : '' );
 	$title      = isset( $def['title'] ) ? (string) $def['title'] : (string) $def['label'];
 
-	$headers = array( 'رتبه', 'نامک', 'نام' );
+	$headers = array( 'رتبه' );
+	if ( '' !== $peer ) {
+		$headers[] = 'رتبه در هم‌گروه';
+	}
+	$headers[] = 'نامک';
+	$headers[] = 'نام';
 	if ( 'county' === $level ) {
 		$headers[] = 'استان';
 	}
@@ -873,11 +885,13 @@ function sa_rankings_csv_rows( $level, $indicator, $province = '', $direction = 
 
 	$rows = array();
 	foreach ( $list as $item ) {
-		$row = array(
-			(int) $item['rank'],
-			(string) $item['slug'],
-			(string) $item['name'],
-		);
+		$row = array( (int) $item['rank'] );
+		if ( '' !== $peer ) {
+			$pr    = sa_rankings_peer_rank( (string) $item['slug'], $indicator );
+			$row[] = ( is_array( $pr ) && isset( $pr['rank'] ) ) ? (int) $pr['rank'] : '';
+		}
+		$row[] = (string) $item['slug'];
+		$row[] = (string) $item['name'];
 		if ( 'county' === $level ) {
 			$row[] = sa_rankings_province_name( isset( $item['province'] ) ? (string) $item['province'] : '' );
 		}
@@ -896,7 +910,7 @@ function sa_rankings_csv_rows( $level, $indicator, $province = '', $direction = 
 	}
 
 	$slug_part = str_replace( '_', '-', $indicator );
-	$filename  = 'iran-' . $level . '-' . $slug_part . ( '' !== $province ? '-' . $province : '' ) . '.csv';
+	$filename  = 'iran-' . $level . '-' . $slug_part . ( '' !== $province ? '-' . $province : '' ) . ( '' !== $peer ? '-peer-' . $peer : '' ) . '.csv';
 
 	return array(
 		'headers'  => $headers,
@@ -923,6 +937,7 @@ function sa_rankings_maybe_csv() {
 	$level     = isset( $get['level'] ) && is_scalar( $get['level'] ) ? sanitize_text_field( wp_unslash( (string) $get['level'] ) ) : 'county';
 	$indicator = isset( $get['indicator'] ) && is_scalar( $get['indicator'] ) ? sa_rankings_clean_key( wp_unslash( (string) $get['indicator'] ) ) : 'population';
 	$province  = isset( $get['province'] ) && is_scalar( $get['province'] ) ? sa_rankings_clean_slug( wp_unslash( (string) $get['province'] ) ) : '';
+	$peer      = isset( $get['peer'] ) && is_scalar( $get['peer'] ) ? sa_rankings_clean_key( wp_unslash( (string) $get['peer'] ) ) : '';
 	$direction = isset( $get['dir'] ) && is_scalar( $get['dir'] ) ? sanitize_text_field( wp_unslash( (string) $get['dir'] ) ) : '';
 
 	$def = sa_rankings_indicator( $indicator );
@@ -930,7 +945,7 @@ function sa_rankings_maybe_csv() {
 		$level = (string) $def['levels'][0];
 	}
 
-	$export = sa_rankings_csv_rows( $level, $indicator, $province, $direction );
+	$export = sa_rankings_csv_rows( $level, $indicator, $province, $direction, $peer );
 	if ( empty( $export['rows'] ) ) {
 		return;
 	}
@@ -3326,15 +3341,42 @@ function sa_rankings_table_html( $args = array() ) {
 		$out .= sa_rankings_finder_message_html( $base, $typed, $matches );
 	}
 
-	// Summary strip.
-	$national = sa_rankings_national();
-	$out     .= '<div class="sa-rank__kpis">';
-	$out     .= '<div class="sa-rank__kpi"><span class="sa-rank__kpi-label">رقم کشوری</span><strong class="sa-rank__kpi-value">' . esc_html( isset( $national[ $indicator ] ) ? sa_rankings_value_label( $indicator, $national[ $indicator ] ) : '—' ) . '</strong></div>';
-	if ( $full ) {
-		$highest = ( 'asc' === $direction ) ? $full[ count( $full ) - 1 ] : $full[0];
-		$lowest  = ( 'asc' === $direction ) ? $full[0] : $full[ count( $full ) - 1 ];
-		$out    .= '<div class="sa-rank__kpi"><span class="sa-rank__kpi-label">بیشترین مقدار</span><strong class="sa-rank__kpi-value">' . esc_html( $highest['name'] . ' — ' . sa_rankings_value_label( $indicator, $highest['value'] ) ) . '</strong></div>';
-		$out    .= '<div class="sa-rank__kpi"><span class="sa-rank__kpi-label">کمترین مقدار</span><strong class="sa-rank__kpi-value">' . esc_html( $lowest['name'] . ' — ' . sa_rankings_value_label( $indicator, $lowest['value'] ) ) . '</strong></div>';
+	// Summary strip (v2.50.14: level-accurate SIS mean & filtered-list min/max).
+	$national  = sa_rankings_national();
+	$nat_label = 'رقم کشوری';
+	$nat_val   = isset( $national[ $indicator ] ) ? sa_rankings_value_label( $indicator, $national[ $indicator ] ) : '—';
+	if ( 'sis' === $indicator ) {
+		if ( 'county' === $level && $full ) {
+			$sis_sum = 0.0;
+			foreach ( $full as $sis_item ) {
+				$sis_sum += (float) $sis_item['value'];
+			}
+			$nat_label = 'میانگین شهرستان‌ها';
+			$nat_val   = sa_rankings_value_label( $indicator, round( $sis_sum / count( $full ), 2 ) );
+		} else {
+			$nat_label = 'میانگین استان‌ها';
+		}
+	}
+	$is_scoped  = ( '' !== $province || '' !== $peer || '' !== $search );
+	$bounds     = ( $is_scoped && $list ) ? $list : $full;
+	$high_label = 'بیشترین مقدار';
+	$low_label  = 'کمترین مقدار';
+	if ( $is_scoped && $list ) {
+		if ( '' !== $peer && '' === $province && '' === $search ) {
+			$high_label = 'بیشترین در هم‌گروه';
+			$low_label  = 'کمترین در هم‌گروه';
+		} else {
+			$high_label = 'بیشترین در فهرست';
+			$low_label  = 'کمترین در فهرست';
+		}
+	}
+	$out .= '<div class="sa-rank__kpis">';
+	$out .= '<div class="sa-rank__kpi"><span class="sa-rank__kpi-label">' . esc_html( $nat_label ) . '</span><strong class="sa-rank__kpi-value">' . esc_html( $nat_val ) . '</strong></div>';
+	if ( $bounds ) {
+		$highest = ( 'asc' === $direction ) ? $bounds[ count( $bounds ) - 1 ] : $bounds[0];
+		$lowest  = ( 'asc' === $direction ) ? $bounds[0] : $bounds[ count( $bounds ) - 1 ];
+		$out    .= '<div class="sa-rank__kpi"><span class="sa-rank__kpi-label">' . esc_html( $high_label ) . '</span><strong class="sa-rank__kpi-value">' . esc_html( $highest['name'] . ' — ' . sa_rankings_value_label( $indicator, $highest['value'] ) ) . '</strong></div>';
+		$out    .= '<div class="sa-rank__kpi"><span class="sa-rank__kpi-label">' . esc_html( $low_label ) . '</span><strong class="sa-rank__kpi-value">' . esc_html( $lowest['name'] . ' — ' . sa_rankings_value_label( $indicator, $lowest['value'] ) ) . '</strong></div>';
 	}
 	$out .= '<div class="sa-rank__kpi"><span class="sa-rank__kpi-label">تعداد در فهرست</span><strong class="sa-rank__kpi-value">' . esc_html( sa_rankings_number( $total ) . ' ' . $unit ) . '</strong></div>';
 	$out .= '</div>';
@@ -3363,7 +3405,7 @@ function sa_rankings_table_html( $args = array() ) {
 
 	$first_row = ( $page - 1 ) * $per_page + 1;
 	$last_row  = $first_row + count( $slice ) - 1;
-	$csv_url   = ( ! empty( $args['controls'] ) || '' !== $base ) ? sa_rankings_csv_url( $level, $indicator, $province, $direction, $base ) : '';
+	$csv_url   = ( ! empty( $args['controls'] ) || '' !== $base ) ? sa_rankings_csv_url( $level, $indicator, $province, $direction, $base, $peer ) : '';
 	$out      .= '<div class="sa-rank__bar-head">';
 	$out      .= '<p class="sa-rank__summary"' . ( $args['jump'] ? ' id="sa-rank-table"' : '' ) . '>' . esc_html(
 		sprintf(
@@ -4134,7 +4176,7 @@ function sa_rankings_methodology_html( array $args = array() ) {
 					) . '</dd>';
 				}
 			}
-			$out .= '<div class="sa-rank__def"><dt>' . esc_html( $def['title'] ) . '</dt><dd>' . esc_html( $def['definition'] ) . '</dd>' . $example . '</div>';
+			$out .= '<div class="sa-rank__def"><dt>' . sa_rankings_esc_ascii_tokens( $def['title'] ) . '</dt><dd>' . sa_rankings_esc_ascii_tokens( $def['definition'] ) . '</dd>' . $example . '</div>';
 		}
 		$out .= '</dl>';
 	}
@@ -4148,6 +4190,29 @@ function sa_rankings_methodology_html( array $args = array() ) {
 	}
 
 	return $out . sa_rankings_source_html() . '</section>';
+}
+
+/**
+ * Escape plain Persian/ASCII text and wrap known ASCII technical identifiers
+ * containing digits/underscores in `<code>` so `sa_content_fa_digits()` leaves
+ * their Latin digits intact (v2.50.14).
+ *
+ * @since 2.50.14
+ * @param string $text Raw text.
+ * @return string Safe HTML fragment.
+ */
+function sa_rankings_esc_ascii_tokens( $text ) {
+	$escaped = esc_html( (string) $text );
+	$tokens  = array( 'UTF-8 (BOM)', 'UTF-8', 'SIS v1', 'log_minmax', 'GPL-3.0', 'ODbL' );
+	$map     = array();
+	foreach ( $tokens as $idx => $tok ) {
+		if ( false !== strpos( $escaped, $tok ) ) {
+			$placeholder         = '__SA_RANK_TOK_' . $idx . '__';
+			$escaped             = str_replace( $tok, $placeholder, $escaped );
+			$map[ $placeholder ] = '<code class="sa-rank-code" dir="ltr">' . $tok . '</code>';
+		}
+	}
+	return $map ? str_replace( array_keys( $map ), array_values( $map ), $escaped ) : $escaped;
 }
 
 /**
@@ -4187,7 +4252,7 @@ function sa_rankings_methodology_page_html() {
 	$meta        = sa_rankings_meta();
 	$lfs_period  = ! empty( $meta['lfs_period'] ) ? (string) $meta['lfs_period'] : 'تابستان ۱۴۰۴';
 	$rank_url    = sa_rankings_page_url();
-	$version     = defined( 'SA_CHILD_VERSION' ) ? (string) SA_CHILD_VERSION : '2.50.13';
+	$version     = defined( 'SA_CHILD_VERSION' ) ? (string) SA_CHILD_VERSION : '2.50.14';
 	$updated_iso = substr( (string) SA_RANKINGS_DATA_UPDATED, 0, 10 );
 
 	$out  = '<div class="sa-rank-page sa-rank-page--method" dir="rtl">';
@@ -4336,7 +4401,7 @@ function sa_rankings_methodology_page_html() {
 		),
 	);
 	foreach ( $faqs as $item ) {
-		$out .= '<details class="sa-rank-method__faq-item"><summary>' . esc_html( $item[0] ) . '</summary><p>' . esc_html( $item[1] ) . '</p></details>';
+		$out .= '<details class="sa-rank-method__faq-item"><summary>' . sa_rankings_esc_ascii_tokens( $item[0] ) . '</summary><p>' . sa_rankings_esc_ascii_tokens( $item[1] ) . '</p></details>';
 	}
 	$out .= '</section>';
 
@@ -4693,7 +4758,7 @@ function sa_rankings_dataset_schema() {
 		$based_on[] = (string) $meta['lfs_source_url'];
 	}
 
-	$version      = defined( 'SA_CHILD_VERSION' ) ? (string) SA_CHILD_VERSION : '2.50.13';
+	$version      = defined( 'SA_CHILD_VERSION' ) ? (string) SA_CHILD_VERSION : '2.50.14';
 	$updated_date = substr( (string) SA_RANKINGS_DATA_UPDATED, 0, 10 );
 	$method_url   = sa_rankings_methodology_url();
 	$census_label = ! empty( $meta['census_label'] ) ? (string) $meta['census_label'] : 'سرشماری ۱۳۹۵';
