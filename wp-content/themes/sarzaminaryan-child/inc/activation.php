@@ -202,8 +202,11 @@ function sa_home_v2_setup() {
  */
 function sa_dashboard_repair() {
 	$ids  = (array) get_option( 'sa_default_pages', array() );
-	$page = get_page_by_path( 'dashboard' );
-	$id   = 0;
+	$page = get_page_by_path( 'iran-map' );
+	if ( ! $page || 'page' !== $page->post_type ) {
+		$page = get_page_by_path( 'dashboard' );
+	}
+	$id = 0;
 	if ( $page && 'page' === $page->post_type ) {
 		$id = (int) $page->ID;
 	} elseif ( ! empty( $ids['dashboard'] ) ) {
@@ -216,8 +219,8 @@ function sa_dashboard_repair() {
 		$new = wp_insert_post(
 			array(
 				'post_type'    => 'page',
-				'post_title'   => 'داشبورد جامع گردشگری ایران',
-				'post_name'    => 'dashboard',
+				'post_title'   => 'نقشهٔ تعاملی ایران',
+				'post_name'    => 'iran-map',
 				'post_status'  => 'publish',
 				'post_content' => '',
 			)

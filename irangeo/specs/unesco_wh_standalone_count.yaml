@@ -1,0 +1,29 @@
+key: unesco_wh_standalone_count
+label_fa: "میراث جهانی (تک‌استانی)"
+title_fa: "تعداد پرونده‌های تک‌استانی میراث جهانی"
+group: tourism
+levels: [province]
+kind: absolute
+unit_fa: "پرونده"
+unit_long_fa: "پروندهٔ تک‌استانی یونسکو"
+decimals: 0
+direction: desc
+scale: 1
+min_population: 0
+min_coverage: 0.6
+data_year: 1405
+period_label_fa: "یونسکو ۲۰۲۶ (پس از اجلاس ۴۸ بوسان)"
+population_basis_year: null
+source_id: unesco-whc-iran-2026
+source_name: "مرکز میراث جهانی یونسکو (WHC)"
+source_url: "https://whc.unesco.org/en/statesparties/ir"
+source_doc: "زیرمجموعهٔ ۲۲ پروندهٔ تک‌استانی از مجموع ۳۰ پروندهٔ رسمی میراث جهانی ایران تا ژوئیهٔ ۲۰۲۶."
+license: "دادهٔ عمومی رسمی سازمان یونسکو (whc.unesco.org)."
+neutral_phrase_fa: "بیشترین / کمترین پروندهٔ تک‌استانی"
+definition_fa: "تعداد پرونده‌های میراث جهانی یونسکو که تمام محدودهٔ ثبت‌شدهٔ آن‌ها در یک استان قرار دارد (بدون ۸ پروندهٔ چنداستانی مانند کاروانسراها، قنات‌ها، باغ‌ها و راه‌آهن سراسری). مجموع این ستون در کل کشور دقیقاً برابر با ۲۲ پرونده است."
+status: live
+precise: false
+normalization: percentile
+default_confidence: A
+palette: sequential
+notes_fa: "پرونده‌های تک‌استانیِ دارای چند جزء در یک استان (مانند منظر ساسانی فارس با ۸ جزء، درهٔ خرم‌آباد با ۶ جزء و قلعه الموت با ۷ قلعه) در همین شاخص یک پرونده شمرده می‌شوند."

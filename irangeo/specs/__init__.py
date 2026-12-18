@@ -23,7 +23,17 @@ VALID_KINDS = frozenset(
 )
 VALID_STATUSES = frozenset({"draft", "preview", "live", "retired"})
 VALID_GROUPS = frozenset(
-    {"population", "economy", "education", "lfs", "geography", "climate", "society", "composite"}
+    {
+        "population",
+        "economy",
+        "education",
+        "lfs",
+        "geography",
+        "climate",
+        "society",
+        "tourism",
+        "composite",
+    }
 )
 VALID_NORMALIZATIONS = frozenset(
     {"percentile", "log_minmax", "winsor_minmax", "target", "year_age"}

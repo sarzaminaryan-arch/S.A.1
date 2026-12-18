@@ -714,7 +714,7 @@ function sa_seo_canonical() {
 	}
 	if ( function_exists( 'get_query_var' ) && get_query_var( 'sa_iran_map' ) ) {
 		$dash_canon = function_exists( 'sa_dashboard_page_url' ) ? sa_dashboard_page_url() : '';
-		return '' !== $dash_canon ? $dash_canon : home_url( '/dashboard/' );
+		return '' !== $dash_canon ? $dash_canon : home_url( '/iran-map/' );
 	}
 	if ( is_singular() ) {
 		$custom = get_post_meta( get_queried_object_id(), 'sa_canonical_url', true );

@@ -1,0 +1,29 @@
+key: world_honors_total
+label_fa: "مجموع افتخارات جهانی"
+title_fa: "مجموع افتخارات رسمی جهانی (یونسکو و UN Tourism)"
+group: tourism
+levels: [province]
+kind: median
+unit_fa: "عنوان"
+unit_long_fa: "عنوان رسمی جهانی"
+decimals: 0
+direction: desc
+scale: 1
+min_population: 0
+min_coverage: 0.6
+data_year: 1405
+period_label_fa: "دسامبر ۲۰۲۶ (یونسکو + UN Tourism)"
+population_basis_year: null
+source_id: unesco-untourism-iran-2026
+source_name: "یونسکو و سازمان جهانی گردشگری (UN Tourism)"
+source_url: "https://www.unesco.org/en/fieldoffice/tehran?hub=66974"
+source_doc: "جمع سادهٔ ۵ ثبت رسمی در سطح استان: پرونده‌های میراث جهانی (شامل سریالی) + ژئوپارک‌های جهانی (۳) + شهرهای خلاق یونسکو (۶) + روستاهای جهانی برگزیدهٔ UN Tourism (۶ نشان رسمی) + ذخیره‌گاه‌های زیست‌کره (۱۴)."
+license: "دادهٔ عمومی رسمی یونسکو و UN Tourism."
+neutral_phrase_fa: "بیشترین / کمترین عنوان جهانی"
+definition_fa: "تعداد کل عناوین رسمی بین‌المللی هر استان از مجموع پنج شبکهٔ معتبر: میراث جهانی یونسکو، ژئوپارک جهانی، شهر خلاق یونسکو، روستای برگزیدهٔ گردشگری UN Tourism (نشان رسمی؛ بدون احتساب برنامهٔ ارتقا) و ذخیره‌گاه زیست‌کره. چون پرونده‌های سریالی میراث جهانی میان چند استان مشترکند، جمع ردیف استان‌ها از مجموع کشوری بیشتر است."
+status: live
+precise: false
+normalization: percentile
+default_confidence: A
+palette: sequential
+notes_fa: "روستای موئیل (اردبیل، ۲۰۲۶) در «برنامهٔ ارتقا» (Upgrade Programme) شبکهٔ UN Tourism پذیرفته شده و در جدول تفصیلی جداگانه نمایش داده می‌شود تا با ۶ روستای دارندهٔ نشان رسمی مخلوط نشود."

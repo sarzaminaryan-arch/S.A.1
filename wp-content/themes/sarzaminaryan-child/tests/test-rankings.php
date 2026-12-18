@@ -232,7 +232,7 @@ sa_rank_assert( isset( $data['schema'] ) && 'sa-rankings/1' === $data['schema'],
 sa_rank_assert( 429 === count( $counties ), '429 counties with a census row (' . count( $counties ) . ')' );
 sa_rank_assert( 31 === count( $provinces ), '31 provinces (' . count( $provinces ) . ')' );
 sa_rank_assert( 54 === count( $missing ), '54 registered counties without a census row (' . count( $missing ) . ')' );
-sa_rank_assert( 32 === count( $indicators ), '32 indicators — 14 census + LFS rate + 17 irangeo (' . count( $indicators ) . ')' );
+sa_rank_assert( 36 === count( $indicators ), '36 indicators — 14 census + LFS rate + 21 irangeo (' . count( $indicators ) . ')' );
 sa_rank_assert( 11 === count( $data['aliases'] ), '11 census/site name aliases (' . count( $data['aliases'] ) . ')' );
 sa_rank_assert( 79926270 === $national['population'], 'national population is the official 79,926,270' );
 sa_rank_assert( 429 + 54 === 483, 'census rows + counties without a row = the 483-county registry' );
@@ -678,10 +678,10 @@ $sa_section = (string) ob_get_clean();
 sa_rank_assert( false !== strpos( $sa_section, 'id="ranking-section"' ) && false !== strpos( $sa_section, 'جایگاه تهران در میان ۴۲۹ شهرستان ایران' ), 'the county card renders from the page slug when the post meta names no county' );
 
 $sa_method = sa_rankings_methodology_html();
-sa_rank_assert( false !== strpos( $sa_method, 'تعریف شاخص‌ها و روش محاسبه' ) && 32 === substr_count( $sa_method, '<dt>' ), 'methodology defines all 32 indicators' );
+sa_rank_assert( false !== strpos( $sa_method, 'تعریف شاخص‌ها و روش محاسبه' ) && 36 === substr_count( $sa_method, '<dt>' ), 'methodology defines all 36 indicators' );
 sa_rank_assert( false !== strpos( $sa_method, 'به نزدیک‌ترین عدد صحیح گرد شده‌اند' ), 'the methodology says the figures are rounded' );
 sa_rank_assert( false !== strpos( $sa_method, 'sa-rank__source' ), 'methodology carries the source line' );
-sa_rank_assert( 32 === substr_count( $sa_method, 'sa-rank__def-example' ) && false !== strpos( $sa_method, 'مثال' ), 'every indicator definition comes with an example' );
+sa_rank_assert( 36 === substr_count( $sa_method, 'sa-rank__def-example' ) && false !== strpos( $sa_method, 'مثال' ), 'every indicator definition comes with an example' );
 sa_rank_assert( false !== strpos( $sa_method, 'به ازای هر ۱۰۰ زن، حدود ۱۰۳ مرد' ) && false !== strpos( $sa_method, 'پرجمعیت‌ترین شهرستان' ), 'the examples read in plain words' );
 
 // No inline attribution (rule 14) in the source files or in what they render.
@@ -979,7 +979,7 @@ sa_rank_assert( 1 === sa_rankings_rank( 'province', 'tehran', 'female_literacy_r
 sa_rank_assert( 429 === count( sa_rankings_full_ranking( 'county', 'aging_index', 'desc' ) ) && 429 === count( sa_rankings_full_ranking( 'county', 'graduate_unemployment_rate', 'asc' ) ), 'v2.50.11: Wave 1 county indicators cover all 429 census counties' );
 $sa_gr_tbl = sa_rankings_table_html( array( 'level' => 'province', 'indicator' => 'population_growth_1390_1395', 'direction' => 'desc', 'base_url' => 'https://example.test/rankings/', 'controls' => true, 'jump' => true ) );
 sa_rank_assert( '' === sa_rank_tag_balance( $sa_gr_tbl ) && false !== strpos( $sa_gr_tbl, 'sa-rank__map--sequential' ), 'v2.50.11: growth rate table + sequential map is tag-balanced' );
-sa_rank_assert( false !== strpos( $sa_prov_gadget, 'طبس' ) && false !== strpos( $sa_prov_gadget, '۳۱ شاخص' ), 'v2.50.16: province gadget mentions 31 province indicators and Tabas boundary note' );
+sa_rank_assert( false !== strpos( $sa_prov_gadget, 'طبس' ) && false !== strpos( $sa_prov_gadget, '۳۵ شاخص' ), 'v2.50.18: province gadget mentions 35 province indicators and Tabas boundary note' );
 sa_rank_assert( isset( $sa_ds_data['temporalCoverage'] ) && '2011/2025-09' === $sa_ds_data['temporalCoverage'], 'v2.50.11: Dataset JSON-LD temporalCoverage spans 2011/2025-09' );
 
 /* v2.50.12 regression guards (Phase 6: SEO, Dataset JSON-LD & public methodology) ------ */
@@ -1000,7 +1000,7 @@ $GLOBALS['sa_rank_method_id'] = 0;
 
 $sa_mp = sa_rankings_methodology_page_html();
 sa_rank_assert( '' === sa_rank_tag_balance( $sa_mp ), 'v2.50.12: standalone methodology page HTML is tag-balanced' );
-sa_rank_assert( 32 === substr_count( $sa_mp, '<dt>' ), 'v2.50.12: standalone methodology page defines all 32 indicators' );
+sa_rank_assert( 36 === substr_count( $sa_mp, '<dt>' ), 'v2.50.12: standalone methodology page defines all 36 indicators' );
 foreach ( array( 'method=min', 'percentile', 'log_minmax', 'winsor_minmax', 'target', 'year_age', '۱٬۶۲۸٬۷۷۱', 'طبس', '۶۹٬۶۵۸', '۴۹٫۱ نفر/کم²', 'سرآمد ملی', 'MAD', 'درجهٔ A', 'درجهٔ B', 'درجهٔ C', 'GPL-3.0', 'ODbL', 'بازگشت به جدول' ) as $sa_mp_tok ) {
 	sa_rank_assert( false !== strpos( $sa_mp, $sa_mp_tok ), "v2.50.12: methodology page documents «{$sa_mp_tok}»" );
 }
@@ -1015,8 +1015,8 @@ sa_rank_assert( isset( $sa_ds_data['version'], $sa_ds_data['dateModified'] ) && 
 sa_rank_assert( isset( $sa_ds_data['keywords'] ) && is_array( $sa_ds_data['keywords'] ) && count( $sa_ds_data['keywords'] ) >= 8, 'v2.50.12: Dataset carries Persian keywords' );
 sa_rank_assert( isset( $sa_ds_data['spatialCoverage']['sameAs'], $sa_ds_data['spatialCoverage']['address']['addressCountry'] ) && 'IR' === $sa_ds_data['spatialCoverage']['address']['addressCountry'], 'v2.50.12: Dataset spatialCoverage includes Wikidata sameAs and IR country code' );
 sa_rank_assert( isset( $sa_ds_data['license'] ) && 'https://www.gnu.org/licenses/gpl-3.0.html' === $sa_ds_data['license'], 'v2.50.12: Dataset license stays canonical GPL-3.0 URL' );
-sa_rank_assert( isset( $sa_ds_data['variableMeasured'] ) && 32 === count( $sa_ds_data['variableMeasured'] ), 'v2.50.12: Dataset variableMeasured covers all 32 indicators' );
-sa_rank_assert( isset( $sa_ds_data['distribution'] ) && 31 === count( $sa_ds_data['distribution'] ), 'v2.50.12: Dataset distribution lists all 31 non-LFS CSV downloads (+1 LFS when rankings-lfs.php loads = 32)' );
+sa_rank_assert( isset( $sa_ds_data['variableMeasured'] ) && 36 === count( $sa_ds_data['variableMeasured'] ), 'v2.50.12: Dataset variableMeasured covers all 36 indicators' );
+sa_rank_assert( isset( $sa_ds_data['distribution'] ) && 35 === count( $sa_ds_data['distribution'] ), 'v2.50.18: Dataset distribution lists all 35 non-LFS CSV downloads (+1 LFS when rankings-lfs.php loads = 36)' );
 $sa_dl_urls = array();
 foreach ( $sa_ds_data['distribution'] as $sa_dl ) {
 	sa_rank_assert( 'DataDownload' === $sa_dl['@type'] && 'text/csv' === $sa_dl['encodingFormat'] && 'fa-IR' === ( $sa_dl['inLanguage'] ?? '' ) && ! empty( $sa_dl['contentUrl'] ), 'v2.50.12: Dataset DataDownload entry has text/csv, fa-IR and contentUrl' );
@@ -1197,6 +1197,50 @@ foreach ( $sa_pp_p8['provinces'] as $sa_pp_row ) {
 sa_rank_assert( 24196035 === $sa_pp_hh && 79926270 === $sa_pp_pop && 483 === $sa_pp_cc, "v2.50.16: province-profiles.json locked sums hh={$sa_pp_hh} pop={$sa_pp_pop} cc={$sa_pp_cc}" );
 $sa_rjs = sa_rank_file( 'assets/js/rankings.js' );
 sa_rank_assert( 1 === substr_count( $sa_rjs, 'innerHTML' ), 'v2.50.16: rankings.js introduces no new innerHTML (only pre-existing line 433)' );
+
+/* v2.50.18 (v2 Phase 9) regression guards --- */
+sa_rank_assert(
+	sa_rankings_indicator_hides_stars( 'latitude_deg' )
+	&& sa_rankings_indicator_hides_stars( 'longitude_deg' )
+	&& sa_rankings_indicator_hides_stars( 'distance_to_tehran_km' )
+	&& sa_rankings_indicator_hides_stars( 'distance_to_capital_km' )
+	&& sa_rankings_indicator_hides_stars( 'neighbor_provinces_count' )
+	&& ! sa_rankings_indicator_hides_stars( 'literacy_rate' )
+	&& ! sa_rankings_indicator_hides_stars( 'world_honors_total' ),
+	'v2.50.18: purely descriptive geo/distance metrics hide evaluative stars while normative/honor metrics keep them'
+);
+$sa_neutral_badge = sa_rankings_score_badge_html( array( 'score' => 12.5, 'stars' => 1, 'confidence' => 'A' ), 'sequential', false, false );
+sa_rank_assert( false === strpos( $sa_neutral_badge, '★' ) && false === strpos( $sa_neutral_badge, 'ضعیف' ) && false !== strpos( $sa_neutral_badge, 'sa-rank__score--neutral' ) && false !== strpos( $sa_neutral_badge, 'توصیفی' ), 'v2.50.18: neutral score badge omits stars and evaluative labels' );
+$sa_lat_tbl = sa_rankings_table_html( array( 'level' => 'province', 'indicator' => 'latitude_deg', 'base_url' => 'https://sarzaminaryan.ir/rankings/' ) );
+sa_rank_assert( false === strpos( $sa_lat_tbl, '★' ) && false !== strpos( $sa_lat_tbl, 'توصیفی' ), 'v2.50.18: latitude_deg province table renders without evaluative stars' );
+
+foreach ( array( 'unesco_wh_dossiers_count', 'unesco_wh_standalone_count', 'unesco_biosphere_count', 'world_honors_total' ) as $sa_p9_ind ) {
+	$sa_p9_def = sa_rankings_indicator( $sa_p9_ind );
+	sa_rank_assert( is_array( $sa_p9_def ) && 'tourism' === (string) ( $sa_p9_def['group'] ?? '' ), "v2.50.18: {$sa_p9_ind} registered under tourism group" );
+}
+$sa_p9_wh_single = sa_rankings_full_ranking( 'province', 'unesco_wh_standalone_count', 'desc' );
+sa_rank_assert( 31 === count( $sa_p9_wh_single ), 'v2.50.18: unesco_wh_standalone_count covers all 31 provinces' );
+
+require_once dirname( __DIR__ ) . '/inc/rankings-tourism.php';
+$sa_p9_data = sa_rankings_tourism_data();
+sa_rank_assert( is_array( $sa_p9_data ) && 'sa-rankings-tourism/1' === (string) ( $sa_p9_data['schema'] ?? '' ) && 30 === count( $sa_p9_data['wh_dossiers'] ) && 10 === count( $sa_p9_data['global_unesco']['top10'] ) && 483 === count( $sa_p9_data['finder_items'] ), 'v2.50.18: rankings-tourism.php loads with 30 WH dossiers, global top-10, and 483 finder counties' );
+
+$sa_p9_global = sa_rankings_global_unesco_html( 'https://sarzaminaryan.ir/rankings/' );
+sa_rank_assert( '' === sa_rank_tag_balance( $sa_p9_global ) && false !== strpos( $sa_p9_global, 'ایتالیا' ) && false !== strpos( $sa_p9_global, 'اول خاورمیانه' ) && false !== strpos( $sa_p9_global, 'برنامهٔ ارتقا' ) && false !== strpos( $sa_p9_global, 'قلعه‌بالا' ) && false !== strpos( $sa_p9_global, 'موئیل' ), 'v2.50.18: global UNESCO 2026 block is balanced and separates BTV recognized vs Upgrade Programme' );
+
+$sa_p9_seasonal = sa_rankings_seasonal_html();
+sa_rank_assert( '' === sa_rank_tag_balance( $sa_p9_seasonal ) && false !== strpos( $sa_p9_seasonal, '۵۲' ) && false !== strpos( $sa_p9_seasonal, '۵۹' ) && false !== strpos( $sa_p9_seasonal, 'دیدار اقوام' ), 'v2.50.18: seasonal demand block is balanced and discloses >50% VFR share' );
+
+$sa_p9_finder = sa_rankings_destination_finder_html( 'https://sarzaminaryan.ir/rankings/' );
+sa_rank_assert( '' === sa_rank_tag_balance( $sa_p9_finder ) && false !== strpos( $sa_p9_finder, 'id="sa-finder-data"' ) && false !== strpos( $sa_p9_finder, 'sa-finder-card' ), 'v2.50.18: destination finder renders SSR cards and balanced markup' );
+
+$sa_orig_get = $_GET;
+$_GET = array( 'f_season' => 'sp', 'f_honor' => 'wh' );
+sa_rank_assert( sa_rankings_is_filtered_request(), 'v2.50.18: finder GET params trigger filtered/noindex state' );
+$_GET = $sa_orig_get;
+
+$sa_hub_p9 = sa_rankings_section_hub_html( array(), 'https://sarzaminaryan.ir/rankings/' );
+sa_rank_assert( false !== strpos( $sa_hub_p9, '#sa-rank-global' ) && false !== strpos( $sa_hub_p9, '#sa-rank-finder' ) && false !== strpos( $sa_hub_p9, '#sa-rank-seasonal' ), 'v2.50.18: section hub links to global UNESCO, finder, and seasonal blocks' );
 
 if ( $sa_rank_failures > 0 ) {
 	echo "\n{$sa_rank_failures} ranking guard(s) failed\n";

@@ -35,6 +35,7 @@ EXTRA_GROUP_LABELS_FA: dict[str, str] = {
     "geography": "جغرافیا و محیط",
     "climate": "اقلیم و آب‌وهوا",
     "society": "اجتماعی و خدمات",
+    "tourism": "گردشگری و میراث جهانی",
     "composite": "شاخص‌های ترکیبی",
 }
 

@@ -597,24 +597,60 @@ function sa_rankings_band_label( $stars, $palette = 'semantic' ) {
 }
 
 /**
+ * Indicators whose values describe pure geographic position or distance rather than a
+ * normative quality — evaluative star ratings (★☆☆☆☆) would be misleading on them.
+ *
+ * @since 2.50.18
+ * @param string $key Indicator key.
+ * @return bool
+ */
+function sa_rankings_indicator_hides_stars( $key ) {
+	return in_array(
+		(string) $key,
+		array(
+			'latitude_deg',
+			'longitude_deg',
+			'distance_to_tehran_km',
+			'distance_to_capital_km',
+			'neighbor_provinces_count',
+		),
+		true
+	);
+}
+
+/**
  * Render a precomputed Python (`irangeo`) 0..100 score badge with stars, neutral band label
  * and an optional approximate confidence marker (`≈ تقریبی` for grade C only, per Doc 11).
  *
  * @since 2.50.10
- * @param array  $score   Entry returned by `sa_rankings_score()`.
- * @param string $palette `semantic` or `sequential`.
- * @param bool   $compact Omit the text band pill (used inside dense detail rows).
+ * @param array  $score      Entry returned by `sa_rankings_score()`.
+ * @param string $palette    `semantic` or `sequential`.
+ * @param bool   $compact    Omit the text band pill (used inside dense detail rows).
+ * @param bool   $show_stars Emit 1..5 star glyphs (false for purely descriptive geo metrics).
  * @return string
  */
-function sa_rankings_score_badge_html( array $score, $palette = 'semantic', $compact = false ) {
+function sa_rankings_score_badge_html( array $score, $palette = 'semantic', $compact = false, $show_stars = true ) {
 	$palette = ( 'sequential' === $palette ) ? 'sequential' : 'semantic';
 	$val     = isset( $score['score'] ) && is_numeric( $score['score'] ) ? (float) $score['score'] : 0.0;
 	$stars   = isset( $score['stars'] ) ? max( 1, min( 5, (int) $score['stars'] ) ) : 1;
 	$conf    = isset( $score['confidence'] ) ? strtoupper( (string) $score['confidence'] ) : 'A';
 	$approx  = ! empty( $score['approx'] ) || 'C' === $conf;
 	$band    = sa_rankings_band_label( $stars, $palette );
-	$glyphs  = str_repeat( '★', $stars ) . str_repeat( '☆', 5 - $stars );
 	$num_fa  = sa_rankings_number( $val, 1 );
+
+	if ( ! $show_stars ) {
+		$sr   = sprintf( 'شاخص توصیفی، صدک نسبی %s از ۱۰۰', $num_fa );
+		$out  = '<span class="sa-rank__score sa-rank__score--neutral' . ( $compact ? ' sa-rank__score--compact' : '' ) . '" title="شاخص توصیفی (بدون امتیاز ارزشی)">';
+		$out .= '<span class="sa-rank__score-num">' . esc_html( $num_fa ) . '</span>';
+		if ( ! $compact ) {
+			$out .= '<span class="sa-rank__band">توصیفی</span>';
+		}
+		$out .= '<span class="screen-reader-text">' . esc_html( $sr ) . '</span>';
+		$out .= '</span>';
+		return $out;
+	}
+
+	$glyphs  = str_repeat( '★', $stars ) . str_repeat( '☆', 5 - $stars );
 	$tone    = 'sa-rank__tone-' . $palette . '-' . $stars;
 	$sr      = sprintf(
 		'امتیاز %s از ۱۰۰، %s ستاره از ۵، %s%s',
@@ -1423,6 +1459,33 @@ function sa_rankings_section_hub_html( $args = array(), $base = '' ) {
 			'nofollow' => true,
 		),
 		array(
+			'key'      => 'world_honors_total',
+			'tone'     => 'globe',
+			'badge'    => 'یونسکو ۲۰۲۶',
+			'title'    => 'جایگاه جهانی و یونسکو',
+			'desc'     => '۱۰ کشور برتر، همسایگان و افتخارات ۳۱ استان',
+			'href'     => '#sa-rank-global',
+			'nofollow' => false,
+		),
+		array(
+			'key'      => 'finder',
+			'tone'     => 'finder',
+			'badge'    => '۴۸۳ شهرستان',
+			'title'    => 'کجا و کِی برویم؟',
+			'desc'     => 'فیلتر با فصل، اقلیم، فاصله و افتخار جهانی',
+			'href'     => '#sa-rank-finder',
+			'nofollow' => false,
+		),
+		array(
+			'key'      => 'seasonal',
+			'tone'     => 'season',
+			'badge'    => 'درجهٔ B',
+			'title'    => 'تقاضای فصلی سفر',
+			'desc'     => '۳۸ شهرستان پرتقاضا و ۱۰ استان مرکز آمار',
+			'href'     => '#sa-rank-seasonal',
+			'nofollow' => false,
+		),
+		array(
 			'key'      => 'compare',
 			'tone'     => 'cmp',
 			'badge'    => 'دو یا سه شهر',
@@ -2046,7 +2109,7 @@ function sa_rankings_card_html( $level, $slug, $indicator, $include_json = false
 	$out .= '<p class="sa-rank-card__rank"><strong>' . esc_html( sa_rankings_number( (int) $rank['rank'] ) ) . '</strong><span>' . esc_html( sprintf( 'از %s %s', sa_rankings_number( (int) $rank['total'] ), $unit_lbl ) ) . '</span></p>';
 	$out .= '<p class="sa-rank-card__value">' . esc_html( $val_fa ) . '</p>';
 	if ( is_array( $score ) ) {
-		$out .= '<div class="sa-rank-card__score">' . sa_rankings_score_badge_html( $score, $palette ) . '</div>';
+		$out .= '<div class="sa-rank-card__score">' . sa_rankings_score_badge_html( $score, $palette, false, ! sa_rankings_indicator_hides_stars( $indicator ) ) . '</div>';
 	} elseif ( isset( $national[ $indicator ] ) && is_numeric( $national[ $indicator ] ) ) {
 		$out .= '<p class="sa-rank-card__nat">' . esc_html( 'رقم کشوری: ' . sa_rankings_value_label( $indicator, $national[ $indicator ] ) ) . '</p>';
 	}
@@ -2630,6 +2693,14 @@ function sa_rankings_plain( $key, $value ) {
 			return sprintf( 'یعنی در سرشماری ۱۳۹۵ در مجموع %s خانوار در این محدوده ثبت شده است.', sa_rankings_number( (int) round( (float) $value ) ) );
 		case 'household_size_1395':
 			return sprintf( 'یعنی به‌طور میانگین %s نفر در هر خانوار زندگی می‌کرده‌اند (نسبت کل جمعیت به کل خانوار).', sa_rankings_number( (float) $value, 2 ) );
+		case 'unesco_wh_dossiers_count':
+			return sprintf( 'یعنی دست‌کم یک جزء رسمی از %s پروندهٔ میراث جهانی یونسکو در این استان قرار دارد (شامل آثار چنداستانی).', sa_rankings_number( (int) round( (float) $value ) ) );
+		case 'unesco_wh_standalone_count':
+			return sprintf( 'یعنی %s پروندهٔ تک‌استانی میراث جهانی یونسکو به‌طور کامل در این محدوده قرار دارد (جمع کل کشور: ۲۲ پرونده).', sa_rankings_number( (int) round( (float) $value ) ) );
+		case 'unesco_biosphere_count':
+			return sprintf( 'یعنی %s ذخیره‌گاه زیست‌کرهٔ ثبت‌شده در شبکهٔ جهانی یونسکو (MAB) در این استان واقع شده است.', sa_rankings_number( (int) round( (float) $value ) ) );
+		case 'world_honors_total':
+			return sprintf( 'یعنی در مجموع %s عنوان رسمی جهانی (میراث جهانی، ژئوپارک، شهر خلاق، روستای جهانی و ذخیره‌گاه زیست‌کره) در این استان ثبت شده است.', sa_rankings_number( (int) round( (float) $value ) ) );
 	}
 
 	return '';
@@ -3398,7 +3469,7 @@ function sa_rankings_detail_html( $level, $slug, array $row, $open = false, $pla
 			$out .= ' ' . sa_rankings_delta_badge_html( $row_delta, sa_rankings_indicator_palette( $key ) );
 		}
 		if ( is_array( $row_score ) ) {
-			$out .= sa_rankings_score_badge_html( $row_score, sa_rankings_indicator_palette( $key ), true );
+			$out .= sa_rankings_score_badge_html( $row_score, sa_rankings_indicator_palette( $key ), true, ! sa_rankings_indicator_hides_stars( $key ) );
 		}
 		$out .= '</dd>';
 		if ( $plain ) {
@@ -4199,7 +4270,8 @@ function sa_rankings_table_html( $args = array() ) {
 		}
 		$out .= '<td class="sa-rank__col-value" data-label="' . esc_attr( $def['label'] ) . '">' . esc_html( sa_rankings_value_label( $indicator, $item['value'] ) ) . '</td>';
 		if ( $has_scores ) {
-			$out .= '<td class="sa-rank__col-score" data-label="امتیاز">' . ( is_array( $item_score ) ? sa_rankings_score_badge_html( $item_score, $palette ) : '—' ) . '</td>';
+			$show_stars = ! sa_rankings_indicator_hides_stars( $indicator );
+			$out       .= '<td class="sa-rank__col-score" data-label="امتیاز">' . ( is_array( $item_score ) ? sa_rankings_score_badge_html( $item_score, $palette, false, $show_stars ) : '—' ) . '</td>';
 		}
 		if ( $has_delta ) {
 			$item_delta = sa_rankings_rank_delta( $level, (string) $item['slug'], $indicator );
@@ -5515,7 +5587,7 @@ function sa_rankings_is_filtered_request() {
 			return true;
 		}
 	}
-	foreach ( array( 'lfs', 'sa_lfs_csv', 'sa_rank_csv', 'sa_rank_pdf', 'ranking_preview', 'level', 'indicator', 'province', 'peer', 'filter', 'sort', 'order', 'dir', 'rank_page', 'page', 'paged', 'county', 'compare', 'c1', 'c2', 'c3', 'cdir' ) as $param ) {
+	foreach ( array( 'lfs', 'sa_lfs_csv', 'sa_rank_csv', 'sa_rank_pdf', 'ranking_preview', 'level', 'indicator', 'province', 'peer', 'filter', 'sort', 'order', 'dir', 'rank_page', 'page', 'paged', 'county', 'compare', 'c1', 'c2', 'c3', 'cdir', 'f_season', 'f_climate', 'f_band', 'f_honor', 'f_dist', 'f_sort' ) as $param ) {
 		if ( ! isset( $get[ $param ] ) ) {
 			continue;
 		}

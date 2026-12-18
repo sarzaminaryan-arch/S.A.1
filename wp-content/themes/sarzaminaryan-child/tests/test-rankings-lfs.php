@@ -190,7 +190,7 @@ $indicators = sa_rankings_indicators();
 $national   = sa_rankings_national();
 $meta       = sa_rankings_meta();
 
-sa_lfs_assert( 32 === count( array_diff_key( $indicators, array( 'density' => true ) ) ), 'the overlays yield 32 live indicators (plus the hidden test one: ' . count( $indicators ) . ')' );
+sa_lfs_assert( 36 === count( array_diff_key( $indicators, array( 'density' => true ) ) ), 'the overlays yield 36 live indicators (plus the hidden test one: ' . count( $indicators ) . ')' );
 sa_lfs_assert( isset( $indicators['density'] ), 'the hidden acceptance indicator reached the dataset through the filter' );
 sa_lfs_assert( isset( $indicators['lfs_unemployment'] ), 'lfs_unemployment exists' );
 sa_lfs_assert( isset( $indicators['unemployment_rate'] ), 'the census unemployment indicator is untouched' );
@@ -499,7 +499,7 @@ sa_lfs_assert( false === strpos( $sa_front, 'رتبه‌بندی نرخ بیکا
 $sa_fars_detail = sa_rankings_detail_html( 'province', 'fars', (array) sa_rankings_row( 'province', 'fars' ), true );
 sa_lfs_assert( false !== strpos( $sa_fars_detail, '(سرشماری ۱۳۹۵)' ) && false !== strpos( $sa_fars_detail, '(تابستان ۱۴۰۴)' ), 'v2.50.8: province detail labels census vs LFS unemployment rows' );
 $sa_lead_lfs = sa_rankings_page_lead( 'population' );
-sa_lfs_assert( false !== strpos( $sa_lead_lfs, '۱۴ شاخص سرشماری ۱۳۹۵، ۱ شاخص طرح آمارگیری نیروی کار' ) && false !== strpos( $sa_lead_lfs, '۱۷ شاخص تکمیلی و محاسبه‌شده' ), 'v2.50.16: lead distinguishes 14 census + 1 LFS + 17 supplementary/computed irangeo indicators' );
+sa_lfs_assert( false !== strpos( $sa_lead_lfs, '۱۴ شاخص سرشماری ۱۳۹۵، ۱ شاخص طرح آمارگیری نیروی کار' ) && false !== strpos( $sa_lead_lfs, '۲۱ شاخص تکمیلی و محاسبه‌شده' ), 'v2.50.18: lead distinguishes 14 census + 1 LFS + 21 supplementary/computed irangeo indicators' );
 $_GET                                 = array();
 $GLOBALS['sa_rankings_table_printed'] = false;
 $GLOBALS['sa_rank_page']              = true;

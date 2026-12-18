@@ -1,0 +1,29 @@
+key: unesco_wh_dossiers_count
+label_fa: "میراث جهانی یونسکو (شامل سریالی)"
+title_fa: "تعداد پرونده‌های میراث جهانی یونسکو"
+group: tourism
+levels: [province]
+kind: median
+unit_fa: "پرونده"
+unit_long_fa: "پروندهٔ ثبت‌شدهٔ یونسکو"
+decimals: 0
+direction: desc
+scale: 1
+min_population: 0
+min_coverage: 0.6
+data_year: 1405
+period_label_fa: "یونسکو ۲۰۲۶ (پس از اجلاس ۴۸ بوسان)"
+population_basis_year: null
+source_id: unesco-whc-iran-2026
+source_name: "مرکز میراث جهانی یونسکو (WHC)"
+source_url: "https://whc.unesco.org/en/statesparties/ir"
+source_doc: "فهرست رسمی ۳۰ پروندهٔ میراث جهانی ایران تا ژوئیهٔ ۲۰۲۶ (۲۸ فرهنگی، ۲ طبیعی؛ شامل ۸ پروندهٔ چنداستانی/سریالی)."
+license: "دادهٔ عمومی رسمی سازمان یونسکو (whc.unesco.org)."
+neutral_phrase_fa: "بیشترین / کمترین تعداد پرونده"
+definition_fa: "تعداد پرونده‌های متمایز میراث جهانی یونسکو که دست‌کم یک جزء رسمی آن‌ها در استان واقع شده است. آثار چنداستانی (مانند کاروانسراهای ایرانی در ۲۴ استان، باغ ایرانی در ۶ استان و قنات ایرانی در ۶ استان) برای هر استان دارای جزء یک بار شمرده می‌شوند؛ بنابراین جمع عدد ۳۱ استان از ۳۰ بیشتر است."
+status: live
+precise: false
+normalization: percentile
+default_confidence: A
+palette: sequential
+notes_fa: "برای مقایسهٔ بدون شمارش مشترک میان استان‌ها، شاخص «میراث جهانی (تک‌استانی)» را ببینید. آخرین ثبت: قلعه الموت و استحکامات وابسته (قزوین، پروندهٔ ۱۷۷۰، ژوئیهٔ ۲۰۲۶)."

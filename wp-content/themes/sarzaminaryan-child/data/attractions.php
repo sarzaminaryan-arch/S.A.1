@@ -56,7 +56,7 @@ return array(
 		array( 'slug' => 'borujerdi-house',   'name' => 'خانه تاریخی بروجردی‌ها',    'province' => 'isfahan',                 'county' => 'کاشان',         'cat' => 'historical', 'badge' => '' ),
 		array( 'slug' => 'sialk-hills',       'name' => 'تپه سیلک',                  'province' => 'isfahan',                 'county' => 'کاشان',         'cat' => 'historical', 'badge' => '' ),
 		array( 'slug' => 'abyaneh',           'aliases' => array( 'abyaneh-red-village-natanz' ),       'name' => 'روستای تاریخی ابیانه',      'province' => 'isfahan',                 'county' => 'نطنز',          'cat' => 'historical', 'badge' => '' ),
-		array( 'slug' => 'maranjab-desert',   'name' => 'کویر و کاروانسرای مرنجاب',  'province' => 'isfahan',                 'county' => 'آران و بیدگل',  'cat' => 'natural',    'badge' => '' ),
+		array( 'slug' => 'maranjab-desert',   'name' => 'کویر و کاروانسرای مرنجاب',  'province' => 'isfahan',                 'county' => 'آران و بیدگل',  'cat' => 'natural',    'badge' => 'کاروانسرا: میراث جهانی یونسکو (۱۶۶۸)' ),
 		// تهران (ادامه)
 		array( 'slug' => 'national-museum',   'name' => 'موزه ملی ایران',            'province' => 'tehran',                  'county' => 'تهران',         'cat' => 'cultural',   'badge' => '' ),
 		array( 'slug' => 'niavaran-palace',   'name' => 'کاخ نیاوران',               'province' => 'tehran',                  'county' => 'تهران',         'cat' => 'historical', 'badge' => '' ),
@@ -70,7 +70,7 @@ return array(
 		array( 'slug' => 'ferdowsi-tomb',     'name' => 'آرامگاه فردوسی (توس)',      'province' => 'razavi-khorasan',         'county' => 'مشهد',          'cat' => 'cultural',   'badge' => '' ),
 		array( 'slug' => 'khayyam-tomb',      'name' => 'آرامگاه خیام',              'province' => 'razavi-khorasan',         'county' => 'نیشابور',       'cat' => 'cultural',   'badge' => '' ),
 		// آذربایجان شرقی (ادامه)
-		array( 'slug' => 'kandovan',          'name' => 'روستای صخره‌ای کندوان',      'province' => 'east-azerbaijan',         'county' => 'اسکو',          'cat' => 'historical', 'badge' => '' ),
+		array( 'slug' => 'kandovan',          'name' => 'روستای صخره‌ای کندوان',      'province' => 'east-azerbaijan',         'county' => 'اسکو',          'cat' => 'historical', 'badge' => 'روستای جهانی گردشگری UN Tourism (۲۰۲۳)' ),
 		array( 'slug' => 'blue-mosque',       'name' => 'مسجد کبود تبریز',           'province' => 'east-azerbaijan',         'county' => 'تبریز',         'cat' => 'religious',  'badge' => '' ),
 		// آذربایجان غربی
 		array( 'slug' => 'takht-e-soleiman',  'name' => 'تخت سلیمان',                'province' => 'west-azerbaijan',         'county' => 'تکاب',          'cat' => 'historical', 'badge' => 'میراث جهانی یونسکو' ),

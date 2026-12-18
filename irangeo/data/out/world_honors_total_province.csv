@@ -1,0 +1,32 @@
+rank_country,geo_id,official_code,slug,name_fa,province_slug,raw_value,value,score,percentile_better_than,tier,stars,confidence,eligible_top10,rank_province,n_province,flag,outlier_warning
+1,IR-10,10,isfahan,اصفهان,isfahan,8.0,8.0,100.0,100.0,top5,5,A,True,,,,False
+2,IR-08,08,kerman,کرمان,kerman,7.0,7.0,96.67,96.67,top20,5,A,True,,,,False
+3,IR-03,03,east-azerbaijan,آذربایجان شرقی,east-azerbaijan,6.0,6.0,88.33,83.33,top20,4,A,True,,,,False
+3,IR-07,07,fars,فارس,fars,6.0,6.0,88.33,83.33,top20,4,A,True,,,,False
+3,IR-22,22,hormozgan,هرمزگان,hormozgan,6.0,6.0,88.33,83.33,top20,4,A,True,,,,False
+3,IR-29,29,south-khorasan,خراسان جنوبی,south-khorasan,6.0,6.0,88.33,83.33,top20,4,A,True,,,,False
+7,IR-06,06,khuzestan,خوزستان,khuzestan,5.0,5.0,76.67,73.33,mid,4,A,True,,,,False
+7,IR-02,02,mazandaran,مازندران,mazandaran,5.0,5.0,76.67,73.33,mid,4,A,True,,,,False
+7,IR-20,20,semnan,سمنان,semnan,5.0,5.0,76.67,73.33,mid,4,A,True,,,,False
+10,IR-27,27,golestan,گلستان,golestan,4.0,4.0,65.0,60.0,mid,3,A,True,,,,False
+10,IR-05,05,kermanshah,کرمانشاه,kermanshah,4.0,4.0,65.0,60.0,mid,3,A,True,,,,False
+10,IR-04,04,west-azerbaijan,آذربایجان غربی,west-azerbaijan,4.0,4.0,65.0,60.0,mid,3,A,True,,,,False
+10,IR-21,21,yazd,یزد,yazd,4.0,4.0,65.0,60.0,mid,3,A,True,,,,False
+14,IR-01,01,gilan,گیلان,gilan,3.0,3.0,50.0,43.33,mid,2,A,True,,,,False
+14,IR-15,15,lorestan,لرستان,lorestan,3.0,3.0,50.0,43.33,mid,2,A,True,,,,False
+14,IR-00,00,markazi,مرکزی,markazi,3.0,3.0,50.0,43.33,mid,2,A,True,,,,False
+14,IR-11,11,sistan-baluchestan,سیستان و بلوچستان,sistan-baluchestan,3.0,3.0,50.0,43.33,mid,2,A,True,,,,False
+14,IR-23,23,tehran,تهران,tehran,3.0,3.0,50.0,43.33,mid,2,A,True,,,,False
+19,IR-24,24,ardabil,اردبیل,ardabil,2.0,2.0,28.33,16.67,mid,1,A,True,,,,False
+19,IR-13,13,hamadan,همدان,hamadan,2.0,2.0,28.33,16.67,mid,1,A,True,,,,False
+19,IR-17,17,kohgiluyeh-boyer-ahmad,کهگیلویه و بویراحمد,kohgiluyeh-boyer-ahmad,2.0,2.0,28.33,16.67,mid,1,A,True,,,,False
+19,IR-12,12,kurdistan,کردستان,kurdistan,2.0,2.0,28.33,16.67,mid,1,A,True,,,,False
+19,IR-28,28,north-khorasan,خراسان شمالی,north-khorasan,2.0,2.0,28.33,16.67,mid,1,A,True,,,,False
+19,IR-26,26,qazvin,قزوین,qazvin,2.0,2.0,28.33,16.67,mid,1,A,True,,,,False
+19,IR-25,25,qom,قم,qom,2.0,2.0,28.33,16.67,mid,1,A,True,,,,False
+19,IR-09,09,razavi-khorasan,خراسان رضوی,razavi-khorasan,2.0,2.0,28.33,16.67,mid,1,A,True,,,,False
+27,IR-30,30,alborz,البرز,alborz,1.0,1.0,8.33,3.33,low,1,A,True,,,,False
+27,IR-18,18,bushehr,بوشهر,bushehr,1.0,1.0,8.33,3.33,low,1,A,True,,,,False
+27,IR-14,14,chaharmahal-bakhtiari,چهارمحال و بختیاری,chaharmahal-bakhtiari,1.0,1.0,8.33,3.33,low,1,A,True,,,,False
+27,IR-19,19,zanjan,زنجان,zanjan,1.0,1.0,8.33,3.33,low,1,A,True,,,,False
+31,IR-16,16,ilam,ایلام,ilam,0.0,0.0,0.0,0.0,low,1,A,True,,,,False

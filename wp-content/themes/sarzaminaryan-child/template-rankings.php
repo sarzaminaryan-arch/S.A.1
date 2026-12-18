@@ -139,6 +139,15 @@ while ( have_posts() ) :
 			</section>
 			<?php
 		}
+		if ( function_exists( 'sa_rankings_global_unesco_html' ) ) {
+			echo sa_rankings_global_unesco_html( get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+		if ( function_exists( 'sa_rankings_destination_finder_html' ) ) {
+			echo sa_rankings_destination_finder_html( get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+		if ( function_exists( 'sa_rankings_seasonal_html' ) ) {
+			echo sa_rankings_seasonal_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
 		echo sa_rankings_directory_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo sa_rankings_methodology_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		?>
