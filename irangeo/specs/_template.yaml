@@ -36,3 +36,11 @@ definition_fa: تعریف دقیق آماری و فرمول محاسبه شاخ�
 status: draft
 precise: false
 notes_fa: null
+# فیلدهای اختیاری موتور امتیازدهی (فاز ۱ — پیش‌فرض‌ها در کد اعمال می‌شوند):
+normalization: percentile      # percentile | log_minmax | winsor_minmax | target | year_age
+target_value: null             # فقط برای target (عدد مثبت)
+reference_year: null           # فقط برای year_age (پیش‌فرض = data_year)
+winsor_low: 5
+winsor_high: 95
+allow_negative: false
+default_confidence: A          # A | B | C

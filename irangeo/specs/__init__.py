@@ -25,6 +25,10 @@ VALID_STATUSES = frozenset({"draft", "preview", "live", "retired"})
 VALID_GROUPS = frozenset(
     {"population", "economy", "education", "lfs", "geography", "climate", "society", "composite"}
 )
+VALID_NORMALIZATIONS = frozenset(
+    {"percentile", "log_minmax", "winsor_minmax", "target", "year_age"}
+)
+VALID_CONFIDENCES = frozenset({"A", "B", "C"})
 KEY_RE = re.compile(r"^[a-z][a-z0-9_]{1,63}$")
 
 REQUIRED_FIELDS = frozenset(
@@ -55,7 +59,19 @@ REQUIRED_FIELDS = frozenset(
         "status",
     }
 )
-OPTIONAL_FIELDS = frozenset({"precise", "notes_fa"})
+OPTIONAL_FIELDS = frozenset(
+    {
+        "precise",
+        "notes_fa",
+        "normalization",
+        "target_value",
+        "reference_year",
+        "winsor_low",
+        "winsor_high",
+        "allow_negative",
+        "default_confidence",
+    }
+)
 ALL_FIELDS = REQUIRED_FIELDS | OPTIONAL_FIELDS
 
 
@@ -217,6 +233,13 @@ class MetricSpec:
     status: str
     precise: bool = False
     notes_fa: str | None = None
+    normalization: str = "percentile"
+    target_value: float | None = None
+    reference_year: int | None = None
+    winsor_low: float = 5.0
+    winsor_high: float = 95.0
+    allow_negative: bool = False
+    default_confidence: str = "A"
 
     @property
     def higher_is_better(self) -> bool:
@@ -338,6 +361,51 @@ def validate_spec_dict(raw: dict[str, Any], *, expected_key: str | None = None) 
     if notes_fa is not None and not isinstance(notes_fa, str):
         raise SpecValidationError("Field 'notes_fa' must be a string or null")
 
+    normalization = raw.get("normalization", "percentile")
+    if normalization not in VALID_NORMALIZATIONS:
+        raise SpecValidationError(
+            f"Invalid normalization {normalization!r}; allowed: {sorted(VALID_NORMALIZATIONS)}"
+        )
+
+    target_value = raw.get("target_value")
+    if target_value is not None and (
+        isinstance(target_value, bool)
+        or not isinstance(target_value, int | float)
+        or target_value <= 0
+    ):
+        raise SpecValidationError(f"Invalid target_value {target_value!r}; expected > 0 or null")
+
+    reference_year = raw.get("reference_year")
+    if reference_year is not None and (
+        isinstance(reference_year, bool)
+        or not isinstance(reference_year, int)
+        or not (1300 <= reference_year <= 2100)
+    ):
+        raise SpecValidationError(f"Invalid reference_year {reference_year!r}")
+
+    winsor_low = raw.get("winsor_low", 5.0)
+    winsor_high = raw.get("winsor_high", 95.0)
+    if (
+        isinstance(winsor_low, bool)
+        or isinstance(winsor_high, bool)
+        or not isinstance(winsor_low, int | float)
+        or not isinstance(winsor_high, int | float)
+        or not (0 <= winsor_low < winsor_high <= 100)
+    ):
+        raise SpecValidationError(
+            f"Invalid winsor bounds ({winsor_low!r}, {winsor_high!r}); need 0 <= low < high <= 100"
+        )
+
+    allow_negative = raw.get("allow_negative", False)
+    if not isinstance(allow_negative, bool):
+        raise SpecValidationError(f"Invalid allow_negative {allow_negative!r}; expected bool")
+
+    default_confidence = raw.get("default_confidence", "A")
+    if default_confidence not in VALID_CONFIDENCES:
+        raise SpecValidationError(
+            f"Invalid default_confidence {default_confidence!r}; expected A, B, or C"
+        )
+
     return MetricSpec(
         key=key,
         label_fa=raw["label_fa"].strip(),
@@ -365,6 +433,13 @@ def validate_spec_dict(raw: dict[str, Any], *, expected_key: str | None = None) 
         status=status,
         precise=precise,
         notes_fa=notes_fa.strip() if notes_fa else None,
+        normalization=str(normalization),
+        target_value=None if target_value is None else float(target_value),
+        reference_year=reference_year,
+        winsor_low=float(winsor_low),
+        winsor_high=float(winsor_high),
+        allow_negative=allow_negative,
+        default_confidence=str(default_confidence),
     )
 
 

@@ -1,3 +1,16 @@
+## ۲۰۲۶-۱۲-۱۸ | فاز `1` ✅ (`irangeo/engine/` — موتور رتبه‌بندی پایتون) · پیشرفت: **۳ از ۸ فاز فعال**
+
+- **تأیید `main` پیشین:** اجرای `Build gates` push روی `345b9a6` (PR #489) با شناسهٔ **`50265819580`** سبز (`success`) شد.
+- **تکمیل فاز `1` (`DEC-20261218-02` — بدون تغییر در قالب زنده):**
+  - `irangeo/engine/scoring.py`: ۵ روش نرمال‌سازی `0..100` (`percentile`, `log_minmax`, `winsor_minmax`, `target`, `year_age`)، `linear_percentile`، `tier` (`top1`/`top5`/`top20`/`mid`/`low`)، ستاره و برچسب `band_label_fa` و هشدار پرت غیرمخرب MAD.
+  - `irangeo/engine/ranking.py`: هر ۸ قانون سند ۱۲ (نسبی `per_capita`/`density`، حداقل جمعیت `low_population`، جهت صریح `asc`/`desc`، تساوی `method=min` هم‌ارز `sa_rankings_rank_rows`، تفکیک صفر از `no_data`، تجمیع استانی از مجموع خام `aggregate_provinces`، یکدستی سال، یادداشت مرز + MAD)، اعتبارسنجی سخت‌گیر stdlib، پوشش کمینه (`publishable`)، درجهٔ اطمینان `A/B/C` (`eligible_top10: false` برای `C`) و خروجی JSON/CSV بایت‌به‌بایت تکرارپذیر (`irangeo-rank/1`).
+  - `irangeo/specs/__init__.py`: ۷ فیلد اختیاری سازگار با قبل (`normalization`, `target_value`, `reference_year`, `winsor_low`, `winsor_high`, `allow_negative`, `default_confidence`).
+  - CLI یکپارچه: `irangeo/__main__.py` و `irangeo/scripts/rank.py` (`python3 -m irangeo rank|validate|build-registry`).
+  - آرتیفکت‌های پایلوت: `irangeo/raw/{lfs_unemployment_1404_q2,population_1395_province}.csv` → `irangeo/data/out/{lfs_unemployment_province,population_province}.json`.
+  - آزمون‌ها: `irangeo/tests/test_engine.py` (`23/23` کل بسته سبز؛ تطابق دقیق **۶٬۴۷۱/۶٬۴۷۱** ردیف رتبه با هر ۱۵ شاخص زندهٔ `data/rankings.php` و `data/rankings-lfs.php`).
+- **دستور دائمی گزارش مالک:** در پایان هر فاز، کار/پیام بعدی مالک + تعداد کل فازها و باقی‌مانده + خلاصهٔ جزئیات موقعیت فعلی گفته شود.
+- **قدم بعدی:** **فاز `3` — پایلوت تراکم جمعیت** (فاز `2` منسوخ است؛ **۵ فاز فعال دیگر باقی مانده: `3, 4, 5, 6, 7`**).
+
 ## ۲۰۲۶-۱۲-۱۸ | فاز `0-الف` ✅ (`2.50.8` زنده تأیید شد) و فاز `0` ✅ (`irangeo/` زیرساخت داده)
 
 - **بستن پیش‌فاز `0-الف` (`sa-gp-child 2.50.8` ✅):** مالک دلتا را نصب کرد؛ اجرای `wp-agent.yml` **`50263437344`** (نتیجه در `a1146b3`) سبز شد (`ping` `theme: "2.50.8"`، `cache-purge: all`، پروب ۱۴/۱۴). هر ۳ فایل اضافی `2.50.7` (`ui-refresh.css` و ۲ الگو) به **`404`** رسیدند؛ `/rankings/` دارای جدول تکی ۳۱ استان و اسکیمای `Dataset`/`DataDownload` است؛ هر ۴ نشانی فیلترشده/مقایسه دارای `follow, noindex` خالص و بدون `Dataset`اند؛ `isfahan` به `isfahan-city` نگاشت می‌شود و تهران برندهٔ بیکاری (`#193`) است؛ `/province/fars/` سال `(۱۳۹۵)` بدون ویرگول و تفکیک `(سرشماری ۱۳۹۵)` در برابر `(تابستان ۱۴۰۴)` دارد؛ مقدمهٔ ۱۴+۱ تأیید شد. گزارش در `docs/live-site/rankings-2.50.8-status.md` بسته شد.
