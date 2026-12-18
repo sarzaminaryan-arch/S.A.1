@@ -1617,6 +1617,171 @@
 		}
 	}
 
+	function initRankingsQuiz() {
+		var root = document.getElementById( 'sa-rank-quiz' );
+		var dataEl = document.getElementById( 'sa-quiz-data' );
+		if ( ! root || ! dataEl ) {
+			return;
+		}
+		var items = [];
+		try {
+			items = JSON.parse( dataEl.textContent || '[]' );
+		} catch ( err ) {
+			return;
+		}
+		if ( ! Array.isArray( items ) || ! items.length ) {
+			return;
+		}
+
+		var total = items.length;
+		var start = parseInt( root.getAttribute( 'data-sa-quiz-start' ) || '0', 10 );
+		if ( isNaN( start ) || start < 0 ) {
+			start = 0;
+		}
+		var order = [];
+		var i;
+		for ( i = 0; i < total; i++ ) {
+			order.push( ( start + i ) % total );
+		}
+
+		var pos = 0;
+		var answered = 0;
+		var correct = 0;
+		var locked = false;
+
+		var progressEl = root.querySelector( '[data-sa-quiz-progress]' );
+		var scoreEl = root.querySelector( '[data-sa-quiz-score]' );
+		var catEl = root.querySelector( '[data-sa-quiz-cat]' );
+		var promptEl = root.querySelector( '[data-sa-quiz-prompt]' );
+		var optionsEl = root.querySelector( '[data-sa-quiz-options]' );
+		var feedbackEl = root.querySelector( '[data-sa-quiz-feedback]' );
+		var verdictEl = root.querySelector( '[data-sa-quiz-verdict]' );
+		var explainEl = root.querySelector( '[data-sa-quiz-explain]' );
+		var sourceEl = root.querySelector( '[data-sa-quiz-source]' );
+		var linkEl = root.querySelector( '[data-sa-quiz-link]' );
+		var nextBtn = root.querySelector( '[data-sa-quiz-next]' );
+
+		function faInt( n ) {
+			return toFa( String( n ) );
+		}
+
+		function updateScore() {
+			if ( progressEl ) {
+				progressEl.textContent = 'سؤال ' + faInt( pos + 1 ) + ' از ' + faInt( total );
+			}
+			if ( scoreEl ) {
+				scoreEl.textContent = 'امتیاز: ' + faInt( correct ) + ' از ' + faInt( answered );
+			}
+		}
+
+		function renderQuestion() {
+			var q = items[ order[ pos ] ];
+			locked = false;
+			updateScore();
+			if ( catEl ) {
+				catEl.textContent = q.c || '';
+			}
+			if ( promptEl ) {
+				promptEl.textContent = q.p || '';
+			}
+			if ( feedbackEl ) {
+				feedbackEl.hidden = true;
+				feedbackEl.classList.remove( 'is-correct', 'is-wrong' );
+			}
+			if ( optionsEl ) {
+				while ( optionsEl.firstChild ) {
+					optionsEl.removeChild( optionsEl.firstChild );
+				}
+				var opts = Array.isArray( q.o ) ? q.o : [];
+				opts.forEach( function ( label, idx ) {
+					var btn = document.createElement( 'button' );
+					btn.type = 'button';
+					btn.className = 'sa-quiz__opt';
+					btn.setAttribute( 'data-sa-quiz-opt', String( idx ) );
+					var num = document.createElement( 'span' );
+					num.className = 'sa-quiz__opt-num';
+					num.textContent = faInt( idx + 1 );
+					var txt = document.createElement( 'span' );
+					txt.className = 'sa-quiz__opt-txt';
+					txt.textContent = String( label );
+					btn.appendChild( num );
+					btn.appendChild( txt );
+					optionsEl.appendChild( btn );
+				} );
+			}
+			if ( nextBtn ) {
+				nextBtn.textContent = ( pos + 1 >= total ) ? 'شروع دوباره از ابتدا' : 'سؤال بعدی ←';
+			}
+		}
+
+		if ( optionsEl ) {
+			optionsEl.addEventListener( 'click', function ( ev ) {
+				if ( locked ) {
+					return;
+				}
+				var btn = ev.target && ev.target.closest ? ev.target.closest( '[data-sa-quiz-opt]' ) : null;
+				if ( ! btn ) {
+					return;
+				}
+				var chosen = parseInt( btn.getAttribute( 'data-sa-quiz-opt' ) || '-1', 10 );
+				var q = items[ order[ pos ] ];
+				var rightIdx = parseInt( q.a, 10 );
+				var isOk = ( chosen === rightIdx );
+				locked = true;
+				answered += 1;
+				if ( isOk ) {
+					correct += 1;
+				}
+				updateScore();
+
+				var allBtns = optionsEl.querySelectorAll( '[data-sa-quiz-opt]' );
+				Array.prototype.forEach.call( allBtns, function ( b, bIdx ) {
+					b.disabled = true;
+					if ( bIdx === rightIdx ) {
+						b.classList.add( 'is-right' );
+					} else if ( bIdx === chosen && ! isOk ) {
+						b.classList.add( 'is-wrong' );
+					}
+				} );
+
+				if ( verdictEl ) {
+					verdictEl.textContent = isOk ? 'درست بود!' : 'پاسخ درست: ' + ( q.o && q.o[ rightIdx ] ? q.o[ rightIdx ] : '' );
+				}
+				if ( explainEl ) {
+					explainEl.textContent = q.e || '';
+				}
+				if ( sourceEl ) {
+					sourceEl.textContent = q.s ? ( 'منبع: ' + q.s ) : '';
+				}
+				if ( linkEl ) {
+					var rel = ( typeof q.u === 'string' && q.u.charAt( 0 ) === '/' ) ? q.u : '/rankings/';
+					linkEl.setAttribute( 'href', rel );
+				}
+				if ( feedbackEl ) {
+					feedbackEl.classList.remove( 'is-correct', 'is-wrong' );
+					feedbackEl.classList.add( isOk ? 'is-correct' : 'is-wrong' );
+					feedbackEl.hidden = false;
+				}
+			} );
+		}
+
+		if ( nextBtn ) {
+			nextBtn.addEventListener( 'click', function () {
+				if ( pos + 1 >= total ) {
+					pos = 0;
+					answered = 0;
+					correct = 0;
+				} else {
+					pos += 1;
+				}
+				renderQuestion();
+			} );
+		}
+
+		root.classList.add( 'is-ready' );
+		renderQuestion();
+	}
+
 	function boot() {
 		init();
 		initCompare();
@@ -1627,6 +1792,7 @@
 		initMethodActions();
 		initPhase9Tabs();
 		initDestinationFinder();
+		initRankingsQuiz();
 	}
 
 	if ( 'loading' === document.readyState ) {

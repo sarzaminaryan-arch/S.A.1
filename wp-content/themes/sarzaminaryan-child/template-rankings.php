@@ -148,6 +148,9 @@ while ( have_posts() ) :
 		if ( function_exists( 'sa_rankings_seasonal_html' ) ) {
 			echo sa_rankings_seasonal_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
+		if ( function_exists( 'sa_rankings_quiz_html' ) ) {
+			echo sa_rankings_quiz_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
 		echo sa_rankings_directory_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo sa_rankings_methodology_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		?>

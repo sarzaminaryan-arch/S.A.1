@@ -633,7 +633,7 @@ sa_rank_assert(
 		&& false !== strpos( $sa_compare, 'استان تهران' ),
 	'each cell carries the value and the rank in the chosen direction'
 );
-sa_rank_assert( substr_count( $sa_compare, 'class="is-top" data-label=' ) >= 20, 'every indicator marks the leading county, and the footer marks the overall lead' );
+sa_rank_assert( substr_count( $sa_compare, 'class="is-top" data-label=' ) >= 18, 'decisive non-descriptive indicators mark the leading county, and the footer marks the overall lead' );
 sa_rank_assert( false !== strpos( $sa_compare, 'رتبهٔ ۱ یعنی کمترین مقدار.' ), 'the note explains the direction' );
 
 $sa_compare_desc = sa_rankings_compare_table_html( array( 'bileh-savar', 'tehran-city' ), 'desc' );
@@ -1255,6 +1255,20 @@ sa_rank_assert( '' === sa_rank_tag_balance( $sa_cmp_19 ) && false !== strpos( $s
 $sa_method_19 = sa_rankings_methodology_page_html();
 sa_rank_assert( false !== strpos( $sa_method_19, 'همهٔ ۳۵ شاخص پایه' ) && false !== strpos( $sa_method_19, 'اجلاس چهل‌وهشتم' ) && false !== strpos( $sa_method_19, 'تقاضای فصلی سفر' ), 'v2.50.19: methodology §5 states 35 base indicators and §6 cites UNESCO/UN Tourism & seasonal demand' );
 sa_rank_assert( isset( $sa_ds_data['description'] ) && false !== strpos( (string) $sa_ds_data['description'], 'شامل ۳۶ شاخص' ), 'v2.50.19: Dataset JSON-LD description reflects 36 indicators' );
+
+/* v2.50.20 (Phase 12 completion: quiz widget, compare alignment, notables role="note") --- */
+$sa_quiz_data = sa_rankings_quiz_data();
+sa_rank_assert( is_array( $sa_quiz_data ) && 'sa-rankings-quiz/1' === (string) ( $sa_quiz_data['schema'] ?? '' ) && 24 === count( $sa_quiz_data['items'] ), 'v2.50.20: rankings-quiz.php loads 24 verified quiz items' );
+$sa_quiz_html = sa_rankings_quiz_html();
+sa_rank_assert( '' !== $sa_quiz_html && '' === sa_rank_tag_balance( $sa_quiz_html ) && false !== strpos( $sa_quiz_html, 'id="sa-rank-quiz"' ) && false !== strpos( $sa_quiz_html, 'id="sa-quiz-data"' ) && false !== strpos( $sa_quiz_html, 'sa-quiz__fallback' ) && 4 === substr_count( $sa_quiz_html, 'data-sa-quiz-opt="' ), 'v2.50.20: quiz widget renders balanced SSR HTML with 4 options and zero-JS fallback' );
+sa_rank_assert( false !== strpos( $sa_hub_p9, '#sa-rank-quiz' ), 'v2.50.20: section hub includes shortcut card to #sa-rank-quiz' );
+preg_match( '/<tr><th scope="row">عرض جغرافیایی.*?<\\/tr>/su', $sa_cmp_19, $sa_lat_row );
+sa_rank_assert( ! empty( $sa_lat_row[0] ) && false !== strpos( $sa_lat_row[0], '(توصیفی)' ) && false === strpos( $sa_lat_row[0], 'class="is-top"' ), 'v2.50.20: descriptive geographic rows in compare table are tagged (توصیفی) and not marked is-top' );
+preg_match( '/<tr><th scope="row">فاصله تا تهران.*?<\\/tr>/su', $sa_cmp_19, $sa_dist_row );
+sa_rank_assert( ! empty( $sa_dist_row[0] ) && false === strpos( $sa_dist_row[0], '(کمتر = بهتر)' ) && false === strpos( $sa_dist_row[0], 'class="is-top"' ), 'v2.50.20: distance_to_tehran_km in compare table drops بهتر label and is-top highlight' );
+sa_rank_assert( false !== strpos( $sa_cmp_19, 'شاخص‌های با رتبهٔ بالاتر (غیرجغرافیایی)' ) && false !== strpos( $sa_cmp_19, 'تهران در ۱۵ شاخص و اصفهان در ۴ شاخص' ) && false !== strpos( $sa_cmp_19, 'data-label="تهران">۱۵</td>' ) && false !== strpos( $sa_cmp_19, 'data-label="اصفهان">۴</td>' ), 'v2.50.20: compare footer totals exactly match the Numbeo-style auto summary' );
+$sa_rank_src_20 = file_get_contents( dirname( __DIR__ ) . '/inc/rankings.php' );
+sa_rank_assert( is_string( $sa_rank_src_20 ) && false !== strpos( $sa_rank_src_20, '<div class="sa-rank-notables" role="note"' ) && false === strpos( $sa_rank_src_20, '<aside class="sa-rank-notables"' ), 'v2.50.20: notable people strip uses <div role="note"> instead of <aside>' );
 
 if ( $sa_rank_failures > 0 ) {
 	echo "\n{$sa_rank_failures} ranking guard(s) failed\n";

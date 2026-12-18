@@ -4271,3 +4271,215 @@ body.sa-2026 .sa-2026-prose .sa-rank-method__list li {
 .sa-rank-notables__more:focus-visible {
 	text-decoration: underline;
 }
+
+/* v2.50.20 (Phase 12): compare descriptive tag + quiz hub tone + interactive 1-question quiz */
+.sa-rank-hub__card--quiz { --hub-a: #6d28d9; --hub-b: #f59e0b; }
+.sa-rank__cmp-neutral {
+	color: #64748b;
+	font-size: 0.78rem;
+	font-weight: 500;
+}
+.sa-quiz {
+	margin-block: 2rem;
+	padding: 1.5rem;
+	border: 1px solid #e2e8f0;
+	border-radius: 16px;
+	background: linear-gradient(135deg, #f8fafc 0%, #fffbeb 100%);
+}
+.sa-quiz__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.75rem 1.25rem;
+	margin-bottom: 1rem;
+}
+.sa-quiz__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+}
+.sa-quiz__progress,
+.sa-quiz__score {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.3rem 0.75rem;
+	border-radius: 999px;
+	font-size: 0.85rem;
+	font-weight: 600;
+	background: #ffffff;
+	border: 1px solid #cbd5e1;
+	color: #1e293b;
+}
+.sa-quiz__score {
+	background: #fef3c7;
+	border-color: #f59e0b;
+	color: #78350f;
+}
+.sa-quiz__card {
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 14px;
+	padding: 1.25rem;
+	box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+.sa-quiz__cat {
+	display: inline-block;
+	margin-bottom: 0.6rem;
+	padding: 0.2rem 0.65rem;
+	border-radius: 999px;
+	font-size: 0.78rem;
+	font-weight: 600;
+	background: #ede9fe;
+	color: #5b21b6;
+}
+.sa-quiz__prompt {
+	margin: 0 0 1rem;
+	font-size: 1.08rem;
+	font-weight: 700;
+	line-height: 1.7;
+	color: #0f172a;
+}
+.sa-quiz__options {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+	gap: 0.65rem;
+}
+.sa-quiz__opt {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	width: 100%;
+	padding: 0.75rem 0.95rem;
+	border: 1.5px solid #cbd5e1;
+	border-radius: 12px;
+	background: #f8fafc;
+	color: #0f172a;
+	font-family: inherit;
+	font-size: 0.96rem;
+	font-weight: 600;
+	text-align: start;
+	cursor: pointer;
+	transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+.sa-quiz__opt:hover:not(:disabled),
+.sa-quiz__opt:focus-visible:not(:disabled) {
+	border-color: #2a4262;
+	background: #eff6ff;
+	outline: none;
+}
+.sa-quiz__opt:disabled {
+	cursor: default;
+	opacity: 0.92;
+}
+.sa-quiz__opt-num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 1.75rem;
+	height: 1.75rem;
+	border-radius: 999px;
+	background: #e2e8f0;
+	color: #1e293b;
+	font-size: 0.85rem;
+	font-weight: 700;
+}
+.sa-quiz__opt.is-right {
+	border-color: #059669;
+	background: #ecfdf5;
+	color: #064e3b;
+}
+.sa-quiz__opt.is-right .sa-quiz__opt-num {
+	background: #059669;
+	color: #ffffff;
+}
+.sa-quiz__opt.is-wrong {
+	border-color: #dc2626;
+	background: #fef2f2;
+	color: #7f1d1d;
+}
+.sa-quiz__opt.is-wrong .sa-quiz__opt-num {
+	background: #dc2626;
+	color: #ffffff;
+}
+.sa-quiz__feedback {
+	margin-top: 1rem;
+	padding: 0.95rem 1.1rem;
+	border-radius: 12px;
+	border: 1px solid #cbd5e1;
+	background: #f8fafc;
+}
+.sa-quiz__feedback.is-correct {
+	border-color: #10b981;
+	background: #ecfdf5;
+}
+.sa-quiz__feedback.is-wrong {
+	border-color: #f87171;
+	background: #fef2f2;
+}
+.sa-quiz__verdict {
+	margin: 0 0 0.35rem;
+	font-weight: 800;
+	font-size: 0.98rem;
+	color: #0f172a;
+}
+.sa-quiz__explain {
+	margin: 0 0 0.45rem;
+	line-height: 1.75;
+	color: #1e293b;
+	font-size: 0.94rem;
+}
+.sa-quiz__source {
+	margin: 0;
+	font-size: 0.82rem;
+	color: #475569;
+}
+.sa-quiz__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.65rem;
+	margin-top: 0.85rem;
+}
+.sa-quiz__link {
+	color: #1d4ed8;
+	font-size: 0.9rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+.sa-quiz__link:hover,
+.sa-quiz__link:focus-visible {
+	text-decoration: underline;
+}
+.sa-quiz__next {
+	padding: 0.55rem 1.15rem;
+	border: 0;
+	border-radius: 10px;
+	background: #2a4262;
+	color: #ffffff;
+	font-family: inherit;
+	font-size: 0.92rem;
+	font-weight: 700;
+	cursor: pointer;
+}
+.sa-quiz__next:hover,
+.sa-quiz__next:focus-visible {
+	background: #1e324c;
+}
+.sa-quiz__fallback {
+	margin-top: 0.9rem;
+	padding: 0.7rem 0.9rem;
+	border-radius: 10px;
+	background: #f1f5f9;
+	font-size: 0.9rem;
+}
+.sa-quiz__fallback summary {
+	cursor: pointer;
+	font-weight: 600;
+	color: #1e293b;
+}
+.sa-quiz.is-ready .sa-quiz__fallback {
+	display: none;
+}
