@@ -5,6 +5,9 @@
  * مبدأ: regions.json پروژه‌ی Iran Map v0.8.0 (ساخته‌شده از مرزهای رسمی، تصویر LCC).
  * پاک‌سازی: رکوردهای بی‌نام و مسیرهای خالی حذف شدند؛ نامک‌ها به نامک وردپرسی نگاشت شد.
  * مختصات = مرکز کادر محدوده (label_anchor)؛ نمونه‌گیری نشان داد خطا زیر ۰٫۲ درجه است.
+ * اصلاح مساحت (v2.50.9): مساحت ۷ استان (تهران، البرز، یزد، مرکزی، خراسان رضوی، ایلام و
+ * چهارمحال و بختیاری) با جدول رسمی مرکز آمار ایران (مرزهای پس از تفکیک البرز ۱۳۸۹ و انتقال
+ * طبس ۱۳۹۱؛ مجموع دقیق ۳۱ استان ۱٬۶۲۸٬۷۷۱ کیلومتر مربع) هم‌تراز شد.
  *
  * @package Sarzaminaryan_Child
  */
@@ -15,17 +18,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 return array(
 	'provinces' => array(
-		'alborz'                   => array( 'name' => 'البرز', 'capital' => 'کرج', 'population' => 2712400, 'area' => 5833, 'climate' => 'نیمه‌خشک', 'neighbors' => 'مازندران، قزوین، تهران، مرکزی', 'lat' => 35.9857, 'lng' => 50.8984 ),
+		'alborz'                   => array( 'name' => 'البرز', 'capital' => 'کرج', 'population' => 2712400, 'area' => 5122, 'climate' => 'نیمه‌خشک', 'neighbors' => 'مازندران، قزوین، تهران، مرکزی', 'lat' => 35.9857, 'lng' => 50.8984 ),
 		'ardabil'                  => array( 'name' => 'اردبیل', 'capital' => 'اردبیل', 'population' => 1270420, 'area' => 17800, 'climate' => 'سرد کوهستانی', 'neighbors' => 'گیلان، زنجان، آذربایجان شرقی', 'lat' => 38.2079, 'lng' => 48.2312 ),
 		'bushehr'                  => array( 'name' => 'بوشهر', 'capital' => 'بوشهر', 'population' => 1163400, 'area' => 22743, 'climate' => 'گرم و شرجی', 'neighbors' => 'خوزستان، کهگیلویه و بویراحمد، فارس، هرمزگان', 'lat' => 28.8537, 'lng' => 51.1601 ),
-		'chaharmahal-bakhtiari'    => array( 'name' => 'چهارمحال و بختیاری', 'capital' => 'شهرکرد', 'population' => 947763, 'area' => 16332, 'climate' => 'سرد کوهستانی', 'neighbors' => 'خوزستان، لرستان، اصفهان، کهگیلویه و بویراحمد', 'lat' => 31.9167, 'lng' => 50.8267 ),
+		'chaharmahal-bakhtiari'    => array( 'name' => 'چهارمحال و بختیاری', 'capital' => 'شهرکرد', 'population' => 947763, 'area' => 16328, 'climate' => 'سرد کوهستانی', 'neighbors' => 'خوزستان، لرستان، اصفهان، کهگیلویه و بویراحمد', 'lat' => 31.9167, 'lng' => 50.8267 ),
 		'east-azerbaijan'          => array( 'name' => 'آذربایجان شرقی', 'capital' => 'تبریز', 'population' => 3909652, 'area' => 45651, 'climate' => 'سرد کوهستانی', 'neighbors' => 'اردبیل، آذربایجان غربی، زنجان', 'lat' => 37.9874, 'lng' => 46.4219 ),
 		'fars'                     => array( 'name' => 'فارس', 'capital' => 'شیراز', 'population' => 4851274, 'area' => 122608, 'climate' => 'نیمه‌خشک', 'neighbors' => 'اصفهان، یزد، کرمان، هرمزگان، بوشهر، کهگیلویه و بویراحمد', 'lat' => 28.5425, 'lng' => 53.5404 ),
 		'gilan'                    => array( 'name' => 'گیلان', 'capital' => 'رشت', 'population' => 2530696, 'area' => 14042, 'climate' => 'معتدل خزری', 'neighbors' => 'اردبیل، زنجان، قزوین، مازندران', 'lat' => 37.1239, 'lng' => 49.7420 ),
 		'golestan'                 => array( 'name' => 'گلستان', 'capital' => 'گرگان', 'population' => 1868819, 'area' => 20367, 'climate' => 'معتدل خزری', 'neighbors' => 'مازندران، سمنان، خراسان شمالی', 'lat' => 37.4302, 'lng' => 55.2708 ),
 		'hamadan'                  => array( 'name' => 'همدان', 'capital' => 'همدان', 'population' => 1738234, 'area' => 19368, 'climate' => 'سرد کوهستانی', 'neighbors' => 'کردستان، زنجان، قزوین، مرکزی، لرستان، کرمانشاه', 'lat' => 35.0839, 'lng' => 48.7033 ),
 		'hormozgan'                => array( 'name' => 'هرمزگان', 'capital' => 'بندرعباس', 'population' => 1776415, 'area' => 70697, 'climate' => 'گرم و شرجی', 'neighbors' => 'بوشهر، فارس، کرمان، سیستان و بلوچستان', 'lat' => 26.6811, 'lng' => 54.6895 ),
-		'ilam'                     => array( 'name' => 'ایلام', 'capital' => 'ایلام', 'population' => 580158, 'area' => 20150, 'climate' => 'گرم و نیمه‌خشک', 'neighbors' => 'کرمانشاه، لرستان، خوزستان', 'lat' => 33.2791, 'lng' => 46.5774 ),
+		'ilam'                     => array( 'name' => 'ایلام', 'capital' => 'ایلام', 'population' => 580158, 'area' => 20133, 'climate' => 'گرم و نیمه‌خشک', 'neighbors' => 'کرمانشاه، لرستان، خوزستان', 'lat' => 33.2791, 'lng' => 46.5774 ),
 		'isfahan'                  => array( 'name' => 'اصفهان', 'capital' => 'اصفهان', 'population' => 5120850, 'area' => 107018, 'climate' => 'خشک', 'neighbors' => 'مرکزی، قم، سمنان، خراسان جنوبی، یزد، فارس، کهگیلویه و بویراحمد، چهارمحال و بختیاری، لرستان', 'lat' => 33.2234, 'lng' => 52.0678 ),
 		'kerman'                   => array( 'name' => 'کرمان', 'capital' => 'کرمان', 'population' => 3164718, 'area' => 180726, 'climate' => 'خشک کویری', 'neighbors' => 'یزد، خراسان جنوبی، سیستان و بلوچستان، هرمزگان، فارس', 'lat' => 29.9718, 'lng' => 57.4369 ),
 		'kermanshah'               => array( 'name' => 'کرمانشاه', 'capital' => 'کرمانشاه', 'population' => 1952434, 'area' => 25009, 'climate' => 'معتدل کوهستانی', 'neighbors' => 'کردستان، همدان، لرستان، ایلام', 'lat' => 34.5058, 'lng' => 46.2424 ),
@@ -33,18 +36,18 @@ return array(
 		'kohgiluyeh-boyer-ahmad'   => array( 'name' => 'کهگیلویه و بویراحمد', 'capital' => 'یاسوج', 'population' => 713052, 'area' => 15504, 'climate' => 'معتدل کوهستانی', 'neighbors' => 'خوزستان، چهارمحال و بختیاری، اصفهان، فارس، بوشهر', 'lat' => 30.8462, 'lng' => 50.8348 ),
 		'kurdistan'                => array( 'name' => 'کردستان', 'capital' => 'سنندج', 'population' => 1603011, 'area' => 29137, 'climate' => 'سرد کوهستانی', 'neighbors' => 'آذربایجان غربی، زنجان، همدان، کرمانشاه', 'lat' => 35.5993, 'lng' => 46.9841 ),
 		'lorestan'                 => array( 'name' => 'لرستان', 'capital' => 'خرم‌آباد', 'population' => 1760649, 'area' => 28294, 'climate' => 'معتدل کوهستانی', 'neighbors' => 'همدان، مرکزی، اصفهان، چهارمحال و بختیاری، خوزستان، ایلام، کرمانشاه', 'lat' => 33.5150, 'lng' => 48.0158 ),
-		'markazi'                  => array( 'name' => 'مرکزی', 'capital' => 'اراک', 'population' => 1429475, 'area' => 29530, 'climate' => 'نیمه‌خشک', 'neighbors' => 'تهران، البرز، قم، اصفهان، لرستان، همدان، قزوین', 'lat' => 34.2570, 'lng' => 49.6746 ),
+		'markazi'                  => array( 'name' => 'مرکزی', 'capital' => 'اراک', 'population' => 1429475, 'area' => 29127, 'climate' => 'نیمه‌خشک', 'neighbors' => 'تهران، البرز، قم، اصفهان، لرستان، همدان، قزوین', 'lat' => 34.2570, 'lng' => 49.6746 ),
 		'mazandaran'               => array( 'name' => 'مازندران', 'capital' => 'ساری', 'population' => 3283582, 'area' => 23842, 'climate' => 'معتدل خزری', 'neighbors' => 'گیلان، قزوین، البرز، تهران، سمنان، گلستان', 'lat' => 36.4219, 'lng' => 52.9070 ),
 		'north-khorasan'           => array( 'name' => 'خراسان شمالی', 'capital' => 'بجنورد', 'population' => 863092, 'area' => 28434, 'climate' => 'نیمه‌خشک', 'neighbors' => 'گلستان، سمنان، خراسان رضوی', 'lat' => 37.5422, 'lng' => 56.8770 ),
 		'qazvin'                   => array( 'name' => 'قزوین', 'capital' => 'قزوین', 'population' => 1273761, 'area' => 15567, 'climate' => 'نیمه‌خشک', 'neighbors' => 'گیلان، زنجان، همدان، مرکزی، البرز، مازندران', 'lat' => 36.0841, 'lng' => 49.8952 ),
 		'qom'                      => array( 'name' => 'قم', 'capital' => 'قم', 'population' => 1292283, 'area' => 11526, 'climate' => 'خشک', 'neighbors' => 'تهران، سمنان، اصفهان، مرکزی', 'lat' => 34.8065, 'lng' => 51.0741 ),
-		'razavi-khorasan'          => array( 'name' => 'خراسان رضوی', 'capital' => 'مشهد', 'population' => 6434501, 'area' => 118884, 'climate' => 'نیمه‌خشک', 'neighbors' => 'خراسان شمالی، خراسان جنوبی، سمنان', 'lat' => 35.6131, 'lng' => 59.2555 ),
+		'razavi-khorasan'          => array( 'name' => 'خراسان رضوی', 'capital' => 'مشهد', 'population' => 6434501, 'area' => 118851, 'climate' => 'نیمه‌خشک', 'neighbors' => 'خراسان شمالی، خراسان جنوبی، سمنان', 'lat' => 35.6131, 'lng' => 59.2555 ),
 		'semnan'                   => array( 'name' => 'سمنان', 'capital' => 'سمنان', 'population' => 702360, 'area' => 97491, 'climate' => 'خشک کویری', 'neighbors' => 'مازندران، گلستان، خراسان شمالی، خراسان رضوی، خراسان جنوبی، اصفهان، قم، تهران', 'lat' => 35.4567, 'lng' => 55.2141 ),
 		'sistan-baluchestan'       => array( 'name' => 'سیستان و بلوچستان', 'capital' => 'زاهدان', 'population' => 2775014, 'area' => 181785, 'climate' => 'گرم و خشک', 'neighbors' => 'کرمان، خراسان جنوبی، هرمزگان', 'lat' => 26.8359, 'lng' => 60.5087 ),
 		'south-khorasan'           => array( 'name' => 'خراسان جنوبی', 'capital' => 'بیرجند', 'population' => 768898, 'area' => 151193, 'climate' => 'خشک', 'neighbors' => 'خراسان رضوی، سمنان، اصفهان، یزد، کرمان، سیستان و بلوچستان', 'lat' => 32.6456, 'lng' => 59.2363 ),
-		'tehran'                   => array( 'name' => 'تهران', 'capital' => 'تهران', 'population' => 13267637, 'area' => 18814, 'climate' => 'نیمه‌خشک', 'neighbors' => 'مازندران، البرز، مرکزی، قم، سمنان', 'lat' => 35.5160, 'lng' => 51.4979 ),
+		'tehran'                   => array( 'name' => 'تهران', 'capital' => 'تهران', 'population' => 13267637, 'area' => 13692, 'climate' => 'نیمه‌خشک', 'neighbors' => 'مازندران، البرز، مرکزی، قم، سمنان', 'lat' => 35.5160, 'lng' => 51.4979 ),
 		'west-azerbaijan'          => array( 'name' => 'آذربایجان غربی', 'capital' => 'ارومیه', 'population' => 3265219, 'area' => 37411, 'climate' => 'سرد کوهستانی', 'neighbors' => 'آذربایجان شرقی، زنجان، کردستان', 'lat' => 36.7392, 'lng' => 45.6170 ),
-		'yazd'                     => array( 'name' => 'یزد', 'capital' => 'یزد', 'population' => 1138533, 'area' => 76469, 'climate' => 'خشک کویری', 'neighbors' => 'اصفهان، خراسان جنوبی، کرمان، فارس', 'lat' => 32.0187, 'lng' => 54.9455 ),
+		'yazd'                     => array( 'name' => 'یزد', 'capital' => 'یزد', 'population' => 1138533, 'area' => 73477, 'climate' => 'خشک کویری', 'neighbors' => 'اصفهان، خراسان جنوبی، کرمان، فارس', 'lat' => 32.0187, 'lng' => 54.9455 ),
 		'zanjan'                   => array( 'name' => 'زنجان', 'capital' => 'زنجان', 'population' => 1057461, 'area' => 21773, 'climate' => 'سرد کوهستانی', 'neighbors' => 'آذربایجان شرقی، آذربایجان غربی، کردستان، همدان، قزوین، گیلان، اردبیل', 'lat' => 36.5764, 'lng' => 48.4224 ),
 	),
 	'counties' => array(

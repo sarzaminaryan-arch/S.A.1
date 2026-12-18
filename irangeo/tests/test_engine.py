@@ -327,7 +327,7 @@ class TestEngineRules(unittest.TestCase):
 
         checked = 0
         for key, spec in specs.items():
-            if key == "lfs_unemployment":
+            if key not in prov_rows["tehran"]:
                 continue
             for level, php_map in (("province", prov_rows), ("county", county_rows)):
                 raw_dict = {sl: d[key] for sl, d in php_map.items() if key in d}
@@ -420,6 +420,77 @@ class TestEngineRules(unittest.TestCase):
         pop_res = rank_metric(self.reg, pop_spec, pop_obs, level="province", method="log_minmax")
         pop_json = IRANGEO_DIR / "data" / "out" / "population_province.json"
         self.assertEqual(format_ranking_json(pop_res), pop_json.read_text(encoding="utf-8"))
+
+    def test_population_density_pilot_and_php_export_parity(self) -> None:
+        from irangeo.registry import NATIONAL_AREA_KM2_1395, NATIONAL_POPULATION_1395
+        from irangeo.scripts.export_php import (
+            DEFAULT_OUT_PHP,
+            build_export_payload,
+            diff_php_export,
+        )
+
+        spec = load_spec(SPECS_DIR / "population_density.yaml")
+        raw_csv = IRANGEO_DIR / "raw" / "population_density_1395_province.csv"
+        out_json = IRANGEO_DIR / "data" / "out" / "population_density_province.json"
+        out_csv = IRANGEO_DIR / "data" / "out" / "population_density_province.csv"
+        obs = load_observations_csv(raw_csv)
+        self.assertEqual(len(obs), 31)
+        # Doc 12 checks: year homogeneity, denominator alignment, exact national sums.
+        self.assertEqual({o.year for o in obs}, {1395})
+        self.assertEqual(sum(int(o.raw_value or 0) for o in obs), NATIONAL_POPULATION_1395)
+        self.assertEqual(sum(int(o.denominator or 0) for o in obs), NATIONAL_AREA_KM2_1395)
+        for item in obs:
+            ent = self.reg.by_geo_id(item.geo_id)
+            assert ent is not None
+            self.assertEqual(item.denominator, ent.area_km2, msg=item.geo_id)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_json = Path(tmp) / "den.json"
+            tmp_csv = Path(tmp) / "den.csv"
+            rc = cli_main(
+                [
+                    "rank",
+                    "--spec",
+                    spec.key,
+                    "--level",
+                    "province",
+                    "--input",
+                    str(raw_csv),
+                    "--out",
+                    str(tmp_json),
+                    "--csv-out",
+                    str(tmp_csv),
+                    "--strict-coverage",
+                ]
+            )
+            self.assertEqual(rc, 0)
+            self.assertEqual(tmp_json.read_bytes(), out_json.read_bytes())
+            self.assertEqual(tmp_csv.read_bytes(), out_csv.read_bytes())
+
+        doc = json.loads(out_json.read_text(encoding="utf-8"))
+        self.assertEqual(doc["method"], "log_minmax")
+        self.assertTrue(doc["summary"]["publishable"])
+        self.assertEqual(doc["summary"]["n_ranked"], 31)
+        rows = {r["slug"]: r for r in doc["rows"]}
+        self.assertEqual(rows["tehran"]["rank_country"], 1)
+        self.assertEqual(rows["tehran"]["score"], 100.0)
+        self.assertAlmostEqual(rows["tehran"]["value"], 13_267_637 / 13_692, places=6)
+        self.assertEqual(rows["alborz"]["rank_country"], 2)
+        self.assertEqual(rows["south-khorasan"]["rank_country"], 31)
+        self.assertEqual(rows["south-khorasan"]["score"], 0.0)
+        self.assertAlmostEqual(rows["south-khorasan"]["value"], 768_898 / 151_193, places=6)
+
+        payload = build_export_payload()
+        self.assertAlmostEqual(
+            payload["national"]["population_density"],
+            round(NATIONAL_POPULATION_1395 / NATIONAL_AREA_KM2_1395, 6),
+            places=6,
+        )
+        self.assertEqual(cli_main(["export-php", "--check"]), 0)
+        errors, n_metrics, n_rows = diff_php_export(php_path=DEFAULT_OUT_PHP)
+        self.assertEqual(errors, [])
+        self.assertEqual((n_metrics, n_rows), (1, 31))
+        self.assertEqual(cli_main(["diff"]), 0)
 
 
 if __name__ == "__main__":

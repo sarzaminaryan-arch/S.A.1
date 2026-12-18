@@ -20,7 +20,7 @@ class TestSpecs(unittest.TestCase):
         self.assertEqual(validate_specs(SPECS_DIR, check_live_parity=True), [])
         specs = load_all_specs(SPECS_DIR)
         live = {k: s for k, s in specs.items() if s.status == "live"}
-        self.assertEqual(len(live), 15)
+        self.assertEqual(len(live), 16)
 
         # Unemployment indicators must be ascending (lower = rank 1).
         for key in (
@@ -42,6 +42,11 @@ class TestSpecs(unittest.TestCase):
         self.assertEqual(live["lfs_unemployment"].data_year, 1404)
         self.assertEqual(live["population"].levels, ("province", "county"))
         self.assertEqual(live["population"].data_year, 1395)
+        self.assertEqual(live["population_density"].kind, "density")
+        self.assertEqual(live["population_density"].direction, "desc")
+        self.assertEqual(live["population_density"].normalization, "log_minmax")
+        self.assertEqual(live["population_density"].levels, ("province",))
+        self.assertEqual(live["population_density"].data_year, 1395)
 
     def test_template_is_valid_draft(self) -> None:
         text = (SPECS_DIR / "_template.yaml").read_text(encoding="utf-8")

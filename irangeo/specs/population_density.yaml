@@ -1,0 +1,28 @@
+key: population_density
+label_fa: "تراکم جمعیت"
+title_fa: "تراکم جمعیت استان‌ها"
+group: population
+levels: [province]
+kind: density
+unit_fa: "نفر/کم²"
+unit_long_fa: "نفر در هر کیلومتر مربع"
+decimals: 1
+direction: desc
+scale: 1
+min_population: 0
+min_coverage: 0.6
+data_year: 1395
+period_label_fa: "سرشماری ۱۳۹۵"
+population_basis_year: 1395
+source_id: sci-census-1395-area
+source_name: "مرکز آمار ایران"
+source_url: "https://www.amar.org.ir/"
+source_doc: "نتایج تفصیلی سرشماری عمومی نفوس و مسکن ۱۳۹۵ و مساحت رسمی استان‌ها (مرزهای پس از تفکیک البرز ۱۳۸۹ و انتقال طبس ۱۳۹۱؛ مجموع ۱٬۶۲۸٬۷۷۱ کیلومتر مربع)"
+license: "دادهٔ پایه: مرکز آمار ایران؛ پروندهٔ جمعیت: GPL-3.0 (jalilian/iran2016census)."
+neutral_phrase_fa: "پرتراکم‌ترین / کم‌تراکم‌ترین"
+definition_fa: "نسبت کل جمعیت استان در سرشماری ۱۳۹۵ به مساحت رسمی استان بر حسب کیلومتر مربع. رقم کشوری از تقسیم مجموع جمعیت (۷۹٬۹۲۶٬۲۷۰ نفر) بر مجموع مساحت (۱٬۶۲۸٬۷۷۱ کیلومتر مربع) محاسبه شده است، نه میانگین سادهٔ استان‌ها."
+status: live
+precise: true
+normalization: log_minmax
+default_confidence: A
+notes_fa: "تطبیق‌شده با مرزهای ۱۳۹۵ (تهران ۱۳٬۶۹۲ و البرز ۵٬۱۲۲؛ خراسان جنوبی ۱۵۱٬۱۹۳ و یزد ۷۳٬۴۷۷ کیلومتر مربع). مساحت شهرستان‌ها در مخزن فعلی ثبت نشده است."

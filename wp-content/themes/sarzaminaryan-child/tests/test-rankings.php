@@ -222,7 +222,7 @@ sa_rank_assert( isset( $data['schema'] ) && 'sa-rankings/1' === $data['schema'],
 sa_rank_assert( 429 === count( $counties ), '429 counties with a census row (' . count( $counties ) . ')' );
 sa_rank_assert( 31 === count( $provinces ), '31 provinces (' . count( $provinces ) . ')' );
 sa_rank_assert( 54 === count( $missing ), '54 registered counties without a census row (' . count( $missing ) . ')' );
-sa_rank_assert( 15 === count( $indicators ), '15 indicators — 14 census + the labour-force survey rate (' . count( $indicators ) . ')' );
+sa_rank_assert( 16 === count( $indicators ), '16 indicators — 14 census + LFS rate + irangeo population_density (' . count( $indicators ) . ')' );
 sa_rank_assert( 11 === count( $data['aliases'] ), '11 census/site name aliases (' . count( $data['aliases'] ) . ')' );
 sa_rank_assert( 79926270 === $national['population'], 'national population is the official 79,926,270' );
 sa_rank_assert( 429 + 54 === 483, 'census rows + counties without a row = the 483-county registry' );
@@ -663,15 +663,15 @@ $sa_section = (string) ob_get_clean();
 sa_rank_assert( false !== strpos( $sa_section, 'id="ranking-section"' ) && false !== strpos( $sa_section, 'جایگاه تهران در میان ۴۲۹ شهرستان ایران' ), 'the county card renders from the page slug when the post meta names no county' );
 
 $sa_method = sa_rankings_methodology_html();
-sa_rank_assert( false !== strpos( $sa_method, 'تعریف شاخص‌ها و روش محاسبه' ) && 15 === substr_count( $sa_method, '<dt>' ), 'methodology defines all 15 indicators' );
+sa_rank_assert( false !== strpos( $sa_method, 'تعریف شاخص‌ها و روش محاسبه' ) && 16 === substr_count( $sa_method, '<dt>' ), 'methodology defines all 16 indicators' );
 sa_rank_assert( false !== strpos( $sa_method, 'به نزدیک‌ترین عدد صحیح گرد شده‌اند' ), 'the methodology says the figures are rounded' );
 sa_rank_assert( false !== strpos( $sa_method, 'sa-rank__source' ), 'methodology carries the source line' );
-sa_rank_assert( 15 === substr_count( $sa_method, 'sa-rank__def-example' ) && false !== strpos( $sa_method, 'مثال' ), 'every indicator definition comes with an example' );
+sa_rank_assert( 16 === substr_count( $sa_method, 'sa-rank__def-example' ) && false !== strpos( $sa_method, 'مثال' ), 'every indicator definition comes with an example' );
 sa_rank_assert( false !== strpos( $sa_method, 'به ازای هر ۱۰۰ زن، حدود ۱۰۳ مرد' ) && false !== strpos( $sa_method, 'پرجمعیت‌ترین شهرستان' ), 'the examples read in plain words' );
 
 // No inline attribution (rule 14) in the source files or in what they render.
 $sa_banned = array( 'به گفته', 'به گزارش', 'به نقل از', 'به روایت', 'خبرگزاری', 'طبق گزارش', 'بر اساس گزارش', 'در گزارش', 'همان منبع', 'همین منبع', 'معرفی سایت' );
-foreach ( array( 'inc/rankings.php', 'template-rankings.php', 'data/rankings.php', sa_rank_file( 'assets/js/rankings.js' ), $gadget, $sa_province_gadget, $sa_table, $sa_method, $sa_panel_table, $sa_ambiguous, $sa_xss2, $sa_compare, $sa_compare_desc, $sa_compare_missing, $sa_compare_xss, $sa_dir, $sa_strip ) as $sa_text ) {
+foreach ( array( 'inc/rankings.php', 'template-rankings.php', 'data/rankings.php', sa_rank_file( 'data/rankings-irangeo.php' ), sa_rank_file( 'assets/js/rankings.js' ), $gadget, $sa_province_gadget, $sa_table, $sa_method, $sa_panel_table, $sa_ambiguous, $sa_xss2, $sa_compare, $sa_compare_desc, $sa_compare_missing, $sa_compare_xss, $sa_dir, $sa_strip ) as $sa_text ) {
 	foreach ( $sa_banned as $sa_phrase ) {
 		sa_rank_assert( false === strpos( $sa_text, $sa_phrase ), "no «{$sa_phrase}» in the rankings" );
 	}
@@ -829,6 +829,33 @@ sa_rankings_dataset_schema();
 sa_rank_assert( '' === (string) ob_get_clean(), 'v2.50.8: filtered /rankings/ omits Dataset JSON-LD' );
 $_GET                    = array();
 $GLOBALS['sa_rank_page'] = false;
+
+/* v2.50.9 regression guards (Phase 3: irangeo population_density pilot) ---------------- */
+sa_rank_assert( isset( $indicators['population_density'] ) && 'irangeo' === $indicators['population_density']['source'], 'v2.50.9: population_density loads from data/rankings-irangeo.php' );
+$sa_rf      = require SA_CHILD_DIR . 'data/region-facts.php';
+$sa_rf_area = 0;
+foreach ( $sa_rf['provinces'] as $sa_rf_row ) {
+	$sa_rf_area += (int) $sa_rf_row['area'];
+}
+sa_rank_assert( 1628771 === $sa_rf_area && 13692 === $sa_rf['provinces']['tehran']['area'] && 5122 === $sa_rf['provinces']['alborz']['area'] && 73477 === $sa_rf['provinces']['yazd']['area'], 'v2.50.9: region-facts province areas sum to exact SCI 1,628,771 km2' );
+$sa_den_tehran = sa_rankings_rank( 'province', 'tehran', 'population_density' );
+$sa_den_alborz = sa_rankings_rank( 'province', 'alborz', 'population_density' );
+$sa_den_sk     = sa_rankings_rank( 'province', 'south-khorasan', 'population_density' );
+sa_rank_assert( 1 === $sa_den_tehran['rank'] && 31 === $sa_den_tehran['total'] && '۹۶۹٫۰ نفر/کم²' === sa_rankings_value_label( 'population_density', $sa_den_tehran['value'] ), 'v2.50.9: Tehran ranks #1 in population_density at 969.0' );
+sa_rank_assert( 2 === $sa_den_alborz['rank'] && '۵۲۹٫۶ نفر/کم²' === sa_rankings_value_label( 'population_density', $sa_den_alborz['value'] ), 'v2.50.9: Alborz ranks #2 in population_density at 529.6' );
+sa_rank_assert( 31 === $sa_den_sk['rank'] && '۵٫۱ نفر/کم²' === sa_rankings_value_label( 'population_density', $sa_den_sk['value'] ), 'v2.50.9: South Khorasan ranks #31 in population_density at 5.1' );
+sa_rank_assert( '۴۹٫۱ نفر/کم²' === sa_rankings_value_label( 'population_density', $national['population_density'] ), 'v2.50.9: national weighted density is 49.1' );
+$sa_den_score = sa_rankings_score( 'province', 'tehran', 'population_density' );
+sa_rank_assert( is_array( $sa_den_score ) && 100.0 === (float) $sa_den_score['score'] && 5 === (int) $sa_den_score['stars'] && 'log_minmax' === $sa_den_score['method'], 'v2.50.9: precomputed irangeo score metadata exposes log_minmax score 100.0 for Tehran' );
+$sa_den_src = sa_rankings_source_html( 'population_density' );
+sa_rank_assert( false !== strpos( $sa_den_src, 'مرکز آمار ایران' ) && false !== strpos( $sa_den_src, '۴۹٫۱' ), 'v2.50.9: irangeo source line cites SCI and national weighted density' );
+$_GET = array( 'indicator' => 'population_density' );
+$sa_den_req = sa_rankings_request_args();
+sa_rank_assert( 'province' === $sa_den_req['level'] && 'population_density' === $sa_den_req['indicator'] && 'desc' === $sa_den_req['direction'], 'v2.50.9: ?indicator=population_density auto-switches to province level (desc)' );
+$_GET = array( 'ranking_preview' => '1' );
+sa_rank_assert( ! sa_rankings_is_preview_request() && sa_rankings_is_filtered_request(), 'v2.50.9: anonymous ?ranking_preview=1 is denied and marked filtered/noindex' );
+$_GET = array();
+sa_rank_assert( in_array( 'تراکم جمعیت استان‌ها', (array) $sa_ds_data['variableMeasured'], true ), 'v2.50.9: Dataset JSON-LD includes population_density in variableMeasured' );
 
 if ( $sa_rank_failures > 0 ) {
 	echo "\n{$sa_rank_failures} ranking guard(s) failed\n";

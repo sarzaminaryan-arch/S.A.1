@@ -1,16 +1,16 @@
 # `irangeo` — زیرساخت داده و رجیستری جغرافیایی ایران
 
-> فاز `0` نقشهٔ راه (`docs/iran-city-ranking/03-ROADMAP.md`) — هم‌تراز با معماری **بدون پلاگین** (`DEC-20261217-07`).
+> فازهای `0` تا `3` نقشهٔ راه (`docs/iran-city-ranking/03-ROADMAP.md`) — هم‌تراز با معماری **بدون پلاگین** (`DEC-20261217-07`).
 
 تمام محاسبات و داده‌های رتبه‌بندی **خارج از وردپرس** و با Python 3.11+ (بدون وابستگی اجباری؛ `PyYAML` اختیاری است و در صورت نصب خودکار به‌کار می‌رود) نگهداری می‌شوند. قالب زندهٔ `sa-gp-child` صرفاً لایه‌های خروجی روی `/rankings/` را می‌خواند.
 
 ## ساختار
 
-- `registry/` — رجیستری مرجع (`masters.json`: ۳۱ استان + ۴۸۳ شهرستان = ۵۱۴ موجودیت)، جدول نگاشت دقیق (`aliases.json` — **بدون تطبیق تقریبی/fuzzy**)، بارگذار (`__init__.py`) و سازندهٔ بازتولیدپذیر (`build.py`).
-- `specs/` — مشخصات YAML هر شاخص (الگوی `_template.yaml` + ۱۵ شاخص زندهٔ کنونی: ۱۴ شاخص سرشماری ۱۳۹۵ و ۱ شاخص نیروی کار تابستان ۱۴۰۴).
+- `registry/` — رجیستری مرجع (`masters.json`: ۳۱ استان + ۴۸۳ شهرستان = ۵۱۴ موجودیت؛ مجموع جمعیت `79,926,270` و مجموع مساحت رسمی `1,628,771` کم²)، جدول نگاشت دقیق (`aliases.json` — **بدون تطبیق تقریبی/fuzzy**)، بارگذار (`__init__.py`) و سازندهٔ بازتولیدپذیر (`build.py`).
+- `specs/` — مشخصات YAML هر شاخص (الگوی `_template.yaml` + ۱۶ شاخص زندهٔ کنونی: ۱۴ شاخص سرشماری ۱۳۹۵، ۱ شاخص نیروی کار تابستان ۱۴۰۴ و ۱ شاخص پایلوت `population_density`).
 - `engine/` — موتور رتبه‌بندی و امتیازدهی `0..100` (فاز `1`): ۵ روش نرمال‌سازی (`percentile`، `log_minmax`، `winsor_minmax`، `target`، `year_age`)، ۸ قانون سند ۱۲، تجمیع استانی از مجموع خام، درجهٔ اطمینان `A/B/C` و هشدار پرت غیرمخرب MAD.
-- `scripts/` — ابزارهای خط فرمان (`validate.py`، `rank.py`) قابل فراخوانی با `python3 -m irangeo <rank|validate|build-registry>`.
-- `raw/` و `data/out/` — ورودی‌های خامِ دارای منبع و خروجی‌های JSON/CSV بازتولیدپذیر (بدون برچسب زمان، بایت‌به‌بایت تکرارپذیر؛ شامل ۲ خروجی پایلوت `lfs_unemployment_province.json` و `population_province.json`).
+- `scripts/` — ابزارهای خط فرمان (`validate.py`، `rank.py`، `export_php.py`) قابل فراخوانی با `python3 -m irangeo <rank|export-php|diff|validate|build-registry>`.
+- `raw/` و `data/out/` — ورودی‌های خامِ دارای منبع و خروجی‌های JSON/CSV بازتولیدپذیر (بدون برچسب زمان، بایت‌به‌بایت تکرارپذیر؛ شامل `lfs_unemployment_province.json`، `population_province.json` و پایلوت `population_density_province.{json,csv}`).
 - `tests/` — آزمون‌های واحد (سازگار با هر دو `unittest` و `pytest`).
 
 ## قرارداد `geo_id`
@@ -34,8 +34,12 @@ python3 -m irangeo rank \
   --out irangeo/data/out/lfs_unemployment_province.json \
   --strict-coverage
 
-# اعتبارسنجی کامل رجیستری، همگامی ساخت، نگاشت‌ها و ۱۵ شاخص زنده
+# اعتبارسنجی کامل رجیستری، همگامی ساخت، نگاشت‌ها، لایهٔ PHP و ۱۶ شاخص زنده
 python3 -m irangeo.scripts.validate --check-build
+
+# تولید لایهٔ قطعی وردپرس و راستی‌آزمایی صفر اختلاف (پایتون ↔ PHP)
+python3 -m irangeo export-php
+python3 -m irangeo diff
 
 # اجرای آزمون‌ها (آفلاین با unittest یا با pytest)
 python3 -m unittest discover -s irangeo/tests -v

@@ -37,7 +37,7 @@
       "status": "published",
       "population_1395": 1429475,
       "population_estimate": 1472000,
-      "area_km2": 29530,
+      "area_km2": 29127,
       "lat": 34.257,
       "lng": 49.6746,
       "divisions": {
@@ -325,7 +325,7 @@
       "status": "published",
       "population_1395": 6434501,
       "population_estimate": 7109000,
-      "area_km2": 118884,
+      "area_km2": 118851,
       "lat": 35.6131,
       "lng": 59.2555,
       "divisions": {
@@ -485,7 +485,7 @@
       "status": "published",
       "population_1395": 947763,
       "population_estimate": 997000,
-      "area_km2": 16332,
+      "area_km2": 16328,
       "lat": 31.9167,
       "lng": 50.8267,
       "divisions": {
@@ -549,7 +549,7 @@
       "status": "published",
       "population_1395": 580158,
       "population_estimate": 597000,
-      "area_km2": 20150,
+      "area_km2": 20133,
       "lat": 33.2791,
       "lng": 46.5774,
       "divisions": {
@@ -709,7 +709,7 @@
       "status": "published",
       "population_1395": 1138533,
       "population_estimate": 1314000,
-      "area_km2": 76469,
+      "area_km2": 73477,
       "lat": 32.0187,
       "lng": 54.9455,
       "divisions": {
@@ -773,7 +773,7 @@
       "status": "published",
       "population_1395": 13267637,
       "population_estimate": 14425000,
-      "area_km2": 18814,
+      "area_km2": 13692,
       "lat": 35.516,
       "lng": 51.4979,
       "divisions": {
@@ -997,7 +997,7 @@
       "status": "published",
       "population_1395": 2712400,
       "population_estimate": 3028000,
-      "area_km2": 5833,
+      "area_km2": 5122,
       "lat": 35.9857,
       "lng": 50.8984,
       "divisions": {

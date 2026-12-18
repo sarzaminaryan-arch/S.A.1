@@ -14,12 +14,14 @@ from pathlib import Path
 from ..registry import (
     CENSUS_1395_COUNTY_COUNT,
     COUNTY_COUNT,
+    NATIONAL_AREA_KM2_1395,
     NATIONAL_POPULATION_1395,
     PROVINCE_COUNT,
     GeoRegistry,
 )
 from ..registry import build as registry_build
 from ..specs import SPECS_DIR, load_all_specs, load_spec, validate_spec_dict
+from . import export_php
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 THEME_DATA = REPO_ROOT / "wp-content" / "themes" / "sarzaminaryan-child" / "data"
@@ -87,10 +89,13 @@ def validate_registry(reg: GeoRegistry) -> list[str]:
 
     p_sum = sum(p.population_1395 or 0 for p in reg.provinces)
     c_sum = sum(c.population_1395 or 0 for c in reg.counties if c.population_1395 is not None)
+    a_sum = sum(int(round(p.area_km2 or 0)) for p in reg.provinces)
     if p_sum != NATIONAL_POPULATION_1395:
         errors.append(f"Province population sum {p_sum} != {NATIONAL_POPULATION_1395}")
     if c_sum != NATIONAL_POPULATION_1395:
         errors.append(f"County population sum {c_sum} != {NATIONAL_POPULATION_1395}")
+    if a_sum != NATIONAL_AREA_KM2_1395:
+        errors.append(f"Province area sum {a_sum} != {NATIONAL_AREA_KM2_1395}")
 
     return errors
 
@@ -120,7 +125,10 @@ def validate_specs(specs_dir: Path = SPECS_DIR, *, check_live_parity: bool = Tru
     if check_live_parity:
         census_keys = _extract_php_indicator_keys(THEME_DATA / "rankings.php")
         lfs_keys = _extract_php_indicator_keys(THEME_DATA / "rankings-lfs.php")
-        expected_live = census_keys | lfs_keys
+        irangeo_keys = export_php.extract_php_live_indicator_keys(
+            THEME_DATA / "rankings-irangeo.php"
+        )
+        expected_live = census_keys | lfs_keys | irangeo_keys
         actual_live = {k for k, s in specs.items() if s.status == "live"}
         missing = sorted(expected_live - actual_live)
         extra = sorted(actual_live - expected_live)
@@ -148,6 +156,12 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.check_build:
         rc = registry_build.main(["--check"])
+        if rc != 0:
+            return rc
+        rc = export_php.main(["--check"])
+        if rc != 0:
+            return rc
+        rc = export_php.diff_main([])
         if rc != 0:
             return rc
 
