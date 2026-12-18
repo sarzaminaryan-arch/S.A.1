@@ -1,7 +1,7 @@
 # گزارش انتشار `sa-gp-child 2.50.8` — فاز `0-الف` (رتبه‌بندی و رفع انحراف `2.50.7`)
 
-- **تاریخ:** ۲۰۲۶-۱۲-۱۷ (۲۶ آذر ۱۴۰۵)
-- **وضعیت:** آمادهٔ نصب دستی توسط مالک (`⏳`) — پس از سبز شدن CI در گوگل‌درایو بارگذاری می‌شود
+- **تاریخ انتشار و تأیید:** ۲۰۲۶-۱۲-۱۷ (ساخت و PR #488) · **۲۰۲۶-۱۲-۱۸ (نصب و تأیید زنده ✅)**
+- **وضعیت:** **بسته و تأییدشده روی سایت زنده (`✅`)** — PR #488 در `9cd14ee2623fdeeffb605a41ad63211531735149` ادغام شد (`Build gates` `50175134993` و `Release child theme` `50175135155` سبز) و پس از نصب دستی توسط مالک با اجرای `wp-agent.yml` **`50263437344`** (نتیجه در کامیت **`a1146b3`**) تأیید شد.
 - **پایهٔ کد:** `main` (`2.50.6`، `94c7308`) — شمارهٔ نسخهٔ `2.50.7` رها شد (`DEC-20261217-07` و `DEC-20261217-08`)
 - **بستهٔ کامل:** `sa-gp-child-2.50.8.zip` — ۵۹۲ فایل — SHA-256 `f597cd231389c3a4e37ab6354c70e61262d9d5107cf5f95ea99f4a9ccef27098` — مبنا: `tools/gp-release/baselines/2.50.8.json`
 
@@ -29,6 +29,21 @@
 - **پیشنهادی (نصب یک‌ضرب از زندهٔ `2.50.7` بدون نیاز به Restore):** `sa-delta-2.50.7-to-2.50.8.zip` — درایو [`1_5fMlLSyq2LWVtOdik2U-8Wscheg9wVL`](https://drive.google.com/file/d/1_5fMlLSyq2LWVtOdik2U-8Wscheg9wVL/view) — ۱۰ فایل (۷ ویرایش + حذف `assets/css/ui-refresh.css`، `patterns/sa-banner-community.php`، `patterns/sa-banner-explore.php`) — `233,908` بایت — SHA-256 `6016d82e8bffbe13a541fe23793849675b1433234fd191fffa805eeae599cccd` — MD5 `dc437421fa068ab5d6fc8004f52a7daf`
 - **پشتیبان (اگر قبلاً Restore به `2.50.6` زده‌اید):** `sa-delta-2.50.6-to-2.50.8.zip` — درایو [`1GmgWzP7rsdz6LTahoNX35ysTOn7Nla44`](https://drive.google.com/file/d/1GmgWzP7rsdz6LTahoNX35ysTOn7Nla44/view) — ۷ فایل — `233,731` بایت — SHA-256 `68e17c8fbaee40eb1536775d32d1ea5c041f547da545a9c877fdf3973c50da56` — MD5 `61ec5a9c88b3bdbdf5a54bfc42bae3b2`
 
-## راستی‌آزمایی زنده (پس از نصب)
+## راستی‌آزمایی زنده (`✅` — ۲۰۲۶-۱۲-۱۸)
 
-کار آماده در `tools/wp-agent/jobs/20261217-r0-verify-2.50.8.json` (تأیید `require_theme=2.50.8`، پاک‌سازی کش LiteSpeed، و پروب ۱۴ نشانی شامل حذف ۴۰۴ سه فایل `2.50.7`).
+- **اجرای `wp-agent.yml`:** **`50263437344`** (`tools/wp-agent/jobs/20261217-r0-verify-2.50.8.json` → `tools/wp-agent/results/20261217-r0-verify-2.50.8.json`، کامیت **`a1146b3`**) — وضعیت کل `ok: true`.
+- **`ping`:** `ok: true`، `theme: "2.50.8"`، `can_write: true`، `can_theme: true`.
+- **`cache-purge`:** `purged: "all"` (پاک‌سازی کامل LiteSpeed).
+- **پروب ۱۴ نشانی (`14/14` مطابق انتظار):**
+  - `sa-gp-child/style.css` ← `200` (`1,982` بایت، مطابق مبنای `2.50.8`).
+  - سه فایل اضافی `2.50.7` (`assets/css/ui-refresh.css`، `patterns/sa-banner-community.php`، `patterns/sa-banner-explore.php`) ← هر سه **`404`** (حذف کامل).
+  - `/rankings/` ← `200`، `index, follow`، `canonical` `/rankings/`، جدول تکی ۳۱ استان، و اسکیمای JSON-LD شامل `Dataset` و `DataDownload`.
+  - هر ۴ نشانی فیلترشده/مقایسه (`?lfs=fars`، `?indicator=population`، `?level=county&indicator=unemployment_rate`، `?c1=tehran-city&c2=isfahan&c3=shiraz`) ← `200`، **`follow, noindex` خالص**، `canonical` `/rankings/`، و **بدون** `Dataset`/`DataDownload`.
+  - `/rankings/?sa_lfs_csv=1` ← `200` (`4,142` بایت، بدون کش).
+  - `/rank/` ← `301` به `/rankings/`.
+  - `/province/fars/`، `/city/shiraz/`، `/` ← `200`، `index, follow`، تک `<h1>`.
+- **بررسی دیداری/محتوایی زنده (`fetch_page`):**
+  - `/rankings/`: جدول ۳۱ استان فقط یک‌بار نمایش داده شد؛ کارت‌های KPI و مقایسه زیر آن.
+  - `/rankings/?c1=tehran-city&c2=isfahan&c3=shiraz`: جدول مقایسه بالای بخش LFS؛ `isfahan` ← `/city/isfahan-city/`؛ برچسب `(کمتر = بهتر)` روی نرخ‌های بیکاری؛ تهران برندهٔ بیکاری (`۱۲٪` رتبهٔ ۱۹۳ در برابر اصفهان `۱۳٪` رتبهٔ ۲۷۹ و شیراز `۱۲٪` رتبهٔ ۲۳۰؛ جمع `9/2/3`).
+  - `/rankings/?level=county&indicator=population`: متن مقدمه دقیقاً «۱۴ شاخص سرشماری ۱۳۹۵ و ۱ شاخص طرح آمارگیری نیروی کار (تابستان ۱۴۰۴، ویژهٔ استان‌ها)» و جدول ۴۲۹ شهرستان در بالای صفحه.
+  - `/province/fars/`: `۴٬۸۵۱٬۰۰۰ نفر (۱۳۹۵)` بدون ویرگول، کیکر ترکیبی، و تفکیک شفاف `نرخ بیکاری (سرشماری ۱۳۹۵)` (`۱۲٪`، ۱۰/۳۱) از `نرخ بیکاری (تابستان ۱۴۰۴)` (`۷٫۵٪`، ۱۶/۳۱).

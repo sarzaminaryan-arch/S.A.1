@@ -55,6 +55,7 @@ jobs:
           python3 -m py_compile tools/content-metadata/*.py
           python3 -m py_compile scripts/*.py
           python3 -m py_compile tools/gp-release/build.py tools/gp-release/delta.py tools/gp-release/test_v01_and_build.py
+          python3 -m py_compile irangeo/*.py irangeo/*/*.py
 
       - name: 'Analytics collector (offline secret isolation & redaction tests)'
         run: python3 scripts/test_collect.py
@@ -82,6 +83,12 @@ jobs:
         run: |
           python3 -m pip install --quiet pyyaml
           python3 tools/wp-agent/test_check_workflows_yaml.py
+      - name: 'IranGeo registry & metric-spec guard (Phase 0: ruff + PyYAML + pytest)'
+        run: |
+          python3 -m pip install --quiet ruff
+          ruff check irangeo --config irangeo/pyproject.toml
+          python3 -m irangeo.scripts.validate --check-build
+          PYTHONPATH=. python3 -m pytest -q irangeo/tests
       - name: Draft bundle (WXR import ZIP — drafts only, no site contact)
         run: python3 tools/wp-agent/test_draft_bundle.py
       - name: Draft ZIP importer regression (offline)

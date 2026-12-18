@@ -1,0 +1,1186 @@
+{
+  "schema": "irangeo-aliases/1",
+  "meta": {
+    "generated_by": "python3 -m irangeo.registry.build",
+    "matching_policy": "exact-match-only (no fuzzy matching)",
+    "count": 147
+  },
+  "aliases": [
+    {
+      "alias": "Karaj",
+      "geo_id": "IR-3001",
+      "level": "county",
+      "province_slug": "alborz",
+      "kind": "en_official",
+      "note": "English county name"
+    },
+    {
+      "alias": "savojbolagh",
+      "geo_id": "IR-3002",
+      "level": "county",
+      "province_slug": "alborz",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "ungut",
+      "geo_id": "IR-24-angut",
+      "level": "county",
+      "province_slug": "ardabil",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "kosar",
+      "geo_id": "IR-2407",
+      "level": "county",
+      "province_slug": "ardabil",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "sareyn",
+      "geo_id": "IR-2410",
+      "level": "county",
+      "province_slug": "ardabil",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "bushehr",
+      "geo_id": "IR-1801",
+      "level": "county",
+      "province_slug": "bushehr",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "tangestan",
+      "geo_id": "IR-1802",
+      "level": "county",
+      "province_slug": "bushehr",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "dashti",
+      "geo_id": "IR-1804",
+      "level": "county",
+      "province_slug": "bushehr",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "Tabriz",
+      "geo_id": "IR-0303",
+      "level": "county",
+      "province_slug": "east-azerbaijan",
+      "kind": "en_official",
+      "note": "English county name"
+    },
+    {
+      "alias": "charoymagh-city",
+      "geo_id": "IR-0323",
+      "level": "county",
+      "province_slug": "east-azerbaijan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "kooh-chenar",
+      "geo_id": "IR-07-chenar-shahijan",
+      "level": "county",
+      "province_slug": "fars",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "کوه‌چنار",
+      "geo_id": "IR-07-chenar-shahijan",
+      "level": "county",
+      "province_slug": "fars",
+      "kind": "region_facts_name",
+      "note": "Official 1398 county name"
+    },
+    {
+      "alias": "juyom",
+      "geo_id": "IR-07-jooyom",
+      "level": "county",
+      "province_slug": "fars",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "sarchehan",
+      "geo_id": "IR-07-sarchahan",
+      "level": "county",
+      "province_slug": "fars",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "Shiraz",
+      "geo_id": "IR-0707",
+      "level": "county",
+      "province_slug": "fars",
+      "kind": "en_official",
+      "note": "English county name"
+    },
+    {
+      "alias": "khorambid",
+      "geo_id": "IR-0718",
+      "level": "county",
+      "province_slug": "fars",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "zarindasht",
+      "geo_id": "IR-0719",
+      "level": "county",
+      "province_slug": "fars",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "qir-and-karzin",
+      "geo_id": "IR-0720",
+      "level": "county",
+      "province_slug": "fars",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "قیروکارزین",
+      "geo_id": "IR-0720",
+      "level": "county",
+      "province_slug": "fars",
+      "kind": "census_1395_spelling",
+      "note": "build_rankings.py CENSUS_NAME_FIXES -> قیر و کارزین"
+    },
+    {
+      "alias": "mohr",
+      "geo_id": "IR-0721",
+      "level": "county",
+      "province_slug": "fars",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "بندر انزلی",
+      "geo_id": "IR-0103",
+      "level": "county",
+      "province_slug": "gilan",
+      "kind": "fa_spacing",
+      "note": "Spaced Persian spelling"
+    },
+    {
+      "alias": "بندرانزلی",
+      "geo_id": "IR-0103",
+      "level": "county",
+      "province_slug": "gilan",
+      "kind": "census_1395_alias",
+      "note": "build_rankings.py SITE_ALIASES -> انزلی"
+    },
+    {
+      "alias": "طوالش",
+      "geo_id": "IR-0104",
+      "level": "county",
+      "province_slug": "gilan",
+      "kind": "census_1395_spelling",
+      "note": "build_rankings.py CENSUS_NAME_FIXES -> تالش"
+    },
+    {
+      "alias": "Rasht",
+      "geo_id": "IR-0105",
+      "level": "county",
+      "province_slug": "gilan",
+      "kind": "en_official",
+      "note": "English county name"
+    },
+    {
+      "alias": "بندر گز",
+      "geo_id": "IR-2701",
+      "level": "county",
+      "province_slug": "golestan",
+      "kind": "fa_spacing",
+      "note": "Spaced Persian spelling"
+    },
+    {
+      "alias": "بندرگز",
+      "geo_id": "IR-2701",
+      "level": "county",
+      "province_slug": "golestan",
+      "kind": "census_1395_alias",
+      "note": "build_rankings.py SITE_ALIASES -> گز"
+    },
+    {
+      "alias": "علی آباد",
+      "geo_id": "IR-2703",
+      "level": "county",
+      "province_slug": "golestan",
+      "kind": "census_1395_alias",
+      "note": "build_rankings.py SITE_ALIASES -> علی‌آباد کتول"
+    },
+    {
+      "alias": "hamadan",
+      "geo_id": "IR-1304",
+      "level": "county",
+      "province_slug": "hamadan",
+      "kind": "slug_variant",
+      "note": "Province transliteration applied to county"
+    },
+    {
+      "alias": "Bandar Abbas",
+      "geo_id": "IR-2202",
+      "level": "county",
+      "province_slug": "hormozgan",
+      "kind": "en_official",
+      "note": "English county name"
+    },
+    {
+      "alias": "بندر عباس",
+      "geo_id": "IR-2202",
+      "level": "county",
+      "province_slug": "hormozgan",
+      "kind": "fa_spacing",
+      "note": "Spaced Persian spelling"
+    },
+    {
+      "alias": "بندر لنگه",
+      "geo_id": "IR-2203",
+      "level": "county",
+      "province_slug": "hormozgan",
+      "kind": "fa_spacing",
+      "note": "Spaced Persian spelling"
+    },
+    {
+      "alias": "بندرلنگه",
+      "geo_id": "IR-2203",
+      "level": "county",
+      "province_slug": "hormozgan",
+      "kind": "census_1395_alias",
+      "note": "build_rankings.py SITE_ALIASES -> لنگه"
+    },
+    {
+      "alias": "حاجی اباد",
+      "geo_id": "IR-2208",
+      "level": "county",
+      "province_slug": "hormozgan",
+      "kind": "census_1395_spelling",
+      "note": "build_rankings.py CENSUS_NAME_FIXES -> حاجی آباد"
+    },
+    {
+      "alias": "holeylan",
+      "geo_id": "IR-16-halilan",
+      "level": "county",
+      "province_slug": "ilam",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "ilam",
+      "geo_id": "IR-1601",
+      "level": "county",
+      "province_slug": "ilam",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "esfahan",
+      "geo_id": "IR-1002",
+      "level": "county",
+      "province_slug": "isfahan",
+      "kind": "en_variant",
+      "note": "Alternate vowel transliteration"
+    },
+    {
+      "alias": "isfahan",
+      "geo_id": "IR-1002",
+      "level": "county",
+      "province_slug": "isfahan",
+      "kind": "slug_suffix",
+      "note": "Bare live-style slug -> registry slug"
+    },
+    {
+      "alias": "falaverjan",
+      "geo_id": "IR-1008",
+      "level": "county",
+      "province_slug": "isfahan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "نائین",
+      "geo_id": "IR-1013",
+      "level": "county",
+      "province_slug": "isfahan",
+      "kind": "census_1395_alias",
+      "note": "build_rankings.py SITE_ALIASES -> نایین"
+    },
+    {
+      "alias": "shahin-shahr-and-meymeh",
+      "geo_id": "IR-1016",
+      "level": "county",
+      "province_slug": "isfahan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "شاهین شهر و میمه",
+      "geo_id": "IR-1016",
+      "level": "county",
+      "province_slug": "isfahan",
+      "kind": "census_1395_alias",
+      "note": "build_rankings.py SITE_ALIASES -> شاهین‌شهر"
+    },
+    {
+      "alias": "شاهین شهرومیمه",
+      "geo_id": "IR-1016",
+      "level": "county",
+      "province_slug": "isfahan",
+      "kind": "census_1395_spelling",
+      "note": "build_rankings.py CENSUS_NAME_FIXES -> شاهین شهر و میمه"
+    },
+    {
+      "alias": "aran-and-bidgol",
+      "geo_id": "IR-1018",
+      "level": "county",
+      "province_slug": "isfahan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "آران وبیدگل",
+      "geo_id": "IR-1018",
+      "level": "county",
+      "province_slug": "isfahan",
+      "kind": "census_1395_spelling",
+      "note": "build_rankings.py CENSUS_NAME_FIXES -> آران و بیدگل"
+    },
+    {
+      "alias": "tiran-and-karvan",
+      "geo_id": "IR-1019",
+      "level": "county",
+      "province_slug": "isfahan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "تیران وکرون",
+      "geo_id": "IR-1019",
+      "level": "county",
+      "province_slug": "isfahan",
+      "kind": "census_1395_spelling",
+      "note": "build_rankings.py CENSUS_NAME_FIXES -> تیران و کرون"
+    },
+    {
+      "alias": "khur-and-biabanak",
+      "geo_id": "IR-1023",
+      "level": "county",
+      "province_slug": "isfahan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "buin-and-miandasht",
+      "geo_id": "IR-1024",
+      "level": "county",
+      "province_slug": "isfahan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "بو یین و میاندشت",
+      "geo_id": "IR-1024",
+      "level": "county",
+      "province_slug": "isfahan",
+      "kind": "census_1395_spelling",
+      "note": "build_rankings.py CENSUS_NAME_FIXES -> بوئین میاندشت"
+    },
+    {
+      "alias": "بوئین میاندشت",
+      "geo_id": "IR-1024",
+      "level": "county",
+      "province_slug": "isfahan",
+      "kind": "census_1395_alias",
+      "note": "build_rankings.py SITE_ALIASES -> بوئین و میاندشت"
+    },
+    {
+      "alias": "Kerman",
+      "geo_id": "IR-0808",
+      "level": "county",
+      "province_slug": "kerman",
+      "kind": "en_official",
+      "note": "English county name"
+    },
+    {
+      "alias": "رودبارجنوب",
+      "geo_id": "IR-0815",
+      "level": "county",
+      "province_slug": "kerman",
+      "kind": "census_1395_spelling",
+      "note": "build_rankings.py CENSUS_NAME_FIXES -> رودبار جنوب"
+    },
+    {
+      "alias": "اسلام آبادغرب",
+      "geo_id": "IR-0501",
+      "level": "county",
+      "province_slug": "kermanshah",
+      "kind": "census_1395_spelling",
+      "note": "build_rankings.py CENSUS_NAME_FIXES -> اسلام آباد غرب"
+    },
+    {
+      "alias": "Kermanshah",
+      "geo_id": "IR-0502",
+      "level": "county",
+      "province_slug": "kermanshah",
+      "kind": "en_official",
+      "note": "English county name"
+    },
+    {
+      "alias": "Ahwaz",
+      "geo_id": "IR-0603",
+      "level": "county",
+      "province_slug": "khuzestan",
+      "kind": "en_variant",
+      "note": "Alternate transliteration"
+    },
+    {
+      "alias": "ahvaz",
+      "geo_id": "IR-0603",
+      "level": "county",
+      "province_slug": "khuzestan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "bandar-e-mahshahr",
+      "geo_id": "IR-0605",
+      "level": "county",
+      "province_slug": "khuzestan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "بندر ماهشهر",
+      "geo_id": "IR-0605",
+      "level": "county",
+      "province_slug": "khuzestan",
+      "kind": "fa_spacing",
+      "note": "Spaced Persian spelling"
+    },
+    {
+      "alias": "بندرماهشهر",
+      "geo_id": "IR-0605",
+      "level": "county",
+      "province_slug": "khuzestan",
+      "kind": "census_1395_alias",
+      "note": "build_rankings.py SITE_ALIASES -> ماهشهر"
+    },
+    {
+      "alias": "khoramshahr",
+      "geo_id": "IR-0607",
+      "level": "county",
+      "province_slug": "khuzestan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "dasht-e-azadegan",
+      "geo_id": "IR-0609",
+      "level": "county",
+      "province_slug": "khuzestan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "masjedsoleyman",
+      "geo_id": "IR-0613",
+      "level": "county",
+      "province_slug": "khuzestan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "baghmalek",
+      "geo_id": "IR-0615",
+      "level": "county",
+      "province_slug": "khuzestan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "باغ ملک",
+      "geo_id": "IR-0615",
+      "level": "county",
+      "province_slug": "khuzestan",
+      "kind": "region_facts_name",
+      "note": "Spaced Persian spelling"
+    },
+    {
+      "alias": "omidieh",
+      "geo_id": "IR-0616",
+      "level": "county",
+      "province_slug": "khuzestan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "هفتگل",
+      "geo_id": "IR-0622",
+      "level": "county",
+      "province_slug": "khuzestan",
+      "kind": "census_1395_alias",
+      "note": "build_rankings.py SITE_ALIASES -> هفتکل"
+    },
+    {
+      "alias": "hamidieh",
+      "geo_id": "IR-0625",
+      "level": "county",
+      "province_slug": "khuzestan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "margown",
+      "geo_id": "IR-17-margoun",
+      "level": "county",
+      "province_slug": "kohgiluyeh-boyer-ahmad",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "buyerahmad",
+      "geo_id": "IR-1701",
+      "level": "county",
+      "province_slug": "kohgiluyeh-boyer-ahmad",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "kohkiluyeh",
+      "geo_id": "IR-1702",
+      "level": "county",
+      "province_slug": "kohgiluyeh-boyer-ahmad",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "charam",
+      "geo_id": "IR-1706",
+      "level": "county",
+      "province_slug": "kohgiluyeh-boyer-ahmad",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "chegeni-county",
+      "geo_id": "IR-1510",
+      "level": "county",
+      "province_slug": "lorestan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "دوره",
+      "geo_id": "IR-1510",
+      "level": "county",
+      "province_slug": "lorestan",
+      "kind": "census_1395_alias",
+      "note": "build_rankings.py SITE_ALIASES -> چگنی"
+    },
+    {
+      "alias": "khomein",
+      "geo_id": "IR-0004",
+      "level": "county",
+      "province_slug": "markazi",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "qaem-shahr",
+      "geo_id": "IR-0210",
+      "level": "county",
+      "province_slug": "mazandaran",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "قائم شهر",
+      "geo_id": "IR-0210",
+      "level": "county",
+      "province_slug": "mazandaran",
+      "kind": "fa_spacing",
+      "note": "Spaced Persian spelling"
+    },
+    {
+      "alias": "juybar",
+      "geo_id": "IR-0221",
+      "level": "county",
+      "province_slug": "mazandaran",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "galugah",
+      "geo_id": "IR-0222",
+      "level": "county",
+      "province_slug": "mazandaran",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "fereydunkenar",
+      "geo_id": "IR-0223",
+      "level": "county",
+      "province_slug": "mazandaran",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "north-savadkuh",
+      "geo_id": "IR-0227",
+      "level": "county",
+      "province_slug": "mazandaran",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "bojnurd",
+      "geo_id": "IR-2802",
+      "level": "county",
+      "province_slug": "north-khorasan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "jajrom",
+      "geo_id": "IR-2803",
+      "level": "county",
+      "province_slug": "north-khorasan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "shirwan",
+      "geo_id": "IR-2804",
+      "level": "county",
+      "province_slug": "north-khorasan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "مانه و سملقان",
+      "geo_id": "IR-2806",
+      "level": "county",
+      "province_slug": "north-khorasan",
+      "kind": "census_1395_alias",
+      "note": "build_rankings.py SITE_ALIASES -> مانه"
+    },
+    {
+      "alias": "مانه وسملقان",
+      "geo_id": "IR-2806",
+      "level": "county",
+      "province_slug": "north-khorasan",
+      "kind": "census_1395_spelling",
+      "note": "build_rankings.py CENSUS_NAME_FIXES -> مانه و سملقان"
+    },
+    {
+      "alias": "raz-and-jargalan",
+      "geo_id": "IR-2808",
+      "level": "county",
+      "province_slug": "north-khorasan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "qazvin",
+      "geo_id": "IR-2603",
+      "level": "county",
+      "province_slug": "qazvin",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "alborz",
+      "geo_id": "IR-2605",
+      "level": "county",
+      "province_slug": "qazvin",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "jafarabad",
+      "geo_id": "IR-25-jafarabady",
+      "level": "county",
+      "province_slug": "qom",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "qom",
+      "geo_id": "IR-2501",
+      "level": "county",
+      "province_slug": "qom",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "koohsorkh",
+      "geo_id": "IR-09-kuhsorkh",
+      "level": "county",
+      "province_slug": "razavi-khorasan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "miyan-jolgeh",
+      "geo_id": "IR-09-mian-jolgeh",
+      "level": "county",
+      "province_slug": "razavi-khorasan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "zeberkhan",
+      "geo_id": "IR-09-zebarkhan",
+      "level": "county",
+      "province_slug": "razavi-khorasan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "torbat-e-heydarieh",
+      "geo_id": "IR-0905",
+      "level": "county",
+      "province_slug": "razavi-khorasan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "torbat-e-jam",
+      "geo_id": "IR-0906",
+      "level": "county",
+      "province_slug": "razavi-khorasan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "Mashhad",
+      "geo_id": "IR-0916",
+      "level": "county",
+      "province_slug": "razavi-khorasan",
+      "kind": "en_official",
+      "note": "English county name"
+    },
+    {
+      "alias": "torghabeh-shandiz",
+      "geo_id": "IR-0932",
+      "level": "county",
+      "province_slug": "razavi-khorasan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "طرقبه شاندیز",
+      "geo_id": "IR-0932",
+      "level": "county",
+      "province_slug": "razavi-khorasan",
+      "kind": "region_facts_name",
+      "note": "Renamed Binalud county"
+    },
+    {
+      "alias": "jowayin",
+      "geo_id": "IR-0936",
+      "level": "county",
+      "province_slug": "razavi-khorasan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "semnan",
+      "geo_id": "IR-2002",
+      "level": "county",
+      "province_slug": "semnan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "mayami",
+      "geo_id": "IR-2007",
+      "level": "county",
+      "province_slug": "semnan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "bampour",
+      "geo_id": "IR-11-bampur",
+      "level": "county",
+      "province_slug": "sistan-baluchestan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "Zahedan",
+      "geo_id": "IR-1105",
+      "level": "county",
+      "province_slug": "sistan-baluchestan",
+      "kind": "en_official",
+      "note": "English county name"
+    },
+    {
+      "alias": "nikshahr",
+      "geo_id": "IR-1107",
+      "level": "county",
+      "province_slug": "sistan-baluchestan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "dalagan",
+      "geo_id": "IR-1112",
+      "level": "county",
+      "province_slug": "sistan-baluchestan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "sib-and-suran",
+      "geo_id": "IR-1114",
+      "level": "county",
+      "province_slug": "sistan-baluchestan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "qasr-e-ghand",
+      "geo_id": "IR-1118",
+      "level": "county",
+      "province_slug": "sistan-baluchestan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "darmian",
+      "geo_id": "IR-2902",
+      "level": "county",
+      "province_slug": "south-khorasan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "qaenat",
+      "geo_id": "IR-2904",
+      "level": "county",
+      "province_slug": "south-khorasan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "Tehran County",
+      "geo_id": "IR-2301",
+      "level": "county",
+      "province_slug": "tehran",
+      "kind": "en_official",
+      "note": "English county label"
+    },
+    {
+      "alias": "tehran",
+      "geo_id": "IR-2301",
+      "level": "county",
+      "province_slug": "tehran",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "رباطکریم",
+      "geo_id": "IR-2312",
+      "level": "county",
+      "province_slug": "tehran",
+      "kind": "census_1395_spelling",
+      "note": "build_rankings.py CENSUS_NAME_FIXES -> رباط کریم"
+    },
+    {
+      "alias": "Orumiyeh",
+      "geo_id": "IR-0401",
+      "level": "county",
+      "province_slug": "west-azerbaijan",
+      "kind": "en_variant",
+      "note": "SCI English transliteration"
+    },
+    {
+      "alias": "urumia",
+      "geo_id": "IR-0401",
+      "level": "county",
+      "province_slug": "west-azerbaijan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "Yazd",
+      "geo_id": "IR-2105",
+      "level": "county",
+      "province_slug": "yazd",
+      "kind": "en_official",
+      "note": "English county name"
+    },
+    {
+      "alias": "zanjan",
+      "geo_id": "IR-1904",
+      "level": "county",
+      "province_slug": "zanjan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "ijrud",
+      "geo_id": "IR-1906",
+      "level": "county",
+      "province_slug": "zanjan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "khoramdareh",
+      "geo_id": "IR-1907",
+      "level": "county",
+      "province_slug": "zanjan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "soltanieh",
+      "geo_id": "IR-1910",
+      "level": "county",
+      "province_slug": "zanjan",
+      "kind": "region_facts_slug",
+      "note": "Alternate Latin slug in data/region-facts.php"
+    },
+    {
+      "alias": "Alborz Province",
+      "geo_id": "IR-30",
+      "level": "province",
+      "province_slug": "alborz",
+      "kind": "en_official",
+      "note": "English full province name"
+    },
+    {
+      "alias": "Boushehr",
+      "geo_id": "IR-18",
+      "level": "province",
+      "province_slug": "bushehr",
+      "kind": "en_variant",
+      "note": "French/postal transliteration"
+    },
+    {
+      "alias": "Chaharmahal & Bakhtiari",
+      "geo_id": "IR-14",
+      "level": "province",
+      "province_slug": "chaharmahal-bakhtiari",
+      "kind": "en_variant",
+      "note": "Ampersand form"
+    },
+    {
+      "alias": "چهارمحال وبختیاری",
+      "geo_id": "IR-14",
+      "level": "province",
+      "province_slug": "chaharmahal-bakhtiari",
+      "kind": "fa_spacing",
+      "note": "Missing space after و"
+    },
+    {
+      "alias": "Azerbaijan Sharghi",
+      "geo_id": "IR-03",
+      "level": "province",
+      "province_slug": "east-azerbaijan",
+      "kind": "en_variant",
+      "note": "Transliterated Persian"
+    },
+    {
+      "alias": "East Azarbaijan",
+      "geo_id": "IR-03",
+      "level": "province",
+      "province_slug": "east-azerbaijan",
+      "kind": "en_variant",
+      "note": "Alternate vowel"
+    },
+    {
+      "alias": "Guilan",
+      "geo_id": "IR-01",
+      "level": "province",
+      "province_slug": "gilan",
+      "kind": "en_variant",
+      "note": "French/postal transliteration"
+    },
+    {
+      "alias": "Hamedan",
+      "geo_id": "IR-13",
+      "level": "province",
+      "province_slug": "hamadan",
+      "kind": "en_variant",
+      "note": "Alternate transliteration matching county"
+    },
+    {
+      "alias": "Esfahan",
+      "geo_id": "IR-10",
+      "level": "province",
+      "province_slug": "isfahan",
+      "kind": "en_variant",
+      "note": "Common ASCII transliteration"
+    },
+    {
+      "alias": "Isfahan Province",
+      "geo_id": "IR-10",
+      "level": "province",
+      "province_slug": "isfahan",
+      "kind": "en_official",
+      "note": "English full province name"
+    },
+    {
+      "alias": "Kermānshāh",
+      "geo_id": "IR-05",
+      "level": "province",
+      "province_slug": "kermanshah",
+      "kind": "en_variant",
+      "note": "Diacritic transliteration"
+    },
+    {
+      "alias": "Khouzestan",
+      "geo_id": "IR-06",
+      "level": "province",
+      "province_slug": "khuzestan",
+      "kind": "en_variant",
+      "note": "French/postal transliteration"
+    },
+    {
+      "alias": "Kohgiluyeh & Boyer-Ahmad",
+      "geo_id": "IR-17",
+      "level": "province",
+      "province_slug": "kohgiluyeh-boyer-ahmad",
+      "kind": "en_variant",
+      "note": "Ampersand form"
+    },
+    {
+      "alias": "کهکیلویه و بویراحمد",
+      "geo_id": "IR-17",
+      "level": "province",
+      "province_slug": "kohgiluyeh-boyer-ahmad",
+      "kind": "fa_spelling",
+      "note": "Common ک/گ spelling"
+    },
+    {
+      "alias": "Kordestan",
+      "geo_id": "IR-12",
+      "level": "province",
+      "province_slug": "kurdistan",
+      "kind": "en_variant",
+      "note": "Transliterated Persian"
+    },
+    {
+      "alias": "Lorestān",
+      "geo_id": "IR-15",
+      "level": "province",
+      "province_slug": "lorestan",
+      "kind": "en_variant",
+      "note": "Diacritic transliteration"
+    },
+    {
+      "alias": "Markazi Province",
+      "geo_id": "IR-00",
+      "level": "province",
+      "province_slug": "markazi",
+      "kind": "en_official",
+      "note": "English full province name"
+    },
+    {
+      "alias": "Khorasan Shomali",
+      "geo_id": "IR-28",
+      "level": "province",
+      "province_slug": "north-khorasan",
+      "kind": "en_variant",
+      "note": "Transliterated Persian"
+    },
+    {
+      "alias": "Qom Province",
+      "geo_id": "IR-25",
+      "level": "province",
+      "province_slug": "qom",
+      "kind": "en_official",
+      "note": "English full province name"
+    },
+    {
+      "alias": "Khorasan Razavi",
+      "geo_id": "IR-09",
+      "level": "province",
+      "province_slug": "razavi-khorasan",
+      "kind": "en_variant",
+      "note": "Reversed English order"
+    },
+    {
+      "alias": "Khorasan-e Razavi",
+      "geo_id": "IR-09",
+      "level": "province",
+      "province_slug": "razavi-khorasan",
+      "kind": "en_variant",
+      "note": "Ezafe English spelling"
+    },
+    {
+      "alias": "khorasan-razavi",
+      "geo_id": "IR-09",
+      "level": "province",
+      "province_slug": "razavi-khorasan",
+      "kind": "slug_variant",
+      "note": "Alternate slug order"
+    },
+    {
+      "alias": "Sistan & Baluchestan",
+      "geo_id": "IR-11",
+      "level": "province",
+      "province_slug": "sistan-baluchestan",
+      "kind": "en_variant",
+      "note": "Ampersand form"
+    },
+    {
+      "alias": "Sistan and Baluchistan",
+      "geo_id": "IR-11",
+      "level": "province",
+      "province_slug": "sistan-baluchestan",
+      "kind": "en_variant",
+      "note": "Alternate vowel"
+    },
+    {
+      "alias": "Khorasan Jonubi",
+      "geo_id": "IR-29",
+      "level": "province",
+      "province_slug": "south-khorasan",
+      "kind": "en_variant",
+      "note": "Transliterated Persian"
+    },
+    {
+      "alias": "Tehran Province",
+      "geo_id": "IR-23",
+      "level": "province",
+      "province_slug": "tehran",
+      "kind": "en_official",
+      "note": "English full province name"
+    },
+    {
+      "alias": "Azerbaijan Gharbi",
+      "geo_id": "IR-04",
+      "level": "province",
+      "province_slug": "west-azerbaijan",
+      "kind": "en_variant",
+      "note": "Transliterated Persian"
+    },
+    {
+      "alias": "West Azarbaijan",
+      "geo_id": "IR-04",
+      "level": "province",
+      "province_slug": "west-azerbaijan",
+      "kind": "en_variant",
+      "note": "Alternate vowel"
+    }
+  ]
+}
