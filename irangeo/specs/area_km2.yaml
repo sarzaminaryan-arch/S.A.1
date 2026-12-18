@@ -1,0 +1,29 @@
+key: area_km2
+label_fa: "مساحت"
+title_fa: "مساحت استان‌ها"
+group: geography
+levels: [province]
+kind: absolute
+unit_fa: "کم²"
+unit_long_fa: "کیلومتر مربع"
+decimals: 0
+direction: desc
+scale: 1
+min_population: 0
+min_coverage: 0.6
+data_year: 1395
+period_label_fa: "مرزهای رسمی ۱۳۹۵"
+population_basis_year: null
+source_id: sci-area-1395
+source_name: "مرکز آمار ایران"
+source_url: "https://www.amar.org.ir/"
+source_doc: "جدول رسمی مساحت استان‌های ایران (مرزهای پس از تفکیک البرز ۱۳۸۹ و انتقال طبس ۱۳۹۱؛ مجموع ۱٬۶۲۸٬۷۷۱ کیلومتر مربع)"
+license: "دادهٔ رسمی مرکز آمار ایران (هم‌ترازشده در رجیستری irangeo)."
+neutral_phrase_fa: "پهناورترین / کوچک‌ترین"
+definition_fa: "وسعت رسمی هر استان بر حسب کیلومتر مربع بر پایهٔ مرزهای سرشماری ۱۳۹۵. رقم کشوری برابر مجموع دقیق مساحت ۳۱ استان (۱٬۶۲۸٬۷۷۱ کیلومتر مربع، بدون محاسبهٔ پهنهٔ آبی دریای خزر) است."
+status: live
+precise: false
+normalization: log_minmax
+default_confidence: A
+palette: sequential
+notes_fa: "تطبیق‌شده با جدول رسمی مرکز آمار در فاز ۳ (تهران ۱۳٬۶۹۲ و البرز ۵٬۱۲۲؛ خراسان جنوبی ۱۵۱٬۱۹۳ و یزد ۷۳٬۴۷۷ کیلومتر مربع). مساحت رسمی همهٔ ۴۸۳ شهرستان هنوز در مخزن ثبت نشده است."

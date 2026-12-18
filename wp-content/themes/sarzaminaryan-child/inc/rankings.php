@@ -288,11 +288,17 @@ function sa_rankings_indicator_palette( $key ) {
 	$descriptive = array(
 		'population',
 		'population_density',
+		'population_share',
+		'population_growth_1390_1395',
+		'area_km2',
+		'county_count_1395',
 		'urban_share',
 		'sex_ratio',
 		'median_age',
 		'youth_share',
+		'working_age_share',
 		'elderly_share',
+		'aging_index',
 	);
 
 	return in_array( (string) $key, $descriptive, true ) ? 'sequential' : 'semantic';
@@ -584,7 +590,9 @@ function sa_rankings_csv_rows( $level, $indicator, $province = '', $direction = 
 	$full       = sa_rankings_full_ranking( $level, $indicator, $direction );
 	$info       = sa_rankings_indicator_meta( $level, $indicator, $full );
 	$has_scores = ( null !== sa_rankings_score( $level, $full[0]['slug'], $indicator ) );
-	$decimals   = ( ! empty( $def['precise'] ) && isset( $def['decimals'] ) ) ? (int) $def['decimals'] : ( 'population' === $indicator ? 0 : 2 );
+	$decimals   = ( ! empty( $def['precise'] ) && isset( $def['decimals'] ) )
+		? (int) $def['decimals']
+		: ( ( isset( $def['decimals'] ) && 0 === (int) $def['decimals'] ) ? 0 : 2 );
 	$unit       = ( '' !== $def['unit'] ) ? (string) $def['unit'] : ( isset( $def['unit_long'] ) ? (string) $def['unit_long'] : '' );
 	$title      = isset( $def['title'] ) ? (string) $def['title'] : (string) $def['label'];
 
@@ -970,7 +978,7 @@ function sa_rankings_explore_html( array $args = array(), $base = '' ) {
 		return $label;
 	};
 
-	$featured_keys = array( 'lfs_unemployment', 'population_density', 'population', 'literacy_rate', 'higher_education_share', 'unemployment_rate' );
+	$featured_keys = array( 'lfs_unemployment', 'population_density', 'population', 'population_growth_1390_1395', 'graduate_unemployment_rate', 'area_km2' );
 	$featured      = array();
 	foreach ( $featured_keys as $fk ) {
 		if ( isset( $visible[ $fk ] ) ) {
@@ -1505,11 +1513,17 @@ function sa_rankings_value_label( $key, $value, $long = false ) {
 	// into «۶» and break the column's one-decimal rhythm.
 	if ( ! empty( $def['precise'] ) ) {
 		$decimals   = isset( $def['decimals'] ) ? max( 0, min( 3, (int) $def['decimals'] ) ) : 1;
-		$formatted  = number_format( (float) $value, $decimals, '.', '' );
+		$numeric    = (float) $value;
+		$formatted  = number_format( abs( $numeric ), $decimals, '.', '' );
+		$is_neg     = ( $numeric < 0 && (float) $formatted > 0 );
 		$persian    = function_exists( 'sa_digits_enabled' ) && sa_digits_enabled();
 		$number     = $persian
 			? sa_fa_digits( str_replace( '.', '٫', $formatted ) )
 			: $formatted;
+		if ( $is_neg ) {
+			// Prefix LRM + Unicode minus so negative figures stay left-signed inside RTL cells.
+			$number = ( $persian ? "\xE2\x80\x8E\xE2\x88\x92" : '-' ) . $number;
+		}
 	} else {
 		$number = sa_rankings_number( round( (float) $value ) );
 	}
@@ -1608,6 +1622,35 @@ function sa_rankings_plain( $key, $value ) {
 			return sprintf( 'یعنی از هر ۱۰۰ نفرِ ۱۵ ساله و بیشتر، %s تحصیلات عالی (دانشگاهی) دارند.', sa_rankings_people( $value ) );
 		case 'population_density':
 			return sprintf( 'یعنی به طور میانگین %s در هر کیلومتر مربع زندگی می‌کنند.', sa_rankings_people( $value ) );
+		case 'area_km2':
+			return sprintf( 'یعنی گسترهٔ رسمی این محدوده %s کیلومتر مربع است (مرزهای ۱۳۹۵).', sa_rankings_number( (int) round( (float) $value ) ) );
+		case 'county_count_1395':
+			return sprintf( 'یعنی این محدوده در سرشماری ۱۳۹۵ شامل %s شهرستان رسمی بوده است.', sa_rankings_number( (int) round( (float) $value ) ) );
+		case 'population_share':
+			return sprintf( 'یعنی از هر ۱۰۰ نفر جمعیت ایران در سرشماری ۱۳۹۵، %s در این استان زندگی می‌کردند.', sa_rankings_people( $value ) );
+		case 'population_growth_1390_1395':
+			$rate_val = (float) $value;
+			$rate_raw = str_replace( '.', '٫', number_format( abs( $rate_val ), 2, '.', '' ) );
+			$rate_fa  = str_replace(
+				array( '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ),
+				array( '۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹' ),
+				$rate_raw
+			);
+			if ( round( $rate_val, 2 ) < 0 ) {
+				return sprintf( 'یعنی جمعیت در فاصلهٔ ۱۳۹۰ تا ۱۳۹۵ به طور میانگین سالانه %s درصد کاهش یافته است.', $rate_fa );
+			}
+			if ( round( $rate_val, 2 ) > 0 ) {
+				return sprintf( 'یعنی جمعیت در فاصلهٔ ۱۳۹۰ تا ۱۳۹۵ به طور میانگین سالانه %s درصد افزایش یافته است.', $rate_fa );
+			}
+			return 'یعنی جمعیت در فاصلهٔ ۱۳۹۰ تا ۱۳۹۵ تقریباً بدون تغییر مانده است.';
+		case 'working_age_share':
+			return sprintf( 'یعنی از هر ۱۰۰ نفر، %s در بازهٔ سنی کار (۱۵ تا ۶۴ سال) هستند.', sa_rankings_people( $value ) );
+		case 'aging_index':
+			return sprintf( 'یعنی به ازای هر ۱۰۰ نفر زیر ۱۵ سال، %s در گروه ۶۵ سال و بیشتر قرار دارند.', sa_rankings_people( $value ) );
+		case 'graduate_unemployment_rate':
+			return sprintf( 'یعنی از هر ۱۰۰ نفرِ فعال دارای تحصیلات عالی، %s بیکار هستند.', sa_rankings_people( $value ) );
+		case 'female_literacy_rate':
+			return sprintf( 'یعنی از هر ۱۰۰ زنِ ۱۵ ساله و بیشتر، %s سواد خواندن و نوشتن دارند.', sa_rankings_people( $value ) );
 	}
 
 	return '';
@@ -2423,8 +2466,11 @@ function sa_rankings_gadget_html( $args = array() ) {
 				isset( $meta['lfs_source_org'] ) ? (string) $meta['lfs_source_org'] : 'مرکز آمار ایران'
 			);
 		}
-		if ( isset( $row['population_density'] ) ) {
-			$extra_sources[] = 'تراکم جمعیت (۱۳۹۵): نسبت جمعیت سرشماری ۱۳۹۵ به مساحت رسمی استان‌ها (مجموع ۱٬۶۲۸٬۷۷۱ کیلومتر مربع)، مرکز آمار ایران.';
+		if ( isset( $row['population_density'] ) || isset( $row['area_km2'] ) ) {
+			$extra_sources[] = 'مساحت و تراکم جمعیت (۱۳۹۵): جدول رسمی مساحت استان‌ها (مرزهای پس از ۱۳۸۹/۱۳۹۱، مجموع ۱٬۶۲۸٬۷۷۱ کیلومتر مربع)، مرکز آمار ایران.';
+		}
+		if ( isset( $row['population_growth_1390_1395'] ) ) {
+			$extra_sources[] = 'رشد سالانه جمعیت (۱۳۹۰–۱۳۹۵): مقایسهٔ دو سرشماری رسمی با هم‌ترازی مرز انتقال طبس (۶۹٬۶۵۸ نفر در ۱۳۹۰ از یزد به خراسان جنوبی)، مرکز آمار ایران.';
 		}
 		if ( $extra_sources ) {
 			$out .= '<p class="sa-rank__source sa-rank__source--extra">' . esc_html( implode( ' ', $extra_sources ) ) . '</p>';
@@ -3468,7 +3514,7 @@ function sa_rankings_page_lead( $indicator = 'population' ) {
 	$meta = sa_rankings_meta();
 	if ( $lfs_count > 0 && $irangeo_count > 0 && ! empty( $meta['lfs_period'] ) ) {
 		return sprintf(
-			'مقایسهٔ %s شهرستان و %s استان ایران در %s شاخص %s، %s شاخص طرح آمارگیری نیروی کار (%s، ویژهٔ استان‌ها) و %s شاخص محاسبه‌شده (ویژهٔ استان‌ها): جمعیت، تراکم، ساختار سنی، فعالیت اقتصادی و سطح سواد. سطح، شاخص، استان و ترتیب را از فهرست‌های زیر انتخاب کنید یا نام شهرستان را جست‌وجو کنید.',
+			'مقایسهٔ %s شهرستان و %s استان ایران در %s شاخص %s، %s شاخص طرح آمارگیری نیروی کار (%s، ویژهٔ استان‌ها) و %s شاخص تکمیلی و محاسبه‌شده: جمعیت، مساحت، تراکم، رشد جمعیت، ساختار سنی، فعالیت اقتصادی و سطح سواد. سطح، شاخص، استان و ترتیب را از فهرست‌های زیر انتخاب کنید یا نام شهرستان را جست‌وجو کنید.',
 			sa_rankings_number( count( sa_rankings_rows( 'county' ) ) ),
 			sa_rankings_number( count( sa_rankings_rows( 'province' ) ) ),
 			sa_rankings_number( $census_count ),
@@ -3982,11 +4028,11 @@ function sa_rankings_dataset_schema() {
 		'@context'            => 'https://schema.org',
 		'@type'               => 'Dataset',
 		'name'                => 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران',
-		'description'         => 'مجموعه‌دادهٔ رسمی ۳۱ استان و ۴۲۹ شهرستان ایران شامل ۱۴ شاخص سرشماری عمومی نفوس و مسکن ۱۳۹۵ (جمعیت، ساختار سنی، فعالیت اقتصادی و سواد)، تراکم جمعیت ۳۱ استان (هم‌تراز با مساحت رسمی ۱٬۶۲۸٬۷۷۱ کیلومتر مربع) و نرخ بیکاری ۳۱ استان از طرح آمارگیری نیروی کار تابستان ۱۴۰۴ مرکز آمار ایران.',
+		'description'         => 'مجموعه‌دادهٔ رسمی ۳۱ استان و ۴۲۹ شهرستان ایران شامل ۲۴ شاخص: ۱۴ شاخص سرشماری ۱۳۹۵ (جمعیت، ساختار سنی، فعالیت اقتصادی و سواد)، ۹ شاخص تکمیلی و محاسبه‌شده (مساحت، تراکم، سهم جمعیت، رشد سالانه ۱۳۹۰–۱۳۹۵ با هم‌ترازی مرز طبس، تعداد شهرستان ۱۳۹۵، جمعیت در سن کار، شاخص سالمندی، بیکاری تحصیلات عالی و باسوادی زنان) و نرخ بیکاری ۳۱ استان از طرح آمارگیری نیروی کار تابستان ۱۴۰۴ مرکز آمار ایران.',
 		'url'                 => $url,
 		'inLanguage'          => 'fa-IR',
 		'isAccessibleForFree' => true,
-		'temporalCoverage'    => '2016/2025-09',
+		'temporalCoverage'    => '2011/2025-09',
 		'spatialCoverage'     => array(
 			'@type' => 'Place',
 			'name'  => 'ایران',
@@ -4019,15 +4065,6 @@ function sa_rankings_dataset_schema() {
 			);
 		}
 	}
-	$density_csv = sa_rankings_csv_url( 'province', 'population_density', '', 'desc', $url );
-	if ( '' !== $density_csv ) {
-		$distributions[] = array(
-			'@type'          => 'DataDownload',
-			'name'           => 'تراکم جمعیت استان‌های ایران — سرشماری ۱۳۹۵ (CSV)',
-			'encodingFormat' => 'text/csv',
-			'contentUrl'     => $density_csv,
-		);
-	}
 	$pop_csv = sa_rankings_csv_url( 'county', 'population', '', 'desc', $url );
 	if ( '' !== $pop_csv ) {
 		$distributions[] = array(
@@ -4035,6 +4072,30 @@ function sa_rankings_dataset_schema() {
 			'name'           => 'جمعیت شهرستان‌های ایران — سرشماری ۱۳۹۵ (CSV)',
 			'encodingFormat' => 'text/csv',
 			'contentUrl'     => $pop_csv,
+		);
+	}
+	// v2.50.11 (Phase 5): advertise the CSV export of every visible live irangeo indicator.
+	foreach ( sa_rankings_indicators() as $ind_key => $ind_def ) {
+		if ( ! is_array( $ind_def ) || ! empty( $ind_def['hidden'] ) || 'irangeo' !== ( isset( $ind_def['source'] ) ? $ind_def['source'] : '' ) ) {
+			continue;
+		}
+		if ( isset( $ind_def['status'] ) && 'live' !== $ind_def['status'] ) {
+			continue;
+		}
+		$ind_levels = ( ! empty( $ind_def['levels'] ) && is_array( $ind_def['levels'] ) ) ? $ind_def['levels'] : array( 'province' );
+		$dl_level   = in_array( 'county', $ind_levels, true ) ? 'county' : 'province';
+		$dl_dir     = ( isset( $ind_def['direction'] ) && 'asc' === $ind_def['direction'] ) ? 'asc' : 'desc';
+		$dl_url     = sa_rankings_csv_url( $dl_level, (string) $ind_key, '', $dl_dir, $url );
+		if ( '' === $dl_url ) {
+			continue;
+		}
+		$dl_title        = isset( $ind_def['title'] ) ? (string) $ind_def['title'] : (string) $ind_def['label'];
+		$dl_period       = ! empty( $ind_def['period_label'] ) ? ' — ' . (string) $ind_def['period_label'] : '';
+		$distributions[] = array(
+			'@type'          => 'DataDownload',
+			'name'           => $dl_title . $dl_period . ' (CSV)',
+			'encodingFormat' => 'text/csv',
+			'contentUrl'     => $dl_url,
 		);
 	}
 	if ( $distributions ) {

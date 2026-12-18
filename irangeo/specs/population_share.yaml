@@ -1,0 +1,30 @@
+key: population_share
+label_fa: "سهم از جمعیت کشور"
+title_fa: "سهم استان از جمعیت کل کشور"
+group: population
+levels: [province]
+kind: share
+unit_fa: "٪"
+unit_long_fa: "درصد"
+decimals: 2
+direction: desc
+scale: 100
+min_population: 0
+min_coverage: 0.6
+data_year: 1395
+period_label_fa: "سرشماری ۱۳۹۵"
+population_basis_year: 1395
+source_id: sci-census-1395
+source_name: "مرکز آمار ایران"
+source_url: "https://www.amar.org.ir/"
+source_doc: "نتایج تفصیلی سرشماری عمومی نفوس و مسکن ۱۳۹۵ — نسبت جمعیت هر استان به جمعیت کل کشور (۷۹٬۹۲۶٬۲۷۰ نفر)"
+license: "دادهٔ پایه: مرکز آمار ایران؛ پروندهٔ جمعیت: GPL-3.0 (jalilian/iran2016census)."
+neutral_phrase_fa: "بیشترین / کمترین سهم از جمعیت کشور"
+definition_fa: "نسبت کل جمعیت استان در سرشماری ۱۳۹۵ به کل جمعیت ایران (۷۹٬۹۲۶٬۲۷۰ نفر)، ضربدر ۱۰۰. مجموع سهم همهٔ ۳۱ استان دقیقاً برابر ۱۰۰ درصد است."
+status: live
+precise: true
+normalization: log_minmax
+default_confidence: A
+palette: sequential
+national_value: 100.0
+notes_fa: "برای خوانایی تفاوت میان استان‌های کم‌جمعیت (مانند ایلام ۰٫۷۳٪ و سمنان ۰٫۸۸٪)، مقدارها با دو رقم اعشار نمایش داده می‌شوند."

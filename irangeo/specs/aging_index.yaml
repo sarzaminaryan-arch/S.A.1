@@ -1,0 +1,30 @@
+key: aging_index
+label_fa: "شاخص سالمندی"
+title_fa: "شاخص سالمندی (سالمند به ازای هر ۱۰۰ کودک)"
+group: population
+levels: [province, county]
+kind: ratio
+unit_fa: ""
+unit_long_fa: "نفر ۶۵+ به ازای هر ۱۰۰ نفر زیر ۱۵ سال"
+decimals: 1
+direction: desc
+scale: 100
+min_population: 0
+min_coverage: 0.6
+data_year: 1395
+period_label_fa: "سرشماری ۱۳۹۵"
+population_basis_year: 1395
+source_id: sci-census-1395-t1
+source_name: "مرکز آمار ایران"
+source_url: "https://www.amar.org.ir/"
+source_doc: "نتایج تفصیلی سرشماری عمومی نفوس و مسکن ۱۳۹۵ — جدول ۱ (نسبت جمعیت ۶۵ ساله و بیشتر به ۰ تا ۱۴ ساله)"
+license: "دادهٔ پایه: مرکز آمار ایران؛ پروندهٔ جدول ۱: GPL-3.0 (jalilian/iran2016census)."
+neutral_phrase_fa: "سالمندترین / جوان‌ترین ساختار سنی"
+definition_fa: "تعداد افراد ۶۵ ساله و بیشتر به ازای هر ۱۰۰ کودک و نوجوان زیر ۱۵ سال (۰ تا ۱۴ ساله) در سرشماری ۱۳۹۵. هرچه عدد بزرگ‌تر باشد ساختار سنی سالخورده‌تر و هرچه کوچک‌تر باشد جوان‌تر است. رقم کشوری (۲۵٫۴) از مجموع خام کشور به دست آمده است."
+status: live
+precise: true
+normalization: percentile
+default_confidence: A
+palette: sequential
+national_value: 25.382186
+notes_fa: "شاخصی توصیفی است و با طیف رنگ خنثی نمایش داده می‌شود (رتبهٔ ۱ یعنی بالاترین نسبت سالمند به کودک، نه قضاوت ارزشی)."

@@ -1,0 +1,31 @@
+key: population_growth_1390_1395
+label_fa: "رشد سالانه جمعیت"
+title_fa: "متوسط نرخ رشد سالانه جمعیت استان‌ها (۱۳۹۰ تا ۱۳۹۵)"
+group: population
+levels: [province]
+kind: rate
+unit_fa: "٪"
+unit_long_fa: "درصد در سال"
+decimals: 2
+direction: desc
+scale: 100
+min_population: 0
+min_coverage: 0.6
+data_year: 1395
+period_label_fa: "سرشماری ۱۳۹۰ تا ۱۳۹۵"
+population_basis_year: 1395
+source_id: sci-census-1390-1395
+source_name: "مرکز آمار ایران"
+source_url: "https://www.amar.org.ir/"
+source_doc: "مقایسهٔ نتایج تفصیلی سرشماری ۱۳۹۰ (۷۵٬۱۴۹٬۶۶۹ نفر) و ۱۳۹۵ (۷۹٬۹۲۶٬۲۷۰ نفر) با هم‌ترازی مرز انتقال طبس (۱۳۹۱)"
+license: "دادهٔ پایه: مرکز آمار ایران؛ پروندهٔ دو سرشماری: GPL-3.0 (jalilian/iran2016census)."
+neutral_phrase_fa: "سریع‌ترین رشد / کاهش جمعیت"
+definition_fa: "متوسط نرخ رشد مرکب سالانهٔ جمعیت هر استان در فاصلهٔ پنج‌سالهٔ سرشماری ۱۳۹۰ تا ۱۳۹۵ (فرمول ((جمعیت ۱۳۹۵ ÷ جمعیت ۱۳۹۰)^(۱÷۵) − ۱) × ۱۰۰). برای جلوگیری از خطای تغییر مرز، جمعیت ۱۳۹۰ شهرستان طبس (۶۹٬۶۵۸ نفر) که در بهمن ۱۳۹۱ از یزد به خراسان جنوبی منتقل شد، پیش از محاسبه از پایهٔ ۱۳۹۰ یزد کسر و به خراسان جنوبی افزوده شده است."
+status: live
+precise: true
+normalization: percentile
+allow_negative: true
+default_confidence: A
+palette: sequential
+national_value: 1.240084
+notes_fa: "رقم کشوری ۱٫۲۴٪ از مجموع خام دو سرشماری محاسبه شده است، نه میانگین سادهٔ استان‌ها. با هم‌ترازی مرز طبس، رشد واقعی یزد ۲٫۵۳٪ (رتبهٔ ۱) و خراسان جنوبی ۰٫۹۸٪ است (بدون هم‌ترازی، رقم ظاهری خراسان جنوبی ۳٫۰۲٪ و یزد ۱٫۱۷٪ دیده می‌شود). دو استان خراسان شمالی و همدان رشد منفی داشته‌اند."

@@ -1,0 +1,48 @@
+{
+  "note": "فاز ۵ (موج ۱) — راستی‌آزمایی زنده پس از نصب sa-gp-child 2.50.11: تأیید ping با require_theme=2.50.11، به‌روزرسانی sa_seo_description برگهٔ ۸۲۲۷ از «۱۶ شاخص رسمی» به «۲۴ شاخص رسمی»، پاک‌سازی کامل کش LiteSpeed، و پروب صفحهٔ /rankings/، شاخص‌های جدید موج ۱ (مساحت، رشد سالانه جمعیت ۱۳۹۰–۱۳۹۵ با مقادیر منفی، تعداد شهرستان ۱۳۹۵، سهم جمعیت، شاخص سالمندی، بیکاری تحصیلات عالی، باسوادی زنان)، نمای شهرستانی بیکاری تحصیلات عالی، خروجی CSV صحیح و منفی بدون کش، robots خالص noindex, follow روی نماهای فیلترشده و صفحه‌های استان و شهرستان.",
+  "acknowledge_reconciled_job": "20261217-f12-theme-2.50.4.json",
+  "steps": [
+    {
+      "cmd": "ping",
+      "require_theme": "2.50.11"
+    },
+    {
+      "cmd": "get",
+      "id": 8227
+    },
+    {
+      "cmd": "update",
+      "id": 8227,
+      "meta_file": "tools/wp-agent/outbox/8227.seo-v25011.meta.json",
+      "reason": "هم‌ترازی توضیح سئوی صفحهٔ ۸۲۲۷ با ۲۴ شاخص زنده (افزوده شدن ۸ شاخص موج ۱ فاز ۵ — نسخهٔ 2.50.11)"
+    },
+    {
+      "cmd": "cache-purge",
+      "all": true
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/",
+        "/rankings/",
+        "/rankings/?level=province&indicator=area_km2",
+        "/rankings/?level=province&indicator=population_growth_1390_1395",
+        "/rankings/?level=province&indicator=county_count_1395",
+        "/rankings/?level=province&indicator=population_share",
+        "/rankings/?level=province&indicator=aging_index",
+        "/rankings/?level=province&indicator=graduate_unemployment_rate",
+        "/rankings/?level=county&indicator=graduate_unemployment_rate",
+        "/rankings/?level=province&indicator=female_literacy_rate",
+        "/rankings/?c1=tehran-city&c2=isfahan-city",
+        "/rankings/?sa_rank_csv=1&level=province&indicator=area_km2",
+        "/rankings/?sa_rank_csv=1&level=province&indicator=population_growth_1390_1395&dir=asc",
+        "/rankings/?sa_rank_csv=1&level=county&indicator=graduate_unemployment_rate",
+        "/province/tehran/",
+        "/province/yazd/",
+        "/province/hamadan/",
+        "/city/shiraz/",
+        "/wp-content/themes/sa-gp-child/style.css"
+      ]
+    }
+  ]
+}

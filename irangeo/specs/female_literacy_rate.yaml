@@ -1,0 +1,30 @@
+key: female_literacy_rate
+label_fa: "باسوادی زنان"
+title_fa: "نرخ باسوادی زنان ۱۵ ساله و بیشتر"
+group: education
+levels: [province, county]
+kind: rate
+unit_fa: "٪"
+unit_long_fa: "درصد"
+decimals: 1
+direction: desc
+scale: 100
+min_population: 0
+min_coverage: 0.6
+data_year: 1395
+period_label_fa: "سرشماری ۱۳۹۵"
+population_basis_year: 1395
+source_id: sci-census-1395-t5
+source_name: "مرکز آمار ایران"
+source_url: "https://www.amar.org.ir/"
+source_doc: "نتایج تفصیلی سرشماری عمومی نفوس و مسکن ۱۳۹۵ — جدول ۵ (باسوادان زن ۱۵ ساله و بیشتر)"
+license: "دادهٔ پایه: مرکز آمار ایران؛ پروندهٔ جدول ۵: GPL-3.0 (jalilian/iran2016census)."
+neutral_phrase_fa: "بیشترین / کمترین نرخ باسوادی زنان"
+definition_fa: "نسبت زنان باسواد ۱۵ ساله و بیشتر به کل زنان ۱۵ ساله و بیشتر در سرشماری ۱۳۹۵، ضربدر ۱۰۰. بیشترین مقدار یعنی رتبهٔ ۱. رقم کشوری (۸۲٫۰٪) از تقسیم ۲۴٬۶۵۵٬۸۲۴ بر ۳۰٬۰۸۲٬۴۱۶ محاسبه شده است."
+status: live
+precise: true
+normalization: percentile
+default_confidence: A
+palette: semantic
+national_value: 81.960917
+notes_fa: "همانند نرخ باسوادی کل در جدول ۵ سرشماری ۱۳۹۵، مبنا جمعیت ۱۵ ساله و بیشتر است (نه ۶ ساله و بیشتر)."
