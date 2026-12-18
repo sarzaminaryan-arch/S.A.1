@@ -132,15 +132,21 @@ def _php_scalar(value: Any) -> str:
     raise TypeError(f"Unsupported PHP scalar type: {type(value).__name__}")
 
 
+def _php_inline_value(value: Any) -> str:
+    if isinstance(value, (dict, list)):
+        return _php_inline_array(value)
+    return _php_scalar(value)
+
+
 def _php_inline_array(items: list[Any] | dict[str, Any]) -> str:
     if isinstance(items, dict):
         if not items:
             return "array()"
-        parts = [f"'{_php_escape(str(k))}' => {_php_scalar(v)}" for k, v in items.items()]
+        parts = [f"'{_php_escape(str(k))}' => {_php_inline_value(v)}" for k, v in items.items()]
         return "array( " + ", ".join(parts) + " )"
     if not items:
         return "array()"
-    return "array( " + ", ".join(_php_scalar(v) for v in items) + " )"
+    return "array( " + ", ".join(_php_inline_value(v) for v in items) + " )"
 
 
 def _php_block_array(mapping: dict[str, Any], indent: int) -> str:
@@ -191,6 +197,9 @@ def _compute_national_value(
         return round((num / den) * scale, VALUE_DECIMALS) if den > 0 else None
     if spec.kind == "absolute":
         return round(sum(float(r["value"]) for r in ranked), VALUE_DECIMALS)
+    if spec.kind == "composite":
+        raw_nat = payload.get("national_value")
+        return round(float(raw_nat), VALUE_DECIMALS) if isinstance(raw_nat, int | float) else None
     if spec.national_value is not None:
         # Verified weighted aggregate computed strictly from raw sums/CAGR in the upstream builder.
         return round(float(spec.national_value), VALUE_DECIMALS)
@@ -316,6 +325,14 @@ def build_export_payload(
     if counties:
         result["counties"] = counties
     result["scores"] = scores
+
+    evo_path = out_dir / "evolution_meta.json"
+    if evo_path.is_file():
+        evo = json.loads(evo_path.read_text(encoding="utf-8"))
+        for evo_key in ("sis_meta", "sis_clusters", "peer_groups", "rank_delta"):
+            if evo_key in evo:
+                result[evo_key] = evo[evo_key]
+
     return result
 
 
@@ -449,6 +466,9 @@ def diff_php_export(
         errors.append(
             f"National values differ: php={actual.get('national')} vs py={expected['national']}"
         )
+    for evo_key in ("sis_meta", "sis_clusters", "peer_groups", "rank_delta"):
+        if evo_key in expected and actual.get(evo_key) != expected[evo_key]:
+            errors.append(f"Evolution section {evo_key!r} differs between JSON and PHP overlay")
 
     reg = GeoRegistry.load()
     rows_checked = 0

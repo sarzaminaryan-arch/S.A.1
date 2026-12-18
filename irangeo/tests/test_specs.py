@@ -20,7 +20,7 @@ class TestSpecs(unittest.TestCase):
         self.assertEqual(validate_specs(SPECS_DIR, check_live_parity=True), [])
         specs = load_all_specs(SPECS_DIR)
         live = {k: s for k, s in specs.items() if s.status == "live"}
-        self.assertEqual(len(live), 24)
+        self.assertEqual(len(live), 25)
 
         # Unemployment indicators must be ascending (lower = rank 1).
         for key in (
@@ -69,6 +69,14 @@ class TestSpecs(unittest.TestCase):
         self.assertEqual(live["graduate_unemployment_rate"].levels, ("province", "county"))
         self.assertEqual(live["female_literacy_rate"].palette, "semantic")
         self.assertEqual(live["female_literacy_rate"].levels, ("province", "county"))
+
+        # Phase 7 SIS v1 composite index spec.
+        self.assertEqual(live["sis"].group, "composite")
+        self.assertEqual(live["sis"].kind, "composite")
+        self.assertEqual(live["sis"].palette, "semantic")
+        self.assertEqual(live["sis"].direction, "desc")
+        self.assertEqual(live["sis"].default_confidence, "B")
+        self.assertEqual(live["sis"].levels, ("province", "county"))
 
     def test_template_is_valid_draft(self) -> None:
         text = (SPECS_DIR / "_template.yaml").read_text(encoding="utf-8")

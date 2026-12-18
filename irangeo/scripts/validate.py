@@ -21,7 +21,7 @@ from ..registry import (
 )
 from ..registry import build as registry_build
 from ..specs import SPECS_DIR, load_all_specs, load_spec, validate_spec_dict
-from . import export_php
+from . import build_evolution, export_php
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 THEME_DATA = REPO_ROOT / "wp-content" / "themes" / "sarzaminaryan-child" / "data"
@@ -156,6 +156,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.check_build:
         rc = registry_build.main(["--check"])
+        if rc != 0:
+            return rc
+        rc = build_evolution.main(["--check"])
         if rc != 0:
             return rc
         rc = export_php.main(["--check"])
