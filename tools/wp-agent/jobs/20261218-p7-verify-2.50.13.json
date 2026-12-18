@@ -1,0 +1,44 @@
+{
+  "note": "فاز ۷ (تکامل — پایانی) — راستی‌آزمایی زنده پس از نصب sa-gp-child 2.50.13: تأیید ping با require_theme=2.50.13، به‌روزرسانی sa_seo_description برگهٔ ۸۲۲۷ به ۲۵ شاخص رسمی و ترکیبی، پاک‌سازی کامل کش LiteSpeed، و پروب /rankings/ (Dataset ارتقایافته به ۲۵ شاخص)، نمای شاخص ترکیبی SIS در سطح استان و شهرستان، فیلتر گروه همتا (peer=small/medium/large با noindex)، نمای جمعیتی و تراکم استان (ستون تغییر رتبه ۱۳۹۰←۱۳۹۵)، CSVهای جدید SIS، /rankings/methodology/ (بخش ۷ + حفظ ارقام لاتین + تاریخ اسفند ۱۳۹۱ + خوانش کشوری سهم جمعیت)، سایت‌مپ XML (رفع انحراف lastmod برای برگهٔ ۸۲۳۹)، و صفحه‌های استان و شهرستان.",
+  "acknowledge_reconciled_job": "20261217-f12-theme-2.50.4.json",
+  "steps": [
+    {
+      "cmd": "ping",
+      "require_theme": "2.50.13"
+    },
+    {
+      "cmd": "get",
+      "id": 8227
+    },
+    {
+      "cmd": "update",
+      "id": 8227,
+      "meta_file": "tools/wp-agent/outbox/8227.seo-v25013.meta.json",
+      "reason": "هم‌ترازی توضیح سئوی صفحهٔ ۸۲۲۷ با ۲۵ شاخص زنده و شاخص ترکیبی SIS v1 (فاز ۷ — نسخهٔ 2.50.13)"
+    },
+    {
+      "cmd": "cache-purge",
+      "all": true
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/",
+        "/rankings/",
+        "/rankings/methodology/",
+        "/rankings/?level=province&indicator=sis",
+        "/rankings/?level=county&indicator=sis",
+        "/rankings/?level=county&peer=small",
+        "/rankings/?level=county&peer=large",
+        "/rankings/?level=province&indicator=population",
+        "/rankings/?level=province&indicator=population_density",
+        "/rankings/?sa_rank_csv=1&level=province&indicator=sis",
+        "/rankings/?sa_rank_csv=1&level=county&indicator=sis",
+        "/wp-sitemap-posts-page-1.xml",
+        "/province/tehran/",
+        "/city/shiraz/",
+        "/wp-content/themes/sa-gp-child/style.css"
+      ]
+    }
+  ]
+}

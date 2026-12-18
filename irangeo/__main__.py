@@ -5,14 +5,18 @@ from __future__ import annotations
 import sys
 
 from .registry import build as registry_build
+from .scripts import build_evolution as evolution_cli
 from .scripts import export_php as export_php_cli
+from .scripts import monitor as monitor_cli
 from .scripts import rank as rank_cli
 from .scripts import validate as validate_cli
 
 COMMANDS = {
     "rank": rank_cli.main,
+    "build-evolution": evolution_cli.main,
     "export-php": export_php_cli.main,
     "diff": export_php_cli.diff_main,
+    "report": monitor_cli.main,
     "validate": validate_cli.main,
     "build-registry": registry_build.main,
 }

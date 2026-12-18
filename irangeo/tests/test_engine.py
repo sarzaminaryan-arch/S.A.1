@@ -489,8 +489,8 @@ class TestEngineRules(unittest.TestCase):
         self.assertEqual(cli_main(["export-php", "--check"]), 0)
         errors, n_metrics, n_rows = diff_php_export(php_path=DEFAULT_OUT_PHP)
         self.assertEqual(errors, [])
-        # 9 irangeo live metrics: 5 province-only (155) + 4 province+county (1840) = 1995 rows.
-        self.assertEqual((n_metrics, n_rows), (9, 1995))
+        # 10 irangeo live metrics: 5 province-only (155) + 5 province+county (2300) = 2455 rows.
+        self.assertEqual((n_metrics, n_rows), (10, 2455))
         self.assertEqual(cli_main(["diff"]), 0)
 
     def test_wave1_indicators_reproducible_and_verified(self) -> None:
@@ -593,6 +593,67 @@ class TestEngineRules(unittest.TestCase):
         self.assertAlmostEqual(g_rows["north-khorasan"]["value"], -0.11, places=2)
         self.assertEqual(g_rows["hamadan"]["rank_country"], 31)
         self.assertAlmostEqual(g_rows["hamadan"]["value"], -0.23, places=2)
+
+    def test_phase7_sis_peer_groups_deltas_and_monitor(self) -> None:
+        from irangeo.engine.composite import (
+            SIS_CLUSTERS,
+            classify_peer_band,
+            compute_sis_scores,
+        )
+        from irangeo.scripts.monitor import build_report
+
+        # 6 declared clusters sum strictly to 100 with zero duplicate base metrics.
+        self.assertEqual(len(SIS_CLUSTERS), 6)
+        self.assertEqual(sum(c.weight for c in SIS_CLUSTERS), 100)
+        all_keys = [m.key for c in SIS_CLUSTERS for m in c.metrics]
+        self.assertEqual(len(all_keys), len(set(all_keys)))
+        self.assertEqual(len(all_keys), 15)
+
+        # Peer-band boundaries match doc 03 (<50k / 50k-200k / >200k).
+        self.assertEqual(classify_peer_band(49_999), "small")
+        self.assertEqual(classify_peer_band(50_000), "medium")
+        self.assertEqual(classify_peer_band(200_000), "medium")
+        self.assertEqual(classify_peer_band(200_001), "large")
+
+        # Coverage gate (<60% weight or <5 metrics -> insufficient_data).
+        ents = {
+            "a": {"geo_id": "1", "name_fa": "الف", "population": 1000},
+            "b": {"geo_id": "2", "name_fa": "ب", "population": 1000},
+        }
+        sparse = {"unemployment_rate": {"a": 5.0, "b": 10.0}}
+        res_sparse, _ = compute_sis_scores(ents, sparse, level="province")
+        self.assertEqual(res_sparse["summary"]["n_ranked"], 0)
+        self.assertTrue(all(r["flag"] == "insufficient_data" for r in res_sparse["rows"]))
+
+        # Live Phase 7 artifacts are byte-deterministic and match verified invariants.
+        self.assertEqual(cli_main(["build-evolution", "--check"]), 0)
+        sis_p = json.loads((IRANGEO_DIR / "data" / "out" / "sis_province.json").read_text("utf-8"))
+        sis_c = json.loads((IRANGEO_DIR / "data" / "out" / "sis_county.json").read_text("utf-8"))
+        self.assertEqual(sis_p["summary"]["n_ranked"], 31)
+        self.assertEqual(sis_c["summary"]["n_ranked"], 429)
+        self.assertEqual(sis_p["rows"][0]["slug"], "tehran")
+        self.assertEqual(sis_p["rows"][0]["weight_coverage"], 1.0)
+        self.assertEqual(sis_p["rows"][0]["metric_count"], 15)
+        self.assertEqual(sis_c["rows"][0]["weight_coverage"], 0.9)
+        self.assertEqual(sis_c["rows"][0]["metric_count"], 12)
+
+        evo = json.loads((IRANGEO_DIR / "data" / "out" / "evolution_meta.json").read_text("utf-8"))
+        bands = evo["peer_groups"]["bands"]
+        counts = (bands["small"]["count"], bands["medium"]["count"], bands["large"]["count"])
+        self.assertEqual(counts, (113, 228, 88))
+        self.assertEqual(len(evo["peer_groups"]["ranks"]), 19)
+
+        pop_delta = evo["rank_delta"]["province"]["population"]
+        self.assertEqual(pop_delta["shifted_count"], 10)
+        self.assertEqual(pop_delta["rows"]["hormozgan"]["delta"], 2)
+        self.assertEqual(pop_delta["rows"]["hamadan"]["delta"], -2)
+        den_delta = evo["rank_delta"]["province"]["population_density"]
+        self.assertEqual(den_delta["rows"]["bushehr"]["delta"], 3)
+
+        report = build_report()
+        self.assertTrue(report["ok"])
+        self.assertEqual(report["live_metrics_count"], 25)
+        self.assertEqual(cli_main(["report", "--strict"]), 0)
 
 
 if __name__ == "__main__":

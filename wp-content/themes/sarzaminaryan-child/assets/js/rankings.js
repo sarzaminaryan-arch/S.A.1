@@ -782,11 +782,310 @@
 		} );
 	}
 
+	/**
+	 * Convert ASCII digits and dot to Persian digits and decimal mark.
+	 *
+	 * @param {string|number} val Input value.
+	 * @return {string}
+	 */
+	function toFa( val ) {
+		var map = [ '۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹' ];
+		return String( val )
+			.replace( '.', '٫' )
+			.replace( /[0-9]/g, function ( d ) { return map[ Number( d ) ]; } );
+	}
+
+	/**
+	 * Interactive SIS v1 weight slider sandbox (v2.50.13, Phase 7).
+	 *
+	 * Recomputes `sum(w_i * c_i) / sum(w_i)` strictly from the precomputed Python
+	 * cluster scores embedded in `.sa-rank-sis__data`, using `method=min` tie ranks.
+	 * Uses only DOM nodes + `textContent` and stores custom weights in `#w=...`.
+	 *
+	 * @return {void}
+	 */
+	function initSisSliders() {
+		var builders = document.querySelectorAll( '[data-sa-sis-builder]' );
+		if ( ! builders.length ) {
+			return;
+		}
+		Array.prototype.forEach.call( builders, function ( box ) {
+			var script = box.querySelector( '.sa-rank-sis__data' );
+			var live = box.querySelector( '[data-sa-sis-live]' );
+			var badge = box.querySelector( '[data-sa-sis-status]' );
+			var hint = box.querySelector( '[data-sa-sis-hint]' );
+			var resetBtn = box.querySelector( '[data-sa-sis-reset]' );
+			var copyBtn = box.querySelector( '[data-sa-sis-copy]' );
+			if ( ! script || ! live ) {
+				return;
+			}
+			var payload;
+			try {
+				payload = JSON.parse( script.textContent || '{}' );
+			} catch ( e ) {
+				return;
+			}
+			if ( ! payload || ! Array.isArray( payload.rows ) || ! payload.rows.length ) {
+				return;
+			}
+			var ranges = Array.prototype.slice.call( box.querySelectorAll( '[data-sa-sis-range]' ) );
+			var outputs = Array.prototype.slice.call( box.querySelectorAll( '[data-sa-sis-out]' ) );
+			var tableWrap = box.parentNode ? box.parentNode.querySelector( '.sa-rank__scroll' ) : null;
+			var pager = box.parentNode ? box.parentNode.querySelector( '.sa-rank__pager' ) : null;
+			var isCounty = 'county' === payload.level;
+			var maxShown = isCounty ? 50 : payload.rows.length;
+
+			function currentWeights() {
+				return ranges.map( function ( r ) {
+					return r.disabled ? 0 : Math.max( 0, Math.min( 50, Number( r.value ) || 0 ) );
+				} );
+			}
+
+			function isDefault( weights ) {
+				for ( var i = 0; i < ranges.length; i++ ) {
+					if ( Number( ranges[ i ].getAttribute( 'data-default' ) || 0 ) !== weights[ i ] ) {
+						return false;
+					}
+				}
+				return true;
+			}
+
+			function syncLabels( weights ) {
+				var activeSum = 0;
+				var i;
+				for ( i = 0; i < weights.length; i++ ) {
+					activeSum += weights[ i ];
+				}
+				for ( i = 0; i < outputs.length; i++ ) {
+					if ( ranges[ i ] && ranges[ i ].disabled ) {
+						outputs[ i ].textContent = 'موجود در استان';
+						continue;
+					}
+					var pct = activeSum > 0 ? Math.round( ( weights[ i ] / activeSum ) * 100 ) : 0;
+					outputs[ i ].textContent = toFa( weights[ i ] ) + ' (' + toFa( pct ) + '٪ مؤثر)';
+				}
+				return activeSum;
+			}
+
+			function clearNode( el ) {
+				while ( el.firstChild ) {
+					el.removeChild( el.firstChild );
+				}
+			}
+
+			function render( updateHash ) {
+				var weights = currentWeights();
+				var activeSum = syncLabels( weights );
+				var custom = ! isDefault( weights );
+
+				if ( badge ) {
+					badge.textContent = custom ? 'وزن سفارشی فعال' : 'وزن‌های رسمی پیش‌فرض';
+					badge.setAttribute( 'data-sa-sis-status', custom ? 'custom' : 'default' );
+				}
+
+				if ( updateHash && window.history && typeof window.history.replaceState === 'function' ) {
+					var cleanUrl = window.location.pathname + window.location.search;
+					var nextHash = custom ? '#w=' + weights.join( ',' ) : '';
+					window.history.replaceState( null, '', cleanUrl + nextHash );
+				}
+
+				if ( ! custom ) {
+					live.hidden = true;
+					clearNode( live );
+					if ( tableWrap ) {
+						tableWrap.hidden = false;
+					}
+					if ( pager ) {
+						pager.hidden = false;
+					}
+					if ( hint ) {
+						hint.textContent = '';
+					}
+					return;
+				}
+
+				if ( activeSum <= 0 ) {
+					clearNode( live );
+					var msg = document.createElement( 'p' );
+					msg.className = 'sa-rank-sis__empty';
+					msg.textContent = 'حداقل به یک خوشه وزن بیشتر از صفر بدهید تا رتبه‌بندی محاسبه شود.';
+					live.appendChild( msg );
+					live.hidden = false;
+					if ( tableWrap ) {
+						tableWrap.hidden = true;
+					}
+					if ( pager ) {
+						pager.hidden = true;
+					}
+					return;
+				}
+
+				var scored = [];
+				var i, j, row, num, den, score;
+				for ( i = 0; i < payload.rows.length; i++ ) {
+					row = payload.rows[ i ];
+					num = 0;
+					den = 0;
+					for ( j = 0; j < weights.length; j++ ) {
+						if ( weights[ j ] > 0 && null !== row.c[ j ] && typeof row.c[ j ] === 'number' ) {
+							num += weights[ j ] * row.c[ j ];
+							den += weights[ j ];
+						}
+					}
+					if ( den > 0 ) {
+						score = Math.round( ( num / den ) * 100 ) / 100;
+						scored.push( { row: row, score: score } );
+					}
+				}
+				scored.sort( function ( a, b ) {
+					if ( b.score !== a.score ) {
+						return b.score - a.score;
+					}
+					return a.row.s < b.row.s ? -1 : ( a.row.s > b.row.s ? 1 : 0 );
+				} );
+
+				var prevScore = null;
+				var rank = 0;
+				clearNode( live );
+
+				var note = document.createElement( 'p' );
+				note.className = 'sa-rank-sis__summary';
+				note.textContent = isCounty && scored.length > maxShown
+					? 'نمایش ' + toFa( maxShown ) + ' شهرستان برتر از ' + toFa( scored.length ) + ' شهرستان با وزن‌های دلخواه شما (رتبه‌بندی با روش تساوی min):'
+					: 'رتبه‌بندی زندهٔ ' + toFa( scored.length ) + ( isCounty ? ' شهرستان' : ' استان' ) + ' با وزن‌های دلخواه شما (روش تساوی min):';
+				live.appendChild( note );
+
+				var wrap = document.createElement( 'div' );
+				wrap.className = 'sa-rank__scroll';
+				var table = document.createElement( 'table' );
+				table.className = 'sa-rank__table sa-rank__table--sis-live';
+				var thead = document.createElement( 'thead' );
+				var htr = document.createElement( 'tr' );
+				var cols = isCounty
+					? [ 'رتبه', 'نام', 'استان', 'امتیاز دلخواه (از ۱۰۰)' ]
+					: [ 'رتبه', 'نام', 'امتیاز دلخواه (از ۱۰۰)' ];
+				cols.forEach( function ( label, idx ) {
+					var th = document.createElement( 'th' );
+					th.setAttribute( 'scope', 'col' );
+					if ( 0 === idx ) {
+						th.className = 'sa-rank__col-rank';
+					} else if ( idx === cols.length - 1 ) {
+						th.className = 'sa-rank__col-value';
+					}
+					th.textContent = label;
+					htr.appendChild( th );
+				} );
+				thead.appendChild( htr );
+				table.appendChild( thead );
+
+				var tbody = document.createElement( 'tbody' );
+				var limit = Math.min( scored.length, maxShown );
+				for ( i = 0; i < limit; i++ ) {
+					var item = scored[ i ];
+					if ( null === prevScore || item.score !== prevScore ) {
+						rank = i + 1;
+						prevScore = item.score;
+					}
+					var tr = document.createElement( 'tr' );
+					var tdR = document.createElement( 'td' );
+					tdR.className = 'sa-rank__col-rank';
+					tdR.textContent = toFa( rank );
+					tr.appendChild( tdR );
+
+					var thN = document.createElement( 'th' );
+					thN.setAttribute( 'scope', 'row' );
+					if ( item.row.u ) {
+						var a = document.createElement( 'a' );
+						a.setAttribute( 'href', item.row.u );
+						a.textContent = item.row.n;
+						thN.appendChild( a );
+					} else {
+						thN.textContent = item.row.n;
+					}
+					tr.appendChild( thN );
+
+					if ( isCounty ) {
+						var tdP = document.createElement( 'td' );
+						tdP.setAttribute( 'data-label', 'استان' );
+						tdP.textContent = item.row.p || '';
+						tr.appendChild( tdP );
+					}
+
+					var tdV = document.createElement( 'td' );
+					tdV.className = 'sa-rank__col-value';
+					tdV.setAttribute( 'data-label', 'امتیاز دلخواه' );
+					tdV.textContent = toFa( item.score.toFixed( 1 ) ) + ' امتیاز';
+					tr.appendChild( tdV );
+					tbody.appendChild( tr );
+				}
+				table.appendChild( tbody );
+				wrap.appendChild( table );
+				live.appendChild( wrap );
+				live.hidden = false;
+				if ( tableWrap ) {
+					tableWrap.hidden = true;
+				}
+				if ( pager ) {
+					pager.hidden = true;
+				}
+			}
+
+			// Restore custom weights from `#w=...` when shared via URL hash.
+			var match = /^#w=([0-9,]+)$/.exec( window.location.hash || '' );
+			if ( match ) {
+				var parts = match[ 1 ].split( ',' );
+				if ( parts.length === ranges.length ) {
+					parts.forEach( function ( p, idx ) {
+						if ( ! ranges[ idx ].disabled ) {
+							var n = Math.max( 0, Math.min( 50, Number( p ) || 0 ) );
+							ranges[ idx ].value = String( n );
+						}
+					} );
+				}
+			}
+
+			ranges.forEach( function ( r ) {
+				r.addEventListener( 'input', function () { render( true ); } );
+				r.addEventListener( 'change', function () { render( true ); } );
+			} );
+
+			if ( resetBtn ) {
+				resetBtn.addEventListener( 'click', function () {
+					ranges.forEach( function ( r ) {
+						if ( ! r.disabled ) {
+							r.value = r.getAttribute( 'data-default' ) || '0';
+						}
+					} );
+					render( true );
+				} );
+			}
+
+			if ( copyBtn ) {
+				copyBtn.addEventListener( 'click', function () {
+					var weights = currentWeights();
+					var url = window.location.origin + window.location.pathname + window.location.search + '#w=' + weights.join( ',' );
+					if ( navigator.clipboard && typeof navigator.clipboard.writeText === 'function' ) {
+						navigator.clipboard.writeText( url ).then( function () {
+							if ( hint ) {
+								hint.textContent = 'پیوند وزن‌ها کپی شد.';
+							}
+						} );
+					} else if ( hint ) {
+						hint.textContent = url;
+					}
+				} );
+			}
+
+			render( false );
+		} );
+	}
+
 	function boot() {
 		init();
 		initCompare();
 		initLfs();
 		initMapTooltips();
+		initSisSliders();
 	}
 
 	if ( 'loading' === document.readyState ) {

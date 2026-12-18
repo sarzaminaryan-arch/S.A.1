@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'SA_RANKINGS_DATA_UPDATED' ) ) {
-	define( 'SA_RANKINGS_DATA_UPDATED', '2026-12-18T13:47:00+00:00' );
+	define( 'SA_RANKINGS_DATA_UPDATED', '2026-12-18T14:40:00+00:00' );
 }
 
 /* -------------------------------------------------------------------------
@@ -112,6 +112,12 @@ function sa_rankings_data() {
 				}
 			}
 		}
+		// v2.50.13 (Phase 7): carry through precomputed SIS metadata, peer bands, and rank deltas.
+		foreach ( array( 'sis_meta', 'sis_clusters', 'peer_groups', 'rank_delta' ) as $evo_key ) {
+			if ( isset( $extra[ $evo_key ] ) && is_array( $extra[ $evo_key ] ) ) {
+				$data[ $evo_key ] = $extra[ $evo_key ];
+			}
+		}
 	}
 
 	// v2.50.8: normalize default indicator direction without hand-editing the generated
@@ -186,6 +192,256 @@ function sa_rankings_score( $level, $slug, $indicator ) {
 	}
 
 	return null;
+}
+
+/**
+ * Precomputed county population peer bands (`small`, `medium`, `large`).
+ *
+ * @since 2.50.13
+ * @return array
+ */
+function sa_rankings_peer_bands() {
+	$data = sa_rankings_data();
+	if ( isset( $data['peer_groups']['bands'] ) && is_array( $data['peer_groups']['bands'] ) ) {
+		return $data['peer_groups']['bands'];
+	}
+
+	return array();
+}
+
+/**
+ * Peer band key for one county (`small`, `medium`, `large`), or empty string.
+ *
+ * @since 2.50.13
+ * @param string $slug County slug.
+ * @return string
+ */
+function sa_rankings_county_peer_band( $slug ) {
+	$data = sa_rankings_data();
+	if ( isset( $data['peer_groups']['county_band'][ $slug ] ) ) {
+		return (string) $data['peer_groups']['county_band'][ $slug ];
+	}
+
+	return '';
+}
+
+/**
+ * In-band peer rank for one county and indicator (precomputed with `method=min`).
+ *
+ * @since 2.50.13
+ * @param string $slug      County slug.
+ * @param string $indicator Indicator key.
+ * @return array|null `{rank, total, band, label, short}`
+ */
+function sa_rankings_peer_rank( $slug, $indicator ) {
+	$data = sa_rankings_data();
+	$band = sa_rankings_county_peer_band( $slug );
+	if ( '' === $band || ! isset( $data['peer_groups']['ranks'][ $indicator ][ $slug ], $data['peer_groups']['bands'][ $band ] ) ) {
+		return null;
+	}
+	$bdef = $data['peer_groups']['bands'][ $band ];
+
+	return array(
+		'rank'  => (int) $data['peer_groups']['ranks'][ $indicator ][ $slug ],
+		'total' => isset( $bdef['count'] ) ? (int) $bdef['count'] : 0,
+		'band'  => $band,
+		'label' => isset( $bdef['label'] ) ? (string) $bdef['label'] : '',
+		'short' => isset( $bdef['short'] ) ? (string) $bdef['short'] : '',
+	);
+}
+
+/**
+ * Verified historical rank delta (1390 -> 1395, Tabas-adjusted) for one entity and indicator.
+ *
+ * @since 2.50.13
+ * @param string $level     `province` or `county`.
+ * @param string $slug      Entity slug.
+ * @param string $indicator Indicator key.
+ * @return array|null `{prev, now, delta, prev_label, now_label}`
+ */
+function sa_rankings_rank_delta( $level, $slug, $indicator ) {
+	$data = sa_rankings_data();
+	if ( ! isset( $data['rank_delta'][ $level ][ $indicator ]['rows'][ $slug ] ) ) {
+		return null;
+	}
+	$block = $data['rank_delta'][ $level ][ $indicator ];
+	$row   = $block['rows'][ $slug ];
+
+	return array(
+		'prev'       => (int) $row['prev'],
+		'now'        => (int) $row['now'],
+		'delta'      => (int) $row['delta'],
+		'prev_label' => isset( $block['prev_label'] ) ? (string) $block['prev_label'] : '۱۳۹۰',
+		'now_label'  => isset( $block['now_label'] ) ? (string) $block['now_label'] : '۱۳۹۵',
+	);
+}
+
+/**
+ * Whether an indicator has precomputed rank deltas at the given level.
+ *
+ * @since 2.50.13
+ * @param string $level     `province` or `county`.
+ * @param string $indicator Indicator key.
+ * @return bool
+ */
+function sa_rankings_has_rank_delta( $level, $indicator ) {
+	$data = sa_rankings_data();
+
+	return ! empty( $data['rank_delta'][ $level ][ $indicator ]['rows'] ) && is_array( $data['rank_delta'][ $level ][ $indicator ]['rows'] );
+}
+
+/**
+ * Compact HTML badge describing a rank shift (`▲ ۲`, `▼ ۲`, `= ۰`).
+ *
+ * @since 2.50.13
+ * @param array  $delta     Result from `sa_rankings_rank_delta()`.
+ * @param string $palette   `semantic` or `sequential`.
+ * @return string
+ */
+function sa_rankings_delta_badge_html( array $delta, $palette = 'sequential' ) {
+	$d = isset( $delta['delta'] ) ? (int) $delta['delta'] : 0;
+	$p = isset( $delta['prev'] ) ? (int) $delta['prev'] : 0;
+	$n = isset( $delta['now'] ) ? (int) $delta['now'] : 0;
+	$pl = isset( $delta['prev_label'] ) ? (string) $delta['prev_label'] : '۱۳۹۰';
+	if ( $d > 0 ) {
+		$cls   = ( 'semantic' === $palette ) ? 'sa-rank__delta sa-rank__delta--up' : 'sa-rank__delta sa-rank__delta--up-seq';
+		$text  = '▲ ' . sa_rankings_number( $d );
+		$title = sprintf( 'صعود %s پله نسبت به سرشماری %s (از رتبهٔ %s به %s)', sa_rankings_number( $d ), $pl, sa_rankings_number( $p ), sa_rankings_number( $n ) );
+	} elseif ( $d < 0 ) {
+		$cls   = ( 'semantic' === $palette ) ? 'sa-rank__delta sa-rank__delta--down' : 'sa-rank__delta sa-rank__delta--down-seq';
+		$text  = '▼ ' . sa_rankings_number( abs( $d ) );
+		$title = sprintf( 'نزول %s پله نسبت به سرشماری %s (از رتبهٔ %s به %s)', sa_rankings_number( abs( $d ) ), $pl, sa_rankings_number( $p ), sa_rankings_number( $n ) );
+	} else {
+		$cls   = 'sa-rank__delta sa-rank__delta--same';
+		$text  = '= ' . sa_rankings_number( 0 );
+		$title = sprintf( 'بدون تغییر رتبه نسبت به سرشماری %s (رتبهٔ %s)', $pl, sa_rankings_number( $n ) );
+	}
+
+	return '<span class="' . esc_attr( $cls ) . '" title="' . esc_attr( $title ) . '" aria-label="' . esc_attr( $title ) . '">' . esc_html( $text ) . '</span>';
+}
+
+/**
+ * SIS v1 composite index metadata (clusters, default weights, 90-day review date).
+ *
+ * @since 2.50.13
+ * @return array
+ */
+function sa_rankings_sis_meta() {
+	$data = sa_rankings_data();
+
+	return ( isset( $data['sis_meta'] ) && is_array( $data['sis_meta'] ) ) ? $data['sis_meta'] : array();
+}
+
+/**
+ * Interactive weight-slider sandbox for the SIS v1 composite indicator (SSR-safe).
+ *
+ * Without JavaScript, visitors read the default declared weights and the full SSR table
+ * below. With JavaScript (`assets/js/rankings.js`), dragging the sliders recomputes
+ * `sum(w_i * c_i) / sum(w_i)` strictly from the precomputed Python cluster scores and
+ * stores custom weights in the URL hash (`#w=...`) without altering canonical URLs.
+ *
+ * @since 2.50.13
+ * @param string $level    `province` or `county`.
+ * @param array  $full     Full ranked rows for `sis` at `$level`.
+ * @param string $province Optional active province slug filter.
+ * @param string $peer     Optional active peer-band filter.
+ * @return string
+ */
+function sa_rankings_sis_builder_html( $level, array $full, $province = '', $peer = '' ) {
+	$meta = sa_rankings_sis_meta();
+	if ( empty( $meta['clusters'] ) || ! is_array( $meta['clusters'] ) || ! $full ) {
+		return '';
+	}
+	$data     = sa_rankings_data();
+	$clusters = $meta['clusters'];
+	$cmap     = ( isset( $data['sis_clusters'][ $level ] ) && is_array( $data['sis_clusters'][ $level ] ) )
+		? $data['sis_clusters'][ $level ]
+		: array();
+	$c_keys   = array();
+	$defaults = array();
+	foreach ( $clusters as $cdef ) {
+		$c_keys[]   = (string) $cdef['key'];
+		$defaults[] = (int) $cdef['weight'];
+	}
+
+	$payload_rows = array();
+	foreach ( $full as $item ) {
+		$slug = (string) $item['slug'];
+		$p    = isset( $item['province'] ) ? (string) $item['province'] : '';
+		if ( '' !== $province && 'county' === $level && $p !== $province ) {
+			continue;
+		}
+		if ( '' !== $peer && 'county' === $level && sa_rankings_county_peer_band( $slug ) !== $peer ) {
+			continue;
+		}
+		$row_c = isset( $cmap[ $slug ] ) && is_array( $cmap[ $slug ] ) ? $cmap[ $slug ] : array();
+		$vec   = array();
+		foreach ( $c_keys as $ck ) {
+			$vec[] = isset( $row_c[ $ck ] ) ? round( (float) $row_c[ $ck ], 2 ) : null;
+		}
+		$payload_rows[] = array(
+			's' => $slug,
+			'n' => (string) $item['name'],
+			'p' => ( 'county' === $level ) ? sa_rankings_province_name( $p ) : '',
+			'u' => sa_rankings_entity_url( $slug, $level ),
+			'c' => $vec,
+		);
+	}
+	if ( ! $payload_rows ) {
+		return '';
+	}
+
+	$json_payload = array(
+		'level'    => $level,
+		'keys'     => $c_keys,
+		'defaults' => $defaults,
+		'rows'     => $payload_rows,
+	);
+	$encoded = function_exists( 'wp_json_encode' )
+		? (string) wp_json_encode( $json_payload )
+		: (string) json_encode( $json_payload ); // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode
+	$encoded = str_replace( '</', '<\/', $encoded );
+
+	$review_fa = isset( $meta['review_date_fa'] ) ? (string) $meta['review_date_fa'] : '۲۷ اسفند ۱۴۰۵';
+	$cov_note  = ( 'county' === $level )
+		? 'در سطح شهرستان ۵ خوشهٔ موجود (۹۰٪ وزن اسمی، ۱۲ شاخص رسمی ۱۳۹۵) بدون خوشهٔ گسترهٔ سرزمینی ترکیب و به ۱۰۰٪ بازتوزیع می‌شوند.'
+		: 'در سطح استان هر ۶ خوشه (۱۰۰٪ وزن اسمی، ۱۵ شاخص رسمی سرشماری ۱۳۹۵ بدون شمارش مضاعف) ترکیب می‌شوند.';
+
+	$out  = '<section class="sa-rank-sis" aria-labelledby="sa-rank-sis-title" data-sa-sis-builder="1">';
+	$out .= '<div class="sa-rank-sis__head">';
+	$out .= '<div><h3 id="sa-rank-sis-title" class="sa-rank-sis__title">تنظیم وزن خوشه‌های شاخص ترکیبی (SIS نسخهٔ ۱)</h3>';
+	$out .= '<p class="sa-rank-sis__sub">' . esc_html( $cov_note ) . ' با جابه‌جایی لغزنده‌ها، امتیاز و رتبهٔ ردیف‌های جدول صرفاً از روی امتیازهای ازپیش‌محاسبه‌شده در مرورگر شما بازمحاسبه می‌شود.</p></div>';
+	$out .= '<span class="sa-rank-sis__badge" data-sa-sis-status="default">وزن‌های رسمی پیش‌فرض</span>';
+	$out .= '</div>';
+
+	$out .= '<div class="sa-rank-sis__grid">';
+	foreach ( $clusters as $idx => $cdef ) {
+		$ck       = (string) $cdef['key'];
+		$w        = (int) $cdef['weight'];
+		$disabled = ( 'county' === $level && 'geography' === $ck );
+		$cid      = 'sa-sis-w-' . $ck;
+		$out     .= '<div class="sa-rank-sis__item' . ( $disabled ? ' is-disabled' : '' ) . '">';
+		$out     .= '<div class="sa-rank-sis__row">';
+		$out     .= '<label for="' . esc_attr( $cid ) . '">' . esc_html( (string) $cdef['label'] ) . '</label>';
+		$out     .= '<output for="' . esc_attr( $cid ) . '" data-sa-sis-out="' . esc_attr( (string) $idx ) . '">' . esc_html( $disabled ? 'موجود در استان' : sa_rankings_number( $w ) . '٪' ) . '</output>';
+		$out     .= '</div>';
+		$out     .= '<input id="' . esc_attr( $cid ) . '" type="range" min="0" max="50" step="5" value="' . esc_attr( (string) ( $disabled ? 0 : $w ) ) . '" data-sa-sis-range="' . esc_attr( (string) $idx ) . '" data-default="' . esc_attr( (string) ( $disabled ? 0 : $w ) ) . '"' . ( $disabled ? ' disabled="disabled"' : '' ) . '>';
+		$out     .= '<p class="sa-rank-sis__desc">' . esc_html( (string) $cdef['description'] ) . '</p>';
+		$out     .= '</div>';
+	}
+	$out .= '</div>';
+
+	$out .= '<div class="sa-rank-sis__actions">';
+	$out .= '<button type="button" class="sa-rank-sis__btn" data-sa-sis-reset>بازنشانی به وزن‌های رسمی</button>';
+	$out .= '<button type="button" class="sa-rank-sis__btn sa-rank-sis__btn--ghost" data-sa-sis-copy>کپی پیوند وزن‌ها</button>';
+	$out .= '<span class="sa-rank-sis__hint" data-sa-sis-hint aria-live="polite"></span>';
+	$out .= '</div>';
+	$out .= '<p class="sa-rank-sis__caveat">خوشه‌های گردشگری، طبیعت، کشاورزی و کیفیت زندگی تا زمان تأیید منابع رسمی وارد نسخهٔ ۱ نشده‌اند. موعد بازنگری ۹۰روزهٔ وزن‌ها: <strong>' . esc_html( $review_fa ) . '</strong>.</p>';
+	$out .= '<div class="sa-rank-sis__live" data-sa-sis-live hidden="hidden"></div>';
+	$out .= '<script type="application/json" class="sa-rank-sis__data">' . $encoded . '</script>';
+	$out .= '</section>';
+
+	return $out;
 }
 
 /**
@@ -982,7 +1238,7 @@ function sa_rankings_explore_html( array $args = array(), $base = '' ) {
 		return $label;
 	};
 
-	$featured_keys = array( 'lfs_unemployment', 'population_density', 'population', 'population_growth_1390_1395', 'graduate_unemployment_rate', 'area_km2' );
+	$featured_keys = array( 'lfs_unemployment', 'sis', 'population_density', 'population', 'population_growth_1390_1395', 'graduate_unemployment_rate', 'area_km2' );
 	$featured      = array();
 	foreach ( $featured_keys as $fk ) {
 		if ( isset( $visible[ $fk ] ) ) {
@@ -1458,14 +1714,18 @@ function sa_rankings_ranked( $level, $indicator, $args = array() ) {
 	}
 
 	$province = isset( $args['province'] ) ? trim( (string) $args['province'] ) : '';
+	$peer     = ( 'county' === $level && isset( $args['peer'] ) ) ? trim( (string) $args['peer'] ) : '';
 	$search   = isset( $args['search'] ) ? sa_rankings_search_key( $args['search'] ) : '';
-	if ( '' === $province && '' === $search ) {
+	if ( '' === $province && '' === $peer && '' === $search ) {
 		return $full;
 	}
 
 	$out = array();
 	foreach ( $full as $item ) {
 		if ( '' !== $province && ( 'county' !== $level || ! isset( $item['province'] ) || $province !== $item['province'] ) ) {
+			continue;
+		}
+		if ( '' !== $peer && sa_rankings_county_peer_band( (string) $item['slug'] ) !== $peer ) {
 			continue;
 		}
 		if ( '' !== $search && false === strpos( sa_rankings_search_key( $item['name'] ), $search ) ) {
@@ -1635,6 +1895,9 @@ function sa_rankings_plain( $key, $value ) {
 		case 'county_count_1395':
 			return sprintf( 'یعنی این محدوده در سرشماری ۱۳۹۵ شامل %s شهرستان رسمی بوده است.', sa_rankings_number( (int) round( (float) $value ) ) );
 		case 'population_share':
+			if ( (float) $value >= 99.9 ) {
+				return 'یعنی مجموع سهم همهٔ ۳۱ استان دقیقاً برابر ۱۰۰ درصد جمعیت کل کشور در سرشماری ۱۳۹۵ است.';
+			}
 			return sprintf( 'یعنی از هر ۱۰۰ نفر جمعیت ایران در سرشماری ۱۳۹۵، %s در این استان زندگی می‌کردند.', sa_rankings_people( $value ) );
 		case 'population_growth_1390_1395':
 			$rate_val = (float) $value;
@@ -1659,6 +1922,14 @@ function sa_rankings_plain( $key, $value ) {
 			return sprintf( 'یعنی از هر ۱۰۰ نفرِ فعال دارای تحصیلات عالی، %s بیکار هستند.', sa_rankings_people( $value ) );
 		case 'female_literacy_rate':
 			return sprintf( 'یعنی از هر ۱۰۰ زنِ ۱۵ ساله و بیشتر، %s سواد خواندن و نوشتن دارند.', sa_rankings_people( $value ) );
+		case 'sis':
+			$sis_raw = str_replace( '.', '٫', number_format( (float) $value, 1, '.', '' ) );
+			$sis_fa  = str_replace(
+				array( '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ),
+				array( '۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹' ),
+				$sis_raw
+			);
+			return sprintf( 'یعنی امتیاز ترکیبی این واحد از میانگین وزنی خوشه‌های رسمی سرشماری ۱۳۹۵ برابر %s از ۱۰۰ است.', $sis_fa );
 	}
 
 	return '';
@@ -2135,6 +2406,8 @@ function sa_rankings_request_args() {
 	$indicator = isset( $get['indicator'] ) ? sanitize_text_field( wp_unslash( $get['indicator'] ) ) : 'population';
 	$indicator = sa_rankings_indicator( $indicator ) ? $indicator : 'population';
 	$province  = isset( $get['province'] ) ? sanitize_text_field( wp_unslash( $get['province'] ) ) : '';
+	$peer      = isset( $get['peer'] ) ? sanitize_text_field( wp_unslash( $get['peer'] ) ) : '';
+	$peer      = in_array( $peer, array( 'small', 'medium', 'large' ), true ) ? $peer : '';
 	$search    = isset( $get['q'] ) ? sanitize_text_field( wp_unslash( $get['q'] ) ) : '';
 	$direction = isset( $get['dir'] ) ? sanitize_text_field( wp_unslash( $get['dir'] ) ) : '';
 	// v2.50.4: an indicator may declare its own default direction (unemployment ranks from
@@ -2181,6 +2454,7 @@ function sa_rankings_request_args() {
 		'level'     => ( 'province' === $level ) ? 'province' : 'county',
 		'indicator' => sa_rankings_indicator( $indicator ) ? $indicator : 'population',
 		'province'  => sa_rankings_row( 'province', $province ) ? $province : '',
+		'peer'      => ( 'province' === $level ) ? '' : $peer,
 		'search'    => $search,
 		'direction' => ( 'asc' === $direction ) ? 'asc' : 'desc',
 		'page'      => max( 1, $page ),
@@ -2262,7 +2536,7 @@ function sa_rankings_source_html( $indicator = '' ) {
 	$out  = '<p class="sa-rank__source">' . esc_html( $text );
 	if ( ! empty( $meta['repository'] ) ) {
 		$rel  = function_exists( 'sa_source_rel' ) ? sa_source_rel( $meta['repository'] ) : 'nofollow noopener external';
-		$out .= ' پروندهٔ داده: <a href="' . esc_url( $meta['repository'] ) . '" rel="' . esc_attr( $rel ) . '" target="_blank" dir="ltr">jalilian/iran2016census</a> (GPL-3.0).';
+		$out .= ' پروندهٔ داده: <a href="' . esc_url( $meta['repository'] ) . '" rel="' . esc_attr( $rel ) . '" target="_blank" dir="ltr"><code class="sa-rank-code" dir="ltr">jalilian/iran2016census</code></a> (<code class="sa-rank-code" dir="ltr">GPL-3.0</code>).';
 	}
 
 	return $out . sa_rankings_source_method_suffix() . '</p>';
@@ -2408,11 +2682,19 @@ function sa_rankings_detail_html( $level, $slug, array $row, $open = false, $pla
 		$out .= '<dd class="sa-rank__dl-rank">' . $ordinal . '</dd>';
 		$out .= '<dd class="sa-rank__dl-prov">';
 		$row_score = sa_rankings_score( $level, $slug, $key );
+		$row_delta = sa_rankings_rank_delta( $level, $slug, $key );
 		if ( 'county' === $level ) {
 			$in_province = sa_rankings_province_rank( $slug, $key, $ind_dir );
 			if ( $in_province ) {
 				$out .= esc_html( 'رتبهٔ ' . sa_rankings_number( $in_province['rank'] ) . ' از ' . sa_rankings_number( $in_province['total'] ) . ' در استان' );
 			}
+			$peer_info = sa_rankings_peer_rank( $slug, $key );
+			if ( $peer_info ) {
+				$out .= ' <span class="sa-rank__peer-tag">' . esc_html( sprintf( 'هم‌گروه (%s): %s از %s', $peer_info['label'], sa_rankings_number( $peer_info['rank'] ), sa_rankings_number( $peer_info['total'] ) ) ) . '</span>';
+			}
+		}
+		if ( is_array( $row_delta ) ) {
+			$out .= ' ' . sa_rankings_delta_badge_html( $row_delta, sa_rankings_indicator_palette( $key ) );
 		}
 		if ( is_array( $row_score ) ) {
 			$out .= sa_rankings_score_badge_html( $row_score, sa_rankings_indicator_palette( $key ), true );
@@ -2864,6 +3146,7 @@ function sa_rankings_table_html( $args = array() ) {
 			'level'     => 'county',
 			'indicator' => 'population',
 			'province'  => '',
+			'peer'      => '',
 			'search'    => '',
 			'direction' => 'desc',
 			'page'      => 1,
@@ -2887,6 +3170,7 @@ function sa_rankings_table_html( $args = array() ) {
 	$indicator = sa_rankings_indicator( $args['indicator'] ) ? $args['indicator'] : 'population';
 	$direction = ( 'asc' === $args['direction'] ) ? 'asc' : 'desc';
 	$province  = ( 'county' === $level && sa_rankings_row( 'province', $args['province'] ) ) ? (string) $args['province'] : '';
+	$peer      = ( 'county' === $level && in_array( (string) $args['peer'], array( 'small', 'medium', 'large' ), true ) ) ? (string) $args['peer'] : '';
 	$search    = trim( (string) $args['search'] );
 	$highlight = sa_rankings_clean_slug( $args['highlight'] );
 	$typed     = trim( (string) $args['query'] );
@@ -2898,7 +3182,7 @@ function sa_rankings_table_html( $args = array() ) {
 	}
 
 	$def   = sa_rankings_indicator( $indicator );
-	$list  = sa_rankings_ranked( $level, $indicator, array( 'province' => $province, 'search' => $search, 'direction' => $direction ) );
+	$list  = sa_rankings_ranked( $level, $indicator, array( 'province' => $province, 'peer' => $peer, 'search' => $search, 'direction' => $direction ) );
 	$full  = sa_rankings_full_ranking( $level, $indicator, $direction );
 	$total = count( $list );
 	$pages = max( 1, (int) ceil( $total / $per_page ) );
@@ -2919,6 +3203,7 @@ function sa_rankings_table_html( $args = array() ) {
 		'level'     => $level,
 		'indicator' => ( 'population' === $indicator ) ? '' : $indicator,
 		'province'  => $province,
+		'peer'      => $peer,
 		'q'         => $search,
 		'dir'       => ( 'asc' === $direction ) ? 'asc' : '',
 		'county'    => $highlight,
@@ -3006,6 +3291,18 @@ function sa_rankings_table_html( $args = array() ) {
 				$out .= '<option value="' . esc_attr( $province_slug ) . '"' . ( $province === $province_slug ? ' selected="selected"' : '' ) . '>' . esc_html( $province_row['name'] ) . '</option>';
 			}
 			$out .= '</select></div>';
+
+			$peer_bands = sa_rankings_peer_bands();
+			if ( $peer_bands ) {
+				$out .= '<div class="sa-rank__field"><label for="sa-rank-peer">گروه همتا</label><select id="sa-rank-peer" name="peer" data-sa-auto-submit>';
+				$out .= '<option value="">همهٔ گروه‌های جمعیتی</option>';
+				foreach ( $peer_bands as $bkey => $bdef ) {
+					$blabel = isset( $bdef['label'] ) ? (string) $bdef['label'] : (string) $bkey;
+					$bcount = isset( $bdef['count'] ) ? (int) $bdef['count'] : 0;
+					$out   .= '<option value="' . esc_attr( (string) $bkey ) . '"' . ( $peer === (string) $bkey ? ' selected="selected"' : '' ) . '>' . esc_html( sprintf( '%s (%s)', $blabel, sa_rankings_number( $bcount ) ) ) . '</option>';
+				}
+				$out .= '</select></div>';
+			}
 		}
 
 		$out .= '<div class="sa-rank__field"><label for="sa-rank-dir">مرتب‌سازی</label><select id="sa-rank-dir" name="dir" data-sa-auto-submit>';
@@ -3056,6 +3353,10 @@ function sa_rankings_table_html( $args = array() ) {
 		return $out . '</div>';
 	}
 
+	if ( 'sis' === $indicator && ! empty( $args['controls'] ) && '' === $search && $full ) {
+		$out .= sa_rankings_sis_builder_html( $level, $full, $province, $peer );
+	}
+
 	if ( 'province' === $level && ! empty( $args['controls'] ) && 'lfs_unemployment' !== $indicator && '' === $search && $full ) {
 		$out .= sa_rankings_province_map_html( $indicator, $direction, array( 'highlight' => $highlight ) );
 	}
@@ -3083,6 +3384,7 @@ function sa_rankings_table_html( $args = array() ) {
 		$max = max( $max, (float) $item['value'] );
 	}
 	$has_scores  = ( $full && null !== sa_rankings_score( $level, (string) $full[0]['slug'], $indicator ) );
+	$has_delta   = ( $full && sa_rankings_has_rank_delta( $level, $indicator ) );
 	$palette     = sa_rankings_indicator_palette( $indicator );
 	$natural_dir = sa_rankings_indicator_direction( $indicator );
 
@@ -3093,6 +3395,9 @@ function sa_rankings_table_html( $args = array() ) {
 	}
 	if ( '' !== $province ) {
 		$out .= '<th scope="col" class="sa-rank__col-rank">رتبه در استان</th>';
+	}
+	if ( '' !== $peer && 'county' === $level ) {
+		$out .= '<th scope="col" class="sa-rank__col-rank">رتبه در هم‌گروه</th>';
 	}
 	// v2.50.3: the unit stays in the header, but the header cell now wraps (rankings.css), so a
 	// long unit («نفر به ازای هر ۱۰۰ نفر در سن کار») no longer widens the column.
@@ -3110,6 +3415,9 @@ function sa_rankings_table_html( $args = array() ) {
 	}
 	if ( $has_scores ) {
 		$out .= '<th scope="col" class="sa-rank__col-score">امتیاز (از ۱۰۰)</th>';
+	}
+	if ( $has_delta ) {
+		$out .= '<th scope="col" class="sa-rank__col-delta">تغییر (۹۰←۹۵)</th>';
 	}
 	$out .= '<th scope="col" class="sa-rank__col-bar"><span class="screen-reader-text">مقایسه با بیشترین مقدار</span></th>';
 	$out .= '</tr></thead><tbody>';
@@ -3148,9 +3456,17 @@ function sa_rankings_table_html( $args = array() ) {
 			$in_province = sa_rankings_province_rank( $item['slug'], $indicator, $direction );
 			$out        .= '<td class="sa-rank__col-rank" data-label="رتبه در استان">' . esc_html( $in_province ? sa_rankings_number( $in_province['rank'] ) : '—' ) . '</td>';
 		}
+		if ( '' !== $peer && 'county' === $level ) {
+			$in_peer = sa_rankings_peer_rank( (string) $item['slug'], $indicator );
+			$out    .= '<td class="sa-rank__col-rank" data-label="رتبه در هم‌گروه">' . esc_html( $in_peer ? sa_rankings_number( $in_peer['rank'] ) : '—' ) . '</td>';
+		}
 		$out .= '<td class="sa-rank__col-value" data-label="' . esc_attr( $def['label'] ) . '">' . esc_html( sa_rankings_value_label( $indicator, $item['value'] ) ) . '</td>';
 		if ( $has_scores ) {
 			$out .= '<td class="sa-rank__col-score" data-label="امتیاز">' . ( is_array( $item_score ) ? sa_rankings_score_badge_html( $item_score, $palette ) : '—' ) . '</td>';
+		}
+		if ( $has_delta ) {
+			$item_delta = sa_rankings_rank_delta( $level, (string) $item['slug'], $indicator );
+			$out       .= '<td class="sa-rank__col-delta" data-label="تغییر (۹۰←۹۵)">' . ( is_array( $item_delta ) ? sa_rankings_delta_badge_html( $item_delta, $palette ) : '—' ) . '</td>';
 		}
 		$out .= '<td class="sa-rank__col-bar" aria-hidden="true"><span class="' . esc_attr( $bar_class ) . '"><i style="width:' . esc_attr( $width ) . '%"></i></span></td>';
 		$out .= '</tr>';
@@ -3785,7 +4101,7 @@ function sa_rankings_methodology_html( array $args = array() ) {
 		$out        .= '<ul class="sa-rank-method__rules">';
 		$out        .= '<li><strong>روش تساوی:</strong> مقدارهای برابر رتبهٔ یکسان می‌گیرند و رتبهٔ بعدی به اندازهٔ تعداد برابرها پرش می‌کند (روش <span dir="ltr">min</span>). فیلتر استان یا جست‌وجو رتبهٔ ملی را تغییر نمی‌دهد.</li>';
 		$out        .= '<li><strong>دادهٔ ناکافی و صفر:</strong> مقدار صفر واقعی با «دادهٔ ناکافی» یکی نیست. ۵۴ شهرستانی که پس از سرشماری ۱۳۹۵ ایجاد شده‌اند برای شاخص‌های ۱۳۹۵ بدون داده ثبت می‌شوند و جریمه نمی‌گیرند.</li>';
-		$out        .= '<li><strong>پالت رنگ و اطمینان:</strong> شاخص‌های توصیفی با طیف ترتیبی آبی و شاخص‌های هنجاری با طیف معنایی سبز تا قرمز نمایش داده می‌شوند. همهٔ ۲۴ شاخص فعلی درجهٔ اطمینان <strong>A</strong> (دادهٔ رسمی مستقیم) دارند.</li>';
+		$out        .= '<li><strong>پالت رنگ و اطمینان:</strong> شاخص‌های توصیفی با طیف ترتیبی آبی و شاخص‌های هنجاری با طیف معنایی سبز تا قرمز نمایش داده می‌شوند. همهٔ شاخص‌های پایه درجهٔ اطمینان <strong>A</strong> (دادهٔ رسمی مستقیم) و شاخص ترکیبی <code class="sa-rank-code" dir="ltr">SIS v1</code> درجهٔ <strong>B</strong> (ترکیبی معتبر) دارند.</li>';
 		$out        .= '</ul>';
 		$out        .= '<div class="sa-rank-method__summary-foot">';
 		$out        .= '<span class="sa-rank-method__rev">آخرین بازنگری روش‌شناسی و داده: ۲۷ آذر ۱۴۰۵</span>';
@@ -3871,7 +4187,7 @@ function sa_rankings_methodology_page_html() {
 	$meta        = sa_rankings_meta();
 	$lfs_period  = ! empty( $meta['lfs_period'] ) ? (string) $meta['lfs_period'] : 'تابستان ۱۴۰۴';
 	$rank_url    = sa_rankings_page_url();
-	$version     = defined( 'SA_CHILD_VERSION' ) ? (string) SA_CHILD_VERSION : '2.50.12';
+	$version     = defined( 'SA_CHILD_VERSION' ) ? (string) SA_CHILD_VERSION : '2.50.13';
 	$updated_iso = substr( (string) SA_RANKINGS_DATA_UPDATED, 0, 10 );
 
 	$out  = '<div class="sa-rank-page sa-rank-page--method" dir="rtl">';
@@ -3896,6 +4212,7 @@ function sa_rankings_methodology_page_html() {
 	$out .= '<li><a href="#method-coverage">پوشش، دادهٔ ناکافی و هم‌ترازی مرزها</a></li>';
 	$out .= '<li><a href="#method-confidence">درجه‌های اطمینان داده</a></li>';
 	$out .= '<li><a href="#method-sources">منابع و پروانه‌ها</a></li>';
+	$out .= '<li><a href="#method-evolution">شاخص ترکیبی SIS، هم‌گروه‌ها و تغییر رتبه</a></li>';
 	$out .= '<li><a href="#method-faq">پرسش‌های متداول</a></li>';
 	$out .= '<li><a href="#sa-rank-method">تعریف همهٔ شاخص‌ها</a></li>';
 	$out .= '</ul></nav>';
@@ -3958,22 +4275,44 @@ function sa_rankings_methodology_page_html() {
 	$out .= '<section id="method-confidence" class="sa-rank sa-rank-method__sec">';
 	$out .= '<h2>۵. درجه‌های اطمینان داده</h2>';
 	$out .= '<div class="sa-rank-method__conf-grid">';
-	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--a"><strong>درجهٔ A — رسمی مستقیم</strong><p>استخراج‌شده یا محاسبه‌شدهٔ مستقیم از جداول و چکیدهٔ نتایج رسمی مرکز آمار ایران یا نهاد مرجع ملی با تطبیق عددی کامل. همهٔ شاخص‌های فعلی در این رده قرار دارند.</p></div>';
-	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--b"><strong>درجهٔ B — ترکیبی معتبر</strong><p>حاصل تطبیق دو منبع معتبر رسمی یا هم‌ترازی مکانی/نام‌گذاری مستند با حاشیهٔ خطای ناچیز و مشخص.</p></div>';
+	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--a"><strong>درجهٔ A — رسمی مستقیم</strong><p>استخراج‌شده یا محاسبه‌شدهٔ مستقیم از جداول و چکیدهٔ نتایج رسمی مرکز آمار ایران یا نهاد مرجع ملی با تطبیق عددی کامل. همهٔ ۲۴ شاخص پایه در این رده قرار دارند.</p></div>';
+	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--b"><strong>درجهٔ B — ترکیبی معتبر</strong><p>حاصل ترکیب شاخص‌های رسمی معتبر با وزن‌های اعلام‌شده و فرمول شفاف (مانند شاخص ترکیبی <code class="sa-rank-code" dir="ltr">SIS v1</code>) یا هم‌ترازی مستند دو منبع معتبر.</p></div>';
 	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--c"><strong>درجهٔ C — برآوردی (≈ تقریبی)</strong><p>دادهٔ تقریبی یا دارای پوشش محدود؛ در رابط کاربری همواره با برچسب آشکار «≈ تقریبی» کنار مقدار و امتیاز نمایش داده می‌شود.</p></div>';
 	$out .= '</div></section>';
 
 	$out .= '<section id="method-sources" class="sa-rank sa-rank-method__sec">';
 	$out .= '<h2>۶. منابع، پروانه‌ها و بازتولیدپذیری</h2>';
 	$out .= '<ul class="sa-rank-method__list">';
-	$out .= '<li><strong>سرشماری عمومی نفوس و مسکن ۱۳۹۰ و ۱۳۹۵:</strong> مرکز آمار ایران (نتایج تفصیلی، جدول‌های ۱ و ۵؛ کل کشور ۱۳۹۰: ۷۵٬۱۴۹٬۶۶۹ نفر، ۱۳۹۵: ۷۹٬۹۲۶٬۲۷۰ نفر). دسترسی و بازتولید از طریق مخزن باز <a href="https://github.com/jalilian/iran2016census" rel="nofollow noopener external" target="_blank" dir="ltr">jalilian/iran2016census</a> با پروانهٔ <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="nofollow noopener external" target="_blank" dir="ltr">GPL-3.0</a>.</li>';
+	$out .= '<li><strong>سرشماری عمومی نفوس و مسکن ۱۳۹۰ و ۱۳۹۵:</strong> مرکز آمار ایران (نتایج تفصیلی، جدول‌های ۱ و ۵؛ کل کشور ۱۳۹۰: ۷۵٬۱۴۹٬۶۶۹ نفر، ۱۳۹۵: ۷۹٬۹۲۶٬۲۷۰ نفر). دسترسی و بازتولید از طریق مخزن باز <a href="https://github.com/jalilian/iran2016census" rel="nofollow noopener external" target="_blank" dir="ltr"><code class="sa-rank-code" dir="ltr">jalilian/iran2016census</code></a> با پروانهٔ <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="nofollow noopener external" target="_blank" dir="ltr"><code class="sa-rank-code" dir="ltr">GPL-3.0</code></a>.</li>';
 	$out .= '<li><strong>طرح آمارگیری نیروی کار (' . esc_html( $lfs_period ) . '):</strong> مرکز آمار ایران — چکیدهٔ نتایج نرخ بیکاری ۳۱ استان (منتشرشده ۱۴۰۴/۰۷/۱۶؛ رقم کشوری ۷٫۴٪ با فاصلهٔ اطمینان ۷٫۰ تا ۷٫۷٪).</li>';
-	$out .= '<li><strong>مرزهای نقشهٔ استان‌ها:</strong> © مشارکت‌کنندگان OpenStreetMap با پروانهٔ <span dir="ltr">ODbL</span>.</li>';
-	$out .= '<li><strong>خروجی آزاد CSV:</strong> هر شاخص و هر سطح (استان یا شهرستان) دکمهٔ مستقیم «دانلود CSV» با کدگذاری UTF-8 (همراه با BOM برای نمایش درست فارسی در اکسل) دارد و هیچ عددی به‌صورت دستی درون صفحه وارد نشده است.</li>';
+	$out .= '<li><strong>مرزهای نقشهٔ استان‌ها:</strong> © مشارکت‌کنندگان OpenStreetMap با پروانهٔ <code class="sa-rank-code" dir="ltr">ODbL</code>.</li>';
+	$out .= '<li><strong>خروجی آزاد CSV:</strong> هر شاخص و هر سطح (استان یا شهرستان) دکمهٔ مستقیم «دانلود CSV» با کدگذاری <code class="sa-rank-code" dir="ltr">UTF-8</code> (همراه با BOM برای نمایش درست فارسی در اکسل) دارد و هیچ عددی به‌صورت دستی درون صفحه وارد نشده است.</li>';
 	$out .= '</ul></section>';
 
+	$sis_meta  = sa_rankings_sis_meta();
+	$review_fa = isset( $sis_meta['review_date_fa'] ) ? (string) $sis_meta['review_date_fa'] : '۲۷ اسفند ۱۴۰۵';
+	$out      .= '<section id="method-evolution" class="sa-rank sa-rank-method__sec">';
+	$out      .= '<h2>۷. شاخص ترکیبی سرزمین (<code class="sa-rank-code" dir="ltr">SIS v1</code>)، گروه‌های همتا و تغییر رتبه</h2>';
+	$out      .= '<p>برای سنجش هم‌زمان چند بُعد رسمی، شاخص ترکیبی سرزمین با فرمول <code class="sa-rank-code" dir="ltr">SIS = Σ(wᵢ · cᵢ) / Σwᵢ</code> روی خوشه‌های موجود محاسبه می‌شود. شرط انتشار، پوشش وزنی دست‌کم <strong>۶۰٪</strong> و وجود حداقل <strong>۵ شاخص</strong> است؛ در غیر این صورت «دادهٔ ناکافی» ثبت می‌شود. امتیاز هر خوشه (<code class="sa-rank-code" dir="ltr">cᵢ</code>) میانگین سادهٔ امتیازهای ۰ تا ۱۰۰ شاخص‌های همان خوشه است تا هیچ شاخصی دو بار شمارش نشود.</p>';
+	$out      .= '<div class="sa-rank-method__table-wrap"><table class="sa-rank-method__table">';
+	$out      .= '<thead><tr><th>خوشه</th><th>وزن رسمی</th><th>شاخص‌های رسمی سرشماری ۱۳۹۵</th><th>پوشش</th></tr></thead><tbody>';
+	$out      .= '<tr><td>بازار کار و اشتغال</td><td>۲۰٪</td><td>نرخ بیکاری کل (کمتر بهتر)، بیکاری تحصیلات عالی (کمتر بهتر)، نرخ مشارکت</td><td>استان و شهرستان</td></tr>';
+	$out      .= '<tr><td>سواد و آموزش</td><td>۲۰٪</td><td>نرخ باسوادی کل، سهم تحصیلات عالی</td><td>استان و شهرستان</td></tr>';
+	$out      .= '<tr><td>ساختار سنی و سن کار</td><td>۲۰٪</td><td>سهم جمعیت در سن کار (۱۵–۶۴)، بار تکفل (کمتر بهتر)</td><td>استان و شهرستان</td></tr>';
+	$out      .= '<tr><td>مشارکت و فرصت زنان</td><td>۱۵٪</td><td>مشارکت زنان، بیکاری زنان (کمتر بهتر)، باسوادی زنان</td><td>استان و شهرستان</td></tr>';
+	$out      .= '<tr><td>مقیاس و شهرنشینی</td><td>۱۵٪</td><td>جمعیت (لگاریتمی)، سهم شهرنشینی</td><td>استان و شهرستان</td></tr>';
+	$out      .= '<tr><td>گسترهٔ سرزمینی</td><td>۱۰٪</td><td>مساحت (لگاریتمی)، تعداد شهرستان ۱۳۹۵، تراکم (لگاریتمی)</td><td>استان (در شهرستان وزن ۵ خوشهٔ دیگر از ۹۰٪ بازتوزیع می‌شود)</td></tr>';
+	$out      .= '</tbody></table></div>';
+	$out      .= '<ul class="sa-rank-method__list">';
+	$out      .= '<li><strong>خوشه‌های موکول به موج‌های آتی:</strong> خوشه‌های گردشگری و میزبانی، طبیعت و محیط‌زیست، کشاورزی و منابع، و کیفیت زندگی و زیرساخت به دلیل نبود مجموعه‌دادهٔ رسمی تأییدشده در مخزن فعلی وارد نسخهٔ ۱ نشده‌اند. همچنین جدول مقایسهٔ جهانی شهرها تا زمان تأیید منبع رسمی بین‌المللی منتشر نمی‌شود.</li>';
+	$out      .= '<li><strong>اسلایدر وزن دلخواه:</strong> در صفحهٔ شاخص ترکیبی می‌توانید وزن هر خوشه را بین ۰ تا ۵۰ جابه‌جا کنید و نتیجه را صرفاً در مرورگر خود (با پیوند هشتگ بدون تغییر نشانی اصلی) بازمحاسبه کنید. در سطح شهرستان، شهرستان‌های کوچک صنعتی/جزیره‌ای به‌خاطر جمعیت کارگری بالا در خوشهٔ سن کار و اشتغال امتیاز بالایی می‌گیرند؛ استفاده از فیلتر «گروه همتا» مقایسهٔ عادلانه‌تری میان شهرهای هم‌اندازه می‌سازد.</li>';
+	$out      .= '<li><strong>گروه‌های همتای جمعیتی (۴۲۹ شهرستان):</strong> برای مقایسهٔ عادلانه، هر شهرستان علاوه بر رتبهٔ ملی و استانی در یکی از سه گروه جمعیتی رتبه‌بندی می‌شود: <strong>زیر ۵۰ هزار نفر</strong> (۱۱۳ شهرستان)، <strong>۵۰ تا ۲۰۰ هزار نفر</strong> (۲۲۸ شهرستان) و <strong>بیش از ۲۰۰ هزار نفر</strong> (۸۸ شهرستان).</li>';
+	$out      .= '<li><strong>تغییر رتبه نسبت به دورهٔ پیشین (<span dir="ltr">Δ</span>):</strong> برای شاخص‌های استانیِ دارای پایهٔ رسمی و هم‌روشِ سرشماری ۱۳۹۰ (جمعیت کل، تراکم جمعیت و سهم جمعیت؛ با جمع کشوری ۷۵٬۱۴۹٬۶۶۹ نفر و هم‌ترازی مرز طبس)، جابه‌جایی رتبه نسبت به ۱۳۹۰ با نشان‌های <strong>▲ صعود</strong>، <strong>▼ نزول</strong> و <strong>= ثابت</strong> نمایش داده می‌شود. شاخص‌های نیروی کار با سرشماری مقایسه نمی‌شوند زیرا روش‌شناسی متفاوتی دارند.</li>';
+	$out      .= '<li><strong>برنامهٔ بازنگری ۹۰روزه و پایش سلامت:</strong> وزن‌های <code class="sa-rank-code" dir="ltr">SIS v1</code> پس از پایلوت ۱۸ دسامبر ۲۰۲۶، در موعد <strong>' . esc_html( $review_fa ) . '</strong> (<code class="sa-rank-code" dir="ltr">2027-03-18</code>) بازنگری عمومی می‌شوند. همچنین پایش خودکار پوشش شاخص‌ها، ۵۴ شهرستان جدید، تراز جمع کل و بودجهٔ حجم فایل‌ها در هر انتشار اجرا می‌شود.</li>';
+	$out      .= '</ul></section>';
+
 	$out .= '<section id="method-faq" class="sa-rank sa-rank-method__sec">';
-	$out .= '<h2>۷. پرسش‌های متداول</h2>';
+	$out .= '<h2>۸. پرسش‌های متداول</h2>';
 	$faqs = array(
 		array(
 			'چرا برای برخی شهرستان‌ها در جدول سرشماری ۱۳۹۵ عددی ثبت نشده است؟',
@@ -4268,7 +4607,7 @@ add_action( 'wp_enqueue_scripts', 'sa_rankings_assets', 27 );
  */
 function sa_rankings_is_filtered_request() {
 	$get = ( isset( $_GET ) && is_array( $_GET ) ) ? $_GET : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	foreach ( array( 'lfs', 'sa_lfs_csv', 'sa_rank_csv', 'ranking_preview', 'level', 'indicator', 'province', 'q', 'dir', 'rank_page', 'county', 'c1', 'c2', 'c3', 'cdir' ) as $param ) {
+	foreach ( array( 'lfs', 'sa_lfs_csv', 'sa_rank_csv', 'ranking_preview', 'level', 'indicator', 'province', 'peer', 'q', 'dir', 'rank_page', 'county', 'c1', 'c2', 'c3', 'cdir' ) as $param ) {
 		if ( ! isset( $get[ $param ] ) ) {
 			continue;
 		}
@@ -4279,7 +4618,7 @@ function sa_rankings_is_filtered_request() {
 	}
 
 	$request = sa_rankings_request_args();
-	$default = array( 'level' => 'county', 'indicator' => 'population', 'province' => '', 'search' => '', 'direction' => 'desc', 'page' => 1, 'highlight' => '', 'query' => '', 'matches' => array(), 'auto_page' => true, 'compare' => array(), 'compare_query' => array( '', '', '' ), 'compare_dir' => 'auto' );
+	$default = array( 'level' => 'county', 'indicator' => 'population', 'province' => '', 'peer' => '', 'search' => '', 'direction' => 'desc', 'page' => 1, 'highlight' => '', 'query' => '', 'matches' => array(), 'auto_page' => true, 'compare' => array(), 'compare_query' => array( '', '', '' ), 'compare_dir' => 'auto' );
 
 	return $request !== $default;
 }
@@ -4354,7 +4693,7 @@ function sa_rankings_dataset_schema() {
 		$based_on[] = (string) $meta['lfs_source_url'];
 	}
 
-	$version      = defined( 'SA_CHILD_VERSION' ) ? (string) SA_CHILD_VERSION : '2.50.12';
+	$version      = defined( 'SA_CHILD_VERSION' ) ? (string) SA_CHILD_VERSION : '2.50.13';
 	$updated_date = substr( (string) SA_RANKINGS_DATA_UPDATED, 0, 10 );
 	$method_url   = sa_rankings_methodology_url();
 	$census_label = ! empty( $meta['census_label'] ) ? (string) $meta['census_label'] : 'سرشماری ۱۳۹۵';
@@ -4365,7 +4704,7 @@ function sa_rankings_dataset_schema() {
 		'@type'               => 'Dataset',
 		'identifier'          => $url . '#dataset',
 		'name'                => 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران',
-		'description'         => 'مجموعه‌دادهٔ رسمی ۳۱ استان و ۴۲۹ شهرستان ایران شامل ۲۴ شاخص: ۱۴ شاخص سرشماری ۱۳۹۵ (جمعیت، ساختار سنی، فعالیت اقتصادی و سواد)، ۹ شاخص تکمیلی و محاسبه‌شده (مساحت، تراکم، سهم جمعیت، رشد سالانه ۱۳۹۰–۱۳۹۵ با هم‌ترازی مرز طبس، تعداد شهرستان ۱۳۹۵، جمعیت در سن کار، شاخص سالمندی، بیکاری تحصیلات عالی و باسوادی زنان) و نرخ بیکاری ۳۱ استان از طرح آمارگیری نیروی کار تابستان ۱۴۰۴ مرکز آمار ایران.',
+		'description'         => 'مجموعه‌دادهٔ رسمی ۳۱ استان و ۴۲۹ شهرستان ایران شامل ۲۵ شاخص: ۱۴ شاخص سرشماری ۱۳۹۵ (جمعیت، ساختار سنی، فعالیت اقتصادی و سواد)، ۹ شاخص تکمیلی و محاسبه‌شده (مساحت، تراکم، سهم جمعیت، رشد سالانه ۱۳۹۰–۱۳۹۵ با هم‌ترازی مرز طبس، تعداد شهرستان ۱۳۹۵، جمعیت در سن کار، شاخص سالمندی، بیکاری تحصیلات عالی و باسوادی زنان)، شاخص ترکیبی سرزمین (SIS نسخهٔ ۱ با ۶ خوشه و وزن‌های اعلام‌شده) همراه با گروه‌های همتای جمعیتی و تغییر رتبه ۱۳۹۰ تا ۱۳۹۵، و نرخ بیکاری ۳۱ استان از طرح آمارگیری نیروی کار تابستان ۱۴۰۴ مرکز آمار ایران.',
 		'url'                 => $url,
 		'version'             => $version,
 		'dateModified'        => $updated_date,
@@ -4375,6 +4714,7 @@ function sa_rankings_dataset_schema() {
 			'رتبه‌بندی استان‌های ایران',
 			'رتبه‌بندی شهرستان‌های ایران',
 			'مقایسهٔ شهرهای ایران',
+			'شاخص ترکیبی سرزمین',
 			'سرشماری ۱۳۹۵',
 			'نرخ بیکاری استان‌ها',
 			'تراکم جمعیت ایران',
@@ -4496,6 +4836,23 @@ function sa_rankings_sitemap_lastmod( $entry, $post, $post_type ) {
 		return $entry;
 	}
 	$cur_ts = ( ! empty( $entry['lastmod'] ) ) ? strtotime( (string) $entry['lastmod'] ) : false;
+	// v2.50.13: WordPress `wp_publish_post()` on a draft with zero `post_modified_gmt` can leave
+	// the local timezone wall-clock stamped as `+00:00` in the sitemap. Recompute UTC when the
+	// GMT column is zero/empty, falling back to `SA_RANKINGS_DATA_UPDATED`.
+	$gmt_missing = isset( $post->post_modified_gmt ) && ( '' === (string) $post->post_modified_gmt || '0000-00-00 00:00:00' === (string) $post->post_modified_gmt );
+	if ( $gmt_missing ) {
+		$resolved_gmt = '';
+		if ( ! empty( $post->post_modified ) && '0000-00-00 00:00:00' !== (string) $post->post_modified && function_exists( 'get_gmt_from_date' ) ) {
+			$resolved_gmt = (string) get_gmt_from_date( (string) $post->post_modified, 'c' );
+		}
+		$resolved_ts = ( '' !== $resolved_gmt ) ? strtotime( $resolved_gmt ) : false;
+		if ( $resolved_ts && $resolved_ts > $data_ts ) {
+			$entry['lastmod'] = gmdate( 'Y-m-d\TH:i:s+00:00', $resolved_ts );
+		} else {
+			$entry['lastmod'] = (string) SA_RANKINGS_DATA_UPDATED;
+		}
+		return $entry;
+	}
 	if ( ! $cur_ts || $data_ts > $cur_ts ) {
 		$entry['lastmod'] = (string) SA_RANKINGS_DATA_UPDATED;
 	}
