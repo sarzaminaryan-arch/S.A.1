@@ -1,3 +1,16 @@
+## ۲۰۲۶-۱۲-۱۸ | فاز `3` ⏳ آمادهٔ نصب (`sa-gp-child 2.50.9` — پایلوت تراکم جمعیت ۳۱ استان) · پیشرفت: **۳/۸ بسته، فاز ۴ام (`3`) آمادهٔ نصب**
+
+- **تأیید `main` پیشین:** PR #490 (فاز `1`) در `6e23541` ادغام و `Build gates` push **`50270963787`** سبز شد.
+- **کشف و رفع `[BUG-20261218-01]`:** مجموع مساحت ۳۱ استان در `data/region-facts.php` برابر `1,638,053` کم² بود (`+9,282` خطا؛ تهران `18,814` شامل البرز). هر ۷ استان (تهران `13,692`، البرز `5,122`، یزد `73,477`، مرکزی `29,127`، خراسان رضوی `118,851`، ایلام `20,133`، چهارمحال و بختیاری `16,328`) با جدول رسمی مرکز آمار (`1,628,771` کم²) هم‌تراز، `masters.json` بازسازی و ثابت `NATIONAL_AREA_KM2_1395` در CI قفل شد.
+- **تکمیل فنی فاز `3` (`DEC-20261218-03`):**
+  - `irangeo/specs/population_density.yaml` + `irangeo/raw/population_density_1395_province.csv` + `irangeo/data/out/population_density_province.{json,csv}` (`log_minmax`, `desc`, 31/31 استان، `publishable=True`).
+  - `irangeo/scripts/export_php.py` (`python3 -m irangeo export-php [--check]` و `diff`) متصل به `validate --check-build`؛ تولید لایهٔ قطعی `data/rankings-irangeo.php` (`0` اختلاف در ۳۱/۳۱ استان).
+  - ارقام کلیدی: کشوری `79,926,270 / 1,628,771 =` **`49.1` نفر/کم²**؛ تهران `#1` `969.0` (`100.0`)، البرز `#2` `529.6` (`88.1`)، گیلان `#3` `180.2`، مازندران `#4` `137.7`، فارس `#23` `39.6`، سمنان `#30` `7.2`، خراسان جنوبی `#31` `5.1` (`0.0`). مساحت شهرستان‌ها `0` ← فقط `province`.
+  - `inc/rankings.php`: بارگذاری `data/rankings-irangeo.php` (شامل `scores` پیش‌محاسبه‌شده)، `sa_rankings_score()`، `sa_rankings_is_preview_request()` (`?ranking_preview=1` فقط مدیر + `DONOTCACHEPAGE`/`litespeed_control_set_nocache`/`noindex, follow`)، خوانش ساده/منبع/کیکر/مقدمه (`14+1+1`)/برچسب دورهٔ استان و توضیح `Dataset`.
+  - `24/24` آزمون پایتون سبز، `ruff` پاک؛ `baselines/2.50.9.json` (`593` فایل)؛ کار `tools/wp-agent/jobs/20261218-p3-verify-2.50.9.json` آماده.
+- **بستهٔ دلتا در درایو (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`):** `sa-delta-2.50.8-to-2.50.9.zip` — ID **`16oNtY8NqBxU5tkzIEPvQCMF_MZr3LIof`** (`5` فایل، `52,863` B، SHA-256 `0055f30138d193a95b317d06f795302abcc62f5599698b474784a89020322a50`، MD5 `3b33d7ba4af2d170a6efb41ed7f16b92`). گزارش: `docs/live-site/rankings-2.50.9-status.md`.
+- **قدم بعدی:** پس از «نصب شد» مالک ← اجرای `20261218-p3-verify-2.50.9.json` روی `main` ← بستن فاز `3` (**۴/۸**) ← ورود به **فاز `4` (لایهٔ نمایش)** (**۴ فاز فعال باقی‌مانده: `4, 5, 6, 7`**).
+
 ## ۲۰۲۶-۱۲-۱۸ | فاز `1` ✅ (`irangeo/engine/` — موتور رتبه‌بندی پایتون) · پیشرفت: **۳ از ۸ فاز فعال**
 
 - **تأیید `main` پیشین:** اجرای `Build gates` push روی `345b9a6` (PR #489) با شناسهٔ **`50265819580`** سبز (`success`) شد.

@@ -9,6 +9,7 @@ from irangeo.normalize import canonical_slug, normalize_code, normalize_text
 from irangeo.registry import (
     CENSUS_1395_COUNTY_COUNT,
     COUNTY_COUNT,
+    NATIONAL_AREA_KM2_1395,
     NATIONAL_POPULATION_1395,
     PROVINCE_COUNT,
     AmbiguousGeoError,
@@ -81,6 +82,20 @@ class TestRegistry(unittest.TestCase):
             sum(c.population_1395 or 0 for c in self.reg.counties),
             NATIONAL_POPULATION_1395,
         )
+        self.assertEqual(
+            sum(int(round(p.area_km2 or 0)) for p in self.reg.provinces),
+            NATIONAL_AREA_KM2_1395,
+        )
+        for slug, expected_area in (
+            ("tehran", 13_692),
+            ("alborz", 5_122),
+            ("yazd", 73_477),
+            ("south-khorasan", 151_193),
+            ("markazi", 29_127),
+        ):
+            prov = self.reg.by_slug("province", slug)
+            assert prov is not None
+            self.assertEqual(prov.area_km2, expected_area, msg=slug)
         fars = self.reg.by_slug("province", "fars")
         assert fars is not None
         self.assertEqual(fars.geo_id, "IR-07")

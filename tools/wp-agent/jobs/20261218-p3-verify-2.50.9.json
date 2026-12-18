@@ -1,0 +1,33 @@
+{
+  "note": "فاز ۳ — راستی‌آزمایی زنده پس از نصب sa-gp-child 2.50.9 (تأیید ping با require_theme=2.50.9، پاک‌سازی کامل کش LiteSpeed، و پروب شاخص پایلوت تراکم جمعیت ۳۱ استان، هدایت خودکار ?indicator=population_density به سطح استان، robots خالص noindex, follow روی نماهای فیلترشده و ?ranking_preview=1، اصلاح مساحت تهران/البرز/یزد و نمایش سطر تراکم جمعیت در صفحه‌های استان).",
+  "acknowledge_reconciled_job": "20261217-f12-theme-2.50.4.json",
+  "steps": [
+    {
+      "cmd": "ping",
+      "require_theme": "2.50.9"
+    },
+    {
+      "cmd": "cache-purge",
+      "all": true
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/",
+        "/rankings/",
+        "/rankings/?level=province&indicator=population_density",
+        "/rankings/?indicator=population_density",
+        "/rankings/?ranking_preview=1",
+        "/rankings/?level=county&indicator=population",
+        "/rankings/?lfs=fars",
+        "/province/tehran/",
+        "/province/alborz/",
+        "/province/fars/",
+        "/province/south-khorasan/",
+        "/province/yazd/",
+        "/city/shiraz/",
+        "/wp-content/themes/sa-gp-child/style.css"
+      ]
+    }
+  ]
+}
