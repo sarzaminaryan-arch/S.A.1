@@ -857,6 +857,80 @@ sa_rank_assert( ! sa_rankings_is_preview_request() && sa_rankings_is_filtered_re
 $_GET = array();
 sa_rank_assert( in_array( 'تراکم جمعیت استان‌ها', (array) $sa_ds_data['variableMeasured'], true ), 'v2.50.9: Dataset JSON-LD includes population_density in variableMeasured' );
 
+/* v2.50.10 regression guards (Phase 4: plugin-free display layer upgrade) -------------- */
+sa_rank_assert( 'sequential' === sa_rankings_indicator_palette( 'population_density' ) && 'sequential' === sa_rankings_indicator_palette( 'population' ), 'v2.50.10: descriptive indicators use colorblind-safe sequential palette' );
+sa_rank_assert( 'semantic' === sa_rankings_indicator_palette( 'unemployment_rate' ) && 'semantic' === sa_rankings_indicator_palette( 'literacy_rate' ), 'v2.50.10: normative indicators use semantic green-to-red palette' );
+$sa_den_full = sa_rankings_full_ranking( 'province', 'population_density', 'desc' );
+$sa_den_meta = sa_rankings_indicator_meta( 'province', 'population_density', $sa_den_full );
+sa_rank_assert( 31 === $sa_den_meta['count'] && 100.0 === $sa_den_meta['coverage_pct'] && ! $sa_den_meta['low_coverage'] && 'A' === $sa_den_meta['confidence'], 'v2.50.10: population_density metadata reports full 31/31 coverage and confidence A' );
+$sa_low_meta = sa_rankings_indicator_meta( 'province', 'population_density', array_slice( $sa_den_full, 0, 10 ) );
+sa_rank_assert( $sa_low_meta['low_coverage'] && false !== strpos( sa_rankings_indicator_meta_html( 'province', 'population_density', array_slice( $sa_den_full, 0, 10 ) ), 'sa-rank__coverage-warn' ), 'v2.50.10: coverage below 60% renders explicit warning banner' );
+$sa_c_badge = sa_rankings_score_badge_html( array( 'score' => 42.0, 'stars' => 2, 'confidence' => 'C', 'approx' => true ), 'semantic' );
+$sa_a_badge = sa_rankings_score_badge_html( array( 'score' => 88.0, 'stars' => 5, 'confidence' => 'A', 'approx' => false ), 'semantic' );
+sa_rank_assert( false !== strpos( $sa_c_badge, 'تقریبی' ) && false === strpos( $sa_a_badge, 'تقریبی' ), 'v2.50.10: approx badge appears only on confidence C rows' );
+
+$sa_den_table = sa_rankings_table_html( array( 'level' => 'province', 'indicator' => 'population_density', 'direction' => 'desc', 'base_url' => 'https://example.test/rankings/', 'controls' => true, 'jump' => true ) );
+sa_rank_assert( false !== strpos( $sa_den_table, 'sa-rank__map--sequential' ) && false !== strpos( $sa_den_table, 'OpenStreetMap' ), 'v2.50.10: province density table renders sequential SVG choropleth map with ODbL attribution' );
+sa_rank_assert( false !== strpos( $sa_den_table, 'id="sa-rank-row-tehran"' ) && false !== strpos( $sa_den_table, 'sa-rank__col-score' ), 'v2.50.10: province density table exposes row jump anchors and precomputed score column' );
+sa_rank_assert( false !== strpos( $sa_den_table, 'sa-rank__csv' ) && false !== strpos( $sa_den_table, 'sa_rank_csv=1' ), 'v2.50.10: table exposes generic CSV download button' );
+sa_rank_assert( false !== strpos( $sa_den_table, 'aria-sort="descending"' ) && false !== strpos( $sa_den_table, 'sa-rank__sort' ), 'v2.50.10: table exposes SSR sort link and aria-sort attribute' );
+sa_rank_assert( false !== strpos( $sa_den_table, 'class="sa-rank__source"' ), 'v2.50.10: non-LFS table always renders source attribution footer' );
+sa_rank_assert( false !== strpos( $sa_den_table, 'در نمای استان‌ها' ), 'v2.50.10: province table finder uses province-accurate hint text' );
+sa_rank_assert( 0 === substr_count( $sa_den_table, '<path' ) || substr_count( $sa_den_table, '<path' ) === substr_count( $sa_den_table, '</path>' ), 'v2.50.10: choropleth SVG uses explicit closing </path> tags' );
+
+$sa_unemp_map = sa_rankings_province_map_html( 'unemployment_rate', 'asc' );
+sa_rank_assert( false !== strpos( $sa_unemp_map, 'sa-rank__map--semantic' ) && 31 <= substr_count( $sa_unemp_map, 'class="sa-rank__map-p' ), 'v2.50.10: quantile province map renders 31 provinces in semantic palette for unemployment_rate' );
+sa_rank_assert( false !== strpos( $sa_unemp_map, 'کمتر = رتبهٔ ۱' ) || false !== strpos( $sa_unemp_map, 'بهترین' ), 'v2.50.10: quantile map documents lower-is-better direction for unemployment_rate' );
+
+$sa_csv_export = sa_rankings_csv_rows( 'province', 'population_density', '', 'desc' );
+sa_rank_assert( 31 === count( $sa_csv_export['rows'] ) && 'iran-province-population-density.csv' === $sa_csv_export['filename'] && in_array( 'امتیاز (۰-۱۰۰)', $sa_csv_export['headers'], true ), 'v2.50.10: generic CSV export includes all 31 provinces and score column for scored indicators' );
+$sa_csv_all_c = sa_rankings_csv_rows( 'county', 'population', '', 'desc' );
+sa_rank_assert( 429 === count( $sa_csv_all_c['rows'] ), 'v2.50.10: generic county CSV export is unpaginated (all 429 counties)' );
+$sa_csv_county = sa_rankings_csv_rows( 'county', 'population', 'fars', 'desc' );
+sa_rank_assert( count( $sa_csv_county['rows'] ) > 10 && 'iran-county-population-fars.csv' === $sa_csv_county['filename'], 'v2.50.10: generic CSV export honours county + province filter' );
+$_GET = array( 'sa_rank_csv' => '1' );
+sa_rank_assert( sa_rankings_is_filtered_request(), 'v2.50.10: ?sa_rank_csv=1 is treated as filtered/noindex' );
+$_GET = array();
+
+$sa_explore_html = sa_rankings_explore_html( array( 'level' => 'province', 'indicator' => 'population_density' ), 'https://example.test/rankings/' );
+sa_rank_assert( false !== strpos( $sa_explore_html, 'sa-rank__explore' ) && false !== strpos( $sa_explore_html, 'تراکم جمعیت' ) && false !== strpos( $sa_explore_html, '<details' ), 'v2.50.10: explore bar renders featured pills and grouped <details> switcher' );
+
+$sa_presets = sa_rankings_compare_presets();
+sa_rank_assert( 12 === count( $sa_presets ), 'v2.50.10: compare presets define exactly 12 curated county pairs' );
+$sa_presets_ok = true;
+foreach ( $sa_presets as $sa_pair ) {
+	if ( ! sa_rankings_row( 'county', $sa_pair[0] ) || ! sa_rankings_row( 'county', $sa_pair[1] ) ) {
+		$sa_presets_ok = false;
+	}
+}
+sa_rank_assert( $sa_presets_ok, 'v2.50.10: every curated compare preset slug resolves to an existing county row' );
+$sa_cmp_with_presets = sa_rankings_compare_html( array(), 'https://example.test/rankings/' );
+sa_rank_assert( false !== strpos( $sa_cmp_with_presets, 'sa-rank__cmp-presets' ) && false !== strpos( $sa_cmp_with_presets, 'c1=tehran-city' ) && false !== strpos( $sa_cmp_with_presets, 'c2=isfahan-city' ), 'v2.50.10: compare section renders preset links without adding forms or tables' );
+
+$sa_card_html = sa_rankings_card_html( 'province', 'tehran', 'population_density', true );
+sa_rank_assert( false !== strpos( $sa_card_html, 'class="sa-rank-card"' ) && false !== strpos( $sa_card_html, 'sa-rank-card__json' ) && false !== strpos( $sa_card_html, 'sa-rank-card/1' ) && false === strpos( $sa_card_html, '<img' ), 'v2.50.10: share card renders pure HTML + embedded JSON payload without <img> tags' );
+$sa_card_sc = sa_rankings_gadget_shortcode( array( 'level' => 'province', 'slug' => 'tehran', 'layout' => 'card', 'indicator' => 'population_density', 'json' => 'yes' ) );
+sa_rank_assert( $sa_card_html === $sa_card_sc, 'v2.50.10: [sa_ranking_gadget layout="card"] routes to sa_rankings_card_html()' );
+
+$sa_prov_gadget = sa_rankings_gadget_html( array( 'level' => 'province', 'slug' => 'tehran' ) );
+sa_rank_assert( false !== strpos( $sa_prov_gadget, 'sa-rank__source--extra' ) && false !== strpos( $sa_prov_gadget, '۱٬۶۲۸٬۷۷۱' ), 'v2.50.10: province gadget appends multi-source attribution for density area alignment' );
+sa_rank_assert( '' === sa_rank_tag_balance( $sa_den_table ), 'v2.50.10: province density table + SVG map HTML is tag-balanced' );
+sa_rank_assert( '' === sa_rank_tag_balance( $sa_explore_html ), 'v2.50.10: explore bar HTML is tag-balanced' );
+sa_rank_assert( '' === sa_rank_tag_balance( $sa_card_html ), 'v2.50.10: share card HTML is tag-balanced' );
+sa_rank_assert( '' === sa_rank_tag_balance( $sa_prov_gadget ), 'v2.50.10: province gadget with multi-source footer is tag-balanced' );
+sa_rank_assert( '' === sa_rank_tag_balance( $sa_cmp_with_presets ), 'v2.50.10: compare section with presets is tag-balanced' );
+
+$sa_ds_urls = array();
+if ( isset( $sa_ds_data['distribution'] ) && is_array( $sa_ds_data['distribution'] ) ) {
+	foreach ( $sa_ds_data['distribution'] as $sa_dist ) {
+		if ( isset( $sa_dist['contentUrl'] ) ) {
+			$sa_ds_urls[] = (string) $sa_dist['contentUrl'];
+		}
+	}
+}
+$sa_ds_joined = implode( ' ', $sa_ds_urls );
+sa_rank_assert( false !== strpos( $sa_ds_joined, 'population_density' ) && false !== strpos( $sa_ds_joined, 'indicator=population' ), 'v2.50.10: Dataset JSON-LD distribution advertises generic CSV downloads' );
+
 if ( $sa_rank_failures > 0 ) {
 	echo "\n{$sa_rank_failures} ranking guard(s) failed\n";
 	exit( 1 );

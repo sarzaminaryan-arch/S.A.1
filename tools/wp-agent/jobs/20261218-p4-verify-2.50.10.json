@@ -1,0 +1,46 @@
+{
+  "note": "فاز ۴ — راستی‌آزمایی زنده پس از نصب sa-gp-child 2.50.10: تأیید ping با require_theme=2.50.10، به‌روزرسانی sa_seo_description برگهٔ ۸۲۲۷ از «۱۵ شاخص رسمی» به «۱۶ شاخص رسمی»، پاک‌سازی کامل کش LiteSpeed، و پروب صفحهٔ /rankings/، نقشهٔ عمومی استان‌ها روی تراکم جمعیت و جمعیت و نرخ بیکاری سرشماری، حذف تکرار بخش LFS روی نمای فیلترشده، مقایسهٔ سریع تهران/اصفهان، دانلود CSV عمومی (?sa_rank_csv=1)، robots خالص noindex, follow روی همهٔ نماهای فیلترشده/پیش‌نمایش و صفحه‌های استان و شهرستان.",
+  "acknowledge_reconciled_job": "20261217-f12-theme-2.50.4.json",
+  "steps": [
+    {
+      "cmd": "ping",
+      "require_theme": "2.50.10"
+    },
+    {
+      "cmd": "get",
+      "id": 8227
+    },
+    {
+      "cmd": "update",
+      "id": 8227,
+      "meta_file": "tools/wp-agent/outbox/8227.seo-v25010.meta.json",
+      "reason": "هم‌ترازی توضیح سئوی صفحهٔ ۸۲۲۷ با ۱۶ شاخص زنده (افزوده شدن تراکم جمعیت استان‌ها در فاز ۳ و ارتقای لایهٔ نمایش فاز ۴ — نسخهٔ 2.50.10)"
+    },
+    {
+      "cmd": "cache-purge",
+      "all": true
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/",
+        "/rankings/",
+        "/rankings/?level=province&indicator=population_density",
+        "/rankings/?level=province&indicator=population",
+        "/rankings/?level=province&indicator=unemployment_rate",
+        "/rankings/?level=county&indicator=population",
+        "/rankings/?c1=tehran-city&c2=isfahan-city",
+        "/rankings/?lfs=fars",
+        "/rankings/?ranking_preview=1",
+        "/rankings/?sa_rank_csv=1&level=province&indicator=population_density",
+        "/rankings/?sa_rank_csv=1&level=county&indicator=population",
+        "/province/tehran/",
+        "/province/alborz/",
+        "/province/fars/",
+        "/province/south-khorasan/",
+        "/city/shiraz/",
+        "/wp-content/themes/sa-gp-child/style.css"
+      ]
+    }
+  ]
+}

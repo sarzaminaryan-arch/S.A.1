@@ -235,6 +235,906 @@ function sa_rankings_indicator_direction( $key ) {
 }
 
 /**
+ * Cached 31-province SVG path map loaded from `data/rankings-map.php`.
+ *
+ * Kept inside `inc/rankings.php` so the generic choropleth map works even when the
+ * labour-force overlay file is not loaded (e.g. standalone ranking guard tests).
+ *
+ * @since 2.50.10
+ * @return array `viewBox` (string) and `groups` (slug => SVG path `d`).
+ */
+function sa_rankings_map_data() {
+	static $map = null;
+
+	if ( null !== $map ) {
+		return $map;
+	}
+	if ( function_exists( 'sa_rankings_lfs_map_data' ) ) {
+		$loaded = sa_rankings_lfs_map_data();
+		if ( is_array( $loaded ) && ! empty( $loaded['groups'] ) ) {
+			$map = $loaded;
+			return $map;
+		}
+	}
+
+	$map  = array();
+	$file = SA_CHILD_DIR . 'data/rankings-map.php';
+	if ( is_readable( $file ) ) {
+		$loaded = include $file;
+		if ( is_array( $loaded ) ) {
+			$map = $loaded;
+		}
+	}
+
+	return $map;
+}
+
+/**
+ * Visual colour scale for an indicator: `sequential` (descriptive/non-normative, single-hue)
+ * or `semantic` (normative, direction-aware green-to-red scale).
+ *
+ * Keeping descriptive measures such as population count and density on a sequential blue
+ * ramp avoids labelling low-population or spacious provinces as "weak".
+ *
+ * @since 2.50.10
+ * @param string $key Indicator key.
+ * @return string `sequential` or `semantic`.
+ */
+function sa_rankings_indicator_palette( $key ) {
+	$def = sa_rankings_indicator( $key );
+	if ( $def && isset( $def['palette'] ) && in_array( $def['palette'], array( 'sequential', 'semantic' ), true ) ) {
+		return (string) $def['palette'];
+	}
+	$descriptive = array(
+		'population',
+		'population_density',
+		'urban_share',
+		'sex_ratio',
+		'median_age',
+		'youth_share',
+		'elderly_share',
+	);
+
+	return in_array( (string) $key, $descriptive, true ) ? 'sequential' : 'semantic';
+}
+
+/**
+ * Human-readable Persian label for a 1..5 score band (from Doc 11 for semantic metrics,
+ * neutral magnitude terms for descriptive metrics).
+ *
+ * @since 2.50.10
+ * @param int    $stars   Precomputed band 1..5.
+ * @param string $palette `semantic` or `sequential`.
+ * @return string
+ */
+function sa_rankings_band_label( $stars, $palette = 'semantic' ) {
+	$stars = max( 1, min( 5, (int) $stars ) );
+	if ( 'sequential' === $palette ) {
+		$labels = array(
+			5 => 'خیلی بالا',
+			4 => 'بالا',
+			3 => 'میانه',
+			2 => 'کم',
+			1 => 'خیلی کم',
+		);
+		return $labels[ $stars ];
+	}
+	$labels = array(
+		5 => 'سرآمد ملی',
+		4 => 'قوی',
+		3 => 'بالای میانگین',
+		2 => 'متوسط',
+		1 => 'ضعیف',
+	);
+
+	return $labels[ $stars ];
+}
+
+/**
+ * Render a precomputed Python (`irangeo`) 0..100 score badge with stars, neutral band label
+ * and an optional approximate confidence marker (`≈ تقریبی` for grade C only, per Doc 11).
+ *
+ * @since 2.50.10
+ * @param array  $score   Entry returned by `sa_rankings_score()`.
+ * @param string $palette `semantic` or `sequential`.
+ * @param bool   $compact Omit the text band pill (used inside dense detail rows).
+ * @return string
+ */
+function sa_rankings_score_badge_html( array $score, $palette = 'semantic', $compact = false ) {
+	$palette = ( 'sequential' === $palette ) ? 'sequential' : 'semantic';
+	$val     = isset( $score['score'] ) && is_numeric( $score['score'] ) ? (float) $score['score'] : 0.0;
+	$stars   = isset( $score['stars'] ) ? max( 1, min( 5, (int) $score['stars'] ) ) : 1;
+	$conf    = isset( $score['confidence'] ) ? strtoupper( (string) $score['confidence'] ) : 'A';
+	$approx  = ! empty( $score['approx'] ) || 'C' === $conf;
+	$band    = sa_rankings_band_label( $stars, $palette );
+	$glyphs  = str_repeat( '★', $stars ) . str_repeat( '☆', 5 - $stars );
+	$num_fa  = sa_rankings_number( $val, 1 );
+	$tone    = 'sa-rank__tone-' . $palette . '-' . $stars;
+	$sr      = sprintf(
+		'امتیاز %s از ۱۰۰، %s ستاره از ۵، %s%s',
+		$num_fa,
+		sa_rankings_number( $stars ),
+		$band,
+		$approx ? ' (تقریبی)' : ''
+	);
+
+	$out  = '<span class="sa-rank__score ' . esc_attr( $tone ) . ( $compact ? ' sa-rank__score--compact' : '' ) . '">';
+	$out .= '<span class="sa-rank__score-num">' . esc_html( $num_fa ) . '</span>';
+	$out .= '<span class="sa-rank__stars" aria-hidden="true">' . esc_html( $glyphs ) . '</span>';
+	if ( ! $compact ) {
+		$out .= '<span class="sa-rank__band">' . esc_html( $band ) . '</span>';
+	}
+	if ( $approx ) {
+		$out .= '<span class="sa-rank__approx" title="درجهٔ اطمینان C — دادهٔ تقریبی">≈ تقریبی</span>';
+	}
+	$out .= '<span class="screen-reader-text">' . esc_html( $sr ) . '</span>';
+	$out .= '</span>';
+
+	return $out;
+}
+
+/**
+ * Structured period, direction, confidence and coverage metadata for one indicator view.
+ *
+ * @since 2.50.10
+ * @param string  $level     `province` or `county`.
+ * @param string  $indicator Indicator key.
+ * @param array[] $full      Output of `sa_rankings_full_ranking()` for the same level/indicator.
+ * @return array
+ */
+function sa_rankings_indicator_meta( $level, $indicator, array $full ) {
+	$def   = sa_rankings_indicator( $indicator );
+	$meta  = sa_rankings_meta();
+	$level = ( 'province' === $level ) ? 'province' : 'county';
+
+	$count    = count( $full );
+	$universe = ( 'province' === $level )
+		? max( count( sa_rankings_rows( 'province' ) ), 31 )
+		: ( count( sa_rankings_rows( 'county' ) ) + count( sa_rankings_missing_rows() ) );
+	$cov_pct  = ( $universe > 0 ) ? round( ( $count / $universe ) * 100.0, 1 ) : 0.0;
+
+	$dir       = sa_rankings_indicator_direction( $indicator );
+	$dir_label = ( $def && ! empty( $def['direction_label'] ) )
+		? (string) $def['direction_label']
+		: ( ( 'asc' === $dir ) ? 'کمتر = رتبهٔ ۱' : 'بیشتر = رتبهٔ ۱' );
+
+	$period = '';
+	$source = isset( $meta['source_org'] ) ? (string) $meta['source_org'] : 'مرکز آمار ایران';
+	if ( $def && isset( $def['source'] ) && 'lfs' === $def['source'] ) {
+		$period = isset( $meta['lfs_period'] ) ? (string) $meta['lfs_period'] : '';
+		$source = isset( $meta['lfs_source_org'] ) ? (string) $meta['lfs_source_org'] : $source;
+	} elseif ( $def && isset( $def['source'] ) && 'irangeo' === $def['source'] ) {
+		if ( isset( $def['period_label'] ) && '' !== (string) $def['period_label'] ) {
+			$period = (string) $def['period_label'];
+		} elseif ( isset( $def['data_year'] ) ) {
+			$raw_year = (string) (int) $def['data_year'];
+			$period   = function_exists( 'sa_fa_digits' )
+				? sa_fa_digits( $raw_year )
+				: str_replace( str_split( '0123456789' ), array( '۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹' ), $raw_year );
+		}
+		$source = isset( $def['source_name'] ) ? (string) $def['source_name'] : $source;
+	} else {
+		$period = isset( $meta['census_label'] ) ? (string) $meta['census_label'] : 'سرشماری ۱۳۹۵';
+	}
+
+	$conf = ( $def && ! empty( $def['confidence'] ) ) ? strtoupper( (string) $def['confidence'] ) : 'A';
+	if ( ! in_array( $conf, array( 'A', 'B', 'C' ), true ) ) {
+		$conf = 'A';
+	}
+	$norm = ( $def && ! empty( $def['normalization'] ) ) ? (string) $def['normalization'] : '';
+
+	return array(
+		'count'           => $count,
+		'universe'        => $universe,
+		'unit'            => ( 'province' === $level ) ? 'استان' : 'شهرستان',
+		'coverage_pct'    => $cov_pct,
+		'low_coverage'    => ( $cov_pct < 60.0 ),
+		'period'          => $period,
+		'source'          => $source,
+		'direction'       => $dir,
+		'direction_label' => $dir_label,
+		'confidence'      => $conf,
+		'normalization'   => $norm,
+	);
+}
+
+/**
+ * Compact source/period/direction/coverage metadata strip (plus the <60% coverage warning).
+ *
+ * @since 2.50.10
+ * @param string  $level     `province` or `county`.
+ * @param string  $indicator Indicator key.
+ * @param array[] $full      Full ranked list.
+ * @return string
+ */
+function sa_rankings_indicator_meta_html( $level, $indicator, array $full ) {
+	$info     = sa_rankings_indicator_meta( $level, $indicator, $full );
+	$cov_text = sprintf(
+		'%s از %s %s (%s٪)',
+		sa_rankings_number( $info['count'] ),
+		sa_rankings_number( $info['universe'] ),
+		$info['unit'],
+		sa_rankings_number( round( $info['coverage_pct'] ) )
+	);
+	$norm_map = array(
+		'percentile'    => 'امتیازدهی درصدی (۰–۱۰۰)',
+		'log_minmax'    => 'نرمال‌سازی لگاریتمی (۰–۱۰۰)',
+		'winsor_minmax' => 'نرمال‌سازی وینزورشده (۰–۱۰۰)',
+		'target'        => 'امتیازدهی هدف‌محور (۰–۱۰۰)',
+		'year_age'      => 'امتیازدهی قدمت (۰–۱۰۰)',
+	);
+
+	$out = '<div class="sa-rank__meta-bar" aria-label="مشخصات شاخص">';
+	if ( '' !== $info['period'] ) {
+		$out .= '<span class="sa-rank__meta-pill"><strong>دوره:</strong> ' . esc_html( $info['period'] ) . '</span>';
+	}
+	$out .= '<span class="sa-rank__meta-pill"><strong>جهت:</strong> ' . esc_html( $info['direction_label'] ) . '</span>';
+	$out .= '<span class="sa-rank__meta-pill' . ( $info['low_coverage'] ? ' is-warn' : '' ) . '"><strong>پوشش:</strong> ' . esc_html( $cov_text ) . '</span>';
+	$out .= '<span class="sa-rank__meta-pill sa-rank__conf sa-rank__conf--' . esc_attr( strtolower( $info['confidence'] ) ) . '"><strong>اطمینان داده:</strong> <span dir="ltr">' . esc_html( $info['confidence'] ) . '</span>' . ( 'C' === $info['confidence'] ? ' (≈ تقریبی)' : '' ) . '</span>';
+	if ( '' !== $info['normalization'] && isset( $norm_map[ $info['normalization'] ] ) ) {
+		$out .= '<span class="sa-rank__meta-pill">' . esc_html( $norm_map[ $info['normalization'] ] ) . '</span>';
+	}
+	if ( '' !== $info['source'] ) {
+		$out .= '<span class="sa-rank__meta-pill"><strong>منبع:</strong> ' . esc_html( $info['source'] ) . '</span>';
+	}
+	$out .= '</div>';
+
+	if ( $info['low_coverage'] ) {
+		$out .= '<p class="sa-rank__coverage-warn" role="note">' . esc_html(
+			sprintf(
+				'هشدار پوشش محدود: دادهٔ این شاخص برای %s از %s %s (%s٪ — کمتر از آستانهٔ ۶۰٪) ثبت شده است؛ ردیف‌های نبوده صفر محسوب نمی‌شوند و مقایسهٔ رتبه‌ها باید با احتیاط خوانده شود.',
+				sa_rankings_number( $info['count'] ),
+				sa_rankings_number( $info['universe'] ),
+				$info['unit'],
+				sa_rankings_number( round( $info['coverage_pct'] ) )
+			)
+		) . '</p>';
+	}
+
+	return $out;
+}
+
+/**
+ * Clean indicator key helper (lowercase ASCII letters, digits, underscores only).
+ *
+ * @since 2.50.10
+ * @param string $key Raw indicator key.
+ * @return string
+ */
+function sa_rankings_clean_key( $key ) {
+	return (string) preg_replace( '/[^a-z0-9_]/', '', strtolower( trim( (string) $key ) ) );
+}
+
+/**
+ * Download URL for the CSV export of any ranking view.
+ *
+ * Reuses `?sa_lfs_csv=1` for the default ascending province LFS unemployment view so the
+ * existing endpoint stays canonical.
+ *
+ * @since 2.50.10
+ * @param string $level     `province` or `county`.
+ * @param string $indicator Indicator key.
+ * @param string $province  Optional province slug filter (county level).
+ * @param string $direction `asc`, `desc`, or empty (indicator default).
+ * @param string $base      Optional base URL (defaults to `sa_rankings_page_url()`).
+ * @return string
+ */
+function sa_rankings_csv_url( $level, $indicator, $province = '', $direction = '', $base = '' ) {
+	$level     = ( 'province' === $level ) ? 'province' : 'county';
+	$indicator = sa_rankings_clean_key( $indicator );
+	if ( '' === $indicator || ! sa_rankings_indicator( $indicator ) ) {
+		return '';
+	}
+	$province = ( 'county' === $level ) ? sa_rankings_clean_slug( $province ) : '';
+	if ( 'lfs_unemployment' === $indicator && 'province' === $level && '' === $province && 'desc' !== $direction && function_exists( 'sa_rankings_lfs_csv_url' ) ) {
+		return (string) sa_rankings_lfs_csv_url();
+	}
+
+	$base = (string) $base;
+	if ( '' === $base ) {
+		$base = sa_rankings_page_url();
+	}
+	if ( '' === $base ) {
+		return '';
+	}
+	$params = array(
+		'sa_rank_csv' => '1',
+		'level'       => $level,
+		'indicator'   => $indicator,
+	);
+	if ( '' !== $province && sa_rankings_row( 'province', $province ) ) {
+		$params['province'] = $province;
+	}
+	if ( 'asc' === $direction || 'desc' === $direction ) {
+		$params['dir'] = $direction;
+	}
+
+	return sa_rankings_url( $base, $params );
+}
+
+/**
+ * Structured CSV rows (headers, data rows, suggested filename) matching `sa_rankings_ranked()`.
+ *
+ * Machine-readable dot decimals; UTF-8 BOM and `fputcsv()` quoting happen in `sa_rankings_maybe_csv()`.
+ *
+ * @since 2.50.10
+ * @param string $level     `province` or `county`.
+ * @param string $indicator Indicator key.
+ * @param string $province  Optional province slug filter (county level).
+ * @param string $direction `asc`, `desc`, or empty (indicator default).
+ * @return array Empty array when the view has no rows.
+ */
+function sa_rankings_csv_rows( $level, $indicator, $province = '', $direction = '' ) {
+	$level     = ( 'province' === $level ) ? 'province' : 'county';
+	$indicator = sa_rankings_clean_key( $indicator );
+	$def       = sa_rankings_indicator( $indicator );
+	if ( ! $def ) {
+		return array();
+	}
+	if ( ! empty( $def['levels'] ) && ! in_array( $level, $def['levels'], true ) ) {
+		return array();
+	}
+	$direction = ( 'asc' === $direction || 'desc' === $direction ) ? $direction : sa_rankings_indicator_direction( $indicator );
+	$province  = ( 'county' === $level && sa_rankings_row( 'province', $province ) ) ? sa_rankings_clean_slug( $province ) : '';
+
+	$list = sa_rankings_ranked( $level, $indicator, array( 'province' => $province, 'direction' => $direction ) );
+	if ( ! $list ) {
+		return array();
+	}
+	$full       = sa_rankings_full_ranking( $level, $indicator, $direction );
+	$info       = sa_rankings_indicator_meta( $level, $indicator, $full );
+	$has_scores = ( null !== sa_rankings_score( $level, $full[0]['slug'], $indicator ) );
+	$decimals   = ( ! empty( $def['precise'] ) && isset( $def['decimals'] ) ) ? (int) $def['decimals'] : ( 'population' === $indicator ? 0 : 2 );
+	$unit       = ( '' !== $def['unit'] ) ? (string) $def['unit'] : ( isset( $def['unit_long'] ) ? (string) $def['unit_long'] : '' );
+	$title      = isset( $def['title'] ) ? (string) $def['title'] : (string) $def['label'];
+
+	$headers = array( 'رتبه', 'نامک', 'نام' );
+	if ( 'county' === $level ) {
+		$headers[] = 'استان';
+	}
+	$headers[] = 'مقدار';
+	$headers[] = 'واحد';
+	if ( $has_scores ) {
+		$headers[] = 'امتیاز (۰-۱۰۰)';
+		$headers[] = 'ستاره';
+		$headers[] = 'اطمینان';
+	}
+	$headers[] = 'شاخص';
+	$headers[] = 'دوره';
+	$headers[] = 'منبع';
+
+	$rows = array();
+	foreach ( $list as $item ) {
+		$row = array(
+			(int) $item['rank'],
+			(string) $item['slug'],
+			(string) $item['name'],
+		);
+		if ( 'county' === $level ) {
+			$row[] = sa_rankings_province_name( isset( $item['province'] ) ? (string) $item['province'] : '' );
+		}
+		$row[] = number_format( (float) $item['value'], $decimals, '.', '' );
+		$row[] = $unit;
+		if ( $has_scores ) {
+			$sc    = sa_rankings_score( $level, (string) $item['slug'], $indicator );
+			$row[] = ( is_array( $sc ) && isset( $sc['score'] ) ) ? number_format( (float) $sc['score'], 2, '.', '' ) : '';
+			$row[] = ( is_array( $sc ) && isset( $sc['stars'] ) ) ? (int) $sc['stars'] : '';
+			$row[] = ( is_array( $sc ) && isset( $sc['confidence'] ) ) ? (string) $sc['confidence'] : $info['confidence'];
+		}
+		$row[]  = $title;
+		$row[]  = $info['period'];
+		$row[]  = $info['source'];
+		$rows[] = $row;
+	}
+
+	$slug_part = str_replace( '_', '-', $indicator );
+	$filename  = 'iran-' . $level . '-' . $slug_part . ( '' !== $province ? '-' . $province : '' ) . '.csv';
+
+	return array(
+		'headers'  => $headers,
+		'rows'     => $rows,
+		'filename' => $filename,
+	);
+}
+
+/**
+ * Serve UTF-8 CSV (with Excel BOM) for `?sa_rank_csv=1` without page caching or indexing.
+ *
+ * @since 2.50.10
+ * @return void
+ */
+function sa_rankings_maybe_csv() {
+	if ( ! sa_rankings_enabled() ) {
+		return;
+	}
+	$get = ( isset( $_GET ) && is_array( $_GET ) ) ? $_GET : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( ! isset( $get['sa_rank_csv'] ) || ! is_scalar( $get['sa_rank_csv'] ) || '1' !== (string) $get['sa_rank_csv'] ) {
+		return;
+	}
+
+	$level     = isset( $get['level'] ) && is_scalar( $get['level'] ) ? sanitize_text_field( wp_unslash( (string) $get['level'] ) ) : 'county';
+	$indicator = isset( $get['indicator'] ) && is_scalar( $get['indicator'] ) ? sa_rankings_clean_key( wp_unslash( (string) $get['indicator'] ) ) : 'population';
+	$province  = isset( $get['province'] ) && is_scalar( $get['province'] ) ? sa_rankings_clean_slug( wp_unslash( (string) $get['province'] ) ) : '';
+	$direction = isset( $get['dir'] ) && is_scalar( $get['dir'] ) ? sanitize_text_field( wp_unslash( (string) $get['dir'] ) ) : '';
+
+	$def = sa_rankings_indicator( $indicator );
+	if ( $def && ! empty( $def['levels'] ) && ! in_array( $level, $def['levels'], true ) && ! isset( $get['level'] ) ) {
+		$level = (string) $def['levels'][0];
+	}
+
+	$export = sa_rankings_csv_rows( $level, $indicator, $province, $direction );
+	if ( empty( $export['rows'] ) ) {
+		return;
+	}
+
+	if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+		define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
+	}
+	if ( function_exists( 'do_action' ) ) {
+		do_action( 'litespeed_control_set_nocache', 'sa_rank_csv' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+	}
+	if ( ! headers_sent() ) {
+		header( 'Content-Type: text/csv; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="' . $export['filename'] . '"' );
+		header( 'Cache-Control: no-store, no-cache, must-revalidate' );
+		header( 'X-Robots-Tag: noindex, nofollow', true );
+	}
+
+	$out = fopen( 'php://output', 'w' );
+	if ( false === $out ) {
+		return;
+	}
+	fwrite( $out, "\xEF\xBB\xBF" );
+	fputcsv( $out, $export['headers'], ',', '"', '' );
+	foreach ( $export['rows'] as $row ) {
+		fputcsv( $out, $row, ',', '"', '' );
+	}
+	fclose( $out );
+	exit;
+}
+add_action( 'template_redirect', 'sa_rankings_maybe_csv', 2 );
+
+/**
+ * Interactive 31-province SVG choropleth map for any province-level indicator.
+ *
+ * Uses precomputed Python (`irangeo`) 1..5 score bands when present, otherwise 5 quantile
+ * bins with explicit Persian labels and scale explanation. Zero external scripts; works with
+ * native `<title>` tooltips when JavaScript is disabled and upgrades to a floating RTL tooltip.
+ *
+ * @since 2.50.10
+ * @param string $indicator Indicator key.
+ * @param string $direction Active sort direction (`asc` or `desc`).
+ * @param array  $args      Optional `highlight` (province slug), `link_target` (`row`|`entity`).
+ * @return string
+ */
+function sa_rankings_province_map_html( $indicator, $direction = '', array $args = array() ) {
+	$def = sa_rankings_indicator( $indicator );
+	$map = sa_rankings_map_data();
+	if ( ! $def || empty( $map['groups'] ) || empty( $map['viewBox'] ) ) {
+		return '';
+	}
+	if ( ! empty( $def['levels'] ) && ! in_array( 'province', $def['levels'], true ) ) {
+		return '';
+	}
+
+	$natural_dir = sa_rankings_indicator_direction( $indicator );
+	$rank_dir    = ( 'asc' === $direction || 'desc' === $direction ) ? $direction : $natural_dir;
+	$full_list   = sa_rankings_full_ranking( 'province', $indicator, $rank_dir );
+	if ( ! $full_list ) {
+		return '';
+	}
+
+	$by_slug = array();
+	$values  = array();
+	foreach ( $full_list as $item ) {
+		$by_slug[ $item['slug'] ] = $item;
+		$values[]                 = (float) $item['value'];
+	}
+	sort( $values, SORT_NUMERIC );
+	$total      = count( $full_list );
+	$palette    = sa_rankings_indicator_palette( $indicator );
+	$has_scores = ( null !== sa_rankings_score( 'province', $full_list[0]['slug'], $indicator ) );
+	$highlight  = isset( $args['highlight'] ) ? sa_rankings_clean_slug( (string) $args['highlight'] ) : '';
+	$link_mode  = ( isset( $args['link_target'] ) && 'entity' === $args['link_target'] ) ? 'entity' : 'row';
+	$info       = sa_rankings_indicator_meta( 'province', $indicator, $full_list );
+
+	$legend      = array();
+	$scale_note  = '';
+	$bucket_of   = array();
+	$has_missing = false;
+
+	if ( $has_scores ) {
+		$norm_label = ( 'log_minmax' === $info['normalization'] )
+			? 'امتیاز لگاریتمی ۰ تا ۱۰۰ (برای جلوگیری از فشرده‌شدن استان‌ها کنار مقدار بیشینه)'
+			: 'امتیاز نرمال‌شدهٔ ۰ تا ۱۰۰';
+		$scale_note = 'مقیاس رنگ: ۵ بازهٔ ' . $norm_label . '.';
+		$ranges     = array(
+			1 => '۰ تا ۳۹',
+			2 => '۴۰ تا ۵۹',
+			3 => '۶۰ تا ۷۴',
+			4 => '۷۵ تا ۸۹',
+			5 => '۹۰ تا ۱۰۰',
+		);
+		foreach ( $ranges as $b => $range_fa ) {
+			$legend[ $b ] = $range_fa . ' — ' . sa_rankings_band_label( $b, $palette );
+		}
+		foreach ( array_keys( $map['groups'] ) as $slug ) {
+			if ( ! isset( $by_slug[ $slug ] ) ) {
+				$bucket_of[ $slug ] = 0;
+				$has_missing        = true;
+				continue;
+			}
+			$sc                 = sa_rankings_score( 'province', $slug, $indicator );
+			$bucket_of[ $slug ] = ( is_array( $sc ) && isset( $sc['stars'] ) ) ? max( 1, min( 5, (int) $sc['stars'] ) ) : 0;
+			if ( 0 === $bucket_of[ $slug ] ) {
+				$has_missing = true;
+			}
+		}
+	} else {
+		$n    = count( $values );
+		$cuts = array(
+			$values[ min( $n - 1, (int) floor( $n * 0.2 ) ) ],
+			$values[ min( $n - 1, (int) floor( $n * 0.4 ) ) ],
+			$values[ min( $n - 1, (int) floor( $n * 0.6 ) ) ],
+			$values[ min( $n - 1, (int) floor( $n * 0.8 ) ) ],
+		);
+		$raw_bin = static function ( $val ) use ( $cuts ) {
+			if ( $val < $cuts[0] ) {
+				return 1;
+			}
+			if ( $val < $cuts[1] ) {
+				return 2;
+			}
+			if ( $val < $cuts[2] ) {
+				return 3;
+			}
+			if ( $val < $cuts[3] ) {
+				return 4;
+			}
+			return 5;
+		};
+		$invert  = ( 'semantic' === $palette && 'asc' === $natural_dir );
+		$fmt     = static function ( $v ) use ( $indicator ) {
+			return sa_rankings_value_label( $indicator, $v );
+		};
+		$raw_labels = array(
+			1 => 'کمتر از ' . $fmt( $cuts[0] ),
+			2 => ( $fmt( $cuts[0] ) === $fmt( $cuts[1] ) ) ? $fmt( $cuts[0] ) : $fmt( $cuts[0] ) . ' تا ' . $fmt( $cuts[1] ),
+			3 => ( $fmt( $cuts[1] ) === $fmt( $cuts[2] ) ) ? $fmt( $cuts[1] ) : $fmt( $cuts[1] ) . ' تا ' . $fmt( $cuts[2] ),
+			4 => ( $fmt( $cuts[2] ) === $fmt( $cuts[3] ) ) ? $fmt( $cuts[2] ) : $fmt( $cuts[2] ) . ' تا ' . $fmt( $cuts[3] ),
+			5 => $fmt( $cuts[3] ) . ' و بیشتر',
+		);
+		for ( $rb = 1; $rb <= 5; ++$rb ) {
+			$b            = $invert ? ( 6 - $rb ) : $rb;
+			$legend[ $b ] = $raw_labels[ $rb ];
+		}
+		if ( $invert ) {
+			ksort( $legend );
+			$legend[5] .= ' (بهترین)';
+			$legend[1] .= ' (بیشترین)';
+		} elseif ( 'semantic' === $palette ) {
+			$legend[5] .= ' (بهترین)';
+		}
+		$scale_note = 'مقیاس رنگ: تقسیم‌بندی پنجکی (در هر رنگ حدود یک‌پنجم استان‌ها قرار می‌گیرند). ' . $info['direction_label'] . '.';
+		foreach ( array_keys( $map['groups'] ) as $slug ) {
+			if ( ! isset( $by_slug[ $slug ] ) ) {
+				$bucket_of[ $slug ] = 0;
+				$has_missing        = true;
+				continue;
+			}
+			$rb                 = $raw_bin( (float) $by_slug[ $slug ]['value'] );
+			$bucket_of[ $slug ] = $invert ? ( 6 - $rb ) : $rb;
+		}
+	}
+
+	$id       = sa_rankings_instance_id();
+	$title_id = 'sa-rank-map-title-' . $id;
+	$heading  = sprintf( 'نقشهٔ استان‌ها — %s', (string) $def['label'] );
+	$aria_map = sprintf( 'نقشهٔ ۳۱ استان ایران بر پایهٔ %s (%s)', (string) $def['label'], $info['period'] );
+
+	$out  = '<section class="sa-rank__map sa-rank__map--' . esc_attr( $palette ) . '" aria-labelledby="' . esc_attr( $title_id ) . '">';
+	$out .= '<div class="sa-rank__map-head">';
+	$out .= '<h3 id="' . esc_attr( $title_id ) . '" class="sa-rank__map-title">' . esc_html( $heading ) . '</h3>';
+	if ( '' !== $info['period'] ) {
+		$out .= '<span class="sa-rank__map-period">' . esc_html( $info['period'] ) . '</span>';
+	}
+	$out .= '</div>';
+	$out .= '<div class="sa-rank__map-frame" data-sa-map-frame>';
+	$out .= '<svg class="sa-rank__map-svg" viewBox="' . esc_attr( (string) $map['viewBox'] ) . '" role="img" aria-label="' . esc_attr( $aria_map ) . '">';
+
+	foreach ( $map['groups'] as $slug => $path_d ) {
+		$b   = isset( $bucket_of[ $slug ] ) ? (int) $bucket_of[ $slug ] : 0;
+		$sel = ( $slug === $highlight ) ? ' is-selected' : '';
+		if ( ! isset( $by_slug[ $slug ] ) ) {
+			$pname = sa_rankings_province_name( $slug );
+			if ( '' === $pname ) {
+				$pname = (string) $slug;
+			}
+			$tip = sprintf( 'استان %s — داده ناکافی', $pname );
+			$out .= '<g class="sa-rank__map-p sa-rank__map-b0" data-province="' . esc_attr( (string) $slug ) . '" data-name="' . esc_attr( $pname ) . '" data-value="داده ناکافی" tabindex="0" aria-label="' . esc_attr( $tip ) . '">';
+			$out .= '<title>' . esc_html( $tip ) . '</title>';
+			$out .= '<path d="' . esc_attr( (string) $path_d ) . '"></path>';
+			$out .= '</g>';
+			continue;
+		}
+		$item      = $by_slug[ $slug ];
+		$val_label = sa_rankings_value_label( $indicator, $item['value'] );
+		$rank_fa   = sa_rankings_number( (int) $item['rank'] );
+		$tot_fa    = sa_rankings_number( $total );
+		$sc        = $has_scores ? sa_rankings_score( 'province', (string) $slug, $indicator ) : null;
+		$score_fa  = ( is_array( $sc ) && isset( $sc['score'] ) ) ? sa_rankings_number( (float) $sc['score'], 1 ) : '';
+		$tip       = sprintf(
+			'استان %s — %s، رتبهٔ %s از %s%s',
+			(string) $item['name'],
+			$val_label,
+			$rank_fa,
+			$tot_fa,
+			'' !== $score_fa ? '، امتیاز ' . $score_fa . ' از ۱۰۰' : ''
+		);
+		$href = '#sa-rank-row-' . $slug;
+		if ( 'entity' === $link_mode ) {
+			$entity_url = sa_rankings_entity_url( (string) $slug, 'province' );
+			if ( '' !== $entity_url ) {
+				$href = $entity_url;
+			}
+		}
+		$out .= '<g class="sa-rank__map-p sa-rank__map-b' . (int) $b . $sel . '" data-province="' . esc_attr( (string) $slug ) . '" data-name="' . esc_attr( (string) $item['name'] ) . '" data-value="' . esc_attr( $val_label ) . '" data-rank="' . esc_attr( $rank_fa ) . '" data-total="' . esc_attr( $tot_fa ) . '"';
+		if ( '' !== $score_fa ) {
+			$out .= ' data-score="' . esc_attr( $score_fa ) . '"';
+		}
+		$out .= ' data-href="' . esc_attr( $href ) . '" role="button" tabindex="0" aria-label="' . esc_attr( $tip ) . '">';
+		$out .= '<title>' . esc_html( $tip ) . '</title>';
+		$out .= '<path d="' . esc_attr( (string) $path_d ) . '"></path>';
+		$out .= '</g>';
+	}
+
+	$out .= '</svg>';
+	$out .= '<div class="sa-rank__map-tip" role="tooltip" hidden data-sa-map-tip></div>';
+	$out .= '</div>';
+
+	$out .= '<ul class="sa-rank__map-legend">';
+	ksort( $legend );
+	foreach ( $legend as $b => $label ) {
+		$out .= '<li class="sa-rank__map-b' . (int) $b . '"><span class="sa-rank__map-swatch" aria-hidden="true"></span>' . esc_html( $label ) . '</li>';
+	}
+	if ( $has_missing ) {
+		$out .= '<li class="sa-rank__map-b0"><span class="sa-rank__map-swatch" aria-hidden="true"></span>داده ناکافی</li>';
+	}
+	$out .= '</ul>';
+	$out .= '<p class="sa-rank__map-note">' . esc_html( $scale_note ) . ' با کلیک روی هر استان به ردیف آن در جدول می‌روید.</p>';
+	$out .= '<p class="sa-rank__map-attrib">مرزهای نقشه: © مشارکت‌کنندگان OpenStreetMap (پروانهٔ ODbL).</p>';
+	$out .= '</section>';
+
+	return $out;
+}
+
+/**
+ * Compact server-rendered indicator explorer for `/rankings/` (6 featured pills + collapsible
+ * full directory of all live indicators grouped by category). Zero forms, zero JS required.
+ *
+ * @since 2.50.10
+ * @param array  $args Active request arguments (`indicator`, `level`).
+ * @param string $base Rankings page URL.
+ * @return string
+ */
+function sa_rankings_explore_html( array $args = array(), $base = '' ) {
+	if ( ! sa_rankings_enabled() ) {
+		return '';
+	}
+	$indicators = sa_rankings_indicators();
+	$groups     = sa_rankings_groups();
+	if ( ! $indicators ) {
+		return '';
+	}
+	$base = (string) $base;
+	if ( '' === $base ) {
+		$base = sa_rankings_page_url();
+	}
+	if ( '' === $base ) {
+		return '';
+	}
+
+	$active_ind   = isset( $args['indicator'] ) ? (string) $args['indicator'] : '';
+	$active_level = ( isset( $args['level'] ) && 'province' === $args['level'] ) ? 'province' : 'county';
+	$lfs_key      = function_exists( 'sa_rankings_lfs_indicator_key' ) ? sa_rankings_lfs_indicator_key() : '';
+	$meta         = sa_rankings_meta();
+
+	$visible = array();
+	foreach ( $indicators as $key => $def ) {
+		if ( ! empty( $def['hidden'] ) ) {
+			continue;
+		}
+		$visible[ $key ] = $def;
+	}
+	if ( ! $visible ) {
+		return '';
+	}
+
+	$link_for = static function ( $key, $def ) use ( $base, $lfs_key, $active_level ) {
+		if ( '' !== $lfs_key && $key === $lfs_key ) {
+			return $base;
+		}
+		$levels = ! empty( $def['levels'] ) ? (array) $def['levels'] : array( 'county', 'province' );
+		$target = in_array( $active_level, $levels, true ) ? $active_level : (string) $levels[0];
+		return sa_rankings_url( $base, array( 'level' => $target, 'indicator' => $key ) );
+	};
+
+	$short_label = static function ( $key, $def ) use ( $meta ) {
+		$label = (string) $def['label'];
+		if ( isset( $def['source'] ) && 'lfs' === $def['source'] ) {
+			return $label . ' (' . ( ! empty( $meta['lfs_period'] ) ? (string) $meta['lfs_period'] : '۱۴۰۴' ) . ')';
+		}
+		if ( 'unemployment_rate' === $key ) {
+			return $label . ' (۱۳۹۵)';
+		}
+		return $label;
+	};
+
+	$featured_keys = array( 'lfs_unemployment', 'population_density', 'population', 'literacy_rate', 'higher_education_share', 'unemployment_rate' );
+	$featured      = array();
+	foreach ( $featured_keys as $fk ) {
+		if ( isset( $visible[ $fk ] ) ) {
+			$featured[ $fk ] = $visible[ $fk ];
+		}
+	}
+
+	$out  = '<nav class="sa-rank__explore" aria-label="کاوش سریع شاخص‌های رتبه‌بندی">';
+	$out .= '<div class="sa-rank__explore-row">';
+	$out .= '<span class="sa-rank__explore-label">شاخص‌های منتخب:</span>';
+	$out .= '<ul class="sa-rank__explore-pills">';
+	foreach ( $featured as $key => $def ) {
+		$is_act = ( $key === $active_ind );
+		$out   .= '<li><a class="sa-rank__pill' . ( $is_act ? ' is-active' : '' ) . '" href="' . esc_url( $link_for( $key, $def ) ) . '"' . ( $is_act ? ' aria-current="true"' : '' ) . '>' . esc_html( $short_label( $key, $def ) ) . '</a></li>';
+	}
+	$out .= '</ul>';
+	$out .= '</div>';
+
+	$out .= '<details class="sa-rank__explore-all">';
+	$out .= '<summary class="sa-rank__explore-summary">' . esc_html( sprintf( 'مشاهدهٔ همهٔ %s شاخص رسمی', sa_rankings_number( count( $visible ) ) ) ) . '</summary>';
+	$out .= '<div class="sa-rank__explore-groups">';
+	foreach ( $groups as $gkey => $glabel ) {
+		$items = '';
+		foreach ( $visible as $key => $def ) {
+			if ( ! isset( $def['group'] ) || $def['group'] !== $gkey ) {
+				continue;
+			}
+			$is_act        = ( $key === $active_ind );
+			$province_only = ( ! empty( $def['levels'] ) && array( 'province' ) === array_values( (array) $def['levels'] ) );
+			$tag           = $province_only ? ' <span class="sa-rank__pill-tag">استان</span>' : '';
+			$items        .= '<li><a class="sa-rank__pill sa-rank__pill--sm' . ( $is_act ? ' is-active' : '' ) . '" href="' . esc_url( $link_for( $key, $def ) ) . '"' . ( $is_act ? ' aria-current="true"' : '' ) . '>' . esc_html( $short_label( $key, $def ) ) . $tag . '</a></li>';
+		}
+		if ( '' === $items ) {
+			continue;
+		}
+		$out .= '<div class="sa-rank__explore-group"><p class="sa-rank__explore-gtitle">' . esc_html( (string) $glabel ) . '</p><ul>' . $items . '</ul></div>';
+	}
+	$out .= '</div></details>';
+	$out .= '</nav>';
+
+	return $out;
+}
+
+/**
+ * Curated popular Iranian county comparison pairs (verified registry slugs).
+ *
+ * @since 2.50.10
+ * @return array[] Pairs of `[slug_a, slug_b]`.
+ */
+function sa_rankings_compare_presets() {
+	return array(
+		array( 'tehran-city', 'isfahan-city' ),
+		array( 'tehran-city', 'mashhad' ),
+		array( 'tehran-city', 'shiraz' ),
+		array( 'isfahan-city', 'shiraz' ),
+		array( 'tabriz', 'mashhad' ),
+		array( 'karaj', 'tehran-city' ),
+		array( 'shiraz', 'ahvaz-city' ),
+		array( 'yazd', 'isfahan-city' ),
+		array( 'rasht', 'sari' ),
+		array( 'qom-city', 'karaj' ),
+		array( 'kermanshah', 'hamedan' ),
+		array( 'bandar-e-abbas', 'bushehr-county' ),
+	);
+}
+
+/**
+ * Compact 320×420 pure-HTML/CSS share card for one entity and indicator (plus optional JSON
+ * summary for story export).
+ *
+ * @since 2.50.10
+ * @param string $level        `province` or `county`.
+ * @param string $slug         Registry slug.
+ * @param string $indicator    Indicator key.
+ * @param bool   $include_json Append a structured `<script type="application/json">` payload.
+ * @return string
+ */
+function sa_rankings_card_html( $level, $slug, $indicator, $include_json = false ) {
+	if ( ! sa_rankings_enabled() ) {
+		return '';
+	}
+	$level     = ( 'province' === $level ) ? 'province' : 'county';
+	$slug      = sa_rankings_clean_slug( $slug );
+	$indicator = sa_rankings_clean_key( $indicator );
+	$def       = sa_rankings_indicator( $indicator );
+	$row       = sa_rankings_row( $level, $slug );
+	if ( ! $def || ! $row || ! isset( $row[ $indicator ] ) ) {
+		return '';
+	}
+	$dir  = sa_rankings_indicator_direction( $indicator );
+	$rank = sa_rankings_rank( $level, $slug, $indicator, $dir );
+	if ( ! $rank ) {
+		return '';
+	}
+
+	$full     = sa_rankings_full_ranking( $level, $indicator, $dir );
+	$info     = sa_rankings_indicator_meta( $level, $indicator, $full );
+	$palette  = sa_rankings_indicator_palette( $indicator );
+	$score    = sa_rankings_score( $level, $slug, $indicator );
+	$national = sa_rankings_national();
+	$val_fa   = sa_rankings_value_label( $indicator, $row[ $indicator ] );
+	$name     = ( 'province' === $level ) ? 'استان ' . (string) $row['name'] : (string) $row['name'];
+	$sub      = ( 'county' === $level && ! empty( $row['province'] ) ) ? 'استان ' . sa_rankings_province_name( (string) $row['province'] ) : 'جمهوری اسلامی ایران';
+	$url      = ( 'province' === $level )
+		? sa_rankings_page_url( array( 'level' => 'province', 'indicator' => $indicator ) ) . '#sa-rank-row-' . rawurlencode( $slug )
+		: sa_rankings_page_url( array( 'level' => 'county', 'indicator' => $indicator, 'county' => $slug ) );
+	$unit_lbl = ( 'province' === $level ) ? 'استان' : 'شهرستان';
+
+	$out  = '<article class="sa-rank-card" dir="rtl" aria-label="' . esc_attr( sprintf( 'کارت رتبهٔ %s در %s', $name, (string) $def['label'] ) ) . '">';
+	$out .= '<header class="sa-rank-card__head">';
+	$out .= '<span class="sa-rank-card__brand">سرزمین آریان · رتبه‌بندی ملی</span>';
+	$out .= '<span class="sa-rank-card__metric">' . esc_html( (string) $def['title'] ) . '</span>';
+	$out .= '</header>';
+	$out .= '<div class="sa-rank-card__body">';
+	$out .= '<h3 class="sa-rank-card__name">' . esc_html( $name ) . '</h3>';
+	$out .= '<p class="sa-rank-card__sub">' . esc_html( $sub ) . '</p>';
+	$out .= '<p class="sa-rank-card__rank"><strong>' . esc_html( sa_rankings_number( (int) $rank['rank'] ) ) . '</strong><span>' . esc_html( sprintf( 'از %s %s', sa_rankings_number( (int) $rank['total'] ), $unit_lbl ) ) . '</span></p>';
+	$out .= '<p class="sa-rank-card__value">' . esc_html( $val_fa ) . '</p>';
+	if ( is_array( $score ) ) {
+		$out .= '<div class="sa-rank-card__score">' . sa_rankings_score_badge_html( $score, $palette ) . '</div>';
+	} elseif ( isset( $national[ $indicator ] ) && is_numeric( $national[ $indicator ] ) ) {
+		$out .= '<p class="sa-rank-card__nat">' . esc_html( 'رقم کشوری: ' . sa_rankings_value_label( $indicator, $national[ $indicator ] ) ) . '</p>';
+	}
+	$out .= '<p class="sa-rank-card__dir">' . esc_html( $info['direction_label'] ) . '</p>';
+	$out .= '</div>';
+	$out .= '<footer class="sa-rank-card__foot">';
+	$out .= '<span>' . esc_html( $info['source'] . ( '' !== $info['period'] ? ' · ' . $info['period'] : '' ) ) . '</span>';
+	$out .= '<span dir="ltr">sarzaminaryan.ir</span>';
+	$out .= '</footer>';
+
+	if ( $include_json ) {
+		$payload = array(
+			'schema'      => 'sa-rank-card/1',
+			'level'       => $level,
+			'slug'        => $slug,
+			'name'        => $name,
+			'indicator'   => $indicator,
+			'label'       => (string) $def['label'],
+			'title'       => (string) $def['title'],
+			'value'       => is_numeric( $row[ $indicator ] ) ? ( $row[ $indicator ] + 0 ) : null,
+			'value_label' => $val_fa,
+			'rank'        => (int) $rank['rank'],
+			'total'       => (int) $rank['total'],
+			'direction'   => $info['direction'],
+			'period'      => $info['period'],
+			'source'      => $info['source'],
+			'confidence'  => $info['confidence'],
+			'score'       => is_array( $score ) && isset( $score['score'] ) ? (float) $score['score'] : null,
+			'stars'       => is_array( $score ) && isset( $score['stars'] ) ? (int) $score['stars'] : null,
+			'url'         => $url,
+		);
+		$encoded = function_exists( 'wp_json_encode' )
+			? wp_json_encode( $payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG )
+			: json_encode( $payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG );
+		if ( is_string( $encoded ) && '' !== $encoded ) {
+			$encoded = str_replace( array( '<', '>' ), array( '\u003c', '\u003e' ), $encoded );
+			$out    .= '<script type="application/json" class="sa-rank-card__json">' . $encoded . '</script>';
+		}
+	}
+
+	return $out . '</article>';
+}
+
+/**
  * Indicator groups (label by group key).
  *
  * @return array<string,string>
@@ -1377,11 +2277,15 @@ function sa_rankings_detail_html( $level, $slug, array $row, $open = false, $pla
 		$out .= '<dd class="sa-rank__dl-val">' . esc_html( sa_rankings_value_label( $key, $row[ $key ] ) ) . '</dd>';
 		$out .= '<dd class="sa-rank__dl-rank">' . $ordinal . '</dd>';
 		$out .= '<dd class="sa-rank__dl-prov">';
+		$row_score = sa_rankings_score( $level, $slug, $key );
 		if ( 'county' === $level ) {
 			$in_province = sa_rankings_province_rank( $slug, $key, $ind_dir );
 			if ( $in_province ) {
 				$out .= esc_html( 'رتبهٔ ' . sa_rankings_number( $in_province['rank'] ) . ' از ' . sa_rankings_number( $in_province['total'] ) . ' در استان' );
 			}
+		}
+		if ( is_array( $row_score ) ) {
+			$out .= sa_rankings_score_badge_html( $row_score, sa_rankings_indicator_palette( $key ), true );
 		}
 		$out .= '</dd>';
 		if ( $plain ) {
@@ -1510,6 +2414,22 @@ function sa_rankings_gadget_html( $args = array() ) {
 	}
 
 	$out .= sa_rankings_source_html();
+	if ( 'province' === $level ) {
+		$extra_sources = array();
+		if ( isset( $row['lfs_unemployment'] ) && ! empty( $meta['lfs_period'] ) ) {
+			$extra_sources[] = sprintf(
+				'نرخ بیکاری (%s): %s — چکیدهٔ طرح آمارگیری نیروی کار.',
+				(string) $meta['lfs_period'],
+				isset( $meta['lfs_source_org'] ) ? (string) $meta['lfs_source_org'] : 'مرکز آمار ایران'
+			);
+		}
+		if ( isset( $row['population_density'] ) ) {
+			$extra_sources[] = 'تراکم جمعیت (۱۳۹۵): نسبت جمعیت سرشماری ۱۳۹۵ به مساحت رسمی استان‌ها (مجموع ۱٬۶۲۸٬۷۷۱ کیلومتر مربع)، مرکز آمار ایران.';
+		}
+		if ( $extra_sources ) {
+			$out .= '<p class="sa-rank__source sa-rank__source--extra">' . esc_html( implode( ' ', $extra_sources ) ) . '</p>';
+		}
+	}
 
 	return $out . ( $args['section'] ? '</section>' : '</div>' );
 }
@@ -1638,9 +2558,10 @@ function sa_rankings_province_board_html( $province_slug ) {
  * @param string $direction Current direction.
  * @param string $highlight Selected county slug.
  * @param string $typed     Raw text typed into the search box.
+ * @param string $level     Active table level (`county` or `province`).
  * @return string
  */
-function sa_rankings_finder_html( $base, $indicator, $direction, $highlight = '', $typed = '' ) {
+function sa_rankings_finder_html( $base, $indicator, $direction, $highlight = '', $typed = '', $level = 'county' ) {
 	$index = sa_rankings_county_index();
 	$value = $typed;
 	foreach ( $index as $item ) {
@@ -1694,7 +2615,10 @@ function sa_rankings_finder_html( $base, $indicator, $direction, $highlight = ''
 	$out .= '<button type="submit" class="sa-rank__submit">جست‌وجو</button>';
 	$out .= '</form>';
 
-	$out .= '<p class="sa-rank__finder-hint">با انتخاب شهرستان، رتبه‌های آن در همهٔ شاخص‌ها بالای جدول می‌آید و ردیف آن در جدول مشخص می‌شود.</p>';
+	$hint = ( 'province' === $level )
+		? 'در نمای استان‌ها می‌توانید مستقیم روی نقشه یا نام استان کلیک کنید، یا برای دیدن رتبهٔ یک شهرستان در همهٔ شاخص‌ها، آن را از کادرهای بالا انتخاب کنید.'
+		: 'با انتخاب شهرستان، رتبه‌های آن در همهٔ شاخص‌ها بالای جدول می‌آید و ردیف آن در جدول مشخص می‌شود.';
+	$out .= '<p class="sa-rank__finder-hint">' . esc_html( $hint ) . '</p>';
 	$out .= '</div>';
 
 	return $out;
@@ -1869,6 +2793,9 @@ function sa_rankings_table_html( $args = array() ) {
 
 	$meta = sa_rankings_meta();
 	$out  = '<div class="sa-rank sa-rank--table">';
+	if ( sa_rankings_is_preview_request() ) {
+		$out .= '<p class="sa-rank__preview-bar" role="status">حالت پیش‌نمایش مدیر فعال است — این صفحه بدون کش نمایش داده می‌شود و در موتورهای جست‌وجو ثبت نمی‌شود.</p>';
+	}
 
 	$heading = (string) $args['heading'];
 	if ( '' === $heading ) {
@@ -1956,7 +2883,7 @@ function sa_rankings_table_html( $args = array() ) {
 		$out .= '<button type="submit" class="sa-rank__submit">نمایش</button>';
 		$out .= '</form>';
 
-		$out .= sa_rankings_finder_html( $base, $indicator, $direction, $highlight, $typed );
+		$out .= sa_rankings_finder_html( $base, $indicator, $direction, $highlight, $typed, $level );
 	}
 
 	if ( '' !== $highlight ) {
@@ -1982,6 +2909,8 @@ function sa_rankings_table_html( $args = array() ) {
 	$out .= '<div class="sa-rank__kpi"><span class="sa-rank__kpi-label">تعداد در فهرست</span><strong class="sa-rank__kpi-value">' . esc_html( sa_rankings_number( $total ) . ' ' . $unit ) . '</strong></div>';
 	$out .= '</div>';
 
+	$out .= sa_rankings_indicator_meta_html( $level, $indicator, $full );
+
 	if ( ! $show_table ) {
 		return $out . '</div>';
 	}
@@ -1994,8 +2923,14 @@ function sa_rankings_table_html( $args = array() ) {
 		return $out . '</div>';
 	}
 
+	if ( 'province' === $level && ! empty( $args['controls'] ) && 'lfs_unemployment' !== $indicator && '' === $search && $full ) {
+		$out .= sa_rankings_province_map_html( $indicator, $direction, array( 'highlight' => $highlight ) );
+	}
+
 	$first_row = ( $page - 1 ) * $per_page + 1;
 	$last_row  = $first_row + count( $slice ) - 1;
+	$csv_url   = ( ! empty( $args['controls'] ) || '' !== $base ) ? sa_rankings_csv_url( $level, $indicator, $province, $direction, $base ) : '';
+	$out      .= '<div class="sa-rank__bar-head">';
 	$out      .= '<p class="sa-rank__summary"' . ( $args['jump'] ? ' id="sa-rank-table"' : '' ) . '>' . esc_html(
 		sprintf(
 			'نمایش %s تا %s از %s %s',
@@ -2005,11 +2940,18 @@ function sa_rankings_table_html( $args = array() ) {
 			$unit
 		)
 	) . '</p>';
+	if ( '' !== $csv_url && '' === $search ) {
+		$out .= '<a class="sa-rank__csv" href="' . esc_url( $csv_url ) . '" download rel="nofollow">دانلود CSV</a>';
+	}
+	$out .= '</div>';
 
 	$max = 0.0;
 	foreach ( $full as $item ) {
 		$max = max( $max, (float) $item['value'] );
 	}
+	$has_scores  = ( $full && null !== sa_rankings_score( $level, (string) $full[0]['slug'], $indicator ) );
+	$palette     = sa_rankings_indicator_palette( $indicator );
+	$natural_dir = sa_rankings_indicator_direction( $indicator );
 
 	$out .= '<div class="sa-rank__scroll"><table class="sa-rank__table">';
 	$out .= '<thead><tr><th scope="col" class="sa-rank__col-rank">رتبه</th><th scope="col">نام</th>';
@@ -2021,8 +2963,21 @@ function sa_rankings_table_html( $args = array() ) {
 	}
 	// v2.50.3: the unit stays in the header, but the header cell now wraps (rankings.css), so a
 	// long unit («نفر به ازای هر ۱۰۰ نفر در سن کار») no longer widens the column.
-	$unit_note = ( '' !== $def['unit'] ) ? $def['unit'] : ( isset( $def['unit_long'] ) ? $def['unit_long'] : '' );
-	$out      .= '<th scope="col" class="sa-rank__col-value">' . esc_html( $def['label'] . ( '' !== $unit_note ? ' (' . $unit_note . ')' : '' ) ) . '</th>';
+	$unit_note   = ( '' !== $def['unit'] ) ? $def['unit'] : ( isset( $def['unit_long'] ) ? $def['unit_long'] : '' );
+	$value_label = $def['label'] . ( '' !== $unit_note ? ' (' . $unit_note . ')' : '' );
+	if ( '' !== $base && ! empty( $args['controls'] ) ) {
+		$next_dir   = ( 'asc' === $direction ) ? 'desc' : 'asc';
+		$sort_url   = sa_rankings_url( $base, array_merge( $query, array( 'dir' => $next_dir ) ) ) . '#sa-rank-table';
+		$sort_arrow = ( 'asc' === $direction ) ? '▲' : '▼';
+		$sort_aria  = ( 'asc' === $direction ) ? 'مرتب‌سازی از بیشترین به کمترین' : 'مرتب‌سازی از کمترین به بیشترین';
+		$aria_sort  = ( 'asc' === $direction ) ? 'ascending' : 'descending';
+		$out       .= '<th scope="col" class="sa-rank__col-value" aria-sort="' . esc_attr( $aria_sort ) . '"><a class="sa-rank__sort" href="' . esc_url( $sort_url ) . '" title="' . esc_attr( $sort_aria ) . '"><span>' . esc_html( $value_label ) . '</span><span class="sa-rank__sort-icon" aria-hidden="true">' . $sort_arrow . '</span></a></th>';
+	} else {
+		$out .= '<th scope="col" class="sa-rank__col-value">' . esc_html( $value_label ) . '</th>';
+	}
+	if ( $has_scores ) {
+		$out .= '<th scope="col" class="sa-rank__col-score">امتیاز (از ۱۰۰)</th>';
+	}
 	$out .= '<th scope="col" class="sa-rank__col-bar"><span class="screen-reader-text">مقایسه با بیشترین مقدار</span></th>';
 	$out .= '</tr></thead><tbody>';
 
@@ -2032,11 +2987,25 @@ function sa_rankings_table_html( $args = array() ) {
 			? '<a href="' . esc_url( $url ) . '">' . esc_html( $item['name'] ) . '</a>'
 			: '<span>' . esc_html( $item['name'] ) . '</span>';
 		$is_current = ( '' !== $highlight && $highlight === $item['slug'] );
-		$width      = ( $max > 0 ) ? number_format( max( 0.0, min( 100.0, (float) $item['value'] / $max * 100 ) ), 1, '.', '' ) : '0.0';
+		$item_score = $has_scores ? sa_rankings_score( $level, (string) $item['slug'], $indicator ) : null;
+		$bar_class  = 'sa-rank__bar';
+		if ( is_array( $item_score ) && isset( $item_score['score'], $item_score['stars'] ) ) {
+			$width      = number_format( max( 2.0, min( 100.0, (float) $item_score['score'] ) ), 1, '.', '' );
+			$bar_class .= ' sa-rank__bar--' . $palette . '-' . max( 1, min( 5, (int) $item_score['stars'] ) );
+		} else {
+			$width = ( $max > 0 ) ? number_format( max( 0.0, min( 100.0, (float) $item['value'] / $max * 100 ) ), 1, '.', '' ) : '0.0';
+			if ( 'semantic' === $palette && 'asc' === $natural_dir ) {
+				$bar_class .= ' sa-rank__bar--asc';
+			}
+		}
 
-		$out .= $is_current
-			? '<tr id="sa-rank-row-' . esc_attr( $item['slug'] ) . '" class="is-current">'
-			: '<tr>';
+		if ( $is_current ) {
+			$out .= '<tr id="sa-rank-row-' . esc_attr( $item['slug'] ) . '" class="is-current">';
+		} elseif ( 'province' === $level && ! empty( $args['jump'] ) ) {
+			$out .= '<tr id="sa-rank-row-' . esc_attr( $item['slug'] ) . '">';
+		} else {
+			$out .= '<tr>';
+		}
 		$out .= '<td class="sa-rank__col-rank">' . esc_html( sa_rankings_number( $item['rank'] ) ) . '</td>';
 		$out .= '<th scope="row">' . $name . '</th>';
 		if ( 'county' === $level ) {
@@ -2047,14 +3016,15 @@ function sa_rankings_table_html( $args = array() ) {
 			$out        .= '<td class="sa-rank__col-rank" data-label="رتبه در استان">' . esc_html( $in_province ? sa_rankings_number( $in_province['rank'] ) : '—' ) . '</td>';
 		}
 		$out .= '<td class="sa-rank__col-value" data-label="' . esc_attr( $def['label'] ) . '">' . esc_html( sa_rankings_value_label( $indicator, $item['value'] ) ) . '</td>';
-		$out .= '<td class="sa-rank__col-bar" aria-hidden="true"><span class="sa-rank__bar"><i style="width:' . esc_attr( $width ) . '%"></i></span></td>';
+		if ( $has_scores ) {
+			$out .= '<td class="sa-rank__col-score" data-label="امتیاز">' . ( is_array( $item_score ) ? sa_rankings_score_badge_html( $item_score, $palette ) : '—' ) . '</td>';
+		}
+		$out .= '<td class="sa-rank__col-bar" aria-hidden="true"><span class="' . esc_attr( $bar_class ) . '"><i style="width:' . esc_attr( $width ) . '%"></i></span></td>';
 		$out .= '</tr>';
 	}
 	$out .= '</tbody></table></div>';
 
-	if ( $lfs_block ) {
-		$out .= sa_rankings_source_html( $indicator );
-	}
+	$out .= sa_rankings_source_html( $indicator );
 
 	if ( $pages > 1 ) {
 		$out  .= '<nav class="sa-rank__pager" aria-label="صفحه‌بندی جدول رتبه‌بندی">';
@@ -2186,6 +3156,23 @@ function sa_rankings_compare_html( $args = array(), $base = '' ) {
 		$out .= $table;
 	} else {
 		$out .= '<p class="sa-rank__cmp-hint">برای دیدن جدول، دست‌کم دو شهرستان را انتخاب کنید.</p>';
+	}
+
+	$preset_base  = ( '' !== $base ) ? $base : sa_rankings_page_url();
+	$preset_items = '';
+	foreach ( sa_rankings_compare_presets() as $pair ) {
+		$row_a = sa_rankings_row( 'county', $pair[0] );
+		$row_b = sa_rankings_row( 'county', $pair[1] );
+		if ( ! $row_a || ! $row_b ) {
+			continue;
+		}
+		$is_pair_active = ( 2 === count( $slugs ) && in_array( $pair[0], $slugs, true ) && in_array( $pair[1], $slugs, true ) );
+		$pair_url       = sa_rankings_url( $preset_base, array( 'c1' => $pair[0], 'c2' => $pair[1] ) ) . '#sa-rank-compare';
+		$pair_label     = sprintf( '%s و %s', (string) $row_a['name'], (string) $row_b['name'] );
+		$preset_items  .= '<li><a class="sa-rank__pill sa-rank__pill--sm' . ( $is_pair_active ? ' is-active' : '' ) . '" href="' . esc_url( $pair_url ) . '"' . ( $is_pair_active ? ' aria-current="true"' : '' ) . '>' . esc_html( $pair_label ) . '</a></li>';
+	}
+	if ( '' !== $preset_items ) {
+		$out .= '<div class="sa-rank__cmp-presets"><span class="sa-rank__cmp-presets-label">مقایسه‌های سریع:</span><ul>' . $preset_items . '</ul></div>';
 	}
 
 	return $out . '</section>';
@@ -2567,6 +3554,7 @@ function sa_rankings_page_content( $content ) {
 	}
 
 	$show_rows = ( '' === $sa_lfs_out || $sa_lfs_key !== $args['indicator'] || 'desc' === $args['direction'] );
+	$explore   = sa_rankings_explore_html( $args, $base );
 	$out       = '<div class="sa-rank-embed">';
 	$out      .= sa_rankings_table_html( array_merge( $args, array( 'base_url' => $base, 'jump' => true, 'show_table' => $show_rows ) ) );
 	$out      .= sa_rankings_compare_html( $args, $base );
@@ -2574,7 +3562,7 @@ function sa_rankings_page_content( $content ) {
 	$out      .= sa_rankings_methodology_html();
 	$out      .= '</div>';
 
-	return $content . $sa_lfs_out . $out;
+	return $content . $explore . $sa_lfs_out . $out;
 }
 add_filter( 'the_content', 'sa_rankings_page_content', 20 );
 
@@ -2822,14 +3810,21 @@ function sa_rankings_gadget_shortcode( $atts ) {
 
 	$atts = shortcode_atts(
 		array(
-			'level' => 'county',
-			'slug'  => '',
+			'level'     => 'county',
+			'slug'      => '',
+			'layout'    => 'full',
+			'indicator' => 'population',
+			'json'      => 'no',
 		),
 		$atts,
 		'sa_ranking_gadget'
 	);
 
 	sa_rankings_enqueue_style();
+
+	if ( 'card' === $atts['layout'] ) {
+		return sa_rankings_card_html( $atts['level'], $atts['slug'], $atts['indicator'], 'yes' === $atts['json'] );
+	}
 
 	return sa_rankings_gadget_html(
 		array(
@@ -2897,7 +3892,7 @@ add_action( 'wp_enqueue_scripts', 'sa_rankings_assets', 27 );
  */
 function sa_rankings_is_filtered_request() {
 	$get = ( isset( $_GET ) && is_array( $_GET ) ) ? $_GET : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	foreach ( array( 'lfs', 'sa_lfs_csv', 'ranking_preview', 'level', 'indicator', 'province', 'q', 'dir', 'rank_page', 'county', 'c1', 'c2', 'c3', 'cdir' ) as $param ) {
+	foreach ( array( 'lfs', 'sa_lfs_csv', 'sa_rank_csv', 'ranking_preview', 'level', 'indicator', 'province', 'q', 'dir', 'rank_page', 'county', 'c1', 'c2', 'c3', 'cdir' ) as $param ) {
 		if ( ! isset( $get[ $param ] ) ) {
 			continue;
 		}
@@ -3012,18 +4007,38 @@ function sa_rankings_dataset_schema() {
 	if ( $based_on ) {
 		$schema['isBasedOn'] = $based_on;
 	}
+	$distributions = array();
 	if ( function_exists( 'sa_rankings_lfs_csv_url' ) ) {
 		$csv_url = (string) sa_rankings_lfs_csv_url();
 		if ( '' !== $csv_url ) {
-			$schema['distribution'] = array(
-				array(
-					'@type'          => 'DataDownload',
-					'name'           => 'نرخ بیکاری استان‌های ایران — تابستان ۱۴۰۴ (CSV)',
-					'encodingFormat' => 'text/csv',
-					'contentUrl'     => $csv_url,
-				),
+			$distributions[] = array(
+				'@type'          => 'DataDownload',
+				'name'           => 'نرخ بیکاری استان‌های ایران — تابستان ۱۴۰۴ (CSV)',
+				'encodingFormat' => 'text/csv',
+				'contentUrl'     => $csv_url,
 			);
 		}
+	}
+	$density_csv = sa_rankings_csv_url( 'province', 'population_density', '', 'desc', $url );
+	if ( '' !== $density_csv ) {
+		$distributions[] = array(
+			'@type'          => 'DataDownload',
+			'name'           => 'تراکم جمعیت استان‌های ایران — سرشماری ۱۳۹۵ (CSV)',
+			'encodingFormat' => 'text/csv',
+			'contentUrl'     => $density_csv,
+		);
+	}
+	$pop_csv = sa_rankings_csv_url( 'county', 'population', '', 'desc', $url );
+	if ( '' !== $pop_csv ) {
+		$distributions[] = array(
+			'@type'          => 'DataDownload',
+			'name'           => 'جمعیت شهرستان‌های ایران — سرشماری ۱۳۹۵ (CSV)',
+			'encodingFormat' => 'text/csv',
+			'contentUrl'     => $pop_csv,
+		);
+	}
+	if ( $distributions ) {
+		$schema['distribution'] = $distributions;
 	}
 
 	$json = wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
