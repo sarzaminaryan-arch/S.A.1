@@ -177,6 +177,11 @@
 	</div>
 
 	<!-- ===== MOBILE NAV (mirrors header.php — «ستون سفید سمت راست») ===== -->
+</header>
+
+<!-- v2.50.24: panel intentionally OUTSIDE <header> — backdrop-filter on the
+     sticky header would make it the containing block of position:fixed and
+     collapse the panel to zero height (mirror of header.php). -->
 	<div id="sa-mobile-nav" class="sa-mobile-glass lg:hidden" hidden aria-hidden="true">
 		<div class="sa-mobile-glass__backdrop" data-sa-close-nav aria-hidden="true"></div>
 		<div class="sa-mobile-glass__sheet">
@@ -209,7 +214,6 @@
 			</nav>
 		</div>
 	</div>
-</header>
 
 <main id="primary" tabindex="-1" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-14">
 

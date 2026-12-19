@@ -134,6 +134,16 @@ $sa_cta     = function_exists( 'sa_2026_experience_cta' ) ? sa_2026_experience_c
 		</form>
 	</div>
 
+</header>
+
+<?php
+/*
+ * v2.50.24 (۱۴۰۵/۰۹/۲۹): پنل منو عمداً بیرون از <header> نگه داشته می‌شود —
+ * هدرِ sticky با backdrop-blur طبق CSS Filter Effects 2 برای فرزندان
+ * position:fixed بلاکِ containing می‌سازد؛ top:4rem/bottom:0 داخل باکس
+ * ۴rem هدر → ارتفاع صفر → دکمه باز می‌شد ولی منو هرگز رندر نمی‌شد.
+ */
+?>
 	<div id="sa-mobile-nav" class="sa-mobile-glass lg:hidden" hidden aria-hidden="true">
 		<div class="sa-mobile-glass__backdrop" data-sa-close-nav aria-hidden="true"></div>
 		<div class="sa-mobile-glass__sheet">
@@ -188,4 +198,3 @@ $sa_cta     = function_exists( 'sa_2026_experience_cta' ) ? sa_2026_experience_c
 			</nav>
 		</div>
 	</div>
-</header>
