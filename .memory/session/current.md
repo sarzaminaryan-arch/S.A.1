@@ -1,8 +1,9 @@
-## Closeout ۲۰۲۶-۱۲-۱۹ | **PR #503 merged ✅**
+## Closeout ۲۰۲۶-۱۲-۱۹ | **Phase 11 closed with skips ⏭ + PR #503/#504 merged**
 
-- PR #503 (`sa-gp-child 2.50.22`) با دستور صریح مالک (`merge_squash`) و `--squash` ادغام شد؛ merge commit: `cffc5a7039dce295aa704420d17c0a27804d744f` (`2026-12-19T01:06:13Z`). CI مرتبط `success`/`skipped` بود.
-- Live verification قبل از ادغام: فعال بودن `2.50.22` در `sa-gp-child/style.css`، `43` شاخص در روش‌شناسی، `elevation_m` با `483/483` و مقادیر خمام `−16` / فرخ‌شهر `2107`، `annual_precip_mm` / `annual_mean_temp_c` / `coldest_month_temp_c`، LFS تابستان ۱۴۰۴ درجهٔ `A` و قفل `SIS v1` تا `2027-03-18`.
-- **Remaining phases: 3** — Phase `10` data-blocked؛ Phase `11` با زیرموج‌های `11-b`+ باقی‌مانده؛ Phase `12` موارد خارجی/GSC. وضعیت‌های قدیمی‌تر «آمادهٔ نصب» در این فایل صرفاً تاریخچه هستند.
+- PR #503 (`sa-gp-child 2.50.22`) merge commit: `cffc5a7039dce295aa704420d17c0a27804d744f`; PR #504 (memory closeout) merge commit: `7bafee8c745fd82de367b712718d06f326a66f99` (`2026-12-19T01:16:36Z`). Both are in `main`.
+- Live verification: active `2.50.22`, `43` indicators, elevation `483/483`, sampled NASA climate indicators, LFS Summer 1404 grade `A`, and `SIS v1` lock until `2027-03-18` remain intact.
+- **Owner instruction:** skip inaccessible items and close the phase if no other items remain. Phase `11-b` (economy/demographics/IRIMO), `11-c` (agriculture/nature), and `11-d` (sensitive indicators) are skipped because official sources/data are inaccessible or absent from the repo. No new indicator, number, or page was published; `11-a` remains live.
+- **Progress:** `11/13` operational phases closed (`10` complete + Phase `11` with skips). **Remaining phases: 2** — Phase `10` data-blocked and Phase `12` external/GSC items. Older “ready to install” entries below are history only.
 
 # نشست جاری — ۲۰۲۶-۱۲-۱۸/۱۹ — **PR #502 (`2.50.21`) ادغام شد ✅ (`849c9ea`) + بستهٔ `sa-gp-child 2.50.22` (فاز `11-الف`: ارتفاع `483/483` + ۶ شاخص اقلیمی) آمادهٔ نصب**
 
