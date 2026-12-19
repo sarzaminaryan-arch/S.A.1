@@ -1608,3 +1608,130 @@ body > footer,
 .sa-related-guides__card:hover {
 	transform: none;
 }
+
+/* ==========================================================================
+   ۱۶) درخواست مالک ۲۰۲۶-۱۲-۱۹ — فوتر آبی تیره با نقطهٔ کهربایی جلوی هر لینک
+   (footer.php؛ سطح تیره پس لاک‌آپ سفید و متن‌ها روشن می‌شوند.)
+   ========================================================================== */
+.sa-footer-dark {
+	--sa-foot-amber: #fbbf24;
+	--sa-foot-ink: #f2f6fc;
+	--sa-foot-text: #d5deee;
+	--sa-foot-muted: #aebdd4;
+	background-color: rgb(var(--sa-brand-dark));
+	border-top-color: rgb(255 255 255 / 0.16);
+}
+
+.sa-footer-dark .border-line {
+	border-color: rgb(255 255 255 / 0.16);
+}
+
+.sa-footer-dark .text-ink {
+	color: var(--sa-foot-ink);
+}
+
+.sa-footer-dark .text-slate-600,
+.sa-footer-dark .text-slate-700 {
+	color: var(--sa-foot-text);
+}
+
+.sa-footer-dark .text-muted {
+	color: var(--sa-foot-muted);
+}
+
+.sa-footer-dark .text-ochreDark {
+	color: var(--sa-foot-amber);
+}
+
+.sa-footer-dark .bg-ochre {
+	background-color: var(--sa-foot-amber);
+}
+
+.sa-footer-dark a {
+	color: var(--sa-foot-text);
+}
+
+.sa-footer-dark a:hover,
+.sa-footer-dark a:focus-visible,
+.sa-footer-dark button:hover,
+.sa-footer-dark button:focus-visible {
+	color: var(--sa-foot-amber);
+}
+
+.sa-footer-dark li > a,
+.sa-footer-dark li > button {
+	display: inline-flex;
+	align-items: center;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+}
+
+.sa-footer-dark li > button {
+	min-height: 40px;
+}
+
+/* نقطهٔ کوچک زرد کهربایی جلوی (سمتِ راستِ) هر لینک فهرست فوتر. */
+.sa-footer-dark li > a::before,
+.sa-footer-dark li > button::before {
+	content: "";
+	flex: 0 0 auto;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--sa-foot-amber);
+	margin-inline-end: 0.55em;
+}
+
+/* ==========================================================================
+   ۱۷) درخواست مالک ۲۰۲۶-۱۲-۱۹ — منوی همبرگری: ستون سفید سمت راست، لینک‌های
+   کوچک و بولد؛ همهٔ لینک‌ها همیشه داخل صفحه (ستونی باریک با اسکرول عمودی).
+   ========================================================================== */
+.sa-mobile-glass__sheet {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: auto;
+	right: 0;
+	width: min(86vw, 21rem);
+	max-width: 100%;
+	max-block-size: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-left: 1px solid rgb(22 35 58 / 0.12);
+	border-radius: 0;
+	background: #fff;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+	box-shadow: -18px 0 44px -20px rgb(16 28 46 / 0.45);
+	opacity: 0;
+	transform: translateX(100%);
+	transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sa-mobile-glass.is-open .sa-mobile-glass__sheet {
+	opacity: 1;
+	transform: translateX(0);
+}
+
+.sa-mobile-glass__grid {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.4rem;
+}
+
+.sa-mobile-glass__card {
+	min-height: 44px;
+	padding: 0.6rem 0.7rem;
+	border-radius: 0.8rem;
+}
+
+.sa-mobile-glass__card-title {
+	font-size: 0.83rem;
+	font-weight: 800;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+
+.sa-mobile-glass__card-arrow {
+	font-size: 0.8rem;
+}

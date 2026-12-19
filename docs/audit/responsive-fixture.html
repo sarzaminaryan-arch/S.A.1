@@ -51,9 +51,11 @@
 <link rel="stylesheet" href="../../wp-content/themes/sarzaminaryan/assets/css/main-rtl.css">
 <link rel="stylesheet" href="../../wp-content/themes/sarzaminaryan-child/assets/css/child.css">
 <link rel="stylesheet" href="../../wp-content/themes/sarzaminaryan-child/assets/css/sa-2026.css">
+<link rel="stylesheet" href="../../wp-content/themes/sarzaminaryan-child/assets/css/m3.css">
+<link rel="stylesheet" href="../../wp-content/themes/sarzaminaryan-child/assets/home.css">
 </head>
 
-<body class="bg-canvas text-ink font-sans antialiased sa-2026 sa-palette--teal bg-dots">
+<body class="bg-canvas text-ink font-sans antialiased sa-2026 sa-palette--teal bg-dots home">
 
 <div class="fixture-bar" role="status">
 	<span>عرض: <b id="fx-w">—</b></span>
@@ -172,6 +174,40 @@
 				<span>جست‌وجو</span>
 			</button>
 		</form>
+	</div>
+
+	<!-- ===== MOBILE NAV (mirrors header.php — «ستون سفید سمت راست») ===== -->
+	<div id="sa-mobile-nav" class="sa-mobile-glass lg:hidden" hidden aria-hidden="true">
+		<div class="sa-mobile-glass__backdrop" data-sa-close-nav aria-hidden="true"></div>
+		<div class="sa-mobile-glass__sheet">
+			<nav aria-label="منوی موبایل" class="sa-mobile-glass__inner max-w-7xl mx-auto">
+				<div class="sa-mobile-glass__head">
+					<span class="sa-mobile-glass__eyebrow">دسترسی سریع دانشنامه</span>
+					<button type="button" class="sa-mobile-glass__close" data-sa-close-nav aria-label="بستن منو"><span aria-hidden="true">✕</span></button>
+				</div>
+				<form role="search" method="get" action="#" class="sa-mobile-glass__search" onsubmit="return false;">
+					<label class="screen-reader-text" for="fx-mobile-search">جست‌وجوی سریع در دانشنامه</label>
+					<input id="fx-mobile-search" type="search" name="s" placeholder="جست‌وجوی استان، شهرستان، دیدنی یا مهارت سفر…" autocomplete="off">
+					<button type="submit">جست‌وجو</button>
+				</form>
+				<ul class="sa-mobile-glass__grid" role="list">
+					<li><a href="#" class="sa-mobile-glass__card"><span class="sa-mobile-glass__card-body"><strong class="sa-mobile-glass__card-title">صفحه نخست</strong></span><span class="sa-mobile-glass__card-arrow" aria-hidden="true">←</span></a></li>
+					<li><a href="#" class="sa-mobile-glass__card"><span class="sa-mobile-glass__card-body"><strong class="sa-mobile-glass__card-title">استان‌های ایران</strong></span><span class="sa-mobile-glass__card-arrow" aria-hidden="true">←</span></a></li>
+					<li><a href="#" class="sa-mobile-glass__card"><span class="sa-mobile-glass__card-body"><strong class="sa-mobile-glass__card-title">شهرستان‌های ایران</strong></span><span class="sa-mobile-glass__card-arrow" aria-hidden="true">←</span></a></li>
+					<li><a href="#" class="sa-mobile-glass__card"><span class="sa-mobile-glass__card-body"><strong class="sa-mobile-glass__card-title">گنجینه دیدنی‌ها</strong></span><span class="sa-mobile-glass__card-arrow" aria-hidden="true">←</span></a></li>
+					<li><a href="#" class="sa-mobile-glass__card"><span class="sa-mobile-glass__card-body"><strong class="sa-mobile-glass__card-title">رتبه‌بندی شهرستان‌ها</strong></span><span class="sa-mobile-glass__card-arrow" aria-hidden="true">←</span></a></li>
+					<li><a href="#" class="sa-mobile-glass__card"><span class="sa-mobile-glass__card-body"><strong class="sa-mobile-glass__card-title">نقشه تعاملی ایران</strong></span><span class="sa-mobile-glass__card-arrow" aria-hidden="true">←</span></a></li>
+				</ul>
+				<div class="sa-mobile-glass__footer">
+					<div class="sa-mobile-glass__links">
+						<a href="#" class="sa-mobile-glass__pill">درباره ما</a>
+						<a href="#" class="sa-mobile-glass__pill">تماس با تحریریه</a>
+						<a href="#" class="sa-mobile-glass__pill">حریم خصوصی</a>
+					</div>
+					<button type="button" class="sa-mobile-glass__cta"><span>ثبت تجربه</span><span aria-hidden="true">←</span></button>
+				</div>
+			</nav>
+		</div>
 	</div>
 </header>
 
@@ -294,37 +330,94 @@
 
 </main>
 
-<footer class="bg-surface border-t border-line mt-12">
+<!-- ===== FOOTER (mirrors footer.php — فوتر آبی تیره با نقطهٔ کهربایی جلوی هر لینک) ===== -->
+<footer class="bg-surface border-t border-line mt-12 sa-footer-dark">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 		<div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-line">
 			<div class="md:col-span-5 space-y-3">
 				<div class="flex items-center gap-2.5">
+					<a href="#" rel="home" aria-label="سرزمین آریان — صفحه نخست" class="inline-flex items-center">
+						<img src="../../wp-content/themes/sarzaminaryan-child/assets/img/logo-light-480.webp" alt="سرزمین آریان" width="72" height="30" class="h-[30px] w-auto object-contain" loading="lazy" decoding="async">
+					</a>
+					<span class="w-2.5 h-2.5 rounded-full bg-ochre" aria-hidden="true"></span>
 					<span class="text-[11px] font-bold text-ochreDark">دانشنامه سفر و شناخت ایران</span>
 				</div>
 				<p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md">دانشنامه سفر و شناخت ایران؛ مرجع معرفی استان‌ها، شهرستان‌ها و جاذبه‌های گردشگری با تکیه بر داده‌های دقیق جغرافیایی و تجربه واقعی مسافرها.</p>
 			</div>
 			<div class="md:col-span-4 space-y-2.5">
-				<h2 class="text-xs font-bold text-ink">کاوش در دانشنامه</h2>
-				<ul class="grid grid-cols-2 gap-2 text-xs sm:text-sm text-slate-600">
-					<li><a href="#" class="hover:text-petrol">استان‌ها</a></li><li><a href="#" class="hover:text-petrol">شهرستان‌ها</a></li>
-					<li><a href="#" class="hover:text-petrol">دیدنی‌ها</a></li><li><a href="#" class="hover:text-petrol">آموزش سفر</a></li>
+				<h2 class="text-xs font-bold text-ink uppercase tracking-wider">کاوش در دانشنامه</h2>
+				<ul class="grid grid-cols-2 gap-1 text-xs sm:text-sm text-slate-700 font-bold">
+					<li><a href="#" class="hover:text-petrol transition-colors">استان‌های ایران</a></li>
+					<li><a href="#" class="hover:text-petrol transition-colors">فهرست شهرستان‌ها</a></li>
+					<li><a href="#" class="hover:text-petrol transition-colors">گنجینه دیدنی‌های ایران</a></li>
+					<li><a href="#" class="hover:text-petrol transition-colors">مهارت‌های طبیعت‌گردی و سفر</a></li>
+					<li><a href="#" class="hover:text-petrol transition-colors">نقشه تعاملی ایران</a></li>
+					<li><a href="#" class="hover:text-petrol transition-colors">ترین‌های سرزمین آریان</a></li>
 				</ul>
 			</div>
 			<div class="md:col-span-3 space-y-2.5">
-				<h2 class="text-xs font-bold text-ink">اعتماد و ارتباط</h2>
-				<ul class="space-y-2 text-xs sm:text-sm text-slate-600">
-					<li><a href="#" class="hover:text-petrol">درباره ما</a></li>
-					<li><a href="#" class="hover:text-petrol">تماس با تحریریه</a></li>
-					<li><a href="#" class="hover:text-petrol">ثبت تجربه و مشارکت</a></li>
+				<h2 class="text-xs font-bold text-ink uppercase tracking-wider">اعتماد و ارتباط</h2>
+				<ul class="space-y-0 text-xs sm:text-sm text-slate-700 font-bold">
+					<li><a href="#" class="hover:text-petrol transition-colors">درباره ما</a></li>
+					<li><a href="#" class="hover:text-petrol transition-colors">تماس با تحریریه</a></li>
+					<li><a href="#" class="hover:text-petrol transition-colors">سیاست تحریریه</a></li>
+					<li><a href="#" class="hover:text-petrol transition-colors">حریم خصوصی</a></li>
+					<li><button type="button" class="hover:text-petrol transition-colors bg-transparent border-0 p-0 text-inherit cursor-pointer">ثبت تجربه و مشارکت</button></li>
 				</ul>
 			</div>
 		</div>
 		<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
 			<p>© ۱۴۰۵ سرزمین آریان — تمامی حقوق محفوظ است.</p>
-			<p>ایران را دوباره کشف کن؛ هر گوشه، داستانی تازه.</p>
+			<p>دانشنامه سفر و شناخت ایران زمین؛ هر گوشه، داستانی تازه.</p>
 		</div>
 	</div>
 </footer>
+
+<!-- ===== FRONT PAGE (mirrors header-home.php / footer-home.php — با `body.home` فعال می‌شود) ===== -->
+<section class="fixture-block">
+	<div class="fixture-label">۵ — صفحهٔ نخست: هدر + منوی همبرگریِ ستون سمت راست + فوتر آبی تیره (header-home.php / footer-home.php)</div>
+	<header class="sa-fp-header">
+		<div class="sa-fp-header__in">
+			<a class="sa-fp-brand" href="#" rel="home" aria-label="سرزمین آریان">
+				<img class="sa-fp-brand__logo" src="../../wp-content/themes/sarzaminaryan-child/assets/img/logo-dark-600.webp" alt="" width="100" height="42" fetchpriority="high">
+				<span class="sa-fp-brand__dot" aria-hidden="true"></span>
+			</a>
+			<button type="button" class="sa-fp-menu-btn" data-sa-home-menu aria-controls="sa-fp-nav" aria-expanded="false">
+				<span class="screen-reader-text">منو</span>
+				<span aria-hidden="true"></span><span aria-hidden="true"></span>
+			</button>
+			<nav id="sa-fp-nav" class="sa-fp-nav" aria-label="منوی اصلی">
+				<ul class="sa-fp-nav__list">
+					<li><a href="#">صفحه نخست</a></li>
+					<li><a href="#">استان‌های ایران</a></li>
+					<li><a href="#">شهرستان‌های ایران</a></li>
+					<li><a href="#">گنجینه دیدنی‌ها</a></li>
+					<li><a href="#">رتبه‌بندی</a></li>
+					<li><a href="#">راهنمای سفر</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+	<p class="fixture-label" style="margin-block: 1rem;">در عرض‌های زیر ۶۴۰px دکمهٔ همبرگری را بزنید: ستون سفید از سمت راست وارد می‌شود.</p>
+	<footer class="sa-fp-footer">
+		<div class="sa-fp-footer__in">
+			<a class="sa-fp-brand" href="#" rel="home" aria-label="سرزمین آریان">
+				<img class="sa-fp-brand__logo" src="../../wp-content/themes/sarzaminaryan-child/assets/img/logo-light-480.webp" alt="" width="80" height="33" loading="lazy" decoding="async">
+				<span class="sa-fp-brand__dot" aria-hidden="true"></span>
+			</a>
+			<nav class="sa-fp-footer__nav" aria-label="پیوندهای پابرگ">
+				<ul class="sa-fp-chips">
+					<li><a href="#">استان‌های ایران</a></li>
+					<li><a href="#">فهرست شهرستان‌ها</a></li>
+					<li><a href="#">گنجینه دیدنی‌های ایران</a></li>
+					<li><a href="#">نقشه تعاملی ایران</a></li>
+					<li><a href="#">رتبه‌بندی</a></li>
+				</ul>
+			</nav>
+			<p class="sa-fp-footer__tag">سرزمین آریان — دانشنامه سفر و شناخت ایران زمین؛ مرجع مستقل استان‌ها، شهرستان‌ها و دیدنی‌های ایران.</p>
+		</div>
+	</footer>
+</section>
 
 <script>
 /* Live overflow reporter: prints the verdict and names the widest offender. */
@@ -384,6 +477,53 @@
 	window.addEventListener('load', function () { report(); tickerReport(); });
 	report();
 	tickerReport();
+})();
+</script>
+<script>
+/* Harness only — mirrors the theme scripts so both menus can be previewed here:
+   1) sa-2026.js → #sa-mobile-nav (ستون سفید سمت راست)، 2) home.js → #sa-fp-nav. */
+(function () {
+	'use strict';
+	/* 1 — mobile glass nav (mirrors sa-2026.js setOpen) */
+	var toggle = document.querySelector('[data-sa-toggle-nav]');
+	var panel = document.getElementById('sa-mobile-nav');
+	if (toggle && panel) {
+		var setOpen = function (open) {
+			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+			toggle.classList.toggle('is-open', open);
+			panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+			if (open) {
+				panel.hidden = false;
+				window.requestAnimationFrame(function () { panel.classList.add('is-open'); });
+			} else {
+				panel.classList.remove('is-open');
+				window.setTimeout(function () {
+					if (!panel.classList.contains('is-open')) { panel.hidden = true; }
+				}, 240);
+			}
+		};
+		toggle.addEventListener('click', function () {
+			setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+		});
+		Array.prototype.forEach.call(panel.querySelectorAll('[data-sa-close-nav]'), function (closer) {
+			closer.addEventListener('click', function () { setOpen(false); });
+		});
+	}
+	/* 2 — front-page menu (mirrors home.js) */
+	var btn = document.querySelector('[data-sa-home-menu]');
+	var nav = btn && document.getElementById(btn.getAttribute('aria-controls'));
+	if (btn && nav) {
+		btn.addEventListener('click', function () {
+			var open = nav.classList.toggle('is-open');
+			btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+		});
+		document.addEventListener('click', function (e) {
+			if (!nav.classList.contains('is-open')) { return; }
+			if (nav.contains(e.target) || btn.contains(e.target)) { return; }
+			nav.classList.remove('is-open');
+			btn.setAttribute('aria-expanded', 'false');
+		});
+	}
 })();
 </script>
 </body>

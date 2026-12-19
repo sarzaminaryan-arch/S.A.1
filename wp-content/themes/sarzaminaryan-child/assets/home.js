@@ -42,6 +42,13 @@
 			var open = nav.classList.toggle('is-open');
 			btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 		});
+		/* کلیک بیرون ستونِ باز، منو را می‌بندد (دکمهٔ همبرگری و خود ستون استثنا هستند). */
+		document.addEventListener('click', function (e) {
+			if (!nav.classList.contains('is-open')) { return; }
+			if (nav.contains(e.target) || btn.contains(e.target)) { return; }
+			nav.classList.remove('is-open');
+			btn.setAttribute('aria-expanded', 'false');
+		});
 		document.addEventListener('keydown', function (e) {
 			if (e.key === 'Escape' && nav.classList.contains('is-open')) {
 				nav.classList.remove('is-open');
