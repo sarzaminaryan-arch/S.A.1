@@ -103,7 +103,7 @@ sa_brand_logo_assert( false === strpos( $header, 'sa_brand_icon_light_url' ), 't
 sa_brand_logo_assert( false !== strpos( $header, '<span class="sa-hf-brand__text' ), 'header brand is the linked wordmark itself' );
 sa_brand_logo_assert( 1 === preg_match( '~<a class="sa-hf-brand".*?<span class="sa-hf-brand__text~s', $header ), 'the wordmark sits inside the home link' );
 sa_brand_logo_assert( false !== strpos( $header, 'class="sa-hf-brand"' ), 'header brand link keeps the sa-hf-brand hook' );
-sa_brand_logo_assert( false !== strpos( $footer, "sa_brand_logo_url( 'dark', 480 )" ), 'footer uses the bundled dark lockup on its light surface' );
+sa_brand_logo_assert( false !== strpos( $footer, "sa_brand_logo_url( 'light', 480 )" ), 'footer uses the bundled white lockup on its dark navy surface' );
 sa_brand_logo_assert( false !== strpos( $footer, 'width="72" height="30"' ), 'footer logo declares the wide 72x30 box (no CLS)' );
 sa_brand_logo_assert( false !== strpos( $schema, "sa_brand_logo( 'dark', 1200 )" ), 'Organization schema uses the bundled dark lockup' );
 sa_brand_logo_assert( false !== strpos( $seo, "'site_icon_url', 'sa_brand_site_icon_url'" ), 'site icon URL filter uses the bundled logo' );

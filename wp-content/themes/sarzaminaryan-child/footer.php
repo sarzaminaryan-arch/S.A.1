@@ -51,14 +51,14 @@ $sa_contact   = home_url( '/contact/' );
 $sa_contrib   = function_exists( 'sa_2026_contrib_url' ) ? sa_2026_contrib_url() : '#';
 $sa_year       = function_exists( 'sa_jalali_year' ) ? sa_jalali_year() : '۱۴۰۵';
 ?>
-<footer class="bg-surface border-t border-line mt-12">
+<footer class="bg-surface border-t border-line mt-12 sa-footer-dark">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 		<div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-line">
 			<div class="md:col-span-5 space-y-3">
 				<div class="flex items-center gap-2.5">
-					<?php /* Official dark lockup for the light footer surface (brand rule: no redrawn logo). */ ?>
+					<?php /* Official white lockup for the dark-navy footer surface (brand rule: no redrawn logo). */ ?>
 					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( $sa_brand . ' — صفحه نخست' ); ?>" class="inline-flex items-center">
-						<img src="<?php echo esc_url( sa_brand_logo_url( 'dark', 480 ) ); ?>" alt="<?php echo esc_attr( $sa_brand ); ?>"
+						<img src="<?php echo esc_url( sa_brand_logo_url( 'light', 480 ) ); ?>" alt="<?php echo esc_attr( $sa_brand ); ?>"
 							width="72" height="30" class="h-[30px] w-auto object-contain" loading="lazy" decoding="async">
 					</a>
 					<span class="w-2.5 h-2.5 rounded-full bg-ochre" aria-hidden="true"></span>

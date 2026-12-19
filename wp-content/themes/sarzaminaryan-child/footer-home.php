@@ -13,7 +13,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $sa_brand = function_exists( 'sa_brand_name' ) ? sa_brand_name() : get_bloginfo( 'name' );
-$sa_logo  = function_exists( 'sa_brand_logo' ) ? sa_brand_logo( 'dark', 600 ) : array( 'url' => '', 'width' => 600, 'height' => 250 );
+/* فوتر آبی تیره (درخواست مالک ۲۰۲۶-۱۲-۱۹): لاک‌آپ سفید روی سطح تیره. */
+$sa_logo  = function_exists( 'sa_brand_logo' ) ? sa_brand_logo( 'light', 480 ) : array( 'url' => '', 'width' => 480, 'height' => 200 );
 $sa_loc   = has_nav_menu( 'footer' ) ? 'footer' : ( has_nav_menu( 'primary' ) ? 'primary' : '' );
 ?>
 <footer class="sa-fp-footer">

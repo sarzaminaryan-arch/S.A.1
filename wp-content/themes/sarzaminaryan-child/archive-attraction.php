@@ -58,23 +58,23 @@ $sa_cat_map   = array(
 		</ol>
 	</nav>
 
-	<section class="sa-3d-hero bg-brand-forest text-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-floating relative overflow-hidden grid-pattern space-y-5">
+	<section class="sa-3d-hero bg-white text-ink rounded-3xl p-6 sm:p-8 lg:p-10 shadow-floating relative overflow-hidden border border-line space-y-5">
 		<div class="absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-brand-terracotta/20 blur-3xl pointer-events-none"></div>
 		<div class="relative z-10 space-y-3 max-w-3xl">
-			<span class="text-xs font-bold text-amber-200 bg-white/10 px-3 py-1 rounded-full inline-block">بخش دیدنی‌های ایران</span>
+			<span class="text-xs font-bold text-brand-terracotta bg-brand-terracottaSoft px-3 py-1 rounded-full inline-block">بخش دیدنی‌های ایران</span>
 			<h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-[1.3]">گنجینه دیدنی‌های ایران</h1>
-			<p class="text-sm sm:text-base text-white/85 leading-relaxed">
+			<p class="text-sm sm:text-base text-muted leading-relaxed">
 				میراث جهانی، آثار ملی، طبیعت بکر و زیارتگاه‌ها؛ هر دیدنی با شناسنامهٔ مکان، ساعات بازدید، مسیر دسترسی، نکات میدانی و پیوند مستقیم به شهرستان و استان خودش.
 			</p>
 		</div>
 		<div class="relative z-10 flex flex-wrap items-center gap-2 text-xs">
 			<a href="<?php echo esc_url( sa_2026_treasure_url() ); ?>"
-				class="px-3 py-1.5 rounded-xl <?php echo '' === $sa_filters['type'] ? 'bg-brand-terracotta text-white font-bold' : 'bg-white/10 border border-white/15 hover:bg-white/20 transition-colors'; ?>">
+				class="px-3 py-1.5 rounded-xl <?php echo '' === $sa_filters['type'] ? 'bg-petrol text-white font-bold' : 'bg-surface border border-line hover:bg-petrol/5 transition-colors'; ?>">
 				<?php echo esc_html( 'همه · ' . sa_2026_num( $sa_total ) . ' دیدنی' ); ?>
 			</a>
 			<?php foreach ( $sa_types as $sa_type ) : ?>
 				<a href="<?php echo esc_url( sa_2026_treasure_filter_url( array( 'attraction_type' => $sa_type['slug'], 'sa_county' => '', 'province_tax' => '' ) ) ); ?>"
-					class="px-3 py-1.5 rounded-xl <?php echo $sa_filters['type'] === $sa_type['slug'] ? 'bg-brand-terracotta text-white font-bold' : 'bg-white/10 border border-white/15 hover:bg-white/20 transition-colors'; ?>">
+					class="px-3 py-1.5 rounded-xl <?php echo $sa_filters['type'] === $sa_type['slug'] ? 'bg-petrol text-white font-bold' : 'bg-surface border border-line hover:bg-petrol/5 transition-colors'; ?>">
 					<?php echo esc_html( $sa_type['label'] . ' · ' . sa_2026_num( $sa_type['count'] ) ); ?>
 				</a>
 			<?php endforeach; ?>
@@ -240,7 +240,7 @@ $sa_cat_map   = array(
 			<p class="text-xs sm:text-sm text-muted">تجربه و اطلاعات خودتان را ثبت کنید؛ پس از بررسی تحریریه با نام خودتان منتشر می‌شود.</p>
 		</div>
 		<button type="button" data-sa-open-experience
-			class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-brand-terracotta hover:bg-brand-terracotta/90 text-white text-sm font-bold transition-colors">
+			class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-petrol hover:bg-brand-forest text-white text-sm font-bold transition-colors">
 			<span>ثبت تجربه یا پیشنهاد</span>
 			<span aria-hidden="true">←</span>
 		</button>
