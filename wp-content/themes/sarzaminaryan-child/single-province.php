@@ -76,7 +76,7 @@ while ( have_posts() ) :
 			<div class="absolute -left-6 top-24 w-32 h-32 rounded-full bg-ochreSoft/70 pointer-events-none"></div>
 
 			<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-				<div class="lg:col-span-7 space-y-4">
+				<div class="lg:col-span-12 space-y-4">
 					<div class="flex flex-wrap items-center justify-between gap-2">
 						<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ochreSoft text-ochre text-xs font-semibold">
 							<span class="w-1.5 h-1.5 rounded-full bg-ochre"></span>
@@ -104,6 +104,8 @@ while ( have_posts() ) :
 					}
 					?>
 
+					<p class="sa-census-note text-[11px] text-muted mt-1 leading-relaxed"><?php echo esc_html( function_exists( 'sa_2026_census_note' ) ? sa_2026_census_note( sa_fa_digits( (string) $sa_pop_year ), true ) : 'مبنای جمعیت: سرشماری رسمی ۱۳۹۵ کشور (آخرین آمار رسمی منتشرشده).'); ?></p>
+
 					<div class="pt-2 flex flex-wrap items-center gap-2 text-xs font-medium">
 						<span class="text-muted ml-1">دسترسی سریع:</span>
 						<a href="#counties-section" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-petrolSoft hover:text-petrol transition-colors">شهرستان‌های استان</a>
@@ -121,82 +123,6 @@ while ( have_posts() ) :
 					</div>
 				</div>
 
-				<div class="lg:col-span-5 bg-canvas rounded-2xl border border-line p-5">
-					<div class="flex items-center justify-between border-b border-line pb-3 mb-4">
-						<h2 class="text-sm font-bold text-petrol flex items-center gap-2">
-							<svg class="w-4 h-4 text-ochre" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-							</svg>
-							<span>شناسنامه و داده‌های کلیدی استان</span>
-						</h2>
-					</div>
-
-					<dl class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
-						<?php if ( $sa_center ) : ?>
-							<div class="bg-surface p-3 rounded-xl border border-line/70">
-								<dt class="text-muted text-xs mb-0.5">مرکز استان</dt>
-								<dd class="font-bold text-ink"><?php echo esc_html( $sa_center ); ?></dd>
-							</div>
-						<?php endif; ?>
-
-						<div class="bg-surface p-3 rounded-xl border border-line/70">
-							<dt class="text-muted text-xs mb-0.5">تعداد شهرستان‌ها</dt>
-							<dd class="font-bold text-ink">
-								<?php echo esc_html( sa_2026_num( $sa_county_count ) . ' شهرستان' ); ?>
-								<?php if ( count( $sa_counties ) ) : ?>
-									<span class="text-xs font-normal text-muted"><?php echo esc_html( '(' . sa_2026_num( count( $sa_counties ) ) . ' راهنمای فعال)' ); ?></span>
-								<?php endif; ?>
-							</dd>
-						</div>
-
-						<?php if ( $sa_area ) : ?>
-							<div class="bg-surface p-3 rounded-xl border border-line/70">
-								<dt class="text-muted text-xs mb-0.5">مساحت استان</dt>
-								<dd class="font-bold text-ink"><?php echo esc_html( sa_2026_num( round( $sa_area ) ) . ' کیلومتر مربع' ); ?></dd>
-							</div>
-						<?php endif; ?>
-
-						<?php if ( $sa_climate ) : ?>
-							<div class="bg-surface p-3 rounded-xl border border-line/70">
-								<dt class="text-muted text-xs mb-0.5">اقلیم غالب</dt>
-								<dd class="font-bold text-ink"><?php echo esc_html( $sa_climate ); ?></dd>
-							</div>
-						<?php endif; ?>
-
-						<?php if ( $sa_population ) : ?>
-							<div class="bg-surface p-3 rounded-xl border border-line/70">
-								<dt class="text-muted text-xs mb-0.5">جمعیت</dt>
-								<dd class="font-bold text-ink">
-									<?php echo esc_html( sa_2026_num( round( $sa_population / 1000 ) * 1000 ) . ' نفر' ); ?>
-									<span class="text-xs font-normal text-muted"><?php echo esc_html( '(' . ( function_exists( 'sa_fa_digits' ) ? sa_fa_digits( (string) $sa_pop_year ) : (string) $sa_pop_year ) . ')' ); ?></span>
-								</dd>
-								<p class="sa-census-note text-[11px] text-muted mt-1 leading-relaxed">
-									<?php
-									echo esc_html(
-										function_exists( 'sa_2026_census_note' )
-											? sa_2026_census_note( (string) $sa_pop_year, true )
-											: 'مبنای جمعیت: سرشماری رسمی ۱۳۹۵ کشور (آخرین آمار رسمی منتشرشده).'
-									);
-									?>
-								</p>
-							</div>
-						<?php endif; ?>
-
-						<?php if ( ! empty( $sa_stats['city_count'] ) ) : ?>
-							<div class="bg-surface p-3 rounded-xl border border-line/70">
-								<dt class="text-muted text-xs mb-0.5">تعداد شهرها</dt>
-								<dd class="font-bold text-ink"><?php echo esc_html( sa_2026_num( $sa_stats['city_count'] ) ); ?></dd>
-							</div>
-						<?php endif; ?>
-
-						<?php if ( ! empty( $sa_fact['neighbors'] ) ) : ?>
-							<div class="bg-surface p-3 rounded-xl border border-line/70">
-								<dt class="text-muted text-xs mb-0.5">استان‌های همسایه</dt>
-								<dd class="font-bold text-ink"><?php echo esc_html( (string) $sa_fact['neighbors'] ); ?></dd>
-							</div>
-						<?php endif; ?>
-					</dl>
-				</div>
 			</div>
 		</section>
 

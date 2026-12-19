@@ -1858,3 +1858,65 @@ body .site-main #sa-toc .sa-toc__label {
 	margin: .45rem 0 0;
 	font-weight: 800;
 }
+
+/* ==========================================================================
+   ۱۹) درخواست مالک ۲۰۲۶-۱۲-۱۹ — فهرست مطالب: ساده، سبک، سفید و مینیمال؛
+   اما ناحیهٔ دورِ آن واضح با قابِ مشکی و جزئیات طوسی. اندازهٔ نوشته‌ها و
+   هدف لمسی ۴۸px دست‌نخورده می‌ماند (نگهبان: بند ۸ tests/test-toc.php).
+   ========================================================================== */
+body .site-main #sa-toc.sa-toc,
+body.sa-2026 .site-main #sa-toc {
+	--sa-toc-amber: #14161a;
+	--sa-toc-amber-soft: #f4f4f5;
+	--sa-toc-amber-hover: #f4f4f5;
+	border: 2px solid #14161a;
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: 0 12px 26px -20px rgb(20 22 26 / 55%);
+}
+
+body .site-main #sa-toc .sa-toc__summary,
+body.sa-2026 .site-main #sa-toc .sa-toc__summary {
+	background: #fff;
+	border-bottom: 1px solid #d4d4d8;
+	color: #14161a;
+}
+
+body .site-main #sa-toc .sa-toc__title,
+body.sa-2026 .site-main #sa-toc .sa-toc__title {
+	background: none;
+	box-shadow: none;
+	color: #14161a;
+}
+
+body .site-main #sa-toc .sa-toc__badge,
+body.sa-2026 .site-main #sa-toc .sa-toc__badge {
+	background: #f4f4f5;
+	border-color: #d4d4d8;
+	color: #14161a;
+}
+
+body .site-main #sa-toc .sa-toc__icon::before {
+	border-color: #14161a;
+}
+
+body .site-main #sa-toc .sa-toc__list {
+	background: #fff;
+}
+
+body .site-main #sa-toc .sa-toc__link:hover,
+body .site-main #sa-toc .sa-toc__link:focus-visible {
+	background: #f4f4f5;
+	color: #14161a;
+}
+
+body .site-main #sa-toc .sa-toc__link:focus-visible,
+body .site-main #sa-toc .sa-toc__summary:focus-visible {
+	outline: 3px solid #14161a;
+	outline-offset: -3px;
+}
+
+body .site-main #sa-toc .sa-toc__num {
+	background: #f4f4f5;
+	color: #14161a;
+}
