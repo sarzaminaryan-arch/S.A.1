@@ -232,7 +232,7 @@ sa_rank_assert( isset( $data['schema'] ) && 'sa-rankings/1' === $data['schema'],
 sa_rank_assert( 429 === count( $counties ), '429 counties with a census row (' . count( $counties ) . ')' );
 sa_rank_assert( 31 === count( $provinces ), '31 provinces (' . count( $provinces ) . ')' );
 sa_rank_assert( 54 === count( $missing ), '54 registered counties without a census row (' . count( $missing ) . ')' );
-sa_rank_assert( 36 === count( $indicators ), '36 indicators — 14 census + LFS rate + 21 irangeo (' . count( $indicators ) . ')' );
+sa_rank_assert( 43 === count( $indicators ), '43 indicators — 14 census + LFS rate + 28 irangeo (' . count( $indicators ) . ')' );
 sa_rank_assert( 11 === count( $data['aliases'] ), '11 census/site name aliases (' . count( $data['aliases'] ) . ')' );
 sa_rank_assert( 79926270 === $national['population'], 'national population is the official 79,926,270' );
 sa_rank_assert( 429 + 54 === 483, 'census rows + counties without a row = the 483-county registry' );
@@ -304,7 +304,8 @@ foreach ( array( 'county', 'province' ) as $sa_level ) {
 			continue;
 		}
 		$sa_list = sa_rankings_full_ranking( $sa_level, $sa_key, 'desc' );
-		sa_rank_assert( count( $sa_list ) === count( 'county' === $sa_level ? $counties : $provinces ), "{$sa_level}/{$sa_key}: every row is ranked once" );
+		$sa_expected_n = ( 'county' === $sa_level ) ? count( sa_rankings_rows_for_indicator( 'county', $sa_key ) ) : count( $provinces );
+		sa_rank_assert( count( $sa_list ) === $sa_expected_n, "{$sa_level}/{$sa_key}: every row is ranked once" );
 		$sa_prev_value = null;
 		$sa_prev_rank  = 0;
 		foreach ( $sa_list as $sa_item ) {
@@ -380,7 +381,7 @@ sa_rank_assert( false !== strpos( $gadget, 'رتبهٔ ۳۱۱ از ۴۲۹' ), 'g
 sa_rank_assert( false !== strpos( $gadget, '۵۱٬۴۰۴ نفر' ), 'gadget shows the value' );
 sa_rank_assert( false !== strpos( $gadget, 'رتبهٔ ۷ از ۱۰ در استان اردبیل' ), 'gadget shows the in-province rank' );
 sa_rank_assert( 4 === substr_count( $gadget, 'sa-rank__tile"' ), 'gadget has four tiles' );
-sa_rank_assert( 23 === substr_count( $gadget, 'sa-rank__dl-row' ), 'gadget lists all 23 county indicators' );
+sa_rank_assert( 24 === substr_count( $gadget, 'sa-rank__dl-row' ), 'gadget lists all 24 county indicators' );
 // v2.50.8: unemployment_rate defaults to `asc` (lowest = rank 1); Bileh Savar (15.8%) sits at rank 354/429 (page 8 of 50).
 sa_rank_assert( false !== strpos( $gadget, 'indicator=unemployment_rate' ) && false !== strpos( $gadget, 'rank_page=8' ) && false !== strpos( $gadget, 'county=bileh-savar' ), 'indicator links open the table on the county\'s page' );
 sa_rank_assert( false === strpos( $gadget, '?p=' ) && false === strpos( $gadget, '&p=' ), 'no link uses the WordPress `p` query var for the page number' );
@@ -540,7 +541,7 @@ $sa_panel_table = sa_rankings_table_html( array_merge( $sa_args, array( 'base_ur
 sa_rank_assert( false !== strpos( $sa_panel_table, 'id="sa-rank-panel"' ) && false !== strpos( $sa_panel_table, 'رتبه‌های شهرستان بیله‌سوار' ) && false !== strpos( $sa_panel_table, 'استان اردبیل' ), 'the selected county\'s ranks come up above the table' );
 sa_rank_assert( strpos( $sa_panel_table, 'id="sa-rank-panel"' ) < strpos( $sa_panel_table, 'sa-rank__kpis' ), 'the ranks sit above the summary strip and the table' );
 sa_rank_assert( false !== strpos( $sa_panel_table, 'id="sa-rank-row-bileh-savar" class="is-current"' ) && false !== strpos( $sa_panel_table, 'aria-current="page">۷<' ), 'the table opens on the page that holds the county\'s row' );
-sa_rank_assert( false !== strpos( $sa_panel_table, '<details class="sa-rank__more" open>' ) && 23 === substr_count( $sa_panel_table, 'sa-rank__dl-row' ) && 22 === substr_count( $sa_panel_table, 'sa-rank__dl-plain' ), 'the panel lists all 23 county indicators, expanded, with a plain reading for each non-population metric' );
+sa_rank_assert( false !== strpos( $sa_panel_table, '<details class="sa-rank__more" open>' ) && 24 === substr_count( $sa_panel_table, 'sa-rank__dl-row' ) && 23 === substr_count( $sa_panel_table, 'sa-rank__dl-plain' ), 'the panel lists all 24 county indicators, expanded, with a plain reading for each non-population metric' );
 sa_rank_assert( false !== strpos( $sa_panel_table, '<input type="hidden" name="county" value="bileh-savar">' ), 'the filter form keeps the selection' );
 sa_rank_assert( false !== strpos( $sa_panel_table, 'class="sa-rank__panel-clear" href="https://sarzaminaryan.ir/rankings/"' ), 'the panel offers a link that clears the selection' );
 
@@ -622,7 +623,7 @@ preg_match( '/<datalist.*?<\\/datalist>/s', $sa_compare, $sa_cmp_list );
 sa_rank_assert( 483 === substr_count( $sa_cmp_list[0], '<option value="' ), 'the live list offers all 483 counties' );
 sa_rank_assert( false !== strpos( $sa_compare, 'value="بیله‌سوار"' ) && false !== strpos( $sa_compare, 'value="تهران"' ), 'a resolved field shows the county name' );
 sa_rank_assert( false !== strpos( substr( $sa_compare, (int) strpos( $sa_compare, 'name="c3"' ), 500 ), 'این شهرستان در ستون دیگری هم انتخاب شده است.' ), 'the same county twice is reported' );
-sa_rank_assert( 25 === substr_count( $sa_compare, '<tr>' ) && 24 === substr_count( $sa_compare, '<th scope="row">' ), 'the comparison table has a header, 23 county indicators and a footer' );
+sa_rank_assert( 26 === substr_count( $sa_compare, '<tr>' ) && 25 === substr_count( $sa_compare, '<th scope="row">' ), 'the comparison table has a header, 24 county indicators and a footer' );
 sa_rank_assert( false !== strpos( $sa_compare, '<tr><th scope="row">جمعیت</th><td class="is-top" data-label="بیله‌سوار">' ), 'ascending: the smaller county leads the population row' );
 $sa_bileh_asc  = sa_rankings_rank( 'county', 'bileh-savar', 'population', 'asc' );
 $sa_tehran_asc = sa_rankings_rank( 'county', 'tehran-city', 'population', 'asc' );
@@ -678,10 +679,10 @@ $sa_section = (string) ob_get_clean();
 sa_rank_assert( false !== strpos( $sa_section, 'id="ranking-section"' ) && false !== strpos( $sa_section, 'جایگاه تهران در میان ۴۲۹ شهرستان ایران' ), 'the county card renders from the page slug when the post meta names no county' );
 
 $sa_method = sa_rankings_methodology_html();
-sa_rank_assert( false !== strpos( $sa_method, 'تعریف شاخص‌ها و روش محاسبه' ) && 36 === substr_count( $sa_method, '<dt>' ), 'methodology defines all 36 indicators' );
+sa_rank_assert( false !== strpos( $sa_method, 'تعریف شاخص‌ها و روش محاسبه' ) && 43 === substr_count( $sa_method, '<dt>' ), 'methodology defines all 43 indicators' );
 sa_rank_assert( false !== strpos( $sa_method, 'به نزدیک‌ترین عدد صحیح گرد شده‌اند' ), 'the methodology says the figures are rounded' );
 sa_rank_assert( false !== strpos( $sa_method, 'sa-rank__source' ), 'methodology carries the source line' );
-sa_rank_assert( 36 === substr_count( $sa_method, 'sa-rank__def-example' ) && false !== strpos( $sa_method, 'مثال' ), 'every indicator definition comes with an example' );
+sa_rank_assert( 43 === substr_count( $sa_method, 'sa-rank__def-example' ) && false !== strpos( $sa_method, 'مثال' ), 'every indicator definition comes with an example' );
 sa_rank_assert( false !== strpos( $sa_method, 'به ازای هر ۱۰۰ زن، حدود ۱۰۳ مرد' ) && false !== strpos( $sa_method, 'پرجمعیت‌ترین شهرستان' ), 'the examples read in plain words' );
 
 // No inline attribution (rule 14) in the source files or in what they render.
@@ -979,7 +980,7 @@ sa_rank_assert( 1 === sa_rankings_rank( 'province', 'tehran', 'female_literacy_r
 sa_rank_assert( 429 === count( sa_rankings_full_ranking( 'county', 'aging_index', 'desc' ) ) && 429 === count( sa_rankings_full_ranking( 'county', 'graduate_unemployment_rate', 'asc' ) ), 'v2.50.11: Wave 1 county indicators cover all 429 census counties' );
 $sa_gr_tbl = sa_rankings_table_html( array( 'level' => 'province', 'indicator' => 'population_growth_1390_1395', 'direction' => 'desc', 'base_url' => 'https://example.test/rankings/', 'controls' => true, 'jump' => true ) );
 sa_rank_assert( '' === sa_rank_tag_balance( $sa_gr_tbl ) && false !== strpos( $sa_gr_tbl, 'sa-rank__map--sequential' ), 'v2.50.11: growth rate table + sequential map is tag-balanced' );
-sa_rank_assert( false !== strpos( $sa_prov_gadget, 'طبس' ) && false !== strpos( $sa_prov_gadget, '۳۵ شاخص' ), 'v2.50.18: province gadget mentions 35 province indicators and Tabas boundary note' );
+sa_rank_assert( false !== strpos( $sa_prov_gadget, 'طبس' ) && false !== strpos( $sa_prov_gadget, '۴۲ شاخص' ), 'v2.50.22: province gadget mentions 42 province indicators and Tabas boundary note' );
 sa_rank_assert( isset( $sa_ds_data['temporalCoverage'] ) && '2011/2025-09' === $sa_ds_data['temporalCoverage'], 'v2.50.11: Dataset JSON-LD temporalCoverage spans 2011/2025-09' );
 
 /* v2.50.12 regression guards (Phase 6: SEO, Dataset JSON-LD & public methodology) ------ */
@@ -1000,7 +1001,7 @@ $GLOBALS['sa_rank_method_id'] = 0;
 
 $sa_mp = sa_rankings_methodology_page_html();
 sa_rank_assert( '' === sa_rank_tag_balance( $sa_mp ), 'v2.50.12: standalone methodology page HTML is tag-balanced' );
-sa_rank_assert( 36 === substr_count( $sa_mp, '<dt>' ), 'v2.50.12: standalone methodology page defines all 36 indicators' );
+sa_rank_assert( 43 === substr_count( $sa_mp, '<dt>' ), 'v2.50.12: standalone methodology page defines all 43 indicators' );
 foreach ( array( 'method=min', 'percentile', 'log_minmax', 'winsor_minmax', 'target', 'year_age', '۱٬۶۲۸٬۷۷۱', 'طبس', '۶۹٬۶۵۸', '۴۹٫۱ نفر/کم²', 'سرآمد ملی', 'MAD', 'درجهٔ A', 'درجهٔ B', 'درجهٔ C', 'GPL-3.0', 'ODbL', 'بازگشت به جدول' ) as $sa_mp_tok ) {
 	sa_rank_assert( false !== strpos( $sa_mp, $sa_mp_tok ), "v2.50.12: methodology page documents «{$sa_mp_tok}»" );
 }
@@ -1015,8 +1016,8 @@ sa_rank_assert( isset( $sa_ds_data['version'], $sa_ds_data['dateModified'] ) && 
 sa_rank_assert( isset( $sa_ds_data['keywords'] ) && is_array( $sa_ds_data['keywords'] ) && count( $sa_ds_data['keywords'] ) >= 8, 'v2.50.12: Dataset carries Persian keywords' );
 sa_rank_assert( isset( $sa_ds_data['spatialCoverage']['sameAs'], $sa_ds_data['spatialCoverage']['address']['addressCountry'] ) && 'IR' === $sa_ds_data['spatialCoverage']['address']['addressCountry'], 'v2.50.12: Dataset spatialCoverage includes Wikidata sameAs and IR country code' );
 sa_rank_assert( isset( $sa_ds_data['license'] ) && 'https://www.gnu.org/licenses/gpl-3.0.html' === $sa_ds_data['license'], 'v2.50.12: Dataset license stays canonical GPL-3.0 URL' );
-sa_rank_assert( isset( $sa_ds_data['variableMeasured'] ) && 36 === count( $sa_ds_data['variableMeasured'] ), 'v2.50.12: Dataset variableMeasured covers all 36 indicators' );
-sa_rank_assert( isset( $sa_ds_data['distribution'] ) && 35 === count( $sa_ds_data['distribution'] ), 'v2.50.18: Dataset distribution lists all 35 non-LFS CSV downloads (+1 LFS when rankings-lfs.php loads = 36)' );
+sa_rank_assert( isset( $sa_ds_data['variableMeasured'] ) && 43 === count( $sa_ds_data['variableMeasured'] ), 'v2.50.12: Dataset variableMeasured covers all 43 indicators' );
+sa_rank_assert( isset( $sa_ds_data['distribution'] ) && 42 === count( $sa_ds_data['distribution'] ), 'v2.50.18: Dataset distribution lists all 42 non-LFS CSV downloads (+1 LFS when rankings-lfs.php loads = 43)' );
 $sa_dl_urls = array();
 foreach ( $sa_ds_data['distribution'] as $sa_dl ) {
 	sa_rank_assert( 'DataDownload' === $sa_dl['@type'] && 'text/csv' === $sa_dl['encodingFormat'] && 'fa-IR' === ( $sa_dl['inLanguage'] ?? '' ) && ! empty( $sa_dl['contentUrl'] ), 'v2.50.12: Dataset DataDownload entry has text/csv, fa-IR and contentUrl' );
@@ -1253,8 +1254,8 @@ sa_rank_assert( '' !== $sa_radar_one && '' === sa_rank_tag_balance( $sa_radar_on
 $sa_cmp_19 = sa_rankings_compare_table_html( array( 'tehran-city', 'isfahan-city' ), 'auto' );
 sa_rank_assert( '' === sa_rank_tag_balance( $sa_cmp_19 ) && false !== strpos( $sa_cmp_19, 'sa-rank__cmp-summary' ) && false !== strpos( $sa_cmp_19, 'sa-rank-radar__svg' ) && false !== strpos( $sa_cmp_19, 'بیشترین فاصلهٔ رتبه' ), 'v2.50.19: compare table renders balanced Numbeo-style summary and 2-city SIS radar SVG' );
 $sa_method_19 = sa_rankings_methodology_page_html();
-sa_rank_assert( false !== strpos( $sa_method_19, 'همهٔ ۳۵ شاخص پایه' ) && false !== strpos( $sa_method_19, 'اجلاس چهل‌وهشتم' ) && false !== strpos( $sa_method_19, 'تقاضای فصلی سفر' ), 'v2.50.19: methodology §5 states 35 base indicators and §6 cites UNESCO/UN Tourism & seasonal demand' );
-sa_rank_assert( isset( $sa_ds_data['description'] ) && false !== strpos( (string) $sa_ds_data['description'], 'شامل ۳۶ شاخص' ), 'v2.50.19: Dataset JSON-LD description reflects 36 indicators' );
+sa_rank_assert( false !== strpos( $sa_method_19, 'همهٔ ۳۶ شاخص پایه' ) && false !== strpos( $sa_method_19, 'اجلاس چهل‌وهشتم' ) && false !== strpos( $sa_method_19, 'تقاضای فصلی سفر' ), 'v2.50.22: methodology §5 states 36 base indicators and §6 cites UNESCO/UN Tourism & seasonal demand' );
+sa_rank_assert( isset( $sa_ds_data['description'] ) && false !== strpos( (string) $sa_ds_data['description'], 'شامل ۴۳ شاخص' ), 'v2.50.22: Dataset JSON-LD description reflects 43 indicators' );
 
 /* v2.50.20 (Phase 12 completion: quiz widget, compare alignment, notables role="note") --- */
 $sa_quiz_data = sa_rankings_quiz_data();
@@ -1289,6 +1290,37 @@ $sa_brk_badge = sa_rankings_delta_badge_html(
 sa_rank_assert( '' === sa_rank_tag_balance( $sa_brk_badge ) && false !== strpos( $sa_brk_badge, 'sa-rank__delta--break' ) && false !== strpos( $sa_brk_badge, 'sa-rank__delta--adj' ) && false !== strpos( $sa_brk_badge, 'ثبتی‌مبنا' ) && false !== strpos( $sa_brk_badge, '▲ ۲*' ), 'v2.50.21: methodology_break & boundary_adjusted render distinct accessible badge markers' );
 sa_rank_assert( false !== strpos( $sa_method_19, 'id="method-census-1405"' ) && false !== strpos( $sa_method_19, '۸. نقشهٔ راه سرشماری ۱۴۰۵' ) && false !== strpos( $sa_method_19, '۹. پرسش‌های متداول' ) && false !== strpos( $sa_method_19, 'href="#method-census-1405"' ) && false !== strpos( $sa_method_19, '1405_register_based_vs_1395_traditional' ), 'v2.50.21: methodology page includes §8 Census 1405 / SIS v2 roadmap and shifts FAQ to §9' );
 sa_rank_assert( false !== strpos( $sa_rank_src_20, 'sa_rankings_lfs_period_label()' ) && false === strpos( $sa_rank_src_20, 'در تابستان ۱۴۰۴، از هر ۱۰۰' ) && false === strpos( $sa_rank_src_20, 'نیروی کار تابستان ۱۴۰۴ مرکز' ) && false !== strpos( $sa_rank_src_20, '۵۲٪ در تابستان ۱۴۰۴' ), 'v2.50.21: LFS prose & JSON-LD drop hardcoded Summer 1404 literals while keeping tourism VFR line' );
+
+/* v2.50.22 (Phase 11-a: Copernicus DEM elevation 483/483 + 6 NASA POWER climate metrics) - */
+$sa_groups_22 = sa_rankings_groups();
+sa_rank_assert( isset( $sa_groups_22['climate'] ) && 'اقلیم و آب‌وهوا' === $sa_groups_22['climate'], 'v2.50.22: climate group label is exposed from irangeo overlay' );
+$sa_elev_c = sa_rankings_full_ranking( 'county', 'elevation_m', 'desc' );
+sa_rank_assert( 483 === count( $sa_elev_c ) && 429 === count( sa_rankings_rows( 'county' ) ), 'v2.50.22: elevation_m ranks all 483 counties (incl. 54 new) while keeping 429 census base rows' );
+sa_rank_assert( 'fereydunshahr' === $sa_elev_c[0]['slug'] && 2547 === (int) $sa_elev_c[0]['value'], 'v2.50.22: Fereydunshahr is #1 highest county at 2,547 m' );
+$sa_elev_khomam = sa_rankings_rank( 'county', 'khomam', 'elevation_m' );
+$sa_elev_tork   = sa_rankings_rank( 'county', 'torkaman', 'elevation_m' );
+$sa_elev_farkh  = sa_rankings_rank( 'county', 'farrokhshahr', 'elevation_m' );
+sa_rank_assert( $sa_elev_khomam && -16 === (int) $sa_elev_khomam['value'] && 483 === $sa_elev_khomam['total'], 'v2.50.22: new county Khomam is ranked in elevation_m at -16 m (of 483)' );
+sa_rank_assert( $sa_elev_farkh && 2107 === (int) $sa_elev_farkh['value'] && 483 === $sa_elev_farkh['total'], 'v2.50.22: newly geocoded county Farrokhshahr is ranked at 2,107 m' );
+sa_rank_assert( $sa_elev_tork && -23 === (int) $sa_elev_tork['value'] && 482 === $sa_elev_tork['rank'], 'v2.50.22: Torkaman ties Gomishan at -23 m (rank 482/483)' );
+$sa_elev_lbl_neg = sa_rankings_value_label( 'elevation_m', -23 );
+sa_rank_assert( false !== strpos( $sa_elev_lbl_neg, 'متر' ) && ( false !== strpos( $sa_elev_lbl_neg, '−' ) || false !== strpos( $sa_elev_lbl_neg, '-' ) ), 'v2.50.22: negative elevation label renders with explicit minus sign and unit' );
+$sa_elev_csv_c = sa_rankings_csv_rows( 'county', 'elevation_m' );
+sa_rank_assert( 483 === count( $sa_elev_csv_c['rows'] ), 'v2.50.22: elevation_m county CSV export contains all 483 counties' );
+$sa_missing_elev = sa_rankings_missing_html( 'khomam', false );
+sa_rank_assert( '' === sa_rank_tag_balance( $sa_missing_elev ) && false !== strpos( $sa_missing_elev, 'Copernicus DEM GLO-90' ) && false === strpos( $sa_missing_elev, 'sa-rank__tile' ), 'v2.50.22: missing-census county card surfaces DEM elevation note without emitting tiles' );
+$sa_p11_keys = array( 'elevation_m', 'annual_mean_temp_c', 'warmest_month_temp_c', 'coldest_month_temp_c', 'annual_precip_mm', 'annual_humidity_pct', 'annual_solar_kwh_m2' );
+foreach ( $sa_p11_keys as $sa_pk ) {
+	sa_rank_assert( sa_rankings_indicator_hides_stars( $sa_pk ) && 'sequential' === sa_rankings_indicator_palette( $sa_pk ), "v2.50.22: {$sa_pk} is neutral/descriptive (no stars, sequential palette)" );
+	sa_rank_assert( '' !== sa_rankings_plain( $sa_pk, 'coldest_month_temp_c' === $sa_pk ? -6.2 : 12.5 ), "v2.50.22: {$sa_pk} has plain-Persian reading" );
+}
+$sa_prcp_full = sa_rankings_full_ranking( 'province', 'annual_precip_mm', 'desc' );
+sa_rank_assert( 31 === count( $sa_prcp_full ) && 'gilan' === $sa_prcp_full[0]['slug'] && 'yazd' === $sa_prcp_full[30]['slug'], 'v2.50.22: annual_precip_mm ranks 31/31 provinces (Gilan #1, Yazd #31)' );
+$sa_cold_full = sa_rankings_full_ranking( 'province', 'coldest_month_temp_c', 'asc' );
+sa_rank_assert( 31 === count( $sa_cold_full ) && 'alborz' === $sa_cold_full[0]['slug'] && 'hormozgan' === $sa_cold_full[30]['slug'], 'v2.50.22: coldest_month_temp_c ranks ascending (Alborz cell #1, Hormozgan #31)' );
+$sa_clim_meta_html = sa_rankings_indicator_meta_html( 'province', 'annual_mean_temp_c', sa_rankings_full_ranking( 'province', 'annual_mean_temp_c', 'desc' ) );
+sa_rank_assert( '' === sa_rank_tag_balance( $sa_clim_meta_html ) && false !== strpos( $sa_clim_meta_html, 'sa-rank__meta-note' ) && false !== strpos( $sa_clim_meta_html, 'MERRA-2' ) && false !== strpos( $sa_clim_meta_html, '۲٬۴۲۹' ), 'v2.50.22: climate indicator meta bar discloses MERRA-2 gridded caveat & Alborz cell elevation' );
+sa_rank_assert( false !== strpos( $sa_mp, 'Copernicus DEM GLO-90' ) && false !== strpos( $sa_mp, 'NASA POWER v2.10.2' ), 'v2.50.22: methodology page documents DEM and NASA POWER sources' );
 
 if ( $sa_rank_failures > 0 ) {
 	echo "\n{$sa_rank_failures} ranking guard(s) failed\n";

@@ -1,0 +1,3672 @@
+{
+  "schema": "irangeo-phase11-dem/1",
+  "source_id": "copernicus-dem-glo90-1405",
+  "source_name": "Copernicus DEM GLO-90 (ESA / Open-Meteo)",
+  "source_url": "https://open-meteo.com/en/docs/elevation-api",
+  "dataset_doi": "https://doi.org/10.5270/ESA-c5d3d65",
+  "resolution_m": 90,
+  "unit": "m",
+  "vertical_datum": "EGM2008 (mean sea level)",
+  "license": "Copernicus DEM GLO-90 (Copernicus Licence) via Open-Meteo Elevation API (CC BY 4.0); coordinates: GeoNames (CC BY 4.0).",
+  "retrieved_date": "2026-12-18",
+  "data_year_shamsi": 1405,
+  "extra_new_county_coords": {
+    "bam-and-safiabad": {
+      "lat": 36.6954,
+      "lng": 57.92838,
+      "seat_fa": "صفی‌آباد",
+      "source": "GeoNames 117916 (via sajaddp/list-of-cities-in-Iran 2026-09-19)"
+    },
+    "farrokhshahr": {
+      "lat": 32.27174,
+      "lng": 50.98008,
+      "seat_fa": "فرخ‌شهر",
+      "source": "GeoNames 120678 (via sajaddp/list-of-cities-in-Iran 2026-09-19)"
+    },
+    "meymeh-vazvan": {
+      "lat": 33.44528,
+      "lng": 51.17111,
+      "seat_fa": "میمه",
+      "source": "Wikipedia / GeoNames (Meymeh, Isfahan)"
+    },
+    "torkamanchay": {
+      "lat": 37.5853,
+      "lng": 47.3896,
+      "seat_fa": "ترکمانچای",
+      "source": "GeoNames 112634 (via sajaddp/list-of-cities-in-Iran 2026-09-19)"
+    }
+  },
+  "counties": [
+    {
+      "geo_id": "IR-0001",
+      "slug": "arak",
+      "lat": 34.0949,
+      "lng": 49.6981,
+      "elevation_m": 1742
+    },
+    {
+      "geo_id": "IR-0002",
+      "slug": "ashtian",
+      "lat": 34.523,
+      "lng": 50.0061,
+      "elevation_m": 2072
+    },
+    {
+      "geo_id": "IR-0003",
+      "slug": "tafresh",
+      "lat": 34.6931,
+      "lng": 50.016,
+      "elevation_m": 1912
+    },
+    {
+      "geo_id": "IR-0004",
+      "slug": "khomeyn",
+      "lat": 33.6389,
+      "lng": 50.08,
+      "elevation_m": 1813
+    },
+    {
+      "geo_id": "IR-0005",
+      "slug": "delijan",
+      "lat": 33.9905,
+      "lng": 50.6838,
+      "elevation_m": 1523
+    },
+    {
+      "geo_id": "IR-0006",
+      "slug": "saveh",
+      "lat": 35.0213,
+      "lng": 50.3566,
+      "elevation_m": 1011
+    },
+    {
+      "geo_id": "IR-0007",
+      "slug": "shazand",
+      "lat": 33.9313,
+      "lng": 49.4063,
+      "elevation_m": 1911
+    },
+    {
+      "geo_id": "IR-0009",
+      "slug": "mahallat",
+      "lat": 33.9111,
+      "lng": 50.4532,
+      "elevation_m": 1761
+    },
+    {
+      "geo_id": "IR-0010",
+      "slug": "zarandieh",
+      "lat": 35.3045,
+      "lng": 50.4993,
+      "elevation_m": 1279
+    },
+    {
+      "geo_id": "IR-0011",
+      "slug": "komijan",
+      "lat": 34.7214,
+      "lng": 49.3265,
+      "elevation_m": 1781
+    },
+    {
+      "geo_id": "IR-0012",
+      "slug": "khondab",
+      "lat": 34.3928,
+      "lng": 49.1841,
+      "elevation_m": 1698
+    },
+    {
+      "geo_id": "IR-0013",
+      "slug": "farahan",
+      "lat": 34.5038,
+      "lng": 49.6844,
+      "elevation_m": 1783
+    },
+    {
+      "geo_id": "IR-01-khomam",
+      "slug": "khomam",
+      "lat": 37.3902,
+      "lng": 49.6585,
+      "elevation_m": -16
+    },
+    {
+      "geo_id": "IR-0101",
+      "slug": "astara",
+      "lat": 38.4308,
+      "lng": 48.8699,
+      "elevation_m": -22
+    },
+    {
+      "geo_id": "IR-0102",
+      "slug": "astaneh-ye-ashrafiyeh",
+      "lat": 37.2632,
+      "lng": 49.9432,
+      "elevation_m": -8
+    },
+    {
+      "geo_id": "IR-0103",
+      "slug": "bandar-e-anzali",
+      "lat": 37.4732,
+      "lng": 49.4579,
+      "elevation_m": -16
+    },
+    {
+      "geo_id": "IR-0104",
+      "slug": "talesh",
+      "lat": 37.7966,
+      "lng": 48.9052,
+      "elevation_m": 58
+    },
+    {
+      "geo_id": "IR-0105",
+      "slug": "rasht",
+      "lat": 37.2761,
+      "lng": 49.5886,
+      "elevation_m": 4
+    },
+    {
+      "geo_id": "IR-0106",
+      "slug": "rudbar",
+      "lat": 36.8211,
+      "lng": 49.4264,
+      "elevation_m": 220
+    },
+    {
+      "geo_id": "IR-0107",
+      "slug": "rudsar",
+      "lat": 37.137,
+      "lng": 50.2917,
+      "elevation_m": -21
+    },
+    {
+      "geo_id": "IR-0108",
+      "slug": "sowme-eh-sara",
+      "lat": 37.3013,
+      "lng": 49.315,
+      "elevation_m": 7
+    },
+    {
+      "geo_id": "IR-0109",
+      "slug": "fuman",
+      "lat": 37.224,
+      "lng": 49.3125,
+      "elevation_m": 32
+    },
+    {
+      "geo_id": "IR-0110",
+      "slug": "langarud",
+      "lat": 37.1955,
+      "lng": 50.1526,
+      "elevation_m": -18
+    },
+    {
+      "geo_id": "IR-0111",
+      "slug": "lahijan",
+      "lat": 37.2042,
+      "lng": 50.0092,
+      "elevation_m": 4
+    },
+    {
+      "geo_id": "IR-0112",
+      "slug": "shaft",
+      "lat": 37.1702,
+      "lng": 49.3998,
+      "elevation_m": 43
+    },
+    {
+      "geo_id": "IR-0113",
+      "slug": "amlash",
+      "lat": 37.0966,
+      "lng": 50.1871,
+      "elevation_m": 31
+    },
+    {
+      "geo_id": "IR-0114",
+      "slug": "rezvanshahr",
+      "lat": 37.5495,
+      "lng": 49.1374,
+      "elevation_m": 17
+    },
+    {
+      "geo_id": "IR-0115",
+      "slug": "siahkal",
+      "lat": 37.1533,
+      "lng": 49.8714,
+      "elevation_m": 45
+    },
+    {
+      "geo_id": "IR-0116",
+      "slug": "masal",
+      "lat": 37.3631,
+      "lng": 49.1329,
+      "elevation_m": 57
+    },
+    {
+      "geo_id": "IR-0201",
+      "slug": "amol",
+      "lat": 36.4696,
+      "lng": 52.3507,
+      "elevation_m": 93
+    },
+    {
+      "geo_id": "IR-0202",
+      "slug": "babol",
+      "lat": 36.551,
+      "lng": 52.6786,
+      "elevation_m": 0
+    },
+    {
+      "geo_id": "IR-0204",
+      "slug": "behshahr",
+      "lat": 36.6923,
+      "lng": 53.5526,
+      "elevation_m": 13
+    },
+    {
+      "geo_id": "IR-0205",
+      "slug": "tonekabon",
+      "lat": 36.8163,
+      "lng": 50.8738,
+      "elevation_m": -14
+    },
+    {
+      "geo_id": "IR-0206",
+      "slug": "ramsar",
+      "lat": 36.918,
+      "lng": 50.648,
+      "elevation_m": 21
+    },
+    {
+      "geo_id": "IR-0207",
+      "slug": "sari",
+      "lat": 36.5633,
+      "lng": 53.0601,
+      "elevation_m": 44
+    },
+    {
+      "geo_id": "IR-0208",
+      "slug": "savadkuh",
+      "lat": 36.1179,
+      "lng": 53.0553,
+      "elevation_m": 563
+    },
+    {
+      "geo_id": "IR-0210",
+      "slug": "qaemshahr",
+      "lat": 36.4667,
+      "lng": 52.8676,
+      "elevation_m": 51
+    },
+    {
+      "geo_id": "IR-0214",
+      "slug": "nur",
+      "lat": 36.5717,
+      "lng": 52.0153,
+      "elevation_m": -21
+    },
+    {
+      "geo_id": "IR-0215",
+      "slug": "nowshahr",
+      "lat": 36.6485,
+      "lng": 51.4962,
+      "elevation_m": -16
+    },
+    {
+      "geo_id": "IR-0216",
+      "slug": "babolsar",
+      "lat": 36.6993,
+      "lng": 52.6501,
+      "elevation_m": -21
+    },
+    {
+      "geo_id": "IR-0218",
+      "slug": "mahmudabad",
+      "lat": 36.6319,
+      "lng": 52.2629,
+      "elevation_m": -21
+    },
+    {
+      "geo_id": "IR-0219",
+      "slug": "neka",
+      "lat": 36.6508,
+      "lng": 53.2991,
+      "elevation_m": 50
+    },
+    {
+      "geo_id": "IR-0220",
+      "slug": "chalus",
+      "lat": 36.655,
+      "lng": 51.4204,
+      "elevation_m": 24
+    },
+    {
+      "geo_id": "IR-0221",
+      "slug": "joybar",
+      "lat": 36.6409,
+      "lng": 52.9121,
+      "elevation_m": -8
+    },
+    {
+      "geo_id": "IR-0222",
+      "slug": "gologah",
+      "lat": 36.7273,
+      "lng": 53.8089,
+      "elevation_m": 34
+    },
+    {
+      "geo_id": "IR-0223",
+      "slug": "freydunkenar",
+      "lat": 36.6849,
+      "lng": 52.5192,
+      "elevation_m": -19
+    },
+    {
+      "geo_id": "IR-0224",
+      "slug": "abbasabad",
+      "lat": 36.7277,
+      "lng": 51.1057,
+      "elevation_m": -21
+    },
+    {
+      "geo_id": "IR-0225",
+      "slug": "miandorud",
+      "lat": 36.5949,
+      "lng": 53.2076,
+      "elevation_m": 39
+    },
+    {
+      "geo_id": "IR-0226",
+      "slug": "simorgh",
+      "lat": 36.5803,
+      "lng": 52.8125,
+      "elevation_m": -5
+    },
+    {
+      "geo_id": "IR-0227",
+      "slug": "savadkuh-shomali",
+      "lat": 36.2987,
+      "lng": 52.8902,
+      "elevation_m": 226
+    },
+    {
+      "geo_id": "IR-0228",
+      "slug": "kelardasht",
+      "lat": 36.5109,
+      "lng": 51.1734,
+      "elevation_m": 1141
+    },
+    {
+      "geo_id": "IR-03-hurand",
+      "slug": "hurand",
+      "lat": 38.8612,
+      "lng": 47.368,
+      "elevation_m": 1114
+    },
+    {
+      "geo_id": "IR-03-torkamanchay",
+      "slug": "torkamanchay",
+      "lat": 37.5853,
+      "lng": 47.3896,
+      "elevation_m": 1621
+    },
+    {
+      "geo_id": "IR-0302",
+      "slug": "ahar",
+      "lat": 38.4774,
+      "lng": 47.0699,
+      "elevation_m": 1344
+    },
+    {
+      "geo_id": "IR-0303",
+      "slug": "tabriz",
+      "lat": 38.08,
+      "lng": 46.2919,
+      "elevation_m": 1399
+    },
+    {
+      "geo_id": "IR-0305",
+      "slug": "sarab",
+      "lat": 37.9408,
+      "lng": 47.5367,
+      "elevation_m": 1684
+    },
+    {
+      "geo_id": "IR-0306",
+      "slug": "maragheh",
+      "lat": 37.3921,
+      "lng": 46.2391,
+      "elevation_m": 1459
+    },
+    {
+      "geo_id": "IR-0307",
+      "slug": "marand",
+      "lat": 38.4329,
+      "lng": 45.7749,
+      "elevation_m": 1325
+    },
+    {
+      "geo_id": "IR-0310",
+      "slug": "mianeh",
+      "lat": 37.421,
+      "lng": 47.715,
+      "elevation_m": 1098
+    },
+    {
+      "geo_id": "IR-0311",
+      "slug": "hashtrud",
+      "lat": 37.4779,
+      "lng": 47.0508,
+      "elevation_m": 1662
+    },
+    {
+      "geo_id": "IR-0312",
+      "slug": "bonab",
+      "lat": 37.3404,
+      "lng": 46.0561,
+      "elevation_m": 1293
+    },
+    {
+      "geo_id": "IR-0313",
+      "slug": "bostanabad",
+      "lat": 37.8463,
+      "lng": 46.8354,
+      "elevation_m": 1727
+    },
+    {
+      "geo_id": "IR-0314",
+      "slug": "shabestar",
+      "lat": 38.1804,
+      "lng": 45.7028,
+      "elevation_m": 1440
+    },
+    {
+      "geo_id": "IR-0315",
+      "slug": "kaleybar",
+      "lat": 38.8651,
+      "lng": 47.0391,
+      "elevation_m": 1153
+    },
+    {
+      "geo_id": "IR-0316",
+      "slug": "heris",
+      "lat": 38.2482,
+      "lng": 47.1168,
+      "elevation_m": 1908
+    },
+    {
+      "geo_id": "IR-0319",
+      "slug": "jolfa",
+      "lat": 38.9379,
+      "lng": 45.6333,
+      "elevation_m": 709
+    },
+    {
+      "geo_id": "IR-0320",
+      "slug": "malekan",
+      "lat": 37.1426,
+      "lng": 46.1035,
+      "elevation_m": 1303
+    },
+    {
+      "geo_id": "IR-0321",
+      "slug": "azarshahr",
+      "lat": 37.759,
+      "lng": 45.9783,
+      "elevation_m": 1392
+    },
+    {
+      "geo_id": "IR-0322",
+      "slug": "osku",
+      "lat": 37.915,
+      "lng": 46.1226,
+      "elevation_m": 1516
+    },
+    {
+      "geo_id": "IR-0323",
+      "slug": "charoymaq",
+      "lat": 37.2187,
+      "lng": 47.2167,
+      "elevation_m": 1878
+    },
+    {
+      "geo_id": "IR-0324",
+      "slug": "varzaqan",
+      "lat": 38.6755,
+      "lng": 46.1121,
+      "elevation_m": 1533
+    },
+    {
+      "geo_id": "IR-0325",
+      "slug": "ajabshir",
+      "lat": 37.4776,
+      "lng": 45.8943,
+      "elevation_m": 1301
+    },
+    {
+      "geo_id": "IR-0326",
+      "slug": "khoda-afarin",
+      "lat": 39.1589,
+      "lng": 47.0329,
+      "elevation_m": 314
+    },
+    {
+      "geo_id": "IR-04-baruq",
+      "slug": "baruq",
+      "lat": 36.9583,
+      "lng": 46.3249,
+      "elevation_m": 1358
+    },
+    {
+      "geo_id": "IR-04-chaharborj",
+      "slug": "chaharborj",
+      "lat": 37.125,
+      "lng": 45.9772,
+      "elevation_m": 1287
+    },
+    {
+      "geo_id": "IR-04-mirabad",
+      "slug": "mirabad",
+      "lat": 36.4053,
+      "lng": 45.372,
+      "elevation_m": 1357
+    },
+    {
+      "geo_id": "IR-0401",
+      "slug": "urmia",
+      "lat": 37.5527,
+      "lng": 45.0761,
+      "elevation_m": 1354
+    },
+    {
+      "geo_id": "IR-0402",
+      "slug": "piranshahr",
+      "lat": 36.701,
+      "lng": 45.1413,
+      "elevation_m": 1452
+    },
+    {
+      "geo_id": "IR-0403",
+      "slug": "khoy",
+      "lat": 38.5503,
+      "lng": 44.9521,
+      "elevation_m": 1148
+    },
+    {
+      "geo_id": "IR-0404",
+      "slug": "sardasht",
+      "lat": 36.1552,
+      "lng": 45.4788,
+      "elevation_m": 1519
+    },
+    {
+      "geo_id": "IR-0405",
+      "slug": "salmas",
+      "lat": 38.1973,
+      "lng": 44.7653,
+      "elevation_m": 1386
+    },
+    {
+      "geo_id": "IR-0406",
+      "slug": "maku",
+      "lat": 39.2899,
+      "lng": 44.4603,
+      "elevation_m": 1303
+    },
+    {
+      "geo_id": "IR-0407",
+      "slug": "mahabad",
+      "lat": 36.7631,
+      "lng": 45.7222,
+      "elevation_m": 1331
+    },
+    {
+      "geo_id": "IR-0408",
+      "slug": "miandoab",
+      "lat": 36.9667,
+      "lng": 46.1096,
+      "elevation_m": 1300
+    },
+    {
+      "geo_id": "IR-0409",
+      "slug": "naqadeh",
+      "lat": 36.9553,
+      "lng": 45.388,
+      "elevation_m": 1328
+    },
+    {
+      "geo_id": "IR-0410",
+      "slug": "bukan",
+      "lat": 36.521,
+      "lng": 46.2089,
+      "elevation_m": 1353
+    },
+    {
+      "geo_id": "IR-0411",
+      "slug": "shahin-dezh",
+      "lat": 36.6793,
+      "lng": 46.5669,
+      "elevation_m": 1372
+    },
+    {
+      "geo_id": "IR-0412",
+      "slug": "takab",
+      "lat": 36.4009,
+      "lng": 47.1133,
+      "elevation_m": 1805
+    },
+    {
+      "geo_id": "IR-0413",
+      "slug": "oshnavieh",
+      "lat": 37.0397,
+      "lng": 45.0983,
+      "elevation_m": 1449
+    },
+    {
+      "geo_id": "IR-0414",
+      "slug": "chaldoran",
+      "lat": 39.0651,
+      "lng": 44.3842,
+      "elevation_m": 1831
+    },
+    {
+      "geo_id": "IR-0415",
+      "slug": "poldasht",
+      "lat": 39.348,
+      "lng": 45.071,
+      "elevation_m": 785
+    },
+    {
+      "geo_id": "IR-0416",
+      "slug": "chaypareh",
+      "lat": 38.8915,
+      "lng": 45.0255,
+      "elevation_m": 1096
+    },
+    {
+      "geo_id": "IR-0417",
+      "slug": "showt",
+      "lat": 39.2192,
+      "lng": 44.77,
+      "elevation_m": 999
+    },
+    {
+      "geo_id": "IR-0501",
+      "slug": "eslamabad-e-gharb",
+      "lat": 34.1089,
+      "lng": 46.5299,
+      "elevation_m": 1337
+    },
+    {
+      "geo_id": "IR-0502",
+      "slug": "kermanshah",
+      "lat": 34.3142,
+      "lng": 47.065,
+      "elevation_m": 1392
+    },
+    {
+      "geo_id": "IR-0503",
+      "slug": "paveh",
+      "lat": 35.0434,
+      "lng": 46.3565,
+      "elevation_m": 1544
+    },
+    {
+      "geo_id": "IR-0504",
+      "slug": "sarpol-e-zahab",
+      "lat": 34.4611,
+      "lng": 45.8626,
+      "elevation_m": 551
+    },
+    {
+      "geo_id": "IR-0505",
+      "slug": "sonqor",
+      "lat": 34.7819,
+      "lng": 47.5994,
+      "elevation_m": 1710
+    },
+    {
+      "geo_id": "IR-0506",
+      "slug": "qasr-e-shirin",
+      "lat": 34.5156,
+      "lng": 45.5791,
+      "elevation_m": 359
+    },
+    {
+      "geo_id": "IR-0507",
+      "slug": "kangavar",
+      "lat": 34.5043,
+      "lng": 47.9653,
+      "elevation_m": 1492
+    },
+    {
+      "geo_id": "IR-0508",
+      "slug": "gilan-e-gharb",
+      "lat": 34.1421,
+      "lng": 45.9203,
+      "elevation_m": 804
+    },
+    {
+      "geo_id": "IR-0509",
+      "slug": "javanrud",
+      "lat": 34.8067,
+      "lng": 46.4913,
+      "elevation_m": 1328
+    },
+    {
+      "geo_id": "IR-0510",
+      "slug": "sahneh",
+      "lat": 34.4813,
+      "lng": 47.6908,
+      "elevation_m": 1370
+    },
+    {
+      "geo_id": "IR-0511",
+      "slug": "harsin",
+      "lat": 34.2721,
+      "lng": 47.5861,
+      "elevation_m": 1559
+    },
+    {
+      "geo_id": "IR-0512",
+      "slug": "salas-e-babajani",
+      "lat": 34.7387,
+      "lng": 46.1496,
+      "elevation_m": 1230
+    },
+    {
+      "geo_id": "IR-0513",
+      "slug": "dalahu",
+      "lat": 34.2842,
+      "lng": 46.2423,
+      "elevation_m": 1605
+    },
+    {
+      "geo_id": "IR-0514",
+      "slug": "ravansar",
+      "lat": 34.7153,
+      "lng": 46.6533,
+      "elevation_m": 1349
+    },
+    {
+      "geo_id": "IR-06-dezpart",
+      "slug": "dezpart",
+      "lat": 31.7096,
+      "lng": 50.2883,
+      "elevation_m": 1527
+    },
+    {
+      "geo_id": "IR-06-karkheh",
+      "slug": "karkheh",
+      "lat": 31.8751,
+      "lng": 48.3389,
+      "elevation_m": 42
+    },
+    {
+      "geo_id": "IR-0601",
+      "slug": "abadan",
+      "lat": 30.3392,
+      "lng": 48.3043,
+      "elevation_m": 6
+    },
+    {
+      "geo_id": "IR-0602",
+      "slug": "andimeshk",
+      "lat": 32.4615,
+      "lng": 48.3537,
+      "elevation_m": 149
+    },
+    {
+      "geo_id": "IR-0603",
+      "slug": "ahvaz-city",
+      "lat": 31.319,
+      "lng": 48.6842,
+      "elevation_m": 23
+    },
+    {
+      "geo_id": "IR-0604",
+      "slug": "izeh",
+      "lat": 31.8303,
+      "lng": 49.8676,
+      "elevation_m": 839
+    },
+    {
+      "geo_id": "IR-0605",
+      "slug": "mahshahr",
+      "lat": 30.5566,
+      "lng": 49.1885,
+      "elevation_m": 8
+    },
+    {
+      "geo_id": "IR-0606",
+      "slug": "behbahan",
+      "lat": 30.5959,
+      "lng": 50.2417,
+      "elevation_m": 323
+    },
+    {
+      "geo_id": "IR-0607",
+      "slug": "khorramshahr",
+      "lat": 30.4408,
+      "lng": 48.1843,
+      "elevation_m": 4
+    },
+    {
+      "geo_id": "IR-0608",
+      "slug": "dezful",
+      "lat": 32.3811,
+      "lng": 48.4058,
+      "elevation_m": 146
+    },
+    {
+      "geo_id": "IR-0609",
+      "slug": "dasht-azadegan",
+      "lat": 31.5635,
+      "lng": 48.1896,
+      "elevation_m": 14
+    },
+    {
+      "geo_id": "IR-0610",
+      "slug": "ramhormoz",
+      "lat": 31.28,
+      "lng": 49.6035,
+      "elevation_m": 158
+    },
+    {
+      "geo_id": "IR-0611",
+      "slug": "shadegan",
+      "lat": 30.6492,
+      "lng": 48.665,
+      "elevation_m": 9
+    },
+    {
+      "geo_id": "IR-0612",
+      "slug": "shushtar",
+      "lat": 32.0497,
+      "lng": 48.8484,
+      "elevation_m": 47
+    },
+    {
+      "geo_id": "IR-0613",
+      "slug": "masjed-soleyman",
+      "lat": 31.9364,
+      "lng": 49.3039,
+      "elevation_m": 234
+    },
+    {
+      "geo_id": "IR-0614",
+      "slug": "shush",
+      "lat": 32.1942,
+      "lng": 48.2436,
+      "elevation_m": 71
+    },
+    {
+      "geo_id": "IR-0615",
+      "slug": "bagh-e-malek",
+      "lat": 31.524,
+      "lng": 49.8856,
+      "elevation_m": 706
+    },
+    {
+      "geo_id": "IR-0616",
+      "slug": "omidiyeh",
+      "lat": 30.7628,
+      "lng": 49.7023,
+      "elevation_m": 24
+    },
+    {
+      "geo_id": "IR-0617",
+      "slug": "lali",
+      "lat": 32.3298,
+      "lng": 49.0932,
+      "elevation_m": 378
+    },
+    {
+      "geo_id": "IR-0618",
+      "slug": "hendijan",
+      "lat": 30.2363,
+      "lng": 49.7119,
+      "elevation_m": 8
+    },
+    {
+      "geo_id": "IR-0619",
+      "slug": "ramshir",
+      "lat": 30.8931,
+      "lng": 49.4079,
+      "elevation_m": 25
+    },
+    {
+      "geo_id": "IR-0620",
+      "slug": "gotvand",
+      "lat": 32.2458,
+      "lng": 48.8132,
+      "elevation_m": 72
+    },
+    {
+      "geo_id": "IR-0621",
+      "slug": "andika",
+      "lat": 32.2062,
+      "lng": 49.4453,
+      "elevation_m": 755
+    },
+    {
+      "geo_id": "IR-0622",
+      "slug": "haftkel",
+      "lat": 31.4469,
+      "lng": 49.5295,
+      "elevation_m": 296
+    },
+    {
+      "geo_id": "IR-0623",
+      "slug": "hoveyzeh",
+      "lat": 31.4619,
+      "lng": 48.074,
+      "elevation_m": 15
+    },
+    {
+      "geo_id": "IR-0624",
+      "slug": "bavi",
+      "lat": 31.5847,
+      "lng": 48.8859,
+      "elevation_m": 26
+    },
+    {
+      "geo_id": "IR-0625",
+      "slug": "hamidiyeh",
+      "lat": 31.4828,
+      "lng": 48.4332,
+      "elevation_m": 25
+    },
+    {
+      "geo_id": "IR-0626",
+      "slug": "aghajari",
+      "lat": 30.7006,
+      "lng": 49.8315,
+      "elevation_m": 148
+    },
+    {
+      "geo_id": "IR-0627",
+      "slug": "karun",
+      "lat": 31.2392,
+      "lng": 48.6564,
+      "elevation_m": 17
+    },
+    {
+      "geo_id": "IR-07-bakhtegan",
+      "slug": "bakhtegan",
+      "lat": 29.8108,
+      "lng": 53.7275,
+      "elevation_m": 1596
+    },
+    {
+      "geo_id": "IR-07-beyza",
+      "slug": "beyza",
+      "lat": 29.9717,
+      "lng": 52.4006,
+      "elevation_m": 1636
+    },
+    {
+      "geo_id": "IR-07-chenar-shahijan",
+      "slug": "chenar-shahijan",
+      "lat": 29.851,
+      "lng": 51.5819,
+      "elevation_m": 885
+    },
+    {
+      "geo_id": "IR-07-evaz",
+      "slug": "evaz",
+      "lat": 27.7622,
+      "lng": 54.0042,
+      "elevation_m": 971
+    },
+    {
+      "geo_id": "IR-07-jooyom",
+      "slug": "jooyom",
+      "lat": 28.2548,
+      "lng": 53.9811,
+      "elevation_m": 865
+    },
+    {
+      "geo_id": "IR-07-khafr",
+      "slug": "khafr",
+      "lat": 28.9752,
+      "lng": 53.2167,
+      "elevation_m": 1325
+    },
+    {
+      "geo_id": "IR-07-sarchahan",
+      "slug": "sarchahan",
+      "lat": 29.9692,
+      "lng": 53.8742,
+      "elevation_m": 2077
+    },
+    {
+      "geo_id": "IR-07-zarghan",
+      "slug": "zarghan",
+      "lat": 29.7724,
+      "lng": 52.7189,
+      "elevation_m": 1600
+    },
+    {
+      "geo_id": "IR-0701",
+      "slug": "abadeh",
+      "lat": 31.1608,
+      "lng": 52.6506,
+      "elevation_m": 2008
+    },
+    {
+      "geo_id": "IR-0702",
+      "slug": "estahban",
+      "lat": 29.1266,
+      "lng": 54.0421,
+      "elevation_m": 1746
+    },
+    {
+      "geo_id": "IR-0703",
+      "slug": "eqlid",
+      "lat": 30.8988,
+      "lng": 52.697,
+      "elevation_m": 2215
+    },
+    {
+      "geo_id": "IR-0704",
+      "slug": "jahrom",
+      "lat": 28.5,
+      "lng": 53.5605,
+      "elevation_m": 1047
+    },
+    {
+      "geo_id": "IR-0705",
+      "slug": "darab",
+      "lat": 28.7517,
+      "lng": 54.5406,
+      "elevation_m": 1127
+    },
+    {
+      "geo_id": "IR-0706",
+      "slug": "sepidan",
+      "lat": 30.2596,
+      "lng": 51.9849,
+      "elevation_m": 2229
+    },
+    {
+      "geo_id": "IR-0707",
+      "slug": "shiraz",
+      "lat": 29.6103,
+      "lng": 52.5311,
+      "elevation_m": 1541
+    },
+    {
+      "geo_id": "IR-0708",
+      "slug": "fasa",
+      "lat": 28.9383,
+      "lng": 53.6482,
+      "elevation_m": 1371
+    },
+    {
+      "geo_id": "IR-0709",
+      "slug": "firuzabad",
+      "lat": 28.8446,
+      "lng": 52.5715,
+      "elevation_m": 1327
+    },
+    {
+      "geo_id": "IR-0710",
+      "slug": "kazerun",
+      "lat": 29.6192,
+      "lng": 51.6535,
+      "elevation_m": 850
+    },
+    {
+      "geo_id": "IR-0711",
+      "slug": "larestan",
+      "lat": 27.6834,
+      "lng": 54.3417,
+      "elevation_m": 817
+    },
+    {
+      "geo_id": "IR-0712",
+      "slug": "marvdasht",
+      "lat": 29.8741,
+      "lng": 52.8026,
+      "elevation_m": 1601
+    },
+    {
+      "geo_id": "IR-0713",
+      "slug": "mamasani",
+      "lat": 30.114,
+      "lng": 51.5217,
+      "elevation_m": 952
+    },
+    {
+      "geo_id": "IR-0714",
+      "slug": "neyriz",
+      "lat": 29.1988,
+      "lng": 54.3278,
+      "elevation_m": 1610
+    },
+    {
+      "geo_id": "IR-0715",
+      "slug": "lamerd",
+      "lat": 27.334,
+      "lng": 53.179,
+      "elevation_m": 426
+    },
+    {
+      "geo_id": "IR-0716",
+      "slug": "bavanat",
+      "lat": 30.4551,
+      "lng": 53.651,
+      "elevation_m": 2184
+    },
+    {
+      "geo_id": "IR-0717",
+      "slug": "arsanjan",
+      "lat": 29.9124,
+      "lng": 53.3085,
+      "elevation_m": 1635
+    },
+    {
+      "geo_id": "IR-0718",
+      "slug": "khorrambid",
+      "lat": 30.6131,
+      "lng": 53.1954,
+      "elevation_m": 2306
+    },
+    {
+      "geo_id": "IR-0719",
+      "slug": "zarrin-dasht",
+      "lat": 28.3574,
+      "lng": 54.4233,
+      "elevation_m": 1035
+    },
+    {
+      "geo_id": "IR-0720",
+      "slug": "qir-va-karzin",
+      "lat": 28.4825,
+      "lng": 53.0346,
+      "elevation_m": 781
+    },
+    {
+      "geo_id": "IR-0721",
+      "slug": "mehr",
+      "lat": 27.5521,
+      "lng": 52.8816,
+      "elevation_m": 446
+    },
+    {
+      "geo_id": "IR-0722",
+      "slug": "farashband",
+      "lat": 28.8601,
+      "lng": 52.0945,
+      "elevation_m": 790
+    },
+    {
+      "geo_id": "IR-0723",
+      "slug": "pasargad",
+      "lat": 30.0792,
+      "lng": 53.1346,
+      "elevation_m": 1784
+    },
+    {
+      "geo_id": "IR-0724",
+      "slug": "khonj",
+      "lat": 27.8913,
+      "lng": 53.4344,
+      "elevation_m": 672
+    },
+    {
+      "geo_id": "IR-0725",
+      "slug": "sarvestan",
+      "lat": 29.2735,
+      "lng": 53.2203,
+      "elevation_m": 1540
+    },
+    {
+      "geo_id": "IR-0726",
+      "slug": "rostam",
+      "lat": 30.2449,
+      "lng": 51.5216,
+      "elevation_m": 880
+    },
+    {
+      "geo_id": "IR-0727",
+      "slug": "gerash",
+      "lat": 27.6697,
+      "lng": 54.1359,
+      "elevation_m": 926
+    },
+    {
+      "geo_id": "IR-0728",
+      "slug": "kavar",
+      "lat": 29.205,
+      "lng": 52.6904,
+      "elevation_m": 1553
+    },
+    {
+      "geo_id": "IR-0729",
+      "slug": "kharameh",
+      "lat": 29.499,
+      "lng": 53.312,
+      "elevation_m": 1593
+    },
+    {
+      "geo_id": "IR-08-gonbaki",
+      "slug": "gonbaki",
+      "lat": 28.7224,
+      "lng": 58.8642,
+      "elevation_m": 706
+    },
+    {
+      "geo_id": "IR-08-jazmurian",
+      "slug": "jazmurian",
+      "lat": 27.7926,
+      "lng": 58.5868,
+      "elevation_m": 384
+    },
+    {
+      "geo_id": "IR-0801",
+      "slug": "baft",
+      "lat": 29.2331,
+      "lng": 56.6022,
+      "elevation_m": 2267
+    },
+    {
+      "geo_id": "IR-0802",
+      "slug": "bam",
+      "lat": 29.106,
+      "lng": 58.357,
+      "elevation_m": 1062
+    },
+    {
+      "geo_id": "IR-0803",
+      "slug": "jiroft",
+      "lat": 28.6781,
+      "lng": 57.7406,
+      "elevation_m": 678
+    },
+    {
+      "geo_id": "IR-0804",
+      "slug": "rafsanjan",
+      "lat": 30.4067,
+      "lng": 55.9939,
+      "elevation_m": 1515
+    },
+    {
+      "geo_id": "IR-0805",
+      "slug": "zarand",
+      "lat": 30.8127,
+      "lng": 56.564,
+      "elevation_m": 1654
+    },
+    {
+      "geo_id": "IR-0806",
+      "slug": "sirjan",
+      "lat": 29.4514,
+      "lng": 55.6809,
+      "elevation_m": 1744
+    },
+    {
+      "geo_id": "IR-0807",
+      "slug": "shahr-e-babak",
+      "lat": 30.1165,
+      "lng": 55.1186,
+      "elevation_m": 1847
+    },
+    {
+      "geo_id": "IR-0808",
+      "slug": "kerman",
+      "lat": 30.2832,
+      "lng": 57.0788,
+      "elevation_m": 1762
+    },
+    {
+      "geo_id": "IR-0809",
+      "slug": "kahnuj",
+      "lat": 27.9403,
+      "lng": 57.6998,
+      "elevation_m": 511
+    },
+    {
+      "geo_id": "IR-0810",
+      "slug": "bardsir",
+      "lat": 29.9227,
+      "lng": 56.5743,
+      "elevation_m": 2047
+    },
+    {
+      "geo_id": "IR-0811",
+      "slug": "ravar",
+      "lat": 31.2656,
+      "lng": 56.8055,
+      "elevation_m": 1180
+    },
+    {
+      "geo_id": "IR-0812",
+      "slug": "anbarabad",
+      "lat": 28.4759,
+      "lng": 57.848,
+      "elevation_m": 601
+    },
+    {
+      "geo_id": "IR-0813",
+      "slug": "manujan",
+      "lat": 27.3989,
+      "lng": 57.4972,
+      "elevation_m": 344
+    },
+    {
+      "geo_id": "IR-0814",
+      "slug": "kuhbanan",
+      "lat": 31.4103,
+      "lng": 56.2826,
+      "elevation_m": 1990
+    },
+    {
+      "geo_id": "IR-0815",
+      "slug": "rudbar-e-jonubi",
+      "lat": 28.029,
+      "lng": 57.9961,
+      "elevation_m": 484
+    },
+    {
+      "geo_id": "IR-0816",
+      "slug": "qaleh-ganj",
+      "lat": 27.5236,
+      "lng": 57.8811,
+      "elevation_m": 403
+    },
+    {
+      "geo_id": "IR-0817",
+      "slug": "rigan",
+      "lat": 28.6688,
+      "lng": 59.0734,
+      "elevation_m": 598
+    },
+    {
+      "geo_id": "IR-0818",
+      "slug": "rabor",
+      "lat": 29.2912,
+      "lng": 56.9131,
+      "elevation_m": 2330
+    },
+    {
+      "geo_id": "IR-0819",
+      "slug": "fahraj",
+      "lat": 28.9502,
+      "lng": 58.885,
+      "elevation_m": 676
+    },
+    {
+      "geo_id": "IR-0820",
+      "slug": "anar",
+      "lat": 30.8707,
+      "lng": 55.2702,
+      "elevation_m": 1410
+    },
+    {
+      "geo_id": "IR-0821",
+      "slug": "narmashir",
+      "lat": 28.9522,
+      "lng": 58.6977,
+      "elevation_m": 757
+    },
+    {
+      "geo_id": "IR-0822",
+      "slug": "faryab",
+      "lat": 28.0987,
+      "lng": 57.2318,
+      "elevation_m": 660
+    },
+    {
+      "geo_id": "IR-0823",
+      "slug": "arzuiyeh",
+      "lat": 28.4532,
+      "lng": 56.3599,
+      "elevation_m": 1042
+    },
+    {
+      "geo_id": "IR-09-golbahar",
+      "slug": "golbahar",
+      "lat": 36.5698,
+      "lng": 59.1904,
+      "elevation_m": 1207
+    },
+    {
+      "geo_id": "IR-09-kuhsorkh",
+      "slug": "kuhsorkh",
+      "lat": 35.4752,
+      "lng": 58.4573,
+      "elevation_m": 1666
+    },
+    {
+      "geo_id": "IR-09-mian-jolgeh",
+      "slug": "mian-jolgeh",
+      "lat": 36.0434,
+      "lng": 58.683,
+      "elevation_m": 1126
+    },
+    {
+      "geo_id": "IR-09-saleh-abad",
+      "slug": "saleh-abad",
+      "lat": 35.6872,
+      "lng": 61.0943,
+      "elevation_m": 669
+    },
+    {
+      "geo_id": "IR-09-sheshtamad",
+      "slug": "sheshtamad",
+      "lat": 35.9597,
+      "lng": 57.7667,
+      "elevation_m": 1360
+    },
+    {
+      "geo_id": "IR-09-zebarkhan",
+      "slug": "zebarkhan",
+      "lat": 36.1063,
+      "lng": 59.0597,
+      "elevation_m": 1293
+    },
+    {
+      "geo_id": "IR-0904",
+      "slug": "taybad",
+      "lat": 34.74,
+      "lng": 60.7756,
+      "elevation_m": 812
+    },
+    {
+      "geo_id": "IR-0905",
+      "slug": "torbat-heydarieh",
+      "lat": 35.274,
+      "lng": 59.2195,
+      "elevation_m": 1352
+    },
+    {
+      "geo_id": "IR-0906",
+      "slug": "torbatjam",
+      "lat": 35.244,
+      "lng": 60.6225,
+      "elevation_m": 910
+    },
+    {
+      "geo_id": "IR-0907",
+      "slug": "dargaz",
+      "lat": 37.4445,
+      "lng": 59.1081,
+      "elevation_m": 477
+    },
+    {
+      "geo_id": "IR-0908",
+      "slug": "sabzevar",
+      "lat": 36.2126,
+      "lng": 57.6819,
+      "elevation_m": 977
+    },
+    {
+      "geo_id": "IR-0913",
+      "slug": "quchan",
+      "lat": 37.106,
+      "lng": 58.5095,
+      "elevation_m": 1317
+    },
+    {
+      "geo_id": "IR-0914",
+      "slug": "kashmar",
+      "lat": 35.2383,
+      "lng": 58.4656,
+      "elevation_m": 1055
+    },
+    {
+      "geo_id": "IR-0915",
+      "slug": "gonabad",
+      "lat": 34.3529,
+      "lng": 58.6837,
+      "elevation_m": 1099
+    },
+    {
+      "geo_id": "IR-0916",
+      "slug": "mashhad",
+      "lat": 36.2981,
+      "lng": 59.6057,
+      "elevation_m": 986
+    },
+    {
+      "geo_id": "IR-0917",
+      "slug": "neyshabur",
+      "lat": 36.2133,
+      "lng": 58.7957,
+      "elevation_m": 1199
+    },
+    {
+      "geo_id": "IR-0918",
+      "slug": "chenaran",
+      "lat": 36.6455,
+      "lng": 59.1212,
+      "elevation_m": 1176
+    },
+    {
+      "geo_id": "IR-0919",
+      "slug": "khaf",
+      "lat": 34.5723,
+      "lng": 60.144,
+      "elevation_m": 971
+    },
+    {
+      "geo_id": "IR-0920",
+      "slug": "sarakhs",
+      "lat": 36.5449,
+      "lng": 61.1577,
+      "elevation_m": 273
+    },
+    {
+      "geo_id": "IR-0922",
+      "slug": "fariman",
+      "lat": 35.7069,
+      "lng": 59.8501,
+      "elevation_m": 1398
+    },
+    {
+      "geo_id": "IR-0923",
+      "slug": "bardaskan",
+      "lat": 35.2622,
+      "lng": 57.9708,
+      "elevation_m": 990
+    },
+    {
+      "geo_id": "IR-0927",
+      "slug": "roshtkhar",
+      "lat": 34.9751,
+      "lng": 59.6248,
+      "elevation_m": 1152
+    },
+    {
+      "geo_id": "IR-0928",
+      "slug": "kalat",
+      "lat": 36.9953,
+      "lng": 59.7647,
+      "elevation_m": 888
+    },
+    {
+      "geo_id": "IR-0929",
+      "slug": "khalilabad",
+      "lat": 35.254,
+      "lng": 58.2857,
+      "elevation_m": 979
+    },
+    {
+      "geo_id": "IR-0930",
+      "slug": "mahvelat",
+      "lat": 35.0189,
+      "lng": 58.7834,
+      "elevation_m": 934
+    },
+    {
+      "geo_id": "IR-0931",
+      "slug": "bajestan",
+      "lat": 34.5164,
+      "lng": 58.1845,
+      "elevation_m": 1260
+    },
+    {
+      "geo_id": "IR-0932",
+      "slug": "binalud",
+      "lat": 36.3104,
+      "lng": 59.3735,
+      "elevation_m": 1315
+    },
+    {
+      "geo_id": "IR-0933",
+      "slug": "firuzeh",
+      "lat": 36.2864,
+      "lng": 58.5859,
+      "elevation_m": 1169
+    },
+    {
+      "geo_id": "IR-0934",
+      "slug": "joghatai",
+      "lat": 36.6362,
+      "lng": 57.0728,
+      "elevation_m": 1361
+    },
+    {
+      "geo_id": "IR-0935",
+      "slug": "zaveh",
+      "lat": 35.2822,
+      "lng": 59.5197,
+      "elevation_m": 1370
+    },
+    {
+      "geo_id": "IR-0936",
+      "slug": "jovein",
+      "lat": 36.7079,
+      "lng": 57.4215,
+      "elevation_m": 1075
+    },
+    {
+      "geo_id": "IR-0937",
+      "slug": "bakharz",
+      "lat": 35.0986,
+      "lng": 60.1589,
+      "elevation_m": 1431
+    },
+    {
+      "geo_id": "IR-0938",
+      "slug": "khoshab",
+      "lat": 36.4035,
+      "lng": 58.0389,
+      "elevation_m": 1215
+    },
+    {
+      "geo_id": "IR-0939",
+      "slug": "davarzan",
+      "lat": 36.3509,
+      "lng": 56.8755,
+      "elevation_m": 913
+    },
+    {
+      "geo_id": "IR-10-harand",
+      "slug": "harand",
+      "lat": 32.5653,
+      "lng": 52.4365,
+      "elevation_m": 1544
+    },
+    {
+      "geo_id": "IR-10-jarqavieh",
+      "slug": "jarqavieh",
+      "lat": 32.303,
+      "lng": 52.2057,
+      "elevation_m": 1569
+    },
+    {
+      "geo_id": "IR-10-kuhpayeh",
+      "slug": "kuhpayeh",
+      "lat": 32.7207,
+      "lng": 52.6709,
+      "elevation_m": 2033
+    },
+    {
+      "geo_id": "IR-10-meymeh-vazvan",
+      "slug": "meymeh-vazvan",
+      "lat": 33.44528,
+      "lng": 51.17111,
+      "elevation_m": 2005
+    },
+    {
+      "geo_id": "IR-10-varzaneh",
+      "slug": "varzaneh",
+      "lat": 32.4204,
+      "lng": 52.6487,
+      "elevation_m": 1475
+    },
+    {
+      "geo_id": "IR-1001",
+      "slug": "ardestan",
+      "lat": 33.3794,
+      "lng": 52.3698,
+      "elevation_m": 1207
+    },
+    {
+      "geo_id": "IR-1002",
+      "slug": "isfahan-city",
+      "lat": 32.6525,
+      "lng": 51.6746,
+      "elevation_m": 1579
+    },
+    {
+      "geo_id": "IR-1003",
+      "slug": "khomeyni-shahr",
+      "lat": 32.6856,
+      "lng": 51.5361,
+      "elevation_m": 1596
+    },
+    {
+      "geo_id": "IR-1004",
+      "slug": "khansar",
+      "lat": 33.2205,
+      "lng": 50.315,
+      "elevation_m": 2230
+    },
+    {
+      "geo_id": "IR-1005",
+      "slug": "semirom",
+      "lat": 31.4167,
+      "lng": 51.5667,
+      "elevation_m": 2431
+    },
+    {
+      "geo_id": "IR-1006",
+      "slug": "fereydan",
+      "lat": 32.9874,
+      "lng": 50.4108,
+      "elevation_m": 2314
+    },
+    {
+      "geo_id": "IR-1007",
+      "slug": "fereydunshahr",
+      "lat": 32.9419,
+      "lng": 50.1199,
+      "elevation_m": 2547
+    },
+    {
+      "geo_id": "IR-1008",
+      "slug": "falavarjan",
+      "lat": 32.5553,
+      "lng": 51.5097,
+      "elevation_m": 1611
+    },
+    {
+      "geo_id": "IR-1009",
+      "slug": "shahreza",
+      "lat": 32.0088,
+      "lng": 51.8641,
+      "elevation_m": 1829
+    },
+    {
+      "geo_id": "IR-1010",
+      "slug": "kashan",
+      "lat": 34.0023,
+      "lng": 51.4388,
+      "elevation_m": 938
+    },
+    {
+      "geo_id": "IR-1011",
+      "slug": "golpayegan",
+      "lat": 33.4537,
+      "lng": 50.2884,
+      "elevation_m": 1815
+    },
+    {
+      "geo_id": "IR-1012",
+      "slug": "lenjan",
+      "lat": 32.3906,
+      "lng": 51.3765,
+      "elevation_m": 1705
+    },
+    {
+      "geo_id": "IR-1013",
+      "slug": "nain",
+      "lat": 32.86,
+      "lng": 53.0869,
+      "elevation_m": 1565
+    },
+    {
+      "geo_id": "IR-1014",
+      "slug": "najafabad",
+      "lat": 32.6346,
+      "lng": 51.3653,
+      "elevation_m": 1652
+    },
+    {
+      "geo_id": "IR-1015",
+      "slug": "natanz",
+      "lat": 33.5112,
+      "lng": 51.9181,
+      "elevation_m": 1640
+    },
+    {
+      "geo_id": "IR-1016",
+      "slug": "shahin-shahr-meymeh",
+      "lat": 32.8579,
+      "lng": 51.5529,
+      "elevation_m": 1594
+    },
+    {
+      "geo_id": "IR-1017",
+      "slug": "mobarakeh",
+      "lat": 32.3461,
+      "lng": 51.502,
+      "elevation_m": 1674
+    },
+    {
+      "geo_id": "IR-1018",
+      "slug": "aran-bidgol",
+      "lat": 34.0575,
+      "lng": 51.4829,
+      "elevation_m": 912
+    },
+    {
+      "geo_id": "IR-1019",
+      "slug": "tiran-karvan",
+      "lat": 32.7033,
+      "lng": 51.1538,
+      "elevation_m": 1840
+    },
+    {
+      "geo_id": "IR-1020",
+      "slug": "chadegan",
+      "lat": 32.7683,
+      "lng": 50.6287,
+      "elevation_m": 2115
+    },
+    {
+      "geo_id": "IR-1021",
+      "slug": "dehaqan",
+      "lat": 31.9399,
+      "lng": 51.6473,
+      "elevation_m": 2044
+    },
+    {
+      "geo_id": "IR-1022",
+      "slug": "borkhar",
+      "lat": 32.7998,
+      "lng": 51.6955,
+      "elevation_m": 1568
+    },
+    {
+      "geo_id": "IR-1023",
+      "slug": "khur-biabanak",
+      "lat": 33.7751,
+      "lng": 55.0833,
+      "elevation_m": 832
+    },
+    {
+      "geo_id": "IR-1024",
+      "slug": "buin-miandasht",
+      "lat": 33.0761,
+      "lng": 50.1643,
+      "elevation_m": 2411
+    },
+    {
+      "geo_id": "IR-11-bampur",
+      "slug": "bampur",
+      "lat": 27.1944,
+      "lng": 60.4559,
+      "elevation_m": 513
+    },
+    {
+      "geo_id": "IR-11-dashtiari",
+      "slug": "dashtiari",
+      "lat": 25.3888,
+      "lng": 61.1383,
+      "elevation_m": 28
+    },
+    {
+      "geo_id": "IR-11-golshan",
+      "slug": "golshan",
+      "lat": 27.6029,
+      "lng": 62.7102,
+      "elevation_m": 861
+    },
+    {
+      "geo_id": "IR-11-lashar",
+      "slug": "lashar",
+      "lat": 26.84,
+      "lng": 60.1731,
+      "elevation_m": 768
+    },
+    {
+      "geo_id": "IR-11-rask",
+      "slug": "rask",
+      "lat": 26.2368,
+      "lng": 61.399,
+      "elevation_m": 402
+    },
+    {
+      "geo_id": "IR-11-taftan",
+      "slug": "taftan",
+      "lat": 28.5397,
+      "lng": 60.7595,
+      "elevation_m": 1645
+    },
+    {
+      "geo_id": "IR-11-zarabad",
+      "slug": "zarabad",
+      "lat": 25.5826,
+      "lng": 59.3616,
+      "elevation_m": 10
+    },
+    {
+      "geo_id": "IR-1101",
+      "slug": "iranshahr",
+      "lat": 27.2024,
+      "lng": 60.6848,
+      "elevation_m": 565
+    },
+    {
+      "geo_id": "IR-1102",
+      "slug": "chabahar",
+      "lat": 25.2919,
+      "lng": 60.643,
+      "elevation_m": 16
+    },
+    {
+      "geo_id": "IR-1103",
+      "slug": "khash",
+      "lat": 28.2211,
+      "lng": 61.2158,
+      "elevation_m": 1411
+    },
+    {
+      "geo_id": "IR-1104",
+      "slug": "zabol",
+      "lat": 31.0306,
+      "lng": 61.4949,
+      "elevation_m": 481
+    },
+    {
+      "geo_id": "IR-1105",
+      "slug": "zahedan",
+      "lat": 29.4963,
+      "lng": 60.8629,
+      "elevation_m": 1381
+    },
+    {
+      "geo_id": "IR-1106",
+      "slug": "saravan",
+      "lat": 27.3709,
+      "lng": 62.331,
+      "elevation_m": 1174
+    },
+    {
+      "geo_id": "IR-1107",
+      "slug": "nik-shahr",
+      "lat": 26.2258,
+      "lng": 60.2143,
+      "elevation_m": 464
+    },
+    {
+      "geo_id": "IR-1108",
+      "slug": "sarbaz",
+      "lat": 26.6323,
+      "lng": 61.2579,
+      "elevation_m": 893
+    },
+    {
+      "geo_id": "IR-1109",
+      "slug": "konarak",
+      "lat": 25.3604,
+      "lng": 60.3995,
+      "elevation_m": 5
+    },
+    {
+      "geo_id": "IR-1110",
+      "slug": "zehak",
+      "lat": 30.894,
+      "lng": 61.6804,
+      "elevation_m": 496
+    },
+    {
+      "geo_id": "IR-1111",
+      "slug": "hirmand",
+      "lat": 31.1447,
+      "lng": 61.7925,
+      "elevation_m": 482
+    },
+    {
+      "geo_id": "IR-1112",
+      "slug": "dalgan",
+      "lat": 27.4823,
+      "lng": 59.4466,
+      "elevation_m": 385
+    },
+    {
+      "geo_id": "IR-1113",
+      "slug": "mehrestan",
+      "lat": 27.131,
+      "lng": 61.6745,
+      "elevation_m": 1271
+    },
+    {
+      "geo_id": "IR-1114",
+      "slug": "sib-va-suran",
+      "lat": 27.2855,
+      "lng": 61.9965,
+      "elevation_m": 1150
+    },
+    {
+      "geo_id": "IR-1115",
+      "slug": "nimruz",
+      "lat": 31.1114,
+      "lng": 61.4119,
+      "elevation_m": 479
+    },
+    {
+      "geo_id": "IR-1116",
+      "slug": "hamun",
+      "lat": 30.8861,
+      "lng": 61.4636,
+      "elevation_m": 481
+    },
+    {
+      "geo_id": "IR-1117",
+      "slug": "mirjaveh",
+      "lat": 29.0148,
+      "lng": 61.4496,
+      "elevation_m": 851
+    },
+    {
+      "geo_id": "IR-1118",
+      "slug": "qasr-e-qand",
+      "lat": 26.2324,
+      "lng": 60.7393,
+      "elevation_m": 496
+    },
+    {
+      "geo_id": "IR-1119",
+      "slug": "fanuj",
+      "lat": 26.5753,
+      "lng": 59.6414,
+      "elevation_m": 717
+    },
+    {
+      "geo_id": "IR-1201",
+      "slug": "baneh",
+      "lat": 35.9975,
+      "lng": 45.8853,
+      "elevation_m": 1530
+    },
+    {
+      "geo_id": "IR-1202",
+      "slug": "bijar",
+      "lat": 35.8668,
+      "lng": 47.6051,
+      "elevation_m": 1927
+    },
+    {
+      "geo_id": "IR-1203",
+      "slug": "saqqez",
+      "lat": 36.2499,
+      "lng": 46.2735,
+      "elevation_m": 1525
+    },
+    {
+      "geo_id": "IR-1204",
+      "slug": "sanandaj",
+      "lat": 35.315,
+      "lng": 46.9988,
+      "elevation_m": 1502
+    },
+    {
+      "geo_id": "IR-1205",
+      "slug": "ghorveh",
+      "lat": 35.1664,
+      "lng": 47.8056,
+      "elevation_m": 1913
+    },
+    {
+      "geo_id": "IR-1206",
+      "slug": "marivan",
+      "lat": 35.5183,
+      "lng": 46.183,
+      "elevation_m": 1308
+    },
+    {
+      "geo_id": "IR-1207",
+      "slug": "divandarreh",
+      "lat": 35.9139,
+      "lng": 47.0239,
+      "elevation_m": 1840
+    },
+    {
+      "geo_id": "IR-1208",
+      "slug": "kamyaran",
+      "lat": 34.7953,
+      "lng": 46.9368,
+      "elevation_m": 1476
+    },
+    {
+      "geo_id": "IR-1209",
+      "slug": "sarvabad",
+      "lat": 35.3126,
+      "lng": 46.3669,
+      "elevation_m": 1201
+    },
+    {
+      "geo_id": "IR-1210",
+      "slug": "dehgolan",
+      "lat": 35.278,
+      "lng": 47.4184,
+      "elevation_m": 1822
+    },
+    {
+      "geo_id": "IR-13-dargazin",
+      "slug": "dargazin",
+      "lat": 35.3095,
+      "lng": 49.1002,
+      "elevation_m": 1789
+    },
+    {
+      "geo_id": "IR-1301",
+      "slug": "tuyserkan",
+      "lat": 34.551,
+      "lng": 48.4435,
+      "elevation_m": 1834
+    },
+    {
+      "geo_id": "IR-1302",
+      "slug": "malayer",
+      "lat": 34.3016,
+      "lng": 48.8217,
+      "elevation_m": 1767
+    },
+    {
+      "geo_id": "IR-1303",
+      "slug": "nahavand",
+      "lat": 34.1909,
+      "lng": 48.3745,
+      "elevation_m": 1675
+    },
+    {
+      "geo_id": "IR-1304",
+      "slug": "hamedan",
+      "lat": 34.7992,
+      "lng": 48.5146,
+      "elevation_m": 1823
+    },
+    {
+      "geo_id": "IR-1305",
+      "slug": "kabutarahang",
+      "lat": 35.2092,
+      "lng": 48.7234,
+      "elevation_m": 1674
+    },
+    {
+      "geo_id": "IR-1306",
+      "slug": "asadabad",
+      "lat": 34.7824,
+      "lng": 48.1201,
+      "elevation_m": 1598
+    },
+    {
+      "geo_id": "IR-1307",
+      "slug": "bahar",
+      "lat": 34.9072,
+      "lng": 48.4414,
+      "elevation_m": 1729
+    },
+    {
+      "geo_id": "IR-1308",
+      "slug": "razan",
+      "lat": 35.3862,
+      "lng": 49.0334,
+      "elevation_m": 1849
+    },
+    {
+      "geo_id": "IR-1309",
+      "slug": "famenin",
+      "lat": 35.1159,
+      "lng": 48.9734,
+      "elevation_m": 1639
+    },
+    {
+      "geo_id": "IR-14-falard",
+      "slug": "falard",
+      "lat": 31.2908,
+      "lng": 51.2603,
+      "elevation_m": 1749
+    },
+    {
+      "geo_id": "IR-14-farrokhshahr",
+      "slug": "farrokhshahr",
+      "lat": 32.27174,
+      "lng": 50.98008,
+      "elevation_m": 2107
+    },
+    {
+      "geo_id": "IR-14-khanmirza",
+      "slug": "khanmirza",
+      "lat": 31.553,
+      "lng": 51.0605,
+      "elevation_m": 1847
+    },
+    {
+      "geo_id": "IR-1401",
+      "slug": "borujen",
+      "lat": 31.9652,
+      "lng": 51.2873,
+      "elevation_m": 2229
+    },
+    {
+      "geo_id": "IR-1402",
+      "slug": "sharekurd",
+      "lat": 32.3261,
+      "lng": 50.8572,
+      "elevation_m": 2070
+    },
+    {
+      "geo_id": "IR-1403",
+      "slug": "farsan",
+      "lat": 32.2569,
+      "lng": 50.5609,
+      "elevation_m": 2041
+    },
+    {
+      "geo_id": "IR-1404",
+      "slug": "lordegan",
+      "lat": 31.5134,
+      "lng": 50.8267,
+      "elevation_m": 1588
+    },
+    {
+      "geo_id": "IR-1405",
+      "slug": "ardal",
+      "lat": 31.9997,
+      "lng": 50.6623,
+      "elevation_m": 1853
+    },
+    {
+      "geo_id": "IR-1406",
+      "slug": "kuhrang",
+      "lat": 32.4672,
+      "lng": 50.1223,
+      "elevation_m": 2340
+    },
+    {
+      "geo_id": "IR-1407",
+      "slug": "kiar",
+      "lat": 32.0465,
+      "lng": 50.8164,
+      "elevation_m": 2025
+    },
+    {
+      "geo_id": "IR-1408",
+      "slug": "saman",
+      "lat": 32.4501,
+      "lng": 50.9109,
+      "elevation_m": 1972
+    },
+    {
+      "geo_id": "IR-1409",
+      "slug": "ben",
+      "lat": 32.5404,
+      "lng": 50.7452,
+      "elevation_m": 2187
+    },
+    {
+      "geo_id": "IR-15-mamulan",
+      "slug": "mamulan",
+      "lat": 33.3793,
+      "lng": 47.9596,
+      "elevation_m": 895
+    },
+    {
+      "geo_id": "IR-1501",
+      "slug": "aligudarz",
+      "lat": 33.404,
+      "lng": 49.6918,
+      "elevation_m": 1988
+    },
+    {
+      "geo_id": "IR-1502",
+      "slug": "borujerd",
+      "lat": 33.8973,
+      "lng": 48.7516,
+      "elevation_m": 1577
+    },
+    {
+      "geo_id": "IR-1503",
+      "slug": "khorramabad",
+      "lat": 33.4878,
+      "lng": 48.3558,
+      "elevation_m": 1188
+    },
+    {
+      "geo_id": "IR-1504",
+      "slug": "delfan",
+      "lat": 34.0734,
+      "lng": 47.9725,
+      "elevation_m": 1796
+    },
+    {
+      "geo_id": "IR-1505",
+      "slug": "dorud",
+      "lat": 33.4922,
+      "lng": 49.0616,
+      "elevation_m": 1457
+    },
+    {
+      "geo_id": "IR-1506",
+      "slug": "kuhdasht",
+      "lat": 33.5333,
+      "lng": 47.61,
+      "elevation_m": 1193
+    },
+    {
+      "geo_id": "IR-1507",
+      "slug": "azna",
+      "lat": 33.4564,
+      "lng": 49.4565,
+      "elevation_m": 1862
+    },
+    {
+      "geo_id": "IR-1508",
+      "slug": "pol-e-dokhtar",
+      "lat": 33.1525,
+      "lng": 47.7101,
+      "elevation_m": 663
+    },
+    {
+      "geo_id": "IR-1509",
+      "slug": "selseleh",
+      "lat": 33.8642,
+      "lng": 48.2626,
+      "elevation_m": 1624
+    },
+    {
+      "geo_id": "IR-1510",
+      "slug": "chegeni",
+      "lat": 33.5639,
+      "lng": 48.0221,
+      "elevation_m": 1115
+    },
+    {
+      "geo_id": "IR-1511",
+      "slug": "rumeshkan",
+      "lat": 33.2818,
+      "lng": 47.5098,
+      "elevation_m": 1095
+    },
+    {
+      "geo_id": "IR-16-chavar",
+      "slug": "chavar",
+      "lat": 33.6953,
+      "lng": 46.2979,
+      "elevation_m": 1040
+    },
+    {
+      "geo_id": "IR-16-halilan",
+      "slug": "halilan",
+      "lat": 33.7281,
+      "lng": 47.0679,
+      "elevation_m": 936
+    },
+    {
+      "geo_id": "IR-1601",
+      "slug": "ilam-city",
+      "lat": 33.6374,
+      "lng": 46.4227,
+      "elevation_m": 1405
+    },
+    {
+      "geo_id": "IR-1602",
+      "slug": "darreh-shahr",
+      "lat": 33.1445,
+      "lng": 47.3799,
+      "elevation_m": 654
+    },
+    {
+      "geo_id": "IR-1603",
+      "slug": "dehloran",
+      "lat": 32.6941,
+      "lng": 47.2679,
+      "elevation_m": 224
+    },
+    {
+      "geo_id": "IR-1604",
+      "slug": "chardavol",
+      "lat": 33.7677,
+      "lng": 46.5658,
+      "elevation_m": 1034
+    },
+    {
+      "geo_id": "IR-1605",
+      "slug": "mehran",
+      "lat": 33.1222,
+      "lng": 46.1646,
+      "elevation_m": 152
+    },
+    {
+      "geo_id": "IR-1606",
+      "slug": "abdanan",
+      "lat": 32.9926,
+      "lng": 47.4198,
+      "elevation_m": 882
+    },
+    {
+      "geo_id": "IR-1607",
+      "slug": "eyvan",
+      "lat": 33.8272,
+      "lng": 46.3097,
+      "elevation_m": 1183
+    },
+    {
+      "geo_id": "IR-1608",
+      "slug": "malekshahi",
+      "lat": 33.3828,
+      "lng": 46.5983,
+      "elevation_m": 1323
+    },
+    {
+      "geo_id": "IR-1609",
+      "slug": "sirvan",
+      "lat": 33.5652,
+      "lng": 46.814,
+      "elevation_m": 791
+    },
+    {
+      "geo_id": "IR-1610",
+      "slug": "badreh",
+      "lat": 33.3057,
+      "lng": 47.0371,
+      "elevation_m": 1053
+    },
+    {
+      "geo_id": "IR-17-margoun",
+      "slug": "margoun",
+      "lat": 30.9924,
+      "lng": 51.0825,
+      "elevation_m": 2181
+    },
+    {
+      "geo_id": "IR-1701",
+      "slug": "boyer-ahmad",
+      "lat": 30.6682,
+      "lng": 51.588,
+      "elevation_m": 1839
+    },
+    {
+      "geo_id": "IR-1702",
+      "slug": "kohgiluyeh",
+      "lat": 30.7934,
+      "lng": 50.5651,
+      "elevation_m": 805
+    },
+    {
+      "geo_id": "IR-1703",
+      "slug": "gachsaran",
+      "lat": 30.3586,
+      "lng": 50.7981,
+      "elevation_m": 723
+    },
+    {
+      "geo_id": "IR-1704",
+      "slug": "dena",
+      "lat": 30.8639,
+      "lng": 51.4559,
+      "elevation_m": 2265
+    },
+    {
+      "geo_id": "IR-1705",
+      "slug": "bahmai",
+      "lat": 30.8949,
+      "lng": 50.0931,
+      "elevation_m": 652
+    },
+    {
+      "geo_id": "IR-1706",
+      "slug": "choram",
+      "lat": 30.7556,
+      "lng": 50.7452,
+      "elevation_m": 732
+    },
+    {
+      "geo_id": "IR-1707",
+      "slug": "basht",
+      "lat": 30.361,
+      "lng": 51.1574,
+      "elevation_m": 804
+    },
+    {
+      "geo_id": "IR-1708",
+      "slug": "landeh",
+      "lat": 30.9822,
+      "lng": 50.4206,
+      "elevation_m": 763
+    },
+    {
+      "geo_id": "IR-1801",
+      "slug": "bushehr-county",
+      "lat": 28.9689,
+      "lng": 50.8366,
+      "elevation_m": 8
+    },
+    {
+      "geo_id": "IR-1802",
+      "slug": "ahram",
+      "lat": 28.8826,
+      "lng": 51.2746,
+      "elevation_m": 62
+    },
+    {
+      "geo_id": "IR-1803",
+      "slug": "dashtestan",
+      "lat": 29.2699,
+      "lng": 51.2188,
+      "elevation_m": 70
+    },
+    {
+      "geo_id": "IR-1804",
+      "slug": "khormoj",
+      "lat": 28.6543,
+      "lng": 51.38,
+      "elevation_m": 54
+    },
+    {
+      "geo_id": "IR-1805",
+      "slug": "deyr",
+      "lat": 27.8399,
+      "lng": 51.9378,
+      "elevation_m": 6
+    },
+    {
+      "geo_id": "IR-1806",
+      "slug": "kangan",
+      "lat": 27.8343,
+      "lng": 52.0631,
+      "elevation_m": 12
+    },
+    {
+      "geo_id": "IR-1807",
+      "slug": "ganaveh",
+      "lat": 29.5791,
+      "lng": 50.517,
+      "elevation_m": 7
+    },
+    {
+      "geo_id": "IR-1808",
+      "slug": "deylam",
+      "lat": 30.0542,
+      "lng": 50.159,
+      "elevation_m": 5
+    },
+    {
+      "geo_id": "IR-1809",
+      "slug": "jam",
+      "lat": 27.8298,
+      "lng": 52.3252,
+      "elevation_m": 633
+    },
+    {
+      "geo_id": "IR-1810",
+      "slug": "asaluyeh",
+      "lat": 27.4738,
+      "lng": 52.6078,
+      "elevation_m": 7
+    },
+    {
+      "geo_id": "IR-1901",
+      "slug": "abhar",
+      "lat": 36.1468,
+      "lng": 49.218,
+      "elevation_m": 1543
+    },
+    {
+      "geo_id": "IR-1903",
+      "slug": "khodabandeh",
+      "lat": 36.1195,
+      "lng": 48.5909,
+      "elevation_m": 1982
+    },
+    {
+      "geo_id": "IR-1904",
+      "slug": "zanjan-city",
+      "lat": 36.6764,
+      "lng": 48.4963,
+      "elevation_m": 1666
+    },
+    {
+      "geo_id": "IR-1906",
+      "slug": "ejrud",
+      "lat": 36.4262,
+      "lng": 48.2816,
+      "elevation_m": 1749
+    },
+    {
+      "geo_id": "IR-1907",
+      "slug": "kharadere",
+      "lat": 36.2078,
+      "lng": 49.1953,
+      "elevation_m": 1588
+    },
+    {
+      "geo_id": "IR-1908",
+      "slug": "tarom",
+      "lat": 36.9263,
+      "lng": 48.9583,
+      "elevation_m": 620
+    },
+    {
+      "geo_id": "IR-1909",
+      "slug": "mahneshan",
+      "lat": 36.7444,
+      "lng": 47.6725,
+      "elevation_m": 1296
+    },
+    {
+      "geo_id": "IR-1910",
+      "slug": "soltaniyeh",
+      "lat": 36.4332,
+      "lng": 48.7947,
+      "elevation_m": 1788
+    },
+    {
+      "geo_id": "IR-2001",
+      "slug": "damghan",
+      "lat": 36.1679,
+      "lng": 54.3429,
+      "elevation_m": 1159
+    },
+    {
+      "geo_id": "IR-2002",
+      "slug": "semnan-city",
+      "lat": 35.5769,
+      "lng": 53.392,
+      "elevation_m": 1149
+    },
+    {
+      "geo_id": "IR-2003",
+      "slug": "shahrud",
+      "lat": 36.4182,
+      "lng": 54.9763,
+      "elevation_m": 1352
+    },
+    {
+      "geo_id": "IR-2004",
+      "slug": "garmsar",
+      "lat": 35.2182,
+      "lng": 52.3409,
+      "elevation_m": 859
+    },
+    {
+      "geo_id": "IR-2005",
+      "slug": "mehdishahr",
+      "lat": 35.7107,
+      "lng": 53.3539,
+      "elevation_m": 1658
+    },
+    {
+      "geo_id": "IR-2006",
+      "slug": "aradan",
+      "lat": 35.2494,
+      "lng": 52.4942,
+      "elevation_m": 875
+    },
+    {
+      "geo_id": "IR-2007",
+      "slug": "meyami",
+      "lat": 36.4109,
+      "lng": 55.6502,
+      "elevation_m": 1083
+    },
+    {
+      "geo_id": "IR-2008",
+      "slug": "sorkheh",
+      "lat": 35.4633,
+      "lng": 53.214,
+      "elevation_m": 1140
+    },
+    {
+      "geo_id": "IR-21-marvast",
+      "slug": "marvast",
+      "lat": 30.4783,
+      "lng": 54.2117,
+      "elevation_m": 1541
+    },
+    {
+      "geo_id": "IR-21-zarach",
+      "slug": "zarach",
+      "lat": 31.9911,
+      "lng": 54.2319,
+      "elevation_m": 1179
+    },
+    {
+      "geo_id": "IR-2101",
+      "slug": "ardakan",
+      "lat": 32.31,
+      "lng": 54.0175,
+      "elevation_m": 1041
+    },
+    {
+      "geo_id": "IR-2102",
+      "slug": "bafq",
+      "lat": 31.6035,
+      "lng": 55.4025,
+      "elevation_m": 994
+    },
+    {
+      "geo_id": "IR-2103",
+      "slug": "taft",
+      "lat": 31.7438,
+      "lng": 54.2028,
+      "elevation_m": 1550
+    },
+    {
+      "geo_id": "IR-2104",
+      "slug": "mehriz",
+      "lat": 31.5843,
+      "lng": 54.4428,
+      "elevation_m": 1478
+    },
+    {
+      "geo_id": "IR-2105",
+      "slug": "yazd",
+      "lat": 31.8972,
+      "lng": 54.3675,
+      "elevation_m": 1217
+    },
+    {
+      "geo_id": "IR-2106",
+      "slug": "meybod",
+      "lat": 32.2501,
+      "lng": 54.0166,
+      "elevation_m": 1074
+    },
+    {
+      "geo_id": "IR-2107",
+      "slug": "abarkuh",
+      "lat": 31.1289,
+      "lng": 53.2824,
+      "elevation_m": 1509
+    },
+    {
+      "geo_id": "IR-2108",
+      "slug": "ashkezar",
+      "lat": 31.9968,
+      "lng": 54.2085,
+      "elevation_m": 1177
+    },
+    {
+      "geo_id": "IR-2109",
+      "slug": "khatam",
+      "lat": 30.0541,
+      "lng": 54.3729,
+      "elevation_m": 1597
+    },
+    {
+      "geo_id": "IR-2111",
+      "slug": "behabad",
+      "lat": 31.8709,
+      "lng": 56.0243,
+      "elevation_m": 1404
+    },
+    {
+      "geo_id": "IR-2201",
+      "slug": "abumusa",
+      "lat": 25.875,
+      "lng": 55.03,
+      "elevation_m": 5
+    },
+    {
+      "geo_id": "IR-2202",
+      "slug": "bandar-e-abbas",
+      "lat": 27.1865,
+      "lng": 56.2808,
+      "elevation_m": 9
+    },
+    {
+      "geo_id": "IR-2203",
+      "slug": "bandar-lengeh",
+      "lat": 26.5621,
+      "lng": 54.8838,
+      "elevation_m": 17
+    },
+    {
+      "geo_id": "IR-2204",
+      "slug": "qeshm",
+      "lat": 26.9492,
+      "lng": 56.2691,
+      "elevation_m": 35
+    },
+    {
+      "geo_id": "IR-2205",
+      "slug": "minab",
+      "lat": 27.131,
+      "lng": 57.0872,
+      "elevation_m": 38
+    },
+    {
+      "geo_id": "IR-2206",
+      "slug": "jask",
+      "lat": 25.6453,
+      "lng": 57.7755,
+      "elevation_m": 6
+    },
+    {
+      "geo_id": "IR-2207",
+      "slug": "rudan",
+      "lat": 27.4419,
+      "lng": 57.192,
+      "elevation_m": 187
+    },
+    {
+      "geo_id": "IR-2208",
+      "slug": "hajjiabad",
+      "lat": 28.3091,
+      "lng": 55.9017,
+      "elevation_m": 923
+    },
+    {
+      "geo_id": "IR-2209",
+      "slug": "bastak",
+      "lat": 27.1991,
+      "lng": 54.3668,
+      "elevation_m": 404
+    },
+    {
+      "geo_id": "IR-2210",
+      "slug": "khamir",
+      "lat": 26.9521,
+      "lng": 55.5851,
+      "elevation_m": 16
+    },
+    {
+      "geo_id": "IR-2211",
+      "slug": "parsian",
+      "lat": 27.2082,
+      "lng": 53.0351,
+      "elevation_m": 59
+    },
+    {
+      "geo_id": "IR-2212",
+      "slug": "sirik",
+      "lat": 26.5055,
+      "lng": 57.122,
+      "elevation_m": 15
+    },
+    {
+      "geo_id": "IR-2213",
+      "slug": "bashagard",
+      "lat": 26.4557,
+      "lng": 57.9027,
+      "elevation_m": 727
+    },
+    {
+      "geo_id": "IR-2301",
+      "slug": "tehran-city",
+      "lat": 35.6892,
+      "lng": 51.389,
+      "elevation_m": 1173
+    },
+    {
+      "geo_id": "IR-2302",
+      "slug": "damavand",
+      "lat": 35.7184,
+      "lng": 52.0696,
+      "elevation_m": 1959
+    },
+    {
+      "geo_id": "IR-2303",
+      "slug": "rey",
+      "lat": 35.5935,
+      "lng": 51.44,
+      "elevation_m": 1062
+    },
+    {
+      "geo_id": "IR-2304",
+      "slug": "shemiranat",
+      "lat": 35.8044,
+      "lng": 51.4256,
+      "elevation_m": 1623
+    },
+    {
+      "geo_id": "IR-2306",
+      "slug": "varamin",
+      "lat": 35.3242,
+      "lng": 51.6457,
+      "elevation_m": 922
+    },
+    {
+      "geo_id": "IR-2309",
+      "slug": "shahriar",
+      "lat": 35.6588,
+      "lng": 51.0577,
+      "elevation_m": 1160
+    },
+    {
+      "geo_id": "IR-2310",
+      "slug": "eslamshahr",
+      "lat": 35.5522,
+      "lng": 51.235,
+      "elevation_m": 1061
+    },
+    {
+      "geo_id": "IR-2312",
+      "slug": "robat-karim",
+      "lat": 35.4846,
+      "lng": 51.0829,
+      "elevation_m": 1038
+    },
+    {
+      "geo_id": "IR-2313",
+      "slug": "pakdasht",
+      "lat": 35.4785,
+      "lng": 51.6834,
+      "elevation_m": 1030
+    },
+    {
+      "geo_id": "IR-2314",
+      "slug": "firuzkuh",
+      "lat": 35.7567,
+      "lng": 52.7706,
+      "elevation_m": 1951
+    },
+    {
+      "geo_id": "IR-2316",
+      "slug": "qods",
+      "lat": 35.7214,
+      "lng": 51.109,
+      "elevation_m": 1183
+    },
+    {
+      "geo_id": "IR-2317",
+      "slug": "malard",
+      "lat": 35.6659,
+      "lng": 50.9767,
+      "elevation_m": 1165
+    },
+    {
+      "geo_id": "IR-2318",
+      "slug": "pishva",
+      "lat": 35.308,
+      "lng": 51.7267,
+      "elevation_m": 950
+    },
+    {
+      "geo_id": "IR-2319",
+      "slug": "baharestan",
+      "lat": 35.5183,
+      "lng": 51.1819,
+      "elevation_m": 1043
+    },
+    {
+      "geo_id": "IR-2320",
+      "slug": "pardis",
+      "lat": 35.7469,
+      "lng": 51.8122,
+      "elevation_m": 1846
+    },
+    {
+      "geo_id": "IR-2321",
+      "slug": "qarchak",
+      "lat": 35.4287,
+      "lng": 51.5776,
+      "elevation_m": 966
+    },
+    {
+      "geo_id": "IR-24-angut",
+      "slug": "angut",
+      "lat": 39.0443,
+      "lng": 47.7453,
+      "elevation_m": 771
+    },
+    {
+      "geo_id": "IR-24-aslanduz",
+      "slug": "aslanduz",
+      "lat": 39.4439,
+      "lng": 47.4056,
+      "elevation_m": 156
+    },
+    {
+      "geo_id": "IR-2401",
+      "slug": "ardabil-city",
+      "lat": 38.2498,
+      "lng": 48.2933,
+      "elevation_m": 1355
+    },
+    {
+      "geo_id": "IR-2402",
+      "slug": "bileh-savar",
+      "lat": 39.3796,
+      "lng": 48.3546,
+      "elevation_m": 86
+    },
+    {
+      "geo_id": "IR-2403",
+      "slug": "khalkhal",
+      "lat": 37.6184,
+      "lng": 48.5293,
+      "elevation_m": 1796
+    },
+    {
+      "geo_id": "IR-2404",
+      "slug": "meshgin-shahr",
+      "lat": 38.399,
+      "lng": 47.682,
+      "elevation_m": 1423
+    },
+    {
+      "geo_id": "IR-2405",
+      "slug": "germi",
+      "lat": 39.0215,
+      "lng": 48.0801,
+      "elevation_m": 856
+    },
+    {
+      "geo_id": "IR-2406",
+      "slug": "parsabad",
+      "lat": 39.6482,
+      "lng": 47.9174,
+      "elevation_m": 48
+    },
+    {
+      "geo_id": "IR-2407",
+      "slug": "givi",
+      "lat": 37.6859,
+      "lng": 48.342,
+      "elevation_m": 1364
+    },
+    {
+      "geo_id": "IR-2408",
+      "slug": "namin",
+      "lat": 38.4269,
+      "lng": 48.4839,
+      "elevation_m": 1426
+    },
+    {
+      "geo_id": "IR-2409",
+      "slug": "nir",
+      "lat": 38.0346,
+      "lng": 47.9986,
+      "elevation_m": 1624
+    },
+    {
+      "geo_id": "IR-2410",
+      "slug": "sarein",
+      "lat": 38.1502,
+      "lng": 48.0707,
+      "elevation_m": 1680
+    },
+    {
+      "geo_id": "IR-25-jafarabady",
+      "slug": "jafarabady",
+      "lat": 34.7747,
+      "lng": 50.5169,
+      "elevation_m": 977
+    },
+    {
+      "geo_id": "IR-25-kahak",
+      "slug": "kahak",
+      "lat": 34.3938,
+      "lng": 50.8643,
+      "elevation_m": 1439
+    },
+    {
+      "geo_id": "IR-2501",
+      "slug": "qom-city",
+      "lat": 34.6401,
+      "lng": 50.8764,
+      "elevation_m": 933
+    },
+    {
+      "geo_id": "IR-2601",
+      "slug": "buin-zahra",
+      "lat": 35.7669,
+      "lng": 50.0578,
+      "elevation_m": 1219
+    },
+    {
+      "geo_id": "IR-2602",
+      "slug": "takestan",
+      "lat": 36.0706,
+      "lng": 49.6957,
+      "elevation_m": 1269
+    },
+    {
+      "geo_id": "IR-2603",
+      "slug": "qazvin-city",
+      "lat": 36.2688,
+      "lng": 50.0041,
+      "elevation_m": 1302
+    },
+    {
+      "geo_id": "IR-2604",
+      "slug": "abyek",
+      "lat": 36.0399,
+      "lng": 50.531,
+      "elevation_m": 1260
+    },
+    {
+      "geo_id": "IR-2605",
+      "slug": "alborz-qazvin",
+      "lat": 36.1893,
+      "lng": 50.0643,
+      "elevation_m": 1242
+    },
+    {
+      "geo_id": "IR-2606",
+      "slug": "avaj",
+      "lat": 35.5796,
+      "lng": 49.2231,
+      "elevation_m": 1969
+    },
+    {
+      "geo_id": "IR-2701",
+      "slug": "bandar-e-gaz",
+      "lat": 36.7741,
+      "lng": 53.948,
+      "elevation_m": -19
+    },
+    {
+      "geo_id": "IR-2702",
+      "slug": "torkaman",
+      "lat": 36.9012,
+      "lng": 54.072,
+      "elevation_m": -23
+    },
+    {
+      "geo_id": "IR-2703",
+      "slug": "aliabad",
+      "lat": 36.9101,
+      "lng": 54.8674,
+      "elevation_m": 132
+    },
+    {
+      "geo_id": "IR-2704",
+      "slug": "kordkuy",
+      "lat": 36.7931,
+      "lng": 54.1121,
+      "elevation_m": -2
+    },
+    {
+      "geo_id": "IR-2705",
+      "slug": "gorgan",
+      "lat": 36.8427,
+      "lng": 54.4439,
+      "elevation_m": 139
+    },
+    {
+      "geo_id": "IR-2706",
+      "slug": "gonbad-e-kavus",
+      "lat": 37.25,
+      "lng": 55.1672,
+      "elevation_m": 40
+    },
+    {
+      "geo_id": "IR-2707",
+      "slug": "minudasht",
+      "lat": 37.2302,
+      "lng": 55.3721,
+      "elevation_m": 163
+    },
+    {
+      "geo_id": "IR-2708",
+      "slug": "aqqala",
+      "lat": 37.0139,
+      "lng": 54.455,
+      "elevation_m": -13
+    },
+    {
+      "geo_id": "IR-2709",
+      "slug": "kalaleh",
+      "lat": 37.379,
+      "lng": 55.493,
+      "elevation_m": 158
+    },
+    {
+      "geo_id": "IR-2710",
+      "slug": "azadshahr",
+      "lat": 37.0864,
+      "lng": 55.1722,
+      "elevation_m": 127
+    },
+    {
+      "geo_id": "IR-2711",
+      "slug": "ramian",
+      "lat": 37.016,
+      "lng": 55.1412,
+      "elevation_m": 220
+    },
+    {
+      "geo_id": "IR-2712",
+      "slug": "maraveh-tappeh",
+      "lat": 37.9041,
+      "lng": 55.956,
+      "elevation_m": 213
+    },
+    {
+      "geo_id": "IR-2713",
+      "slug": "gomishan",
+      "lat": 37.0718,
+      "lng": 54.0765,
+      "elevation_m": -23
+    },
+    {
+      "geo_id": "IR-2714",
+      "slug": "galikash",
+      "lat": 37.2726,
+      "lng": 55.4339,
+      "elevation_m": 192
+    },
+    {
+      "geo_id": "IR-28-bam-and-safiabad",
+      "slug": "bam-and-safiabad",
+      "lat": 36.6954,
+      "lng": 57.92838,
+      "elevation_m": 1233
+    },
+    {
+      "geo_id": "IR-28-samalqan",
+      "slug": "samalqan",
+      "lat": 37.5614,
+      "lng": 56.9211,
+      "elevation_m": 747
+    },
+    {
+      "geo_id": "IR-2801",
+      "slug": "esfarayen",
+      "lat": 37.0765,
+      "lng": 57.5101,
+      "elevation_m": 1258
+    },
+    {
+      "geo_id": "IR-2802",
+      "slug": "bojnord",
+      "lat": 37.4747,
+      "lng": 57.329,
+      "elevation_m": 1068
+    },
+    {
+      "geo_id": "IR-2803",
+      "slug": "jajarm",
+      "lat": 36.9501,
+      "lng": 56.38,
+      "elevation_m": 938
+    },
+    {
+      "geo_id": "IR-2804",
+      "slug": "shirvan",
+      "lat": 37.3967,
+      "lng": 57.9295,
+      "elevation_m": 1097
+    },
+    {
+      "geo_id": "IR-2805",
+      "slug": "faruj",
+      "lat": 37.2312,
+      "lng": 58.219,
+      "elevation_m": 1185
+    },
+    {
+      "geo_id": "IR-2806",
+      "slug": "maneh",
+      "lat": 37.5614,
+      "lng": 56.9211,
+      "elevation_m": 747
+    },
+    {
+      "geo_id": "IR-2807",
+      "slug": "garmeh",
+      "lat": 36.987,
+      "lng": 56.2894,
+      "elevation_m": 1059
+    },
+    {
+      "geo_id": "IR-2808",
+      "slug": "raz-jargalan",
+      "lat": 37.934,
+      "lng": 57.1126,
+      "elevation_m": 1275
+    },
+    {
+      "geo_id": "IR-29-eshqabad",
+      "slug": "eshqabad",
+      "lat": 34.3663,
+      "lng": 56.9299,
+      "elevation_m": 772
+    },
+    {
+      "geo_id": "IR-2901",
+      "slug": "birjand",
+      "lat": 32.8663,
+      "lng": 59.2211,
+      "elevation_m": 1458
+    },
+    {
+      "geo_id": "IR-2902",
+      "slug": "darmiyan",
+      "lat": 32.9428,
+      "lng": 59.72,
+      "elevation_m": 2169
+    },
+    {
+      "geo_id": "IR-2903",
+      "slug": "sarbisheh",
+      "lat": 32.5757,
+      "lng": 59.7982,
+      "elevation_m": 1825
+    },
+    {
+      "geo_id": "IR-2904",
+      "slug": "qayenat",
+      "lat": 33.7265,
+      "lng": 59.1844,
+      "elevation_m": 1446
+    },
+    {
+      "geo_id": "IR-2905",
+      "slug": "nehbandan",
+      "lat": 31.5419,
+      "lng": 60.0365,
+      "elevation_m": 1189
+    },
+    {
+      "geo_id": "IR-2906",
+      "slug": "sarayan",
+      "lat": 33.8602,
+      "lng": 58.5217,
+      "elevation_m": 1453
+    },
+    {
+      "geo_id": "IR-2907",
+      "slug": "ferdows",
+      "lat": 34.0185,
+      "lng": 58.1722,
+      "elevation_m": 1280
+    },
+    {
+      "geo_id": "IR-2908",
+      "slug": "boshruyeh",
+      "lat": 33.8685,
+      "lng": 57.4288,
+      "elevation_m": 880
+    },
+    {
+      "geo_id": "IR-2909",
+      "slug": "zirkuh",
+      "lat": 33.605,
+      "lng": 59.9934,
+      "elevation_m": 1033
+    },
+    {
+      "geo_id": "IR-2910",
+      "slug": "khusf",
+      "lat": 32.7811,
+      "lng": 58.89,
+      "elevation_m": 1307
+    },
+    {
+      "geo_id": "IR-2911",
+      "slug": "tabas",
+      "lat": 33.5959,
+      "lng": 56.9244,
+      "elevation_m": 671
+    },
+    {
+      "geo_id": "IR-30-chaharbagh",
+      "slug": "chaharbagh",
+      "lat": 35.8389,
+      "lng": 50.8481,
+      "elevation_m": 1251
+    },
+    {
+      "geo_id": "IR-3001",
+      "slug": "karaj",
+      "lat": 35.8327,
+      "lng": 50.9915,
+      "elevation_m": 1341
+    },
+    {
+      "geo_id": "IR-3002",
+      "slug": "savojablogh",
+      "lat": 35.962,
+      "lng": 50.6799,
+      "elevation_m": 1274
+    },
+    {
+      "geo_id": "IR-3003",
+      "slug": "nazarabad",
+      "lat": 35.9541,
+      "lng": 50.6061,
+      "elevation_m": 1200
+    },
+    {
+      "geo_id": "IR-3004",
+      "slug": "taleghan",
+      "lat": 36.1745,
+      "lng": 50.7691,
+      "elevation_m": 1824
+    },
+    {
+      "geo_id": "IR-3005",
+      "slug": "eshtehard",
+      "lat": 35.7255,
+      "lng": 50.3662,
+      "elevation_m": 1162
+    },
+    {
+      "geo_id": "IR-3006",
+      "slug": "fardis",
+      "lat": 35.7292,
+      "lng": 50.9848,
+      "elevation_m": 1238
+    }
+  ],
+  "provinces": [
+    {
+      "geo_id": "IR-00",
+      "slug": "markazi",
+      "capital_slug": "arak",
+      "lat": 34.0949,
+      "lng": 49.6981,
+      "elevation_m": 1742
+    },
+    {
+      "geo_id": "IR-01",
+      "slug": "gilan",
+      "capital_slug": "rasht",
+      "lat": 37.2761,
+      "lng": 49.5886,
+      "elevation_m": 4
+    },
+    {
+      "geo_id": "IR-02",
+      "slug": "mazandaran",
+      "capital_slug": "sari",
+      "lat": 36.5633,
+      "lng": 53.0601,
+      "elevation_m": 44
+    },
+    {
+      "geo_id": "IR-03",
+      "slug": "east-azerbaijan",
+      "capital_slug": "tabriz",
+      "lat": 38.08,
+      "lng": 46.2919,
+      "elevation_m": 1399
+    },
+    {
+      "geo_id": "IR-04",
+      "slug": "west-azerbaijan",
+      "capital_slug": "urmia",
+      "lat": 37.5527,
+      "lng": 45.0761,
+      "elevation_m": 1354
+    },
+    {
+      "geo_id": "IR-05",
+      "slug": "kermanshah",
+      "capital_slug": "kermanshah",
+      "lat": 34.3142,
+      "lng": 47.065,
+      "elevation_m": 1392
+    },
+    {
+      "geo_id": "IR-06",
+      "slug": "khuzestan",
+      "capital_slug": "ahvaz-city",
+      "lat": 31.319,
+      "lng": 48.6842,
+      "elevation_m": 23
+    },
+    {
+      "geo_id": "IR-07",
+      "slug": "fars",
+      "capital_slug": "shiraz",
+      "lat": 29.6103,
+      "lng": 52.5311,
+      "elevation_m": 1541
+    },
+    {
+      "geo_id": "IR-08",
+      "slug": "kerman",
+      "capital_slug": "kerman",
+      "lat": 30.2832,
+      "lng": 57.0788,
+      "elevation_m": 1762
+    },
+    {
+      "geo_id": "IR-09",
+      "slug": "razavi-khorasan",
+      "capital_slug": "mashhad",
+      "lat": 36.2981,
+      "lng": 59.6057,
+      "elevation_m": 986
+    },
+    {
+      "geo_id": "IR-10",
+      "slug": "isfahan",
+      "capital_slug": "isfahan-city",
+      "lat": 32.6525,
+      "lng": 51.6746,
+      "elevation_m": 1579
+    },
+    {
+      "geo_id": "IR-11",
+      "slug": "sistan-baluchestan",
+      "capital_slug": "zahedan",
+      "lat": 29.4963,
+      "lng": 60.8629,
+      "elevation_m": 1381
+    },
+    {
+      "geo_id": "IR-12",
+      "slug": "kurdistan",
+      "capital_slug": "sanandaj",
+      "lat": 35.315,
+      "lng": 46.9988,
+      "elevation_m": 1502
+    },
+    {
+      "geo_id": "IR-13",
+      "slug": "hamadan",
+      "capital_slug": "hamedan",
+      "lat": 34.7992,
+      "lng": 48.5146,
+      "elevation_m": 1823
+    },
+    {
+      "geo_id": "IR-14",
+      "slug": "chaharmahal-bakhtiari",
+      "capital_slug": "sharekurd",
+      "lat": 32.3261,
+      "lng": 50.8572,
+      "elevation_m": 2070
+    },
+    {
+      "geo_id": "IR-15",
+      "slug": "lorestan",
+      "capital_slug": "khorramabad",
+      "lat": 33.4878,
+      "lng": 48.3558,
+      "elevation_m": 1188
+    },
+    {
+      "geo_id": "IR-16",
+      "slug": "ilam",
+      "capital_slug": "ilam-city",
+      "lat": 33.6374,
+      "lng": 46.4227,
+      "elevation_m": 1405
+    },
+    {
+      "geo_id": "IR-17",
+      "slug": "kohgiluyeh-boyer-ahmad",
+      "capital_slug": "boyer-ahmad",
+      "lat": 30.6682,
+      "lng": 51.588,
+      "elevation_m": 1839
+    },
+    {
+      "geo_id": "IR-18",
+      "slug": "bushehr",
+      "capital_slug": "bushehr-county",
+      "lat": 28.9689,
+      "lng": 50.8366,
+      "elevation_m": 8
+    },
+    {
+      "geo_id": "IR-19",
+      "slug": "zanjan",
+      "capital_slug": "zanjan-city",
+      "lat": 36.6764,
+      "lng": 48.4963,
+      "elevation_m": 1666
+    },
+    {
+      "geo_id": "IR-20",
+      "slug": "semnan",
+      "capital_slug": "semnan-city",
+      "lat": 35.5769,
+      "lng": 53.392,
+      "elevation_m": 1149
+    },
+    {
+      "geo_id": "IR-21",
+      "slug": "yazd",
+      "capital_slug": "yazd",
+      "lat": 31.8972,
+      "lng": 54.3675,
+      "elevation_m": 1217
+    },
+    {
+      "geo_id": "IR-22",
+      "slug": "hormozgan",
+      "capital_slug": "bandar-e-abbas",
+      "lat": 27.1865,
+      "lng": 56.2808,
+      "elevation_m": 9
+    },
+    {
+      "geo_id": "IR-23",
+      "slug": "tehran",
+      "capital_slug": "tehran-city",
+      "lat": 35.6892,
+      "lng": 51.389,
+      "elevation_m": 1173
+    },
+    {
+      "geo_id": "IR-24",
+      "slug": "ardabil",
+      "capital_slug": "ardabil-city",
+      "lat": 38.2498,
+      "lng": 48.2933,
+      "elevation_m": 1355
+    },
+    {
+      "geo_id": "IR-25",
+      "slug": "qom",
+      "capital_slug": "qom-city",
+      "lat": 34.6401,
+      "lng": 50.8764,
+      "elevation_m": 933
+    },
+    {
+      "geo_id": "IR-26",
+      "slug": "qazvin",
+      "capital_slug": "qazvin-city",
+      "lat": 36.2688,
+      "lng": 50.0041,
+      "elevation_m": 1302
+    },
+    {
+      "geo_id": "IR-27",
+      "slug": "golestan",
+      "capital_slug": "gorgan",
+      "lat": 36.8427,
+      "lng": 54.4439,
+      "elevation_m": 139
+    },
+    {
+      "geo_id": "IR-28",
+      "slug": "north-khorasan",
+      "capital_slug": "bojnord",
+      "lat": 37.4747,
+      "lng": 57.329,
+      "elevation_m": 1068
+    },
+    {
+      "geo_id": "IR-29",
+      "slug": "south-khorasan",
+      "capital_slug": "birjand",
+      "lat": 32.8663,
+      "lng": 59.2211,
+      "elevation_m": 1458
+    },
+    {
+      "geo_id": "IR-30",
+      "slug": "alborz",
+      "capital_slug": "karaj",
+      "lat": 35.8327,
+      "lng": 50.9915,
+      "elevation_m": 1341
+    }
+  ]
+}

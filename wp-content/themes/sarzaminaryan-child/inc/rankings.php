@@ -87,8 +87,18 @@ function sa_rankings_data() {
 		foreach ( array( 'provinces', 'counties' ) as $entity_key ) {
 			if ( isset( $extra[ $entity_key ] ) && is_array( $extra[ $entity_key ] ) ) {
 				foreach ( $extra[ $entity_key ] as $slug => $values ) {
-					if ( isset( $data[ $entity_key ][ $slug ] ) && is_array( $values ) && is_array( $data[ $entity_key ][ $slug ] ) ) {
+					if ( ! is_array( $values ) ) {
+						continue;
+					}
+					if ( isset( $data[ $entity_key ][ $slug ] ) && is_array( $data[ $entity_key ][ $slug ] ) ) {
 						$data[ $entity_key ][ $slug ] = array_merge( $data[ $entity_key ][ $slug ], $values );
+					} elseif ( 'counties' === $entity_key ) {
+						// v2.50.22: keep overlay-only values for the 54 post-1395 counties (e.g. DEM elevation)
+						// separate so the 429-row 1395 census county base map stays untouched.
+						$prev                             = isset( $data['extra_counties'][ $slug ] ) && is_array( $data['extra_counties'][ $slug ] )
+							? $data['extra_counties'][ $slug ]
+							: array();
+						$data['extra_counties'][ $slug ] = array_merge( $prev, $values );
 					}
 				}
 			}
@@ -716,6 +726,13 @@ function sa_rankings_indicator_hides_stars( $key ) {
 			'distance_to_tehran_km',
 			'distance_to_capital_km',
 			'neighbor_provinces_count',
+			'elevation_m',
+			'annual_mean_temp_c',
+			'warmest_month_temp_c',
+			'coldest_month_temp_c',
+			'annual_precip_mm',
+			'annual_humidity_pct',
+			'annual_solar_kwh_m2',
 		),
 		true
 	);
@@ -883,6 +900,11 @@ function sa_rankings_indicator_meta_html( $level, $indicator, array $full ) {
 		$out .= '<span class="sa-rank__meta-pill"><strong>منبع:</strong> ' . esc_html( $info['source'] ) . '</span>';
 	}
 	$out .= '</div>';
+
+	$def = sa_rankings_indicator( $indicator );
+	if ( $def && isset( $def['group'], $def['confidence'] ) && 'climate' === $def['group'] && 'B' === strtoupper( (string) $def['confidence'] ) && ! empty( $def['notes'] ) ) {
+		$out .= '<p class="sa-rank__meta-note" role="note"><strong>توضیح علمی داده:</strong> ' . esc_html( (string) $def['notes'] ) . '</p>';
+	}
 
 	if ( $info['low_coverage'] ) {
 		$out .= '<p class="sa-rank__coverage-warn" role="note">' . esc_html(
@@ -2315,6 +2337,48 @@ function sa_rankings_rows( $level ) {
 }
 
 /**
+ * Rows available for one specific indicator.
+ *
+ * Keeps `sa_rankings_rows( 'county' )` strictly at the 429 counties with a 1395 census row,
+ * while letting post-1395 overlay metrics such as `elevation_m` include all 54 newer counties
+ * (483/483 coverage) using their registry metadata from `sa_rankings_missing_rows()`.
+ *
+ * @since 2.50.22
+ * @param string $level     `county` or `province`.
+ * @param string $indicator Indicator key.
+ * @return array[] Keyed by slug.
+ */
+function sa_rankings_rows_for_indicator( $level, $indicator ) {
+	$level = ( 'province' === $level ) ? 'province' : 'county';
+	$rows  = sa_rankings_rows( $level );
+	if ( 'county' !== $level ) {
+		return $rows;
+	}
+	$data = sa_rankings_data();
+	if ( empty( $data['extra_counties'] ) || ! is_array( $data['extra_counties'] ) ) {
+		return $rows;
+	}
+	$missing = sa_rankings_missing_rows();
+	foreach ( $data['extra_counties'] as $slug => $values ) {
+		if ( isset( $rows[ $slug ] ) || ! is_array( $values ) || ! isset( $values[ $indicator ] ) || ! is_numeric( $values[ $indicator ] ) ) {
+			continue;
+		}
+		if ( ! isset( $missing[ $slug ] ) ) {
+			continue;
+		}
+		$rows[ $slug ] = array_merge(
+			array(
+				'name'     => isset( $missing[ $slug ]['name'] ) ? (string) $missing[ $slug ]['name'] : (string) $slug,
+				'province' => isset( $missing[ $slug ]['province'] ) ? (string) $missing[ $slug ]['province'] : '',
+			),
+			$values
+		);
+	}
+
+	return $rows;
+}
+
+/**
  * One row of a level.
  *
  * @param string $level `county` or `province`.
@@ -2473,7 +2537,7 @@ function sa_rankings_full_ranking( $level, $indicator, $direction = 'desc' ) {
 
 	if ( ! isset( $cache[ $key ] ) ) {
 		$cache[ $key ] = sa_rankings_indicator( $indicator )
-			? sa_rankings_rank_rows( sa_rankings_rows( $level ), $indicator, $direction )
+			? sa_rankings_rank_rows( sa_rankings_rows_for_indicator( $level, $indicator ), $indicator, $direction )
 			: array();
 	}
 
@@ -2538,7 +2602,7 @@ function sa_rankings_province_rank( $slug, $indicator, $direction = 'desc' ) {
 
 	if ( ! isset( $cache[ $key ] ) ) {
 		$by_province = array();
-		foreach ( sa_rankings_rows( 'county' ) as $county_slug => $row ) {
+		foreach ( sa_rankings_rows_for_indicator( 'county', $indicator ) as $county_slug => $row ) {
 			if ( ! empty( $row['province'] ) ) {
 				$by_province[ $row['province'] ][ $county_slug ] = $row;
 			}
@@ -2653,7 +2717,14 @@ function sa_rankings_value_label( $key, $value, $long = false ) {
 			$number = ( $persian ? "\xE2\x80\x8E\xE2\x88\x92" : '-' ) . $number;
 		}
 	} else {
-		$number = sa_rankings_number( round( (float) $value ) );
+		$rounded = (int) round( (float) $value );
+		$persian = function_exists( 'sa_digits_enabled' ) && sa_digits_enabled();
+		if ( $rounded < 0 && $persian ) {
+			// Prefix LRM + Unicode minus so negative integers (e.g. Caspian elevations) stay left-signed in RTL.
+			$number = "\xE2\x80\x8E\xE2\x88\x92" . sa_rankings_number( abs( $rounded ) );
+		} else {
+			$number = sa_rankings_number( $rounded );
+		}
 	}
 	$unit = isset( $def[ $long ? 'unit_long' : 'unit' ] ) ? (string) $def[ $long ? 'unit_long' : 'unit' ] : '';
 	if ( '' === $unit ) {
@@ -2814,6 +2885,30 @@ function sa_rankings_plain( $key, $value ) {
 			return sprintf( 'یعنی %s ذخیره‌گاه زیست‌کرهٔ ثبت‌شده در شبکهٔ جهانی یونسکو (MAB) در این استان واقع شده است.', sa_rankings_number( (int) round( (float) $value ) ) );
 		case 'world_honors_total':
 			return sprintf( 'یعنی در مجموع %s عنوان رسمی جهانی (میراث جهانی، ژئوپارک، شهر خلاق، روستای جهانی و ذخیره‌گاه زیست‌کره) در این استان ثبت شده است.', sa_rankings_number( (int) round( (float) $value ) ) );
+		case 'elevation_m':
+			$elev_int = (int) round( (float) $value );
+			if ( $elev_int < 0 ) {
+				return sprintf( 'یعنی مرکز این محدوده حدود %s متر پایین‌تر از سطح متوسط دریاهای آزاد (حاشیهٔ دریای خزر) قرار دارد.', sa_rankings_number( abs( $elev_int ) ) );
+			}
+			return sprintf( 'یعنی مرکز این محدوده حدود %s متر بالاتر از سطح متوسط دریاهای آزاد قرار دارد.', sa_rankings_number( $elev_int ) );
+		case 'annual_mean_temp_c':
+		case 'warmest_month_temp_c':
+		case 'coldest_month_temp_c':
+			$t_abs = sa_rankings_number( abs( (float) $value ), 1 );
+			$t_rel = ( (float) $value < 0 ) ? 'زیر صفر' : 'بالای صفر';
+			if ( 'annual_mean_temp_c' === $key ) {
+				return sprintf( 'یعنی میانگین دمای شبانه‌روزی سالانهٔ این سلول حدود %s درجهٔ سانتی‌گراد %s است (میانگین ۲۵سالهٔ NASA POWER، ۲۰۰۱–۲۰۲۵).', $t_abs, $t_rel );
+			}
+			if ( 'warmest_month_temp_c' === $key ) {
+				return sprintf( 'یعنی میانگین دمای شبانه‌روزی گرم‌ترین ماه سال در این سلول حدود %s درجهٔ سانتی‌گراد %s است (میانگین ۲۵سالهٔ NASA POWER).', $t_abs, $t_rel );
+			}
+			return sprintf( 'یعنی میانگین دمای شبانه‌روزی سردترین ماه سال در این سلول حدود %s درجهٔ سانتی‌گراد %s است (میانگین ۲۵سالهٔ NASA POWER).', $t_abs, $t_rel );
+		case 'annual_precip_mm':
+			return sprintf( 'یعنی در طول یک سال به‌طور میانگین حدود %s میلی‌متر بارش (باران و برف معادل آب) در این سلول ثبت شده است (میانگین ۲۵سالهٔ NASA POWER).', sa_rankings_number( (int) round( (float) $value ) ) );
+		case 'annual_humidity_pct':
+			return sprintf( 'یعنی میانگین رطوبت نسبی هوا در طول سال حدود %s درصد است (میانگین ۲۵سالهٔ NASA POWER).', sa_rankings_number( (float) $value, 1 ) );
+		case 'annual_solar_kwh_m2':
+			return sprintf( 'یعنی هر متر مربع از سطح افقی در این محدوده به‌طور میانگین روزانه حدود %s کیلووات‌ساعت انرژی خورشیدی دریافت می‌کند (NASA CERES، ۲۰۰۱–۲۰۲۵).', sa_rankings_number( (float) $value, 2 ) );
 	}
 
 	return '';
@@ -3790,6 +3885,17 @@ function sa_rankings_missing_html( $slug, $section = true ) {
 		}
 	}
 
+	$elev_rank = sa_rankings_rank( 'county', $slug, 'elevation_m' );
+	if ( $elev_rank ) {
+		$out .= '<p class="sa-rank__note">' . esc_html(
+			sprintf(
+				'ارتفاع مرکز شهر از سطح دریا (Copernicus DEM GLO-90، درجهٔ A): %s — %s شهرستان.',
+				sa_rankings_value_label( 'elevation_m', $elev_rank['value'] ),
+				sa_rankings_ordinal( $elev_rank['rank'], $elev_rank['total'] )
+			)
+		) . '</p>';
+	}
+
 	return $out . sa_rankings_source_html() . ( $section ? '</section>' : '</div>' );
 }
 
@@ -4638,7 +4744,7 @@ function sa_rankings_compare_table_html( array $slugs, $direction = 'auto' ) {
 		$worst   = 0;
 		$present = 0;
 		foreach ( $columns as $i => $column ) {
-			$rank         = $column['row'] ? sa_rankings_rank( 'county', $column['slug'], $key, $row_dir ) : null;
+			$rank         = sa_rankings_rank( 'county', $column['slug'], $key, $row_dir );
 			$cells[ $i ]  = $rank;
 			if ( $rank ) {
 				++$present;
@@ -5683,8 +5789,8 @@ function sa_rankings_methodology_page_html() {
 	$out .= '<section id="method-confidence" class="sa-rank sa-rank-method__sec">';
 	$out .= '<h2>۵. درجه‌های اطمینان داده</h2>';
 	$out .= '<div class="sa-rank-method__conf-grid">';
-	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--a"><strong>درجهٔ A — رسمی مستقیم</strong><p>استخراج‌شده یا محاسبه‌شدهٔ مستقیم از جداول و چکیدهٔ نتایج رسمی مرکز آمار ایران، فهرست‌های رسمی یونسکو و UN Tourism، یا مختصات/مرزهای مرجع ملی با تطبیق عددی کامل. همهٔ ۳۵ شاخص پایه در این رده قرار دارند.</p></div>';
-	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--b"><strong>درجهٔ B — ترکیبی معتبر</strong><p>حاصل ترکیب شاخص‌های رسمی معتبر با وزن‌های اعلام‌شده و فرمول شفاف (مانند شاخص ترکیبی <code class="sa-rank-code" dir="ltr">SIS v1</code>) یا هم‌ترازی مستند دو منبع معتبر.</p></div>';
+	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--a"><strong>درجهٔ A — رسمی مستقیم</strong><p>استخراج‌شده یا محاسبه‌شدهٔ مستقیم از جداول و چکیدهٔ نتایج رسمی مرکز آمار ایران، فهرست‌های رسمی یونسکو و UN Tourism، مدل رقومی ارتفاع <code class="sa-rank-code" dir="ltr">Copernicus DEM GLO-90</code>، یا مختصات/مرزهای مرجع ملی با تطبیق عددی کامل. همهٔ ۳۶ شاخص پایه در این رده قرار دارند.</p></div>';
+	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--b"><strong>درجهٔ B — ترکیبی یا مدل شبکه‌ای معتبر</strong><p>حاصل ترکیب شاخص‌های رسمی معتبر با وزن‌های اعلام‌شده (مانند شاخص ترکیبی <code class="sa-rank-code" dir="ltr">SIS v1</code>)، هم‌ترازی مستند دو منبع معتبر، یا داده‌های اقلیمی بازتحلیل شبکه‌ای جهانی (۶ شاخص <code class="sa-rank-code" dir="ltr">NASA POWER</code> با تفکیک ~۵۰ کیلومتر).</p></div>';
 	$out .= '<div class="sa-rank-method__conf sa-rank-method__conf--c"><strong>درجهٔ C — برآوردی (≈ تقریبی)</strong><p>دادهٔ تقریبی یا دارای پوشش محدود؛ در رابط کاربری همواره با برچسب آشکار «≈ تقریبی» کنار مقدار و امتیاز نمایش داده می‌شود.</p></div>';
 	$out .= '</div></section>';
 
@@ -5701,6 +5807,8 @@ function sa_rankings_methodology_page_html() {
 	$out .= '<li><strong>تعداد و بُعد خانوار ۱۳۹۵:</strong> مرکز آمار ایران — تعداد کل خانوار ۳۱ استان (مجموع دقیق کشوری: ۲۴٬۱۹۶٬۰۳۵ خانوار؛ راستی‌آزمایی و قفل‌شده با سالنامه‌های رسمی استانی از جمله تهران ۴٬۲۸۸٬۵۶۳ خانوار) و بُعد خانوار حاصل از نسبت کل جمعیت به کل خانوار (میانگین کشوری ۳٫۳۰ نفر).</li>';
 	$out .= '<li><strong>مرزهای نقشهٔ استان‌ها و شهرستان‌ها و مختصات:</strong> استان‌ها: © مشارکت‌کنندگان OpenStreetMap (<code class="sa-rank-code" dir="ltr">ODbL</code>). مرز ۴۷۸ شهرستان و مختصات مرکز شهرها: <code class="sa-rank-code" dir="ltr">Msameim181/iran-map-core</code> (<code class="sa-rank-code" dir="ltr">MIT</code> © Sima Mojtahedi)، © OpenStreetMap (<code class="sa-rank-code" dir="ltr">ODbL</code>) و <code class="sa-rank-code" dir="ltr">GeoNames</code> (<code class="sa-rank-code" dir="ltr">CC BY 4.0</code>). فواصل هوایی با فرمول هاورساین (شعاع ۶٬۳۷۱٫۰۰۸۸ کیلومتر) در پایتون محاسبه شده‌اند و مسافت جاده‌ای نیستند.</li>';
 	$out .= '<li><strong>افتخارات جهانی یونسکو و UN Tourism (۲۰۲۶):</strong> مرکز میراث جهانی یونسکو پس از اجلاس چهل‌وهشتم (بوسان، ژوئیهٔ ۲۰۲۶؛ ۱٬۲۷۳ اثر جهانی، ایران با ۳۰ پرونده — ۲۲ تک‌استانی و ۸ چنداستانی/سریالی)، دفتر منطقه‌ای یونسکو در تهران و پورتال تنوع زیستی (۳ ژئوپارک جهانی، ۶ شهر خلاق شامل کاشان ۲۰۲۵، ۱۴ ذخیره‌گاه زیست‌کره شامل دالانکوه–قمیشلو ۲۰۲۶)، و بیانیهٔ رسمی ۱۰ دسامبر ۲۰۲۶ سازمان جهانی گردشگری (۶ روستای دارای نشان رسمی شامل قلعه‌بالا + ۱ عضو برنامهٔ ارتقا: موئیل).</li>';
+	$out .= '<li><strong>ارتفاع مرکز شهرها از سطح دریا (درجهٔ A، ۴۸۳ از ۴۸۳ شهرستان):</strong> مدل رقومی ارتفاع ماهواره‌ای <code class="sa-rank-code" dir="ltr">Copernicus DEM GLO-90</code> (آژانس فضایی اروپا، تفکیک ۹۰ متر، مبنای ارتفاعی <code class="sa-rank-code" dir="ltr">EGM2008</code>) از طریق <code class="sa-rank-code" dir="ltr">Open-Meteo Elevation API</code> (<code class="sa-rank-code" dir="ltr">CC BY 4.0</code>) برای مختصات <code class="sa-rank-code" dir="ltr">GeoNames</code> (<code class="sa-rank-code" dir="ltr">CC BY 4.0</code>) همهٔ ۳۱ مرکز استان و ۴۸۳ شهرستان — شامل هر ۵۴ شهرستان تازه‌تأسیس پس از سرشماری ۱۳۹۵ (تکمیل ۴ مختصات جدید: بام و صفی‌آباد، ترکمانچای، فرخ‌شهر، میمه و وزوان).</li>';
+	$out .= '<li><strong>اقلیم ۲۵سالهٔ مراکز استان (درجهٔ B، ۲۰۰۱–۲۰۲۵ / ۱۳۷۹–۱۴۰۴):</strong> ۶ شاخص (میانگین دمای سالانه، گرم‌ترین ماه، سردترین ماه، بارش سالانه = <code class="sa-rank-code" dir="ltr">PRECTOTCORR × 365.25</code>، رطوبت نسبی و تابش خورشیدی روزانه = <code class="sa-rank-code" dir="ltr">ALLSKY_SFC_SW_DWN × 0.024</code>) از <code class="sa-rank-code" dir="ltr">NASA POWER v2.10.2</code> (بازتحلیل <code class="sa-rank-code" dir="ltr">MERRA-2</code> با تفکیک ~۵۰×۶۰ کیلومتر و <code class="sa-rank-code" dir="ltr">CERES SYN1deg</code> با تفکیک ۱°×۱°؛ دادهٔ عمومی). <em>هشدار دقت:</em> این اعداد میانگین سلول شبکه‌ای پیرامون مرکز استان‌اند، نه ایستگاه هواشناسی داخل شهر؛ در استان‌های نزدیک خط‌الرأس البرز یا زاگرس (به‌ویژه البرز با ارتفاع مدل سلول ۲٬۴۲۹ متر در برابر ارتفاع واقعی کرج ۱٬۳۴۱ متر، سمنان +۵۷۰ متر، خراسان رضوی +۵۲۷ متر و ایلام ۵۰۰− متر) دما و بارش سلول با ایستگاه شهری تفاوت محسوس دارد و پس از دریافت فایل ایستگاه‌های سینوپتیک رسمی سازمان هواشناسی با درجهٔ A جایگزین خواهد شد.</li>';
 	$out .= '<li><strong>تقاضای فصلی سفر (درجهٔ B):</strong> امتیازدهی ترکیبی شفاف روی ۳۸ شهرستان بر پایهٔ ۴۰ شهر برتر نوروز ۱۴۰۴ (ستاد اجرایی خدمات سفر) و ۱۰ استان نخست سفر با اقامت شبانه (طرح ملی آمارگیری گردشگری مرکز آمار ایران)، با افشای صریح سهم بالای سفرهای «دیدار اقوام و آشنایان» (۵۲٪ در تابستان ۱۴۰۴ و ۵۹٪ در بهار ۱۴۰۳).</li>';
 	$out .= '<li><strong>خروجی آزاد CSV:</strong> هر شاخص و هر سطح (استان یا شهرستان) دکمهٔ مستقیم «دانلود CSV» با کدگذاری <code class="sa-rank-code" dir="ltr">UTF-8</code> (همراه با BOM برای نمایش درست فارسی در اکسل) دارد و هیچ عددی به‌صورت دستی درون صفحه وارد نشده است.</li>';
 	$out .= '</ul></section>';
@@ -6173,7 +6281,7 @@ function sa_rankings_dataset_schema() {
 		'@type'               => 'Dataset',
 		'identifier'          => $url . '#dataset',
 		'name'                => 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران',
-		'description'         => 'مجموعه‌دادهٔ رسمی ۳۱ استان و ۴۲۹ شهرستان ایران شامل ۳۶ شاخص: ۱۴ شاخص سرشماری ۱۳۹۵ (جمعیت، ساختار سنی، فعالیت اقتصادی و سواد)، ۱۱ شاخص تکمیلی و خانوار (مساحت، تراکم، سهم جمعیت، رشد سالانه ۱۳۹۰–۱۳۹۵ با هم‌ترازی مرز طبس، تعداد شهرستان ۱۳۹۵، تعداد و بُعد خانوار ۱۳۹۵ با جمع دقیق ۲۴٬۱۹۶٬۰۳۵ خانوار، جمعیت در سن کار، شاخص سالمندی، بیکاری تحصیلات عالی و باسوادی زنان)، ۵ شاخص بومی جغرافیایی (فاصلهٔ هوایی تا تهران و مرکز استان، عرض و طول جغرافیایی، تعداد استان‌های هم‌مرز)، ۴ شاخص افتخارات جهانی و گردشگری ۲۰۲۶ (پرونده‌های میراث جهانی کل و تک‌استانی، ذخیره‌گاه‌های زیست‌کره و مجموع عناوین جهانی یونسکو و UN Tourism)، شاخص ترکیبی سرزمین (SIS نسخهٔ ۱ با ۶ خوشه و وزن‌های اعلام‌شده) همراه با گروه‌های همتای جمعیتی و تغییر رتبه ۱۳۹۰ تا ۱۳۹۵، و نرخ بیکاری ۳۱ استان از طرح آمارگیری نیروی کار ' . $lfs_period . ' مرکز آمار ایران.',
+		'description'         => 'مجموعه‌دادهٔ رسمی ۳۱ استان و ۴۸۳ شهرستان ایران شامل ۴۳ شاخص: ۱۴ شاخص سرشماری ۱۳۹۵ (۴۲۹ شهرستان؛ جمعیت، ساختار سنی، فعالیت اقتصادی و سواد)، ۱۱ شاخص تکمیلی و خانوار (مساحت، تراکم، سهم جمعیت، رشد سالانه ۱۳۹۰–۱۳۹۵ با هم‌ترازی مرز طبس، تعداد شهرستان ۱۳۹۵، تعداد و بُعد خانوار ۱۳۹۵ با جمع دقیق ۲۴٬۱۹۶٬۰۳۵ خانوار، جمعیت در سن کار، شاخص سالمندی، بیکاری تحصیلات عالی و باسوادی زنان)، ۶ شاخص جغرافیایی (ارتفاع از سطح دریا از Copernicus DEM GLO-90 برای همهٔ ۴۸۳ شهرستان شامل ۵۴ شهرستان جدید و ۳۱ مرکز استان، فاصلهٔ هوایی تا تهران و مرکز استان، عرض و طول جغرافیایی، تعداد استان‌های هم‌مرز)، ۶ شاخص اقلیمی ۲۵ساله (۲۰۰۱–۲۰۲۵، NASA POWER MERRA-2/CERES، درجهٔ B برای ۳۱ مرکز استان: میانگین دما، گرم‌ترین و سردترین ماه، بارش سالانه، رطوبت نسبی و تابش خورشیدی روزانه)، ۴ شاخص افتخارات جهانی و گردشگری ۲۰۲۶ (پرونده‌های میراث جهانی کل و تک‌استانی، ذخیره‌گاه‌های زیست‌کره و مجموع عناوین جهانی یونسکو و UN Tourism)، شاخص ترکیبی سرزمین (SIS نسخهٔ ۱ با ۶ خوشه و وزن‌های اعلام‌شده) همراه با گروه‌های همتای جمعیتی و تغییر رتبه ۱۳۹۰ تا ۱۳۹۵، و نرخ بیکاری ۳۱ استان از طرح آمارگیری نیروی کار ' . $lfs_period . ' مرکز آمار ایران.',
 		'url'                 => $url,
 		'version'             => $version,
 		'dateModified'        => $updated_date,

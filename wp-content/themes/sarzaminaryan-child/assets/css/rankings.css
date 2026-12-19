@@ -2105,6 +2105,18 @@ body .sa-2026-prose .sa-rank .sa-rank__dir-name {
 	border-radius: 0.6rem;
 }
 
+.sa-rank__meta-note {
+	margin: 0 0 1rem;
+	padding: 0.7rem 0.95rem;
+	font-size: 0.74rem;
+	line-height: 1.9;
+	color: #1e3a5f;
+	background: #f0f9ff;
+	border: 1px solid #bae6fd;
+	border-inline-start: 4px solid #0284c7;
+	border-radius: 0.6rem;
+}
+
 /* Table summary header, CSV download & sort link */
 
 .sa-rank__bar-head {

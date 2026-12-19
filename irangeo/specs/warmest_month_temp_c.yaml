@@ -1,0 +1,30 @@
+key: warmest_month_temp_c
+label_fa: "دمای گرم‌ترین ماه"
+title_fa: "میانگین دمای گرم‌ترین ماه سال (مدل شبکه‌ای NASA)"
+group: climate
+levels: [province]
+kind: median
+unit_fa: "°C"
+unit_long_fa: "درجهٔ سانتی‌گراد"
+decimals: 1
+direction: desc
+scale: 1
+min_population: 0
+min_coverage: 0.6
+data_year: 1404
+period_label_fa: "میانگین ۲۵ساله (۲۰۰۱–۲۰۲۵ / ۱۳۷۹–۱۴۰۴)"
+population_basis_year: null
+source_id: nasa-power-merra2-2001-2025
+source_name: "NASA POWER (MERRA-2)"
+source_url: "https://power.larc.nasa.gov/"
+source_doc: "بیشترین میانگین ماهانهٔ دمای ۲ متری (T2M) در اقلیم‌شناسی ۲۵سالهٔ NASA POWER v2.10.2 (۲۰۰۱–۲۰۲۵؛ معمولاً ژوئیه یا اوت)"
+license: "NASA POWER Public Domain (دادهٔ عمومی دولت آمریکا با ذکر منبع)."
+neutral_phrase_fa: "گرم‌ترین تابستان / خنک‌ترین تابستان"
+definition_fa: "میانگین شبانه‌روزی دمای هوا در گرم‌ترین ماه سال (معمولاً ژوئیه، و در رشت، ساری و بوشهر ماه اوت) طی دورهٔ ۲۵سالهٔ ۲۰۰۱ تا ۲۰۲۵ برای سلول اقلیمی پیرامون مرکز هر استان. این عدد میانگین کل شبانه‌روز ماه است و نه دمای بیشینهٔ ظهر."
+status: live
+precise: true
+normalization: percentile
+allow_negative: true
+default_confidence: B
+palette: sequential
+notes_fa: "دادهٔ درجهٔ B (مدل شبکه‌ای بازتحلیل MERRA-2 با تفکیک حدود ۵۰ در ۶۰ کیلومتر)، نه ایستگاه سینوپتیک داخل شهر. در استان‌های نزدیک خط‌الرأس البرز یا زاگرس (به‌ویژه البرز با ارتفاع مدل سلول ۲٬۴۲۹ متر در برابر ارتفاع واقعی کرج ۱٬۳۴۱ متر، سمنان +۵۷۰ متر، خراسان رضوی +۵۲۷ متر و ایلام ۵۰۰− متر) دما با ایستگاه شهری تفاوت محسوس دارد."

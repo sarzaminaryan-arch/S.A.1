@@ -1,0 +1,30 @@
+key: coldest_month_temp_c
+label_fa: "دمای سردترین ماه"
+title_fa: "میانگین دمای سردترین ماه سال (مدل شبکه‌ای NASA)"
+group: climate
+levels: [province]
+kind: median
+unit_fa: "°C"
+unit_long_fa: "درجهٔ سانتی‌گراد"
+decimals: 1
+direction: asc
+scale: 1
+min_population: 0
+min_coverage: 0.6
+data_year: 1404
+period_label_fa: "میانگین ۲۵ساله (۲۰۰۱–۲۰۲۵ / ۱۳۷۹–۱۴۰۴)"
+population_basis_year: null
+source_id: nasa-power-merra2-2001-2025
+source_name: "NASA POWER (MERRA-2)"
+source_url: "https://power.larc.nasa.gov/"
+source_doc: "کمترین میانگین ماهانهٔ دمای ۲ متری (T2M) در اقلیم‌شناسی ۲۵سالهٔ NASA POWER v2.10.2 (۲۰۰۱–۲۰۲۵؛ معمولاً ژانویه، و در رشت فوریه)"
+license: "NASA POWER Public Domain (دادهٔ عمومی دولت آمریکا با ذکر منبع)."
+neutral_phrase_fa: "سردترین زمستان / ملایم‌ترین زمستان"
+definition_fa: "میانگین شبانه‌روزی دمای هوا در سردترین ماه سال (معمولاً ژانویه، و در رشت فوریه) طی دورهٔ ۲۵سالهٔ ۲۰۰۱ تا ۲۰۲۵ برای سلول اقلیمی پیرامون مرکز هر استان. رتبهٔ ۱ یعنی سردترین سلول و رتبهٔ آخر یعنی ملایم‌ترین زمستان. این شاخص صرفاً توصیفی است."
+status: live
+precise: true
+normalization: percentile
+allow_negative: true
+default_confidence: B
+palette: sequential
+notes_fa: "دادهٔ درجهٔ B (مدل شبکه‌ای بازتحلیل MERRA-2 با تفکیک حدود ۵۰ در ۶۰ کیلومتر)، نه ایستگاه سینوپتیک داخل شهر. به‌دلیل ارتفاع بالای سلول مدل در البرز (۲٬۴۲۹ متر در برابر ارتفاع واقعی کرج ۱٬۳۴۱ متر)، سمنان (+۵۷۰ متر) و خراسان رضوی (+۵۲۷ متر)، دمای زمستان این سلول‌ها سردتر از ایستگاه داخل شهر ثبت می‌شود."
