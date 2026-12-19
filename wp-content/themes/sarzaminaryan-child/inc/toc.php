@@ -453,3 +453,47 @@ function sa_toc_filter( $content ) {
 	return $toc . $body;
 }
 add_filter( 'the_content', 'sa_toc_filter', 11 );
+
+/**
+ * پوستهٔ «فهرست مطالب» داخل خودِ همین ماژول (۲.50.27 — درخواست مالک ۲۹ آذر ۱۴۰۵).
+ *
+ * چرا inline: نصب دستیِ مالک فایل‌های PHP را اعمال می‌کند ولی CSSِ سرور کهنه
+ * می‌ماند (قرص قرمز/نوار تیرهٔ قدیمی در اسکرین‌شات ۲۹ آذر) — پس پوستهٔ سفید با
+ * قاب مشکی/طوسی اینجا هم تزریق می‌شود تا با همان فرایندِ نصبِ single-province.php
+ * برسد و با `!important` روی هر CSS کهنه‌ای بنشیند. تعریف‌های هم‌ارز در
+ * assets/css/m3.css (بلوک «۱۹») می‌ماند؛ اینجا لایهٔ استقرارِ مقاوم است نه منبع
+ * دومِ طراحی. نگهبان: بند ۸ tests/test-toc.php.
+ *
+ * @return void
+ */
+function sa_toc_head_skin() {
+	if ( ! function_exists( 'is_singular' ) || ! is_singular() ) {
+		return;
+	}
+	$sa_toc_post_id = (int) ( function_exists( 'get_queried_object_id' ) ? get_queried_object_id() : 0 );
+	if ( ! $sa_toc_post_id || ! sa_toc_enabled() ) {
+		return;
+	}
+	if ( get_post_meta( $sa_toc_post_id, '_sa_no_toc', true ) ) {
+		return;
+	}
+	if ( ! in_array( (string) get_post_type( $sa_toc_post_id ), sa_toc_post_types(), true ) ) {
+		return;
+	}
+	$sa_toc_skin  = '#sa-toc.sa-toc{--sa-toc-amber:#14161a;--sa-toc-amber-soft:#f4f4f5;--sa-toc-amber-hover:#f4f4f5;';
+	$sa_toc_skin .= 'border:2px solid #14161a!important;border-radius:14px;background:#fff!important;';
+	$sa_toc_skin .= 'box-shadow:0 12px 26px -20px rgb(20 22 26/55%)!important;overflow:hidden!important}';
+	$sa_toc_skin .= '#sa-toc .sa-toc__summary{background:#fff!important;border-bottom:1px solid #d4d4d8!important;';
+	$sa_toc_skin .= 'border-radius:0!important;color:#14161a!important}';
+	$sa_toc_skin .= '#sa-toc .sa-toc__title{background:none!important;box-shadow:none!important;color:#14161a!important}';
+	$sa_toc_skin .= '#sa-toc .sa-toc__badge{background:#f4f4f5!important;border-color:#d4d4d8!important;color:#14161a!important}';
+	$sa_toc_skin .= '#sa-toc .sa-toc__icon{background:none!important;color:#14161a!important}';
+	$sa_toc_skin .= '#sa-toc .sa-toc__icon::before{border-color:#14161a!important}';
+	$sa_toc_skin .= '#sa-toc .sa-toc__list{background:#fff!important}';
+	$sa_toc_skin .= '#sa-toc .sa-toc__link{color:#14161a!important}';
+	$sa_toc_skin .= '#sa-toc .sa-toc__link:hover,#sa-toc .sa-toc__link:focus-visible{background:#f4f4f5!important;color:#14161a!important}';
+	$sa_toc_skin .= '#sa-toc .sa-toc__link:focus-visible,#sa-toc .sa-toc__summary:focus-visible{outline:3px solid #14161a!important;outline-offset:-3px!important}';
+	$sa_toc_skin .= '#sa-toc .sa-toc__num{background:#f4f4f5!important;color:#14161a!important}';
+	echo '<style id="sa-toc-skin">' . $sa_toc_skin . '</style>';
+}
+add_action( 'wp_head', 'sa_toc_head_skin', 30 );
