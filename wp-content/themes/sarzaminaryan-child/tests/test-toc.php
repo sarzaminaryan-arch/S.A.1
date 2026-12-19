@@ -316,4 +316,15 @@ unset( $GLOBALS['sa_county_toc_capture'], $GLOBALS['sa_county_toc_html'] );
 sa_t_assert( false === strpos( $no_gallery_toc, '#county-gallery' ), 'a county with no photo gets no dead gallery anchor' );
 $GLOBALS['t']['post_type'] = 'post';
 
-echo "PASS: table of contents (all " . $checked . " bundled articles, stable anchors, template sections in page order, no editor/feed/archive output)\n";
+/* ---------------------------------------------------------------------------
+ * 8) Site-wide white/amber skin, responsive wrapping and unchanged link sizing.
+ * ------------------------------------------------------------------------- */
+$sa_toc_css      = (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/m3.css' );
+$sa_province_tpl = (string) file_get_contents( dirname( __DIR__ ) . '/single-province.php' );
+sa_t_assert( false !== strpos( $sa_toc_css, 'background: #fff;' ), 'the site-wide table of contents uses a white surface' );
+sa_t_assert( false !== strpos( $sa_toc_css, '--sa-toc-amber: #704500' ), 'the site-wide table of contents uses a high-contrast amber accent' );
+sa_t_assert( false !== strpos( $sa_toc_css, 'min-height: 48px;' ), 'table-of-contents links keep their 48px touch target' );
+sa_t_assert( false !== strpos( $sa_toc_css, 'overflow-wrap: anywhere;' ), 'long Persian table-of-contents labels can wrap on narrow screens' );
+sa_t_assert( false !== strpos( $sa_province_tpl, 'راهنمای برگزیده' ) && false === strpos( $sa_province_tpl, 'روایت تحریریه' ), 'province editorial kicker is renamed to «راهنمای برگزیده»' );
+
+echo "PASS: table of contents (all " . $checked . " bundled articles, stable anchors, responsive white/amber design, template sections in page order, no editor/feed/archive output)\n";
