@@ -11371,67 +11371,18 @@ html.sa-mobile-nav-open {
 }
 
 /* County Hub 3D Cards */
+/* 2.50.28 — دستور مالک: چیپ‌های کلمه‌ای کوچک (نمونهٔ فهرست شهرستان‌های صفحهٔ استان)؛
+   رنگ/فاصله/سایز از utility های sa-2026 می‌آید، اینجا فقط چیزی که utility ندارد. */
 .sa-city-hub-chip {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.65rem;
 	min-inline-size: 0;
-	padding: 0.72rem 0.9rem;
-	border-radius: 0.95rem;
-	border: 1px solid rgb(var(--sa-line));
-	background: linear-gradient(180deg, #fff 0%, rgb(249 247 242 / 0.75) 100%);
-	box-shadow:
-		0 10px 24px -16px rgb(22 35 58 / 0.18),
-		inset 0 1px 0 #fff;
+	overflow-wrap: anywhere;
 	text-decoration: none;
-	color: rgb(var(--sa-ink));
-	transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.sa-city-hub-chip:hover,
-.sa-city-hub-chip:focus-visible {
-	transform: translateY(-2px);
-	border-color: rgb(var(--sa-brand) / 0.5);
-	box-shadow: 0 18px 32px -16px rgb(22 35 58 / 0.24);
 }
 
 .sa-city-hub-chip.is-capital {
-	border-color: rgb(var(--sa-accent) / 0.38);
-	background: linear-gradient(145deg, #fff 0%, rgb(var(--sa-accent-soft) / 0.28) 100%);
-}
-
-.sa-city-hub-chip__main {
-	min-inline-size: 0;
-	display: flex;
-	flex-direction: column;
-	gap: 0.15rem;
-}
-
-.sa-city-hub-chip__title {
-	font-size: 0.85rem;
-	font-weight: 800;
-	color: rgb(var(--sa-ink));
-	line-height: 1.45;
-	overflow-wrap: anywhere;
-}
-
-.sa-city-hub-chip__sub {
-	font-size: 0.7rem;
-	font-weight: 600;
-	color: rgb(var(--sa-muted));
-}
-
-.sa-city-hub-chip.is-capital .sa-city-hub-chip__sub {
-	color: rgb(var(--sa-accent-dark));
-	font-weight: 700;
-}
-
-.sa-city-hub-chip__arrow {
-	flex: 0 0 auto;
-	font-size: 0.82rem;
-	font-weight: 800;
+	border-color: rgb(var(--sa-brand) / 0.45);
 	color: rgb(var(--sa-brand));
+	font-weight: 800;
 }
 
 /* Single Guide 2026 Unified 3D Chrome */

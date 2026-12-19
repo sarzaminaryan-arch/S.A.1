@@ -1,3 +1,14 @@
+## ۲۰۲۶-۱۲-۱۹ | **چیپ‌های کلمه‌ای به‌جای کارت‌های کادردارِ شهرستان‌ها (single-city + archive-city) + نسخه `2.50.27 → 2.50.28` تحویل شد**
+
+- **درخواست مالک (۳ اسکرین‌شات):** نام شهرستان‌های هم‌استانی و لیست شهرستان‌های استان که هر نام در کادر بزرگ است → **مدل کوچک کلمه‌ای** مثل چیپ‌های فیلتر صفحهٔ استان (نمونهٔ موجود در سایت).
+- **`single-city.php`:** گرید کارت‌های `sa-card-linked` + زیرنویس + `sa-stretched-link` حذف → `<ul flex flex-wrap gap-2>` با چیپ‌های `px-3 py-1.5 text-sm font-bold` هم‌شکلِ چیپ‌های v2.50.1؛ پیشوند «شهرستان » حذف؛ «بدون توضیح»؛ `data-sa-relation` + `#neighbor-counties-section` پابرجا. (marquer `grid-cols-4` تکی نبود → جایگزینی با python روی حلقهٔ `foreach ( $sa_siblings ...`).)
+- **`archive-city.php`:** کارت‌های `sa-city-hub-chip` (تیتر+زیرنویس+فلش) → چیپ فقط با نام خام؛ **هر چهار `data-sa-hub-*` حفظ** (فیلتر پهنه/استان/جست‌وجو/شمارنده‌های `sa-2026.js`)؛ زیرنویس به `title` آنکر؛ `is-capital` با رنگ برند + وزن ۸۰۰. `child.css`: بلوک `.sa-city-hub-chip` به حداقل رسید (رنگ از utility های sa-2026)؛ ردهای `__sub/__arrow/...` حذف؛ `child.min` بازتولید.
+- **نگهبان:** `test-design-2026` — دو assert تازه جایگزین assert قدیمی stretched-link شد؛ **درس:** assert باید متن منبع PHP را عیناً بگیرد (echo داخل attr باعث FAIL اول شد). ۵۲ سبز / ۴ محیطیِ از پیش موجود؛ `minify --check`، `test_v01_and_build`، `git apply --check` سبز؛ php-wasm وسط نشست دوباره پاک شد → نصب مجدد.
+- **دست‌نخورده:** «شهرهای هم‌استانی» بالای منابع و آکاردئون بخش‌های شهرستان جدا هستند؛ `archive-province` کلاس چیپ ندارد.
+- **تحویل:** `2.50.28` (پنج نقطهٔ نگهبان + پچ؛ CHANGELOG تم/ریشه؛ `baselines/2.50.28.json` ۵۹۹ فایل)؛ دلتا **`sa-delta-2.50.27-to-2.50.28.zip`** (**۷ فایل**: `CHANGELOG.md`, `archive-city.php`, `assets/css/child.css`, `assets/css/child.min.css`, `functions.php`, `single-city.php`, `style.css`؛ `328,834` B، MD5 **`e00777e42ef4cd246d79b87cb57642c8`**، SHA-256 **`cfd00042e0fea9992fa9f011b3433d6570c28741465f0fd7b044d56dd8979999`**) در درایو **`1a8rxaqRQ5T65jbVCD34NfmjVwuCZl2oT`** (MD5-تأیید؛ `.sha256` `1NtRNgVEhqLEBOq0La6Oyzm5esDhz32pi`، `.md5` `1u2YmVyxsPkOEst8PCw-sjfCZQWpn7M2k`)؛ ZIP کامل `28,726,251` B، SHA-256 **`a2dee40b66e606067ded00faab37c2a54f155915c928da97c95f26190d1c5df0`**، درایو `18hYIlUzAv7NzzfE2PzL3-hb8dxWFO6ZI`.
+- **نکات ادامه:** دلتای 2.50.27 (محتوی m3 + inc/toc.php) اگر نصب نشده با هم لازم است؛ PR `arena/e34f795e-s-a-1` ← `main`.
+- **remaining phases: 2** — Phase `10` data-blocked و Phase `12` external/GSC (`11/13` operational phases closed).
+
 ## ۲۰۲۶-۱۲-۱۹ | **فهرست مطالب: پوستهٔ inline در `inc/toc.php` (سرور دارای CSS کهنه) + نسخه `2.50.27` و دلتای `2.50.26 → 2.50.27` تحویل شد**
 
 - **بازخورد مالک (اسکرین‌شات ۱۸:۵۹):** «فهرست فقط مونده... بقیه درست شدند» — کارت شناسنامه حذف‌شده (PHP نصب شده) ولی TOC هنوز قرص قرمز/نوار تیرهٔ قدیمی.
