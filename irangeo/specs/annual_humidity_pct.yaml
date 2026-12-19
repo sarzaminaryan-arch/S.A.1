@@ -1,0 +1,29 @@
+key: annual_humidity_pct
+label_fa: "رطوبت نسبی سالانه"
+title_fa: "میانگین رطوبت نسبی سالانهٔ ۲۵ساله (مدل شبکه‌ای NASA)"
+group: climate
+levels: [province]
+kind: median
+unit_fa: "٪"
+unit_long_fa: "درصد رطوبت نسبی"
+decimals: 1
+direction: desc
+scale: 1
+min_population: 0
+min_coverage: 0.6
+data_year: 1404
+period_label_fa: "میانگین ۲۵ساله (۲۰۰۱–۲۰۲۵ / ۱۳۷۹–۱۴۰۴)"
+population_basis_year: null
+source_id: nasa-power-merra2-2001-2025
+source_name: "NASA POWER (MERRA-2)"
+source_url: "https://power.larc.nasa.gov/"
+source_doc: "میانگین سالانهٔ رطوبت نسبی در ارتفاع ۲ متری (RH2M، درصد) در NASA POWER v2.10.2 (۲۰۰۱–۲۰۲۵، مختصات مرکز استان)"
+license: "NASA POWER Public Domain (دادهٔ عمومی دولت آمریکا با ذکر منبع)."
+neutral_phrase_fa: "مرطوب‌ترین / کم‌رطوبت‌ترین"
+definition_fa: "میانگین سالانهٔ رطوبت نسبی هوا در ارتفاع ۲ متری بر حسب درصد طی دورهٔ ۲۵سالهٔ ۲۰۰۱ تا ۲۰۲۵ برای سلول اقلیمی پیرامون مرکز هر استان (پارامتر RH2M در بازتحلیل NASA POWER / MERRA-2)."
+status: live
+precise: true
+normalization: percentile
+default_confidence: B
+palette: sequential
+notes_fa: "دادهٔ درجهٔ B (مدل شبکه‌ای بازتحلیل MERRA-2 با تفکیک حدود ۵۰ در ۶۰ کیلومتر)، نه ایستگاه سینوپتیک داخل شهر. در سلول‌های نزدیک ارتفاعات البرز و زاگرس (مانند قزوین، البرز و زنجان) سردتر بودن هوای سلول مرتفع باعث بالاتر ثبت شدن رطوبت نسبی نسبت به شهرهای هم‌عرض کم‌ارتفاع می‌شود."

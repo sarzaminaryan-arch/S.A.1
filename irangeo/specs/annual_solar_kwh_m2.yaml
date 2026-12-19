@@ -1,0 +1,29 @@
+key: annual_solar_kwh_m2
+label_fa: "تابش خورشیدی روزانه"
+title_fa: "میانگین تابش خورشیدی روزانهٔ ۲۵ساله (مدل شبکه‌ای NASA)"
+group: climate
+levels: [province]
+kind: median
+unit_fa: "kWh/m²"
+unit_long_fa: "کیلووات‌ساعت بر متر مربع در روز"
+decimals: 2
+direction: desc
+scale: 1
+min_population: 0
+min_coverage: 0.6
+data_year: 1404
+period_label_fa: "میانگین ۲۵ساله (۲۰۰۱–۲۰۲۵ / ۱۳۷۹–۱۴۰۴)"
+population_basis_year: null
+source_id: nasa-power-ceres-2001-2025
+source_name: "NASA POWER (CERES SYN1deg)"
+source_url: "https://power.larc.nasa.gov/"
+source_doc: "میانگین سالانهٔ تابش موج‌کوتاه فرودی سطح در تمام شرایط ابری (ALLSKY_SFC_SW_DWN، وات بر متر مربع) در NASA POWER v2.10.2 (۲۰۰۱–۲۰۲۵) ضربدر ۰٫۰۲۴ برای تبدیل به کیلووات‌ساعت بر متر مربع در روز"
+license: "NASA POWER Public Domain (دادهٔ عمومی دولت آمریکا با ذکر منبع)."
+neutral_phrase_fa: "آفتابی‌ترین / کم‌تابش‌ترین"
+definition_fa: "میانگین روزانهٔ انرژی تابش خورشیدی دریافتی در سطح افقی (با لحاظ پوشش ابر، پارامتر ALLSKY_SFC_SW_DWN) طی دورهٔ ۲۵سالهٔ ۲۰۰۱ تا ۲۰۲۵ بر حسب کیلووات‌ساعت بر متر مربع در روز. رتبهٔ ۱ یعنی بالاترین تابش خورشیدی (آفتابی‌ترین)."
+status: live
+precise: true
+normalization: percentile
+default_confidence: B
+palette: sequential
+notes_fa: "دادهٔ درجهٔ B (شبکهٔ ماهواره‌ای NASA CERES SYN1deg با تفکیک حدود ۱ در ۱ درجه، معادل ۱۰۰ کیلومتر)، محاسبه‌شده با تبدیل دقیق W/m² × ۰٫۰۲۴ = kWh/m²/day. نسبت به داده‌های دمای MERRA-2 حساسیت بسیار کمتری به ارتفاع محلی دارد."

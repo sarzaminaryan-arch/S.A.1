@@ -26,6 +26,7 @@ from . import (
     build_evolution,
     build_phase8,
     build_phase9,
+    build_phase11,
     export_php,
     ingest_lfs,
     simulate_sis_v2,
@@ -212,6 +213,9 @@ def main(argv: list[str] | None = None) -> int:
         if rc != 0:
             return rc
         rc = build_phase9.main(["--check"])
+        if rc != 0:
+            return rc
+        rc = build_phase11.main(["--check"])
         if rc != 0:
             return rc
         rc = export_php.main(["--check"])

@@ -1,0 +1,30 @@
+key: elevation_m
+label_fa: "ارتفاع از سطح دریا"
+title_fa: "ارتفاع مرکز شهر از سطح دریا (مرتفع‌ترین تا پست‌ترین)"
+group: geography
+levels: [province, county]
+kind: median
+unit_fa: "متر"
+unit_long_fa: "متر از سطح دریا"
+decimals: 0
+direction: desc
+scale: 1
+min_population: 0
+min_coverage: 0.6
+data_year: 1405
+period_label_fa: "مدل رقومی ارتفاع (۲۰۲۶ / ۱۴۰۵)"
+population_basis_year: null
+source_id: copernicus-dem-glo90-1405
+source_name: "Copernicus DEM GLO-90 (ESA)"
+source_url: "https://open-meteo.com/en/docs/elevation-api"
+source_doc: "ارتفاع نقطهٔ مرکز شهر از سطح دریا در مدل رقومی ارتفاع Copernicus DEM GLO-90 (تفکیک ۹۰ متر، مبنای EGM2008) برای ۳۱ مرکز استان و هر ۴۸۳ شهرستان"
+license: "Copernicus DEM GLO-90 (Copernicus Licence) از طریق Open-Meteo Elevation API (CC BY 4.0)؛ مختصات: GeoNames (CC BY 4.0)."
+neutral_phrase_fa: "مرتفع‌ترین / پست‌ترین"
+definition_fa: "ارتفاع مرکز هر شهرستان یا مرکز استان نسبت به سطح متوسط دریا (مبنای EGM2008) بر حسب متر از مدل ماهواره‌ای Copernicus DEM GLO-90 با تفکیک مکانی ۹۰ متر. رتبهٔ ۱ یعنی مرتفع‌ترین و مقدار منفی به معنای قرار گرفتن پایین‌تر از سطح دریاهای آزاد (حاشیهٔ دریای خزر) است."
+status: live
+precise: false
+normalization: percentile
+allow_negative: true
+default_confidence: A
+palette: sequential
+notes_fa: "نخستین شاخص شهرستانی با پوشش کامل ۴۸۳ از ۴۸۳ شهرستان (شامل ۵۴ شهرستان تازه‌تأسیس پس از سرشماری ۱۳۹۵). در شهرهای دامنه‌ای با شیب تند (مانند تهران و کرج)، عدد به نقطهٔ مرکزی ثبت‌شده در GeoNames اشاره دارد و ممکن است با بلندترین یا پست‌ترین محلهٔ شهر چند صد متر تفاوت داشته باشد."

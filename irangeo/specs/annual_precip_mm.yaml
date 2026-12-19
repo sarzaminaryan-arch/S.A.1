@@ -1,0 +1,29 @@
+key: annual_precip_mm
+label_fa: "بارش سالانه"
+title_fa: "میانگین بارش سالانهٔ ۲۵ساله (مدل شبکه‌ای NASA)"
+group: climate
+levels: [province]
+kind: median
+unit_fa: "میلی‌متر"
+unit_long_fa: "میلی‌متر در سال"
+decimals: 0
+direction: desc
+scale: 1
+min_population: 0
+min_coverage: 0.6
+data_year: 1404
+period_label_fa: "میانگین ۲۵ساله (۲۰۰۱–۲۰۲۵ / ۱۳۷۹–۱۴۰۴)"
+population_basis_year: null
+source_id: nasa-power-merra2-2001-2025
+source_name: "NASA POWER (MERRA-2)"
+source_url: "https://power.larc.nasa.gov/"
+source_doc: "میانگین بارش روزانهٔ اصلاح‌شده (PRECTOTCORR، میلی‌متر بر روز) در NASA POWER v2.10.2 (۲۰۰۱–۲۰۲۵) ضربدر ۳۶۵٫۲۵ روز"
+license: "NASA POWER Public Domain (دادهٔ عمومی دولت آمریکا با ذکر منبع)."
+neutral_phrase_fa: "پربارش‌ترین / خشک‌ترین"
+definition_fa: "مجموع میانگین سالانهٔ بارش (باران و برف معادل آب) بر حسب میلی‌متر طی دورهٔ ۲۵سالهٔ ۲۰۰۱ تا ۲۰۲۵ برای سلول اقلیمی پیرامون مرکز هر استان، محاسبه‌شده از حاصل‌ضرب میانگین بارش روزانهٔ اصلاح‌شده (PRECTOTCORR) در ۳۶۵٫۲۵ روز."
+status: live
+precise: false
+normalization: percentile
+default_confidence: B
+palette: sequential
+notes_fa: "دادهٔ درجهٔ B (مدل شبکه‌ای بازتحلیل MERRA-2 با تفکیک حدود ۵۰ در ۶۰ کیلومتر)، نه باران‌سنج ایستگاه سینوپتیک داخل شهر. در نواحی ساحلی خزر و کوهپایه‌های البرز (مانند گیلان، مازندران، قزوین و البرز) میانگین‌گیری سلولی باعث اختلاف با ایستگاه شهری می‌شود (برای نمونه بارش سلول رشت ۱٬۰۱۹ میلی‌متر است و سلول قزوین و البرز بخشی از بارش دامنه‌های البرز را دربر می‌گیرند)."
