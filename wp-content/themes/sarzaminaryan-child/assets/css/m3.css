@@ -512,12 +512,17 @@ body *:focus-visible {
    ========================================================================== */
 body .site-main #sa-toc.sa-toc,
 body.sa-2026 .site-main #sa-toc {
+	--sa-toc-amber: #704500;
+	--sa-toc-amber-soft: #fff3d1;
+	--sa-toc-amber-hover: #fff8e8;
 	padding: 0;
-	border: 1px solid var(--md-sys-color-outline-variant);
+	border: 1px solid #ead9ae;
 	border-radius: var(--md-sys-shape-corner-medium);
-	background: var(--md-sys-color-surface-container-low);
-	box-shadow: none;
+	background: #fff;
+	box-shadow: 0 2px 8px rgb(79 53 0 / 5%);
 	overflow: hidden;
+	min-width: 0;
+	max-width: 100%;
 }
 
 body .site-main #sa-toc .sa-toc__summary,
@@ -525,10 +530,11 @@ body.sa-2026 .site-main #sa-toc .sa-toc__summary {
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	min-height: 56px;
-	padding: 8px 16px;
-	background: var(--md-sys-color-surface-container);
+	min-height: 52px;
+	padding: 8px 14px;
+	background: #fff;
 	color: var(--md-sys-color-on-surface);
+	border-bottom: 1px solid #f0e4c8;
 	cursor: pointer;
 	list-style: none;
 }
@@ -540,6 +546,8 @@ body .site-main #sa-toc .sa-toc__summary::-webkit-details-marker {
 body .site-main #sa-toc .sa-toc__title,
 body.sa-2026 .site-main #sa-toc .sa-toc__title {
 	flex: 1 1 auto;
+	min-width: 0;
+	overflow-wrap: anywhere;
 	margin: 0;
 	padding: 0;
 	border: 0;
@@ -558,10 +566,10 @@ body .site-main #sa-toc .sa-toc__badge,
 body.sa-2026 .site-main #sa-toc .sa-toc__badge {
 	margin-inline-start: auto;
 	padding: 4px 10px;
-	border: 1px solid var(--md-sys-color-outline-variant);
+	border: 1px solid #ead9ae;
 	border-radius: var(--md-sys-shape-corner-small);
-	background: var(--md-sys-color-surface-container-lowest);
-	color: var(--md-sys-color-on-surface-variant);
+	background: var(--sa-toc-amber-soft, #fff3d1);
+	color: var(--sa-toc-amber, #704500);
 	font: var(--md-sys-typescale-label-medium);
 }
 
@@ -580,7 +588,7 @@ body .site-main #sa-toc .sa-toc__icon::before {
 	inset: 50% auto auto 50%;
 	width: 8px;
 	height: 8px;
-	border: solid var(--md-sys-color-on-surface-variant);
+	border: solid var(--sa-toc-amber, #704500);
 	border-width: 0 0 2px 2px;
 	transform: translate(-50%, -70%) rotate(-45deg);
 	transition: transform .2s ease;
@@ -593,8 +601,10 @@ body .site-main #sa-toc details[open] .sa-toc__icon::before {
 body .site-main #sa-toc .sa-toc__list {
 	max-height: none;
 	margin: 0;
-	padding: 8px;
+	padding: 6px;
 	gap: 0;
+	background: #fff;
+	min-width: 0;
 }
 
 body .site-main #sa-toc .sa-toc__link,
@@ -1793,4 +1803,58 @@ main .entry-content h4,
 	textarea[class] {
 		font-size: 16px !important;
 	}
+
+/* فهرست مطالب — پوستهٔ یکپارچهٔ سفید و کهربایی در همهٔ قالب‌ها.
+   اندازهٔ نوشته‌ها و هدف لمسیِ ۴۸px درون فهرست عمداً حفظ شده است. */
+body .site-main #sa-toc .sa-toc__link:hover,
+body .site-main #sa-toc .sa-toc__link:focus-visible {
+	background: var(--sa-toc-amber-hover, #fff8e8);
+	color: var(--sa-toc-amber, #704500);
+}
+
+body .site-main #sa-toc .sa-toc__link:focus-visible,
+body .site-main #sa-toc .sa-toc__summary:focus-visible {
+	outline: 3px solid #8a5b00;
+	outline-offset: -3px;
+}
+
+body .site-main #sa-toc .sa-toc__num {
+	background: var(--sa-toc-amber-soft, #fff3d1);
+	color: var(--sa-toc-amber, #704500);
+}
+
+body .site-main #sa-toc .sa-toc__label {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+/* روایت استان با همان زبان بصری سبک، بدون آن‌که متن یا اندازهٔ سرفصل‌ها عوض شود. */
+.sa-province-story {
+	gap: 1rem;
+	padding: clamp(1rem, 2.4vw, 1.5rem);
+	border-color: #ead9ae;
+	border-radius: 18px;
+	box-shadow: 0 2px 8px rgb(79 53 0 / 5%);
+}
+
+.sa-province-story__head {
+	padding-bottom: .75rem;
+	border-color: #f0e4c8;
+}
+
+.sa-province-story__kicker {
+	display: inline-flex;
+	align-items: center;
+	min-height: 28px;
+	padding: 3px 10px;
+	border: 1px solid #ead9ae;
+	border-radius: 999px;
+	background: #fff3d1;
+	color: #704500;
+	font-weight: 800;
+}
+
+.sa-province-story #story-heading {
+	margin: .45rem 0 0;
+	font-weight: 800;
 }

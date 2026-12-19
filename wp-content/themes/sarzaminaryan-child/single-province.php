@@ -261,9 +261,9 @@ while ( have_posts() ) :
 		}
 		?>
 
-		<section id="story-section" aria-labelledby="story-heading" class="scroll-mt-32 bg-surface rounded-3xl border border-line p-6 sm:p-8 lg:p-10 shadow-sm space-y-5">
-			<div class="border-b border-line pb-4">
-				<span class="text-xs font-bold text-ochre">روایت تحریریه</span>
+		<section id="story-section" aria-labelledby="story-heading" class="sa-province-story scroll-mt-32 bg-surface rounded-3xl border border-line p-6 sm:p-8 lg:p-10 shadow-sm space-y-5">
+			<div class="sa-province-story__head border-b border-line pb-4">
+				<span class="sa-province-story__kicker text-xs font-bold">راهنمای برگزیده</span>
 				<h2 id="story-heading" class="sa-section-heading text-xl sm:text-2xl font-extrabold text-ink mt-0.5">
 					<?php echo esc_html( 'راهنمای سفر به ' . get_the_title() ); ?>
 				</h2>
