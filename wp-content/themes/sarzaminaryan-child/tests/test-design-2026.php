@@ -208,10 +208,23 @@ sa_design_assert(
 		&& false === strpos( $province_tpl, 'data-sa-relation class="sa-stretched-link"' ),
 	'single-province lists its counties as compact name-only chips (v2.50.1)'
 );
+/*
+ * v2.50.28 (owner instruction): the sibling list on single-city and the county
+ * groups on archive-city follow the same compact name-only word chips as the
+ * province page (v2.50.1) — no cards, no stretched link, no per-card summary.
+ */
 sa_design_assert(
-	false !== strpos( $city, 'class="sa-card-linked' )
-		&& false !== strpos( $city, '<?php echo esc_url( $sa_sibling[\'url\'] ); ?>" data-sa-relation class="sa-stretched-link"' ),
-	'single-city sibling county cards place the anchor strictly on the heading title via sa-stretched-link'
+	false !== strpos( $city, '<ul class="flex flex-wrap gap-2 list-none" aria-label="<?php echo esc_attr( \'شهرستان‌های هم‌استانی\' ); ?>">' )
+		&& false !== strpos( $city, 'data-sa-relation class="inline-flex items-center px-3 py-1.5' )
+		&& false === strpos( $city, 'data-sa-relation class="sa-stretched-link"' ),
+	'single-city sibling counties are compact name-only word chips (v2.50.28)'
+);
+$archive_city_tpl = sa_design_file( 'archive-city.php' );
+sa_design_assert(
+	false !== strpos( $archive_city_tpl, 'class="sa-city-hub-chip inline-flex items-center px-3 py-1.5' )
+		&& false === strpos( $archive_city_tpl, 'sa-city-hub-chip__sub' )
+		&& false !== strpos( $archive_city_tpl, 'data-sa-hub-keywords=' ),
+	'archive-city county groups are compact word chips with hub filter data intact (v2.50.28)'
 );
 $front_tpl = sa_design_file( 'front-page.php' );
 /*

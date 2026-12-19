@@ -730,16 +730,20 @@ while ( have_posts() ) :
 					</div>
 				</div>
 
-				<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+				<?php // v2.50.28 (دستور مالک): مدل کادردار ستونی → چیپ‌های کلمه‌ای کوچک، نمونهٔ فهرست شهرستان‌های صفحهٔ استان (v2.50.1) — فقط نام، بدون کاور و توضیح. ?>
+				<ul class="flex flex-wrap gap-2 list-none" aria-label="<?php echo esc_attr( 'شهرستان‌های هم‌استانی' ); ?>">
 					<?php foreach ( $sa_siblings as $sa_sibling ) : ?>
-						<article class="sa-card-linked sa-reveal group bg-surface rounded-2xl border border-line p-4 hover:border-petrol hover:shadow-sm transition-all">
-							<h3 class="text-base font-extrabold text-ink group-hover:text-petrol transition-colors">
-								<a href="<?php echo esc_url( $sa_sibling['url'] ); ?>" data-sa-relation class="sa-stretched-link"><?php echo esc_html( $sa_sibling['label'] ); ?></a>
-							</h3>
-							<p class="text-xs text-slate-600 mt-1">شهرستان‌های هم‌استانی و مقصدهای نزدیک را ببینید.</p>
-						</article>
+						<?php
+						$sa_sibling_name = trim( (string) preg_replace( '/^شهرستان\s+/u', '', (string) $sa_sibling['label'] ) );
+						if ( '' === $sa_sibling_name ) {
+							$sa_sibling_name = (string) $sa_sibling['label'];
+						}
+						?>
+						<li>
+							<a href="<?php echo esc_url( $sa_sibling['url'] ); ?>" data-sa-relation class="inline-flex items-center px-3 py-1.5 rounded-lg bg-surface border border-line text-sm font-bold text-ink hover:bg-petrolSoft hover:text-petrol hover:border-petrol transition-colors"><?php echo esc_html( $sa_sibling_name ); ?></a>
+						</li>
 					<?php endforeach; ?>
-				</div>
+				</ul>
 			</section>
 		<?php endif; ?>
 

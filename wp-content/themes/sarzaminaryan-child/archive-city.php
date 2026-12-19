@@ -293,7 +293,8 @@ $sa_prov_hub_url    = function_exists( 'sa_archive_url' ) ? sa_archive_url( 'pro
 						<?php endif; ?>
 					</div>
 
-					<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3">
+					<?php // v2.50.28 (دستور مالک): کارت‌های کادردار ستونی → چیپ‌های کلمه‌ای کوچک (نمونهٔ فیلتر شهرستان‌های صفحهٔ استان)؛ data-sa-hub-* برای فیلتر/جست‌وجو دست‌نخورده. ?>
+					<div class="flex flex-wrap gap-2">
 						<?php
 						foreach ( $sa_grp['items'] as $sa_citem ) :
 							$sa_ckw = implode( ' ', array_filter( array( $sa_citem['name'], 'شهرستان ' . $sa_citem['name'], $sa_grp['name'], $sa_citem['slug'] ) ) );
@@ -303,14 +304,9 @@ $sa_prov_hub_url    = function_exists( 'sa_archive_url' ) ? sa_archive_url( 'pro
 								data-sa-item-region="<?php echo esc_attr( $sa_grp['region'] ); ?>"
 								data-sa-item-province="<?php echo esc_attr( $sa_grp['slug'] ); ?>"
 								data-sa-hub-keywords="<?php echo esc_attr( $sa_ckw ); ?>"
-								class="sa-city-hub-chip<?php echo $sa_citem['capital'] ? ' is-capital' : ''; ?>">
-								<span class="sa-city-hub-chip__main">
-									<strong class="sa-city-hub-chip__title"><?php echo esc_html( 'شهرستان ' . $sa_citem['name'] ); ?></strong>
-									<span class="sa-city-hub-chip__sub">
-										<?php echo esc_html( $sa_citem['capital'] ? 'مرکز استان ' . $sa_grp['name'] : 'استان ' . $sa_grp['name'] ); ?>
-									</span>
-								</span>
-								<span class="sa-city-hub-chip__arrow" aria-hidden="true">←</span>
+								title="<?php echo esc_attr( $sa_citem['capital'] ? 'مرکز استان ' . $sa_grp['name'] : 'استان ' . $sa_grp['name'] ); ?>"
+								class="sa-city-hub-chip inline-flex items-center px-3 py-1.5 rounded-lg bg-surface border border-line text-sm font-bold text-ink hover:bg-petrolSoft hover:text-petrol hover:border-petrol transition-colors<?php echo $sa_citem['capital'] ? ' is-capital' : ''; ?>">
+								<?php echo esc_html( $sa_citem['name'] ); ?>
 							</a>
 						<?php endforeach; ?>
 					</div>
