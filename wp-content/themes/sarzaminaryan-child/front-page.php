@@ -18,7 +18,7 @@ if ( function_exists( 'sa_2026_render_legacy' ) && sa_2026_render_legacy( 'front
 	return;
 }
 
-get_header( 'home' );
+get_header();
 
 $sa_td = 'sarzaminaryan-child';
 
@@ -107,7 +107,7 @@ if ( function_exists( 'sa_guide_types' ) ) {
 }
 ?>
 
-<main id="main" class="sa-fp">
+<main id="primary" tabindex="-1" class="sa-fp">
 
 	<?php if ( $sa_rankings ) : ?>
 		<a class="sa-fp-rank-banner" href="<?php echo esc_url( $sa_rankings ); ?>">
@@ -243,4 +243,4 @@ if ( function_exists( 'sa_guide_types' ) ) {
 <script type="application/json" id="sa-search-index"><?php echo wp_json_encode( $sa_index, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ); ?></script>
 
 <?php
-get_footer( 'home' );
+get_footer();

@@ -1735,3 +1735,62 @@ body > footer,
 .sa-mobile-glass__card-arrow {
 	font-size: 0.8rem;
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   owner ۱۸ (v2.50.23) — بازطراحی سراسریِ مالک: بوم سفید ۸۰·۲۰، خط آبی
+   عناوین بجای کادر، فهرست مطالب کارتی، و استاندارد موبایل گوگل.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ۱) پالت ۸۰٪ سفید: بوم و کارت کاملاً سفید + خط جداکنندهٔ مشخص‌تر (سرده‌تر). */
+:root,
+body.sa-palette--home,
+body.sa-palette--treasure {
+	--sa-canvas: 255 255 255;
+	--sa-surface: 255 255 255;
+	--sa-line: 201 209 224;
+}
+
+/* ۲) خط آبیِ ۴px در ابتدای عناوین داخل مقالات و بخش‌ها، بجای کادرِ بژ؛
+      همه جا ۸۰۰ (استثنا: تیتر شناسنامهٔ شهرستان و «داستان» دست‌نخورده). */
+main h2:not([id="story-heading"]):not(.font-bold):not(.sa-toc__title),
+main .entry-content h3,
+main .entry-content h4,
+.sa-2026-prose h2,
+.sa-2026-prose h3,
+.sa-2026-prose h4,
+.sa-section__title,
+.sa-archive__title,
+.sa-facts__title {
+	font-weight: 800;
+	background: none;
+	border: 0;
+	border-inline-start: 4px solid currentColor;
+	border-radius: 0;
+	box-shadow: none;
+	text-shadow: none;
+	padding-block: 0;
+	padding-inline-start: .6em;
+}
+
+/* ۳) بدنهٔ مقاله از فهرست به پایین: اندازهٔ استاندارد ۱۶px و رنگ کاملِ مرکّب. */
+.sa-2026-prose {
+	font-size: 1rem;
+	color: rgb(var(--sa-ink));
+}
+
+/* ۴) کارت‌های پیوست/مرتبط: تیتر تک‌خطی با بیضی. */
+.sa-card-linked h3 {
+	font-weight: 800;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* ۵) استاندارد موبایل گوگل/اپل: فیلدهای فرم ≥۱۶px تا iOS خودکار زوم نکند. */
+@media (max-width: 640px) {
+	input[class]:not([type="hidden"]),
+	select[class],
+	textarea[class] {
+		font-size: 16px !important;
+	}
+}

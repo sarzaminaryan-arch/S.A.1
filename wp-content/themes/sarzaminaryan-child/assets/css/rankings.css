@@ -118,7 +118,8 @@
 
 .sa-rank__tile-label {
 	font-size: 0.7rem;
-	color: var(--sa-rank-muted);
+	font-weight: 800;
+	color: var(--sa-rank-ink);
 }
 
 .sa-rank__tile-value {

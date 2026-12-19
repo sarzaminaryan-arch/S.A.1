@@ -322,7 +322,11 @@
 
 .sa-section__title {
 	font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+	font-weight: 800;
 	margin: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
 .sa-section__more {
@@ -450,8 +454,12 @@
 
 .sa-card__title {
 	font-size: 1.05rem;
+	font-weight: 800;
 	margin: 0;
 	line-height: 1.5;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
 .sa-card__title a {
@@ -630,18 +638,19 @@
 	max-width: var(--sa-max-text);
 }
 
-/* Headings in a framed card with a soft deep shadow (3D feel) */
+/* v2.50.23 (مالک): خط آبیِ ابتدای عنوان، بجای کادرِ بژ و سایهٔ عمیق */
 .sa-entity__layout .entry-content h2,
 .sa-faq-section > h2,
 .sa-sources > h2 {
 	font-size: 1.4rem;
+	font-weight: 800;
 	margin: 2.6rem 0 1.3rem;
-	padding: 0.8rem 1.2rem;
-	background: linear-gradient(160deg, #ffffff 0%, #ede9dd 55%, #e7e3d6 100%);
-	border: 1px solid var(--sa-navy-200);
-	border-inline-start: 5px solid var(--sa-navy-600);
-	border-radius: 14px;
-	box-shadow: var(--sa-shadow-deep);
+	padding: 0 0 0 .6em;
+	background: none;
+	border: 0;
+	border-inline-start: 4px solid currentColor;
+	border-radius: 0;
+	box-shadow: none;
 }
 
 .sa-entity__layout .entry-content img {
@@ -2023,11 +2032,10 @@ body :where(.entry-content, .entry-summary) a:not(.sa-btn):focus-visible {
 .sa-section__head {
 	position: relative;
 	padding: clamp(.9rem, 2vw, 1.25rem) clamp(1rem, 2.5vw, 1.45rem);
-	background: linear-gradient(155deg, #ffffff 0%, #ede9dd 55%, #e7e3d6 100%);
-	border: 1px solid var(--sa-navy-200);
-	border-inline-start: 6px solid var(--sa-navy-800);
-	border-radius: 16px;
-	box-shadow: var(--sa-shadow-deep);
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
 }
 
 .sa-archive__head::after,
@@ -2047,7 +2055,6 @@ body :where(.entry-content, .entry-summary) a:not(.sa-btn):focus-visible {
 	position: relative;
 	z-index: 1;
 	color: var(--sa-navy-900);
-	text-shadow: 0 1px 0 #fff, 0 7px 18px rgba(30, 47, 71, .14);
 }
 
 .sa-entity__layout .entry-content h2,
@@ -2063,14 +2070,15 @@ body :where(.entry-content, .entry-summary) a:not(.sa-btn):focus-visible {
 .sa-404 .page-title,
 .sa-empty > h2 {
 	position: relative;
-	padding: .8rem 1.2rem;
+	padding: 0 0 0 .6em;
 	color: var(--sa-navy-900);
-	background: linear-gradient(155deg, #ffffff 0%, #ede9dd 55%, #e7e3d6 100%);
-	border: 1px solid var(--sa-navy-200);
-	border-inline-start: 5px solid var(--sa-navy-800);
-	border-radius: 14px;
-	box-shadow: var(--sa-shadow-deep);
-	text-shadow: 0 1px 0 #fff;
+	font-weight: 800;
+	background: none;
+	border: 0;
+	border-inline-start: 4px solid currentColor;
+	border-radius: 0;
+	box-shadow: none;
+	text-shadow: none;
 }
 
 .sa-community,
@@ -2083,7 +2091,7 @@ body :where(.entry-content, .entry-summary) a:not(.sa-btn):focus-visible {
 }
 
 .sa-facts__title {
-	padding: .65rem .85rem;
+	padding: 0 0 0 .6em;
 	margin: 0 0 1rem;
 }
 
@@ -2095,8 +2103,9 @@ body :where(.entry-content, .entry-summary) a:not(.sa-btn):focus-visible {
 .sa-entity__layout .entry-content h3,
 .sa-article .entry-content h3 {
 	color: var(--sa-navy-800);
-	border-inline-start: 3px solid var(--sa-navy-300);
-	padding-inline-start: .75rem;
+	font-weight: 800;
+	border-inline-start: 4px solid currentColor;
+	padding-inline-start: .6em;
 }
 
 /* Preserve white headings only when they sit on a verified dark/image surface. */
@@ -2241,7 +2250,7 @@ main.site-main.container,
 .sa-section > .sa-section__title,
 .sa-404 .page-title,
 .sa-empty > h2 {
-	padding: 8px 10px;
+	padding: 0 0 0 .6em;
 }
 
 .sa-card__body,
@@ -3081,11 +3090,12 @@ main.site-main.container,
 
 .single-attraction .entry-content h2 {
 	margin-top: 2.2em;
-	padding: 10px 14px;
-	border-inline-start: 5px solid #3a5378;
-	border-radius: 16px;
-	background: linear-gradient(135deg, #f4f0e6, #e4e0d2);
+	padding: 0 0 0 .6em;
+	border-inline-start: 4px solid currentColor;
+	border-radius: 0;
+	background: none;
 	color: #16233a;
+	font-weight: 800;
 }
 
 .single-attraction .entry-content figure,
@@ -5214,8 +5224,8 @@ small {
 	padding: clamp(16px, 3vw, 24px) clamp(16px, 3vw, 26px);
 	border: 1px solid rgba(42, 66, 98, .14);
 	border-radius: 24px;
-	background: linear-gradient(145deg, #fbfaf5 0%, #f4f0e6 100%);
-	box-shadow: 0 18px 44px rgba(22, 35, 58, .07), inset 0 1px 0 rgba(255, 255, 255, .8);
+	background: #fff;
+	box-shadow: 0 18px 44px -22px rgba(22, 35, 58, .38), 0 2px 8px rgba(22, 35, 58, .07);
 	direction: rtl;
 }
 
@@ -5253,9 +5263,10 @@ small {
 
 .sa-toc__count {
 	font-size: .82rem;
-	color: #d83420;
-	background: #ede9dd;
-	border: 1px solid rgba(42, 66, 98, .12);
+	font-weight: 700;
+	color: #92400e;
+	background: #fdf3d7;
+	border: 1px solid rgba(42, 66, 98, .14);
 	border-radius: 999px;
 	padding: 4px 11px;
 	white-space: nowrap;
@@ -7257,7 +7268,8 @@ body.bg-lines::before {
 
 .sa-toc {
 	border-color: rgba(42, 66, 98, .16);
-	background: linear-gradient(145deg, #fbfaf5 0%, #ede9dd 100%);
+	background: #fff;
+	box-shadow: 0 18px 44px -22px rgba(22, 35, 58, .38), 0 2px 8px rgba(22, 35, 58, .07);
 }
 
 .sa-toc__head {
@@ -7270,13 +7282,13 @@ body.bg-lines::before {
 
 .sa-toc__title::before {
 	background: linear-gradient(145deg, #2a4262 0%, #3a5378 100%);
-	box-shadow: inset 0 0 0 3px #f03f2b;
+	box-shadow: inset 0 0 0 3px #fbbf24;
 }
 
 .sa-toc__count {
-	color: #ffffff;
-	background: #f03f2b;
-	border-color: #d83420;
+	color: #92400e;
+	background: #fdf3d7;
+	border-color: rgba(42, 66, 98, .16);
 }
 
 .sa-toc__list {
