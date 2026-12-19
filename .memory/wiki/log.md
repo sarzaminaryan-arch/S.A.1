@@ -1,3 +1,14 @@
+## ۲۰۲۶-۱۲-۱۹ | **فهرست مطالب: پوستهٔ inline در `inc/toc.php` (سرور دارای CSS کهنه) + نسخه `2.50.27` و دلتای `2.50.26 → 2.50.27` تحویل شد**
+
+- **بازخورد مالک (اسکرین‌شات ۱۸:۵۹):** «فهرست فقط مونده... بقیه درست شدند» — کارت شناسنامه حذف‌شده (PHP نصب شده) ولی TOC هنوز قرص قرمز/نوار تیرهٔ قدیمی.
+- **ریشه‌یابی:** کد مخزن صفر قانون قرمز/تیره برای TOC دارد؛ enqueue با `filemtime` cache-bust است؛ پس **CSSِ سرور کهنه مانده** (نصب دستی PHP را اعمال کرده ولی `m3.min.css`/`child.css` قدیمی‌اند یا CDN کوئری را نادیده می‌گیرد) — HTML تازه است چون کارت رفته.
+- **راه‌حل (2.50.27):** `sa_toc_head_skin()` در `inc/toc.php` روی `wp_head` (اولویت ۳۰) → `<style id="sa-toc-skin">` با تعریف‌های بلوک «۱۹» **+ `!important`** (قاب `2px #14161a`، سطح سفید، خط `#d4d4d8`، چیپ `#f4f4f5`، تیتر بدون قرص، آیکون بدون پس‌زمینه، لینک/شماره مشکی، فوکوس مشکی، `overflow:hidden` + `border-radius:0` روی summary) — با همان فرایند نصب `single-province.php` می‌رسد و روی هر CSS کهنه‌ای می‌نشیند. گیت: singular + enabled + بدون `_sa_no_toc` + `sa_toc_post_types` (شامل guide).
+- **نگهبان:** بند ۸ `test-toc` چهار assert تازه (`id="sa-toc-skin"`، `border:2px solid #14161a!important`، `background:#fff!important`، ثبت `add_action` روی `wp_head`)؛ ۵۲ سبز / ۴ محیطیِ از پیش موجود؛ `minify --check`، `test_v01_and_build`، `git apply --check` سبز؛ php-wasm سندباکس جدید پاک بود → نصب مجدد.
+- **نسخه/ساخت:** `2.50.27` در پنج نقطهٔ نگهبان + ۴ رشتهٔ پچ؛ CHANGELOG تم/ریشه؛ `baselines/2.50.27.json` (`599` فایل).
+- **تحویل:** دلتا **`sa-delta-2.50.26-to-2.50.27.zip`** (**۶ فایل**: `CHANGELOG.md`, `assets/css/m3.css`, `assets/css/m3.min.css`, `functions.php`, `inc/toc.php`, `style.css`؛ `240,792` B، MD5 **`9584e525fa026d63eece6fef31ae9c70`**، SHA-256 **`286ab9192ef4ad63b8e6845d38944b148fea1d67a0d32a4cc9aaaae2795a024e`**) در درایو **`18WUSEJ8m6ILK248fQTZTo5upVAn4GRBT`** آپلود و MD5-تأیید شد (`.sha256` `187asXwa8UyQ_-_wF58ZSPuHY6pbBkhrP`، `.md5` `11ke9_RUBpejP5PKorz_4McM58y752alU`)؛ ZIP کامل `sa-gp-child-2.50.27.zip` (`28,725,426` B، SHA-256 **`f026643f3856f3607a3abd70be86e9efa5becc75b8932efe59745d48e43a4f55`**، MD5 `b07d31ba3cf24bd2df26fcd3eb070a4e`) درایو `1530IBeO8WbR90QGJKCM33LjTsx-ALacI`.
+- **نکات ادامه:** پاسخ = ریشهٔ مشکل (CSS کهنه) + نصب دلتا + refresh سخت/پاک‌سازی CDN + `m3.min.css` را هم جایگزین کند؛ PR `arena/aff94a9f-s-a-1` ← `main`.
+- **remaining phases: 2** — Phase `10` data-blocked و Phase `12` external/GSC (`11/13` operational phases closed).
+
 ## ۲۰۲۶-۱۲-۱۹ | **فهرست مطالب: قاب مشکی/طوسی مینیمال + حذف کارت شناسنامهٔ ۳۱ استان + نسخه `2.50.26` و دلتای `2.50.25 → 2.50.26` تحویل شد**
 
 - **درخواست مالک (۳ اسکرین‌شات):** فهرست مطالب ساده/سبک/سفید/مینیمال ولی ناحیهٔ دورش واضح با **قاب مشکی و طوسی**؛ و در صفحهٔ استان‌ها چون اطلاعات کلیدی تمیز زیر تیتر می‌آید، کارت «شناسنامه و داده‌های کلیدی استان» از هر ۳۱ استان حذف شود. اسکرین‌شات‌ها ظاهر قدیمیِ زنده (نوار تیره/قرص قرمز از نسخهٔ نصب‌نشده) را نشان می‌دهند.
