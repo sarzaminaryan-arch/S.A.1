@@ -317,14 +317,19 @@ sa_t_assert( false === strpos( $no_gallery_toc, '#county-gallery' ), 'a county w
 $GLOBALS['t']['post_type'] = 'post';
 
 /* ---------------------------------------------------------------------------
- * 8) Site-wide white/amber skin, responsive wrapping and unchanged link sizing.
+ * 8) Site-wide white surface with a clear black/gray frame, responsive
+ *    wrapping, unchanged link sizing, and the retired province profile card.
  * ------------------------------------------------------------------------- */
 $sa_toc_css      = (string) file_get_contents( dirname( __DIR__ ) . '/assets/css/m3.css' );
 $sa_province_tpl = (string) file_get_contents( dirname( __DIR__ ) . '/single-province.php' );
 sa_t_assert( false !== strpos( $sa_toc_css, 'background: #fff;' ), 'the site-wide table of contents uses a white surface' );
-sa_t_assert( false !== strpos( $sa_toc_css, '--sa-toc-amber: #704500' ), 'the site-wide table of contents uses a high-contrast amber accent' );
+sa_t_assert( false !== strpos( $sa_toc_css, 'border: 2px solid #14161a;' ), 'the site-wide table of contents wears a clear black frame' );
+sa_t_assert( false !== strpos( $sa_toc_css, 'border-bottom: 1px solid #d4d4d8;' ), 'inner dividers use a quiet gray line' );
+sa_t_assert( false !== strpos( $sa_toc_css, 'background: #f4f4f5;' ), 'resting chips and hovers stay minimal gray' );
 sa_t_assert( false !== strpos( $sa_toc_css, 'min-height: 48px;' ), 'table-of-contents links keep their 48px touch target' );
 sa_t_assert( false !== strpos( $sa_toc_css, 'overflow-wrap: anywhere;' ), 'long Persian table-of-contents labels can wrap on narrow screens' );
 sa_t_assert( false !== strpos( $sa_province_tpl, 'راهنمای برگزیده' ) && false === strpos( $sa_province_tpl, 'روایت تحریریه' ), 'province editorial kicker is renamed to «راهنمای برگزیده»' );
+sa_t_assert( false === strpos( $sa_province_tpl, 'شناسنامه و داده‌های کلیدی استان' ), 'province hero drops the profile card (owner v2.50.26: key info lives in the rankings strip)' );
+sa_t_assert( false !== strpos( $sa_province_tpl, 'sa_2026_census_note' ), 'the relocated census note still ships on province pages' );
 
-echo "PASS: table of contents (all " . $checked . " bundled articles, stable anchors, responsive white/amber design, template sections in page order, no editor/feed/archive output)\n";
+echo "PASS: table of contents (all " . $checked . " bundled articles, stable anchors, responsive white/black-frame design, template sections in page order, no editor/feed/archive output)\n";
