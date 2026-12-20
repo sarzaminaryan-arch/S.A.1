@@ -1,3 +1,26 @@
+## ۲۰۲۶-۱۲-۲۰ | انتشار گیتهاب مرحله ۱ «WP Persian Extractor» در حال انجام
+
+- درخواست مالک: ارسال همین حالا لینک دانلود افزونه از گیتهاب. دامنه فقط انتشار همان ۹ فایل مرحله ۱ و ساخت ZIP نصب‌شدنی است؛ مرحله ۲ شروع نمی‌شود و سایت زنده تغییر نمی‌کند.
+- مسیر انتشار: کامیت فایل‌های افزونه و حافظه روی شاخهٔ ثابت `arena/4faa0c39-s-a-1`، پوش به همان شاخه، سپس pre-release با تگ `wp-persian-extractor-v0.1.0` و دارایی `wp-persian-extractor-0.1.0.zip`؛ مخزن عمومی و دسترسی انتشار تأیید شده است.
+- وضعیت این ثبت: پیش از کامیت/پوش و ساخت ریلیز؛ لینک نهایی پس از ساخت و راستی‌آزمایی دارایی در همین بخش و حافظه ثبت می‌شود. از `git add -A` و `gh run watch` استفاده نمی‌شود و ZIP داخل گیت کامیت نمی‌شود.
+- **remaining phases: 2** — Phase `10` data-blocked و Phase `12` external/GSC (`11/13` بسته)؛ WP Persian Extractor همچنان `1/6` تحویل‌شده.
+
+## ۲۰۲۶-۱۲-۲۰ | مرحله ۱ «WP Persian Extractor» تحویل شد؛ اسکلت افزونه، منو و تنظیمات RTL (منتظر تأیید مالک)
+
+- پیاده‌سازی مرحله ۱ در پوشهٔ `wp-persian-extractor/` (۹ فایل): فایل اصلی با هدر استاندارد، ثابت‌های `WP_PE_VERSION`/`WP_PE_PATH`/`WP_PE_URL`، محافظت `ABSPATH`، فعال‌سازی با `dbDelta` برای جدول `wp_pe_logs` (`id, user_id, action, payload, created_at`)، بارگذاری text domain در `init`؛ کلاس singleton با `admin_menu` و capability `manage_options`؛ صفحهٔ تنظیمات با آیکون `dashicons-database` و عنوان «استخراج داده‌های سایت»، ۷ تب (نوشته‌ها، برگه‌ها، فیلدهای سفارشی، کاربران، دیدگاه‌ها، لینک‌ها، سئو) با placeholder «این بخش در مرحله بعد پیاده‌سازی می‌شود»، ذخیرهٔ فقط تب فعال در `wp_pe_settings` با Settings API و `sanitize_callback`؛ `admin.css` فقط با خصوصیات منطقی، `dir="rtl"` و کلاس `rtl` روی body؛ `uninstall.php` حذف option و جدول؛ فایل `.po` فارسی، `readme.txt` و `admin.js` Vanilla.
+- امنیت: `if (!defined('ABSPATH')) exit;` در همهٔ فایل‌ها، nonce از طریق `settings_fields()`، escape با `esc_html`/`esc_attr`/`esc_url`، sanitize با `sanitize_text_field`/`sanitize_key`/`wp_unslash`؛ سازگار با PHP 8.1 و وردپرس 6.4+؛ بدون `gh run watch` و بدون اسکن اضافه.
+- بازبینی نهایی: callback فیلتر `admin_body_class` به نوع رشته‌ای وردپرس اصلاح و کلاس‌های `rtl`/`wp-pe-rtl` فقط به صفحهٔ افزونه محدود شد؛ بررسی `manage_options` در render و فرمت `PRIMARY KEY  (id)` برای `dbDelta` نیز اعمال شد.
+- PHP CLI در سندباکس نیست (`php: command not found`) پس `php -l` اجرا نشد؛ سینتکس هر ۵ فایل PHP با `php-parser` خارج از مخزن بررسی و همه موفق بودند. تست runtime/فعال‌سازی وردپرس در این محیط انجام نشده است. هیچ استخراج داده‌ای پیاده‌سازی نشد (طبق دامنهٔ مرحله ۱).
+- قدم بعدی: انتظار تأیید مالک؛ مرحله ۲ فقط پس از تأیید و ارسال پرامپت مرحله ۲ شروع می‌شود.
+- **remaining phases: 2** — Phase `10` data-blocked و Phase `12` external/GSC (`11/13` بسته)؛ پروژهٔ WP Persian Extractor: مرحله ۱ تحویل شد، ۵ مرحله باقی است.
+
+## ۲۰۲۶-۱۲-۲۰ | معرفی پروژهٔ جدید «WP Persian Extractor» دریافت شد؛ بدون کد، منتظر مرحله ۱
+
+- دستور مالک: خوانش `SESSION-STATE.md` → `.memory/wiki/hot.md` → `.memory/wiki/roadmap.md` + رعایت کامل `AGENTS.md` (۱۰ تلهٔ ممنوعه، ممنوعیت `gh run watch`، به‌روزرسانی هم‌زمان `.memory/` و `SESSION-STATE.md`)؛ بدون اسکن اضافه و بدون تولید مقاله؛ اجرای دقیق پرامپت معرفی پروژه.
+- پروژهٔ معرفی‌شده: افزونهٔ اختصاصی وردپرس «WP Persian Extractor» با رابط فارسی/RTL، استخراج نوشته/برگه/postmeta/کاربر/دیدگاه/لینک/سئو، فیلتر و داشبورد تحلیل، خروجی CSV/JSON/XLSX/PDF، REST API و لاگ؛ ۶ مرحله به‌ترتیب (۱ اسکلت/منو/تنظیمات RTL، ۲ موتور استخراج، ۳ CSV/JSON/summary، ۴ XLSX/PDF/داشبورد، ۵ REST API/امنیت، ۶ تست/مستندسازی/بسته‌بندی).
+- اقدام این نشست: هیچ کد افزونه‌ای نوشته نشد؛ فقط تأیید کوتاه فارسی طبق «وظیفهٔ فعلی» ارسال شد و منتظر ارسال مرحله ۱ از سوی مالک است. هیچ `gh run watch`، هیچ `git add -A` و هیچ تغییر سایت زنده‌ای انجام نشد.
+- **remaining phases: 2** — Phase `10` data-blocked و Phase `12` external/GSC (`11/13` بسته)؛ پروژهٔ جدید WP Persian Extractor هنوز در مرحلهٔ ۰ (منتظر مرحله ۱) است.
+
 ## ۲۰۲۶-۱۲-۲۰ | نسخهٔ 2.50.30 و دلتا تحویل شد؛ مالک نصب زنده را گزارش کرده (پروب مستقل باز)
 
 - درخواست: بازطراحی مینیمال هیروهای اصلی به‌جز رتبه‌بندی؛ حدود ۷۰٪ سفید، خاکستری روشن، کهربایی و سرمه‌ای.

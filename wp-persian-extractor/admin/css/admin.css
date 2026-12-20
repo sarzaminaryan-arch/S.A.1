@@ -1,0 +1,43 @@
+.wp-pe-settings-wrap {
+	margin-inline-start: 0;
+	margin-inline-end: 0;
+	padding-inline-start: 0;
+	padding-inline-end: 0;
+}
+
+.wp-pe-settings-wrap h1 {
+	margin-inline-start: 0;
+	margin-inline-end: 0;
+	padding-inline-start: 0;
+	padding-inline-end: 0;
+}
+
+.wp-pe-settings-wrap .nav-tab-wrapper {
+	margin-inline-start: 0;
+	margin-inline-end: 0;
+	padding-inline-start: 0;
+	padding-inline-end: 0;
+	border-inline-start: 0;
+}
+
+.wp-pe-form {
+	margin-inline-start: 0;
+	margin-inline-end: 0;
+	padding-inline-start: 0;
+	padding-inline-end: 0;
+}
+
+.wp-pe-tab-content {
+	margin-inline-start: 0;
+	margin-inline-end: 0;
+	padding-inline-start: 1em;
+	padding-inline-end: 1em;
+	border-inline-start: 3px solid #2271b1;
+}
+
+.wp-pe-tab-content p {
+	margin-inline-start: 0;
+	margin-inline-end: 0;
+	padding-inline-start: 0;
+	padding-inline-end: 0;
+}

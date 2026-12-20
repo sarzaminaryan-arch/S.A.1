@@ -1,0 +1,48 @@
+# WP Persian Extractor - Persian translation
+# Copyright (C) 2026 Sarzamin Aryan
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Persian Extractor 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 00:00+0000\n"
+"PO-Revision-Date: 2026-12-20 00:00+0000\n"
+"Last-Translator: Sarzamin Aryan <info@sarzaminaryan.ir>\n"
+"Language-Team: Persian\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "استخراج داده‌های سایت"
+msgstr "استخراج داده‌های سایت"
+
+msgid "نوشته‌ها"
+msgstr "نوشته‌ها"
+
+msgid "برگه‌ها"
+msgstr "برگه‌ها"
+
+msgid "فیلدهای سفارشی"
+msgstr "فیلدهای سفارشی"
+
+msgid "کاربران"
+msgstr "کاربران"
+
+msgid "دیدگاه‌ها"
+msgstr "دیدگاه‌ها"
+
+msgid "لینک‌ها"
+msgstr "لینک‌ها"
+
+msgid "سئو"
+msgstr "سئو"
+
+msgid "این بخش در مرحله بعد پیاده‌سازی می‌شود"
+msgstr "این بخش در مرحله بعد پیاده‌سازی می‌شود"
+
+msgid "ذخیره تنظیمات"
+msgstr "ذخیره تنظیمات"
+
+msgid "شما مجوز دسترسی به این صفحه را ندارید."
+msgstr "شما مجوز دسترسی به این صفحه را ندارید."
