@@ -1007,13 +1007,16 @@
       "province_slug": "west-azerbaijan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_year": 1943,
+      "city_founding_basis": "سال تأسیس شهر اشنویه (شهرداری/سرشماری): 1322 ش. ≈ 1943 م. — ویکی‌پدیای فارسی، فهرست شهرهای آذربایجان غربی",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_آذربایجان_غربی"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/phase3-west-azerbaijan-counties.md"
     },
     {
       "slug": "ashkezar",
@@ -1343,13 +1346,16 @@
       "province_slug": "west-azerbaijan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_year": 2004,
+      "city_founding_basis": "سال تأسیس شهر باروق (شهرداری/سرشماری): 1383 ش. ≈ 2004 م. — ویکی‌پدیای فارسی، فهرست شهرهای آذربایجان غربی",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_آذربایجان_غربی"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/phase3-west-azerbaijan-counties.md"
     },
     {
       "slug": "basht",
@@ -1805,13 +1811,16 @@
       "province_slug": "west-azerbaijan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_year": 1948,
+      "city_founding_basis": "سال تأسیس شهر بوکان (شهرداری/سرشماری): 1327 ش. ≈ 1948 م. — ویکی‌پدیای فارسی، فهرست شهرهای آذربایجان غربی",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_آذربایجان_غربی"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/phase3-west-azerbaijan-counties.md"
     },
     {
       "slug": "boyer-ahmad",
@@ -2088,13 +2097,16 @@
       "province_slug": "west-azerbaijan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_year": 1939,
+      "city_founding_basis": "سال تأسیس شهر تکاب (شهرداری/سرشماری): 1318 ش. ≈ 1939 م. — ویکی‌پدیای فارسی، فهرست شهرهای آذربایجان غربی",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_آذربایجان_غربی"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/phase3-west-azerbaijan-counties.md"
     },
     {
       "slug": "tiran-karvan",
@@ -2666,13 +2678,16 @@
       "province_slug": "west-azerbaijan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_year": 1923,
+      "city_founding_basis": "سال تأسیس شهر خوی (شهرداری/سرشماری): 1302 ش. ≈ 1923 م. — ویکی‌پدیای فارسی، فهرست شهرهای آذربایجان غربی",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_آذربایجان_غربی"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/phase3-west-azerbaijan-counties.md"
     },
     {
       "slug": "darab",
@@ -3650,13 +3665,16 @@
       "province_slug": "west-azerbaijan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_year": 1948,
+      "city_founding_basis": "سال تأسیس شهر سردشت (شهرداری/سرشماری): 1327 ش. ≈ 1948 م. — ویکی‌پدیای فارسی، فهرست شهرهای آذربایجان غربی",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_آذربایجان_غربی"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/phase3-west-azerbaijan-counties.md"
     },
     {
       "slug": "sarein",
@@ -3776,13 +3794,16 @@
       "province_slug": "west-azerbaijan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_year": 1960,
+      "city_founding_basis": "سال تأسیس شهر سلماس (شهرداری/سرشماری): 1339 ش. ≈ 1960 م. — ویکی‌پدیای فارسی، فهرست شهرهای آذربایجان غربی",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_آذربایجان_غربی"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/phase3-west-azerbaijan-counties.md"
     },
     {
       "slug": "samalqan",
@@ -4017,13 +4038,16 @@
       "province_slug": "west-azerbaijan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_year": 1928,
+      "city_founding_basis": "سال تأسیس شهر شاهین‌دژ (شهرداری/سرشماری): 1307 ش. ≈ 1928 م. — ویکی‌پدیای فارسی، فهرست شهرهای آذربایجان غربی",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_آذربایجان_غربی"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/phase3-west-azerbaijan-counties.md"
     },
     {
       "slug": "shahin-shahr-meymeh",
@@ -4178,13 +4202,16 @@
       "province_slug": "west-azerbaijan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_year": 1956,
+      "city_founding_basis": "سال تأسیس شهر شوط (شهرداری/سرشماری): 1335 ش. ≈ 1956 م. — ویکی‌پدیای فارسی، فهرست شهرهای آذربایجان غربی",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_آذربایجان_غربی"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/phase3-west-azerbaijan-counties.md"
     },
     {
       "slug": "shirvan",
@@ -5050,13 +5077,16 @@
       "province_slug": "west-azerbaijan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_year": 1921,
+      "city_founding_basis": "سال تأسیس شهر ماکو (شهرداری/سرشماری): 1300 ش. ≈ 1921 م. — ویکی‌پدیای فارسی، فهرست شهرهای آذربایجان غربی",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_آذربایجان_غربی"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/phase3-west-azerbaijan-counties.md"
     },
     {
       "slug": "mobarakeh",
@@ -5316,13 +5346,16 @@
       "province_slug": "west-azerbaijan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_year": 1931,
+      "city_founding_basis": "سال تأسیس شهر مهاباد (شهرداری/سرشماری): 1310 ش. ≈ 1931 م. — ویکی‌پدیای فارسی، فهرست شهرهای آذربایجان غربی",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_آذربایجان_غربی"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/phase3-west-azerbaijan-counties.md"
     },
     {
       "slug": "mehdishahr",
@@ -5428,13 +5461,16 @@
       "province_slug": "west-azerbaijan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_year": 1948,
+      "city_founding_basis": "سال تأسیس شهر میاندوآب (شهرداری/سرشماری): 1327 ش. ≈ 1948 م. — ویکی‌پدیای فارسی، فهرست شهرهای آذربایجان غربی",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_آذربایجان_غربی"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/phase3-west-azerbaijan-counties.md"
     },
     {
       "slug": "miandorud",
@@ -5498,13 +5534,16 @@
       "province_slug": "west-azerbaijan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_year": 2000,
+      "city_founding_basis": "سال تأسیس شهر میرآباد (شهرداری/سرشماری): 1379 ش. ≈ 2000 م. — ویکی‌پدیای فارسی، فهرست شهرهای آذربایجان غربی",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_آذربایجان_غربی"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/phase3-west-azerbaijan-counties.md"
     },
     {
       "slug": "mirjaveh",
@@ -5638,13 +5677,16 @@
       "province_slug": "west-azerbaijan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_year": 1951,
+      "city_founding_basis": "سال تأسیس شهر نقده (شهرداری/سرشماری): 1330 ش. ≈ 1951 م. — ویکی‌پدیای فارسی، فهرست شهرهای آذربایجان غربی",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_آذربایجان_غربی"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/phase3-west-azerbaijan-counties.md"
     },
     {
       "slug": "namin",
@@ -6086,13 +6128,16 @@
       "province_slug": "west-azerbaijan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_year": 1964,
+      "city_founding_basis": "سال تأسیس شهر پلدشت (شهرداری/سرشماری): 1343 ش. ≈ 1964 م. — ویکی‌پدیای فارسی، فهرست شهرهای آذربایجان غربی",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_آذربایجان_غربی"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/phase3-west-azerbaijan-counties.md"
     },
     {
       "slug": "piranshahr",
@@ -6100,13 +6145,16 @@
       "province_slug": "west-azerbaijan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_year": 1960,
+      "city_founding_basis": "سال تأسیس شهر پیرانشهر (شهرداری/سرشماری): 1339 ش. ≈ 1960 م. — ویکی‌پدیای فارسی، فهرست شهرهای آذربایجان غربی",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_آذربایجان_غربی"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/phase3-west-azerbaijan-counties.md"
     },
     {
       "slug": "pishva",
@@ -6170,13 +6218,16 @@
       "province_slug": "west-azerbaijan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_year": 1960,
+      "city_founding_basis": "سال تأسیس شهر سیه‌چشمه (شهرداری/سرشماری): 1339 ش. ≈ 1960 م. — ویکی‌پدیای فارسی، فهرست شهرهای آذربایجان غربی",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_آذربایجان_غربی"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/phase3-west-azerbaijan-counties.md"
     },
     {
       "slug": "chalus",
@@ -6198,13 +6249,16 @@
       "province_slug": "west-azerbaijan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_year": 1960,
+      "city_founding_basis": "سال تأسیس شهر قره‌ضیاءالدین (شهرداری/سرشماری): 1339 ش. ≈ 1960 م. — ویکی‌پدیای فارسی، فهرست شهرهای آذربایجان غربی",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_آذربایجان_غربی"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/phase3-west-azerbaijan-counties.md"
     },
     {
       "slug": "choram",
@@ -6282,13 +6336,16 @@
       "province_slug": "west-azerbaijan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_year": 1996,
+      "city_founding_basis": "سال تأسیس شهر چهاربرج (شهرداری/سرشماری): 1375 ش. ≈ 1996 م. — ویکی‌پدیای فارسی، فهرست شهرهای آذربایجان غربی",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_آذربایجان_غربی"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/phase3-west-azerbaijan-counties.md"
     },
     {
       "slug": "chavar",
@@ -7033,5 +7090,5 @@
     "status": "completed",
     "notes": "یاسوج در فهرست ۴۸۳ شهرستان نیست؛ داده‌اش فقط در سند بخش ۳ ب ثبت است."
   },
-  "counties_researched_partial": 41
+  "counties_researched_partial": 60
 }
