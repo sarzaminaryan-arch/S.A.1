@@ -96,6 +96,45 @@
       "rename_year": null
     },
     {
+      "slug": "karaj",
+      "county_name": "کرج",
+      "province_slug": "alborz",
+      "settlement_year_bce_ce": -3000,
+      "settlement_basis": "تپه خورْوین (عصر برنز) و کلک (عصر آهن) در حوالی کرج",
+      "city_founding_year": null,
+      "city_founding_basis": "کرج تا اوایل قرن ۲۰ روستای کوچک بود (Britannica)؛ تاریخ تأسیس شهر مدرن نامشخص",
+      "former_names": [],
+      "sources": [
+        "https://www.britannica.com/place/Karaj"
+      ],
+      "confidence": "low",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3a.md"
+    },
+    {
+      "slug": "urmia",
+      "county_name": "ارومیه",
+      "province_slug": "west-azerbaijan",
+      "settlement_year_bce_ce": -2000,
+      "settlement_basis": "روستاهای دشت ارومیه (مینورسکی، ثانویه)؛ حسنلو از ۶ پ.م.",
+      "city_founding_year": null,
+      "city_founding_basis": "شهر به‌عنوان مرکز مهم از قرن ۹ م.؛ تاریخ تأسیس مشخص نیست",
+      "former_names": [
+        "رضاییه (۱۳۱۴–) — تغییر نام در ۱۳۱۴ (۱۹۳۵)",
+        "اورمی / اورومیه (Urmi/Urumia)",
+        "رضائیه (تغییر نام دورهٔ پهلوی؛ ۱۹۲۶ یا ۱۹۳۵)"
+      ],
+      "sources": [
+        "https://abdimedia.net/en/social/iranian-city-name-changes-1935",
+        "https://en.wikipedia.org/wiki/Urmia"
+      ],
+      "confidence": "low",
+      "status": "researched_partial",
+      "rename_year": 1926,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3a.md"
+    },
+    {
       "slug": "shiraz",
       "county_name": "شیراز",
       "province_slug": "fars",
@@ -197,6 +236,27 @@
       "status": "researched_partial",
       "rename_year": 1935,
       "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md"
+    },
+    {
+      "slug": "bushehr-county",
+      "county_name": "بوشهر",
+      "province_slug": "bushehr",
+      "settlement_year_bce_ce": -300,
+      "settlement_basis": "ریشهر (۱۰ کیلومتر جنوب) و میسامبریا (یونانی، حدود ۳۰۰ پ.م.)؛ ادعای عیلامی بی‌مدرک",
+      "city_founding_year": 1734,
+      "city_founding_basis": "نادرشاه افشار بوشهر را پایگاه ناوگان کرد؛ قبل از آن روستای ماهی‌گیری",
+      "former_names": [
+        "بندر نادریه (۱۷۳۴)",
+        "ابوشهر (ریشهٔ مردمی؛ رد شده)"
+      ],
+      "sources": [
+        "https://www.iranicaonline.org/articles/bushehr-01-city/",
+        "https://en.wikipedia.org/wiki/Bushehr"
+      ],
+      "confidence": "high",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3a.md"
     },
     {
       "slug": "mashhad",
@@ -584,24 +644,6 @@
       "rename_year": null
     },
     {
-      "slug": "urmia",
-      "county_name": "ارومیه",
-      "province_slug": "west-azerbaijan",
-      "settlement_year_bce_ce": null,
-      "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
-      "former_names": [
-        "رضاییه (۱۳۱۴–) — تغییر نام در ۱۳۱۴ (۱۹۳۵)"
-      ],
-      "sources": [
-        "https://abdimedia.net/en/social/iranian-city-name-changes-1935"
-      ],
-      "confidence": "pending_research",
-      "status": "researched_partial",
-      "rename_year": 1935
-    },
-    {
       "slug": "azna",
       "county_name": "ازنا",
       "province_slug": "lorestan",
@@ -975,14 +1017,19 @@
       "county_name": "ایلام",
       "province_slug": "ilam",
       "settlement_year_bce_ce": null,
-      "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
-      "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "settlement_basis": "ساسانی و اوایل اسلامی (سیمره در شرق استان)؛ محوطهٔ خود شهر عیلامی نیست",
+      "city_founding_year": 1863,
+      "city_founding_basis": "حسین‌آباد به دست حسین‌قلی‌خان والی؛ مبنای تقریبی دورهٔ حکومت ۱۸۶۳–۱۹۰۰ م.",
+      "former_names": [
+        "حسین‌آباد / دِه بالا (تا ۱۹۲۹)"
+      ],
+      "sources": [
+        "https://www.wikiwand.com/en/Ilam_province"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3a.md"
     },
     {
       "slug": "eyvan",
@@ -1528,20 +1575,6 @@
       "slug": "bavanat",
       "county_name": "بوانات",
       "province_slug": "fars",
-      "settlement_year_bce_ce": null,
-      "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
-      "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
-    },
-    {
-      "slug": "bushehr-county",
-      "county_name": "بوشهر",
-      "province_slug": "bushehr",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
       "city_founding_year": null,
@@ -6295,20 +6328,6 @@
       "rename_year": null
     },
     {
-      "slug": "karaj",
-      "county_name": "کرج",
-      "province_slug": "alborz",
-      "settlement_year_bce_ce": null,
-      "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
-      "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
-    },
-    {
       "slug": "karkheh",
       "county_name": "کرخه",
       "province_slug": "khuzestan",
@@ -6912,13 +6931,15 @@
     "batch": "دسته ۰۲ — مراکز استان‌ها",
     "parts": {
       "part1": "اصفهان، شیراز، تبریز، کرمان",
-      "part2": "اردبیل، مشهد، اهواز، یزد، قم، رشت"
+      "part2": "اردبیل، مشهد، اهواز، یزد، قم، رشت",
+      "part3a": "ارومیه، کرج، ایلام، بوشهر"
     },
     "sources_docs": [
       "docs/city-founding-history/sources/batch-02-provincial-capitals-part1.md",
-      "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md"
+      "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md",
+      "docs/city-founding-history/sources/batch-02-provincial-capitals-part3a.md"
     ],
-    "next": "دسته ۰۲ بخش ۳: ۲۱ مرکز استان باقی‌مانده (ارومیه، کرج، ایلام، بوشهر، تهران، شهرکرد، بیرجند، بجنورد، زنجان، سمنان، زاهدان، قزوین، سنندج، کرمانشاه، یاسوج، گرگان، خرم‌آباد، ساری، اراک، بندرعباس، همدان)"
+    "next": "دسته ۰۲ بخش ۳ ب: تهران، شهرکرد، بیرجند، بجنورد، زنجان، سمنان، زاهدان، قزوین، سنندج، کرمانشاه، یاسوج، گرگان، خرم‌آباد، ساری، اراک، بندرعباس، همدان (۱۷ شهر)"
   },
-  "counties_researched_partial": 28
+  "counties_researched_partial": 31
 }
