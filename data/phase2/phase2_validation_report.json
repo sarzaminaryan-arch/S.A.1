@@ -1,0 +1,81 @@
+{
+  "phase": "2",
+  "checked_at": "2026-12-20",
+  "total_records": 91,
+  "checks": {
+    "source_coverage": {
+      "ratio": 1.0,
+      "threshold": 0.8,
+      "passed": true,
+      "detail": "91/91 رکورد منبع مشخص دارند"
+    },
+    "shamsi_year_range": {
+      "passed": true,
+      "detail": "87/91 رکورد دارای سال شمسی در بازه 1280-1404"
+    },
+    "gregorian_consistency": {
+      "passed": true,
+      "detail": "سال میلادی به‌صورت خودکار = بازه [شمسی+۶۲۱، شمسی+۶۲۲]"
+    },
+    "establishment_type_values": {
+      "passed": true,
+      "detail": "مقادیر مجاز: شهر | شهرداری | شهر جدید | تفکیک شهرستانی"
+    },
+    "no_duplicate_records": {
+      "passed": true,
+      "detail": "یکتایی بر پایه (شهر، شهرستان)"
+    }
+  },
+  "metrics": {
+    "source_coverage_pct": 100.0,
+    "two_sources_pct": 17.6,
+    "records_with_exact_date": 87,
+    "records_without_exact_date": 4,
+    "cities_without_exact_date": [
+      {
+        "city": "ایلام",
+        "province": "ایلام",
+        "source": "fa.wikipedia.org — فهرست شهرهای استان ایلام"
+      },
+      {
+        "city": "بروجرد",
+        "province": "لرستان",
+        "source": "fa.wikipedia.org — فهرست شهرهای استان لرستان"
+      },
+      {
+        "city": "دهلران",
+        "province": "ایلام",
+        "source": "fa.wikipedia.org — فهرست شهرهای استان ایلام"
+      },
+      {
+        "city": "معمولان",
+        "province": "لرستان",
+        "source": "fa.wikipedia.org — فهرست شهرهای استان لرستان"
+      }
+    ],
+    "separation_records": 3,
+    "separation_records_with_separated_from": 2,
+    "new_town_records": 7,
+    "by_type": {
+      "تفکیک شهرستانی": 3,
+      "شهر": 65,
+      "شهر جدید": 7,
+      "شهرداری": 16
+    },
+    "by_confidence": {
+      "high": 7,
+      "medium": 79,
+      "low": 5
+    }
+  },
+  "source_notes": [
+    "mpob.ir و imo.org.ir از این محیط قابل دسترسی نبودند (خطای fetch)؛ ردیف‌های ارائه‌شده توسط کاربر از این منابع با برچسب منبع ثبت شدند.",
+    "اختلاف‌های شناسایی‌شده: بندر دیلم (۱۳۳۶/۱۳۳۷)، آستانه (۱۳۵۵/۱۳۵۹)، پاکدشت (۱۳۷۶/۱۳۷۹)، پردیس (۱۳۶۸/۱۳۸۴)، تبریز (۱۲۸۶/۱۲۹۶).",
+    "در جدول ویکی‌پدیای استان ایلام ستون سال شهر شدن برای همه ۲۷ شهر خالی است؛ در جدول لرستان دست‌کم ۷ شهر (از جمله بروجرد و معمولان) بدون تاریخ‌اند."
+  ],
+  "errors": [],
+  "warnings": [
+    "شازند (شازند): تفکیک شهرستانی بدون شهر مادر (separated_from خالی)"
+  ],
+  "result": "PASS"
+}

@@ -1,0 +1,431 @@
+{
+  "phase": "3",
+  "title": "استخراج شهرهای جدید و تازه‌تأسیس تا امروز (ایجادشده عمدتاً از ۱۳۷۰ به بعد)",
+  "generated_at": "2026-12-20",
+  "status": "draft",
+  "date_policy": {
+    "establishment_year_shamsi": "سال تأسیس/شهر شدن به شمسی یا null؛ برای رکوردهای بدون تاریخ دقیق الزاماً date_confidence=low",
+    "establishment_year_gregorian": "به‌صورت خودکار: بازه [شمسی+۶۲۱، شمسی+۶۲۲] میلادی",
+    "status_values": ["تأسیس‌شده", "در حال ایجاد"],
+    "type_values": ["شهر جدید", "شهر جدید مرزی", "شهر جدید ساحلی", "شهر"]
+  },
+  "source_policy": "هر رکورد حداقل یک منبع مشخص دارد؛ رکوردهای تک‌منبع با notes مشخص شده‌اند. شهرهای جدید فاز ۲ (پردیس، پرند، هشتگرد، اندیشه، فولادشهر، صدرا، سهند، عالیشهر) در این فاز تکرار نشدند.",
+  "records": [
+    {
+      "city": "بهارستان",
+      "province": "اصفهان",
+      "county": "اصفهان",
+      "establishment_year_shamsi": 1376,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید",
+      "status": "تأسیس‌شده",
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — بهارستان (شهر)",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/بهارستان_(شهر)",
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_جدید_ایران"
+      ],
+      "alternative_dates": [
+        "۱۳۷۲ (تصویب طرح اصلی شهر نو)",
+        "۱۳۸۴ (دارای شهرداری شد)"
+      ],
+      "notes": "طرح اصلی ۱۳۷۲، آغاز ساخت ۱۳۷۶؛ در ۲۰ کیلومتری جنوب شرقی اصفهان"
+    },
+    {
+      "city": "گلبهار",
+      "province": "خراسان رضوی",
+      "county": "مشهد",
+      "establishment_year_shamsi": 1372,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید",
+      "status": "تأسیس‌شده",
+      "date_confidence": "medium",
+      "source": "kamapress.com — ارتقای کیفیت زندگی در شهر جدید گلبهار",
+      "sources": [
+        "https://kamapress.com/بخش-ساختمان-عمران-4/24293-ارتقای-کیفیت-زندگی-در-شهر-جدید-گلبهار",
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_جدید_ایران"
+      ],
+      "alternative_dates": ["۱۳۸۶ (افزوده شدن فازها با طرح مسکن مهر)"],
+      "notes": "مصوبه طرح جامع ۴ فازی در ۱۳۷۲؛ در ۳۵ کیلومتری شمال غرب مشهد"
+    },
+    {
+      "city": "مهاجران",
+      "province": "مرکزی",
+      "county": "شازند",
+      "establishment_year_shamsi": 1385,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید",
+      "status": "تأسیس‌شده",
+      "date_confidence": "medium",
+      "source": "imo.org.ir — فایل سال تأسیس (طبق نمونه ارائه‌شده توسط کاربر)",
+      "sources": [
+        "http://www.imo.org.ir",
+        "https://fa.wikipedia.org/wiki/مهاجران_(شازند)",
+        "https://tabnak.ir/fa/news/583554/شهرهای-جدید-از-سکونتگاه-تا-قابل-سکونت"
+      ],
+      "alternative_dates": [],
+      "notes": "شهر جدید مسکونی؛ شهر مادر در فهرست ویکی‌پدیا: اراک؛ شهرستان: شازند"
+    },
+    {
+      "city": "بینالود",
+      "province": "خراسان رضوی",
+      "county": "مشهد",
+      "establishment_year_shamsi": null,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید",
+      "status": "تأسیس‌شده",
+      "date_confidence": "low",
+      "source": "fa.wikipedia.org — فهرست شهرهای جدید ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_جدید_ایران",
+        "https://baztab.ir/فهرست-شهرهای-جدید-در-طرح-نهضت-ملی-مسکن/"
+      ],
+      "alternative_dates": [],
+      "notes": "سال تأسیس دقیق در منابع یافت نشد"
+    },
+    {
+      "city": "شیرین‌شهر",
+      "province": "خوزستان",
+      "county": "اهواز",
+      "establishment_year_shamsi": null,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید",
+      "status": "تأسیس‌شده",
+      "date_confidence": "low",
+      "source": "fa.wikipedia.org — فهرست شهرهای جدید ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_جدید_ایران",
+        "https://tabnak.ir/fa/news/583554/شهرهای-جدید-از-سکونتگاه-تا-قابل-سکونت"
+      ],
+      "alternative_dates": [],
+      "notes": "سال تأسیس دقیق در منابع یافت نشد"
+    },
+    {
+      "city": "رامین",
+      "province": "خوزستان",
+      "county": "اهواز",
+      "establishment_year_shamsi": null,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید",
+      "status": "تأسیس‌شده",
+      "date_confidence": "low",
+      "source": "fa.wikipedia.org — فهرست شهرهای جدید ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_جدید_ایران",
+        "https://sanatehdas.ir/5515/",
+        "https://tabnak.ir/fa/news/583554/شهرهای-جدید-از-سکونتگاه-تا-قابل-سکونت"
+      ],
+      "alternative_dates": [],
+      "notes": "سال تأسیس دقیق در منابع یافت نشد"
+    },
+    {
+      "city": "رامشار",
+      "province": "سیستان و بلوچستان",
+      "county": "زابل",
+      "establishment_year_shamsi": null,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید",
+      "status": "تأسیس‌شده",
+      "date_confidence": "low",
+      "source": "fa.wikipedia.org — فهرست شهرهای جدید ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_جدید_ایران",
+        "https://sanatehdas.ir/5515/",
+        "https://tabnak.ir/fa/news/583554/شهرهای-جدید-از-سکونتگاه-تا-قابل-سکونت"
+      ],
+      "alternative_dates": [],
+      "notes": "سال تأسیس دقیق در منابع یافت نشد"
+    },
+    {
+      "city": "علوی",
+      "province": "هرمزگان",
+      "county": "بندرعباس",
+      "establishment_year_shamsi": null,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید",
+      "status": "تأسیس‌شده",
+      "date_confidence": "low",
+      "source": "fa.wikipedia.org — فهرست شهرهای جدید ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_جدید_ایران",
+        "https://tabnak.ir/fa/news/583554/شهرهای-جدید-از-سکونتگاه-تا-قابل-سکونت"
+      ],
+      "alternative_dates": [],
+      "notes": "سال تأسیس دقیق در منابع یافت نشد"
+    },
+    {
+      "city": "مجلسی",
+      "province": "اصفهان",
+      "county": null,
+      "establishment_year_shamsi": null,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید",
+      "status": "تأسیس‌شده",
+      "date_confidence": "low",
+      "source": "fa.wikipedia.org — فهرست شهرهای جدید ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_جدید_ایران",
+        "https://baztab.ir/فهرست-شهرهای-جدید-در-طرح-نهضت-ملی-مسکن/"
+      ],
+      "alternative_dates": [],
+      "notes": "شهر مادر: اصفهان؛ سال تأسیس دقیق در منابع یافت نشد"
+    },
+    {
+      "city": "ایوانکی",
+      "province": "سمنان",
+      "county": null,
+      "establishment_year_shamsi": null,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید",
+      "status": "تأسیس‌شده",
+      "date_confidence": "low",
+      "source": "fa.wikipedia.org — فهرست شهرهای جدید ایران (نسل نوین)",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_جدید_ایران",
+        "https://sanatehdas.ir/5515/"
+      ],
+      "alternative_dates": [],
+      "notes": "شهر مادر: تهران؛ واحدهای مسکن مهر آماده افتتاح (۱۴۰۲)"
+    },
+    {
+      "city": "شهریار (تبریز)",
+      "province": "آذربایجان شرقی",
+      "county": "تبریز",
+      "establishment_year_shamsi": null,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید",
+      "status": "در حال ایجاد",
+      "date_confidence": "low",
+      "source": "fa.wikipedia.org — فهرست شهرهای جدید ایران (نسل نوین)",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_جدید_ایران",
+        "https://baztab.ir/فهرست-شهرهای-جدید-در-طرح-نهضت-ملی-مسکن/"
+      ],
+      "alternative_dates": [],
+      "notes": "سهمیه مسکن ملی ۸۹۸۶ واحد در ۱۴۰۰ اعلام شد؛ سال تأسیس نامشخص"
+    },
+    {
+      "city": "گلمان",
+      "province": "آذربایجان غربی",
+      "county": null,
+      "establishment_year_shamsi": null,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید",
+      "status": "تأسیس‌شده",
+      "date_confidence": "low",
+      "source": "fa.wikipedia.org — شرکت عمران شهرهای جدید (نسل نخست)",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/شرکت_عمران_شهرهای_جدید",
+        "https://baztab.ir/فهرست-شهرهای-جدید-در-طرح-نهضت-ملی-مسکن/"
+      ],
+      "alternative_dates": [],
+      "notes": "سال تأسیس دقیق در منابع یافت نشد"
+    },
+    {
+      "city": "کارزان",
+      "province": "ایلام",
+      "county": "سیروان",
+      "establishment_year_shamsi": 1403,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر",
+      "status": "تأسیس‌شده",
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — کارزان",
+      "sources": ["https://fa.wikipedia.org/wiki/کارزان"],
+      "alternative_dates": [],
+      "notes": "ادغام روستاهای چشمه‌پهن و چشمه‌رشید در مرداد ۱۴۰۲؛ ارتقا به شهر در مرداد ۱۴۰۳"
+    },
+    {
+      "city": "تنب بزرگ",
+      "province": "هرمزگان",
+      "county": "ابوموسی",
+      "establishment_year_shamsi": 1402,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر",
+      "status": "تأسیس‌شده",
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — تنب بزرگ (شهر)",
+      "sources": ["https://fa.wikipedia.org/wiki/تنب_بزرگ_(شهر)"],
+      "alternative_dates": ["۱۴۰۳ (تأسیس شهرداری)"],
+      "notes": "جزیره تنب بزرگ؛ مرکز بخش تنب"
+    },
+    {
+      "city": "القجر",
+      "province": "گلستان",
+      "county": "مینودشت",
+      "establishment_year_shamsi": 1402,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر",
+      "status": "تأسیس‌شده",
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — القجر",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/القجر",
+        "https://wikiwand.com/fa/القجر"
+      ],
+      "alternative_dates": [],
+      "notes": "ارتقا از روستا در ۳۱ خرداد ۱۴۰۲؛ تأسیس شهرداری ۱۴۰۲"
+    },
+    {
+      "city": "شاهنجرین",
+      "province": "همدان",
+      "county": "درگزین",
+      "establishment_year_shamsi": 1402,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر",
+      "status": "تأسیس‌شده",
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — شاهنجرین",
+      "sources": ["https://fa.wikipedia.org/wiki/شاهنجرین"],
+      "alternative_dates": [],
+      "notes": "مرکز بخش شاهنجرین؛ نام پیشین: چانگرین"
+    },
+    {
+      "city": "شهر جدید آلاگل",
+      "province": "گلستان",
+      "county": "اینچه‌برون",
+      "establishment_year_shamsi": null,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید مرزی",
+      "status": "در حال ایجاد",
+      "date_confidence": "low",
+      "source": "mehrnews.com — تصویب شهر جدید آلاگل اینچه‌برون در شورای عالی شهرسازی",
+      "sources": [
+        "https://www.mehrnews.com/news/6257205/تصویب-شهر-جدید-آلاگل-اینچه-برون-در-شورای-عالی-معماری-و-شهرسازی",
+        "https://www.mehrnews.com/news/6906211/ساخت-۶-شهر-جدید-مرزی-با-ظرفیت-یک-میلیون-نفر-در-دستور-کار-است",
+        "https://snn.ir/fa/news/1337408/شهر-هوشمند-یکصدهزار-نفری-آلاگل-در-گلستان-اصلاح-می-شود"
+      ],
+      "alternative_dates": ["مصوبه شورای عالی شهرسازی: ۲۳ مهر ۱۴۰۳", "مجوز وزارت راه: ۱۴۰۱"],
+      "notes": "نخستین شهر جدید مرزی ایران؛ در مرحله تهیه طرح جامع؛ ۱۴۰۰ هکتار، ظرفیت ۱۰۰ هزار نفر؛ اینچه‌برون منطقه‌ای در محدوده گنبد کاووس و آق‌قلا"
+    },
+    {
+      "city": "شهر جدید تیس",
+      "province": "سیستان و بلوچستان",
+      "county": "چابهار",
+      "establishment_year_shamsi": null,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید ساحلی",
+      "status": "در حال ایجاد",
+      "date_confidence": "low",
+      "source": "mehrnews.com — ساخت ۶ شهر جدید مرزی",
+      "sources": [
+        "https://www.mehrnews.com/news/6906211/ساخت-۶-شهر-جدید-مرزی-با-ظرفیت-یک-میلیون-نفر-در-دستور-کار-است",
+        "https://tejaratnews.com/ایجاد-شهرهای-ساحلی-جدید-در-سواحل-جنوب"
+      ],
+      "alternative_dates": [],
+      "notes": "نخستین شهر جدید ساحلی کشور؛ وارد مرحله اجرایی شده (در خلیج چابهار)"
+    },
+    {
+      "city": "شهر جدید مکران",
+      "province": "هرمزگان",
+      "county": null,
+      "establishment_year_shamsi": null,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید ساحلی",
+      "status": "در حال ایجاد",
+      "date_confidence": "low",
+      "source": "mehrnews.com — ساخت ۶ شهر جدید مرزی",
+      "sources": [
+        "https://www.mehrnews.com/news/6906211/ساخت-۶-شهر-جدید-مرزی-با-ظرفیت-یک-میلیون-نفر-در-دستور-کار-است",
+        "https://khootoot.ir/fa/news/36223/بخش-خصوصی-شریک-راهبردی-حاکمیت-در-اجرای-۲۷-سکونتگاه-ساحلی",
+        "https://seanews.ir/51678/آغاز-عملیات-اجرایی-۲-شهر-جدید-ایران-در-س/"
+      ],
+      "alternative_dates": ["مکران نو (نام در اخبار بهمن ۱۴۰۲)"],
+      "notes": "آغاز عملیات اجرایی به نام «مکران نو» در بهمن ۱۴۰۲؛ در مصوبات ۱۴۰۵ با نام «مکران» در مرحله طرح جامع"
+    },
+    {
+      "city": "شهر جدید مکران مرکزی",
+      "province": "هرمزگان",
+      "county": null,
+      "establishment_year_shamsi": null,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید ساحلی",
+      "status": "در حال ایجاد",
+      "date_confidence": "low",
+      "source": "mehrnews.com — ساخت ۶ شهر جدید مرزی",
+      "sources": [
+        "https://www.mehrnews.com/news/6906211/ساخت-۶-شهر-جدید-مرزی-با-ظرفیت-یک-میلیون-نفر-در-دستور-کار-است",
+        "https://sakhtemanonline.com/news/مسکن-مهر-239/"
+      ],
+      "alternative_dates": [],
+      "notes": "دارای مصوبه مکان‌یابی و امکان‌سنجی شورای عالی شهرسازی؛ در مرحله تهیه و تصویب طرح جامع"
+    },
+    {
+      "city": "شهر جدید کوشک",
+      "province": "هرمزگان",
+      "county": null,
+      "establishment_year_shamsi": null,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید ساحلی",
+      "status": "در حال ایجاد",
+      "date_confidence": "low",
+      "source": "mehrnews.com — ساخت ۶ شهر جدید مرزی",
+      "sources": [
+        "https://www.mehrnews.com/news/6906211/ساخت-۶-شهر-جدید-مرزی-با-ظرفیت-یک-میلیون-نفر-در-دستور-کار-است",
+        "https://sakhtemanonline.com/news/مسکن-مهر-239/"
+      ],
+      "alternative_dates": [],
+      "notes": "دارای مصوبه مکان‌یابی و امکان‌سنجی؛ در مرحله تهیه و تصویب طرح جامع"
+    },
+    {
+      "city": "شهر جدید خلیج فارس",
+      "province": "هرمزگان",
+      "county": null,
+      "establishment_year_shamsi": null,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید ساحلی",
+      "status": "در حال ایجاد",
+      "date_confidence": "low",
+      "source": "mehrnews.com — ساخت ۶ شهر جدید مرزی",
+      "sources": [
+        "https://www.mehrnews.com/news/6906211/ساخت-۶-شهر-جدید-مرزی-با-ظرفیت-یک-میلیون-نفر-در-دستور-کار-است",
+        "https://seanews.ir/51678/آغاز-عملیات-اجرایی-۲-شهر-جدید-ایران-در-س/",
+        "https://khootoot.ir/fa/news/36223/بخش-خصوصی-شریک-راهبردی-حاکمیت-در-اجرای-۲۷-سکونتگاه-ساحلی"
+      ],
+      "alternative_dates": ["مصوبه سال ۱۴۰۱ (شورای عالی شهرسازی)"],
+      "notes": "آغاز عملیات اجرایی ۱۲ بهمن ۱۴۰۲ در سفر وزیر راه به هرمزگان؛ محل پیوند خلیج فارس به دریای عمان"
+    },
+    {
+      "city": "شهر جدید جاسک",
+      "province": "هرمزگان",
+      "county": "جاسک",
+      "establishment_year_shamsi": null,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید ساحلی",
+      "status": "در حال ایجاد",
+      "date_confidence": "low",
+      "source": "sakhtemanonline.com — ۴۸۰۰ مسکن مهر دارای معارض",
+      "sources": ["https://sakhtemanonline.com/news/مسکن-مهر-239/"],
+      "alternative_dates": [],
+      "notes": "یکی از ۶ شهر جدید و ۱ شهرک ساحلی فاز اول سکونتگاه‌های ساحلی (اعلام ۱۴۰۳)"
+    },
+    {
+      "city": "شهر جدید بریس",
+      "province": "سیستان و بلوچستان",
+      "county": null,
+      "establishment_year_shamsi": null,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید ساحلی",
+      "status": "در حال ایجاد",
+      "date_confidence": "low",
+      "source": "sakhtemanonline.com — ۴۸۰۰ مسکن مهر دارای معارض",
+      "sources": ["https://sakhtemanonline.com/news/مسکن-مهر-239/"],
+      "alternative_dates": [],
+      "notes": "در فهرست سکونتگاه‌های ساحلی فاز اول (اعلام ۱۴۰۳)"
+    },
+    {
+      "city": "شهر جدید خوارزمی",
+      "province": "سمنان",
+      "county": null,
+      "establishment_year_shamsi": null,
+      "establishment_year_gregorian": null,
+      "establishment_type": "شهر جدید",
+      "status": "در حال ایجاد",
+      "date_confidence": "low",
+      "source": "fa.wikipedia.org — فهرست شهرهای جدید ایران (نسل نوین)",
+      "sources": ["https://fa.wikipedia.org/wiki/فهرست_شهرهای_جدید_ایران"],
+      "alternative_dates": [],
+      "notes": "شهر مادر: تهران؛ فقط در فهرست نسل نوین آمده؛ بدون اطلاعات سال و مرحله"
+    }
+  ]
+}

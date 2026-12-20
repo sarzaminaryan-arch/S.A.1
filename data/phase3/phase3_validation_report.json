@@ -1,0 +1,54 @@
+{
+  "phase": 3,
+  "result": "PASS",
+  "records_total": 25,
+  "source_coverage_percent": 100.0,
+  "source_coverage_required": 80.0,
+  "records_without_exact_date": 18,
+  "records_without_exact_date_list": [
+    "بینالود",
+    "شیرین‌شهر",
+    "رامین",
+    "رامشار",
+    "علوی",
+    "مجلسی",
+    "ایوانکی",
+    "شهریار (تبریز)",
+    "گلمان",
+    "شهر جدید آلاگل",
+    "شهر جدید تیس",
+    "شهر جدید مکران",
+    "شهر جدید مکران مرکزی",
+    "شهر جدید کوشک",
+    "شهر جدید خلیج فارس",
+    "شهر جدید جاسک",
+    "شهر جدید بریس",
+    "شهر جدید خوارزمی"
+  ],
+  "year_range_shamsi": [
+    1372,
+    1403
+  ],
+  "by_status": {
+    "تأسیس‌شده": 15,
+    "در حال ایجاد": 10
+  },
+  "by_establishment_type": {
+    "شهر جدید": 13,
+    "شهر": 4,
+    "شهر جدید مرزی": 1,
+    "شهر جدید ساحلی": 7
+  },
+  "by_date_confidence": {
+    "medium": 7,
+    "low": 18
+  },
+  "two_source_records": 19,
+  "two_source_percent": 76.0,
+  "rule_errors": [],
+  "gregorian_errors": [],
+  "duplicate_errors": [],
+  "empty_errors": [],
+  "warnings": [],
+  "csv": "new_cities_phase3.csv"
+}

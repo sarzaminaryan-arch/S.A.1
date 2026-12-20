@@ -37,6 +37,7 @@ EXTRA_GROUP_LABELS_FA: dict[str, str] = {
     "society": "اجتماعی و خدمات",
     "tourism": "گردشگری و میراث جهانی",
     "composite": "شاخص‌های ترکیبی",
+    "heritage": "میراث و اصالت",
 }
 
 PHP_HEADER = """\

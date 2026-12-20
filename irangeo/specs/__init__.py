@@ -33,6 +33,7 @@ VALID_GROUPS = frozenset(
         "society",
         "tourism",
         "composite",
+        "heritage",
     }
 )
 VALID_NORMALIZATIONS = frozenset(
