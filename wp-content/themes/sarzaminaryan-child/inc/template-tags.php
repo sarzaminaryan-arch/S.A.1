@@ -1708,10 +1708,10 @@ add_filter( 'the_content', 'sa_strip_duplicate_body_short_id', 8 );
  *
  * The theme gives entity-content tables a 520px minimum width. Gutenberg table
  * blocks already have an overflow-scrolling <figure>, but bundled/legacy article
- * HTML often emits a bare <table>; those tables widen the RTL page and are then
- * clipped by the document's overflow guard. Wrap only tables that do not already
- * sit inside a known table scroller. The table itself remains intact and scrolls
- * inside its own bounded region on narrow screens.
+ * HTML often emits a bare <table>; those tables can widen the RTL page, an issue
+ * previously hidden by page-level overflow clipping. Wrap only tables that do not
+ * already sit inside a known table scroller. The table itself remains intact and
+ * scrolls inside its own bounded region on narrow screens.
  *
  * @param string $content Main-query post content.
  * @return string
@@ -1776,7 +1776,7 @@ function sa_wrap_uncontained_content_tables( $content ) {
 				}
 			}
 			if ( ! $has_scroller ) {
-				$part = '<div class="sa-table-scroll" role="region" aria-label="جدول با پیمایش افقی" tabindex="0">' . $part . '</div>';
+				$part = '<div class="sa-table-scroll" role="region" aria-label="جدول؛ برای مشاهدهٔ همهٔ ستون‌ها پیمایش افقی کنید" tabindex="0">' . $part . '</div>';
 			}
 		}
 

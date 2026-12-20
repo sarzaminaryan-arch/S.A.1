@@ -1,4 +1,13 @@
-# قالب فعال GeneratePress — sa-gp-child 2.50.8
+# قالب فعال GeneratePress — sa-gp-child 2.50.30
+
+## آخرین انتشار | 2.50.29 → 2.50.30 (۲۰۲۶-۱۲-۲۰)
+
+- ZIP کامل: `deliverables/sa-gp-child-2.50.30.zip` — SHA-256 `b21f4ca5e2b03f658699b34c04e6f5c673a25650ba4565dace10d95935bf5a0d`.
+- دلتا: `deliverables/sa-delta-2.50.29-to-2.50.30.zip` — ۸ فایل، 342,614 B، SHA-256 `a10186cebeaf935569a8fbd36162ea1d44971549ae05a33ec5c4958bb7e91633`.
+- فایل دلتا و checksum در Google Drive پوشهٔ تحویل‌ها (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`) آپلود شدند؛ لینک مستقیم ZIP: https://drive.google.com/file/d/1vTjiqkKG-X-RBsQbCleyUXwur4nA7nyw/view — checksum file ID: `1eDdNzYzaRK4zwrHitvEU4t_NzDydCjfe`.
+- Baseline: `baselines/2.50.30.json` — ۶۰۰ فایل. تست build/static سبز؛ PHP runtime و مرورگر در این نشست اجرا نشدند. مالک نصب روی سایت زنده را گزارش کرده؛ نسخه/ظاهر پس از نصب هنوز مستقلانه پروب نشده است. وضعیت: `docs/live-site/theme-2.50.30-live-status-2026-12-20.md`.
+
+## تاریخچهٔ انتشارهای پیشین
 
 **۲.۵۰.۸ (فاز `0-الف`: اصلاح جهت رتبه‌بندی بیکاری و مقایسهٔ `auto`، تفکیک دورهٔ استان، حذف تکرار جدول ۳۱ استان، متن ۱۴+۱، نگاشت اسلاگ `isfahan`، حذف ویرگول `(۱۳۹۵)` و اسکیمای `Dataset` کانونیکال — ۲۶ آذر ۱۴۰۵) — آمادهٔ نصب (منتظر بارگذاری در پیشخوان ⏳):** شمارهٔ نسخهٔ `2.50.7` طبق `DEC-20261217-07`/`DEC-20261217-08` کنار گذاشته شد. مبنای بستهٔ کامل `baselines/2.50.8.json` (۵۹۲ فایل، SHA-256 `f597cd231389c3a4e37ab6354c70e61262d9d5107cf5f95ea99f4a9ccef27098`). دو دلتا با خروجی بایت‌به‌بایت یکسان:
 - دلتای یک‌ضرب از زنده **`2.50.7→2.50.8`**: `sa-delta-2.50.7-to-2.50.8.zip` (۱۰ فایل: ۷ ویرایش + حذف ۳ فایل اضافی `2.50.7`، ۲۳۳٬۹۰۸ بایت، SHA-256 `6016d82e8bffbe13a541fe23793849675b1433234fd191fffa805eeae599cccd`، MD5 `dc437421fa068ab5d6fc8004f52a7daf`، درایو `1_5fMlLSyq2LWVtOdik2U-8Wscheg9wVL` در پوشهٔ `رتبه بندی شهرهای ایران` `1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`).

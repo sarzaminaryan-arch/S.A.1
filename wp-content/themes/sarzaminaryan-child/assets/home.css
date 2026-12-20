@@ -274,6 +274,31 @@ body.home .sa-fp-search button {
 body.home .sa-fp-search button:hover { transform: translateY(-2px); }
 body.home .sa-fp-search .sa-hsearch { inset-inline: 0; top: calc(100% + 8px); }
 
+/* v2.50.30 — main (non-ranking) hero: 72% white, quiet gray, amber and navy. */
+body.home .sa-fp-hero {
+	--sa-acc: #d6a21b;
+	--sa-blue: #d6a21b;
+	padding-inline: clamp(16px, 3vw, 32px);
+	background: linear-gradient(125deg, #fff 0%, #fff 72%, #f4f4f5 100%);
+	border: 1px solid #e4e4e7;
+	border-inline-start: 4px solid #d6a21b;
+	border-radius: 20px;
+	box-shadow: 0 10px 28px rgba(23, 42, 69, .06);
+}
+body.home .sa-fp-hero h1 { color: #172a45; }
+body.home .sa-fp-hero p { color: #626b78; }
+body.home .sa-fp-search button { background: #d6a21b; color: #fff; }
+body.home .sa-fp-search button:hover { background: #b7810e; }
+
+html[data-theme="dark"] body.home .sa-fp-hero {
+	background: linear-gradient(125deg, #1a2029 0%, #1a2029 72%, #222a36 100%);
+	border-color: #343e4d;
+	border-inline-start-color: #d6a21b;
+	box-shadow: 0 10px 28px rgba(0, 0, 0, .28);
+}
+html[data-theme="dark"] body.home .sa-fp-hero h1 { color: #eef2f8; }
+html[data-theme="dark"] body.home .sa-fp-hero p { color: #b8c1ce; }
+
 /* 3D scene: HTML + CSS only; the three plates stand for province → county → attraction */
 .sa-fp-hero__scene { height: 320px; perspective: 1000px; display: grid; place-items: center; }
 .sa-rig { position: relative; width: 200px; height: 200px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-32deg); animation: sa-sway 14s ease-in-out infinite; }

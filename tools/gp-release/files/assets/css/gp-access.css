@@ -36,3 +36,80 @@ body .sa-dash-page .sa-stage-tab { min-width:0; white-space:normal; }
 @media (prefers-reduced-motion:reduce) {
  body.sa-2026 .sa-reveal { opacity:1; transform:none; transition:none; }
 }
+
+/* 2.50.29: GP containers may be grid/flex items; allow them to shrink. */
+body .site-content,
+body .content-area,
+body .site-main,
+body .inside-article,
+body .entry-content,
+body .grid-container,
+body .inside-header,
+body .inside-navigation { min-width:0; }
+body .entry-content > *,
+body .sa-2026-prose > * { max-inline-size:100%; }
+body .entry-content pre,
+body .sa-2026-prose pre,
+body .entry-content code { max-inline-size:100%; overflow-x:auto; overflow-wrap:anywhere; }
+
+/* Standalone and Gutenberg tables keep their own keyboard-scroll region. */
+body .entry-content .sa-table-scroll,
+body .entry-content figure.wp-block-table,
+body .sa-2026-prose .sa-table-scroll,
+body .sa-2026-prose figure.wp-block-table {
+ max-inline-size:100%; overflow-x:auto; overscroll-behavior-inline:contain;
+ -webkit-overflow-scrolling:touch;
+}
+
+/* All content embeds resize with their GP content column (including 200% zoom). */
+body iframe {
+ display:block; inline-size:100%; max-inline-size:100%; min-inline-size:0;
+ block-size:auto; aspect-ratio:16 / 9;
+}
+
+/* Anchor offsets follow the actual sticky SA header, not GeneratePress' static header. */
+html { scroll-padding-block-start:1rem; }
+body.sa-2026 { --sa-anchor-offset:5rem; }
+body.admin-bar.sa-2026 { --sa-anchor-offset:7rem; }
+@media screen and (max-width:782px) {
+ body.admin-bar.sa-2026 { --sa-anchor-offset:8rem; }
+}
+body.sa-2026 :target,
+body.sa-2026 main :target { scroll-margin-block-start:var(--sa-anchor-offset); }
+body:not(.sa-2026) .entry-content :is(h2,h3,h4)[id],
+body:not(.sa-2026) .entry-content [id].sa-faq-section,
+body:not(.sa-2026) .entry-content [id].sa-sources { scroll-margin-block-start:1rem; }
+
+/* Preserve a non-color link cue in classic SA templates and GeneratePress content. */
+body .entry-content :is(p,li,td,dd,blockquote) a[href]:not(.button):not(.wp-block-button__link):not(.sa-source-box):not(.sa-related-guides__card):not(.sa-card):not(.sa-tile):not(.sa-guide-card__link):not(.sa-stretched-link) {
+ text-decoration-line:underline; text-decoration-thickness:from-font;
+ text-underline-offset:.18em;
+}
+
+/* A stable keyboard indicator wins over GP focus resets and Tailwind focus:outline-none. */
+body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+ outline:3px solid #14161a!important; outline-offset:3px!important;
+ box-shadow:0 0 0 2px #fff!important;
+}
+body .main-navigation :is(a,.menu-toggle):focus-visible,
+body .site-header :is(a,.menu-toggle):focus-visible,
+body .inside-header :is(a,.menu-toggle):focus-visible { position:relative; z-index:2; }
+
+/* Isolate Latin text, IDs and coordinates inside RTL content. */
+body [dir="ltr"],
+body .entry-content [lang="en"],
+body .sa-2026-prose [lang="en"],
+body .entry-content .sa-coordinate,
+body .entry-content .sa-id,
+body .entry-content .sa-cyber-id__ltr,
+body .entry-content .sa-cyber-id__en-inline,
+body .entry-content .sa-rank-code,
+body .sa-2026-prose .sa-coordinate,
+body .sa-2026-prose .sa-id,
+body .sa-2026-prose .sa-cyber-id__ltr,
+body .sa-2026-prose .sa-cyber-id__en-inline,
+body .sa-2026-prose .sa-rank-code {
+ direction:ltr; unicode-bidi:isolate;
+}
+body .entry-content code,
+body .sa-2026-prose code { direction:ltr; unicode-bidi:isolate; }

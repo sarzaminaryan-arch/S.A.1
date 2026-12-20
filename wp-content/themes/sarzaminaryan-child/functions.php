@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.50.28' );
+define( 'SA_CHILD_VERSION', '2.50.30' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
 define( 'SA_MODEL_VERSION', '1.3' );
@@ -32,6 +32,7 @@ $sa_child_includes = array(
 	'inc/home-sections.php', // v2.31.0: ریل‌های صفحهٔ اول — محبوب‌ترین گنجینه‌ها، مقالات اخیر، دیدن همه
 	'inc/system-diagnostics.php', // نگهبانِ REST (جلوگیری از خطای ۵۰۰ کالبکِ خصوصی) + گزارشِ تعارضِ نسخه
 	'inc/setup.php',
+	'inc/accessibility.php', // تضمین نام iframeهای تعبیه‌شده و رسانه‌های واکنش‌گرا
 	'inc/post-types.php',
 	'inc/taxonomies.php',
 	'inc/meta-fields.php',

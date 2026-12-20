@@ -295,18 +295,28 @@ body *:focus-visible {
 }
 
 /* ==========================================================================
-   ۳) سطوح: کارت‌ها، کادرها، سرآغاز
+   ۳) سطوح: هیروهای مینیمالِ بخش‌های اصلی (به‌جز رتبه‌بندی)
+   --------------------------------------------------------------------------
+   ۷۰٪ سطح سفید، خاکستریِ خیلی روشن، کهرباییِ محدود و سرمه‌ای؛
+   هِدِرهای تصویریِ شهرستان/استان/جاذبه و هیروی اختصاصی رتبه‌بندی دست‌نخورده‌اند.
    ========================================================================== */
 .sa-guide-hero,
 .sa-3d-hero,
-.sa-entity__hero,
+.sa-article > .entry-header,
+.sa-tarin-head__hero,
+.sa-hero2 {
+	background-color: #fff;
+	background-image: linear-gradient(125deg, #fff 0%, #fff 72%, #f4f4f5 100%);
+	color: #172a45;
+	border: 1px solid #e4e4e7;
+	border-inline-start: 4px solid #d6a21b;
+	border-radius: 20px;
+	box-shadow: 0 10px 28px rgba(23, 42, 69, .06);
+}
+
+.sa-guide-hero,
+.sa-3d-hero,
 .sa-article > .entry-header {
-	background: var(--md-sys-color-primary-container);
-	background-image: none;
-	color: var(--md-sys-color-on-primary-container);
-	border: 0;
-	border-radius: var(--md-sys-shape-corner-extra-large);
-	box-shadow: none;
 	padding: 24px;
 }
 
@@ -316,6 +326,142 @@ body *:focus-visible {
 	color: inherit;
 	text-shadow: none;
 }
+
+/* Keep shared hub labels, controls and actions readable on the light surface. */
+.sa-guide-hero .entry-title,
+.sa-3d-hero h1,
+.sa-3d-hero h2,
+.sa-hero2 .sa-hero2__title,
+.sa-tarin-head__hero .sa-tarin-head__title {
+	color: #172a45;
+}
+
+.sa-3d-hero [class~="text-amber-200"],
+.sa-3d-hero [class~="text-brand-terracotta"],
+.sa-guide-hero .sa-chip,
+.sa-tarin-head__eyebrow {
+	color: #805600;
+}
+
+.sa-3d-hero [class~="bg-white/10"],
+.sa-3d-hero [class~="bg-white/12"],
+.sa-3d-hero [class~="bg-white/20"] {
+	background-color: #f4f4f5;
+	border-color: #e4e4e7;
+	color: #344054;
+}
+
+.sa-3d-hero [class~="bg-ochre/20"] {
+	background-color: rgba(214, 162, 27, .12);
+}
+
+.sa-3d-hero [class~="border-white/15"],
+.sa-3d-hero [class~="border-white/25"] {
+	border-color: #d4d4d8;
+}
+
+.sa-3d-hero [class~="bg-ochre"],
+.sa-3d-hero [class~="bg-ochre/90"],
+.sa-guide-hero [class~="bg-ochre"] {
+	background-color: #d6a21b;
+	border-color: #bf8d12;
+	color: #fff;
+}
+
+.sa-3d-hero [class~="bg-petrol"] {
+	background-color: #172a45;
+	border-color: #172a45;
+	color: #fff;
+}
+
+.sa-3d-hero [class~="hover:bg-ochreDark"]:hover,
+.sa-guide-hero [class~="hover:bg-ochreDark"]:hover {
+	background-color: #b7810e;
+	color: #fff;
+}
+
+.sa-3d-hero [class~="hover:bg-petrol/5"]:hover {
+	background-color: #e9edf4;
+	color: #172a45;
+}
+
+.sa-3d-hero input:not([type="hidden"]),
+.sa-3d-hero select {
+	background-color: #f4f4f5;
+	border-color: #d4d4d8;
+	color: #172a45;
+}
+
+.sa-3d-hero input::placeholder {
+	color: #626b78;
+}
+
+/* The photographic single-entity hero remains image-led and unchanged. */
+.sa-entity__hero {
+	background: var(--md-sys-color-primary-container);
+	background-image: none;
+	color: var(--md-sys-color-on-primary-container);
+	border: 0;
+	border-radius: var(--md-sys-shape-corner-extra-large);
+	box-shadow: none;
+	padding: 24px;
+}
+
+/* Home-page component CSS is enqueued after this layer; see home.css. */
+.sa-tarin-head__hero::before {
+	background: radial-gradient(circle, rgba(214, 162, 27, .12) 0%, rgba(214, 162, 27, 0) 70%);
+}
+
+.sa-tarin-head__hero .sa-tarin-head__title { color: #172a45; }
+.sa-tarin-head__hero .sa-tarin-lead { color: #626b78; }
+.sa-tarin-head__hero .sa-tarin-head__eyebrow {
+	background: #fff7df;
+	border-color: #ead7a5;
+	color: #805600;
+}
+.sa-tarin-head__hero .sa-tarin-kpi {
+	background: #f4f4f5;
+	border-color: #e4e4e7;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+.sa-tarin-head__hero .sa-tarin-kpi__num { color: #172a45; }
+.sa-tarin-head__hero .sa-tarin-kpi__lbl { color: #626b78; }
+.sa-tarin-head__hero .sa-tarin-head__dash {
+	background: #d6a21b;
+	color: #fff;
+	box-shadow: none;
+}
+.sa-tarin-head__hero .sa-tarin-head__dash:hover {
+	background: #b7810e;
+	color: #fff;
+}
+.sa-tarin-head__hero :focus-visible {
+	outline-color: #805600;
+}
+
+body .sa-hero2 { color: #172a45; }
+body .sa-hero2 .sa-hero2__sub { color: #626b78; }
+body .sa-hero2 .sa-subnav a {
+	background: #f4f4f5;
+	border: 1px solid #e4e4e7;
+	color: #344054;
+}
+body .sa-hero2 .sa-subnav a.is-primary-pill {
+	background: #172a45;
+	border-color: #172a45;
+	color: #fff;
+}
+
+body .sa-hero2 .sa-datecard {
+	background: #f4f4f5;
+	border-color: #e4e4e7;
+	box-shadow: none;
+}
+body .sa-hero2 .sa-datecard__week,
+body .sa-hero2 .sa-datecard__date,
+body .sa-hero2 .sa-datecard__tz { color: #344054; }
+body .sa-hero2 .sa-datecard__clock { color: #9a6a00; }
 
 .sa-guide-hero .sa-chip,
 .sa-article__cats .sa-chip {

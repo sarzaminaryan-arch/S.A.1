@@ -58,6 +58,22 @@ $css = sa_design_file( 'assets/css/sa-2026.css' );
 sa_design_assert( '' !== $css, 'compiled stylesheet exists' );
 sa_design_assert( strlen( $css ) > 20000, 'compiled stylesheet is not an empty stub (' . strlen( $css ) . ' bytes)' );
 
+$m3_css  = sa_design_file( 'assets/css/m3.css' );
+$home_css = sa_design_file( 'assets/home.css' );
+sa_design_assert(
+	false !== strpos( $m3_css, '.sa-guide-hero,' )
+		&& false !== strpos( $m3_css, '.sa-3d-hero,' )
+		&& false !== strpos( $m3_css, '#fff 72%, #f4f4f5' )
+		&& false !== strpos( $home_css, 'body.home .sa-fp-hero' )
+		&& false !== strpos( $m3_css, '.sa-tarin-head__hero' )
+		&& false !== strpos( $m3_css, '.sa-hero2' ),
+	'main non-ranking heroes use the white/gray/amber/navy minimal skin'
+);
+sa_design_assert(
+	false === strpos( $m3_css, '.sa-rank-page__head--hero' ),
+	'the ranking-page hero is excluded from the shared hero redesign'
+);
+
 foreach ( array( '--sa-brand', '--sa-accent', '--sa-canvas', '--sa-ink' ) as $token ) {
 	sa_design_assert( false !== strpos( $css, $token ), "stylesheet defines the {$token} token" );
 }

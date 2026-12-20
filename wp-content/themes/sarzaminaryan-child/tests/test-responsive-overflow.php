@@ -115,6 +115,19 @@ sa_ro_assert(
 	'body keeps a documented overflow-x:clip safety net'
 );
 
+sa_ro_assert(
+	false !== strpos( $sa_ro_css, '[data-sa-hub-root] {' )
+		&& false !== strpos( $sa_ro_css, 'inline-size: 100%;' )
+		&& false !== strpos( $sa_ro_css, 'min-inline-size: 0;' ),
+	'the city directory main is constrained to the viewport and can shrink'
+);
+
+sa_ro_assert(
+	false !== strpos( $sa_ro_css, '.sa-site-header .sa-hf-brand {' )
+		&& false !== strpos( $sa_ro_css, 'flex: 0 1 auto;' ),
+	'the mobile header brand is allowed to shrink beside its controls'
+);
+
 $sa_ro_header = (string) file_get_contents( $sa_ro_child . '/header.php' );
 sa_ro_assert(
 	false === strpos( $sa_ro_header, 'overflow-x-clip' ),
