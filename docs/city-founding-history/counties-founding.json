@@ -176,46 +176,29 @@
       "rename_year": null
     },
     {
-      "slug": "yazd",
-      "county_name": "یزد",
-      "province_slug": "yazd",
-      "settlement_year_bce_ce": -550,
-      "settlement_basis": "شواهد باستان‌شناسی ۱۲ کیلومتری شمال یزد (هخامنشی)",
-      "city_founding_year": 438,
-      "city_founding_basis": "بازتأسیس به دست یزدگرد دوم (۴۳۸–۴۵۷) به روایت تاریخ یزد (۱۴۴۱)؛ ضرب سکه زیر یزدگرد اول",
-      "former_names": [
-        "کَث (Kath)",
-        "ایساتیس (Issatis، پلینی)"
-      ],
-      "sources": [
-        "https://en.wikipedia.org/wiki/Yazd",
-        "https://www.britannica.com/place/Yazd"
-      ],
-      "confidence": "medium",
-      "status": "researched_partial",
-      "rename_year": null,
-      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md"
-    },
-    {
       "slug": "ahvaz-city",
       "county_name": "اهواز",
       "province_slug": "khuzestan",
       "settlement_year_bce_ce": -500,
-      "settlement_basis": "تاریانا؛ گذرگاه کارون بر جادهٔ شاهی هخامنشی (تاریخ دقیق نامشخص، تقریبی)",
-      "city_founding_year": 270,
-      "city_founding_basis": "هرمزد اردشیر؛ هرمزد اول (۲۷۰–۲۷۱) به‌روایت مورخان مدرن؛ ادعای اردشیر اول (۲۳۰)",
+      "settlement_basis": "تریانه (هخامنشی، گذرگاه شاهراه شاهی)؛ تاریخ دقیق نامشخص",
+      "city_founding_year": 230,
+      "city_founding_basis": "هرمزداردشیر: اردشیر یکم (۲۳۰ م. Iranica/مقدسی)؛ هرمز یکم (۲۷۰) مطرح؛ اختلاف",
       "former_names": [
         "ناصری — تغییر نام در ۱۳۱۴ (۱۹۳۵)",
         "تاریانا (Taryana)",
         "هرمزد اردشیر (Hormizd-Ardashir)",
-        "ناصری (قاجار) — تغییر نام ۱۳۱۴ به اهواز"
+        "ناصری (قاجار) — تغییر نام ۱۳۱۴ به اهواز",
+        "تریانه",
+        "هرمزداردشیر",
+        "ناصری (قاجار)"
       ],
       "sources": [
         "https://abdimedia.net/en/social/iranian-city-name-changes-1935",
         "https://en.wikipedia.org/wiki/Ahvaz",
-        "https://en.wikipedia.org/wiki/Hormizd_I"
+        "https://en.wikipedia.org/wiki/Hormizd_I",
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md"
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "status": "researched_partial",
       "rename_year": 1935,
       "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md"
@@ -242,20 +225,95 @@
       "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3a.md"
     },
     {
+      "slug": "yazd",
+      "county_name": "یزد",
+      "province_slug": "yazd",
+      "settlement_year_bce_ce": 1,
+      "settlement_basis": "ایساتیس (پلینی، قرن ۱ م.)؛ محل نامشخص",
+      "city_founding_year": 438,
+      "city_founding_basis": "تاریخ یزد (۱۴۴۱): بازسازی یزدگرد دوم (۴۳۸–۴۵۷)؛ Britannica: از قرن ۵ م.",
+      "former_names": [
+        "کَث (Kath)",
+        "ایساتیس (Issatis، پلینی)",
+        "ایساتیس / ایزاتیس",
+        "کَث / کَثه"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Yazd",
+        "https://www.britannica.com/place/Yazd",
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md"
+      ],
+      "confidence": "low",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md"
+    },
+    {
+      "slug": "rasht",
+      "county_name": "رشت",
+      "province_slug": "gilan",
+      "settlement_year_bce_ce": 682,
+      "settlement_basis": "نخستین ذکر در تاریخ اموی (۶۸۲ م.)، ثانویه",
+      "city_founding_year": null,
+      "city_founding_basis": "تاریخ ۹۰۰ هـ.ق. (ابجد، دهخدا) ضعیف؛ Hudud al-Alam ۹۳۸/۹۸۲ اختلاف؛ مرکزیت صفوی ۱۵۹۵",
+      "former_names": [
+        "بیه (Bieh)",
+        "دارالمرز / دارالامان",
+        "بیه",
+        "دارالمرز",
+        "دارالامان"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rasht",
+        "https://unesco.ir/en/rasht-creative-city/",
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md"
+    },
+    {
+      "slug": "qom-city",
+      "county_name": "قم",
+      "province_slug": "qom",
+      "settlement_year_bce_ce": 700,
+      "settlement_basis": "استقرار اشعری‌ها اواخر قرن ۷ تا اوایل ۸ م. (Britannica)",
+      "city_founding_year": null,
+      "city_founding_basis": "شکل‌گیری شهر قرن ۸–۹ م.؛ تاریخ تأسیس مشخص نیست",
+      "former_names": [
+        "کومیدان / گومان (گودمان)",
+        "کُم (Kum)",
+        "کُمیندان / کامیدان",
+        "گومان / گودمان (ساسانی؛ محتمل)"
+      ],
+      "sources": [
+        "https://www.britannica.com/place/Qom",
+        "http://alhassanain.org/english/?com=content&id=439",
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md"
+    },
+    {
       "slug": "mashhad",
       "county_name": "مشهد",
       "province_slug": "razavi-khorasan",
-      "settlement_year_bce_ce": 818,
-      "settlement_basis": "روستای سناباد؛ آرامگاه امام رضا (ع) ۸۱۸ م.",
-      "city_founding_year": 1389,
-      "city_founding_basis": "رشد سناباد پس از ویرانی توس (۱۳۸۹ م.)؛ اختلاف با تاریخ «دورهٔ صفوی»",
+      "settlement_year_bce_ce": 809,
+      "settlement_basis": "سناباد (روستای نزدیک توس)؛ دفن هارون‌الرشید ۸۰۹ م.",
+      "city_founding_year": null,
+      "city_founding_basis": "امام رضا ۸۱۸ م. در روستا؛ شهرشدن قرن ۹–۱۴ م.؛ تاریخ تأسیس شهر نامشخص",
       "former_names": [
         "سناباد (Sanabad)",
-        "نوقان (Nuqan)"
+        "نوقان (Nuqan)",
+        "سناباد / نُقان"
       ],
       "sources": [
         "https://www.britannica.com/place/Mashhad/History",
-        "https://en.wikipedia.org/wiki/Mashhad"
+        "https://en.wikipedia.org/wiki/Mashhad",
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md"
       ],
       "confidence": "medium",
       "status": "researched_partial",
@@ -542,14 +600,16 @@
       "county_name": "اردبیل",
       "province_slug": "ardabil",
       "settlement_year_bce_ce": null,
-      "settlement_basis": "پیش از اسلام مبهم؛ روایت ساسانی بنیان، بدون سند قطعی",
-      "city_founding_year": 459,
-      "city_founding_basis": "روایت سنتی: پیروز اول ساسانی (۴۵۹–۴۸۴ م.)؛ شواهد معتبر از قرن ۷ م.",
+      "settlement_basis": "نام اوستایی/لِوُند (قرن ۸ م.)؛ بدون سال منبع‌دار",
+      "city_founding_year": null,
+      "city_founding_basis": "سنت: پیروز یکم ساسانی (۴۵۹–۴۸۴)؛ بدون تاریخ منبع‌دار",
       "former_names": [
-        "بادان پیروز / شاهرام پیروز (روایت سنتی)"
+        "بادان پیروز / شاهرام پیروز (روایت سنتی)",
+        "بادان پیروز / شاد پیروز / فیروزآباد (سنت)"
       ],
       "sources": [
-        "https://www.iranicaonline.org/articles/ardabil/ardabil-i-history-of-ardabil/"
+        "https://www.iranicaonline.org/articles/ardabil/ardabil-i-history-of-ardabil/",
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md"
       ],
       "confidence": "low",
       "status": "researched_partial",
@@ -2991,27 +3051,6 @@
       "rename_year": null
     },
     {
-      "slug": "rasht",
-      "county_name": "رشت",
-      "province_slug": "gilan",
-      "settlement_year_bce_ce": null,
-      "settlement_basis": "روستای بیه بین گوهررود و سیاه‌رود؛ زمان دقیق نامشخص",
-      "city_founding_year": 1495,
-      "city_founding_basis": "ادعای دهخدا (حساب ابجد، ۹۰۰ هـ.ق)؛ مرکز استان از ۱۰۰۴ هـ.ق (شاه عباس)؛ اولین ذکر ۶۸۲ م.",
-      "former_names": [
-        "بیه (Bieh)",
-        "دارالمرز / دارالامان"
-      ],
-      "sources": [
-        "https://en.wikipedia.org/wiki/Rasht",
-        "https://unesco.ir/en/rasht-creative-city/"
-      ],
-      "confidence": "low",
-      "status": "researched_partial",
-      "rename_year": null,
-      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md"
-    },
-    {
       "slug": "roshtkhar",
       "county_name": "رشتخوار",
       "province_slug": "razavi-khorasan",
@@ -4688,27 +4727,6 @@
       "confidence": "pending_research",
       "status": "not_researched",
       "rename_year": null
-    },
-    {
-      "slug": "qom-city",
-      "county_name": "قم",
-      "province_slug": "qom",
-      "settlement_year_bce_ce": null,
-      "settlement_basis": "پیش از اسلام: آتشکدهٔ ساسانی (ثانویه)؛ تاریخ مشخص نیست",
-      "city_founding_year": null,
-      "city_founding_basis": "تبدیل به شهر در قرن ۸–۹ م. (بازه، ایرانیکا)؛ ادعای ۷۱۲ م. بی‌مدرک",
-      "former_names": [
-        "کومیدان / گومان (گودمان)",
-        "کُم (Kum)"
-      ],
-      "sources": [
-        "https://www.britannica.com/place/Qom",
-        "http://alhassanain.org/english/?com=content&id=439"
-      ],
-      "confidence": "low",
-      "status": "researched_partial",
-      "rename_year": null,
-      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md"
     },
     {
       "slug": "quchan",
@@ -6931,7 +6949,7 @@
     "batch": "دسته ۰۲ — مراکز استان‌ها",
     "parts": {
       "part1": "اصفهان، شیراز، تبریز، کرمان",
-      "part2": "اردبیل، مشهد، اهواز، یزد، قم، رشت — هنوز نوشته نشده (در حال انتظار)",
+      "part2": "اردبیل، مشهد، اهواز، یزد، قم، رشت — انجام شد",
       "part3a": "ارومیه، کرج، ایلام، بوشهر"
     },
     "sources_docs": [
