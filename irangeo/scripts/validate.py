@@ -23,6 +23,7 @@ from ..registry import (
 from ..registry import build as registry_build
 from ..specs import SPECS_DIR, load_all_specs, load_spec, validate_spec_dict
 from . import (
+    build_antiquity,
     build_evolution,
     build_phase8,
     build_phase9,
@@ -216,6 +217,9 @@ def main(argv: list[str] | None = None) -> int:
         if rc != 0:
             return rc
         rc = build_phase11.main(["--check"])
+        if rc != 0:
+            return rc
+        rc = build_antiquity.main(["--check"])
         if rc != 0:
             return rc
         rc = export_php.main(["--check"])

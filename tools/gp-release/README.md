@@ -1,4 +1,4 @@
-# قالب فعال GeneratePress — sa-gp-child 2.50.30
+# قالب فعال GeneratePress — sa-gp-child 2.50.31
 
 ## آخرین انتشار | 2.50.29 → 2.50.30 (۲۰۲۶-۱۲-۲۰)
 

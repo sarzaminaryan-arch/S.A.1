@@ -63,7 +63,7 @@ class Phase9Tests(unittest.TestCase):
     def test_monitor_promotes_global_top10(self) -> None:
         rep = monitor.build_report()
         self.assertTrue(rep["ok"], f"Monitor warnings: {rep['warnings']}")
-        self.assertEqual(rep["live_metrics_count"], 43)
+        self.assertEqual(rep["live_metrics_count"], 44)
         self.assertEqual(rep["evolution"]["global_top10"], "live_unesco_2026_48com")
 
     def test_json_artifact_in_sync(self) -> None:

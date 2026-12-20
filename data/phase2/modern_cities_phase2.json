@@ -1,0 +1,1509 @@
+{
+  "phase": "2",
+  "title": "استخراج شهرهایی که از شهرهای بزرگ‌تر جدا شدند یا به‌عنوان شهر جدید اداری تأسیس شدند (از ۱۳۰۰ شمسی به بعد)",
+  "generated_at": "2026-12-20",
+  "status": "draft",
+  "date_policy": {
+    "establishment_year_shamsi": "سال تأسیس/شهر شدن به شمسی (عدد صحیح) یا null در صورت نبود تاریخ دقیق",
+    "establishment_year_gregorian": "به‌صورت خودکار از شمسی محاسبه می‌شود: بازه [شمسی+۶۲۱، شمسی+۶۲۲] میلادی",
+    "confidence_levels": [
+      "low",
+      "medium",
+      "high"
+    ]
+  },
+  "source_policy": "هر رکورد حداقل یک منبع مشخص دارد؛ منابع دوم و اختلاف‌ها در sources و alternative_dates ثبت شده‌اند. سایت‌های imo.org.ir و mpob.ir از این محیط قابل دسترسی نبودند؛ ردیف‌های ارائه‌شده از mpob/imo توسط کاربر در منبع ذکر شده‌اند.",
+  "records": [
+    {
+      "city": "اصفهان",
+      "province": "اصفهان",
+      "county": "اصفهان",
+      "establishment_year_shamsi": 1286,
+      "establishment_type": "شهرداری",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — پیشینه شهرداری در ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/پیشینه_شهرداری_در_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "از نخستین شهرهای دارای بلدیه پس از قانون بلدیه ۱۲۸۶",
+      "establishment_year_gregorian": "~1907-1908 میلادی"
+    },
+    {
+      "city": "تبریز",
+      "province": "آذربایجان شرقی",
+      "county": "تبریز",
+      "establishment_year_shamsi": 1286,
+      "establishment_type": "شهرداری",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — پیشینه شهرداری در ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/پیشینه_شهرداری_در_ایران",
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [
+        "۱۲۹۶ (سال شهرشدن در فهرست شهرهای ایران)"
+      ],
+      "notes": "نخستین بلدیه ایران (۱۱ اردیبهشت ۱۲۸۶)؛ اختلاف بین سال تأسیس بلدیه و سال شهرشدن",
+      "establishment_year_gregorian": "~1907-1908 میلادی"
+    },
+    {
+      "city": "شیراز",
+      "province": "فارس",
+      "county": "شیراز",
+      "establishment_year_shamsi": 1290,
+      "establishment_type": "شهرداری",
+      "separated_from": null,
+      "date_confidence": "high",
+      "source": "fa.wikipedia.org — پیشینه شهرداری در ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/پیشینه_شهرداری_در_ایران",
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "سال شهرشدن ۱۲۹۰ در فهرست شهرهای استان فارس نیز تأیید شده",
+      "establishment_year_gregorian": "~1911-1912 میلادی"
+    },
+    {
+      "city": "همدان",
+      "province": "همدان",
+      "county": "همدان",
+      "establishment_year_shamsi": 1290,
+      "establishment_type": "شهرداری",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — پیشینه شهرداری در ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/پیشینه_شهرداری_در_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1911-1912 میلادی"
+    },
+    {
+      "city": "بندر انزلی",
+      "province": "گیلان",
+      "county": "انزلی",
+      "establishment_year_shamsi": 1296,
+      "establishment_type": "شهرداری",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — پیشینه شهرداری در ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/پیشینه_شهرداری_در_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1917-1918 میلادی"
+    },
+    {
+      "city": "مشهد",
+      "province": "خراسان رضوی",
+      "county": "مشهد",
+      "establishment_year_shamsi": 1297,
+      "establishment_type": "شهرداری",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — پیشینه شهرداری در ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/پیشینه_شهرداری_در_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1918-1919 میلادی"
+    },
+    {
+      "city": "دزفول",
+      "province": "خوزستان",
+      "county": "دزفول",
+      "establishment_year_shamsi": 1299,
+      "establishment_type": "شهرداری",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — پیشینه شهرداری در ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/پیشینه_شهرداری_در_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1920-1921 میلادی"
+    },
+    {
+      "city": "شهرضا",
+      "province": "اصفهان",
+      "county": "شهرضا",
+      "establishment_year_shamsi": 1300,
+      "establishment_type": "شهرداری",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — پیشینه شهرداری در ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/پیشینه_شهرداری_در_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "در منبع با نام شهرضا (قمشه) آمده است",
+      "establishment_year_gregorian": "~1921-1922 میلادی"
+    },
+    {
+      "city": "ماکو",
+      "province": "آذربایجان غربی",
+      "county": "ماکو",
+      "establishment_year_shamsi": 1300,
+      "establishment_type": "شهرداری",
+      "separated_from": null,
+      "date_confidence": "high",
+      "source": "fa.wikipedia.org — پیشینه شهرداری در ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/پیشینه_شهرداری_در_ایران",
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "سال شهرشدن ۱۳۰۰ در فهرست شهرهای استان آذربایجان غربی تأیید شده",
+      "establishment_year_gregorian": "~1921-1922 میلادی"
+    },
+    {
+      "city": "مراغه",
+      "province": "آذربایجان شرقی",
+      "county": "مراغه",
+      "establishment_year_shamsi": 1300,
+      "establishment_type": "شهرداری",
+      "separated_from": null,
+      "date_confidence": "high",
+      "source": "fa.wikipedia.org — پیشینه شهرداری در ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/پیشینه_شهرداری_در_ایران",
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "سال شهرشدن ۱۳۰۰ در فهرست شهرهای استان آذربایجان شرقی تأیید شده",
+      "establishment_year_gregorian": "~1921-1922 میلادی"
+    },
+    {
+      "city": "کرمان",
+      "province": "کرمان",
+      "county": "کرمان",
+      "establishment_year_shamsi": 1300,
+      "establishment_type": "شهرداری",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — پیشینه شهرداری در ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/پیشینه_شهرداری_در_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1921-1922 میلادی"
+    },
+    {
+      "city": "اهر",
+      "province": "آذربایجان شرقی",
+      "county": "اهر",
+      "establishment_year_shamsi": 1301,
+      "establishment_type": "شهرداری",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — پیشینه شهرداری در ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/پیشینه_شهرداری_در_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1922-1923 میلادی"
+    },
+    {
+      "city": "بوشهر",
+      "province": "بوشهر",
+      "county": "بوشهر",
+      "establishment_year_shamsi": 1301,
+      "establishment_type": "شهرداری",
+      "separated_from": null,
+      "date_confidence": "high",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان بوشهر",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_بوشهر",
+        "https://fa.wikipedia.org/wiki/پیشینه_شهرداری_در_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "سال شهرشدن ۱۳۰۱؛ با فهرست mpob.ir (نمونه ارائه‌شده توسط کاربر) مطابقت دارد",
+      "establishment_year_gregorian": "~1922-1923 میلادی"
+    },
+    {
+      "city": "خوی",
+      "province": "آذربایجان غربی",
+      "county": "خوی",
+      "establishment_year_shamsi": 1302,
+      "establishment_type": "شهرداری",
+      "separated_from": null,
+      "date_confidence": "high",
+      "source": "fa.wikipedia.org — پیشینه شهرداری در ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/پیشینه_شهرداری_در_ایران",
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1923-1924 میلادی"
+    },
+    {
+      "city": "زنجان",
+      "province": "زنجان",
+      "county": "زنجان",
+      "establishment_year_shamsi": 1302,
+      "establishment_type": "شهرداری",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — پیشینه شهرداری در ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/پیشینه_شهرداری_در_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1923-1924 میلادی"
+    },
+    {
+      "city": "آبادان",
+      "province": "خوزستان",
+      "county": "آبادان",
+      "establishment_year_shamsi": 1303,
+      "establishment_type": "شهرداری",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — پیشینه شهرداری در ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/پیشینه_شهرداری_در_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1924-1925 میلادی"
+    },
+    {
+      "city": "جهرم",
+      "province": "فارس",
+      "county": "جهرم",
+      "establishment_year_shamsi": 1304,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "سال شهرشدن در جدول استان فارس",
+      "establishment_year_gregorian": "~1925-1926 میلادی"
+    },
+    {
+      "city": "خرم‌آباد",
+      "province": "لرستان",
+      "county": "خرم‌آباد",
+      "establishment_year_shamsi": 1305,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان لرستان",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_لرستان"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1926-1927 میلادی"
+    },
+    {
+      "city": "فسا",
+      "province": "فارس",
+      "county": "فسا",
+      "establishment_year_shamsi": 1305,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1926-1927 میلادی"
+    },
+    {
+      "city": "اراک",
+      "province": "مرکزی",
+      "county": "اراک",
+      "establishment_year_shamsi": 1306,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "imo.org.ir — فایل سال تأسیس شهر (طبق نمونه ارائه‌شده توسط کاربر)",
+      "sources": [
+        "http://www.imo.org.ir",
+        "https://fa.wikipedia.org/wiki/فهرست_شهرستان‌های_استان_مرکزی"
+      ],
+      "alternative_dates": [
+        "۱۳۱۶ (سال تأسیس شهرستان اراک در فهرست شهرستان‌های استان مرکزی)"
+      ],
+      "notes": "نام پیشین: سلطان‌آباد؛ در سال ۱۳۱۷ به اراک تغییر نام یافت. دسترسی مستقیم به imo.org.ir در این محیط ممکن نشد",
+      "establishment_year_gregorian": "~1927-1928 میلادی"
+    },
+    {
+      "city": "استهبان",
+      "province": "فارس",
+      "county": "استهبان",
+      "establishment_year_shamsi": 1307,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1928-1929 میلادی"
+    },
+    {
+      "city": "برازجان",
+      "province": "بوشهر",
+      "county": "دشتستان",
+      "establishment_year_shamsi": 1307,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "high",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان بوشهر",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_بوشهر"
+      ],
+      "alternative_dates": [],
+      "notes": "سال شهرشدن ۱۳۰۷؛ با فهرست mpob.ir (نمونه ارائه‌شده توسط کاربر) مطابقت دارد",
+      "establishment_year_gregorian": "~1928-1929 میلادی"
+    },
+    {
+      "city": "شاهین‌دژ",
+      "province": "آذربایجان غربی",
+      "county": "شاهین‌دژ",
+      "establishment_year_shamsi": 1307,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1928-1929 میلادی"
+    },
+    {
+      "city": "مرند",
+      "province": "آذربایجان شرقی",
+      "county": "مرند",
+      "establishment_year_shamsi": 1308,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1929-1930 میلادی"
+    },
+    {
+      "city": "بناب",
+      "province": "آذربایجان شرقی",
+      "county": "بناب",
+      "establishment_year_shamsi": 1309,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1930-1931 میلادی"
+    },
+    {
+      "city": "داراب",
+      "province": "فارس",
+      "county": "داراب",
+      "establishment_year_shamsi": 1309,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1930-1931 میلادی"
+    },
+    {
+      "city": "مهاباد",
+      "province": "آذربایجان غربی",
+      "county": "مهاباد",
+      "establishment_year_shamsi": 1310,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1931-1932 میلادی"
+    },
+    {
+      "city": "نی‌ریز",
+      "province": "فارس",
+      "county": "نی‌ریز",
+      "establishment_year_shamsi": 1310,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1931-1932 میلادی"
+    },
+    {
+      "city": "کازرون",
+      "province": "فارس",
+      "county": "کازرون",
+      "establishment_year_shamsi": 1310,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1931-1932 میلادی"
+    },
+    {
+      "city": "سراب",
+      "province": "آذربایجان شرقی",
+      "county": "سراب",
+      "establishment_year_shamsi": 1314,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1935-1936 میلادی"
+    },
+    {
+      "city": "اقلید",
+      "province": "فارس",
+      "county": "اقلید",
+      "establishment_year_shamsi": 1317,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1938-1939 میلادی"
+    },
+    {
+      "city": "الیگودرز",
+      "province": "لرستان",
+      "county": "الیگودرز",
+      "establishment_year_shamsi": 1317,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان لرستان",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_لرستان"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1938-1939 میلادی"
+    },
+    {
+      "city": "لار",
+      "province": "فارس",
+      "county": "لارستان",
+      "establishment_year_shamsi": 1317,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1938-1939 میلادی"
+    },
+    {
+      "city": "تکاب",
+      "province": "آذربایجان غربی",
+      "county": "تکاب",
+      "establishment_year_shamsi": 1318,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1939-1940 میلادی"
+    },
+    {
+      "city": "زرقان",
+      "province": "فارس",
+      "county": "زرقان",
+      "establishment_year_shamsi": 1318,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1939-1940 میلادی"
+    },
+    {
+      "city": "فیروزآباد",
+      "province": "فارس",
+      "county": "فیروزآباد",
+      "establishment_year_shamsi": 1323,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1944-1945 میلادی"
+    },
+    {
+      "city": "بوکان",
+      "province": "آذربایجان غربی",
+      "county": "بوکان",
+      "establishment_year_shamsi": 1327,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1948-1949 میلادی"
+    },
+    {
+      "city": "سردشت",
+      "province": "آذربایجان غربی",
+      "county": "سردشت",
+      "establishment_year_shamsi": 1327,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1948-1949 میلادی"
+    },
+    {
+      "city": "میاندوآب",
+      "province": "آذربایجان غربی",
+      "county": "میاندوآب",
+      "establishment_year_shamsi": 1327,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1948-1949 میلادی"
+    },
+    {
+      "city": "بندر ماهشهر",
+      "province": "خوزستان",
+      "county": "بندر ماهشهر",
+      "establishment_year_shamsi": 1328,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — بندر ماهشهر",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/بندر_ماهشهر"
+      ],
+      "alternative_dates": [],
+      "notes": "سال شهرشدن ۱۳۲۸ (به نقل از دانشنامه جهان اسلام در پانویس مقاله)",
+      "establishment_year_gregorian": "~1949-1950 میلادی"
+    },
+    {
+      "city": "دورود",
+      "province": "لرستان",
+      "county": "دورود",
+      "establishment_year_shamsi": 1328,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان لرستان",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_لرستان"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1949-1950 میلادی"
+    },
+    {
+      "city": "مرودشت",
+      "province": "فارس",
+      "county": "مرودشت",
+      "establishment_year_shamsi": 1329,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1950-1951 میلادی"
+    },
+    {
+      "city": "ملکان",
+      "province": "آذربایجان شرقی",
+      "county": "ملکان",
+      "establishment_year_shamsi": 1329,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1950-1951 میلادی"
+    },
+    {
+      "city": "ازنا",
+      "province": "لرستان",
+      "county": "ازنا",
+      "establishment_year_shamsi": 1330,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان لرستان",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_لرستان"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1951-1952 میلادی"
+    },
+    {
+      "city": "نقده",
+      "province": "آذربایجان غربی",
+      "county": "نقده",
+      "establishment_year_shamsi": 1330,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1951-1952 میلادی"
+    },
+    {
+      "city": "بستان‌آباد",
+      "province": "آذربایجان شرقی",
+      "county": "بستان‌آباد",
+      "establishment_year_shamsi": 1331,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1952-1953 میلادی"
+    },
+    {
+      "city": "کوهدشت",
+      "province": "لرستان",
+      "county": "کوهدشت",
+      "establishment_year_shamsi": 1331,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان لرستان",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_لرستان"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1952-1953 میلادی"
+    },
+    {
+      "city": "زنوز",
+      "province": "آذربایجان شرقی",
+      "county": "مرند",
+      "establishment_year_shamsi": 1332,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1953-1954 میلادی"
+    },
+    {
+      "city": "سردرود",
+      "province": "آذربایجان شرقی",
+      "county": "تبریز",
+      "establishment_year_shamsi": 1336,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1957-1958 میلادی"
+    },
+    {
+      "city": "ممقان",
+      "province": "آذربایجان شرقی",
+      "county": "آذرشهر",
+      "establishment_year_shamsi": 1336,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1957-1958 میلادی"
+    },
+    {
+      "city": "بندر دیلم",
+      "province": "بوشهر",
+      "county": "دیلم",
+      "establishment_year_shamsi": 1337,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان بوشهر",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_بوشهر",
+        "https://fa.wikipedia.org/wiki/بندر_دیلم"
+      ],
+      "alternative_dates": [
+        "۱۳۳۶ (سال شهرشدن در مقاله بندر دیلم)"
+      ],
+      "notes": "اختلاف یک‌ساله بین جدول استان و مقاله شهر؛ شهرستان دیلم در ۹ مهر ۱۳۷۴ تأسیس شده",
+      "establishment_year_gregorian": "~1958-1959 میلادی"
+    },
+    {
+      "city": "خورموج",
+      "province": "بوشهر",
+      "county": "دشتی",
+      "establishment_year_shamsi": 1337,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان بوشهر",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_بوشهر"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1958-1959 میلادی"
+    },
+    {
+      "city": "سلماس",
+      "province": "آذربایجان غربی",
+      "county": "سلماس",
+      "establishment_year_shamsi": 1339,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1960-1961 میلادی"
+    },
+    {
+      "city": "قره‌ضیاءالدین",
+      "province": "آذربایجان غربی",
+      "county": "چایپاره",
+      "establishment_year_shamsi": 1339,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1960-1961 میلادی"
+    },
+    {
+      "city": "پیرانشهر",
+      "province": "آذربایجان غربی",
+      "county": "پیرانشهر",
+      "establishment_year_shamsi": 1339,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "سال تأسیس شهرستان پیرانشهر: ۱۳۴۸ (فهرست شهرستان‌های ایران)",
+      "establishment_year_gregorian": "~1960-1961 میلادی"
+    },
+    {
+      "city": "الشتر",
+      "province": "لرستان",
+      "county": "سلسله",
+      "establishment_year_shamsi": 1340,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان لرستان",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_لرستان"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1961-1962 میلادی"
+    },
+    {
+      "city": "پلدختر",
+      "province": "لرستان",
+      "county": "پلدختر",
+      "establishment_year_shamsi": 1342,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان لرستان",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_لرستان"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1963-1964 میلادی"
+    },
+    {
+      "city": "گراش",
+      "province": "فارس",
+      "county": "گراش",
+      "establishment_year_shamsi": 1344,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1965-1966 میلادی"
+    },
+    {
+      "city": "کوار",
+      "province": "فارس",
+      "county": "کوار",
+      "establishment_year_shamsi": 1345,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1966-1967 میلادی"
+    },
+    {
+      "city": "نورآباد (دلفان)",
+      "province": "لرستان",
+      "county": "دلفان",
+      "establishment_year_shamsi": 1352,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان لرستان",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_لرستان"
+      ],
+      "alternative_dates": [],
+      "notes": "برای تمایز از نورآباد ممسنی (فارس) با نام دلفان نیز ثبت شده",
+      "establishment_year_gregorian": "~1973-1974 میلادی"
+    },
+    {
+      "city": "آستانه",
+      "province": "مرکزی",
+      "county": "شازند",
+      "establishment_year_shamsi": 1359,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "imo.org.ir — فایل سال تأسیس شهر (طبق نمونه ارائه‌شده توسط کاربر)",
+      "sources": [
+        "http://www.imo.org.ir",
+        "https://fa.wikipedia.org/wiki/فهرست_شهرستان‌های_استان_مرکزی"
+      ],
+      "alternative_dates": [
+        "۱۳۵۵ (سال شهرشدن در مقاله آستانه (شازند))"
+      ],
+      "notes": "۱۳۵۹ با سال تأسیس شهرستان شازند مطابقت دارد؛ اختلاف با مقاله شهر (۱۳۵۵) ثبت شد",
+      "establishment_year_gregorian": "~1980-1981 میلادی"
+    },
+    {
+      "city": "شازند",
+      "province": "مرکزی",
+      "county": "شازند",
+      "establishment_year_shamsi": 1359,
+      "establishment_type": "تفکیک شهرستانی",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرستان‌های استان مرکزی",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرستان‌های_استان_مرکزی"
+      ],
+      "alternative_dates": [],
+      "notes": "سال تأسیس شهرستان شازند؛ شهرستان مادر در منبع تصریح نشده (جداشده از اراک فرض می‌شود اما ثبت نشد)",
+      "establishment_year_gregorian": "~1980-1981 میلادی"
+    },
+    {
+      "city": "صفاشهر",
+      "province": "فارس",
+      "county": "خرم‌بید",
+      "establishment_year_shamsi": 1361,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1982-1983 میلادی"
+    },
+    {
+      "city": "لامرد",
+      "province": "فارس",
+      "county": "لامرد",
+      "establishment_year_shamsi": 1362,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1983-1984 میلادی"
+    },
+    {
+      "city": "فولادشهر",
+      "province": "اصفهان",
+      "county": "لنجان",
+      "establishment_year_shamsi": 1363,
+      "establishment_type": "شهر جدید",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fooladshahr.ir — معرفی شهر، شهرداری فولادشهر",
+      "sources": [
+        "https://www.fooladshahr.ir/fouladshahr-glance/foolad-shahr/",
+        "https://wikibin.ir/article/wp/فولاد_شهر"
+      ],
+      "alternative_dates": [
+        "۱۳۴۲ (بنیان‌گذاری برای اسکان کارمندان ذوب‌آهن)",
+        "۱۳۷۲ (تأسیس رسمی شهرداری)"
+      ],
+      "notes": "از سال ۱۳۶۳ به‌عنوان شهر جدید فعالیت کرد؛ مصوبه هیئت وزیران ۱۳۶۶",
+      "establishment_year_gregorian": "~1984-1985 میلادی"
+    },
+    {
+      "city": "هشتگرد",
+      "province": "البرز",
+      "county": null,
+      "establishment_year_shamsi": 1368,
+      "establishment_type": "شهر جدید",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "eghtesadnews.com — هشت شهر جدید سد سرریز جمعیت می‌شوند",
+      "sources": [
+        "https://www.eghtesadnews.com/بخش-اخبار-2/114916-هشت-شهر-جدید-سد-سرریز-جمعیت-می-شوند",
+        "https://adineh-karaj.ir/روند-اجرایی-پروژه-های-عمرانی-در-شهرجدید-هشتگرد-شتاب-گرفته-است/"
+      ],
+      "alternative_dates": [
+        "مطالعات از ۱۳۶۷ آغاز شد (به نقل از آدینه کرج)"
+      ],
+      "notes": "تصویب در شورای عالی شهرسازی و معماری در ۱۳۶۸",
+      "establishment_year_gregorian": "~1989-1990 میلادی"
+    },
+    {
+      "city": "لالی",
+      "province": "خوزستان",
+      "county": "لالی",
+      "establishment_year_shamsi": 1369,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — لالی",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/لالی"
+      ],
+      "alternative_dates": [],
+      "notes": "سال شهرشدن ۱۳۶۹؛ در سال ۱۳۸۱ شهرستان مستقل شد",
+      "establishment_year_gregorian": "~1990-1991 میلادی"
+    },
+    {
+      "city": "قائمیه",
+      "province": "فارس",
+      "county": "کوه‌چنار",
+      "establishment_year_shamsi": 1370,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1991-1992 میلادی"
+    },
+    {
+      "city": "باب‌انار",
+      "province": "فارس",
+      "county": "خفر",
+      "establishment_year_shamsi": 1375,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1996-1997 میلادی"
+    },
+    {
+      "city": "بخشایش",
+      "province": "آذربایجان شرقی",
+      "county": "هریس",
+      "establishment_year_shamsi": 1375,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1996-1997 میلادی"
+    },
+    {
+      "city": "چقابل",
+      "province": "لرستان",
+      "county": "رومشکان",
+      "establishment_year_shamsi": 1375,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان لرستان",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_لرستان"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1996-1997 میلادی"
+    },
+    {
+      "city": "گراب",
+      "province": "لرستان",
+      "county": "کوهدشت",
+      "establishment_year_shamsi": 1375,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان لرستان",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_لرستان"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1996-1997 میلادی"
+    },
+    {
+      "city": "لیلان",
+      "province": "آذربایجان شرقی",
+      "county": "ملکان",
+      "establishment_year_shamsi": 1376,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1997-1998 میلادی"
+    },
+    {
+      "city": "پرند",
+      "province": "تهران",
+      "county": null,
+      "establishment_year_shamsi": 1377,
+      "establishment_type": "شهر جدید",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "eghtesadnews.com — هشت شهر جدید سد سرریز جمعیت می‌شوند",
+      "sources": [
+        "https://www.eghtesadnews.com/بخش-اخبار-2/114916-هشت-شهر-جدید-سد-سرریز-جمعیت-می-شوند",
+        "https://n-t-p.blog.ir/page/درباره-شهر-پرند"
+      ],
+      "alternative_dates": [
+        "مصوبه طرح جامع: ۱۳۷۷/۶/۶۹ و ۱۳۷۷/۶/۳۱ (شورای عالی شهرسازی)"
+      ],
+      "notes": "طرح جامع توسط مشاور اسکو ایران در ۱۳۷۷ تهیه و تصویب شد",
+      "establishment_year_gregorian": "~1998-1999 میلادی"
+    },
+    {
+      "city": "چالانچولان",
+      "province": "لرستان",
+      "county": "دورود",
+      "establishment_year_shamsi": 1377,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان لرستان",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_لرستان"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1998-1999 میلادی"
+    },
+    {
+      "city": "بیضا",
+      "province": "فارس",
+      "county": "بیضا",
+      "establishment_year_shamsi": 1378,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1999-2000 میلادی"
+    },
+    {
+      "city": "زاغه",
+      "province": "لرستان",
+      "county": "خرم‌آباد",
+      "establishment_year_shamsi": 1378,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان لرستان",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_لرستان"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~1999-2000 میلادی"
+    },
+    {
+      "city": "پیشین",
+      "province": "سیستان و بلوچستان",
+      "county": "راسک",
+      "establishment_year_shamsi": 1378,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "سال شهرشدن در جدول استان سیستان و بلوچستان",
+      "establishment_year_gregorian": "~1999-2000 میلادی"
+    },
+    {
+      "city": "پاکدشت",
+      "province": "تهران",
+      "county": "پاکدشت",
+      "establishment_year_shamsi": 1379,
+      "establishment_type": "تفکیک شهرستانی",
+      "separated_from": "ورامین",
+      "date_confidence": "low",
+      "source": "tebyan.net — آشنایی با شهرستان ورامین تهران",
+      "sources": [
+        "https://www.tebyan.net/news/412859/آشنایی-با-شهرستان-ورامین-تهران",
+        "https://jazebeha.com/ایرانگردی/تهران/دیدنیهای-پاکدشت/"
+      ],
+      "alternative_dates": [
+        "۱۳۷۶ (به نقل از tebyan: پاکدشت، پیشوا و قرچک به ترتیب ۱۳۷۶، ۱۳۸۹، ۱۳۹۱)"
+      ],
+      "notes": "اختلاف بین منابع (۱۳۷۶ در برابر ۱۳۷۹)؛ پیش‌تر تابع ورامین بود",
+      "establishment_year_gregorian": "~2000-2001 میلادی"
+    },
+    {
+      "city": "اندیشه",
+      "province": "تهران",
+      "county": null,
+      "establishment_year_shamsi": 1382,
+      "establishment_type": "شهر جدید",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "eghtesadnews.com — هشت شهر جدید سد سرریز جمعیت می‌شوند",
+      "sources": [
+        "https://www.eghtesadnews.com/بخش-اخبار-2/114916-هشت-شهر-جدید-سد-سرریز-جمعیت-می-شوند"
+      ],
+      "alternative_dates": [],
+      "notes": "منبع دوم برای این رکورد در دسترس نبود",
+      "establishment_year_gregorian": "~2003-2004 میلادی"
+    },
+    {
+      "city": "پردیس",
+      "province": "تهران",
+      "county": "پردیس",
+      "establishment_year_shamsi": 1384,
+      "establishment_type": "شهر جدید",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "eghtesadnews.com — هشت شهر جدید سد سرریز جمعیت می‌شوند",
+      "sources": [
+        "https://www.eghtesadnews.com/بخش-اخبار-2/114916-هشت-شهر-جدید-سد-سرریز-جمعیت-می-شوند",
+        "https://pardis-land.ir/everything-about-the-new-city-of-pardis/"
+      ],
+      "alternative_dates": [
+        "۱۳۶۸ (تصویب ایجاد شهر جدید پردیس)،۱۳۹۱ (تشکیل شهرستان پردیس)"
+      ],
+      "notes": "اختلاف بین سال تصویب (۱۳۶۸)، سال تأسیس (۱۳۸۴) و سال شهرستان شدن (۱۳۹۱)",
+      "establishment_year_gregorian": "~2005-2006 میلادی"
+    },
+    {
+      "city": "سهند",
+      "province": "آذربایجان شرقی",
+      "county": "اسکو",
+      "establishment_year_shamsi": 1386,
+      "establishment_type": "شهر جدید",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران",
+        "https://www.eghtesadnews.com/بخش-اخبار-2/114916-هشت-شهر-جدید-سد-سرریز-جمعیت-می-شوند"
+      ],
+      "alternative_dates": [],
+      "notes": "سال شهرشدن ۱۳۸۶؛ به‌عنوان شهر جدید سهند در منابع وزارت راه ذکر شده",
+      "establishment_year_gregorian": "~2007-2008 میلادی"
+    },
+    {
+      "city": "صدرا",
+      "province": "فارس",
+      "county": "شیراز",
+      "establishment_year_shamsi": 1388,
+      "establishment_type": "شهر جدید",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران",
+        "https://fa.wikipedia.org/wiki/شرکت_عمران_شهرهای_جدید"
+      ],
+      "alternative_dates": [],
+      "notes": "سال شهرشدن ۱۳۸۸؛ از شهرهای جدید نسل اول شرکت عمران",
+      "establishment_year_gregorian": "~2009-2010 میلادی"
+    },
+    {
+      "city": "ملارد",
+      "province": "تهران",
+      "county": "ملارد",
+      "establishment_year_shamsi": 1388,
+      "establishment_type": "تفکیک شهرستانی",
+      "separated_from": "شهریار",
+      "date_confidence": "high",
+      "source": "fa.wikipedia.org — شهرستان ملارد",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/شهرستان_ملارد"
+      ],
+      "alternative_dates": [],
+      "notes": "در تاریخ ۲۳ فروردین ۱۳۸۸ از شهرستان شهریار جدا شد و مستقل گردید",
+      "establishment_year_gregorian": "~2009-2010 میلادی"
+    },
+    {
+      "city": "قره‌بلاغ",
+      "province": "فارس",
+      "county": "فسا",
+      "establishment_year_shamsi": 1390,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای ایران",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~2011-2012 میلادی"
+    },
+    {
+      "city": "عالی‌شهر",
+      "province": "بوشهر",
+      "county": "بوشهر",
+      "establishment_year_shamsi": 1393,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان بوشهر",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_بوشهر"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~2014-2015 میلادی"
+    },
+    {
+      "city": "ونایی",
+      "province": "لرستان",
+      "county": "بروجرد",
+      "establishment_year_shamsi": 1397,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان لرستان",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_لرستان"
+      ],
+      "alternative_dates": [],
+      "notes": "",
+      "establishment_year_gregorian": "~2018-2019 میلادی"
+    },
+    {
+      "city": "ایلام",
+      "province": "ایلام",
+      "county": "ایلام",
+      "establishment_year_shamsi": null,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "low",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان ایلام",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_ایلام"
+      ],
+      "alternative_dates": [],
+      "notes": "ستون سال شهر شدن برای همه ۲۷ شهر این استان در منبع خالی است",
+      "establishment_year_gregorian": null
+    },
+    {
+      "city": "بروجرد",
+      "province": "لرستان",
+      "county": "بروجرد",
+      "establishment_year_shamsi": null,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "low",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان لرستان",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_لرستان"
+      ],
+      "alternative_dates": [],
+      "notes": "ستون سال شهر شدن در جدول منبع خالی است",
+      "establishment_year_gregorian": null
+    },
+    {
+      "city": "دهلران",
+      "province": "ایلام",
+      "county": "دهلران",
+      "establishment_year_shamsi": null,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "low",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان ایلام",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_ایلام"
+      ],
+      "alternative_dates": [],
+      "notes": "ستون سال شهر شدن در منبع خالی است",
+      "establishment_year_gregorian": null
+    },
+    {
+      "city": "معمولان",
+      "province": "لرستان",
+      "county": "معمولان",
+      "establishment_year_shamsi": null,
+      "establishment_type": "شهر",
+      "separated_from": null,
+      "date_confidence": "low",
+      "source": "fa.wikipedia.org — فهرست شهرهای استان لرستان",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/فهرست_شهرهای_استان_لرستان"
+      ],
+      "alternative_dates": [],
+      "notes": "ستون سال شهر شدن در جدول منبع خالی است",
+      "establishment_year_gregorian": null
+    }
+  ]
+}

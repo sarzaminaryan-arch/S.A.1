@@ -23,6 +23,7 @@ return array(
 	),
 	'groups' => array(
 		'climate' => 'اقلیم و آب‌وهوا',
+		'heritage' => 'میراث و اصالت',
 		'geography' => 'جغرافیا و محیط',
 		'composite' => 'شاخص‌های ترکیبی',
 		'tourism' => 'گردشگری و میراث جهانی',
@@ -147,6 +148,30 @@ return array(
 			'definition' => 'میانگین روزانهٔ انرژی تابش خورشیدی دریافتی در سطح افقی (با لحاظ پوشش ابر، پارامتر ALLSKY_SFC_SW_DWN) طی دورهٔ ۲۵سالهٔ ۲۰۰۱ تا ۲۰۲۵ بر حسب کیلووات‌ساعت بر متر مربع در روز. رتبهٔ ۱ یعنی بالاترین تابش خورشیدی (آفتابی‌ترین).',
 			'palette' => 'sequential',
 			'notes' => 'دادهٔ درجهٔ B (شبکهٔ ماهواره‌ای NASA CERES SYN1deg با تفکیک حدود ۱ در ۱ درجه، معادل ۱۰۰ کیلومتر)، محاسبه‌شده با تبدیل دقیق W/m² × ۰٫۰۲۴ = kWh/m²/day. نسبت به داده‌های دمای MERRA-2 حساسیت بسیار کمتری به ارتفاع محلی دارد.',
+		),
+		'antiquity' => array(
+			'label' => 'اصالت',
+			'title' => 'رتبه اصالت (دیرینگی تاریخی شهرها و مناطق)',
+			'unit' => 'امتیاز',
+			'unit_long' => 'امتیاز از ۱۰۰',
+			'decimals' => 1,
+			'precise' => true,
+			'group' => 'heritage',
+			'direction' => 'desc',
+			'direction_label' => 'بیشتر = رتبهٔ ۱',
+			'source' => 'irangeo',
+			'status' => 'live',
+			'period_label' => 'سال مرجع ۲۰۲۵ میلادی (۱۴۰۴ شمسی)',
+			'data_year' => 1404,
+			'source_name' => 'استخراج فازهای ۱ تا ۳ سرزمین آریان (با استناد به ویکی‌پدیا، مرکز آمار ایران و اخبار رسمی)',
+			'source_doc' => 'جدول یکپارچهٔ شهرهای فاز ۱ (شهرهای باستانی، data/phase1)، فاز ۲ (شهر شدن از ۱۳۰۰، data/phase2) و فاز ۳ (شهرهای جدید و تازه‌تأسیس، data/phase3)',
+			'source_url' => 'https://fa.wikipedia.org/wiki/فهرست_شهرهای_ایران',
+			'normalization' => 'target',
+			'confidence' => 'B',
+			'levels' => array( 'county', 'province' ),
+			'definition' => 'امتیاز پایهٔ هر شهر از باکت قدمت نسبت به سال مرجع ۲۰۲۵ میلادی به دست می‌آید (بیش از ۲۰۰۰ سال پیش = ۱۰۰، ۱۰۰۰ تا ۲۰۰۰ = ۸۵، ۵۰۰ تا ۱۰۰۰ = ۷۰، ۱۰۰ تا ۵۰۰ = ۵۰، ۴۵ تا ۱۰۰ = ۳۰، ۵ تا ۴۵ = ۱۰، کمتر از ۵ سال یا بدون تاریخ = ۵ و شهرهای «در حال ایجاد» = ۳) و ضربدر ضریب اطمینان تاریخ (زیاد = ۱، متوسط = ۰٫۸۵، کم = ۰٫۶، بدون تاریخ = ۰٫۵) می‌شود؛ به مراکز استان ۵ امتیاز افزوده می‌شود (سقف ۱۰۰). امتیاز شهرستان برابر است با ۰٫۶۵ × بیشینهٔ امتیاز شهرهایش + ۰٫۲۰ × میانگین ۳ شهر برتر + ۰٫۱۵ × (۱۰۰ × نسبت شهرهای دارای امتیاز ۷۰ به بالا)؛ امتیاز استان برابر است با ۰٫۶۰ × بیشینهٔ شهرستان‌هایش + ۰٫۲۵ × میانگین ۳ شهرستان برتر + ۰٫۱۵ × (۱۰۰ × نسبت شهرستان‌های دارای امتیاز ۶۰ به بالا از کل شهرستان‌های استان). بیشترین امتیاز یعنی رتبهٔ ۱ (کهن‌ترین).',
+			'palette' => 'sequential',
+			'notes' => 'منابع تاریخ: فازهای ۱ تا ۳ سرزمین آریان؛ سال‌های شمسی با فرمول ۲۰۲۵ − (شمسی + ۶۲۱) به «سال پیش» تبدیل شده‌اند و تاریخ‌های متنی فاز ۱ با جدول دستی MANUAL_BCE_MAP عددی شده‌اند. پوشش شهرستانی بر پایهٔ شهرهای ثبت‌شده در فازهای ۱ تا ۳ است؛ شهرستان‌های بدون شهر در این فازها «داده ناکافی» می‌گیرند و جریمه نمی‌شوند.',
 		),
 		'area_km2' => array(
 			'label' => 'مساحت',
@@ -702,6 +727,7 @@ return array(
 	),
 	'national' => array(
 		'aging_index' => 25.382186,
+		'antiquity' => 51.34,
 		'area_km2' => 1628771.0,
 		'county_count_1395' => 429.0,
 		'female_literacy_rate' => 81.960917,
@@ -722,6 +748,7 @@ return array(
 			'annual_mean_temp_c' => 7.25,
 			'annual_precip_mm' => 507.7,
 			'annual_solar_kwh_m2' => 5.247,
+			'antiquity' => 6.15,
 			'area_km2' => 5122.0,
 			'coldest_month_temp_c' => -6.23,
 			'county_count_1395' => 6.0,
@@ -780,6 +807,7 @@ return array(
 			'annual_mean_temp_c' => 26.19,
 			'annual_precip_mm' => 314.1,
 			'annual_solar_kwh_m2' => 5.643,
+			'antiquity' => 32.7,
 			'area_km2' => 22743.0,
 			'coldest_month_temp_c' => 17.24,
 			'county_count_1395' => 10.0,
@@ -838,6 +866,7 @@ return array(
 			'annual_mean_temp_c' => 9.54,
 			'annual_precip_mm' => 237.4,
 			'annual_solar_kwh_m2' => 4.745,
+			'antiquity' => 35.55,
 			'area_km2' => 45651.0,
 			'coldest_month_temp_c' => -3.55,
 			'county_count_1395' => 20.0,
@@ -867,6 +896,7 @@ return array(
 			'annual_mean_temp_c' => 16.68,
 			'annual_precip_mm' => 273.9,
 			'annual_solar_kwh_m2' => 5.932,
+			'antiquity' => 82.56,
 			'area_km2' => 122608.0,
 			'coldest_month_temp_c' => 4.35,
 			'county_count_1395' => 29.0,
@@ -896,6 +926,7 @@ return array(
 			'annual_mean_temp_c' => 16.92,
 			'annual_precip_mm' => 1019.0,
 			'annual_solar_kwh_m2' => 3.864,
+			'antiquity' => 30.7,
 			'area_km2' => 14042.0,
 			'coldest_month_temp_c' => 8.04,
 			'county_count_1395' => 16.0,
@@ -925,6 +956,7 @@ return array(
 			'annual_mean_temp_c' => 18.12,
 			'annual_precip_mm' => 281.2,
 			'annual_solar_kwh_m2' => 4.839,
+			'antiquity' => 3.07,
 			'area_km2' => 20367.0,
 			'coldest_month_temp_c' => 6.81,
 			'county_count_1395' => 14.0,
@@ -954,6 +986,7 @@ return array(
 			'annual_mean_temp_c' => 11.71,
 			'annual_precip_mm' => 284.9,
 			'annual_solar_kwh_m2' => 5.377,
+			'antiquity' => 68.29,
 			'area_km2' => 19368.0,
 			'coldest_month_temp_c' => -1.48,
 			'county_count_1395' => 9.0,
@@ -983,6 +1016,7 @@ return array(
 			'annual_mean_temp_c' => 27.88,
 			'annual_precip_mm' => 113.2,
 			'annual_solar_kwh_m2' => 5.805,
+			'antiquity' => 2.81,
 			'area_km2' => 70697.0,
 			'coldest_month_temp_c' => 19.38,
 			'county_count_1395' => 13.0,
@@ -1012,6 +1046,7 @@ return array(
 			'annual_mean_temp_c' => 19.07,
 			'annual_precip_mm' => 387.2,
 			'annual_solar_kwh_m2' => 5.483,
+			'antiquity' => 5.16,
 			'area_km2' => 20133.0,
 			'coldest_month_temp_c' => 5.49,
 			'county_count_1395' => 10.0,
@@ -1041,6 +1076,7 @@ return array(
 			'annual_mean_temp_c' => 15.7,
 			'annual_precip_mm' => 164.4,
 			'annual_solar_kwh_m2' => 5.775,
+			'antiquity' => 67.28,
 			'area_km2' => 107018.0,
 			'coldest_month_temp_c' => 2.54,
 			'county_count_1395' => 24.0,
@@ -1070,6 +1106,7 @@ return array(
 			'annual_mean_temp_c' => 15.57,
 			'annual_precip_mm' => 116.9,
 			'annual_solar_kwh_m2' => 5.902,
+			'antiquity' => 67.84,
 			'area_km2' => 180726.0,
 			'coldest_month_temp_c' => 3.56,
 			'county_count_1395' => 23.0,
@@ -1128,6 +1165,7 @@ return array(
 			'annual_mean_temp_c' => 26.7,
 			'annual_precip_mm' => 197.2,
 			'annual_solar_kwh_m2' => 5.579,
+			'antiquity' => 66.16,
 			'area_km2' => 64055.0,
 			'coldest_month_temp_c' => 12.26,
 			'county_count_1395' => 27.0,
@@ -1215,6 +1253,7 @@ return array(
 			'annual_mean_temp_c' => 16.29,
 			'annual_precip_mm' => 357.9,
 			'annual_solar_kwh_m2' => 5.408,
+			'antiquity' => 44.19,
 			'area_km2' => 28294.0,
 			'coldest_month_temp_c' => 2.57,
 			'county_count_1395' => 11.0,
@@ -1244,6 +1283,7 @@ return array(
 			'annual_mean_temp_c' => 12.29,
 			'annual_precip_mm' => 219.2,
 			'annual_solar_kwh_m2' => 5.364,
+			'antiquity' => 21.37,
 			'area_km2' => 29127.0,
 			'coldest_month_temp_c' => -0.9,
 			'county_count_1395' => 12.0,
@@ -1389,6 +1429,7 @@ return array(
 			'annual_mean_temp_c' => 11.64,
 			'annual_precip_mm' => 186.3,
 			'annual_solar_kwh_m2' => 5.139,
+			'antiquity' => 60.19,
 			'area_km2' => 118851.0,
 			'coldest_month_temp_c' => -0.59,
 			'county_count_1395' => 28.0,
@@ -1418,6 +1459,7 @@ return array(
 			'annual_mean_temp_c' => 12.66,
 			'annual_precip_mm' => 233.8,
 			'annual_solar_kwh_m2' => 5.26,
+			'antiquity' => 76.04,
 			'area_km2' => 97491.0,
 			'coldest_month_temp_c' => -0.25,
 			'county_count_1395' => 8.0,
@@ -1447,6 +1489,7 @@ return array(
 			'annual_mean_temp_c' => 18.16,
 			'annual_precip_mm' => 65.7,
 			'annual_solar_kwh_m2' => 6.004,
+			'antiquity' => 50.2,
 			'area_km2' => 181785.0,
 			'coldest_month_temp_c' => 6.61,
 			'county_count_1395' => 19.0,
@@ -1505,6 +1548,7 @@ return array(
 			'annual_mean_temp_c' => 16.9,
 			'annual_precip_mm' => 310.5,
 			'annual_solar_kwh_m2' => 5.19,
+			'antiquity' => 61.87,
 			'area_km2' => 13692.0,
 			'coldest_month_temp_c' => 3.34,
 			'county_count_1395' => 16.0,
@@ -1534,6 +1578,7 @@ return array(
 			'annual_mean_temp_c' => 10.85,
 			'annual_precip_mm' => 299.5,
 			'annual_solar_kwh_m2' => 5.096,
+			'antiquity' => 34.39,
 			'area_km2' => 37411.0,
 			'coldest_month_temp_c' => -2.75,
 			'county_count_1395' => 17.0,
@@ -1563,6 +1608,7 @@ return array(
 			'annual_mean_temp_c' => 17.31,
 			'annual_precip_mm' => 54.8,
 			'annual_solar_kwh_m2' => 5.885,
+			'antiquity' => 46.96,
 			'area_km2' => 73477.0,
 			'coldest_month_temp_c' => 4.48,
 			'county_count_1395' => 10.0,
@@ -1592,6 +1638,7 @@ return array(
 			'annual_mean_temp_c' => 9.5,
 			'annual_precip_mm' => 379.9,
 			'annual_solar_kwh_m2' => 5.138,
+			'antiquity' => 34.32,
 			'area_km2' => 21773.0,
 			'coldest_month_temp_c' => -2.57,
 			'county_count_1395' => 8.0,
@@ -1619,6 +1666,7 @@ return array(
 	'counties' => array(
 		'abadan' => array(
 			'aging_index' => 16.935258,
+			'antiquity' => 36.12,
 			'distance_to_capital_km' => 114.83,
 			'distance_to_tehran_km' => 660.67,
 			'elevation_m' => 6.0,
@@ -1691,6 +1739,7 @@ return array(
 		),
 		'abumusa' => array(
 			'aging_index' => 1.052632,
+			'antiquity' => 3.61,
 			'distance_to_capital_km' => 191.7,
 			'distance_to_tehran_km' => 1145.11,
 			'elevation_m' => 5.0,
@@ -1727,6 +1776,7 @@ return array(
 		),
 		'ahar' => array(
 			'aging_index' => 29.389985,
+			'antiquity' => 36.12,
 			'distance_to_capital_km' => 81.02,
 			'distance_to_tehran_km' => 492.76,
 			'elevation_m' => 1344.0,
@@ -1751,6 +1801,7 @@ return array(
 		),
 		'ahvaz-city' => array(
 			'aging_index' => 16.471282,
+			'antiquity' => 2.55,
 			'distance_to_capital_km' => 0.0,
 			'distance_to_tehran_km' => 546.77,
 			'elevation_m' => 23.0,
@@ -1799,6 +1850,7 @@ return array(
 		),
 		'aligudarz' => array(
 			'aging_index' => 23.87049,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 124.31,
 			'distance_to_tehran_km' => 297.86,
 			'elevation_m' => 1988.0,
@@ -1910,6 +1962,7 @@ return array(
 		),
 		'arak' => array(
 			'aging_index' => 32.510861,
+			'antiquity' => 25.93,
 			'distance_to_capital_km' => 0.0,
 			'distance_to_tehran_km' => 234.96,
 			'elevation_m' => 1742.0,
@@ -2105,6 +2158,7 @@ return array(
 		),
 		'azarshahr' => array(
 			'aging_index' => 32.460056,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 45.06,
 			'distance_to_tehran_km' => 534.22,
 			'elevation_m' => 1392.0,
@@ -2117,6 +2171,7 @@ return array(
 		),
 		'azna' => array(
 			'aging_index' => 29.261167,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 102.15,
 			'distance_to_tehran_km' => 304.86,
 			'elevation_m' => 1862.0,
@@ -2264,6 +2319,7 @@ return array(
 		),
 		'bam' => array(
 			'aging_index' => 15.194172,
+			'antiquity' => 51.0,
 			'distance_to_capital_km' => 179.94,
 			'distance_to_tehran_km' => 981.15,
 			'elevation_m' => 1062.0,
@@ -2282,6 +2338,7 @@ return array(
 		),
 		'bandar-e-abbas' => array(
 			'aging_index' => 11.566491,
+			'antiquity' => 2.55,
 			'distance_to_capital_km' => 0.0,
 			'distance_to_tehran_km' => 1052.81,
 			'elevation_m' => 9.0,
@@ -2294,6 +2351,7 @@ return array(
 		),
 		'bandar-e-anzali' => array(
 			'aging_index' => 65.485468,
+			'antiquity' => 36.12,
 			'distance_to_capital_km' => 24.77,
 			'distance_to_tehran_km' => 262.82,
 			'elevation_m' => -16.0,
@@ -2476,6 +2534,7 @@ return array(
 			'working_age_share' => 67.743416,
 		),
 		'beyza' => array(
+			'antiquity' => 7.23,
 			'elevation_m' => 1636.0,
 		),
 		'bijar' => array(
@@ -2540,6 +2599,7 @@ return array(
 		),
 		'bonab' => array(
 			'aging_index' => 24.985509,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 84.82,
 			'distance_to_tehran_km' => 510.64,
 			'elevation_m' => 1293.0,
@@ -2576,6 +2636,7 @@ return array(
 		),
 		'borujerd' => array(
 			'aging_index' => 32.397551,
+			'antiquity' => 6.68,
 			'distance_to_capital_km' => 58.43,
 			'distance_to_tehran_km' => 312.55,
 			'elevation_m' => 1577.0,
@@ -2600,6 +2661,7 @@ return array(
 		),
 		'bostanabad' => array(
 			'aging_index' => 24.482772,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 54.27,
 			'distance_to_tehran_km' => 471.14,
 			'elevation_m' => 1727.0,
@@ -2648,6 +2710,7 @@ return array(
 		),
 		'bukan' => array(
 			'aging_index' => 21.837856,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 152.54,
 			'distance_to_tehran_km' => 474.41,
 			'elevation_m' => 1353.0,
@@ -2660,6 +2723,7 @@ return array(
 		),
 		'bushehr-county' => array(
 			'aging_index' => 13.517677,
+			'antiquity' => 42.1,
 			'distance_to_capital_km' => 0.0,
 			'distance_to_tehran_km' => 749.06,
 			'elevation_m' => 8.0,
@@ -2672,6 +2736,7 @@ return array(
 		),
 		'chabahar' => array(
 			'aging_index' => 6.463988,
+			'antiquity' => 1.53,
 			'distance_to_capital_km' => 468.01,
 			'distance_to_tehran_km' => 1455.34,
 			'elevation_m' => 16.0,
@@ -2753,6 +2818,7 @@ return array(
 		),
 		'chaypareh' => array(
 			'aging_index' => 20.340419,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 148.93,
 			'distance_to_tehran_km' => 665.85,
 			'elevation_m' => 1096.0,
@@ -2776,6 +2842,7 @@ return array(
 			'working_age_share' => 68.15308,
 		),
 		'chenar-shahijan' => array(
+			'antiquity' => 7.23,
 			'elevation_m' => 885.0,
 		),
 		'chenaran' => array(
@@ -2840,6 +2907,7 @@ return array(
 		),
 		'damghan' => array(
 			'aging_index' => 37.544239,
+			'antiquity' => 87.25,
 			'distance_to_capital_km' => 107.98,
 			'distance_to_tehran_km' => 271.23,
 			'elevation_m' => 1159.0,
@@ -2852,6 +2920,7 @@ return array(
 		),
 		'darab' => array(
 			'aging_index' => 19.517689,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 217.19,
 			'distance_to_tehran_km' => 826.28,
 			'elevation_m' => 1127.0,
@@ -2875,6 +2944,7 @@ return array(
 			'working_age_share' => 67.930343,
 		),
 		'dargazin' => array(
+			'antiquity' => 3.61,
 			'elevation_m' => 1789.0,
 		),
 		'darmiyan' => array(
@@ -2915,6 +2985,7 @@ return array(
 		),
 		'dashtestan' => array(
 			'aging_index' => 21.667186,
+			'antiquity' => 25.5,
 			'distance_to_capital_km' => 49.99,
 			'distance_to_tehran_km' => 713.97,
 			'elevation_m' => 70.0,
@@ -2966,6 +3037,7 @@ return array(
 		),
 		'dehloran' => array(
 			'aging_index' => 20.68412,
+			'antiquity' => 2.55,
 			'distance_to_capital_km' => 131.11,
 			'distance_to_tehran_km' => 504.47,
 			'elevation_m' => 224.0,
@@ -2978,6 +3050,7 @@ return array(
 		),
 		'delfan' => array(
 			'aging_index' => 17.351847,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 74.13,
 			'distance_to_tehran_km' => 359.69,
 			'elevation_m' => 1796.0,
@@ -3014,6 +3087,7 @@ return array(
 		),
 		'deylam' => array(
 			'aging_index' => 20.430108,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 137.34,
 			'distance_to_tehran_km' => 637.01,
 			'elevation_m' => 5.0,
@@ -3038,6 +3112,7 @@ return array(
 		),
 		'dezful' => array(
 			'aging_index' => 19.2045,
+			'antiquity' => 36.12,
 			'distance_to_capital_km' => 120.99,
 			'distance_to_tehran_km' => 459.15,
 			'elevation_m' => 146.0,
@@ -3065,6 +3140,7 @@ return array(
 		),
 		'dorud' => array(
 			'aging_index' => 21.75206,
+			'antiquity' => 19.98,
 			'distance_to_capital_km' => 65.45,
 			'distance_to_tehran_km' => 324.12,
 			'elevation_m' => 1457.0,
@@ -3089,6 +3165,7 @@ return array(
 		),
 		'eqlid' => array(
 			'aging_index' => 29.68254,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 144.16,
 			'distance_to_tehran_km' => 546.35,
 			'elevation_m' => 2215.0,
@@ -3152,6 +3229,7 @@ return array(
 		),
 		'estahban' => array(
 			'aging_index' => 29.242472,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 155.99,
 			'distance_to_tehran_km' => 770.96,
 			'elevation_m' => 1746.0,
@@ -3317,6 +3395,7 @@ return array(
 		),
 		'fasa' => array(
 			'aging_index' => 26.862099,
+			'antiquity' => 19.98,
 			'distance_to_capital_km' => 131.62,
 			'distance_to_tehran_km' => 780.04,
 			'elevation_m' => 1371.0,
@@ -3365,6 +3444,7 @@ return array(
 		),
 		'firuzabad' => array(
 			'aging_index' => 30.794548,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 85.23,
 			'distance_to_tehran_km' => 769.14,
 			'elevation_m' => 1327.0,
@@ -3485,6 +3565,7 @@ return array(
 		),
 		'gerash' => array(
 			'aging_index' => 19.953149,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 266.62,
 			'distance_to_tehran_km' => 928.71,
 			'elevation_m' => 926.0,
@@ -3665,6 +3746,7 @@ return array(
 		),
 		'hamedan' => array(
 			'aging_index' => 31.302384,
+			'antiquity' => 91.5,
 			'distance_to_capital_km' => 0.0,
 			'distance_to_tehran_km' => 279.15,
 			'elevation_m' => 1823.0,
@@ -3740,6 +3822,7 @@ return array(
 		),
 		'heris' => array(
 			'aging_index' => 25.296255,
+			'antiquity' => 7.23,
 			'distance_to_capital_km' => 74.5,
 			'distance_to_tehran_km' => 474.27,
 			'elevation_m' => 1908.0,
@@ -3779,6 +3862,7 @@ return array(
 		),
 		'ilam-city' => array(
 			'aging_index' => 22.065956,
+			'antiquity' => 6.8,
 			'distance_to_capital_km' => 0.0,
 			'distance_to_tehran_km' => 508.2,
 			'elevation_m' => 1405.0,
@@ -3803,6 +3887,7 @@ return array(
 		),
 		'isfahan-city' => array(
 			'aging_index' => 35.322017,
+			'antiquity' => 49.6,
 			'distance_to_capital_km' => 0.0,
 			'distance_to_tehran_km' => 338.69,
 			'elevation_m' => 1579.0,
@@ -3830,6 +3915,7 @@ return array(
 		),
 		'jahrom' => array(
 			'aging_index' => 30.485441,
+			'antiquity' => 36.12,
 			'distance_to_capital_km' => 158.91,
 			'distance_to_tehran_km' => 825.09,
 			'elevation_m' => 1047.0,
@@ -3869,6 +3955,7 @@ return array(
 		),
 		'jask' => array(
 			'aging_index' => 11.836406,
+			'antiquity' => 1.53,
 			'distance_to_capital_km' => 226.99,
 			'distance_to_tehran_km' => 1272.15,
 			'elevation_m' => 6.0,
@@ -3896,6 +3983,7 @@ return array(
 		),
 		'jiroft' => array(
 			'aging_index' => 20.002364,
+			'antiquity' => 87.25,
 			'distance_to_capital_km' => 189.63,
 			'distance_to_tehran_km' => 981.83,
 			'elevation_m' => 678.0,
@@ -4085,6 +4173,7 @@ return array(
 		),
 		'kashan' => array(
 			'aging_index' => 32.983806,
+			'antiquity' => 87.25,
 			'distance_to_capital_km' => 151.68,
 			'distance_to_tehran_km' => 187.63,
 			'elevation_m' => 938.0,
@@ -4109,6 +4198,7 @@ return array(
 		),
 		'kavar' => array(
 			'aging_index' => 15.494537,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 47.64,
 			'distance_to_tehran_km' => 731.26,
 			'elevation_m' => 1553.0,
@@ -4121,6 +4211,7 @@ return array(
 		),
 		'kazerun' => array(
 			'aging_index' => 30.338058,
+			'antiquity' => 73.8,
 			'distance_to_capital_km' => 84.84,
 			'distance_to_tehran_km' => 675.41,
 			'elevation_m' => 850.0,
@@ -4145,6 +4236,7 @@ return array(
 		),
 		'kerman' => array(
 			'aging_index' => 21.016634,
+			'antiquity' => 40.38,
 			'distance_to_capital_km' => 0.0,
 			'distance_to_tehran_km' => 801.52,
 			'elevation_m' => 1762.0,
@@ -4180,6 +4272,7 @@ return array(
 			'working_age_share' => 61.002936,
 		),
 		'khafr' => array(
+			'antiquity' => 7.23,
 			'elevation_m' => 1325.0,
 		),
 		'khalilabad' => array(
@@ -4358,6 +4451,7 @@ return array(
 		),
 		'khormoj' => array(
 			'aging_index' => 20.503387,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 63.46,
 			'distance_to_tehran_km' => 782.25,
 			'elevation_m' => 54.0,
@@ -4370,6 +4464,7 @@ return array(
 		),
 		'khorramabad' => array(
 			'aging_index' => 22.735304,
+			'antiquity' => 59.38,
 			'distance_to_capital_km' => 0.0,
 			'distance_to_tehran_km' => 370.12,
 			'elevation_m' => 1188.0,
@@ -4382,6 +4477,7 @@ return array(
 		),
 		'khorrambid' => array(
 			'aging_index' => 22.816236,
+			'antiquity' => 7.23,
 			'distance_to_capital_km' => 128.52,
 			'distance_to_tehran_km' => 588.92,
 			'elevation_m' => 2306.0,
@@ -4418,6 +4514,7 @@ return array(
 		),
 		'khoy' => array(
 			'aging_index' => 23.796547,
+			'antiquity' => 42.5,
 			'distance_to_capital_km' => 111.46,
 			'distance_to_tehran_km' => 653.17,
 			'elevation_m' => 1148.0,
@@ -4526,6 +4623,7 @@ return array(
 		),
 		'kuhdasht' => array(
 			'aging_index' => 19.560296,
+			'antiquity' => 19.98,
 			'distance_to_capital_km' => 69.33,
 			'distance_to_tehran_km' => 420.74,
 			'elevation_m' => 1193.0,
@@ -4568,6 +4666,7 @@ return array(
 		),
 		'lali' => array(
 			'aging_index' => 17.764505,
+			'antiquity' => 7.23,
 			'distance_to_capital_km' => 118.85,
 			'distance_to_tehran_km' => 429.29,
 			'elevation_m' => 378.0,
@@ -4580,6 +4679,7 @@ return array(
 		),
 		'lamerd' => array(
 			'aging_index' => 19.302886,
+			'antiquity' => 7.23,
 			'distance_to_capital_km' => 260.91,
 			'distance_to_tehran_km' => 944.37,
 			'elevation_m' => 426.0,
@@ -4616,6 +4716,7 @@ return array(
 		),
 		'larestan' => array(
 			'aging_index' => 22.643628,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 277.7,
 			'distance_to_tehran_km' => 932.87,
 			'elevation_m' => 817.0,
@@ -4631,6 +4732,7 @@ return array(
 		),
 		'lenjan' => array(
 			'aging_index' => 27.047671,
+			'antiquity' => 7.23,
 			'distance_to_capital_km' => 40.36,
 			'distance_to_tehran_km' => 366.79,
 			'elevation_m' => 1705.0,
@@ -4655,6 +4757,7 @@ return array(
 		),
 		'mahabad' => array(
 			'aging_index' => 22.593297,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 104.82,
 			'distance_to_tehran_km' => 522.06,
 			'elevation_m' => 1331.0,
@@ -4703,6 +4806,7 @@ return array(
 		),
 		'mahshahr' => array(
 			'aging_index' => 12.169822,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 97.47,
 			'distance_to_tehran_km' => 606.34,
 			'elevation_m' => 8.0,
@@ -4727,6 +4831,7 @@ return array(
 		),
 		'maku' => array(
 			'aging_index' => 16.06334,
+			'antiquity' => 42.5,
 			'distance_to_capital_km' => 200.48,
 			'distance_to_tehran_km' => 730.41,
 			'elevation_m' => 1303.0,
@@ -4739,6 +4844,7 @@ return array(
 		),
 		'malard' => array(
 			'aging_index' => 11.977667,
+			'antiquity' => 8.5,
 			'distance_to_capital_km' => 37.33,
 			'distance_to_tehran_km' => 37.33,
 			'elevation_m' => 1165.0,
@@ -4763,6 +4869,7 @@ return array(
 		),
 		'malekan' => array(
 			'aging_index' => 23.487506,
+			'antiquity' => 19.98,
 			'distance_to_capital_km' => 105.55,
 			'distance_to_tehran_km' => 499.72,
 			'elevation_m' => 1303.0,
@@ -4798,6 +4905,7 @@ return array(
 			'working_age_share' => 71.444859,
 		),
 		'mamulan' => array(
+			'antiquity' => 2.55,
 			'elevation_m' => 895.0,
 		),
 		'maneh' => array(
@@ -4826,6 +4934,7 @@ return array(
 		),
 		'maragheh' => array(
 			'aging_index' => 29.065899,
+			'antiquity' => 42.5,
 			'distance_to_capital_km' => 76.63,
 			'distance_to_tehran_km' => 497.43,
 			'elevation_m' => 1459.0,
@@ -4838,6 +4947,7 @@ return array(
 		),
 		'marand' => array(
 			'aging_index' => 32.562523,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 59.81,
 			'distance_to_tehran_km' => 583.98,
 			'elevation_m' => 1325.0,
@@ -4880,6 +4990,7 @@ return array(
 		),
 		'marvdasht' => array(
 			'aging_index' => 21.432881,
+			'antiquity' => 82.37,
 			'distance_to_capital_km' => 39.34,
 			'distance_to_tehran_km' => 659.95,
 			'elevation_m' => 1601.0,
@@ -4904,6 +5015,7 @@ return array(
 		),
 		'mashhad' => array(
 			'aging_index' => 19.996629,
+			'antiquity' => 34.81,
 			'distance_to_capital_km' => 0.0,
 			'distance_to_tehran_km' => 742.09,
 			'elevation_m' => 986.0,
@@ -5030,6 +5142,7 @@ return array(
 		),
 		'miandoab' => array(
 			'aging_index' => 22.359056,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 112.3,
 			'distance_to_tehran_km' => 493.74,
 			'elevation_m' => 1300.0,
@@ -5078,6 +5191,7 @@ return array(
 		),
 		'minudasht' => array(
 			'aging_index' => 20.997627,
+			'antiquity' => 3.61,
 			'distance_to_capital_km' => 92.97,
 			'distance_to_tehran_km' => 395.24,
 			'elevation_m' => 163.0,
@@ -5165,6 +5279,7 @@ return array(
 		),
 		'naqadeh' => array(
 			'aging_index' => 23.620404,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 71.94,
 			'distance_to_tehran_km' => 555.64,
 			'elevation_m' => 1328.0,
@@ -5237,6 +5352,7 @@ return array(
 		),
 		'neyriz' => array(
 			'aging_index' => 24.01817,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 179.96,
 			'distance_to_tehran_km' => 772.48,
 			'elevation_m' => 1610.0,
@@ -5249,6 +5365,7 @@ return array(
 		),
 		'neyshabur' => array(
 			'aging_index' => 23.635059,
+			'antiquity' => 76.41,
 			'distance_to_capital_km' => 73.24,
 			'distance_to_tehran_km' => 669.09,
 			'elevation_m' => 1199.0,
@@ -5345,6 +5462,7 @@ return array(
 		),
 		'osku' => array(
 			'aging_index' => 21.845291,
+			'antiquity' => 7.23,
 			'distance_to_capital_km' => 23.59,
 			'distance_to_tehran_km' => 530.08,
 			'elevation_m' => 1516.0,
@@ -5357,6 +5475,7 @@ return array(
 		),
 		'pakdasht' => array(
 			'aging_index' => 9.486597,
+			'antiquity' => 5.1,
 			'distance_to_capital_km' => 35.46,
 			'distance_to_tehran_km' => 35.46,
 			'elevation_m' => 1030.0,
@@ -5369,6 +5488,7 @@ return array(
 		),
 		'pardis' => array(
 			'aging_index' => 13.445437,
+			'antiquity' => 7.23,
 			'distance_to_capital_km' => 38.74,
 			'distance_to_tehran_km' => 38.74,
 			'elevation_m' => 1846.0,
@@ -5405,6 +5525,7 @@ return array(
 		),
 		'pasargad' => array(
 			'aging_index' => 23.705795,
+			'antiquity' => 100.0,
 			'distance_to_capital_km' => 78.14,
 			'distance_to_tehran_km' => 644.71,
 			'elevation_m' => 1784.0,
@@ -5429,6 +5550,7 @@ return array(
 		),
 		'piranshahr' => array(
 			'aging_index' => 13.075752,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 94.88,
 			'distance_to_tehran_km' => 571.7,
 			'elevation_m' => 1452.0,
@@ -5453,6 +5575,7 @@ return array(
 		),
 		'pol-e-dokhtar' => array(
 			'aging_index' => 21.997609,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 70.64,
 			'distance_to_tehran_km' => 439.75,
 			'elevation_m' => 663.0,
@@ -5704,6 +5827,7 @@ return array(
 			'working_age_share' => 75.30061,
 		),
 		'rask' => array(
+			'antiquity' => 7.23,
 			'elevation_m' => 402.0,
 		),
 		'ravansar' => array(
@@ -5756,6 +5880,7 @@ return array(
 		),
 		'rey' => array(
 			'aging_index' => 14.556514,
+			'antiquity' => 87.25,
 			'distance_to_capital_km' => 11.6,
 			'distance_to_tehran_km' => 11.6,
 			'elevation_m' => 1062.0,
@@ -5792,6 +5917,7 @@ return array(
 		),
 		'robat-karim' => array(
 			'aging_index' => 12.325572,
+			'antiquity' => 7.23,
 			'distance_to_capital_km' => 35.83,
 			'distance_to_tehran_km' => 35.83,
 			'elevation_m' => 1038.0,
@@ -5876,6 +6002,7 @@ return array(
 		),
 		'rumeshkan' => array(
 			'aging_index' => 17.463579,
+			'antiquity' => 7.23,
 			'distance_to_capital_km' => 81.82,
 			'distance_to_tehran_km' => 444.99,
 			'elevation_m' => 1095.0,
@@ -5927,6 +6054,7 @@ return array(
 		),
 		'salmas' => array(
 			'aging_index' => 21.49595,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 76.69,
 			'distance_to_tehran_km' => 651.15,
 			'elevation_m' => 1386.0,
@@ -5978,6 +6106,7 @@ return array(
 		),
 		'sarab' => array(
 			'aging_index' => 33.457593,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 110.15,
 			'distance_to_tehran_km' => 424.53,
 			'elevation_m' => 1684.0,
@@ -6053,6 +6182,7 @@ return array(
 		),
 		'sardasht' => array(
 			'aging_index' => 18.203805,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 159.47,
 			'distance_to_tehran_km' => 534.63,
 			'elevation_m' => 1519.0,
@@ -6161,6 +6291,7 @@ return array(
 		),
 		'savojablogh' => array(
 			'aging_index' => 19.55302,
+			'antiquity' => 7.23,
 			'distance_to_capital_km' => 31.54,
 			'distance_to_tehran_km' => 70.76,
 			'elevation_m' => 1274.0,
@@ -6173,6 +6304,7 @@ return array(
 		),
 		'selseleh' => array(
 			'aging_index' => 24.856051,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 42.73,
 			'distance_to_tehran_km' => 350.28,
 			'elevation_m' => 1624.0,
@@ -6257,6 +6389,7 @@ return array(
 		),
 		'shahin-dezh' => array(
 			'aging_index' => 27.689802,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 164.02,
 			'distance_to_tehran_km' => 446.5,
 			'elevation_m' => 1372.0,
@@ -6293,6 +6426,7 @@ return array(
 		),
 		'shahreza' => array(
 			'aging_index' => 35.658221,
+			'antiquity' => 36.12,
 			'distance_to_capital_km' => 73.76,
 			'distance_to_tehran_km' => 411.59,
 			'elevation_m' => 1829.0,
@@ -6305,6 +6439,7 @@ return array(
 		),
 		'shahriar' => array(
 			'aging_index' => 14.351479,
+			'antiquity' => 7.23,
 			'distance_to_capital_km' => 30.12,
 			'distance_to_tehran_km' => 30.12,
 			'elevation_m' => 1160.0,
@@ -6341,6 +6476,7 @@ return array(
 		),
 		'shazand' => array(
 			'aging_index' => 43.590839,
+			'antiquity' => 20.54,
 			'distance_to_capital_km' => 32.47,
 			'distance_to_tehran_km' => 266.4,
 			'elevation_m' => 1911.0,
@@ -6368,6 +6504,7 @@ return array(
 		),
 		'shiraz' => array(
 			'aging_index' => 29.815906,
+			'antiquity' => 42.85,
 			'distance_to_capital_km' => 0.0,
 			'distance_to_tehran_km' => 684.33,
 			'elevation_m' => 1541.0,
@@ -6404,6 +6541,7 @@ return array(
 		),
 		'shush' => array(
 			'aging_index' => 13.306635,
+			'antiquity' => 87.25,
 			'distance_to_capital_km' => 105.86,
 			'distance_to_tehran_km' => 484.93,
 			'elevation_m' => 71.0,
@@ -6488,6 +6626,7 @@ return array(
 		),
 		'sirvan' => array(
 			'aging_index' => 42.95416,
+			'antiquity' => 3.61,
 			'distance_to_capital_km' => 37.12,
 			'distance_to_tehran_km' => 480.55,
 			'elevation_m' => 791.0,
@@ -6560,6 +6699,7 @@ return array(
 		),
 		'tabriz' => array(
 			'aging_index' => 32.935935,
+			'antiquity' => 41.95,
 			'distance_to_capital_km' => 0.0,
 			'distance_to_tehran_km' => 525.41,
 			'elevation_m' => 1399.0,
@@ -6599,6 +6739,7 @@ return array(
 		),
 		'takab' => array(
 			'aging_index' => 31.668047,
+			'antiquity' => 21.68,
 			'distance_to_capital_km' => 221.69,
 			'distance_to_tehran_km' => 392.44,
 			'elevation_m' => 1805.0,
@@ -6797,6 +6938,7 @@ return array(
 		),
 		'yazd' => array(
 			'aging_index' => 18.607206,
+			'antiquity' => 55.25,
 			'distance_to_capital_km' => 0.0,
 			'distance_to_tehran_km' => 503.46,
 			'elevation_m' => 1217.0,
@@ -6809,6 +6951,7 @@ return array(
 		),
 		'zabol' => array(
 			'aging_index' => 10.764508,
+			'antiquity' => 71.55,
 			'distance_to_capital_km' => 181.08,
 			'distance_to_tehran_km' => 1071.19,
 			'elevation_m' => 481.0,
@@ -6833,6 +6976,7 @@ return array(
 		),
 		'zanjan-city' => array(
 			'aging_index' => 29.196832,
+			'antiquity' => 40.38,
 			'distance_to_capital_km' => 0.0,
 			'distance_to_tehran_km' => 281.86,
 			'elevation_m' => 1666.0,
@@ -6874,6 +7018,7 @@ return array(
 			'working_age_share' => 69.180215,
 		),
 		'zarghan' => array(
+			'antiquity' => 21.68,
 			'elevation_m' => 1600.0,
 		),
 		'zarrin-dasht' => array(
@@ -6932,6 +7077,7 @@ return array(
 		'county' => array(
 			'abadan' => array(
 				'aging_index' => array( 'rank' => 333, 'score' => 22.43, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 24, 'score' => 36.12, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 283, 'score' => 34.11, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 316, 'score' => 26.4, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 454, 'score' => 5.81, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -7004,6 +7150,7 @@ return array(
 			),
 			'abumusa' => array(
 				'aging_index' => array( 'rank' => 429, 'score' => 0.0, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 89, 'score' => 3.61, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 379, 'score' => 11.68, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 413, 'score' => 3.74, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 457, 'score' => 5.19, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -7040,6 +7187,7 @@ return array(
 			),
 			'ahar' => array(
 				'aging_index' => array( 'rank' => 145, 'score' => 66.36, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 24, 'score' => 36.12, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 215, 'score' => 50.0, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 220, 'score' => 48.83, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 180, 'score' => 62.86, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -7064,6 +7212,7 @@ return array(
 			),
 			'ahvaz-city' => array(
 				'aging_index' => array( 'rank' => 342, 'score' => 20.33, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 93, 'score' => 2.55, 'tier' => 'low', 'stars' => 1, 'confidence' => 'C', 'method' => 'target', 'approx' => true ),
 				'distance_to_capital_km' => array( 'rank' => 1, 'score' => 96.5, 'tier' => 'top1', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 260, 'score' => 39.49, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 433, 'score' => 10.37, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -7112,6 +7261,7 @@ return array(
 			),
 			'aligudarz' => array(
 				'aging_index' => array( 'rank' => 221, 'score' => 48.6, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 296, 'score' => 31.07, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 108, 'score' => 75.0, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 31, 'score' => 93.78, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -7223,6 +7373,7 @@ return array(
 			),
 			'arak' => array(
 				'aging_index' => array( 'rank' => 116, 'score' => 73.13, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 31, 'score' => 25.93, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 1, 'score' => 96.5, 'tier' => 'top1', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 77, 'score' => 82.24, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 76, 'score' => 84.44, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -7418,6 +7569,7 @@ return array(
 			),
 			'azarshahr' => array(
 				'aging_index' => array( 'rank' => 117, 'score' => 72.9, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 115, 'score' => 73.36, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 247, 'score' => 42.52, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 161, 'score' => 66.7, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -7430,6 +7582,7 @@ return array(
 			),
 			'azna' => array(
 				'aging_index' => array( 'rank' => 146, 'score' => 66.12, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 253, 'score' => 41.12, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 110, 'score' => 74.53, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 43, 'score' => 91.29, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -7577,6 +7730,7 @@ return array(
 			),
 			'bam' => array(
 				'aging_index' => array( 'rank' => 354, 'score' => 17.52, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 14, 'score' => 51.0, 'tier' => 'top20', 'stars' => 2, 'confidence' => 'C', 'method' => 'target', 'approx' => true ),
 				'distance_to_capital_km' => array( 'rank' => 368, 'score' => 14.25, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 389, 'score' => 9.35, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 262, 'score' => 45.75, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -7595,6 +7749,7 @@ return array(
 			),
 			'bandar-e-abbas' => array(
 				'aging_index' => array( 'rank' => 393, 'score' => 8.41, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 93, 'score' => 2.55, 'tier' => 'low', 'stars' => 1, 'confidence' => 'C', 'method' => 'target', 'approx' => true ),
 				'distance_to_capital_km' => array( 'rank' => 1, 'score' => 96.5, 'tier' => 'top1', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 398, 'score' => 7.24, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 446, 'score' => 7.57, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -7607,6 +7762,7 @@ return array(
 			),
 			'bandar-e-anzali' => array(
 				'aging_index' => array( 'rank' => 12, 'score' => 97.43, 'tier' => 'top5', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 24, 'score' => 36.12, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 60, 'score' => 86.21, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 91, 'score' => 78.97, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 470, 'score' => 2.49, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -7789,6 +7945,7 @@ return array(
 				'working_age_share' => array( 'rank' => 243, 'score' => 43.46, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 			),
 			'beyza' => array(
+				'antiquity' => array( 'rank' => 71, 'score' => 7.23, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 96, 'score' => 80.29, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 			),
 			'bijar' => array(
@@ -7853,6 +8010,7 @@ return array(
 			),
 			'bonab' => array(
 				'aging_index' => array( 'rank' => 203, 'score' => 52.8, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 227, 'score' => 47.2, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 234, 'score' => 45.56, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 200, 'score' => 58.61, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -7889,6 +8047,7 @@ return array(
 			),
 			'borujerd' => array(
 				'aging_index' => array( 'rank' => 118, 'score' => 72.66, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 87, 'score' => 6.68, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 156, 'score' => 63.79, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 113, 'score' => 73.83, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 116, 'score' => 76.14, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -7913,6 +8072,7 @@ return array(
 			),
 			'bostanabad' => array(
 				'aging_index' => array( 'rank' => 213, 'score' => 50.47, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 140, 'score' => 67.52, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 204, 'score' => 52.57, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 78, 'score' => 84.02, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -7961,6 +8121,7 @@ return array(
 			),
 			'bukan' => array(
 				'aging_index' => array( 'rank' => 260, 'score' => 39.49, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 338, 'score' => 21.26, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 208, 'score' => 51.64, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 176, 'score' => 63.69, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -7973,6 +8134,7 @@ return array(
 			),
 			'bushehr-county' => array(
 				'aging_index' => array( 'rank' => 369, 'score' => 14.02, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 20, 'score' => 42.1, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 1, 'score' => 96.5, 'tier' => 'top1', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 346, 'score' => 19.39, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 448, 'score' => 7.05, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -7985,6 +8147,7 @@ return array(
 			),
 			'chabahar' => array(
 				'aging_index' => array( 'rank' => 427, 'score' => 0.47, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 97, 'score' => 1.53, 'tier' => 'low', 'stars' => 1, 'confidence' => 'C', 'method' => 'target', 'approx' => true ),
 				'distance_to_capital_km' => array( 'rank' => 429, 'score' => 0.0, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 429, 'score' => 0.0, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 438, 'score' => 9.23, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -8066,6 +8229,7 @@ return array(
 			),
 			'chaypareh' => array(
 				'aging_index' => array( 'rank' => 281, 'score' => 34.58, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 336, 'score' => 21.73, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 317, 'score' => 26.17, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 256, 'score' => 47.1, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -8089,6 +8253,7 @@ return array(
 				'working_age_share' => array( 'rank' => 224, 'score' => 47.9, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 			),
 			'chenar-shahijan' => array(
+				'antiquity' => array( 'rank' => 71, 'score' => 7.23, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 305, 'score' => 36.93, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 			),
 			'chenaran' => array(
@@ -8153,6 +8318,7 @@ return array(
 			),
 			'damghan' => array(
 				'aging_index' => array( 'rank' => 69, 'score' => 84.11, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 3, 'score' => 87.25, 'tier' => 'top5', 'stars' => 4, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 268, 'score' => 37.62, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 94, 'score' => 78.27, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 241, 'score' => 50.21, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -8165,6 +8331,7 @@ return array(
 			),
 			'darab' => array(
 				'aging_index' => array( 'rank' => 295, 'score' => 31.31, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 394, 'score' => 8.18, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 368, 'score' => 14.25, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 249, 'score' => 48.55, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -8188,6 +8355,7 @@ return array(
 				'working_age_share' => array( 'rank' => 236, 'score' => 45.09, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 			),
 			'dargazin' => array(
+				'antiquity' => array( 'rank' => 89, 'score' => 3.61, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 64, 'score' => 86.93, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 			),
 			'darmiyan' => array(
@@ -8228,6 +8396,7 @@ return array(
 			),
 			'dashtestan' => array(
 				'aging_index' => array( 'rank' => 263, 'score' => 38.79, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 32, 'score' => 25.5, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 127, 'score' => 70.56, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 334, 'score' => 22.2, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 406, 'score' => 15.98, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -8279,6 +8448,7 @@ return array(
 			),
 			'dehloran' => array(
 				'aging_index' => array( 'rank' => 277, 'score' => 35.51, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 93, 'score' => 2.55, 'tier' => 'low', 'stars' => 1, 'confidence' => 'C', 'method' => 'target', 'approx' => true ),
 				'distance_to_capital_km' => array( 'rank' => 308, 'score' => 28.27, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 229, 'score' => 46.73, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 385, 'score' => 20.33, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -8291,6 +8461,7 @@ return array(
 			),
 			'delfan' => array(
 				'aging_index' => array( 'rank' => 326, 'score' => 24.07, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 193, 'score' => 55.14, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 140, 'score' => 67.52, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 62, 'score' => 87.24, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -8327,6 +8498,7 @@ return array(
 			),
 			'deylam' => array(
 				'aging_index' => array( 'rank' => 280, 'score' => 34.81, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 316, 'score' => 26.4, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 304, 'score' => 29.21, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 457, 'score' => 5.19, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -8351,6 +8523,7 @@ return array(
 			),
 			'dezful' => array(
 				'aging_index' => array( 'rank' => 301, 'score' => 29.91, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 24, 'score' => 36.12, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 292, 'score' => 32.01, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 194, 'score' => 54.91, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 398, 'score' => 17.63, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -8378,6 +8551,7 @@ return array(
 			),
 			'dorud' => array(
 				'aging_index' => array( 'rank' => 261, 'score' => 39.25, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 66, 'score' => 19.98, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 172, 'score' => 60.05, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 120, 'score' => 72.2, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 145, 'score' => 70.12, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -8402,6 +8576,7 @@ return array(
 			),
 			'eqlid' => array(
 				'aging_index' => array( 'rank' => 142, 'score' => 67.06, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 326, 'score' => 24.07, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 258, 'score' => 39.95, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 13, 'score' => 97.51, 'tier' => 'top5', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -8465,6 +8640,7 @@ return array(
 			),
 			'estahban' => array(
 				'aging_index' => array( 'rank' => 147, 'score' => 65.89, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 342, 'score' => 20.33, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 354, 'score' => 17.52, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 74, 'score' => 84.85, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -8630,6 +8806,7 @@ return array(
 			),
 			'fasa' => array(
 				'aging_index' => array( 'rank' => 177, 'score' => 58.88, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 66, 'score' => 19.98, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 309, 'score' => 28.04, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 356, 'score' => 17.06, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 166, 'score' => 65.77, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -8678,6 +8855,7 @@ return array(
 			),
 			'firuzabad' => array(
 				'aging_index' => array( 'rank' => 132, 'score' => 69.39, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 229, 'score' => 46.73, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 353, 'score' => 17.76, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 186, 'score' => 61.62, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -8798,6 +8976,7 @@ return array(
 			),
 			'gerash' => array(
 				'aging_index' => array( 'rank' => 288, 'score' => 32.94, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 414, 'score' => 3.5, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 384, 'score' => 10.51, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 296, 'score' => 38.8, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -8978,6 +9157,7 @@ return array(
 			),
 			'hamedan' => array(
 				'aging_index' => array( 'rank' => 125, 'score' => 71.03, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 2, 'score' => 91.5, 'tier' => 'top5', 'stars' => 5, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 1, 'score' => 96.5, 'tier' => 'top1', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 99, 'score' => 77.1, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 57, 'score' => 88.38, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9053,6 +9233,7 @@ return array(
 			),
 			'heris' => array(
 				'aging_index' => array( 'rank' => 198, 'score' => 53.97, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 71, 'score' => 7.23, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 194, 'score' => 54.79, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 207, 'score' => 51.87, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 41, 'score' => 91.7, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9092,6 +9273,7 @@ return array(
 			),
 			'ilam-city' => array(
 				'aging_index' => array( 'rank' => 254, 'score' => 40.89, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 86, 'score' => 6.8, 'tier' => 'low', 'stars' => 1, 'confidence' => 'C', 'method' => 'target', 'approx' => true ),
 				'distance_to_capital_km' => array( 'rank' => 1, 'score' => 96.5, 'tier' => 'top1', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 232, 'score' => 46.03, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 157, 'score' => 67.63, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9116,6 +9298,7 @@ return array(
 			),
 			'isfahan-city' => array(
 				'aging_index' => array( 'rank' => 85, 'score' => 80.37, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 15, 'score' => 49.6, 'tier' => 'top20', 'stars' => 2, 'confidence' => 'C', 'method' => 'target', 'approx' => true ),
 				'distance_to_capital_km' => array( 'rank' => 1, 'score' => 96.5, 'tier' => 'top1', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 129, 'score' => 70.09, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 115, 'score' => 76.35, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9143,6 +9326,7 @@ return array(
 			),
 			'jahrom' => array(
 				'aging_index' => array( 'rank' => 135, 'score' => 68.69, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 24, 'score' => 36.12, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 348, 'score' => 18.93, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 367, 'score' => 14.49, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 268, 'score' => 44.61, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9182,6 +9366,7 @@ return array(
 			),
 			'jask' => array(
 				'aging_index' => array( 'rank' => 388, 'score' => 9.58, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 97, 'score' => 1.53, 'tier' => 'low', 'stars' => 1, 'confidence' => 'C', 'method' => 'target', 'approx' => true ),
 				'distance_to_capital_km' => array( 'rank' => 398, 'score' => 7.24, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 419, 'score' => 2.34, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 454, 'score' => 5.81, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9209,6 +9394,7 @@ return array(
 			),
 			'jiroft' => array(
 				'aging_index' => array( 'rank' => 286, 'score' => 33.41, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 3, 'score' => 87.25, 'tier' => 'top5', 'stars' => 4, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 378, 'score' => 11.92, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 390, 'score' => 9.11, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 342, 'score' => 29.25, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9398,6 +9584,7 @@ return array(
 			),
 			'kashan' => array(
 				'aging_index' => array( 'rank' => 110, 'score' => 74.53, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 3, 'score' => 87.25, 'tier' => 'top5', 'stars' => 4, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 337, 'score' => 21.5, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 57, 'score' => 86.92, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 291, 'score' => 39.73, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9422,6 +9609,7 @@ return array(
 			),
 			'kavar' => array(
 				'aging_index' => array( 'rank' => 351, 'score' => 18.22, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 121, 'score' => 71.96, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 341, 'score' => 20.56, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 121, 'score' => 75.1, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9434,6 +9622,7 @@ return array(
 			),
 			'kazerun' => array(
 				'aging_index' => array( 'rank' => 136, 'score' => 68.46, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 10, 'score' => 73.8, 'tier' => 'top20', 'stars' => 3, 'confidence' => 'A', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 228, 'score' => 46.96, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 321, 'score' => 25.23, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 315, 'score' => 34.85, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9458,6 +9647,7 @@ return array(
 			),
 			'kerman' => array(
 				'aging_index' => array( 'rank' => 273, 'score' => 36.45, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 22, 'score' => 40.38, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 1, 'score' => 96.5, 'tier' => 'top1', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 360, 'score' => 16.12, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 70, 'score' => 85.68, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9493,6 +9683,7 @@ return array(
 				'working_age_share' => array( 'rank' => 410, 'score' => 4.44, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 			),
 			'khafr' => array(
+				'antiquity' => array( 'rank' => 71, 'score' => 7.23, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 187, 'score' => 61.31, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 			),
 			'khalilabad' => array(
@@ -9671,6 +9862,7 @@ return array(
 			),
 			'khormoj' => array(
 				'aging_index' => array( 'rank' => 279, 'score' => 35.05, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 168, 'score' => 60.98, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 357, 'score' => 16.82, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 411, 'score' => 14.94, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9683,6 +9875,7 @@ return array(
 			),
 			'khorramabad' => array(
 				'aging_index' => array( 'rank' => 244, 'score' => 43.22, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 12, 'score' => 59.38, 'tier' => 'top20', 'stars' => 2, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 1, 'score' => 96.5, 'tier' => 'top1', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 146, 'score' => 66.12, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 227, 'score' => 53.11, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9695,6 +9888,7 @@ return array(
 			),
 			'khorrambid' => array(
 				'aging_index' => array( 'rank' => 242, 'score' => 43.69, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 71, 'score' => 7.23, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 304, 'score' => 29.21, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 285, 'score' => 33.64, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 7, 'score' => 98.76, 'tier' => 'top5', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9731,6 +9925,7 @@ return array(
 			),
 			'khoy' => array(
 				'aging_index' => array( 'rank' => 223, 'score' => 48.13, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 17, 'score' => 42.5, 'tier' => 'top20', 'stars' => 2, 'confidence' => 'A', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 275, 'score' => 35.86, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 311, 'score' => 27.57, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 246, 'score' => 49.17, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9839,6 +10034,7 @@ return array(
 			),
 			'kuhdasht' => array(
 				'aging_index' => array( 'rank' => 292, 'score' => 32.01, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 66, 'score' => 19.98, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 179, 'score' => 58.41, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 176, 'score' => 59.11, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 225, 'score' => 53.53, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9881,6 +10077,7 @@ return array(
 			),
 			'lali' => array(
 				'aging_index' => array( 'rank' => 320, 'score' => 25.47, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 71, 'score' => 7.23, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 288, 'score' => 32.94, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 180, 'score' => 58.18, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 376, 'score' => 22.2, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9893,6 +10090,7 @@ return array(
 			),
 			'lamerd' => array(
 				'aging_index' => array( 'rank' => 299, 'score' => 30.37, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 71, 'score' => 7.23, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 410, 'score' => 4.44, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 387, 'score' => 9.81, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 370, 'score' => 23.44, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9929,6 +10127,7 @@ return array(
 			),
 			'larestan' => array(
 				'aging_index' => array( 'rank' => 246, 'score' => 42.76, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 419, 'score' => 2.34, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 386, 'score' => 10.05, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 318, 'score' => 34.23, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9944,6 +10143,7 @@ return array(
 			),
 			'lenjan' => array(
 				'aging_index' => array( 'rank' => 176, 'score' => 59.11, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 71, 'score' => 7.23, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 107, 'score' => 75.23, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 144, 'score' => 66.59, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 80, 'score' => 83.61, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -9968,6 +10168,7 @@ return array(
 			),
 			'mahabad' => array(
 				'aging_index' => array( 'rank' => 247, 'score' => 42.52, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 262, 'score' => 39.02, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 240, 'score' => 44.16, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 183, 'score' => 62.24, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -10016,6 +10217,7 @@ return array(
 			),
 			'mahshahr' => array(
 				'aging_index' => array( 'rank' => 383, 'score' => 10.75, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 248, 'score' => 42.29, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 294, 'score' => 31.54, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 448, 'score' => 7.05, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -10040,6 +10242,7 @@ return array(
 			),
 			'maku' => array(
 				'aging_index' => array( 'rank' => 346, 'score' => 19.39, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 17, 'score' => 42.5, 'tier' => 'top20', 'stars' => 2, 'confidence' => 'A', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 386, 'score' => 10.05, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 340, 'score' => 20.79, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 194, 'score' => 59.85, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -10052,6 +10255,7 @@ return array(
 			),
 			'malard' => array(
 				'aging_index' => array( 'rank' => 386, 'score' => 10.05, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 70, 'score' => 8.5, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 98, 'score' => 77.34, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 12, 'score' => 97.43, 'tier' => 'top5', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 238, 'score' => 50.83, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -10076,6 +10280,7 @@ return array(
 			),
 			'malekan' => array(
 				'aging_index' => array( 'rank' => 232, 'score' => 46.03, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 66, 'score' => 19.98, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 264, 'score' => 38.55, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 226, 'score' => 47.43, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 194, 'score' => 59.85, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -10111,6 +10316,7 @@ return array(
 				'working_age_share' => array( 'rank' => 63, 'score' => 85.51, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 			),
 			'mamulan' => array(
+				'antiquity' => array( 'rank' => 93, 'score' => 2.55, 'tier' => 'low', 'stars' => 1, 'confidence' => 'C', 'method' => 'target', 'approx' => true ),
 				'elevation_m' => array( 'rank' => 302, 'score' => 37.55, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 			),
 			'maneh' => array(
@@ -10139,6 +10345,7 @@ return array(
 			),
 			'maragheh' => array(
 				'aging_index' => array( 'rank' => 151, 'score' => 64.95, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 17, 'score' => 42.5, 'tier' => 'top20', 'stars' => 2, 'confidence' => 'A', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 203, 'score' => 52.8, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 224, 'score' => 47.9, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 143, 'score' => 70.54, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -10151,6 +10358,7 @@ return array(
 			),
 			'marand' => array(
 				'aging_index' => array( 'rank' => 114, 'score' => 73.6, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 157, 'score' => 63.55, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 282, 'score' => 34.35, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 187, 'score' => 61.31, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -10193,6 +10401,7 @@ return array(
 			),
 			'marvdasht' => array(
 				'aging_index' => array( 'rank' => 266, 'score' => 38.08, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 8, 'score' => 82.37, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 105, 'score' => 75.7, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 315, 'score' => 26.64, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 105, 'score' => 78.42, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -10217,6 +10426,7 @@ return array(
 			),
 			'mashhad' => array(
 				'aging_index' => array( 'rank' => 287, 'score' => 33.18, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 30, 'score' => 34.81, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 1, 'score' => 96.5, 'tier' => 'top1', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 344, 'score' => 19.86, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 282, 'score' => 41.7, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -10343,6 +10553,7 @@ return array(
 			),
 			'miandoab' => array(
 				'aging_index' => array( 'rank' => 249, 'score' => 42.06, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 278, 'score' => 35.16, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 221, 'score' => 48.6, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 198, 'score' => 59.13, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -10391,6 +10602,7 @@ return array(
 			),
 			'minudasht' => array(
 				'aging_index' => array( 'rank' => 274, 'score' => 36.21, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 89, 'score' => 3.61, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 240, 'score' => 44.16, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 160, 'score' => 62.85, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 391, 'score' => 19.09, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -10478,6 +10690,7 @@ return array(
 			),
 			'naqadeh' => array(
 				'aging_index' => array( 'rank' => 229, 'score' => 46.73, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 185, 'score' => 57.01, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 264, 'score' => 38.55, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 184, 'score' => 61.93, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -10550,6 +10763,7 @@ return array(
 			),
 			'neyriz' => array(
 				'aging_index' => array( 'rank' => 218, 'score' => 49.3, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 369, 'score' => 14.02, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 355, 'score' => 17.29, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 103, 'score' => 78.84, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -10562,6 +10776,7 @@ return array(
 			),
 			'neyshabur' => array(
 				'aging_index' => array( 'rank' => 227, 'score' => 47.2, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 9, 'score' => 76.41, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 189, 'score' => 56.07, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 319, 'score' => 25.7, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 224, 'score' => 53.73, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -10658,6 +10873,7 @@ return array(
 			),
 			'osku' => array(
 				'aging_index' => array( 'rank' => 259, 'score' => 39.72, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 71, 'score' => 7.23, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 58, 'score' => 86.68, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 245, 'score' => 42.99, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 135, 'score' => 72.2, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -10670,6 +10886,7 @@ return array(
 			),
 			'pakdasht' => array(
 				'aging_index' => array( 'rank' => 410, 'score' => 4.44, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 88, 'score' => 5.1, 'tier' => 'low', 'stars' => 1, 'confidence' => 'C', 'method' => 'target', 'approx' => true ),
 				'distance_to_capital_km' => array( 'rank' => 91, 'score' => 78.97, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 9, 'score' => 98.13, 'tier' => 'top5', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 277, 'score' => 42.74, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -10682,6 +10899,7 @@ return array(
 			),
 			'pardis' => array(
 				'aging_index' => array( 'rank' => 370, 'score' => 13.79, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 71, 'score' => 7.23, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 104, 'score' => 75.93, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 13, 'score' => 97.2, 'tier' => 'top5', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 48, 'score' => 90.25, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -10718,6 +10936,7 @@ return array(
 			),
 			'pasargad' => array(
 				'aging_index' => array( 'rank' => 224, 'score' => 47.9, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 1, 'score' => 100.0, 'tier' => 'top5', 'stars' => 5, 'confidence' => 'A', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 208, 'score' => 51.52, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 306, 'score' => 28.74, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 66, 'score' => 86.51, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -10742,6 +10961,7 @@ return array(
 			),
 			'piranshahr' => array(
 				'aging_index' => array( 'rank' => 376, 'score' => 12.38, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 245, 'score' => 42.99, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 276, 'score' => 35.75, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 147, 'score' => 69.71, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -10766,6 +10986,7 @@ return array(
 			),
 			'pol-e-dokhtar' => array(
 				'aging_index' => array( 'rank' => 255, 'score' => 40.65, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 181, 'score' => 57.94, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 182, 'score' => 57.71, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 347, 'score' => 28.22, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -11017,6 +11238,7 @@ return array(
 				'working_age_share' => array( 'rank' => 3, 'score' => 99.53, 'tier' => 'top1', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 			),
 			'rask' => array(
+				'antiquity' => array( 'rank' => 71, 'score' => 7.23, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 373, 'score' => 22.82, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 			),
 			'ravansar' => array(
@@ -11069,6 +11291,7 @@ return array(
 			),
 			'rey' => array(
 				'aging_index' => array( 'rank' => 360, 'score' => 16.12, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 3, 'score' => 87.25, 'tier' => 'top5', 'stars' => 4, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 35, 'score' => 92.06, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 2, 'score' => 99.77, 'tier' => 'top1', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 262, 'score' => 45.75, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -11105,6 +11328,7 @@ return array(
 			),
 			'robat-karim' => array(
 				'aging_index' => array( 'rank' => 381, 'score' => 11.21, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 71, 'score' => 7.23, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 93, 'score' => 78.5, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 10, 'score' => 97.9, 'tier' => 'top5', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 273, 'score' => 43.57, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -11189,6 +11413,7 @@ return array(
 			),
 			'rumeshkan' => array(
 				'aging_index' => array( 'rank' => 325, 'score' => 24.3, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 71, 'score' => 7.23, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 219, 'score' => 49.07, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 184, 'score' => 57.24, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 257, 'score' => 46.89, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -11240,6 +11465,7 @@ return array(
 			),
 			'salmas' => array(
 				'aging_index' => array( 'rank' => 265, 'score' => 38.32, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 204, 'score' => 52.57, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 310, 'score' => 27.8, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 163, 'score' => 66.39, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -11291,6 +11517,7 @@ return array(
 			),
 			'sarab' => array(
 				'aging_index' => array( 'rank' => 104, 'score' => 75.93, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 272, 'score' => 36.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 178, 'score' => 58.64, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 82, 'score' => 83.2, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -11366,6 +11593,7 @@ return array(
 			),
 			'sardasht' => array(
 				'aging_index' => array( 'rank' => 315, 'score' => 26.64, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 349, 'score' => 18.69, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 248, 'score' => 42.29, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 134, 'score' => 72.41, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -11474,6 +11702,7 @@ return array(
 			),
 			'savojablogh' => array(
 				'aging_index' => array( 'rank' => 293, 'score' => 31.78, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 71, 'score' => 7.23, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 78, 'score' => 82.01, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 18, 'score' => 96.03, 'tier' => 'top5', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 206, 'score' => 57.47, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -11486,6 +11715,7 @@ return array(
 			),
 			'selseleh' => array(
 				'aging_index' => array( 'rank' => 208, 'score' => 51.64, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 111, 'score' => 74.3, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 134, 'score' => 68.93, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 98, 'score' => 79.77, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -11570,6 +11800,7 @@ return array(
 			),
 			'shahin-dezh' => array(
 				'aging_index' => array( 'rank' => 164, 'score' => 61.92, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 353, 'score' => 17.76, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 186, 'score' => 56.78, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 165, 'score' => 65.98, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -11606,6 +11837,7 @@ return array(
 			),
 			'shahreza' => array(
 				'aging_index' => array( 'rank' => 82, 'score' => 81.07, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 24, 'score' => 36.12, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 191, 'score' => 55.61, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 170, 'score' => 60.51, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 54, 'score' => 89.0, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -11618,6 +11850,7 @@ return array(
 			),
 			'shahriar' => array(
 				'aging_index' => array( 'rank' => 362, 'score' => 15.65, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 71, 'score' => 7.23, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 75, 'score' => 82.71, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 7, 'score' => 98.6, 'tier' => 'top5', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 240, 'score' => 50.41, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -11654,6 +11887,7 @@ return array(
 			),
 			'shazand' => array(
 				'aging_index' => array( 'rank' => 46, 'score' => 89.49, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 65, 'score' => 20.54, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 81, 'score' => 81.31, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 92, 'score' => 78.74, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 40, 'score' => 91.91, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -11681,6 +11915,7 @@ return array(
 			),
 			'shiraz' => array(
 				'aging_index' => array( 'rank' => 141, 'score' => 67.29, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 16, 'score' => 42.85, 'tier' => 'top20', 'stars' => 2, 'confidence' => 'C', 'method' => 'target', 'approx' => true ),
 				'distance_to_capital_km' => array( 'rank' => 1, 'score' => 96.5, 'tier' => 'top1', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 325, 'score' => 24.3, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 126, 'score' => 73.96, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -11717,6 +11952,7 @@ return array(
 			),
 			'shush' => array(
 				'aging_index' => array( 'rank' => 372, 'score' => 13.32, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 3, 'score' => 87.25, 'tier' => 'top5', 'stars' => 4, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 265, 'score' => 38.32, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 215, 'score' => 50.0, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 405, 'score' => 16.18, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -11801,6 +12037,7 @@ return array(
 			),
 			'sirvan' => array(
 				'aging_index' => array( 'rank' => 48, 'score' => 89.02, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 89, 'score' => 3.61, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 95, 'score' => 78.04, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 213, 'score' => 50.47, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 323, 'score' => 33.2, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -11873,6 +12110,7 @@ return array(
 			),
 			'tabriz' => array(
 				'aging_index' => array( 'rank' => 111, 'score' => 74.3, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 21, 'score' => 41.95, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'C', 'method' => 'target', 'approx' => true ),
 				'distance_to_capital_km' => array( 'rank' => 1, 'score' => 96.5, 'tier' => 'top1', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 242, 'score' => 43.69, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 159, 'score' => 67.22, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -11912,6 +12150,7 @@ return array(
 			),
 			'takab' => array(
 				'aging_index' => array( 'rank' => 123, 'score' => 71.5, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 396, 'score' => 7.71, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 158, 'score' => 63.32, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 61, 'score' => 87.55, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12110,6 +12349,7 @@ return array(
 			),
 			'yazd' => array(
 				'aging_index' => array( 'rank' => 310, 'score' => 27.8, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 13, 'score' => 55.25, 'tier' => 'top20', 'stars' => 2, 'confidence' => 'C', 'method' => 'target', 'approx' => true ),
 				'distance_to_capital_km' => array( 'rank' => 1, 'score' => 96.5, 'tier' => 'top1', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 228, 'score' => 46.96, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 218, 'score' => 54.98, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12122,6 +12362,7 @@ return array(
 			),
 			'zabol' => array(
 				'aging_index' => array( 'rank' => 400, 'score' => 6.78, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 11, 'score' => 71.55, 'tier' => 'top20', 'stars' => 3, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 371, 'score' => 13.55, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 404, 'score' => 5.84, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 364, 'score' => 24.59, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12146,6 +12387,7 @@ return array(
 			),
 			'zanjan-city' => array(
 				'aging_index' => array( 'rank' => 148, 'score' => 65.65, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 22, 'score' => 40.38, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'distance_to_capital_km' => array( 'rank' => 1, 'score' => 96.5, 'tier' => 'top1', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'distance_to_tehran_km' => array( 'rank' => 102, 'score' => 76.4, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 87, 'score' => 82.05, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12187,6 +12429,7 @@ return array(
 				'working_age_share' => array( 'rank' => 173, 'score' => 59.81, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 			),
 			'zarghan' => array(
+				'antiquity' => array( 'rank' => 33, 'score' => 21.68, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'elevation_m' => array( 'rank' => 106, 'score' => 78.22, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
 			),
 			'zarrin-dasht' => array(
@@ -12248,6 +12491,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 31, 'score' => 0.0, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 4, 'score' => 90.0, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 20, 'score' => 36.67, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 18, 'score' => 6.15, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'area_km2' => array( 'rank' => 31, 'score' => 0.0, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 1, 'score' => 100.0, 'tier' => 'top5', 'stars' => 5, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 29, 'score' => 5.0, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12306,6 +12550,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 3, 'score' => 93.33, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 12, 'score' => 63.33, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 9, 'score' => 73.33, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 15, 'score' => 32.7, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'target', 'approx' => false ),
 				'area_km2' => array( 'rank' => 19, 'score' => 41.76, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 30, 'score' => 3.33, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 18, 'score' => 36.67, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12364,6 +12609,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 29, 'score' => 6.67, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 19, 'score' => 40.0, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 27, 'score' => 13.33, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 12, 'score' => 35.55, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'target', 'approx' => false ),
 				'area_km2' => array( 'rank' => 11, 'score' => 61.28, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 2, 'score' => 96.67, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 7, 'score' => 80.0, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12393,6 +12639,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 11, 'score' => 66.67, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 18, 'score' => 43.33, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 2, 'score' => 96.67, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 1, 'score' => 82.56, 'tier' => 'top5', 'stars' => 4, 'confidence' => 'A', 'method' => 'target', 'approx' => false ),
 				'area_km2' => array( 'rank' => 4, 'score' => 88.97, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 22, 'score' => 30.0, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 1, 'score' => 100.0, 'tier' => 'top5', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12422,6 +12669,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 9, 'score' => 73.33, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 1, 'score' => 100.0, 'tier' => 'top5', 'stars' => 5, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 31, 'score' => 0.0, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 16, 'score' => 30.7, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'area_km2' => array( 'rank' => 28, 'score' => 28.25, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 28, 'score' => 10.0, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 10, 'score' => 68.33, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12451,6 +12699,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 6, 'score' => 83.33, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 17, 'score' => 46.67, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 26, 'score' => 16.67, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 20, 'score' => 3.07, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'area_km2' => array( 'rank' => 21, 'score' => 38.67, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 26, 'score' => 16.67, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 12, 'score' => 61.67, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12480,6 +12729,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 22, 'score' => 30.0, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 15, 'score' => 51.67, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 15, 'score' => 53.33, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 3, 'score' => 68.29, 'tier' => 'top20', 'stars' => 3, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'area_km2' => array( 'rank' => 23, 'score' => 37.26, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 9, 'score' => 73.33, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 23, 'score' => 25.0, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12509,6 +12759,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 1, 'score' => 100.0, 'tier' => 'top5', 'stars' => 5, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 29, 'score' => 6.67, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 5, 'score' => 86.67, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 21, 'score' => 2.81, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'area_km2' => array( 'rank' => 9, 'score' => 73.54, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 31, 'score' => 0.0, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 14, 'score' => 56.67, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12538,6 +12789,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 4, 'score' => 90.0, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 7, 'score' => 80.0, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 12, 'score' => 63.33, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 19, 'score' => 5.16, 'tier' => 'low', 'stars' => 1, 'confidence' => 'C', 'method' => 'target', 'approx' => true ),
 				'area_km2' => array( 'rank' => 22, 'score' => 38.35, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 24, 'score' => 23.33, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 18, 'score' => 36.67, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12567,6 +12819,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 14, 'score' => 56.67, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 26, 'score' => 16.67, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 7, 'score' => 80.0, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 5, 'score' => 67.28, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'area_km2' => array( 'rank' => 6, 'score' => 85.16, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 17, 'score' => 46.67, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 4, 'score' => 90.0, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12596,6 +12849,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 15, 'score' => 53.33, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 28, 'score' => 10.0, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 3, 'score' => 93.33, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 4, 'score' => 67.84, 'tier' => 'top20', 'stars' => 3, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'area_km2' => array( 'rank' => 2, 'score' => 99.84, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 21, 'score' => 33.33, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 5, 'score' => 86.67, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12654,6 +12908,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 2, 'score' => 96.67, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 24, 'score' => 23.33, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 10, 'score' => 70.0, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 6, 'score' => 66.16, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'area_km2' => array( 'rank' => 10, 'score' => 70.77, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 29, 'score' => 6.67, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 3, 'score' => 93.33, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12741,6 +12996,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 13, 'score' => 60.0, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 9, 'score' => 73.33, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 13, 'score' => 60.0, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 11, 'score' => 44.19, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'area_km2' => array( 'rank' => 16, 'score' => 47.88, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 18, 'score' => 43.33, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 16, 'score' => 48.33, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12770,6 +13026,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 20, 'score' => 36.67, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 21, 'score' => 33.33, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 16, 'score' => 50.0, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 17, 'score' => 21.37, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'area_km2' => array( 'rank' => 14, 'score' => 48.69, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 10, 'score' => 70.0, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 15, 'score' => 53.33, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12915,6 +13172,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 23, 'score' => 26.67, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 25, 'score' => 20.0, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 22, 'score' => 30.0, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 8, 'score' => 60.19, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'area_km2' => array( 'rank' => 5, 'score' => 88.09, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 12, 'score' => 63.33, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 2, 'score' => 96.67, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12944,6 +13202,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 19, 'score' => 40.0, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 20, 'score' => 36.67, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 18, 'score' => 43.33, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 2, 'score' => 76.04, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'area_km2' => array( 'rank' => 7, 'score' => 82.54, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 13, 'score' => 60.0, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 25, 'score' => 15.0, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -12973,6 +13232,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 5, 'score' => 86.67, 'tier' => 'top20', 'stars' => 4, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 30, 'score' => 3.33, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 1, 'score' => 100.0, 'tier' => 'top5', 'stars' => 5, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 9, 'score' => 50.2, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'area_km2' => array( 'rank' => 1, 'score' => 100.0, 'tier' => 'top5', 'stars' => 5, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 25, 'score' => 20.0, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 8, 'score' => 76.67, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -13031,6 +13291,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 10, 'score' => 70.0, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 13, 'score' => 60.0, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 21, 'score' => 33.33, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 7, 'score' => 61.87, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'area_km2' => array( 'rank' => 29, 'score' => 27.55, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 20, 'score' => 36.67, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 10, 'score' => 68.33, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -13060,6 +13321,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 25, 'score' => 20.0, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 14, 'score' => 56.67, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 24, 'score' => 23.33, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 13, 'score' => 34.39, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'target', 'approx' => false ),
 				'area_km2' => array( 'rank' => 12, 'score' => 55.71, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 3, 'score' => 93.33, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 9, 'score' => 73.33, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -13089,6 +13351,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 8, 'score' => 76.67, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 31, 'score' => 0.0, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 4, 'score' => 90.0, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 10, 'score' => 46.96, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'C', 'method' => 'target', 'approx' => true ),
 				'area_km2' => array( 'rank' => 8, 'score' => 74.62, 'tier' => 'mid', 'stars' => 3, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 23, 'score' => 26.67, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 18, 'score' => 36.67, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -13118,6 +13381,7 @@ return array(
 				'annual_mean_temp_c' => array( 'rank' => 30, 'score' => 3.33, 'tier' => 'low', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_precip_mm' => array( 'rank' => 8, 'score' => 76.67, 'tier' => 'mid', 'stars' => 4, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'annual_solar_kwh_m2' => array( 'rank' => 23, 'score' => 26.67, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
+				'antiquity' => array( 'rank' => 14, 'score' => 34.32, 'tier' => 'mid', 'stars' => 1, 'confidence' => 'B', 'method' => 'target', 'approx' => false ),
 				'area_km2' => array( 'rank' => 20, 'score' => 40.54, 'tier' => 'mid', 'stars' => 2, 'confidence' => 'A', 'method' => 'log_minmax', 'approx' => false ),
 				'coldest_month_temp_c' => array( 'rank' => 4, 'score' => 90.0, 'tier' => 'top20', 'stars' => 5, 'confidence' => 'B', 'method' => 'percentile', 'approx' => false ),
 				'county_count_1395' => array( 'rank' => 25, 'score' => 15.0, 'tier' => 'low', 'stars' => 1, 'confidence' => 'A', 'method' => 'percentile', 'approx' => false ),
@@ -17298,6 +17562,99 @@ return array(
 				'zaveh' => 132,
 				'zehak' => 204,
 				'zirkuh' => 80,
+			),
+			'antiquity' => array(
+				'abadan' => 20,
+				'abumusa' => 6,
+				'ahar' => 4,
+				'ahvaz-city' => 42,
+				'aligudarz' => 7,
+				'arak' => 24,
+				'azarshahr' => 7,
+				'azna' => 7,
+				'bam' => 11,
+				'bandar-e-abbas' => 42,
+				'bandar-e-anzali' => 4,
+				'bonab' => 7,
+				'borujerd' => 40,
+				'bostanabad' => 7,
+				'bukan' => 26,
+				'bushehr-county' => 16,
+				'chabahar' => 44,
+				'chaypareh' => 2,
+				'damghan' => 1,
+				'darab' => 26,
+				'dashtestan' => 25,
+				'dehloran' => 39,
+				'delfan' => 7,
+				'deylam' => 2,
+				'dezful' => 20,
+				'dorud' => 30,
+				'eqlid' => 7,
+				'estahban' => 7,
+				'fasa' => 33,
+				'firuzabad' => 7,
+				'gerash' => 7,
+				'hamedan' => 1,
+				'heris' => 33,
+				'ilam-city' => 39,
+				'isfahan-city' => 12,
+				'jahrom' => 20,
+				'jask' => 40,
+				'jiroft' => 2,
+				'kashan' => 2,
+				'kavar' => 7,
+				'kazerun' => 8,
+				'kerman' => 18,
+				'khormoj' => 7,
+				'khorramabad' => 9,
+				'khorrambid' => 33,
+				'khoy' => 14,
+				'kuhdasht' => 30,
+				'lali' => 4,
+				'lamerd' => 33,
+				'larestan' => 26,
+				'lenjan' => 35,
+				'mahabad' => 26,
+				'mahshahr' => 26,
+				'maku' => 3,
+				'malard' => 34,
+				'malekan' => 30,
+				'maragheh' => 14,
+				'marand' => 26,
+				'marvdasht' => 6,
+				'mashhad' => 23,
+				'miandoab' => 26,
+				'minudasht' => 38,
+				'naqadeh' => 7,
+				'neyriz' => 7,
+				'neyshabur' => 7,
+				'osku' => 33,
+				'pakdasht' => 41,
+				'pardis' => 33,
+				'pasargad' => 1,
+				'piranshahr' => 7,
+				'pol-e-dokhtar' => 7,
+				'rey' => 2,
+				'robat-karim' => 35,
+				'rumeshkan' => 4,
+				'salmas' => 7,
+				'sarab' => 7,
+				'sardasht' => 7,
+				'savojablogh' => 35,
+				'selseleh' => 7,
+				'shahin-dezh' => 7,
+				'shahreza' => 4,
+				'shahriar' => 35,
+				'shazand' => 29,
+				'shiraz' => 13,
+				'shush' => 2,
+				'sirvan' => 6,
+				'tabriz' => 17,
+				'takab' => 7,
+				'yazd' => 10,
+				'zabol' => 2,
+				'zanjan-city' => 18,
 			),
 			'dependency_ratio' => array(
 				'abadan' => 30,
