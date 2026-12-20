@@ -1795,8 +1795,8 @@
    سه مشکل واقعی:
    ۱. هیچ محافظی در برابر سرریز افقی نبود. یک عنصرِ کمی پهن‌تر از صفحه،
       کل سند را پهن می‌کند و آن‌وقت *همه‌چیز* — از جمله کادر جستجو — به نظر
-      می‌رسد از قاب بیرون زده. علاج ریشه‌ای: overflow-x: clip روی html/body.
-      (clip و نه hidden، چون hidden هدر sticky را می‌شکند.)
+      می‌رسد از قاب بیرون زده. عامل‌ها را در خودِ کامپوننت اصلاح می‌کنیم و
+      کلیپ صفحه را فقط به‌عنوان پشتیبان نهایی نگه می‌داریم.
    ۲. کادر جستجوی هیرو حداقلِ عرض داشت: آیکن + ورودی + دکمه در یک ردیف.
       زیر ۴۳۰ پیکسل جا نمی‌شد. حالا دکمه به ردیف دوم می‌رود.
    ۳. روی موبایل اصلاً دکمه‌ی جستجو در هدر نبود (display:none زیر ۹۲۰px)،
@@ -1806,13 +1806,39 @@
 /* ---------- ۱) محافظ سرریز افقی + پرش لنگرها زیر هدر چسبان ---------- */
 html {
 	overflow-x: clip;
-	/* هدر sticky ارتفاع ~۷۴px دارد؛ بدون این، پرش به #footnotes یا #faq
-	   زیر هدر پنهان می‌شود. */
+	/* پرش‌های لنگر جداگانه با scroll-padding/scroll-margin مدیریت می‌شوند. */
 	scroll-padding-top: 92px;
 }
 body {
-	max-width: 100%;
+	inline-size: 100%;
+	max-inline-size: 100%;
 	overflow-x: clip;
+}
+
+/* صفحهٔ آرشیو شهر و ردیف هدر اجازه ندارند از عرض ویوپورت بزرگ‌تر شوند.
+   فرزندان فلکس/گرید نیز باید بتوانند تا عرض ستون کوچک شوند. */
+.sa-site-header > .max-w-7xl,
+[data-sa-hub-root] {
+	box-sizing: border-box;
+	inline-size: 100%;
+	max-inline-size: 80rem;
+	min-inline-size: 0;
+}
+
+.sa-site-header .sa-hf-brand,
+.sa-site-header .sa-hf-brand__text,
+[data-sa-hub-root] > *,
+[data-sa-hub-root] .grid > *,
+[data-sa-hub-root] .flex > * {
+	min-inline-size: 0;
+}
+
+.sa-site-header .sa-hf-brand {
+	flex: 0 1 auto;
+}
+
+[data-sa-hub-root] > * {
+	max-inline-size: 100%;
 }
 /* هیچ عنصری حق ندارد از عرض صفحه بزند بیرون */
 img, svg, video, iframe, table, pre {
@@ -8847,8 +8873,8 @@ body.sa-2026 .sa-map__frame {
 	--tap-min: 2.75rem;
 }
 
-/* 2) جایگزینِ overflow-x-clipِ داخلِ body_class: فقط یک تورِ ایمنی، نه راه‌حل.
-      علت‌های واقعی در بخش‌های ۸ و «RESPONSIVE FIXES» برطرف شده‌اند. */
+/* 2) پشتیبان نهاییِ سرریز افقی؛ چیدمان اصلی با min-width:0 و اندازه‌گذاری
+      واکنش‌گرا انجام می‌شود و جدول‌ها فقط داخل قاب خودشان اسکرول می‌کنند. */
 body {
 	overflow-x: clip;
 	overflow-wrap: break-word;

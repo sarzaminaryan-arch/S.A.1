@@ -1,3 +1,20 @@
+## ۲۰۲۶-۱۲-۲۰ | نسخهٔ 2.50.30 و دلتا تحویل شد؛ مالک نصب زنده را گزارش کرده (پروب مستقل باز)
+
+- درخواست: بازطراحی مینیمال هیروهای اصلی به‌جز رتبه‌بندی؛ حدود ۷۰٪ سفید، خاکستری روشن، کهربایی و سرمه‌ای.
+- **تحویل:** دلتا از نسخهٔ نصب‌شدهٔ `2.50.29`: `deliverables/sa-delta-2.50.29-to-2.50.30.zip` (۸ فایل، 342,614 بایت، SHA-256 `a10186cebeaf935569a8fbd36162ea1d44971549ae05a33ec5c4958bb7e91633`) و فایل `.sha256`؛ هر دو در پوشهٔ Drive `1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz` آپلود شدند. [دانلود ZIP](https://drive.google.com/file/d/1vTjiqkKG-X-RBsQbCleyUXwur4nA7nyw/view) · [فایل SHA-256](https://drive.google.com/file/d/1eDdNzYzaRK4zwrHitvEU4t_NzDydCjfe/view).
+- ZIP کامل QA: `deliverables/sa-gp-child-2.50.30.zip`, SHA-256 `b21f4ca5e2b03f658699b34c04e6f5c673a25650ba4565dace10d95935bf5a0d`; baseline `tools/gp-release/baselines/2.50.30.json` (۶۰۰ فایل).
+- `test_v01_and_build.py`, minifier `--check` و `git diff --check` موفق‌اند. PHP CLI و مرورگر اجرا نشدند؛ runtime و visual QA تأیید نشده‌اند.
+- وضعیت به‌روز بر اساس گزارش مالک در همین نشست: `2.50.30` روی سایت زنده نصب شده است؛ نسخه/ظاهر پس از نصب از این نشست مستقلاً پروب نشده. گزارش: `docs/live-site/theme-2.50.30-live-status-2026-12-20.md`.
+
+## ۲۰۲۶-۱۲-۲۰ | **انتشار رسمی `sa-gp-child` `2.50.28 → 2.50.29` تکمیل شد**
+
+- **نسخه:** `2.50.29` هماهنگ در `style.css`، `functions.php`، `tools/gp-release/build.py`، دو سمت version hunk در `theme.patch` و نگهبان نسخهٔ آزمون.
+- **ZIP تولیدی:** `deliverables/sa-gp-child-2.50.29.zip` — ۶۰۰ فایل، 28,730,066 B، SHA-256 `e345473eee8da9fb84a3761b75efd4eda41355cd767a922c2a2ab8b6c52a6a05`، MD5 `5015f29ecfb8c43ba61a8c3e12d208f5`.
+- **دلتا از نسخهٔ فعال 2.50.28:** `deliverables/sa-delta-2.50.28-to-2.50.29.zip` — ۹ فایل، 359,055 B، SHA-256 `30bb4ee811285e097b5009b2dec86e616df81aa8bcb63906024ec40be87e6b48`، MD5 `f239e8bc9dabbfdf283ddd08d4abce2e`. فایل‌ها: `CHANGELOG.md`, `assets/css/child.css`, `assets/css/child.min.css`, `assets/css/m3.css`, `assets/css/m3.min.css`, `functions.php`, `inc/accessibility.php`, `inc/template-tags.php`, `style.css`.
+- **Baseline:** `tools/gp-release/baselines/2.50.29.json` — ۶۰۰ فایل، SHA-256 `e4e457adcb04388f8aee5260758d8fac459b966fcf3a6f8905ea28f2573a5310`؛ baseline نسخهٔ قبلی دست‌نخورده.
+- **QA انتشار:** `python tools/gp-release/build.py` موفق؛ `test_v01_and_build.py` با baseline جدید سبز (۶۰۰ فایل)، V01/V02 static و `minify-css.py --check` سبز. PHP CLI نصب نیست؛ آزمون‌های runtime PHP به همین دلیل اجرا نشدند. `build.sh` لازم نبود چون منبع 2026 تغییر نکرد.
+- **منابع/اسناد:** changelog ریشه و changelog خود پوسته به‌روز شدند. نسخهٔ QA موقت 2.50.28 پیش از انتشار محفوظ/بی‌اثر است؛ فقط بستهٔ `2.50.29` و دلتا خروجی‌های رسمی‌اند.
+
 ## ۲۰۲۶-۱۲-۱۹ | **چیپ‌های کلمه‌ای شهرستان‌ها به‌جای کارت‌های کادردار + نسخه `2.50.27 → 2.50.28` تحویل‌شده (نشست `arena/e34f795e`)**
 
 - **درخواست مالک (۳ اسکرین‌شات):** «نام شهرستان‌های هم‌استانی و لیست شهرستان‌ها که هر نام در کادر است، به صورت کوچک و کلمه‌ای تغییر کند — نمونهٔ همین مدل در سایت هست؛ کادردارهای ستونی → کلمه‌ای.» (اسکرین‌شات ۳ = چیپ‌های فیلتر صفحهٔ استان = مرجع.)
