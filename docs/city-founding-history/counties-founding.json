@@ -76,26 +76,6 @@
       "rename_year": null
     },
     {
-      "slug": "hamedan",
-      "county_name": "همدان",
-      "province_slug": "hamadan",
-      "settlement_year_bce_ce": -3000,
-      "settlement_basis": "سکونت احتمالی از هزارهٔ سوم پ.م. (ادعای منبع)",
-      "city_founding_year": -678,
-      "city_founding_basis": "تأسیس اکباتان توسط دیااکو بنا بر منابع یونانی (افسانه‌ای)",
-      "former_names": [
-        "هگمتانه",
-        "اکباتان"
-      ],
-      "sources": [
-        "https://www.iranvisitor.com/city-guides/hamadan-guide",
-        "https://www.britannica.com/place/Ecbatana"
-      ],
-      "confidence": "medium",
-      "status": "researched_partial",
-      "rename_year": null
-    },
-    {
       "slug": "urmia",
       "county_name": "ارومیه",
       "province_slug": "west-azerbaijan",
@@ -154,6 +134,30 @@
       "confidence": "medium",
       "status": "researched_partial",
       "rename_year": null
+    },
+    {
+      "slug": "hamedan",
+      "county_name": "همدان",
+      "province_slug": "hamadan",
+      "settlement_year_bce_ce": -678,
+      "settlement_basis": "ادعای هرودوت؛ Britannica، پایتخت ماد",
+      "city_founding_year": -678,
+      "city_founding_basis": "دیوکس، ۶۷۸ پ.م. (Britannica/Herodotus)",
+      "former_names": [
+        "هگمتانه",
+        "اکباتان",
+        "هنگمتانه (Hangmatana)",
+        "اکباتانا"
+      ],
+      "sources": [
+        "https://www.iranvisitor.com/city-guides/hamadan-guide",
+        "https://www.britannica.com/place/Ecbatana",
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
     },
     {
       "slug": "isfahan-city",
@@ -249,6 +253,102 @@
       "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md"
     },
     {
+      "slug": "zanjan-city",
+      "county_name": "زنجان",
+      "province_slug": "zanjan",
+      "settlement_year_bce_ce": 224,
+      "settlement_basis": "ادعای مستوفی (قرن ۱۴ م.): اردشیر یکم (۲۲۴–۲۴۲ م.)",
+      "city_founding_year": 224,
+      "city_founding_basis": "ادعای مستوفی (قرن ۱۴ م.)؛ بدون سند هم‌عصر",
+      "former_names": [
+        "شاهین (ادعایی)"
+      ],
+      "sources": [
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+      ],
+      "confidence": "low",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+    },
+    {
+      "slug": "sari",
+      "county_name": "ساری",
+      "province_slug": "mazandaran",
+      "settlement_year_bce_ce": 224,
+      "settlement_basis": "دورهٔ ساسانی (۲۲۴–۶۵۱ م.، Britannica)",
+      "city_founding_year": 711,
+      "city_founding_basis": "فرّخان دابویی (ادعای Grokipedia، ثانویه)؛ اطمینان پایین",
+      "former_names": [
+        "ساریه (Sārīa)"
+      ],
+      "sources": [
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+      ],
+      "confidence": "low",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+    },
+    {
+      "slug": "khorramabad",
+      "county_name": "خرم‌آباد",
+      "province_slug": "lorestan",
+      "settlement_year_bce_ce": 250,
+      "settlement_basis": "شاپورخواست، ساختهٔ یا تقویت‌شدهٔ شاپور یکم (Wikipedia؛ IranOnTour)",
+      "city_founding_year": 250,
+      "city_founding_basis": "ساسانی؛ شهر امروزی قرن ۱۳ م. (ثانویه)",
+      "former_names": [
+        "شاپورخواست / شاپورخوست"
+      ],
+      "sources": [
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+    },
+    {
+      "slug": "qazvin-city",
+      "county_name": "قزوین",
+      "province_slug": "qazvin",
+      "settlement_year_bce_ce": 250,
+      "settlement_basis": "شاد شاپور توسط شاپور یکم (≈۲۴۰–۲۷۰ م.)",
+      "city_founding_year": 250,
+      "city_founding_basis": "شاپور یکم؛ بازسازی شاپور دوم (۳۰۹–۳۷۹)",
+      "former_names": [
+        "شاد شاپور"
+      ],
+      "sources": [
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+    },
+    {
+      "slug": "kermanshah",
+      "county_name": "کرمانشاه",
+      "province_slug": "kermanshah",
+      "settlement_year_bce_ce": 390,
+      "settlement_basis": "بنیان بهرام چهارم ساسانی (۳۹۰ م.)",
+      "city_founding_year": 390,
+      "city_founding_basis": "بهرام چهارم ساسانی (Wikipedia؛ Tehran Times)",
+      "former_names": [
+        "بختاران",
+        "قرمیسین (عربی)"
+      ],
+      "sources": [
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+    },
+    {
       "slug": "rasht",
       "county_name": "رشت",
       "province_slug": "gilan",
@@ -319,6 +419,106 @@
       "status": "researched_partial",
       "rename_year": null,
       "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md"
+    },
+    {
+      "slug": "tehran-city",
+      "county_name": "تهران",
+      "province_slug": "tehran",
+      "settlement_year_bce_ce": 1000,
+      "settlement_basis": "ذکر نخست: قرن ۱۱ م. روستای شمال ری (Britannica)",
+      "city_founding_year": null,
+      "city_founding_basis": "پایتخت از ۱۷۸۶/۱۷۸۸ م.؛ تأسیس شهر مشخص نیست",
+      "former_names": [],
+      "sources": [
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+    },
+    {
+      "slug": "bandar-e-abbas",
+      "county_name": "بندرعباس",
+      "province_slug": "hormozgan",
+      "settlement_year_bce_ce": 1514,
+      "settlement_basis": "گامرون؛ تصرف پرتغالی‌ها ۱۵۱۴ م. (Wikipedia)",
+      "city_founding_year": 1622,
+      "city_founding_basis": "نامگذاری بندرعباس توسط شاه‌عباس (Wikipedia؛ Columbia)",
+      "former_names": [
+        "عباسی — تغییر نام در ۱۳۱۴ (۱۹۳۵)",
+        "گامرون",
+        "گمبرون (Gombroon)",
+        "عباسی (۱۹۳۵)"
+      ],
+      "sources": [
+        "https://abdimedia.net/en/social/iranian-city-name-changes-1935",
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+      ],
+      "confidence": "high",
+      "status": "researched_partial",
+      "rename_year": 1622,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+    },
+    {
+      "slug": "bojnord",
+      "county_name": "بجنورد",
+      "province_slug": "north-khorasan",
+      "settlement_year_bce_ce": 1600,
+      "settlement_basis": "استقرار شادلو در دورهٔ شاه‌عباس اول (≈۱۶۰۰ م.، Iranica)",
+      "city_founding_year": null,
+      "city_founding_basis": "اختلاف: ۱۶۸۸ (سنت) یا ≈۱۷۰۰ (Iranica)؛ ثبت نشد",
+      "former_names": [
+        "بیجن‌گرد (ذکر تاریخی)"
+      ],
+      "sources": [
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+    },
+    {
+      "slug": "sanandaj",
+      "county_name": "سنندج",
+      "province_slug": "kurdistan",
+      "settlement_year_bce_ce": 1637,
+      "settlement_basis": "سنه: سکونت قدیمی‌تر؛ بنیان اردلان‌ها ۱۶۳۶–۱۶۳۷",
+      "city_founding_year": 1637,
+      "city_founding_basis": "سلیمان‌خان اردلان، ۱۰۴۶ هـ.ق. (Wikipedia؛ LearnPersianOnline)",
+      "former_names": [
+        "سنه / سین (Sine)",
+        "سنه‌دژ"
+      ],
+      "sources": [
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+      ],
+      "confidence": "high",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+    },
+    {
+      "slug": "zahedan",
+      "county_name": "زاهدان",
+      "province_slug": "sistan-baluchestan",
+      "settlement_year_bce_ce": 1898,
+      "settlement_basis": "قنات دوزداب ۱۳۱۵ هـ.ق. (IRNA)",
+      "city_founding_year": null,
+      "city_founding_basis": "شهر در قرن ۲۰ م. گسترش یافت؛ تاریخ تأسیس نامشخص",
+      "former_names": [
+        "دزداب — تغییر نام در ۱۳۱۴ (۱۹۳۵)",
+        "دوزداب"
+      ],
+      "sources": [
+        "https://abdimedia.net/en/social/iranian-city-name-changes-1935",
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+      ],
+      "confidence": "medium",
+      "status": "researched_partial",
+      "rename_year": 1935,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
     },
     {
       "slug": "abadan",
@@ -581,19 +781,22 @@
       "county_name": "اراک",
       "province_slug": "markazi",
       "settlement_year_bce_ce": null,
-      "settlement_basis": null,
+      "settlement_basis": "سکونت پیش از ۱۸۰۸ ثبت نشد",
       "city_founding_year": 1808,
-      "city_founding_basis": "بنیان سلطان‌آباد توسط فتحعلی‌شاه قاجار",
+      "city_founding_basis": "سلطان‌آباد به‌دست فتحعلی‌شاه (Britannica)",
       "former_names": [
         "سلطان‌آباد",
-        "آراق (تغییر ۱۳۱۴)"
+        "آراق (تغییر ۱۳۱۴)",
+        "سلطانیه"
       ],
       "sources": [
-        "https://www.britannica.com/place/Arak-Iran"
+        "https://www.britannica.com/place/Arak-Iran",
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
       ],
       "confidence": "high",
       "status": "researched_partial",
-      "rename_year": null
+      "rename_year": 1935,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
     },
     {
       "slug": "ardabil-city",
@@ -1261,20 +1464,6 @@
       "rename_year": null
     },
     {
-      "slug": "bojnord",
-      "county_name": "بجنورد",
-      "province_slug": "north-khorasan",
-      "settlement_year_bce_ce": null,
-      "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
-      "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
-    },
-    {
       "slug": "bakhtegan",
       "county_name": "بختگان",
       "province_slug": "fars",
@@ -1485,24 +1674,6 @@
       "rename_year": null
     },
     {
-      "slug": "bandar-e-abbas",
-      "county_name": "بندرعباس",
-      "province_slug": "hormozgan",
-      "settlement_year_bce_ce": null,
-      "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
-      "former_names": [
-        "عباسی — تغییر نام در ۱۳۱۴ (۱۹۳۵)"
-      ],
-      "sources": [
-        "https://abdimedia.net/en/social/iranian-city-name-changes-1935"
-      ],
-      "confidence": "pending_research",
-      "status": "researched_partial",
-      "rename_year": 1935
-    },
-    {
       "slug": "behabad",
       "county_name": "بهاباد",
       "province_slug": "yazd",
@@ -1675,14 +1846,17 @@
       "county_name": "بیرجند",
       "province_slug": "south-khorasan",
       "settlement_year_bce_ce": null,
-      "settlement_basis": null,
+      "settlement_basis": "ادعای ساسانی/صفوی بدون سند قطعی",
       "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_basis": "تاریخ تأسیس نامشخص",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+      ],
+      "confidence": "low",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
     },
     {
       "slug": "beyza",
@@ -1884,20 +2058,6 @@
       "slug": "ahram",
       "county_name": "تنگستان",
       "province_slug": "bushehr",
-      "settlement_year_bce_ce": null,
-      "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
-      "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
-    },
-    {
-      "slug": "tehran-city",
-      "county_name": "تهران",
-      "province_slug": "tehran",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
       "city_founding_year": null,
@@ -2289,20 +2449,6 @@
       "confidence": "pending_research",
       "status": "researched_partial",
       "rename_year": 1935
-    },
-    {
-      "slug": "khorramabad",
-      "county_name": "خرم‌آباد",
-      "province_slug": "lorestan",
-      "settlement_year_bce_ce": null,
-      "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
-      "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
     },
     {
       "slug": "khorrambid",
@@ -3219,24 +3365,6 @@
       "rename_year": null
     },
     {
-      "slug": "zahedan",
-      "county_name": "زاهدان",
-      "province_slug": "sistan-baluchestan",
-      "settlement_year_bce_ce": null,
-      "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
-      "former_names": [
-        "دزداب — تغییر نام در ۱۳۱۴ (۱۹۳۵)"
-      ],
-      "sources": [
-        "https://abdimedia.net/en/social/iranian-city-name-changes-1935"
-      ],
-      "confidence": "pending_research",
-      "status": "researched_partial",
-      "rename_year": 1935
-    },
-    {
       "slug": "zaveh",
       "county_name": "زاوه",
       "province_slug": "razavi-khorasan",
@@ -3335,20 +3463,6 @@
       "rename_year": null
     },
     {
-      "slug": "zanjan-city",
-      "county_name": "زنجان",
-      "province_slug": "zanjan",
-      "settlement_year_bce_ce": null,
-      "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
-      "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
-    },
-    {
       "slug": "zehak",
       "county_name": "زهک",
       "province_slug": "sistan-baluchestan",
@@ -3366,20 +3480,6 @@
       "slug": "zirkuh",
       "county_name": "زیرکوه",
       "province_slug": "south-khorasan",
-      "settlement_year_bce_ce": null,
-      "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
-      "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
-    },
-    {
-      "slug": "sari",
-      "county_name": "ساری",
-      "province_slug": "mazandaran",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
       "city_founding_year": null,
@@ -3703,14 +3803,17 @@
       "county_name": "سمنان",
       "province_slug": "semnan",
       "settlement_year_bce_ce": null,
-      "settlement_basis": null,
+      "settlement_basis": "هکاتومپیلوس (اشکانی) نزدیک سمنان؛ بدون سال",
       "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_basis": "ساخت جامع ۱۰۳۷ م. تاریخ بنا است، نه تأسیس شهر",
       "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
+      "sources": [
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
+      ],
+      "confidence": "low",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
     },
     {
       "slug": "semirom",
@@ -3730,20 +3833,6 @@
       "slug": "sonqor",
       "county_name": "سنقر",
       "province_slug": "kermanshah",
-      "settlement_year_bce_ce": null,
-      "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
-      "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
-    },
-    {
-      "slug": "sanandaj",
-      "county_name": "سنندج",
-      "province_slug": "kurdistan",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
       "city_founding_year": null,
@@ -4039,18 +4128,21 @@
       "county_name": "شهرکرد",
       "province_slug": "chaharmahal-bakhtiari",
       "settlement_year_bce_ce": null,
-      "settlement_basis": null,
+      "settlement_basis": "دژ گرد (ثانویه)؛ تاریخ نامشخص",
       "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_basis": "دِه‌کرد روستای قرن ۱۹ م.؛ تغییر نام ۱۹۳۵",
       "former_names": [
-        "دهکرد — تغییر نام در ۱۳۱۴ (۱۹۳۵)"
+        "دهکرد — تغییر نام در ۱۳۱۴ (۱۹۳۵)",
+        "دِه‌کرد / دژ گرد"
       ],
       "sources": [
-        "https://abdimedia.net/en/social/iranian-city-name-changes-1935"
+        "https://abdimedia.net/en/social/iranian-city-name-changes-1935",
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
       ],
-      "confidence": "pending_research",
+      "confidence": "low",
       "status": "researched_partial",
-      "rename_year": 1935
+      "rename_year": 1935,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
     },
     {
       "slug": "shahriar",
@@ -4648,20 +4740,6 @@
       "slug": "qarchak",
       "county_name": "قرچک",
       "province_slug": "tehran",
-      "settlement_year_bce_ce": null,
-      "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
-      "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
-    },
-    {
-      "slug": "qazvin-city",
-      "county_name": "قزوین",
-      "province_slug": "qazvin",
       "settlement_year_bce_ce": null,
       "settlement_basis": null,
       "city_founding_year": null,
@@ -6394,20 +6472,6 @@
       "rename_year": null
     },
     {
-      "slug": "kermanshah",
-      "county_name": "کرمانشاه",
-      "province_slug": "kermanshah",
-      "settlement_year_bce_ce": null,
-      "settlement_basis": null,
-      "city_founding_year": null,
-      "city_founding_basis": null,
-      "former_names": [],
-      "sources": [],
-      "confidence": "pending_research",
-      "status": "not_researched",
-      "rename_year": null
-    },
-    {
       "slug": "kalat",
       "county_name": "کلات",
       "province_slug": "razavi-khorasan",
@@ -6762,18 +6826,23 @@
       "county_name": "گرگان",
       "province_slug": "golestan",
       "settlement_year_bce_ce": null,
-      "settlement_basis": null,
+      "settlement_basis": "زادراکرته (هخامنشی) — پیشینهٔ منطقه؛ بدون سال",
       "city_founding_year": null,
-      "city_founding_basis": null,
+      "city_founding_basis": "جرجان (عربی)، استرآباد (۱۶–۱۹۳۷)؛ تأسیس نامشخص",
       "former_names": [
-        "استرآباد — تغییر نام در ۱۳۱۴ (۱۹۳۵)"
+        "استرآباد — تغییر نام در ۱۳۱۴ (۱۹۳۵)",
+        "هیرکانیا / زادراکرته",
+        "جرجان",
+        "استرآباد"
       ],
       "sources": [
-        "https://abdimedia.net/en/social/iranian-city-name-changes-1935"
+        "https://abdimedia.net/en/social/iranian-city-name-changes-1935",
+        "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
       ],
-      "confidence": "pending_research",
+      "confidence": "low",
       "status": "researched_partial",
-      "rename_year": 1935
+      "rename_year": 1937,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
     },
     {
       "slug": "bandar-e-gaz",
@@ -6950,13 +7019,19 @@
     "parts": {
       "part1": "اصفهان، شیراز، تبریز، کرمان",
       "part2": "اردبیل، مشهد، اهواز، یزد، قم، رشت — انجام شد",
-      "part3a": "ارومیه، کرج، ایلام، بوشهر"
+      "part3a": "ارومیه، کرج، ایلام، بوشهر",
+      "part3b": "۱۷ شهر — انجام شد",
+      "part3b_note": "زاهدان و سمنان و ساری: بخشی از اطلاعات ثانویه است"
     },
     "sources_docs": [
       "docs/city-founding-history/sources/batch-02-provincial-capitals-part1.md",
-      "docs/city-founding-history/sources/batch-02-provincial-capitals-part3a.md"
+      "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md",
+      "docs/city-founding-history/sources/batch-02-provincial-capitals-part3a.md",
+      "docs/city-founding-history/sources/batch-02-provincial-capitals-part3b.md"
     ],
-    "next": "دسته ۰۲ بخش ۳ ب: تهران، شهرکرد، بیرجند، بجنورد، زنجان، سمنان، زاهدان، قزوین، سنندج، کرمانشاه، یاسوج، گرگان، خرم‌آباد، ساری، اراک، بندرعباس، همدان (۱۷ شهر)"
+    "next": "فاز ۳: سایر شهرستان‌ها (تقریباً ۴۵۰ ردیف)، طبق README",
+    "status": "completed",
+    "notes": "یاسوج در فهرست ۴۸۳ شهرستان نیست؛ داده‌اش فقط در سند بخش ۳ ب ثبت است."
   },
-  "counties_researched_partial": 31
+  "counties_researched_partial": 41
 }
