@@ -96,23 +96,6 @@
       "rename_year": null
     },
     {
-      "slug": "karaj",
-      "county_name": "کرج",
-      "province_slug": "alborz",
-      "settlement_year_bce_ce": -3000,
-      "settlement_basis": "تپه خورْوین (عصر برنز) و کلک (عصر آهن) در حوالی کرج",
-      "city_founding_year": null,
-      "city_founding_basis": "کرج تا اوایل قرن ۲۰ روستای کوچک بود (Britannica)؛ تاریخ تأسیس شهر مدرن نامشخص",
-      "former_names": [],
-      "sources": [
-        "https://www.britannica.com/place/Karaj"
-      ],
-      "confidence": "low",
-      "status": "researched_partial",
-      "rename_year": null,
-      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3a.md"
-    },
-    {
       "slug": "urmia",
       "county_name": "ارومیه",
       "province_slug": "west-azerbaijan",
@@ -6328,6 +6311,23 @@
       "rename_year": null
     },
     {
+      "slug": "karaj",
+      "county_name": "کرج",
+      "province_slug": "alborz",
+      "settlement_year_bce_ce": null,
+      "settlement_basis": "تپه خورْوین (عصر برنز) و کلک (عصر آهن) در حوالی کرج؛ تاریخ دقیق منبع‌دار ندارد",
+      "city_founding_year": null,
+      "city_founding_basis": "کرج تا اوایل قرن ۲۰ روستای کوچک بود (Britannica)؛ تاریخ تأسیس شهر مدرن نامشخص",
+      "former_names": [],
+      "sources": [
+        "https://www.britannica.com/place/Karaj"
+      ],
+      "confidence": "low",
+      "status": "researched_partial",
+      "rename_year": null,
+      "batch_doc": "docs/city-founding-history/sources/batch-02-provincial-capitals-part3a.md"
+    },
+    {
       "slug": "karkheh",
       "county_name": "کرخه",
       "province_slug": "khuzestan",
@@ -6931,12 +6931,11 @@
     "batch": "دسته ۰۲ — مراکز استان‌ها",
     "parts": {
       "part1": "اصفهان، شیراز، تبریز، کرمان",
-      "part2": "اردبیل، مشهد، اهواز، یزد، قم، رشت",
+      "part2": "اردبیل، مشهد، اهواز، یزد، قم، رشت — هنوز نوشته نشده (در حال انتظار)",
       "part3a": "ارومیه، کرج، ایلام، بوشهر"
     },
     "sources_docs": [
       "docs/city-founding-history/sources/batch-02-provincial-capitals-part1.md",
-      "docs/city-founding-history/sources/batch-02-provincial-capitals-part2.md",
       "docs/city-founding-history/sources/batch-02-provincial-capitals-part3a.md"
     ],
     "next": "دسته ۰۲ بخش ۳ ب: تهران، شهرکرد، بیرجند، بجنورد، زنجان، سمنان، زاهدان، قزوین، سنندج، کرمانشاه، یاسوج، گرگان، خرم‌آباد، ساری، اراک، بندرعباس، همدان (۱۷ شهر)"
