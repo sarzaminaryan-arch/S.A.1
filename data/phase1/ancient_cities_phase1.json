@@ -1,0 +1,330 @@
+{
+  "phase": "1",
+  "title": "استخراج شهرهای کهن و باستانی ایران (ریشه پیش از اسلام یا سده‌های اولیه اسلامی)",
+  "generated_at": "2026-12-20",
+  "status": "draft",
+  "date_policy": {
+    "founding_year_shamsi": "سال شمسی فقط برای تاریخ‌های پس از تقویم جلالی؛ برای همه رکوردهای این فاز که به پیش از اسلام تعلق دارند null است.",
+    "founding_year_numeric": "برای تاریخ‌های تقریبی/باستانی null است؛ سال دقیق (در صورت وجود) در founding_date_approx ثبت می‌شود.",
+    "confidence_levels": ["low", "medium", "high"]
+  },
+  "source_policy": "هر رکورد حداقل دو منبع مستقل بررسی شده دارد؛ اختلاف بین منابع در alternative_dates ثبت شده است.",
+  "records": [
+    {
+      "city": "شوش",
+      "province": "خوزستان",
+      "founding_date_approx": "حدود ۴۰۰۰ پیش از میلاد (شکل‌گیری شهری)",
+      "founding_year_shamsi": null,
+      "founding_year_numeric": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — شوش (شهر باستانی)",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/شوش_(شهر_باستانی)",
+        "https://www.kojaro.com/history-art-culture/192403-oldest-cities-in-iran/"
+      ],
+      "alternative_dates": [
+        "حدود ۴۲۰۰ پیش از میلاد (دانشنامه ایرانیکا، به نقل از ویکی‌پدیا)",
+        "اواخر هزاره پنجم پیش از میلاد (یونسکو)",
+        "سکونت دهکده‌ای از حدود ۷۰۰۰ پیش از میلاد"
+      ],
+      "notes": "پایتخت چند هزاره تمدن ایلام و پایتخت زمستانی هخامنشیان؛ از کهن‌ترین سکونتگاه‌های شناخته‌شده جهان"
+    },
+    {
+      "city": "همدان (هگمتانه)",
+      "province": "همدان",
+      "founding_date_approx": "حدود ۳۰۰۰ سال پیش؛ بنیان‌گذاری توسط مادها در قرن هفتم پیش از میلاد",
+      "founding_year_shamsi": null,
+      "founding_year_numeric": null,
+      "date_confidence": "medium",
+      "source": "kojaro.com — قدیمی‌ترین شهرهای ایران",
+      "sources": [
+        "https://www.kojaro.com/history-art-culture/192403-oldest-cities-in-iran/",
+        "https://lahzeakhar.com/Blog/news/41785-قدیمی-ترین-شهرهای-ایران-تاریخچه-قدمت-شهر",
+        "https://www.jabama.com/mag/5-ancient-cities-of-iran-for/"
+      ],
+      "alternative_dates": [
+        "سده نهم پیش از میلاد (به روایت هرودوت: بنای شهر به دست دیاکو)",
+        "حدود قرن هفدهم پیش از میلاد (روایت جاباما)"
+      ],
+      "notes": "پایتخت مادها؛ یونانیان آن را اکباتان می‌نامیدند؛ پایتخت تابستانی هخامنشیان و ساسانیان"
+    },
+    {
+      "city": "شهر سوخته",
+      "province": "سیستان و بلوچستان",
+      "founding_date_approx": "حدود ۳۲۰۰ پیش از میلاد",
+      "founding_year_shamsi": null,
+      "founding_year_numeric": null,
+      "date_confidence": "medium",
+      "source": "kojaro.com — قدیمی‌ترین شهرهای ایران",
+      "sources": [
+        "https://www.kojaro.com/history-art-culture/192403-oldest-cities-in-iran/",
+        "https://theoryofgroups.ir/irans-oldest-cities-in-order/"
+      ],
+      "alternative_dates": [
+        "بیش از پنج هزار سال قدمت (برخی منابع)"
+      ],
+      "notes": "از مهم‌ترین شهرهای عصر مفرغ؛ ثبت‌شده در فهرست میراث جهانی یونسکو؛ نخستین جراحی موفق جمجمه و قدیمی‌ترین تخته‌نرد جهان در این شهر کشف شده"
+    },
+    {
+      "city": "کاشان (تپه سیلک)",
+      "province": "اصفهان",
+      "founding_date_approx": "هزاره ششم پیش از میلاد (بیش از ۷۰۰۰ سال قدمت سکونت)",
+      "founding_year_shamsi": null,
+      "founding_year_numeric": null,
+      "date_confidence": "medium",
+      "source": "kojaro.com — قدیمی‌ترین شهرهای ایران",
+      "sources": [
+        "https://www.kojaro.com/history-art-culture/192403-oldest-cities-in-iran/",
+        "https://www.pateh.com/blog/the-oldest-cities-of-iran/"
+      ],
+      "alternative_dates": [
+        "تمدن سیلک: حدود ۶۰۰۰ تا ۲۷۰۰ پیش از میلاد (ویکی‌پدیا)",
+        "بیش از هفت هزار سال پیش (برخی منابع)"
+      ],
+      "notes": "قدمت محوطه باستانی سیلک است، نه لزوماً بنای شهر امروزی کاشان؛ یکی از مهم‌ترین محوطه‌های پیشاتاریخی فلات ایران"
+    },
+    {
+      "city": "دامغان (تپه حصار)",
+      "province": "سمنان",
+      "founding_date_approx": "هزاره چهارم تا هزاره اول پیش از میلاد",
+      "founding_year_shamsi": null,
+      "founding_year_numeric": null,
+      "date_confidence": "medium",
+      "source": "kojaro.com — قدیمی‌ترین شهرهای ایران",
+      "sources": [
+        "https://www.kojaro.com/history-art-culture/192403-oldest-cities-in-iran/",
+        "https://www.pateh.com/blog/the-oldest-cities-of-iran/"
+      ],
+      "alternative_dates": [
+        "سه تا شش هزار سال قدمت (برخی منابع)"
+      ],
+      "notes": "تپه حصار در ۳ کیلومتری جنوب‌شرق دامغان (روستای حیدرآباد)؛ از کهن‌ترین سکونتگاه‌های شمال ایران"
+    },
+    {
+      "city": "جیرفت",
+      "province": "کرمان",
+      "founding_date_approx": "حدود چهار هزار سال پیش (اوایل هزاره سوم پیش از میلاد)",
+      "founding_year_shamsi": null,
+      "founding_year_numeric": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — جیرفت",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/جیرفت",
+        "http://www.old.ujiroft.ac.ir/introduction/about-jiroft"
+      ],
+      "alternative_dates": [
+        "زیگوراتی با قدمت بیش از پنج هزار سال (به روایت یوسف مجیدزاده)"
+      ],
+      "notes": "تمدن هلیل‌رود/آرته (ارّت)؛ از نخستین شهرهای فلات ایران؛ پیش از بردسیر (کرمان امروزی) مرکزیت ایالت کرمان را داشته"
+    },
+    {
+      "city": "ری",
+      "province": "تهران",
+      "founding_date_approx": "حدود ۶۰۰۰ تا ۷۰۰۰ پیش از میلاد (سکونت مداوم)",
+      "founding_year_shamsi": null,
+      "founding_year_numeric": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — شهر ری",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/شهر_ری",
+        "https://tarikhetehran.com/rey/"
+      ],
+      "alternative_dates": [
+        "سال شهرشدن: ۶۰۰۰ پیش از میلاد (ویکی‌پدیا)",
+        "بیش از هفت هزار سال (کاوش‌های تپه چشمه‌علی)"
+      ],
+      "notes": "در متون آشوری با نام «راگا»؛ در شاهنامه بنای آن به پیروز پسر یزدگرد ساسانی نسبت داده شده؛ مقایسه‌شده با بابل و نینوا"
+    },
+    {
+      "city": "تخت جمشید (پارسه)",
+      "province": "فارس",
+      "founding_date_approx": "۵۱۸ پیش از میلاد",
+      "founding_year_shamsi": null,
+      "founding_year_numeric": null,
+      "date_confidence": "high",
+      "source": "hamshahrionline.ir — قدیمی‌ترین شهرهای ایران را بشناسید",
+      "sources": [
+        "https://www.hamshahrionline.ir/news/978939/قدیمی-ترین-شهرهای-ایران-را-بشناسید",
+        "https://www.ettelaat.com/mobile/archives/133026"
+      ],
+      "alternative_dates": [
+        "۵۲۱ پیش از میلاد (روزنامه اطلاعات — بنای شهر پارسه)"
+      ],
+      "notes": "پایتخت تشریفاتی هخامنشیان؛ ثبت‌شده در فهرست میراث جهانی یونسکو"
+    },
+    {
+      "city": "پاسارگاد",
+      "province": "فارس",
+      "founding_date_approx": "حدود ۵۵۰ پیش از میلاد",
+      "founding_year_shamsi": null,
+      "founding_year_numeric": null,
+      "date_confidence": "high",
+      "source": "arnaclock.ir — جدول قدیمی‌ترین بناهای تاریخی ایران",
+      "sources": [
+        "https://arnaclock.ir/قدیمی-ترین-بنای-تاریخی-ایران-جدول-لیست/",
+        "https://iranbeman.ir/190/راهنمای-سفر-به-پاسارگاد-نخستین-پایتخت-امپراتوری-هخامنشی",
+        "https://parsiandej.ir/articles/سازندگان-پاسارگاد"
+      ],
+      "alternative_dates": [
+        "میان سال‌های ۵۴۶ تا ۵۳۰ پیش از میلاد (استروناخ و گاپنیک)"
+      ],
+      "notes": "نخستین پایتخت دودمانی هخامنشیان و آرامگاه کوروش بزرگ؛ پس از شکست مادها بنیان نهاده شد"
+    },
+    {
+      "city": "بیشاپور",
+      "province": "فارس",
+      "founding_date_approx": "۲۶۶ میلادی",
+      "founding_year_shamsi": null,
+      "founding_year_numeric": null,
+      "date_confidence": "high",
+      "source": "fa.wikipedia.org — شهرهای ساسانی",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/شهرهای_ساسانی",
+        "https://tafreshcity.blogfa.com/post/4"
+      ],
+      "alternative_dates": [],
+      "notes": "به فرمان شاپور اول پس از پیروی بر والرین امپراتور روم؛ کتیبه ساخت آن در میدان مرکزی شهر برافراشته شد"
+    },
+    {
+      "city": "استخر",
+      "province": "فارس",
+      "founding_date_approx": "حدود شش هزار سال قدمت (معادل تقریبی: حدود ۴۰۰۰ پیش از میلاد)",
+      "founding_year_shamsi": null,
+      "founding_year_numeric": null,
+      "date_confidence": "low",
+      "source": "visitiran.ir — نقش باستانی استخر",
+      "sources": [
+        "https://www.visitiran.ir/fa/attraction/نقش-باستانی-استخر",
+        "https://theoryofgroups.ir/irans-oldest-cities-in-order/"
+      ],
+      "alternative_dates": [
+        "ساخت منسوب به کیومرث و شکوه آن منسوب به تهمورث (فارسنامه — روایت اسطوره‌ای)"
+      ],
+      "notes": "پایتخت کوره استخر در دوره هخامنشی و ساسانی؛ در ۵ کیلومتری تخت جمشید؛ ویرانه‌های «تخت طاووس»"
+    },
+    {
+      "city": "شاپورخواست (خرم‌آباد)",
+      "province": "لرستان",
+      "founding_date_approx": "دوره ساسانی (به فرمان شاپور اول)",
+      "founding_year_shamsi": null,
+      "founding_year_numeric": null,
+      "date_confidence": "medium",
+      "source": "jarcs.ut.ac.ir — مطالعات باستان‌شناسی (دانشگاه تهران)",
+      "sources": [
+        "https://jarcs.ut.ac.ir/issue_9997_10430.html",
+        "https://nbsh.basu.ac.ir/article_2511.html",
+        "https://fa.wikipedia.org/wiki/خرم‌آباد_(شهر)"
+      ],
+      "alternative_dates": [
+        "به فرمان شاپور دوم (روایت دیگر، ویکی‌پدیا خرم‌آباد)",
+        "هسته اولیه شهر در دوره اشکانی شکل گرفته (نتایج کاوش پامنار)"
+      ],
+      "notes": "شهر کهن در محل خرم‌آباد امروز؛ دژ آن (فلک‌الافلاک) باقی است؛ در قرون ۷ یا ۸ ه.ق متروک شد"
+    },
+    {
+      "city": "نیشابور",
+      "province": "خراسان رضوی",
+      "founding_date_approx": "میانه سده سوم میلادی (به فرمان شاپور اول)",
+      "founding_year_shamsi": null,
+      "founding_year_numeric": null,
+      "date_confidence": "medium",
+      "source": "fa.wikipedia.org — درگاه:نیشابور",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/درگاه:نیشابور",
+        "https://rugozar.ir/post/نیشابور-در-یک-نگاه-4132"
+      ],
+      "alternative_dates": [
+        "بنای اساطیری: انوش بن شیث بن آدم (تاریخ نیشابور، حاکم نیشابوری)",
+        "تهمورث دیوبند (حمدالله مستوفی)"
+      ],
+      "notes": "پیش از آن «ابرشهر»؛ محوطه‌های پیشاتاریخی ناحیه نیشابور قدمتی حدود ۵۵۰۰ پیش از میلاد دارند؛ نام نیوشاهپور (شهر نوساخته شاهپور)"
+    },
+    {
+      "city": "ارگ بم",
+      "province": "کرمان",
+      "founding_date_approx": "حدود ۵۰۰ پیش از میلاد (دوره اشکانی–ساسانی)",
+      "founding_year_shamsi": null,
+      "founding_year_numeric": null,
+      "date_confidence": "low",
+      "source": "arnaclock.ir — جدول قدیمی‌ترین بناهای تاریخی ایران",
+      "sources": [
+        "https://arnaclock.ir/قدیمی-ترین-بنای-تاریخی-ایران-جدول-لیست/",
+        "https://www.ettelaat.com/mobile/archives/133026"
+      ],
+      "alternative_dates": [
+        "حدود ۲۵۰۰ سال پیش؛ برخی منابع دوره هخامنشی (روزنامه اطلاعات)"
+      ],
+      "notes": "بزرگ‌ترین سازه خشتی جهان؛ ثبت‌شده در فهرست میراث جهانی یونسکو؛ تاریخ دقیق بنیان‌گذاری قطعی نیست"
+    },
+    {
+      "city": "تبریز",
+      "province": "آذربایجان شرقی",
+      "founding_date_approx": "دوره اشکانی و ساسانی (سده سوم تا چهارم میلادی)",
+      "founding_year_shamsi": null,
+      "founding_year_numeric": null,
+      "date_confidence": "low",
+      "source": "hamshahrionline.ir — آشنایی با تاریخچه شهر تبریز",
+      "sources": [
+        "https://www.hamshahrionline.ir/news/404001/آشنایی-با-تاریخچه-شهر-تبریز",
+        "https://tafreshcity.blogfa.com/post/4"
+      ],
+      "alternative_dates": [
+        "سده هفتم میلادی (تاریخ ایران، دانشگاه کمبریج)"
+      ],
+      "notes": "در آغاز دوره اسلامی روستایی کوچک بیش نبوده؛ شکوفایی با خاندان روادی و سپس ایلخانان"
+    },
+    {
+      "city": "اصفهان",
+      "province": "اصفهان",
+      "founding_date_approx": "پیش از اسلام (نام کهن: گی/جی؛ اسپهان در دوره ساسانی)",
+      "founding_year_shamsi": null,
+      "founding_year_numeric": null,
+      "date_confidence": "low",
+      "source": "fa.wikipedia.org — پیشینه نام اصفهان",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/پیشینه_نام_اصفهان",
+        "https://tafreshcity.blogfa.com/post/4"
+      ],
+      "alternative_dates": [
+        "بنای اساطیری منسوب به طهمورث (روایت اساطیری)"
+      ],
+      "notes": "در کتیبه‌های هخامنشی «انزان»؛ محل تقاطع راه‌های عمده و اقامتگاه سلطنتی پادشاهان هخامنشی؛ نام اسپهان (جایگاه ارتش) از دوره ساسانی"
+    },
+    {
+      "city": "شیراز",
+      "province": "فارس",
+      "founding_date_approx": "پیش از اسلام: قلعه‌ای با قدمت دوره ساسانی و پیش‌تر",
+      "founding_year_shamsi": null,
+      "founding_year_numeric": null,
+      "date_confidence": "low",
+      "source": "fa.wikipedia.org — شیراز در گذر زمان",
+      "sources": [
+        "https://fa.wikipedia.org/wiki/شیراز_در_گذر_زمان",
+        "https://tahoor.com/fa/Article/View/27760"
+      ],
+      "alternative_dates": [
+        "نام شیراز در خشت‌نشنایه‌های عیلامی مکشوف در تخت جمشید ذکر شده"
+      ],
+      "notes": "پیش از اسلام قلعه‌ای به نام «تیرازیس/شیرازیس» در این ناحیه وجود داشته؛ از قرن ۷ میلادی و پس از سقوط استخر مرکز منطقه شد"
+    },
+    {
+      "city": "یزد",
+      "province": "یزد",
+      "founding_date_approx": "پیش از اسلام (شواهد دوره هخامنشی و پیش از آن)",
+      "founding_year_shamsi": null,
+      "founding_year_numeric": null,
+      "date_confidence": "low",
+      "source": "iranpedia.net — شهر یزد",
+      "sources": [
+        "https://iranpedia.net/wiki/شهر_یزد",
+        "https://theoryofgroups.ir/irans-oldest-cities-in-order/"
+      ],
+      "alternative_dates": [
+        "منسوب به اسکندر مقدونی («زندان اسکندر»)",
+        "منسوب به یزدگرد اول ساسانی",
+        "منسوب به اردشیر بابکان"
+      ],
+      "notes": "اختلاف صریح تاریخ‌نویسان در بنیان‌گذار؛ یزد اولیه در منطقه مهریز بوده؛ در مسیر شاه‌راه‌های باستانی ری–کرمان و پارس–خراسان"
+    }
+  ]
+}

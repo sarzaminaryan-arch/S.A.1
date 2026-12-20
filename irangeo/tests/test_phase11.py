@@ -95,7 +95,7 @@ class TestPhase11(unittest.TestCase):
 
         rep = monitor.build_report()
         self.assertTrue(rep["ok"], rep["warnings"])
-        self.assertEqual(rep["live_metrics_count"], 43)
+        self.assertEqual(rep["live_metrics_count"], 44)
 
 
 if __name__ == "__main__":

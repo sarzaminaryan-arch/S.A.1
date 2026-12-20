@@ -1,0 +1,127 @@
+{
+  "schema": "sa-antiquity-meta/1",
+  "reference_year_ce": 2025,
+  "city_count": 130,
+  "dated_city_count": 108,
+  "date_coverage": 0.8308,
+  "county_ranked": 98,
+  "county_universe": 483,
+  "province_ranked": 21,
+  "province_universe": 31,
+  "unmapped_cities": [
+    "ایوانکی",
+    "شهر جدید آلاگل",
+    "شهر جدید بریس",
+    "شهر جدید خلیج فارس",
+    "شهر جدید خوارزمی",
+    "شهر جدید مکران",
+    "شهر جدید مکران مرکزی",
+    "شهر جدید کوشک",
+    "مجلسی",
+    "گلمان"
+  ],
+  "top10_counties": [
+    {
+      "rank": 1,
+      "name": "پاسارگاد",
+      "value": 100.0
+    },
+    {
+      "rank": 2,
+      "name": "همدان",
+      "value": 91.5
+    },
+    {
+      "rank": 3,
+      "name": "دامغان",
+      "value": 87.25
+    },
+    {
+      "rank": 3,
+      "name": "جیرفت",
+      "value": 87.25
+    },
+    {
+      "rank": 3,
+      "name": "کاشان",
+      "value": 87.25
+    },
+    {
+      "rank": 3,
+      "name": "ری",
+      "value": 87.25
+    },
+    {
+      "rank": 3,
+      "name": "شوش",
+      "value": 87.25
+    },
+    {
+      "rank": 8,
+      "name": "مرودشت",
+      "value": 82.37
+    },
+    {
+      "rank": 9,
+      "name": "نیشابور",
+      "value": 76.41
+    },
+    {
+      "rank": 10,
+      "name": "کازرون",
+      "value": 73.8
+    }
+  ],
+  "top10_provinces": [
+    {
+      "rank": 1,
+      "name": "فارس",
+      "value": 82.56
+    },
+    {
+      "rank": 2,
+      "name": "سمنان",
+      "value": 76.04
+    },
+    {
+      "rank": 3,
+      "name": "همدان",
+      "value": 68.29
+    },
+    {
+      "rank": 4,
+      "name": "کرمان",
+      "value": 67.84
+    },
+    {
+      "rank": 5,
+      "name": "اصفهان",
+      "value": 67.28
+    },
+    {
+      "rank": 6,
+      "name": "خوزستان",
+      "value": 66.16
+    },
+    {
+      "rank": 7,
+      "name": "تهران",
+      "value": 61.87
+    },
+    {
+      "rank": 8,
+      "name": "خراسان رضوی",
+      "value": 60.19
+    },
+    {
+      "rank": 9,
+      "name": "سیستان و بلوچستان",
+      "value": 50.2
+    },
+    {
+      "rank": 10,
+      "name": "یزد",
+      "value": 46.96
+    }
+  ]
+}

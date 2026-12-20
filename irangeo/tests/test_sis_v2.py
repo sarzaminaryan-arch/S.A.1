@@ -24,7 +24,7 @@ class TestSisV2Simulator(unittest.TestCase):
         self.assertNotIn("heritage_tourism", {c.key for c in SIS_CLUSTERS})
         # Draft file must stay outside irangeo/specs/*.yaml.
         self.assertFalse((SPECS_DIR / "sis_v2_draft.yaml").exists())
-        self.assertEqual(len(load_all_specs()), 43)
+        self.assertEqual(len(load_all_specs()), 44)
 
     def test_draft_spec_variants_sum_to_100(self) -> None:
         draft = json.loads(mod.DRAFT_SPEC_PATH.read_text(encoding="utf-8"))

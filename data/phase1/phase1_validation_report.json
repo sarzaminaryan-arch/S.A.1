@@ -1,0 +1,34 @@
+{
+  "phase": "1",
+  "checked_at": "2026-12-20",
+  "total_records": 18,
+  "checks": {
+    "source_coverage": {
+      "ratio": 1.0,
+      "threshold": 0.8,
+      "passed": true,
+      "detail": "18/18 رکورد منبع مشخص دارند"
+    },
+    "date_format": {
+      "ratio": 1.0,
+      "threshold": 0.8,
+      "passed": true,
+      "detail": "18/18 تاریخ در فرمت تقریبی/تاریخی معتبر ثبت شده"
+    },
+    "confidence_values": {
+      "passed": true,
+      "detail": "مقادیر مجاز: low | medium | high"
+    },
+    "two_sources_per_record": {
+      "passed": true,
+      "detail": "قاعده تکمیل: حداقل دو منبع مستقل برای هر شهر"
+    },
+    "shamsi_year_policy": {
+      "passed": true,
+      "detail": "همه رکوردها پیش از تقویم جلالی‌اند؛ founding_year_shamsi=null"
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "result": "PASS"
+}
