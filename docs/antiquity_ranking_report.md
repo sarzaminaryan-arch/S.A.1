@@ -26,7 +26,7 @@
 
 - **نرمال‌سازی:** `target/100` → `score == value` دقیقاً مانند SIS؛ جهت desc؛ رتبه‌ها با `method=min` (ردیف‌های هم‌ارز رتبهٔ مشترک دارند).
 - **لایهٔ استان در سازندهٔ خودمان** محاسبه می‌شود (فلکتور `aggregate_provinces` موتور روی شاخص ترکیبی خطا می‌دهد) و سپس از همان موتور رتبه/نمره می‌گیرد؛ `national_value` (میانگین وزن‌جمعیتی هر سطح، همان الگوی SIS) در ریشهٔ هر دو JSON تزریق می‌شود.
-- **انتشار:** `python3 -m irangeo.scripts.build_antiquity` ← `python3 -m irangeo build-evolution` (directions/peer groups) ← `python3 -m irangeo export-php` ← `python3 -m irangeo diff` (برابری صفر-درift پایتون↔PHP)؛ `validate --check-build` از این پس `build_antiquity --check` را هم اجرا می‌کند.
+- **انتشار:** `python3 -m irangeo.scripts.build_antiquity` ← `python3 -m irangeo build-evolution` (directions/peer groups) ← `python3 -m irangeo export-php` ← `python3 -m irangeo diff` (مغایرت صفر پایتون↔PHP)؛ `validate --check-build` از این پس `build_antiquity --check` را هم اجرا می‌کند.
 - **فایل‌های خروجی:** `irangeo/raw/antiquity_{county,province}.csv` · `irangeo/data/out/antiquity_{county,province}.json` · `antiquity_{county,province}_detail.json` · `antiquity_cities.json` (جدول یکپارچهٔ ۱۳۰ شهر) · `antiquity_meta.json` · overlay `wp-content/themes/sarzaminaryan-child/data/rankings-irangeo.php`.
 
 ## ۴. ده استان برتر و ده شهرستان برتر
@@ -92,3 +92,21 @@ python3 -m irangeo diff                        # برابری پایتون ↔ P
 python3 -m irangeo.scripts.validate --check-build
 PYTHONPATH=. python3 -m pytest -q irangeo/tests
 ```
+
+## ۸. پیوست — فایل‌های تغییریافته و تاریخچهٔ CI
+
+**کامیت‌ها:** `99ba871` (پیاده‌سازی فاز ۴) · `a10abad` (اصلاح assertionهای تست PHP برای شاخص پراکنده) · `92bafdb` (انتشار تم ۲٫۵۰٫۳۱).
+
+**فایل‌های اصلی:**
+
+- داده و موتور: `data/phase1|phase2|phase3_*.csv|json` (۱۲ فایل)، `irangeo/scripts/build_antiquity.py`، `irangeo/specs/antiquity.yaml`، `irangeo/specs/__init__.py`، `irangeo/scripts/{validate,export_php}.py`، `irangeo/tests/test_antiquity.py` + ۵ فایل شمارش ۴۳→۴۴، خروجی‌های `irangeo/{raw,data/out}/antiquity_*`، overlay `data/rankings-irangeo.php`.
+- تم: `inc/rankings.php` (`case 'antiquity'`، `$featured_keys`، کارت hub، «۴۴ شاخص»)، `tests/test-rankings.php` و `tests/test-rankings-lfs.php` (شمارش‌ها + معافیت پراکندگی).
+- انتشار نسخهٔ ۲٫۵۰٫۳۱: `tools/gp-release/{build.py,theme.patch,README.md}`، `baselines/2.50.31.json` (۶۰۰ فایل)، `functions.php` (`SA_CHILD_VERSION`)، `style.css` (`Version`)، `tests/test-seo-coord-archive-fixes.php`.
+- سند: `README.md` (بخش «متدولوژی رتبه اصالت»)، همین گزارش.
+
+**تاریخچهٔ رفع شکست CI (دو نوبت، هر دو با بازتولید محلی پیدا و رفع شدند):**
+
+1. **`test-rankings.php` (۵ assertion):** حلقهٔ قرارداد رتبه برای شاخص پراکنده به‌جای «همهٔ ردیف‌های سطح»، تعداد ردیف‌های دارای مقدار را شمرد؛ جدول مقایسه به ۲۵ شاخص ارتقا یافت (۲۷ `<tr>`، ۲۶ هدر)؛ سلول‌های «داده ناکافی» مقایسهٔ ترکمانچای ۲۳ → ۲۵ شد (بیله‌سوار هم اصالت ندارد). بررسی محلی با PHP 8.5 (php-wasm): فقط شکست شناخته‌شدهٔ محیطی `share` باقی می‌ماند که در commit پایه هم هست و در PHP 8.1 سی‌آی پاس می‌شود.
+2. **`test_v01_and_build.py` (GP child baseline):** ساخت زیپ تم با هر تغییر فایل تم از baseline سنجاق‌شده انحراف می‌یابد و `build.py` جایگزینی baseline نسخهٔ منتشرشده را ممنوع می‌کند («bump the version instead») → نسخهٔ ۲٫۵۰٫۳۰ → **۲٫۵۰٫۳۱** در پنج نقطه + baseline جدید `2.50.31.json`؛ `theme.patch` (۴ اشاره) هم هم‌زمان به‌روز شد تا `git apply` داخل بیلد بخورد.
+
+**وضعیت نهایی:** همهٔ گیت‌های PR #512 سبز — `Build gates` ✓، `Protect Critical Files` ✓، PR «MERGEABLE / CLEAN».
