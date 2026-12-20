@@ -351,8 +351,8 @@ function sa_og_card_text( $post_id ) {
 function sa_og_site_text() {
 	return array(
 		'kicker' => function_exists( 'sa_brand_name' ) ? sa_brand_name() : '',
-		'title'  => 'دانشنامهٔ سفر ایران',
-		'sub'    => '۳۱ استان، شهرستان‌ها و دیدنی‌ها',
+		'title'  => 'رتبه‌بندی و مقایسهٔ شهرهای ایران',
+		'sub'    => '۴۴ شاخص، ۴۸۳ شهرستان، ۳۱ استان',
 	);
 }
 

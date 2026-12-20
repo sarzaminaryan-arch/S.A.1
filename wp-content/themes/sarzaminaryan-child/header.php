@@ -21,12 +21,12 @@ if ( function_exists( 'sa_2026_render_legacy' ) && sa_2026_render_legacy( 'heade
 
 $sa_brand = function_exists( 'sa_brand_name' ) ? sa_brand_name() : get_bloginfo( 'name' );
 /*
- * v2.32.0 (دستور مالک): تگ‌لاین هدر «دانشنامه سفر و شناخت ایران زمین» است و
+ * v2.50.32 (دستور مالک): تگ‌لاین هدر «رتبه‌بندی و مقایسهٔ شهرهای ایران» است و
  * لوگوی رسمی فوتر (لاک‌آپ تیره روی سطح روشن) هم به هدر آمده — با همان نقطهٔ
  * قرمزِ چشمک‌زن و نامِ «سرزمین آریان» جلوی آن. لوگو از همان تابعِ سئو می‌آید؛
  * هیچ لوگویی بازکشیده نمی‌شود (قاعدهٔ برند).
  */
-$sa_tagline = 'دانشنامه سفر و شناخت ایران زمین';
+$sa_tagline = 'رتبه‌بندی و مقایسهٔ شهرهای ایران';
 $sa_logo    = function_exists( 'sa_brand_logo' ) ? sa_brand_logo( 'dark', 600 ) : array( 'url' => '', 'width' => 72, 'height' => 30 );
 $sa_nav     = function_exists( 'sa_2026_nav_items' ) ? sa_2026_nav_items() : array();
 $sa_mob_nav = function_exists( 'sa_2026_mobile_nav_groups' ) ? sa_2026_mobile_nav_groups() : array( 'primary' => $sa_nav, 'secondary' => array() );
