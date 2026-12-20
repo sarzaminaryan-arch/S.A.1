@@ -329,7 +329,14 @@ foreach ( array( 'county', 'province' ) as $sa_level ) {
 			continue;
 		}
 		$sa_list = sa_rankings_full_ranking( $sa_level, $sa_key, 'desc' );
-		$sa_expected_n = ( 'county' === $sa_level ) ? count( sa_rankings_rows_for_indicator( 'county', $sa_key ) ) : count( $provinces );
+		// v2.50.23 (Phase 4): a sparse indicator (antiquity) ranks only the rows that
+		// carry a value, so the expected count is the presence-filtered row set.
+		$sa_expected_n = 0;
+		foreach ( sa_rankings_rows_for_indicator( $sa_level, $sa_key ) as $sa_ind_row ) {
+			if ( isset( $sa_ind_row[ $sa_key ] ) && is_numeric( $sa_ind_row[ $sa_key ] ) ) {
+				++$sa_expected_n;
+			}
+		}
 		sa_rank_assert( count( $sa_list ) === $sa_expected_n, "{$sa_level}/{$sa_key}: every row is ranked once" );
 		$sa_prev_value = null;
 		$sa_prev_rank  = 0;
@@ -648,7 +655,7 @@ preg_match( '/<datalist.*?<\\/datalist>/s', $sa_compare, $sa_cmp_list );
 sa_rank_assert( 483 === substr_count( $sa_cmp_list[0], '<option value="' ), 'the live list offers all 483 counties' );
 sa_rank_assert( false !== strpos( $sa_compare, 'value="بیله‌سوار"' ) && false !== strpos( $sa_compare, 'value="تهران"' ), 'a resolved field shows the county name' );
 sa_rank_assert( false !== strpos( substr( $sa_compare, (int) strpos( $sa_compare, 'name="c3"' ), 500 ), 'این شهرستان در ستون دیگری هم انتخاب شده است.' ), 'the same county twice is reported' );
-sa_rank_assert( 26 === substr_count( $sa_compare, '<tr>' ) && 25 === substr_count( $sa_compare, '<th scope="row">' ), 'the comparison table has a header, 24 county indicators and a footer' );
+sa_rank_assert( 27 === substr_count( $sa_compare, '<tr>' ) && 26 === substr_count( $sa_compare, '<th scope="row">' ), 'the comparison table has a header, 25 county indicators and a footer' );
 sa_rank_assert( false !== strpos( $sa_compare, '<tr><th scope="row">جمعیت</th><td class="is-top" data-label="بیله‌سوار">' ), 'ascending: the smaller county leads the population row' );
 $sa_bileh_asc  = sa_rankings_rank( 'county', 'bileh-savar', 'population', 'asc' );
 $sa_tehran_asc = sa_rankings_rank( 'county', 'tehran-city', 'population', 'asc' );
@@ -667,7 +674,7 @@ sa_rank_assert( false !== strpos( $sa_compare_desc, '<tr><th scope="row">جمع�
 sa_rank_assert( false !== strpos( $sa_compare_desc, 'رتبهٔ ۳۱۱ از ۴۲۹' ) && false !== strpos( $sa_compare_desc, 'رتبهٔ ۱ از ۴۲۹' ) && false !== strpos( $sa_compare_desc, 'رتبهٔ ۱ یعنی بیشترین مقدار.' ), 'descending: the national ranks and the note' );
 sa_rank_assert( '' === sa_rankings_compare_table_html( array( 'bileh-savar' ) ) && '' === sa_rankings_compare_table_html( array( 'bileh-savar', 'bileh-savar' ) ) && '' === sa_rankings_compare_table_html( array( 'bileh-savar', 'nope' ) ), 'a comparison needs two different known counties' );
 $sa_compare_missing = sa_rankings_compare_table_html( array( 'bileh-savar', 'torkamanchay' ) );
-sa_rank_assert( 23 === substr_count( $sa_compare_missing, 'sa-rank__cmp-empty' ) && false !== strpos( $sa_compare_missing, 'برای ترکمانچای ردیفی در' ), 'a county without a census row is compared as «no data» and explained' );
+sa_rank_assert( 25 === substr_count( $sa_compare_missing, 'sa-rank__cmp-empty' ) && false !== strpos( $sa_compare_missing, 'برای ترکمانچای ردیفی در' ), 'a county without a census row is compared as «no data» and explained' );
 $sa_compare_hint = sa_rankings_compare_html( array() );
 sa_rank_assert( false !== strpos( $sa_compare_hint, 'برای دیدن جدول، دست‌کم دو شهرستان را انتخاب کنید.' ) && false === strpos( $sa_compare_hint, '<table' ), 'an empty comparison invites the visitor to pick two counties' );
 $_GET            = array( 'c1' => '"><script>alert(1)</script>', 'c2' => 'تهران' );
