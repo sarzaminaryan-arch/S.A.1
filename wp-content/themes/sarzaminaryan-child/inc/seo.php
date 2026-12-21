@@ -20,6 +20,17 @@ function sa_brand_name() {
 }
 
 /**
+ * Home tagline — single source for the site-title suffix, the header
+ * tagline, the mobile-nav sub and the home meta description (v2.50.32:
+ * repositioned as the city/province ranking & comparison platform).
+ *
+ * @return string
+ */
+function sa_home_tagline() {
+	return 'رتبه‌بندی و مقایسهٔ شهرهای ایران';
+}
+
+/**
  * Official bundled brand logo — the single source used by the header,
  * footer, Organization schema and the WordPress site icon.
  *
@@ -235,7 +246,7 @@ function sa_seo_title() {
 		if ( $custom ) {
 			return $custom;
 		}
-		$desc = get_bloginfo( 'description' );
+		$desc = function_exists( 'sa_home_tagline' ) ? sa_home_tagline() : get_bloginfo( 'description' );
 		return $desc ? $site . ' | ' . $desc : $site;
 	}
 	if ( function_exists( 'sa_is_dashboard_request' ) && sa_is_dashboard_request() && ! is_singular() ) {
@@ -580,7 +591,7 @@ function sa_seo_description() {
 				return $custom;
 			}
 		}
-		return get_theme_mod( 'sa_home_description', 'راهنمای کامل سفر به ایران: استان‌ها، شهرها و دیدنی‌های طبیعت ایران با اطلاعات دقیق و به‌روز.' );
+		return get_theme_mod( 'sa_home_description', 'سرزمین آریان؛ رقابت شهرها و استان‌های ایران در ۴۴ شاخص: اصالت، بیکاری، تحصیلات، جمعیت و اقتصاد — مقایسه، چالش و رتبه‌بندی با دادهٔ رسمی.' );
 	}
 	if ( function_exists( 'sa_is_dashboard_request' ) && sa_is_dashboard_request() && ! is_singular() ) {
 		return 'داشبورد و نقشهٔ تعاملی ۳۱ استان و ۴۸۳ شهرستان ایران در سرزمین آریان؛ مقایسهٔ جمعیت، مساحت، تراکم، مرزها و جاذبه‌های گردشگری.';
@@ -639,7 +650,7 @@ function sa_seo_description() {
 		return $text ? sa_truncate_to_155( $text ) : 'تازه‌ترین راهنماها، نکات سفر و اخبار گردشگری ایران در وبلاگ ' . sa_brand_name() . '.';
 	}
 	if ( is_front_page() ) {
-		return get_theme_mod( 'sa_home_description', 'راهنمای کامل سفر به ایران: استان‌ها، شهرها و دیدنی‌های طبیعت ایران با اطلاعات دقیق و به‌روز.' );
+		return get_theme_mod( 'sa_home_description', 'سرزمین آریان؛ رقابت شهرها و استان‌های ایران در ۴۴ شاخص: اصالت، بیکاری، تحصیلات، جمعیت و اقتصاد — مقایسه، چالش و رتبه‌بندی با دادهٔ رسمی.' );
 	}
 	if ( is_tax() || is_category() || is_tag() ) {
 		$term = get_queried_object();
@@ -820,6 +831,7 @@ function sa_seo_head() {
 
 	if ( $desc ) {
 		echo '<meta name="description" content="' . esc_attr( wp_strip_all_tags( $desc ) ) . '">' . "\n";
+		echo '<meta name="keywords" content="' . esc_attr( 'رتبه‌بندی شهرهای ایران، مقایسه شهرهای ایران، رتبه‌بندی استان‌های ایران، کدام شهر ایران بهتر است، اصالت شهرها، قدمت شهرهای ایران، نرخ بیکاری استان‌ها، تحصیلات استان‌ها، جمعیت شهرستان‌ها، شاخص ترکیبی سرزمین، دانشنامه شهرهای ایران، جاذبه‌های گردشگری ایران' ) . '">' . "\n";
 	}
 	if ( $canon ) {
 		echo '<link rel="canonical" href="' . esc_url( $canon ) . '">' . "\n";
@@ -1381,7 +1393,7 @@ function sa_llms_txt_content() {
 	$lines = array(
 		'# ' . $brand . ' (Sarzamin Aryan)',
 		'',
-		'> دانشنامهٔ سفر ایران: راهنمای فارسیِ استان‌ها، شهرستان‌ها و دیدنی‌ها؛ همراه با شناسنامهٔ جغرافیاییِ هر شهرستان (جمعیت و سال سرشماری، مساحت، ارتفاع، همسایه‌ها و دیدنی‌ها).',
+		'> رتبه‌بندی، مقایسه و رقابت شهرها و استان‌های ایران در ۴۴ شاخص (اصالت، بیکاری، تحصیلات، جمعیت و اقتصاد)؛ در کنار راهنمای فارسی استان‌ها، شهرستان‌ها و دیدنی‌ها با شناسنامهٔ جغرافیایی هر شهرستان.',
 		'',
 		'- زبان: فارسی (fa-IR)',
 		'- نشانی: ' . home_url( '/' ),

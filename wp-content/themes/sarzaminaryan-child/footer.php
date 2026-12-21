@@ -62,10 +62,10 @@ $sa_year       = function_exists( 'sa_jalali_year' ) ? sa_jalali_year() : '۱۴�
 							width="72" height="30" class="h-[30px] w-auto object-contain" loading="lazy" decoding="async">
 					</a>
 					<span class="w-2.5 h-2.5 rounded-full bg-ochre" aria-hidden="true"></span>
-					<span class="text-[11px] font-bold text-ochreDark">دانشنامه سفر و شناخت ایران</span>
+					<span class="text-[11px] font-bold text-ochreDark">رتبه‌بندی و مقایسهٔ شهرهای ایران</span>
 				</div>
 				<p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md">
-					دانشنامه سفر و شناخت ایران؛ مرجع معرفی استان‌ها، شهرستان‌ها و جاذبه‌های گردشگری با تکیه بر داده‌های دقیق جغرافیایی و تجربه واقعی مسافرها.
+					رتبه‌بندی، مقایسه و چالش شهرها و استان‌های ایران در ۴۴ شاخص — اصالت، بیکاری، تحصیلات، جمعیت و اقتصاد — در کنار دانشنامهٔ کامل استان‌ها، شهرستان‌ها و جاذبه‌های ایران با دادهٔ رسمی و تجربهٔ واقعی مسافرها.
 				</p>
 			</div>
 
@@ -107,7 +107,7 @@ $sa_year       = function_exists( 'sa_jalali_year' ) ? sa_jalali_year() : '۱۴�
 
 		<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
 			<p>© <?php echo esc_html( $sa_year ); ?> <?php echo esc_html( $sa_brand ); ?> — تمامی حقوق محفوظ است.</p>
-			<p>دانشنامه سفر و شناخت ایران زمین؛ هر گوشه، داستانی تازه.</p>
+			<p>رتبه‌بندی شهرهای ایران؛ هر گوشه، یک رقابت.</p>
 		</div>
 	</div>
 </footer>

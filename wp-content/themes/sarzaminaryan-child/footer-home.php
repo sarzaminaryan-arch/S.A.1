@@ -51,7 +51,7 @@ $sa_loc   = has_nav_menu( 'footer' ) ? 'footer' : ( has_nav_menu( 'primary' ) ? 
 			?>
 		</nav>
 
-		<p class="sa-fp-footer__tag"><?php echo esc_html( $sa_brand ); ?> — <?php esc_html_e( 'دانشنامه سفر و شناخت ایران زمین؛ مرجع مستقل استان‌ها، شهرستان‌ها و دیدنی‌های ایران.', 'sarzaminaryan-child' ); ?></p>
+		<p class="sa-fp-footer__tag"><?php echo esc_html( $sa_brand ); ?> — <?php esc_html_e( 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران با دادهٔ رسمی؛ مرجع مستقل شناخت ایران.', 'sarzaminaryan-child' ); ?></p>
 	</div>
 </footer>
 

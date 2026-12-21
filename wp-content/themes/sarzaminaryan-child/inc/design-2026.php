@@ -304,7 +304,7 @@ function sa_2026_mobile_nav_groups() {
 	$primary = array(
 		array(
 			'label'  => 'صفحه نخست',
-			'sub'    => 'دانشنامه سفر و شناخت ایران زمین',
+			'sub'    => 'رتبه‌بندی و مقایسهٔ شهرهای ایران',
 			'url'    => home_url( '/' ),
 			'key'    => 'home',
 			'active' => function_exists( 'is_front_page' ) && is_front_page(),

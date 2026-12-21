@@ -35,7 +35,7 @@ $sa_home_attractions = in_array( 'attraction', $sa_home_types, true ) ? get_post
 		<div class="sa-landing-hero__image" aria-hidden="true"></div>
 		<div class="sa-landing-wrap sa-landing-hero__inner">
 			<div class="sa-landing-hero__copy">
-				<p class="sa-landing-eyebrow"><span></span> دانشنامه سفر و شناخت ایران</p>
+				<p class="sa-landing-eyebrow"><span></span> رتبه‌بندی و مقایسهٔ شهرهای ایران</p>
 				<h1 id="sa-landing-title">ایران را<br><em>دوباره کشف کن.</em></h1>
 				<p class="sa-landing-hero__intro">از کوه و کویر تا شهرها و قصه‌هایشان؛ سفر به شناخت سرزمین‌مان از همین‌جا آغاز می‌شود.</p>
 				<form class="sa-landing-search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">

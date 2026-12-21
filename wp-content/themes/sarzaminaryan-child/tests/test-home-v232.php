@@ -8,9 +8,10 @@
  *
  * Owner order (2026-11-30):
  *   1. the footer logo moves into the header, top-right, followed by a small red
- *      dot that blinks and the brand name in red, with the tagline «دانشنامه سفر
- *      و شناخت ایران زمین»;
- *   2. «ایران را دوباره کشف کن» becomes «دانشنامه سفر و شناخت ایران زمین»;
+ *      dot that blinks and the brand name in red, with the tagline «رتبه‌بندی و
+ *      مقایسهٔ شهرهای ایران»;
+ *   2. «ایران را دوباره کشف کن» becomes the ranking tagline (v2.50.32: the home
+ *      H1 is «رتبه‌بندی شهرها و استان‌های ایران»);
  *   3. the «فیلتر سریع» block and its table are deleted and the hero ends right
  *      under the search field (the suggestions become a small dropdown);
  *   4. the bluish dashboard card gets deeper (not pink);
@@ -76,7 +77,7 @@ v232_assert( false !== strpos( $header, 'sa-hf-brand__logo' ), 'the logo is rend
 v232_assert( (bool) preg_match( '~<a class="sa-hf-brand"~', $header ), 'the brand lockup is the first child of the header row, i.e. the top-right corner in RTL' );
 v232_assert( false !== strpos( $header, 'sa-hf-brand__dot" aria-hidden="true"' ), 'the red dot is decorative for assistive tech' );
 v232_assert( 1 === substr_count( $header, 'sa-hf-brand__dot' ), 'exactly one dot in the header' );
-v232_assert( false !== strpos( $header, '$sa_tagline = \'دانشنامه سفر و شناخت ایران زمین\'' ), 'the header tagline is the new encyclopedia line' );
+v232_assert( false !== strpos( $header, '$sa_tagline = \'رتبه‌بندی و مقایسهٔ شهرهای ایران\'' ), 'the header tagline is the ranking & comparison line' );
 
 v232_assert( (bool) preg_match( '~\\.sa-hf-brand__dot\\s*\\{[^}]*background:\\s*rgb\\(var\\(--sa-accent\\)\\)~s', $css ), 'the dot uses the palette red' );
 v232_assert( (bool) preg_match( '~\\.sa-hf-brand__dot\\s*\\{[^}]*animation:\\s*sa-brand-blink~s', $css ), 'the dot blinks' );
@@ -85,7 +86,7 @@ v232_assert( (bool) preg_match( '~@media \\(prefers-reduced-motion: reduce\\)\\s
 v232_assert( (bool) preg_match( '~\\.sa-hf-brand \\.sa-hf-brand__text strong\\s*\\{[^}]*color:\\s*rgb\\(var\\(--sa-accent\\)\\)~s', $css ), 'the brand name is written in red' );
 
 /* 2 — the new tagline replaces the old slogan ------------------------------- */
-v232_assert( false !== strpos( $home, 'دانشنامه سفر و شناخت ایران زمین' ), 'the h1 carries «دانشنامه سفر و شناخت ایران زمین»' );
+v232_assert( false !== strpos( $home, 'رتبه‌بندی شهرها و استان‌های ایران' ), 'the h1 carries «رتبه‌بندی شهرها و استان‌های ایران»' );
 v232_assert( false === strpos( $home, 'ایران را دوباره کشف کن' ), 'the old slogan is gone from the home page' );
 v232_assert( false === strpos( $footer, 'ایران را دوباره کشف کن' ), 'the old slogan is gone from the footer' );
 
