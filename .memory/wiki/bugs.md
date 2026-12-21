@@ -1,5 +1,71 @@
 # ثبت باگ‌ها و راه‌حل‌ها (Bugs & Root Causes)
 
+> **Supersede وضعیت تحویل — ۲۰۲۶-۱۲-۲۰:** هر ورودی پایین که در زمان رفع «هنوز commit نشده» داشت، اکنون در commit محصول `5c06a47916f73e05d429071a57e66173cc0a0ef3` ثبت و با PR #515 / merge commit `5c060f089f44471d60b1ba3a4c021cf0ece09f1c` در `main` مرج شده است. package smoke نهایی نیز روی ZIP استخراج‌شده سبز بود؛ این یادداشت وضعیت تاریخی آن ورودی‌ها را supersede می‌کند.
+
+[BUG-20261220-03] regex گستردهٔ جایگزینی `get_fields()` کد شش extractor را مصرف کرد
+
+· وضعیت: **رفع‌شده در درخت کاری و با recovery exact + regression سبز؛ هنوز commit نشده.**
+· علائم: جایگزینی broad DOTALL فقط بدنهٔ روش را هدف نگرفت و declarations/کد پس از آن را در شش extractor مصرف کرد.
+· علت ریشه‌ای: regex بدون مرز دقیق روش روی چند فایل اعمال شد.
+· مسیرهای امتحان‌شده و شکست‌خورده: تکرار همان broad regex مجاز نیست. recovery با مرز دقیق روش از `/tmp/arena-workspace/coding.patch` موفق شد؛ سپس `/tmp/wp-pe-revert-field-contract.py` قرارداد list-based `get_fields()` را عیناً به baseline بازگرداند.
+· راه‌حل نهایی/گواه: تطبیق byte-for-byte interface و هفت extractor با baseline و اجرای Stage 2/3/4 سبز شد.
+· فایل: `wp-persian-extractor/includes/extractors/*`
+· تاریخ: ۲۰۲۶-۱۲-۲۰
+
+---
+
+[BUG-20261220-04] انتخاب فیلد نمایشی می‌توانست فیلد لازم analyzer را حذف و metric را کاذب صفر کند
+
+· وضعیت: **رفع‌شده و با edge-case preview/analysis تأییدشده؛ هنوز commit نشده.**
+· علائم: unchecking `content`, `categories`, `link_type`, `seo_title`, `meta_description` یا `noindex` می‌توانست ورودی analyzer را ناقص و نتیجه را گمراه‌کننده کند.
+· علت ریشه‌ای: selection کاربر مستقیماً ورودی تحلیل شده بود، در حالی که برخی فیلدها برای محاسبهٔ metric الزامی‌اند نه صرفاً ستون نمایشی.
+· راه‌حل نهایی: required-field map در handler merge می‌شود؛ posts `post_id/content/categories`، pages `page_id/content`، postmeta `post_id`، users `user_id`، comments `comment_id`، links `source_post_id/link_type` و SEO `post_id/seo_title/meta_description/noindex`. فیلدهای انتخابی و filters تب فعال حفظ می‌شوند؛ انتخاب خالی نوع‌ها نیز به تب فعال با همان merge fallback می‌کند.
+· گواه: با ارسال فقط `post_id,title` همهٔ ۱۱ metric درست ماند و فیلدهای لازم در selections ظاهر شدند؛ raw data همچنان ذخیره/دانلود نمی‌شود. تست جداگانه با `analysis_types=[]` نیز content/categories را در fallback تک‌نوع تأیید کرد.
+· فایل: `wp-persian-extractor/includes/class-export-handler.php`
+· تاریخ: ۲۰۲۶-۱۲-۲۰
+
+---
+
+[BUG-20261220-05] dashboard یکی از ۱۱ metric analyzer را نمایش نمی‌داد
+
+· وضعیت: **رفع‌شده و با DOM assertion تأییدشده؛ هنوز commit نشده.**
+· علائم: analyzer کلید `posts_without_category` را برمی‌گرداند ولی dashboard ده کارت داشت.
+· علت ریشه‌ای: فهرست دستی کارت‌ها با کلیدهای summary هم‌گام نشده بود.
+· راه‌حل نهایی: کارت «نوشته‌های بدون دسته‌بندی» با `dashicons-category` بین میانگین محتوا و noindex اضافه و readme/PO به‌روز شد.
+· گواه: تست DOM اکنون دقیقاً ۱۱ کارت با ترتیب و مقدار مطابق summary و عنوان فارسی/عدد/icon بررسی می‌کند.
+· فایل: `wp-persian-extractor/admin/views/analysis-dashboard.php`, `/tmp/wp-pe-tests/stage4-dashboard-view.php`
+· تاریخ: ۲۰۲۶-۱۲-۲۰
+
+---
+
+
+[BUG-20261220-02] regex اعتبارسنجی MIME در دانلود مرحله ۳ warning تولید می‌کرد
+
+· وضعیت: **رفع‌شده در درخت کاری و با تست دانلود/admin-post تأییدشده؛ هنوز commit نشده.**
+· علائم: نخستین اجرای isolated download با error handler سخت‌گیر به `preg_match(): Unknown modifier '$'` در `class-export-handler.php:150` ختم شد؛ چون warning به exception تبدیل شده بود، دانلود انجام نشد.
+· علت ریشه‌ای: pattern با delimiter `#` نوشته شده بود اما character-class آن نیز `#` داشت؛ در PHP این کاراکتر باید escape شود یا delimiter متفاوتی انتخاب شود.
+· مسیرهای امتحان‌شده: اجرای behavioral عادی این مسیر `download()` را به‌دلیل `exit` پوشش نمی‌داد؛ harness جداگانه با output buffer و `register_shutdown_function` لازم شد و باگ را آشکار کرد.
+· راه‌حل نهایی: delimiter regex به `~` تغییر کرد. اجرای مجدد محتوا، MIME، Content-Disposition، Content-Length، nosniff، robots و `exit` را تأیید کرد؛ admin-post end-to-end و error log خالی نیز سبز شدند.
+· فایل: `wp-persian-extractor/includes/class-export-handler.php`
+· منبع: `/tmp/wp-pe-tests/stage3-download.php` و `stage3-admin-download.php` (موقت، خارج از Git)
+· تاریخ: ۲۰۲۶-۱۲-۲۰
+
+---
+
+
+[BUG-20261220-01] فهرست صریح requireهای extractor با قاعدهٔ extensibility مرحله ۲ ناسازگار بود
+
+· وضعیت: **رفع‌شده در درخت کاری و smoke-test شده؛ هنوز commit نشده.**
+· علائم: بازبینی نهایی نشان داد `class-plugin.php` هر هفت class را جداگانه require می‌کرد؛ بنابراین افزودن extractor هشتم علاوه بر class و ثبت در manager، ویرایش loader را نیز لازم می‌کرد.
+· علت ریشه‌ای: یکپارچه‌سازی اولیه به‌جای کشف خودکار فایل‌های extractor، فهرست دستی ساخته بود.
+· مسیرهای امتحان‌شده: فهرست صریح `require_once` از نظر سینتکس سالم بود ولی شرط معماری را نقض می‌کرد و نگه داشته نشد.
+· راه‌حل نهایی: بارگذاری interface به‌صورت صریح و سپس `glob(WP_PE_PATH . 'includes/extractors/class-*.php')` با بررسی `is_array`، مرتب‌سازی و `require_once` برای هر فایل؛ ثبت نوع همچنان فقط در `WP_PE_Extract_Manager::register_default_extractors()` انجام می‌شود. smoke-test واقعی بارگذاری `class-plugin.php` با mount، وجود هر هفت نوع و getter را تأیید کرد.
+· فایل: `wp-persian-extractor/includes/class-plugin.php`, `wp-persian-extractor/includes/class-extract-manager.php`
+· منبع: بازبینی کد مرحله ۲ و harness `/tmp/wp-pe-tests/plugin-integration.php` (موقت، خارج از Git)
+· تاریخ: ۲۰۲۶-۱۲-۲۰
+
+---
+
 
 [BUG-20261218-02] داده‌های تاییدنشده و مغایرت آمار خانوار/شهرستان در `data/province-profiles.json`
 

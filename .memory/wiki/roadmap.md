@@ -1,8 +1,39 @@
-## ۲۰۲۶-۱۲-۲۰ | «WP Persian Extractor» — توزیع گیتهاب مرحله ۱ در حال انجام (`1/6` بدون تغییر)
+## ۲۰۲۶-۱۲-۲۰ | **WP Persian Extractor — Stage 1–4 از ۶ مرج و بستهٔ update تحویل شد؛ مرحلهٔ بعدی Stage 5 است**
 
-- درخواست جداگانهٔ مالک فقط تحویل لینک دانلود گیتهاب است؛ دامنهٔ توسعه تغییر نکرده و مرحله ۲ آغاز نمی‌شود.
-- بستهٔ نصب‌شدنی از همان ۹ فایل مرحله ۱ با ریشهٔ `wp-persian-extractor/` ساخته و به pre-release `wp-persian-extractor-v0.1.0` روی شاخهٔ جاری `arena/4faa0c39-s-a-1` متصل می‌شود. آرشیو ZIP در گیت کامیت نمی‌شود.
-- وضعیت: آماده‌سازی کامیت و پوش؛ نتیجه و URL نهایی پس از ساخت asset در این بخش ثبت می‌شود.
+- PR #515 با commit محصول `5c06a47916f73e05d429071a57e66173cc0a0ef3` و merge commit `5c060f089f44471d60b1ba3a4c021cf0ece09f1c` در `main` مرج شد. CI شمارهٔ `50818597339` و `50818706486` هر دو `success` و ۳۸ فایل محصول tracked هستند.
+- بستهٔ نصب/به‌روزرسانی `wp-persian-extractor-1.0.0.zip` در Drive خصوصی `1RK_3k78XqreuPXTcAVTaMDiGnqvdaNh5` قرار دارد؛ ۹۳۴ فایل/`17,058,077` بایت، SHA-256 `75bae5a8c1351a71208e8cf15176143c3404ee01a594ba7ca262262ffb071950`. vendor، فونت‌ها و متریک‌ها داخل ZIP هستند؛ checksum ID `1utJL48nPYe5tN8xda6tE-1gDyqGrQtfA`.
+- package smoke روی ZIP استخراج‌شده سبز بود (`package_smoke_rc=0`): ۷۱۵ PHP، XLSX read-back، PDF و Vazirmatn بدون fallback. منبع کامل نهایی نیز ۳۲/۳۲ بلاک exact با SHA-256 `1fe04d91ba7260661466bd066acb20536adc01285fde5bbc24d6319078f44252` و Drive ID `1y1oZgvcPGQhe_J0FcchCQBl5abFnPPi3` دارد.
+- نصب واقعی وردپرس، Excel/مرورگر/visual PDF و error_log سایت همچنان خارج از گواه محلی و با مالک است. برای update ابتدا پشتیبان بگیرید و افزونهٔ فعلی را حذف نکنید.
+- **اقدام بعدی مالک:** ارسال پرامپت Stage 5 (REST API/امنیت). Stage 5 و Stage 6 آغاز نشده‌اند؛ پس از Stage 5 فقط Stage 6 (تست/مستندسازی/بسته‌بندی نهایی) می‌ماند.
+- **remaining phases: 2** — Phase `10` data-blocked و Phase `12` external/GSC (`11/13` بسته)؛ WP Persian Extractor: `4/6` مرج/تحویل، **۲ مرحله باقی‌مانده (5 و 6)**.
+
+## ۲۰۲۶-۱۲-۲۰ | **WP Persian Extractor — Stage 4 از ۶ از نظر کد و QA محلی کامل؛ XLSX/PDF/داشبورد ۱۱شاخص و Composer portable سبز**
+
+- XLSX هشت‌شیت با RTL/header formatting و read-back، PDF پانزده‌صفحه‌ای با Vazirmatn و fallback مستند، پیش‌نمایش same-page، JSON تحلیل بدون raw data، چهار فرمت دانلود و امنیت nonce/capability پیاده و آزمون شد. Analyzer و dashboard اکنون هر دو ۱۱ metric را پوشش می‌دهند؛ required-field merge از صفر کاذب جلوگیری می‌کند.
+- suite نهایی با `suite_rc=0` همهٔ regressionهای Stage 2/3 و تست‌های Stage 4، lint ۷۱۵ فایل PHP، parser مستقل ۲۳ فایل، missing-library، binary admin-download، ساختار XLSX، PO با ۱۲۴ msgid، vendor smoke و Composer validate/dry-run را سبز گزارش کرد. لاگ: `/tmp/wp-pe-stage4-suite.log`.
+- منبع کامل متنی در `deliverables/wp-persian-extractor-stage4-source.md` (۳۲ code blockExact، ۲۳۲٬۶۹۸ بایت) تحویل شد. این گواه WordPress/Excel/مرورگر/PDF visual واقعی نیست و بستهٔ نصبی ساخته نشده است.
+- Stage 2/3/4 روی `arena/4faa0c39-s-a-1` و HEAD `ba2d761` هنوز uncommitted/unpushed هستند؛ no Stage 5/commit/push/ZIP/Drive/release/workflow/live change. ادامه فقط با دستور مالک.
+- **remaining phases: 2** — Phase `10` data-blocked و Phase `12` external/GSC (`11/13` بسته)؛ WP Persian Extractor: `4/6` کد و QA محلی، **۲ مرحله باقی‌مانده (5 و 6)**.
+
+## ۲۰۲۶-۱۲-۲۰ | **WP Persian Extractor — مرحله ۳ از ۶ کامل از نظر کد و QA محلی؛ CSV/JSON/summary و دانلود امن تحویل شد**
+
+- پنج فایل exporter/analyzer/handler اضافه و هفت فایل integration، فرم‌های فارسی/RTL، CSS، bootstrap، readme و ترجمه به‌روز شد. CSV با BOM، delimiter قابل تنظیم، هدر فارسی، `_type` و union چندنوع؛ JSON با قرارداد دقیق چهار بخشی؛ analyzer با ۱۱ metric عددی پیاده شد. Handler از استخراج تکی و چندنوعی پشتیبانی می‌کند و دانلود admin-post با nonce و `manage_options` انجام می‌شود. نسخه `1.0.0` است.
+- QA نهایی PHP 8.1.34 WASM: parser مستقل و token parser روی ۱۹/۱۹ فایل، behavioral هفت‌نوع، CSV سه‌خطی و multi، رندر هفت تب، bootstrap/hook، دانلود و admin-post و رگرسیون Stage 2 همگی سبز؛ `error_log` هر harness خالی و `git diff --check` سبز بود. باگ delimiter regex MIME در تست دانلود کشف و رفع شد.
+- این گواه نصب واقعی وردپرس، Excel فارسی، کلیک واقعی مرورگر یا `error_log` سایت نیست. مراحل ۲ و ۳ uncommitted/unpushed هستند؛ no ZIP/Drive/release/tag/workflow/live change. کد کامل و نمونه‌ها تحویل شد و مرحله ۴ فقط با تأیید صریح مالک شروع می‌شود.
+- **remaining phases: 2** — Phase `10` data-blocked و Phase `12` external/GSC (`11/13` بسته)؛ WP Persian Extractor: `3/6` کد و QA محلی، **۳ مرحله باقی‌مانده**.
+
+## ۲۰۲۶-۱۲-۲۰ | **WP Persian Extractor — مرحله ۲ از ۶ در درخت کاری کامل و QA محلی سبز؛ تحویل کد، بدون commit و منتظر تأیید مالک**
+
+- interface + هفت extractor + manager و نسخهٔ کامل `includes/class-plugin.php` آماده‌اند. همهٔ فیلد/فیلترهای مصوب، `postmeta` + alias `meta`، انتخاب فیلد و `extract_multi` هفت‌نوعی پیاده شد؛ خروجی صرفاً آرایهٔ درون حافظه است و هیچ فایل خروجی/UI/endpoint تازه‌ای اضافه نشد. auto-loading فایل‌های extractor مشکل نیاز به ویرایش loader برای هر class تازه را رفع کرد.
+- QA: PHP 8.1.34 WASM + DOM، `TOKEN_PARSE` و `php-parser` روی ۱۴/۱۴ فایل، `git diff --check`، harness ده نوشته و همهٔ فیلترها و هفت نوع `extract_multi` و smoke-test bootstrap/auto-loader همگی سبز؛ `error_log` خود harness خالی بود. این گواه integration واقعی وردپرس یا `error_log` سایت نیست و آن بخش همچنان باز است.
+- مرحله ۲ commit/push/ZIP/Drive/release ندارد. کد کامل در پاسخ نهایی همین نوبت تحویل شد و مرحله ۳ فقط پس از تأیید صریح مالک شروع می‌شود.
+- **remaining phases: 2** — Phase `10` data-blocked و Phase `12` external/GSC (`11/13` بسته)؛ WP Persian Extractor: `2/6` کد و QA محلی، **۴ مرحله باقی‌مانده**.
+
+## ۲۰۲۶-۱۲-۲۰ | «WP Persian Extractor» — بستهٔ مرحله ۱ از گوگل درایو تحویل شد (`1/6` بدون تغییر)
+
+- دامنهٔ توسعه تغییر نکرده و مرحله ۲ آغاز نشده است. پس از ناموفق‌بودن آپلود asset گیتهاب، مالک تحویل از گوگل درایو را انتخاب کرد؛ هیچ workflow تازه‌ای برای دورزدن این مسیر ساخته نشد.
+- فایل `wp-persian-extractor-0.1.0.zip` با ریشهٔ استاندارد `wp-persian-extractor/` و دقیقاً ۹ فایل در Drive آپلود و با حجم/MD5 راستی‌آزمایی شد. [دانلود مستقیم](https://drive.google.com/uc?id=1z6WRXcanSXeTjy-KNz0ZTL3pLm0Neu7o&export=download) · [نمایش فایل](https://drive.google.com/file/d/1z6WRXcanSXeTjy-KNz0ZTL3pLm0Neu7o/view?usp=drivesdk).
+- فایل خصوصی و متعلق به حساب متصل مالک است. آرشیو محلی در `deliverables/` نادیده‌گرفته‌شده و در گیت کامیت نشده است. قدم بعدی فقط با دستور مالک انجام می‌شود.
 - **remaining phases: 2** — Phase `10` data-blocked و Phase `12` external/GSC (`11/13` بسته)؛ WP Persian Extractor: `1/6` تحویل‌شده.
 
 ## ۲۰۲۶-۱۲-۲۰ | «WP Persian Extractor» — مرحله ۱ از ۶ تحویل شد (منتظر تأیید مالک)

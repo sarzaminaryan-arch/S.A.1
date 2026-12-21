@@ -59,3 +59,10 @@
 - **انتشار روی سایت زنده (`.github/workflows/wp-agent.yml` + `tools/wp-agent/` + `inc/agent-bridge.php` + `inc/agent-ops.php`):** اجرای دستی روی `main` با جاب JSON مشخص (`ping`, `theme-update` با `rollback_to`, `update` با `backup_id` قبل از نوشتن، `cache-purge`, `probe`).
 - **حافظهٔ داده و محتوا (Supabase):** پروژهٔ `yesseutgyatmxsaswghb` (PostgreSQL 17 + `pgvector` و جدول‌های `articles`, `sources`, `embeddings`).
 - **افزونه‌های یک‌بارمصرف داخل مخزن** (`wp-content/plugins/`، نصب دستی از ZIP ریلیز، حذف پس از اجرا): `sa-editorial-fix` (یادداشت‌های ویرایشی)، `sa-faq-restore`، `sa-seo-meta-fix`، `sa-refs-tables-fix` ۱.۰.۰ (۲۰۲۶-۱۲-۰۲: نشانگرهای پانویس + لینک بیرونیِ آزاد + جدول‌ها → فهرست/حذف). الگوی مشترک: موتور مستقل از وردپرس + فیکسچر CLI در `build-gates.yml`، پیش‌نمایش → اعمال با پشتیبان → گزارش → بازگردانی.
+
+## ۷. WP Persian Extractor
+- **نسخهٔ تحویل:** `1.0.0`؛ هدف WordPress 6.4+ و PHP 8.1+؛ شاخهٔ `arena/4faa0c39-s-a-1`.
+- **وضعیت ۲۰۲۶-۱۲-۲۰:** Stage 1–4 با PR #515 در `main` مرج شد؛ commit محصول `5c06a47916f73e05d429071a57e66173cc0a0ef3` و merge commit `5c060f089f44471d60b1ba3a4c021cf0ece09f1c`. موتور هفت extractor، چهار exporter، analyzer/dashboard با ۱۱ metric و دانلود امن پیاده و ۳۸ فایل محصول tracked است.
+- **وابستگی‌ها:** PhpSpreadsheet `2.4.10`، TCPDF `6.11.4`، composer/pcre `3.2.0`، maennchen/zipstream-php `3.1.0`، markbaker/complex `3.0.2`، markbaker/matrix `3.0.1` و psr/simple-cache `3.0.0`؛ content-hash `7eae54478a27dd2d2d2d5fafd0708fce`. درخت vendor در Git ignore شده ولی کامل داخل ZIP است و از `composer.lock` قابل‌بازسازی است.
+- **تحویل:** ZIP خصوصی Drive `1RK_3k78XqreuPXTcAVTaMDiGnqvdaNh5` با ۹۳۴ فایل/`17,058,077` بایت و SHA-256 `75bae5a8c1351a71208e8cf15176143c3404ee01a594ba7ca262262ffb071950`؛ سند ۳۲فایلی exact با Drive ID `1y1oZgvcPGQhe_J0FcchCQBl5abFnPPi3`.
+- **QA/مرز:** هر دو CI محصول سبز و package smoke از ZIP استخراج‌شده با `package_smoke_rc=0` موفق بود (۷۱۵ PHP، XLSX/PDF و Vazirmatn بدون fallback). WordPress واقعی، Excel rendering، browser download، visual shaping فارسی PDF و error_log سایت verify نشده‌اند. Stage 5/6 شروع نشده و دو مرحله باقی است.

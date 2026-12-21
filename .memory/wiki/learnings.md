@@ -4,6 +4,54 @@
 
 ---
 
+[LEARN-20261220-05] checkout shallow و آرتیفکت نصبی باید مستقل از روایت قبلی و درخت کاری راستی‌آزمایی شوند
+
+· دسته: Git / Delivery / PHP-WASM / Google Drive
+· محتوا: در checkout shallow ممکن است HEAD محلی پایه باشد ولی remote همان شاخه commitهای بعدی را داشته باشد؛ پیش از staging با `ls-remote`، fetch و ancestry وضعیت را ثابت کنید و پیش/پس عملیات ref/index از فایل‌های کاری hash بگیرید. محدودیت صریح مالک دربارهٔ reset/clean را رعایت کنید. فایل‌های `/tmp` ممکن است در sandbox تازه نباشند؛ نبود runner قدیمی به‌معنای pass یا fail محصول نیست و نباید rerun ادعا شود. برای ZIP نصبی، smoke را از محتوای استخراج‌شده همان ZIP اجرا کنید و CRC/byte-identity، size/MD5 درایو، checksum دانلودشده و visibility_PRIVATE را جدا بسنجید.
+· شرایط کاربرد: ادامهٔ کار روی شاخهٔ موجود، تحویل افزونه با vendor portable و انتقال آرتیفکت به Drive خصوصی.
+· منبع/تجربه: تحویل نهایی Stage 1–4 WP Persian Extractor (۲۰۲۶-۱۲-۲۰)؛ PR #515، ZIP Drive `1RK_3k78XqreuPXTcAVTaMDiGnqvdaNh5` و package smoke `package_smoke_rc=0`. deviation استفاده از reset_mixed غیرمخرب برخلاف ترجیح بدون reset در SESSION-STATE/log افشا شده است.
+
+---
+
+[LEARN-20261220-03] خروجی metricمحور باید فیلدهای لازم را از selection نمایشی جدا کند و UI/analyzer یک قرارداد مشترک داشته باشند
+
+· دسته: WordPress Plugin / Analyzer / Regression Testing
+· محتوا: checkbox فیلد لزوماً مشخص نمی‌کند محاسبهٔ یک metric به آن فیلد نیاز ندارد. required-field map را در handler merge کنید و با انتخاب حداقلی عمداً ناقص و انتخاب خالی نوع‌ها تست بگیرید. همچنین کلیدهای summary و کارت‌های dashboard را با assert تعداد/ترتیب/مقدار هم‌پوشش کنید تا metric یازدهم جا نیفتد. fixture باید واقعاً فیلد لازم نوع دیگر (مثلاً content صفحات) را داشته باشد تا merge فقط روی posts اثبات نشود.
+· شرایط کاربرد: هر dashboard یا export تحلیلی که selection کاربر ورودی محاسبه را تعیین می‌کند.
+· منبع/تجربه: Stage 4 WP Persian Extractor (۲۰۲۶-۱۲-۲۰)؛ `BUG-20261220-04` و `BUG-20261220-05`.
+
+---
+
+[LEARN-20261220-04] Composer/PHP-WASM و فایل‌های باینری به گواه‌های جدا نیاز دارند
+
+· دسته: Composer / PHP-WASM / XLSX / PDF / Testing
+· محتوا: در PHP-WASM بدون `proc_open`، Composer برای Git version guessing شکست می‌خورد؛ explicit root `"version": "1.0.0"` این محدودیت runtime را رفع کرد. lock/vendor باید مسیرهای موقت build را نداشته باشند و validate/dry-run جدا از behavioral tests اجرا شوند؛ warning دربارهٔ version/exact constraint یا abandoned TCPDF لزوماً failure نیست.
+· ادامه: ساختار XLSX را با XML و read-back بسنجید، نه صرفاً getter `getAutoSize()` که ممکن است false برگرداند while XML دارای `bestFit="true"` است. signature/font metadata در PDF گواه visual shaping فارسی نیست. در harness باینری، ZIP magic باید double-quoted `"PK"` باشد نه literal single-quoted. parser مستقل ممکن است legacy vendor TCPDF را در `@clone` رد کند while PHP 8.1 `TOKEN_PARSE` آن را می‌پذیرد؛ vendor را صرفاً برای آن parser تغییر ندهید. نبود `msgfmt`/`polib` با parser پوشش سفارشی جبران شد، نه ادعای اجرای آن ابزارها.
+· شرایط کاربرد: بسته‌بندی portable افزونه، تست دانلود باینری و اعتبارسنجی XLSX/PDF/ترجمه در محیط بدون PHP CLI یا ابزارهای معمول.
+· منبع/تجربه: Stage 4 WP Persian Extractor (۲۰۲۶-۱۲-۲۰)؛ suite نهایی `/tmp/wp-pe-stage4-suite.log`.
+
+---
+
+[LEARN-20261220-02] متدهای دانلود با `exit` به harness جداگانه و shutdown نیاز دارند
+
+· دسته: WordPress / Admin-Post / PHP Testing
+· محتوا: فراخوانی `download()` داخل behavioral harness معمولی یا خروجی قبلی را آلوده می‌کند یا پیش از ارسال header با `headers_sent` متوقف می‌شود. اجرای isolated با output buffer و `register_shutdown_function` اجازه می‌دهد محتوا و `headers_list()` دقیقاً پس از `exit` بررسی شوند. تبدیل warning/notice به exception نیز باگ delimiter regex MIME را آشکار کرد؛ برای admin-post end-to-end می‌توان bootstrap behavior را داخل buffer اجرا و خروجی آن را پیش از دانلود پاک کرد.
+· شرایط کاربرد: هر دانلود PHP که header می‌فرستد و `exit` دارد. نتیجه همچنان stub است و جای کلیک واقعی مرورگر/وردپرس را نمی‌گیرد؛ برای CSV همچنین BOM و تعداد خط و برای JSON ساختار decode‌شده جداگانه بررسی شود.
+· منبع/تجربه: Stage 3 WP Persian Extractor (۲۰۲۶-۱۲-۲۰)؛ `/tmp/wp-pe-tests/stage3-download.php` و `stage3-admin-download.php`؛ باگ `BUG-20261220-02`.
+
+---
+
+
+[LEARN-20261220-01] برای PHP-WASM در این محیط، mount + `processId: 1` مسیر پایدار اجرای فایل‌های واقعی است
+
+· دسته: PHP-WASM / Test Runner / WordPress Plugin
+· محتوا: `@php-wasm/node@3.0.54` روی Node 22 PHP 8.1.34 با DOM می‌دهد. ساخت PHP با `loadNodeRuntime('8.1', { emscriptenOptions: { processId: 1 } })` و سپس `php.mount('/plugin', createNodeFsMountHandler(<host plugin dir>))` اجازه می‌دهد `require`های واقعی پلاگین بدون کپی دستی اجرا شوند. الگوی آماده در `tools/dev/php-wasm-runner.mjs` همین دو جزء را دارد. نسخهٔ 3.1.71 با engineهای Node/npm فعلی ناسازگار بود و runner بدون mount با خطای open stream شکست خورد؛ legacy `php-wasm@0.2.0` نیز DOM نداشت و برای Links مناسب نبود.
+· شرایط کاربرد: هر تست PHP افزونه که به DOM و requireهای نسبی/واقعی نیاز دارد. این روش همچنان stubs را جای integration واقعی وردپرس نمی‌کند؛ warning/notice باید به exception تبدیل و `error_log` خود harness جداگانه خالی‌بودنش بررسی شود.
+· منبع/تجربه: Stage 2 WP Persian Extractor (۲۰۲۶-۱۲-۲۰)؛ runner موقتی `/tmp/wp-pe-run-tests-v3.mjs` و الگوی مخزنی `tools/dev/php-wasm-runner.mjs`.
+
+---
+
+
 [LEARN-20261217-02] هاست تولیدی روی PHP 8.4 با `display_errors=On` اجرا می‌شود؛ `fputcsv()` چهارآرگومانی CSV را خراب می‌کند و `fetch_page` آن را ۵۰۰ گزارش می‌دهد
 
 · دسته: PHP 8.4 / Ops / Verification

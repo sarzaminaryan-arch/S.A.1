@@ -63,3 +63,13 @@
   1. هر کارت لینک‌دار با کانتینر `<article class="sa-card-linked ...">` رندر شود (و در صورت نیاز صفحه‌ای مثل `data-sa-county-card` روی `<article>` بماند).
   2. تگ `<a href="..." class="sa-stretched-link">` فقط عنوان کوتاه (`<h3>` یا `<strong>`) را در بر بگیرد تا انکر تکست برای گوگل و صفحه‌خوان‌ها دقیق و کوتاه بماند و متن توضیحی یا دکمهٔ تزیینیِ کارت با `aria-hidden="true"` بیرون `<a>` بماند.
   3. با `body.sa-2026 .sa-card-linked { position: relative; isolation: isolate; }` و `body.sa-2026 .sa-card-linked a.sa-stretched-link::after { content: ''; position: absolute; inset: 0; z-index: 2; }` کل کارت بدون تغییر ظاهر کلیک‌پذیر نگه داشته شود.
+
+## ۹. WP Persian Extractor — تحلیل و خروجی‌های باینری
+- **الگوی required-field analysis:** فیلدهای لازم هر metric را در handler با selection کاربر merge کنید؛ فیلدهای نمایشی و filters تب فعال را حفظ کنید و با یک انتخاب حداقلی ناقص و نیز `analysis_types=[]` regression بگیرید. کلیدهای analyzer و کارت‌های dashboard باید آزمون شمارش/ترتیب/مقدار مشترک داشته باشند.
+- **الگوی exporter:** CSV/JSON sanitize format-aware دارند؛ XLSX مقادیر متن explicit و summary عددی می‌گیرد و ساختار RTL/header با XML + read-back سنجیده می‌شود. PDF فونت محلی و fallback صریح دارد؛ signature و metadata گواه visual shaping نیستند.
+- **الگوی دانلود و وابستگی:** capability قبل از nonce و extraction، نام/MIME/length امن و آزمون isolated برای `exit` لازم است. vendor portable نباید مسیر موقت build داشته باشد؛ نبود library باید خطای فارسی قابل‌فهم بدهد، نه fatal.
+
+## ۱۰. WP Persian Extractor — تفکیک مخزن، ZIP نصبی و به‌روزرسانی backup-safe
+- **الگوی وابستگی:** `composer.json` و `composer.lock` را tracked نگه دارید؛ درخت تولیدی `vendor/` را با ignore از Git خارج کنید ولی همان درخت portable را کامل داخل ZIP نصبی بگذارید. نصب از Git را با Composer و نصب ZIP رسمی را بدون Composer مستند کنید.
+- **الگوی گواه بسته:** بعد از ساخت ZIP آزمون CRC و تطابق byte-to-byte با محصول را اجرا کنید؛ سپس autoload/exporter/font smoke را از مسیر استخراج‌شدهٔ همان ZIP انجام دهید، نه فقط از درخت کاری. SHA-256 محلی، MD5/size درایو و checksum دانلودشده را تطبیق دهید.
+- **الگوی update:** پیش از جایگزینی نسخهٔ نصب‌شده پشتیبان بگیرید و ZIP کامل را با گزینهٔ replace آپلود کنید. تا وقتی جایگزینی سالم انجام نشده افزونهٔ قدیمی را حذف نکنید؛ اجرای `uninstall.php` می‌تواند optionها و جدول لاگ را حذف کند.
