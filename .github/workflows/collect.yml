@@ -12,7 +12,9 @@ on:
     - cron: '30 4 * * 1'
 
 permissions:
-  contents: read
+  # فقط برای ساخت/به‌روزرسانی Release دادهٔ growth-data-latest در همین مخزن؛
+  # هیچ commitای روی شاخه‌ها انجام نمی‌شود.
+  contents: write
 
 concurrency:
   group: collect-reports
