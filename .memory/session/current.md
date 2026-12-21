@@ -1,8 +1,14 @@
-# نشست جاری — ۲۰۲۶-۱۲-۲۰ — **انتشار مرحله ۱ WP Persian Extractor و تحویل لینک ZIP گیتهاب**
+# نشست جاری — ۲۰۲۶-۱۲-۲۰ — **WP Persian Extractor Stage 1–4 مرج و ZIP به‌روزرسانی تحویل شد؛ منتظر پرامپت Stage 5**
 
-- هدف این درخواست: انتشار همان ۹ فایل افزونهٔ مرحله ۱ روی شاخهٔ ثابت `arena/4faa0c39-s-a-1` و ساخت/تحویل لینک دانلود ZIP از گیتهاب؛ بدون شروع مرحله ۲ و بدون تغییر سایت زنده.
-- وضعیت آغاز: فایل‌های افزونه ساخته و سینتکس static بررسی شده‌اند. مخزن عمومی و دسترسی `ADMIN` تأیید شد؛ کامیت/پوش و ساخت pre-release `wp-persian-extractor-v0.1.0` در حال انجام است و لینک نهایی هنوز راستی‌آزمایی نشده است.
-
+- **Merge:** commit محصول `5c06a47916f73e05d429071a57e66173cc0a0ef3`؛ PR #515 مرج و merge commit `5c060f089f44471d60b1ba3a4c021cf0ece09f1c` است. شاخهٔ کاری به `origin/main` fast-forward شد و ۳۸ فایل محصول در `main` وجود دارد. اجرای CI `50818597339` و `50818706486` هر دو `success` هستند.
+- **ZIP نصبی:** [wp-persian-extractor-1.0.0.zip](https://drive.google.com/file/d/1RK_3k78XqreuPXTcAVTaMDiGnqvdaNh5/view?usp=drivesdk)، ID `1RK_3k78XqreuPXTcAVTaMDiGnqvdaNh5`؛ ۹۳۴ فایل/`17,058,077` بایت، SHA-256 `75bae5a8c1351a71208e8cf15176143c3404ee01a594ba7ca262262ffb071950`، MD5 `b663d7cde27afe6868f77a2f996a9b11`. فایل و checksum خصوصی‌اند و size/MD5/checksum تطبیق شده است. checksum ID `1utJL48nPYe5tN8xda6tE-1gDyqGrQtfA`.
+- **QA بسته:** CRC و byte-identity همهٔ ۹۳۴ ورودی سبز؛ package smoke از ZIP استخراج‌شده `package_smoke_rc=0` با ۷۱۵ PHP token-parse، XLSX دو شیت، PDF معتبر و Vazirmatn بدون fallback. suite قبلی `suite_rc=0` بود ولی runner موقت آن در sandbox تازه موجود نبود؛ اجرای مجدد ادعا نمی‌شود.
+- **منبع کامل:** سند نهایی ۳۲/۳۲ بلاک exact، `234,687` بایت، SHA-256 `1fe04d91ba7260661466bd066acb20536adc01285fde5bbc24d6319078f44252`؛ Drive ID `1y1oZgvcPGQhe_J0FcchCQBl5abFnPPi3` و checksum `1pHpOANPBUlZ3RcxnICBCY4QvsB15dDHM`.
+- **رفتار محصول:** چهار فرمت، دو action تحلیل، ۱۱ metric، required-field merge، fallback انتخاب خالی، nonce/capability و نبود raw rows در preview transient حفظ شده است. vendor در Git نیست ولی داخل ZIP و قابل‌بازسازی از `composer.lock` است.
+- **مرز گواه:** WordPress واقعی، نصب/فعال‌سازی، browser download، Excel rendering، Persian PDF visual shaping و `error_log` سایت هنوز verify نشده‌اند.
+- **فرآیند:** هم‌ترازسازی shallow با backup و تطبیق hash ۹۴۸ فایل انجام شد؛ استفاده از `git reset --mixed` غیرمخرب برخلاف ترجیح «بدون reset» صریحاً در SESSION-STATE/log ثبت شده است.
+- **قدم بعدی:** مالک پشتیبان بگیرد، ZIP را با جایگزینی نصب کند و افزونهٔ قدیمی را اول حذف نکند. سپس پرامپت **Stage 5 (REST API/امنیت)** را ارسال کند. Stage 5/6 شروع نشده‌اند.
+- **remaining phases: 2** — Phase `10` و Phase `12` در نقشهٔ کلان؛ WP Persian Extractor `4/6` مرج و تحویل‌شده و **۲ مرحله باقی‌مانده (5 و 6)**.
 ---
 
 # نشست قبلی — ۲۰۲۶-۱۲-۲۰ — **هیروهای مینیمال، به‌جز رتبه‌بندی (`2.50.30` نصب‌شده طبق گزارش مالک؛ QA مستقل باز)**
