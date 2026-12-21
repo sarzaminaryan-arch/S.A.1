@@ -4,6 +4,15 @@
 
 ---
 
+[LEARN-20261220-06] آزمون REST باینری و Playground به ایزوله‌سازی harness و گواه جدا نیاز دارد
+
+· دسته: WordPress REST / Playground / PHP-WASM / Security Testing
+· محتوا: درخواست اولیهٔ Playground ممکن است `302` و cookie auto-login بسازد؛ پیش از نتیجه‌گیری anonymous/auth باید cookie برقرار شود و Basic Auth با cookie suppression تست شود. نام فایل هدر در harness (`export-csv.out.headers` در برابر `export-csv.headers`) و assertionهای fixture باید جدا از محصول رفع شوند. برای stub که خروجی قبلی دارد، output buffer لازم است وگرنه `headers_sent()` مسیر باینری را عمداً متوقف می‌کند. طول payload فارسی را با کاراکتر UTF-8 بسنجید نه صرفاً `strlen`، و rate-limit clean را روی سایت تازه اجرا کنید چون transientهای سایت استفاده‌شده اشباع می‌شوند.
+· شرایط کاربرد: هر آزمون REST با cookie/nonce/Application Password، خروجی باینری، لاگ SQLite و محدودیت نرخ؛ نتیجهٔ stub جای integration واقعی و سرور Apache/IIS را نمی‌گیرد.
+· منبع/تجربه: Stage 5 WP Persian Extractor (۲۰۲۶-۱۲-۲۰)؛ suite تازه `9406`, ماتریس `9407` و `/tmp/wp-pe-stage5-stub-final.log`.
+
+---
+
 [LEARN-20261220-05] checkout shallow و آرتیفکت نصبی باید مستقل از روایت قبلی و درخت کاری راستی‌آزمایی شوند
 
 · دسته: Git / Delivery / PHP-WASM / Google Drive

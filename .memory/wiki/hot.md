@@ -1,3 +1,12 @@
+## ۲۰۲۶-۱۲-۲۰ | **WP Persian Extractor Stage 5: REST API/امنیت از نظر کد و QA محلی کامل؛ PR و Stage 6 باز**
+
+- **انجام‌شده:** سه endpoint `fields/analyze/export` با namespace `wp-persian-extractor/v1`، احراز `manage_options`، Application Password و nonce، validation، لاگ موفق/ناموفق با سقف ۱۰۰۰ کاراکتر، rate-limit ده export در دقیقه برای هر کاربر و مستندات `docs/rest-api.md` پیاده شد. خروجی باینری از `rest_pre_serve_request` و headers مشترک handler ارسال می‌شود؛ admin-post نیز در برابر type آرایه‌ای fail-closed است.
+- **گواه نهایی:** suite تازهٔ WordPress 6.4/PHP 8.1 Playground پورت `9406` = `PASS`؛ ۲۵ لاگ، ده export موفق، دو `429` با `Retry-After`، حداکثر payload ۱۰۰۰ و `truncated:true`. ماتریس تازهٔ `9407` هر هفت نوع + alias + چهار validation = `PASS`. stub، lint ۲۸ فایل، token-parse ۷۱۹ فایل، XLSX دو شیت، PDF معتبر و regression admin سبز بودند.
+- **مرز گواه:** Playground سایت زنده نیست؛ Apache/IIS/Nginx واقعی، browser download، Excel rendering، visual shaping فارسی PDF و error_log تولیدی verify نشده‌اند. نباید همهٔ vendor URLها را 403 اعلام کرد. `.htaccess` طبق `AGENT_RULES.md`/`protect.yml` در Git ممنوع است؛ Apache فقط مستند است و `web.config`/PHP guards در منبع می‌مانند.
+- **Git/قدم بعدی:** commit محصول `38bda2b132e87a602b3395ce5d791fd943ec53b9` پوش و PR #517 باز شده است. حافظه همگام و PR باز است؛ merge بدون دستور جداگانهٔ مالک ممنوع است. Stage 6 و بسته‌بندی ZIP/Drive شروع نشده و سایت زنده تغییر نکرده است.
+- **CI محصول:** Checks همین PR #517 روی SHA `38bda2b132e87a602b3395ce5d791fd943ec53b9` سبز است: Build gates `50825947914` (`3m16s`)، `check-protected-files` `50825947924` (`14s`) و county artifact `50825904218` (`18s`)؛ site probe `50825903963` skipped. این نتیجه merge نیست.
+- **remaining phases: 2** — Phase `10` data-blocked و Phase `12` external/GSC؛ WP Persian Extractor `5/6` از نظر کد/QA محلی و **یک مرحلهٔ توسعه (6) باقی‌مانده**، علاوه بر تحویل Git مرحلهٔ ۵.
+
 ## ۲۰۲۶-۱۲-۲۰ | **WP Persian Extractor Stage 1–4 مرج شد؛ ZIP کامل 1.0.0 در Drive خصوصی آمادهٔ نصب مالک است**
 
 - **مرجع گیت:** PR #515 (`MERGED`) · commit محصول `5c06a47916f73e05d429071a57e66173cc0a0ef3` · merge commit `5c060f089f44471d60b1ba3a4c021cf0ece09f1c`. هر دو اجرای CI `50818597339` و `50818706486` سبز شدند؛ ۳۸ فایل محصول در `main` است.

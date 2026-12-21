@@ -1,4 +1,8 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	http_response_code( 403 );
+	exit;
+}
 // TCPDF FONT FILE DESCRIPTION
 $type='TrueTypeUnicode';
 $name='Vazirmatn-Regular';

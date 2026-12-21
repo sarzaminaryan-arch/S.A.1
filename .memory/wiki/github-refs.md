@@ -2,6 +2,13 @@
 
 > **پروتکل:** پیش از هر جستجوی جدید در گیت‌هاب، اول این فایل را بخوان. هر منبع مفید تازه را با همین قالب ثبت کن.
 
+[WordPress/WordPress@6.4 — REST reference]
+· لینک: https://github.com/WordPress/WordPress/tree/6.4
+· مسیر فایل کلیدی: `wp-includes/rest-api.php`, `wp-includes/rest-api/class-wp-rest-server.php`, `wp-includes/rest-api/class-wp-rest-request.php`, `wp-includes/user.php`
+· چه چیزی از آن یاد گرفتیم: ترتیب validation/sanitization و permission، تبدیل `WP_Error` پیش از `rest_post_dispatch`, هدرهای response و قلاب `rest_pre_serve_request` برای خروجی خام؛ Application Passwordها از Basic Auth/core و cookie dashboard از nonce `wp_rest` استفاده می‌کنند.
+· مربوط به کدام بخش سایت است: `wp-persian-extractor/includes/rest/` و `docs/rest-api.md`
+· تاریخ کشف: ۲۰۲۶-۱۲-۲۰
+
 [benchmarkstudios/barebones]
 · لینک: https://github.com/benchmarkstudios/barebones
 · مسیر فایل کلیدی: `includes/setup.php`, `includes/loaders.php`

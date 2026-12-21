@@ -310,7 +310,7 @@ if ( 'users' === $active_tab ) {
 			printf(
 				/* translators: %s: CSV delimiter character. */
 				esc_html__( 'جداکنندهٔ فعلی CSV: %s؛ برای تغییر آن، تنظیمات بالا را ذخیره کنید.', 'wp-persian-extractor' ),
-				'<code>' . esc_html( $csv_delimiter ) . '</code>'
+				esc_html( $csv_delimiter )
 			);
 			?>
 		</p>

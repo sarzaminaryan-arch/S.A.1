@@ -1,3 +1,12 @@
+## ۲۰۲۶-۱۲-۲۰ | **WP Persian Extractor — Stage 5 از ۶ از نظر کد/QA محلی کامل؛ تحویل Git و Stage 6 در صف**
+
+- REST API سه‌route با احراز administrator/Application Password/nonce، validation، audit log و rate-limit پیاده شد؛ exporterهای موجود بازاستفاده و پاسخ‌های باینری بدون تغییر بایت ارسال می‌شوند. `docs/rest-api.md` قرارداد curl، خطاها، لاگ و deployment را مستند می‌کند.
+- suite تازهٔ Playground `9406` و ماتریس هفت‌نوع `9407` هر دو `PASS` هستند؛ rate-limit ده موفق سپس `429`، سقف payload ۱۰۰۰ و truncation، چهار فرمت، validation و guards تأیید شدند. stub و static/package-smoke درخت کاری نیز سبز است.
+- `.htaccess` به‌دلیل ممنوعیت صریح مخزن در Git تحویل نمی‌شود؛ Apache ruleها فقط مستند و IIS/PHP guards در منبع‌اند. آزمون سرورهای واقعی و مرورگر/Excel/visual PDF همچنان باز است و سایت زنده تغییر نکرده است.
+- **وضعیت:** commit محصول `38bda2b132e87a602b3395ce5d791fd943ec53b9` پوش و PR #517 باز شده است؛ Stage 6 شروع نشده و ZIP/Drive/merge انجام نشده است. PR باز است؛ merge فقط با دستور مالک و بعد از CI سبز. بسته‌بندی نهایی در Stage 6 انجام می‌شود.
+- **CI محصول:** Checks همین PR #517 روی SHA `38bda2b132e87a602b3395ce5d791fd943ec53b9` سبز است: Build gates `50825947914` (`3m16s`)، `check-protected-files` `50825947924` (`14s`) و county artifact `50825904218` (`18s`)؛ site probe `50825903963` skipped. این نتیجه merge نیست.
+- **remaining phases: 2** — Phase `10` data-blocked و Phase `12` external/GSC (`11/13` بسته)؛ WP Persian Extractor `5/6` از نظر کد/QA محلی، **Stage `6` باقی‌مانده** و تحویل Git مرحلهٔ ۵ باز.
+
 ## ۲۰۲۶-۱۲-۲۰ | **WP Persian Extractor — Stage 1–4 از ۶ مرج و بستهٔ update تحویل شد؛ مرحلهٔ بعدی Stage 5 است**
 
 - PR #515 با commit محصول `5c06a47916f73e05d429071a57e66173cc0a0ef3` و merge commit `5c060f089f44471d60b1ba3a4c021cf0ece09f1c` در `main` مرج شد. CI شمارهٔ `50818597339` و `50818706486` هر دو `success` و ۳۸ فایل محصول tracked هستند.

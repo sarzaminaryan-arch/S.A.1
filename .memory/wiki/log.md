@@ -1,3 +1,13 @@
+## ۲۰۲۶-۱۲-۲۰ | Stage 5 «WP Persian Extractor»: REST API/امنیت و QA محلی کامل شد؛ commit `38bda2b132e87a602b3395ce5d791fd943ec53b9` پوش و PR #517 باز است؛ merge و Stage 6 انجام نشده
+- **CI محصول:** Checks همین PR #517 روی SHA `38bda2b132e87a602b3395ce5d791fd943ec53b9` سبز است: Build gates `50825947914` (`3m16s`)، `check-protected-files` `50825947924` (`14s`) و county artifact `50825904218` (`18s`)؛ site probe `50825903963` skipped. این نتیجه merge نیست.
+
+- دو کلاس REST و اتصال loader/handler ساخته شد؛ سه route با `manage_options`، Application Password، nonce، validation، audit و rate-limit کار می‌کنند. JSON ساختاریافته و CSV/XLSX/PDF بایت‌به‌بایت هستند. docs کامل curl و hardening اضافه و admin-post در برابر ورودی آرایه‌ای type سخت شد.
+- اجرای تازه روی درخت نهایی در Playground `9406` با `result=PASS` ثبت شد: ۲۵ ردیف لاگ، `rest_fields=6`, `rest_analyze=5`, `rest_export=14`, ده export موفق، دو `429` با `Retry-After`, حداکثر payload ۱۰۰۰ و آخرین `truncated:true`. ماتریس مستقل `9407` هر هفت نوع، alias `meta` و چهار validation را پاس کرد؛ rows برابر `1/1/0/1/1/0/1` برای posts/pages/postmeta/users/comments/links/seo بود.
+- stub PHP-WASM با `STUB_RESULT=PASS`، lint `28` فایل بدون شکست، token-parse `719` فایل، XLSX `8074` بایت/دو شیت، PDF `56601` بایت بدون fallback و regression admin سبز بودند. خطاهای اولیهٔ harness (redirect Playground، نام هدر و assertionهای موقت) محصول نبودند و با harness اصلاح‌شده جدا ثبت شدند.
+- **مرز و انحراف scopes:** این موارد سایت زنده، Apache/IIS/Nginx واقعی، browser/Excel/visual PDF و error_log تولیدی را ثابت نمی‌کند. `.htaccess` به‌دلیل `AGENT_RULES.md` و `protect.yml` از درخت Git خارج و به `/tmp/wp-pe-stage5-apache-rules/` منتقل شد؛ Apache فقط در docs مستند است. هیچ ZIP/Drive/merge/live action یا Stage 6 انجام نشده است.
+- **قدم بعدی:** حافظه را commit/push کنید و Checks همین PR #517 را دنبال کنید؛ merge فقط با دستور جداگانهٔ مالک و CI سبز. Stage 6 بسته‌بندی نهایی جداگانه باقی است.
+- **remaining phases: 2** — Phase `10` و Phase `12`؛ WP Persian Extractor `5/6` از نظر کد/QA محلی و Stage `6` باقی‌مانده، با تحویل Git مرحلهٔ ۵ هنوز باز.
+
 ## ۲۰۲۶-۱۲-۲۰ | تحویل نهایی Stage 1–4 «WP Persian Extractor»: reconcile shallow، commit/push، PR #515 مرج، ZIP/Drive و package smoke
 
 - **Reconcile گیت:** وضعیت واقعی اولیه HEAD `3a781e5` و کل محصول untracked بود؛ `git ls-remote` همان شاخه را روی Stage 1 `ba2d761e6c2c1855d2fa8547c47e51bd3bc6d2a7` نشان داد. پس از backup و `fetch --deepen=50`، ancestry ثابت شد و ref/index هم‌تراز شد. hash پیش/پس ۹۴۸ فایل کاری یکسان بود. **Deviation صریح:** از `git reset --mixed` غیرمخرب استفاده شد، اگرچه ترجیح ثبت‌شده «بدون reset» بود؛ هیچ clean/hard reset یا ازدست‌رفتن byte فایل رخ نداد و این انحراف برای نشست‌های بعد ثبت می‌ماند.

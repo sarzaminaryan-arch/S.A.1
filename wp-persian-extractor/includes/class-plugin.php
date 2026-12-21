@@ -17,6 +17,8 @@ class WP_PE_Plugin {
 
 	private WP_PE_Extract_Manager $extract_manager;
 	private WP_PE_Export_Handler $export_handler;
+	private WP_PE_Rest_Auth $rest_auth;
+	private WP_PE_Rest_Controller $rest_controller;
 
 	/**
 	 * Get singleton instance.
@@ -32,6 +34,8 @@ class WP_PE_Plugin {
 		$this->load_dependencies();
 		$this->extract_manager = new WP_PE_Extract_Manager();
 		$this->export_handler  = new WP_PE_Export_Handler( $this->extract_manager );
+		$this->rest_auth       = new WP_PE_Rest_Auth( $this->extract_manager );
+		$this->rest_controller = new WP_PE_Rest_Controller( $this->extract_manager, $this->export_handler, $this->rest_auth );
 		$this->init_hooks();
 	}
 
@@ -61,6 +65,8 @@ class WP_PE_Plugin {
 
 		require_once WP_PE_PATH . 'includes/class-analyzer.php';
 		require_once WP_PE_PATH . 'includes/class-export-handler.php';
+		require_once WP_PE_PATH . 'includes/rest/class-rest-auth.php';
+		require_once WP_PE_PATH . 'includes/rest/class-rest-controller.php';
 		require_once WP_PE_PATH . 'includes/class-admin-settings.php';
 	}
 
@@ -69,6 +75,9 @@ class WP_PE_Plugin {
 		add_action( 'admin_init', array( 'WP_PE_Admin_Settings', 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( 'WP_PE_Admin_Settings', 'enqueue_assets' ) );
 		add_action( 'admin_post_wp_pe_export', array( $this->export_handler, 'handle_admin_export' ) );
+		add_action( 'rest_api_init', array( $this->rest_controller, 'register_routes' ) );
+		add_filter( 'rest_post_dispatch', array( $this->rest_controller, 'log_request' ), 10, 3 );
+		add_filter( 'rest_pre_serve_request', array( $this->rest_controller, 'serve_binary' ), 10, 4 );
 		add_filter( 'admin_body_class', array( 'WP_PE_Admin_Settings', 'add_body_class' ) );
 	}
 
