@@ -68,6 +68,7 @@
 - **الگوی required-field analysis:** فیلدهای لازم هر metric را در handler با selection کاربر merge کنید؛ فیلدهای نمایشی و filters تب فعال را حفظ کنید و با یک انتخاب حداقلی ناقص و نیز `analysis_types=[]` regression بگیرید. کلیدهای analyzer و کارت‌های dashboard باید آزمون شمارش/ترتیب/مقدار مشترک داشته باشند.
 - **الگوی exporter:** CSV/JSON sanitize format-aware دارند؛ XLSX مقادیر متن explicit و summary عددی می‌گیرد و ساختار RTL/header با XML + read-back سنجیده می‌شود. PDF فونت محلی و fallback صریح دارد؛ signature و metadata گواه visual shaping نیستند.
 - **الگوی دانلود و وابستگی:** capability قبل از nonce و extraction، نام/MIME/length امن و آزمون isolated برای `exit` لازم است. vendor portable نباید مسیر موقت build داشته باشد؛ نبود library باید خطای فارسی قابل‌فهم بدهد، نه fatal.
+- **الگوی REST Stage 5:** validation/sanitization را در args و permission را مستقل نگه دارید؛ JSON را به‌عنوان response ساختاریافته و CSV/XLSX/PDF را با `rest_pre_serve_request` و headers مشترک handler ارسال کنید. لاگ فقط metadata محدودشده بگیرد، rate-limit به‌ازای user باشد و بایت‌های NUL/HTML، خطای 500، truncation UTF-8 و independence کاربران جدا تست شوند.
 
 ## ۱۰. WP Persian Extractor — تفکیک مخزن، ZIP نصبی و به‌روزرسانی backup-safe
 - **الگوی وابستگی:** `composer.json` و `composer.lock` را tracked نگه دارید؛ درخت تولیدی `vendor/` را با ignore از Git خارج کنید ولی همان درخت portable را کامل داخل ZIP نصبی بگذارید. نصب از Git را با Composer و نصب ZIP رسمی را بدون Composer مستند کنید.

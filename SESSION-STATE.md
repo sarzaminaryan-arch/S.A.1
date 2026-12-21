@@ -1,3 +1,13 @@
+## ۲۰۲۶-۱۲-۲۰ | WP Persian Extractor Stage 5 از نظر کد و QA محلی کامل است؛ commit/PR در جریان و Stage 6 شروع نشده
+
+- **دامنه:** سه route به‌نام‌های `GET fields`، `POST analyze` و `POST export` زیر `wp-persian-extractor/v1` با `manage_options`، Application Password/core Basic Auth، nonce `wp_rest` برای cookie، validation/sanitization، لاگ موفق/ناموفق و محدودیت ده export در پنجرهٔ ۶۰ثانیه‌ای هر کاربر پیاده شد. خروجی JSON ساختاریافته و CSV/XLSX/PDF باینری بدون HTML escaping است.
+- **فایل‌های اصلی:** `wp-persian-extractor/includes/rest/class-rest-auth.php`, `class-rest-controller.php`, `includes/class-plugin.php`, `includes/class-export-handler.php`, `docs/rest-api.md` و guards/`web.config`های مربوط. `type` در admin-post فقط scalar و sanitize‌شده پذیرفته می‌شود.
+- **QA نهایی تازه:** suite پورت `9406` روی WordPress 6.4/PHP 8.1 Playground با `PASS`، ۲۵ ردیف SQLite، ده export موفق، دو `429` و `Retry-After`، payload حداکثر ۱۰۰۰ کاراکتر و truncation معتبر. ماتریس تازهٔ پورت `9407` هر هفت نوع، alias و چهار validation را پاس کرد. stub تکمیلی، lint ۲۸ فایل، token-parse ۷۱۹ فایل، XLSX/PDF smoke و regression admin نیز سبز بودند.
+- **محدودیت‌ها:** این گواه سایت زندهٔ مالک، Apache/IIS/Nginx واقعی، مرورگر، Excel rendering، visual shaping فارسی PDF یا `error_log` تولیدی نیست. همهٔ URLهای vendor لزوماً 403 نیستند. `.htaccess` طبق سیاست مخزن در Git ممنوع است؛ ruleهای Apache صرفاً در `docs/rest-api.md` مستند و فایل‌های موقت خارج از درخت تحویل نگه داشته شدند.
+- **Git/قدم بعدی:** commit محصول `38bda2b132e87a602b3395ce5d791fd943ec53b9` پوش و PR #517 باز شده است؛ Stage 6، ZIP، Drive، merge و live-site change انجام نشده است. PR باز است؛ merge فقط با دستور مالک و CI سبز. بسته‌بندی نهایی مرحلهٔ جداگانهٔ ۶ است.
+- **CI محصول:** Checks همین PR #517 روی SHA `38bda2b132e87a602b3395ce5d791fd943ec53b9` سبز است: Build gates `50825947914` (`3m16s`)، `check-protected-files` `50825947924` (`14s`) و county artifact `50825904218` (`18s`)؛ site probe `50825903963` skipped. این نتیجه merge نیست.
+- **remaining phases: 2** — Phase `10` data-blocked و Phase `12` external/GSC؛ WP Persian Extractor `5/6` از نظر کد/QA محلی، با Stage `6` باقی‌مانده و تحویل Git مرحلهٔ ۵ هنوز باز.
+
 ## ۲026-12-20 | WP Persian Extractor Stage 1–4 مرج و بستهٔ به‌روزرسانی 1.0.0 تحویل شد؛ آمادهٔ دریافت Stage 5
 
 - **Git نهایی:** checkout محلی shallow روی پایهٔ `3a781e5` بود ولی remote همان شاخه Stage 1 را در `ba2d761e6c2c1855d2fa8547c47e51bd3bc6d2a7` داشت. پس از fetch و اثبات ancestry، ref/index هم‌تراز شد؛ SHA-256 پیش/پس ۹۴۸ فایل کاری یکسان ماند. commit محصول `5c06a47916f73e05d429071a57e66173cc0a0ef3` پوش شد و PR #515 با merge commit `5c060f089f44471d60b1ba3a4c021cf0ece09f1c` در `main` مرج شد. هم‌اکنون ۳۸ فایل محصول در `main` tracked است.

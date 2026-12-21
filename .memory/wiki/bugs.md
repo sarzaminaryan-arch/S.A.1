@@ -2,6 +2,18 @@
 
 > **Supersede وضعیت تحویل — ۲۰۲۶-۱۲-۲۰:** هر ورودی پایین که در زمان رفع «هنوز commit نشده» داشت، اکنون در commit محصول `5c06a47916f73e05d429071a57e66173cc0a0ef3` ثبت و با PR #515 / merge commit `5c060f089f44471d60b1ba3a4c021cf0ece09f1c` در `main` مرج شده است. package smoke نهایی نیز روی ZIP استخراج‌شده سبز بود؛ این یادداشت وضعیت تاریخی آن ورودی‌ها را supersede می‌کند.
 
+[BUG-20261220-06] ورودی غیرscalar `type` در admin-post می‌توانست به مسیر export برسد
+
+· وضعیت: **رفع‌شده در درخت Stage 5 و با curl تازه تأییدشده؛ commit/PR هنوز انجام نشده.**
+· علائم: `type[]=posts` یا `type[foo]=posts` به‌جای یک نوع متنی وارد handler می‌شد و می‌توانست warning یا رفتار غیرقابل پیش‌بینی ایجاد کند.
+· علت ریشه‌ای: مقدار `$_POST['type']` پیش از این بدون بررسی `is_scalar` و sanitize مستقیم خوانده می‌شد.
+· راه‌حل نهایی: فقط scalar پذیرفته و با `sanitize_key(wp_unslash((string)...))` normalize می‌شود؛ ورودی غیرscalar به رشتهٔ خالی و خطای validation تبدیل می‌شود.
+· گواه: روی Playground `9406` هر دو شکل آرایه‌ای/شیئی HTTP `400` و export معتبر CSV با nonce HTTP `200` و BOM صحیح بود؛ suite کامل نیز پس از اصلاح سبز ماند.
+· فایل: `wp-persian-extractor/includes/class-export-handler.php`
+· تاریخ: ۲۰۲۶-۱۲-۲۰
+
+---
+
 [BUG-20261220-03] regex گستردهٔ جایگزینی `get_fields()` کد شش extractor را مصرف کرد
 
 · وضعیت: **رفع‌شده در درخت کاری و با recovery exact + regression سبز؛ هنوز commit نشده.**
