@@ -1,0 +1,401 @@
+{
+ "title": "گزارش تصویری رشد و عملکرد سرزمین آریان",
+ "report_date": "۱۶ دسامبر ۲۰۲۶",
+ "gsc_period": "۲۶ سپتامبر تا ۶ دسامبر ۲۰۲۶",
+ "coverage_note": "روند GSC بر پایهٔ snapshot تا ۶ دسامبر است؛ دادهٔ روزانهٔ تازه‌تر در این نمای نهایی تحلیل نشده است.",
+ "summary": [
+  {
+   "label": "کلیک از جست‌وجوی وب",
+   "value": 1443,
+   "display": "۱٬۴۴۳",
+   "note": "در ۷۲ روز · GSC",
+   "tone": "teal"
+  },
+  {
+   "label": "نمایش در جست‌وجو",
+   "value": 90640,
+   "display": "۹۰٬۶۴۰",
+   "note": "در همان بازه · GSC",
+   "tone": "blue"
+  },
+  {
+   "label": "CTR محاسبه‌شده",
+   "value": 1.592,
+   "display": "۱٫۵۹۲٪",
+   "note": "کلیک تقسیم بر نمایش",
+   "tone": "violet"
+  },
+  {
+   "label": "تغییر کلیک در مقایسهٔ نوامبر",
+   "value": -66.77,
+   "display": "−۶۶٫۸٪",
+   "note": "دو پنجرهٔ برابر ۱۴روزه",
+   "tone": "red"
+  }
+ ],
+ "comparison": {
+  "title": "افت نیمهٔ دوم نوامبر",
+  "description": "مقایسهٔ دو پنجرهٔ برابر ۱۴روزه؛ این نمودار علت افت یا جریمهٔ گوگل را اثبات نمی‌کند.",
+  "before": {
+   "label": "۱ تا ۱۴ نوامبر",
+   "clicks": 662,
+   "impressions": 46786,
+   "ctr": 1.415,
+   "position": 8.62
+  },
+  "after": {
+   "label": "۱۷ تا ۳۰ نوامبر",
+   "clicks": 220,
+   "impressions": 9620,
+   "ctr": 2.287,
+   "position": 10.75
+  },
+  "click_change": -66.77,
+  "impression_change": -79.44,
+  "rank_change": 2.13
+ },
+ "recovery": {
+  "title": "بهبود کوتاه ابتدای دسامبر",
+  "period": "۲۵–۳۰ نوامبر در برابر ۱–۶ دسامبر",
+  "clicks_before": 94,
+  "clicks_after": 111,
+  "click_change": 18.1,
+  "impressions_before": 3431,
+  "impressions_after": 4549,
+  "impression_change": 32.6,
+  "position_before": 10.99,
+  "position_after": 10.22,
+  "note": "این مقایسهٔ ۶روزه نشانهٔ بهبود کوتاه‌مدت است، نه اثبات بازیابی پایدار."
+ },
+ "audience": {
+  "period": "نوامبر ۲۰۲۶",
+  "total_clicks": 943,
+  "devices": [
+   {
+    "name": "موبایل",
+    "clicks": 858
+   },
+   {
+    "name": "رایانه",
+    "clicks": 83
+   },
+   {
+    "name": "تبلت",
+    "clicks": 2
+   }
+  ],
+  "countries": [
+   {
+    "name": "ایران",
+    "clicks": 939
+   },
+   {
+    "name": "آلمان",
+    "clicks": 4
+   }
+  ],
+  "note": "دسته‌بندی دستگاه و کشور، کلیک GSC است؛ نه کاربر یا نشست GA4."
+ },
+ "city_pages": [
+  {
+   "name": "اندیکا",
+   "path": "/city/andika/",
+   "clicks": 22,
+   "impressions": 4988,
+   "ctr": 0.44,
+   "position": 7.1
+  },
+  {
+   "name": "بهارستان",
+   "path": "/city/baharestan/",
+   "clicks": 37,
+   "impressions": 3630,
+   "ctr": 1.02,
+   "position": 9.64
+  },
+  {
+   "name": "اندیمشک",
+   "path": "/city/andimeshk/",
+   "clicks": 18,
+   "impressions": 2369,
+   "ctr": 0.76,
+   "position": 9.09
+  },
+  {
+   "name": "شهرضا",
+   "path": "/city/shahreza/",
+   "clicks": 24,
+   "impressions": 2098,
+   "ctr": 1.14,
+   "position": 8.86
+  },
+  {
+   "name": "کارون",
+   "path": "/city/karun/",
+   "clicks": 8,
+   "impressions": 1723,
+   "ctr": 0.46,
+   "position": 8.03
+  },
+  {
+   "name": "رشتخوار",
+   "path": "/city/roshtkhar/",
+   "clicks": 11,
+   "impressions": 1551,
+   "ctr": 0.71,
+   "position": 10.09
+  },
+  {
+   "name": "قائنات",
+   "path": "/city/qayenat/",
+   "clicks": 4,
+   "impressions": 1203,
+   "ctr": 0.33,
+   "position": 8.75
+  }
+ ],
+ "indexing": [
+  {
+   "label": "Excluded by noindex · کل property",
+   "count": 150,
+   "date": "۱۱ دسامبر · آغاز اعتبارسنجی",
+   "state": "نیازمند تفکیک",
+   "note": "شمار فعلی نامعلوم؛ با مورد sitemap جمع نشود."
+  },
+  {
+   "label": "Excluded by noindex · sitemap",
+   "count": 30,
+   "date": "۱۳ دسامبر · آغاز اعتبارسنجی",
+   "state": "نیازمند نمونه‌برداری",
+   "note": "قصد index هر URL باید جداگانه بررسی شود؛ حذف سراسری امن نیست."
+  },
+  {
+   "label": "Crawled · currently not indexed",
+   "count": 16,
+   "date": "۱۱ دسامبر · آغاز اعتبارسنجی",
+   "state": "نتیجهٔ جاری نامعلوم",
+   "note": "پیام بعدی باقی‌ماندن موارد را می‌گوید، اما شمار جاری ندارد."
+  },
+  {
+   "label": "Page with redirect",
+   "count": 47,
+   "date": "۱۱ دسامبر · آغاز اعتبارسنجی",
+   "state": "مقصدها را بررسی کنید",
+   "note": "ریدایرکت عمدی ممکن است درست باشد؛ همه را به ۲۰۰ تبدیل نکنید."
+  },
+  {
+   "label": "نمونه‌های 404 تاریخی",
+   "count": 34,
+   "date": "تا ۱۶ نوامبر",
+   "state": "قدیمی · نه وضعیت زنده",
+   "note": "برای اعلام خطای جاری، status امروز لازم است."
+  }
+ ],
+ "canonical_note": "اعتبارسنجی canonical متفاوت برای یک URL موفق گزارش شده است؛ فقط همان URL را می‌بندد، نه تمام موارد canonical.",
+ "sitemap": [
+  {
+   "name": "شهرستان",
+   "count": 483
+  },
+  {
+   "name": "جاذبه",
+   "count": 94
+  },
+  {
+   "name": "راهنما",
+   "count": 68
+  },
+  {
+   "name": "استان",
+   "count": 31
+  },
+  {
+   "name": "نوع جاذبه",
+   "count": 17
+  },
+  {
+   "name": "صفحه",
+   "count": 8
+  },
+  {
+   "name": "دسته",
+   "count": 1
+  }
+ ],
+ "sitemap_total": 702,
+ "sitemap_note": "شمار فعلی فایل‌های sitemap در بررسی ۱۶ دسامبر؛ وجود در sitemap، مدرک ایندکس‌شدن نیست. صفحهٔ راهنما و sitemap هر دو ۶۸ راهنما نشان می‌دهند.",
+ "ga4": {
+  "run_status": "OK(0)",
+  "run_window": "۱۶ نوامبر تا ۱۳ دسامبر",
+  "meaning": "درخواست API موفق شد، اما گزارش بُعددار صفر ردیف برگرداند؛ این به معنی صفر بودن فعالیت سایت نیست.",
+  "email_period": "۲۳ اکتبر تا ۱۹ نوامبر",
+  "email_active_users": 844,
+  "email_new_users": 1001,
+  "email_engagement_seconds": 56,
+  "email_events": 5844,
+  "attribution": "عنوان صفحات با برند سایت هم‌خوان است، اما شناسهٔ property و hostname تأیید نشده‌اند؛ این ایمیل در baseline قطعی GA4 شمرده نمی‌شود.",
+  "next_step": "شناسهٔ property/hostname را در پنل مالک تأیید و سپس گزارش کنترلی بدون بُعد را اجرا کنید."
+ },
+ "collector": {
+  "run": "Run #5 · بازه تا ۱۳ دسامبر",
+  "gsc": "OK(6601) · تعداد ردیف، نه تعداد کلیک",
+  "bing": "OK(4) · چهار endpoint، نه چهار بازدید یا ردیف",
+  "artifact": "ZIP همان اجرا در این بررسی قابل‌خواندن نبود؛ جزئیات ردیفی این داده‌ها در این داشبورد نمایش داده نمی‌شود."
+ },
+ "roadmap": [
+  {
+   "days": "۱–۷",
+   "title": "تثبیت داده و اندازه‌گیری",
+   "text": "تأیید GA4 property/hostname؛ snapshot تازهٔ GSC؛ نمونه‌برداری read-only از URLهای noindex، redirect و crawl."
+  },
+  {
+   "days": "۸–۱۴",
+   "title": "بررسی صفحات و موبایل",
+   "text": "تطبیق sitemap با inventory؛ بررسی رندر شمارنده‌های صفحهٔ اصلی؛ intent و SERP چند صفحهٔ شهرستان؛ baseline موبایل/CWV."
+  },
+  {
+   "days": "۱۵–۲۱",
+   "title": "تصمیم مالک و طراحی آزمون",
+   "text": "انتخاب مقصد تاریخچه؛ ارائهٔ preview برای حداکثر یک تغییر کم‌ریسک، فقط در صورت تأیید داده و مالک."
+  },
+  {
+   "days": "۲۲–۳۰",
+   "title": "گزارش نهایی و پایش",
+   "text": "ثبت تصمیم‌ها و معیارهای قبل/بعد؛ هر اجرای سایت فقط با مجوز صریح. نتیجهٔ رتبه/ترافیک در ۳۰ روز تضمین نمی‌شود."
+  }
+ ],
+ "priorities": [
+  {
+   "level": "P1",
+   "title": "تشخیص GA4 OK(0)",
+   "text": "تطبیق property و hostname و افزودن درخواست کنترلی بدون بُعد؛ scopeها تغییر نکنند."
+  },
+  {
+   "level": "P1",
+   "title": "تحلیل افت GSC",
+   "text": "شکستن افت نوامبر به بازهٔ روز، صفحه، query و دستگاه؛ بدون پیش‌فرض جریمه."
+  },
+  {
+   "level": "P1",
+   "title": "نمونه‌برداری ایندکس",
+   "text": "تفکیک noindex عمدی/ناخواسته و بررسی URLهای جاری؛ بدون تغییر گروهی."
+  },
+  {
+   "level": "P2",
+   "title": "صفحات شهرستان و تاریخچه",
+   "text": "بازبینی CTR صفحات پرنمایش و مقصد URL بارانی؛ بدون تغییر title/redirect تا تأیید."
+  }
+ ],
+ "safety": "گزارش فقط خواندنی است. هیچ تغییر سایت، محتوا، redirect، noindex، اتصال بیرونی یا scope OAuth در داده‌های این داشبورد اجرا نشده است.",
+ "sources": {
+  "gsc": {
+   "status": "ok",
+   "note": "snapshot بسته‌شدهٔ افزونهٔ ۱٫۰٫۰؛ GSC تا ۶ دسامبر ۲۰۲۶"
+  },
+  "ga4": {
+   "status": "ok_zero_rows",
+   "attributed": false,
+   "note": "Run #5 صفر ردیف برگرداند؛ property/hostname تأیید نشده"
+  },
+  "bing": {
+   "status": "no_data",
+   "note": "در baseline دسامبر بخش نمایشی بینگ در داشبورد نبود"
+  },
+  "public": {
+   "status": "ok",
+   "note": "sitemap و صفحات عمومی بررسی‌شده در ۱۶ دسامبر ۲۰۲۶"
+  }
+ },
+ "schema": 1,
+ "domain": "sarzaminaryan.ir",
+ "generated_at": "2026-12-16",
+ "generator": "bundled-baseline-v1.0.0",
+ "bing": {
+  "status": "no_data",
+  "note": "دادهٔ بینگ در این baseline نمایشی نیست؛ collector چهار endpoint را با OK(4) ثبت کرده بود."
+ },
+ "recommendations": [
+  {
+   "level": "P1",
+   "title": "تشخیص GA4 OK(0)",
+   "text": "تطبیق property و hostname و افزودن درخواست کنترلی بدون بُعد؛ scopeها تغییر نکنند.",
+   "evidence": {}
+  },
+  {
+   "level": "P1",
+   "title": "تحلیل افت GSC",
+   "text": "شکستن افت نوامبر به بازهٔ روز، صفحه، query و دستگاه؛ بدون پیش‌فرض جریمه.",
+   "evidence": {}
+  },
+  {
+   "level": "P1",
+   "title": "نمونه‌برداری ایندکس",
+   "text": "تفکیک noindex عمدی/ناخواسته و بررسی URLهای جاری؛ بدون تغییر گروهی.",
+   "evidence": {}
+  },
+  {
+   "level": "P2",
+   "title": "صفحات شهرستان و تاریخچه",
+   "text": "بازبینی CTR صفحات پرنمایش و مقصد URL بارانی؛ بدون تغییر title/redirect تا تأیید.",
+   "evidence": {}
+  }
+ ],
+ "pages": [
+  {
+   "name": "اندیکا",
+   "path": "/city/andika/",
+   "clicks": 22,
+   "impressions": 4988,
+   "ctr": 0.44,
+   "position": 7.1
+  },
+  {
+   "name": "بهارستان",
+   "path": "/city/baharestan/",
+   "clicks": 37,
+   "impressions": 3630,
+   "ctr": 1.02,
+   "position": 9.64
+  },
+  {
+   "name": "اندیمشک",
+   "path": "/city/andimeshk/",
+   "clicks": 18,
+   "impressions": 2369,
+   "ctr": 0.76,
+   "position": 9.09
+  },
+  {
+   "name": "شهرضا",
+   "path": "/city/shahreza/",
+   "clicks": 24,
+   "impressions": 2098,
+   "ctr": 1.14,
+   "position": 8.86
+  },
+  {
+   "name": "کارون",
+   "path": "/city/karun/",
+   "clicks": 8,
+   "impressions": 1723,
+   "ctr": 0.46,
+   "position": 8.03
+  },
+  {
+   "name": "رشتخوار",
+   "path": "/city/roshtkhar/",
+   "clicks": 11,
+   "impressions": 1551,
+   "ctr": 0.71,
+   "position": 10.09
+  },
+  {
+   "name": "قائنات",
+   "path": "/city/qayenat/",
+   "clicks": 4,
+   "impressions": 1203,
+   "ctr": 0.33,
+   "position": 8.75
+  }
+ ]
+}
