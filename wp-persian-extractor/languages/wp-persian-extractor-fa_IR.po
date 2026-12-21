@@ -2,10 +2,10 @@
 # Copyright (C) 2026 Sarzamin Aryan
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Persian Extractor 0.1.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 00:00+0000\n"
-"PO-Revision-Date: 2026-12-20 00:00+0000\n"
+"Project-Id-Version: WP Persian Extractor 1.0.0\n"
+"Report-Msgid-Bugs-To: https://sarzaminaryan.ir\n"
+"POT-Creation-Date: 2026-12-20 15:31+0000\n"
+"PO-Revision-Date: 2026-12-20 15:31+0000\n"
 "Last-Translator: Sarzamin Aryan <info@sarzaminaryan.ir>\n"
 "Language-Team: Persian\n"
 "Language: fa_IR\n"
@@ -13,36 +13,541 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: WP Persian Extractor catalog builder\n"
+"X-Domain: wp-persian-extractor\n"
 
+#: includes/exporters/class-xlsx-exporter.php:99
+msgid "PhpSpreadsheet نصب نیست. پیش از دانلود XLSX، در پوشهٔ افزونه دستور composer install --no-dev --optimize-autoloader را اجرا کنید."
+msgstr "PhpSpreadsheet نصب نیست. پیش از دانلود XLSX، در پوشهٔ افزونه دستور composer install --no-dev --optimize-autoloader را اجرا کنید."
+
+#: admin/views/settings-page.php:293
+msgid "Rank Math"
+msgstr "Rank Math"
+
+#: includes/exporters/class-pdf-exporter.php:113
+msgid "TCPDF محتوای PDF معتبری تولید نکرد."
+msgstr "TCPDF محتوای PDF معتبری تولید نکرد."
+
+#: includes/exporters/class-pdf-exporter.php:135
+msgid "TCPDF نصب نیست. پیش از دانلود PDF، در پوشهٔ افزونه دستور composer install --no-dev --optimize-autoloader را اجرا کنید."
+msgstr "TCPDF نصب نیست. پیش از دانلود PDF، در پوشهٔ افزونه دستور composer install --no-dev --optimize-autoloader را اجرا کنید."
+
+#: admin/views/settings-page.php:292
+msgid "Yoast"
+msgstr "Yoast"
+
+#: includes/exporters/class-pdf-exporter.php:264
+msgid "ادامه"
+msgstr "ادامه"
+
+#: admin/views/settings-page.php:61
+#: includes/class-plugin.php:88
+#: includes/class-plugin.php:89
 msgid "استخراج داده‌های سایت"
 msgstr "استخراج داده‌های سایت"
 
-msgid "نوشته‌ها"
-msgstr "نوشته‌ها"
+#: admin/views/settings-page.php:303
+msgid "استخراج و دانلود CSV"
+msgstr "استخراج و دانلود CSV"
 
+#: admin/views/settings-page.php:304
+msgid "استخراج و دانلود JSON"
+msgstr "استخراج و دانلود JSON"
+
+#: admin/views/settings-page.php:306
+msgid "استخراج و دانلود PDF"
+msgstr "استخراج و دانلود PDF"
+
+#: admin/views/settings-page.php:305
+msgid "استخراج و دانلود XLSX"
+msgstr "استخراج و دانلود XLSX"
+
+#: includes/exporters/class-pdf-exporter.php:205
+msgid "اطلاعات گزارش"
+msgstr "اطلاعات گزارش"
+
+#: admin/views/settings-page.php:112
+msgid "اگر هیچ فیلدی انتخاب نشود، همهٔ فیلدهای این نوع داده استخراج می‌شوند."
+msgstr "اگر هیچ فیلدی انتخاب نشود، همهٔ فیلدهای این نوع داده استخراج می‌شوند."
+
+#: includes/exporters/class-csv-exporter.php:98
+msgid "ایجاد جریان CSV ممکن نشد."
+msgstr "ایجاد جریان CSV ممکن نشد."
+
+#: includes/exporters/class-xlsx-exporter.php:60
+msgid "ایجاد فایل موقت XLSX ممکن نشد."
+msgstr "ایجاد فایل موقت XLSX ممکن نشد."
+
+#: includes/exporters/class-pdf-exporter.php:87
+msgid "بارگذاری فونت فارسی Vazirmatn ناموفق بود؛ خروجی با فونت Unicode همراه TCPDF یعنی DejaVu Sans به‌عنوان جایگزین پیش‌فرض تولید می‌شود."
+msgstr "بارگذاری فونت فارسی Vazirmatn ناموفق بود؛ خروجی با فونت Unicode همراه TCPDF یعنی DejaVu Sans به‌عنوان جایگزین پیش‌فرض تولید می‌شود."
+
+#: includes/class-export-handler.php:249
+msgid "بازگشت به صفحهٔ پیش‌نمایش تحلیل ممکن نشد."
+msgstr "بازگشت به صفحهٔ پیش‌نمایش تحلیل ممکن نشد."
+
+#: includes/class-export-handler.php:218
+msgid "برای ذخیرهٔ پیش‌نمایش ابتدا وارد وردپرس شوید."
+msgstr "برای ذخیرهٔ پیش‌نمایش ابتدا وارد وردپرس شوید."
+
+#: includes/class-admin-settings.php:19
+#: includes/exporters/class-exporter-helper.php:19
 msgid "برگه‌ها"
 msgstr "برگه‌ها"
 
-msgid "فیلدهای سفارشی"
-msgstr "فیلدهای سفارشی"
+#: admin/views/settings-page.php:231
+msgid "تأییدشده"
+msgstr "تأییدشده"
 
-msgid "کاربران"
-msgstr "کاربران"
+#: admin/views/settings-page.php:162
+#: admin/views/settings-page.php:185
+#: admin/views/settings-page.php:247
+msgid "تاریخ از"
+msgstr "تاریخ از"
 
+#: admin/views/settings-page.php:166
+#: admin/views/settings-page.php:189
+#: admin/views/settings-page.php:251
+msgid "تاریخ تا"
+msgstr "تاریخ تا"
+
+#: admin/views/analysis-dashboard.php:11
+msgid "تحلیل آماری"
+msgstr "تحلیل آماری"
+
+#: admin/views/settings-page.php:291
+msgid "تشخیص خودکار"
+msgstr "تشخیص خودکار"
+
+#: admin/views/analysis-dashboard.php:74
+#: includes/exporters/class-exporter-helper.php:45
+msgid "تعداد noindex"
+msgstr "تعداد noindex"
+
+#: includes/exporters/class-exporter-helper.php:36
+msgid "تعداد کل برگه‌ها"
+msgstr "تعداد کل برگه‌ها"
+
+#: includes/exporters/class-exporter-helper.php:38
+msgid "تعداد کل دیدگاه‌ها"
+msgstr "تعداد کل دیدگاه‌ها"
+
+#: includes/exporters/class-exporter-helper.php:35
+msgid "تعداد کل نوشته‌ها"
+msgstr "تعداد کل نوشته‌ها"
+
+#: includes/exporters/class-exporter-helper.php:37
+msgid "تعداد کل کاربران"
+msgstr "تعداد کل کاربران"
+
+#: admin/views/settings-page.php:80
+msgid "تنظیمات خروجی"
+msgstr "تنظیمات خروجی"
+
+#, php-format
+#: admin/views/settings-page.php:312
+msgid "جداکنندهٔ فعلی CSV: %s؛ برای تغییر آن، تنظیمات بالا را ذخیره کنید."
+msgstr "جداکنندهٔ فعلی CSV: %s؛ برای تغییر آن، تنظیمات بالا را ذخیره کنید."
+
+#: admin/views/settings-page.php:82
+msgid "جداکنندهٔ پیش‌فرض CSV"
+msgstr "جداکنندهٔ پیش‌فرض CSV"
+
+#: admin/views/settings-page.php:120
+#: admin/views/settings-page.php:172
+#: admin/views/settings-page.php:220
+msgid "جست‌وجو"
+msgstr "جست‌وجو"
+
+#: includes/class-export-handler.php:402
+msgid "حداقل یک فیلد معتبر برای نوع دادهٔ انتخاب‌شده لازم است."
+msgstr "حداقل یک فیلد معتبر برای نوع دادهٔ انتخاب‌شده لازم است."
+
+#: includes/class-export-handler.php:143
+msgid "حداقل یک نوع دادهٔ معتبر انتخاب کنید."
+msgstr "حداقل یک نوع دادهٔ معتبر انتخاب کنید."
+
+#: admin/views/settings-page.php:270
+msgid "خارجی"
+msgstr "خارجی"
+
+#: includes/exporters/class-pdf-exporter.php:97
+msgid "خروجی داده‌ها و تحلیل آماری سایت"
+msgstr "خروجی داده‌ها و تحلیل آماری سایت"
+
+#: includes/class-export-handler.php:487
+msgid "خروجی‌ساز PDF بارگذاری نشد. فایل‌های افزونه و composer install را بررسی کنید."
+msgstr "خروجی‌ساز PDF بارگذاری نشد. فایل‌های افزونه و composer install را بررسی کنید."
+
+#: includes/class-export-handler.php:481
+msgid "خروجی‌ساز XLSX بارگذاری نشد. فایل‌های افزونه و composer install را بررسی کنید."
+msgstr "خروجی‌ساز XLSX بارگذاری نشد. فایل‌های افزونه و composer install را بررسی کنید."
+
+#: includes/class-export-handler.php:94
+msgid "خطای استخراج"
+msgstr "خطای استخراج"
+
+#: includes/exporters/class-pdf-exporter.php:213
+msgid "خلاصهٔ آماری"
+msgstr "خلاصهٔ آماری"
+
+#: includes/exporters/class-csv-exporter.php:128
+msgid "خواندن جریان CSV ممکن نشد."
+msgstr "خواندن جریان CSV ممکن نشد."
+
+#: includes/exporters/class-xlsx-exporter.php:67
+msgid "خواندن فایل XLSX تولیدشده ممکن نشد."
+msgstr "خواندن فایل XLSX تولیدشده ممکن نشد."
+
+#: admin/views/settings-page.php:269
+msgid "داخلی"
+msgstr "داخلی"
+
+#: includes/exporters/class-pdf-exporter.php:256
+#: includes/exporters/class-xlsx-exporter.php:149
+msgid "داده‌ای برای نمایش وجود ندارد."
+msgstr "داده‌ای برای نمایش وجود ندارد."
+
+#: includes/exporters/class-xlsx-exporter.php:233
+msgid "داده‌ها"
+msgstr "داده‌ها"
+
+#: admin/views/analysis-dashboard.php:14
+msgid "داده‌های قابل تحلیل"
+msgstr "داده‌های قابل تحلیل"
+
+#: admin/views/analysis-dashboard.php:35
+msgid "دانلود تحلیل JSON"
+msgstr "دانلود تحلیل JSON"
+
+#: admin/views/settings-page.php:232
+msgid "در انتظار بررسی"
+msgstr "در انتظار بررسی"
+
+#: includes/class-export-handler.php:67
+msgid "دسترسی غیرمجاز"
+msgstr "دسترسی غیرمجاز"
+
+#: admin/views/settings-page.php:133
+msgid "دسته"
+msgstr "دسته"
+
+#: includes/class-admin-settings.php:22
+#: includes/exporters/class-exporter-helper.php:22
 msgid "دیدگاه‌ها"
 msgstr "دیدگاه‌ها"
 
-msgid "لینک‌ها"
-msgstr "لینک‌ها"
-
-msgid "سئو"
-msgstr "سئو"
-
-msgid "این بخش در مرحله بعد پیاده‌سازی می‌شود"
-msgstr "این بخش در مرحله بعد پیاده‌سازی می‌شود"
-
+#: admin/views/settings-page.php:90
 msgid "ذخیره تنظیمات"
 msgstr "ذخیره تنظیمات"
 
+#: includes/class-export-handler.php:236
+msgid "ذخیرهٔ موقت پیش‌نمایش تحلیل ممکن نشد. لطفاً دوباره تلاش کنید."
+msgstr "ذخیرهٔ موقت پیش‌نمایش تحلیل ممکن نشد. لطفاً دوباره تلاش کنید."
+
+#, php-format
+#: includes/exporters/class-pdf-exporter.php:274
+msgid "ردیف‌های %1$s تا %2$s از %3$s"
+msgstr "ردیف‌های %1$s تا %2$s از %3$s"
+
+#: admin/views/settings-page.php:234
+msgid "زباله‌دان"
+msgstr "زباله‌دان"
+
+#: includes/exporters/class-pdf-exporter.php:200
+msgid "زبان سایت"
+msgstr "زبان سایت"
+
+#, php-format
+#: admin/views/analysis-dashboard.php:55
+msgid "زمان تحلیل: %s"
+msgstr "زمان تحلیل: %s"
+
+#: includes/exporters/class-pdf-exporter.php:199
+msgid "زمان تولید"
+msgstr "زمان تولید"
+
+#: includes/class-admin-settings.php:24
+#: includes/exporters/class-exporter-helper.php:24
+msgid "سئو"
+msgstr "سئو"
+
+#, php-format
+#: includes/exporters/class-pdf-exporter.php:120
+msgid "ساخت فایل PDF ناموفق بود: %s"
+msgstr "ساخت فایل PDF ناموفق بود: %s"
+
+#, php-format
+#: includes/exporters/class-xlsx-exporter.php:75
+msgid "ساخت فایل XLSX ناموفق بود: %s"
+msgstr "ساخت فایل XLSX ناموفق بود: %s"
+
+#: includes/exporters/class-pdf-exporter.php:216
+msgid "شاخص"
+msgstr "شاخص"
+
+#: includes/class-export-handler.php:66
+msgid "شما مجوز دانلود این داده‌ها را ندارید."
+msgstr "شما مجوز دانلود این داده‌ها را ندارید."
+
+#: includes/class-admin-settings.php:125
 msgid "شما مجوز دسترسی به این صفحه را ندارید."
 msgstr "شما مجوز دسترسی به این صفحه را ندارید."
+
+#: admin/views/settings-page.php:243
+#: admin/views/settings-page.php:285
+msgid "شناسه نوشته"
+msgstr "شناسه نوشته"
+
+#, php-format
+#: includes/exporters/class-pdf-exporter.php:54
+msgid "صفحه %1$s از %2$s"
+msgstr "صفحه %1$s از %2$s"
+
+#: includes/class-export-handler.php:35
+msgid "فرمت خروجی معتبر نیست."
+msgstr "فرمت خروجی معتبر نیست."
+
+#: includes/exporters/class-pdf-exporter.php:167
+msgid "فونت فارسی Vazirmatn یا فایل‌های متریک آن در assets/fonts کامل نیست؛ خروجی با فونت Unicode همراه TCPDF یعنی DejaVu Sans به‌عنوان جایگزین پیش‌فرض تولید می‌شود."
+msgstr "فونت فارسی Vazirmatn یا فایل‌های متریک آن در assets/fonts کامل نیست؛ خروجی با فونت Unicode همراه TCPDF یعنی DejaVu Sans به‌عنوان جایگزین پیش‌فرض تولید می‌شود."
+
+#: admin/views/settings-page.php:116
+msgid "فیلترها"
+msgstr "فیلترها"
+
+#: includes/class-admin-settings.php:20
+#: includes/exporters/class-exporter-helper.php:20
+msgid "فیلدهای سفارشی"
+msgstr "فیلدهای سفارشی"
+
+#: admin/views/settings-page.php:102
+msgid "فیلدهای قابل استخراج"
+msgstr "فیلدهای قابل استخراج"
+
+#: admin/views/analysis-dashboard.php:24
+msgid "فیلدهای لازم برای محاسبهٔ شاخص‌ها خودکار اضافه می‌شوند. فیلدهای انتخابی و فیلترهای تب فعال برای همان نوع حفظ می‌شوند؛ سایر نوع‌ها با حداقل فیلدهای لازم تحلیل می‌شوند. اگر هیچ نوعی انتخاب نشود، تب فعال تحلیل می‌شود."
+msgstr "فیلدهای لازم برای محاسبهٔ شاخص‌ها خودکار اضافه می‌شوند. فیلدهای انتخابی و فیلترهای تب فعال برای همان نوع حفظ می‌شوند؛ سایر نوع‌ها با حداقل فیلدهای لازم تحلیل می‌شوند. اگر هیچ نوعی انتخاب نشود، تب فعال تحلیل می‌شود."
+
+#: includes/class-admin-settings.php:23
+#: includes/exporters/class-exporter-helper.php:23
+msgid "لینک‌ها"
+msgstr "لینک‌ها"
+
+#: admin/views/analysis-dashboard.php:71
+#: includes/exporters/class-exporter-helper.php:42
+msgid "لینک‌های خارجی"
+msgstr "لینک‌های خارجی"
+
+#: admin/views/analysis-dashboard.php:70
+#: includes/exporters/class-exporter-helper.php:41
+msgid "لینک‌های داخلی"
+msgstr "لینک‌های داخلی"
+
+#: includes/exporters/class-pdf-exporter.php:217
+#: includes/exporters/class-xlsx-exporter.php:112
+msgid "مقدار"
+msgstr "مقدار"
+
+#: admin/views/settings-page.php:289
+msgid "منبع سئو"
+msgstr "منبع سئو"
+
+#: admin/views/analysis-dashboard.php:72
+#: includes/exporters/class-exporter-helper.php:43
+msgid "میانگین طول محتوا"
+msgstr "میانگین طول محتوا"
+
+#: includes/class-export-handler.php:107
+msgid "نام فایل معتبر نیست."
+msgstr "نام فایل معتبر نیست."
+
+#: includes/exporters/class-pdf-exporter.php:201
+msgid "نسخهٔ افزونه"
+msgstr "نسخهٔ افزونه"
+
+#: includes/exporters/class-pdf-exporter.php:198
+msgid "نشانی سایت"
+msgstr "نشانی سایت"
+
+#: admin/views/settings-page.php:211
+msgid "نقش کاربر"
+msgstr "نقش کاربر"
+
+#: admin/views/settings-page.php:85
+msgid "نقطه‌ویرگول (;)"
+msgstr "نقطه‌ویرگول (;)"
+
+#: includes/exporters/class-csv-exporter.php:103
+msgid "نوشتن BOM UTF-8 ممکن نشد."
+msgstr "نوشتن BOM UTF-8 ممکن نشد."
+
+#: includes/exporters/class-csv-exporter.php:290
+msgid "نوشتن سطر CSV ممکن نشد."
+msgstr "نوشتن سطر CSV ممکن نشد."
+
+#: admin/views/settings-page.php:259
+#: admin/views/settings-page.php:278
+msgid "نوشته و برگه"
+msgstr "نوشته و برگه"
+
+#: includes/class-admin-settings.php:18
+#: includes/exporters/class-exporter-helper.php:18
+msgid "نوشته‌ها"
+msgstr "نوشته‌ها"
+
+#: admin/views/analysis-dashboard.php:69
+#: includes/exporters/class-exporter-helper.php:40
+msgid "نوشته‌های بدون توضیحات متا"
+msgstr "نوشته‌های بدون توضیحات متا"
+
+#: includes/exporters/class-exporter-helper.php:44
+msgid "نوشته‌های بدون دسته"
+msgstr "نوشته‌های بدون دسته"
+
+#: admin/views/analysis-dashboard.php:73
+msgid "نوشته‌های بدون دسته‌بندی"
+msgstr "نوشته‌های بدون دسته‌بندی"
+
+#: admin/views/analysis-dashboard.php:68
+#: includes/exporters/class-exporter-helper.php:39
+msgid "نوشته‌های بدون عنوان سئو"
+msgstr "نوشته‌های بدون عنوان سئو"
+
+#: includes/class-export-handler.php:390
+msgid "نوع دادهٔ انتخاب‌شده معتبر نیست."
+msgstr "نوع دادهٔ انتخاب‌شده معتبر نیست."
+
+#: admin/views/settings-page.php:266
+msgid "نوع لینک"
+msgstr "نوع لینک"
+
+#: admin/views/settings-page.php:124
+#: admin/views/settings-page.php:200
+#: admin/views/settings-page.php:276
+msgid "نوع محتوا"
+msgstr "نوع محتوا"
+
+#: admin/views/settings-page.php:257
+msgid "نوع محتوای مبدأ"
+msgstr "نوع محتوای مبدأ"
+
+#: admin/views/settings-page.php:142
+msgid "نویسنده"
+msgstr "نویسنده"
+
+#: includes/class-export-handler.php:110
+msgid "هدرهای HTTP پیش از دانلود ارسال شده‌اند."
+msgstr "هدرهای HTTP پیش از دانلود ارسال شده‌اند."
+
+#: admin/views/settings-page.php:233
+msgid "هرزنامه"
+msgstr "هرزنامه"
+
+#: admin/views/settings-page.php:135
+msgid "همهٔ دسته‌ها"
+msgstr "همهٔ دسته‌ها"
+
+#: admin/views/settings-page.php:230
+msgid "همهٔ دیدگاه‌ها"
+msgstr "همهٔ دیدگاه‌ها"
+
+#: admin/views/settings-page.php:268
+msgid "همهٔ لینک‌ها"
+msgstr "همهٔ لینک‌ها"
+
+#: admin/views/settings-page.php:213
+msgid "همهٔ نقش‌ها"
+msgstr "همهٔ نقش‌ها"
+
+#: admin/views/settings-page.php:144
+msgid "همهٔ نویسندگان"
+msgstr "همهٔ نویسندگان"
+
+#: admin/views/settings-page.php:155
+#: admin/views/settings-page.php:178
+msgid "همهٔ وضعیت‌ها"
+msgstr "همهٔ وضعیت‌ها"
+
+#: admin/views/settings-page.php:294
+msgid "وردپرس"
+msgstr "وردپرس"
+
+#: admin/views/settings-page.php:153
+#: admin/views/settings-page.php:176
+#: admin/views/settings-page.php:226
+msgid "وضعیت"
+msgstr "وضعیت"
+
+#: admin/views/settings-page.php:87
+msgid "پس از تغییر این تنظیم، آن را ذخیره کنید تا در دانلودهای بعدی اعمال شود."
+msgstr "پس از تغییر این تنظیم، آن را ذخیره کنید تا در دانلودهای بعدی اعمال شود."
+
+#: includes/exporters/class-xlsx-exporter.php:56
+msgid "پوشهٔ موقت قابل نوشتن برای XLSX یافت نشد."
+msgstr "پوشهٔ موقت قابل نوشتن برای XLSX یافت نشد."
+
+#: admin/views/settings-page.php:126
+#: admin/views/settings-page.php:202
+msgid "پیش‌فرض: نوشته"
+msgstr "پیش‌فرض: نوشته"
+
+#: admin/views/analysis-dashboard.php:31
+#: admin/views/analysis-dashboard.php:47
+msgid "پیش‌نمایش تحلیل"
+msgstr "پیش‌نمایش تحلیل"
+
+#: includes/class-admin-settings.php:183
+msgid "پیش‌نمایش تحلیل منقضی شده یا یافت نشد. لطفاً دوباره «پیش‌نمایش تحلیل» را بزنید."
+msgstr "پیش‌نمایش تحلیل منقضی شده یا یافت نشد. لطفاً دوباره «پیش‌نمایش تحلیل» را بزنید."
+
+#: includes/class-admin-settings.php:21
+#: includes/exporters/class-exporter-helper.php:21
+msgid "کاربران"
+msgstr "کاربران"
+
+#: admin/views/settings-page.php:84
+msgid "کاما (,)"
+msgstr "کاما (,)"
+
+#, php-format
+#: includes/class-export-handler.php:290
+msgid "کدگذاری JSON تحلیل ناموفق بود: %s"
+msgstr "کدگذاری JSON تحلیل ناموفق بود: %s"
+
+#, php-format
+#: includes/exporters/class-json-exporter.php:63
+msgid "کدگذاری JSON ناموفق بود: %s"
+msgstr "کدگذاری JSON ناموفق بود: %s"
+
+#: admin/views/analysis-dashboard.php:65
+msgid "کل برگه‌ها"
+msgstr "کل برگه‌ها"
+
+#: admin/views/analysis-dashboard.php:67
+msgid "کل دیدگاه‌ها"
+msgstr "کل دیدگاه‌ها"
+
+#: admin/views/analysis-dashboard.php:64
+msgid "کل نوشته‌ها"
+msgstr "کل نوشته‌ها"
+
+#: admin/views/analysis-dashboard.php:66
+msgid "کل کاربران"
+msgstr "کل کاربران"
+
+#: includes/exporters/class-xlsx-exporter.php:111
+msgid "کلید"
+msgstr "کلید"
+
+#: admin/views/settings-page.php:197
+msgid "کلیدها را با کاما جدا کنید؛ مثلاً: _thumbnail_id,custom_key"
+msgstr "کلیدها را با کاما جدا کنید؛ مثلاً: _thumbnail_id,custom_key"
+
+#: admin/views/settings-page.php:195
+msgid "کلیدهای متا (اجباری)"
+msgstr "کلیدهای متا (اجباری)"
+
+#: includes/exporters/class-pdf-exporter.php:77
+msgid "گزارش استخراج داده‌های سایت"
+msgstr "گزارش استخراج داده‌های سایت"

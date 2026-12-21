@@ -15,10 +15,11 @@ class WP_PE_Plugin {
 	 */
 	private static ?WP_PE_Plugin $instance = null;
 
+	private WP_PE_Extract_Manager $extract_manager;
+	private WP_PE_Export_Handler $export_handler;
+
 	/**
 	 * Get singleton instance.
-	 *
-	 * @return WP_PE_Plugin
 	 */
 	public static function instance(): WP_PE_Plugin {
 		if ( null === self::$instance ) {
@@ -27,29 +28,56 @@ class WP_PE_Plugin {
 		return self::$instance;
 	}
 
-	/**
-	 * Constructor.
-	 */
 	private function __construct() {
 		$this->load_dependencies();
+		$this->extract_manager = new WP_PE_Extract_Manager();
+		$this->export_handler  = new WP_PE_Export_Handler( $this->extract_manager );
 		$this->init_hooks();
 	}
 
 	/**
-	 * Load dependencies.
+	 * Load dependencies and discover extractor/exporter classes.
 	 */
 	private function load_dependencies(): void {
+		require_once WP_PE_PATH . 'includes/extractors/interface-extractor.php';
+
+		$extractor_files = glob( WP_PE_PATH . 'includes/extractors/class-*.php' );
+		if ( is_array( $extractor_files ) ) {
+			sort( $extractor_files );
+			foreach ( $extractor_files as $extractor_file ) {
+				require_once $extractor_file;
+			}
+		}
+		require_once WP_PE_PATH . 'includes/class-extract-manager.php';
+
+		require_once WP_PE_PATH . 'includes/exporters/interface-exporter.php';
+		$exporter_files = glob( WP_PE_PATH . 'includes/exporters/class-*.php' );
+		if ( is_array( $exporter_files ) ) {
+			sort( $exporter_files );
+			foreach ( $exporter_files as $exporter_file ) {
+				require_once $exporter_file;
+			}
+		}
+
+		require_once WP_PE_PATH . 'includes/class-analyzer.php';
+		require_once WP_PE_PATH . 'includes/class-export-handler.php';
 		require_once WP_PE_PATH . 'includes/class-admin-settings.php';
 	}
 
-	/**
-	 * Init hooks.
-	 */
 	private function init_hooks(): void {
 		add_action( 'admin_menu', array( $this, 'add_admin_menu' ) );
 		add_action( 'admin_init', array( 'WP_PE_Admin_Settings', 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( 'WP_PE_Admin_Settings', 'enqueue_assets' ) );
+		add_action( 'admin_post_wp_pe_export', array( $this->export_handler, 'handle_admin_export' ) );
 		add_filter( 'admin_body_class', array( 'WP_PE_Admin_Settings', 'add_body_class' ) );
+	}
+
+	public function get_extract_manager(): WP_PE_Extract_Manager {
+		return $this->extract_manager;
+	}
+
+	public function get_export_handler(): WP_PE_Export_Handler {
+		return $this->export_handler;
 	}
 
 	/**
