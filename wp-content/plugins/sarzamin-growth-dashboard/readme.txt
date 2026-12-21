@@ -36,7 +36,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 چون داده داخل کد PHP هاردکد شده بود و افزونه عمداً فقط‌خواندنی/بدون شبکه طراحی شده بود؛ آپدیت یعنی ویرایش کد و نصب دوباره. در 1.1.0 داده از کد جدا شده و تنظیمات + کانال آپدیت اضافه شده است.
 
 = کلیدهای API کجا می‌روند؟ =
-فقط در GitHub Actions Secrets همین مخزن (GOOGLE_SERVICE_ACCOUNT_JSON ،GSC_SITE_URL ،GA4_PROPERTY_ID ،BING_SITE_URL ،BING_API_KEY). افزونه هیچ‌کدام را نمی‌خواهد و ذخیره نمی‌کند.
+فقط در GitHub Actions Secrets همین مخزن (برای گوگل: GOOGLE_SERVICE_ACCOUNT_JSON یا هر سه GOOGLE_OAUTH_CLIENT_ID/CLIENT_SECRET/REFRESH_TOKEN، به‌علاوهٔ GSC_SITE_URL ،GA4_PROPERTY_ID ،BING_SITE_URL ،BING_API_KEY). افزونه هیچ‌کدام را نمی‌خواهد و ذخیره نمی‌کند.
 
 = اگر دکمهٔ دریافت خطا داد چه؟ =
 دادهٔ قبلی حفظ می‌شود. علت‌های معمول: ورک‌فلو هنوز اجرا نشده/ناموفق بوده (ریلیز growth-data-latest وجود ندارد)، یا هاست به api.github.com دسترسی ندارد که در این صورت فایل snapshot.json را دستی از ریلیز دانلود و ایمپورت کنید.

@@ -93,6 +93,77 @@ class CollectTests(unittest.TestCase):
             with self.assertRaises(collect.ConfigError):
                 collect.normalize_ga4_property_id(bad)
 
+    def test_oauth_trio_is_alternative_google_auth(self):
+        oauth_env = {
+            'GOOGLE_OAUTH_CLIENT_ID': 'dummy.apps.googleusercontent.com',
+            'GOOGLE_OAUTH_CLIENT_SECRET': 'DUMMY_SECRET_VALUE',
+            'GOOGLE_OAUTH_REFRESH_TOKEN': 'DUMMY_REFRESH_VALUE',
+        }
+        info = collect.parse_oauth_client_info(oauth_env)
+        self.assertEqual(info['type'], 'authorized_user')
+        self.assertEqual(info['client_id'], oauth_env['GOOGLE_OAUTH_CLIENT_ID'])
+        self.assertEqual(collect.google_auth_missing(oauth_env), [])
+        self.assertEqual(
+            collect.google_auth_missing({'GOOGLE_SERVICE_ACCOUNT_JSON': '{}'}), []
+        )
+        partial = {'GOOGLE_OAUTH_CLIENT_ID': oauth_env['GOOGLE_OAUTH_CLIENT_ID']}
+        missing = collect.google_auth_missing(partial)
+        self.assertIn('GOOGLE_SERVICE_ACCOUNT_JSON', missing)
+        self.assertIn('GOOGLE_OAUTH_CLIENT_SECRET', missing)
+        self.assertIn('GOOGLE_OAUTH_REFRESH_TOKEN', missing)
+        with self.assertRaises(collect.ConfigError) as ctx:
+            collect.parse_oauth_client_info(partial)
+        self.assertNotIn('DUMMY_SECRET_VALUE', str(ctx.exception))
+
+    def test_oauth_auth_runs_google_sources_without_service_account(self):
+        class FakeGSC:
+            def searchanalytics(self):
+                return self
+
+            def query(self, siteUrl, body):
+                return _FakeExec(lambda retries: {'rows': []})
+
+        class FakeGA4:
+            def properties(self):
+                return self
+
+            def runReport(self, property, body):
+                return _FakeExec(lambda retries: {'rows': [], 'rowCount': 0})
+
+        def factory(name, version, creds):
+            return FakeGSC() if name == 'searchconsole' else FakeGA4()
+
+        def oauth_creds(env):
+            self.assertEqual(env.get('GOOGLE_SERVICE_ACCOUNT_JSON', ''), '')
+            self.assertTrue(env.get('GOOGLE_OAUTH_REFRESH_TOKEN'))
+            return object()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'reports'
+            env = {
+                'GOOGLE_OAUTH_CLIENT_ID': 'dummy.apps.googleusercontent.com',
+                'GOOGLE_OAUTH_CLIENT_SECRET': 'DUMMY_SECRET_VALUE',
+                'GOOGLE_OAUTH_REFRESH_TOKEN': 'DUMMY_REFRESH_VALUE',
+                'GSC_SITE_URL': 'sc-domain:sarzaminaryan.ir',
+                'GA4_PROPERTY_ID': '123456',
+            }
+            with redirect_stdout(io.StringIO()):
+                rc = collect.run(
+                    env=env,
+                    out_dir=out,
+                    creds_factory=oauth_creds,
+                    service_factory=factory,
+                )
+            self.assertEqual(rc, 0)
+            summary = json.loads((out / 'summary.json').read_text(encoding='utf-8'))
+            by_name = {s['name']: s['status'] for s in summary['sources']}
+            self.assertEqual(by_name['GSC'], 'ok')
+            self.assertEqual(by_name['GA4'], 'ok')
+            self.assertFalse(
+                summary['secrets_present']['GOOGLE_SERVICE_ACCOUNT_JSON']
+            )
+            self.assertTrue(summary['secrets_present']['GOOGLE_OAUTH_REFRESH_TOKEN'])
+
     def test_all_secrets_missing_writes_summary_and_exits_1(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / 'reports'

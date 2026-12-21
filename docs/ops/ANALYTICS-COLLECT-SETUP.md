@@ -11,6 +11,7 @@
 | نام Secret | منبع | مثال / توضیح |
 |---|---|---|
 | `GOOGLE_SERVICE_ACCOUNT_JSON` | GSC و GA4 | کل محتوای فایل JSON کلید سرویس‌اکانت گوگل (**توصیه:** یک‌خطی/minified یا کدگذاری‌شده با `base64` تا ماسک‌کنندهٔ لاگ گیت‌هاب روی خطوط جداگانه مثل `{` یا `}` دچار مشکل نشود). اسکریپت هر دو قالب JSON خام و `base64` را می‌پذیرد. |
+| `GOOGLE_OAUTH_CLIENT_ID` + `GOOGLE_OAUTH_CLIENT_SECRET` + `GOOGLE_OAUTH_REFRESH_TOKEN` | GSC و GA4 (جایگزین) | اگر این سه Secret از قبل در مخزن دیگری (مثلاً `site-reporting`) تنظیم شده‌اند، عین مقادیرشان باید در **همین مخزن** هم ثبت شوند؛ اسکریپت اگر JSON سرویس‌اکانت خالی باشد ولی هر سه OAuth کامل باشند، از همان‌ها استفاده می‌کند. اگر هر دو روش کامل باشند، Service Account اولویت دارد. |
 | `GSC_SITE_URL` | GSC | نشانی پراپرتی در Search Console؛ مثلاً `sc-domain:sarzaminaryan.ir` یا `https://sarzaminaryan.ir/`. |
 | `GA4_PROPERTY_ID` | GA4 | شناسهٔ عددی پراپرتی GA4 (مثلاً `123456789`؛ پیشوند `properties/` هم در صورت وجود خودکار حذف می‌شود). |
 | `BING_SITE_URL` | Bing | نشانی تأییدشده در Bing Webmaster Tools؛ مثلاً `https://sarzaminaryan.ir/`. |
@@ -21,6 +22,7 @@
 - **Google Cloud:** فعال‌بودن `Google Search Console API` و `Google Analytics Data API` در پروژه؛ نیازی به نقش IAM در سطح کل پروژه نیست.
 - **Search Console:** افزودن `client_email` سرویس‌اکانت به بخش Users and permissions با نقش **Restricted** یا **Full** (بسته به نیاز، فقط خواندنی استفاده می‌شود).
 - **GA4:** افزودن `client_email` به Property Access Management با نقش **Viewer**.
+- **روش OAuth جایگزین:** حساب کاربری‌ای که Refresh Token از آن ساخته شده باید خودش روی همان دو Property دسترسی داشته باشد (معمولاً مالک است). Refresh Token یک اعتبار حساب کاربر است، نه کلید محدودِ یک پروژه؛ فقط وقتی از آن استفاده کنید که از قبل ساخته و تست شده باشد و مقدارش را هرگز در چت یا مخزن نگذارید.
 - **تبدیل امن به base64 (در دستگاه خودتان، هرگز داخل مخزن ذخیره نکنید):**
   ```bash
   base64 -w 0 service-account.json

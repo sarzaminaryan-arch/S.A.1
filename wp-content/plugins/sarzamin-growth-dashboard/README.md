@@ -62,11 +62,12 @@ ZIP نسخهٔ تازه (ریلیز `growth-dashboard-v1.1.0` یا build دست�
 
 ## ۴) کلیدهای API کجایند؟ (این را اشتباه نگیرید)
 
-کلیدها **در وردپرس و در افزونه نیستند و نباید باشند**. فقط این پنج Secret در گیت‌هاب لازم است (همان نام‌هایی که در `scripts/collect.py` خوانده می‌شوند):
+کلیدها **در وردپرس و در افزونه نیستند و نباید باشند**. فقط این Secretها در گیت‌هاب لازم است (همان نام‌هایی که در `scripts/collect.py` خوانده می‌شوند). برای گوگل یکی از دو روش کافی است: JSON سرویس‌اکانت، یا هر سه Secret مربوط به OAuth اگر از قبل در مخزن `site-reporting` تنظیم شده‌اند:
 
 | Secret | چیست |
 |---|---|
-| `GOOGLE_SERVICE_ACCOUNT_JSON` | کل JSON سرویس‌اکانت گوگل (خام یا base64) |
+| `GOOGLE_SERVICE_ACCOUNT_JSON` | کل JSON سرویس‌اکانت گوگل (خام یا base64) — روش پیشنهادی |
+| `GOOGLE_OAUTH_CLIENT_ID` / `GOOGLE_OAUTH_CLIENT_SECRET` / `GOOGLE_OAUTH_REFRESH_TOKEN` | جایگزین روش بالا: هر سه با هم، برای وقتی این اعتبارها از قبل در `site-reporting` ساخته و تست شده‌اند |
 | `GSC_SITE_URL` | مثلاً `sc-domain:sarzaminaryan.ir` یا `https://sarzaminaryan.ir/` |
 | `GA4_PROPERTY_ID` | شناسهٔ عددی property (نه `G-XXXX`) |
 | `BING_SITE_URL` | نشانی تأییدشده در Bing Webmaster |
@@ -78,6 +79,7 @@ ZIP نسخهٔ تازه (ریلیز `growth-dashboard-v1.1.0` یا build دست�
 - Search Console: ایمیل سرویس‌اکانت (`client_email`) به‌عنوان کاربر همان property (Restricted کافی است).
 - GA4: همان ایمیل با نقش **Viewer** روی همان property.
 - GA4 `OK(0)` قبلی نشانهٔ همین نقطه است: یا property اشتباه بوده یا دسترسی ایمیل روی آن نبوده.
+- اگر از روش OAuth استفاده می‌کنید، حساب کاربریِ صاحب Refresh Token باید خودش مالک/دارای دسترسی همان دو property باشد و نیازی به افزودن `client_email` نیست.
 
 ## ۵) راهکارها چطور ساخته می‌شوند؟
 
