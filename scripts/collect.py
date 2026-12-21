@@ -295,6 +295,33 @@ def collect_ga4(
         rows,
     )
     print(f'GA4: saved {len(rows)} rows')
+
+    # گزارش hostname جداگانه (بدون بُعد تاریخ) برای تأیید انتساب property:
+    # بدون آن معلوم نیست داده مال همین دامنه است یا property اشتباه.
+    # شکست این گزارش فرعی، گزارش اصلی landing page را خراب نمی‌کند.
+    try:
+        hostname_response = api.properties().runReport(
+            property=f'properties/{property_id}',
+            body={
+                'dateRanges': [{'startDate': start_date, 'endDate': end_date}],
+                'dimensions': [{'name': 'hostName'}],
+                'metrics': [{'name': 'totalUsers'}, {'name': 'sessions'}],
+                'limit': '100',
+            },
+        ).execute(num_retries=GOOGLE_NUM_RETRIES)
+        hostname_rows: list[list[Any]] = []
+        for item in hostname_response.get('rows', []) or []:
+            dimensions = [v.get('value', '') for v in item.get('dimensionValues', [])]
+            metrics = [v.get('value', '') for v in item.get('metricValues', [])]
+            hostname_rows.append(dimensions + metrics)
+        write_csv(
+            out_dir / 'ga4-hostnames.csv',
+            ['hostname', 'total_users', 'sessions'],
+            hostname_rows,
+        )
+        print(f'GA4 hostnames: saved {len(hostname_rows)} rows')
+    except Exception as exc:  # فقط نوع/کد وضعیت امن؛ بدنهٔ خطا هرگز چاپ نمی‌شود
+        print(f'GA4 hostnames: FAILED ({safe_error_detail(exc)})')
     return SourceResult(
         name='GA4',
         status='ok',

@@ -44,3 +44,30 @@
 1. در گیت‌هاب به **Actions → Collect search and analytics reports → Run workflow** بروید.
 2. اگر هنوز فقط یک یا دو منبع را تنظیم کرده‌اید، `strict` را روی `false` بگذارید.
 3. پس از پایان اجرا، جدول **Analytics & Search Collection Summary** را در همان صفحه بخوانید (وضعیت هر منبع و صرفاً «Yes/No» برای وجود هر Secret) و Artifact را بررسی کنید.
+
+---
+
+## ۴. اسنپ‌شات داشبورد گزارش رشد (افزونهٔ وردپرس) — ۲۰۲۶-۱۲-۲۱
+
+ورک‌فلوی `collect.yml` پس از اجرای `scripts/collect.py` یک قدم تازه دارد:
+
+1. `snapshot.json` قبلی (در صورت وجود) از ریلیز `growth-data-latest` دانلود می‌شود (`reports/previous/`).
+2. `tools/seo-analytics/snapshot_from_reports.py` خروجی خام را به اسنپ‌شات تجمیعی اسکیمای ۱ تبدیل می‌کند: KPIهای GSC، صفحات برتر، جمع GA4 + hostname (برای تأیید انتساب)، تجمیع‌های عددی بینگ، ترکیب sitemap از ممیزی عمومی، و `recommendations` قاعده‌مند با شاهد عددی. عبارت‌های جست‌وجوی کاربران و هر secret وارد snapshot نمی‌شوند؛ اعتبارسنجی نشت در تبدیل‌گر و در قدم جداگانهٔ ورک‌فلو هر دو اجرا می‌شوند.
+3. `reports/snapshot.json` و `reports/report-fa.md` در ریلیز `growth-data-latest` منتشر می‌شوند (دارایی `--clobber`) و گزارش فارسی به Step Summary می‌رود.
+4. در وردپرس، افزونهٔ «Sarzamin Aryan Growth Report» نسخهٔ ۱٫۱٫۰+ از مسیر **تنظیمات ← گزارش رشد آریان ← دریافت آخرین داده از گیت‌هاب** همان دارایی را می‌گیرد و اعتبارسنجی می‌کند. راهنمای مالک: `wp-content/plugins/sarzamin-growth-dashboard/README.md`.
+
+نکته‌ها:
+
+- مجوز ورک‌فلو `contents: write` فقط برای ساخت/به‌روزرسانی همین ریلیز داده است؛ کد یا شاخه‌ای تغییر نمی‌کند.
+- اگر هیچ منبعی `ok` برنگرداند، تبدیل‌گر snapshot تشخیصی می‌نویسد ولی با کد خروج ۲ متوقف می‌شود و انتشار انجام نمی‌شود؛ Artifact خام (`reports/`) طبق روال همیشه آپلود می‌شود.
+- پوشش فعلی عمدیِ ناقص: بُعد دستگاه/کشور در `collect.py` نیست، پس بخش مخاطب داشبورد در snapshot تازه خالی می‌ماند؛ جمع GA4 از ردیف‌های breakdown است نه کاربر یکتای دقیق.
+- گزارش hostname در `collect_ga4` با فایل `ga4-hostnames.csv` اضافه شد (شکستش گزارش اصلی را خراب نمی‌کند) تا انتساب `GA4_PROPERTY_ID` با hostname واقعی دامنه سنجیده شود.
+
+اجرای محلی بدون شبکه (فیکسچر):
+
+```bash
+python3 tools/seo-analytics/snapshot_from_reports.py \
+  --reports reports --out reports/snapshot.json \
+  --report-fa reports/report-fa.md --skip-public
+python3 tools/seo-analytics/tests/test_snapshot_from_reports.py
+```

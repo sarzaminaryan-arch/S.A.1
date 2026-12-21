@@ -275,6 +275,12 @@ class CollectTests(unittest.TestCase):
                 return self
 
             def runReport(self, property, body):
+                if body.get('dimensions') == [{'name': 'hostName'}]:
+                    return _FakeExec(lambda retries: {
+                        'rows': [{'dimensionValues': [{'value': 'sarzaminaryan.ir'}],
+                                  'metricValues': [{'value': '42'}, {'value': '50'}]}],
+                        'rowCount': 1,
+                    })
                 seen_offsets.append(body['offset'])
                 return _FakeExec(lambda retries: pages[len(seen_offsets) - 1])
 
@@ -291,6 +297,8 @@ class CollectTests(unittest.TestCase):
                 )
             self.assertEqual(res.count, 2)
             self.assertEqual(seen_offsets, ['0', '1'])
+            hostnames = (out / 'ga4-hostnames.csv').read_text(encoding='utf-8-sig')
+            self.assertIn('sarzaminaryan.ir', hostnames)
 
 
 if __name__ == '__main__':
