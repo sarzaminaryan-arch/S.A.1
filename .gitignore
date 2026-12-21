@@ -121,3 +121,8 @@ tools/content-metadata/runs/*
 # SEO analytics: mailbox evidence and business metrics stay outside the public repo.
 /tools/seo-analytics/private/
 /tools/seo-analytics/.clasp.json
+
+# WP Persian Extractor: generated dependencies and delivery artifacts stay out of Git.
+# The production vendor tree is included in the installable ZIP and rebuildable from composer.lock.
+/wp-persian-extractor/vendor/
+/deliverables/
