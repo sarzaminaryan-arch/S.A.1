@@ -1,3 +1,105 @@
+## ۲۰۲۶-۱۲-۲۱ | کاروسل‌های اینستاگرام رتبه‌بندی استان‌ها — تکمیل کامل ۳۱ از ۳۱ استان (۳۴۱ فایل) در Google Drive ✅
+
+- **پوشهٔ ریشهٔ Drive:** **`اینستاگرام`** (`1BEBsDsUD8C8I4O2vyG7qJJeot1ybvuZ_`) — **۳۱ زیرپوشه** (راستی‌آزمایی‌شده با `list_files`).
+- **مجموع نهایی تحویل‌شده:** **۳۱/۳۱ استان · ۳۴۱ فایل** (**۳۱۰** تصویر PNG `1080×1350` + **۳۱** Google Doc کپشن آمادهٔ کپی) | فیلتر املای فارسی `tools/instagram/fa_spell_filter.py`: **۳۱/۳۱ PASS** (اصلاح نهایی `همه چیز → همه‌چیز` روی ۵ کپشن نخست `01`–`05` هم در دیسک و هم درجا در Google Drive از طریق `update_file_content` انجام شد).
+- **بستهٔ ششم و پایانی (`26` تا `31`، ۶۶/۶۶ فایل):**
+  26. `26 - رنکینگ استان چهارمحال و بختیاری` (`1-A5He63MrdaJY_xS-0w_5O-XgRRUl4uh`) — Doc `1fUaoO03i3FLeeRhz3_hmkru-GmtltbghcqzxLkxbq4o`
+  27. `27 - رنکینگ استان خراسان شمالی` (`1DZfdmsQGOYnwl0I89yJlDNsMZ47wOljV`) — Doc `1emYV1Ne_IP4tWFDgBs62KCPGyeckijq4pmPyOmYfEFw`
+  28. `28 - رنکینگ استان خراسان جنوبی` (`10mFMU37ZOHS0b7f_dc2wNf96y5I-UAjW`) — Doc `1ssLh8ppW3tK_o-iLD-654VvOcCh4Hy_PTmb8M-rKDKA`
+  29. `29 - رنکینگ استان کهگیلویه و بویراحمد` (`1xArfSE1IUi5t2YVHoTVsB6Rvx2z9tiBr`) — Doc `1z8nsUxos-k6of8NgrnMOw_gxIe5p4VtX2cTkIv8UCDQ`
+  30. `30 - رنکینگ استان سمنان` (`1qia83gLAjha8aZCy6Y4ga24Z0O8Nqyv-`) — Doc `1NZ9b7hzGL2FquEkIl8cHH1V_R07mUIW7ykVWdhtC-ic`
+  31. `31 - رنکینگ استان ایلام` (`1_dd15tMAIzg7cGoe8yTgccIrIQHoNvmZ`) — Doc `1fI8tSyIVs8Nf3D8ea5IveLZWR3Vpr0AFF2sSY-Jw9bU`
+- **وضعیت پروژهٔ اینستاگرام استان‌ها:** **پایان‌یافته (۱۰۰٪)** — ۰ استان باقی‌مانده.
+- **به‌روزرسانی جزئی `03-population.png` (۳۱/۳۱ استان):** متن اسلاید جمعیت در `tools/instagram/province_ranking_cards.py` رتبه‌محور شد (`1–3`: صدر جدول، `4–10`: ۱۰ استان پرجمعیت‌ترین، `11–31`: گزارش رتبهٔ N جمعیت با لحن خبری خنثی + نشان «بیشتر از» و برچسب «جمعیت استان‌ها» و قلاب دقیق برای هر رتبه تا ۳۱ کم‌جمعیت‌ترین). تنها ۳۱ فایل `03-population.png` بازتولید، روی ۶ نمونهٔ مرزی (`01`، `04`، `10`، `11`، `29`، `31`) بازبینی بصری، و در Google Drive جایگزین شدند (`list_files` تأیید: دقیقاً ۳۱ فایل فعال جدید، `trash_file` + `upload_file`). هیچ اسلاید دیگری یا `کپشن.txt` تغییر نکرد.
+- **سری جدید تک‌تصویرهای اینفوگرافیک (Mind-Map سفید، نسخهٔ v4) شهرستان‌ها — ۶ شهرستان شاخص (`پست 1080×1350` + `استوری 1080×1920` + `Google Doc کپشن`):** ابزار `tools/instagram/county_mindmap_cards.py` با چیدمان `2×2` (۴ باکس درشت و کاملاً واضح بدون نسبت‌های مبهم مثل `جمعیت در سن کار` یا `کم‌سالمند`)، حذف بج از دایرهٔ مرکزی، انتقال عنوان بولد به پایین، پالت روشن ۴ رنگ (سبز فسفری، آبی سرمه‌ای، زرد کهربایی، قرمز نئونی) و **تم طلایی + ستارهٔ ۸پر برای `رتبه اصالت شهر` (`از ۹۷ شهر`، بدون نوشتن کلمهٔ «طلایی»)** بازطراحی شد. خروجی‌های قدیمی v2/v3 از Drive حذف و **۱۸/۱۸ فایل نهایی** (۱۲ PNG + ۶ Google Doc کپشن؛ `fa_spell_filter`: **۶/۶ PASS**) زیر `اینستاگرام / تک‌تصویر برترین‌ها و کمترین‌ها - شهرستان‌ها` (`1JDSyOQ_a2FojJs6zOjos-jAUtTcC9Z6z`) آپلود شدند:
+  1. `01 - تهران` (`1evHz28v-NAVQxEQxnRL0Oa_pmNCJpnVM`) — post `1PIiK2k8572ppZIk01bDUXUhclREUSr2-`, story `1kD1JqzVu-3NmIIqMdAz3txFJHdZ9ybbo`, doc `1GcaZ2UKEDogjrXBy8f6jIC1pW7o8P4EzSFkRK_qfw7c`
+  2. `02 - کنگان` (`1UKwYNM6LtNdsaKc08XXRTchS_jrPWVZO`) — post `1JwZjOHQcnT0k6jtucsRkbD20wipm0Gnv`, story `12h2OBuLW4qFlqbMRur4wzRp0T2JlIkUA`, doc `1hrkLYbk9t4p5t4OSGLgPNq9hbBM62ETM8_-bPLPGnhU`
+  3. `03 - ابوموسی` (`1DaOKxb-Myc9S_w8HlSj8myg74HN5AhEg`) — post `1nWlyMorDlLb5znoqwuUhiRP8VTV25ZJI`, story `1-SASi82WCpdSPalTK4WTL7TSxPFHnytI`, doc `1wNf8EdBBtaFViwUVS55EUz_9bsKMAMIVT2md7UjliBo` (`رتبه اصالت شهر #89/97` طلایی)
+  4. `04 - چابهار` (`1mJEFCy_nDrWSaojhveA8ELwCuX_AGYP3`) — post `1EjTHyvFIUU-MdtKu9acalUXEu5cmluEv`, story `1j6F1abyu6VHe8s4IczfhPESs-02QnVhI`, doc `1gVQtvoV2dItNMxGLoslqW7MVOIcy_IYVJPLHwsZZCFI` (`رتبه اصالت شهر #97/97` طلایی)
+  5. `05 - کوهرنگ` (`1QVpFVVvU5a83WMYMJBXSwjJZH2UYGIUX`) — post `1Dbt70vqYMqKdT7dP-7PCCXQJHQhpe2y0`, story `1ABiUiN_KgvFP-NVI2m2cCI4UGIKOEwJK`, doc `1TuFeHS0y7KTtTZ9ZGpN_AUsakrpcvMSJTWduNfimizo`
+  6. `06 - پاسارگاد` (`1Q7VRoM9F2HdupXAfbatn7kkh-t1J80Zs`) — post `1o4NtXo5zzJymKTmKkJZDyW-YGC47cX9_`, story `18e3IhhSay3TrhDaMcH_qWRKr_-BFDc3D`, doc `165IIQBQytZGh6eo_CgwL2Qi7ive9pCysuX2iDb9wvpY` (`رتبه اصالت شهر #1/97` طلایی)
+- **بستهٔ دوم تک‌تصویرهای شهرستان‌ها (`07` تا `26`، ۲۰ شهر جدید · ۶۰/۶۰ فایل در Drive):** از طریق `tools/instagram/county_specs_batch2.py` و `--extra county_specs_batch2 --range 7-26` تولید (`fa_spell_filter`: **۲۰/۲۰ PASS**)، روی ۶ نمونهٔ متنوع (`07 مشهد`، `08 اصفهان`، `13 شوش`، `16 ری`، `25 زابل`، `26 خرم‌آباد`) بازبینی بصری و در Google Drive زیر `1JDSyOQ_a2FojJs6zOjos-jAUtTcC9Z6z` آپلود شدند (`PROVINCE_FA` برای کل ۳۱ استان تکمیل شد؛ `elevation_m` پایین به `کم‌ارتفاع‌ترین` اصلاح شد). مجموع کل تا اکنون: **۲۶ شهرستان · ۷۸ فایل (۵۲ PNG + ۲۶ Doc)**:
+  `07 - مشهد` (`1Mw0ErzEqEfux7twqoHLFajVwrcLdjjSb`), `08 - اصفهان` (`1Ev4zjdRfepSZspzyXdt3UoCDtZo9ZaXA`), `09 - شیراز` (`1nvBa6bHa8VoPLiSp-5bCt9IEYiXVCiIb`), `10 - تبریز` (`1iLyYe0Dnz_w9ZgCfP4JpUU_ZkzXqXZgQ`), `11 - همدان` (`1UpKeaIlIgAWUIt5SKMFWd9GHvq9pDaTd`), `12 - کاشان` (`1a4TGRRxsaGd60dLrb014EclYMuZ7d7Z5`), `13 - شوش` (`18ckc9Ei5KVhjq8j9HSvJtvmTIDYgDy5E`), `14 - جیرفت` (`1Y8_h7J_MTPjscTCrBJ2-1F1ZI0BLzV4P`), `15 - دامغان` (`1aAlGdb3biLhQPOMd8mCtQVqmDerIzv8p`), `16 - ری` (`1CZO13KHWH2sjDpSSSMm9mZUjPAhfWhxt`), `17 - یزد` (`1Y_jHMBNDF51QOlnP0Q5NwFuSJZmziI6p`), `18 - کرمان` (`1Z9fp863VJTjHbN52uUwNKSfTJIVJNpsF`), `19 - اهواز` (`1Z0ZzkDSzkWHpKUL6M3qpqyfyQnPsR0Vs`), `20 - کرج` (`1kpr1RJbZ4F0arYVOVutmuHSzuzl-euKU`), `21 - قم` (`11sx9f1I70s7ERbvUrhOyoRn4j_4h1xYP`), `22 - مرودشت` (`1SGTVsMGekAaZCnSuIKYQ7Yl9zyMWLdOo`), `23 - نیشابور` (`16y8OuJ1LfzikNSyL9M44abpH2BvE4Tja`), `24 - کازرون` (`1zUz3hBWxDpPhUejCFhviVcqN9Hilw9ct`), `25 - زابل` (`1DiICrckqP3v8wMolw3q20dSDTQBxlcnK`), `26 - خرم‌آباد` (`1JIiy6A9OkJ9WC0lVxNIQe-X18iD_dhi3`).
+- **صف بعدی (۲۰ شهر بعدی: `27` تا `46`):** باقی‌ماندهٔ شهرهای دارای اصالت تاریخی + مراکز استان‌ها (`بم`، `خوی`، `ماکو`، `مراغه`، `بوشهر`، `زنجان`، `آبادان`، `اهر`، `انزلی`، `کرمانشاه`، `ارومیه`، `رشت`، `زاهدان`، `اردبیل`، ...).
+
+## ۲۰۲۶-۱۲-۲۱ | کاروسل‌های اینستاگرام رتبه‌بندی استان‌ها — ۲۵ استان نخست (`01` تا `25` از ۳۱) تحویل در Drive ✅
+
+- **نکتهٔ پوشهٔ Drive:** پوشهٔ **`اینستاگرام`** در ریشهٔ Drive (`1BEBsDsUD8C8I4O2vyG7qJJeot1ybvuZ_`).
+- **مجموع تحویل‌شده:** **۲۵/۳۱ استان · ۲۷۵ فایل** (۲۵۰ PNG + ۲۵ Google Doc کپشن آمادهٔ کپی) | فیلتر املای فارسی: **۲۵/۲۵ PASS**.
+- **بستهٔ پنجم (کامل: `21` تا `25`، ۵۵/۵۵ فایل):**
+  21. `21 - رنکینگ استان قزوین` (`1RBHqRduPtezBWsrUyZN4qDPUhJIRZV4J`) — Doc `1mM17KpaFmClFg9uyImV39dXu8ulUm__8LY193FPT-Ic`
+  22. `22 - رنکینگ استان اردبیل` (`1lpVWsNXAMTCnZjmIkEeVGAhbJHbYKorw`) — Doc `1n4vAgzAd3lBxFsGTi2pSqvwRdf4XpFdxnOZPvoEnr1I`
+  23. `23 - رنکینگ استان بوشهر` (`14lwiQ0WPF4HeVqauns-2D7Tkq3ElCyqe`) — Doc `1jLjApTXvVixZmS2ECE5XwxMKp5OaoqxYnDEGrEOvMMM`
+  24. `24 - رنکینگ استان یزد` (`1BNrHFZNz6j3WlmiCWNeO2xGehXrQkldV`) — Doc `1DRgKj3U62MayUKNFACFojX6yKF67IWXIUecYcOMD7AA`
+  25. `25 - رنکینگ استان زنجان` (`1L882xMUomC9huUthgU8KgPJssy77dIJv`) — Doc `1l1Yjq-QC7pGmxpZn1JSo4ITsyevH4oQU5bXHEbFSDZA`
+- **صف بعدی (فقط ۶ استان باقی‌مانده):** `26` چهارمحال و بختیاری، `27` خراسان شمالی، `28` خراسان جنوبی، `29` کهگیلویه و بویراحمد، `30` سمنان (و در پایان `31` ایلام).
+
+## ۲۰۲۶-۱۲-۲۱ | کاروسل‌های اینستاگرام رتبه‌بندی استان‌ها — ۲۰ استان نخست (`01` تا `20` از ۳۱) تحویل در Drive ✅
+
+- **نکتهٔ پوشهٔ Drive:** پوشهٔ **`اینستاگرام`** در ریشهٔ Drive (`1BEBsDsUD8C8I4O2vyG7qJJeot1ybvuZ_`).
+- **مجموع تحویل‌شده:** **۲۰/۳۱ استان · ۲۲۰ فایل** (۲۰۰ PNG + ۲۰ Google Doc کپشن آمادهٔ کپی) | فیلتر املای فارسی: **۲۰/۲۰ PASS**.
+- **بستهٔ چهارم (کامل: `16` تا `20`، ۵۵/۵۵ فایل):**
+  16. `16 - رنکینگ استان لرستان` (`1a4aGsxZB70JqNJoUi-arDM4swIMaRxR3`) — Doc `1N5SDbtKvlWtZgrAaDaMpEOSZ7RO9tGUxZA9rVsaBuZw`
+  17. `17 - رنکینگ استان همدان` (`1Yrhhs3BDtRDfhlgokra7IYCgR7n__7S0`) — Doc `1DtQSGo2ukqPYYdcNhxt-WKIKYxPxTiXV_l1obJ4Mglc`
+  18. `18 - رنکینگ استان کردستان` (`15ropjTqHQPhSn2CGLuVcIiQRiZAQ2PMc`) — Doc `1e3ypVXWVSJnR95xWW8y2r7d81y6mcCxHzDWcIdPSmIM`
+  19. `19 - رنکینگ استان مرکزی` (`1_a_ejH4DW80C4W3cWwA99gQkcCOMFK6i`) — Doc `19k-xdntnJhNsM2mAB_JKckT1myuZGPjkTRdcdnhBo1k`
+  20. `20 - رنکینگ استان قم` (`1OTUJUrFQ2uAF-vfK0tJWoOSXUVZ9WVYy`) — Doc `1TGzrdCmTHJNVlHji0FY-7oC-M9HNiRrNEHgkUqzBUqc`
+- **یادداشت نرخ آپلود:** سقف آپلود Merge حدود ~۴۹ فایل در یک پاسخ است؛ برای بسته‌های بعدی حواسمان باشد اگر به limit خورد پس از پیام بعدی ادامه دهیم.
+- **صف بعدی (توقف هر ۵ استان طبق دستور مالک):** `21` قزوین، `22` اردبیل، `23` بوشهر، `24` یزد، `25` زنجان.
+
+## ۲۰۲۶-۱۲-۲۱ | کاروسل‌های اینستاگرام رتبه‌بندی استان‌ها — ۱۹ کامل (`01`–`19`) + `20` قم (`5/11`، توقف نرخ آپلود)
+
+- **نکتهٔ پوشهٔ Drive:** پوشهٔ **`اینستاگرام`** در ریشهٔ Drive (`1BEBsDsUD8C8I4O2vyG7qJJeot1ybvuZ_`).
+- **تولید و فیلتر املا:** بستهٔ چهارم (`16`–`20`) همگی تولید و در `fa_spell_filter.py` **۵/۵ PASS** شدند (مجموع **۲۰/۲۰ PASS**). بررسی بصری کاورهای `16`/`20`، کارنامهٔ `18` و اسلاید `20/05-graduate_unemployment_rate.png` (تأیید دقیق رتبهٔ ۱ = کمترین بیکاری `۱۲٫۳٪`) انجام شد.
+- **بستهٔ چهارم (`16`–`20` — `49/55` آپلود‌شده در Drive):**
+  16. `16 - رنکینگ استان لرستان` (`1a4aGsxZB70JqNJoUi-arDM4swIMaRxR3`) — **۱۱/۱۱ کامل** | Doc `1N5SDbtKvlWtZgrAaDaMpEOSZ7RO9tGUxZA9rVsaBuZw`
+  17. `17 - رنکینگ استان همدان` (`1Yrhhs3BDtRDfhlgokra7IYCgR7n__7S0`) — **۱۱/۱۱ کامل** | Doc `1DtQSGo2ukqPYYdcNhxt-WKIKYxPxTiXV_l1obJ4Mglc`
+  18. `18 - رنکینگ استان کردستان` (`15ropjTqHQPhSn2CGLuVcIiQRiZAQ2PMc`) — **۱۱/۱۱ کامل** | Doc `1e3ypVXWVSJnR95xWW8y2r7d81y6mcCxHzDWcIdPSmIM`
+  19. `19 - رنکینگ استان مرکزی` (`1_a_ejH4DW80C4W3cWwA99gQkcCOMFK6i`) — **۱۱/۱۱ کامل** | Doc `19k-xdntnJhNsM2mAB_JKckT1myuZGPjkTRdcdnhBo1k`
+  20. `20 - رنکینگ استان قم` (`1OTUJUrFQ2uAF-vfK0tJWoOSXUVZ9WVYy`) — **۵/۱۱ آپلود‌شده** (`01` تا `05` کامل). **۶ فایل باقی‌مانده (در انتظار رفع سقف نرخ آپلود Merge):** `06-female_literacy_rate.png`, `07-area_km2.png`, `08-population_growth_1390_1395.png`, `09-county_count_1395.png`, `10-summary.png`, `کپشن.txt` (نام در Drive: `کپشن استان قم`).
+- **مجموع کامل‌شده در Drive تا اینجا:** **۱۹/۳۱ استان کامل + ۵ فایل قم = ۲۱۴ فایل**.
+- **گام بعدی:** در پیام بعدی کاربر، آپلود ۶ فایل باقی‌ماندهٔ `20` قم → سپس گزارش کامل `16`–`20` و توقف قبل از `21`–`25` (قزوین، اردبیل، بوشهر، یزد، زنجان).
+
+## ۲۰۲۶-۱۲-۲۱ | کاروسل‌های اینستاگرام رتبه‌بندی استان‌ها — ۱۵ استان نخست (`01` تا `15` از ۳۱) تحویل در Drive ✅
+
+- **نکتهٔ پوشهٔ Drive:** پوشهٔ **`اینستاگرام`** در ریشهٔ Drive (`1BEBsDsUD8C8I4O2vyG7qJJeot1ybvuZ_`).
+- **مجموع تحویل‌شده:** **۱۵/۳۱ استان · ۱۶۵ فایل** (۱۵۰ PNG + ۱۵ Google Doc کپشن آمادهٔ کپی). همگی از فیلتر املای فارسی `tools/instagram/fa_spell_filter.py` عبور کرده‌اند (**۱۵/۱۵ PASS**).
+- **بستهٔ سوم (جدید: `11` تا `15`، ۵۵/۵۵ فایل):**
+  11. `11 - رنکینگ استان البرز` (`1--bGauxJc_VD6WEjbpHdUM1GD05GWiDR`) — Doc `18mVeOSpoTbT89W9Sp56HKLUarc_5rRoSDp0jjVZ_VBU`
+  12. `12 - رنکینگ استان گیلان` (`1Hj_ECIGqowMWYrazzOX9g2xlCcH88h8i`) — Doc `1h9PlUxd2mEnHRTpKRiRvM9Exh28uy3DSpi5wSxGdOWw`
+  13. `13 - رنکینگ استان کرمانشاه` (`16JMb632qlLho0K8R8L5G0W-Q7q7ntdQ-`) — Doc `1cUaqWEJ1dZ_0ZPd6tP4LT9rpLyidG5GAX4WG6_RZ9Vk`
+  14. `14 - رنکینگ استان گلستان` (`1WM01NbEmm2VNxuqzJ5F1aZyTP4CUYJ9s`) — Doc `1C-tAQl_Ocbq2nYffZgLTbTo8b_WcvVEjFuuUxVVlbI4`
+  15. `15 - رنکینگ استان هرمزگان` (`15H5030waPdCBfc5eVHWU732BgJCxlnam`) — Doc `1aEG-wbhK8edX0TJelvZ3a-cotkfsN_n4sfzlxqjaYGE`
+- **بسته‌های قبلی:** `01`–`05` (تهران تا خوزستان) و `06`–`10` (آذربایجان شرقی تا سیستان و بلوچستان).
+- **صف بعدی (توقف هر ۵ استان طبق دستور مالک):** `16` لرستان، `17` همدان، `18` کردستان، `19` مرکزی، `20` قم.
+
+## ۲۰۲۶-۱۲-۲۱ | کاروسل‌های اینستاگرام رتبه‌بندی استان‌ها — ۱۰ استان نخست (`01` تا `10` از ۳۱) + فیلتر املای فارسی تحویل در Drive ✅
+
+- **نکتهٔ پوشهٔ Drive:** پوشهٔ **`اینستاگرام`** در ریشهٔ Drive (`1BEBsDsUD8C8I4O2vyG7qJJeot1ybvuZ_`).
+- **موتور و فیلتر املا:** `tools/instagram/province_ranking_cards.py` + فیلتر خودکار جدید `tools/instagram/fa_spell_filter.py` (بررسی حروف عربی ممنوع، ZWNJ، واژه‌نامه غلط‌های رایج، فعل مجهول vs صفتی، اعداد لاتین سرگردان، تکرار کلمه، علائم نگارشی و منع منابع خارجی §2.0 در `RULES.md`). ۳ اصلاح دقیق روی قالب‌ها اعمال شد (`روبه‌رشد` × ۲، `متر مربع`، `دورهٔ پنج‌ساله`، `همه‌چیز`)؛ **۰ خطای قالب و ۱۰/۱۰ PASS کپشن‌ها**.
+- **تحویل‌های جدید (بستهٔ دوم: `06` تا `10`، ۵۵/۵۵ فایل):**
+  6. `06 - رنکینگ استان آذربایجان شرقی` (`1HavtXB5q_Uw3cOyD47QH5aE7zU6Z3p-N`) — Doc `16RPri3GxnvB_kDt9yIgmMziRo7xJ9qhZvu0GoaUz4x4`
+  7. `07 - رنکینگ استان مازندران` (`1GFnWf-m6KqZ7EdPgqMaaZHMR1RAl8BLO`) — Doc `1GGW7Au_OfhYIcUGfsyTWxGhq0k-O8s8tJY4ahgNSWcY`
+  8. `08 - رنکینگ استان آذربایجان غربی` (`1zT-oeF99BCTU06CBwGTw72HqaJgwNMPh`) — Doc `1Q1EGIm1i_QQO3b9FPZaFUgZ0dkGFrX5gCgza0P2YpL4`
+  9. `09 - رنکینگ استان کرمان` (`1WvtUxpJEc9uIykYsRfeDqSx6agHYk78y`) — Doc `1fRcYAbpfSU3NVeZyB6W-F-MlPO4TdevAI7Cpoqh6eIU`
+  10. `10 - رنکینگ استان سیستان و بلوچستان` (`1yohUSweEXLf760l8bxIATLUmWY7cjlua`) — Doc `1mnr158Zg_xPFB3eJtVpML3B1G7QT-P1tCsn-1-lKPoM`
+- **بستهٔ اول قبلی (`01` تا `05`، ۵۵/۵۵ فایل):** تهران، خراسان رضوی، اصفهان، فارس، خوزستان (مجموعاً **۱۰/۳۱ استان · ۱۱۰ فایل**).
+- **صف بعدی (توقف هر ۵ استان طبق دستور مالک):** `11` البرز، `12` گیلان، `13` کرمانشاه، `14` گلستان، `15` هرمزگان.
+
+## ۲۰۲۶-۱۲-۲۱ | کاروسل‌های اینستاگرام رتبه‌بندی استان‌ها — ۵ استان نخست (۵۰ اسلاید + ۵ کپشن Google Doc) تحویل در Google Drive ✅
+
+- **درخواست مالک:** ساخت مجموعهٔ ۱۰اسلایدی اینستاگرام + تیتر + کپشن آمادهٔ کپی (فقط کپشن) برای تمامی ۳۱ استان بر پایهٔ داده‌های `رتبه‌بندی شهرهای ایران`، مرتب‌شده به ترتیب نزولی جمعیت از تهران.
+- **نکتهٔ پوشهٔ Drive:** در حساب متصل هیچ پوشه‌ای به نام `اینستاگرام` یا `Instagram` وجود نداشت؛ بنابراین پوشهٔ **`اینستاگرام`** در ریشهٔ Drive ساخته شد (`1BEBsDsUD8C8I4O2vyG7qJJeot1ybvuZ_`).
+- **موتور تولید مجددپذیر:** `tools/instagram/province_ranking_cards.py` (مبتنی بر `irangeo/data/out/*_province.json`، `irangeo/registry/masters.json`، `wp-content/themes/sarzaminaryan-child/data/rankings-map.php`، `logo-dark-600.webp` و `Vazirmatn-Variable.woff2` تبدیل‌شده به ۶ وزن استاتیک در `/tmp/vazirmatn_static`؛ رعایت `RULES.md` §2.0: فقط `منبع: sarzaminaryan.ir`). خروجی‌های PNG داخل `tools/instagram/output/provinces/` (gitignored).
+- **تحویل در Drive (۵/۳۱ استان، ۵۵/۵۵ فایل):**
+  1. `01 - رنکینگ استان تهران` (`1okHAzhmDZXCPwHwQL71oCz4IBgiKiSSF`) — ۱۰ PNG + Doc `کپشن استان تهران` (`1m-zQE1ouU0ocmEsGOo0mvUuZAtaw3WAbVwhvy1NoZA4`؛ متن فارسی UTF-8 با `export_file` تأیید شد).
+  2. `02 - رنکینگ استان خراسان رضوی` (`1_bYqQHAUBVvQq_mI_ojYoTS5fiaq_HN0`) — ۱۰ PNG + Doc `کپشن استان خراسان رضوی` (`1neIpzsP98uCeVZ4jo65anMYMVfRlzmAQx8BLS411Wdc`).
+  3. `03 - رنکینگ استان اصفهان` (`18wu2HUv3A3g_F6ija-R4wPk9WHyEGXIL`) — ۱۰ PNG + Doc `کپشن استان اصفهان` (`1E4A9x4fiWJRTF24-iReXLKKOR5UeYZ0trOZIuBF71oc`).
+  4. `04 - رنکینگ استان فارس` (`1MArsbRZVYohRoNWEAWisWA5Bbd8MJC8_`) — ۱۰ PNG + Doc `کپشن استان فارس` (`1j7_SQF7aRce8nhCq99AGNUq7msbjyoXL9K0JdZ-gQ94`).
+  5. `05 - رنکینگ استان خوزستان` (`1ZGd6q_kzkQMai-cfdLda2bldgZ5WT_JH`) — ۱۰ PNG + Doc `کپشن استان خوزستان` (`1ChPWe8bGxwu_xQ3bgSg9tGiWAZtSoO6l8uOzVi0S6dc`).
+- **اتصال معیوب:** `google_docs` خطای `auth_error` داد؛ تبدیل و آپلود کپشن‌ها با `google_drive:upload_file` (`target_mime_type: application/vnd.google-apps.document`) بی‌خطا انجام شد و با `google_drive:export_file` راستی‌آزمایی شد.
+- **صف بعدی:** تولید و آپلود ۲۶ استان باقی‌مانده (`06` آذربایجان شرقی تا `31` ایلام) با همان دستور `python3 tools/instagram/province_ranking_cards.py`.
+
 ## ۲۰۲۶-۱۲-۲۰ | نسخهٔ 2.50.30 و دلتا تحویل شد؛ مالک نصب زنده را گزارش کرده (پروب مستقل باز)
 
 - درخواست: بازطراحی مینیمال هیروهای اصلی به‌جز رتبه‌بندی؛ حدود ۷۰٪ سفید، خاکستری روشن، کهربایی و سرمه‌ای.
