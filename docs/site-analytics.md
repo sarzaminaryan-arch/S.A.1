@@ -38,3 +38,12 @@ property نیست؛ موارد نامطمئن یا مربوط به سایت دی
 تازگی داده و property/hostname را کنترل کنید. نصب/OAuth یا جمع‌آوری تازه را از سر نگیرید
 مگر در محدودهٔ دستور جدید. پیشنهادها با شاهد و تاریخ ثبت شوند؛ تغییر سایت نیازمند
 تأیید موردی جداگانه است. اطلاعات حساب، ایمیل و دادهٔ خام هرگز وارد Git عمومی نشود.
+
+## به‌روزرسانی ۲۰۲۶-۱۲-۲۱ — مسیر API و افزونهٔ گزارش رشد
+
+به دستور مالک، مسیر جمع‌آوری API از حالت «متوقف» کتابی بیرون آمد و در خود مخزن قابل‌اجرا شد:
+
+- `scripts/collect.py` از قبل در مخزن بود؛ حالا گزارش hostname از GA4 (`ga4-hostnames.csv`) هم دارد تا انتساب property با دامنه سنجیده شود.
+- ورک‌فلوی موجود `.github/workflows/collect.yml` پس از collect، اسنپ‌شات تجمیعی را با `tools/seo-analytics/snapshot_from_reports.py` می‌سازد (بدون عبارت جست‌وجو و بدون secret) و در ریلیز `growth-data-latest` منتشر می‌کند.
+- افزونهٔ `Sarzamin Aryan Growth Report` که فقط به‌صورت ZIP در Drive بود، با نسخهٔ ۱٫۱٫۰ وارد `wp-content/plugins/sarzamin-growth-dashboard/` شد: داده از `data/snapshot.json`، صفحهٔ تنظیمات واقعی، دریافت از گیت‌هاب و ایمپورت دستی. روی سایت زنده تا نصب مالک چیزی اجرا نشده است.
+- Secretها در این نشست از داخل چت داده نشدند و در مخزن نیستند؛ نام‌های موردنیاز همان پنج نام استاندارد (`GOOGLE_SERVICE_ACCOUNT_JSON`، `GSC_SITE_URL`، `GA4_PROPERTY_ID`، `BING_SITE_URL`، `BING_API_KEY`) هستند که در راهنمای افزونه و `docs/ops/ANALYTICS-COLLECT-SETUP.md` §۴ آمده‌اند. اجرای زندهٔ نخست و تأیید hostname با مالک است.

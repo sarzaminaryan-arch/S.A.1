@@ -12,7 +12,9 @@ on:
     - cron: '30 4 * * 1'
 
 permissions:
-  contents: read
+  # فقط برای ساخت/به‌روزرسانی Release دادهٔ growth-data-latest در همین مخزن؛
+  # هیچ commitای روی شاخه‌ها انجام نمی‌شود.
+  contents: write
 
 concurrency:
   group: collect-reports
@@ -38,6 +40,9 @@ jobs:
       - name: Collect reports
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
           GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
           GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
           BING_API_KEY: ${{ secrets.BING_API_KEY }}
@@ -54,6 +59,70 @@ jobs:
           else
             echo "No reports/summary.md generated; inspect the Collect reports step output." >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      - name: Download previous snapshot (for page-delta analysis)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          mkdir -p reports/previous
+          gh release download growth-data-latest \
+            --repo "$GITHUB_REPOSITORY" --pattern snapshot.json \
+            --dir reports/previous --clobber || true
+
+      - name: Build growth snapshot for dashboard plugin
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/seo-analytics/snapshot_from_reports.py \
+            --reports reports \
+            --out reports/snapshot.json \
+            --report-fa reports/report-fa.md \
+            --previous reports/previous/snapshot.json \
+            --name-map content-catalog/data/master-catalog.json
+          cat reports/report-fa.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Validate snapshot before publishing
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          path = 'reports/snapshot.json'
+          text = open(path, encoding='utf-8').read()
+          data = json.loads(text)
+          assert data.get('schema') == 1, 'schema must be 1'
+          assert data.get('domain') == 'sarzaminaryan.ir', 'domain mismatch'
+          lowered = text.lower()
+          for marker in ('begin private key', 'client_email', 'apikey=', 'private_key'):
+              assert marker not in lowered, f'secret-shaped content: {marker}'
+          recs = data.get('recommendations') or []
+          pages = data.get('pages') or []
+          assert pages or recs, 'snapshot has neither pages nor recommendations'
+          print(f"snapshot ok: generated_at={data.get('generated_at')} pages={len(pages)} recommendations={len(recs)}")
+          PY
+
+      - name: Publish snapshot release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TITLE="دادهٔ تازهٔ گزارش رشد سرزمین آریان"
+          NOTES="اسنپ‌شات تجمیعی افزونهٔ گزارش رشد (بدون عبارت جست‌وجوی کاربران و بدون هیچ کلید/secret). افزونه با دکمهٔ «دریافت آخرین داده از گیت‌هاب» در تنظیمات همین فایل را می‌خواند. تولید: ورک‌فلوی Collect search and analytics reports."
+          if gh release view growth-data-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload growth-data-latest reports/snapshot.json reports/report-fa.md \
+              --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit growth-data-latest --repo "$GITHUB_REPOSITORY" \
+              --title "$TITLE" --notes "$NOTES" || true
+          else
+            gh release create growth-data-latest reports/snapshot.json reports/report-fa.md \
+              --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "$TITLE" --notes "$NOTES"
+          fi
+          gh release view growth-data-latest --repo "$GITHUB_REPOSITORY" \
+            --json assets --jq '.assets[].name'
 
       - name: Upload report artifact
         if: always()

@@ -30,6 +30,14 @@ GOOGLE_SCOPES = (
     'https://www.googleapis.com/auth/analytics.readonly',
 )
 REQUIRED_SA_FIELDS = ('type', 'client_email', 'private_key', 'token_uri')
+# روش جایگزین احراز هویت گوگل (مثلاً Secretهای از قبل تنظیم‌شده در مخزن
+# site-reporting): هر سه مقدار باید با هم باشند؛ در غیر این صورت Service
+# Account تنها روش پشتیبانی‌شده است.
+GOOGLE_OAUTH_VARS = (
+    'GOOGLE_OAUTH_CLIENT_ID',
+    'GOOGLE_OAUTH_CLIENT_SECRET',
+    'GOOGLE_OAUTH_REFRESH_TOKEN',
+)
 BING_BASE = 'https://ssl.bing.com/webmaster/api.svc/json/'
 BING_ENDPOINTS = (
     'GetRankAndTrafficStats',
@@ -115,6 +123,33 @@ def parse_service_account_json(raw: str) -> dict[str, Any]:
     return data
 
 
+def parse_oauth_client_info(env: Mapping[str, str]) -> dict[str, str]:
+    """سه Secret مربوط به OAuth را بدون چاپ مقدار به info تبدیل می‌کند."""
+    info: dict[str, str] = {}
+    for name in GOOGLE_OAUTH_VARS:
+        value = _env_value(env, name)
+        if not value:
+            raise ConfigError(f'{name} is missing')
+        info[name.removeprefix('GOOGLE_OAUTH_').lower()] = value
+    info['type'] = 'authorized_user'
+    return info
+
+
+def google_auth_missing(env: Mapping[str, str]) -> list[str]:
+    """نام Secretهایی که برای احراز هویت گوگل هنوز لازم است (خالی یعنی کامل).
+
+    اگر JSON سرویس‌اکانت باشد یا هر سه Secret مربوط به OAuth کامل باشند،
+    احراز هویت کامل است. در غیر این صورت نام همهٔ گزینه‌های ممکن برگردانده
+    می‌شود تا پیام خطا راه تنظیم را روشن بگوید.
+    """
+    if _env_value(env, 'GOOGLE_SERVICE_ACCOUNT_JSON'):
+        return []
+    missing_oauth = _missing_env(env, GOOGLE_OAUTH_VARS)
+    if not missing_oauth:
+        return []
+    return ['GOOGLE_SERVICE_ACCOUNT_JSON', *missing_oauth]
+
+
 def normalize_ga4_property_id(raw: str) -> str:
     value = (raw or '').strip()
     if value.startswith('properties/'):
@@ -127,15 +162,28 @@ def normalize_ga4_property_id(raw: str) -> str:
 def google_credentials(env: Mapping[str, str] | None = None):
     source_env = os.environ if env is None else env
     raw = _env_value(source_env, 'GOOGLE_SERVICE_ACCOUNT_JSON')
-    if not raw:
-        raise ConfigError('GOOGLE_SERVICE_ACCOUNT_JSON is missing')
-    info = parse_service_account_json(raw)
-    from google.oauth2 import service_account
+    if raw:
+        info = parse_service_account_json(raw)
+        from google.oauth2 import service_account
+
+        try:
+            return service_account.Credentials.from_service_account_info(info, scopes=list(GOOGLE_SCOPES))
+        except Exception as exc:
+            raise ConfigError(f'GOOGLE_SERVICE_ACCOUNT_JSON rejected ({type(exc).__name__})') from exc
+
+    # روش جایگزین: OAuth کاربر (Client ID/Secret/Refresh Token) — همان چیزی که
+    # مخزن site-reporting استفاده می‌کند. Service Account اگر موجود باشد اولویت دارد.
+    if _missing_env(source_env, GOOGLE_OAUTH_VARS):
+        raise ConfigError(
+            'neither GOOGLE_SERVICE_ACCOUNT_JSON nor the complete GOOGLE_OAUTH_* trio is configured'
+        )
+    oauth_info = parse_oauth_client_info(source_env)
+    from google.oauth2.credentials import Credentials
 
     try:
-        return service_account.Credentials.from_service_account_info(info, scopes=list(GOOGLE_SCOPES))
+        return Credentials.from_authorized_user_info(oauth_info, scopes=list(GOOGLE_SCOPES))
     except Exception as exc:
-        raise ConfigError(f'GOOGLE_SERVICE_ACCOUNT_JSON rejected ({type(exc).__name__})') from exc
+        raise ConfigError(f'GOOGLE_OAUTH credentials rejected ({type(exc).__name__})') from exc
 
 
 def safe_error_detail(exc: Exception) -> str:
@@ -295,6 +343,33 @@ def collect_ga4(
         rows,
     )
     print(f'GA4: saved {len(rows)} rows')
+
+    # گزارش hostname جداگانه (بدون بُعد تاریخ) برای تأیید انتساب property:
+    # بدون آن معلوم نیست داده مال همین دامنه است یا property اشتباه.
+    # شکست این گزارش فرعی، گزارش اصلی landing page را خراب نمی‌کند.
+    try:
+        hostname_response = api.properties().runReport(
+            property=f'properties/{property_id}',
+            body={
+                'dateRanges': [{'startDate': start_date, 'endDate': end_date}],
+                'dimensions': [{'name': 'hostName'}],
+                'metrics': [{'name': 'totalUsers'}, {'name': 'sessions'}],
+                'limit': '100',
+            },
+        ).execute(num_retries=GOOGLE_NUM_RETRIES)
+        hostname_rows: list[list[Any]] = []
+        for item in hostname_response.get('rows', []) or []:
+            dimensions = [v.get('value', '') for v in item.get('dimensionValues', [])]
+            metrics = [v.get('value', '') for v in item.get('metricValues', [])]
+            hostname_rows.append(dimensions + metrics)
+        write_csv(
+            out_dir / 'ga4-hostnames.csv',
+            ['hostname', 'total_users', 'sessions'],
+            hostname_rows,
+        )
+        print(f'GA4 hostnames: saved {len(hostname_rows)} rows')
+    except Exception as exc:  # فقط نوع/کد وضعیت امن؛ بدنهٔ خطا هرگز چاپ نمی‌شود
+        print(f'GA4 hostnames: FAILED ({safe_error_detail(exc)})')
     return SourceResult(
         name='GA4',
         status='ok',
@@ -489,6 +564,7 @@ def run(
 
     secret_names = (
         'GOOGLE_SERVICE_ACCOUNT_JSON',
+        *GOOGLE_OAUTH_VARS,
         'GSC_SITE_URL',
         'GA4_PROPERTY_ID',
         'BING_SITE_URL',
@@ -513,10 +589,18 @@ def run(
             raise ConfigError(cached_creds['error'])
         return cached_creds['creds']
 
-    specs: list[tuple[str, tuple[str, ...], Callable[[], SourceResult]]] = [
+    # احراز هویت گوگل می‌تواند Service Account باشد یا هر سه Secret مربوط به
+    # OAuth؛ کمبود هر منبع جدا از دیگری محاسبه می‌شود.
+    auth_missing = google_auth_missing(source_env)
+    missing_by_source: dict[str, list[str]] = {
+        'GSC': [*auth_missing, *_missing_env(source_env, ('GSC_SITE_URL',))],
+        'GA4': [*auth_missing, *_missing_env(source_env, ('GA4_PROPERTY_ID',))],
+        'Bing': _missing_env(source_env, ('BING_SITE_URL', 'BING_API_KEY')),
+    }
+
+    specs: list[tuple[str, Callable[[], SourceResult]]] = [
         (
             'GSC',
-            ('GOOGLE_SERVICE_ACCOUNT_JSON', 'GSC_SITE_URL'),
             lambda: collect_gsc(
                 get_google_creds(),
                 start_date,
@@ -528,7 +612,6 @@ def run(
         ),
         (
             'GA4',
-            ('GOOGLE_SERVICE_ACCOUNT_JSON', 'GA4_PROPERTY_ID'),
             lambda: collect_ga4(
                 get_google_creds(),
                 start_date,
@@ -540,7 +623,6 @@ def run(
         ),
         (
             'Bing',
-            ('BING_SITE_URL', 'BING_API_KEY'),
             lambda: collect_bing(
                 start_date,
                 end_date,
@@ -554,13 +636,23 @@ def run(
 
     results: list[SourceResult] = []
     try:
-        for name, required, task in specs:
-            missing = _missing_env(source_env, required)
+        for name, task in specs:
+            missing = missing_by_source[name]
             if missing:
+                if auth_missing and name in ('GSC', 'GA4'):
+                    detail = (
+                        'missing Google auth (set GOOGLE_SERVICE_ACCOUNT_JSON or the '
+                        'complete GOOGLE_OAUTH_* trio in this repository)'
+                    )
+                    other_missing = [m for m in missing if m not in auth_missing]
+                    if other_missing:
+                        detail += f"; missing env var(s): {', '.join(other_missing)}"
+                else:
+                    detail = f"missing env var(s): {', '.join(missing)}"
                 res = SourceResult(
                     name=name,
                     status='missing_config',
-                    detail=f"missing env var(s): {', '.join(missing)}",
+                    detail=detail,
                     missing_vars=missing,
                     files=[],
                 )
