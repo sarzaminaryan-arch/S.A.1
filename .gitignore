@@ -124,5 +124,8 @@ tools/content-metadata/runs/*
 
 # WP Persian Extractor: generated dependencies and delivery artifacts stay out of Git.
 # The production vendor tree is included in the installable ZIP and rebuildable from composer.lock.
-/wp-persian-extractor/vendor/
+# Repository policy forbids committing .htaccess; Apache rules are documented in docs/rest-api.md.
+/wp-persian-extractor/vendor/*
+!/wp-persian-extractor/vendor/web.config
+!/wp-persian-extractor/vendor/index.php
 /deliverables/

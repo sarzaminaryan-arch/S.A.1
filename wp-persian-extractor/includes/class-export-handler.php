@@ -70,7 +70,7 @@ class WP_PE_Export_Handler {
 		}
 		check_admin_referer( 'wp_pe_export', 'wp_pe_nonce' );
 
-		$type           = isset( $_POST['type'] ) ? wp_unslash( $_POST['type'] ) : '';
+		$type           = isset( $_POST['type'] ) && is_scalar( $_POST['type'] ) ? sanitize_key( wp_unslash( (string) $_POST['type'] ) ) : '';
 		$fields         = isset( $_POST['fields'] ) && is_array( $_POST['fields'] ) ? wp_unslash( $_POST['fields'] ) : array();
 		$filters        = isset( $_POST['filters'] ) && is_array( $_POST['filters'] ) ? wp_unslash( $_POST['filters'] ) : array();
 		$analysis_types = isset( $_POST['analysis_types'] ) && is_array( $_POST['analysis_types'] ) ? wp_unslash( $_POST['analysis_types'] ) : array();
@@ -102,12 +102,29 @@ class WP_PE_Export_Handler {
 	 * Binary XLSX/PDF and text CSV/JSON must not be HTML-escaped here.
 	 */
 	public function download( string $content, string $filename, string $mime ): void {
+		if ( headers_sent() ) {
+			throw new RuntimeException( __( 'هدرهای HTTP پیش از دانلود ارسال شده‌اند.', 'wp-persian-extractor' ) );
+		}
+
+		nocache_headers();
+		foreach ( $this->get_download_headers( $content, $filename, $mime ) as $key => $value ) {
+			header( $key . ': ' . $value );
+		}
+
+		echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		exit;
+	}
+
+	/**
+	 * Build the same attachment headers for admin downloads and REST responses.
+	 * The content itself is deliberately not HTML-escaped or otherwise changed.
+	 *
+	 * @return array<string, string>
+	 */
+	public function get_download_headers( string $content, string $filename, string $mime ): array {
 		$filename = sanitize_file_name( basename( str_replace( '\\', '/', $filename ) ) );
 		if ( '' === $filename ) {
 			throw new InvalidArgumentException( __( 'نام فایل معتبر نیست.', 'wp-persian-extractor' ) );
-		}
-		if ( headers_sent() ) {
-			throw new RuntimeException( __( 'هدرهای HTTP پیش از دانلود ارسال شده‌اند.', 'wp-persian-extractor' ) );
 		}
 		if ( 1 !== preg_match( '~^[a-z0-9][a-z0-9!#$&^_.+-]*/[a-z0-9][a-z0-9!#$&^_.+-]*(?:\s*;\s*charset=[a-z0-9-]+)?$~i', $mime ) ) {
 			$mime = 'application/octet-stream';
@@ -116,15 +133,13 @@ class WP_PE_Export_Handler {
 		$fallback = preg_replace( '/[^A-Za-z0-9._-]/', '_', $filename );
 		$fallback = is_string( $fallback ) && '' !== $fallback ? $fallback : 'wp-persian-extractor.txt';
 
-		nocache_headers();
-		header( 'Content-Type: ' . $mime );
-		header( 'Content-Disposition: attachment; filename="' . $fallback . '"; filename*=UTF-8\'\'' . rawurlencode( $filename ) );
-		header( 'Content-Length: ' . strlen( $content ) );
-		header( 'X-Content-Type-Options: nosniff' );
-		header( 'X-Robots-Tag: noindex, nofollow' );
-
-		echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		exit;
+		return array(
+			'Content-Type'           => $mime,
+			'Content-Disposition'    => 'attachment; filename="' . $fallback . '"; filename*=UTF-8\'\'' . rawurlencode( $filename ),
+			'Content-Length'         => (string) strlen( $content ),
+			'X-Content-Type-Options' => 'nosniff',
+			'X-Robots-Tag'           => 'noindex, nofollow',
+		);
 	}
 
 	/**
@@ -135,7 +150,7 @@ class WP_PE_Export_Handler {
 	 * @param array $filters Raw filters.
 	 * @return array{data: array, summary: array, meta: array, selections: array, timestamp: int}
 	 */
-	private function prepare_export( $type, array $fields, array $filters ): array {
+	public function prepare_export( $type, array $fields, array $filters ): array {
 		$all_fields = $this->manager->get_all_fields();
 		$all_labels = method_exists( $this->manager, 'get_field_labels' ) ? $this->manager->get_field_labels() : array();
 		$selections = $this->build_selections( $type, $fields, $filters, $all_fields );
