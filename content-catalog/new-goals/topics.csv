@@ -1,0 +1,61 @@
+id,title_fa,category,article_status,merged_into,data_31,data_period_fa,phase_fa,slug,next_step_fa
+1,پرجمعیت‌ترین و کم‌جمعیت‌ترین استان‌های ایران – رتبه‌بندی ۳۱ استان,population-family,ready,,full,برآورد ۱۴۰۵,فاز ۱,most-populous-provinces,بازخوانی نهایی
+2,کدام استان‌ها بزرگ‌تر و کدام‌ها در آستانه کاهش جمعیت‌اند؟ نرخ رشد ۳۱ استان,population-family,ready,,full,۱۳۹۵ تا برآورد ۱۴۰۵,فاز ۱,growth-rate-provinces,بازخوانی نهایی
+3,جوان‌ترین و پیرترین استان‌های ایران – نقشه سالمندی کشور,population-family,ready,,full,برآورد ۱۴۰۴,فاز ۱,aging-youngest-provinces,حذف برچسب‌های داخلی از متن؛ لینک داخلی
+4,بزرگ‌ترین و کوچک‌ترین خانوارها در استان‌های ایران (بُعد خانوار),population-family,queued,,census_1395,سرشماری ۱۳۹۵,فاز ۲,household-size-provinces,نوشتن با برچسب روشن ۱۳۹۵ یا یافتن دورهٔ تازهٔ ۳۱ استانی
+5,نقشه مهاجرت ایران: استان‌های مهاجرپذیر و مهاجرفرست,population-family,queued,,not_collected,,فاز ۲,migration-map-iran,صبر تا نتایج سرشماری ۱۴۰۵
+6,نرخ ولادت، ازدواج و طلاق: رقابت ۳۱ استان در خانواده,population-family,draft,,partial,۱۴۰۵، ۱۰ تا ۱۲ استان,فاز ۱,birth-marriage-divorce,یافتن جدول هر ۳۱ استان
+7,نسبت جنسیتی در استان‌های ایران: کجا مردان بیشترند و کجا زنان؟,population-family,queued,,census_1395,سرشماری ۱۳۹۵,فاز ۲,sex-ratio-provinces,نوشتن با برچسب روشن ۱۳۹۵ یا یافتن دورهٔ تازهٔ ۳۱ استانی
+8,باسوادترین و کم‌سوادترین استان‌های ایران – رتبه‌بندی نرخ باسوادی,education-tech,queued,,full,۱۴۰۰,فاز ۱,literacy-rate-provinces,نوشتن مقاله
+9,نقشه تحصیلات عالی: بیشترین فارغ‌التحصیل دانشگاهی در کدام استان؟,education-tech,queued,,census_1395,سرشماری ۱۳۹۵,فاز ۲,higher-education-map,نوشتن با برچسب روشن ۱۳۹۵ یا یافتن دورهٔ تازهٔ ۳۱ استانی
+10,۱۰ استان برتر از نظر تعداد دانشگاه‌ها و مراکز آموزش عالی,education-tech,queued,,not_collected,,فاز ۳,top-universities-provinces,گردآوری دادهٔ ۳۱ استان
+11,قطب‌های دانش‌بنیان ایران: استان‌های برتر در فناوری و نوآوری,education-tech,queued,,partial,۱۴۰۳، ۹ استان,فاز ۲,knowledge-based-hubs,یافتن جدول هر ۳۱ استان
+12,کتاب‌خوان‌ترین استان‌های ایران: سرانه کتابخانه و اعضای فعال,education-tech,queued,,not_collected,,فاز ۳,reading-libraries-provinces,گردآوری دادهٔ ۳۱ استان
+13,استان‌های برتر کنکور: بیشترین رتبه‌های زیر ۱۰۰۰ از کجا هستند؟,education-tech,queued,,not_collected,,فاز ۳,konkoor-top-provinces,گردآوری دادهٔ ۳۱ استان
+14,قطب‌های درمانی ایران: رتبه‌بندی تخت بیمارستانی در ۳۱ استان,health-environment,queued,,not_collected,,فاز ۲,hospital-beds-provinces,گردآوری دادهٔ ۳۱ استان
+15,سرانه پزشک متخصص در استان‌ها: کجا بیشتر و کجا کمتر؟,health-environment,queued,,not_collected,,فاز ۳,specialist-doctors-provinces,گردآوری دادهٔ ۳۱ استان
+16,ورزشی‌ترین استان‌های ایران: سرانه فضای ورزشی و باشگاه‌ها,provinces-sport,queued,,not_collected,,فاز ۳,sports-space-provinces,گردآوری دادهٔ ۳۱ استان
+17,نرخ مرگ‌ومیر نوزادان: رقابت ۳۱ استان در شاخص سلامت,health-environment,queued,,not_collected,,فاز ۳,infant-mortality-provinces,گردآوری دادهٔ ۳۱ استان
+18,امید به زندگی در استان‌های ایران: کجا بیشتر عمر می‌کنند؟,health-environment,queued,,not_collected,,فاز ۲,life-expectancy-provinces,گردآوری دادهٔ ۳۱ استان
+19,گران‌ترین و ارزان‌ترین استان‌ها برای خرید مسکن,housing-living,queued,,not_collected,,فاز ۲,housing-prices-provinces,گردآوری دادهٔ ۳۱ استان
+20,نرخ اجاره‌نشینی و مالکیت مسکن در ۳۱ استان ایران,housing-living,draft,,partial,۱۴۰۴,فاز ۱,rent-vs-ownership-provinces,یافتن جدول هر ۳۱ استان
+21,قدرت خرید مسکن: نسبت قیمت مسکن به درآمد خانوار,housing-living,queued,,not_collected,,فاز ۳,housing-affordability-index,گردآوری دادهٔ ۳۱ استان
+22,هزینه و درآمد خانوار: پردرآمدترین و کم‌درآمدترین استان‌های ایران,housing-living,draft,,partial,۱۴۰۴، ۲ استان,فاز ۱,household-income-expense,یافتن جدول هر ۳۱ استان
+23,ضریب جینی استان‌ها: نقشه نابرابری درآمدی در ایران,housing-living,draft,,partial,۱۴۰۴، ۲ استان,فاز ۱,gini-inequality-provinces,یافتن جدول هر ۳۱ استان
+24,بیکارترین و پرکارترین استان‌های ایران – رتبه‌بندی نرخ بیکاری,economy-jobs,ready,,full,تابستان ۱۴۰۵,فاز ۱,unemployment-rate-provinces,بازنویسی جدول با تابستان ۱۴۰۵ (متن فعلی بهار ۱۴۰۴ دارد)
+25,نرخ مشارکت اقتصادی و سهم زنان در بازار کار استان‌ها,economy-jobs,queued,,census_1395,سرشماری ۱۳۹۵,فاز ۲,women-labor-participation,نوشتن با برچسب روشن ۱۳۹۵ یا یافتن دورهٔ تازهٔ ۳۱ استانی
+26,نقشه ساختار شغلی ایران: استان‌های کشاورزی، صنعتی و خدماتی,economy-jobs,queued,,not_collected,,فاز ۲,job-sectors-provinces,گردآوری دادهٔ ۳۱ استان
+27,استان‌های برتر صنعت نفت و گاز ایران: تولید و اشتغال,economy-jobs,queued,,not_collected,,فاز ۳,oil-gas-provinces,گردآوری دادهٔ ۳۱ استان
+28,قطب‌های صنعتی ایران: واحدهای صنعتی فعال به تفکیک استان,economy-jobs,queued,,not_collected,,فاز ۲,industrial-hubs-provinces,گردآوری دادهٔ ۳۱ استان
+29,پایتخت‌های کشاورزی ایران: هر استان در کدام محصول اول است؟,economy-jobs,queued,,not_collected,,فاز ۲,agriculture-capitals-iran,گردآوری دادهٔ ۳۱ استان
+30,آلوده‌ترین و پاک‌ترین استان‌های ایران – کیفیت هوا (PM2.5/AQI),health-environment,queued,,not_collected,,فاز ۲,air-quality-provinces,گردآوری دادهٔ ۳۱ استان
+31,خطرناک‌ترین جاده‌های ایران: رتبه‌بندی تلفات جاده‌ای استان‌ها,health-environment,queued,,not_collected,,فاز ۲,road-fatalities-provinces,گردآوری دادهٔ ۳۱ استان
+32,استان‌های در معرض زلزله: نقشه ریسک لرزه‌خیزی ۳۱ استان,health-environment,queued,,not_collected,,فاز ۲,earthquake-risk-provinces,گردآوری دادهٔ ۳۱ استان
+33,بحران آب در ایران: تنش آبی و فرونشست زمین به تفکیک استان,health-environment,queued,,not_collected,,فاز ۲,water-crisis-subsidence,گردآوری دادهٔ ۳۱ استان
+34,سبزترین استان‌های ایران: سرانه فضای سبز و پوشش جنگلی,health-environment,queued,,not_collected,,فاز ۲,greenest-provinces-iran,گردآوری دادهٔ ۳۱ استان
+35,نقشه حمل‌ونقل ایران: فرودگاه، راه‌آهن و بزرگراه به تفکیک استان,culture-travel,queued,,not_collected,,فاز ۲,transport-map-provinces,گردآوری دادهٔ ۳۱ استان
+36,سرعت اینترنت در استان‌های ایران: کجا سریع‌ترین و کجا کندترین؟,education-tech,queued,,not_collected,,فاز ۳,internet-speed-provinces,گردآوری دادهٔ ۳۱ استان
+37,ضریب نفوذ اینترنت و تلفن همراه در ۳۱ استان,education-tech,queued,,not_collected,,فاز ۳,digital-penetration-iran,گردآوری دادهٔ ۳۱ استان
+38,پوشش شبکه گاز و برق: استان‌های پیشتاز در انرژی خانگی,housing-living,queued,,not_collected,,فاز ۳,gas-electricity-coverage,گردآوری دادهٔ ۳۱ استان
+39,۱۰ استان برتر از نظر آثار ثبت‌شده ملی و جهانی یونسکو,culture-travel,queued,,partial,ثبت جهانی یونسکو ۲۰۲۶؛ ثبت ملی ندارد,فاز ۱,heritage-sites-provinces,یافتن شمار آثار ثبت ملی هر ۳۱ استان، یا محدودکردن عنوان به ثبت جهانی
+40,پایتخت‌های ورزش ایران: بیشترین مدال‌آور المپیک از کدام استان‌اند؟,provinces-sport,queued,,not_collected,,فاز ۳,olympic-medalists-provinces,گردآوری دادهٔ ۳۱ استان
+41,استان‌های برتر فوتبال ایران: تیم‌های لیگ برتر و ملی‌پوشان,iran-football,ready,,not_applicable,فصل ۱۴۰۵–۱۴۰۶,فاز ۳,football-provinces-iran,رفع تناقض‌های مس سرچشمه، بهمن کرج و ملوان؛ حذف برچسب‌های داخلی؛ لینک داخلی
+42,قطب‌های کشتی و وزنه‌برداری ایران: کدام استان‌ها قهرمان‌ترند؟,provinces-sport,queued,,not_collected,,فاز ۳,wrestling-weightlifting-provinces,گردآوری دادهٔ ۳۱ استان
+43,استان‌های خلاق: تعداد سینما، تئاتر و نگارخانه در ۳۱ استان,culture-travel,queued,,not_collected,,فاز ۳,cinema-theater-provinces,گردآوری دادهٔ ۳۱ استان
+44,۱۰ استان برتر در صنایع‌دستی و صادرات هنرهای سنتی,culture-travel,queued,,not_collected,,فاز ۳,handicrafts-provinces-iran,گردآوری دادهٔ ۳۱ استان
+45,نقشه تنوع قومی و زبانی ایران: گویش‌ها و اقوام در ۳۱ استان,culture-travel,queued,,not_collected,,فاز ۳,ethnic-linguistic-map-iran,گردآوری دادهٔ ۳۱ استان
+46,سرانه اهدای خون در استان‌ها: کدام استان سخاوتمندترین است؟,health-environment,queued,,not_collected,,فاز ۲,blood-donation-provinces,گردآوری دادهٔ ۳۱ استان
+47,شاخص جامع توسعه ۳۱ استان ایران (IDI) + نقشه حرارتی,province-battles,queued,,census_1395,سرشماری ۱۳۹۵ (شاخص SIS),فاز ۳,iran-idi-31-provinces,نوشتن با برچسب روشن ۱۳۹۵ یا یافتن دورهٔ تازهٔ ۳۱ استانی
+48,بهترین استان برای زندگی در ایران: رتبه‌بندی زیست‌پذیری,province-battles,queued,,not_collected,,فاز ۳,best-provinces-to-live,گردآوری دادهٔ ۳۱ استان
+49,نبرد استان‌ها: اصفهان در برابر فارس – مقایسه ۱۲ شاخص کلیدی,province-battles,ready,,full,بر پایهٔ province-data.csv,فاز ۰,isfahan-vs-fars,به‌روزرسانی بیکاری به تابستان ۱۴۰۵
+50,نبرد استان‌ها: خراسان رضوی در برابر آذربایجان شرقی,province-battles,ready,,full,بر پایهٔ province-data.csv,فاز ۰,razavi-khorasan-vs-east-azerbaijan,به‌روزرسانی بیکاری به تابستان ۱۴۰۵
+51,کارنامه اجتماعی استان شما: ۳۱ صفحه فرود اختصاصی,province-battles,queued,,full,بر پایهٔ province-data.csv,فاز ۳,,نوشتن مقاله
+52,۵ استان صدرنشین در فضای سبز + اینفوگرافیک,health-environment,merged,34,,,,,بخشی از موضوع 34
+53,۱۰ استان اول از نظر رشد جمعیت در دهه اخیر,population-family,merged,2,,,,,بخشی از موضوع 2
+54,استان‌هایی که آینده ایران را می‌سازند: دانش‌بنیان و فناوری,education-tech,merged,11,,,,,بخشی از موضوع 11
+55,۱۰ استان برتر صنعت نفت و گاز ایران: از خوزستان تا بوشهر,economy-jobs,merged,27,,,,,بخشی از موضوع 27
+56,استان‌های برتر معدنی ایران: مس، آهن، سنگ و طلا,economy-jobs,queued,,not_collected,,فاز ۳,mining-provinces-iran,گردآوری دادهٔ ۳۱ استان
+57,قطب‌های گردشگری ایران: ۱۰ استان برتر جذب گردشگر,culture-travel,queued,,not_collected,,فاز ۱,tourism-hubs-iran,گردآوری دادهٔ ۳۱ استان
+58,استان‌های برتر صادرات غیرنفتی ایران,economy-jobs,queued,,not_collected,,فاز ۳,non-oil-exports-provinces,گردآوری دادهٔ ۳۱ استان
+59,۱۰ استان برتر در تولید خودرو و قطعات صنعتی,economy-jobs,queued,,not_collected,,فاز ۴,automotive-provinces-iran,گردآوری دادهٔ ۳۱ استان
+60,پایتخت‌های کشاورزی ایران: هر استان چه محصولی اول است؟,economy-jobs,merged,29,,,,,بخشی از موضوع 29
