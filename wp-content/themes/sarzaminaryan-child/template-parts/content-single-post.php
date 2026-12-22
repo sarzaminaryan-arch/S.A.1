@@ -20,6 +20,15 @@ $sa_byline  = trim( (string) get_post_meta( $sa_id, 'sa_byline', true ) );
 $sa_risk    = trim( (string) get_post_meta( $sa_id, 'sa_risk_level', true ) );
 
 $sa_hub_url = function_exists( 'sa_guide_url' ) ? sa_guide_url() : home_url( '/travel-guide/' );
+$sa_hub_name = 'مهارت‌های طبیعت‌گردی و سفر';
+$sa_hub_all  = 'همهٔ مهارت‌های طبیعت و سفر';
+// v2.51.0: a ranking or sport article points back to its own category, not to the guides.
+$sa_topic = function_exists( 'sa_topic_of_post' ) ? sa_topic_of_post( $sa_id ) : '';
+if ( '' !== $sa_topic && '' !== sa_topic_url( $sa_topic ) ) {
+	$sa_hub_url  = sa_topic_url( $sa_topic );
+	$sa_hub_name = sa_topics_data()[ $sa_topic ]['name'];
+	$sa_hub_all  = 'همهٔ مقاله‌های ' . $sa_hub_name;
+}
 $sa_minutes = function_exists( 'sa_guide_reading_time' ) ? sa_guide_reading_time( $sa_id ) : 0;
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'sa-article sa-guide sa-guide--2026' ); ?>>
@@ -27,11 +36,11 @@ $sa_minutes = function_exists( 'sa_guide_reading_time' ) ? sa_guide_reading_time
 		<ol>
 			<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">خانه</a></li>
 			<li aria-hidden="true">/</li>
-			<li><a href="<?php echo esc_url( $sa_hub_url ); ?>">مهارت‌های طبیعت‌گردی و سفر</a></li>
+			<li><a href="<?php echo esc_url( $sa_hub_url ); ?>"><?php echo esc_html( $sa_hub_name ); ?></a></li>
 			<li aria-hidden="true">/</li>
 			<li aria-current="page"><?php the_title(); ?></li>
 		</ol>
-		<a class="sa-guide-crumb__back" href="<?php echo esc_url( $sa_hub_url ); ?>">همهٔ مهارت‌های طبیعت و سفر ←</a>
+		<a class="sa-guide-crumb__back" href="<?php echo esc_url( $sa_hub_url ); ?>"><?php echo esc_html( $sa_hub_all ); ?> ←</a>
 	</nav>
 
 	<header class="entry-header sa-guide-hero sa-3d-hero grid-pattern">

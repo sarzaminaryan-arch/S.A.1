@@ -57,6 +57,8 @@ function sa_get_breadcrumb_items() {
 			if ( $cats ) {
 				$items[] = array( 'name' => $cats[0]->name, 'url' => get_category_link( $cats[0] ) );
 			}
+		} elseif ( 'post' === $type && function_exists( 'sa_topic_of_post' ) && '' !== sa_topic_of_post( $post->ID ) ) {
+			$items = array_merge( $items, sa_topic_trail( sa_topic_of_post( $post->ID ) ) );
 		} elseif ( 'post' === $type ) {
 			$blog = (int) get_option( 'page_for_posts' );
 			if ( $blog ) {
@@ -87,6 +89,8 @@ function sa_get_breadcrumb_items() {
 		$tax  = get_taxonomy( $term->taxonomy );
 		if ( is_tax( 'attraction_type' ) ) {
 			$items[] = array( 'name' => 'دیدنی‌ها', 'url' => sa_archive_url( 'attraction' ) );
+		} elseif ( function_exists( 'sa_topic_current' ) && '' !== sa_topic_current() ) {
+			$items = array_merge( $items, array_slice( sa_topic_trail( sa_topic_current() ), 0, -1 ) );
 		} elseif ( $tax && is_category() ) {
 			$blog = (int) get_option( 'page_for_posts' );
 			if ( $blog ) {

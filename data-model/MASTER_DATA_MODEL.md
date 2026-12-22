@@ -3,7 +3,7 @@
 
 | | |
 |---|---|
-| **Version** | 1.3 |
+| **Version** | 1.4 |
 | **Status** | Active — single source of truth for content, schema and SEO architecture |
 | **Core entities** | 6 active + 1 reserved (`Accommodation`) |
 | **Machine-readable schema** | [`schema/data-model.yaml`](schema/data-model.yaml) · [`schema/data-model.json`](schema/data-model.json) |
@@ -278,6 +278,23 @@
 | LocalFood | `province_tax` |
 | Souvenir | `province_tax` |
 | Accommodation 🟡 | `accommodation_type` |
+
+### Editorial categories (v1.4)
+
+Articles (`post`) use the WordPress core taxonomy `category`. It is **not** one of the taxonomies above and the theme never registers it. Entities do not use it.
+
+| Parent | Children |
+|---|---|
+| `rankings-iran` رتبه‌بندی استان‌ها و شهرها | `population-family` `economy-jobs` `housing-living` `education-tech` `health-environment` `culture-travel` `province-battles` |
+| `sport-iran` ورزش ایران | `iran-football` `provinces-sport` |
+
+Rules:
+
+1. An article goes in **one child** category, not in the parent.
+2. An empty category is hidden from menus and is `noindex`; both change by themselves when its first article is published.
+3. The two parents are archives of articles. The data tables stay at `/rankings/`; no category repeats them.
+4. `travel-guide`, `camping-survival` and the guide topics are untouched and still belong to the `guide` section.
+5. The slugs `culture`, `tourism-news`, `travel-tips`, `travel-guide` and `uncategorized` must not be reused: they redirect to `/travel-guide/` when empty.
 
 ---
 

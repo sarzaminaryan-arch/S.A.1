@@ -29,6 +29,8 @@ if ( function_exists( 'sa_2026_design_enabled' ) && ! sa_2026_design_enabled() )
 		get_template_part( 'template-parts/content', 'none' );
 	}
 	echo '</main>';
+} elseif ( function_exists( 'sa_topic_current' ) && '' !== sa_topic_current() ) {
+	get_template_part( 'template-parts/2026/topic-hub' );
 } else {
 	get_template_part( 'template-parts/2026/guide-hub' );
 }

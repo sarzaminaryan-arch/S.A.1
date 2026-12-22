@@ -1,7 +1,7 @@
 {
   "model": {
     "name": "Iran Travel Knowledge Graph",
-    "version": "1.3",
+    "version": "1.4",
     "status_legend": {
       "active": "Built in v1.0. Must exist before launch.",
       "reserved": "Designed in v1.0, not built yet. Names/slugs/URLs/relation slots are locked."
@@ -804,6 +804,128 @@
         "accommodation"
       ]
     }
+  },
+  "editorial_categories": {
+    "taxonomy": "category",
+    "post_type": "post",
+    "empty_policy": "hidden from menus and noindex until the first article is published",
+    "terms": [
+      {
+        "slug": "rankings-iran",
+        "name": "رتبه‌بندی استان‌ها و شهرها",
+        "nav": "رتبه‌بندی",
+        "section": "rankings",
+        "description": "تحلیل و گزارش دربارهٔ جایگاه استان‌ها و شهرهای ایران در جمعیت، اقتصاد، آموزش، سلامت و فرهنگ، بر پایهٔ آمار رسمی ۳۱ استان.",
+        "indicators": [
+          "population",
+          "lfs_unemployment",
+          "literacy_rate",
+          "sis"
+        ]
+      },
+      {
+        "slug": "population-family",
+        "parent": "rankings-iran",
+        "name": "جمعیت و خانواده",
+        "description": "جمعیت، رشد، ساختار سنی، خانوار، ازدواج و مهاجرت در ۳۱ استان ایران.",
+        "indicators": [
+          "population",
+          "population_density",
+          "population_growth_1390_1395",
+          "youth_share",
+          "elderly_share",
+          "household_size_1395",
+          "sex_ratio"
+        ]
+      },
+      {
+        "slug": "economy-jobs",
+        "parent": "rankings-iran",
+        "name": "اقتصاد و اشتغال",
+        "description": "بیکاری، مشارکت اقتصادی، صنعت، کشاورزی، معدن و تجارت استان‌های ایران.",
+        "indicators": [
+          "lfs_unemployment",
+          "participation_rate",
+          "female_participation_rate",
+          "graduate_unemployment_rate"
+        ]
+      },
+      {
+        "slug": "housing-living",
+        "parent": "rankings-iran",
+        "name": "مسکن و معیشت",
+        "description": "درآمد و هزینهٔ خانوار، تورم، مسکن، اجاره‌نشینی و نابرابری در استان‌های ایران.",
+        "indicators": []
+      },
+      {
+        "slug": "education-tech",
+        "parent": "rankings-iran",
+        "name": "آموزش و فناوری",
+        "description": "سواد، تحصیلات عالی، دانشگاه، کتابخانه، اینترنت و شرکت‌های دانش‌بنیان در استان‌های ایران.",
+        "indicators": [
+          "literacy_rate",
+          "female_literacy_rate",
+          "higher_education_share"
+        ]
+      },
+      {
+        "slug": "health-environment",
+        "parent": "rankings-iran",
+        "name": "سلامت و محیط‌زیست",
+        "description": "امید به زندگی، درمان، هوا، آب، زلزله، اقلیم و ایمنی جاده در استان‌های ایران.",
+        "indicators": [
+          "annual_precip_mm",
+          "annual_mean_temp_c",
+          "annual_humidity_pct",
+          "elevation_m"
+        ]
+      },
+      {
+        "slug": "culture-travel",
+        "parent": "rankings-iran",
+        "name": "فرهنگ و گردشگری",
+        "description": "میراث جهانی، صنایع‌دستی، زبان و قومیت، سینما و مقصدهای گردشگری استان‌های ایران.",
+        "indicators": [
+          "world_honors_total",
+          "unesco_wh_dossiers_count",
+          "antiquity"
+        ]
+      },
+      {
+        "slug": "province-battles",
+        "parent": "rankings-iran",
+        "name": "نبرد استان‌ها",
+        "description": "مقایسهٔ رودرروی دو استان در شاخص‌های رسمی و کارنامهٔ هر استان.",
+        "indicators": [
+          "sis",
+          "population",
+          "lfs_unemployment",
+          "literacy_rate"
+        ]
+      },
+      {
+        "slug": "sport-iran",
+        "name": "ورزش ایران",
+        "nav": "ورزش و فوتبال",
+        "section": "sport",
+        "description": "فوتبال، باشگاه‌ها، قهرمانان و زیرساخت ورزشی ایران به تفکیک استان و شهر.",
+        "indicators": []
+      },
+      {
+        "slug": "iran-football",
+        "parent": "sport-iran",
+        "name": "فوتبال ایران",
+        "description": "لیگ برتر، لیگ آزادگان، جام حذفی و تاریخ باشگاه‌های فوتبال ایران به تفکیک استان و شهر.",
+        "indicators": []
+      },
+      {
+        "slug": "provinces-sport",
+        "parent": "sport-iran",
+        "name": "ورزش استان‌ها",
+        "description": "مدال‌آوران، کشتی، وزنه‌برداری و سرانهٔ فضای ورزشی در ۳۱ استان ایران.",
+        "indicators": []
+      }
+    ]
   },
   "relation_rules": [
     {

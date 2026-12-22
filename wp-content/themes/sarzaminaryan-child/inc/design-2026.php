@@ -179,7 +179,8 @@ function sa_2026_rankings_item( $label = 'رتبه‌بندی', $sub = '' ) {
 		'sub'    => $sub,
 		'url'    => $url,
 		'key'    => 'rankings',
-		'active' => function_exists( 'sa_rankings_is_page' ) && sa_rankings_is_page(),
+		'active' => ( function_exists( 'sa_rankings_is_page' ) && sa_rankings_is_page() )
+			|| ( function_exists( 'sa_topic_section' ) && 'rankings' === sa_topic_section() ),
 	);
 }
 
@@ -256,6 +257,17 @@ function sa_2026_nav_items() {
 			'url'    => $rankings['url'],
 			'key'    => $rankings['key'],
 			'active' => $rankings['active'],
+		);
+	}
+
+	// v2.51.0: the sport section appears with its first published article.
+	$sport = function_exists( 'sa_topic_nav_item' ) ? sa_topic_nav_item( 'sport-iran' ) : array();
+	if ( $sport ) {
+		$items[] = array(
+			'label'  => $sport['label'],
+			'url'    => $sport['url'],
+			'key'    => $sport['key'],
+			'active' => $sport['active'],
 		);
 	}
 
@@ -336,6 +348,11 @@ function sa_2026_mobile_nav_groups() {
 	$rankings = sa_2026_rankings_item( 'رتبه‌بندی شهرستان‌ها', 'رتبهٔ شهرستان‌ها و استان‌ها در شاخص‌های سرشماری' );
 	if ( $rankings ) {
 		$primary[] = $rankings;
+	}
+
+	$sport = function_exists( 'sa_topic_nav_item' ) ? sa_topic_nav_item( 'sport-iran' ) : array();
+	if ( $sport ) {
+		$primary[] = $sport;
 	}
 
 	$map_url = function_exists( 'sa_dashboard_nav_url' ) ? sa_dashboard_nav_url() : '';
@@ -460,6 +477,14 @@ function sa_2026_footer_explore() {
 		$links[] = array(
 			'label' => $rankings['label'],
 			'url'   => $rankings['url'],
+		);
+	}
+
+	$sport = function_exists( 'sa_topic_nav_item' ) ? sa_topic_nav_item( 'sport-iran' ) : array();
+	if ( $sport ) {
+		$links[] = array(
+			'label' => $sport['label'],
+			'url'   => $sport['url'],
 		);
 	}
 
