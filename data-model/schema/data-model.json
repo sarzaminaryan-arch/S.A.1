@@ -1,7 +1,7 @@
 {
   "model": {
     "name": "Iran Travel Knowledge Graph",
-    "version": "1.4",
+    "version": "1.5",
     "status_legend": {
       "active": "Built in v1.0. Must exist before launch.",
       "reserved": "Designed in v1.0, not built yet. Names/slugs/URLs/relation slots are locked."
@@ -808,7 +808,7 @@
   "editorial_categories": {
     "taxonomy": "category",
     "post_type": "post",
-    "empty_policy": "hidden from menus and noindex until the first article is published",
+    "empty_policy": "planned only; a category is created when its first article is published, never empty, never noindex",
     "terms": [
       {
         "slug": "rankings-iran",
@@ -841,21 +841,14 @@
       {
         "slug": "economy-jobs",
         "parent": "rankings-iran",
-        "name": "اقتصاد و اشتغال",
-        "description": "بیکاری، مشارکت اقتصادی، صنعت، کشاورزی، معدن و تجارت استان‌های ایران.",
+        "name": "اقتصاد و معیشت",
+        "description": "ثروت، درآمد، اشتغال، مسکن، صنعت و تجارت در استان‌ها و شهرهای ایران.",
         "indicators": [
           "lfs_unemployment",
           "participation_rate",
           "female_participation_rate",
           "graduate_unemployment_rate"
         ]
-      },
-      {
-        "slug": "housing-living",
-        "parent": "rankings-iran",
-        "name": "مسکن و معیشت",
-        "description": "درآمد و هزینهٔ خانوار، تورم، مسکن، اجاره‌نشینی و نابرابری در استان‌های ایران.",
-        "indicators": []
       },
       {
         "slug": "education-tech",
@@ -872,7 +865,7 @@
         "slug": "health-environment",
         "parent": "rankings-iran",
         "name": "سلامت و محیط‌زیست",
-        "description": "امید به زندگی، درمان، هوا، آب، زلزله، اقلیم و ایمنی جاده در استان‌های ایران.",
+        "description": "پزشک و بیمارستان، امید به زندگی، هوا، آب، زلزله، اقلیم و ایمنی جاده در استان‌های ایران.",
         "indicators": [
           "annual_precip_mm",
           "annual_mean_temp_c",

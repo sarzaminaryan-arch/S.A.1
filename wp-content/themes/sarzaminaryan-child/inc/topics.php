@@ -2,9 +2,9 @@
 /**
  * دسته‌های مقاله: رتبه‌بندی، ورزش و فوتبال ایران (v2.51.0).
  *
- * The tree lives in data/topics.php (generated from data-model.yaml). This file creates the
- * terms, answers «which topic is this page about?» for the templates, and keeps an empty
- * category out of the menus and out of the index until its first article is published.
+ * data/topics.php (generated from data-model.yaml and topics.csv) is only the plan. A category
+ * is created at the moment its first planned article is published, never before (v2.51.1).
+ * This file also answers «which topic is this page about?» for the templates.
  *
  * @package Sarzaminaryan_Child
  */
@@ -29,39 +29,106 @@ function sa_topics_data() {
 }
 
 /**
- * Create the missing topic categories. An existing term is never renamed, moved or rewritten.
+ * Category of a planned article, by the slug of the article ('' for any other post).
  *
- * @since 2.51.0
- * @return int Number of terms created.
+ * @since 2.51.1
+ * @param string $post_name Post slug.
+ * @return string
  */
-function sa_topics_seed() {
-	if ( ! taxonomy_exists( 'category' ) ) {
+function sa_topic_planned_for( $post_name ) {
+	foreach ( sa_topics_data() as $slug => $topic ) {
+		if ( in_array( (string) $post_name, $topic['articles'], true ) ) {
+			return (string) $slug;
+		}
+	}
+
+	return '';
+}
+
+/**
+ * Term ID of a planned category; creates it, and its parent first, when it does not exist.
+ *
+ * An existing term is never renamed, moved or rewritten.
+ *
+ * @since 2.51.1
+ * @param string $slug Topic slug.
+ * @return int 0 on failure.
+ */
+function sa_topic_term_id( $slug ) {
+	$data = sa_topics_data();
+	if ( ! isset( $data[ $slug ] ) ) {
 		return 0;
 	}
+	$term = get_term_by( 'slug', $slug, 'category' );
+	if ( $term ) {
+		return (int) $term->term_id;
+	}
 
-	$created = 0;
-	foreach ( sa_topics_data() as $slug => $topic ) {
-		if ( term_exists( $slug, 'category' ) ) {
+	$args = array(
+		'slug'        => $slug,
+		'description' => $data[ $slug ]['description'],
+	);
+	if ( '' !== $data[ $slug ]['parent'] ) {
+		$args['parent'] = sa_topic_term_id( $data[ $slug ]['parent'] );
+		if ( ! $args['parent'] ) {
+			return 0; // A child is never created at the top level.
+		}
+	}
+	$term = wp_insert_term( $data[ $slug ]['name'], 'category', $args );
+
+	return is_wp_error( $term ) ? 0 : (int) $term['term_id'];
+}
+
+/**
+ * File a planned article in its category when it is published for the first time.
+ *
+ * A category chosen by the owner wins. `wp_after_insert_post` runs after the editor and the
+ * REST API have saved their own terms.
+ *
+ * @since 2.51.1
+ * @param int          $post_id Post ID.
+ * @param WP_Post      $post    Post.
+ * @param bool         $update  Whether an existing post was updated.
+ * @param WP_Post|null $before  Post before the update.
+ * @return void
+ */
+function sa_topics_file_article( $post_id, $post, $update, $before ) {
+	if ( 'post' !== $post->post_type || 'publish' !== $post->post_status || ( $before && 'publish' === $before->post_status ) ) {
+		return;
+	}
+	$slug = sa_topic_planned_for( $post->post_name );
+	if ( '' === $slug || '' !== sa_topic_of_post( $post_id ) ) {
+		return;
+	}
+	$term_id = sa_topic_term_id( $slug );
+	if ( $term_id ) {
+		$keep = array_diff( array_map( 'intval', wp_get_post_categories( $post_id ) ), array( (int) get_option( 'default_category' ) ) );
+		wp_set_post_categories( $post_id, array_merge( $keep, array( $term_id ) ) );
+	}
+}
+add_action( 'wp_after_insert_post', 'sa_topics_file_article', 10, 4 );
+
+/**
+ * Remove the planned categories that version 2.51.0 created without an article.
+ *
+ * A term that any post uses, in any status, is kept.
+ *
+ * @since 2.51.1
+ * @return int Number of terms removed.
+ */
+function sa_topics_remove_unused() {
+	$removed = 0;
+	foreach ( array_reverse( array_merge( array_keys( sa_topics_data() ), array( 'housing-living' ) ) ) as $slug ) {
+		$term = get_term_by( 'slug', $slug, 'category' );
+		if ( ! $term || get_objects_in_term( (int) $term->term_id, 'category' ) || get_term_children( (int) $term->term_id, 'category' ) ) {
 			continue;
 		}
-		$args = array(
-			'slug'        => $slug,
-			'description' => $topic['description'],
-		);
-		if ( '' !== $topic['parent'] ) {
-			$parent = get_term_by( 'slug', $topic['parent'], 'category' );
-			if ( ! $parent ) {
-				continue; // The next upgrade retries; a child is never created at the top level.
-			}
-			$args['parent'] = (int) $parent->term_id;
-		}
-		$term = wp_insert_term( $topic['name'], 'category', $args );
-		if ( ! is_wp_error( $term ) ) {
-			$created++;
+		if ( true === wp_delete_term( (int) $term->term_id, 'category' ) ) {
+			$removed++;
 		}
 	}
 
-	return $created;
+	return $removed;
 }
 
 /**
@@ -269,25 +336,3 @@ function sa_topics_menu_item( $items, $args ) {
 	return $items . sprintf( '<li class="menu-item sa-2026-nav-sport"><a href="%s">%s</a></li>', esc_url( $entry['url'] ), esc_html( $entry['label'] ) );
 }
 add_filter( 'wp_nav_menu_items', 'sa_topics_menu_item', 21, 2 );
-
-/**
- * A topic without a published article is `noindex, follow`; the first article lifts it.
- *
- * Runs after sa_seo_robots() (20).
- *
- * @since 2.51.0
- * @param array $robots Robots directives.
- * @return array
- */
-function sa_topics_robots( $robots ) {
-	$slug = is_category() ? sa_topic_current() : '';
-	if ( '' === $slug || sa_topic_has_posts( $slug ) ) {
-		return $robots;
-	}
-	unset( $robots['index'], $robots['max-image-preview'], $robots['max-snippet'], $robots['max-video-preview'] );
-	$robots['noindex'] = true;
-	$robots['follow']  = true;
-
-	return $robots;
-}
-add_filter( 'wp_robots', 'sa_topics_robots', 25 );

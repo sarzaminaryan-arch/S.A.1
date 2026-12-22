@@ -3,6 +3,15 @@
 All notable changes to the data model are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: `MAJOR.MINOR` (MAJOR = breaking change to an active entity/URL, MINOR = additive).
 
+## [1.5] — 2026-12-22
+
+### Changed
+- **Level 2 — editorial categories are a plan, not a seed list.** A category is created only when its first article is published. The bulk creation and the `noindex` rule of 1.4 are removed (owner rule).
+- `housing-living` merged into `economy-jobs`, now named «اقتصاد و معیشت». 2 parents and 8 children remain.
+
+### Notes
+- 1.4 was never installed on the live site, so no live slug or URL changes.
+
 ## [1.4] — 2026-12-22
 
 ### Added
