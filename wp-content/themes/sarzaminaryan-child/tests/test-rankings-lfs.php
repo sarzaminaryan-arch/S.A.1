@@ -11,8 +11,8 @@
  *
  * Covered:
  *   1. data/rankings-lfs.php rides on the generated dataset (15 indicators, 31 values,
- *      national 7.4, the period and the source metadata) without touching the census;
- *   2. ascending ranks with ties (three provinces share rank 8), the «better than M»
+ *      national 7.8, the period and the source metadata) without touching the census;
+ *   2. ascending ranks with ties (three provinces share rank 6), the «better than M»
  *      sentence and the exact one-decimal Persian labels;
  *   3. the finder resolves province and county names, returns candidates for ambiguous
  *      ones and normalises kashida/harakat;
@@ -195,46 +195,46 @@ sa_lfs_assert( isset( $indicators['density'] ), 'the hidden acceptance indicator
 sa_lfs_assert( isset( $indicators['lfs_unemployment'] ), 'lfs_unemployment exists' );
 sa_lfs_assert( isset( $indicators['unemployment_rate'] ), 'the census unemployment indicator is untouched' );
 sa_lfs_assert( 'بازار کار — طرح آمارگیری نیروی کار' === sa_rankings_groups()['lfs'], 'the new group exists' );
-sa_lfs_assert( 7.4 === $national['lfs_unemployment'], 'national unemployment is 7.4' );
+sa_lfs_assert( 7.8 === $national['lfs_unemployment'], 'national unemployment is 7.8' );
 sa_lfs_assert( 79926270 === $national['population'], 'the census national total is untouched' );
-sa_lfs_assert( 'تابستان ۱۴۰۴' === $meta['lfs_period'], 'the period metadata is the summer 1404 quarter' );
+sa_lfs_assert( 'تابستان ۱۴۰۵' === $meta['lfs_period'], 'the period metadata is the summer 1405 quarter' );
 sa_lfs_assert( false !== strpos( $meta['lfs_source_url'], 'amar.org.ir' ), 'the source URL points at the Statistical Centre PDF' );
 sa_lfs_assert( 'lfs' === $indicators['lfs_unemployment']['source'] && true === $indicators['lfs_unemployment']['precise'] && 1 === $indicators['lfs_unemployment']['decimals'], 'the indicator is marked precise with one decimal' );
 sa_lfs_assert( array( 'province' ) === $indicators['lfs_unemployment']['levels'], 'the indicator exists at province level only' );
 sa_lfs_assert( 'asc' === $indicators['lfs_unemployment']['direction'], 'the indicator defaults to ascending (lowest rate first)' );
 
 $sa_lfs_values = array(
-	'east-azerbaijan'        => 8.3,
-	'west-azerbaijan'        => 4.1,
-	'ardabil'                => 8.8,
-	'isfahan'                => 9.9,
-	'alborz'                 => 9.0,
-	'ilam'                   => 10.0,
-	'bushehr'                => 7.3,
+	'east-azerbaijan'        => 7.6,
+	'west-azerbaijan'        => 5.7,
+	'ardabil'                => 6.3,
+	'isfahan'                => 11.3,
+	'alborz'                 => 11.6,
+	'ilam'                   => 9.0,
+	'bushehr'                => 8.8,
 	'tehran'                 => 6.4,
-	'chaharmahal-bakhtiari'  => 8.6,
-	'south-khorasan'         => 6.4,
-	'razavi-khorasan'        => 5.3,
-	'north-khorasan'         => 6.6,
-	'khuzestan'              => 10.6,
-	'zanjan'                 => 5.2,
-	'semnan'                 => 6.8,
-	'sistan-baluchestan'     => 10.3,
-	'fars'                   => 7.5,
-	'qazvin'                 => 4.6,
-	'qom'                    => 8.7,
-	'kurdistan'              => 7.2,
-	'kerman'                 => 7.1,
-	'kermanshah'             => 9.8,
-	'kohgiluyeh-boyer-ahmad' => 8.0,
-	'golestan'               => 9.1,
-	'gilan'                  => 8.3,
-	'lorestan'               => 9.3,
-	'mazandaran'             => 6.4,
-	'markazi'                => 5.6,
-	'hormozgan'              => 7.6,
-	'hamadan'                => 5.0,
-	'yazd'                   => 6.0,
+	'chaharmahal-bakhtiari'  => 7.6,
+	'south-khorasan'         => 3.8,
+	'razavi-khorasan'        => 7.5,
+	'north-khorasan'         => 5.3,
+	'khuzestan'              => 11.1,
+	'zanjan'                 => 6.3,
+	'semnan'                 => 6.5,
+	'sistan-baluchestan'     => 7.6,
+	'fars'                   => 8.0,
+	'qazvin'                 => 6.3,
+	'qom'                    => 8.6,
+	'kurdistan'              => 8.8,
+	'kerman'                 => 7.7,
+	'kermanshah'             => 8.3,
+	'kohgiluyeh-boyer-ahmad' => 9.1,
+	'golestan'               => 8.6,
+	'gilan'                  => 7.0,
+	'lorestan'               => 7.7,
+	'mazandaran'             => 6.0,
+	'markazi'                => 6.8,
+	'hormozgan'              => 9.3,
+	'hamadan'                => 4.7,
+	'yazd'                   => 6.6,
 );
 sa_lfs_assert( 31 === count( $sa_lfs_values ), 'the fixture lists all 31 provinces' );
 $sa_lfs_data_ok = true;
@@ -245,40 +245,42 @@ foreach ( $sa_lfs_values as $sa_slug => $sa_value ) {
 		echo "  mismatch: {$sa_slug}\n";
 	}
 }
-sa_lfs_assert( $sa_lfs_data_ok, 'all 31 province values match the validated summer-1404 table' );
+sa_lfs_assert( $sa_lfs_data_ok, 'all 31 province values match the validated summer-1405 table' );
 
 /* 2 — ranks, ties and labels ------------------------------------------------------------ */
 
 $sa_full = sa_rankings_lfs_full();
 sa_lfs_assert( 31 === count( $sa_full ), 'the ranking holds all 31 provinces' );
-sa_lfs_assert( 'west-azerbaijan' === $sa_full[0]['slug'] && 1 === $sa_full[0]['rank'], 'the lowest rate ranks first (West Azerbaijan 4.1)' );
-sa_lfs_assert( 'khuzestan' === $sa_full[30]['slug'] && 31 === $sa_full[30]['rank'], 'the highest rate ranks last (Khuzestan 10.6)' );
-sa_lfs_assert( 4.1 === $sa_full[0]['value'] && 10.6 === $sa_full[30]['value'], 'values keep their decimals in the ranking' );
+sa_lfs_assert( 'south-khorasan' === $sa_full[0]['slug'] && 1 === $sa_full[0]['rank'], 'the lowest rate ranks first (South Khorasan 3.8)' );
+sa_lfs_assert( 'alborz' === $sa_full[30]['slug'] && 31 === $sa_full[30]['rank'], 'the highest rate ranks last (Alborz 11.6)' );
+sa_lfs_assert( 3.8 === $sa_full[0]['value'] && 11.6 === $sa_full[30]['value'], 'values keep their decimals in the ranking' );
 
 $sa_rank_rows = array();
 foreach ( $sa_full as $sa_item ) {
 	$sa_rank_rows[ $sa_item['slug'] ] = $sa_item['rank'];
 }
-sa_lfs_assert( 8 === $sa_rank_rows['tehran'] && 8 === $sa_rank_rows['mazandaran'] && 8 === $sa_rank_rows['south-khorasan'], 'the three 6.4 provinces share rank 8' );
-sa_lfs_assert( 11 === $sa_rank_rows['north-khorasan'], 'the next value (6.6) takes rank 11, not 9' );
-sa_lfs_assert( 19 === $sa_rank_rows['east-azerbaijan'] && 19 === $sa_rank_rows['gilan'], 'the two 8.3 provinces share rank 19' );
-sa_lfs_assert( 21 === $sa_rank_rows['chaharmahal-bakhtiari'], 'the next value (8.6) takes rank 21' );
+sa_lfs_assert( 6 === $sa_rank_rows['ardabil'] && 6 === $sa_rank_rows['zanjan'] && 6 === $sa_rank_rows['qazvin'], 'the three 6.3 provinces share rank 6' );
+sa_lfs_assert( 9 === $sa_rank_rows['tehran'], 'the next value (6.4) takes rank 9, not 7' );
+sa_lfs_assert( 22 === $sa_rank_rows['qom'] && 22 === $sa_rank_rows['golestan'], 'the two 8.6 provinces share rank 22' );
+sa_lfs_assert( 24 === $sa_rank_rows['bushehr'], 'the next value (8.8) takes rank 24' );
 
 $sa_fars = sa_rankings_lfs_province( 'fars' );
-sa_lfs_assert( 16 === $sa_fars['rank'] && 31 === $sa_fars['total'] && 7.5 === $sa_fars['value'], 'Fars: rank 16 of 31 at 7.5' );
-sa_lfs_assert( 15 === $sa_fars['better'], 'Fars is better than 15 provinces (31 − 16)' );
-sa_lfs_assert( array() === $sa_fars['peers'], 'Fars has no tie at 7.5' );
+sa_lfs_assert( 20 === $sa_fars['rank'] && 31 === $sa_fars['total'] && 8.0 === (float) $sa_fars['value'], 'Fars: rank 20 of 31 at 8.0' );
+sa_lfs_assert( 11 === $sa_fars['better'], 'Fars is better than 11 provinces (31 − 20)' );
+sa_lfs_assert( array() === $sa_fars['peers'], 'Fars has no tie at 8.0' );
 $sa_tehran = sa_rankings_lfs_province( 'tehran' );
-sa_lfs_assert( 2 === count( $sa_tehran['peers'] ) && in_array( 'مازندران', $sa_tehran['peers'], true ) && in_array( 'خراسان جنوبی', $sa_tehran['peers'], true ), 'Tehran names its two 6.4 peers' );
-sa_lfs_assert( 21 === $sa_tehran['better'], 'Tehran (rank 8, 2 peers) is strictly better than 21 provinces (31 - 8 - 2)' );
+sa_lfs_assert( array() === $sa_tehran['peers'] && 22 === $sa_tehran['better'], 'Tehran (rank 9, untied) is better than 22 provinces (31 - 9)' );
+$sa_ard = sa_rankings_lfs_province( 'ardabil' );
+sa_lfs_assert( 2 === count( $sa_ard['peers'] ) && in_array( 'زنجان', $sa_ard['peers'], true ) && in_array( 'قزوین', $sa_ard['peers'], true ), 'Ardabil names its two 6.3 peers' );
+sa_lfs_assert( 23 === $sa_ard['better'], 'Ardabil (rank 6, 2 peers) is strictly better than 23 provinces (31 - 6 - 2)' );
 $sa_ea = sa_rankings_lfs_province( 'east-azerbaijan' );
-sa_lfs_assert( 11 === $sa_ea['better'] && 1 === count( $sa_ea['peers'] ), 'East Azerbaijan (rank 19, 1 peer) is strictly better than 11 provinces' );
-$sa_wa = sa_rankings_lfs_province( 'west-azerbaijan' );
-sa_lfs_assert( 30 === $sa_wa['better'], 'West Azerbaijan (rank 1, untied) is better than 30 provinces' );
+sa_lfs_assert( 14 === $sa_ea['better'] && 2 === count( $sa_ea['peers'] ), 'East Azerbaijan (rank 15, 2 peers) is strictly better than 14 provinces' );
+$sa_first = sa_rankings_lfs_province( 'south-khorasan' );
+sa_lfs_assert( 30 === $sa_first['better'], 'South Khorasan (rank 1, untied) is better than 30 provinces' );
 $sa_payload_check = sa_rankings_lfs_payload();
-sa_lfs_assert( 21 === $sa_payload_check['provinces']['tehran'][3] && 11 === $sa_payload_check['provinces']['gilan'][3], 'JS payload `better` counts match PHP tie math' );
-$sa_khz = sa_rankings_lfs_province( 'khuzestan' );
-sa_lfs_assert( 0 === $sa_khz['better'] && 31 === $sa_khz['rank'], 'Khuzestan is better than nobody (last rank)' );
+sa_lfs_assert( 23 === $sa_payload_check['provinces']['ardabil'][3] && 14 === $sa_payload_check['provinces']['east-azerbaijan'][3], 'JS payload `better` counts match PHP tie math' );
+$sa_last = sa_rankings_lfs_province( 'alborz' );
+sa_lfs_assert( 0 === $sa_last['better'] && 31 === $sa_last['rank'], 'Alborz is better than nobody (last rank)' );
 
 sa_lfs_assert( '۱۰٫۶٪' === sa_rankings_value_label( 'lfs_unemployment', 10.6 ), 'the precise label keeps one decimal (۱۰٫۶٪)' );
 sa_lfs_assert( '۶٫۰٪' === sa_rankings_value_label( 'lfs_unemployment', 6 ), 'an integer value still prints one decimal (۶٫۰٪)' );
@@ -339,12 +341,12 @@ sa_lfs_assert( false !== strpos( $sa_hero, 'name="lfs"' ) && false !== strpos( $
 sa_lfs_assert( false !== strpos( $sa_hero, 'value="شیراز"' ), 'the typed name comes back into the input' );
 
 $sa_card = sa_rankings_lfs_card_html( 'fars' );
-sa_lfs_assert( false !== strpos( $sa_card, 'استان فارس: رتبهٔ ۱۶ از ۳۱' ), 'the card states the rank in Persian digits' );
-sa_lfs_assert( false !== strpos( $sa_card, 'نرخ بیکاری فارس ۷٫۵٪' ), 'the card states the rate with one decimal' );
-sa_lfs_assert( false !== strpos( $sa_card, 'وضعش از ۱۵ استان دیگر بهتر است' ), 'the card says how many provinces are behind' );
-sa_lfs_assert( false !== strpos( $sa_card, 'رقم کشوری' ) && false !== strpos( $sa_card, '۷٫۴٪' ), 'the card shows the national figure' );
+sa_lfs_assert( false !== strpos( $sa_card, 'استان فارس: رتبهٔ ۲۰ از ۳۱' ), 'the card states the rank in Persian digits' );
+sa_lfs_assert( false !== strpos( $sa_card, 'نرخ بیکاری فارس ۸٫۰٪' ), 'the card states the rate with one decimal' );
+sa_lfs_assert( false !== strpos( $sa_card, 'وضعش از ۱۱ استان دیگر بهتر است' ), 'the card says how many provinces are behind' );
+sa_lfs_assert( false !== strpos( $sa_card, 'رقم کشوری' ) && false !== strpos( $sa_card, '۷٫۸٪ (+۰٫۴ نسبت به تابستان ۱۴۰۴)' ), 'the card shows the national figure and its change from the previous period' );
 sa_lfs_assert( false !== strpos( $sa_card, 'دانلود جدول کامل (CSV)' ), 'the card links the CSV' );
-$sa_card_last = sa_rankings_lfs_card_html( 'khuzestan' );
+$sa_card_last = sa_rankings_lfs_card_html( 'alborz' );
 sa_lfs_assert( false !== strpos( $sa_card_last, 'از هیچ استان دیگری بهتر نیست' ), 'the last province gets the special sentence' );
 sa_lfs_assert( '' === sa_rankings_lfs_card_html( 'nope' ) && '' === sa_rankings_lfs_card_html( '' ), 'an unknown or empty slug renders no card' );
 
@@ -389,16 +391,16 @@ if ( preg_match( '/id="sa-lfs-data">(.*)<\/script>/s', $sa_sections, $sa_m ) ) {
 sa_lfs_assert( is_array( $sa_payload ) && $sa_payload, 'the payload is valid JSON' );
 sa_lfs_assert( 31 === count( $sa_payload['provinces'] ), 'the payload carries all 31 provinces' );
 sa_lfs_assert( 460 <= count( $sa_payload['places'] ), 'the payload carries every province and county name (' . count( $sa_payload['places'] ) . ')' );
-sa_lfs_assert( 7.4 === $sa_payload['national'] && 'lfs_unemployment' === $sa_payload['indicator'], 'the payload names the indicator and the national figure' );
+sa_lfs_assert( 7.8 === $sa_payload['national'] && 'lfs_unemployment' === $sa_payload['indicator'], 'the payload names the indicator and the national figure' );
 sa_lfs_assert( false !== strpos( $sa_payload['csv'], 'sa_lfs_csv' ), 'the payload links the CSV endpoint' );
-sa_lfs_assert( isset( $sa_payload['provinces']['fars'] ) && 16 === $sa_payload['provinces']['fars'][1] && 7.5 === $sa_payload['provinces']['fars'][2] && 15 === $sa_payload['provinces']['fars'][3], 'the Fars card data matches the server card' );
+sa_lfs_assert( isset( $sa_payload['provinces']['fars'] ) && 20 === $sa_payload['provinces']['fars'][1] && 8.0 === (float) $sa_payload['provinces']['fars'][2] && 11 === $sa_payload['provinces']['fars'][3], 'the Fars card data matches the server card' );
 
 /* 6 — CSV equals the page, sources, wiring, budget --------------------------------------- */
 
 $sa_csv = sa_rankings_lfs_csv_rows();
 sa_lfs_assert( 31 === count( $sa_csv ), 'the CSV has 31 data rows' );
-sa_lfs_assert( array( 1, 'west-azerbaijan', 'آذربایجان غربی', '4.1' ) === array_slice( $sa_csv[0], 0, 4 ), 'the first CSV row is rank 1 with a dot decimal' );
-sa_lfs_assert( array( 31, 'khuzestan', 'خوزستان', '10.6' ) === array_slice( $sa_csv[30], 0, 4 ), 'the last CSV row is Khuzestan 10.6' );
+sa_lfs_assert( array( 1, 'south-khorasan', 'خراسان جنوبی', '3.8' ) === array_slice( $sa_csv[0], 0, 4 ), 'the first CSV row is rank 1 with a dot decimal' );
+sa_lfs_assert( array( 31, 'alborz', 'البرز', '11.6' ) === array_slice( $sa_csv[30], 0, 4 ), 'the last CSV row is Alborz 11.6' );
 $sa_csv_match = true;
 foreach ( $sa_csv as $i => $sa_row ) {
 	if ( (int) $sa_row[0] !== (int) $sa_full[ $i ]['rank'] || $sa_row[1] !== $sa_full[ $i ]['slug'] || (float) $sa_row[3] !== (float) $sa_full[ $i ]['value'] ) {
@@ -406,10 +408,10 @@ foreach ( $sa_csv as $i => $sa_row ) {
 	}
 }
 sa_lfs_assert( $sa_csv_match, 'every CSV row equals the page row (rank, slug, value)' );
-sa_lfs_assert( 'تابستان ۱۴۰۴' === $sa_csv[0][5] && 'مرکز آمار ایران' === $sa_csv[0][6], 'the CSV carries period and source' );
+sa_lfs_assert( 'تابستان ۱۴۰۵' === $sa_csv[0][5] && 'مرکز آمار ایران' === $sa_csv[0][6], 'the CSV carries period and source' );
 
 $sa_source = sa_rankings_source_html( 'lfs_unemployment' );
-sa_lfs_assert( false !== strpos( $sa_source, 'amar.org.ir' ) && false !== strpos( $sa_source, 'تابستان ۱۴۰۴' ) && false !== strpos( $sa_source, '۷٫۴' ), 'the LFS source line names the PDF, the period and the national figure' );
+sa_lfs_assert( false !== strpos( $sa_source, 'amar.org.ir' ) && false !== strpos( $sa_source, 'تابستان ۱۴۰۵' ) && false !== strpos( $sa_source, '۷٫۸' ) && false === strpos( $sa_source, '..' ), 'the LFS source line names the PDF, the period and the national figure' );
 sa_lfs_assert( false !== strpos( sa_rankings_source_html(), 'jalilian/iran2016census' ), 'the census source line is untouched' );
 sa_lfs_assert( false !== strpos( sa_rankings_page_lead( 'lfs_unemployment' ), 'رتبهٔ ۳۱ استان' ), 'the LFS lead describes the ranking' );
 sa_lfs_assert( false !== strpos( sa_rankings_page_lead(), 'سرشماری ۱۳۹۵' ), 'the census lead is untouched' );
@@ -454,8 +456,8 @@ sa_lfs_assert( false !== strpos( $sa_density_table, 'id="sa-rank-table"' ) && fa
 
 $_GET = array( 'indicator' => 'lfs_unemployment' );
 $sa_lfs_table = sa_rankings_table_html( array_merge( sa_rankings_request_args(), array( 'base_url' => 'https://sarzaminaryan.ir/rankings/' ) ) );
-sa_lfs_assert( false !== strpos( $sa_lfs_table, 'طرح آمارگیری نیروی کار · تابستان ۱۴۰۴' ), 'the LFS table banner carries the period as its kicker' );
-sa_lfs_assert( false !== strpos( $sa_lfs_table, '۱۰٫۶٪' ) || false !== strpos( $sa_lfs_table, '۴٫۱٪' ), 'the table prints one-decimal rates' );
+sa_lfs_assert( false !== strpos( $sa_lfs_table, 'طرح آمارگیری نیروی کار · تابستان ۱۴۰۵' ), 'the LFS table banner carries the period as its kicker' );
+sa_lfs_assert( false !== strpos( $sa_lfs_table, '۱۱٫۶٪' ) || false !== strpos( $sa_lfs_table, '۳٫۸٪' ), 'the table prints one-decimal rates' );
 sa_lfs_assert( false !== strpos( $sa_lfs_table, 'amar.org.ir' ), 'the table carries the LFS source line' );
 
 $_GET = array();
@@ -466,7 +468,7 @@ $sa_map_rendered = sa_rankings_lfs_map_html( '' );
 sa_lfs_assert( false !== strpos( $sa_map_rendered, 'OpenStreetMap' ) && false !== strpos( $sa_map_rendered, 'ODbL' ), 'rendered map HTML prints the required OpenStreetMap ODbL attribution' );
 
 $sa_card_tehran = sa_rankings_lfs_card_html( 'tehran' );
-sa_lfs_assert( false !== strpos( $sa_card_tehran, '۲۱ استان دیگر' ) && false === strpos( $sa_card_tehran, '  با ' ), 'Tehran card prints ۲۱ (not ۲۳) with no double space before peer sentence' );
+sa_lfs_assert( false !== strpos( $sa_card_tehran, '۲۲ استان دیگر' ) && false === strpos( $sa_card_tehran, '  با ' ), 'Tehran card prints ۲۲ with no double space before peer sentence' );
 
 sa_lfs_assert( 2 === substr_count( $sa_lfs_inc, ", ',', '\"', '' )" ), 'both fputcsv() calls pass explicit empty $escape for PHP 8.4 safety' );
 sa_lfs_assert( false !== strpos( $sa_lfs_inc, 'X-Robots-Tag: noindex, nofollow' ) && false !== strpos( $sa_lfs_inc, 'litespeed_control_set_nocache' ), 'CSV endpoint sets X-Robots-Tag and disables LiteSpeed caching' );
@@ -497,13 +499,14 @@ sa_lfs_assert( false === strpos( $sa_front, 'رتبه‌بندی نرخ بیکا
 sa_lfs_assert( false === strpos( $sa_front, 'تابستان ۱۴۰۴' ) && false !== strpos( $sa_front, 'sa_rankings_lfs_period_label' ), 'v2.50.21: front-page banner reads LFS period dynamically instead of hardcoding Summer 1404' );
 $sa_lfs_src_21 = sa_lfs_file( 'inc/rankings-lfs.php' );
 $sa_tpl_src_21 = sa_lfs_file( 'template-rankings.php' );
+sa_lfs_assert( false === strpos( $sa_lfs_src_21, 'summer-1404' ), 'v2.51.0: the CSV download name carries no hardcoded quarter' );
 sa_lfs_assert( false === strpos( $sa_lfs_src_21, 'تابستان ۱۴۰۴' ) && false === strpos( $sa_tpl_src_21, 'تابستان ۱۴۰۴' ), 'v2.50.21: inc/rankings-lfs.php and template-rankings.php contain zero hardcoded Summer 1404 literals' );
 $sa_lfs_meta_21 = sa_rankings_lfs_meta();
-sa_lfs_assert( 'A' === (string) ( $sa_lfs_meta_21['lfs_confidence'] ?? '' ) && array_key_exists( 'lfs_prev_period', $sa_lfs_meta_21 ) && array_key_exists( 'lfs_prev_national', $sa_lfs_meta_21 ), 'v2.50.21: rankings-lfs.php exposes lfs_confidence=A and optional prev_period/prev_national keys' );
+sa_lfs_assert( 'B' === (string) ( $sa_lfs_meta_21['lfs_confidence'] ?? '' ) && array_key_exists( 'lfs_prev_period', $sa_lfs_meta_21 ) && array_key_exists( 'lfs_prev_national', $sa_lfs_meta_21 ), 'v2.50.21: rankings-lfs.php exposes lfs_confidence=B (press table, PDF check pending) and optional prev_period/prev_national keys' );
 
 /* v2.50.8: LFS disambiguation, lead accuracy, single table & Dataset distribution ------- */
 $sa_fars_detail = sa_rankings_detail_html( 'province', 'fars', (array) sa_rankings_row( 'province', 'fars' ), true );
-sa_lfs_assert( false !== strpos( $sa_fars_detail, '(سرشماری ۱۳۹۵)' ) && false !== strpos( $sa_fars_detail, '(تابستان ۱۴۰۴)' ), 'v2.50.8: province detail labels census vs LFS unemployment rows' );
+sa_lfs_assert( false !== strpos( $sa_fars_detail, '(سرشماری ۱۳۹۵)' ) && false !== strpos( $sa_fars_detail, '(تابستان ۱۴۰۵)' ), 'v2.50.8: province detail labels census vs LFS unemployment rows' );
 $sa_lead_lfs = sa_rankings_page_lead( 'population' );
 sa_lfs_assert( false !== strpos( $sa_lead_lfs, '۱۴ شاخص سرشماری ۱۳۹۵، ۱ شاخص طرح آمارگیری نیروی کار' ) && false !== strpos( $sa_lead_lfs, '۲۹ شاخص تکمیلی و محاسبه‌شده' ), 'v2.50.22: lead distinguishes 14 census + 1 LFS + 29 supplementary/computed irangeo indicators' );
 $_GET                                 = array();
