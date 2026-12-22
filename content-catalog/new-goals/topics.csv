@@ -12,16 +12,16 @@ id,title_fa,category,article_status,merged_into,data_31,data_period_fa,phase_fa,
 11,قطب‌های دانش‌بنیان ایران: استان‌های برتر در فناوری و نوآوری,education-tech,queued,,partial,۱۴۰۳، ۹ استان,فاز ۲,knowledge-based-hubs,یافتن جدول هر ۳۱ استان
 12,کتاب‌خوان‌ترین استان‌های ایران: سرانه کتابخانه و اعضای فعال,education-tech,queued,,not_collected,,فاز ۳,reading-libraries-provinces,گردآوری دادهٔ ۳۱ استان
 13,استان‌های برتر کنکور: بیشترین رتبه‌های زیر ۱۰۰۰ از کجا هستند؟,education-tech,queued,,not_collected,,فاز ۳,konkoor-top-provinces,گردآوری دادهٔ ۳۱ استان
-14,قطب‌های درمانی ایران: رتبه‌بندی تخت بیمارستانی در ۳۱ استان,health-environment,queued,,not_collected,,فاز ۲,hospital-beds-provinces,گردآوری دادهٔ ۳۱ استان
+14,قطب‌های درمانی ایران: رتبه‌بندی تخت بیمارستانی در ۳۱ استان,health-environment,queued,,not_collected,,فاز ۲,hospital-beds-provinces,یافتن جدول تخت هر ۳۱ استان؛ تا آن زمان موضوع‌های ۶۵ و ۶۶ جای آن را می‌گیرند
 15,سرانه پزشک متخصص در استان‌ها: کجا بیشتر و کجا کمتر؟,health-environment,queued,,not_collected,,فاز ۳,specialist-doctors-provinces,گردآوری دادهٔ ۳۱ استان
 16,ورزشی‌ترین استان‌های ایران: سرانه فضای ورزشی و باشگاه‌ها,provinces-sport,queued,,not_collected,,فاز ۳,sports-space-provinces,گردآوری دادهٔ ۳۱ استان
 17,نرخ مرگ‌ومیر نوزادان: رقابت ۳۱ استان در شاخص سلامت,health-environment,queued,,not_collected,,فاز ۳,infant-mortality-provinces,گردآوری دادهٔ ۳۱ استان
 18,امید به زندگی در استان‌های ایران: کجا بیشتر عمر می‌کنند؟,health-environment,queued,,not_collected,,فاز ۲,life-expectancy-provinces,گردآوری دادهٔ ۳۱ استان
-19,گران‌ترین و ارزان‌ترین استان‌ها برای خرید مسکن,housing-living,queued,,not_collected,,فاز ۲,housing-prices-provinces,گردآوری دادهٔ ۳۱ استان
-20,نرخ اجاره‌نشینی و مالکیت مسکن در ۳۱ استان ایران,housing-living,draft,,partial,۱۴۰۴,فاز ۱,rent-vs-ownership-provinces,یافتن جدول هر ۳۱ استان
-21,قدرت خرید مسکن: نسبت قیمت مسکن به درآمد خانوار,housing-living,queued,,not_collected,,فاز ۳,housing-affordability-index,گردآوری دادهٔ ۳۱ استان
-22,هزینه و درآمد خانوار: پردرآمدترین و کم‌درآمدترین استان‌های ایران,housing-living,draft,,partial,۱۴۰۴، ۲ استان,فاز ۱,household-income-expense,یافتن جدول هر ۳۱ استان
-23,ضریب جینی استان‌ها: نقشه نابرابری درآمدی در ایران,housing-living,draft,,partial,۱۴۰۴، ۲ استان,فاز ۱,gini-inequality-provinces,یافتن جدول هر ۳۱ استان
+19,گران‌ترین و ارزان‌ترین استان‌ها برای خرید مسکن,economy-jobs,queued,,not_collected,,فاز ۲,housing-prices-provinces,گردآوری دادهٔ ۳۱ استان
+20,نرخ اجاره‌نشینی و مالکیت مسکن در ۳۱ استان ایران,economy-jobs,draft,,partial,۱۴۰۴,فاز ۱,rent-vs-ownership-provinces,یافتن جدول هر ۳۱ استان
+21,قدرت خرید مسکن: نسبت قیمت مسکن به درآمد خانوار,economy-jobs,queued,,not_collected,,فاز ۳,housing-affordability-index,گردآوری دادهٔ ۳۱ استان
+22,هزینه و درآمد خانوار: پردرآمدترین و کم‌درآمدترین استان‌های ایران,economy-jobs,draft,,partial,۱۴۰۳، ۳۰ استان,فاز ۱,household-income-expense,یافتن رقم اردبیل برای کامل‌شدن ۳۱ استان
+23,ضریب جینی استان‌ها: نقشه نابرابری درآمدی در ایران,economy-jobs,draft,,partial,۱۴۰۴، ۲ استان,فاز ۱,gini-inequality-provinces,یافتن جدول هر ۳۱ استان
 24,بیکارترین و پرکارترین استان‌های ایران – رتبه‌بندی نرخ بیکاری,economy-jobs,ready,,full,تابستان ۱۴۰۵,فاز ۱,unemployment-rate-provinces,بازنویسی جدول با تابستان ۱۴۰۵ (متن فعلی بهار ۱۴۰۴ دارد)
 25,نرخ مشارکت اقتصادی و سهم زنان در بازار کار استان‌ها,economy-jobs,queued,,census_1395,سرشماری ۱۳۹۵,فاز ۲,women-labor-participation,نوشتن با برچسب روشن ۱۳۹۵ یا یافتن دورهٔ تازهٔ ۳۱ استانی
 26,نقشه ساختار شغلی ایران: استان‌های کشاورزی، صنعتی و خدماتی,economy-jobs,queued,,not_collected,,فاز ۲,job-sectors-provinces,گردآوری دادهٔ ۳۱ استان
@@ -36,7 +36,7 @@ id,title_fa,category,article_status,merged_into,data_31,data_period_fa,phase_fa,
 35,نقشه حمل‌ونقل ایران: فرودگاه، راه‌آهن و بزرگراه به تفکیک استان,culture-travel,queued,,not_collected,,فاز ۲,transport-map-provinces,گردآوری دادهٔ ۳۱ استان
 36,سرعت اینترنت در استان‌های ایران: کجا سریع‌ترین و کجا کندترین؟,education-tech,queued,,not_collected,,فاز ۳,internet-speed-provinces,گردآوری دادهٔ ۳۱ استان
 37,ضریب نفوذ اینترنت و تلفن همراه در ۳۱ استان,education-tech,queued,,not_collected,,فاز ۳,digital-penetration-iran,گردآوری دادهٔ ۳۱ استان
-38,پوشش شبکه گاز و برق: استان‌های پیشتاز در انرژی خانگی,housing-living,queued,,not_collected,,فاز ۳,gas-electricity-coverage,گردآوری دادهٔ ۳۱ استان
+38,پوشش شبکه گاز و برق: استان‌های پیشتاز در انرژی خانگی,economy-jobs,queued,,not_collected,,فاز ۳,gas-electricity-coverage,گردآوری دادهٔ ۳۱ استان
 39,۱۰ استان برتر از نظر آثار ثبت‌شده ملی و جهانی یونسکو,culture-travel,queued,,partial,ثبت جهانی یونسکو ۲۰۲۶؛ ثبت ملی ندارد,فاز ۱,heritage-sites-provinces,یافتن شمار آثار ثبت ملی هر ۳۱ استان، یا محدودکردن عنوان به ثبت جهانی
 40,پایتخت‌های ورزش ایران: بیشترین مدال‌آور المپیک از کدام استان‌اند؟,provinces-sport,queued,,not_collected,,فاز ۳,olympic-medalists-provinces,گردآوری دادهٔ ۳۱ استان
 41,استان‌های برتر فوتبال ایران: تیم‌های لیگ برتر و ملی‌پوشان,iran-football,ready,,not_applicable,فصل ۱۴۰۵–۱۴۰۶,فاز ۳,football-provinces-iran,رفع تناقض‌های مس سرچشمه، بهمن کرج و ملوان؛ حذف برچسب‌های داخلی؛ لینک داخلی
@@ -59,3 +59,10 @@ id,title_fa,category,article_status,merged_into,data_31,data_period_fa,phase_fa,
 58,استان‌های برتر صادرات غیرنفتی ایران,economy-jobs,queued,,not_collected,,فاز ۳,non-oil-exports-provinces,گردآوری دادهٔ ۳۱ استان
 59,۱۰ استان برتر در تولید خودرو و قطعات صنعتی,economy-jobs,queued,,not_collected,,فاز ۴,automotive-provinces-iran,گردآوری دادهٔ ۳۱ استان
 60,پایتخت‌های کشاورزی ایران: هر استان چه محصولی اول است؟,economy-jobs,merged,29,,,,,بخشی از موضوع 29
+61,هفت شهر ثروتمند ایران کدام‌اند؟,economy-jobs,queued,,counties,۱۳۹۵ تا ۱۳۹۷، ۴۲۸ شهرستان,فاز ۱,richest-cities-iran,نوشتن مقاله؛ در متن روشن باشد که داده برای شهرستان است
+62,هفت شهر کم‌درآمد ایران کدام‌اند؟,economy-jobs,queued,,counties,۱۳۹۵ تا ۱۳۹۷، ۴۲۷ شهرستان,فاز ۱,poorest-cities-iran,نوشتن مقاله با لحن محترمانه؛ علت‌ها و نیازها هم بیاید
+63,هفت استان ثروتمند ایران: با نفت و بدون نفت,economy-jobs,queued,,full,۱۴۰۲,فاز ۱,richest-provinces-iran,نوشتن مقاله با دو جدول با نفت و بدون نفت
+64,هفت استان کم‌درآمد ایران,economy-jobs,queued,,full,۱۴۰۲,فاز ۱,poorest-provinces-iran,نوشتن مقاله
+65,هفت شهر ایران با بیشترین امکانات درمانی,health-environment,queued,,cities,دی ۱۴۰۵، ۹ شهر,فاز ۱,top-medical-cities-iran,نوشتن مقاله؛ رتبه بر پایهٔ عضو نظام پزشکی، بیمارستان فقط با سال خودش
+66,پزشک در ۳۱ استان ایران: کجا بیشتر و کجا کمتر؟,health-environment,queued,,full,مرداد ۱۴۰۵,فاز ۱,doctors-per-capita-provinces,نوشتن مقاله
+67,بیشترین سپردهٔ بانکی در کدام استان‌هاست؟,economy-jobs,queued,,partial,۱۴۰۳، ۷ استان,فاز ۵,bank-deposits-provinces,یافتن جدول هر ۳۱ استان
