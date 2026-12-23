@@ -172,7 +172,10 @@ function sa_type_badge( $type ) {
 function sa_card_meta( $post_id ) {
 	$type = get_post_type( $post_id );
 	if ( 'post' === $type || ( function_exists( 'sa_is_guide_type' ) && sa_is_guide_type( $type ) ) ) {
-		return get_the_date( '', $post_id );
+		// v2.52.2: named Jalali month on card meta lines.
+		return function_exists( 'sa_jalali_date' )
+			? (string) sa_jalali_date( 'j F Y', get_post_time( 'U', false, $post_id ) )
+			: get_the_date( '', $post_id );
 	}
 	if ( 'province' === $type ) {
 		$term = sa_province_term_for_post( $post_id );
@@ -233,13 +236,13 @@ function sa_posted_on() {
 	printf(
 		'<span class="posted-on"><time class="entry-date published" datetime="%1$s">%2$s</time></span>',
 		esc_attr( get_the_date( DATE_W3C ) ),
-		esc_html( get_the_date() )
+		esc_html( function_exists( 'sa_jalali_date' ) ? sa_jalali_date( 'j F Y', get_post_time( 'U' ) ) : get_the_date() ) // v2.52.2: named Jalali month.
 	);
 	if ( get_the_modified_time( 'U' ) - get_the_time( 'U' ) > DAY_IN_SECONDS ) {
 		printf(
 			' <span class="updated-on">(به‌روزرسانی: <time class="updated" datetime="%1$s">%2$s</time>)</span>',
 			esc_attr( get_the_modified_date( DATE_W3C ) ),
-			esc_html( get_the_modified_date() )
+			esc_html( function_exists( 'sa_jalali_date' ) ? sa_jalali_date( 'j F Y', get_post_modified_time( 'U' ) ) : get_the_modified_date() ) // v2.52.2: named Jalali month.
 		);
 	}
 }
@@ -1156,11 +1159,11 @@ function sa_updated_badge( $post_id = 0 ) {
 	}
 	$ts = $verified ? strtotime( $verified ) : false;
 	if ( $ts ) {
-		echo '<span class="sa-cyber-id__type-tag"><time datetime="' . esc_attr( $verified ) . '">بازبینی: ' . esc_html( wp_date( 'Y/m/d', $ts ) ) . '</time></span>';
+		echo '<span class="sa-cyber-id__type-tag"><time datetime="' . esc_attr( $verified ) . '">بازبینی: ' . esc_html( function_exists( 'sa_jalali_date' ) ? sa_jalali_date( 'j F Y', $ts ) : wp_date( 'Y/m/d', $ts ) ) . '</time></span>'; // v2.52.2: named Jalali month.
 		return;
 	}
 	$mod_iso = get_the_modified_date( 'Y-m-d', $post_id );
-	$mod_lbl = get_the_modified_date( 'Y/m/d', $post_id );
+	$mod_lbl = function_exists( 'sa_jalali_date' ) ? (string) sa_jalali_date( 'j F Y', get_post_modified_time( 'U', false, $post_id ) ) : get_the_modified_date( 'Y/m/d', $post_id ); // v2.52.2: named Jalali month.
 	if ( $mod_lbl ) {
 		echo '<span class="sa-cyber-id__type-tag"><time datetime="' . esc_attr( (string) $mod_iso ) . '">به‌روزرسانی: ' . esc_html( (string) $mod_lbl ) . '</time></span>';
 	}

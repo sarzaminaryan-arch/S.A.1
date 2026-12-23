@@ -148,6 +148,13 @@ function sa_rankings_data() {
 			if ( is_array( $ind_def ) && empty( $ind_def['direction'] ) ) {
 				$data['indicators'][ $ind_key ]['direction'] = in_array( $ind_key, $lower_is_better, true ) ? 'asc' : 'desc';
 			}
+			// v2.52.2 (P1): no value judgement on the coldest-month temperature —
+			// colder is not better. Ranking stays ascending; the generated
+			// judgement label is dropped so the neutral fallback is shown.
+			// The data file is generated; the fix lives here at load time.
+			if ( 'coldest_month_temp_c' === $ind_key && isset( $data['indicators'][ $ind_key ]['direction_label'] ) ) {
+				unset( $data['indicators'][ $ind_key ]['direction_label'] );
+			}
 		}
 	}
 	if ( $saw_preview ) {
@@ -1580,7 +1587,7 @@ function sa_rankings_section_hub_html( $args = array(), $base = '' ) {
 			'tone'     => 'pop',
 			'badge'    => '۴۲۹ شهرستان',
 			'title'    => 'جمعیت و تراکم',
-			'desc'     => 'جمعیت، مساحت، رشد و تغییر رتبه ۹۰←۹۵',
+			'desc'     => 'جمعیت، مساحت، رشد و تغییر رتبه ۹۰←۹۵ (۴۲۹ شهرستانِ دارای دادهٔ سرشماری ۱۳۹۵ از ۴۸۳ شهرستان ثبت‌شده)',
 			'href'     => sa_rankings_url( $base, array( 'level' => 'province', 'indicator' => 'population_density' ) ) . '#sa-rank-table',
 			'nofollow' => true,
 		),
@@ -2740,7 +2747,17 @@ function sa_rankings_value_label( $key, $value, $long = false ) {
 		return $number;
 	}
 
-	return ( '٪' === $unit ) ? $number . $unit : $number . ' ' . $unit;
+	if ( '٪' === $unit ) {
+		return $number . $unit;
+	}
+	if ( 0 === strpos( $unit, '°' ) ) {
+			// v2.52.2 (P1): LRM anchors keep a degree value in logical order
+			// inside RTL cells instead of flipping to the reversed unit.
+			$lrm = "\xE2\x80\x8E";
+			return $lrm . $number . $lrm . ' ' . $unit;
+	}
+
+	return $number . ' ' . $unit;
 }
 
 /**
@@ -3566,27 +3583,41 @@ function sa_rankings_source_method_suffix() {
 function sa_rankings_tiles_html( $level, $slug, array $row ) {
 	$province_name = ( 'county' === $level && ! empty( $row['province'] ) ) ? sa_rankings_province_name( $row['province'] ) : '';
 	$out           = '<div class="sa-rank__tiles">';
+	$meta = sa_rankings_meta();
 
 	foreach ( sa_rankings_tiles() as $key ) {
-		$def = sa_rankings_indicator( $key );
-		if ( ! $def || ! isset( $row[ $key ] ) ) {
+		// v2.52.2 (P0.3): the province unemployment tile prefers the latest
+		// labour-force survey figure (lfs_unemployment) over the 1395 census;
+		// counties keep the census tile (no county LFS values exist).
+		$use_key = $key;
+		if ( 'province' === $level && 'unemployment_rate' === $key && isset( $row['lfs_unemployment'] ) ) {
+			$use_key = 'lfs_unemployment';
+		}
+		$def = sa_rankings_indicator( $use_key );
+		if ( ! $def || ! isset( $row[ $use_key ] ) ) {
 			continue;
 		}
-		$ind_dir = sa_rankings_indicator_direction( $key );
-		$rank    = sa_rankings_rank( $level, $slug, $key, $ind_dir );
+		$ind_dir = sa_rankings_indicator_direction( $use_key );
+		$rank    = sa_rankings_rank( $level, $slug, $use_key, $ind_dir );
 		if ( ! $rank ) {
 			continue;
 		}
 
-		$tile_label = ( 'unemployment_rate' === $key ) ? $def['label'] . ' (۱۳۹۵)' : (string) $def['label'];
+		if ( 'lfs_unemployment' === $use_key ) {
+			$tile_label = $def['label'] . ' (' . ( isset( $meta['lfs_period'] ) ? (string) $meta['lfs_period'] : '' ) . ')';
+		} elseif ( 'unemployment_rate' === $use_key ) {
+			$tile_label = $def['label'] . ' (۱۳۹۵)';
+		} else {
+			$tile_label = (string) $def['label'];
+		}
 		$out       .= '<div class="sa-rank__tile">';
 		$out       .= '<span class="sa-rank__tile-label">' . esc_html( $tile_label ) . '</span>';
-		$out       .= '<strong class="sa-rank__tile-value">' . esc_html( sa_rankings_value_label( $key, $row[ $key ] ) ) . '</strong>';
+		$out       .= '<strong class="sa-rank__tile-value">' . esc_html( sa_rankings_value_label( $use_key, $row[ $use_key ] ) ) . '</strong>';
 		$out       .= '<span class="sa-rank__tile-rank">' . esc_html( sa_rankings_ordinal( $rank['rank'], $rank['total'] ) ) . '</span>';
 		$out       .= '<span class="sa-rank__tile-bar" aria-hidden="true"><i style="width:' . esc_attr( number_format( sa_rankings_share( $rank['rank'], $rank['total'] ), 1, '.', '' ) ) . '%"></i></span>';
 
 		if ( '' !== $province_name ) {
-			$in_province = sa_rankings_province_rank( $slug, $key, $ind_dir );
+			$in_province = sa_rankings_province_rank( $slug, $use_key, $ind_dir );
 			if ( $in_province ) {
 				$out .= '<span class="sa-rank__tile-sub">' . esc_html(
 					sprintf(
@@ -3632,7 +3663,11 @@ function sa_rankings_detail_html( $level, $slug, array $row, $open = false, $pla
 	$meta = sa_rankings_meta();
 	$base = sa_rankings_page_url();
 	$out  = '<details class="sa-rank__more"' . ( $open ? ' open' : '' ) . '>';
-	$out .= '<summary class="sa-rank__more-summary">' . esc_html( sprintf( 'رتبه در همهٔ %s شاخص', sa_rankings_number( $shown ) ) ) . '</summary>';
+	// v2.52.2 (P0.4): the count is labelled by level — 43 provincial vs 25
+	// county indicators of the 44 defined (24 shared, 19 province-only,
+	// 1 county-only); the figure still counts what this row can show.
+	$level_word = ( 'province' === $level ) ? 'شاخص استانی' : 'شاخص شهرستانی';
+	$out .= '<summary class="sa-rank__more-summary">' . esc_html( sprintf( 'رتبه در همهٔ %s %s', sa_rankings_number( $shown ), $level_word ) ) . '</summary>';
 	$out .= '<dl class="sa-rank__dl">';
 
 	foreach ( $indicators as $key => $def ) {
@@ -3730,9 +3765,18 @@ function sa_rankings_lead( $level, $slug, array $row ) {
 		$unit
 	);
 
-	$unemployment = sa_rankings_rank( $level, $slug, 'unemployment_rate', sa_rankings_indicator_direction( 'unemployment_rate' ) );
+	// v2.52.2 (P0.3): provinces lead with the latest LFS unemployment
+	// (labelled with its period); counties keep the 1395 census figure.
+	$unemp_key  = 'unemployment_rate';
+	$unemp_note = 'سرشماری ۱۳۹۵، کمترین = رتبهٔ ۱';
+	if ( 'province' === $level && isset( $row['lfs_unemployment'] ) ) {
+		$meta       = sa_rankings_meta();
+		$unemp_key  = 'lfs_unemployment';
+		$unemp_note = ( isset( $meta['lfs_period'] ) ? (string) $meta['lfs_period'] : '' ) . '، کمترین = رتبهٔ ۱';
+	}
+	$unemployment = sa_rankings_rank( $level, $slug, $unemp_key, sa_rankings_indicator_direction( $unemp_key ) );
 	if ( $unemployment ) {
-		$text .= sprintf( ' و از نظر نرخ بیکاری (سرشماری ۱۳۹۵، کمترین = رتبهٔ ۱) در %s.', sa_rankings_ordinal( $unemployment['rank'], $unemployment['total'] ) );
+		$text .= sprintf( ' و از نظر نرخ بیکاری (%s) در %s.', $unemp_note, sa_rankings_ordinal( $unemployment['rank'], $unemployment['total'] ) );
 	} else {
 		$text .= '.';
 	}
@@ -6295,7 +6339,7 @@ function sa_rankings_dataset_schema() {
 		'@type'               => 'Dataset',
 		'identifier'          => $url . '#dataset',
 		'name'                => 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران',
-		'description'         => 'مجموعه‌دادهٔ رسمی ۳۱ استان و ۴۸۳ شهرستان ایران شامل ۴۴ شاخص: ۱۴ شاخص سرشماری ۱۳۹۵ (۴۲۹ شهرستان؛ جمعیت، ساختار سنی، فعالیت اقتصادی و سواد)، ۱۱ شاخص تکمیلی و خانوار (مساحت، تراکم، سهم جمعیت، رشد سالانه ۱۳۹۰–۱۳۹۵ با هم‌ترازی مرز طبس، تعداد شهرستان ۱۳۹۵، تعداد و بُعد خانوار ۱۳۹۵ با جمع دقیق ۲۴٬۱۹۶٬۰۳۵ خانوار، جمعیت در سن کار، شاخص سالمندی، بیکاری تحصیلات عالی و باسوادی زنان)، ۶ شاخص جغرافیایی (ارتفاع از سطح دریا از Copernicus DEM GLO-90 برای همهٔ ۴۸۳ شهرستان شامل ۵۴ شهرستان جدید و ۳۱ مرکز استان، فاصلهٔ هوایی تا تهران و مرکز استان، عرض و طول جغرافیایی، تعداد استان‌های هم‌مرز)، ۶ شاخص اقلیمی ۲۵ساله (۲۰۰۱–۲۰۲۵، NASA POWER MERRA-2/CERES، درجهٔ B برای ۳۱ مرکز استان: میانگین دما، گرم‌ترین و سردترین ماه، بارش سالانه، رطوبت نسبی و تابش خورشیدی روزانه)، ۴ شاخص افتخارات جهانی و گردشگری ۲۰۲۶ (پرونده‌های میراث جهانی کل و تک‌استانی، ذخیره‌گاه‌های زیست‌کره و مجموع عناوین جهانی یونسکو و UN Tourism)، شاخص اصالت و دیرینگی تاریخی (امتیاز ۰ تا ۱۰۰ شهرها و مناطق بر پایهٔ قدمت با سال مرجع ۲۰۲۵ میلادی، منابع: فازهای ۱ تا ۳ سرزمین آریان)، شاخص ترکیبی سرزمین (SIS نسخهٔ ۱ با ۶ خوشه و وزن‌های اعلام‌شده) همراه با گروه‌های همتای جمعیتی و تغییر رتبه ۱۳۹۰ تا ۱۳۹۵، و نرخ بیکاری ۳۱ استان از طرح آمارگیری نیروی کار ' . $lfs_period . ' مرکز آمار ایران.',
+		'description'         => 'مجموعه‌دادهٔ رسمی ۳۱ استان و ۴۸۳ شهرستان ایران شامل ۴۴ شاخص (۴۳ شاخص در سطح استان و ۲۵ شاخص در سطح شهرستان؛ ۲۴ شاخص در هر دو سطح مشترک است): ۱۴ شاخص سرشماری ۱۳۹۵ (۴۲۹ شهرستان؛ جمعیت، ساختار سنی، فعالیت اقتصادی و سواد)، ۱۱ شاخص تکمیلی و خانوار (مساحت، تراکم، سهم جمعیت، رشد سالانه ۱۳۹۰–۱۳۹۵ با هم‌ترازی مرز طبس، تعداد شهرستان ۱۳۹۵، تعداد و بُعد خانوار ۱۳۹۵ با جمع دقیق ۲۴٬۱۹۶٬۰۳۵ خانوار، جمعیت در سن کار، شاخص سالمندی، بیکاری تحصیلات عالی و باسوادی زنان)، ۶ شاخص جغرافیایی (ارتفاع از سطح دریا از Copernicus DEM GLO-90 برای همهٔ ۴۸۳ شهرستان شامل ۵۴ شهرستان جدید و ۳۱ مرکز استان، فاصلهٔ هوایی تا تهران و مرکز استان، عرض و طول جغرافیایی، تعداد استان‌های هم‌مرز)، ۶ شاخص اقلیمی ۲۵ساله (۲۰۰۱–۲۰۲۵، NASA POWER MERRA-2/CERES، درجهٔ B برای ۳۱ مرکز استان: میانگین دما، گرم‌ترین و سردترین ماه، بارش سالانه، رطوبت نسبی و تابش خورشیدی روزانه)، ۴ شاخص افتخارات جهانی و گردشگری ۲۰۲۶ (پرونده‌های میراث جهانی کل و تک‌استانی، ذخیره‌گاه‌های زیست‌کره و مجموع عناوین جهانی یونسکو و UN Tourism)، شاخص اصالت و دیرینگی تاریخی (امتیاز ۰ تا ۱۰۰ شهرها و مناطق بر پایهٔ قدمت با سال مرجع ۲۰۲۵ میلادی، منابع: فازهای ۱ تا ۳ سرزمین آریان)، شاخص ترکیبی سرزمین (SIS نسخهٔ ۱ با ۶ خوشه و وزن‌های اعلام‌شده) همراه با گروه‌های همتای جمعیتی و تغییر رتبه ۱۳۹۰ تا ۱۳۹۵، و نرخ بیکاری ۳۱ استان از طرح آمارگیری نیروی کار ' . $lfs_period . ' مرکز آمار ایران.',
 		'url'                 => $url,
 		'version'             => $version,
 		'dateModified'        => $updated_date,

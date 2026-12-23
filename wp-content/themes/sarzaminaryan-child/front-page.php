@@ -144,7 +144,7 @@ if ( function_exists( 'sa_guide_types' ) ) {
 		</div>
 		<div class="sa-fp-hero__text">
 			<h1 id="hero-heading"><?php esc_html_e( 'رتبه‌بندی شهرها و استان‌های ایران', $sa_td ); ?></h1>
-			<p><?php esc_html_e( 'در ۴۴ شاخص رقابت می‌کنند: اصالت، بیکاری، تحصیلات، جمعیت، اقتصاد و گردشگری — شهرهای ایران را مقایسه کنید، به چالش بکشید و ببینید شهر شما کجای جدول است.', $sa_td ); ?></p>
+			<p><?php esc_html_e( 'در ۴۴ شاخص (۴۳ شاخص استانی و ۲۵ شاخص شهرستانی) رقابت می‌کنند: اصالت، بیکاری، تحصیلات، جمعیت، اقتصاد و گردشگری — شهرهای ایران را مقایسه کنید، به چالش بکشید و ببینید شهر شما کجای جدول است.', $sa_td ); ?></p>
 			<form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" class="sa-fp-search" data-sa-search-form>
 				<label for="hero-search-input" class="screen-reader-text"><?php esc_html_e( 'جست‌وجو در دانشنامه', $sa_td ); ?></label>
 				<input id="hero-search-input" type="search" name="s" autocomplete="off" enterkeyhint="search" placeholder="<?php esc_attr_e( 'جست‌وجوی استان، شهرستان یا دیدنی', $sa_td ); ?>" data-sa-search-input>
