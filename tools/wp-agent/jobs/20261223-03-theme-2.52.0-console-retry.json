@@ -1,0 +1,30 @@
+{
+ "note": "تلاش مجدد نصب قالب 2.52.0 پس از run ‏51318471334: در آن اجرا، خود سرور روی یک GET سادهٔ وضعیت بیش از ۹۰ ثانیه مکث کرد (خطای میزبان مشترک) و هیچ تغییری روی سایت انجام نشد؛ ping بعدی نسخهٔ زنده را 2.51.1 و هر سه probe را 200 نشان داد. اصلاح کلاینت در همین PR: مهلت درخواست نصب ۹۰۰ ثانیه و آشتی خودکار با خواندن نسخهٔ زنده پس از قطع شبکه. روال همان قبلی: پشتیبان کامل UpdraftPlus ← نصب Release ‏2.52.0 ← پاک‌کردن کش ← probe سلامت ← بازگشت به 2.50.32 در خرابی.",
+ "steps": [
+  {
+   "cmd": "theme-update",
+   "expected_version": "2.52.0",
+   "wait_for_release": 300,
+   "owner_approved_theme_update": true,
+   "backup_first": true,
+   "backup_wait": 1500,
+   "probe": [
+    "/",
+    "/rankings/",
+    "/city/isfahan-city/"
+   ],
+   "rollback_to": "2.50.32"
+  },
+  {
+   "cmd": "ping"
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/",
+    "/rankings/",
+    "/city/isfahan-city/"
+   ]
+  }
+ ]
+}

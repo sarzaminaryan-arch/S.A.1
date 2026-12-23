@@ -114,7 +114,7 @@ class Client:
             "User-Agent": "sa-wp-agent/1.0",
         }
 
-    def call(self, method: str, path: str, params: dict | None = None, body: dict | None = None):
+    def call(self, method: str, path: str, params: dict | None = None, body: dict | None = None, timeout: int = 90):
         url = self.base + path
         if params:
             url += "?" + urllib.parse.urlencode({k: v for k, v in params.items() if v not in (None, "")})
@@ -125,7 +125,7 @@ class Client:
             headers["Content-Type"] = "application/json; charset=utf-8"
         req = urllib.request.Request(url, data=data, method=method, headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=90) as resp:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return json.loads(resp.read().decode("utf-8") or "null")
         except urllib.error.HTTPError as err:
             text = err.read().decode("utf-8", "replace").replace(self.secret, "***")
@@ -966,6 +966,30 @@ THEME_RELEASE_WAIT_SECONDS = 300
 THEME_RELEASE_POLL_SECONDS = 15
 
 
+THEME_INSTALL_TIMEOUT_SECONDS = 900
+THEME_RECONCILE_POLL_SECONDS = 30
+THEME_RECONCILE_BUDGET_SECONDS = 600
+
+
+def _theme_version_reconcile(c: "Client", expected: str, sleep=time.sleep) -> dict | None:
+    """After a network timeout on POST /theme-update the install may still be running
+    server-side. Poll GET /ping (which reports the loaded theme version) until it equals
+    `expected`; return a reconciled report, or None if the budget runs out."""
+    deadline = time.monotonic() + THEME_RECONCILE_BUDGET_SECONDS
+    last = ""
+    while time.monotonic() < deadline:
+        sleep(THEME_RECONCILE_POLL_SECONDS)
+        try:
+            last = str((c.call("GET", "/ping") or {}).get("theme") or "")
+        except AgentError:
+            continue
+        if last == expected:
+            return {"updated": True, "reconciled_after_network_timeout": True, "to": last}
+        if last and last != expected:
+            return None  # a different version answered: the install did not land
+    return None
+
+
 def theme_install(c: "Client", version: str, expected: str, allow_without_backup: bool = False,
                   wait_seconds: int = 0, sleep=time.sleep) -> dict:
     """Install one release. The rollback stays armed (`--rollback-to` is reinstalled when a
@@ -991,8 +1015,17 @@ def theme_install(c: "Client", version: str, expected: str, allow_without_backup
     deadline = time.monotonic() + max(0, int(wait_seconds or 0))
     while True:
         try:
-            return c.call("POST", "/theme-update", body=body)
+            # 2026-12-23 (run 51318471334): the shared host stalled a trivial GET for >90s,
+            # so the default client timeout is too tight for an install that downloads and
+            # unpacks ~29MB server-side. Give the POST room, and if the connection still
+            # drops, reconcile by reading the live version back instead of guessing.
+            return c.call("POST", "/theme-update", body=body, timeout=THEME_INSTALL_TIMEOUT_SECONDS)
         except AgentError as err:
+            if "network error" in str(err):
+                reconciled = _theme_version_reconcile(c, expected, sleep)
+                if reconciled:
+                    return reconciled
+                raise
             pending = "sa_agent_version_mismatch" in str(err)
             if not pending or time.monotonic() >= deadline:
                 raise
@@ -1446,7 +1479,7 @@ def run(a: argparse.Namespace, c: "Client"):
             raise AgentError("theme-update needs --owner-approved-theme-update")
         if not a.expected_version:
             raise AgentError("theme-update needs --expected-version")
-        report: dict = {"before": c.call("GET", "/theme-update")}
+        report: dict = {"before": c.call("GET", "/theme-update", timeout=300)}
         save_local_backup("theme-update-pre", report["before"])
         site = c.base.split("/wp-json/")[0]
         urls = [u if u.startswith("http") else site + u for u in (a.probe or ["/"])]
@@ -1677,7 +1710,7 @@ class JournalledClient:
     def __getattr__(self, name):
         return getattr(self._client, name)
 
-    def call(self, method, path, params=None, body=None):
+    def call(self, method, path, params=None, body=None, timeout=90):
         active = self._journal.data['active']
         match = re.fullmatch(r"/post/(\d+)", path)
         if (active and active.get('phase') == 'executing'
@@ -1685,7 +1718,7 @@ class JournalledClient:
                 and method == 'POST' and match):
             active['intent'] = make_intent(int(match.group(1)), body)
             self._journal.save()  # failure means the live write is never sent
-        return self._client.call(method, path, params=params, body=body)
+        return self._client.call(method, path, params=params, body=body, timeout=timeout)
 
 
 DEFAULT_RETRY_DELAYS = (5, 10, 20, 40)
