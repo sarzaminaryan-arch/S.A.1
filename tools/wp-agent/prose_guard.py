@@ -120,6 +120,8 @@ def visible_text(html: str) -> str:
     import html as _html
 
     s = re.sub(r"<(script|style)\b.*?</\1>", " ", html or "", flags=re.S | re.I)
+    # شورت‌کد وردپرس markup است، نه نثرِ قابل‌مشاهده (مانند تگ‌ها).
+    s = re.sub(r"\[\/?[A-Za-z][A-Za-z0-9_-]*[^\]]*\]", " ", s)
     s = re.sub(r"<[^>]+>", " ", s)
     s = _html.unescape(s)
     return re.sub(r"[ \t\u00a0]+", " ", s)
