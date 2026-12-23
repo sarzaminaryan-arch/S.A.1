@@ -1,0 +1,13 @@
+{
+  "job_id": "20261223-07-qamari-detail",
+  "purpose": "Read-only detail pass for the site-wide Hijri-Qamari cleanup and P0.1/P0.2: Tehran province post body (43), the two Qamari attraction posts (2707, 5698), Maku/Oshnavieh county posts (via slug lists), and the relations audit for parent linkage.",
+  "steps": [
+    { "cmd": "get", "id": 43 },
+    { "cmd": "get", "id": 2707 },
+    { "cmd": "get", "id": 5698 },
+    { "cmd": "list", "type": "city", "slug": "maku", "per_page": 100 },
+    { "cmd": "list", "type": "city", "slug": "oshnavieh", "per_page": 100 },
+    { "cmd": "relations-audit" }
+  ],
+  "notes": "Read-only. Gets return full content+meta for the fix job that follows. City lists by slug resolve the Maku/Oshnavieh post IDs for their sa_province_id reads."
+}
