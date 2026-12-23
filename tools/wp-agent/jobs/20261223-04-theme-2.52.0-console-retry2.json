@@ -1,0 +1,31 @@
+{
+ "note": "تلاش سوم نصب قالب 2.52.0. سابقه: تلاش نخست (run ‏51318471334) روی مکث میزبان برای GET وضعیت قطع شد و سایت دست‌نخورده ماند؛ تلاش دوم (run ‏51321919481) پشتیبان کامل ابری UpdraftPlus در ۱۵۰۰ ثانیه تمام نشد (errors:8) و کار پیش از لمس قالب متوقف شد. در این تلاش پشتیبان کامل روی خود سرور گرفته می‌شود (بدون ارسال به ابر) تا گلوگاه ابر دور زده شود؛ بازگشت همچنان سه لایه است: پشتیبان سروری تازه + نصب دوبارهٔ Release قبلی (2.50.32) + دلتای آرشیوی 2.51.1 با هش در درایو. اصلاح کلاینت: ارسال owner_approved_nocloud همراه پرچم nocloud.",
+ "steps": [
+  {
+   "cmd": "theme-update",
+   "expected_version": "2.52.0",
+   "wait_for_release": 300,
+   "owner_approved_theme_update": true,
+   "backup_first": true,
+   "backup_nocloud": true,
+   "backup_wait": 1500,
+   "probe": [
+    "/",
+    "/rankings/",
+    "/city/isfahan-city/"
+   ],
+   "rollback_to": "2.50.32"
+  },
+  {
+   "cmd": "ping"
+  },
+  {
+   "cmd": "probe",
+   "url": [
+    "/",
+    "/rankings/",
+    "/city/isfahan-city/"
+   ]
+  }
+ ]
+}
