@@ -179,7 +179,10 @@ function sa_2026_rankings_item( $label = 'رتبه‌بندی', $sub = '' ) {
 		'sub'    => $sub,
 		'url'    => $url,
 		'key'    => 'rankings',
+		// v2.53.0: the item stays active on every dedicated section child
+		// page of the rankings hub, not only on the hub itself.
 		'active' => ( function_exists( 'sa_rankings_is_page' ) && sa_rankings_is_page() )
+			|| ( function_exists( 'sa_rankings_is_section_page' ) && sa_rankings_is_section_page() )
 			|| ( function_exists( 'sa_topic_section' ) && 'rankings' === sa_topic_section() ),
 	);
 }
@@ -249,17 +252,6 @@ function sa_2026_nav_items() {
 		),
 	);
 
-	// v2.50.3 (owner): the rankings page sits next to the counties it ranks.
-	$rankings = sa_2026_rankings_item();
-	if ( $rankings ) {
-		$items[] = array(
-			'label'  => $rankings['label'],
-			'url'    => $rankings['url'],
-			'key'    => $rankings['key'],
-			'active' => $rankings['active'],
-		);
-	}
-
 	// v2.51.0: the sport section appears with its first published article.
 	$sport = function_exists( 'sa_topic_nav_item' ) ? sa_topic_nav_item( 'sport-iran' ) : array();
 	if ( $sport ) {
@@ -300,6 +292,19 @@ function sa_2026_nav_items() {
 		'key'    => 'guide',
 		'active' => function_exists( 'sa_guide_is_section' ) ? sa_guide_is_section() : false,
 	);
+
+	// v2.53.0 (owner): rankings is the fifth encyclopedia section — after
+	// provinces, counties, attractions and nature-tourism skills — and a
+	// hub whose sections live on dedicated child pages.
+	$rankings = sa_2026_rankings_item( 'رتبه‌بندی ایران' );
+	if ( $rankings ) {
+		$items[] = array(
+			'label'  => $rankings['label'],
+			'url'    => $rankings['url'],
+			'key'    => $rankings['key'],
+			'active' => $rankings['active'],
+		);
+	}
 
 	return (array) apply_filters( 'sa_2026_nav_items', $items );
 }
@@ -344,12 +349,6 @@ function sa_2026_mobile_nav_groups() {
 		),
 	);
 
-	// v2.50.3 (owner): the rankings page, right after the counties and provinces it ranks.
-	$rankings = sa_2026_rankings_item( 'رتبه‌بندی شهرستان‌ها', 'رتبهٔ شهرستان‌ها و استان‌ها در شاخص‌های سرشماری' );
-	if ( $rankings ) {
-		$primary[] = $rankings;
-	}
-
 	$sport = function_exists( 'sa_topic_nav_item' ) ? sa_topic_nav_item( 'sport-iran' ) : array();
 	if ( $sport ) {
 		$primary[] = $sport;
@@ -385,6 +384,13 @@ function sa_2026_mobile_nav_groups() {
 		'key'    => 'guide',
 		'active' => function_exists( 'sa_guide_is_section' ) ? sa_guide_is_section() : false,
 	);
+
+	// v2.53.0 (owner): the fifth encyclopedia section — the rankings hub,
+	// after provinces, counties, attractions and nature-tourism skills.
+	$rankings = sa_2026_rankings_item( 'رتبه‌بندی ایران', 'هاب رتبه‌بندی و مقایسهٔ استان‌ها و شهرستان‌ها در ۹ بخش جدا' );
+	if ( $rankings ) {
+		$primary[] = $rankings;
+	}
 
 	$resolve_page = static function ( $slug ) {
 		if ( ! function_exists( 'get_option' ) || ! function_exists( 'get_page_by_path' ) ) {

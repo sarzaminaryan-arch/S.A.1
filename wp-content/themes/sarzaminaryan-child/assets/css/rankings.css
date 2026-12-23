@@ -4536,3 +4536,49 @@ body.sa-2026 .sa-2026-prose .sa-rank-method__list li {
 .sa-quiz.is-ready .sa-quiz__fallback {
 	display: none;
 }
+
+/* -------------------------------------------------------------------------
+ * Rankings hub strip (v2.53.0): cross-links between the dedicated section
+ * child pages of /rankings/. Rendered by inc/rankings-hub.php above every
+ * section block, so each section page reaches every other section.
+ * ---------------------------------------------------------------------- */
+.sa-rank-hub-strip {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+	margin: 0 0 1.25rem;
+	padding: 0.75rem;
+	border: 1px solid #dbe3ec;
+	border-radius: 14px;
+	background: #f8fafc;
+}
+.sa-rank-hub-strip__hub,
+.sa-rank-hub-strip__link {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.45rem 0.9rem;
+	border: 1px solid #dbe3ec;
+	border-radius: 999px;
+	background: #ffffff;
+	color: #1e324c;
+	font-size: 0.85rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+.sa-rank-hub-strip__hub {
+	background: #2a4262;
+	border-color: #2a4262;
+	color: #ffffff;
+}
+.sa-rank-hub-strip__link:hover,
+.sa-rank-hub-strip__link:focus-visible,
+.sa-rank-hub-strip__hub:hover,
+.sa-rank-hub-strip__hub:focus-visible {
+	text-decoration: underline;
+}
+.sa-rank-hub-strip__link.is-active {
+	background: #e8eef5;
+	border-color: #2a4262;
+	color: #1e324c;
+}

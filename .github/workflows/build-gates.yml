@@ -185,6 +185,9 @@ jobs:
       - name: 'رتبه‌بندی نرخ بیکاری استان‌ها (LFS layer, ties, CSV escape, ODbL, robots, F15 banner)'
         run: php wp-content/themes/sarzaminaryan-child/tests/test-rankings-lfs.php
 
+      - name: 'هاب رتبه‌بندی (2.53.0: هر بخش یک برگهٔ فرزند، لینک متقابل، ناوبری پنجم)'
+        run: php wp-content/themes/sarzaminaryan-child/tests/test-rankings-hub.php
+
       - name: 'دسته‌های مقاله (رتبه‌بندی، ورزش و فوتبال): model sync, seeding, empty = noindex, wiring'
         run: |
           python3 data-model/schema/build_topics.py --check

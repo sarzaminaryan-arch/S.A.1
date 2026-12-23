@@ -55,6 +55,9 @@ if ( function_exists( 'sa_experience_is_form_request' ) && sa_experience_is_form
 
 		<?php
 		$sa_is_method_page = function_exists( 'sa_rankings_is_methodology_page' ) && sa_rankings_is_methodology_page( get_the_ID() );
+		// v2.53.0: rankings hub section pages render wide tables/maps, so they
+		// use the same full-width layout as the methodology page.
+		$sa_is_rank_section_page = ! $sa_is_method_page && function_exists( 'sa_rankings_is_section_page' ) && sa_rankings_is_section_page( get_the_ID() );
 		$sa_parent_label   = $sa_parent_url ? (string) get_the_title( $sa_parent_id ) : '';
 		if ( 'rankings' === strtolower( trim( $sa_parent_label ) ) ) {
 			$sa_parent_label = 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران';
@@ -95,8 +98,8 @@ if ( function_exists( 'sa_experience_is_form_request' ) && sa_experience_is_form
 		</header>
 
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-			<article id="post-<?php the_ID(); ?>" <?php post_class( ( $sa_is_method_page ? 'sa-page--methodology p-3 sm:p-6 ' : 'lg:col-span-8 p-5 sm:p-8 ' ) . 'min-w-0 bg-surface rounded-3xl border border-line shadow-card' ); ?>>
-				<div class="sa-2026-prose min-w-0">
+		<article id="post-<?php the_ID(); ?>" <?php post_class( ( $sa_is_method_page || $sa_is_rank_section_page ? 'sa-page--methodology p-3 sm:p-6 ' : 'lg:col-span-8 p-5 sm:p-8 ' ) . 'min-w-0 bg-surface rounded-3xl border border-line shadow-card' ); ?>>
+			<div class="sa-2026-prose min-w-0">
 					<?php
 					the_content();
 
@@ -130,8 +133,8 @@ if ( function_exists( 'sa_experience_is_form_request' ) && sa_experience_is_form
 				<?php endif; ?>
 			</article>
 
-			<?php if ( ! $sa_is_method_page ) : ?>
-			<aside class="lg:col-span-4 min-w-0 space-y-5">
+		<?php if ( ! $sa_is_method_page && ! $sa_is_rank_section_page ) : ?>
+		<aside class="lg:col-span-4 min-w-0 space-y-5">
 				<div class="bg-petrol text-white rounded-3xl p-6 shadow-floating relative overflow-hidden grid-pattern space-y-4">
 					<h2 class="text-lg font-extrabold leading-snug">جای این بخش، تجربهٔ شماست</h2>
 					<p class="text-xs text-white/80 leading-relaxed">

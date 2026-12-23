@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.52.2' );
+define( 'SA_CHILD_VERSION', '2.53.0' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
 define( 'SA_MODEL_VERSION', '1.5' );
@@ -399,3 +399,10 @@ function sa_child_profile_body_class( $classes ) {
 	return array_values( array_unique( $classes ) );
 }
 add_filter( 'body_class', 'sa_child_profile_body_class', 20 );
+
+/**
+ * Rankings hub (v2.53.0): dedicated child page per rankings section —
+ * loaded last so it can build on inc/rankings*.php without touching the
+ * include list that tools/gp-release/theme.patch patches.
+ */
+require_once SA_CHILD_DIR . 'inc/rankings-hub.php';

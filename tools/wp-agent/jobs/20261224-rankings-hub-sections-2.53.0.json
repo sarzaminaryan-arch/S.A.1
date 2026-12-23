@@ -1,0 +1,173 @@
+{
+  "note": "هاب رتبه‌بندی 2.53.0: هر بخش یک برگهٔ فرزند جدا زیر /rankings/ (هشت بخش: بیکاری، شاخص‌ها، مقایسه، یونسکو، یابندهٔ مقصد، فصل، آزمونک، فهرست) — ساخت/همگام‌سازی پیش‌نویس از شورت‌کد [sa_rankings_section]، انتشار با تأیید صریح مالک، پاک‌سازی کش و پروب همهٔ برگه‌ها. فقط پس از نصب دلتای 2.53.0 روی سایت زنده اجرا شود.",
+  "steps": [
+    {
+      "cmd": "ping",
+      "require_theme": "2.53.0"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "نرخ بیکاری و بازار کار استان‌ها",
+      "slug": "unemployment",
+      "parent": 8227,
+      "excerpt": "جدول، نقشه و جست‌وجوی سریع ۳۱ استان",
+      "content_file": "tools/wp-agent/outbox/rankings-hub-unemployment.content.html",
+      "meta_file": "tools/wp-agent/outbox/rankings-hub-unemployment.meta.json",
+      "upsert_slug": true
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "unemployment",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ بخش «نرخ بیکاری و بازار کار استان‌ها» هاب رتبه‌بندی (نسخهٔ 2.53.0، هر بخش یک برگهٔ جدا)"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "جدول شاخص‌ها و رتبه‌بندی",
+      "slug": "indicators",
+      "parent": 8227,
+      "excerpt": "جدول لیگ ۴۴ شاخص استان‌ها و شهرستان‌ها",
+      "content_file": "tools/wp-agent/outbox/rankings-hub-indicators.content.html",
+      "meta_file": "tools/wp-agent/outbox/rankings-hub-indicators.meta.json",
+      "upsert_slug": true
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "indicators",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ بخش «جدول شاخص‌ها و رتبه‌بندی» هاب رتبه‌بندی (نسخهٔ 2.53.0، هر بخش یک برگهٔ جدا)"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "مقایسهٔ دو یا سه شهرستان",
+      "slug": "compare",
+      "parent": 8227,
+      "excerpt": "رقابت رودررو در همهٔ شاخص‌ها",
+      "content_file": "tools/wp-agent/outbox/rankings-hub-compare.content.html",
+      "meta_file": "tools/wp-agent/outbox/rankings-hub-compare.meta.json",
+      "upsert_slug": true
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "compare",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ بخش «مقایسهٔ دو یا سه شهرستان» هاب رتبه‌بندی (نسخهٔ 2.53.0، هر بخش یک برگهٔ جدا)"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "جایگاه جهانی ایران و یونسکو",
+      "slug": "unesco",
+      "parent": 8227,
+      "excerpt": "۱۰ کشور برتر، همسایگان و افتخارات ۳۱ استان",
+      "content_file": "tools/wp-agent/outbox/rankings-hub-unesco.content.html",
+      "meta_file": "tools/wp-agent/outbox/rankings-hub-unesco.meta.json",
+      "upsert_slug": true
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "unesco",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ بخش «جایگاه جهانی ایران و یونسکو» هاب رتبه‌بندی (نسخهٔ 2.53.0، هر بخش یک برگهٔ جدا)"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "کجا و کِی برویم؟",
+      "slug": "finder",
+      "parent": 8227,
+      "excerpt": "فیلتر با فصل، اقلیم، فاصله و افتخار جهانی",
+      "content_file": "tools/wp-agent/outbox/rankings-hub-finder.content.html",
+      "meta_file": "tools/wp-agent/outbox/rankings-hub-finder.meta.json",
+      "upsert_slug": true
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "finder",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ بخش «کجا و کِی برویم؟» هاب رتبه‌بندی (نسخهٔ 2.53.0، هر بخش یک برگهٔ جدا)"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "تقاضای فصلی سفر",
+      "slug": "seasonal",
+      "parent": 8227,
+      "excerpt": "۳۸ شهرستان پرتقاضا و ۱۰ استان مرکز آمار",
+      "content_file": "tools/wp-agent/outbox/rankings-hub-seasonal.content.html",
+      "meta_file": "tools/wp-agent/outbox/rankings-hub-seasonal.meta.json",
+      "upsert_slug": true
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "seasonal",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ بخش «تقاضای فصلی سفر» هاب رتبه‌بندی (نسخهٔ 2.53.0، هر بخش یک برگهٔ جدا)"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ایران‌شناسی سریع",
+      "slug": "quiz",
+      "parent": 8227,
+      "excerpt": "۲۴ سؤال ۴گزینه‌ای از داده‌های رسمی و یونسکو",
+      "content_file": "tools/wp-agent/outbox/rankings-hub-quiz.content.html",
+      "meta_file": "tools/wp-agent/outbox/rankings-hub-quiz.meta.json",
+      "upsert_slug": true
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "quiz",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ بخش «ایران‌شناسی سریع» هاب رتبه‌بندی (نسخهٔ 2.53.0، هر بخش یک برگهٔ جدا)"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "فهرست استان‌ها و شهرستان‌ها",
+      "slug": "directory",
+      "parent": 8227,
+      "excerpt": "پیوند مستقیم به همهٔ استان‌ها و شهرستان‌ها",
+      "content_file": "tools/wp-agent/outbox/rankings-hub-directory.content.html",
+      "meta_file": "tools/wp-agent/outbox/rankings-hub-directory.meta.json",
+      "upsert_slug": true
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "directory",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ بخش «فهرست استان‌ها و شهرستان‌ها» هاب رتبه‌بندی (نسخهٔ 2.53.0، هر بخش یک برگهٔ جدا)"
+    },
+    {
+      "cmd": "cache-purge",
+      "all": true
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/rankings/",
+        "/rankings/unemployment/",
+        "/rankings/indicators/",
+        "/rankings/compare/",
+        "/rankings/unesco/",
+        "/rankings/finder/",
+        "/rankings/seasonal/",
+        "/rankings/quiz/",
+        "/rankings/directory/",
+        "/rankings/methodology/",
+        "/rankings/?indicator=population"
+      ]
+    }
+  ]
+}

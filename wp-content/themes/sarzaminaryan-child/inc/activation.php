@@ -314,6 +314,36 @@ function sa_rankings_repair() {
 	if ( $created ) {
 		update_post_meta( $id, '_wp_page_template', 'template-rankings.php' );
 	}
+
+	// v2.53.0: draft child pages for every hub section (one page per section,
+	// `/rankings/<slug>/`). Publishing stays the owner's call — the wp-agent
+	// job `20261224-rankings-hub-sections-2.53.0.json` publishes them with
+	// `owner_approved_publish`. Existing pages are never renamed, moved or
+	// re-published here. Methodology keeps its dedicated job/filter.
+	if ( function_exists( 'sa_rankings_sections' ) ) {
+		$order = 0;
+		foreach ( sa_rankings_sections() as $section ) {
+			if ( 'methodology' === $section['key'] ) {
+				continue;
+			}
+			$order++;
+			if ( get_page_by_path( 'rankings/' . $section['slug'] ) ) {
+				continue;
+			}
+			wp_insert_post(
+				array(
+					'post_type'    => 'page',
+					'post_title'   => $section['title'],
+					'post_name'    => $section['slug'],
+					'post_parent'  => $id,
+					'menu_order'   => $order,
+					'post_status'  => 'draft',
+					'post_excerpt' => $section['desc'],
+					'post_content' => '[sa_rankings_section slug="' . $section['slug'] . '"]',
+				)
+			);
+		}
+	}
 }
 
 /**
