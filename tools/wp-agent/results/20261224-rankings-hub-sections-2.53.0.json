@@ -1,0 +1,39 @@
+{
+  "job": "tools/wp-agent/jobs/20261224-rankings-hub-sections-2.53.0.json",
+  "started_utc": "2026-12-23T23:47:23+00:00",
+  "note": "هاب رتبه‌بندی 2.53.0: هر بخش یک برگهٔ فرزند جدا زیر /rankings/ (هشت بخش: بیکاری، شاخص‌ها، مقایسه، یونسکو، یابندهٔ مقصد، فصل، آزمونک، فهرست) — ساخت/همگام‌سازی پیش‌نویس از شورت‌کد [sa_rankings_section]، انتشار با تأیید صریح مالک، پاک‌سازی کش و پروب همهٔ برگه‌ها. فقط پس از نصب دلتای 2.53.0 روی سایت زنده اجرا شود.",
+  "ok": false,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.53.0",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-12-23T23:47:24+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "draft",
+      "error": "فیلتر املا/نگارش: LATIN: واژهٔ لاتین «rankings» در متن فارسی — «…[sa_rankings_section slug=\"une…» | LATIN: واژهٔ لاتین «section» در متن فارسی — «…[sa_rankings_section slug=\"unemploymen…» | LATIN: واژهٔ لاتین «slug» در متن فارسی — «…_rankings_section slug=\"unemployment\"]…» | LATIN: واژهٔ لاتین «unemployment» در متن فارسی — «…ngs_section slug=\"unemployment\"]…»"
+    }
+  ],
+  "recovery": "manual reconciliation required: write outcome unknown",
+  "finished_utc": "2026-12-23T23:47:25+00:00"
+}
