@@ -389,7 +389,7 @@ function sa_console_widget_status() {
 				esc_url( get_edit_post_link( $draft ) ),
 				esc_html( get_the_title( $draft ) ? get_the_title( $draft ) : '(بدون عنوان)' ),
 				esc_html( $label ),
-				esc_html( sa_console_fa_num( get_the_modified_date( 'Y/m/d', $draft ) ) )
+				esc_html( sa_console_fa_num( function_exists( 'sa_jalali_date' ) ? sa_jalali_date( 'Y/m/d', strtotime( (string) $draft->post_modified ) ) : get_the_modified_date( 'Y/m/d', $draft ) ) )
 			);
 		}
 		echo '</ul>';
