@@ -59,10 +59,10 @@ id,title_fa,category,article_status,merged_into,data_31,data_period_fa,phase_fa,
 58,استان‌های برتر صادرات غیرنفتی ایران,economy-jobs,queued,,not_collected,,فاز ۳,non-oil-exports-provinces,گردآوری دادهٔ ۳۱ استان
 59,۱۰ استان برتر در تولید خودرو و قطعات صنعتی,economy-jobs,queued,,not_collected,,فاز ۴,automotive-provinces-iran,گردآوری دادهٔ ۳۱ استان
 60,پایتخت‌های کشاورزی ایران: هر استان چه محصولی اول است؟,economy-jobs,merged,29,,,,,بخشی از موضوع 29
-61,هفت شهر ثروتمند ایران کدام‌اند؟,economy-jobs,queued,,counties,۱۳۹۵ تا ۱۳۹۷، ۴۲۸ شهرستان,فاز ۱,richest-cities-iran,نوشتن مقاله؛ در متن روشن باشد که داده برای شهرستان است
-62,هفت شهر کم‌درآمد ایران کدام‌اند؟,economy-jobs,queued,,counties,۱۳۹۵ تا ۱۳۹۷، ۴۲۷ شهرستان,فاز ۱,poorest-cities-iran,نوشتن مقاله با لحن محترمانه؛ علت‌ها و نیازها هم بیاید
-63,هفت استان ثروتمند ایران: با نفت و بدون نفت,economy-jobs,queued,,full,۱۴۰۲,فاز ۱,richest-provinces-iran,نوشتن مقاله با دو جدول با نفت و بدون نفت
-64,هفت استان کم‌درآمد ایران,economy-jobs,queued,,full,۱۴۰۲,فاز ۱,poorest-provinces-iran,نوشتن مقاله
-65,هفت شهر ایران با بیشترین امکانات درمانی,health-environment,queued,,cities,دی ۱۴۰۵، ۹ شهر,فاز ۱,top-medical-cities-iran,نوشتن مقاله؛ رتبه بر پایهٔ عضو نظام پزشکی، بیمارستان فقط با سال خودش
-66,پزشک در ۳۱ استان ایران: کجا بیشتر و کجا کمتر؟,health-environment,queued,,full,مرداد ۱۴۰۵,فاز ۱,doctors-per-capita-provinces,نوشتن مقاله
+61,هفت شهر ثروتمند ایران کدام‌اند؟,economy-jobs,draft,,counties,۱۳۹۵ تا ۱۳۹۷، ۴۲۸ شهرستان,فاز ۱,richest-cities-iran,بازبینی مالک و درون‌ریزی پیش‌نویس
+62,هفت شهر کم‌درآمد ایران کدام‌اند؟,economy-jobs,draft,,counties,۱۳۹۵ تا ۱۳۹۷، ۴۲۷ شهرستان,فاز ۱,poorest-cities-iran,بازبینی مالک و درون‌ریزی پیش‌نویس
+63,هفت استان ثروتمند ایران: با نفت و بدون نفت,economy-jobs,draft,,full,۱۴۰۲,فاز ۱,richest-provinces-iran,بازبینی مالک و درون‌ریزی پیش‌نویس
+64,هفت استان کم‌درآمد ایران,economy-jobs,draft,,full,۱۴۰۲,فاز ۱,poorest-provinces-iran,بازبینی مالک و درون‌ریزی پیش‌نویس
+65,هفت شهر ایران با بیشترین امکانات درمانی,health-environment,draft,,cities,دی ۱۴۰۵، ۹ شهر,فاز ۱,top-medical-cities-iran,بازبینی مالک و درون‌ریزی پیش‌نویس
+66,پزشک در ۳۱ استان ایران: کجا بیشتر و کجا کمتر؟,health-environment,draft,,full,مرداد ۱۴۰۵,فاز ۱,doctors-per-capita-provinces,بازبینی مالک و درون‌ریزی پیش‌نویس
 67,بیشترین سپردهٔ بانکی در کدام استان‌هاست؟,economy-jobs,queued,,partial,۱۴۰۳، ۷ استان,فاز ۵,bank-deposits-provinces,یافتن جدول هر ۳۱ استان
