@@ -158,6 +158,9 @@ TAG_RE = re.compile(r"<[^>]+>")
 COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 URL_RE = re.compile(r"https?://[^\s\"'<>]+")
 SCRIPT_RE = re.compile(r"<(script|style)\b.*?</\1>", re.S | re.I)
+# شورت‌کد وردپرس markup است، نه نثرِ قابل‌مشاهده: `[sa_rankings_section slug="…"]`
+# هرگز برای خواننده رندر نمی‌شود و نامک/ویژگی لاتینش نباید فیلتر املا را بگیرد.
+SHORTCODE_RE = re.compile(r"\[\/?[A-Za-z][A-Za-z0-9_-]*[^\]]*\]")
 LATIN_TOKEN_RE = re.compile(r"[A-Za-z][A-Za-z0-9.'’\-]*")
 # Photo credits must retain the creator’s original name and licence. Their Latin
 # text is exempt only inside an explicitly marked, plain-text credit span.
@@ -172,6 +175,7 @@ LATIN_ALLOWED = re.compile(
 def visible_text(text: str) -> str:
     """فقط متنی که خواننده می‌بیند: تگ، کامنت، اسکریپت و نشانی حذف می‌شود."""
     text = SCRIPT_RE.sub(" ", text)
+    text = SHORTCODE_RE.sub(" ", text)
     text = PHOTO_CREDIT_RE.sub(lambda m: LATIN_TOKEN_RE.sub("", m.group(1)), text)
     text = COMMENT_RE.sub(" ", text)
     text = TAG_RE.sub("\u0000", text)   # مرز بلوک: نه فاصله، نه حرف
