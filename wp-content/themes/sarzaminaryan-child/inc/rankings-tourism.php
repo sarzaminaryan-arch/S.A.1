@@ -822,7 +822,7 @@ function sa_rankings_quiz_html() {
 	$out .= '</div>';
 	$out .= '<div class="sa-quiz__meta" aria-live="polite">';
 	$out .= '<span class="sa-quiz__progress" data-sa-quiz-progress>سؤال ۱ از ' . esc_html( $total_fa ) . '</span>';
-	$out .= '<span class="sa-quiz__score" data-sa-quiz-score>امتیاز: ۰ از ۰</span>';
+	$out .= '<span class="sa-quiz__score" data-sa-quiz-score>امتیاز: ۰ از ' . esc_html( $total_fa ) . '</span>';
 	$out .= '</div>';
 	$out .= '</div>';
 
