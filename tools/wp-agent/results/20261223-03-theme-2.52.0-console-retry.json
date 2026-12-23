@@ -1,0 +1,15 @@
+{
+  "job": "tools/wp-agent/jobs/20261223-03-theme-2.52.0-console-retry.json",
+  "started_utc": "2026-12-23T11:34:06+00:00",
+  "note": "تلاش مجدد نصب قالب 2.52.0 پس از run ‏51318471334: در آن اجرا، خود سرور روی یک GET سادهٔ وضعیت بیش از ۹۰ ثانیه مکث کرد (خطای میزبان مشترک) و هیچ تغییری روی سایت انجام نشد؛ ping بعدی نسخهٔ زنده را 2.51.1 و هر سه probe را 200 نشان داد. اصلاح کلاینت در همین PR: مهلت درخواست نصب ۹۰۰ ثانیه و آشتی خودکار با خواندن نسخهٔ زنده پس از قطع شبکه. روال همان قبلی: پشتیبان کامل UpdraftPlus ← نصب Release ‏2.52.0 ← پاک‌کردن کش ← probe سلامت ← بازگشت به 2.50.32 در خرابی.",
+  "ok": false,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "theme-update",
+      "error": "UpdraftPlus backup did not finish successfully in time; theme NOT updated: {\"active\": true, \"version\": \"1.26.17\", \"wp_cron_disabled\": true, \"next_resume\": \"\", \"last_backup\": {\"backup_time\": \"2026-12-23T11:34:15+00:00\", \"age_seconds\": 1511, \"success\": false, \"errors\": 8, \"nonce\": \"15f4537c1f30\", \"has_db\": true, \"file_entities\": [\"plugins\", \"plugins-size\", \"themes\", \"themes-size\", \"uploads\", \"uploads-size\", \"uploads1-size\", \"mu-plugins\", \"mu-plugins-size\"]}, \"history_count\": 4, \"history_latest\": \"2026-12-23T11:34:15+00:00\", \"job\": {\"nonce\": \"15f4537c1f30\", \"found\": true, \"jobstatus\": \"resumingforerrors\", \"in_history\": true, \"finished\": false}, \"settings\": {\"interval\": "
+    }
+  ],
+  "recovery": "manual reconciliation required: write outcome unknown",
+  "finished_utc": "2026-12-23T11:59:27+00:00"
+}
