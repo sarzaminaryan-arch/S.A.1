@@ -939,8 +939,19 @@ def updraft_wait(c: "Client", nonce: str, seconds: int) -> dict:
 
 
 def updraft_start(c: "Client", what: str, nocloud: bool) -> dict:
-    """POST /updraft. The server answers, closes the connection, then runs the backup."""
-    return c.call("POST", "/updraft", body={"owner_approved_backup": True, "what": what, "nocloud": nocloud})
+    """POST /updraft. The server answers, closes the connection, then runs the backup.
+
+    A nocloud backup is server-only. The endpoint blocks it while a cloud service is
+    configured (UpdraftPlus prunes the previous local copy, which would leave no cloud
+    copy) unless `owner_approved_nocloud` is sent. The CLI flag / job step is the
+    operator's explicit request, so forward the approval with it (2026-12-23: the
+    cloud-inclusive backup did not finish within 1500s on the shared host, run
+    51321919481, while a local backup still satisfies «backup before change»).
+    """
+    body = {"owner_approved_backup": True, "what": what, "nocloud": nocloud}
+    if nocloud:
+        body["owner_approved_nocloud"] = True
+    return c.call("POST", "/updraft", body=body)
 
 
 def bust(url: str) -> str:
