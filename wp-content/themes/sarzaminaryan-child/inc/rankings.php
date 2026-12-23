@@ -1554,6 +1554,24 @@ function sa_rankings_section_hub_html( $args = array(), $base = '' ) {
 	$meta       = sa_rankings_meta();
 	$lfs_period = sa_rankings_lfs_period_label();
 
+	// v2.53.0: each hub card now links to its dedicated child page when that
+	// page is published (inc/rankings-hub.php); before publishing, the cards
+	// keep the historic in-page anchors so no card ever points at a 404.
+	$section_url = static function ( $key, $fallback ) {
+		if ( function_exists( 'sa_rankings_section_url' ) ) {
+			$url = sa_rankings_section_url( $key );
+			if ( '' !== $url ) {
+				return $url;
+			}
+		}
+		return $fallback;
+	};
+	$indicators_page = function_exists( 'sa_rankings_section_page_url' ) ? sa_rankings_section_page_url( 'indicators' ) : '';
+	$indicator_url   = static function ( $level, $indicator ) use ( $base, $indicators_page ) {
+		$target = '' !== $indicators_page ? $indicators_page : $base;
+		return sa_rankings_url( $target, array( 'level' => $level, 'indicator' => $indicator ) ) . '#sa-rank-table';
+	};
+
 	$cards = array(
 		array(
 			'key'      => 'lfs_unemployment',
@@ -1561,7 +1579,7 @@ function sa_rankings_section_hub_html( $args = array(), $base = '' ) {
 			'badge'    => $lfs_period,
 			'title'    => 'بازار کار و بیکاری',
 			'desc'     => 'جدول، نقشه و جست‌وجوی سریع ۳۱ استان',
-			'href'     => $base . '#sa-lfs-hero-title',
+			'href'     => $section_url( 'unemployment', $base . '#sa-lfs-hero-title' ),
 			'nofollow' => false,
 		),
 		array(
@@ -1570,7 +1588,7 @@ function sa_rankings_section_hub_html( $args = array(), $base = '' ) {
 			'badge'    => 'وزن دلخواه',
 			'title'    => 'شاخص ترکیبی SIS',
 			'desc'     => 'امتیاز ۰ تا ۱۰۰ در ۶ خوشهٔ رسمی',
-			'href'     => sa_rankings_url( $base, array( 'level' => 'province', 'indicator' => 'sis' ) ) . '#sa-rank-table',
+			'href'     => $indicator_url( 'province', 'sis' ),
 			'nofollow' => true,
 		),
 		array(
@@ -1579,7 +1597,7 @@ function sa_rankings_section_hub_html( $args = array(), $base = '' ) {
 			'badge'    => 'فاز ۱ تا ۳',
 			'title'    => 'اصالت و دیرینگی تاریخی',
 			'desc'     => 'کهن‌ترین شهرها و مناطق، امتیاز ۰ تا ۱۰۰',
-			'href'     => sa_rankings_url( $base, array( 'level' => 'province', 'indicator' => 'antiquity' ) ) . '#sa-rank-table',
+			'href'     => $indicator_url( 'province', 'antiquity' ),
 			'nofollow' => true,
 		),
 		array(
@@ -1588,7 +1606,7 @@ function sa_rankings_section_hub_html( $args = array(), $base = '' ) {
 			'badge'    => '۴۲۹ شهرستان',
 			'title'    => 'جمعیت و تراکم',
 			'desc'     => 'جمعیت، مساحت، رشد و تغییر رتبه ۹۰←۹۵ (۴۲۹ شهرستانِ دارای دادهٔ سرشماری ۱۳۹۵ از ۴۸۳ شهرستان ثبت‌شده)',
-			'href'     => sa_rankings_url( $base, array( 'level' => 'province', 'indicator' => 'population_density' ) ) . '#sa-rank-table',
+			'href'     => $indicator_url( 'province', 'population_density' ),
 			'nofollow' => true,
 		),
 		array(
@@ -1597,7 +1615,7 @@ function sa_rankings_section_hub_html( $args = array(), $base = '' ) {
 			'badge'    => 'آموزش و زنان',
 			'title'    => 'سواد و تحصیلات عالی',
 			'desc'     => 'باسوادی کل، زنان و بیکاری دانشگاهی',
-			'href'     => sa_rankings_url( $base, array( 'level' => 'county', 'indicator' => 'literacy_rate' ) ) . '#sa-rank-table',
+			'href'     => $indicator_url( 'county', 'literacy_rate' ),
 			'nofollow' => true,
 		),
 		array(
@@ -1606,7 +1624,7 @@ function sa_rankings_section_hub_html( $args = array(), $base = '' ) {
 			'badge'    => 'یونسکو ۲۰۲۶',
 			'title'    => 'جایگاه جهانی و یونسکو',
 			'desc'     => '۱۰ کشور برتر، همسایگان و افتخارات ۳۱ استان',
-			'href'     => '#sa-rank-global',
+			'href'     => $section_url( 'unesco', '#sa-rank-global' ),
 			'nofollow' => false,
 		),
 		array(
@@ -1615,7 +1633,7 @@ function sa_rankings_section_hub_html( $args = array(), $base = '' ) {
 			'badge'    => '۴۸۳ شهرستان',
 			'title'    => 'کجا و کِی برویم؟',
 			'desc'     => 'فیلتر با فصل، اقلیم، فاصله و افتخار جهانی',
-			'href'     => '#sa-rank-finder',
+			'href'     => $section_url( 'finder', '#sa-rank-finder' ),
 			'nofollow' => false,
 		),
 		array(
@@ -1624,7 +1642,7 @@ function sa_rankings_section_hub_html( $args = array(), $base = '' ) {
 			'badge'    => 'درجهٔ B',
 			'title'    => 'تقاضای فصلی سفر',
 			'desc'     => '۳۸ شهرستان پرتقاضا و ۱۰ استان مرکز آمار',
-			'href'     => '#sa-rank-seasonal',
+			'href'     => $section_url( 'seasonal', '#sa-rank-seasonal' ),
 			'nofollow' => false,
 		),
 		array(
@@ -1633,7 +1651,7 @@ function sa_rankings_section_hub_html( $args = array(), $base = '' ) {
 			'badge'    => 'دو یا سه شهر',
 			'title'    => 'مقایسهٔ شهرستان‌ها',
 			'desc'     => 'رقابت رودررو در همهٔ ' . sa_rankings_number( count( sa_rankings_indicators() ) ) . ' شاخص',
-			'href'     => '#sa-rank-compare',
+			'href'     => $section_url( 'compare', '#sa-rank-compare' ),
 			'nofollow' => false,
 		),
 		array(
@@ -1642,7 +1660,7 @@ function sa_rankings_section_hub_html( $args = array(), $base = '' ) {
 			'badge'    => 'آزمونک',
 			'title'    => 'ایران‌شناسی سریع',
 			'desc'     => '۲۴ سؤال ۴گزینه‌ای از داده‌های رسمی و یونسکو',
-			'href'     => '#sa-rank-quiz',
+			'href'     => $section_url( 'quiz', '#sa-rank-quiz' ),
 			'nofollow' => false,
 		),
 		array(
@@ -1657,7 +1675,7 @@ function sa_rankings_section_hub_html( $args = array(), $base = '' ) {
 	);
 
 	$out  = '<section class="sa-rank-hub" aria-label="ورود سریع به بخش‌های رتبه‌بندی">';
-	$out .= '<div class="sa-rank-hub__head"><span class="sa-rank-hub__kicker">بخش‌های سامانهٔ رتبه‌بندی</span><span class="sa-rank-hub__hint">برای ورود به هر بخش کلیک کنید</span></div>';
+	$out .= '<div class="sa-rank-hub__head"><span class="sa-rank-hub__kicker">بخش‌های سامانهٔ رتبه‌بندی</span><span class="sa-rank-hub__hint">هر بخش یک برگهٔ جدا دارد — برای ورود به هر بخش کلیک کنید</span></div>';
 	$out .= '<div class="sa-rank-hub__grid">';
 	foreach ( $cards as $card ) {
 		$is_act = ( '' !== $active_ind && $card['key'] === $active_ind );
@@ -6194,10 +6212,13 @@ function sa_rankings_assets() {
 
 	$on_rankings_page = is_page_template( 'template-rankings.php' ) || ( function_exists( 'is_page' ) && is_page() && sa_rankings_is_page() );
 	$on_method_page   = function_exists( 'is_page' ) && is_page() && sa_rankings_is_methodology_page();
-	if ( is_singular( array( 'city', 'province' ) ) || $on_rankings_page || $on_method_page ) {
+	// v2.53.0: dedicated section child pages (inc/rankings-hub.php) render
+	// the same blocks, so they need the same stylesheet and script.
+	$on_section_page  = function_exists( 'is_page' ) && is_page() && function_exists( 'sa_rankings_is_section_page' ) && sa_rankings_is_section_page();
+	if ( is_singular( array( 'city', 'province' ) ) || $on_rankings_page || $on_method_page || $on_section_page ) {
 		wp_enqueue_style( 'sa-rankings' );
 	}
-	if ( $on_rankings_page || $on_method_page ) {
+	if ( $on_rankings_page || $on_method_page || $on_section_page ) {
 		wp_enqueue_script( 'sa-rankings' );
 	}
 }
@@ -6245,7 +6266,10 @@ function sa_rankings_robots( $robots ) {
 	if ( ! function_exists( 'is_page' ) || ! is_page() ) {
 		return $robots;
 	}
-	$is_target = sa_rankings_is_page() || sa_rankings_is_methodology_page();
+	// v2.53.0: filtered views of the dedicated section child pages are
+	// noindex too; their clean URLs stay indexable.
+	$is_target = sa_rankings_is_page() || sa_rankings_is_methodology_page()
+		|| ( function_exists( 'sa_rankings_is_section_page' ) && sa_rankings_is_section_page() );
 	if ( ! $is_target ) {
 		return $robots;
 	}
@@ -6278,7 +6302,9 @@ function sa_rankings_send_noindex_header() {
 	if ( headers_sent() || ! function_exists( 'is_page' ) || ! is_page() ) {
 		return;
 	}
-	if ( ( sa_rankings_is_page() || sa_rankings_is_methodology_page() ) && sa_rankings_is_filtered_request() ) {
+	if ( ( sa_rankings_is_page() || sa_rankings_is_methodology_page()
+		|| ( function_exists( 'sa_rankings_is_section_page' ) && sa_rankings_is_section_page() ) )
+		&& sa_rankings_is_filtered_request() ) {
 		header( 'X-Robots-Tag: noindex, follow', true );
 	}
 }
