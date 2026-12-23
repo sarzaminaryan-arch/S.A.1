@@ -7,7 +7,7 @@
 ## ساختار
 
 - `registry/` — رجیستری مرجع (`masters.json`: ۳۱ استان + ۴۸۳ شهرستان = ۵۱۴ موجودیت؛ مجموع جمعیت `79,926,270` و مجموع مساحت رسمی `1,628,771` کم²)، جدول نگاشت دقیق (`aliases.json` — **بدون تطبیق تقریبی/fuzzy**)، بارگذار (`__init__.py`) و سازندهٔ بازتولیدپذیر (`build.py`).
-- `specs/` — مشخصات YAML هر شاخص (الگوی `_template.yaml` + ۱۶ شاخص زندهٔ کنونی: ۱۴ شاخص سرشماری ۱۳۹۵، ۱ شاخص نیروی کار تابستان ۱۴۰۴ و ۱ شاخص پایلوت `population_density`).
+- `specs/` — مشخصات YAML هر شاخص (الگوی `_template.yaml` + ۱۶ شاخص زندهٔ کنونی: ۱۴ شاخص سرشماری ۱۳۹۵، ۱ شاخص نیروی کار تابستان ۱۴۰۵ و ۱ شاخص پایلوت `population_density`).
 - `engine/` — موتور رتبه‌بندی و امتیازدهی `0..100` (فاز `1`): ۵ روش نرمال‌سازی (`percentile`، `log_minmax`، `winsor_minmax`، `target`، `year_age`)، ۸ قانون سند ۱۲، تجمیع استانی از مجموع خام، درجهٔ اطمینان `A/B/C` و هشدار پرت غیرمخرب MAD.
 - `scripts/` — ابزارهای خط فرمان (`validate.py`، `rank.py`، `export_php.py`) قابل فراخوانی با `python3 -m irangeo <rank|export-php|diff|validate|build-registry>`.
 - `raw/` و `data/out/` — ورودی‌های خامِ دارای منبع و خروجی‌های JSON/CSV بازتولیدپذیر (بدون برچسب زمان، بایت‌به‌بایت تکرارپذیر؛ شامل `lfs_unemployment_province.json`، `population_province.json` و پایلوت `population_density_province.{json,csv}`).
@@ -30,7 +30,7 @@ python3 -m irangeo.registry.build
 # رتبه‌بندی و امتیازدهی یک شاخص از CSV به JSON/CSV
 python3 -m irangeo rank \
   --spec lfs_unemployment --level province \
-  --input irangeo/raw/lfs_unemployment_1404_q2.csv \
+  --input irangeo/raw/lfs_unemployment_1405_q2.csv \
   --out irangeo/data/out/lfs_unemployment_province.json \
   --strict-coverage
 

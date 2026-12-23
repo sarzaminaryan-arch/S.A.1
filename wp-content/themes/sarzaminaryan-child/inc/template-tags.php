@@ -761,7 +761,7 @@ function sa_guide_related( $post_id ) {
 	 * corner. Kept compact enough to stay on one or two lines on a phone.
 	 */
 	echo '<section class="sa-section sa-related-guides" id="related-guides">';
-	echo '<div class="sa-section__head"><h2 class="sa-section__title">آموزش‌های مرتبط</h2>';
+	echo '<div class="sa-section__head"><h2 class="sa-section__title">' . ( function_exists( 'sa_topic_of_post' ) && '' !== sa_topic_of_post( $post_id ) ? 'مقاله‌های مرتبط' : 'آموزش‌های مرتبط' ) . '</h2>';
 	if ( $more ) {
 		echo '<a class="sa-section__more" href="' . esc_url( $more ) . '">مشاهده همه ←</a>';
 	}

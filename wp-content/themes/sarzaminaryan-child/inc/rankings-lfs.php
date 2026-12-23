@@ -689,7 +689,7 @@ function sa_rankings_lfs_maybe_csv() {
 
 	if ( ! headers_sent() ) {
 		header( 'Content-Type: text/csv; charset=utf-8' );
-		header( 'Content-Disposition: attachment; filename="iran-province-unemployment-summer-1404.csv"' );
+		header( 'Content-Disposition: attachment; filename="iran-province-unemployment.csv"' );
 		header( 'Cache-Control: no-store, no-cache, must-revalidate' );
 		header( 'X-Robots-Tag: noindex, nofollow', true );
 	}

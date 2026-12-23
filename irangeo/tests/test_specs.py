@@ -49,9 +49,9 @@ class TestSpecs(unittest.TestCase):
             self.assertEqual(live[key].direction, "desc", msg=key)
             self.assertTrue(live[key].higher_is_better)
 
-        # LFS is province-only and Summer 1404; census is province+county and 1395.
+        # LFS is province-only and Summer 1405; census is province+county and 1395.
         self.assertEqual(live["lfs_unemployment"].levels, ("province",))
-        self.assertEqual(live["lfs_unemployment"].data_year, 1404)
+        self.assertEqual(live["lfs_unemployment"].data_year, 1405)
         self.assertEqual(live["population"].levels, ("province", "county"))
         self.assertEqual(live["population"].data_year, 1395)
         self.assertEqual(live["population_density"].kind, "density")

@@ -133,16 +133,16 @@ class TestScoring(unittest.TestCase):
         years = [1316.0, 1360.0, 1404.0]
         # direction="asc" means smaller year = rank 1 (oldest gets 100).
         self.assertEqual(
-            normalize_scores(years, method="year_age", direction="asc", reference_year=1404),
+            normalize_scores(years, method="year_age", direction="asc", reference_year=1405),
             [100.0, 50.0, 0.0],
         )
         # direction="desc" means larger year = rank 1 (newest gets 100).
         self.assertEqual(
-            normalize_scores(years, method="year_age", direction="desc", reference_year=1404),
+            normalize_scores(years, method="year_age", direction="desc", reference_year=1405),
             [0.0, 50.0, 100.0],
         )
         with self.assertRaises(ValueError):
-            normalize_scores([1410.0], method="year_age", reference_year=1404)
+            normalize_scores([1410.0], method="year_age", reference_year=1405)
 
     def test_tiers_bands_and_mad_outliers(self) -> None:
         self.assertEqual(assign_tier(1, 400)[0], "top1")
@@ -345,7 +345,7 @@ class TestEngineRules(unittest.TestCase):
                 self.assertEqual(actual, expected_ranks, msg=f"mismatch for {key}/{level}")
                 checked += len(actual)
 
-        # LFS Summer 1404 (31 provinces).
+        # LFS Summer 1405 (31 provinces).
         lfs_text = (THEME_DATA / "rankings-lfs.php").read_text(encoding="utf-8")
         lfs_dict = {
             sl: float(v)
@@ -360,7 +360,7 @@ class TestEngineRules(unittest.TestCase):
             RawObservation(
                 self.reg.by_slug("province", sl).geo_id,  # type: ignore[union-attr]
                 val,
-                year=1404,
+                year=1405,
             )
             for sl, val in lfs_dict.items()
         ]
@@ -369,22 +369,22 @@ class TestEngineRules(unittest.TestCase):
             {r.slug: r.rank_country for r in lfs_res.rows if r.rank_country is not None},
             _php_rank_rows(lfs_dict, "asc"),
         )
-        # Verify known 3-way tie at 6.4% (rank 8) and Fars 7.5% (rank 16).
+        # Verify known 3-way tie at 6.3% (rank 6) and Fars 8.0% (rank 20).
         by_slug = {r.slug: r for r in lfs_res.rows}
-        self.assertEqual(by_slug["west-azerbaijan"].rank_country, 1)
-        self.assertEqual(by_slug["tehran"].rank_country, 8)
-        self.assertEqual(by_slug["mazandaran"].rank_country, 8)
-        self.assertEqual(by_slug["south-khorasan"].rank_country, 8)
-        self.assertEqual(by_slug["north-khorasan"].rank_country, 11)
-        self.assertEqual(by_slug["fars"].rank_country, 16)
-        self.assertEqual(by_slug["khuzestan"].rank_country, 31)
+        self.assertEqual(by_slug["south-khorasan"].rank_country, 1)
+        self.assertEqual(by_slug["ardabil"].rank_country, 6)
+        self.assertEqual(by_slug["zanjan"].rank_country, 6)
+        self.assertEqual(by_slug["qazvin"].rank_country, 6)
+        self.assertEqual(by_slug["tehran"].rank_country, 9)
+        self.assertEqual(by_slug["fars"].rank_country, 20)
+        self.assertEqual(by_slug["alborz"].rank_country, 31)
         checked += len(lfs_dict)
         # 31*14 + 429*14 + 31 = 6471 exact rank rows verified.
         self.assertEqual(checked, 6471)
 
     def test_cli_and_pilot_artifacts_are_byte_deterministic(self) -> None:
         pilot_json = IRANGEO_DIR / "data" / "out" / "lfs_unemployment_province.json"
-        pilot_csv = IRANGEO_DIR / "raw" / "lfs_unemployment_1404_q2.csv"
+        pilot_csv = IRANGEO_DIR / "raw" / "lfs_unemployment_1405_q2.csv"
         with tempfile.TemporaryDirectory() as tmp:
             out_json = Path(tmp) / "lfs.json"
             out_csv = Path(tmp) / "lfs.csv"

@@ -1,6 +1,6 @@
 key: lfs_unemployment
 label_fa: "نرخ بیکاری"
-title_fa: "نرخ بیکاری استان‌ها — تابستان ۱۴۰۴"
+title_fa: "نرخ بیکاری استان‌ها — تابستان ۱۴۰۵"
 group: lfs
 levels: [province]
 kind: rate
@@ -11,16 +11,17 @@ direction: asc
 scale: 100
 min_population: 0
 min_coverage: 0.6
-data_year: 1404
-period_label_fa: "تابستان ۱۴۰۴"
+data_year: 1405
+period_label_fa: "تابستان ۱۴۰۵"
 population_basis_year: null
-source_id: sci-lfs-1404-q2
+source_id: sci-lfs-1405-q2
 source_name: "مرکز آمار ایران"
-source_url: "https://www.amar.org.ir/Portals/0/Articles/nirooyekar04-02.pdf"
-source_doc: "چکیدهٔ نتایج طرح آمارگیری نیروی کار — تابستان ۱۴۰۴ (منتشرشده ۱۴۰۴/۰۷/۱۶)"
+source_url: "https://www.amar.org.ir/Portals/0/Articles/nirooyekar05-02.pdf"
+source_doc: "چکیدهٔ نتایج طرح آمارگیری نیروی کار — تابستان ۱۴۰۵ (منتشرشده ۱۴۰۵/۰۹/۱۱)"
 license: "دادهٔ پایه: مرکز آمار ایران (انتشار عمومی)."
 neutral_phrase_fa: "کمترین نرخ / بیشترین نرخ"
-definition_fa: "نسبت جمعیت بیکار (۱۵ ساله و بیشتر، جویای کار، آمادهٔ کار و در هفتهٔ مرجع شاغل نبودن) به جمعیت فعال ۱۵ ساله و بیشتر، ضربدر ۱۰۰. منبع: طرح آمارگیری نیروی کار مرکز آمار ایران، تابستان ۱۴۰۴. مقدار کمتر = وضع بهتر؛ رتبهٔ ۱ کمترین نرخ است."
+definition_fa: "نسبت جمعیت بیکار (۱۵ ساله و بیشتر، جویای کار، آمادهٔ کار و در هفتهٔ مرجع شاغل نبودن) به جمعیت فعال ۱۵ ساله و بیشتر، ضربدر ۱۰۰. منبع: طرح آمارگیری نیروی کار مرکز آمار ایران، تابستان ۱۴۰۵. مقدار کمتر = وضع بهتر؛ رتبهٔ ۱ کمترین نرخ است."
 status: live
 precise: true
-notes_fa: "رقم کشوری ۷٫۴٪ (فاصلهٔ اطمینان ۷٫۰ تا ۷٫۷٪). ویژهٔ ۳۱ استان."
+default_confidence: "B"
+notes_fa: "رقم کشوری ۷٫۸٪ (فاصلهٔ اطمینان ۷٫۴ تا ۸٫۲٪). ویژهٔ ۳۱ استان."

@@ -372,10 +372,10 @@ function sa_rankings_lfs_confidence_badge_html() {
 		return '';
 	}
 	$label = ( 'B' === $conf )
-		? 'درجهٔ B (تلفیق موقت — در انتظار PDF رسمی)'
+		? 'درجهٔ B (در انتظار تطبیق با PDF رسمی)'
 		: 'درجهٔ ' . $conf . ' (موقت)';
 
-	return '<span class="sa-lfs__conf-badge" title="پس از انتشار مستقیم PDF مرکز آمار ایران، داده به درجهٔ A ارتقا و راستی‌آزمایی می‌شود.">' . esc_html( $label ) . '</span>';
+	return '<span class="sa-lfs__conf-badge" title="پس از تطبیق مستقیم با جدول ۲ فایل رسمی مرکز آمار ایران، درجه به A ارتقا می‌یابد.">' . esc_html( $label ) . '</span>';
 }
 
 /**

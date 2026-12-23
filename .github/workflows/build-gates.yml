@@ -185,6 +185,12 @@ jobs:
       - name: 'رتبه‌بندی نرخ بیکاری استان‌ها (LFS layer, ties, CSV escape, ODbL, robots, F15 banner)'
         run: php wp-content/themes/sarzaminaryan-child/tests/test-rankings-lfs.php
 
+      - name: 'دسته‌های مقاله (رتبه‌بندی، ورزش و فوتبال): model sync, seeding, empty = noindex, wiring'
+        run: |
+          python3 data-model/schema/build_topics.py --check
+          python3 tools/check_new_goals.py
+          php wp-content/themes/sarzaminaryan-child/tests/test-topics.php
+
       - name: 'GP child baseline & V01/V02 regression (telegram-bot recursion + no error display)'
         run: python3 tools/gp-release/test_v01_and_build.py --require-php
 

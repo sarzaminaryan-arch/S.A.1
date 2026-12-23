@@ -3,6 +3,24 @@
 All notable changes to the data model are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: `MAJOR.MINOR` (MAJOR = breaking change to an active entity/URL, MINOR = additive).
 
+## [1.5] — 2026-12-22
+
+### Changed
+- **Level 2 — editorial categories are a plan, not a seed list.** A category is created only when its first article is published. The bulk creation and the `noindex` rule of 1.4 are removed (owner rule).
+- `housing-living` merged into `economy-jobs`, now named «اقتصاد و معیشت». 2 parents and 8 children remain.
+
+### Notes
+- 1.4 was never installed on the live site, so no live slug or URL changes.
+
+## [1.4] — 2026-12-22
+
+### Added
+- **Level 2 — editorial categories.** 2 parents and 9 children of the core `category` taxonomy for articles (rankings, sport and football of Iran), requested by the owner on 2026-12-22. New YAML block `editorial_categories`; `schema/build_topics.py` generates the theme file `data/topics.php` from it.
+
+### Notes
+- Additive only (MINOR). No entity, field, relation or existing slug changed. `inc/entities-config.php` was **not** regenerated: this block does not feed it.
+- Known drift: `inc/entities-config.php` carries hand-made labels («شهرستان», «دیدنی») that `build_child_config.py` still writes as «شهر» and «جاذبه». Fix the labels in the generator before running it again.
+
 ## [1.3] — 2026-10-11
 
 ### Changed

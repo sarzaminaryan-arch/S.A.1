@@ -2,7 +2,7 @@
 
 Usage:
     python3 -m irangeo rank --spec lfs_unemployment --level province \
-        --input irangeo/raw/lfs_unemployment_1404_q2.csv \
+        --input irangeo/raw/lfs_unemployment_1405_q2.csv \
         --out irangeo/data/out/lfs_unemployment_province.json
 """
 

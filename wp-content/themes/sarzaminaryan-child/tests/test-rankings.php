@@ -1304,7 +1304,7 @@ $sa_rank_src_20 = file_get_contents( dirname( __DIR__ ) . '/inc/rankings.php' );
 sa_rank_assert( is_string( $sa_rank_src_20 ) && false !== strpos( $sa_rank_src_20, '<div class="sa-rank-notables" role="note"' ) && false === strpos( $sa_rank_src_20, '<aside class="sa-rank-notables"' ), 'v2.50.20: notable people strip uses <div role="note"> instead of <aside>' );
 
 /* v2.50.21 (Phase 10 prep: dynamic LFS, methodology_break badge, methodology §8) -------- */
-sa_rank_assert( 'تابستان ۱۴۰۴' === sa_rankings_lfs_period_label() && '' === sa_rankings_lfs_confidence_badge_html(), 'v2.50.21: LFS period label resolves dynamically and grade A emits no provisional badge' );
+sa_rank_assert( 'تابستان ۱۴۰۵' === sa_rankings_lfs_period_label() && false !== strpos( sa_rankings_lfs_confidence_badge_html(), 'درجهٔ B' ), 'v2.51.0: LFS period label resolves dynamically and grade B is disclosed with a badge' );
 $sa_dm_pop = sa_rankings_rank_delta_meta( 'province', 'population' );
 sa_rank_assert( 'تغییر (۹۰←۹۵)' === $sa_dm_pop['header'] && '' === $sa_dm_pop['methodology_break'], 'v2.50.21: 1390->1395 delta header stays تغییر (۹۰←۹۵) with no methodology break' );
 $sa_brk_badge = sa_rankings_delta_badge_html(

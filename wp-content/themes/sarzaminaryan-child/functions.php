@@ -14,10 +14,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.50.32' );
+define( 'SA_CHILD_VERSION', '2.52.0' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
-define( 'SA_MODEL_VERSION', '1.3' );
+define( 'SA_MODEL_VERSION', '1.5' );
 
 // Accommodation entity is RESERVED in the data model (v1.0). Flip to true when v1.1 activates it.
 if ( ! defined( 'SA_ENABLE_ACCOMMODATION' ) ) {
@@ -35,6 +35,7 @@ $sa_child_includes = array(
 	'inc/accessibility.php', // تضمین نام iframeهای تعبیه‌شده و رسانه‌های واکنش‌گرا
 	'inc/post-types.php',
 	'inc/taxonomies.php',
+	'inc/topics.php', // v2.51.0: دسته‌های مقاله — رتبه‌بندی، ورزش و فوتبال ایران (داده در data/topics.php)
 	'inc/meta-fields.php',
 	'inc/relations.php',
 	'inc/publish-gate.php',

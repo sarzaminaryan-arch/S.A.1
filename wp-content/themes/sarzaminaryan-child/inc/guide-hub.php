@@ -89,6 +89,10 @@ function sa_guide_is_hub() {
  * @return bool
  */
 function sa_guide_is_section() {
+	// v2.51.0: the ranking and sport categories are sections of their own.
+	if ( function_exists( 'sa_topic_section' ) && '' !== sa_topic_section() ) {
+		return false;
+	}
 	if ( sa_guide_is_hub() || is_category() ) {
 		return true;
 	}

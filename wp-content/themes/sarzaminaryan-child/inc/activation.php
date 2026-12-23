@@ -58,6 +58,7 @@ function sa_maybe_upgrade() {
 		sa_rankings_repair();
 		sa_gate_policy_migrate();
 		sa_seo_cleanup_v240();
+		sa_topics_remove_unused(); // v2.51.1: دستهٔ بدون مقاله ساخته یا نگه داشته نمی‌شود.
 		update_option( 'sa_child_version', SA_CHILD_VERSION, false );
 		update_option( 'sa_flush_rewrite', 1, false );
 		// v2.22.77: خروجی قالب عوض شده؛ کش صفحه‌های LiteSpeed پاک شود تا بازدیدکننده و گوگل نسخهٔ تازه را ببینند (API رسمی افزونه).
