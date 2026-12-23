@@ -43,7 +43,7 @@ class _FeaturedCheckClient:
     def __init__(self, occupied_id=0):
         self.occupied_id = occupied_id
         self.calls = []
-    def call(self, method, route, params=None, body=None):
+    def call(self, method, route, params=None, body=None, timeout=None):
         self.calls.append((method, route))
         post_id = int(route.rsplit("/", 1)[-1])
         target = next(p for p in _plan["photos"] if p["post_id"] == post_id)
@@ -62,7 +62,7 @@ except wa.AgentError as err:
 class _FeaturedSetClient:
     def __init__(self, thumbnail=0):
         self.thumbnail = thumbnail
-    def call(self, method, route, params=None, body=None):
+    def call(self, method, route, params=None, body=None, timeout=None):
         assert method == "GET" and route == "/post/5468"
         return {"id": 5468, "type": "attraction", "slug": "milad-tower", "status": "publish",
                 "featured_media": self.thumbnail, "meta": {}, "modified_gmt": "2026-11-24 22:00:00"}
@@ -108,7 +108,7 @@ class _PublishDraftClient:
         self.status = status
         self.posts = []
 
-    def call(self, method, route, params=None, body=None):
+    def call(self, method, route, params=None, body=None, timeout=None):
         if method == "GET":
             return {"id": 501, "status": self.status, "modified_gmt": "2026-11-24 12:00:00"}
         self.posts.append((route, body))
@@ -155,7 +155,7 @@ class _ThemeClient:
     def __init__(self):
         pass
 
-    def call(self, method, route, params=None, body=None):
+    def call(self, method, route, params=None, body=None, timeout=None):
         seen[route] = body
         return {"updated": True}
 
@@ -180,7 +180,7 @@ class _PendingRelease:
         self.left = pending_calls
         self.calls = 0
 
-    def call(self, method, route, params=None, body=None):
+    def call(self, method, route, params=None, body=None, timeout=None):
         self.calls += 1
         if self.left:
             self.left -= 1
@@ -205,7 +205,7 @@ except wa.AgentError as err:
 class _Refused:
     base = "https://example.test/wp-json/sa-agent/v1"
 
-    def call(self, method, route, params=None, body=None):
+    def call(self, method, route, params=None, body=None, timeout=None):
         raise wa.AgentError('HTTP 403 on POST /theme-update: {"code":"sa_photo_need_owner"}')
 
 
@@ -262,7 +262,7 @@ class FakeClient:
         self.calls = []
         self.n = 100
 
-    def call(self, method, route, params=None, body=None):
+    def call(self, method, route, params=None, body=None, timeout=None):
         self.calls.append((method, route))
         if method == "GET" and route.startswith("/post/"):
             return {"id": int(route.split("/")[2]), "modified_gmt": "2026-01-01 00:00:00"}
@@ -303,7 +303,7 @@ with tempfile.TemporaryDirectory() as d:
     # 4. sync_ready_article tolerates sa_agent_nothing (noop) without marking untracked,
     #    and still rolls back real writes when a later probe fails.
     class SyncFakeClient(FakeClient):
-        def call(self, method, route, params=None, body=None):
+        def call(self, method, route, params=None, body=None, timeout=None):
             if method == "POST" and route == "/post/10" and body and body.get("sync_ready_article"):
                 raise wa.AgentError('HTTP 409 on POST /post/10: {"code":"sa_agent_nothing"}')
             return super().call(method, route, params=params, body=body)
@@ -321,7 +321,7 @@ with tempfile.TemporaryDirectory() as d:
 
     # 5. Strict slug preservation: --expected-slug refuses mismatched live slug before any POST.
     class _SlugMismatchClient(FakeClient):
-        def call(self, method, route, params=None, body=None):
+        def call(self, method, route, params=None, body=None, timeout=None):
             if method == "GET" and route == "/post/55":
                 return {"id": 55, "slug": "wrong-slug", "modified_gmt": "2026-01-01 00:00:00"}
             raise AssertionError(f"unexpected {method} {route}")
@@ -343,7 +343,7 @@ with tempfile.TemporaryDirectory() as d:
             self.fail_times = fail_times
             self.pings = 0
 
-        def call(self, method, route, params=None, body=None):
+        def call(self, method, route, params=None, body=None, timeout=None):
             if route == "/ping":
                 self.pings += 1
                 if self.pings <= self.fail_times:
@@ -381,7 +381,7 @@ with tempfile.TemporaryDirectory() as d:
     class _GuideMigrateClient:
         def __init__(self):
             self.calls = []
-        def call(self, method, route, params=None, body=None):
+        def call(self, method, route, params=None, body=None, timeout=None):
             self.calls.append((method, route, body))
             if method == "GET" and route == "/guide-migrate":
                 return {"pending_count": 67, "migrated_count": 0}
