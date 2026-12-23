@@ -867,11 +867,20 @@
 	display: none;
 }
 
+/* v2.52.2 (P1): Firefox still paints its own ::marker next to the custom
+   ::after icon (two circles per FAQ row) — suppress it explicitly. */
+.sa-faq-item summary::marker {
+	display: none;
+	content: "";
+}
+
 .sa-faq-item summary:hover {
 	color: var(--sa-navy-700);
 }
 
-.sa-faq-item summary::after {
+/* v2.52.2 (P1): summaries carrying their own .sa-faq-item__icon span get
+   exactly one icon — the legacy ::after circle must not double it. */
+.sa-faq-item summary:not(.sa-faq-item__summary)::after {
 	content: '+';
 	position: absolute;
 	inset-inline-end: 1.1rem;
@@ -891,7 +900,7 @@
 	transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
 }
 
-.sa-faq-item[open] summary::after {
+.sa-faq-item[open] summary:not(.sa-faq-item__summary)::after {
 	background: var(--sa-navy-600);
 	border-color: var(--sa-navy-600);
 	color: #fff;
@@ -9611,20 +9620,10 @@ body.sa-2026 .site-header .menu-toggle {
 	}
 }
 
-/* موبایل: کمی جمع‌وجورتر، همان ارتفاع (بدون جهش) */
+/* موبایل: تیکر استان‌ها نمایش داده نمی‌شود (v2.52.2، تصمیم مالک)؛ روی دسکتاپ می‌ماند. */
 @media (max-width: 40rem) {
 	.province-ticker {
-		--ticker-height: 2rem;
-		--ticker-duration: 60s;
-		font-size: 0.75rem;
-	}
-
-	.province-ticker__item {
-		padding-inline: 0.65rem;
-	}
-
-	.province-ticker__item::after {
-		margin-inline-start: 0.8rem;
+		display: none !important;
 	}
 }
 
@@ -9848,6 +9847,14 @@ html:not(.sa-motion-ready) .sa-reading-progress {
 
 .sa-to-top:active {
 	transform: scale(0.97);
+}
+
+/* v2.52.2 (P1): on mobile the button used to sit on top of the footer
+   links; float it clear of the footer area. */
+@media (max-width: 640px) {
+	.sa-to-top {
+		inset-block-end: 5.5rem;
+	}
 }
 
 @media print {

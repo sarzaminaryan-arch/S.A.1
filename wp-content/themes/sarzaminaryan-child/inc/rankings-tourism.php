@@ -482,7 +482,8 @@ function sa_rankings_seasonal_html() {
 	$out .= '</div></div>';
 
 	$out .= '</div>';
-	$out .= '<p class="sa-p9-source">فرمول شفاف در مخزن (tools/season-priority/score.py): تقاضای سنجیده (A) + سیگنال گوگل ترندز (B) + آمادگی محتوایی (C) + روند ۱۴۰۴–۱۴۰۵ (D)؛ برای امتیاز هر فصل، +۸ امتیاز برای فصل اوج افزوده می‌شود.</p>';
+	// v2.52.2 (P1): no internal tooling names in public output.
+	$out .= '<p class="sa-p9-source">امتیاز هر فصل بر پایهٔ تقاضای سفر، روند جست‌وجوی کاربران و شرایط اقلیمی مقصد تعیین می‌شود؛ برای فصل اوج هر مقصد ۸ امتیاز اضافه می‌شود. جزئیات روش امتیازدهی در صفحهٔ روش‌شناسی رتبه‌بندی آمده است.</p>';
 	$out .= '</section>';
 
 	return $out;
@@ -754,7 +755,8 @@ function sa_rankings_destination_finder_html( $base = '' ) {
 	$json_flags = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP;
 	$json_body  = function_exists( 'wp_json_encode' ) ? wp_json_encode( $json_items, $json_flags ) : json_encode( $json_items, $json_flags );
 	$out       .= '<script type="application/json" id="sa-finder-data">' . ( is_string( $json_body ) ? $json_body : '[]' ) . '</script>';
-	$out .= '<p class="sa-p9-source">فاصله‌ها بر پایهٔ فاصلهٔ مستقیم هوایی (Haversine) تا مرکز تهران است. برای ۳۸ شهرستان پرتقاضا، فصل‌های پیشنهادی از مدل تقاضای فصلی (score.py) و برای سایر شهرستان‌ها بر پایهٔ اقلیم استان تعیین شده است.</p>';
+	// v2.52.2 (P1): plain-language source note, no internal file names.
+	$out .= '<p class="sa-p9-source">فاصله‌ها بر پایهٔ فاصلهٔ مستقیم هوایی تا مرکز تهران است. فصل پیشنهادی هر شهرستان بر پایهٔ تقاضای سفر و شرایط اقلیمی تعیین شده است.</p>';
 	$out .= '</section>';
 
 	return $out;

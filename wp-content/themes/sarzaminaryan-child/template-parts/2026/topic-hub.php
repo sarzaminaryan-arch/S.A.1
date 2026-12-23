@@ -115,7 +115,7 @@ foreach ( sa_topic_family( $sa_root ) as $sa_key ) {
 								<?php endif; ?>
 							</div>
 							<div class="pt-2.5 border-t border-line/80 flex items-center justify-between gap-2 text-[11px] text-muted">
-								<span class="truncate"><?php echo esc_html( get_the_date() ); ?></span>
+								<span class="truncate"><?php echo esc_html( function_exists( 'sa_jalali_date' ) ? sa_jalali_date( 'j F Y', get_post_time( 'U' ) ) : get_the_date() ); // v2.52.2: named Jalali month. ?></span>
 								<span class="font-bold text-petrol shrink-0">مطالعه ←</span>
 							</div>
 						</div>

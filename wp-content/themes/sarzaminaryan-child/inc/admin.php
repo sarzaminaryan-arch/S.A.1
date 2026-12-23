@@ -148,7 +148,7 @@ function sa_admin_dashboard_page() {
 				esc_html( get_the_title( $d ) ? get_the_title( $d ) : '(بدون عنوان)' ),
 				esc_html( sa_entity_label( $d->post_type ) ),
 				sa_gate_badge( $d->ID ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				esc_html( sa_fa_digits( get_the_modified_date( 'Y/m/d', $d ) ) )
+				esc_html( function_exists( 'sa_jalali_date' ) ? sa_jalali_date( 'j F Y', get_post_modified_time( 'U', false, $d ) ) : sa_fa_digits( get_the_modified_date( 'Y/m/d', $d ) ) ) // v2.52.2: named Jalali month.
 			);
 		}
 		echo '</tbody></table>';

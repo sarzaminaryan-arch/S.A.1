@@ -41,8 +41,8 @@
  	exit;
  }
  
--define( 'SA_CHILD_VERSION', '2.52.1' );
-+define( 'SA_CHILD_VERSION', '2.52.1' );
+-define( 'SA_CHILD_VERSION', '2.52.2' );
++define( 'SA_CHILD_VERSION', '2.52.2' );
  define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
  define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
  define( 'SA_MODEL_VERSION', '1.5' );
@@ -164,7 +164,7 @@
 -				esc_html( sa_entity_label( $d->post_type ) ),
 -				sa_gate_badge( $d->ID ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 +				esc_html( get_post_type_object( $d->post_type )->labels->singular_name ),
- 				esc_html( sa_fa_digits( get_the_modified_date( 'Y/m/d', $d ) ) )
+ 				esc_html( function_exists( 'sa_jalali_date' ) ? sa_jalali_date( 'j F Y', get_post_modified_time( 'U', false, $d ) ) : sa_fa_digits( get_the_modified_date( 'Y/m/d', $d ) ) ) // v2.52.2: named Jalali month.
  			);
  		}
 @@ -181,7 +146,6 @@
@@ -531,11 +531,11 @@
  Author: محمدرضا لک
  Author URI: https://sarzaminaryan.ir
  Description: قالب فرزند «سرزمین آریان» — تمام امکانات پروژه‌ی دانشنامه‌ی سفر ایران در همین قالب پیاده شده و به هیچ افزونه‌ای نیاز ندارد: ۶ نوع محتوای اختصاصی (استان، شهر، جاذبه، مسیر سفر، غذای محلی، سوغات) طبق مدل داده v1.0، طبقه‌بندی‌ها با ۳۱ استان از پیش تعریف‌شده، جعبه‌های اطلاعات و روابط، دروازه‌ی انتشار (Level 7)، سئوی داخلی (عنوان/توضیح/کنونیکال/OG)، JSON-LD برای هر موجودیت، بردکرامب، تاریخ شمسی، اعداد فارسی، سخت‌سازی امنیتی و بهینه‌سازی کارایی. صفحه‌ی اول، هدر، فوتر دو ستونه‌ی مینیمال و همه‌ی قالب‌ها راست‌چین و واکنش‌گرا هستند. سامانهٔ مشارکت مردمی «شهر من» (ورود با کد پیامکی، امتیازدهی ۷ ستاره، فرم مشارکت، پنل نظارت و جدول برترین‌ها) و گالری آلبومی استان‌ها با بهینه‌ساز WebP نیز داخلیِ همین قالب است.
--Version: 2.52.1
+-Version: 2.52.2
 -Update URI: https://github.com/sarzaminaryan-arch/S.A.1
 -Requires at least: 6.4
 -Tested up to: 7.1
-+Version: 2.52.1
++Version: 2.52.2
 +Update URI: false
 +Requires at least: 6.5
  Requires PHP: 7.4

@@ -58,7 +58,7 @@ $sa_minutes = function_exists( 'sa_guide_reading_time' ) ? sa_guide_reading_time
 			<?php if ( '' !== $sa_byline ) : ?>
 				<span class="sa-article__author">نویسنده: <?php echo esc_html( $sa_byline ); ?></span>
 			<?php endif; ?>
-			<span class="sa-article__date">آخرین به‌روزرسانی: <time datetime="<?php echo esc_attr( get_the_modified_date( DATE_W3C ) ); ?>"><?php echo esc_html( sa_digits( get_the_modified_date() ) ); ?></time></span>
+			<span class="sa-article__date">آخرین به‌روزرسانی: <time datetime="<?php echo esc_attr( get_the_modified_date( DATE_W3C ) ); ?>"><?php echo esc_html( function_exists( 'sa_jalali_date' ) ? sa_digits( sa_jalali_date( 'j F Y', get_post_modified_time( 'U' ) ) ) : sa_digits( get_the_modified_date() ) ); // v2.52.2: named Jalali month. ?></time></span>
 			<?php if ( $sa_minutes > 0 ) : ?>
 				<span class="sa-article__reading"><?php echo esc_html( sa_digits( (string) $sa_minutes ) . ' دقیقه مطالعه' ); ?></span>
 			<?php endif; ?>

@@ -223,7 +223,7 @@ while ( have_posts() ) :
 							<div class="space-y-3">
 								<div class="flex items-center justify-between gap-2">
 									<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-petrolSoft text-petrol">مسیر پیشنهادی</span>
-									<span class="text-xs text-muted"><?php echo esc_html( get_the_date( '', $sa_route ) ); ?></span>
+									<span class="text-xs text-muted"><?php echo esc_html( function_exists( 'sa_jalali_date' ) ? sa_jalali_date( 'j F Y', get_post_time( 'U', false, $sa_route ) ) : get_the_date( '', $sa_route ) ); // v2.52.2: named Jalali month. ?></span>
 								</div>
 								<h3 class="text-base font-bold text-ink">
 									<a href="<?php echo esc_url( get_permalink( $sa_route ) ); ?>" class="hover:text-petrol transition-colors"><?php echo esc_html( get_the_title( $sa_route ) ); ?></a>
