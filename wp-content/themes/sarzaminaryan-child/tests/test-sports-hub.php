@@ -109,7 +109,7 @@ $club_total = 0;
 foreach ( $data as $province ) {
 	$club_total += count( (array) $province['clubs'] );
 }
-sa_sports_check( 120 === $club_total, 'data file carries 120 deep-dive clubs' );
+sa_sports_check( 126 === $club_total, 'data file carries 126 deep-dive clubs' );
 
 /* 2. Entry field invariants -------------------------------------------------- */
 $bad = 0;
