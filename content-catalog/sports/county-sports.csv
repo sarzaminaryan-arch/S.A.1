@@ -16,21 +16,26 @@ IR-01-khomam,khomam,خمام,gilan,,,,,no-claim,هنوز ادعای ورزشی �
 IR-0101,astara,آستارا,gilan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 90),verified,شهرداری آستارا — سقوط از لیگ دسته دوم (۱۴۰۲)؛ لیگ دسته سوم
 IR-0102,astaneh-ye-ashrafiyeh,آستانه اشرفیه,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0103,bandar-e-anzali,انزلی,gilan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 38),verified,ملوان بندرانزلی — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-0103,bandar-e-anzali,انزلی,gilan,sailing,primary,research,گیلان امروز (کاهش ۶۰ درصدی المپین‌های گیلان),verified,علی آقامیرزایی، متولد ۱۳۷۱ اهل بندرانزلی؛ قایقران کایاک یک‌نفرهٔ هزار متر در المپیک توکیو و پاریس ۲۰۲۴.
 IR-0104,talesh,تالش,gilan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 39),verified,چوکا تالش — لیگ دسته دوم ۱۴۰۵–۱۴۰۶
 IR-0105,rasht,رشت,gilan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 36),verified,داماش گیلان (← تاج / استقلال رشت / پگاه) — لیگ دسته دوم (سقوط از آزادگان ۰۵–۱۴۰۴)
 IR-0105,rasht,رشت,gilan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 37),verified,سپیدرود رشت — لیگ دسته دوم ۱۴۰۵–۱۴۰۶
+IR-0105,rasht,رشت,gilan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 105),verified,پاس رشت — لیگ دسته سوم ۱۴۰۵–۱۴۰۶
 IR-0105,rasht,رشت,gilan,wrestling-traditional,primary,article-extract,docs/live-site/province-articles/استان گیلان.md (کشتی گیله‌مردی),verified,کشتی سنتی گیله‌مردی در گیلان و غرب مازندران.
+IR-0105,rasht,رشت,gilan,weightlifting,primary,research,شفت‌خبر (سبد خالی گیلان از مدال‌های المپیک توکیو),verified,محمود نامجو، وزنه‌بردار رشتی؛ نخستین ورزشکار آسیایی قهرمان جهان و مدال‌آور المپیک ۱۹۵۲ (نقره) و ۱۹۵۶ (برنز).
+IR-0105,rasht,رشت,gilan,taekwondo,primary,research,شفت‌خبر (سبد خالی گیلان از مدال‌های المپیک توکیو),verified,آرمین هادی‌پور، متولد ۱۳۷۳ اهل رشت؛ برنز تکواندو قهرمانی جهان ۲۰۱۹ انگلیس و سهمیهٔ المپیک توکیو ۲۰۲۰.
+IR-0105,rasht,رشت,gilan,fencing,primary,research,شفت‌خبر (سبد خالی گیلان از مدال‌های المپیک توکیو),verified,محمد رهبری، شمشیرباز اسلحه سابر متولد ۱۳۷۰ اهل رشت؛ طلای جام جهانی ۲۰۱۶ سنگال و ۲۰۱۷ گرجستان با تیم ملی.
 IR-0106,rudbar,رودبار,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-0107,rudsar,رودسر,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0107,rudsar,رودسر,gilan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 106),verified,سینا کلاچای — لیگ دسته سوم ۱۴۰۵–۱۴۰۶
 IR-0108,sowme-eh-sara,صومعه‌سرا,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-0109,fuman,فومن,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0109,fuman,فومن,gilan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 108),verified,شهرداری فومن — لیگ دسته سوم (مرحلهٔ نهایی)
 IR-0110,langarud,لنگرود,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0111,lahijan,لاهیجان,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0112,shaft,شفت,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0113,amlash,املش,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0114,rezvanshahr,رضوانشهر,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0115,siahkal,سیاهکل,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-0116,masal,ماسال,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0116,masal,ماسال,gilan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 107),verified,شهرداری ماسال — لیگ دسته سوم ۱۴۰۵–۱۴۰۶
 IR-0201,amol,آمل,mazandaran,mountaineering,primary,article-extract,docs/live-site/province-articles/استان مازندران.md (قله دماوند در لاریجان آمل),verified,قلهٔ دماوند در لاریجان آمل؛ مقصد شمارهٔ یک کوهنوردی کشور.
 IR-0202,babol,بابل,mazandaran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 42),verified,خونه‌به‌خونه بابل — امتیاز در مرداد ۱۳۹۸ به رایکا فروخته شد
 IR-0204,behshahr,بهشهر,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -177,11 +182,13 @@ IR-0701,abadeh,آباده,fars,,,,,no-claim,هنوز ادعای ورزشی ثب�
 IR-0702,estahban,استهبان,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0703,eqlid,اقلید,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0704,jahrom,جهرم,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-0705,darab,داراب,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-0706,sepidan,سپیدان,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0705,darab,داراب,fars,wrestling,primary,research,باشگاه خبرنگاران جوان (استقبال از قهرمانان جهانی کشتی فارس),verified,محمدمهدی کشتکار، اهل شهرستان داراب؛ برنز وزن ۶۳ کیلوگرم کشتی فرنگی قهرمانی جهان ۲۰۲۵.
+IR-0706,sepidan,سپیدان,fars,bodybuilding,primary,research,ویکی‌پدیا فارسی (هادی چوپان),verified,هادی چوپان، متولد ۴ مهر ۱۳۶۶ در روستای ابنو، شهرستان سپیدان؛ نخستین ایرانی قهرمان مستر المپیا (۲۰۲۲).
 IR-0707,shiraz,شیراز,fars,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 43),verified,برق شیراز — لیگ دسته دوم ۱۴۰۵–۱۴۰۶
 IR-0707,shiraz,شیراز,fars,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 44),verified,فجر سپاسی شیراز — لیگ برتر ۱۴۰۵–۱۴۰۶
 IR-0707,shiraz,شیراز,fars,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 84),verified,پیام مخابرات فارس — حضور در لیگ دسته اول ۱۳۸۷–۸۹؛ سپس منحل
+IR-0707,shiraz,شیراز,fars,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 104),verified,شایان دیزل فارس — لیگ دسته دوم ۱۴۰۵–۱۴۰۶ (گروه دوم)
+IR-0707,shiraz,شیراز,fars,wrestling,primary,research,باشگاه خبرنگاران جوان (استقبال از قهرمانان جهانی کشتی فارس),verified,غلامرضا فرخی، کشتی‌گیر فرنگی‌کار شیرازی؛ طلای وزن ۸۲ کیلوگرم قهرمانی جهان ۲۰۲۵ زاگرب و طلای جهان ۱۴۰۵.
 IR-0708,fasa,فسا,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0709,firuzabad,فیروزآباد,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0710,kazerun,کازرون,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -569,7 +576,10 @@ IR-2911,tabas,طبس,south-khorasan,,,,,no-claim,هنوز ادعای ورزشی 
 IR-30-chaharbagh,chaharbagh,چهارباغ,alborz,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-3001,karaj,کرج,alborz,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 14),verified,بهمن کرج — منحل در ۱۳۷۹ با فروش به پیکان
 IR-3001,karaj,کرج,alborz,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 15),verified,فرد البرز — لیگ آزادگان ۱۴۰۵–۱۴۰۶
+IR-3001,karaj,کرج,alborz,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 103),verified,آرکا البرز — لیگ دسته دوم ۱۴۰۵–۱۴۰۶ (گروه دوم)
 IR-3001,karaj,کرج,alborz,ski,primary,research,web search: پیست دیزین (شهرستان کرج),verified,پیست دیزین؛ نخستین پیست تأییدشدهٔ فدراسیون جهانی اسکی در ایران.
+IR-3001,karaj,کرج,alborz,taekwondo,secondary,research,خبرگزاری مهر (سه تکواندوکار البرزی در جمع برترین‌های جهان),needs-check,ابوالفضل زندی (صدرنشین رنکینگ جهانی ۵۸- کیلوگرم)، مهدی حاجی‌موسایی (دوم جهان ۶۳- کیلوگرم) و نسترن ولی‌زاده (چهارم جهان ۶۲- کیلوگرم بانوان). شهر دقیق تولد هر سه نیازمند تأیید.
+IR-3001,karaj,کرج,alborz,skating,secondary,research,خبرگزاری مهر (اسکیت قهرمان جهان ساخت استان البرز بود),needs-check,امیرمهدی یاحقی، اسکیت‌باز البرزی؛ طلای مسابقات جهانی اسکیت سنگاپور. شهر دقیق تولد نیازمند تأیید.
 IR-3002,savojablogh,ساوجبلاغ,alborz,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-3003,nazarabad,نظرآباد,alborz,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-3004,taleghan,طالقان,alborz,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
