@@ -37,26 +37,35 @@ IR-0114,rezvanshahr,رضوانشهر,gilan,,,,,no-claim,هنوز ادعای ور
 IR-0115,siahkal,سیاهکل,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0116,masal,ماسال,gilan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 107),verified,شهرداری ماسال — لیگ دسته سوم ۱۴۰۵–۱۴۰۶
 IR-0201,amol,آمل,mazandaran,mountaineering,primary,article-extract,docs/live-site/province-articles/استان مازندران.md (قله دماوند در لاریجان آمل),verified,قلهٔ دماوند در لاریجان آمل؛ مقصد شمارهٔ یک کوهنوردی کشور.
+IR-0201,amol,آمل,mazandaran,wrestling,primary,research,تابناک (مازندران پرافتخارترین استان ایران در المپیک),verified,قاسم رضایی، متولد ۲۷ مرداد ۱۳۶۴ در آمل؛ طلای المپیک لندن ۲۰۱۲ و برنز پکن ۲۰۰۸؛ طلای جهان ۲۰۰۸.
 IR-0202,babol,بابل,mazandaran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 42),verified,خونه‌به‌خونه بابل — امتیاز در مرداد ۱۳۹۸ به رایکا فروخته شد
+IR-0202,babol,بابل,mazandaran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 110),verified,دریا آرین بابل — لیگ دسته دوم ۱۴۰۵–۱۴۰۶ (صعود از لیگ دسته سوم؛ قهرمان گروه اول با ۴۰ امتیاز)
+IR-0202,babol,بابل,mazandaran,wrestling,primary,research,بی‌بی‌سی فارسی (امامعلی حبیبی، ببر مازندران),verified,امامعلی حبیبی، متولد ۵ خرداد ۱۳۱۰ در بابل؛ نخستین طلای المپیک تاریخ ایران (ملبورن ۱۹۵۶) و سه طلای جهان.
+IR-0202,babol,بابل,mazandaran,table-tennis,primary,research,ایرنا (اعزام نخستین گروه ورزشکاران مازندرانی به المپیک پاریس),verified,نوشاد و نیما عالمیان، هر دو اهل بابل؛ نمایندگان تنیس روی میز ایران در المپیک پاریس ۲۰۲۴.
 IR-0204,behshahr,بهشهر,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0205,tonekabon,تنکابن,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0206,ramsar,رامسر,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0207,sari,ساری,mazandaran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 88),verified,سایپا شمال — حضور در لیگ دسته اول ۱۳۹۱–۹۳؛ سپس منحل
+IR-0207,sari,ساری,mazandaran,shooting,primary,research,ایرنا (اعزام نخستین گروه ورزشکاران مازندرانی به المپیک پاریس),verified,هانیه رستمیان، اهل ساری؛ نمایندهٔ تیراندازی (تپانچه ۲۵ متر) ایران در المپیک پاریس ۲۰۲۴.
 IR-0208,savadkuh,سوادکوه,mazandaran,wrestling-traditional,secondary,research,web search: کشتی در ایران (بندی سوادکوه),needs-check,کشتی بندی در سوادکوه.
 IR-0210,qaemshahr,قائم‌شهر,mazandaran,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 40),verified,نساجی مازندران — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-0210,qaemshahr,قائم‌شهر,mazandaran,weightlifting,primary,research,ویکی‌پدیا فارسی (ورزش در مازندران),verified,بهداد سلیمی، اهل قائم‌شهر؛ طلای وزنه‌برداری المپیک لندن ۲۰۱۲.
 IR-0214,nur,نور,mazandaran,wrestling-traditional,secondary,research,web search: کشتی در ایران (چَک چیشت نور),needs-check,کشتی چَک چیشت در نور.
-IR-0215,nowshahr,نوشهر,mazandaran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 41),verified,شموشک نوشهر — خارج از سطوح بالا
+IR-0215,nowshahr,نوشهر,mazandaran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 41),verified,شموشک نوشهر — احیا در ۱۴۰۵ با امتیاز شهرداری نوشهر؛ لیگ دسته دوم ۱۴۰۵–۱۴۰۶
+IR-0215,nowshahr,نوشهر,mazandaran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 109),verified,شهرداری نوشهر — لیگ دسته دوم ۱۴۰۵–۱۴۰۶ (گروه دوم؛ پس از سقوط از آزادگان ۱۴۰۴–۱۴۰۵ امتیازش به سرمایه‌گذاران بومی واگذار شد و تی
 IR-0215,nowshahr,نوشهر,mazandaran,wrestling-traditional,secondary,research,web search: کشتی در ایران (چَک چیشت کجور نوشهر),needs-check,کشتی چَک چیشت در منطقهٔ کجور نوشهر.
-IR-0216,babolsar,بابلسر,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0216,babolsar,بابلسر,mazandaran,wrestling,primary,research,تابناک (مازندران پرافتخارترین استان ایران در المپیک),verified,عبدالله موحد، متولد ۲۹ اسفند ۱۳۱۸ در بابلسر؛ طلای المپیک مکزیک ۱۹۶۸ و شش طلای جهان و المپیک.
+IR-0216,babolsar,بابلسر,mazandaran,sailing,primary,research,ایرنا (اعزام نخستین گروه ورزشکاران مازندرانی به المپیک پاریس),verified,محمدنبی رضایی، اهل بابلسر؛ نمایندهٔ قایقرانی ایران در المپیک پاریس ۲۰۲۴.
 IR-0218,mahmudabad,محمودآباد,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0219,neka,نکا,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0220,chalus,چالوس,mazandaran,wrestling-traditional,secondary,research,web search: کشتی در ایران (میس‌میسی و دست‌دستی چالوس),needs-check,کشتی میس‌میسی و دست‌دستی در چالوس.
-IR-0221,joybar,جویبار,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0221,joybar,جویبار,mazandaran,wrestling,primary,research,ویکی‌پدیا فارسی (حسن یزدانی),verified,حسن یزدانی، متولد ۵ دی ۱۳۷۳ در جویبار؛ طلای المپیک ریو ۲۰۱۶، دو نقرهٔ المپیک و سه طلای جهان.
+IR-0221,joybar,جویبار,mazandaran,wrestling,primary,research,ویکی‌پدیا فارسی (کامران قاسم‌پور),verified,کامران قاسم‌پور، متولد ۲۶ آذر ۱۳۷۵ در جویبار؛ دو طلای جهان ۲۰۲۱ و ۲۰۲۲ (۹۲ کیلوگرم).
 IR-0222,gologah,گلوگاه,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0223,freydunkenar,فریدونکنار,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0224,abbasabad,عباس‌آباد,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0225,miandorud,میاندورود,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-0226,simorgh,سیمرغ,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0226,simorgh,سیمرغ,mazandaran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 111),verified,پرواز سیمرغ — لیگ دسته دوم ۱۴۰۵–۱۴۰۶ (گروه اول؛ صعود از لیگ دسته سوم؛ نایب‌قهرمان گروه اول با ۴۰ امتیاز)
 IR-0227,savadkuh-shomali,سوادکوه شمالی,mazandaran,wrestling-traditional,secondary,research,web search: کشتی در ایران (بندی سوادکوه شمالی),needs-check,کشتی بندی در سوادکوه شمالی.
 IR-0228,kelardasht,کلاردشت,mazandaran,wrestling-traditional,secondary,research,web search: کشتی در ایران (میس‌میسی کلاردشت),needs-check,کشتی میس‌میسی در کلارستاق.
 IR-03-hurand,hurand,هوراند,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -214,7 +223,7 @@ IR-0729,kharameh,خرامه,fars,,,,,no-claim,هنوز ادعای ورزشی ث�
 IR-08-gonbaki,gonbaki,گنبکی,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-08-jazmurian,jazmurian,جازموریان,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0801,baft,بافت,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-0802,bam,بم,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0802,bam,بم,kerman,parapowerlifting,primary,research,دانشجو (موفقیت ورزشکار کرمانی در مسابقات پاراقهرمانی جهان مصر ۲۰۲۵),verified,علی اصغر ابارقی، اهل بم؛ برنز قهرمانی جهان پاراوزنه‌برداری مصر ۲۰۲۵ (۹۷ کیلوگرم).
 IR-0803,jiroft,جیرفت,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0804,rafsanjan,رفسنجان,kerman,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 26),verified,مس رفسنجان — لیگ آزادگان ۱۴۰۵–۱۴۰۶
 IR-0804,rafsanjan,رفسنجان,kerman,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 29),verified,مس سرچشمه — امتیاز در تیر ۱۳۹۲ به پدیدهٔ مشهد فروخته شد
@@ -222,6 +231,7 @@ IR-0805,zarand,زرند,kerman,,,,,no-claim,هنوز ادعای ورزشی ثب�
 IR-0806,sirjan,سیرجان,kerman,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 27),verified,گل‌گهر سیرجان — لیگ برتر ۱۴۰۵–۱۴۰۶
 IR-0807,shahr-e-babak,شهربابک,kerman,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 30),verified,مس شهربابک — لیگ برتر ۱۴۰۵–۱۴۰۶
 IR-0808,kerman,کرمان,kerman,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 28),verified,مس کرمان — لیگ آزادگان ۱۴۰۵–۱۴۰۶
+IR-0808,kerman,کرمان,kerman,weightlifting,secondary,research,صداوسیما کرمان (نشان برنز جهان بر گردن وزنه‌بردار کرمانی),verified,محمدرضا ابوالقاسمی، اهل کرمان؛ برنز قهرمانی جهان پیشکسوتان آتن (ردهٔ M55، ۱۱۰+ کیلوگرم).
 IR-0809,kahnuj,کهنوج,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0810,bardsir,بردسیر,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0811,ravar,راور,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -447,12 +457,14 @@ IR-2008,sorkheh,سرخه,semnan,,,,,no-claim,هنوز ادعای ورزشی ثب
 IR-21-marvast,marvast,مروست,yazd,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-21-zarach,zarach,زارچ,yazd,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2101,ardakan,اردکان,yazd,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 57),verified,چادرملو اردکان — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-2101,ardakan,اردکان,yazd,taekwondo,secondary,research,ایتا (هیئت تکواندو شهرستان اردکان),verified,آریا محمودزاده اردکانی و حسام ربیحاوی؛ دو طلای قهرمانی کشور خردسالان و نونهالان (گلستان).
 IR-2102,bafq,بافق,yazd,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 86),verified,سنگ‌آهن بافق — حضور در لیگ دسته اول ۱۳۹۱–۹۳؛ سپس منحل
 IR-2103,taft,تفت,yazd,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2104,mehriz,مهریز,yazd,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-2105,yazd,یزد,yazd,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 56),verified,شهید قندی یزد — لیگ دسته دوم ۱۴۰۵–۱۴۰۶
+IR-2105,yazd,یزد,yazd,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 56),verified,شهید قندی یزد — لیگ دسته دوم ۱۴۰۵–۱۴۰۶ (گروه دوم)
 IR-2105,yazd,یزد,yazd,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 83),verified,تربیت یزد — حضور در لیگ دسته اول ۱۳۸۷–۸۹؛ سپس منحل
 IR-2105,yazd,یزد,yazd,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 85),verified,فولاد یزد — حضور در لیگ دسته اول ۱۳۹۱–۹۳؛ سپس منحل
+IR-2105,yazd,یزد,yazd,taekwondo,primary,research,تابناک (گفت‌وگو با تکواندوکار نمونهٔ استان یزد),verified,سعید صادقیان‌پور، اهل یزد؛ نقرهٔ قهرمانی آسیا پاراتکواندو ۲۰۱۴.
 IR-2106,meybod,میبد,yazd,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2107,abarkuh,ابرکوه,yazd,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2108,ashkezar,اشکذر,yazd,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
