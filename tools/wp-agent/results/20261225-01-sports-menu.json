@@ -1,0 +1,59 @@
+{
+  "job": "tools/wp-agent/jobs/20261225-01-sports-menu.json",
+  "started_utc": "2026-12-24T23:10:52+00:00",
+  "note": "افزودن لینک «ورزش» به منوی اصلی (همبرگری) و منوی پابرگ (فوتر) — دستور مالک ۲۵ دسامبر ۲۰۲۶: «لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری». فقط اگر برگهٔ sports منتشر باشد؛ اگر لینک از قبل همان باشد نادیده گرفته می‌شود؛ پیش از هر تغییر، وضع فهرست سمت رانر بایگانی می‌شود.",
+  "ok": false,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.55.3",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-12-24T23:10:54+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "content-probe",
+      "result": {
+        "ok": false,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/sports/",
+            "status": 404,
+            "bytes": 0,
+            "markers": {
+              "ورزش": false
+            },
+            "missing": [
+              "ورزش"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "cmd": "nav-menu",
+      "error": "page 'sports' is not published; refusing to add a menu link to a draft"
+    }
+  ],
+  "recovery": "manual reconciliation required: write outcome unknown",
+  "finished_utc": "2026-12-24T23:10:58+00:00"
+}
