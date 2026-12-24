@@ -1,0 +1,558 @@
+{
+  "note": "انتشار هاب ورزش 2.55.0: برگهٔ هاب + ۳۱ برگهٔ استانی (پیش‌نویس‌های ساخته‌شده با sa_sports_repair) با تأیید صریح مالک؛ سپس content-probe هر برگه. فقط پس از نصب دلتای 2.55.0 روی سایت زنده اجرا شود.",
+  "steps": [
+    {
+      "cmd": "ping",
+      "require_theme": "2.55.0"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "sports",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ هاب ورزش (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "markazi",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان markazi (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "gilan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان gilan (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "mazandaran",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان mazandaran (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "east-azerbaijan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان east-azerbaijan (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "west-azerbaijan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان west-azerbaijan (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "kermanshah",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان kermanshah (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "khuzestan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان khuzestan (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "fars",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان fars (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "kerman",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان kerman (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "razavi-khorasan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان razavi-khorasan (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "isfahan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان isfahan (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "sistan-baluchestan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان sistan-baluchestan (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "kurdistan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان kurdistan (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "hamadan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان hamadan (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "chaharmahal-bakhtiari",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان chaharmahal-bakhtiari (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "lorestan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان lorestan (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "ilam",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان ilam (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "kohgiluyeh-boyer-ahmad",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان kohgiluyeh-boyer-ahmad (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "bushehr",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان bushehr (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "zanjan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان zanjan (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "semnan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان semnan (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "yazd",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان yazd (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "hormozgan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان hormozgan (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "tehran",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان tehran (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "ardabil",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان ardabil (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "qom",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان qom (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "qazvin",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان qazvin (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "golestan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان golestan (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "north-khorasan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان north-khorasan (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "south-khorasan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان south-khorasan (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "alborz",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش استان alborz (نسخهٔ 2.55.0)"
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/"
+      ],
+      "marker": [
+        "sa-sports-hub__grid"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/markazi/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/gilan/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/mazandaran/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/east-azerbaijan/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/west-azerbaijan/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/kermanshah/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/khuzestan/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/fars/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/kerman/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/razavi-khorasan/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/isfahan/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/sistan-baluchestan/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/kurdistan/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/hamadan/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/chaharmahal-bakhtiari/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/lorestan/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/ilam/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/kohgiluyeh-boyer-ahmad/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/bushehr/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/zanjan/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/semnan/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/yazd/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/hormozgan/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/tehran/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/ardabil/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/qom/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/qazvin/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/golestan/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/north-khorasan/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/south-khorasan/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/alborz/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    },
+    {
+      "cmd": "probe",
+      "url": [
+        "/sports/",
+        "/sports/markazi/",
+        "/sports/gilan/",
+        "/sports/mazandaran/",
+        "/sports/east-azerbaijan/",
+        "/sports/west-azerbaijan/",
+        "/sports/kermanshah/",
+        "/sports/khuzestan/",
+        "/sports/fars/",
+        "/sports/kerman/",
+        "/sports/razavi-khorasan/",
+        "/sports/isfahan/",
+        "/sports/sistan-baluchestan/",
+        "/sports/kurdistan/",
+        "/sports/hamadan/",
+        "/sports/chaharmahal-bakhtiari/",
+        "/sports/lorestan/",
+        "/sports/ilam/",
+        "/sports/kohgiluyeh-boyer-ahmad/",
+        "/sports/bushehr/",
+        "/sports/zanjan/",
+        "/sports/semnan/",
+        "/sports/yazd/",
+        "/sports/hormozgan/",
+        "/sports/tehran/",
+        "/sports/ardabil/",
+        "/sports/qom/",
+        "/sports/qazvin/",
+        "/sports/golestan/",
+        "/sports/north-khorasan/",
+        "/sports/south-khorasan/",
+        "/sports/alborz/"
+      ]
+    }
+  ]
+}

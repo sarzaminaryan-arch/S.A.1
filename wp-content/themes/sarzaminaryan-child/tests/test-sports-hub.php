@@ -1,0 +1,185 @@
+<?php
+/**
+ * Guard: the sports hub (v2.55.0) — one child page per province.
+ *
+ * Runs without WordPress (plain PHP, like the other theme guards):
+ *
+ *   php tests/test-sports-hub.php
+ *
+ * Covered:
+ *   1. the generated data file covers all 31 provinces, unique slugs;
+ *   2. every club / born / athlete entry carries its required fields;
+ *   3. the shortcode renders one province's block and the hub index;
+ *   4. province URLs never guess a 404 — published child page first, then
+ *      the hub anchor;
+ *   5. the `the_content` safety net re-attaches a lost province block and
+ *      leaves unrelated content alone.
+ *
+ * @package Sarzaminaryan_Child
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	define( 'ABSPATH', __DIR__ . '/' );
+}
+if ( ! defined( 'SA_CHILD_DIR' ) ) {
+	define( 'SA_CHILD_DIR', dirname( __DIR__ ) . '/' );
+}
+
+/* WordPress surface used by inc/sports-hub.php ------------------------------ */
+
+$GLOBALS['sa_sports_filters']    = array();
+$GLOBALS['sa_sports_shortcodes'] = array();
+$GLOBALS['sa_sports_pages']      = array(); // path => post object
+$GLOBALS['sa_sports_posts']      = array(); // id => post object
+$GLOBALS['sa_sports_current_id'] = 0;
+$GLOBALS['sa_sports_in_loop']    = false;
+
+function add_action( $hook, $callback, $priority = 10, $args = 1 ) {}
+function add_filter( $hook, $callback, $priority = 10, $args = 1 ) {
+	$GLOBALS['sa_sports_filters'][ $hook ][ $priority ] = $callback;
+}
+function apply_filters( $hook, $value ) {
+	return $value;
+}
+function add_shortcode( $tag, $callback ) {
+	$GLOBALS['sa_sports_shortcodes'][ $tag ] = $callback;
+}
+function shortcode_atts( $pairs, $atts, $shortcode = '' ) {
+	$atts = (array) $atts;
+	$out  = array();
+	foreach ( $pairs as $name => $default ) {
+		$out[ $name ] = array_key_exists( $name, $atts ) ? $atts[ $name ] : $default;
+	}
+	return $out;
+}
+function esc_html( $text ) {
+	return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' );
+}
+function esc_attr( $text ) {
+	return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' );
+}
+function esc_url( $url ) {
+	return $url;
+}
+function home_url( $path = '' ) {
+	return 'https://sarzaminaryan.ir' . $path;
+}
+function get_page_by_path( $path ) {
+	return isset( $GLOBALS['sa_sports_pages'][ $path ] ) ? $GLOBALS['sa_sports_pages'][ $path ] : null;
+}
+function get_post( $id ) {
+	return isset( $GLOBALS['sa_sports_posts'][ (int) $id ] ) ? $GLOBALS['sa_sports_posts'][ (int) $id ] : null;
+}
+function get_permalink( $post ) {
+	return 'https://sarzaminaryan.ir/' . $post->post_name . '/';
+}
+function in_the_loop() {
+	return (bool) $GLOBALS['sa_sports_in_loop'];
+}
+function is_singular( $type = '' ) {
+	return 'page' === $type;
+}
+function get_the_ID() {
+	return (int) $GLOBALS['sa_sports_current_id'];
+}
+
+require SA_CHILD_DIR . 'inc/sports-hub.php';
+
+$failed = 0;
+function sa_sports_check( $condition, $label ) {
+	global $failed;
+	if ( $condition ) {
+		echo "ok - {$label}\n";
+	} else {
+		$failed++;
+		echo "FAIL - {$label}\n";
+	}
+}
+
+/* 1. Registry completeness -------------------------------------------------- */
+$provinces = sa_sports_provinces();
+sa_sports_check( 31 === count( $provinces ), 'registry covers all 31 provinces' );
+$slugs = array_column( $provinces, 'slug' );
+sa_sports_check( $slugs === array_unique( $slugs ), 'province slugs are unique' );
+sa_sports_check( in_array( 'tehran', $slugs, true ) && in_array( 'hamadan', $slugs, true ), 'tehran and hamadan present' );
+
+$data = sa_sports_data();
+sa_sports_check( 31 === count( $data ), 'data file has 31 provinces' );
+$club_total = 0;
+foreach ( $data as $province ) {
+	$club_total += count( (array) $province['clubs'] );
+}
+sa_sports_check( 120 === $club_total, 'data file carries 120 deep-dive clubs' );
+
+/* 2. Entry field invariants -------------------------------------------------- */
+$bad = 0;
+foreach ( $data as $province ) {
+	foreach ( (array) $province['clubs'] as $club ) {
+		foreach ( array( 'name', 'league', 'status' ) as $key ) {
+			if ( empty( $club[ $key ] ) ) {
+				$bad++;
+			}
+		}
+	}
+	foreach ( (array) $province['born'] as $person ) {
+		if ( empty( $person['name'] ) || empty( $person['county'] ) || empty( $person['honours'] ) ) {
+			$bad++;
+		}
+	}
+	foreach ( (array) $province['athletes'] as $athlete ) {
+		if ( empty( $athlete['name'] ) || empty( $athlete['sport'] ) || empty( $athlete['county'] ) ) {
+			$bad++;
+		}
+	}
+}
+sa_sports_check( 0 === $bad, 'every entry carries its required fields' );
+
+/* 3. Shortcode rendering ----------------------------------------------------- */
+$callback = isset( $GLOBALS['sa_sports_shortcodes']['sa_sports'] ) ? $GLOBALS['sa_sports_shortcodes']['sa_sports'] : null;
+sa_sports_check( is_callable( $callback ), 'sa_sports shortcode is registered' );
+$tehran = $callback ? $callback( array( 'province' => 'tehran' ) ) : '';
+sa_sports_check( false !== strpos( $tehran, 'sa-sports-province' ) && false !== strpos( $tehran, 'پرسپولیس' ), 'province shortcode renders tehran clubs' );
+$hub = $callback ? $callback( array() ) : '';
+sa_sports_check( false !== strpos( $hub, 'sa-sports-hub__grid' ), 'hub shortcode renders the province grid' );
+sa_sports_check( substr_count( $hub, 'sa-sports-hub__card' ) >= 31, 'hub grid lists all 31 provinces' );
+$unknown = $callback ? $callback( array( 'province' => 'nowhere' ) ) : '';
+sa_sports_check( false !== strpos( $unknown, 'sa-sports-hub__grid' ), 'unknown province falls back to the hub' );
+
+/* 4. URL fallback ------------------------------------------------------------ */
+$url = sa_sports_province_url( 'tehran' );
+sa_sports_check( 'https://sarzaminaryan.ir/sports/#sa-sports-tehran' === $url, 'no published page: URL falls back to the hub anchor' );
+$GLOBALS['sa_sports_pages']['sports/tehran'] = (object) array(
+	'post_type' => 'page', 'post_name' => 'tehran', 'post_status' => 'publish', 'ID' => 42,
+);
+$url = sa_sports_province_url( 'tehran' );
+sa_sports_check( 'https://sarzaminaryan.ir/tehran/' === $url, 'published child page wins over the anchor' );
+unset( $GLOBALS['sa_sports_pages']['sports/tehran'] );
+
+/* 5. the_content safety net --------------------------------------------------- */
+$GLOBALS['sa_sports_in_loop']    = true;
+$GLOBALS['sa_sports_current_id'] = 42;
+$GLOBALS['sa_sports_posts'][42]  = (object) array(
+	'post_type' => 'page', 'post_name' => 'tehran', 'post_parent' => 10, 'post_content' => 'بدون شورت‌کد',
+);
+$GLOBALS['sa_sports_posts'][10]  = (object) array(
+	'post_type' => 'page', 'post_name' => 'sports', 'post_parent' => 0, 'post_content' => '[sa_sports]',
+);
+$filter = isset( $GLOBALS['sa_sports_filters']['the_content'][9] ) ? $GLOBALS['sa_sports_filters']['the_content'][9] : null;
+sa_sports_check( is_callable( $filter ), 'the_content safety net is hooked' );
+$out = $filter ? $filter( 'بدون شورت‌کد' ) : '';
+sa_sports_check( false !== strpos( $out, 'sa-sports-province' ), 'child page without shortcode gets its block re-attached' );
+$GLOBALS['sa_sports_posts'][42]->post_content = '[sa_sports province="tehran"]';
+$out = $filter ? $filter( '[sa_sports province="tehran"]' ) : '';
+sa_sports_check( '[sa_sports province="tehran"]' === $out, 'child page with shortcode is left untouched' );
+$GLOBALS['sa_sports_posts'][43] = (object) array(
+	'post_type' => 'page', 'post_name' => 'other', 'post_parent' => 0, 'post_content' => 'ساده',
+);
+$GLOBALS['sa_sports_current_id'] = 43;
+$out = $filter ? $filter( 'ساده' ) : '';
+sa_sports_check( 'ساده' === $out, 'unrelated pages are left untouched' );
+
+if ( $failed ) {
+	echo "{$failed} check(s) failed\n";
+	exit( 1 );
+}
+echo "PASS sports hub\n";

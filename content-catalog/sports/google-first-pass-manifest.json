@@ -1,0 +1,38 @@
+{
+  "pass": "sports-first-pass-1405-06",
+  "created": "2026-12-24",
+  "delivery_folder_id": "1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz",
+  "sheets": {
+    "football-clubs-1405-06": {
+      "id": "1HWmMRILUw4s3jn1cu6HLUq6Qq_Q7Ne9qnII6AcLyIcs",
+      "source": "content-catalog/new-goals/football-clubs.csv",
+      "rows": 94
+    },
+    "county-sports-first-pass": {
+      "id": "16CboBSGZVjyr1iYYM1ef8gcMhiZS290tumh-tAGXbZ8",
+      "source": "content-catalog/sports/county-sports.csv",
+      "rows": 542
+    },
+    "football-clubs-candidates-1405-06": {
+      "id": "10AYrf6KOYWRdSy8517Uy5gbtZWMbpQGCpZjqmmkiUxw",
+      "source": "content-catalog/sports/football-clubs-candidates-1405-06.csv",
+      "rows": 24
+    },
+    "sports-vocabulary": {
+      "id": "1wa19qEVTdtGKiOt4xmYhn7TpBUc6gMMEL8sBIYUD60g",
+      "source": "content-catalog/sports/sports-vocabulary.csv",
+      "rows": 32
+    }
+  },
+  "doc": {
+    "title": "ورزش شهرستان‌ها — راهنمای دور نخست (۱۴۰۵–۱۴۰۶)",
+    "id": "1qjcejvqJ2Y92SmF078UHnFx-EJKmbsR2c6B2Fb-3Yto",
+    "note": "Created via the Google Docs connector; the Drive connector account cannot see/move it (403/404 on cross-connector access). It remains in the Docs account root — open it by ID."
+  },
+  "known_empty_shell": {
+    "title": "ورزش شهرستان‌ها — دور نخست (۱۴۰۵–۱۴۰۶)",
+    "id": "1ScqTDdYP_2A1WMR3ghWDasDyQwQ6INZcV51_GH36qho",
+    "note": "Empty multi-tab spreadsheet created first, then superseded by the four single-sheet uploads above. Visible to the Sheets connector but not to Drive. Delete manually if it appears."
+  },
+  "status": "first pass only — not published on the site"
+}
