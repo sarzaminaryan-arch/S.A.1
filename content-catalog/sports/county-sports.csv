@@ -84,7 +84,7 @@ IR-0303,tabriz,تبریز,east-azerbaijan,mountaineering,secondary,research,web 
 IR-0303,tabriz,تبریز,east-azerbaijan,wrestling,primary,research,آذرقلم (اولین مدال جهانی در کشتی برای تبریز),verified,پرویز هادی، کشتی‌گیر تبریزی؛ برنز کشتی آزاد وزن ۱۲۵ کیلوگرم مسابقات جهانی ۲۰۱۸ مجارستان، نخستین مدال جهانی کشتی آذربایجان شرقی.
 IR-0303,tabriz,تبریز,east-azerbaijan,swimming,secondary,research,فدراسیون شنا (توفیق یوسف‌زاده),verified,توفیق یوسف‌زاده، متولد ۱۶ اسفند ۱۳۰۹ در تبریز؛ رکورددار آسیا در ۲۰۰ متر قورباغه در سال ۱۹۳۱.
 IR-0303,tabriz,تبریز,east-azerbaijan,athletics,secondary,research,صداوسیما (قهرمانی ورزشکار تبریزی در مسابقات ارتش‌های جهان),verified,مهدی پیرجهان، دوومیدانی‌کار تبریزی؛ طلای دوی ۴۰۰ متر مانع در مسابقات ارتش‌های جهان ۲۰۱۹.
-IR-0303,tabriz,تبریز,east-azerbaijan,deaflympics,secondary,research,فارس (قهرمان جهان، بعد از ۱۰ سال صاحب شغل شد),needs-check,سجاد پیرآیقرچمن، پرتابگر دیسک آذربایجان شرقی؛ طلای المپیک ناشنوایان ۲۰۱۷ چین. شهر دقیق تولد نیازمند تأیید.
+IR-0303,tabriz,تبریز,east-azerbaijan,deaflympics,secondary,research,فارس (قهرمان جهان، بعد از ۱۰ سال صاحب شغل شد),verified,سجاد پیرآیقرچمن، پرتابگر دیسک اهل تبریز؛ طلای المپیک ناشنوایان ۲۰۱۷.
 IR-0305,sarab,سراب,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0306,maragheh,مراغه,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0307,marand,مرند,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -381,7 +381,7 @@ IR-1303,nahavand,نهاوند,hamadan,wrestling,primary,research,ویکی‌پد
 IR-1304,hamedan,همدان,hamadan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 63),verified,پاس همدان — سقوط به لیگ دسته سوم (۰۵–۱۴۰۴)!
 IR-1304,hamedan,همدان,hamadan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 89),verified,شهرداری همدان — سقوط از لیگ دسته اول (۱۴۰۲)؛ لیگ دسته دوم
 IR-1304,hamedan,همدان,hamadan,mountaineering,secondary,article-extract,docs/live-site/province-articles/استان همدان.md (الوند),needs-check,دامنه‌های الوند همدان.
-IR-1304,hamedan,همدان,hamadan,wrestling,secondary,research,همدان پیام (حال و روز کشتی همدان),needs-check,جمال میرزایی، اهل استان همدان؛ طلای بازی‌های آسیایی ۲۰۱۰ گوانگجو. (شهر دقیق تولد در منبع بررسی‌شده صریح نیست.)
+IR-1304,hamedan,همدان,hamadan,wrestling,secondary,research,ویکی‌پدیا فارسی (جمال میرزایی، زادهٔ همدان),verified,جمال میرزایی، زادهٔ ۳۰ شهریور ۱۳۶۴ در همدان؛ طلای بازی‌های آسیایی ۲۰۱۰ گوانگجو (۸۴ کیلوگرم).
 IR-1305,kabutarahang,کبودرآهنگ,hamadan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1306,asadabad,اسدآباد,hamadan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1307,bahar,بهار,hamadan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -397,8 +397,7 @@ IR-1402,sharekurd,شهرکرد,chaharmahal-bakhtiari,futsal,primary,research,ص�
 IR-1402,sharekurd,شهرکرد,chaharmahal-bakhtiari,basketball,primary,research,ویکی‌پدیا فارسی (محمد جمشیدی),verified,محمد جمشیدی، متولد ۸ مرداد ۱۳۷۰ در شهرکرد؛ طلای جام ملت‌های آسیا ۲۰۱۳ و ۲۰۱۶ و نقرهٔ بازی‌های آسیایی ۲۰۱۴.
 IR-1402,sharekurd,شهرکرد,chaharmahal-bakhtiari,kickboxing,secondary,research,همشهری آنلاین (کیک‌بوکسینگ‌کار چهارمحال و بختیاری قهرمان جهان شد),needs-check,محمد قائدی، ورزشکار چهارمحال و بختیاری؛ کمربند طلایی قهرمانی جهان (دبی، ۱۴۰۰) و رتبهٔ ۱ جهان. (شهرستان دقیق تولد صریح نیست.)
 IR-1402,sharekurd,شهرکرد,chaharmahal-bakhtiari,judo,secondary,research,خبرگزاری صدا و سیما (استقبال از چهار ورزشکار مدال‌آور ژیمنازیاد جهانی ۲۰۲۶ در شهرکرد),needs-check,ساجده یاری (نقره) و یلدا بهرامی (برنز) در جودو، المپیک دانش‌آموزان جهان (ژیمنازیاد) ۲۰۲۶ برزیل. (شهرستان دقیق تولد صریح نیست.)
-IR-1402,sharekurd,شهرکرد,chaharmahal-bakhtiari,athletics,secondary,research,خبرگزاری صدا و سیما (استقبال از چهار ورزشکار مدال‌آور ژیمنازیاد جهانی ۲۰۲۶ در شهرکرد),needs-check,علیرضا صمیمی، دوومیدانی‌کار چهارمحال و بختیاری؛ برنز پرتاب دیسک المپیک دانش‌آموزان جهان (ژیمنازیاد) ۲۰۲۶ برزیل. (شهرستان دقیق تولد صریح نیست.)
-IR-1403,farsan,فارسان,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1403,farsan,فارسان,chaharmahal-bakhtiari,athletics,secondary,research,خبرگزاری مهر (مدال برنز جهان بر گردن پرتابگر شلمزاری),verified,علیرضا صمیمی، دوومیدانی‌کار شلمزاری (شهرستان فارسان)؛ برنز پرتاب دیسک (۵۷/۵۸) المپیک دانش‌آموزان جهان (ژیمنازیاد) ۲۰۲۶ برزیل.
 IR-1404,lordegan,لردگان,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1405,ardal,اردل,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1406,kuhrang,کوهرنگ,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -424,10 +423,9 @@ IR-1511,rumeshkan,رومشکان,lorestan,,,,,no-claim,هنوز ادعای ور�
 IR-16-chavar,chavar,چوار,ilam,football,mention,research,صداوسیمای ایلام (معرفی چوار در تقویم ملی، ۱۴۰۵/۰۹/۲۹),verified,چوار در ۲۳ بهمن ۱۳۶۵ صحنهٔ شهادت ۱۵ بازیکن، تماشاگر و داور فوتبال بود؛ فدراسیون فوتبال پیگیر ثبت این روز است.
 IR-16-halilan,halilan,هلیلان,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1601,ilam-city,ایلام,ilam,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 94),verified,نفت و گاز ایلام — لیگ دسته دوم فوتبال ۱۴۰۵–۱۴۰۶
-IR-1601,ilam-city,ایلام,ilam,shooting,primary,research,پی جور (ورزشکار ایلامی اولین مدال طلای المپیک را کسب کرد),needs-check,جواد فروغی، تیرانداز ایلامی؛ طلای المپیک توکیو ۲۰۲۰ (تپانچه بادی ۱۰ متر). (شهرستان دقیق تولد صریح نیست.)
 IR-1601,ilam-city,ایلام,ilam,weightlifting,primary,research,ایلام بیدار (وزنه‌بردار ایلامی قهرمان جهان شد),needs-check,علی هاشمی، وزنه‌بردار ایلامی؛ قهرمان جهان ۲۰۱۷ (۱۰۵ کیلوگرم؛ مجموع ۴۰۴ کیلوگرم). (شهرستان دقیق تولد صریح نیست.)
 IR-1602,darreh-shahr,دره‌شهر,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-1603,dehloran,دهلران,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1603,dehloran,دهلران,ilam,shooting,primary,research,همشهری آنلاین (متولد دهلران ایلام),verified,جواد فروغی، متولد ۲۰ شهریور ۱۳۵۸ در دهلران؛ طلای المپیک توکیو ۲۰۲۰ (تپانچه بادی ۱۰ متر).
 IR-1604,chardavol,چرداول,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1605,mehran,مهران,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1606,abdanan,آبدانان,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -539,7 +537,7 @@ IR-2303,rey,ری,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نش�
 IR-2304,shemiranat,شمیرانات,tehran,ski,primary,article-extract,docs/live-site/county-articles/شهرستان شمیرانات.md (توچال، شمشک، دربندسر),verified,پیست‌های توچال، شمشک و دربندسر؛ مهم‌ترین زیرساخت اسکی ایران.
 IR-2304,shemiranat,شمیرانات,tehran,mountaineering,primary,article-extract,docs/live-site/county-articles/شهرستان شمیرانات.md (توچال، کلک‌چال),verified,خط‌الرأس توچال و کلک‌چال.
 IR-2306,varamin,ورامین,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-2309,shahriar,شهریار,tehran,boxing,secondary,research,رک‌نویس (علی شاهسوند، پیشکسوت بوکس شهریار),needs-check,بوکس شهریار با علی شاهسوند، قهرمان آسیا؛ محل تولد دقیق نیازمند تأیید.
+IR-2309,shahriar,شهریار,tehran,boxing,secondary,research,رک‌نویس (علی شاهسوند، پیشکسوت بوکس شهریار),verified,بوکس شهریار با علی شاهسوند، پیشکسوت بوکس شهریار و قهرمان آسیا.
 IR-2310,eslamshahr,اسلامشهر,tehran,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 13),verified,آریو اسلامشهر — لیگ آزادگان ۱۴۰۵–۱۴۰۶
 IR-2310,eslamshahr,اسلامشهر,tehran,basketball,primary,research,صداوسیما (فصل جدید لیگ برتر بسکتبال ۱۴۰۵),verified,طبیعت اسلامشهر در فصل ۱۴۰۵–۱۴۰۶ در لیگ برتر بسکتبال بازی می‌کند.
 IR-2310,eslamshahr,اسلامشهر,tehran,volleyball,primary,research,قطره (هفتهٔ نهم لیگ برتر والیبال ۱۴۰۵),verified,طبیعت اسلامشهر در لیگ برتر والیبال ۱۴۰۵.
@@ -609,10 +607,10 @@ IR-28-samalqan,samalqan,سملقان,north-khorasan,,,,,no-claim,هنوز ادع
 IR-2801,esfarayen,اسفراین,north-khorasan,wrestling-traditional,primary,research,web search: کشتی باچوخه اسفراین (فارس، ۱۴ فروردین),verified,کشتی باچوخه ۱۴ فروردین در گود زینل‌خان اسفراین.
 IR-2802,bojnord,بجنورد,north-khorasan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 93),verified,اترک بجنورد — منحل در ۱۴۰۲؛ امتیاز به ستارگان سرخ آسیا تهران
 IR-2802,bojnord,بجنورد,north-khorasan,wrestling-traditional,secondary,research,web search: باچوخه‌کاران (دنیای اقتصاد),verified,کشتی باچوخه در بجنورد.
-IR-2802,bojnord,بجنورد,north-khorasan,volleyball,secondary,research,خبرگزاری مهر (ارزشمندترین بازیکن لیگ ملت‌های آسیای مرکزی ۲۰۲۵ از خراسان شمالی),needs-check,علی حاجی‌پور، والیبالیست شاخص تیم ملی ایران و اهل خراسان شمالی؛ ارزشمندترین بازیکن (MVP) لیگ ملت‌های آسیای مرکزی ۲۰۲۵. (شهرستان دقیق تولد صریح نیست.)
 IR-2803,jajarm,جاجرم,north-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2804,shirvan,شیروان,north-khorasan,wrestling-traditional,primary,research,web search: کشتی باچوخه شیروان (ایسنا، نوروز ۱۴۰۱),verified,کشتی باچوخه در گودهای بزرگ شیروان؛ میراث معنوی ثبت ملی.
 IR-2805,faruj,فاروج,north-khorasan,wrestling-traditional,secondary,research,web search: باچوخه‌کاران (گود امام مرشد فاروج),needs-check,کشتی باچوخه در فاروج.
+IR-2805,faruj,فاروج,north-khorasan,volleyball,secondary,research,خبرگزاری مهر (والیبالیست فاروجی ایران در تیم رویایی مسابقات قهرمانی آسیا),verified,علی حاجی‌پور، متولد ۱۰ تیر ۱۳۸۰ در فاروج؛ ارزشمندترین بازیکن (MVP) لیگ ملت‌های آسیای مرکزی ۲۰۲۵ و بهترین قطر پاسور قهرمانی آسیا ۲۰۲۶.
 IR-2806,maneh,مانه,north-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2807,garmeh,گرمه,north-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2808,raz-jargalan,راز و جرگلان,north-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
