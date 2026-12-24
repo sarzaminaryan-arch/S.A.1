@@ -46,7 +46,7 @@ IR-0204,behshahr,بهشهر,mazandaran,,,,,no-claim,هنوز ادعای ورزش
 IR-0205,tonekabon,تنکابن,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0206,ramsar,رامسر,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0207,sari,ساری,mazandaran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 88),verified,سایپا شمال — حضور در لیگ دسته اول ۱۳۹۱–۹۳؛ سپس منحل
-IR-0207,sari,ساری,mazandaran,shooting,primary,research,ایرنا (اعزام نخستین گروه ورزشکاران مازندرانی به المپیک پاریس),verified,هانیه رستمیان، اهل ساری؛ نمایندهٔ تیراندازی (تپانچه ۲۵ متر) ایران در المپیک پاریس ۲۰۲۴.
+IR-0207,sari,ساری,mazandaran,shooting,primary,research,ایرنا (اعزام نخستین گروه ورزشکاران مازندرانی به المپیک پاریس),verified,هانیه رستمیان، نمایندهٔ تیراندازی (تپانچه ۲۵ متر) ایران در المپیک پاریس ۲۰۲۴؛ محل تولد در منابع متفاوت است (تهران به روایت بی‌بی‌سی، ساری به روایت ایرنا/منابع دیگر؛ خانواده اصالتاً مازندرانی).
 IR-0208,savadkuh,سوادکوه,mazandaran,wrestling-traditional,secondary,research,web search: کشتی در ایران (بندی سوادکوه),needs-check,کشتی بندی در سوادکوه.
 IR-0210,qaemshahr,قائم‌شهر,mazandaran,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 40),verified,نساجی مازندران — لیگ برتر ۱۴۰۵–۱۴۰۶
 IR-0210,qaemshahr,قائم‌شهر,mazandaran,weightlifting,primary,research,ویکی‌پدیا فارسی (ورزش در مازندران),verified,بهداد سلیمی، اهل قائم‌شهر؛ طلای وزنه‌برداری المپیک لندن ۲۰۱۲.
@@ -397,6 +397,8 @@ IR-1501,aligudarz,الیگودرز,lorestan,,,,,no-claim,هنوز ادعای و�
 IR-1502,borujerd,بروجرد,lorestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1503,khorramabad,خرم‌آباد,lorestan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 52),verified,خیبر خرم‌آباد — لیگ برتر ۱۴۰۵–۱۴۰۶
 IR-1503,khorramabad,خرم‌آباد,lorestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 80),verified,کوثر لرستان — حضور در لیگ دسته اول ۱۳۸۷–۱۳۸۹؛ سپس منحل
+IR-1503,khorramabad,خرم‌آباد,lorestan,judo,primary,research,ویکی‌پدیا فارسی (آرش میراسماعیلی),verified,آرش میراسماعیلی، متولد ۱۲ اسفند ۱۳۵۹ در خرم‌آباد؛ دو طلای جودوی جهان ۲۰۰۱ و ۲۰۰۳ (۶۶ کیلوگرم).
+IR-1503,khorramabad,خرم‌آباد,lorestan,bodybuilding,secondary,research,ایپنا (تیم ملی پرورش اندام ایران با اقتدار قهرمان جهان شد),verified,سجاد نیکنام، متولد ۱۳۶۲ در خرم‌آباد؛ طلای پرورش اندام جهان ۲۰۱۶ اسپانیا (۸۵ کیلوگرم).
 IR-1504,delfan,دلفان,lorestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1505,dorud,دورود,lorestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 53),verified,گهر دورود لرستان — منحل (۱۵ مرداد ۱۳۹۳)
 IR-1505,dorud,دورود,lorestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 81),verified,داماش لرستان — حضور در لیگ دسته اول ۱۳۸۷–۸۹؛ سپس منحل
@@ -429,6 +431,9 @@ IR-1707,basht,باشت,kohgiluyeh-boyer-ahmad,,,,,no-claim,هنوز ادعای �
 IR-1708,landeh,لنده,kohgiluyeh-boyer-ahmad,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1801,bushehr-county,بوشهر,bushehr,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 49),verified,شاهین بوشهر — خارج از ۲ سطح اول
 IR-1801,bushehr-county,بوشهر,bushehr,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 70),verified,ایران‌جوان بوشهر — سقوط از لیگ دسته دوم (۱۴۰۲)؛ لیگ دسته سوم
+IR-1801,bushehr-county,بوشهر,bushehr,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 112),verified,ملوان بوشهر — لیگ دسته دوم ۱۴۰۵–۱۴۰۶ (گروه دوم؛ صعود از لیگ دسته سوم)
+IR-1801,bushehr-county,بوشهر,bushehr,sailing,primary,research,برنا (طلای قایقرانان بوشهری در ماده 500 متر 10 نفره دارگون بت قهرمانی جهان),verified,حمید مرادی و سجاد غریبی، قایقرانان بوشهری؛ طلای دراگون‌بوت جهان هانگژو ۲۰۲۵ (۵۰۰ متر ۱۰ نفره، ردهٔ ۴۰ تا ۵۰ سال).
+IR-1801,bushehr-county,بوشهر,bushehr,wrestling,secondary,research,ورزش بوشهر (قهرمانی کشتی‌گیر بوشهری در مسابقات جهانی صربستان),verified,یوسف زارعی، متولد ۱۳۸۸ اهل بوشهر؛ طلای کشتی فرنگی المپیک دانش‌آموزی جهان ۲۰۲۵ صربستان (۴۴ کیلوگرم).
 IR-1802,ahram,تنگستان,bushehr,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 51),verified,شاهین بندر عامری — لیگ آزادگان ۱۴۰۵–۱۴۰۶
 IR-1803,dashtestan,دشتستان,bushehr,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1804,khormoj,دشتی,bushehr,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -545,6 +550,10 @@ IR-2501,qom-city,قم,qom,football,secondary,football-club,content-catalog/new-g
 IR-2601,buin-zahra,بوئین‌زهرا,qazvin,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2602,takestan,تاکستان,qazvin,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2603,qazvin-city,قزوین,qazvin,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 55),verified,شمس‌آذر قزوین — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-2603,qazvin-city,قزوین,qazvin,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 113),verified,فجر قزوین — لیگ دسته دوم ۱۴۰۵–۱۴۰۶ (گروه اول)
+IR-2603,qazvin-city,قزوین,qazvin,taekwondo,primary,research,یورونیوز فارسی (المپیک پاریس؛ مهران برخورداری هم در تکواندو صاحب مدال نقره شد),verified,مهران برخورداری، تکواندوکار اهل قزوین؛ نقرهٔ المپیک پاریس ۲۰۲۴ (۸۰- کیلوگرم).
+IR-2603,qazvin-city,قزوین,qazvin,climbing,secondary,research,تجارت جنوب آنلاین (همت و شایستگی ورزشکاران المپیکی قزوین),verified,رضا علیپور، سنگ‌نورد اهل قزوین؛ قهرمان سنگ‌نوردی و رکورددار سرعت عمودی جهان.
+IR-2603,qazvin-city,قزوین,qazvin,weightlifting,secondary,research,تجارت جنوب آنلاین (همت و شایستگی ورزشکاران المپیکی قزوین),verified,میر مصطفی جوادی، وزنه‌بردار اهل قزوین؛ نمایندهٔ المپیک پاریس ۲۰۲۴.
 IR-2604,abyek,آبیک,qazvin,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2605,alborz-qazvin,البرز,qazvin,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2606,avaj,آوج,qazvin,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
