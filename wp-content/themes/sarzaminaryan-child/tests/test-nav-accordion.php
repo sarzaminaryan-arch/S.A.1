@@ -74,12 +74,12 @@ sa_nav_acc_assert( false !== strpos( $js, "panel.hidden = !open" ), 'accordion t
 sa_nav_acc_assert( false !== strpos( $js, "button.setAttribute('aria-expanded'" ), 'accordion toggles aria-expanded' );
 sa_nav_acc_assert( false !== strpos( $js, "if (event.key === 'Escape')" ), 'Escape closes all accordions' );
 
-/* 4. Footers: rankings children rendered ----------------------------------- */
+/* 4. Footers (v2.54.1): flat category links, no nested rankings children ---- */
 
 $footer = file_get_contents( $dir . 'footer.php' );
-sa_nav_acc_assert( false !== strpos( $footer, "\$sa_link['children']" ), 'footer.php renders rankings children under the parent link' );
+sa_nav_acc_assert( false === strpos( $footer, "\$sa_link['children']" ), 'footer.php renders flat links only, no nested children' );
 $footer_home = file_get_contents( $dir . 'footer-home.php' );
-sa_nav_acc_assert( false !== strpos( $footer_home, "\$sa_link['children']" ), 'front-page footer renders rankings children' );
+sa_nav_acc_assert( false === strpos( $footer_home, "\$sa_link['children']" ), 'front-page footer renders flat chips only, no nested children' );
 sa_nav_acc_assert( false !== strpos( $footer_home, 'sa_2026_footer_explore()' ), 'front-page footer uses the complete explore list' );
 
 /* 5. Navy pinned literally in both footers ---------------------------------- */

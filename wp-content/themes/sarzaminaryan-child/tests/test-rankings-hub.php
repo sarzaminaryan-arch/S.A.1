@@ -333,7 +333,7 @@ sa_hub_assert( false !== strpos( $design, "'methodology' => 'روش‌شناسی
 sa_hub_assert( false !== strpos( $design, 'sa_rankings_section_url( $section[\'key\'] )' ), 'children resolve URLs via sa_rankings_section_url()' );
 $foot_fn = substr( $design, strpos( $design, 'function sa_2026_footer_explore()' ) );
 $foot_fn = substr( $foot_fn, 0, strpos( $foot_fn, 'function sa_2026_contrib_url()' ) );
-sa_hub_assert( false !== strpos( $foot_fn, "sa_rankings_nav_children( false )" ), 'footer rankings item carries all nine children with full titles' );
+sa_hub_assert( false === strpos( $foot_fn, 'sa_rankings_nav_children' ), 'v2.54.1: footer rankings item is a plain link, no children' );
 
 /* 8. Wiring ---------------------------------------------------------------------- */
 
