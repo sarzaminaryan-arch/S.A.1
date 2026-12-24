@@ -1,6 +1,8 @@
 geo_id,county_slug,county_fa,province_slug,sport_slug,fame_level,evidence_type,evidence_source,status,notes_fa
 IR-0001,arak,اراک,markazi,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 54),verified,آلومینیوم اراک — لیگ برتر ۱۴۰۵–۱۴۰۶؛ صعود در ۲۶ مرداد ۱۳۹۹
 IR-0001,arak,اراک,markazi,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 74),verified,شهرداری اراک — منحل در ۱۳۹۳؛ امتیاز به آلومینیوم اراک
+IR-0001,arak,اراک,markazi,karate,primary,research,خبرگزاری صدا و سیما (صید نخستین مدال بازی‌های جهانی با درخشش اباذری),verified,صالح اباذری، ملی‌پوش کاراته استان مرکزی (۸۴+ کیلوگرم)؛ برنز بازی‌های جهانی ۲۰۲۵ چنگدو و نایب‌قهرمان جهان ۲۰۲۵ قاهره.
+IR-0001,arak,اراک,markazi,badminton,secondary,research,خبرگزاری بسیج استان مرکزی (بدمینتون‌باز اراکی با دومین پیروزی پیاپی در المپیک جوانان داکار درخشید),verified,امیرعلی احمدلو، بدمینتون‌باز اراکی؛ نمایندهٔ ایران در المپیک جوانان داکار ۲۰۲۶.
 IR-0002,ashtian,آشتیان,markazi,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0003,tafresh,تفرش,markazi,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0004,khomeyn,خمین,markazi,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -122,7 +124,7 @@ IR-0414,chaldoran,چالدران,west-azerbaijan,,,,,no-claim,هنوز ادعا�
 IR-0415,poldasht,پلدشت,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0416,chaypareh,چایپاره,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0417,showt,شوط,west-azerbaijan,weightlifting,primary,research,خبرآنلاین (وزنه‌بردار اهل شهرستان شوط، مدال برنز مسابقات جهانی وزنه‌برداری ۲۰۲۶),verified,علی عالی‌پور، اهل شهرستان شوط؛ برنز قهرمانی جهان ۲۰۲۶ (۹۵ کیلوگرم، مجموع ۳۹۶) و قهرمان مجموع بازی‌های آسیایی ۲۰۲۶.
-IR-0501,eslamabad-e-gharb,اسلام‌آباد غرب,kermanshah,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0501,eslamabad-e-gharb,اسلام‌آباد غرب,kermanshah,weightlifting,primary,research,ویکی‌پدیا فارسی (کیانوش رستمی),verified,کیانوش رستمی، متولد ۱ مرداد ۱۳۷۰ در اسلام‌آباد غرب؛ طلای المپیک ریو ۲۰۱۶ (رکورد مجموع ۳۹۶ کیلوگرم) و طلای جهان ۲۰۱۱ و ۲۰۱۴.
 IR-0502,kermanshah,کرمانشاه,kermanshah,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 61),verified,شیرین‌فراز کرمانشاه — منحل / خارج از سطوح بالا
 IR-0502,kermanshah,کرمانشاه,kermanshah,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 62),verified,بعثت کرمانشاه — لیگ آزادگان ۱۴۰۵–۱۴۰۶
 IR-0503,paveh,پاوه,kermanshah,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -342,6 +344,9 @@ IR-1102,chabahar,چابهار,sistan-baluchestan,,,,,no-claim,هنوز ادعا�
 IR-1103,khash,خاش,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1104,zabol,زابل,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1105,zahedan,زاهدان,sistan-baluchestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 92),verified,استقلال زاهدان — راه‌اندازی مجدد در زاهدان (۱۴۰۴)؛ لیگ دسته دوم
+IR-1105,zahedan,زاهدان,sistan-baluchestan,futsal,primary,research,دیار عیار (قریب به ۲۱ تیم استان در لیگ های کشور حضور دارند),verified,میلاد براهویی، اهل شیرآباد زاهدان؛ قهرمانی جام کافا ۲۰۲۲ با تیم ملی زیر ۱۹ سال ایران.
+IR-1105,zahedan,زاهدان,sistan-baluchestan,shooting,secondary,research,ایسکانیوز (حمایت از قهرمانان، اولویت ورزش سیستان و بلوچستان است),needs-check,علی گلوی، ورزشکار هیأت جانبازان و توان‌یابان سیستان و بلوچستان؛ طلای جام جهانی پاراتیراندازی صربستان ۲۰۲۶. (شهرستان دقیق تولد صریح نیست.)
+IR-1105,zahedan,زاهدان,sistan-baluchestan,weightlifting,secondary,research,خبرگزاری مهر (وزنه‌بردار سیستان و بلوچستانی قهرمان جهان شد),needs-check,محمد اسحاق نارویی، وزنه‌بردار سیستان و بلوچستان؛ قهرمانی پیشکسوتان جهان گرجستان ۲۰۱۴ (۶۲ کیلوگرم). (شهرستان دقیق تولد صریح نیست.)
 IR-1106,saravan,سراوان,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1107,nik-shahr,نیک‌شهر,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1108,sarbaz,سرباز,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -419,6 +424,8 @@ IR-1511,rumeshkan,رومشکان,lorestan,,,,,no-claim,هنوز ادعای ور�
 IR-16-chavar,chavar,چوار,ilam,football,mention,research,صداوسیمای ایلام (معرفی چوار در تقویم ملی، ۱۴۰۵/۰۹/۲۹),verified,چوار در ۲۳ بهمن ۱۳۶۵ صحنهٔ شهادت ۱۵ بازیکن، تماشاگر و داور فوتبال بود؛ فدراسیون فوتبال پیگیر ثبت این روز است.
 IR-16-halilan,halilan,هلیلان,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1601,ilam-city,ایلام,ilam,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 94),verified,نفت و گاز ایلام — لیگ دسته دوم فوتبال ۱۴۰۵–۱۴۰۶
+IR-1601,ilam-city,ایلام,ilam,shooting,primary,research,پی جور (ورزشکار ایلامی اولین مدال طلای المپیک را کسب کرد),needs-check,جواد فروغی، تیرانداز ایلامی؛ طلای المپیک توکیو ۲۰۲۰ (تپانچه بادی ۱۰ متر). (شهرستان دقیق تولد صریح نیست.)
+IR-1601,ilam-city,ایلام,ilam,weightlifting,primary,research,ایلام بیدار (وزنه‌بردار ایلامی قهرمان جهان شد),needs-check,علی هاشمی، وزنه‌بردار ایلامی؛ قهرمان جهان ۲۰۱۷ (۱۰۵ کیلوگرم؛ مجموع ۴۰۴ کیلوگرم). (شهرستان دقیق تولد صریح نیست.)
 IR-1602,darreh-shahr,دره‌شهر,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1603,dehloran,دهلران,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1604,chardavol,چرداول,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -426,11 +433,12 @@ IR-1605,mehran,مهران,ilam,,,,,no-claim,هنوز ادعای ورزشی ثب�
 IR-1606,abdanan,آبدانان,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1607,eyvan,ایوان,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1608,malekshahi,ملکشاهی,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-1609,sirvan,سیروان,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1609,sirvan,سیروان,ilam,karate,primary,research,ویکی‌پدیا فارسی (ذبیح‌الله پورشیب),verified,ذبیح‌الله پورشیب (قیاسوند)، متولد ۲۷ تیر ۱۳۶۷ در زنگوان شهرستان سیروان؛ طلای تیمی قهرمانی جهان ۲۰۱۴، ۲۰۱۶ و ۲۰۱۸ و طلای بازی‌های آسیایی ۲۰۱۰.
 IR-1610,badreh,بدره,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-17-margoun,margoun,مارگون,kohgiluyeh-boyer-ahmad,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-1701,boyer-ahmad,بویراحمد,kohgiluyeh-boyer-ahmad,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-1702,kohgiluyeh,کهگیلویه,kohgiluyeh-boyer-ahmad,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1701,boyer-ahmad,بویراحمد,kohgiluyeh-boyer-ahmad,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 117),verified,دنا یاسوج — لیگ دسته دوم ۱۴۰۵–۱۴۰۶
+IR-1702,kohgiluyeh,کهگیلویه,kohgiluyeh-boyer-ahmad,wrestling,primary,research,صدای باشت (مدال جهانی برای کشتی کهگیلویه و بویراحمد؛ آذرشب تاریخ‌ساز شد),verified,رضا آذرشب، فرنگی‌کار دهدشتی؛ برنز دانشجویان جهان ۲۰۲۶ (برزیل؛ ۸۲ کیلوگرم).
+IR-1702,kohgiluyeh,کهگیلویه,kohgiluyeh-boyer-ahmad,wrestling,secondary,research,خبرگزاری صدا و سیما (افتخارآفرینی دانش‌آموزان کهگیلویه و بویراحمدی در مسابقات جهانی ژیمنازیاد ۲۰۲۶ برزیل),verified,علی‌اصغر صبوری‌نژاد (طلای ۴۵ کیلوگرم) و محمد پورابراهیمی (نقرهٔ ۵۵ کیلوگرم)، فرنگی‌کاران شهرستان کهگیلویه؛ ژیمنازیاد جهانی ۲۰۲۶ برزیل.
 IR-1703,gachsaran,گچساران,kohgiluyeh-boyer-ahmad,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 64),verified,نفت و گاز گچساران — لیگ آزادگان ۱۴۰۵–۱۴۰۶
 IR-1704,dena,دنا,kohgiluyeh-boyer-ahmad,ski,secondary,research,irannama.iran.ir (پیست کاکان),needs-check,پیست کاکان در استان کهگیلویه و بویراحمد.
 IR-1705,bahmai,بهمئی,kohgiluyeh-boyer-ahmad,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -490,6 +498,8 @@ IR-2201,abumusa,ابوموسی,hormozgan,,,,,no-claim,هنوز ادعای ورز
 IR-2202,bandar-e-abbas,بندرعباس,hormozgan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 58),verified,آلومینیوم هرمزگان — خارج از سطوح بالا
 IR-2202,bandar-e-abbas,بندرعباس,hormozgan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 60),verified,پالایش نفت بندرعباس — لیگ آزادگان ۱۴۰۵–۱۴۰۶
 IR-2202,bandar-e-abbas,بندرعباس,hormozgan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 82),verified,شهرداری بندرعباس — حضور در لیگ دسته اول ۱۳۸۷–۸۹؛ سپس سطوح پایین
+IR-2202,bandar-e-abbas,بندرعباس,hormozgan,weightlifting,secondary,research,ستاد دیه هرمزگان (مشارکت بازیکنان شهرداری بندرعباس ...),needs-check,حمید سنگی، قهرمان پیشکسوت وزنه‌برداری هرمزگان؛ قهرمان ۱۲ دورهٔ مسابقات جهانی پیشکسوتان و سوم المپیک سیدنی ۲۰۰۰. (شهرستان دقیق تولد صریح نیست.)
+IR-2202,bandar-e-abbas,بندرعباس,hormozgan,kickboxing,secondary,research,چلچله بندر (کونگ‌فوکار هرمزگانی نفر اول جهان شد),needs-check,امیرحسین رامشگر، کونگ‌فوکار هرمزگانی؛ قهرمانی جهان کیک‌بوکسینگ و هنرهای رزمی (استانبول، ۱۴۰۳). (شهرستان دقیق تولد صریح نیست.)
 IR-2203,bandar-lengeh,لنگه,hormozgan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2204,qeshm,قشم,hormozgan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 59),verified,جزیره قشم (شناورسازی سابق) — لیگ آزادگان ۱۴۰۵–۱۴۰۶
 IR-2205,minab,میناب,hormozgan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -566,6 +576,10 @@ IR-2410,sarein,سرعین,ardabil,ski,primary,research,web search: مجموعه�
 IR-25-jafarabady,jafarabady,جعفرآباد,qom,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-25-kahak,kahak,کهک,qom,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2501,qom-city,قم,qom,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 8),verified,صباباتری تهران (← صبا قم) — انتقال به قم در ۱۳۸۷؛ بعد منحل
+IR-2501,qom-city,قم,qom,wrestling,primary,research,خبرگزاری صدا و سیما (بانوی کشتی‌گیر قمی قهرمان جهان شد),verified,ام‌البنین محسنی، بانوی کشتی‌گیر قمی؛ طلای قهرمانی جهان آلیش ۲۰۲۴ و ۲۰۲۵ (گوا، هند).
+IR-2501,qom-city,قم,qom,wrestling,primary,research,خبرگزاری مهر (۲ طلا و برنز رهاورد فرنگی‌کاران قم از رقابت‌های ارتش‌های جهان),verified,امیر عبدی، فرنگی‌کار قمی در وزن ۷۷ کیلوگرم؛ طلای رقابت‌های ارتش‌های جهان ۲۰۲۴ (ارمنستان).
+IR-2501,qom-city,قم,qom,wrestling,secondary,research,خبرگزاری مهر (مدال طلای المپیک دانش‌آموزی بر گردن کشتی‌گیر قمی),needs-check,ابوالفضل شیری، فرنگی‌کار قمی در وزن ۶۵ کیلوگرم؛ طلای المپیک دانش‌آموزان جهان ۲۰۲۴ (منامه). (شهرستان دقیق تولد صریح نیست.)
+IR-2501,qom-city,قم,qom,wrestling,secondary,research,خبرقم (دو قمی روی سکوی جهانی کشتی فرنگی ایستادند),needs-check,امیرمهدی سعیدی‌نوا (۷۷ کیلوگرم) و امیرحسین نعمت‌زاده (۸۷ کیلوگرم)، فرنگی‌کاران قمی؛ برنز جوانان جهان ۲۰۲۶ (براتیسلاوا). (شهرستان دقیق تولد صریح نیست.)
 IR-2601,buin-zahra,بوئین‌زهرا,qazvin,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2602,takestan,تاکستان,qazvin,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2603,qazvin-city,قزوین,qazvin,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 55),verified,شمس‌آذر قزوین — لیگ برتر ۱۴۰۵–۱۴۰۶
@@ -581,9 +595,9 @@ IR-2702,torkaman,ترکمن,golestan,,,,,no-claim,هنوز ادعای ورزشی
 IR-2703,aliabad,علی‌آباد کتول,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2704,kordkuy,کردکوی,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2705,gorgan,گرگان,golestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 71),verified,اتکا گلستان — پس از سقوط‌های پی‌درپی منحل
-IR-2706,gonbad-e-kavus,گنبد کاووس,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2706,gonbad-e-kavus,گنبد کاووس,golestan,volleyball,primary,research,ویکی‌پدیا فارسی (فرهاد قائمی),verified,فرهاد قائمی، متولد ۶ شهریور ۱۳۶۸ در گنبد کاووس؛ طلای زیر ۱۹ سال جهان ۲۰۰۷ و طلای بازی‌های آسیایی ۲۰۱۴ و ۲۰۱۸.
 IR-2707,minudasht,مینودشت,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-2708,aqqala,آق‌قلا,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2708,aqqala,آق‌قلا,golestan,volleyball,primary,research,روزنو (بازگشت تلخ پیکر صابر کاظمی به زادگاهش),verified,صابر کاظمی، متولد ۳ دی ۱۳۷۷ در روستای قانقرمه شهرستان آق‌قلا؛ طلای بازی‌های آسیایی ۲۰۱۸.
 IR-2709,kalaleh,کلاله,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2710,azadshahr,آزادشهر,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2711,ramian,رامیان,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -595,6 +609,7 @@ IR-28-samalqan,samalqan,سملقان,north-khorasan,,,,,no-claim,هنوز ادع
 IR-2801,esfarayen,اسفراین,north-khorasan,wrestling-traditional,primary,research,web search: کشتی باچوخه اسفراین (فارس، ۱۴ فروردین),verified,کشتی باچوخه ۱۴ فروردین در گود زینل‌خان اسفراین.
 IR-2802,bojnord,بجنورد,north-khorasan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 93),verified,اترک بجنورد — منحل در ۱۴۰۲؛ امتیاز به ستارگان سرخ آسیا تهران
 IR-2802,bojnord,بجنورد,north-khorasan,wrestling-traditional,secondary,research,web search: باچوخه‌کاران (دنیای اقتصاد),verified,کشتی باچوخه در بجنورد.
+IR-2802,bojnord,بجنورد,north-khorasan,volleyball,secondary,research,خبرگزاری مهر (ارزشمندترین بازیکن لیگ ملت‌های آسیای مرکزی ۲۰۲۵ از خراسان شمالی),needs-check,علی حاجی‌پور، والیبالیست شاخص تیم ملی ایران و اهل خراسان شمالی؛ ارزشمندترین بازیکن (MVP) لیگ ملت‌های آسیای مرکزی ۲۰۲۵. (شهرستان دقیق تولد صریح نیست.)
 IR-2803,jajarm,جاجرم,north-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2804,shirvan,شیروان,north-khorasan,wrestling-traditional,primary,research,web search: کشتی باچوخه شیروان (ایسنا، نوروز ۱۴۰۱),verified,کشتی باچوخه در گودهای بزرگ شیروان؛ میراث معنوی ثبت ملی.
 IR-2805,faruj,فاروج,north-khorasan,wrestling-traditional,secondary,research,web search: باچوخه‌کاران (گود امام مرشد فاروج),needs-check,کشتی باچوخه در فاروج.
