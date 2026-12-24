@@ -1,0 +1,543 @@
+geo_id,county_slug,county_fa,province_slug,sport_slug,fame_level,evidence_type,evidence_source,status,notes_fa
+IR-0001,arak,اراک,markazi,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 54),verified,آلومینیوم اراک — لیگ برتر ۱۴۰۵–۱۴۰۶؛ صعود در ۲۶ مرداد ۱۳۹۹
+IR-0001,arak,اراک,markazi,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 74),verified,شهرداری اراک — منحل در ۱۳۹۳؛ امتیاز به آلومینیوم اراک
+IR-0002,ashtian,آشتیان,markazi,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0003,tafresh,تفرش,markazi,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0004,khomeyn,خمین,markazi,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0005,delijan,دلیجان,markazi,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0006,saveh,ساوه,markazi,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0007,shazand,شازند,markazi,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0009,mahallat,محلات,markazi,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0010,zarandieh,زرندیه,markazi,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0011,komijan,کمیجان,markazi,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0012,khondab,خنداب,markazi,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0013,farahan,فراهان,markazi,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-01-khomam,khomam,خمام,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0101,astara,آستارا,gilan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 90),verified,شهرداری آستارا — سقوط از لیگ دسته دوم (۱۴۰۲)؛ لیگ دسته سوم
+IR-0102,astaneh-ye-ashrafiyeh,آستانه اشرفیه,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0103,bandar-e-anzali,انزلی,gilan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 38),verified,ملوان بندرانزلی — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-0104,talesh,تالش,gilan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 39),verified,چوکا تالش — لیگ دسته دوم ۱۴۰۵–۱۴۰۶
+IR-0105,rasht,رشت,gilan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 36),verified,داماش گیلان (← تاج / استقلال رشت / پگاه) — لیگ دسته دوم (سقوط از آزادگان ۰۵–۱۴۰۴)
+IR-0105,rasht,رشت,gilan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 37),verified,سپیدرود رشت — لیگ دسته دوم ۱۴۰۵–۱۴۰۶
+IR-0105,rasht,رشت,gilan,wrestling-traditional,primary,article-extract,docs/live-site/province-articles/استان گیلان.md (کشتی گیله‌مردی),verified,کشتی سنتی گیله‌مردی در گیلان و غرب مازندران.
+IR-0106,rudbar,رودبار,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0107,rudsar,رودسر,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0108,sowme-eh-sara,صومعه‌سرا,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0109,fuman,فومن,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0110,langarud,لنگرود,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0111,lahijan,لاهیجان,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0112,shaft,شفت,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0113,amlash,املش,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0114,rezvanshahr,رضوانشهر,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0115,siahkal,سیاهکل,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0116,masal,ماسال,gilan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0201,amol,آمل,mazandaran,mountaineering,primary,article-extract,docs/live-site/province-articles/استان مازندران.md (قله دماوند در لاریجان آمل),verified,قلهٔ دماوند در لاریجان آمل؛ مقصد شمارهٔ یک کوهنوردی کشور.
+IR-0202,babol,بابل,mazandaran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 42),verified,خونه‌به‌خونه بابل — امتیاز در مرداد ۱۳۹۸ به رایکا فروخته شد
+IR-0204,behshahr,بهشهر,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0205,tonekabon,تنکابن,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0206,ramsar,رامسر,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0207,sari,ساری,mazandaran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 88),verified,سایپا شمال — حضور در لیگ دسته اول ۱۳۹۱–۹۳؛ سپس منحل
+IR-0208,savadkuh,سوادکوه,mazandaran,wrestling-traditional,secondary,research,web search: کشتی در ایران (بندی سوادکوه),needs-check,کشتی بندی در سوادکوه.
+IR-0210,qaemshahr,قائم‌شهر,mazandaran,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 40),verified,نساجی مازندران — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-0214,nur,نور,mazandaran,wrestling-traditional,secondary,research,web search: کشتی در ایران (چَک چیشت نور),needs-check,کشتی چَک چیشت در نور.
+IR-0215,nowshahr,نوشهر,mazandaran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 41),verified,شموشک نوشهر — خارج از سطوح بالا
+IR-0215,nowshahr,نوشهر,mazandaran,wrestling-traditional,secondary,research,web search: کشتی در ایران (چَک چیشت کجور نوشهر),needs-check,کشتی چَک چیشت در منطقهٔ کجور نوشهر.
+IR-0216,babolsar,بابلسر,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0218,mahmudabad,محمودآباد,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0219,neka,نکا,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0220,chalus,چالوس,mazandaran,wrestling-traditional,secondary,research,web search: کشتی در ایران (میس‌میسی و دست‌دستی چالوس),needs-check,کشتی میس‌میسی و دست‌دستی در چالوس.
+IR-0221,joybar,جویبار,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0222,gologah,گلوگاه,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0223,freydunkenar,فریدونکنار,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0224,abbasabad,عباس‌آباد,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0225,miandorud,میاندورود,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0226,simorgh,سیمرغ,mazandaran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0227,savadkuh-shomali,سوادکوه شمالی,mazandaran,wrestling-traditional,secondary,research,web search: کشتی در ایران (بندی سوادکوه شمالی),needs-check,کشتی بندی در سوادکوه شمالی.
+IR-0228,kelardasht,کلاردشت,mazandaran,wrestling-traditional,secondary,research,web search: کشتی در ایران (میس‌میسی کلاردشت),needs-check,کشتی میس‌میسی در کلارستاق.
+IR-03-hurand,hurand,هوراند,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-03-torkamanchay,torkamanchay,ترکمانچای,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0302,ahar,اهر,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0303,tabriz,تبریز,east-azerbaijan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 31),verified,ماشین‌سازی تبریز — خروج / افول در سطوح پایین
+IR-0303,tabriz,تبریز,east-azerbaijan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 32),verified,تراکتور تبریز — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-0303,tabriz,تبریز,east-azerbaijan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 33),verified,شهرداری تبریز — خارج از سطوح بالا
+IR-0303,tabriz,تبریز,east-azerbaijan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 34),verified,گسترش فولاد تبریز — تغییرنام/ادغام با ماشین‌سازی (۱۳۹۷)
+IR-0303,tabriz,تبریز,east-azerbaijan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 79),verified,پتروشیمی تبریز — حضور در لیگ دسته اول ۱۳۸۷–۱۳۸۹؛ سپس منحل
+IR-0303,tabriz,تبریز,east-azerbaijan,ski,secondary,research,irannama.iran.ir (پیست اسکی سهند تبریز),needs-check,پیست سهند تبریز در فهرست پیست‌های بین‌المللی آمده است.
+IR-0303,tabriz,تبریز,east-azerbaijan,mountaineering,secondary,research,web search: سبلان / سهند,needs-check,کوه سهند و سبلان در پیرامون تبریز.
+IR-0305,sarab,سراب,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0306,maragheh,مراغه,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0307,marand,مرند,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0310,mianeh,میانه,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0311,hashtrud,هشترود,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0312,bonab,بناب,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0313,bostanabad,بستان‌آباد,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0314,shabestar,شبستر,east-azerbaijan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 35),verified,کاراگستر شبستر (مس سونگون سابق) — لیگ آزادگان ۱۴۰۵–۱۴۰۶
+IR-0315,kaleybar,کلیبر,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0316,heris,هریس,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0319,jolfa,جلفا,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0320,malekan,ملکان,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0321,azarshahr,آذرشهر,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0322,osku,اسکو,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0323,charoymaq,چاراویماق,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0324,varzaqan,ورزقان,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0325,ajabshir,عجب‌شیر,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0326,khoda-afarin,خداآفرین,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-04-baruq,baruq,باروق,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-04-chaharborj,chaharborj,چهاربرج,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-04-mirabad,mirabad,میرآباد,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0401,urmia,ارومیه,west-azerbaijan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 65),verified,نود ارومیه — لیگ دسته دوم (سقوط از آزادگان ۰۵–۱۴۰۴)
+IR-0401,urmia,ارومیه,west-azerbaijan,ski,secondary,research,irannama.iran.ir (پیست خوشاکو ارومیه),needs-check,پیست خوشاکو ارومیه.
+IR-0402,piranshahr,پیرانشهر,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0403,khoy,خوی,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0404,sardasht,سردشت,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0405,salmas,سلماس,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0406,maku,ماکو,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0407,mahabad,مهاباد,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0408,miandoab,میاندوآب,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0409,naqadeh,نقده,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0410,bukan,بوکان,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0411,shahin-dezh,شاهین‌دژ,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0412,takab,تکاب,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0413,oshnavieh,اشنویه,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0414,chaldoran,چالدران,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0415,poldasht,پلدشت,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0416,chaypareh,چایپاره,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0417,showt,شوط,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0501,eslamabad-e-gharb,اسلام‌آباد غرب,kermanshah,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0502,kermanshah,کرمانشاه,kermanshah,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 61),verified,شیرین‌فراز کرمانشاه — منحل / خارج از سطوح بالا
+IR-0502,kermanshah,کرمانشاه,kermanshah,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 62),verified,بعثت کرمانشاه — لیگ آزادگان ۱۴۰۵–۱۴۰۶
+IR-0503,paveh,پاوه,kermanshah,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0504,sarpol-e-zahab,سرپل ذهاب,kermanshah,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0505,sonqor,سنقر,kermanshah,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0506,qasr-e-shirin,قصر شیرین,kermanshah,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0507,kangavar,کنگاور,kermanshah,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0508,gilan-e-gharb,گیلانغرب,kermanshah,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0509,javanrud,جوانرود,kermanshah,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0510,sahneh,صحنه,kermanshah,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0511,harsin,هرسین,kermanshah,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0512,salas-e-babajani,ثلاث باباجانی,kermanshah,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0513,dalahu,دالاهو,kermanshah,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0514,ravansar,روانسر,kermanshah,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-06-dezpart,dezpart,دزپارت,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-06-karkheh,karkheh,کرخه,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0601,abadan,آبادان,khuzestan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 21),verified,صنعت نفت آبادان — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-0601,abadan,آبادان,khuzestan,basketball,primary,article-extract,docs/live-site/county-articles/شهرستان آبادان.md (ورزش: بسکتبال در لیگ برتر),verified,تیم بسکتبال آبادان سال‌ها در لیگ برتر حضور داشته است.
+IR-0602,andimeshk,اندیمشک,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0603,ahvaz-city,اهواز,khuzestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 19),verified,استقلال اهواز — دسته ۳ / استانی (پس از انحلال ۱۳۹۹ و احیای ۱۴۰۰)
+IR-0603,ahvaz-city,اهواز,khuzestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 22),verified,شاهین اهواز — غیرفعال / سطوح پایین
+IR-0603,ahvaz-city,اهواز,khuzestan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 23),verified,فولاد خوزستان — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-0603,ahvaz-city,اهواز,khuzestan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 24),verified,فولاد نوین خوزستان — لیگ آزادگان ۱۴۰۵–۱۴۰۶
+IR-0603,ahvaz-city,اهواز,khuzestan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 25),verified,استقلال خوزستان — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-0603,ahvaz-city,اهواز,khuzestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 75),verified,پگاه خوزستان — حضور در لیگ دسته اول؛ سپس منحل
+IR-0603,ahvaz-city,اهواز,khuzestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 76),verified,دیهیم اهواز — امتیاز در ۱۳۸۷ به فولاد نوین خوزستان واگذار شد
+IR-0603,ahvaz-city,اهواز,khuzestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 78),verified,ملی حفاری اهواز — حضور در لیگ دسته اول؛ سپس منحل
+IR-0604,izeh,ایذه,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0605,mahshahr,ماهشهر,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0606,behbahan,بهبهان,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0607,khorramshahr,خرمشهر,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0608,dezful,دزفول,khuzestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 77),verified,استقلال دزفول — حضور یک فصل در لیگ دسته اول؛ سپس سطوح پایین
+IR-0609,dasht-azadegan,دشت آزادگان,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0610,ramhormoz,رامهرمز,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0611,shadegan,شادگان,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0612,shushtar,شوشتر,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0613,masjed-soleyman,مسجدسلیمان,khuzestan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 20),verified,نفت مسجدسلیمان — لیگ آزادگان ۱۴۰۵–۱۴۰۶
+IR-0614,shush,شوش,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0615,bagh-e-malek,باغملک,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0616,omidiyeh,امیدیه,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0617,lali,لالی,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0618,hendijan,هندیجان,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0619,ramshir,رامشیر,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0620,gotvand,گتوند,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0621,andika,اندیکا,khuzestan,wrestling-traditional,mention,article-extract,docs/live-site/county-articles/شهرستان اندیکا.md (بازی‌های محلی),verified,کشتی محلی در نوروز و موسم کوچ.
+IR-0621,andika,اندیکا,khuzestan,shooting,mention,article-extract,docs/live-site/county-articles/شهرستان اندیکا.md (بازی‌های محلی),verified,تیراندازی در فهرست بازی‌های محلی نوروز.
+IR-0622,haftkel,هفتکل,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0623,hoveyzeh,هویزه,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0624,bavi,باوی,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0625,hamidiyeh,حمیدیه,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0626,aghajari,آغاجاری,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0627,karun,کارون,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-07-bakhtegan,bakhtegan,بختگان,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-07-beyza,beyza,بیضا,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-07-chenar-shahijan,chenar-shahijan,چنارشاهیجان,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-07-evaz,evaz,اوز,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-07-jooyom,jooyom,جویم,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-07-khafr,khafr,خفر,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-07-sarchahan,sarchahan,سرچهان,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-07-zarghan,zarghan,زرقان,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0701,abadeh,آباده,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0702,estahban,استهبان,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0703,eqlid,اقلید,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0704,jahrom,جهرم,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0705,darab,داراب,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0706,sepidan,سپیدان,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0707,shiraz,شیراز,fars,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 43),verified,برق شیراز — لیگ دسته دوم ۱۴۰۵–۱۴۰۶
+IR-0707,shiraz,شیراز,fars,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 44),verified,فجر سپاسی شیراز — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-0707,shiraz,شیراز,fars,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 84),verified,پیام مخابرات فارس — حضور در لیگ دسته اول ۱۳۸۷–۸۹؛ سپس منحل
+IR-0708,fasa,فسا,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0709,firuzabad,فیروزآباد,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0710,kazerun,کازرون,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0711,larestan,لارستان,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0712,marvdasht,مرودشت,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0713,mamasani,ممسنی,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0714,neyriz,نی‌ریز,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0715,lamerd,لامرد,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0716,bavanat,بوانات,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0717,arsanjan,ارسنجان,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0718,khorrambid,خرم‌بید,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0719,zarrin-dasht,زرین‌دشت,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0720,qir-va-karzin,قیر و کارزین,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0721,mehr,مهر,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0722,farashband,فراشبند,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0723,pasargad,پاسارگاد,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0724,khonj,خنج,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0725,sarvestan,سروستان,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0726,rostam,رستم,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0727,gerash,گراش,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0728,kavar,کوار,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0729,kharameh,خرامه,fars,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-08-gonbaki,gonbaki,گنبکی,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-08-jazmurian,jazmurian,جازموریان,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0801,baft,بافت,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0802,bam,بم,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0803,jiroft,جیرفت,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0804,rafsanjan,رفسنجان,kerman,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 26),verified,مس رفسنجان — لیگ آزادگان ۱۴۰۵–۱۴۰۶
+IR-0804,rafsanjan,رفسنجان,kerman,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 29),verified,مس سرچشمه — امتیاز در تیر ۱۳۹۲ به پدیدهٔ مشهد فروخته شد
+IR-0805,zarand,زرند,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0806,sirjan,سیرجان,kerman,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 27),verified,گل‌گهر سیرجان — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-0807,shahr-e-babak,شهربابک,kerman,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 30),verified,مس شهربابک — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-0808,kerman,کرمان,kerman,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 28),verified,مس کرمان — لیگ آزادگان ۱۴۰۵–۱۴۰۶
+IR-0809,kahnuj,کهنوج,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0810,bardsir,بردسیر,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0811,ravar,راور,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0812,anbarabad,عنبرآباد,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0813,manujan,منوجان,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0814,kuhbanan,کوهبنان,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0815,rudbar-e-jonubi,رودبار جنوب,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0816,qaleh-ganj,قلعه‌گنج,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0817,rigan,ریگان,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0818,rabor,رابر,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0819,fahraj,فهرج,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0820,anar,انار,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0821,narmashir,نرماشیر,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0822,faryab,فاریاب,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0823,arzuiyeh,ارزوئیه,kerman,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-09-golbahar,golbahar,گلبهار,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-09-kuhsorkh,kuhsorkh,کوهسرخ,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-09-mian-jolgeh,mian-jolgeh,میان‌جلگه,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-09-saleh-abad,saleh-abad,صالح‌آباد,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-09-sheshtamad,sheshtamad,ششتمد,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-09-zebarkhan,zebarkhan,زبرخان,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0904,taybad,تایباد,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0905,torbat-heydarieh,تربت حیدریه,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0906,torbatjam,تربت جام,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0907,dargaz,درگز,razavi-khorasan,wrestling-traditional,secondary,research,web search: باچوخه‌کاران (دنیای اقتصاد),verified,کشتی باچوخه در درگز.
+IR-0908,sabzevar,سبزوار,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0913,quchan,قوچان,razavi-khorasan,wrestling-traditional,secondary,research,web search: باچوخه‌کاران (دنیای اقتصاد),verified,کشتی باچوخه در قوچان.
+IR-0914,kashmar,کاشمر,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0915,gonabad,گناباد,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0916,mashhad,مشهد,razavi-khorasan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 45),verified,ابومسلم خراسان — سقوط و خروج از چرخه حرفه‌ای
+IR-0916,mashhad,مشهد,razavi-khorasan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 46),verified,پیام مشهد — خارج از سطوح بالا
+IR-0916,mashhad,مشهد,razavi-khorasan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 47),verified,سیاه‌جامگان خراسان — خارج از چرخه حرفه‌ای
+IR-0916,mashhad,مشهد,razavi-khorasan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 48),verified,پدیده مشهد (شهر خودرو) — منحل (۳۰ مرداد ۱۴۰۱ / 2022)
+IR-0916,mashhad,مشهد,razavi-khorasan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 91),verified,فردوسی ثامن مشهد — سقوط از لیگ دسته دوم (۱۴۰۲)؛ لیگ دسته سوم
+IR-0916,mashhad,مشهد,razavi-khorasan,wrestling-traditional,secondary,research,web search: باچوخه‌کاران (دنیای اقتصاد),verified,کشتی باچوخه در مشهد.
+IR-0917,neyshabur,نیشابور,razavi-khorasan,wrestling-traditional,secondary,research,web search: باچوخه‌کاران (دنیای اقتصاد),needs-check,کشتی باچوخه در نیشابور.
+IR-0918,chenaran,چناران,razavi-khorasan,wrestling-traditional,secondary,research,web search: باچوخه‌کاران (دنیای اقتصاد),verified,کشتی باچوخه در چناران.
+IR-0919,khaf,خواف,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0920,sarakhs,سرخس,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0922,fariman,فریمان,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0923,bardaskan,بردسکن,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0927,roshtkhar,رشتخوار,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0928,kalat,کلات,razavi-khorasan,wrestling-traditional,secondary,research,web search: باچوخه‌کاران (کلات نادری),verified,کشتی باچوخه در کلات نادری.
+IR-0929,khalilabad,خلیل‌آباد,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0930,mahvelat,مه‌ولات,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0931,bajestan,بجستان,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0932,binalud,بینالود,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0933,firuzeh,فیروزه,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0934,joghatai,جغتای,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0935,zaveh,زاوه,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0936,jovein,جوین,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0937,bakharz,باخرز,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0938,khoshab,خوشاب,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0939,davarzan,داورزن,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-10-harand,harand,هرند,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-10-jarqavieh,jarqavieh,جرقویه,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-10-kuhpayeh,kuhpayeh,کوهپایه,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-10-meymeh-vazvan,meymeh-vazvan,میمه و وزوان,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-10-varzaneh,varzaneh,ورزنه,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1001,ardestan,اردستان,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1002,isfahan-city,اصفهان,isfahan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 16),verified,سپاهان اصفهان — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-1002,isfahan-city,اصفهان,isfahan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 87),verified,سپاهان نوین اصفهان — پس از قهرمانی لیگ دسته اول ۱۳۸۶ منحل/ادغام شد
+IR-1003,khomeyni-shahr,خمینی‌شهر,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1004,khansar,خوانسار,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1005,semirom,سمیرم,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1006,fereydan,فریدن,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1007,fereydunshahr,فریدونشهر,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1008,falavarjan,فلاورجان,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1009,shahreza,شهرضا,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1010,kashan,کاشان,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1011,golpayegan,گلپایگان,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1012,lenjan,لنجان,isfahan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 17),verified,ذوب‌آهن اصفهان — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-1013,nain,نایین,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1014,najafabad,نجف‌آباد,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1015,natanz,نطنز,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1016,shahin-shahr-meymeh,شاهین‌شهر,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1017,mobarakeh,مبارکه,isfahan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 18),verified,پلی‌اکریل اصفهان — خارج از سطوح بالا
+IR-1018,aran-bidgol,آران و بیدگل,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1019,tiran-karvan,تیران و کرون,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1020,chadegan,چادگان,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1021,dehaqan,دهاقان,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1022,borkhar,برخوار,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1023,khur-biabanak,خور و بیابانک,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1024,buin-miandasht,بوئین و میاندشت,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-11-bampur,bampur,بمپور,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-11-dashtiari,dashtiari,دشتیاری,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-11-golshan,golshan,گلشن,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-11-lashar,lashar,لاشار,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-11-rask,rask,راسک,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-11-taftan,taftan,تفتان,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-11-zarabad,zarabad,زرآباد,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1101,iranshahr,ایرانشهر,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1102,chabahar,چابهار,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1103,khash,خاش,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1104,zabol,زابل,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1105,zahedan,زاهدان,sistan-baluchestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 92),verified,استقلال زاهدان — راه‌اندازی مجدد در زاهدان (۱۴۰۴)؛ لیگ دسته دوم
+IR-1106,saravan,سراوان,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1107,nik-shahr,نیک‌شهر,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1108,sarbaz,سرباز,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1109,konarak,کنارک,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1110,zehak,زهک,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1111,hirmand,هیرمند,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1112,dalgan,دلگان,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1113,mehrestan,مهرستان,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1114,sib-va-suran,سیب و سوران,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1115,nimruz,نیمروز,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1116,hamun,هامون,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1117,mirjaveh,میرجاوه,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1118,qasr-e-qand,قصرقند,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1119,fanuj,فنوج,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1201,baneh,بانه,kurdistan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1202,bijar,بیجار,kurdistan,ski,secondary,research,irannama.iran.ir (پیست بیجار),needs-check,پیست بیجار در استان کردستان.
+IR-1203,saqqez,سقز,kurdistan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1204,sanandaj,سنندج,kurdistan,futsal,primary,research,صداوسیمای کردستان (قرعه‌کشی لیگ دسته اول فوتسال ۱۴۰۵),verified,پاریزه‌ر سنندج؛ نمایندهٔ کردستان در لیگ دسته اول فوتسال ۱۴۰۵–۱۴۰۶.
+IR-1204,sanandaj,سنندج,kurdistan,basketball,secondary,research,قطره (سه نماینده کردستان، ۱۴۰۵/۱۰/۰۲),needs-check,پاس کردستان در لیگ‌های ملی بسکتبال؛ شهرستان میزبان نیازمند تأیید.
+IR-1205,ghorveh,قروه,kurdistan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1206,marivan,مریوان,kurdistan,futsal,primary,research,صداوسیمای کردستان (قرعه‌کشی لیگ دسته اول فوتسال ۱۴۰۵),verified,وارو انرژی مریوان؛ نمایندهٔ کردستان در لیگ دسته اول فوتسال ۱۴۰۵–۱۴۰۶.
+IR-1207,divandarreh,دیواندره,kurdistan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1208,kamyaran,کامیاران,kurdistan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1209,sarvabad,سروآباد,kurdistan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1210,dehgolan,دهگلان,kurdistan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-13-dargazin,dargazin,درگزین,hamadan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1301,tuyserkan,تویسرکان,hamadan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1302,malayer,ملایر,hamadan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1303,nahavand,نهاوند,hamadan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1304,hamedan,همدان,hamadan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 63),verified,پاس همدان — سقوط به لیگ دسته سوم (۰۵–۱۴۰۴)!
+IR-1304,hamedan,همدان,hamadan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 89),verified,شهرداری همدان — سقوط از لیگ دسته اول (۱۴۰۲)؛ لیگ دسته دوم
+IR-1304,hamedan,همدان,hamadan,mountaineering,secondary,article-extract,docs/live-site/province-articles/استان همدان.md (الوند),needs-check,دامنه‌های الوند همدان.
+IR-1305,kabutarahang,کبودرآهنگ,hamadan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1306,asadabad,اسدآباد,hamadan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1307,bahar,بهار,hamadan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1308,razan,رزن,hamadan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1309,famenin,فامنین,hamadan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-14-falard,falard,فلارد,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-14-farrokhshahr,farrokhshahr,فرخ‌شهر,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-14-khanmirza,khanmirza,خانمیرزا,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1401,borujen,بروجن,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1402,sharekurd,شهرکرد,chaharmahal-bakhtiari,ski,secondary,research,irannama.iran.ir (پیست چلگرد),needs-check,پیست چلگرد در شهرستان شهرکرد.
+IR-1402,sharekurd,شهرکرد,chaharmahal-bakhtiari,futsal,primary,research,صداوسیما (واگذاری امتیاز سفیر گفتمان تهران به جوادالائمه شهرکرد، ۱۴۰۴),verified,جوادالائمه شهرکرد؛ نمایندهٔ چهارمحال و بختیاری در لیگ برتر فوتسال.
+IR-1403,farsan,فارسان,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1404,lordegan,لردگان,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1405,ardal,اردل,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1406,kuhrang,کوهرنگ,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1407,kiar,کیار,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1408,saman,سامان,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1409,ben,بن,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-15-mamulan,mamulan,معمولان,lorestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1501,aligudarz,الیگودرز,lorestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1502,borujerd,بروجرد,lorestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1503,khorramabad,خرم‌آباد,lorestan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 52),verified,خیبر خرم‌آباد — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-1503,khorramabad,خرم‌آباد,lorestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 80),verified,کوثر لرستان — حضور در لیگ دسته اول ۱۳۸۷–۱۳۸۹؛ سپس منحل
+IR-1504,delfan,دلفان,lorestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1505,dorud,دورود,lorestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 53),verified,گهر دورود لرستان — منحل (۱۵ مرداد ۱۳۹۳)
+IR-1505,dorud,دورود,lorestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 81),verified,داماش لرستان — حضور در لیگ دسته اول ۱۳۸۷–۸۹؛ سپس منحل
+IR-1506,kuhdasht,کوهدشت,lorestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1507,azna,ازنا,lorestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1508,pol-e-dokhtar,پلدختر,lorestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1509,selseleh,سلسله,lorestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1510,chegeni,چگنی,lorestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1511,rumeshkan,رومشکان,lorestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-16-chavar,chavar,چوار,ilam,football,mention,research,صداوسیمای ایلام (معرفی چوار در تقویم ملی، ۱۴۰۵/۰۹/۲۹),verified,چوار در ۲۳ بهمن ۱۳۶۵ صحنهٔ شهادت ۱۵ بازیکن، تماشاگر و داور فوتبال بود؛ فدراسیون فوتبال پیگیر ثبت این روز است.
+IR-16-halilan,halilan,هلیلان,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1601,ilam-city,ایلام,ilam,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 94),verified,نفت و گاز ایلام — لیگ دسته دوم فوتبال ۱۴۰۵–۱۴۰۶
+IR-1602,darreh-shahr,دره‌شهر,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1603,dehloran,دهلران,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1604,chardavol,چرداول,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1605,mehran,مهران,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1606,abdanan,آبدانان,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1607,eyvan,ایوان,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1608,malekshahi,ملکشاهی,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1609,sirvan,سیروان,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1610,badreh,بدره,ilam,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-17-margoun,margoun,مارگون,kohgiluyeh-boyer-ahmad,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1701,boyer-ahmad,بویراحمد,kohgiluyeh-boyer-ahmad,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1702,kohgiluyeh,کهگیلویه,kohgiluyeh-boyer-ahmad,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1703,gachsaran,گچساران,kohgiluyeh-boyer-ahmad,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 64),verified,نفت و گاز گچساران — لیگ آزادگان ۱۴۰۵–۱۴۰۶
+IR-1704,dena,دنا,kohgiluyeh-boyer-ahmad,ski,secondary,research,irannama.iran.ir (پیست کاکان),needs-check,پیست کاکان در استان کهگیلویه و بویراحمد.
+IR-1705,bahmai,بهمئی,kohgiluyeh-boyer-ahmad,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1706,choram,چرام,kohgiluyeh-boyer-ahmad,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1707,basht,باشت,kohgiluyeh-boyer-ahmad,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1708,landeh,لنده,kohgiluyeh-boyer-ahmad,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1801,bushehr-county,بوشهر,bushehr,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 49),verified,شاهین بوشهر — خارج از ۲ سطح اول
+IR-1801,bushehr-county,بوشهر,bushehr,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 70),verified,ایران‌جوان بوشهر — سقوط از لیگ دسته دوم (۱۴۰۲)؛ لیگ دسته سوم
+IR-1802,ahram,تنگستان,bushehr,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 51),verified,شاهین بندر عامری — لیگ آزادگان ۱۴۰۵–۱۴۰۶
+IR-1803,dashtestan,دشتستان,bushehr,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1804,khormoj,دشتی,bushehr,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1805,deyr,دیر,bushehr,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1806,kangan,کنگان,bushehr,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1807,ganaveh,گناوه,bushehr,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1808,deylam,دیلم,bushehr,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1809,jam,جم,bushehr,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 50),verified,پارس جنوبی جم — لیگ آزادگان ۱۴۰۵–۱۴۰۶
+IR-1810,asaluyeh,عسلویه,bushehr,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1901,abhar,ابهر,zanjan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1903,khodabandeh,خدابنده,zanjan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1904,zanjan-city,زنجان,zanjan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 73),verified,شهاب زنجان — واگذاری به تهران پس از فصل ۱۳۹۰؛ سرانجام لیگ دسته چهار
+IR-1906,ejrud,ایجرود,zanjan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1907,kharadere,خرمدره,zanjan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1908,tarom,طارم,zanjan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1909,mahneshan,ماهنشان,zanjan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1910,soltaniyeh,سلطانیه,zanjan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2001,damghan,دامغان,semnan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2002,semnan-city,سمنان,semnan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2003,shahrud,شاهرود,semnan,volleyball,primary,research,ایسنا (لیگ دسته یک والیبال ۱۴۰۵),verified,عقاب نهاجا شاهرود؛ نمایندهٔ سمنان در لیگ دسته یک والیبال.
+IR-2004,garmsar,گرمسار,semnan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2005,mehdishahr,مهدی‌شهر,semnan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2006,aradan,آرادان,semnan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2007,meyami,میامی,semnan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2008,sorkheh,سرخه,semnan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-21-marvast,marvast,مروست,yazd,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-21-zarach,zarach,زارچ,yazd,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2101,ardakan,اردکان,yazd,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 57),verified,چادرملو اردکان — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-2102,bafq,بافق,yazd,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 86),verified,سنگ‌آهن بافق — حضور در لیگ دسته اول ۱۳۹۱–۹۳؛ سپس منحل
+IR-2103,taft,تفت,yazd,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2104,mehriz,مهریز,yazd,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2105,yazd,یزد,yazd,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 56),verified,شهید قندی یزد — لیگ دسته دوم ۱۴۰۵–۱۴۰۶
+IR-2105,yazd,یزد,yazd,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 83),verified,تربیت یزد — حضور در لیگ دسته اول ۱۳۸۷–۸۹؛ سپس منحل
+IR-2105,yazd,یزد,yazd,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 85),verified,فولاد یزد — حضور در لیگ دسته اول ۱۳۹۱–۹۳؛ سپس منحل
+IR-2106,meybod,میبد,yazd,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2107,abarkuh,ابرکوه,yazd,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2108,ashkezar,اشکذر,yazd,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2109,khatam,خاتم,yazd,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2111,behabad,بهاباد,yazd,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2201,abumusa,ابوموسی,hormozgan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2202,bandar-e-abbas,بندرعباس,hormozgan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 58),verified,آلومینیوم هرمزگان — خارج از سطوح بالا
+IR-2202,bandar-e-abbas,بندرعباس,hormozgan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 60),verified,پالایش نفت بندرعباس — لیگ آزادگان ۱۴۰۵–۱۴۰۶
+IR-2202,bandar-e-abbas,بندرعباس,hormozgan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 82),verified,شهرداری بندرعباس — حضور در لیگ دسته اول ۱۳۸۷–۸۹؛ سپس سطوح پایین
+IR-2203,bandar-lengeh,لنگه,hormozgan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2204,qeshm,قشم,hormozgan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 59),verified,جزیره قشم (شناورسازی سابق) — لیگ آزادگان ۱۴۰۵–۱۴۰۶
+IR-2205,minab,میناب,hormozgan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2206,jask,جاسک,hormozgan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2207,rudan,رودان,hormozgan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2208,hajjiabad,حاجی‌آباد,hormozgan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2209,bastak,بستک,hormozgan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2210,khamir,خمیر,hormozgan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2211,parsian,پارسیان,hormozgan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2212,sirik,سیریک,hormozgan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2213,bashagard,بشاگرد,hormozgan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2301,tehran-city,تهران,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 1),verified,راه‌آهن تهران — کنارگذاشته‌شده در ۱۳۹۷؛ بازگشت به لیگ ۳ با خرید امتیاز (مهر ۱۴۰۵)
+IR-2301,tehran-city,تهران,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 2),verified,شاهین تهران — منحل در ۱۸ تیر ۱۳۴۶؛ نسخهٔ جدید در لیگ دسته دوم
+IR-2301,tehran-city,تهران,tehran,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 3),verified,استقلال تهران — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-2301,tehran-city,تهران,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 4),verified,پاس تهران — منحل در بزرگسالان (۱۳۸۶) / انتقال به همدان
+IR-2301,tehran-city,تهران,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 5),verified,نفت تهران — انحلال تیم حرفه‌ای در ۳۰ مهر ۱۳۹۷
+IR-2301,tehran-city,تهران,tehran,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 6),verified,پرسپولیس تهران — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-2301,tehran-city,تهران,tehran,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 9),verified,نیروی زمینی تهران — لیگ آزادگان ۱۴۰۵–۱۴۰۶
+IR-2301,tehran-city,تهران,tehran,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 10),verified,سایپا تهران (← کرج ← تهران) — لیگ آزادگان ۱۴۰۵–۱۴۰۶؛ انتقال به کرج ۱۳۸۲ و بازگشت به تهران ۱۳۹۴
+IR-2301,tehran-city,تهران,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 11),verified,استیل‌آذین تهران — منحل در سطح حرفه‌ای (۱۳۹۲)
+IR-2301,tehran-city,تهران,tehran,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 12),verified,هوادار تهران — لیگ آزادگان ۱۴۰۵–۱۴۰۶
+IR-2301,tehran-city,تهران,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 66),verified,دارایی تهران — احیا در ۱۴۰۰؛ لیگ دسته سوم
+IR-2301,tehran-city,تهران,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 67),verified,عقاب تهران — سقوط از لیگ دسته دوم (۱۴۰۳)؛ لیگ دسته سوم
+IR-2301,tehran-city,تهران,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 68),verified,آرارات تهران — تعطیلی فوتبال حرفه‌ای ۱۳۸۶؛ بازگشایی ۱۳۹۰ و بازگشت به لیگ استانی
+IR-2301,tehran-city,تهران,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 69),verified,پگاه تهران — حضور در لیگ تهران دههٔ ۱۳۳۰–۱۳۴۰؛ سپس منحل
+IR-2302,damavand,دماوند,tehran,ski,primary,article-extract,docs/live-site/county-articles/شهرستان دماوند.md (پیست اسکی آبعلی),verified,پیست اسکی آبعلی؛ نخستین پیست اسکی مجهز ایران.
+IR-2302,damavand,دماوند,tehran,mountaineering,primary,research,web search: پیست اسکی آبعلی (۱۳۳۲) + کوه دماوند,verified,دامنه‌های جنوبی دماوند و پیست آبعلی.
+IR-2303,rey,ری,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2304,shemiranat,شمیرانات,tehran,ski,primary,article-extract,docs/live-site/county-articles/شهرستان شمیرانات.md (توچال، شمشک، دربندسر),verified,پیست‌های توچال، شمشک و دربندسر؛ مهم‌ترین زیرساخت اسکی ایران.
+IR-2304,shemiranat,شمیرانات,tehran,mountaineering,primary,article-extract,docs/live-site/county-articles/شهرستان شمیرانات.md (توچال، کلک‌چال),verified,خط‌الرأس توچال و کلک‌چال.
+IR-2306,varamin,ورامین,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2309,shahriar,شهریار,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2310,eslamshahr,اسلامشهر,tehran,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 13),verified,آریو اسلامشهر — لیگ آزادگان ۱۴۰۵–۱۴۰۶
+IR-2312,robat-karim,رباط‌کریم,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2313,pakdasht,پاکدشت,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2314,firuzkuh,فیروزکوه,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2316,qods,قدس,tehran,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 7),verified,پیکان تهران — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-2317,malard,ملارد,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2318,pishva,پیشوا,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2319,baharestan,بهارستان,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2320,pardis,پردیس,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2321,qarchak,قرچک,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-24-angut,angut,انگوت,ardabil,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-24-aslanduz,aslanduz,اصلاندوز,ardabil,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2401,ardabil-city,اردبیل,ardabil,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 72),verified,شهرداری اردبیل — سقوط به لیگ دسته سوم (۱۴۰۰) و غیرفعال
+IR-2402,bileh-savar,بیله‌سوار,ardabil,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2403,khalkhal,خلخال,ardabil,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2404,meshgin-shahr,مشگین‌شهر,ardabil,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2405,germi,گرمی,ardabil,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2406,parsabad,پارس‌آباد,ardabil,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2407,givi,کوثر,ardabil,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2408,namin,نمین,ardabil,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2409,nir,نیر,ardabil,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2410,sarein,سرعین,ardabil,ski,primary,research,web search: مجموعهٔ ورزشی آلوارس / سبلان,verified,پیست آلوارس در دامنهٔ سبلان؛ از بزرگ‌ترین پیست‌های ایران.
+IR-25-jafarabady,jafarabady,جعفرآباد,qom,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-25-kahak,kahak,کهک,qom,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2501,qom-city,قم,qom,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 8),verified,صباباتری تهران (← صبا قم) — انتقال به قم در ۱۳۸۷؛ بعد منحل
+IR-2601,buin-zahra,بوئین‌زهرا,qazvin,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2602,takestan,تاکستان,qazvin,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2603,qazvin-city,قزوین,qazvin,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 55),verified,شمس‌آذر قزوین — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-2604,abyek,آبیک,qazvin,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2605,alborz-qazvin,البرز,qazvin,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2606,avaj,آوج,qazvin,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2701,bandar-e-gaz,گز,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2702,torkaman,ترکمن,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2703,aliabad,علی‌آباد کتول,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2704,kordkuy,کردکوی,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2705,gorgan,گرگان,golestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 71),verified,اتکا گلستان — پس از سقوط‌های پی‌درپی منحل
+IR-2706,gonbad-e-kavus,گنبد کاووس,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2707,minudasht,مینودشت,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2708,aqqala,آق‌قلا,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2709,kalaleh,کلاله,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2710,azadshahr,آزادشهر,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2711,ramian,رامیان,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2712,maraveh-tappeh,مراوه‌تپه,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2713,gomishan,گمیشان,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2714,galikash,گالیکش,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-28-bam-and-safiabad,bam-and-safiabad,بام و صفی‌آباد,north-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-28-samalqan,samalqan,سملقان,north-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2801,esfarayen,اسفراین,north-khorasan,wrestling-traditional,primary,research,web search: کشتی باچوخه اسفراین (فارس، ۱۴ فروردین),verified,کشتی باچوخه ۱۴ فروردین در گود زینل‌خان اسفراین.
+IR-2802,bojnord,بجنورد,north-khorasan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 93),verified,اترک بجنورد — منحل در ۱۴۰۲؛ امتیاز به ستارگان سرخ آسیا تهران
+IR-2802,bojnord,بجنورد,north-khorasan,wrestling-traditional,secondary,research,web search: باچوخه‌کاران (دنیای اقتصاد),verified,کشتی باچوخه در بجنورد.
+IR-2803,jajarm,جاجرم,north-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2804,shirvan,شیروان,north-khorasan,wrestling-traditional,primary,research,web search: کشتی باچوخه شیروان (ایسنا، نوروز ۱۴۰۱),verified,کشتی باچوخه در گودهای بزرگ شیروان؛ میراث معنوی ثبت ملی.
+IR-2805,faruj,فاروج,north-khorasan,wrestling-traditional,secondary,research,web search: باچوخه‌کاران (گود امام مرشد فاروج),needs-check,کشتی باچوخه در فاروج.
+IR-2806,maneh,مانه,north-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2807,garmeh,گرمه,north-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2808,raz-jargalan,راز و جرگلان,north-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-29-eshqabad,eshqabad,عشق‌آباد,south-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2901,birjand,بیرجند,south-khorasan,futsal,secondary,research,صداوسیما (قرعه‌کشی لیگ دسته اول فوتسال ۱۴۰۵),verified,نود بیرجند؛ نمایندهٔ خراسان جنوبی در لیگ دسته اول فوتسال ۱۴۰۵–۱۴۰۶.
+IR-2902,darmiyan,درمیان,south-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2903,sarbisheh,سربیشه,south-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2904,qayenat,قائنات,south-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2905,nehbandan,نهبندان,south-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2906,sarayan,سرایان,south-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2907,ferdows,فردوس,south-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2908,boshruyeh,بشرویه,south-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2909,zirkuh,زیرکوه,south-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2910,khusf,خوسف,south-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2911,tabas,طبس,south-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-30-chaharbagh,chaharbagh,چهارباغ,alborz,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-3001,karaj,کرج,alborz,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 14),verified,بهمن کرج — منحل در ۱۳۷۹ با فروش به پیکان
+IR-3001,karaj,کرج,alborz,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 15),verified,فرد البرز — لیگ آزادگان ۱۴۰۵–۱۴۰۶
+IR-3001,karaj,کرج,alborz,ski,primary,research,web search: پیست دیزین (شهرستان کرج),verified,پیست دیزین؛ نخستین پیست تأییدشدهٔ فدراسیون جهانی اسکی در ایران.
+IR-3002,savojablogh,ساوجبلاغ,alborz,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-3003,nazarabad,نظرآباد,alborz,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-3004,taleghan,طالقان,alborz,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-3005,eshtehard,اشتهارد,alborz,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-3006,fardis,فردیس,alborz,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
