@@ -1,0 +1,1283 @@
+{
+  "job": "tools/wp-agent/jobs/20261225-04-sports-create-publish-menu.json",
+  "started_utc": "2026-12-24T23:47:08+00:00",
+  "note": "ساخت، انتشار و منولینک ورزش در یک جاب: بازرسی 03 ثابت کرد برگه‌های ورزش (هاب و ۳۱ استان) روی سایت وجود ندارند — تعمیر قالب هرگز اجرا نشده. این جاب برگه‌ها را دقیقاً با همان اسلاگ/عنوان/محتوای sa_sports_repair می‌سازد (تعمیر آینده همان‌ها را به فرزندی می‌گیرد و تکراری نمی‌سازد)، منتشر می‌کند (تأیید صریح مالک: پاسخ «بله» به پرسش انتشار + دستور افزودن لینک فهرست‌ها در گفتگوی ۲۵ دسامبر) و لینک «ورزش» را به منوی اصلی و پابرگ می‌افزاید.",
+  "ok": true,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.55.3",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-12-24T23:47:09+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "draft",
+      "result": {
+        "id": 8286,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8286&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8286&preview=true"
+      }
+    },
+    {
+      "n": 3,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8286,
+        "backup_id": 8287,
+        "status": "publish",
+        "post": {
+          "id": 8286,
+          "type": "page",
+          "status": "publish",
+          "slug": "sports",
+          "title": "ورزش ایران — باشگاه‌ها و ورزشکاران استان‌ها",
+          "content": "[sa_sports]",
+          "excerpt": "",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/sports/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 4,
+      "cmd": "draft",
+      "result": {
+        "id": 8289,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8289&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8289&preview=true"
+      }
+    },
+    {
+      "n": 5,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8289,
+        "backup_id": 8290,
+        "status": "publish",
+        "post": {
+          "id": 8289,
+          "type": "page",
+          "status": "publish",
+          "slug": "markazi",
+          "title": "ورزش مرکزی",
+          "content": "[sa_sports province=\"markazi\"]",
+          "excerpt": "2 باشگاه · 0 فوتبالیست متولد استان · 2 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/markazi/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 6,
+      "cmd": "draft",
+      "result": {
+        "id": 8292,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8292&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8292&preview=true"
+      }
+    },
+    {
+      "n": 7,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8292,
+        "backup_id": 8293,
+        "status": "publish",
+        "post": {
+          "id": 8292,
+          "type": "page",
+          "status": "publish",
+          "slug": "gilan",
+          "title": "ورزش گیلان",
+          "content": "[sa_sports province=\"gilan\"]",
+          "excerpt": "9 باشگاه · 3 فوتبالیست متولد استان · 4 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/gilan/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 8,
+      "cmd": "draft",
+      "result": {
+        "id": 8295,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8295&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8295&preview=true"
+      }
+    },
+    {
+      "n": 9,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8295,
+        "backup_id": 8296,
+        "status": "publish",
+        "post": {
+          "id": 8295,
+          "type": "page",
+          "status": "publish",
+          "slug": "mazandaran",
+          "title": "ورزش مازندران",
+          "content": "[sa_sports province=\"mazandaran\"]",
+          "excerpt": "7 باشگاه · 10 فوتبالیست متولد استان · 14 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/mazandaran/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 10,
+      "cmd": "draft",
+      "result": {
+        "id": 8298,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8298&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8298&preview=true"
+      }
+    },
+    {
+      "n": 11,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8298,
+        "backup_id": 8299,
+        "status": "publish",
+        "post": {
+          "id": 8298,
+          "type": "page",
+          "status": "publish",
+          "slug": "east-azerbaijan",
+          "title": "ورزش آذربایجان شرقی",
+          "content": "[sa_sports province=\"east-azerbaijan\"]",
+          "excerpt": "7 باشگاه · 5 فوتبالیست متولد استان · 6 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/east-azerbaijan/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 12,
+      "cmd": "draft",
+      "result": {
+        "id": 8301,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8301&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8301&preview=true"
+      }
+    },
+    {
+      "n": 13,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8301,
+        "backup_id": 8302,
+        "status": "publish",
+        "post": {
+          "id": 8301,
+          "type": "page",
+          "status": "publish",
+          "slug": "west-azerbaijan",
+          "title": "ورزش آذربایجان غربی",
+          "content": "[sa_sports province=\"west-azerbaijan\"]",
+          "excerpt": "1 باشگاه · 0 فوتبالیست متولد استان · 1 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/west-azerbaijan/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 14,
+      "cmd": "draft",
+      "result": {
+        "id": 8304,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8304&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8304&preview=true"
+      }
+    },
+    {
+      "n": 15,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8304,
+        "backup_id": 8305,
+        "status": "publish",
+        "post": {
+          "id": 8304,
+          "type": "page",
+          "status": "publish",
+          "slug": "kermanshah",
+          "title": "ورزش کرمانشاه",
+          "content": "[sa_sports province=\"kermanshah\"]",
+          "excerpt": "2 باشگاه · 3 فوتبالیست متولد استان · 1 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/kermanshah/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 16,
+      "cmd": "draft",
+      "result": {
+        "id": 8307,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8307&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8307&preview=true"
+      }
+    },
+    {
+      "n": 17,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8307,
+        "backup_id": 8308,
+        "status": "publish",
+        "post": {
+          "id": 8307,
+          "type": "page",
+          "status": "publish",
+          "slug": "khuzestan",
+          "title": "ورزش خوزستان",
+          "content": "[sa_sports province=\"khuzestan\"]",
+          "excerpt": "13 باشگاه · 5 فوتبالیست متولد استان · 9 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/khuzestan/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 18,
+      "cmd": "draft",
+      "result": {
+        "id": 8310,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8310&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8310&preview=true"
+      }
+    },
+    {
+      "n": 19,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8310,
+        "backup_id": 8311,
+        "status": "publish",
+        "post": {
+          "id": 8310,
+          "type": "page",
+          "status": "publish",
+          "slug": "fars",
+          "title": "ورزش فارس",
+          "content": "[sa_sports province=\"fars\"]",
+          "excerpt": "4 باشگاه · 5 فوتبالیست متولد استان · 3 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/fars/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 20,
+      "cmd": "draft",
+      "result": {
+        "id": 8313,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8313&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8313&preview=true"
+      }
+    },
+    {
+      "n": 21,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8313,
+        "backup_id": 8314,
+        "status": "publish",
+        "post": {
+          "id": 8313,
+          "type": "page",
+          "status": "publish",
+          "slug": "kerman",
+          "title": "ورزش کرمان",
+          "content": "[sa_sports province=\"kerman\"]",
+          "excerpt": "5 باشگاه · 4 فوتبالیست متولد استان · 2 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/kerman/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 22,
+      "cmd": "draft",
+      "result": {
+        "id": 8316,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8316&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8316&preview=true"
+      }
+    },
+    {
+      "n": 23,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8316,
+        "backup_id": 8317,
+        "status": "publish",
+        "post": {
+          "id": 8316,
+          "type": "page",
+          "status": "publish",
+          "slug": "razavi-khorasan",
+          "title": "ورزش خراسان رضوی",
+          "content": "[sa_sports province=\"razavi-khorasan\"]",
+          "excerpt": "6 باشگاه · 2 فوتبالیست متولد استان · 4 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/razavi-khorasan/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 24,
+      "cmd": "draft",
+      "result": {
+        "id": 8319,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8319&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8319&preview=true"
+      }
+    },
+    {
+      "n": 25,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8319,
+        "backup_id": 8320,
+        "status": "publish",
+        "post": {
+          "id": 8319,
+          "type": "page",
+          "status": "publish",
+          "slug": "isfahan",
+          "title": "ورزش اصفهان",
+          "content": "[sa_sports province=\"isfahan\"]",
+          "excerpt": "7 باشگاه · 2 فوتبالیست متولد استان · 14 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/isfahan/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 26,
+      "cmd": "draft",
+      "result": {
+        "id": 8322,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8322&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8322&preview=true"
+      }
+    },
+    {
+      "n": 27,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8322,
+        "backup_id": 8323,
+        "status": "publish",
+        "post": {
+          "id": 8322,
+          "type": "page",
+          "status": "publish",
+          "slug": "sistan-baluchestan",
+          "title": "ورزش سیستان و بلوچستان",
+          "content": "[sa_sports province=\"sistan-baluchestan\"]",
+          "excerpt": "1 باشگاه · 0 فوتبالیست متولد استان · 1 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/sistan-baluchestan/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 28,
+      "cmd": "draft",
+      "result": {
+        "id": 8325,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8325&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8325&preview=true"
+      }
+    },
+    {
+      "n": 29,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8325,
+        "backup_id": 8326,
+        "status": "publish",
+        "post": {
+          "id": 8325,
+          "type": "page",
+          "status": "publish",
+          "slug": "kurdistan",
+          "title": "ورزش کردستان",
+          "content": "[sa_sports province=\"kurdistan\"]",
+          "excerpt": "1 باشگاه · 3 فوتبالیست متولد استان · 1 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/kurdistan/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 30,
+      "cmd": "draft",
+      "result": {
+        "id": 8328,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8328&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8328&preview=true"
+      }
+    },
+    {
+      "n": 31,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8328,
+        "backup_id": 8329,
+        "status": "publish",
+        "post": {
+          "id": 8328,
+          "type": "page",
+          "status": "publish",
+          "slug": "hamadan",
+          "title": "ورزش همدان",
+          "content": "[sa_sports province=\"hamadan\"]",
+          "excerpt": "2 باشگاه · 2 فوتبالیست متولد استان · 5 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/hamadan/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 32,
+      "cmd": "draft",
+      "result": {
+        "id": 8331,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8331&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8331&preview=true"
+      }
+    },
+    {
+      "n": 33,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8331,
+        "backup_id": 8332,
+        "status": "publish",
+        "post": {
+          "id": 8331,
+          "type": "page",
+          "status": "publish",
+          "slug": "chaharmahal-bakhtiari",
+          "title": "ورزش چهارمحال و بختیاری",
+          "content": "[sa_sports province=\"chaharmahal-bakhtiari\"]",
+          "excerpt": "1 باشگاه · 0 فوتبالیست متولد استان · 2 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/chaharmahal-bakhtiari/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 34,
+      "cmd": "draft",
+      "result": {
+        "id": 8334,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8334&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8334&preview=true"
+      }
+    },
+    {
+      "n": 35,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8334,
+        "backup_id": 8335,
+        "status": "publish",
+        "post": {
+          "id": 8334,
+          "type": "page",
+          "status": "publish",
+          "slug": "lorestan",
+          "title": "ورزش لرستان",
+          "content": "[sa_sports province=\"lorestan\"]",
+          "excerpt": "4 باشگاه · 6 فوتبالیست متولد استان · 2 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/lorestan/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 36,
+      "cmd": "draft",
+      "result": {
+        "id": 8337,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8337&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8337&preview=true"
+      }
+    },
+    {
+      "n": 37,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8337,
+        "backup_id": 8338,
+        "status": "publish",
+        "post": {
+          "id": 8337,
+          "type": "page",
+          "status": "publish",
+          "slug": "ilam",
+          "title": "ورزش ایلام",
+          "content": "[sa_sports province=\"ilam\"]",
+          "excerpt": "1 باشگاه · 0 فوتبالیست متولد استان · 2 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/ilam/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 38,
+      "cmd": "draft",
+      "result": {
+        "id": 8340,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8340&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8340&preview=true"
+      }
+    },
+    {
+      "n": 39,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8340,
+        "backup_id": 8341,
+        "status": "publish",
+        "post": {
+          "id": 8340,
+          "type": "page",
+          "status": "publish",
+          "slug": "kohgiluyeh-boyer-ahmad",
+          "title": "ورزش کهگیلویه و بویراحمد",
+          "content": "[sa_sports province=\"kohgiluyeh-boyer-ahmad\"]",
+          "excerpt": "2 باشگاه · 1 فوتبالیست متولد استان · 3 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/kohgiluyeh-boyer-ahmad/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 40,
+      "cmd": "draft",
+      "result": {
+        "id": 8343,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8343&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8343&preview=true"
+      }
+    },
+    {
+      "n": 41,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8343,
+        "backup_id": 8344,
+        "status": "publish",
+        "post": {
+          "id": 8343,
+          "type": "page",
+          "status": "publish",
+          "slug": "bushehr",
+          "title": "ورزش بوشهر",
+          "content": "[sa_sports province=\"bushehr\"]",
+          "excerpt": "5 باشگاه · 7 فوتبالیست متولد استان · 2 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/bushehr/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 42,
+      "cmd": "draft",
+      "result": {
+        "id": 8346,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8346&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8346&preview=true"
+      }
+    },
+    {
+      "n": 43,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8346,
+        "backup_id": 8347,
+        "status": "publish",
+        "post": {
+          "id": 8346,
+          "type": "page",
+          "status": "publish",
+          "slug": "zanjan",
+          "title": "ورزش زنجان",
+          "content": "[sa_sports province=\"zanjan\"]",
+          "excerpt": "1 باشگاه · 2 فوتبالیست متولد استان · 2 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/zanjan/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 44,
+      "cmd": "draft",
+      "result": {
+        "id": 8349,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8349&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8349&preview=true"
+      }
+    },
+    {
+      "n": 45,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8349,
+        "backup_id": 8350,
+        "status": "publish",
+        "post": {
+          "id": 8349,
+          "type": "page",
+          "status": "publish",
+          "slug": "semnan",
+          "title": "ورزش سمنان",
+          "content": "[sa_sports province=\"semnan\"]",
+          "excerpt": "2 باشگاه · 0 فوتبالیست متولد استان · 2 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/semnan/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 46,
+      "cmd": "draft",
+      "result": {
+        "id": 8352,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8352&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8352&preview=true"
+      }
+    },
+    {
+      "n": 47,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8352,
+        "backup_id": 8353,
+        "status": "publish",
+        "post": {
+          "id": 8352,
+          "type": "page",
+          "status": "publish",
+          "slug": "yazd",
+          "title": "ورزش یزد",
+          "content": "[sa_sports province=\"yazd\"]",
+          "excerpt": "5 باشگاه · 2 فوتبالیست متولد استان · 2 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/yazd/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 48,
+      "cmd": "draft",
+      "result": {
+        "id": 8355,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8355&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8355&preview=true"
+      }
+    },
+    {
+      "n": 49,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8355,
+        "backup_id": 8356,
+        "status": "publish",
+        "post": {
+          "id": 8355,
+          "type": "page",
+          "status": "publish",
+          "slug": "hormozgan",
+          "title": "ورزش هرمزگان",
+          "content": "[sa_sports province=\"hormozgan\"]",
+          "excerpt": "6 باشگاه · 2 فوتبالیست متولد استان · 0 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/hormozgan/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 50,
+      "cmd": "draft",
+      "result": {
+        "id": 8358,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8358&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8358&preview=true"
+      }
+    },
+    {
+      "n": 51,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8358,
+        "backup_id": 8359,
+        "status": "publish",
+        "post": {
+          "id": 8358,
+          "type": "page",
+          "status": "publish",
+          "slug": "tehran",
+          "title": "ورزش تهران",
+          "content": "[sa_sports province=\"tehran\"]",
+          "excerpt": "19 باشگاه · 13 فوتبالیست متولد استان · 14 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/tehran/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 52,
+      "cmd": "draft",
+      "result": {
+        "id": 8361,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8361&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8361&preview=true"
+      }
+    },
+    {
+      "n": 53,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8361,
+        "backup_id": 8362,
+        "status": "publish",
+        "post": {
+          "id": 8361,
+          "type": "page",
+          "status": "publish",
+          "slug": "ardabil",
+          "title": "ورزش اردبیل",
+          "content": "[sa_sports province=\"ardabil\"]",
+          "excerpt": "2 باشگاه · 1 فوتبالیست متولد استان · 8 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/ardabil/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 54,
+      "cmd": "draft",
+      "result": {
+        "id": 8364,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8364&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8364&preview=true"
+      }
+    },
+    {
+      "n": 55,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8364,
+        "backup_id": 8365,
+        "status": "publish",
+        "post": {
+          "id": 8364,
+          "type": "page",
+          "status": "publish",
+          "slug": "qom",
+          "title": "ورزش قم",
+          "content": "[sa_sports province=\"qom\"]",
+          "excerpt": "1 باشگاه · 1 فوتبالیست متولد استان · 2 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/qom/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 56,
+      "cmd": "draft",
+      "result": {
+        "id": 8367,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8367&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8367&preview=true"
+      }
+    },
+    {
+      "n": 57,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8367,
+        "backup_id": 8368,
+        "status": "publish",
+        "post": {
+          "id": 8367,
+          "type": "page",
+          "status": "publish",
+          "slug": "qazvin",
+          "title": "ورزش قزوین",
+          "content": "[sa_sports province=\"qazvin\"]",
+          "excerpt": "2 باشگاه · 2 فوتبالیست متولد استان · 3 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/qazvin/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 58,
+      "cmd": "draft",
+      "result": {
+        "id": 8370,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8370&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8370&preview=true"
+      }
+    },
+    {
+      "n": 59,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8370,
+        "backup_id": 8371,
+        "status": "publish",
+        "post": {
+          "id": 8370,
+          "type": "page",
+          "status": "publish",
+          "slug": "golestan",
+          "title": "ورزش گلستان",
+          "content": "[sa_sports province=\"golestan\"]",
+          "excerpt": "2 باشگاه · 5 فوتبالیست متولد استان · 2 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/golestan/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 60,
+      "cmd": "draft",
+      "result": {
+        "id": 8373,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8373&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8373&preview=true"
+      }
+    },
+    {
+      "n": 61,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8373,
+        "backup_id": 8374,
+        "status": "publish",
+        "post": {
+          "id": 8373,
+          "type": "page",
+          "status": "publish",
+          "slug": "north-khorasan",
+          "title": "ورزش خراسان شمالی",
+          "content": "[sa_sports province=\"north-khorasan\"]",
+          "excerpt": "3 باشگاه · 1 فوتبالیست متولد استان · 1 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/north-khorasan/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 62,
+      "cmd": "draft",
+      "result": {
+        "id": 8376,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8376&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8376&preview=true"
+      }
+    },
+    {
+      "n": 63,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8376,
+        "backup_id": 8377,
+        "status": "publish",
+        "post": {
+          "id": 8376,
+          "type": "page",
+          "status": "publish",
+          "slug": "south-khorasan",
+          "title": "ورزش خراسان جنوبی",
+          "content": "[sa_sports province=\"south-khorasan\"]",
+          "excerpt": "0 باشگاه · 1 فوتبالیست متولد استان · 1 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/south-khorasan/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 64,
+      "cmd": "draft",
+      "result": {
+        "id": 8379,
+        "status": "draft",
+        "edit_link": "https://sarzaminaryan.ir/wp-admin/post.php?post=8379&action=edit",
+        "preview": "https://sarzaminaryan.ir/?p=8379&preview=true"
+      }
+    },
+    {
+      "n": 65,
+      "cmd": "publish-draft",
+      "result": {
+        "id": 8379,
+        "backup_id": 8380,
+        "status": "publish",
+        "post": {
+          "id": 8379,
+          "type": "page",
+          "status": "publish",
+          "slug": "alborz",
+          "title": "ورزش البرز",
+          "content": "[sa_sports province=\"alborz\"]",
+          "excerpt": "3 باشگاه · 1 فوتبالیست متولد استان · 0 ورزشکار جهانی",
+          "parent": 0,
+          "menu_order": 0,
+          "author": 3,
+          "date_gmt": "0000-00-00 00:00:00",
+          "modified_gmt": "0000-00-00 00:00:00",
+          "featured_media": 0,
+          "link": "https://sarzaminaryan.ir/alborz/",
+          "meta": [],
+          "terms": []
+        }
+      }
+    },
+    {
+      "n": 66,
+      "cmd": "content-probe",
+      "result": {
+        "ok": true,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/sports/",
+            "status": 200,
+            "bytes": 81377,
+            "markers": {
+              "ورزش ایران": true
+            },
+            "missing": []
+          }
+        ]
+      }
+    },
+    {
+      "n": 67,
+      "cmd": "nav-menu",
+      "result": {
+        "ok": true,
+        "menu": "منوی اصلی",
+        "menu_id": 60,
+        "item_id": 8382,
+        "status": "added",
+        "url": "https://sarzaminaryan.ir/sports/",
+        "position": 8,
+        "title_shape": "raw-title"
+      }
+    },
+    {
+      "n": 68,
+      "cmd": "nav-menu",
+      "result": {
+        "ok": true,
+        "menu": "منوی پابرگ",
+        "menu_id": 61,
+        "item_id": 8383,
+        "status": "added",
+        "url": "https://sarzaminaryan.ir/sports/",
+        "position": 4,
+        "title_shape": "raw-title"
+      }
+    },
+    {
+      "n": 69,
+      "cmd": "content-probe",
+      "result": {
+        "ok": false,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/",
+            "status": 200,
+            "bytes": 169367,
+            "markers": {
+              "sarzaminaryan.ir/sports/": false
+            },
+            "missing": [
+              "sarzaminaryan.ir/sports/"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "finished_utc": "2026-12-24T23:48:59+00:00"
+}
