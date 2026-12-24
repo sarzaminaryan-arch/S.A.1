@@ -1,0 +1,69 @@
+{
+  "job": "tools/wp-agent/jobs/20261225-03-sports-recon.json",
+  "started_utc": "2026-12-24T23:33:41+00:00",
+  "note": "بازرسی فقط‌خواندنی: چرا publish-draft نتوانست برگهٔ sports را پیدا کند؟ فهرست برگه‌های با اسلاگ sports/markazi و جست‌وجوی «ورزش» و sports. قفل جاب 20261225-02 پاک می‌شود (بازبینی دستی: خطا در مرحلهٔ GET رخ داد و هیچ نوشتنی انجام نشد — هیچ backup_id در نتیجه نیست).",
+  "ok": true,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.55.3",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-12-24T23:33:43+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "list",
+      "result": {
+        "total": 0,
+        "pages": 0,
+        "items": []
+      }
+    },
+    {
+      "n": 3,
+      "cmd": "list",
+      "result": {
+        "total": 0,
+        "pages": 0,
+        "items": []
+      }
+    },
+    {
+      "n": 4,
+      "cmd": "list",
+      "result": {
+        "total": 0,
+        "pages": 0,
+        "items": []
+      }
+    },
+    {
+      "n": 5,
+      "cmd": "list",
+      "result": {
+        "total": 0,
+        "pages": 0,
+        "items": []
+      }
+    }
+  ],
+  "finished_utc": "2026-12-24T23:33:47+00:00"
+}
