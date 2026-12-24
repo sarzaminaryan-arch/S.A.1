@@ -396,3 +396,76 @@ with tempfile.TemporaryDirectory() as d:
     assert gm_out["done"] == 67 and len(gmc.calls) == 2, (gm_out, gmc.calls)
 
 print("OK: wp_agent job safety (not_before, health rule, auto-rollback)")
+
+# ---------------------------------------------------------------------------
+# nav-menu (2026-12-25): step mapping, draft refusal, idempotency, append.
+class _NavClient:
+    base = "https://sarzaminaryan.ir/wp-json/sa-agent/v1"
+
+    def __init__(self, pages=1, menus=None, items=None, post_error=False):
+        self.calls = []
+        self._pages = pages
+        self._menus = menus if menus is not None else [
+            {"id": 7, "name": "منوی اصلی", "locations": ["primary"]},
+            {"id": 9, "name": "منوی پابرگ", "locations": ["footer"]},
+        ]
+        self._items = list(items or [])
+        self._post_error = post_error
+
+    def _wp(self, method, path, params=None, body=None):
+        self.calls.append((method, path))
+        if path == "/pages":
+            return [{"id": 80}] if self._pages else []
+        if path == "/menus":
+            return self._menus
+        if path == "/menu-items" and method == "GET":
+            return self._items
+        if path == "/menu-items" and method == "POST":
+            if self._post_error:  # only the first POST fails (raw-title shape), then the fallback must succeed
+                self._post_error = False
+                raise wa.AgentError("HTTP 400 on POST /menu-items: rest_invalid_param")
+            self._items.append(body)
+            return {"id": 555, **body}
+        raise AssertionError(path)
+
+    def call_wp(self, method, path, params=None, body=None):
+        return self._wp(method, path, params, body)
+
+    def call(self, *args, **kwargs):
+        raise AssertionError("nav-menu must not use the bridge namespace")
+
+wa.save_local_backup = lambda name, data: wa.REPO_ROOT / "backup" / "test"
+
+# step mapping keeps Persian values intact
+argv = wa.step_to_argv({"cmd": "nav-menu", "location": "footer", "title": "ورزش",
+                        "path": "/sports/", "verify_page_slug": "sports"})
+assert argv == ["nav-menu", "--location", "footer", "--title", "ورزش", "--path",
+                "/sports/", "--verify-page-slug", "sports"], argv
+
+# refuses to link a draft
+_nav = _NavClient(pages=0)
+try:
+    wa.run(wa.build_parser().parse_args(argv), _nav)
+    raise AssertionError("draft must be refused")
+except wa.AgentError as err:
+    assert "not published" in str(err), err
+assert ("GET", "/pages") in _nav.calls and ("POST", "/menu-items") not in _nav.calls
+
+# appends after the last existing item, then is idempotent on rerun
+_nav = _NavClient(items=[{"url": "https://sarzaminaryan.ir/about/", "menu_order": 3}])
+out = wa.run(wa.build_parser().parse_args(argv), _nav)
+assert out["status"] == "added" and out["menu_id"] == 9 and out["position"] == 4, out
+assert _nav._items[-1]["url"] == "https://sarzaminaryan.ir/sports/", _nav._items
+out2 = wa.run(wa.build_parser().parse_args(argv), _nav)
+assert out2["status"] == "already-present", out2
+
+# falls back from raw-title object to plain string when core rejects the shape
+_nav = _NavClient(post_error=True)
+try:
+    out3 = wa.run(wa.build_parser().parse_args(argv), _nav)
+    assert out3["title_shape"] == "plain-title", out3
+except wa.AgentError:
+    raise AssertionError("400 fallback should have retried with a plain title")
+
+print("OK: nav-menu (draft refusal, idempotency, title fallback)")
+

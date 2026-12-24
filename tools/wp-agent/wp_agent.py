@@ -115,7 +115,17 @@ class Client:
         }
 
     def call(self, method: str, path: str, params: dict | None = None, body: dict | None = None, timeout: int = 90):
-        url = self.base + path
+        return self._request(method, self.base + path, path, params, body, timeout)
+
+    def call_wp(self, method: str, path: str, params: dict | None = None, body: dict | None = None, timeout: int = 90):
+        """Core REST namespace (/wp-json/wp/v2) with the same credentials.
+
+        The bridge serves /sa-agent/v1; nav menus live in core /wp/v2 (WP 5.9+).
+        Same auth headers; errors are reported with the same shape as call().
+        """
+        return self._request(method, self.base.split("/wp-json/")[0] + "/wp-json/wp/v2" + path, path, params, body, timeout)
+
+    def _request(self, method: str, url: str, label: str, params: dict | None, body: dict | None, timeout: int):
         if params:
             url += "?" + urllib.parse.urlencode({k: v for k, v in params.items() if v not in (None, "")})
         data = None
@@ -129,10 +139,10 @@ class Client:
                 return json.loads(resp.read().decode("utf-8") or "null")
         except urllib.error.HTTPError as err:
             text = err.read().decode("utf-8", "replace").replace(self.secret, "***")
-            raise AgentError(f"HTTP {err.code} on {method} {path}: {text[:800]}")
+            raise AgentError(f"HTTP {err.code} on {method} {label}: {text[:800]}")
         except (urllib.error.URLError, TimeoutError, OSError) as err:
             reason = getattr(err, "reason", err)
-            raise AgentError(f"network error on {method} {path}: {reason}")
+            raise AgentError(f"network error on {method} {label}: {reason}")
 
 
 def save_local_backup(name: str, data) -> Path:
@@ -771,6 +781,13 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("content-probe", help="read-only rendered-HTML check: status, bytes, required markers present in the body")
     p.add_argument("--url", action="append", default=[], help="path or full URL on the site")
     p.add_argument("--marker", action="append", default=[], help="substring that must appear in the rendered HTML body")
+    p = sub.add_parser("nav-menu", help="append one custom link to a nav menu (idempotent; core /wp/v2/menu-items, WP 5.9+)")
+    p.add_argument("--location", required=True, choices=("primary", "footer", "secondary"),
+                   help="nav menu location registered by the theme (primary = hamburger on mobile)")
+    p.add_argument("--title", required=True, help="menu item label (Persian)")
+    p.add_argument("--path", required=True, help="site path of the link target, e.g. /sports/")
+    p.add_argument("--verify-page-slug", default="", help="refuse unless this page slug is published (never link a draft)")
+    p.add_argument("--menu-name", default="", help="match a menu by its exact name instead of the location assignment")
     p = sub.add_parser("seo-scan", help="read-only public crawl of published URLs (no credentials)")
     p.add_argument("--types", default="post,page,province,city,attraction")
     p.add_argument("--extra", action="append", default=[], help="extra public URL (robots.txt, sitemap, ...)")
@@ -1148,6 +1165,61 @@ def run_featured_photo_set(a: argparse.Namespace, c: "Client") -> dict:
     return {"id": a.id, "slug": a.slug, "attachment_id": attachment_id,
             "backup_id": int(result["backup_id"]), "modified_gmt": after.get("modified_gmt"),
             "url": matches[0].get("url", "")}
+
+
+def cmd_nav_menu(a: argparse.Namespace, c: "Client"):
+    """Append one custom link to a nav menu via core /wp/v2/menu-items.
+
+    Owner order 2026-12-25 («لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»):
+    never links a draft (--verify-page-slug), never duplicates an existing
+    URL, and snapshots the current items runner-side before any change —
+    menus are not posts, so the bridge's post-backup system does not cover them.
+    """
+    site = c.base.split("/wp-json/")[0]
+    path = "/" + a.path.strip("/") + "/"
+    want = site + path
+    if a.verify_page_slug:
+        pub = c.call_wp("GET", "/pages", params={"slug": a.verify_page_slug, "status": "publish", "per_page": 1})
+        if not pub:
+            raise AgentError(f"page '{a.verify_page_slug}' is not published; refusing to add a menu link to a draft")
+    menus = c.call_wp("GET", "/menus", params={"per_page": 100})
+    target = None
+    for m in menus:
+        if a.menu_name:
+            if m.get("name") == a.menu_name:
+                target = m
+                break
+        elif a.location in (m.get("locations") or []):
+            target = m
+            break
+    if not target:
+        raise AgentError(f"no nav menu found for location '{a.location}'; found: "
+                         + json.dumps([(m.get("name"), m.get("locations")) for m in menus], ensure_ascii=False))
+    items = c.call_wp("GET", "/menu-items", params={"menus": int(target["id"]), "per_page": 100})
+    if any(str(it.get("url") or "").rstrip("/") == want.rstrip("/") for it in items):
+        return {"ok": True, "menu": target.get("name"), "menu_id": int(target["id"]),
+                "status": "already-present", "url": want}
+    save_local_backup(f"nav-menu-{a.location}-pre", {"menu": target, "items": items})
+    position = max([int(it.get("menu_order") or 0) for it in items] or [0]) + 1
+    base_body = {"url": want, "menus": int(target["id"]), "menu_order": position, "status": "publish"}
+    created = None
+    for shape in ("raw-title", "plain-title"):
+        body = dict(base_body)
+        body["title"] = {"raw": a.title} if shape == "raw-title" else a.title
+        try:
+            created = c.call_wp("POST", "/menu-items", body=body)
+            used = shape
+            break
+        except AgentError as err:
+            if "HTTP 400" in str(err) or "HTTP 403" in str(err):
+                last = err
+                continue
+            raise
+    if created is None:
+        raise last
+    return {"ok": True, "menu": target.get("name"), "menu_id": int(target["id"]),
+            "item_id": created.get("id"), "status": "added", "url": want,
+            "position": position, "title_shape": used}
 
 
 def run(a: argparse.Namespace, c: "Client"):
@@ -1572,6 +1644,8 @@ def run(a: argparse.Namespace, c: "Client"):
             "action": action,
             "limit": max(1, min(200, int(a.limit or 200))),
         })
+    elif a.cmd == "nav-menu":
+        return cmd_nav_menu(a, c)
     raise AgentError(f"unknown command {a.cmd}")
 
 
