@@ -72,18 +72,9 @@ $sa_year       = function_exists( 'sa_jalali_year' ) ? sa_jalali_year() : '۱۴�
 			<div class="md:col-span-4 space-y-2.5">
 				<h2 class="text-xs font-bold text-ink uppercase tracking-wider">کاوش در دانشنامه</h2>
 				<ul class="grid grid-cols-2 gap-1 text-xs sm:text-sm text-slate-700 font-bold">
-					<?php foreach ( $sa_explore as $sa_link ) : ?>
-						<li>
-							<a href="<?php echo esc_url( $sa_link['url'] ); ?>" class="hover:text-petrol transition-colors"><?php echo esc_html( $sa_link['label'] ); ?></a>
-							<?php if ( ! empty( $sa_link['children'] ) ) : ?>
-								<ul class="mt-1 space-y-1 font-semibold text-[11px] sm:text-xs">
-									<?php foreach ( (array) $sa_link['children'] as $sa_child_link ) : ?>
-										<li><a href="<?php echo esc_url( $sa_child_link['url'] ); ?>" class="hover:text-petrol transition-colors"><?php echo esc_html( $sa_child_link['label'] ); ?></a></li>
-									<?php endforeach; ?>
-								</ul>
-							<?php endif; ?>
-						</li>
-					<?php endforeach; ?>
+				<?php foreach ( $sa_explore as $sa_link ) : ?>
+					<li><a href="<?php echo esc_url( $sa_link['url'] ); ?>" class="hover:text-petrol transition-colors"><?php echo esc_html( $sa_link['label'] ); ?></a></li>
+				<?php endforeach; ?>
 				</ul>
 			</div>
 

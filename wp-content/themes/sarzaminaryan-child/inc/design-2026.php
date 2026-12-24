@@ -495,14 +495,13 @@ function sa_2026_footer_explore() {
 	}
 
 	// v2.50.3 (owner): the rankings page in the footer column too.
-	// v2.54.0: with all nine hub sections nested under it (full titles —
-	// the short labels are menu-only).
+	// v2.54.1 (owner): plain link again — the nine sections stay in the
+	// header accordions only; nested footer children looked untidy.
 	$rankings = sa_2026_rankings_item( 'رتبه‌بندی شهرستان‌ها و استان‌ها' );
 	if ( $rankings ) {
 		$links[] = array(
-			'label'    => $rankings['label'],
-			'url'      => $rankings['url'],
-			'children' => sa_rankings_nav_children( false ),
+			'label' => $rankings['label'],
+			'url'   => $rankings['url'],
 		);
 	}
 

@@ -29,18 +29,12 @@ $sa_logo  = function_exists( 'sa_brand_logo' ) ? sa_brand_logo( 'light', 480 ) :
 
 		<nav class="sa-fp-footer__nav" aria-label="<?php esc_attr_e( 'پیوندهای پابرگ', 'sarzaminaryan-child' ); ?>">
 			<?php
-			// v2.54.0 (owner): the complete category set on every footer —
-			// the theme's explore list, with the nine rankings sections
-			// nested under the rankings chip.
+			// v2.54.1 (owner): flat category chips only — no nested
+			// rankings subcategories in the footer.
 			$sa_links = function_exists( 'sa_2026_footer_explore' ) ? sa_2026_footer_explore() : array();
 			echo '<ul class="sa-fp-chips">';
 			foreach ( $sa_links as $sa_link ) {
 				printf( '<li><a href="%s">%s</a></li>', esc_url( $sa_link['url'] ), esc_html( $sa_link['label'] ) );
-				if ( ! empty( $sa_link['children'] ) ) {
-					foreach ( (array) $sa_link['children'] as $sa_child_link ) {
-						printf( '<li><a href="%s">%s</a></li>', esc_url( $sa_child_link['url'] ), esc_html( $sa_child_link['label'] ) );
-					}
-				}
 			}
 			echo '</ul>';
 			?>
