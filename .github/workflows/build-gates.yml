@@ -188,6 +188,9 @@ jobs:
       - name: 'هاب رتبه‌بندی (2.53.0: هر بخش یک برگهٔ فرزند، لینک متقابل، ناوبری پنجم)'
         run: php wp-content/themes/sarzaminaryan-child/tests/test-rankings-hub.php
 
+      - name: 'منو و فوتر مالک (2.54.0: ترتیب موبایل، آکاردئون رتبه‌بندی، سرمه‌ای ثابت)'
+        run: php wp-content/themes/sarzaminaryan-child/tests/test-nav-accordion.php
+
       - name: 'دسته‌های مقاله (رتبه‌بندی، ورزش و فوتبال): model sync, seeding, empty = noindex, wiring'
         run: |
           python3 data-model/schema/build_topics.py --check

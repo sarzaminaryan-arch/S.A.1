@@ -16,6 +16,7 @@
 
 	document.addEventListener('DOMContentLoaded', function () {
 		initNav();
+		initAccordions();
 		initHeaderSearch();
 		initExperienceModal();
 		initHomeSearch();
@@ -112,6 +113,59 @@
 		window.addEventListener('resize', function () {
 			if (window.innerWidth >= 1024 && toggle.getAttribute('aria-expanded') === 'true') {
 				setOpen(false);
+			}
+		});
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Nav accordions (v2.54.0 — rankings only)                            */
+	/* Closed by default; a tap/click opens the panel. Single-open:        */
+	/* opening one accordion closes the others.                            */
+	/* ------------------------------------------------------------------ */
+	function initAccordions() {
+		var buttons = $$('[data-sa-accordion]');
+		if (!buttons.length) {
+			return;
+		}
+
+		function setAccordion(button, open) {
+			var panelId = button.getAttribute('aria-controls');
+			var panel = panelId ? document.getElementById(panelId) : null;
+			if (!panel) {
+				return;
+			}
+			button.setAttribute('aria-expanded', open ? 'true' : 'false');
+			panel.hidden = !open;
+			button.classList.toggle('is-open', open);
+		}
+
+		buttons.forEach(function (button) {
+			button.addEventListener('click', function () {
+				var willOpen = button.getAttribute('aria-expanded') !== 'true';
+				buttons.forEach(function (other) {
+					if (other !== button) {
+						setAccordion(other, false);
+					}
+				});
+				setAccordion(button, willOpen);
+			});
+
+			var panelId = button.getAttribute('aria-controls');
+			var panel = panelId ? document.getElementById(panelId) : null;
+			if (panel) {
+				$$('a[href]', panel).forEach(function (link) {
+					link.addEventListener('click', function () {
+						setAccordion(button, false);
+					});
+				});
+			}
+		});
+
+		document.addEventListener('keydown', function (event) {
+			if (event.key === 'Escape') {
+				buttons.forEach(function (button) {
+					setAccordion(button, false);
+				});
 			}
 		});
 	}

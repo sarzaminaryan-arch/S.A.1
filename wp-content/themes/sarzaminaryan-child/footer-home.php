@@ -15,7 +15,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 $sa_brand = function_exists( 'sa_brand_name' ) ? sa_brand_name() : get_bloginfo( 'name' );
 /* فوتر آبی تیره (درخواست مالک ۲۰۲۶-۱۲-۱۹): لاک‌آپ سفید روی سطح تیره. */
 $sa_logo  = function_exists( 'sa_brand_logo' ) ? sa_brand_logo( 'light', 480 ) : array( 'url' => '', 'width' => 480, 'height' => 200 );
-$sa_loc   = has_nav_menu( 'footer' ) ? 'footer' : ( has_nav_menu( 'primary' ) ? 'primary' : '' );
 ?>
 <footer class="sa-fp-footer">
 	<div class="sa-fp-footer__in">
@@ -30,24 +29,20 @@ $sa_loc   = has_nav_menu( 'footer' ) ? 'footer' : ( has_nav_menu( 'primary' ) ? 
 
 		<nav class="sa-fp-footer__nav" aria-label="<?php esc_attr_e( 'پیوندهای پابرگ', 'sarzaminaryan-child' ); ?>">
 			<?php
-			if ( $sa_loc ) {
-				wp_nav_menu(
-					array(
-						'theme_location' => $sa_loc,
-						'container'      => false,
-						'menu_class'     => 'sa-fp-chips',
-						'depth'          => 1,
-						'fallback_cb'    => false,
-					)
-				);
-			} else {
-				$sa_links = function_exists( 'sa_2026_footer_explore' ) ? sa_2026_footer_explore() : array();
-				echo '<ul class="sa-fp-chips">';
-				foreach ( $sa_links as $sa_link ) {
-					printf( '<li><a href="%s">%s</a></li>', esc_url( $sa_link['url'] ), esc_html( $sa_link['label'] ) );
+			// v2.54.0 (owner): the complete category set on every footer —
+			// the theme's explore list, with the nine rankings sections
+			// nested under the rankings chip.
+			$sa_links = function_exists( 'sa_2026_footer_explore' ) ? sa_2026_footer_explore() : array();
+			echo '<ul class="sa-fp-chips">';
+			foreach ( $sa_links as $sa_link ) {
+				printf( '<li><a href="%s">%s</a></li>', esc_url( $sa_link['url'] ), esc_html( $sa_link['label'] ) );
+				if ( ! empty( $sa_link['children'] ) ) {
+					foreach ( (array) $sa_link['children'] as $sa_child_link ) {
+						printf( '<li><a href="%s">%s</a></li>', esc_url( $sa_child_link['url'] ), esc_html( $sa_child_link['label'] ) );
+					}
 				}
-				echo '</ul>';
 			}
+			echo '</ul>';
 			?>
 		</nav>
 
