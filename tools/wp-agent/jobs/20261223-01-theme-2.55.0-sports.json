@@ -1,0 +1,10 @@
+{
+  "note": "نصب قالب 2.55.0 — هاب ورزش ۳۱ استان (دستور مالک: ورود به سایت در افزایش ورژن). پشتیبان کامل پیش از نصب، probe سلامت و بازگشت به 2.53.0 (آخرین نسخهٔ نصب‌شدهٔ زنده) در صورت خرابی. پس از نصب، برگه‌های پیش‌نویس هاب و استان‌ها با sa_sports_repair ساخته می‌شوند و با جاب 20261223-02-sports-publish.json منتشر می‌گردند.",
+  "steps": [
+    {"cmd": "theme-update", "expected_version": "2.55.0", "wait_for_release": 300,
+     "owner_approved_theme_update": true, "backup_first": true, "backup_wait": 1500,
+     "probe": ["/", "/sports/", "/rankings/"], "rollback_to": "2.53.0"},
+    {"cmd": "ping", "require_theme": "2.55.0"},
+    {"cmd": "probe", "url": ["/", "/sports/", "/rankings/"]}
+  ]
+}

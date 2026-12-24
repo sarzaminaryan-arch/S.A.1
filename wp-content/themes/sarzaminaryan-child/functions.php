@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.54.1' );
+define( 'SA_CHILD_VERSION', '2.55.0' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
 define( 'SA_MODEL_VERSION', '1.5' );
@@ -406,3 +406,9 @@ add_filter( 'body_class', 'sa_child_profile_body_class', 20 );
  * include list that tools/gp-release/theme.patch patches.
  */
 require_once SA_CHILD_DIR . 'inc/rankings-hub.php';
+
+/**
+ * Sports hub (v2.55.0): one dedicated child page per province — loaded last,
+ * same rule as rankings-hub.
+ */
+require_once SA_CHILD_DIR . 'inc/sports-hub.php';

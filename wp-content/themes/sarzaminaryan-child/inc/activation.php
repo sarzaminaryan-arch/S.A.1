@@ -56,6 +56,7 @@ function sa_maybe_upgrade() {
 		sa_dashboard_repair();
 		sa_tarin_ha_repair();
 		sa_rankings_repair();
+		sa_sports_repair();
 		sa_gate_policy_migrate();
 		sa_seo_cleanup_v240();
 		sa_topics_remove_unused(); // v2.51.1: دستهٔ بدون مقاله ساخته یا نگه داشته نمی‌شود.
@@ -340,6 +341,73 @@ function sa_rankings_repair() {
 					'post_status'  => 'draft',
 					'post_excerpt' => $section['desc'],
 					'post_content' => '[sa_rankings_section slug="' . $section['slug'] . '"]',
+				)
+			);
+		}
+	}
+}
+
+/**
+ * Sports hub (v2.55.0): draft hub page + one draft child page per province.
+ *
+ * Publishing stays the owner's call — the wp-agent job
+ * `20261223-02-sports-publish.json` publishes them with
+ * `owner_approved_publish`. Existing pages are never renamed, moved or
+ * re-published here.
+ */
+function sa_sports_repair() {
+	$ids  = (array) get_option( 'sa_default_pages', array() );
+	$page = get_page_by_path( 'sports' );
+	$id   = 0;
+
+	if ( $page && 'page' === $page->post_type ) {
+		$id = (int) $page->ID;
+	} elseif ( ! empty( $ids['sports'] ) ) {
+		$known = get_post( (int) $ids['sports'] );
+		if ( $known && 'page' === $known->post_type ) {
+			$id = (int) $known->ID;
+		}
+	}
+
+	if ( ! $id ) {
+		$new = wp_insert_post(
+			array(
+				'post_type'    => 'page',
+				'post_title'   => 'ورزش ایران — باشگاه‌ها و ورزشکاران استان‌ها',
+				'post_name'    => 'sports',
+				'post_status'  => 'draft',
+				'post_content' => '[sa_sports]',
+			)
+		);
+		if ( $new && ! is_wp_error( $new ) ) {
+			$id = (int) $new;
+		}
+	}
+
+	if ( ! $id ) {
+		return;
+	}
+
+	$ids['sports'] = $id;
+	update_option( 'sa_default_pages', $ids, false );
+
+	if ( function_exists( 'sa_sports_provinces' ) ) {
+		$order = 0;
+		foreach ( sa_sports_provinces() as $province ) {
+			$order++;
+			if ( get_page_by_path( 'sports/' . $province['slug'] ) ) {
+				continue;
+			}
+			wp_insert_post(
+				array(
+					'post_type'    => 'page',
+					'post_title'   => 'ورزش ' . $province['name'],
+					'post_name'    => $province['slug'],
+					'post_parent'  => $id,
+					'menu_order'   => $order,
+					'post_status'  => 'draft',
+					'post_excerpt' => $province['clubs'] . ' باشگاه · ' . $province['born'] . ' فوتبالیست متولد استان · ' . $province['athletes'] . ' ورزشکار جهانی',
+					'post_content' => '[sa_sports province="' . $province['slug'] . '"]',
 				)
 			);
 		}

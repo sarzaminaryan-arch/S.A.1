@@ -170,6 +170,10 @@ jobs:
         shell: bash
         run: php "$THEME_DIR/tests/test-rankings.php"
 
+      - name: 'Run sports hub tests (هاب ورزش ۳۱ استان، شورت‌کد و بازتوصال خودکار)'
+        shell: bash
+        run: php "$THEME_DIR/tests/test-sports-hub.php"
+
       - name: 'Run Persian spelling filter tests (ماه میلادی، نیم‌فاصله، حروف عربی)'
         shell: bash
         run: python3 tools/wp-agent/test_fa_lint.py

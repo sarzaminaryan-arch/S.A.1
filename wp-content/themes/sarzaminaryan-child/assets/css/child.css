@@ -11937,3 +11937,51 @@ body .sa-guide #sa-toc.sa-toc .sa-toc__num {
 	color: rgb(var(--sa-brand));
 	font-weight: 800;
 }
+
+/* ── هاب ورزش (v2.55.0): کارت‌های باشگاه، فوتبالیست متولد و ورزشکار جهانی ── */
+.sa-sports-hub__grid,
+.sa-sports-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+	gap: 1rem;
+	margin-block: 1rem;
+}
+
+.sa-sports-hub__card,
+.sa-sports-club,
+.sa-sports-person {
+	border: 1px solid rgb(var(--sa-border));
+	border-radius: 1rem;
+	padding: 1rem 1.25rem;
+	background: rgb(var(--sa-surface));
+}
+
+.sa-sports-hub__card h3,
+.sa-sports-club__name,
+.sa-sports-person__name {
+	margin-top: 0;
+}
+
+.sa-sports-club__meta,
+.sa-sports-person__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1rem;
+	margin-block: 0.25rem 0.75rem;
+	color: rgb(var(--sa-muted));
+	font-size: 0.875rem;
+}
+
+.sa-sports-league {
+	font-weight: 800;
+	color: rgb(var(--sa-brand));
+}
+
+.sa-sports-club__status,
+.sa-sports-club__players {
+	font-size: 0.9375rem;
+}
+
+.sa-sports-province > h3 {
+	margin-top: 1.75rem;
+}
