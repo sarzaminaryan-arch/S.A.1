@@ -64,7 +64,10 @@ function esc_url( $url ) {
 function home_url( $path = '' ) {
 	return 'https://sarzaminaryan.ir' . $path;
 }
-function get_page_by_path( $path ) {
+if ( ! defined( 'OBJECT' ) ) {
+	define( 'OBJECT', 'OBJECT' );
+}
+function get_page_by_path( $path, $output = OBJECT, $post_type = 'page' ) {
 	return isset( $GLOBALS['sa_sports_pages'][ $path ] ) ? $GLOBALS['sa_sports_pages'][ $path ] : null;
 }
 function get_post( $id ) {
@@ -177,6 +180,23 @@ $GLOBALS['sa_sports_posts'][43] = (object) array(
 $GLOBALS['sa_sports_current_id'] = 43;
 $out = $filter ? $filter( 'ساده' ) : '';
 sa_sports_check( 'ساده' === $out, 'unrelated pages are left untouched' );
+
+/* 6. County honors box (v2.55.3) — «افتخارات ورزشی» on county pages ------- */
+$counties = sa_sports_counties();
+sa_sports_check( 108 === count( $counties ), 'county honors map covers the 108 verified counties' );
+sa_sports_check( isset( $counties['tehran-city'] ) && ! empty( $counties['tehran-city']['clubs'] ), 'tehran-city honors present' );
+$honors = sa_sports_county_honors_html( array( 'no-such', 'tehran-city' ) );
+sa_sports_check( false !== strpos( $honors, 'افتخارات ورزشی' ), 'honors box renders for a verified county' );
+sa_sports_check( '' === sa_sports_county_honors_html( array( 'nowhere' ) ), 'honors box is empty without verified rows' );
+sa_sports_check( '' === sa_sports_county_url( 'no-such-county' ), 'county URLs never guess a 404' );
+$GLOBALS['sa_sports_pages']['isfahan-city'] = (object) array( 'post_name' => 'isfahan-city', 'post_status' => 'publish' );
+sa_sports_check( 'https://sarzaminaryan.ir/isfahan-city/' === sa_sports_county_url( 'isfahan' ), 'published county page resolves to its URL' );
+unset( $GLOBALS['sa_sports_pages']['isfahan-city'] );
+$GLOBALS['sa_sports_pages']['sports/tehran'] = (object) array( 'post_name' => 'sports', 'post_status' => 'draft' );
+sa_sports_check( false === strpos( sa_sports_county_honors_html( array( 'tehran-city' ) ), 'بخش کامل ورزش' ), 'honors box omits the sports link while the section is a draft' );
+$GLOBALS['sa_sports_pages']['sports/tehran'] = (object) array( 'post_name' => 'sports', 'post_status' => 'publish' );
+sa_sports_check( false !== strpos( sa_sports_county_honors_html( array( 'tehran-city' ) ), 'بخش کامل ورزش' ), 'honors box links the sports section once published' );
+unset( $GLOBALS['sa_sports_pages']['sports/tehran'] );
 
 if ( $failed ) {
 	echo "{$failed} check(s) failed\n";

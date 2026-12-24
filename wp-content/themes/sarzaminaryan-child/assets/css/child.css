@@ -11985,3 +11985,25 @@ body .sa-guide #sa-toc.sa-toc .sa-toc__num {
 .sa-sports-province > h3 {
 	margin-top: 1.75rem;
 }
+
+/* ── باکس «افتخارات ورزشی» شهرستان‌ها (v2.55.3) ── */
+.sa-sports-honors {
+	border: 1px solid rgb(var(--sa-border));
+	border-radius: 1.25rem;
+	background: rgb(var(--sa-surface));
+	padding: 1.5rem;
+	margin-block: 2rem;
+}
+
+.sa-sports-honors__title {
+	margin-top: 0;
+}
+
+.sa-sports-honors__more {
+	margin-block: 0;
+	font-weight: 800;
+}
+
+.sa-sports-county-link {
+	color: rgb(var(--sa-brand));
+}

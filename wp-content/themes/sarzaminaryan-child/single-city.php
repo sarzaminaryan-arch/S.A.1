@@ -469,6 +469,20 @@ while ( have_posts() ) :
 			</section>
 		<?php endif; ?>
 
+		<?php
+		// باکس «افتخارات ورزشی» (v2.55.3): فقط ردیف‌های تأییدشده؛ لینک بخش ورزش فقط وقتی منتشر شده باشد.
+		if ( function_exists( 'sa_sports_county_honors_html' ) ) {
+			$sa_sports_honors = sa_sports_county_honors_html(
+				function_exists( 'sa_county_profile_slug_candidates' )
+					? sa_county_profile_slug_candidates( $sa_id )
+					: array( (string) get_post_field( 'post_name', $sa_id ) )
+			);
+			if ( '' !== $sa_sports_honors ) {
+				echo $sa_sports_honors; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- renderer escapes internally.
+			}
+		}
+		?>
+
 		<section id="attractions-section" aria-labelledby="attractions-heading" class="scroll-mt-32 space-y-6">
 			<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
 				<div>

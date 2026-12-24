@@ -108,6 +108,70 @@ function sa_sports_province_url( $slug ) {
 }
 
 /**
+ * Per-county sports honors data (verified rows only, grouped by county slug).
+ *
+ * @since 2.55.3
+ * @return array<string,array<string,mixed>>
+ */
+function sa_sports_counties() {
+	static $counties = null;
+	if ( null === $counties ) {
+		$file     = SA_CHILD_DIR . 'data/sports-counties.php';
+		$counties = is_file( $file ) ? (array) require $file : array();
+	}
+	return $counties;
+}
+
+/**
+ * Published county (city post) URL for a catalog county slug.
+ *
+ * Tries the raw slug plus the -city / -county variants and returns '' when no
+ * published county page exists, so links never guess a 404.
+ *
+ * @since 2.55.3
+ * @param string $county_slug Catalog county slug.
+ * @return string
+ */
+function sa_sports_county_url( $county_slug ) {
+	$slug = (string) $county_slug;
+	if ( '' === $slug ) {
+		return '';
+	}
+	$tries = array( $slug );
+	$tries[] = ( '-city' === substr( $slug, -5 ) ) ? substr( $slug, 0, -5 ) : $slug . '-city';
+	$tries[] = ( '-county' === substr( $slug, -7 ) ) ? substr( $slug, 0, -7 ) : $slug . '-county';
+	foreach ( array_unique( $tries ) as $try ) {
+		$post = get_page_by_path( $try, OBJECT, 'city' );
+		if ( $post && isset( $post->post_status ) && 'publish' === $post->post_status ) {
+			return (string) get_permalink( $post );
+		}
+	}
+	return '';
+}
+
+/**
+ County name rendered as a link when the county page is published, plain
+ * text otherwise (never a guessed 404).
+ *
+ * @since 2.55.3
+ * @param array<string,string> $item Entry carrying county / county_slug.
+ * @return string
+ */
+function sa_sports_county_meta_html( $item ) {
+	if ( empty( $item['county'] ) ) {
+		return '';
+	}
+	$label = 'شهرستان ' . esc_html( $item['county'] );
+	if ( ! empty( $item['county_slug'] ) ) {
+		$url = sa_sports_county_url( $item['county_slug'] );
+		if ( '' !== $url ) {
+			return '<a class="sa-sports-county-link" href="' . esc_url( $url ) . '">' . $label . '</a>';
+		}
+	}
+	return '<span>' . $label . '</span>';
+}
+
+/**
  * Render one club row.
  *
  * @since 2.55.0
@@ -118,9 +182,7 @@ function sa_sports_club_html( $club ) {
 	$html = '<article class="sa-sports-club">';
 	$html .= '<h3 class="sa-sports-club__name">' . esc_html( $club['name'] ) . '</h3>';
 	$html .= '<p class="sa-sports-club__meta"><span class="sa-sports-league">' . esc_html( $club['league'] ) . '</span>';
-	if ( ! empty( $club['county'] ) ) {
-		$html .= '<span>شهرستان ' . esc_html( $club['county'] ) . '</span>';
-	}
+	$html .= sa_sports_county_meta_html( $club );
 	if ( ! empty( $club['stadium'] ) ) {
 		$html .= '<span>' . esc_html( $club['stadium'] ) . '</span>';
 	}
@@ -152,9 +214,7 @@ function sa_sports_born_html( $person ) {
 	if ( ! empty( $person['born'] ) ) {
 		$html .= '<span>متولد ' . esc_html( $person['born'] ) . '</span>';
 	}
-	if ( ! empty( $person['county'] ) ) {
-		$html .= '<span>شهرستان ' . esc_html( $person['county'] ) . '</span>';
-	}
+	$html .= sa_sports_county_meta_html( $person );
 	$html .= '</p>';
 	if ( ! empty( $person['clubs'] ) ) {
 		$html .= '<p><strong>باشگاه‌ها:</strong> ' . esc_html( $person['clubs'] ) . '</p>';
@@ -180,9 +240,7 @@ function sa_sports_athlete_html( $athlete ) {
 	if ( ! empty( $athlete['sport'] ) ) {
 		$html .= '<span>' . esc_html( $athlete['sport'] ) . '</span>';
 	}
-	if ( ! empty( $athlete['county'] ) ) {
-		$html .= '<span>شهرستان ' . esc_html( $athlete['county'] ) . '</span>';
-	}
+	$html .= sa_sports_county_meta_html( $athlete );
 	$html .= '</p>';
 	if ( ! empty( $athlete['achievement'] ) ) {
 		$html .= '<p><strong>افتخار جهانی:</strong> ' . esc_html( $athlete['achievement'] ) . '</p>';
@@ -296,3 +354,60 @@ function sa_sports_page_content( $content ) {
 	return $content . sa_sports_province_html( $post ? $post->post_name : '' );
 }
 add_filter( 'the_content', 'sa_sports_page_content', 9 );
+
+
+/**
+ * «افتخارات ورزشی» box for one county page (v2.55.3 — owner request,
+ * ۲۵ دی ۱۴۰۵). Verified rows only; the sports-section link is printed only
+ * when the province child page is really published, so nothing 404s while
+ * the sports hub is still a draft.
+ *
+ * @since 2.55.3
+ * @param string[] $county_slugs Candidate county slugs for the current post.
+ * @return string
+ */
+function sa_sports_county_honors_html( $county_slugs ) {
+	$counties = sa_sports_counties();
+	$entry    = null;
+	foreach ( (array) $county_slugs as $slug ) {
+		$slug = (string) $slug;
+		if ( isset( $counties[ $slug ] ) && is_array( $counties[ $slug ] ) ) {
+			$entry = $counties[ $slug ];
+			break;
+		}
+	}
+	if ( ! $entry ) {
+		return '';
+	}
+	$html = '<section class="sa-sports-honors" id="sa-sports-honors">';
+	$html .= '<h2 class="sa-sports-honors__title">افتخارات ورزشی ' . esc_html( (string) $entry['name'] ) . '</h2>';
+	if ( ! empty( $entry['athletes'] ) ) {
+		$html .= '<h3>تیم‌ها و ورزشکاران سرشناس</h3><div class="sa-sports-grid">';
+		foreach ( (array) $entry['athletes'] as $athlete ) {
+			$html .= sa_sports_athlete_html( $athlete );
+		}
+		$html .= '</div>';
+	}
+	if ( ! empty( $entry['born'] ) ) {
+		$html .= '<h3>فوتبالیست‌های متولد این شهرستان</h3><div class="sa-sports-grid">';
+		foreach ( (array) $entry['born'] as $person ) {
+			$html .= sa_sports_born_html( $person );
+		}
+		$html .= '</div>';
+	}
+	if ( ! empty( $entry['clubs'] ) ) {
+		$html .= '<h3>باشگاه‌های فوتبال شهرستان</h3><div class="sa-sports-grid">';
+		foreach ( (array) $entry['clubs'] as $club ) {
+			$html .= sa_sports_club_html( $club );
+		}
+		$html .= '</div>';
+	}
+	if ( ! empty( $entry['province'] ) ) {
+		$page = get_page_by_path( 'sports/' . (string) $entry['province'] );
+		if ( $page && isset( $page->post_status ) && 'publish' === $page->post_status ) {
+			$html .= '<p class="sa-sports-honors__more"><a href="' . esc_url( (string) get_permalink( $page ) ) . '">بخش کامل ورزش ' . esc_html( (string) $entry['province_name'] ) . '</a></p>';
+		}
+	}
+	$html .= '</section>';
+	return $html;
+}

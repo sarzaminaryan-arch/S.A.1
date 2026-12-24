@@ -32,6 +32,7 @@ from irangeo.registry import GeoRegistry  # noqa: E402
 
 PROVINCES_DIR = ROOT / "content-catalog" / "sports" / "provinces"
 OUT = ROOT / "wp-content" / "themes" / "sarzaminaryan-child" / "data" / "sports.php"
+COUNTIES_OUT = OUT.parent / 'sports-counties.php'
 
 LEAGUE_FA = {
     "premier-league": "لیگ برتر",
@@ -77,10 +78,13 @@ def main() -> None:
     for slug in province_order:
         clubs = []
         for row in read_csv(PROVINCES_DIR / f"{slug}-football.csv"):
+            if row.get("verified") != "yes":
+                continue
             clubs.append(
                 {
                     "name": row["club_fa"],
                     "county": county_name.get(row["county_slug"], row["county_slug"]),
+                    "county_slug": row["county_slug"],
                     "league": LEAGUE_FA.get(row["league_1405_06"], row["league_1405_06"]),
                     "stadium": row["stadium_fa"] if row["stadium_fa"] not in ("", "نامشخص") else "",
                     "status": row["status_fa"],
@@ -100,6 +104,7 @@ def main() -> None:
                     "name": row["name_fa"],
                     "born": row["born_fa"] if row["born_fa"] != "نامشخص" else "",
                     "county": county_name.get(row["county_slug"], row["county_slug"]),
+                    "county_slug": row["county_slug"],
                     "clubs": row["clubs_fa"],
                     "honours": row["honours_fa"],
                 }
@@ -114,6 +119,7 @@ def main() -> None:
                     "sport": row["sport_fa"],
                     "name": row["athlete_or_team_fa"],
                     "county": county_name.get(row["county_slug"], row["county_slug"]),
+                    "county_slug": row["county_slug"],
                     "achievement": row["achievement_fa"],
                     "intro": row["intro_fa"],
                 }
@@ -129,6 +135,32 @@ def main() -> None:
             }
         )
 
+    # «افتخارات ورزشی» per-county map (v2.55.3) — same verified rows, regrouped by county_slug.
+    counties: dict[str, dict[str, object]] = {}
+    for province in provinces:
+        for kind, items in (
+            ("clubs", province["clubs"]),
+            ("born", province["born"]),
+            ("athletes", province["athletes"]),
+        ):
+            for item in items:  # type: ignore[union-attr]
+                cslug = str(item.get("county_slug") or "")  # type: ignore[union-attr]
+                if not cslug:
+                    continue
+                bucket = counties.setdefault(
+                    cslug,
+                    {
+                        "name": county_name.get(cslug, cslug),
+                        "province": str(province["slug"]),
+                        "province_name": str(province["name"]),
+                        "clubs": [],
+                        "born": [],
+                        "athletes": [],
+                    },
+                )
+                trimmed = {k: v for k, v in item.items() if k not in ("county", "county_slug")}
+                bucket[kind].append(trimmed)  # type: ignore[index]
+
     total_clubs = sum(len(p["clubs"]) for p in provinces)  # type: ignore[arg-type]
     total_born = sum(len(p["born"]) for p in provinces)  # type: ignore[arg-type]
     total_athletes = sum(len(p["athletes"]) for p in provinces)  # type: ignore[arg-type]
@@ -136,6 +168,7 @@ def main() -> None:
         f"sports data: {len(provinces)} provinces, {total_clubs} clubs, "
         f"{total_born} born footballers, {total_athletes} world athletes (verified only)"
     )
+    print(f"county honors map: {len(counties)} counties")
 
     header = (
         "<?php\n"
@@ -162,6 +195,32 @@ def main() -> None:
         body_lines.append("\t),")
     OUT.write_text(header + "\n".join(body_lines) + "\n);\n", encoding="utf-8")
     print(f"wrote {OUT}")
+
+    counties_header = (
+        "<?php\n"
+        "/**\n"
+        " * GENERATED FILE — do not edit by hand.\n"
+        " * Source: content-catalog/sports/provinces/* via tools/build_sports_theme_data.py.\n"
+        " * باکس «افتخارات ورزشی» شهرستان‌ها (v2.55.3) — فقط ردیف‌های verified=yes.\n"
+        " *\n"
+        " * @package Sarzaminaryan_Child\n"
+        " * @since   2.55.3\n"
+        " */\n\n"
+        "if ( ! defined( 'ABSPATH' ) ) {\n\texit;\n}\n\n"
+        "return array(\n"
+    )
+    county_lines = []
+    for cslug in sorted(counties):
+        c = counties[cslug]
+        county_lines.append("\t" + php_str(cslug) + " => array(")
+        county_lines.append("\t\t'name' => " + php_str(str(c["name"])) + ",")
+        county_lines.append("\t\t'province' => " + php_str(str(c["province"])) + ",")
+        county_lines.append("\t\t'province_name' => " + php_str(str(c["province_name"])) + ",")
+        for kind in ("clubs", "born", "athletes"):
+            county_lines.append("\t\t'" + kind + "' => " + php_array(c[kind], 2) + ",")  # type: ignore[arg-type]
+        county_lines.append("\t),")
+    COUNTIES_OUT.write_text(counties_header + "\n".join(county_lines) + "\n);\n", encoding="utf-8")
+    print(f"wrote {COUNTIES_OUT}")
 
 
 if __name__ == "__main__":
