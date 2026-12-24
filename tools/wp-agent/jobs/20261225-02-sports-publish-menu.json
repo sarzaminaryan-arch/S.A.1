@@ -1,0 +1,266 @@
+{
+  "note": "انتشار هاب ورزش + ۳۱ برگهٔ استانی و سپس افزودن لینک «ورزش» به منوی اصلی (همبرگری) و منوی پابرگ (فوتر). تأیید مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶: پاسخ «بله» به پرسش انتشار + دستور صریح افزودن لینک فهرست‌ها. قبلی: جاب 20261225-01 فقط خواندنی ماند و در گارد «لینک به برگهٔ منتشرنشده» رد شد (بازبینی دستی شد: هیچ نوشتنی رخ نداده) — acknowledge_reconciled_job همین قفل را پاک می‌کند. صفحات از قبل منتشرشده با already_published نادیده گرفته می‌شوند.",
+  "acknowledge_reconciled_job": "20261225-01-sports-menu.json",
+  "steps": [
+    {
+      "cmd": "ping",
+      "require_theme": "2.55.3"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "sports",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش sports — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "markazi",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش markazi — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "gilan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش gilan — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "mazandaran",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش mazandaran — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "east-azerbaijan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش east-azerbaijan — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "west-azerbaijan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش west-azerbaijan — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "kermanshah",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش kermanshah — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "khuzestan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش khuzestan — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "fars",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش fars — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "kerman",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش kerman — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "razavi-khorasan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش razavi-khorasan — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "isfahan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش isfahan — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "sistan-baluchestan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش sistan-baluchestan — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "kurdistan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش kurdistan — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "hamadan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش hamadan — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "chaharmahal-bakhtiari",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش chaharmahal-bakhtiari — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "lorestan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش lorestan — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "ilam",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش ilam — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "kohgiluyeh-boyer-ahmad",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش kohgiluyeh-boyer-ahmad — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "bushehr",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش bushehr — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "zanjan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش zanjan — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "semnan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش semnan — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "yazd",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش yazd — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "hormozgan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش hormozgan — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "tehran",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش tehran — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "ardabil",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش ardabil — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "qom",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش qom — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "qazvin",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش qazvin — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "golestan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش golestan — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "north-khorasan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش north-khorasan — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "south-khorasan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش south-khorasan — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "alborz",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش alborz — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله وارد شدند… لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/"
+      ],
+      "marker": [
+        "ورزش ایران"
+      ]
+    },
+    {
+      "cmd": "nav-menu",
+      "location": "primary",
+      "title": "ورزش",
+      "path": "/sports/",
+      "verify_page_slug": "sports"
+    },
+    {
+      "cmd": "nav-menu",
+      "location": "footer",
+      "title": "ورزش",
+      "path": "/sports/",
+      "verify_page_slug": "sports"
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/"
+      ],
+      "marker": [
+        "sarzaminaryan.ir/sports/"
+      ]
+    }
+  ]
+}
