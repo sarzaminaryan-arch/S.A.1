@@ -1,5 +1,5 @@
 {
-  "pass": "sports-first-pass-1405-06",
+  "pass": "sports-first-pass-1405-06 (finalized 2026-12-25 after full verification)",
   "created": "2026-12-24",
   "delivery_folder_id": "1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz",
   "sheets": {
@@ -34,5 +34,33 @@
     "id": "1ScqTDdYP_2A1WMR3ghWDasDyQwQ6INZcV51_GH36qho",
     "note": "Empty multi-tab spreadsheet created first, then superseded by the four single-sheet uploads above. Visible to the Sheets connector but not to Drive. Delete manually if it appears."
   },
-  "status": "first pass only — not published on the site"
+  "status": "first pass only — not published on the site",
+  "final_list": {
+    "created": "2026-12-25",
+    "note": "فهرست نهایی پس از راستی‌آزمایی کامل — CSVها با تبدیل خودکار به Google Sheet در پوشهٔ تحویل ساخته شدند. خواندن از سمت Sheets برای حساب Drive مسدود است (همان محدودیت میان‌کانکتوری دور نخست)؛ شیت‌ها را با لینک باز کنید.",
+    "sheets": {
+      "football-clubs-final": {
+        "id": "1FrxDOk2_xlF7zTqAABMssrPeoOfGorXTXuaLRelEN_c",
+        "source": "content-catalog/new-goals/football-clubs.csv",
+        "rows": 123
+      },
+      "county-sports-final": {
+        "id": "1sniG8ec2m50j0dTF9rBb_e3J8wQ25jHovrIKYRipMW0",
+        "source": "content-catalog/sports/county-sports.csv",
+        "rows": 647
+      },
+      "candidates-open": {
+        "id": "1EHqwhtLKfwp7ipVgUOl28lfiKPtWsYaQVvgS22o5yak",
+        "source": "content-catalog/sports/football-clubs-candidates-1405-06.csv",
+        "rows": 6
+      }
+    },
+    "verification_notes": [
+      "ترکیب لیگ برتر ۰۶–۱۴۰۵ (۱۸ تیم) و لیگ آزادگان ۰۶–۱۴۰۵ (۱۶ تیم) با جدول‌های رسمی/ویکی‌پدیا تطبیق داده شد — مطابقت کامل.",
+      "مس شهربابک: صعود به‌عنوان نایب‌قهرمان آزادگان (ادعای قبلی «شکست نساجی در دیدار نهایی» غلط بود — اصلاح شد).",
+      "مس رفسنجان: سقوط از لیگ برتر با حکم پلی‌آف (عدم حضور مقابل صنعت نفت آبادان) — به ردیف افزوده شد.",
+      "شش کاندیدا تأیید و به فهرست باشگاه‌ها رفت: فولاد هرمزگان، شهرداری بندرعباس، آسمان گلستان، کشاورز رباط کریم، شاهین بجنورد، طلایی‌پوشان شاهرود (۱۱۷→۱۲۳).",
+      "شهاب کرمی (کرمانشاهی) تأیید شد؛ کاوه رضایی نیازمند تأیید ماند (اختلاف منابع اسلام‌آباد غرب/گیلان‌غرب — هر دو در غرب کرمانشاه)."
+    ]
+  }
 }

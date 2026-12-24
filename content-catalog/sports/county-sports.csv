@@ -469,6 +469,7 @@ IR-1909,mahneshan,ماهنشان,zanjan,,,,,no-claim,هنوز ادعای ورز�
 IR-1910,soltaniyeh,سلطانیه,zanjan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2001,damghan,دامغان,semnan,athletics,primary,research,ایرنا (نماینده سمنان بر سکوی نخست پرتاب دیسک المپیک دانش‌آموزان جهان ایستاد),verified,سجاد محمدزاده جعفری، دانش‌آموز شهرستان دامغان؛ طلای پرتاب دیسک کلاس F۵۷ المپیک دانش‌آموزان جهان ۲۰۲۶ برزیل.
 IR-2002,semnan-city,سمنان,semnan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 116),verified,هف سمنان — لیگ دسته دوم (۹۴–۹۶)
+IR-2003,shahrud,شاهرود,semnan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 123),verified,طلایی‌پوشان شاهرود — برد در مرحلهٔ اول جام حذفی ۰۵–۱۴۰۴ مقابل آرامش مشهد؛ سطح لیگ نامشخص
 IR-2003,shahrud,شاهرود,semnan,volleyball,primary,research,ایسنا (لیگ دسته یک والیبال ۱۴۰۵),verified,عقاب نهاجا شاهرود؛ نمایندهٔ سمنان در لیگ دسته یک والیبال.
 IR-2003,shahrud,شاهرود,semnan,taekwondo,primary,research,خبرگزاری مهر (پاسداشت قهرمانان شاهرودی اعزامی به مسابقات آسیایی),verified,هلیا ابراهیمیان، تکواندوکار اهل شاهرود؛ نایب‌قهرمان جهان (بوسنی ۲۰۲۳) و نایب‌قهرمان دانش‌آموزی جهان ۲۰۲۶.
 IR-2004,garmsar,گرمسار,semnan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -496,6 +497,8 @@ IR-2201,abumusa,ابوموسی,hormozgan,,,,,no-claim,هنوز ادعای ورز
 IR-2202,bandar-e-abbas,بندرعباس,hormozgan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 58),verified,آلومینیوم هرمزگان — خارج از سطوح بالا
 IR-2202,bandar-e-abbas,بندرعباس,hormozgan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 60),verified,پالایش نفت بندرعباس — لیگ آزادگان ۱۴۰۵–۱۴۰۶
 IR-2202,bandar-e-abbas,بندرعباس,hormozgan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 82),verified,شهرداری بندرعباس — حضور در لیگ دسته اول ۱۳۸۷–۸۹؛ سپس سطوح پایین
+IR-2202,bandar-e-abbas,بندرعباس,hormozgan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 118),verified,فولاد هرمزگان — لیگ دسته دوم ۱۴۰۵–۱۴۰۶ (گروه نخست)
+IR-2202,bandar-e-abbas,بندرعباس,hormozgan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 119),verified,شهرداری بندرعباس — لیگ دسته دوم ۱۴۰۵–۱۴۰۶
 IR-2202,bandar-e-abbas,بندرعباس,hormozgan,weightlifting,secondary,research,ستاد دیه هرمزگان (مشارکت بازیکنان شهرداری بندرعباس ...),needs-check,حمید سنگی، قهرمان پیشکسوت وزنه‌برداری هرمزگان؛ قهرمان ۱۲ دورهٔ مسابقات جهانی پیشکسوتان و سوم المپیک سیدنی ۲۰۰۰. (شهرستان دقیق تولد صریح نیست.)
 IR-2202,bandar-e-abbas,بندرعباس,hormozgan,kickboxing,secondary,research,چلچله بندر (کونگ‌فوکار هرمزگانی نفر اول جهان شد),needs-check,امیرحسین رامشگر، کونگ‌فوکار هرمزگانی؛ قهرمانی جهان کیک‌بوکسینگ و هنرهای رزمی (استانبول، ۱۴۰۳). (شهرستان دقیق تولد صریح نیست.)
 IR-2203,bandar-lengeh,لنگه,hormozgan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -543,6 +546,7 @@ IR-2310,eslamshahr,اسلامشهر,tehran,basketball,primary,research,صداو�
 IR-2310,eslamshahr,اسلامشهر,tehran,volleyball,primary,research,قطره (هفتهٔ نهم لیگ برتر والیبال ۱۴۰۵),verified,طبیعت اسلامشهر در لیگ برتر والیبال ۱۴۰۵.
 IR-2310,eslamshahr,اسلامشهر,tehran,karate,secondary,research,ویکی‌پدیا فارسی (سجاد گنج‌زاده، متولد اسلامشهر),verified,سجاد گنج‌زاده، متولد اسلامشهر؛ نخستین طلای ایران در کاراتهٔ المپیک.
 IR-2312,robat-karim,رباط‌کریم,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 96),verified,کشاورز رباط کریم — لیگ دسته دوم ۱۴۰۵–۱۴۰۶
+IR-2312,robat-karim,رباط‌کریم,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 121),verified,کشاورز رباط کریم — لیگ دسته دوم ۱۴۰۵–۱۴۰۶
 IR-2313,pakdasht,پاکدشت,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2314,firuzkuh,فیروزکوه,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2316,qods,قدس,tehran,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 7),verified,پیکان تهران — لیگ برتر ۱۴۰۵–۱۴۰۶
@@ -593,6 +597,7 @@ IR-2702,torkaman,ترکمن,golestan,,,,,no-claim,هنوز ادعای ورزشی
 IR-2703,aliabad,علی‌آباد کتول,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2704,kordkuy,کردکوی,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2705,gorgan,گرگان,golestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 71),verified,اتکا گلستان — پس از سقوط‌های پی‌درپی منحل
+IR-2705,gorgan,گرگان,golestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 120),verified,آسمان گلستان — لیگ دسته دوم ۱۴۰۵–۱۴۰۶
 IR-2706,gonbad-e-kavus,گنبد کاووس,golestan,volleyball,primary,research,ویکی‌پدیا فارسی (فرهاد قائمی),verified,فرهاد قائمی، متولد ۶ شهریور ۱۳۶۸ در گنبد کاووس؛ طلای زیر ۱۹ سال جهان ۲۰۰۷ و طلای بازی‌های آسیایی ۲۰۱۴ و ۲۰۱۸.
 IR-2707,minudasht,مینودشت,golestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2708,aqqala,آق‌قلا,golestan,volleyball,primary,research,روزنو (بازگشت تلخ پیکر صابر کاظمی به زادگاهش),verified,صابر کاظمی، متولد ۳ دی ۱۳۷۷ در روستای قانقرمه شهرستان آق‌قلا؛ طلای بازی‌های آسیایی ۲۰۱۸.
@@ -606,6 +611,7 @@ IR-28-bam-and-safiabad,bam-and-safiabad,بام و صفی‌آباد,north-khoras
 IR-28-samalqan,samalqan,سملقان,north-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2801,esfarayen,اسفراین,north-khorasan,wrestling-traditional,primary,research,web search: کشتی باچوخه اسفراین (فارس، ۱۴ فروردین),verified,کشتی باچوخه ۱۴ فروردین در گود زینل‌خان اسفراین.
 IR-2802,bojnord,بجنورد,north-khorasan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 93),verified,اترک بجنورد — منحل در ۱۴۰۲؛ امتیاز به ستارگان سرخ آسیا تهران
+IR-2802,bojnord,بجنورد,north-khorasan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 122),verified,شاهین بجنورد — لیگ دسته سوم ۱۴۰۵–۱۴۰۶ (گروه نخست)
 IR-2802,bojnord,بجنورد,north-khorasan,wrestling-traditional,secondary,research,web search: باچوخه‌کاران (دنیای اقتصاد),verified,کشتی باچوخه در بجنورد.
 IR-2803,jajarm,جاجرم,north-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2804,shirvan,شیروان,north-khorasan,wrestling-traditional,primary,research,web search: کشتی باچوخه شیروان (ایسنا، نوروز ۱۴۰۱),verified,کشتی باچوخه در گودهای بزرگ شیروان؛ میراث معنوی ثبت ملی.
