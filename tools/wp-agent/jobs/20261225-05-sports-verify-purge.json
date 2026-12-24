@@ -1,0 +1,37 @@
+{
+  "note": "پاک‌سازی کش LiteSpeed پس از افزودن لینک منو (فرمان مالک: لینک ورزش در فهرست‌ها) و پروب نهایی صفحهٔ اصلی و /sports/ تا نمایش لینک تأیید شود. صفحهٔ اصلی در پروب قبلی هنوز نسخهٔ کش‌شده بود.",
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "cache-purge",
+      "all": true
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/",
+        "/sports/"
+      ],
+      "marker": [
+        "sarzaminaryan.ir/sports/",
+        "ورزش ایران"
+      ]
+    },
+    {
+      "cmd": "nav-menu",
+      "location": "primary",
+      "title": "ورزش",
+      "path": "/sports/",
+      "verify_page_slug": "sports"
+    },
+    {
+      "cmd": "nav-menu",
+      "location": "footer",
+      "title": "ورزش",
+      "path": "/sports/",
+      "verify_page_slug": "sports"
+    }
+  ]
+}
