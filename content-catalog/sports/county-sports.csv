@@ -267,7 +267,16 @@ IR-10-meymeh-vazvan,meymeh-vazvan,میمه و وزوان,isfahan,,,,,no-claim,ه
 IR-10-varzaneh,varzaneh,ورزنه,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1001,ardestan,اردستان,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1002,isfahan-city,اصفهان,isfahan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 16),verified,سپاهان اصفهان — لیگ برتر ۱۴۰۵–۱۴۰۶
-IR-1002,isfahan-city,اصفهان,isfahan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 87),verified,سپاهان نوین اصفهان — پس از قهرمانی لیگ دسته اول ۱۳۸۶ منحل/ادغام شد
+IR-1002,isfahan-city,اصفهان,isfahan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 87),verified,سپاهان نوین اصفهان — بازگشایی ۱۳۹۷؛ لیگ دسته دوم ۱۴۰۴–۱۴۰۵؛ در ۱۴۰۵–۱۴۰۶ ساختار به سپاهان ب تغییر کرد
+IR-1002,isfahan-city,اصفهان,isfahan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 97),verified,سپاهان ب اصفهان — لیگ دسته دوم ۱۴۰۵–۱۴۰۶ (گروه دوم)
+IR-1002,isfahan-city,اصفهان,isfahan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 98),verified,ذوب‌آهن ب اصفهان — لیگ دسته دوم ۱۴۰۵–۱۴۰۶ (گروه اول)
+IR-1002,isfahan-city,اصفهان,isfahan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 99),verified,رضوانی اصفهان — لیگ دسته دوم ۱۴۰۵–۱۴۰۶ (گروه دوم)
+IR-1002,isfahan-city,اصفهان,isfahan,volleyball,primary,research,وب‌سایت رسمی باشگاه سپاهان (لیگ برتر والیبال ۱۴۰۵),verified,فولاد مبارکه سپاهان در لیگ برتر والیبال مردان ۱۴۰۵؛ سپاهان و ذوب‌آهن در لیگ برتر والیبال بانوان ۱۴۰۵.
+IR-1002,isfahan-city,اصفهان,isfahan,wrestling,primary,research,صفحه ورزشی (هفتهٔ دوم لیگ برتر کشتی فرنگی ۱۴۰۵),verified,فولاد مبارکه سپاهان در لیگ برتر کشتی فرنگی باشگاه‌های کشور.
+IR-1002,isfahan-city,اصفهان,isfahan,weightlifting,primary,research,وب‌سایت رسمی باشگاه سپاهان (قهرمانی لیگ برتر وزنه‌برداری),verified,فولاد مبارکه سپاهان قهرمان لیگ برتر وزنه‌برداری؛ علیرضا معینی طلای جهان ۲۰۲۵.
+IR-1002,isfahan-city,اصفهان,isfahan,futsal,primary,research,صداوسیمای اصفهان (لیگ برتر فوتسال بانوان ۱۴۰۵),verified,فوتسال بانوان سپاهان و پالایش نفت اصفهان در لیگ برتر فوتسال بانوان ۱۴۰۵.
+IR-1002,isfahan-city,اصفهان,isfahan,handball,primary,research,وب‌سایت رسمی باشگاه سپاهان,verified,هندبال بانوان سپاهان قهرمان لیگ برتر هندبال بانوان.
+IR-1002,isfahan-city,اصفهان,isfahan,taekwondo,secondary,research,ویکی‌پدیا فارسی (ناهید کیانی، متولد اصفهان),verified,اصفهان زادگاه ناهید کیانی (نقرهٔ المپیک پاریس ۲۰۲۴)، علیرضا نصرآزادانی و رضا نادریان.
 IR-1003,khomeyni-shahr,خمینی‌شهر,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1004,khansar,خوانسار,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1005,semirom,سمیرم,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -278,6 +287,7 @@ IR-1009,shahreza,شهرضا,isfahan,,,,,no-claim,هنوز ادعای ورزشی 
 IR-1010,kashan,کاشان,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1011,golpayegan,گلپایگان,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1012,lenjan,لنجان,isfahan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 17),verified,ذوب‌آهن اصفهان — لیگ برتر ۱۴۰۵–۱۴۰۶
+IR-1012,lenjan,لنجان,isfahan,weightlifting,secondary,research,ویکی‌پدیا فارسی (سهراب مرادی، متولد سدهٔ لنجان),verified,لنجان زادگاه سهراب مرادی (طلای المپیک ریو ۲۰۱۶)، رسول معتمدی و علیرضا معینی.
 IR-1013,nain,نایین,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1014,najafabad,نجف‌آباد,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1015,natanz,نطنز,isfahan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -444,7 +454,7 @@ IR-2211,parsian,پارسیان,hormozgan,,,,,no-claim,هنوز ادعای ورز
 IR-2212,sirik,سیریک,hormozgan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2213,bashagard,بشاگرد,hormozgan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2301,tehran-city,تهران,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 1),verified,راه‌آهن تهران — کنارگذاشته‌شده در ۱۳۹۷؛ بازگشت به لیگ ۳ با خرید امتیاز (مهر ۱۴۰۵)
-IR-2301,tehran-city,تهران,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 2),verified,شاهین تهران — منحل در ۱۸ تیر ۱۳۴۶؛ نسخهٔ جدید در لیگ دسته دوم
+IR-2301,tehran-city,تهران,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 2),verified,شاهین تهران — منحل در ۱۸ تیر ۱۳۴۶؛ لیگ دسته دوم ۱۴۰۵–۱۴۰۶ (نسخهٔ جدید)
 IR-2301,tehran-city,تهران,tehran,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 3),verified,استقلال تهران — لیگ برتر ۱۴۰۵–۱۴۰۶
 IR-2301,tehran-city,تهران,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 4),verified,پاس تهران — منحل در بزرگسالان (۱۳۸۶) / انتقال به همدان
 IR-2301,tehran-city,تهران,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 5),verified,نفت تهران — انحلال تیم حرفه‌ای در ۳۰ مهر ۱۳۹۷
@@ -457,15 +467,26 @@ IR-2301,tehran-city,تهران,tehran,football,secondary,football-club,content-c
 IR-2301,tehran-city,تهران,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 67),verified,عقاب تهران — سقوط از لیگ دسته دوم (۱۴۰۳)؛ لیگ دسته سوم
 IR-2301,tehran-city,تهران,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 68),verified,آرارات تهران — تعطیلی فوتبال حرفه‌ای ۱۳۸۶؛ بازگشایی ۱۳۹۰ و بازگشت به لیگ استانی
 IR-2301,tehran-city,تهران,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 69),verified,پگاه تهران — حضور در لیگ تهران دههٔ ۱۳۳۰–۱۳۴۰؛ سپس منحل
+IR-2301,tehran-city,تهران,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 95),verified,پرسپولیس ب تهران — لیگ دسته دوم ۱۴۰۵–۱۴۰۶
+IR-2301,tehran-city,تهران,tehran,basketball,primary,research,صداوسیما (فصل جدید لیگ برتر بسکتبال ۱۴۰۵),verified,استقلال تهران در فصل ۱۴۰۵–۱۴۰۶ در لیگ برتر بسکتبال بازی می‌کند.
+IR-2301,tehran-city,تهران,tehran,volleyball,primary,research,صداوسیما (هفتهٔ نخست لیگ برتر والیبال ۱۴۰۵),verified,پیکان تهران؛ پرافتخارترین تیم والیبال ایران در لیگ برتر ۱۴۰۵.
+IR-2301,tehran-city,تهران,tehran,wrestling,secondary,research,سینما پرس (علیرضا سلیمانی، متولد تهران),verified,تهران زادگاه قهرمانان جهان کشتی آزاد (علیرضا سلیمانی، علیرضا رضایی) و مرکز کشتی ایران است.
+IR-2301,tehran-city,تهران,tehran,shooting,secondary,research,بی‌بی‌سی فارسی (هانیه رستمیان، متولد تهران),verified,هانیه رستمیان، متولد تهران؛ نخستین مدال جهانی زنان ایران در تپانچه.
+IR-2301,tehran-city,تهران,tehran,taekwondo,secondary,research,ویکی‌پدیا فارسی (مهدی خدابخشی، متولد تهران),verified,مهدی خدابخشی، متولد تهران؛ قهرمان جهان تکواندو ۲۰۱۵.
+IR-2301,tehran-city,تهران,tehran,swimming,secondary,research,خبرورزشی (الهام‌السادات اصغری، متولد تهران),verified,الهام‌السادات اصغری، متولد تهران؛ رکوردهای جهانی گینس در شنای آب‌های آزاد.
+IR-2301,tehran-city,تهران,tehran,weightlifting,secondary,research,تخت جمشید (علی والی، متولد تهران),verified,علی والی، متولد تهران؛ قهرمان آسیا در وزنه‌برداری ۱۹۷۱ و ۱۹۷۴.
 IR-2302,damavand,دماوند,tehran,ski,primary,article-extract,docs/live-site/county-articles/شهرستان دماوند.md (پیست اسکی آبعلی),verified,پیست اسکی آبعلی؛ نخستین پیست اسکی مجهز ایران.
 IR-2302,damavand,دماوند,tehran,mountaineering,primary,research,web search: پیست اسکی آبعلی (۱۳۳۲) + کوه دماوند,verified,دامنه‌های جنوبی دماوند و پیست آبعلی.
 IR-2303,rey,ری,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2304,shemiranat,شمیرانات,tehran,ski,primary,article-extract,docs/live-site/county-articles/شهرستان شمیرانات.md (توچال، شمشک، دربندسر),verified,پیست‌های توچال، شمشک و دربندسر؛ مهم‌ترین زیرساخت اسکی ایران.
 IR-2304,shemiranat,شمیرانات,tehran,mountaineering,primary,article-extract,docs/live-site/county-articles/شهرستان شمیرانات.md (توچال، کلک‌چال),verified,خط‌الرأس توچال و کلک‌چال.
 IR-2306,varamin,ورامین,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-2309,shahriar,شهریار,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2309,shahriar,شهریار,tehran,boxing,secondary,research,رک‌نویس (علی شاهسوند، پیشکسوت بوکس شهریار),needs-check,بوکس شهریار با علی شاهسوند، قهرمان آسیا؛ محل تولد دقیق نیازمند تأیید.
 IR-2310,eslamshahr,اسلامشهر,tehran,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 13),verified,آریو اسلامشهر — لیگ آزادگان ۱۴۰۵–۱۴۰۶
-IR-2312,robat-karim,رباط‌کریم,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2310,eslamshahr,اسلامشهر,tehran,basketball,primary,research,صداوسیما (فصل جدید لیگ برتر بسکتبال ۱۴۰۵),verified,طبیعت اسلامشهر در فصل ۱۴۰۵–۱۴۰۶ در لیگ برتر بسکتبال بازی می‌کند.
+IR-2310,eslamshahr,اسلامشهر,tehran,volleyball,primary,research,قطره (هفتهٔ نهم لیگ برتر والیبال ۱۴۰۵),verified,طبیعت اسلامشهر در لیگ برتر والیبال ۱۴۰۵.
+IR-2310,eslamshahr,اسلامشهر,tehran,karate,secondary,research,ویکی‌پدیا فارسی (سجاد گنج‌زاده، متولد اسلامشهر),verified,سجاد گنج‌زاده، متولد اسلامشهر؛ نخستین طلای ایران در کاراتهٔ المپیک.
+IR-2312,robat-karim,رباط‌کریم,tehran,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 96),verified,کشاورز رباط کریم — لیگ دسته دوم ۱۴۰۵–۱۴۰۶
 IR-2313,pakdasht,پاکدشت,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2314,firuzkuh,فیروزکوه,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2316,qods,قدس,tehran,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 7),verified,پیکان تهران — لیگ برتر ۱۴۰۵–۱۴۰۶
@@ -473,7 +494,7 @@ IR-2317,malard,ملارد,tehran,,,,,no-claim,هنوز ادعای ورزشی ث�
 IR-2318,pishva,پیشوا,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2319,baharestan,بهارستان,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2320,pardis,پردیس,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-2321,qarchak,قرچک,tehran,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2321,qarchak,قرچک,tehran,futsal,primary,research,ایپنا (قرعه‌کشی لیگ برتر فوتسال ۱۴۰۵),verified,نگین تندیس قرچک؛ خرید امتیاز عرشیا آذربایجان شهرقدس و ورود به لیگ برتر فوتسال ۱۴۰۵.
 IR-24-angut,angut,انگوت,ardabil,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-24-aslanduz,aslanduz,اصلاندوز,ardabil,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2401,ardabil-city,اردبیل,ardabil,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 72),verified,شهرداری اردبیل — سقوط به لیگ دسته سوم (۱۴۰۰) و غیرفعال
