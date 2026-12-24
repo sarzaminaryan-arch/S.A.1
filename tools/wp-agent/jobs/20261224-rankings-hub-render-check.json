@@ -1,0 +1,109 @@
+{
+  "note": "تشخیص فقط‌خواندنی: آیا برگه‌های فرزند هاب رتبه‌بندی واقعاً بخششان را رندر می‌کنند؟ (پروب قبلی فقط وضعیت/H1/رباتس را می‌دید.)",
+  "steps": [
+    {
+      "cmd": "ping",
+      "require_theme": "2.53.0"
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/rankings/unemployment/"
+      ],
+      "marker": [
+        "sa-rank-hub-strip",
+        "sa-lfs-hero-title"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/rankings/indicators/"
+      ],
+      "marker": [
+        "sa-rank-hub-strip",
+        "sa-rank-table"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/rankings/compare/"
+      ],
+      "marker": [
+        "sa-rank-hub-strip",
+        "sa-rank-compare"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/rankings/unesco/"
+      ],
+      "marker": [
+        "sa-rank-hub-strip",
+        "sa-rank-global"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/rankings/finder/"
+      ],
+      "marker": [
+        "sa-rank-hub-strip",
+        "sa-rank-finder"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/rankings/seasonal/"
+      ],
+      "marker": [
+        "sa-rank-hub-strip",
+        "sa-rank-seasonal"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/rankings/quiz/"
+      ],
+      "marker": [
+        "sa-rank-hub-strip",
+        "sa-rank-quiz"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/rankings/directory/"
+      ],
+      "marker": [
+        "sa-rank-hub-strip",
+        "sa-rank-directory"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/rankings/"
+      ],
+      "marker": [
+        "sa-rank-hub__grid",
+        "sa-lfs-hero-title",
+        "sa-rank-table"
+      ]
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/rankings/methodology/"
+      ],
+      "marker": [
+        "sa-rank-method"
+      ]
+    }
+  ]
+}

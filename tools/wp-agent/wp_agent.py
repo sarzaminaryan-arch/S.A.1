@@ -724,6 +724,27 @@ def probe_url(url: str) -> dict:
     return out
 
 
+def content_probe_url(url: str, markers: list[str]) -> dict:
+    """Read-only rendered-HTML check: status + byte length + whether each
+    required marker string is present in the body. `probe_url` only parses
+    head metadata (title/H1/robots), so a page that renders an empty body
+    still passes it; this catches shortcode pages that answer 200 but render
+    nothing (e.g. a child page whose section block did not render)."""
+    opener = urllib.request.build_opener(_NoRedirect)
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; sa-content-probe/1.0)", "Accept-Language": "fa"})
+    try:
+        with opener.open(req, timeout=40) as resp:
+            status, body = resp.status, resp.read()
+    except urllib.error.HTTPError as err:
+        return {"url": url, "status": err.code, "bytes": 0, "markers": {m: False for m in markers}, "missing": list(markers)}
+    except Exception as err:  # noqa: BLE001
+        return {"url": url, "status": 0, "error": str(err)[:200], "bytes": 0, "markers": {m: False for m in markers}, "missing": list(markers)}
+    text = body.decode("utf-8", "replace")
+    found = {m: (m in text) for m in markers}
+    return {"url": url, "status": status, "bytes": len(body), "markers": found,
+            "missing": [m for m, ok in found.items() if not ok]}
+
+
 def seo_scan(urls: list[str], workers: int = 4) -> list[dict]:
     with ThreadPoolExecutor(max_workers=workers) as pool:
         return list(pool.map(scan_url, urls))
@@ -747,6 +768,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--types", default="post,page,province,city,attraction,travel_route,local_food,souvenir")
     p = sub.add_parser("probe", help="read-only public check of given URLs (no redirect following; og:image fetched)")
     p.add_argument("--url", action="append", default=[], help="path or full URL on the site")
+    p = sub.add_parser("content-probe", help="read-only rendered-HTML check: status, bytes, required markers present in the body")
+    p.add_argument("--url", action="append", default=[], help="path or full URL on the site")
+    p.add_argument("--marker", action="append", default=[], help="substring that must appear in the rendered HTML body")
     p = sub.add_parser("seo-scan", help="read-only public crawl of published URLs (no credentials)")
     p.add_argument("--types", default="post,page,province,city,attraction")
     p.add_argument("--extra", action="append", default=[], help="extra public URL (robots.txt, sitemap, ...)")
@@ -1152,6 +1176,10 @@ def run(a: argparse.Namespace, c: "Client"):
     elif a.cmd == "probe":
         site = c.base.split("/wp-json/")[0]
         return {"probes": [probe_url(u if u.startswith("http") else site + u) for u in a.url]}
+    elif a.cmd == "content-probe":
+        site = c.base.split("/wp-json/")[0]
+        probes = [content_probe_url(u if u.startswith("http") else site + u, list(a.marker or [])) for u in a.url]
+        return {"ok": all(int(p.get("status") or 0) == 200 and not p.get("missing") for p in probes), "probes": probes}
     elif a.cmd == "seo-scan":
         urls: list[str] = []
         for ptype in [t.strip() for t in a.types.split(",") if t.strip()]:
