@@ -121,7 +121,7 @@ IR-0413,oshnavieh,اشنویه,west-azerbaijan,,,,,no-claim,هنوز ادعای 
 IR-0414,chaldoran,چالدران,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0415,poldasht,پلدشت,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0416,chaypareh,چایپاره,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-0417,showt,شوط,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0417,showt,شوط,west-azerbaijan,weightlifting,primary,research,خبرآنلاین (وزنه‌بردار اهل شهرستان شوط، مدال برنز مسابقات جهانی وزنه‌برداری ۲۰۲۶),verified,علی عالی‌پور، اهل شهرستان شوط؛ برنز قهرمانی جهان ۲۰۲۶ (۹۵ کیلوگرم، مجموع ۳۹۶) و قهرمان مجموع بازی‌های آسیایی ۲۰۲۶.
 IR-0501,eslamabad-e-gharb,اسلام‌آباد غرب,kermanshah,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0502,kermanshah,کرمانشاه,kermanshah,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 61),verified,شیرین‌فراز کرمانشاه — منحل / خارج از سطوح بالا
 IR-0502,kermanshah,کرمانشاه,kermanshah,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 62),verified,بعثت کرمانشاه — لیگ آزادگان ۱۴۰۵–۱۴۰۶
@@ -369,11 +369,14 @@ IR-1209,sarvabad,سروآباد,kurdistan,,,,,no-claim,هنوز ادعای ور�
 IR-1210,dehgolan,دهگلان,kurdistan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-13-dargazin,dargazin,درگزین,hamadan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1301,tuyserkan,تویسرکان,hamadan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-1302,malayer,ملایر,hamadan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-1303,nahavand,نهاوند,hamadan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1302,malayer,ملایر,hamadan,wrestling,primary,research,Olympedia (Masoud Mostafa Jokar),verified,مسعود مصطفی جوکار، متولد ۲۱ سپتامبر ۱۹۷۷ در ملایر؛ نقرهٔ المپیک آتن ۲۰۰۴ (۶۰ کیلوگرم).
+IR-1302,malayer,ملایر,hamadan,wrestling,primary,research,Olympedia (Meisam Mostafa Jokar),verified,میثم مصطفی جوکار، متولد ۲۹ ژانویهٔ ۱۹۸۵ در ملایر؛ طلای بازی‌های آسیایی ۲۰۱۴ اینچئون (۸۶ کیلوگرم).
+IR-1302,malayer,ملایر,hamadan,wrestling,primary,research,بیوگرافی صادق گودرزی (متولد شهر ملایر),verified,صادق گودرزی، متولد ۲۹ شهریور ۱۳۶۶ در ملایر؛ نقرهٔ المپیک لندن ۲۰۱۲ و جهان ۲۰۱۰، برنز جهان ۲۰۰۹.
+IR-1303,nahavand,نهاوند,hamadan,wrestling,primary,research,ویکی‌پدیا فارسی (سعید ابراهیمی),verified,سعید ابراهیمی، متولد ۱ دی ۱۳۶۱ در نهاوند؛ نقرهٔ جهان باکو ۲۰۰۷ و طلای آسیا ۲۰۰۵ و ۲۰۰۹.
 IR-1304,hamedan,همدان,hamadan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 63),verified,پاس همدان — سقوط به لیگ دسته سوم (۰۵–۱۴۰۴)!
 IR-1304,hamedan,همدان,hamadan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 89),verified,شهرداری همدان — سقوط از لیگ دسته اول (۱۴۰۲)؛ لیگ دسته دوم
 IR-1304,hamedan,همدان,hamadan,mountaineering,secondary,article-extract,docs/live-site/province-articles/استان همدان.md (الوند),needs-check,دامنه‌های الوند همدان.
+IR-1304,hamedan,همدان,hamadan,wrestling,secondary,research,همدان پیام (حال و روز کشتی همدان),needs-check,جمال میرزایی، اهل استان همدان؛ طلای بازی‌های آسیایی ۲۰۱۰ گوانگجو. (شهر دقیق تولد در منبع بررسی‌شده صریح نیست.)
 IR-1305,kabutarahang,کبودرآهنگ,hamadan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1306,asadabad,اسدآباد,hamadan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1307,bahar,بهار,hamadan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -535,8 +538,16 @@ IR-2321,qarchak,قرچک,tehran,futsal,primary,research,ایپنا (قرعه‌�
 IR-24-angut,angut,انگوت,ardabil,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-24-aslanduz,aslanduz,اصلاندوز,ardabil,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2401,ardabil-city,اردبیل,ardabil,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 72),verified,شهرداری اردبیل — سقوط به لیگ دسته سوم (۱۴۰۰) و غیرفعال
+IR-2401,ardabil-city,اردبیل,ardabil,weightlifting,primary,research,ویکی‌پدیا فارسی (حسین رضازاده),verified,حسین رضازاده، متولد ۲۲ اردیبهشت ۱۳۵۷ در اردبیل؛ دو طلای المپیک سیدنی ۲۰۰۰ و آتن ۲۰۰۴ و چهار طلای جهان.
+IR-2401,ardabil-city,اردبیل,ardabil,weightlifting,primary,research,ویکی‌پدیا فارسی (سجاد انوشیروانی),verified,سجاد انوشیروانی حمل‌آباد، متولد ۲۲ اردیبهشت ۱۳۶۳ در اردبیل؛ نقرهٔ المپیک لندن ۲۰۱۲ و نقرهٔ جهان پاریس ۲۰۱۱.
+IR-2401,ardabil-city,اردبیل,ardabil,weightlifting,primary,research,ویکی‌پدیا فارسی (سعید محمدپور),verified,سعید محمدپور، متولد ۱۲ اسفند ۱۳۷۱ در اردبیل؛ طلای المپیک لندن ۲۰۱۲ (۹۴ کیلوگرم).
+IR-2401,ardabil-city,اردبیل,ardabil,wrestling,primary,research,جام‌جم (بچه کجایی قهرمان؟),verified,رحیم علی‌آبادی، اهل اردبیل؛ مدال‌آور قهرمانی جهان کشتی آزاد.
+IR-2401,ardabil-city,اردبیل,ardabil,wushu,secondary,research,جام‌جم (بچه کجایی قهرمان؟),verified,جواد آقایی، اهل اردبیل؛ مدال‌آور جهانی ووشو.
+IR-2401,ardabil-city,اردبیل,ardabil,weightlifting,secondary,research,جام‌جم (بچه کجایی قهرمان؟),verified,میررسول رئیسی، اهل اردبیل؛ مدال‌آور جهانی وزنه‌برداری.
+IR-2401,ardabil-city,اردبیل,ardabil,weightlifting,secondary,research,باشگاه خبرنگاران جوان (نابغه اردبیلی زیر ذره‌بین فدراسیون بین‌المللی وزنه‌برداری),verified,طاها نعمتی مقدم، قهرمان اردبیلی؛ قهرمان نوجوانان جهان ۲۰۲۳ و رکورددار یک‌ضرب فوق‌سنگین نوجوانان.
+IR-2401,ardabil-city,اردبیل,ardabil,weightlifting,secondary,research,باشگاه خبرنگاران جوان (نابغه اردبیلی زیر ذره‌بین فدراسیون بین‌المللی وزنه‌برداری),verified,سعید علی‌حسینی، وزنه‌بردار اردبیلی؛ نایب‌قهرمان جهان.
 IR-2402,bileh-savar,بیله‌سوار,ardabil,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-2403,khalkhal,خلخال,ardabil,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2403,khalkhal,خلخال,ardabil,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 114),verified,پادیاب خلخال — لیگ دسته دوم ۱۴۰۵–۱۴۰۶ (گروه اول؛ امتیازش در مهر ۱۴۰۵ به پرسپولیس واگذار شد اما تکمیل انتقال محل اختلاف است)
 IR-2404,meshgin-shahr,مشگین‌شهر,ardabil,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2405,germi,گرمی,ardabil,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2406,parsabad,پارس‌آباد,ardabil,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
