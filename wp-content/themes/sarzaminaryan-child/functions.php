@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.55.0' );
+define( 'SA_CHILD_VERSION', '2.55.1' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
 define( 'SA_MODEL_VERSION', '1.5' );
@@ -69,6 +69,7 @@ $sa_child_includes = array(
 	'inc/agent-bridge.php', // v2.22.72: پل ایجنت — خواندن/نوشتن مستقیم (فقط پیش‌نویس؛ پشتیبان پیش از هر تغییر)
 	'inc/agent-ops.php', // v2.22.75: دروازهٔ ایندکس، پشتیبان UpdraftPlus و به‌روزرسانی/بازگشت قالب از پل ایجنت
 	'inc/performance.php',
+	'inc/analytics.php', // v2.55.1: GA4 gtag.js — روش الف، کد مستقیم با G-VVY5879ZFG (بدون GTM؛ دستور مالک ۲۴ دسامبر ۲۰۲۶)
 	'inc/customizer.php',
 	'inc/admin.php',
 	'inc/content-health.php',
