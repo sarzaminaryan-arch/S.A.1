@@ -76,6 +76,16 @@ body.home .sa-fp-nav li { margin: 0; padding: 0; list-style: none; }
 body.home .sa-fp-nav a { display: inline-block; padding: 8px 14px; border-radius: 999px; font-weight: 800; font-size: 15px; color: var(--sa-ink); transition: background-color .25s, box-shadow .25s; }
 body.home .sa-fp-nav a:hover,
 body.home .sa-fp-nav a:focus-visible { background: var(--sa-card); box-shadow: var(--sa-sh); }
+/* v2.54.0 — رتبه‌بندی آکاردئونی در نوار دسکتاپ صفحهٔ اول (بسته پیش‌فرض). */
+body.home .sa-fp-nav__group { position: relative; }
+body.home .sa-fp-nav__accordion { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 0; background: transparent; font: inherit; font-weight: 800; font-size: 15px; color: var(--sa-ink); cursor: pointer; transition: background-color .25s, box-shadow .25s; }
+body.home .sa-fp-nav__accordion:hover,
+body.home .sa-fp-nav__accordion:focus-visible { background: var(--sa-card); box-shadow: var(--sa-sh); }
+body.home .sa-fp-nav__plus { display: inline-block; font-weight: 800; color: var(--sa-blue); transition: transform .2s ease; }
+body.home .sa-fp-nav__accordion[aria-expanded="true"] .sa-fp-nav__plus { transform: rotate(45deg); }
+body.home .sa-fp-nav__submenu { position: absolute; top: calc(100% + 8px); inset-inline-start: 0; z-index: 50; min-inline-size: 12.5rem; display: flex; flex-direction: column; gap: 2px; padding: 8px; background: var(--sa-card); border: 1px solid var(--sa-line); border-radius: 16px; box-shadow: var(--sa-sh); }
+body.home .sa-fp-nav__submenu[hidden] { display: none; }
+body.home .sa-fp-nav__submenu a { display: block; width: 100%; }
 body.home .sa-fp-menu-btn { display: none; }
 @media (max-width: 639.98px) {
 	/* منوی همبرگری: ستون سفید سمت راست با لینک‌های کوچک و بولد (درخواست مالک ۲۰۲۶-۱۲-۱۹)؛
@@ -361,7 +371,9 @@ body.home .sa-fp-card p { margin: 0; color: var(--sa-mute); font-size: 14px; }
 .sa-fp-card .sa-fp-chips { margin-block-start: 12px; }
 
 /* ---- Footer (آبی تیره + نقطهٔ کهربایی جلوی هر لینک — درخواست مالک ۲۰۲۶-۱۲-۱۹) ---- */
-body.home .sa-fp-footer { border-block-start: 1px solid rgb(255 255 255 / 0.16); background: rgb(var(--sa-brand-dark)); padding-block: 32px calc(32px + env(safe-area-inset-bottom)); margin: 0; }
+/* v2.54.0 (owner): pin the navy literally so the home footer cannot drift
+   with the palette variable in dark schemes (matches .sa-footer-dark). */
+body.home .sa-fp-footer { border-block-start: 1px solid rgb(255 255 255 / 0.16); background: rgb(0 72 132); padding-block: 32px calc(32px + env(safe-area-inset-bottom)); margin: 0; }
 body.home .sa-fp-footer__in { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; color: #d5deee; }
 body.home .sa-fp-footer .sa-fp-chips { margin: 0; }
 body.home .sa-fp-footer .sa-fp-chips a {

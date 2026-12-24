@@ -188,6 +188,57 @@ function sa_2026_rankings_item( $label = 'رتبه‌بندی', $sub = '' ) {
 }
 
 /**
+ * The nine rankings hub sections as navigation children (v2.54.0).
+ *
+ * The rankings entry is the only nav item with children: the eight section
+ * child pages plus the methodology page, each on its own URL. Menu labels
+ * are short (`short=true`, the default); the footer passes `short=false`
+ * for the full registry titles. URLs come from `sa_rankings_section_url()`,
+ * so an unpublished child falls back to its in-page anchor on the hub
+ * instead of guessing a 404.
+ *
+ * @since 2.54.0
+ * @param bool $short Short menu labels when true; full titles otherwise.
+ * @return array<int,array{label:string,url:string,key:string,active:bool}>
+ */
+function sa_rankings_nav_children( $short = true ) {
+	if ( ! function_exists( 'sa_rankings_sections' ) || ! function_exists( 'sa_rankings_section_url' ) ) {
+		return array();
+	}
+	$short_labels = array(
+		'unemployment' => 'بیکاری',
+		'indicators'   => 'شاخص‌ها',
+		'compare'      => 'مقایسه',
+		'unesco'       => 'یونسکو',
+		'finder'       => 'یابندهٔ مقصد',
+		'seasonal'     => 'تقاضای فصلی',
+		'quiz'         => 'آزمونک',
+		'directory'    => 'فهرست',
+		'methodology' => 'روش‌شناسی',
+	);
+	$current_slug = '';
+	if ( function_exists( 'get_queried_object_id' ) && function_exists( 'get_post_field' ) ) {
+		$current_slug = (string) get_post_field( 'post_name', (int) get_queried_object_id() );
+	}
+	$children = array();
+	foreach ( sa_rankings_sections() as $section ) {
+		$url = sa_rankings_section_url( $section['key'] );
+		if ( '' === $url ) {
+			continue;
+		}
+		$children[] = array(
+			'label'  => $short ? ( $short_labels[ $section['key'] ] ?? $section['title'] ) : $section['title'],
+			'url'    => $url,
+			'key'    => $section['key'],
+			'active' => ( '' !== $current_slug && $current_slug === $section['slug']
+				&& function_exists( 'sa_rankings_is_section_page' )
+				&& sa_rankings_is_section_page( (int) get_queried_object_id() ) ),
+		);
+	}
+	return $children;
+}
+
+/**
  * Add the rankings page to a WordPress menu of the front-page header or footer (v2.50.3).
  *
  * The front page prints the owner's WordPress menu when one is assigned, so the theme's own
@@ -231,7 +282,17 @@ add_filter( 'wp_nav_menu_items', 'sa_2026_menu_rankings_item', 20, 2 );
  * @return array<int,array{label:string,url:string,key:string,active:bool}>
  */
 function sa_2026_nav_items() {
+	// v2.54.0 (owner): the desktop bar is a short list of five — home,
+	// provinces, counties, rankings (accordion) and attractions. The
+	// fuller set (skills, top lists, interactive map, sport) lives in the
+	// mobile hamburger menu only.
 	$items = array(
+		array(
+			'label'  => 'خانه',
+			'url'    => home_url( '/' ),
+			'key'    => 'home',
+			'active' => function_exists( 'is_front_page' ) && is_front_page(),
+		),
 		array(
 			'label'  => 'استان‌ها',
 			'url'    => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'province' ) : home_url( '/province/' ),
@@ -244,67 +305,20 @@ function sa_2026_nav_items() {
 			'key'    => 'city',
 			'active' => function_exists( 'is_post_type_archive' ) && ( is_post_type_archive( 'city' ) || is_singular( 'city' ) ),
 		),
-		array(
-			'label'  => 'گنجینه دیدنی‌ها',
-			'url'    => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'attraction' ) : home_url( '/attraction/' ),
-			'key'    => 'attraction',
-			'active' => function_exists( 'is_post_type_archive' ) && ( is_post_type_archive( 'attraction' ) || is_singular( 'attraction' ) ),
-		),
 	);
 
-	// v2.51.0: the sport section appears with its first published article.
-	$sport = function_exists( 'sa_topic_nav_item' ) ? sa_topic_nav_item( 'sport-iran' ) : array();
-	if ( $sport ) {
-		$items[] = array(
-			'label'  => $sport['label'],
-			'url'    => $sport['url'],
-			'key'    => $sport['key'],
-			'active' => $sport['active'],
-		);
-	}
-
-	$map_url = function_exists( 'sa_dashboard_nav_url' ) ? sa_dashboard_nav_url() : '';
-	if ( '' !== $map_url ) {
-		$items[] = array(
-			'label'  => 'نقشه تعاملی',
-			'url'    => $map_url,
-			'key'    => 'map',
-			'active' => function_exists( 'sa_is_dashboard_request' ) ? sa_is_dashboard_request() : false,
-		);
-	}
-
-	$tarin_url = function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : '';
-	if ( '' !== $tarin_url ) {
-		$items[] = array(
-			'label'  => 'ترین‌ها',
-			'url'    => $tarin_url,
-			'key'    => 'tarin-ha',
-			'active' => ( function_exists( 'is_page_template' ) && is_page_template( 'template-tarin-ha.php' ) )
-				|| ( function_exists( 'is_page' ) && is_page( 'tarin-ha' ) ),
-		);
+	$rankings = sa_2026_rankings_item( 'رتبه‌بندی ایران' );
+	if ( $rankings ) {
+		$rankings['children'] = sa_rankings_nav_children( true );
+		$items[]              = $rankings;
 	}
 
 	$items[] = array(
-		'label'  => 'مهارت‌های طبیعت و سفر',
-		// v2.23.4: the section URL now comes from one helper (this used to be a
-		// hard-coded /travel-guide/ that answered 404 on the live site).
-		'url'    => function_exists( 'sa_2026_guide_url' ) ? sa_2026_guide_url() : home_url( '/travel-guide/' ),
-		'key'    => 'guide',
-		'active' => function_exists( 'sa_guide_is_section' ) ? sa_guide_is_section() : false,
+		'label'  => 'گنجینه دیدنی‌ها',
+		'url'    => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'attraction' ) : home_url( '/attraction/' ),
+		'key'    => 'attraction',
+		'active' => function_exists( 'is_post_type_archive' ) && ( is_post_type_archive( 'attraction' ) || is_singular( 'attraction' ) ),
 	);
-
-	// v2.53.0 (owner): rankings is the fifth encyclopedia section — after
-	// provinces, counties, attractions and nature-tourism skills — and a
-	// hub whose sections live on dedicated child pages.
-	$rankings = sa_2026_rankings_item( 'رتبه‌بندی ایران' );
-	if ( $rankings ) {
-		$items[] = array(
-			'label'  => $rankings['label'],
-			'url'    => $rankings['url'],
-			'key'    => $rankings['key'],
-			'active' => $rankings['active'],
-		);
-	}
 
 	return (array) apply_filters( 'sa_2026_nav_items', $items );
 }
@@ -340,30 +354,32 @@ function sa_2026_mobile_nav_groups() {
 			'key'    => 'city',
 			'active' => function_exists( 'is_post_type_archive' ) && ( is_post_type_archive( 'city' ) || is_singular( 'city' ) ),
 		),
-		array(
-			'label'  => 'گنجینه دیدنی‌ها',
-			'sub'    => 'میراث جهانی، آثار تاریخی و جاذبه‌های طبیعی',
-			'url'    => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'attraction' ) : home_url( '/attraction/' ),
-			'key'    => 'attraction',
-			'active' => function_exists( 'is_post_type_archive' ) && ( is_post_type_archive( 'attraction' ) || is_singular( 'attraction' ) ),
-		),
 	);
 
-	$sport = function_exists( 'sa_topic_nav_item' ) ? sa_topic_nav_item( 'sport-iran' ) : array();
-	if ( $sport ) {
-		$primary[] = $sport;
+	// v2.54.0 (owner): order — home, provinces, counties, rankings, then
+	// attractions, skills, top lists, interactive map and sport. Rankings
+	// is the only item with children (the nine hub sections, accordion).
+	$rankings = sa_2026_rankings_item( 'رتبه‌بندی ایران', 'هاب رتبه‌بندی و مقایسهٔ استان‌ها و شهرستان‌ها در ۹ بخش جدا' );
+	if ( $rankings ) {
+		$rankings['children'] = sa_rankings_nav_children( true );
+		$primary[]            = $rankings;
 	}
 
-	$map_url = function_exists( 'sa_dashboard_nav_url' ) ? sa_dashboard_nav_url() : '';
-	if ( '' !== $map_url ) {
-		$primary[] = array(
-			'label'  => 'نقشه تعاملی ایران',
-			'sub'    => 'داشبورد مقایسه‌ای ۳۱ استان و ۴۸۳ شهرستان',
-			'url'    => $map_url,
-			'key'    => 'map',
-			'active' => function_exists( 'sa_is_dashboard_request' ) ? sa_is_dashboard_request() : false,
-		);
-	}
+	$primary[] = array(
+		'label'  => 'گنجینه دیدنی‌ها',
+		'sub'    => 'میراث جهانی، آثار تاریخی و جاذبه‌های طبیعی',
+		'url'    => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'attraction' ) : home_url( '/attraction/' ),
+		'key'    => 'attraction',
+		'active' => function_exists( 'is_post_type_archive' ) && ( is_post_type_archive( 'attraction' ) || is_singular( 'attraction' ) ),
+	);
+
+	$primary[] = array(
+		'label'  => 'مهارت‌های طبیعت‌گردی و سفر',
+		'sub'    => 'کمپینگ ایمن، کمک‌های اولیه و مهارت‌های جاده',
+		'url'    => function_exists( 'sa_2026_guide_url' ) ? sa_2026_guide_url() : home_url( '/travel-guide/' ),
+		'key'    => 'guide',
+		'active' => function_exists( 'sa_guide_is_section' ) ? sa_guide_is_section() : false,
+	);
 
 	$tarin_url = function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : '';
 	if ( '' !== $tarin_url ) {
@@ -377,19 +393,20 @@ function sa_2026_mobile_nav_groups() {
 		);
 	}
 
-	$primary[] = array(
-		'label'  => 'مهارت‌های طبیعت‌گردی و سفر',
-		'sub'    => 'کمپینگ ایمن، کمک‌های اولیه و مهارت‌های جاده',
-		'url'    => function_exists( 'sa_guide_url' ) ? sa_guide_url() : home_url( '/travel-guide/' ),
-		'key'    => 'guide',
-		'active' => function_exists( 'sa_guide_is_section' ) ? sa_guide_is_section() : false,
-	);
+	$map_url = function_exists( 'sa_dashboard_nav_url' ) ? sa_dashboard_nav_url() : '';
+	if ( '' !== $map_url ) {
+		$primary[] = array(
+			'label'  => 'نقشه تعاملی ایران',
+			'sub'    => 'داشبورد مقایسه‌ای ۳۱ استان و ۴۸۳ شهرستان',
+			'url'    => $map_url,
+			'key'    => 'map',
+			'active' => function_exists( 'sa_is_dashboard_request' ) ? sa_is_dashboard_request() : false,
+		);
+	}
 
-	// v2.53.0 (owner): the fifth encyclopedia section — the rankings hub,
-	// after provinces, counties, attractions and nature-tourism skills.
-	$rankings = sa_2026_rankings_item( 'رتبه‌بندی ایران', 'هاب رتبه‌بندی و مقایسهٔ استان‌ها و شهرستان‌ها در ۹ بخش جدا' );
-	if ( $rankings ) {
-		$primary[] = $rankings;
+	$sport = function_exists( 'sa_topic_nav_item' ) ? sa_topic_nav_item( 'sport-iran' ) : array();
+	if ( $sport ) {
+		$primary[] = $sport;
 	}
 
 	$resolve_page = static function ( $slug ) {
@@ -478,11 +495,14 @@ function sa_2026_footer_explore() {
 	}
 
 	// v2.50.3 (owner): the rankings page in the footer column too.
+	// v2.54.0: with all nine hub sections nested under it (full titles —
+	// the short labels are menu-only).
 	$rankings = sa_2026_rankings_item( 'رتبه‌بندی شهرستان‌ها و استان‌ها' );
 	if ( $rankings ) {
 		$links[] = array(
-			'label' => $rankings['label'],
-			'url'   => $rankings['url'],
+			'label'    => $rankings['label'],
+			'url'      => $rankings['url'],
+			'children' => sa_rankings_nav_children( false ),
 		);
 	}
 

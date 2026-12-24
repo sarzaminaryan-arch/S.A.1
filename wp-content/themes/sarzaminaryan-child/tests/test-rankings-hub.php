@@ -304,16 +304,36 @@ sa_hub_assert( false !== strpos( $out, '<p>intro</p>' ) && false !== strpos( $ou
 $with_sc = $filter( '<p>[sa_rankings_section slug="unemployment"]</p>' );
 sa_hub_assert( $with_sc === '<p>[sa_rankings_section slug="unemployment"]</p>', 'page with shortcode is left to the shortcode' );
 
-/* 7. Nav: rankings is the fifth encyclopedia section ---------------------------- */
+/* 7. Nav (v2.54.0): desktop = five items with a rankings accordion;
+      mobile = nine items in owner order, rankings (only) with children --- */
 
 $design = file_get_contents( SA_CHILD_DIR . 'inc/design-2026.php' );
 $nav_fn = substr( $design, strpos( $design, 'function sa_2026_nav_items()' ) );
 $nav_fn = substr( $nav_fn, 0, strpos( $nav_fn, "apply_filters( 'sa_2026_nav_items'" ) );
-sa_hub_assert( false !== strpos( $nav_fn, "'مهارت‌های طبیعت و سفر'" ), 'desktop nav has the guide item' );
-sa_hub_assert( strpos( $nav_fn, "'مهارت‌های طبیعت و سفر'" ) < strpos( $nav_fn, "sa_2026_rankings_item( 'رتبه‌بندی ایران' )" ), 'desktop nav puts rankings after guides (fifth section)' );
+sa_hub_assert( strpos( $nav_fn, "'label'  => 'خانه'" ) < strpos( $nav_fn, "'label'  => 'استان‌ها'" ), 'desktop nav starts with home' );
+sa_hub_assert( strpos( $nav_fn, "'label'  => 'استان‌ها'" ) < strpos( $nav_fn, "'label'  => 'شهرستان‌ها'" ), 'desktop nav: provinces before counties' );
+sa_hub_assert( strpos( $nav_fn, "'label'  => 'شهرستان‌ها'" ) < strpos( $nav_fn, "sa_2026_rankings_item( 'رتبه‌بندی ایران' )" ), 'desktop nav: counties before rankings' );
+sa_hub_assert( strpos( $nav_fn, "sa_2026_rankings_item( 'رتبه‌بندی ایران' )" ) < strpos( $nav_fn, "'label'  => 'گنجینه دیدنی‌ها'" ), 'desktop nav: rankings before attractions' );
+sa_hub_assert( false === strpos( $nav_fn, 'sa_topic_nav_item' ), 'desktop nav has no sport item' );
+sa_hub_assert( false === strpos( $nav_fn, 'sa_dashboard_nav_url' ), 'desktop nav has no map item' );
+sa_hub_assert( false === strpos( $nav_fn, 'sa_tarin_ha_page_url' ), 'desktop nav has no top-lists item' );
+sa_hub_assert( false === strpos( $nav_fn, 'sa_2026_guide_url' ), 'desktop nav has no guide item' );
+sa_hub_assert( false !== strpos( $nav_fn, "sa_rankings_nav_children( true )" ), 'desktop rankings item carries the nine section children' );
 $mob_fn = substr( $design, strpos( $design, 'function sa_2026_mobile_nav_groups()' ) );
 $mob_fn = substr( $mob_fn, 0, strpos( $mob_fn, '$secondary = array()' ) );
-sa_hub_assert( strpos( $mob_fn, "'مهارت‌های طبیعت‌گردی و سفر'" ) < strpos( $mob_fn, "sa_2026_rankings_item( 'رتبه‌بندی ایران'" ), 'mobile nav puts rankings after guides (fifth section)' );
+sa_hub_assert( strpos( $mob_fn, "'label'  => 'خانه'" ) < strpos( $mob_fn, "'label'  => 'استان‌های ایران'" ), 'mobile nav starts with home' );
+sa_hub_assert( strpos( $mob_fn, "sa_2026_rankings_item( 'رتبه‌بندی ایران'" ) < strpos( $mob_fn, "'label'  => 'گنجینه دیدنی‌ها'" ), 'mobile nav puts rankings before attractions' );
+sa_hub_assert( strpos( $mob_fn, "'label'  => 'گنجینه دیدنی‌ها'" ) < strpos( $mob_fn, "'label'  => 'مهارت‌های طبیعت‌گردی و سفر'" ), 'mobile nav: attractions before skills' );
+sa_hub_assert( strpos( $mob_fn, "'label'  => 'مهارت‌های طبیعت‌گردی و سفر'" ) < strpos( $mob_fn, "'label'  => 'ترین‌های سرزمین آریان'" ), 'mobile nav: skills before top lists' );
+sa_hub_assert( strpos( $mob_fn, "'label'  => 'ترین‌های سرزمین آریان'" ) < strpos( $mob_fn, "'label'  => 'نقشه تعاملی ایران'" ), 'mobile nav: top lists before interactive map' );
+sa_hub_assert( strpos( $mob_fn, "'label'  => 'نقشه تعاملی ایران'" ) < strpos( $mob_fn, "sa_topic_nav_item( 'sport-iran' )" ), 'mobile nav: interactive map before sport' );
+sa_hub_assert( false !== strpos( $mob_fn, "sa_rankings_nav_children( true )" ), 'mobile rankings item carries the nine section children' );
+sa_hub_assert( false !== strpos( $design, 'function sa_rankings_nav_children' ), 'sa_rankings_nav_children() exists' );
+sa_hub_assert( false !== strpos( $design, "'methodology' => 'روش‌شناسی'" ), 'methodology is a rankings child' );
+sa_hub_assert( false !== strpos( $design, 'sa_rankings_section_url( $section[\'key\'] )' ), 'children resolve URLs via sa_rankings_section_url()' );
+$foot_fn = substr( $design, strpos( $design, 'function sa_2026_footer_explore()' ) );
+$foot_fn = substr( $foot_fn, 0, strpos( $foot_fn, 'function sa_2026_contrib_url()' ) );
+sa_hub_assert( false !== strpos( $foot_fn, "sa_rankings_nav_children( false )" ), 'footer rankings item carries all nine children with full titles' );
 
 /* 8. Wiring ---------------------------------------------------------------------- */
 

@@ -66,10 +66,29 @@ $sa_cta     = function_exists( 'sa_2026_experience_cta' ) ? sa_2026_experience_c
 
 		<nav aria-label="منوی اصلی" class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] xl:text-sm font-semibold text-slate-700 whitespace-nowrap">
 			<?php foreach ( $sa_nav as $sa_item ) : ?>
-				<a href="<?php echo esc_url( $sa_item['url'] ); ?>"
-					class="<?php echo ! empty( $sa_item['active'] ) ? 'text-petrol font-bold border-b-2 border-ochre py-2' : 'hover:text-petrol transition-colors py-2'; ?>">
-					<?php echo esc_html( $sa_item['label'] ); ?>
-				</a>
+				<?php $sa_children = ! empty( $sa_item['children'] ) ? (array) $sa_item['children'] : array(); ?>
+				<?php if ( $sa_children ) : ?>
+					<div class="relative">
+						<button type="button" class="sa-nav-accordion inline-flex items-center gap-1.5 <?php echo ! empty( $sa_item['active'] ) ? 'text-petrol font-bold border-b-2 border-ochre py-2' : 'hover:text-petrol transition-colors py-2'; ?>"
+							data-sa-accordion aria-expanded="false" aria-controls="sa-nav-submenu-<?php echo esc_attr( $sa_item['key'] ); ?>"
+							<?php echo ! empty( $sa_item['active'] ) ? 'aria-current="page"' : ''; ?>>
+							<?php echo esc_html( $sa_item['label'] ); ?>
+							<span class="sa-nav-accordion__plus" aria-hidden="true">+</span>
+						</button>
+						<ul class="sa-nav-submenu" id="sa-nav-submenu-<?php echo esc_attr( $sa_item['key'] ); ?>" role="list" hidden>
+							<li><a href="<?php echo esc_url( $sa_item['url'] ); ?>" class="sa-nav-submenu__link"><?php echo esc_html( $sa_item['label'] ); ?></a></li>
+							<?php foreach ( $sa_children as $sa_child ) : ?>
+								<li><a href="<?php echo esc_url( $sa_child['url'] ); ?>" class="sa-nav-submenu__link<?php echo ! empty( $sa_child['active'] ) ? ' is-active' : ''; ?>"><?php echo esc_html( $sa_child['label'] ); ?></a></li>
+							<?php endforeach; ?>
+						</ul>
+					</div>
+				<?php else : ?>
+					<a href="<?php echo esc_url( $sa_item['url'] ); ?>"
+						class="<?php echo ! empty( $sa_item['active'] ) ? 'text-petrol font-bold border-b-2 border-ochre py-2' : 'hover:text-petrol transition-colors py-2'; ?>"
+						<?php echo ! empty( $sa_item['active'] ) ? 'aria-current="page"' : ''; ?>>
+						<?php echo esc_html( $sa_item['label'] ); ?>
+					</a>
+				<?php endif; ?>
 			<?php endforeach; ?>
 		</nav>
 
@@ -166,15 +185,45 @@ $sa_cta     = function_exists( 'sa_2026_experience_cta' ) ? sa_2026_experience_c
 
 				<ul class="sa-mobile-glass__grid" role="list">
 					<?php foreach ( (array) ( $sa_mob_nav['primary'] ?? array() ) as $sa_item ) : ?>
-						<li>
-							<a href="<?php echo esc_url( $sa_item['url'] ); ?>"
-								class="sa-mobile-glass__card<?php echo ! empty( $sa_item['active'] ) ? ' is-active' : ''; ?>"
-								<?php echo ! empty( $sa_item['active'] ) ? 'aria-current="page"' : ''; ?>>
-								<span class="sa-mobile-glass__card-body">
-									<strong class="sa-mobile-glass__card-title"><?php echo esc_html( $sa_item['label'] ); ?></strong>
-								</span>
-								<span class="sa-mobile-glass__card-arrow" aria-hidden="true">←</span>
-							</a>
+						<?php $sa_children = ! empty( $sa_item['children'] ) ? (array) $sa_item['children'] : array(); ?>
+						<li<?php echo $sa_children ? ' class="sa-mobile-glass__group"' : ''; ?>>
+							<?php if ( $sa_children ) : ?>
+								<button type="button" class="sa-mobile-glass__card sa-mobile-glass__accordion"
+									data-sa-accordion aria-expanded="false" aria-controls="sa-accordion-<?php echo esc_attr( $sa_item['key'] ); ?>"
+									<?php echo ! empty( $sa_item['active'] ) ? 'aria-current="page"' : ''; ?>>
+									<span class="sa-mobile-glass__card-body">
+										<strong class="sa-mobile-glass__card-title"><?php echo esc_html( $sa_item['label'] ); ?></strong>
+									</span>
+									<span class="sa-mobile-glass__plus" aria-hidden="true">+</span>
+								</button>
+								<ul class="sa-mobile-glass__children" id="sa-accordion-<?php echo esc_attr( $sa_item['key'] ); ?>" role="list" hidden>
+									<li>
+										<a href="<?php echo esc_url( $sa_item['url'] ); ?>" class="sa-mobile-glass__child-link">
+											<span><?php echo esc_html( $sa_item['label'] ); ?></span>
+											<span class="sa-mobile-glass__card-arrow" aria-hidden="true">←</span>
+										</a>
+									</li>
+									<?php foreach ( $sa_children as $sa_child ) : ?>
+										<li>
+											<a href="<?php echo esc_url( $sa_child['url'] ); ?>"
+												class="sa-mobile-glass__child-link<?php echo ! empty( $sa_child['active'] ) ? ' is-active' : ''; ?>"
+												<?php echo ! empty( $sa_child['active'] ) ? 'aria-current="page"' : ''; ?>>
+												<span><?php echo esc_html( $sa_child['label'] ); ?></span>
+												<span class="sa-mobile-glass__card-arrow" aria-hidden="true">←</span>
+											</a>
+										</li>
+									<?php endforeach; ?>
+								</ul>
+							<?php else : ?>
+								<a href="<?php echo esc_url( $sa_item['url'] ); ?>"
+									class="sa-mobile-glass__card<?php echo ! empty( $sa_item['active'] ) ? ' is-active' : ''; ?>"
+									<?php echo ! empty( $sa_item['active'] ) ? 'aria-current="page"' : ''; ?>>
+									<span class="sa-mobile-glass__card-body">
+										<strong class="sa-mobile-glass__card-title"><?php echo esc_html( $sa_item['label'] ); ?></strong>
+									</span>
+									<span class="sa-mobile-glass__card-arrow" aria-hidden="true">←</span>
+								</a>
+							<?php endif; ?>
 						</li>
 					<?php endforeach; ?>
 				</ul>

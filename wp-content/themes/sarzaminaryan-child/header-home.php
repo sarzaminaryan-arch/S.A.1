@@ -46,24 +46,30 @@ $sa_logo  = function_exists( 'sa_brand_logo' ) ? sa_brand_logo( 'dark', 600 ) : 
 
 		<nav id="sa-fp-nav" class="sa-fp-nav" aria-label="<?php esc_attr_e( 'منوی اصلی', 'sarzaminaryan-child' ); ?>">
 			<?php
-			if ( has_nav_menu( 'primary' ) ) {
-				wp_nav_menu(
-					array(
-						'theme_location' => 'primary',
-						'container'      => false,
-						'menu_class'     => 'sa-fp-nav__list',
-						'depth'          => 1,
-						'fallback_cb'    => false,
-					)
-				);
-			} else {
-				$sa_items = function_exists( 'sa_2026_nav_items' ) ? sa_2026_nav_items() : array();
-				echo '<ul class="sa-fp-nav__list">';
-				foreach ( $sa_items as $sa_item ) {
+			// v2.54.0 (owner): the desktop bar is the theme's five-item list
+			// (home, provinces, counties, rankings + accordion, attractions)
+			// on every page — the same sa_2026_nav_items() header.php uses.
+			$sa_items = function_exists( 'sa_2026_nav_items' ) ? sa_2026_nav_items() : array();
+			echo '<ul class="sa-fp-nav__list">';
+			foreach ( $sa_items as $sa_item ) {
+				$sa_children = ! empty( $sa_item['children'] ) ? (array) $sa_item['children'] : array();
+				if ( $sa_children ) {
+					printf(
+						'<li class="sa-fp-nav__group"><button type="button" class="sa-fp-nav__accordion" data-sa-accordion aria-expanded="false" aria-controls="sa-fp-submenu-%s">%s <span class="sa-fp-nav__plus" aria-hidden="true">+</span></button><ul class="sa-fp-nav__submenu" id="sa-fp-submenu-%s" hidden>',
+						esc_attr( $sa_item['key'] ),
+						esc_html( $sa_item['label'] ),
+						esc_attr( $sa_item['key'] )
+					);
+					printf( '<li><a href="%s">%s</a></li>', esc_url( $sa_item['url'] ), esc_html( $sa_item['label'] ) );
+					foreach ( $sa_children as $sa_child ) {
+						printf( '<li><a href="%s">%s</a></li>', esc_url( $sa_child['url'] ), esc_html( $sa_child['label'] ) );
+					}
+					echo '</ul></li>';
+				} else {
 					printf( '<li><a href="%s">%s</a></li>', esc_url( $sa_item['url'] ), esc_html( $sa_item['label'] ) );
 				}
-				echo '</ul>';
 			}
+			echo '</ul>';
 			?>
 		</nav>
 	</div>
