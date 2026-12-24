@@ -1,0 +1,39 @@
+{
+  "job": "tools/wp-agent/jobs/20261225-02-sports-publish-menu.json",
+  "started_utc": "2026-12-24T23:22:07+00:00",
+  "note": "انتشار هاب ورزش + ۳۱ برگهٔ استانی و سپس افزودن لینک «ورزش» به منوی اصلی (همبرگری) و منوی پابرگ (فوتر). تأیید مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶: پاسخ «بله» به پرسش انتشار + دستور صریح افزودن لینک فهرست‌ها. قبلی: جاب 20261225-01 فقط خواندنی ماند و در گارد «لینک به برگهٔ منتشرنشده» رد شد (بازبینی دستی شد: هیچ نوشتنی رخ نداده) — acknowledge_reconciled_job همین قفل را پاک می‌کند. صفحات از قبل منتشرشده با already_published نادیده گرفته می‌شوند.",
+  "ok": false,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.55.3",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-12-24T23:22:08+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "publish-draft",
+      "error": "publish-draft could not find page with slug='sports'"
+    }
+  ],
+  "recovery": "manual reconciliation required: write outcome unknown",
+  "finished_utc": "2026-12-24T23:22:10+00:00"
+}
