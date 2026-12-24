@@ -1,0 +1,10 @@
+{
+  "note": "افزودن لینک «ورزش» به منوی اصلی (همبرگری) و منوی پابرگ (فوتر) — دستور مالک ۲۵ دسامبر ۲۰۲۶: «لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری». فقط اگر برگهٔ sports منتشر باشد؛ اگر لینک از قبل همان باشد نادیده گرفته می‌شود؛ پیش از هر تغییر، وضع فهرست سمت رانر بایگانی می‌شود.",
+  "steps": [
+    {"cmd": "ping"},
+    {"cmd": "content-probe", "url": ["/sports/"], "marker": ["ورزش"]},
+    {"cmd": "nav-menu", "location": "primary", "title": "ورزش", "path": "/sports/", "verify_page_slug": "sports"},
+    {"cmd": "nav-menu", "location": "footer", "title": "ورزش", "path": "/sports/", "verify_page_slug": "sports"},
+    {"cmd": "content-probe", "url": ["/"], "marker": ["sarzaminaryan.ir/sports/"]}
+  ]
+}
