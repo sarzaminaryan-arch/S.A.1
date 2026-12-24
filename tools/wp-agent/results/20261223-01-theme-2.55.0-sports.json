@@ -1,0 +1,15 @@
+{
+  "job": "tools/wp-agent/jobs/20261223-01-theme-2.55.0-sports.json",
+  "started_utc": "2026-12-24T15:56:47+00:00",
+  "note": "نصب قالب 2.55.0 — هاب ورزش ۳۱ استان (دستور مالک: ورود به سایت در افزایش ورژن). پشتیبان کامل پیش از نصب، probe سلامت و بازگشت به 2.53.0 (آخرین نسخهٔ نصب‌شدهٔ زنده) در صورت خرابی. پس از نصب، برگه‌های پیش‌نویس هاب و استان‌ها با sa_sports_repair ساخته می‌شوند و با جاب 20261223-02-sports-publish.json منتشر می‌گردند.",
+  "ok": false,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "theme-update",
+      "error": "UpdraftPlus backup did not finish successfully in time; theme NOT updated: {\"active\": true, \"version\": \"1.26.17\", \"wp_cron_disabled\": true, \"next_resume\": \"\", \"last_backup\": {\"backup_time\": \"2026-12-24T15:56:56+00:00\", \"age_seconds\": 1528, \"success\": false, \"errors\": 8, \"nonce\": \"0006dcd27a25\", \"has_db\": true, \"file_entities\": [\"plugins\", \"plugins-size\", \"themes\", \"themes-size\", \"uploads\", \"uploads-size\", \"uploads1-size\", \"mu-plugins\", \"mu-plugins-size\"]}, \"history_count\": 4, \"history_latest\": \"2026-12-24T15:56:56+00:00\", \"job\": {\"nonce\": \"0006dcd27a25\", \"found\": true, \"jobstatus\": \"resumingforerrors\", \"in_history\": true, \"finished\": false}, \"settings\": {\"interval\": "
+    }
+  ],
+  "recovery": "manual reconciliation required: write outcome unknown",
+  "finished_utc": "2026-12-24T16:22:26+00:00"
+}
