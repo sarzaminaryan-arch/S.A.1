@@ -62,12 +62,17 @@ IR-0303,tabriz,تبریز,east-azerbaijan,football,primary,football-club,content
 IR-0303,tabriz,تبریز,east-azerbaijan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 33),verified,شهرداری تبریز — خارج از سطوح بالا
 IR-0303,tabriz,تبریز,east-azerbaijan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 34),verified,گسترش فولاد تبریز — تغییرنام/ادغام با ماشین‌سازی (۱۳۹۷)
 IR-0303,tabriz,تبریز,east-azerbaijan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 79),verified,پتروشیمی تبریز — حضور در لیگ دسته اول ۱۳۸۷–۱۳۸۹؛ سپس منحل
+IR-0303,tabriz,تبریز,east-azerbaijan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 102),verified,رخش خودرو تبریز — لیگ دسته دوم ۱۴۰۵–۱۴۰۶ (گروه اول)
 IR-0303,tabriz,تبریز,east-azerbaijan,ski,secondary,research,irannama.iran.ir (پیست اسکی سهند تبریز),needs-check,پیست سهند تبریز در فهرست پیست‌های بین‌المللی آمده است.
 IR-0303,tabriz,تبریز,east-azerbaijan,mountaineering,secondary,research,web search: سبلان / سهند,needs-check,کوه سهند و سبلان در پیرامون تبریز.
+IR-0303,tabriz,تبریز,east-azerbaijan,wrestling,primary,research,آذرقلم (اولین مدال جهانی در کشتی برای تبریز),verified,پرویز هادی، کشتی‌گیر تبریزی؛ برنز کشتی آزاد وزن ۱۲۵ کیلوگرم مسابقات جهانی ۲۰۱۸ مجارستان، نخستین مدال جهانی کشتی آذربایجان شرقی.
+IR-0303,tabriz,تبریز,east-azerbaijan,swimming,secondary,research,فدراسیون شنا (توفیق یوسف‌زاده),verified,توفیق یوسف‌زاده، متولد ۱۶ اسفند ۱۳۰۹ در تبریز؛ رکورددار آسیا در ۲۰۰ متر قورباغه در سال ۱۹۳۱.
+IR-0303,tabriz,تبریز,east-azerbaijan,athletics,secondary,research,صداوسیما (قهرمانی ورزشکار تبریزی در مسابقات ارتش‌های جهان),verified,مهدی پیرجهان، دوومیدانی‌کار تبریزی؛ طلای دوی ۴۰۰ متر مانع در مسابقات ارتش‌های جهان ۲۰۱۹.
+IR-0303,tabriz,تبریز,east-azerbaijan,deaflympics,secondary,research,فارس (قهرمان جهان، بعد از ۱۰ سال صاحب شغل شد),needs-check,سجاد پیرآیقرچمن، پرتابگر دیسک آذربایجان شرقی؛ طلای المپیک ناشنوایان ۲۰۱۷ چین. شهر دقیق تولد نیازمند تأیید.
 IR-0305,sarab,سراب,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0306,maragheh,مراغه,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0307,marand,مرند,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-0310,mianeh,میانه,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0310,mianeh,میانه,east-azerbaijan,taekwondo,primary,research,کمیته ملی المپیک (یوسف کرمی),verified,یوسف کرمی، متولد ۲ فروردین ۱۳۶۲ در میانه؛ برنز تکواندو المپیک آتن ۲۰۰۴ و دو طلای قهرمانی جهان ۲۰۰۳ و ۲۰۱۱.
 IR-0311,hashtrud,هشترود,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0312,bonab,بناب,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0313,bostanabad,بستان‌آباد,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -79,7 +84,7 @@ IR-0320,malekan,ملکان,east-azerbaijan,,,,,no-claim,هنوز ادعای ور
 IR-0321,azarshahr,آذرشهر,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0322,osku,اسکو,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0323,charoymaq,چاراویماق,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-0324,varzaqan,ورزقان,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0324,varzaqan,ورزقان,east-azerbaijan,futsal,primary,research,خبرگزاری مهر (آغاز نیم‌فصل دوم لیگ فوتسال),verified,مس سونگون ورزقان، نمایندهٔ آذربایجان شرقی در لیگ برتر فوتسال ۱۴۰۵–۱۴۰۶ (دوم جدول در پایان نیم‌فصل اول با ۲۸ امتیاز).
 IR-0325,ajabshir,عجب‌شیر,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0326,khoda-afarin,خداآفرین,east-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-04-baruq,baruq,باروق,west-azerbaijan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -122,7 +127,7 @@ IR-06-dezpart,dezpart,دزپارت,khuzestan,,,,,no-claim,هنوز ادعای و
 IR-06-karkheh,karkheh,کرخه,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0601,abadan,آبادان,khuzestan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 21),verified,صنعت نفت آبادان — لیگ برتر ۱۴۰۵–۱۴۰۶
 IR-0601,abadan,آبادان,khuzestan,basketball,primary,article-extract,docs/live-site/county-articles/شهرستان آبادان.md (ورزش: بسکتبال در لیگ برتر),verified,تیم بسکتبال آبادان سال‌ها در لیگ برتر حضور داشته است.
-IR-0602,andimeshk,اندیمشک,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0602,andimeshk,اندیمشک,khuzestan,wrestling,primary,research,عصر اهواز (۵ ورزشکار خوزستانی در المپیک پاریس ۲۰۲۴),verified,امین کاویانی‌نژاد، از اندیمشک؛ نمایندهٔ کشتی فرنگی وزن ۷۷ کیلوگرم المپیک پاریس ۲۰۲۴.
 IR-0603,ahvaz-city,اهواز,khuzestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 19),verified,استقلال اهواز — دسته ۳ / استانی (پس از انحلال ۱۳۹۹ و احیای ۱۴۰۰)
 IR-0603,ahvaz-city,اهواز,khuzestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 22),verified,شاهین اهواز — غیرفعال / سطوح پایین
 IR-0603,ahvaz-city,اهواز,khuzestan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 23),verified,فولاد خوزستان — لیگ برتر ۱۴۰۵–۱۴۰۶
@@ -131,23 +136,27 @@ IR-0603,ahvaz-city,اهواز,khuzestan,football,primary,football-club,content-c
 IR-0603,ahvaz-city,اهواز,khuzestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 75),verified,پگاه خوزستان — حضور در لیگ دسته اول؛ سپس منحل
 IR-0603,ahvaz-city,اهواز,khuzestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 76),verified,دیهیم اهواز — امتیاز در ۱۳۸۷ به فولاد نوین خوزستان واگذار شد
 IR-0603,ahvaz-city,اهواز,khuzestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 78),verified,ملی حفاری اهواز — حضور در لیگ دسته اول؛ سپس منحل
-IR-0604,izeh,ایذه,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-0605,mahshahr,ماهشهر,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-0606,behbahan,بهبهان,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0603,ahvaz-city,اهواز,khuzestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 100),verified,نفت اهواز — لیگ دسته دوم ۱۴۰۵–۱۴۰۶ (گروه دوم، صعود از لیگ دسته سوم)
+IR-0604,izeh,ایذه,khuzestan,wrestling,primary,research,عصر اهواز (۵ ورزشکار خوزستانی در المپیک پاریس ۲۰۲۴),verified,علیرضا مهمدی، از ایذه؛ نقرهٔ کشتی فرنگی وزن ۸۷ کیلوگرم المپیک پاریس ۲۰۲۴.
+IR-0605,mahshahr,ماهشهر,khuzestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 101),verified,شهرداری بندرماهشهر — لیگ دسته دوم ۱۴۰۵–۱۴۰۶ (گروه اول)
+IR-0606,behbahan,بهبهان,khuzestan,taekwondo,primary,research,عصر اهواز (۵ ورزشکار خوزستانی در المپیک پاریس ۲۰۲۴),verified,مهدی محسن‌نژاد، متولد بهبهان؛ نمایندهٔ تکواندو وزن ۶۰ کیلوگرم ایران در المپیک پاریس ۲۰۲۴.
 IR-0607,khorramshahr,خرمشهر,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0608,dezful,دزفول,khuzestan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 77),verified,استقلال دزفول — حضور یک فصل در لیگ دسته اول؛ سپس سطوح پایین
+IR-0608,dezful,دزفول,khuzestan,wrestling,primary,research,عصر اهواز (۵ ورزشکار خوزستانی در المپیک پاریس ۲۰۲۴),verified,سعید اسماعیلی، از دزفول؛ طلای کشتی فرنگی وزن ۶۷ کیلوگرم المپیک پاریس ۲۰۲۴.
 IR-0609,dasht-azadegan,دشت آزادگان,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0610,ramhormoz,رامهرمز,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0611,shadegan,شادگان,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0612,shushtar,شوشتر,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0613,masjed-soleyman,مسجدسلیمان,khuzestan,football,primary,football-club,content-catalog/new-goals/football-clubs.csv (id 20),verified,نفت مسجدسلیمان — لیگ آزادگان ۱۴۰۵–۱۴۰۶
+IR-0613,masjed-soleyman,مسجدسلیمان,khuzestan,weightlifting,primary,research,ویکی‌پدیا فارسی (نواب نصیرشلال),needs-check,نواب نصیرشلال در ۱۳۶۸ در مسجدسلیمان (برخی منابع: اهواز) متولد شد؛ طلای وزنه‌برداری المپیک لندن ۲۰۱۲ (۱۰۵ کیلوگرم).
 IR-0614,shush,شوش,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0615,bagh-e-malek,باغملک,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0616,omidiyeh,امیدیه,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0617,lali,لالی,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0618,hendijan,هندیجان,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-0619,ramshir,رامشیر,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-0620,gotvand,گتوند,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-0620,gotvand,گتوند,khuzestan,wrestling,primary,research,بی‌بی‌سی فارسی (میرزازاده نخستین مدال ایران در پاریس),verified,امین میرزازاده، متولد ۱۸ دی ۱۳۷۶ در گتوند؛ نخستین مدال کاروان ایران در المپیک پاریس ۲۰۲۴ (برنز ۱۳۰ کیلوگرم) و قهرمان جهان ۲۰۲۲ و ۱۴۰۴.
+IR-0620,gotvand,گتوند,khuzestan,parapowerlifting,primary,research,باشگاه خبرنگاران (احمد امین‌زاده),verified,احمد امین‌زاده، اهل گتوند؛ طلای پاراوزنه‌برداری قهرمانی جهان گرجستان با مهار ۲۵۵ کیلوگرم.
 IR-0621,andika,اندیکا,khuzestan,wrestling-traditional,mention,article-extract,docs/live-site/county-articles/شهرستان اندیکا.md (بازی‌های محلی),verified,کشتی محلی در نوروز و موسم کوچ.
 IR-0621,andika,اندیکا,khuzestan,shooting,mention,article-extract,docs/live-site/county-articles/شهرستان اندیکا.md (بازی‌های محلی),verified,تیراندازی در فهرست بازی‌های محلی نوروز.
 IR-0622,haftkel,هفتکل,khuzestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -241,6 +250,10 @@ IR-0916,mashhad,مشهد,razavi-khorasan,football,secondary,football-club,conten
 IR-0916,mashhad,مشهد,razavi-khorasan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 48),verified,پدیده مشهد (شهر خودرو) — منحل (۳۰ مرداد ۱۴۰۱ / 2022)
 IR-0916,mashhad,مشهد,razavi-khorasan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 91),verified,فردوسی ثامن مشهد — سقوط از لیگ دسته دوم (۱۴۰۲)؛ لیگ دسته سوم
 IR-0916,mashhad,مشهد,razavi-khorasan,wrestling-traditional,secondary,research,web search: باچوخه‌کاران (دنیای اقتصاد),verified,کشتی باچوخه در مشهد.
+IR-0916,mashhad,مشهد,razavi-khorasan,volleyball,primary,research,خبرگزاری مهر (نخستین دیدار خانگی نمایندهٔ خراسان رضوی در لیگ برتر والیبال),verified,استقلال مشهد، تنها نمایندهٔ خراسان رضوی در لیگ برتر والیبال مردان ۱۴۰۵؛ خراسان رضوی در فصل ۱۴۰۵–۱۴۰۶ تیمی در لیگ‌های ملی فوتبال ندارد.
+IR-0916,mashhad,مشهد,razavi-khorasan,futsal,primary,research,صداوسیما (هفتهٔ هفتم لیگ برتر فوتسال),verified,دائم‌پناه مشهد، نمایندهٔ خراسان رضوی در لیگ برتر فوتسال ۱۴۰۵–۱۴۰۶.
+IR-0916,mashhad,مشهد,razavi-khorasan,wrestling,primary,research,دانشجو (کشتی‌گیر جوان مشهدی، صاحب مدال طلای مسابقات کشتی آزاد قهرمانی جهان),verified,احمد محمدنژاد جوان، کشتی‌گیر ۲۳ سالهٔ مشهدی؛ طلای کشتی آزاد وزن ۶۱ کیلوگرم مسابقات قهرمانی جهان ۲۰۲۶.
+IR-0916,mashhad,مشهد,razavi-khorasan,futsal,secondary,research,ویکی‌پدیا فارسی (مهدی جاوید),verified,مهدی جاوید، متولد ۱۳ اردیبهشت ۱۳۶۶ در مشهد؛ فوتسالیست تیم ملی و قهرمان آسیا با گیتی‌پسند.
 IR-0917,neyshabur,نیشابور,razavi-khorasan,wrestling-traditional,secondary,research,web search: باچوخه‌کاران (دنیای اقتصاد),needs-check,کشتی باچوخه در نیشابور.
 IR-0918,chenaran,چناران,razavi-khorasan,wrestling-traditional,secondary,research,web search: باچوخه‌کاران (دنیای اقتصاد),verified,کشتی باچوخه در چناران.
 IR-0919,khaf,خواف,razavi-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
