@@ -1833,8 +1833,8 @@
       30487
     ],
     "inc/design-2026.php": [
-      "cef22f5a1b056481e3ce3726910698162b1d55cb471a19cf09ecd2e8a0a11288",
-      46364
+      "4b53cea3b778dea3fb74ad8e9be98e229055867835cfd819459294d0332829d8",
+      46374
     ],
     "inc/draft-zip-import.php": [
       "2cf82969dc3809b3748dbfe649e0e69ff5b89b311e454b6e8b37be784a9dc68b",
@@ -2417,7 +2417,7 @@
       4548
     ]
   },
-  "sha256": "90666fd58c68c1632e1bf62a32f53efc8427bb0cad20f477707ed939a7335847",
+  "sha256": "db0f3c73b9388ea0d86c3d81a815507431413adca4b2a3160b89c7284982cbce",
   "theme": "sa-gp-child/",
   "version": "2.54.0"
 }

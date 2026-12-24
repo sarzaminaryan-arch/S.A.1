@@ -376,7 +376,7 @@ function sa_2026_mobile_nav_groups() {
 	$primary[] = array(
 		'label'  => 'مهارت‌های طبیعت‌گردی و سفر',
 		'sub'    => 'کمپینگ ایمن، کمک‌های اولیه و مهارت‌های جاده',
-		'url'    => function_exists( 'sa_guide_url' ) ? sa_guide_url() : home_url( '/travel-guide/' ),
+		'url'    => function_exists( 'sa_2026_guide_url' ) ? sa_2026_guide_url() : home_url( '/travel-guide/' ),
 		'key'    => 'guide',
 		'active' => function_exists( 'sa_guide_is_section' ) ? sa_guide_is_section() : false,
 	);
