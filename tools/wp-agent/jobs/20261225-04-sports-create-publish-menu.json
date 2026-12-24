@@ -1,0 +1,520 @@
+{
+  "note": "ساخت، انتشار و منولینک ورزش در یک جاب: بازرسی 03 ثابت کرد برگه‌های ورزش (هاب و ۳۱ استان) روی سایت وجود ندارند — تعمیر قالب هرگز اجرا نشده. این جاب برگه‌ها را دقیقاً با همان اسلاگ/عنوان/محتوای sa_sports_repair می‌سازد (تعمیر آینده همان‌ها را به فرزندی می‌گیرد و تکراری نمی‌سازد)، منتشر می‌کند (تأیید صریح مالک: پاسخ «بله» به پرسش انتشار + دستور افزودن لینک فهرست‌ها در گفتگوی ۲۵ دسامبر) و لینک «ورزش» را به منوی اصلی و پابرگ می‌افزاید.",
+  "steps": [
+    {
+      "cmd": "ping",
+      "require_theme": "2.55.3"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش ایران — باشگاه‌ها و ورزشکاران استان‌ها",
+      "content_file": "tools/wp-agent/outbox/sports/sports.html",
+      "slug": "sports"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "sports",
+      "owner_approved_publish": true,
+      "reason": "انتشار هاب ورزش — تأیید صریح مالک در گفتگوی ۲۵ دسامبر («بله … لینکشو توی فهرست‌ها جاده، هم فوتر هم همبرگری»)"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش مرکزی",
+      "content_file": "tools/wp-agent/outbox/sports/markazi.html",
+      "slug": "markazi",
+      "excerpt": "2 باشگاه · 0 فوتبالیست متولد استان · 2 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "markazi",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش مرکزی — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش گیلان",
+      "content_file": "tools/wp-agent/outbox/sports/gilan.html",
+      "slug": "gilan",
+      "excerpt": "9 باشگاه · 3 فوتبالیست متولد استان · 4 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "gilan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش گیلان — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش مازندران",
+      "content_file": "tools/wp-agent/outbox/sports/mazandaran.html",
+      "slug": "mazandaran",
+      "excerpt": "7 باشگاه · 10 فوتبالیست متولد استان · 14 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "mazandaran",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش مازندران — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش آذربایجان شرقی",
+      "content_file": "tools/wp-agent/outbox/sports/east-azerbaijan.html",
+      "slug": "east-azerbaijan",
+      "excerpt": "7 باشگاه · 5 فوتبالیست متولد استان · 6 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "east-azerbaijan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش آذربایجان شرقی — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش آذربایجان غربی",
+      "content_file": "tools/wp-agent/outbox/sports/west-azerbaijan.html",
+      "slug": "west-azerbaijan",
+      "excerpt": "1 باشگاه · 0 فوتبالیست متولد استان · 1 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "west-azerbaijan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش آذربایجان غربی — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش کرمانشاه",
+      "content_file": "tools/wp-agent/outbox/sports/kermanshah.html",
+      "slug": "kermanshah",
+      "excerpt": "2 باشگاه · 3 فوتبالیست متولد استان · 1 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "kermanshah",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش کرمانشاه — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش خوزستان",
+      "content_file": "tools/wp-agent/outbox/sports/khuzestan.html",
+      "slug": "khuzestan",
+      "excerpt": "13 باشگاه · 5 فوتبالیست متولد استان · 9 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "khuzestan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش خوزستان — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش فارس",
+      "content_file": "tools/wp-agent/outbox/sports/fars.html",
+      "slug": "fars",
+      "excerpt": "4 باشگاه · 5 فوتبالیست متولد استان · 3 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "fars",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش فارس — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش کرمان",
+      "content_file": "tools/wp-agent/outbox/sports/kerman.html",
+      "slug": "kerman",
+      "excerpt": "5 باشگاه · 4 فوتبالیست متولد استان · 2 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "kerman",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش کرمان — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش خراسان رضوی",
+      "content_file": "tools/wp-agent/outbox/sports/razavi-khorasan.html",
+      "slug": "razavi-khorasan",
+      "excerpt": "6 باشگاه · 2 فوتبالیست متولد استان · 4 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "razavi-khorasan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش خراسان رضوی — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش اصفهان",
+      "content_file": "tools/wp-agent/outbox/sports/isfahan.html",
+      "slug": "isfahan",
+      "excerpt": "7 باشگاه · 2 فوتبالیست متولد استان · 14 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "isfahan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش اصفهان — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش سیستان و بلوچستان",
+      "content_file": "tools/wp-agent/outbox/sports/sistan-baluchestan.html",
+      "slug": "sistan-baluchestan",
+      "excerpt": "1 باشگاه · 0 فوتبالیست متولد استان · 1 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "sistan-baluchestan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش سیستان و بلوچستان — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش کردستان",
+      "content_file": "tools/wp-agent/outbox/sports/kurdistan.html",
+      "slug": "kurdistan",
+      "excerpt": "1 باشگاه · 3 فوتبالیست متولد استان · 1 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "kurdistan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش کردستان — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش همدان",
+      "content_file": "tools/wp-agent/outbox/sports/hamadan.html",
+      "slug": "hamadan",
+      "excerpt": "2 باشگاه · 2 فوتبالیست متولد استان · 5 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "hamadan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش همدان — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش چهارمحال و بختیاری",
+      "content_file": "tools/wp-agent/outbox/sports/chaharmahal-bakhtiari.html",
+      "slug": "chaharmahal-bakhtiari",
+      "excerpt": "1 باشگاه · 0 فوتبالیست متولد استان · 2 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "chaharmahal-bakhtiari",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش چهارمحال و بختیاری — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش لرستان",
+      "content_file": "tools/wp-agent/outbox/sports/lorestan.html",
+      "slug": "lorestan",
+      "excerpt": "4 باشگاه · 6 فوتبالیست متولد استان · 2 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "lorestan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش لرستان — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش ایلام",
+      "content_file": "tools/wp-agent/outbox/sports/ilam.html",
+      "slug": "ilam",
+      "excerpt": "1 باشگاه · 0 فوتبالیست متولد استان · 2 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "ilam",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش ایلام — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش کهگیلویه و بویراحمد",
+      "content_file": "tools/wp-agent/outbox/sports/kohgiluyeh-boyer-ahmad.html",
+      "slug": "kohgiluyeh-boyer-ahmad",
+      "excerpt": "2 باشگاه · 1 فوتبالیست متولد استان · 3 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "kohgiluyeh-boyer-ahmad",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش کهگیلویه و بویراحمد — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش بوشهر",
+      "content_file": "tools/wp-agent/outbox/sports/bushehr.html",
+      "slug": "bushehr",
+      "excerpt": "5 باشگاه · 7 فوتبالیست متولد استان · 2 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "bushehr",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش بوشهر — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش زنجان",
+      "content_file": "tools/wp-agent/outbox/sports/zanjan.html",
+      "slug": "zanjan",
+      "excerpt": "1 باشگاه · 2 فوتبالیست متولد استان · 2 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "zanjan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش زنجان — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش سمنان",
+      "content_file": "tools/wp-agent/outbox/sports/semnan.html",
+      "slug": "semnan",
+      "excerpt": "2 باشگاه · 0 فوتبالیست متولد استان · 2 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "semnan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش سمنان — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش یزد",
+      "content_file": "tools/wp-agent/outbox/sports/yazd.html",
+      "slug": "yazd",
+      "excerpt": "5 باشگاه · 2 فوتبالیست متولد استان · 2 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "yazd",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش یزد — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش هرمزگان",
+      "content_file": "tools/wp-agent/outbox/sports/hormozgan.html",
+      "slug": "hormozgan",
+      "excerpt": "6 باشگاه · 2 فوتبالیست متولد استان · 0 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "hormozgan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش هرمزگان — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش تهران",
+      "content_file": "tools/wp-agent/outbox/sports/tehran.html",
+      "slug": "tehran",
+      "excerpt": "19 باشگاه · 13 فوتبالیست متولد استان · 14 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "tehran",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش تهران — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش اردبیل",
+      "content_file": "tools/wp-agent/outbox/sports/ardabil.html",
+      "slug": "ardabil",
+      "excerpt": "2 باشگاه · 1 فوتبالیست متولد استان · 8 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "ardabil",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش اردبیل — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش قم",
+      "content_file": "tools/wp-agent/outbox/sports/qom.html",
+      "slug": "qom",
+      "excerpt": "1 باشگاه · 1 فوتبالیست متولد استان · 2 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "qom",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش قم — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش قزوین",
+      "content_file": "tools/wp-agent/outbox/sports/qazvin.html",
+      "slug": "qazvin",
+      "excerpt": "2 باشگاه · 2 فوتبالیست متولد استان · 3 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "qazvin",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش قزوین — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش گلستان",
+      "content_file": "tools/wp-agent/outbox/sports/golestan.html",
+      "slug": "golestan",
+      "excerpt": "2 باشگاه · 5 فوتبالیست متولد استان · 2 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "golestan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش گلستان — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش خراسان شمالی",
+      "content_file": "tools/wp-agent/outbox/sports/north-khorasan.html",
+      "slug": "north-khorasan",
+      "excerpt": "3 باشگاه · 1 فوتبالیست متولد استان · 1 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "north-khorasan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش خراسان شمالی — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش خراسان جنوبی",
+      "content_file": "tools/wp-agent/outbox/sports/south-khorasan.html",
+      "slug": "south-khorasan",
+      "excerpt": "0 باشگاه · 1 فوتبالیست متولد استان · 1 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "south-khorasan",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش خراسان جنوبی — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "draft",
+      "type": "page",
+      "title": "ورزش البرز",
+      "content_file": "tools/wp-agent/outbox/sports/alborz.html",
+      "slug": "alborz",
+      "excerpt": "3 باشگاه · 1 فوتبالیست متولد استان · 0 ورزشکار جهانی"
+    },
+    {
+      "cmd": "publish-draft",
+      "type": "page",
+      "slug": "alborz",
+      "owner_approved_publish": true,
+      "reason": "انتشار برگهٔ ورزش البرز — تأیید صریح مالک در گفتگوی ۲۵ دسامبر ۲۰۲۶"
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/"
+      ],
+      "marker": [
+        "ورزش ایران"
+      ]
+    },
+    {
+      "cmd": "nav-menu",
+      "location": "primary",
+      "title": "ورزش",
+      "path": "/sports/",
+      "verify_page_slug": "sports"
+    },
+    {
+      "cmd": "nav-menu",
+      "location": "footer",
+      "title": "ورزش",
+      "path": "/sports/",
+      "verify_page_slug": "sports"
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/"
+      ],
+      "marker": [
+        "sarzaminaryan.ir/sports/"
+      ]
+    }
+  ]
+}
