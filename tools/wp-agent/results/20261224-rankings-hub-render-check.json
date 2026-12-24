@@ -1,0 +1,223 @@
+{
+  "job": "tools/wp-agent/jobs/20261224-rankings-hub-render-check.json",
+  "started_utc": "2026-12-24T00:20:20+00:00",
+  "note": "تشخیص فقط‌خواندنی: آیا برگه‌های فرزند هاب رتبه‌بندی واقعاً بخششان را رندر می‌کنند؟ (پروب قبلی فقط وضعیت/H1/رباتس را می‌دید.)",
+  "ok": true,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.53.0",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-12-24T00:20:21+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "content-probe",
+      "result": {
+        "ok": true,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/rankings/unemployment/",
+            "status": 200,
+            "bytes": 171228,
+            "markers": {
+              "sa-rank-hub-strip": true,
+              "sa-lfs-hero-title": true
+            },
+            "missing": []
+          }
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "cmd": "content-probe",
+      "result": {
+        "ok": true,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/rankings/indicators/",
+            "status": 200,
+            "bytes": 193143,
+            "markers": {
+              "sa-rank-hub-strip": true,
+              "sa-rank-table": true
+            },
+            "missing": []
+          }
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "cmd": "content-probe",
+      "result": {
+        "ok": true,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/rankings/compare/",
+            "status": 200,
+            "bytes": 103557,
+            "markers": {
+              "sa-rank-hub-strip": true,
+              "sa-rank-compare": true
+            },
+            "missing": []
+          }
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "cmd": "content-probe",
+      "result": {
+        "ok": true,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/rankings/unesco/",
+            "status": 200,
+            "bytes": 84464,
+            "markers": {
+              "sa-rank-hub-strip": true,
+              "sa-rank-global": true
+            },
+            "missing": []
+          }
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "cmd": "content-probe",
+      "result": {
+        "ok": true,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/rankings/finder/",
+            "status": 200,
+            "bytes": 163624,
+            "markers": {
+              "sa-rank-hub-strip": true,
+              "sa-rank-finder": true
+            },
+            "missing": []
+          }
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "cmd": "content-probe",
+      "result": {
+        "ok": true,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/rankings/seasonal/",
+            "status": 200,
+            "bytes": 90108,
+            "markers": {
+              "sa-rank-hub-strip": true,
+              "sa-rank-seasonal": true
+            },
+            "missing": []
+          }
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "cmd": "content-probe",
+      "result": {
+        "ok": true,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/rankings/quiz/",
+            "status": 200,
+            "bytes": 86368,
+            "markers": {
+              "sa-rank-hub-strip": true,
+              "sa-rank-quiz": true
+            },
+            "missing": []
+          }
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "cmd": "content-probe",
+      "result": {
+        "ok": true,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/rankings/directory/",
+            "status": 200,
+            "bytes": 113899,
+            "markers": {
+              "sa-rank-hub-strip": true,
+              "sa-rank-directory": true
+            },
+            "missing": []
+          }
+        ]
+      }
+    },
+    {
+      "n": 10,
+      "cmd": "content-probe",
+      "result": {
+        "ok": true,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/rankings/",
+            "status": 200,
+            "bytes": 572580,
+            "markers": {
+              "sa-rank-hub__grid": true,
+              "sa-lfs-hero-title": true,
+              "sa-rank-table": true
+            },
+            "missing": []
+          }
+        ]
+      }
+    },
+    {
+      "n": 11,
+      "cmd": "content-probe",
+      "result": {
+        "ok": true,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/rankings/methodology/",
+            "status": 200,
+            "bytes": 139375,
+            "markers": {
+              "sa-rank-method": true
+            },
+            "missing": []
+          }
+        ]
+      }
+    }
+  ],
+  "finished_utc": "2026-12-24T00:20:39+00:00"
+}
