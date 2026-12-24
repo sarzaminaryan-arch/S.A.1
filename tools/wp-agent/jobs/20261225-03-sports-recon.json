@@ -1,0 +1,33 @@
+{
+  "note": "بازرسی فقط‌خواندنی: چرا publish-draft نتوانست برگهٔ sports را پیدا کند؟ فهرست برگه‌های با اسلاگ sports/markazi و جست‌وجوی «ورزش» و sports. قفل جاب 20261225-02 پاک می‌شود (بازبینی دستی: خطا در مرحلهٔ GET رخ داد و هیچ نوشتنی انجام نشد — هیچ backup_id در نتیجه نیست).",
+  "acknowledge_reconciled_job": "20261225-02-sports-publish-menu.json",
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "list",
+      "type": "page",
+      "slug": "sports",
+      "per_page": 20
+    },
+    {
+      "cmd": "list",
+      "type": "page",
+      "slug": "markazi",
+      "per_page": 20
+    },
+    {
+      "cmd": "list",
+      "type": "page",
+      "search": "ورزش",
+      "per_page": 30
+    },
+    {
+      "cmd": "list",
+      "type": "page",
+      "search": "sports",
+      "per_page": 30
+    }
+  ]
+}
