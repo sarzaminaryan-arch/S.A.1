@@ -1,0 +1,94 @@
+{
+  "job": "tools/wp-agent/jobs/20261225-05-sports-verify-purge.json",
+  "started_utc": "2026-12-24T23:58:05+00:00",
+  "note": "پاک‌سازی کش LiteSpeed پس از افزودن لینک منو (فرمان مالک: لینک ورزش در فهرست‌ها) و پروب نهایی صفحهٔ اصلی و /sports/ تا نمایش لینک تأیید شود. صفحهٔ اصلی در پروب قبلی هنوز نسخهٔ کش‌شده بود.",
+  "ok": true,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.55.3",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-12-24T23:58:07+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "cache-purge",
+      "result": {
+        "purged": "all"
+      }
+    },
+    {
+      "n": 3,
+      "cmd": "content-probe",
+      "result": {
+        "ok": false,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/",
+            "status": 200,
+            "bytes": 169367,
+            "markers": {
+              "sarzaminaryan.ir/sports/": false,
+              "ورزش ایران": false
+            },
+            "missing": [
+              "sarzaminaryan.ir/sports/",
+              "ورزش ایران"
+            ]
+          },
+          {
+            "url": "https://sarzaminaryan.ir/sports/",
+            "status": 200,
+            "bytes": 81377,
+            "markers": {
+              "sarzaminaryan.ir/sports/": true,
+              "ورزش ایران": true
+            },
+            "missing": []
+          }
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "cmd": "nav-menu",
+      "result": {
+        "ok": true,
+        "menu": "منوی اصلی",
+        "menu_id": 60,
+        "status": "already-present",
+        "url": "https://sarzaminaryan.ir/sports/"
+      }
+    },
+    {
+      "n": 5,
+      "cmd": "nav-menu",
+      "result": {
+        "ok": true,
+        "menu": "منوی پابرگ",
+        "menu_id": 61,
+        "status": "already-present",
+        "url": "https://sarzaminaryan.ir/sports/"
+      }
+    }
+  ],
+  "finished_utc": "2026-12-24T23:58:23+00:00"
+}
