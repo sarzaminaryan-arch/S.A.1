@@ -358,7 +358,7 @@ IR-1118,qasr-e-qand,قصرقند,sistan-baluchestan,,,,,no-claim,هنوز ادع
 IR-1119,fanuj,فنوج,sistan-baluchestan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1201,baneh,بانه,kurdistan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1202,bijar,بیجار,kurdistan,ski,secondary,research,irannama.iran.ir (پیست بیجار),needs-check,پیست بیجار در استان کردستان.
-IR-1203,saqqez,سقز,kurdistan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1203,saqqez,سقز,kurdistan,wrestling,primary,research,تسنیم (کشتی کردستان در مسیر جهش),verified,محمد مبین عظیمی، متولد ۲۰ اردیبهشت ۱۳۸۱ در شهرستان سقز؛ طلای جوانان جهان ۲۰۲۳ و طلای زیر ۲۳ سال جهان ۲۰۲۵.
 IR-1204,sanandaj,سنندج,kurdistan,futsal,primary,research,صداوسیمای کردستان (قرعه‌کشی لیگ دسته اول فوتسال ۱۴۰۵),verified,پاریزه‌ر سنندج؛ نمایندهٔ کردستان در لیگ دسته اول فوتسال ۱۴۰۵–۱۴۰۶.
 IR-1204,sanandaj,سنندج,kurdistan,basketball,secondary,research,قطره (سه نماینده کردستان، ۱۴۰۵/۱۰/۰۲),needs-check,پاس کردستان در لیگ‌های ملی بسکتبال؛ شهرستان میزبان نیازمند تأیید.
 IR-1205,ghorveh,قروه,kurdistan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -386,8 +386,13 @@ IR-14-falard,falard,فلارد,chaharmahal-bakhtiari,,,,,no-claim,هنوز اد�
 IR-14-farrokhshahr,farrokhshahr,فرخ‌شهر,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-14-khanmirza,khanmirza,خانمیرزا,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1401,borujen,بروجن,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-1402,sharekurd,شهرکرد,chaharmahal-bakhtiari,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 115),verified,بام شهرکرد — منحل (پس از سقوط از لیگ دسته دوم ۹۱–۱۳۹۰)
 IR-1402,sharekurd,شهرکرد,chaharmahal-bakhtiari,ski,secondary,research,irannama.iran.ir (پیست چلگرد),needs-check,پیست چلگرد در شهرستان شهرکرد.
 IR-1402,sharekurd,شهرکرد,chaharmahal-bakhtiari,futsal,primary,research,صداوسیما (واگذاری امتیاز سفیر گفتمان تهران به جوادالائمه شهرکرد، ۱۴۰۴),verified,جوادالائمه شهرکرد؛ نمایندهٔ چهارمحال و بختیاری در لیگ برتر فوتسال.
+IR-1402,sharekurd,شهرکرد,chaharmahal-bakhtiari,basketball,primary,research,ویکی‌پدیا فارسی (محمد جمشیدی),verified,محمد جمشیدی، متولد ۸ مرداد ۱۳۷۰ در شهرکرد؛ طلای جام ملت‌های آسیا ۲۰۱۳ و ۲۰۱۶ و نقرهٔ بازی‌های آسیایی ۲۰۱۴.
+IR-1402,sharekurd,شهرکرد,chaharmahal-bakhtiari,kickboxing,secondary,research,همشهری آنلاین (کیک‌بوکسینگ‌کار چهارمحال و بختیاری قهرمان جهان شد),needs-check,محمد قائدی، ورزشکار چهارمحال و بختیاری؛ کمربند طلایی قهرمانی جهان (دبی، ۱۴۰۰) و رتبهٔ ۱ جهان. (شهرستان دقیق تولد صریح نیست.)
+IR-1402,sharekurd,شهرکرد,chaharmahal-bakhtiari,judo,secondary,research,خبرگزاری صدا و سیما (استقبال از چهار ورزشکار مدال‌آور ژیمنازیاد جهانی ۲۰۲۶ در شهرکرد),needs-check,ساجده یاری (نقره) و یلدا بهرامی (برنز) در جودو، المپیک دانش‌آموزان جهان (ژیمنازیاد) ۲۰۲۶ برزیل. (شهرستان دقیق تولد صریح نیست.)
+IR-1402,sharekurd,شهرکرد,chaharmahal-bakhtiari,athletics,secondary,research,خبرگزاری صدا و سیما (استقبال از چهار ورزشکار مدال‌آور ژیمنازیاد جهانی ۲۰۲۶ در شهرکرد),needs-check,علیرضا صمیمی، دوومیدانی‌کار چهارمحال و بختیاری؛ برنز پرتاب دیسک المپیک دانش‌آموزان جهان (ژیمنازیاد) ۲۰۲۶ برزیل. (شهرستان دقیق تولد صریح نیست.)
 IR-1403,farsan,فارسان,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1404,lordegan,لردگان,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1405,ardal,اردل,chaharmahal-bakhtiari,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -449,14 +454,17 @@ IR-1810,asaluyeh,عسلویه,bushehr,,,,,no-claim,هنوز ادعای ورزش�
 IR-1901,abhar,ابهر,zanjan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1903,khodabandeh,خدابنده,zanjan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1904,zanjan-city,زنجان,zanjan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 73),verified,شهاب زنجان — واگذاری به تهران پس از فصل ۱۳۹۰؛ سرانجام لیگ دسته چهار
+IR-1904,zanjan-city,زنجان,zanjan,weightlifting,primary,research,خبرگزاری مهر (اهدای مدال جهانی قوی‌ترین وزنه‌بردار جوان),verified,حمیدرضا محمدی تنها، متولد ۱۳۸۷ در زنجان؛ سه طلای جوانان جهان پرو ۲۰۲۵ (مجموع ۳۹۴ کیلوگرم).
+IR-1904,zanjan-city,زنجان,zanjan,weightlifting,primary,research,ایسنا (وزنه‌بردار زنجانی به نشان نقرهٔ مسابقات قهرمانی جهان دست یافت),verified,مهدی کرمی، وزنه‌بردار زنجانی؛ نقرهٔ یک‌ضرب قهرمانی جهان ۲۰۲۲ بوگوتا (۱۰۹ کیلوگرم).
 IR-1906,ejrud,ایجرود,zanjan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1907,kharadere,خرمدره,zanjan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1908,tarom,طارم,zanjan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1909,mahneshan,ماهنشان,zanjan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-1910,soltaniyeh,سلطانیه,zanjan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-2001,damghan,دامغان,semnan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
-IR-2002,semnan-city,سمنان,semnan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
+IR-2001,damghan,دامغان,semnan,athletics,primary,research,ایرنا (نماینده سمنان بر سکوی نخست پرتاب دیسک المپیک دانش‌آموزان جهان ایستاد),verified,سجاد محمدزاده جعفری، دانش‌آموز شهرستان دامغان؛ طلای پرتاب دیسک کلاس F۵۷ المپیک دانش‌آموزان جهان ۲۰۲۶ برزیل.
+IR-2002,semnan-city,سمنان,semnan,football,secondary,football-club,content-catalog/new-goals/football-clubs.csv (id 116),verified,هف سمنان — لیگ دسته دوم (۹۴–۹۶)
 IR-2003,shahrud,شاهرود,semnan,volleyball,primary,research,ایسنا (لیگ دسته یک والیبال ۱۴۰۵),verified,عقاب نهاجا شاهرود؛ نمایندهٔ سمنان در لیگ دسته یک والیبال.
+IR-2003,shahrud,شاهرود,semnan,taekwondo,primary,research,خبرگزاری مهر (پاسداشت قهرمانان شاهرودی اعزامی به مسابقات آسیایی),verified,هلیا ابراهیمیان، تکواندوکار اهل شاهرود؛ نایب‌قهرمان جهان (بوسنی ۲۰۲۳) و نایب‌قهرمان دانش‌آموزی جهان ۲۰۲۶.
 IR-2004,garmsar,گرمسار,semnan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2005,mehdishahr,مهدی‌شهر,semnan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2006,aradan,آرادان,semnan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
@@ -595,6 +603,8 @@ IR-2807,garmeh,گرمه,north-khorasan,,,,,no-claim,هنوز ادعای ورزش
 IR-2808,raz-jargalan,راز و جرگلان,north-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-29-eshqabad,eshqabad,عشق‌آباد,south-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2901,birjand,بیرجند,south-khorasan,futsal,secondary,research,صداوسیما (قرعه‌کشی لیگ دسته اول فوتسال ۱۴۰۵),verified,نود بیرجند؛ نمایندهٔ خراسان جنوبی در لیگ دسته اول فوتسال ۱۴۰۵–۱۴۰۶.
+IR-2901,birjand,بیرجند,south-khorasan,archery,secondary,research,خبرگزاری مهر (صعود ۸۳ پله‌ای کماندار خراسان جنوبی در رنکینگ جهانی),needs-check,فرهنگ خداپرست، کماندار ملی‌پوش خراسان جنوبی؛ رتبهٔ ۱۶۳ جهان (کامپوند) و قهرمان کشور ۱۴۰۴. (شهرستان دقیق تولد صریح نیست.)
+IR-2901,birjand,بیرجند,south-khorasan,futsal,primary,research,خبرگزاری صدا و سیما (تیم فوتسال نود بیرجند، صدرنشین مسابقات لیگ دسته اول فوتسال کشور),verified,تیم فوتسال نود بیرجند؛ صدرنشین لیگ دسته اول فوتسال کشور در ۱۴۰۵.
 IR-2902,darmiyan,درمیان,south-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2903,sarbisheh,سربیشه,south-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
 IR-2904,qayenat,قائنات,south-khorasan,,,,,no-claim,هنوز ادعای ورزشی ثبت نشده است؛ نیازمند پژوهش
