@@ -191,6 +191,9 @@ jobs:
       - name: 'منو و فوتر مالک (2.54.0: ترتیب موبایل، آکاردئون رتبه‌بندی، سرمه‌ای ثابت)'
         run: php wp-content/themes/sarzaminaryan-child/tests/test-nav-accordion.php
 
+      - name: 'GA4 گtag.js مستقیم (2.55.1: فقط G-VVY5879ZFG، بدون GTM/NQQNH38Z، بدون IDهای قدیمی، پوشش همهٔ صفحات)'
+        run: php wp-content/themes/sarzaminaryan-child/tests/test-analytics.php
+
       - name: 'دسته‌های مقاله (رتبه‌بندی، ورزش و فوتبال): model sync, seeding, empty = noindex, wiring'
         run: |
           python3 data-model/schema/build_topics.py --check
