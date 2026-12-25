@@ -1,0 +1,90 @@
+{
+  "job": "tools/wp-agent/jobs/20261225-08-sports-2555-verify.json",
+  "started_utc": "2026-12-25T06:57:39+00:00",
+  "note": "وریفای فقط‌خواندنی پس از نصب قالب 2.55.5 توسط مالک: نسخهٔ زنده باید 2.55.5 باشد؛ هاب /sports/ باید جدول «رتبه‌بندی ورزشی استان‌ها» را داشته باشد؛ /sports/tehran/ باید 200 و «sa-sports-province» باشد (فرزندی‌شدن توسط تعمیر خودکار)؛ صفحهٔ اصلی باید آیتم دسکتاپ «ورزش ایران» را داشته باشد. فقط پس از تأیید نصب مالک از main اجرا شود.",
+  "ok": true,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.55.5",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-12-25T06:57:40+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "content-probe",
+      "result": {
+        "ok": true,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/sports/",
+            "status": 200,
+            "bytes": 92572,
+            "markers": {
+              "رتبه‌بندی ورزشی استان‌ها": true,
+              "sa-sports-hub__grid": true
+            },
+            "missing": []
+          }
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "cmd": "content-probe",
+      "result": {
+        "ok": false,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/sports/tehran/",
+            "status": 301,
+            "bytes": 0,
+            "markers": {
+              "sa-sports-province": false
+            },
+            "missing": [
+              "sa-sports-province"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "cmd": "content-probe",
+      "result": {
+        "ok": true,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/",
+            "status": 200,
+            "bytes": 169933,
+            "markers": {
+              "ورزش ایران": true
+            },
+            "missing": []
+          }
+        ]
+      }
+    }
+  ],
+  "finished_utc": "2026-12-25T06:57:45+00:00"
+}
