@@ -524,7 +524,10 @@
 					var prov = item.getAttribute('data-sa-item-province') || '';
 
 					var matchQuery = query === '' || text.indexOf(query) !== -1;
-					var matchRegion = activeRegion === 'all' || region === activeRegion;
+					// v2.55.6: region tokens are space-separated (a sports
+					// province can carry several league tokens at once);
+					// single-token values still match exactly as before.
+					var matchRegion = activeRegion === 'all' || (' ' + region + ' ').indexOf(' ' + activeRegion + ' ') !== -1;
 					var matchProv = activeProv === '' || prov === activeProv;
 					var visible = matchQuery && matchRegion && matchProv;
 

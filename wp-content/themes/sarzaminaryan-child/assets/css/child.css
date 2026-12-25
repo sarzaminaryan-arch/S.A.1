@@ -12008,7 +12008,7 @@ body .sa-guide #sa-toc.sa-toc .sa-toc__num {
 	color: rgb(var(--sa-brand));
 }
 
-/* ── رتبه‌بندی ورزشی استان‌ها در هاب ورزش (v2.55.5) ── */
+/* ── رتبه‌بندی ورزشی استان‌ها در هاب ورزش (v2.55.5؛ کارت‌ها v2.55.6) ── */
 .sa-sports-rank {
 	border: 1px solid rgb(var(--sa-border));
 	border-radius: 1.25rem;
@@ -12019,6 +12019,13 @@ body .sa-guide #sa-toc.sa-toc .sa-toc__num {
 
 .sa-sports-rank__title {
 	margin-top: 0;
+	font-weight: 900;
+}
+
+.sa-sports-rank__season {
+	color: rgb(var(--sa-muted));
+	font-weight: 700;
+	font-size: 0.85em;
 }
 
 .sa-sports-rank__intro {
@@ -12026,42 +12033,122 @@ body .sa-guide #sa-toc.sa-toc .sa-toc__num {
 	line-height: 2;
 }
 
-.sa-sports-rank__wrap {
-	overflow-x: auto;
-	-webkit-overflow-scrolling: touch;
+.sa-sports-rank__grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1rem;
+	margin-block-start: 1.25rem;
 }
 
-.sa-sports-rank__table {
-	width: 100%;
-	border-collapse: collapse;
-	font-size: 0.9375rem;
-	background: rgb(var(--sa-surface));
-}
-
-.sa-sports-rank__table caption {
-	text-align: start;
-	padding-block: 0.75rem;
-	font-weight: 700;
-}
-
-.sa-sports-rank__table th,
-.sa-sports-rank__table td {
+.sa-sports-rank__card {
 	border: 1px solid rgb(var(--sa-border));
-	padding: 0.625rem 0.75rem;
-	text-align: center;
-	white-space: nowrap;
+	border-radius: 1rem;
+	background: rgb(var(--sa-canvas));
+	padding: 1.1rem 1.25rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.9rem;
 }
 
-.sa-sports-rank__table thead th {
-	background: rgb(var(--sa-brand) / 0.08);
+.sa-sports-rank__head {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+}
+
+.sa-sports-rank__no {
+	font-size: 1.5rem;
+	font-weight: 900;
+	line-height: 1;
+	color: rgb(var(--sa-brand));
+	min-width: 2.4rem;
+	text-align: center;
+}
+
+.sa-sports-rank__name {
+	margin: 0;
+	font-size: 1.15rem;
+	font-weight: 900;
+}
+
+.sa-sports-rank__name a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.sa-sports-rank__name a:hover {
+	color: rgb(var(--sa-brand));
+}
+
+.sa-sports-rank__stats {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 0.8rem 0.5rem;
+	margin: 0;
+	text-align: center;
+}
+
+.sa-sports-rank__stats dt {
+	font-size: 0.72rem;
+	font-weight: 700;
+	color: rgb(var(--sa-muted));
+	line-height: 1.7;
+}
+
+.sa-sports-rank__stats dd {
+	margin: 0.15rem 0 0;
+	font-size: 1.2rem;
+	font-weight: 900;
+	line-height: 1.4;
+}
+
+.sa-sports-rank__score-row {
+	margin: auto 0 0;
+	padding-top: 0.8rem;
+	border-top: 1px solid rgb(var(--sa-border));
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
 	font-weight: 800;
 }
 
-.sa-sports-rank__table tbody tr:nth-child(odd) {
-	background: rgb(var(--sa-brand-soft) / 0.4);
+.sa-sports-rank__score {
+	color: #b45309; /* زرد کهربایی — فقط امتیاز */
+	font-size: 1.45rem;
+	font-weight: 900;
 }
 
-.sa-sports-rank__score {
-	font-weight: 900;
-	color: rgb(var(--sa-brand));
+.sa-sports-rank__empty {
+	border: 1px dashed rgb(var(--sa-border));
+	border-radius: 1rem;
+	padding: 1.5rem;
+	text-align: center;
+	margin-block-start: 1rem;
+}
+
+.sa-sports-rank__reset {
+	margin-block-start: 0.5rem;
+	padding: 0.55rem 1.1rem;
+	border-radius: 0.75rem;
+	border: 1px solid rgb(var(--sa-brand));
+	background: rgb(var(--sa-brand));
+	color: #fff;
+	font-weight: 800;
+	cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+	.sa-sports-rank__grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 640px) {
+	.sa-sports-rank__grid {
+		grid-template-columns: 1fr;
+	}
+
+	.sa-sports-rank {
+		padding: 1.1rem;
+	}
 }

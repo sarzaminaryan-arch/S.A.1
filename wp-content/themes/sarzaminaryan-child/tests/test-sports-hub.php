@@ -143,10 +143,10 @@ sa_sports_check( is_callable( $callback ), 'sa_sports shortcode is registered' )
 $tehran = $callback ? $callback( array( 'province' => 'tehran' ) ) : '';
 sa_sports_check( false !== strpos( $tehran, 'sa-sports-province' ) && false !== strpos( $tehran, 'پرسپولیس' ), 'province shortcode renders tehran clubs' );
 $hub = $callback ? $callback( array() ) : '';
-sa_sports_check( false !== strpos( $hub, 'sa-sports-hub__grid' ), 'hub shortcode renders the province grid' );
-sa_sports_check( substr_count( $hub, 'sa-sports-hub__card' ) >= 31, 'hub grid lists all 31 provinces' );
+sa_sports_check( false !== strpos( $hub, 'sa-sports-rank__grid' ), 'hub shortcode renders the province card grid' );
+sa_sports_check( substr_count( $hub, 'sa-sports-rank__card' ) >= 31, 'hub grid lists all 31 provinces' );
 $unknown = $callback ? $callback( array( 'province' => 'nowhere' ) ) : '';
-sa_sports_check( false !== strpos( $unknown, 'sa-sports-hub__grid' ), 'unknown province falls back to the hub' );
+sa_sports_check( false !== strpos( $unknown, 'sa-sports-rank__grid' ), 'unknown province falls back to the hub' );
 
 /* 4. URL fallback ------------------------------------------------------------ */
 $url = sa_sports_province_url( 'tehran' );
@@ -219,7 +219,7 @@ for ( $i = 1, $n = count( $scores ); $i < $n; $i++ ) {
 sa_sports_check( $desc, 'ranking is ordered by descending score' );
 sa_sports_check( 10 === sa_sports_league_points( 'لیگ برتر' ) && 6 === sa_sports_league_points( 'لیگ آزادگان' ) && 3 === sa_sports_league_points( 'لیگ دسته دوم' ) && 2 === sa_sports_league_points( 'لیگ دسته سوم' ) && 1 === sa_sports_league_points( 'سایر' ), 'league weights are 10/6/3/2/1' );
 $rank_html = $callback ? $callback( array() ) : '';
-sa_sports_check( false !== strpos( $rank_html, 'sa-sports-rank__table' ) && false !== strpos( $rank_html, 'رتبه‌بندی ورزشی استان‌ها' ), 'hub renders the ranking table' );
+sa_sports_check( false !== strpos( $rank_html, 'sa-sports-rank__card' ) && false !== strpos( $rank_html, 'رتبه‌بندی ورزشی استان‌ها' ), 'hub renders the ranking cards' );
 // Published top-level orphan province pages resolve as real links (never anchors).
 $GLOBALS['sa_sports_pages']['tehran'] = (object) array(
 	'post_type' => 'page', 'post_name' => 'tehran', 'post_status' => 'publish', 'ID' => 8358,
@@ -241,6 +241,21 @@ sa_sports_check( false !== strpos( $seo, 'sa_sports_seo_title' ) && false !== st
 $schema = file_get_contents( SA_CHILD_DIR . 'inc/schema.php' );
 sa_sports_check( false !== strpos( $schema, 'sa_sports_schema_node' ), 'graph builder uses the sports schema node' );
 sa_sports_check( false !== strpos( $act, 'sa_sports_repair_done_2555' ) && false !== strpos( $act, 'sa_sports_seed_seo_meta' ), 'repair seeds the publish-gate SEO meta once' );
+/* 9. v2.55.6 — cards instead of the table, hub search/filter, hero template - */
+$hub_html = $callback ? $callback( array() ) : '';
+sa_sports_check( false === strpos( $hub_html, 'sa-sports-rank__table' ), 'v2.55.6: the wrapping ranking table is gone' );
+sa_sports_check( false !== strpos( $hub_html, 'data-sa-hub-item' ) && false !== strpos( $hub_html, 'data-sa-item-region=' ), 'v2.55.6: cards carry the shared hub filter hooks' );
+sa_sports_check( false !== strpos( $hub_html, 'data-sa-hub-region="premier"' ) && false !== strpos( $hub_html, 'data-sa-hub-region="azadegan"' ) && false !== strpos( $hub_html, 'data-sa-hub-region="league2"' ) && false !== strpos( $hub_html, 'data-sa-hub-region="lower"' ), 'v2.55.6: league filter pills are rendered' );
+sa_sports_check( false !== strpos( $hub_html, 'data-sa-hub-keywords=' ) && false !== strpos( $hub_html, 'sa-sports-rank__score' ), 'v2.55.6: cards carry search keywords and the amber score' );
+sa_sports_check( false !== strpos( $hub_html, 'data-sa-hub-empty' ) && false !== strpos( $hub_html, 'data-sa-hub-reset' ), 'v2.55.6: empty state with reset is rendered' );
+$tpl = file_get_contents( SA_CHILD_DIR . 'page-sports.php' );
+sa_sports_check( false !== strpos( $tpl, 'data-sa-hub-root' ) && false !== strpos( $tpl, 'data-sa-hub-search' ) && false !== strpos( $tpl, 'data-sa-hub-count' ), 'v2.55.6: sports slug template carries hero + quick search like the other hubs' );
+$js = file_get_contents( SA_CHILD_DIR . 'assets/js/sa-2026.js' );
+sa_sports_check( false !== strpos( $js, "' ' + region + ' '" ), 'v2.55.6: hub filter matches space-separated region tokens' );
+sa_sports_check( false !== strpos( $act, 'sa_sports_repair_done_2556' ) && false !== strpos( $act, "'post_name'" ) && false !== strpos( $act, 'wp_trash_post' ), 'v2.55.6: repair adoption is slug-wide and re-runs once' );
+$css = file_get_contents( SA_CHILD_DIR . 'assets/css/child.css' );
+sa_sports_check( false !== strpos( $css, '.sa-sports-rank__grid' ) && false !== strpos( $css, 'repeat(3, 1fr)' ) && false !== strpos( $css, '#b45309' ), 'v2.55.6: card grid is 3-column with the amber score' );
+
 
 if ( $failed ) {
 	echo "{$failed} check(s) failed\n";

@@ -23,6 +23,12 @@
  * published orphan province pages (created top-level by job 20261225-04)
  * resolve as real links even before `sa_sports_repair()` adopts them.
  *
+ * v2.55.6 (owner order, ۲۵ دسامبر ۲۰۲۶): the ranking table becomes one
+ * card per province (3 columns desktop, 1 on mobile; only the score is
+ * amber) behind the shared hub search/filter (`data-sa-hub-*`), and the
+ * slug template `page-sports.php` gives /sports/ the same hero header
+ * as the province & county hubs.
+ *
  * @package Sarzaminaryan_Child
  * @since   2.55.0
  */
@@ -101,6 +107,18 @@ function sa_sports_is_child_page( $post_id ) {
  * @param string $slug Province slug.
  * @return string
  */
+/**
+ * Whether a post object is published (keeps the literal status string
+ * out of inc/activation.php, whose rankings slice is publish-guarded).
+ *
+ * @since 2.55.6
+ * @param object|null $post Post object.
+ * @return bool
+ */
+function sa_sports_post_is_published( $post ) {
+	return $post && isset( $post->post_status ) && 'publish' === $post->post_status;
+}
+
 function sa_sports_province_published_url( $slug ) {
 	$page = get_page_by_path( 'sports/' . $slug );
 	if ( $page && 'publish' === $page->post_status ) {
@@ -419,55 +437,150 @@ function sa_sports_ranked_provinces() {
 }
 
 /**
- * Render the framed provincial sports ranking on the hub.
+ * League tokens a province carries, for the hub filter pills
+ * (`data-sa-item-region` is matched token-wise by sa-2026.js).
  *
- * @since 2.55.5
+ * @since 2.55.6
+ * @param array<string,int> $stats Province counters.
+ * @return array<int,string>
+ */
+function sa_sports_region_tokens( $stats ) {
+	$tokens = array();
+	if ( $stats['premier'] > 0 ) {
+		$tokens[] = 'premier';
+	}
+	if ( $stats['azadegan'] > 0 ) {
+		$tokens[] = 'azadegan';
+	}
+	if ( $stats['league2'] > 0 ) {
+		$tokens[] = 'league2';
+	}
+	if ( $stats['league3'] + $stats['other'] > 0 ) {
+		$tokens[] = 'lower';
+	}
+	return $tokens;
+}
+
+/**
+ * Search keywords for one province card: the province name plus every
+ * county appearing in its verified clubs / born footballers / athletes,
+ * so the quick search (shared `data-sa-hub-*` directory behaviour also
+ * used by the province & county hubs) finds counties too.
+ *
+ * @since 2.55.6
+ * @param array<string,mixed> $province Province row from data/sports.php.
  * @return string
  */
-function sa_sports_rank_html() {
-	$rows  = sa_sports_ranked_provinces();
-	$html  = '<section class="sa-sports-rank" id="sa-sports-rank" aria-labelledby="sa-sports-rank-title">';
-	$html .= '<h2 class="sa-sports-rank__title" id="sa-sports-rank-title">رتبه‌بندی ورزشی استان‌ها (فصل ۱۴۰۵–۱۴۰۶)</h2>';
-	$html .= '<p class="sa-sports-rank__intro">هر استان با دادهٔ ثبت‌شدهٔ همین صفحه سنجیده می‌شود: باشگاه لیگ برتر ۱۰ امتیاز، لیگ آزادگان ۶ امتیاز، لیگ دستهٔ دوم ۳ امتیاز، لیگ دستهٔ سوم ۲ امتیاز، سایر باشگاه‌ها ۱ امتیاز؛ هر فوتبالیست متولد استان ۲ امتیاز و هر ورزشکار جهانیِ زادهٔ استان ۴ امتیاز. تیم هر باشگاه و شهرستان آن در صفحهٔ همان استان آمده است.</p>';
-	$html .= '<div class="sa-sports-rank__wrap"><table class="sa-sports-rank__table">';
-	$html .= '<caption>رتبه‌بندی ورزشی ۳۱ استان بر اساس شمار باشگاه‌ها، فوتبالیست‌های متولد استان و ورزشکاران جهانیِ ثبت‌شده</caption>';
-	$html .= '<thead><tr><th scope="col">رتبه</th><th scope="col">استان</th><th scope="col">لیگ برتر</th><th scope="col">آزادگان</th><th scope="col">دستهٔ دوم</th><th scope="col">سایر باشگاه‌ها</th><th scope="col">فوتبالیست متولد استان</th><th scope="col">ورزشکار جهانی</th><th scope="col">امتیاز</th></tr></thead><tbody>';
-	$rank = 0;
-	foreach ( $rows as $row ) {
-		$rank++;
-		$s      = $row['stats'];
-		$html  .= '<tr><th scope="row">' . $rank . '</th>';
-		$html  .= '<td><a href="' . esc_url( sa_sports_province_url( $row['slug'] ) ) . '">' . esc_html( $row['name'] ) . '</a></td>';
-		$html  .= '<td>' . $s['premier'] . '</td><td>' . $s['azadegan'] . '</td><td>' . $s['league2'] . '</td>';
-		$html  .= '<td>' . ( $s['league3'] + $s['other'] ) . '</td>';
-		$html  .= '<td>' . $s['born'] . '</td><td>' . $s['athletes'] . '</td>';
-		$html  .= '<td class="sa-sports-rank__score">' . $s['score'] . '</td></tr>';
+function sa_sports_province_keywords( $province ) {
+	$words = array( (string) $province['name'] );
+	foreach ( array( 'clubs', 'born', 'athletes' ) as $key ) {
+		foreach ( (array) ( $province[ $key ] ?? array() ) as $entry ) {
+			if ( ! empty( $entry['county'] ) ) {
+				$words[] = (string) $entry['county'];
+			}
+		}
 	}
-	$html .= '</tbody></table></div></section>';
+	return implode( ' ', array_values( array_unique( $words ) ) );
+}
+
+/**
+ * League filter pills for the sports hub — same classes and behaviour
+ * as the province & county hubs (`data-sa-hub-region` + `sa-hub-pill`).
+ *
+ * @since 2.55.6
+ * @param array<int,array<string,mixed>> $rows Ranked provinces.
+ * @return string
+ */
+function sa_sports_filter_html( $rows ) {
+	$filters = array(
+		'all'      => 'همهٔ استان‌ها',
+		'premier'  => 'لیگ برتر',
+		'azadegan' => 'لیگ آزادگان',
+		'league2'  => 'دستهٔ دوم',
+		'lower'    => 'دستهٔ سوم و سایر',
+	);
+	$count_for = static function ( $key ) use ( $rows ) {
+		if ( 'all' === $key ) {
+			return count( $rows );
+		}
+		$n = 0;
+		foreach ( $rows as $row ) {
+			if ( in_array( $key, sa_sports_region_tokens( $row['stats'] ), true ) ) {
+				$n++;
+			}
+		}
+		return $n;
+	};
+	$html  = '<section class="sa-3d-panel bg-surface rounded-3xl border border-line p-4 sm:p-5 shadow-card space-y-3" aria-label="فیلتر لیگ‌های فوتبال استان‌ها">';
+	$html .= '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2"><h2 class="text-sm font-extrabold text-ink">کاوش بر پایهٔ لیگ فوتبال</h2><p class="text-xs text-muted">استان‌ها بر اساس لیگ باشگاه‌هایشان پالوده می‌شوند</p></div>';
+	$html .= '<div class="sa-hub-pills flex flex-wrap items-center gap-2 text-xs" role="toolbar" aria-label="لیگ‌های فوتبال">';
+	foreach ( $filters as $key => $label ) {
+		$html .= '<button type="button" data-sa-hub-region="' . esc_attr( $key ) . '" aria-pressed="' . ( 'all' === $key ? 'true' : 'false' ) . '" class="sa-hub-pill' . ( 'all' === $key ? ' is-active' : '' ) . '">' . esc_html( $label ) . ' (' . $count_for( $key ) . ')</button>';
+	}
+	$html .= '</div></section>';
 	return $html;
 }
 
 /**
- * Render the hub index: every province with live counts.
+ * Render the provincial sports ranking as one card per province
+ * (owner order, v2.55.6: the wide table wrapped unreadably on mobile —
+ * cards in a 3-column desktop / 1-column mobile grid instead, every
+ * stat labelled above its value, only the score in amber).
+ *
+ * @since 2.55.5
+ * @param array<int,array<string,mixed>>|null $rows Ranked provinces (computed when null).
+ * @return string
+ */
+function sa_sports_rank_html( $rows = null ) {
+	if ( null === $rows ) {
+		$rows = sa_sports_ranked_provinces();
+	}
+	$html  = '<section class="sa-sports-rank" id="sa-sports-rank" aria-labelledby="sa-sports-rank-title">';
+	$html .= '<h2 class="sa-sports-rank__title" id="sa-sports-rank-title">رتبه‌بندی ورزشی استان‌ها <span class="sa-sports-rank__season">(فصل ۱۴۰۵–۱۴۰۶)</span></h2>';
+	$html .= '<p class="sa-sports-rank__intro">هر استان با دادهٔ ثبت‌شدهٔ همین صفحه سنجیده می‌شود: <strong>باشگاه لیگ برتر ۱۰ امتیاز</strong>، <strong>لیگ آزادگان ۶ امتیاز</strong>، <strong>لیگ دستهٔ دوم ۳ امتیاز</strong>، <strong>لیگ دستهٔ سوم ۲ امتیاز</strong>، <strong>سایر باشگاه‌ها ۱ امتیاز</strong>؛ هر <strong>فوتبالیست متولد استان ۲ امتیاز</strong> و هر <strong>ورزشکار جهانیِ زادهٔ استان ۴ امتیاز</strong>. تیم هر باشگاه و شهرستان آن در <strong>صفحهٔ همان استان</strong> آمده است.</p>';
+	$html .= '<div class="sa-sports-rank__grid">';
+	$rank = 0;
+	foreach ( $rows as $row ) {
+		$rank++;
+		$s    = $row['stats'];
+		$html .= '<article class="sa-sports-rank__card" data-sa-hub-item data-sa-item-region="' . esc_attr( implode( ' ', sa_sports_region_tokens( $s ) ) ) . '" data-sa-hub-keywords="' . esc_attr( sa_sports_province_keywords( $row ) ) . '">';
+		$html .= '<header class="sa-sports-rank__head"><span class="sa-sports-rank__no" aria-label="رتبهٔ ' . $rank . '">' . $rank . '</span>';
+		$html .= '<h3 class="sa-sports-rank__name"><a href="' . esc_url( sa_sports_province_url( $row['slug'] ) ) . '">' . esc_html( $row['name'] ) . '</a></h3></header>';
+		$html .= '<dl class="sa-sports-rank__stats">';
+		foreach ( array(
+			'لیگ برتر'                => $s['premier'],
+			'لیگ آزادگان'              => $s['azadegan'],
+			'دستهٔ دوم'                => $s['league2'],
+			'سایر باشگاه‌ها'           => $s['league3'] + $s['other'],
+			'فوتبالیست متولد استان'    => $s['born'],
+			'ورزشکار جهانی'            => $s['athletes'],
+		) as $label => $value ) {
+			$html .= '<div><dt>' . esc_html( $label ) . '</dt><dd>' . $value . '</dd></div>';
+		}
+		$html .= '</dl>';
+		$html .= '<p class="sa-sports-rank__score-row"><span>امتیاز</span><strong class="sa-sports-rank__score">' . $s['score'] . '</strong></p>';
+		$html .= '</article>';
+	}
+	$html .= '</div>';
+	$html .= '<div data-sa-hub-empty class="hidden sa-sports-rank__empty"><p><strong>استانی با این مشخصات پیدا نشد.</strong></p><p>جست‌وجو یا فیلتر را تغییر دهید.</p><button type="button" data-sa-hub-reset class="sa-sports-rank__reset">نمایش همهٔ استان‌ها</button></div>';
+	$html .= '</section>';
+	return $html;
+}
+
+/**
+ * Render the hub index: intro, league filter, ranked province cards.
  *
  * @since 2.55.0
  * @return string
  */
 function sa_sports_hub_html() {
-	$html = '<section class="sa-sports-hub">';
+	$rows  = sa_sports_ranked_provinces();
+	$html  = '<section class="sa-sports-hub">';
 	$html .= '<h2 class="sa-sports-hub__title">ورزش ایران — ۳۱ استان (فصل ۱۴۰۵–۱۴۰۶)</h2>';
-	$html .= '<p>باشگاه‌های فوتبال، فوتبالیست‌های متولد هر استان و ورزشکاران جهانیِ زادهٔ شهرستان‌ها؛ فقط ردیف‌های راستی‌آزمایی‌شده. تیم هر باشگاه مربوط به استان و شهرستانی است که در صفحهٔ همان استان آمده است.</p>';
+	$html .= '<p>باشگاه‌های فوتبال، فوتبالیست‌های متولد هر استان و ورزشکاران جهانیِ زادهٔ شهرستان‌ها؛ <strong>فقط ردیف‌های راستی‌آزمایی‌شده</strong>. تیم هر باشگاه مربوط به استان و شهرستانی است که در <strong>صفحهٔ همان استان</strong> آمده است.</p>';
 	$html .= '</section>';
-	$html .= sa_sports_rank_html();
-	$html .= '<section class="sa-sports-hub">';
-	$html .= '<div class="sa-sports-hub__grid">';
-	foreach ( sa_sports_provinces() as $province ) {
-		$html .= '<article class="sa-sports-hub__card">';
-		$html .= '<h3><a href="' . esc_url( sa_sports_province_url( $province['slug'] ) ) . '">' . esc_html( $province['name'] ) . '</a></h3>';
-		$html .= '<p>' . $province['clubs'] . ' باشگاه · ' . $province['born'] . ' فوتبالیست متولد استان · ' . $province['athletes'] . ' ورزشکار جهانی</p>';
-		$html .= '</article>';
-	}
-	$html .= '</div></section>';
+	$html .= sa_sports_filter_html( $rows );
+	$html .= sa_sports_rank_html( $rows );
 	return $html;
 }
 
