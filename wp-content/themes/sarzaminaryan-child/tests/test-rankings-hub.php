@@ -314,7 +314,11 @@ sa_hub_assert( strpos( $nav_fn, "'label'  => 'خانه'" ) < strpos( $nav_fn, "'
 sa_hub_assert( strpos( $nav_fn, "'label'  => 'استان‌ها'" ) < strpos( $nav_fn, "'label'  => 'شهرستان‌ها'" ), 'desktop nav: provinces before counties' );
 sa_hub_assert( strpos( $nav_fn, "'label'  => 'شهرستان‌ها'" ) < strpos( $nav_fn, "sa_2026_rankings_item( 'رتبه‌بندی ایران' )" ), 'desktop nav: counties before rankings' );
 sa_hub_assert( strpos( $nav_fn, "sa_2026_rankings_item( 'رتبه‌بندی ایران' )" ) < strpos( $nav_fn, "'label'  => 'گنجینه دیدنی‌ها'" ), 'desktop nav: rankings before attractions' );
-sa_hub_assert( false === strpos( $nav_fn, 'sa_topic_nav_item' ), 'desktop nav has no sport item' );
+sa_hub_assert( false === strpos( $nav_fn, 'sa_topic_nav_item' ), 'desktop nav has no topic sport item' );
+// v2.55.5 (owner order): «ورزش ایران» joins the desktop bar after
+// attractions, only while the /sports/ hub page is published.
+sa_hub_assert( false !== strpos( $nav_fn, "sa_topic_hub_url( 'sport-iran' )" ), 'v2.55.5: desktop nav carries the conditional sports item' );
+sa_hub_assert( strpos( $nav_fn, "'label'  => 'گنجینه دیدنی‌ها'" ) < strpos( $nav_fn, "'label'  => 'ورزش ایران'" ), 'v2.55.5: desktop nav: attractions before sports' );
 sa_hub_assert( false === strpos( $nav_fn, 'sa_dashboard_nav_url' ), 'desktop nav has no map item' );
 sa_hub_assert( false === strpos( $nav_fn, 'sa_tarin_ha_page_url' ), 'desktop nav has no top-lists item' );
 sa_hub_assert( false === strpos( $nav_fn, 'sa_2026_guide_url' ), 'desktop nav has no guide item' );

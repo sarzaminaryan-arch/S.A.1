@@ -532,6 +532,13 @@ function sa_schema_output() {
 		} elseif ( ! $plugin && ( 'post' === $post->post_type || ( function_exists( 'sa_is_guide_type' ) && sa_is_guide_type( $post->post_type ) ) ) ) {
 			$graph[] = sa_schema_article( $post );
 		} elseif ( ! $plugin ) {
+			// v2.55.5: sports hub (CollectionPage + ranked ItemList) and
+			// province pages get their dedicated nodes; every other page
+			// keeps the generic WebPage below.
+			$sports_node = function_exists( 'sa_sports_schema_node' ) ? sa_sports_schema_node( $post ) : null;
+			if ( $sports_node ) {
+				$graph[] = $sports_node;
+			} else {
 			$graph[] = array(
 				'@type'       => 'WebPage',
 				'@id'         => get_permalink( $post ) . '#webpage',
@@ -541,6 +548,7 @@ function sa_schema_output() {
 				'inLanguage'  => 'fa-IR',
 				'isPartOf'    => array( '@id' => home_url( '/#website' ) ),
 			);
+			}
 		}
 	} elseif ( ! $plugin && is_front_page() ) {
 		$home_node = array(

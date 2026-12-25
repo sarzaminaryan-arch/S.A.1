@@ -286,6 +286,9 @@ function sa_2026_nav_items() {
 	// provinces, counties, rankings (accordion) and attractions. The
 	// fuller set (skills, top lists, interactive map, sport) lives in the
 	// mobile hamburger menu only.
+	// v2.55.5 (owner order, ۲۵ دسامبر ۲۰۲۶): «ورزش ایران» joins the desktop
+	// bar as a sixth item whenever the /sports/ hub page is published —
+	// the owner reported no visible sports link on the live site.
 	$items = array(
 		array(
 			'label'  => 'خانه',
@@ -319,6 +322,20 @@ function sa_2026_nav_items() {
 		'key'    => 'attraction',
 		'active' => function_exists( 'is_post_type_archive' ) && ( is_post_type_archive( 'attraction' ) || is_singular( 'attraction' ) ),
 	);
+
+	// v2.55.5: Sports hub in the desktop bar too, but only while the
+	// /sports/ page exists in the database (never a guessed 404).
+	if ( function_exists( 'sa_topic_hub_url' ) ) {
+		$sports_url = sa_topic_hub_url( 'sport-iran' );
+		if ( '' !== $sports_url ) {
+			$items[] = array(
+				'label'  => 'ورزش ایران',
+				'url'    => $sports_url,
+				'key'    => 'sports',
+				'active' => function_exists( 'is_page' ) && is_page( 'sports' ),
+			);
+		}
+	}
 
 	return (array) apply_filters( 'sa_2026_nav_items', $items );
 }
@@ -515,12 +532,17 @@ function sa_2026_footer_explore() {
 		);
 	}
 
-	$sport = function_exists( 'sa_topic_nav_item' ) ? sa_topic_nav_item( 'sport-iran' ) : array();
-	if ( $sport ) {
-		$links[] = array(
-			'label' => $sport['label'],
-			'url'   => $sport['url'],
-		);
+	// v2.55.5: one sports link only — the sa_topic_hub_url block above
+	// already added it whenever the hub is published; the nav-item fallback
+	// now runs only when that block added nothing (no duplicate).
+	if ( '' === $sport_url ) {
+		$sport = function_exists( 'sa_topic_nav_item' ) ? sa_topic_nav_item( 'sport-iran' ) : array();
+		if ( $sport ) {
+			$links[] = array(
+				'label' => $sport['label'],
+				'url'   => $sport['url'],
+			);
+		}
 	}
 
 	return $links;
