@@ -1,0 +1,64 @@
+{
+  "job": "tools/wp-agent/jobs/20261225-06-sports-nav-probe.json",
+  "started_utc": "2026-12-25T00:09:02+00:00",
+  "note": "بازرسی فقط‌خواندنی: آیا آیتم شرطی ورزش در همبرگری موبایل (sa_topic_nav_item) پس از انتشار برگه‌ها رندر می‌شود؟ پروب /province/ (سرصفحهٔ کامل با همبرگری) و /sports/tehran/ (برگهٔ تازه منتشرشده).",
+  "ok": true,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.55.3",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-12-25T00:09:03+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "content-probe",
+      "result": {
+        "ok": false,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/province/",
+            "status": 200,
+            "bytes": 133005,
+            "markers": {
+              "sarzaminaryan.ir/sports/": false
+            },
+            "missing": [
+              "sarzaminaryan.ir/sports/"
+            ]
+          },
+          {
+            "url": "https://sarzaminaryan.ir/sports/tehran/",
+            "status": 301,
+            "bytes": 0,
+            "markers": {
+              "sarzaminaryan.ir/sports/": false
+            },
+            "missing": [
+              "sarzaminaryan.ir/sports/"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "finished_utc": "2026-12-25T00:09:06+00:00"
+}
