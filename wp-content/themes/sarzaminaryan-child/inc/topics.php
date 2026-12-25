@@ -301,10 +301,18 @@ function sa_topic_indicator_links( $slug ) {
  */
 function sa_topic_nav_item( $slug ) {
 	$data = sa_topics_data();
-	if ( ! isset( $data[ $slug ] ) || ! sa_topic_has_posts( $slug ) ) {
+	if ( ! isset( $data[ $slug ] ) ) {
 		return array();
 	}
-	$url = sa_topic_url( $slug );
+	$hub = sa_topic_hub_url( $slug );
+	// ورزش (v2.55.4، دستور مالک): هاب ورزش برگهٔ مستقل است، نه بایگانی دسته؛
+	// وقتی برگهٔ هاب منتشر شده، آیتم فهرست با همان ساخته می‌شود حتی اگر هنوز
+	// مقاله‌ای در دستهٔ موضوع ثبت نشده باشد.
+	$has_posts = sa_topic_has_posts( $slug ) || ( '' !== $hub );
+	if ( ! $has_posts ) {
+		return array();
+	}
+	$url = '' !== $hub ? $hub : sa_topic_url( $slug );
 	if ( '' === $url ) {
 		return array();
 	}
@@ -316,6 +324,27 @@ function sa_topic_nav_item( $slug ) {
 		'key'    => $data[ $slug ]['section'],
 		'active' => $data[ $slug ]['section'] === sa_topic_section(),
 	);
+}
+
+/**
+ * Published standalone hub-page URL for a topic, when one exists.
+ *
+ * v2.55.4: «ورزش و فوتبال» has a real page hub (/sports/) instead of a
+ * category archive; other topics keep returning '' and behave as before.
+ *
+ * @since 2.55.4
+ * @param string $slug Topic slug.
+ * @return string
+ */
+function sa_topic_hub_url( $slug ) {
+	if ( 'sport-iran' !== $slug || ! function_exists( 'get_page_by_path' ) ) {
+		return '';
+	}
+	$page = get_page_by_path( 'sports' );
+	if ( $page && isset( $page->post_status ) && 'publish' === $page->post_status && function_exists( 'get_permalink' ) ) {
+		return (string) get_permalink( $page );
+	}
+	return '';
 }
 
 /**

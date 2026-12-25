@@ -65,6 +65,12 @@ function sa_maybe_upgrade() {
 		// v2.22.77: خروجی قالب عوض شده؛ کش صفحه‌های LiteSpeed پاک شود تا بازدیدکننده و گوگل نسخهٔ تازه را ببینند (API رسمی افزونه).
 		do_action( 'litespeed_purge_all', 'sarzaminaryan-child ' . SA_CHILD_VERSION );
 	}
+	// v2.55.4: تضمین یک‌بارهٔ ساخت/اتصال برگه‌های ورزش — مستقل از گیت نسخه؛
+	// روی سایت زنده (بازرسی جاب 03) معلوم شد تعمیر هرگز اجرا نشده است.
+	if ( ! get_option( 'sa_sports_repair_done_2554' ) ) {
+		sa_sports_repair();
+		update_option( 'sa_sports_repair_done_2554', 1, false );
+	}
 	if ( get_option( 'sa_flush_rewrite' ) ) {
 		delete_option( 'sa_flush_rewrite' );
 		flush_rewrite_rules();
@@ -395,7 +401,16 @@ function sa_sports_repair() {
 		$order = 0;
 		foreach ( sa_sports_provinces() as $province ) {
 			$order++;
-			if ( get_page_by_path( 'sports/' . $province['slug'] ) ) {
+			$child = get_page_by_path( 'sports/' . $province['slug'] );
+			if ( $child && 'page' === $child->post_type ) {
+				continue;
+			}
+			// v2.55.4 (gathering): برگه‌های استانی که پیش‌تر بی‌والد ساخته شده‌اند
+			// (جاب wp-agent 20261225-04) به هاب فرزندی می‌گیرند تا /sports/<slug>/
+			// کامل شود و تعمیر آینده نسخهٔ تکراری نسازد.
+			$orphan = get_page_by_path( $province['slug'] );
+			if ( $orphan && 'page' === $orphan->post_type && false !== strpos( (string) $orphan->post_content, '[sa_sports province="' ) ) {
+				wp_update_post( array( 'ID' => (int) $orphan->ID, 'post_parent' => $id ) );
 				continue;
 			}
 			wp_insert_post(

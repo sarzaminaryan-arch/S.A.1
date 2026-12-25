@@ -486,6 +486,16 @@ function sa_2026_footer_explore() {
 		);
 	}
 
+	// v2.55.4 (دستور مالک ۲۵ دسامبر ۲۰۲۶): لینک ورزش در فهرست فوتر — فقط وقتی
+	// برگهٔ هاب واقعاً منتشر شده باشد (هرگز 404 حدسی).
+	$sport_url = function_exists( 'sa_topic_hub_url' ) ? sa_topic_hub_url( 'sport-iran' ) : '';
+	if ( '' !== $sport_url ) {
+		$links[] = array(
+			'label' => 'ورزش و فوتبال',
+			'url'   => $sport_url,
+		);
+	}
+
 	$tarin_url = function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : '';
 	if ( '' !== $tarin_url ) {
 		$links[] = array(
