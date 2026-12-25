@@ -255,6 +255,14 @@ function sa_seo_title() {
 	if ( is_singular() ) {
 		$id   = get_queried_object_id();
 		$post = get_queried_object();
+		// v2.55.5: dedicated sports-hub / province titles (helper returns
+		// '' for every other page, so archive/city behaviour is untouched).
+		if ( function_exists( 'sa_sports_seo_title' ) ) {
+			$sports_title = sa_sports_seo_title( $post );
+			if ( '' !== $sports_title ) {
+				return $sports_title . ' | ' . $site;
+			}
+		}
 		// Phase 7 §3 + v2.41.0 CTR upgrade: intent-matched county title.
 		if ( $post && 'city' === $post->post_type ) {
 			$county_name = function_exists( 'sa_county_name' ) ? sa_county_name( $post->ID, false ) : get_the_title( $post );
@@ -631,6 +639,13 @@ function sa_seo_description() {
 		if ( $post && 'page' === $post->post_type ) {
 			$slug = isset( $post->post_name ) ? (string) $post->post_name : '';
 			$tpl  = (string) get_post_meta( $id, '_wp_page_template', true );
+			// v2.55.5: dedicated sports-hub / province descriptions.
+			if ( function_exists( 'sa_sports_seo_description' ) ) {
+				$sports_desc = sa_sports_seo_description( $post );
+				if ( '' !== $sports_desc ) {
+					return sa_truncate_to_155( $sports_desc );
+				}
+			}
 			if ( 'dashboard' === $slug || 'template-dashboard.php' === $tpl ) {
 				return 'داشبورد و نقشهٔ تعاملی ۳۱ استان و ۴۸۳ شهرستان ایران در سرزمین آریان؛ مقایسهٔ جمعیت، مساحت، تراکم، مرزها و جاذبه‌های گردشگری.';
 			}

@@ -206,6 +206,42 @@ sa_sports_check( false !== strpos( $design, "sa_topic_hub_url( 'sport-iran' )" )
 $act = file_get_contents( SA_CHILD_DIR . 'inc/activation.php' );
 sa_sports_check( false !== strpos( $act, 'sa_sports_repair_done_2554' ) && false !== strpos( $act, '[sa_sports province="' ), 'repair adopts orphan province pages and runs once outside the version gate' );
 
+/* 8. v2.55.5 — provincial ranking, orphan links, dedicated SEO/schema ------- */
+$ranked = sa_sports_ranked_provinces();
+sa_sports_check( 31 === count( $ranked ), 'ranking covers all 31 provinces' );
+$scores = array_column( $ranked, 'stats' );
+$desc   = true;
+for ( $i = 1, $n = count( $scores ); $i < $n; $i++ ) {
+	if ( $scores[ $i ]['score'] > $scores[ $i - 1 ]['score'] ) {
+		$desc = false;
+	}
+}
+sa_sports_check( $desc, 'ranking is ordered by descending score' );
+sa_sports_check( 10 === sa_sports_league_points( 'لیگ برتر' ) && 6 === sa_sports_league_points( 'لیگ آزادگان' ) && 3 === sa_sports_league_points( 'لیگ دسته دوم' ) && 2 === sa_sports_league_points( 'لیگ دسته سوم' ) && 1 === sa_sports_league_points( 'سایر' ), 'league weights are 10/6/3/2/1' );
+$rank_html = $callback ? $callback( array() ) : '';
+sa_sports_check( false !== strpos( $rank_html, 'sa-sports-rank__table' ) && false !== strpos( $rank_html, 'رتبه‌بندی ورزشی استان‌ها' ), 'hub renders the ranking table' );
+// Published top-level orphan province pages resolve as real links (never anchors).
+$GLOBALS['sa_sports_pages']['tehran'] = (object) array(
+	'post_type' => 'page', 'post_name' => 'tehran', 'post_status' => 'publish', 'ID' => 8358,
+	'post_content' => '[sa_sports province="tehran"]', 'post_parent' => 0,
+);
+sa_sports_check( 'https://sarzaminaryan.ir/tehran/' === sa_sports_province_url( 'tehran' ), 'published orphan province page resolves to its URL' );
+unset( $GLOBALS['sa_sports_pages']['tehran'] );
+// Page-kind detection drives the dedicated SEO strings and schema nodes.
+$hub_post      = (object) array( 'post_type' => 'page', 'post_name' => 'sports', 'post_parent' => 0, 'post_content' => '[sa_sports]', 'ID' => 8286 );
+$province_post = (object) array( 'post_type' => 'page', 'post_name' => 'tehran', 'post_parent' => 0, 'post_content' => '[sa_sports province="tehran"]', 'ID' => 8358 );
+sa_sports_check( 'hub' === sa_sports_page_kind( $hub_post ) && 'tehran' === sa_sports_page_kind( $province_post ), 'sports page kind resolves for hub and orphan province' );
+sa_sports_check( false !== strpos( sa_sports_seo_title( $hub_post ), 'ورزش ایران' ) && false !== strpos( sa_sports_seo_description( $province_post ), 'ورزش تهران' ), 'dedicated sports SEO strings are produced' );
+$hub_node = sa_sports_schema_node( $hub_post );
+sa_sports_check( is_array( $hub_node ) && 'CollectionPage' === $hub_node['@type'] && isset( $hub_node['hasPart'][0]['itemListElement'] ) && 31 === count( $hub_node['hasPart'][0]['itemListElement'] ), 'hub schema is a CollectionPage with the ranked ItemList' );
+$province_node = sa_sports_schema_node( $province_post );
+sa_sports_check( is_array( $province_node ) && 'WebPage' === $province_node['@type'], 'province schema is a WebPage node' );
+$seo = file_get_contents( SA_CHILD_DIR . 'inc/seo.php' );
+sa_sports_check( false !== strpos( $seo, 'sa_sports_seo_title' ) && false !== strpos( $seo, 'sa_sports_seo_description' ), 'seo head uses the dedicated sports strings' );
+$schema = file_get_contents( SA_CHILD_DIR . 'inc/schema.php' );
+sa_sports_check( false !== strpos( $schema, 'sa_sports_schema_node' ), 'graph builder uses the sports schema node' );
+sa_sports_check( false !== strpos( $act, 'sa_sports_repair_done_2555' ) && false !== strpos( $act, 'sa_sports_seed_seo_meta' ), 'repair seeds the publish-gate SEO meta once' );
+
 if ( $failed ) {
 	echo "{$failed} check(s) failed\n";
 	exit( 1 );

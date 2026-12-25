@@ -17,6 +17,12 @@
  * child page when it exists and falls back to the in-page anchor on
  * `/sports/` otherwise.
  *
+ * v2.55.5 (owner order, ۲۵ دسامبر ۲۰۲۶): the hub gains a transparent
+ * province ranking computed from the verified rows only, dedicated SEO
+ * titles/descriptions and CollectionPage/ItemList schema for the hub, and
+ * published orphan province pages (created top-level by job 20261225-04)
+ * resolve as real links even before `sa_sports_repair()` adopts them.
+ *
  * @package Sarzaminaryan_Child
  * @since   2.55.0
  */
@@ -95,10 +101,24 @@ function sa_sports_is_child_page( $post_id ) {
  * @param string $slug Province slug.
  * @return string
  */
-function sa_sports_province_url( $slug ) {
+function sa_sports_province_published_url( $slug ) {
 	$page = get_page_by_path( 'sports/' . $slug );
 	if ( $page && 'publish' === $page->post_status ) {
 		return (string) get_permalink( $page );
+	}
+	// v2.55.5: برگهٔ استانیِ بی‌والد (ساخته‌شده در سطح بالا، پیش از اتصال
+	// فرزندی توسط sa_sports_repair) هم لینک واقعی است — هرگز 404 حدسی.
+	$orphan = get_page_by_path( $slug );
+	if ( $orphan && 'publish' === $orphan->post_status && false !== strpos( (string) $orphan->post_content, '[sa_sports province="' ) ) {
+		return (string) get_permalink( $orphan );
+	}
+	return '';
+}
+
+function sa_sports_province_url( $slug ) {
+	$published = sa_sports_province_published_url( $slug );
+	if ( '' !== $published ) {
+		return $published;
 	}
 	$hub = get_page_by_path( 'sports' );
 	if ( $hub ) {
@@ -292,6 +312,142 @@ function sa_sports_province_html( $slug ) {
 }
 
 /**
+ * Points one verified club earns its province in the sports ranking.
+ *
+ * League labels are the granular Persian values emitted by
+ * `tools/build_sports_theme_data.py`. The weights are the site's own
+ * transparent convention (printed next to the ranking), never a claim
+ * about any official table.
+ *
+ * @since 2.55.5
+ * @param string $league Persian league label.
+ * @return int
+ */
+function sa_sports_league_points( $league ) {
+	switch ( (string) $league ) {
+		case 'لیگ برتر':
+			return 10;
+		case 'لیگ آزادگان':
+			return 6;
+		case 'لیگ دسته دوم':
+			return 3;
+		case 'لیگ دسته سوم':
+			return 2;
+		default:
+			return 1;
+	}
+}
+
+/**
+ * Verified counts and weighted score for one province.
+ *
+ * Score = club points (see above) + ۲ per footballer born in the province
+ * + ۴ per verified world-level athlete. Only `verified=yes` rows ever
+ * reach `data/sports.php`, so the ranking inherits that filter.
+ *
+ * @since 2.55.5
+ * @param string $slug Province slug.
+ * @return array<string,int>
+ */
+function sa_sports_province_stats( $slug ) {
+	$stats = array(
+		'premier'    => 0,
+		'azadegan'   => 0,
+		'league2'    => 0,
+		'league3'    => 0,
+		'other'      => 0,
+		'clubs'      => 0,
+		'born'       => 0,
+		'athletes'   => 0,
+		'score'      => 0,
+	);
+	$province = sa_sports_province( $slug );
+	if ( ! $province ) {
+		return $stats;
+	}
+	foreach ( (array) ( $province['clubs'] ?? array() ) as $club ) {
+		$stats['clubs']++;
+		$stats['score'] += sa_sports_league_points( $club['league'] ?? '' );
+		switch ( (string) ( $club['league'] ?? '' ) ) {
+			case 'لیگ برتر':
+				$stats['premier']++;
+				break;
+			case 'لیگ آزادگان':
+				$stats['azadegan']++;
+				break;
+			case 'لیگ دسته دوم':
+				$stats['league2']++;
+				break;
+			case 'لیگ دسته سوم':
+				$stats['league3']++;
+				break;
+			default:
+				$stats['other']++;
+		}
+	}
+	$stats['born']     = isset( $province['born'] ) ? count( (array) $province['born'] ) : 0;
+	$stats['athletes'] = isset( $province['athletes'] ) ? count( (array) $province['athletes'] ) : 0;
+	$stats['score']   += 2 * $stats['born'] + 4 * $stats['athletes'];
+	return $stats;
+}
+
+/**
+ * All 31 provinces ranked by the weighted score (ties: Premier League
+ * clubs, then world athletes, then born footballers, then slug).
+ *
+ * @since 2.55.5
+ * @return array<int,array<string,mixed>>
+ */
+function sa_sports_ranked_provinces() {
+	$rows = array();
+	foreach ( sa_sports_provinces() as $province ) {
+		$province['stats'] = sa_sports_province_stats( $province['slug'] );
+		$rows[]            = $province;
+	}
+	usort(
+		$rows,
+		static function ( $a, $b ) {
+			foreach ( array( 'score', 'premier', 'athletes', 'born' ) as $key ) {
+				if ( $a['stats'][ $key ] !== $b['stats'][ $key ] ) {
+					return $b['stats'][ $key ] <=> $a['stats'][ $key ];
+				}
+			}
+			return strcmp( (string) $a['slug'], (string) $b['slug'] );
+		}
+	);
+	return $rows;
+}
+
+/**
+ * Render the framed provincial sports ranking on the hub.
+ *
+ * @since 2.55.5
+ * @return string
+ */
+function sa_sports_rank_html() {
+	$rows  = sa_sports_ranked_provinces();
+	$html  = '<section class="sa-sports-rank" id="sa-sports-rank" aria-labelledby="sa-sports-rank-title">';
+	$html .= '<h2 class="sa-sports-rank__title" id="sa-sports-rank-title">رتبه‌بندی ورزشی استان‌ها (فصل ۱۴۰۵–۱۴۰۶)</h2>';
+	$html .= '<p class="sa-sports-rank__intro">هر استان با دادهٔ ثبت‌شدهٔ همین صفحه سنجیده می‌شود: باشگاه لیگ برتر ۱۰ امتیاز، لیگ آزادگان ۶ امتیاز، لیگ دستهٔ دوم ۳ امتیاز، لیگ دستهٔ سوم ۲ امتیاز، سایر باشگاه‌ها ۱ امتیاز؛ هر فوتبالیست متولد استان ۲ امتیاز و هر ورزشکار جهانیِ زادهٔ استان ۴ امتیاز. تیم هر باشگاه و شهرستان آن در صفحهٔ همان استان آمده است.</p>';
+	$html .= '<div class="sa-sports-rank__wrap"><table class="sa-sports-rank__table">';
+	$html .= '<caption>رتبه‌بندی ورزشی ۳۱ استان بر اساس شمار باشگاه‌ها، فوتبالیست‌های متولد استان و ورزشکاران جهانیِ ثبت‌شده</caption>';
+	$html .= '<thead><tr><th scope="col">رتبه</th><th scope="col">استان</th><th scope="col">لیگ برتر</th><th scope="col">آزادگان</th><th scope="col">دستهٔ دوم</th><th scope="col">سایر باشگاه‌ها</th><th scope="col">فوتبالیست متولد استان</th><th scope="col">ورزشکار جهانی</th><th scope="col">امتیاز</th></tr></thead><tbody>';
+	$rank = 0;
+	foreach ( $rows as $row ) {
+		$rank++;
+		$s      = $row['stats'];
+		$html  .= '<tr><th scope="row">' . $rank . '</th>';
+		$html  .= '<td><a href="' . esc_url( sa_sports_province_url( $row['slug'] ) ) . '">' . esc_html( $row['name'] ) . '</a></td>';
+		$html  .= '<td>' . $s['premier'] . '</td><td>' . $s['azadegan'] . '</td><td>' . $s['league2'] . '</td>';
+		$html  .= '<td>' . ( $s['league3'] + $s['other'] ) . '</td>';
+		$html  .= '<td>' . $s['born'] . '</td><td>' . $s['athletes'] . '</td>';
+		$html  .= '<td class="sa-sports-rank__score">' . $s['score'] . '</td></tr>';
+	}
+	$html .= '</tbody></table></div></section>';
+	return $html;
+}
+
+/**
  * Render the hub index: every province with live counts.
  *
  * @since 2.55.0
@@ -300,7 +456,10 @@ function sa_sports_province_html( $slug ) {
 function sa_sports_hub_html() {
 	$html = '<section class="sa-sports-hub">';
 	$html .= '<h2 class="sa-sports-hub__title">ورزش ایران — ۳۱ استان (فصل ۱۴۰۵–۱۴۰۶)</h2>';
-	$html .= '<p>باشگاه‌های فوتبال، فوتبالیست‌های متولد هر استان و ورزشکاران جهانیِ زادهٔ شهرستان‌ها؛ فقط ردیف‌های راستی‌آزمایی‌شده.</p>';
+	$html .= '<p>باشگاه‌های فوتبال، فوتبالیست‌های متولد هر استان و ورزشکاران جهانیِ زادهٔ شهرستان‌ها؛ فقط ردیف‌های راستی‌آزمایی‌شده. تیم هر باشگاه مربوط به استان و شهرستانی است که در صفحهٔ همان استان آمده است.</p>';
+	$html .= '</section>';
+	$html .= sa_sports_rank_html();
+	$html .= '<section class="sa-sports-hub">';
 	$html .= '<div class="sa-sports-hub__grid">';
 	foreach ( sa_sports_provinces() as $province ) {
 		$html .= '<article class="sa-sports-hub__card">';
@@ -403,11 +562,179 @@ function sa_sports_county_honors_html( $county_slugs ) {
 		$html .= '</div>';
 	}
 	if ( ! empty( $entry['province'] ) ) {
-		$page = get_page_by_path( 'sports/' . (string) $entry['province'] );
-		if ( $page && isset( $page->post_status ) && 'publish' === $page->post_status ) {
-			$html .= '<p class="sa-sports-honors__more"><a href="' . esc_url( (string) get_permalink( $page ) ) . '">بخش کامل ورزش ' . esc_html( (string) $entry['province_name'] ) . '</a></p>';
+		$more_url = sa_sports_province_published_url( (string) $entry['province'] );
+		if ( '' === $more_url ) {
+			$hub = get_page_by_path( 'sports' );
+			if ( $hub && isset( $hub->post_status ) && 'publish' === $hub->post_status ) {
+				$more_url = (string) get_permalink( $hub ) . '#sa-sports-' . (string) $entry['province'];
+			}
+		}
+		if ( '' !== $more_url ) {
+			$html .= '<p class="sa-sports-honors__more"><a href="' . esc_url( $more_url ) . '">بخش کامل ورزش ' . esc_html( (string) $entry['province_name'] ) . '</a></p>';
 		}
 	}
 	$html .= '</section>';
 	return $html;
+}
+
+/**
+ * Which sports page is this post: 'hub', a province slug, or ''.
+ *
+ * Detects the hub by slug and province pages either as children of the
+ * hub or as published top-level orphans carrying the province shortcode
+ * (the job-20261225-04 state before adoption).
+ *
+ * @since 2.55.5
+ * @param object|null $post Post object (WP_Post or test double).
+ * @return string
+ */
+function sa_sports_page_kind( $post ) {
+	if ( ! $post || ! isset( $post->post_type ) || 'page' !== $post->post_type ) {
+		return '';
+	}
+	$slug = isset( $post->post_name ) ? (string) $post->post_name : '';
+	if ( 'sports' === $slug ) {
+		return 'hub';
+	}
+	if ( '' !== $slug && sa_sports_province( $slug ) ) {
+		if ( sa_sports_is_child_page( isset( $post->ID ) ? (int) $post->ID : 0 ) ) {
+			return $slug;
+		}
+		if ( isset( $post->post_content ) && false !== strpos( (string) $post->post_content, '[sa_sports province="' ) ) {
+			return $slug;
+		}
+	}
+	return '';
+}
+
+/**
+ * Dedicated SEO title for the sports hub / a province page (brand suffix
+ * is added by `inc/seo.php`).
+ *
+ * @since 2.55.5
+ * @param object|null $post Post object.
+ * @return string
+ */
+function sa_sports_seo_title( $post ) {
+	$kind = sa_sports_page_kind( $post );
+	if ( 'hub' === $kind ) {
+		return 'ورزش ایران؛ باشگاه‌ها، قهرمانان و رتبه‌بندی ورزشی ۳۱ استان';
+	}
+	if ( '' !== $kind ) {
+		$province = sa_sports_province( $kind );
+		return 'ورزش ' . $province['name'] . '؛ باشگاه‌ها و قهرمانان استان فصل ۱۴۰۵–۱۴۰۶';
+	}
+	return '';
+}
+
+/**
+ * Dedicated meta description for the sports hub / a province page.
+ *
+ * @since 2.55.5
+ * @param object|null $post Post object.
+ * @return string
+ */
+function sa_sports_seo_description( $post ) {
+	$kind = sa_sports_page_kind( $post );
+	if ( 'hub' === $kind ) {
+		return 'ورزش ایران در سرزمین آریان: باشگاه‌های فوتبال فصل ۱۴۰۵–۱۴۰۶ به تفکیک استان و شهرستان، فوتبالیست‌های متولد هر استان، قهرمانان جهانی و رتبه‌بندی ورزشی ۳۱ استان.';
+	}
+	if ( '' !== $kind ) {
+		$stats = sa_sports_province_stats( $kind );
+		$name  = sa_sports_province( $kind )['name'];
+		return 'ورزش ' . $name . ' در فصل ۱۴۰۵–۱۴۰۶: ' . $stats['clubs'] . ' باشگاه فوتبال، ' . $stats['born'] . ' فوتبالیست متولد استان و ' . $stats['athletes'] . ' ورزشکار جهانی؛ تیم‌ها و قهرمانان هر شهرستان.';
+	}
+	return '';
+}
+
+/**
+ * JSON-LD node for a sports page: CollectionPage + ItemList of the 31
+ * provinces (ranked) on the hub, WebPage on a province page. Returns
+ * null when the post is not a sports page. FAQPage is intentionally
+ * never emitted (retired by Google in May 2026 — see inc/schema.php).
+ *
+ * @since 2.55.5
+ * @param object|null $post Post object.
+ * @return array<string,mixed>|null
+ */
+function sa_sports_schema_node( $post ) {
+	$kind = sa_sports_page_kind( $post );
+	if ( '' === $kind || ! function_exists( 'get_permalink' ) ) {
+		return null;
+	}
+	$url = (string) get_permalink( $post );
+	if ( 'hub' === $kind ) {
+		$items = array();
+		foreach ( sa_sports_ranked_provinces() as $i => $row ) {
+			$items[] = array(
+				'@type'    => 'ListItem',
+				'position' => $i + 1,
+				'name'     => 'ورزش ' . $row['name'],
+				'url'      => sa_sports_province_url( $row['slug'] ),
+			);
+		}
+		return array(
+			'@type'       => 'CollectionPage',
+			'@id'         => $url . '#webpage',
+			'url'         => $url,
+			'name'        => sa_sports_seo_title( $post ),
+			'description' => sa_sports_seo_description( $post ),
+			'inLanguage'  => 'fa-IR',
+			'isPartOf'    => array( '@id' => home_url( '/#website' ) ),
+			'about'       => array( '@type' => 'Thing', 'name' => 'ورزش ایران' ),
+			'hasPart'     => array(
+				array(
+					'@type'           => 'ItemList',
+					'name'            => 'رتبه‌بندی ورزشی استان‌های ایران',
+					'numberOfItems'   => count( $items ),
+					'itemListElement' => $items,
+				),
+			),
+		);
+	}
+	$province = sa_sports_province( $kind );
+	$hub_url  = home_url( '/sports/' );
+	$hub      = get_page_by_path( 'sports' );
+	if ( $hub ) {
+		$hub_url = (string) get_permalink( $hub );
+	}
+	return array(
+		'@type'       => 'WebPage',
+		'@id'         => $url . '#webpage',
+		'url'         => $url,
+		'name'        => sa_sports_seo_title( $post ),
+		'description' => sa_sports_seo_description( $post ),
+		'inLanguage'  => 'fa-IR',
+		'isPartOf'    => array( '@id' => $hub_url . '#webpage' ),
+		'about'       => array( '@type' => 'AdministrativeArea', 'name' => $province['name'] ),
+	);
+}
+
+/**
+ * Seed the publish-gate SEO meta on a sports page when it is still empty
+ * (owner edits in wp-admin are never overwritten).
+ *
+ * @since 2.55.5
+ * @param int $post_id Page ID.
+ * @return void
+ */
+function sa_sports_seed_seo_meta( $post_id ) {
+	if ( ! function_exists( 'get_post' ) || ! function_exists( 'update_post_meta' ) || ! function_exists( 'get_post_meta' ) ) {
+		return;
+	}
+	$post = get_post( (int) $post_id );
+	$kind = sa_sports_page_kind( $post );
+	if ( '' === $kind ) {
+		return;
+	}
+	$seed = array(
+		'sa_seo_title'       => sa_sports_seo_title( $post ),
+		'sa_seo_description' => sa_sports_seo_description( $post ),
+		'sa_focus_keyword'   => 'hub' === $kind ? 'ورزش ایران' : 'ورزش ' . sa_sports_province( $kind )['name'],
+	);
+	foreach ( $seed as $key => $value ) {
+		if ( '' === (string) get_post_meta( (int) $post_id, $key, true ) ) {
+			update_post_meta( (int) $post_id, $key, $value );
+		}
+	}
 }

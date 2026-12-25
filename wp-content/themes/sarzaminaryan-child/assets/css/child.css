@@ -12007,3 +12007,61 @@ body .sa-guide #sa-toc.sa-toc .sa-toc__num {
 .sa-sports-county-link {
 	color: rgb(var(--sa-brand));
 }
+
+/* ── رتبه‌بندی ورزشی استان‌ها در هاب ورزش (v2.55.5) ── */
+.sa-sports-rank {
+	border: 1px solid rgb(var(--sa-border));
+	border-radius: 1.25rem;
+	background: rgb(var(--sa-surface));
+	padding: 1.5rem;
+	margin-block: 2rem;
+}
+
+.sa-sports-rank__title {
+	margin-top: 0;
+}
+
+.sa-sports-rank__intro {
+	color: rgb(var(--sa-muted));
+	line-height: 2;
+}
+
+.sa-sports-rank__wrap {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.sa-sports-rank__table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9375rem;
+	background: rgb(var(--sa-surface));
+}
+
+.sa-sports-rank__table caption {
+	text-align: start;
+	padding-block: 0.75rem;
+	font-weight: 700;
+}
+
+.sa-sports-rank__table th,
+.sa-sports-rank__table td {
+	border: 1px solid rgb(var(--sa-border));
+	padding: 0.625rem 0.75rem;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.sa-sports-rank__table thead th {
+	background: rgb(var(--sa-brand) / 0.08);
+	font-weight: 800;
+}
+
+.sa-sports-rank__table tbody tr:nth-child(odd) {
+	background: rgb(var(--sa-brand-soft) / 0.4);
+}
+
+.sa-sports-rank__score {
+	font-weight: 900;
+	color: rgb(var(--sa-brand));
+}

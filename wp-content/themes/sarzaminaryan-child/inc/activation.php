@@ -71,6 +71,11 @@ function sa_maybe_upgrade() {
 		sa_sports_repair();
 		update_option( 'sa_sports_repair_done_2554', 1, false );
 	}
+	// v2.55.5: بذر متای سئوی هاب و استان‌های ورزش (فقط وقتی خالی است).
+	if ( ! get_option( 'sa_sports_repair_done_2555' ) ) {
+		sa_sports_repair();
+		update_option( 'sa_sports_repair_done_2555', 1, false );
+	}
 	if ( get_option( 'sa_flush_rewrite' ) ) {
 		delete_option( 'sa_flush_rewrite' );
 		flush_rewrite_rules();
@@ -425,6 +430,18 @@ function sa_sports_repair() {
 					'post_content' => '[sa_sports province="' . $province['slug'] . '"]',
 				)
 			);
+		}
+	}
+
+	// v2.55.5: متای سئوی هاب و هر استان فقط وقتی خالی است بذر شود؛
+	// ویرایش مالک در پیشخوان هرگز بازنویسی نمی‌شود.
+	if ( function_exists( 'sa_sports_seed_seo_meta' ) ) {
+		sa_sports_seed_seo_meta( $id );
+		foreach ( sa_sports_provinces() as $province ) {
+			$child = get_page_by_path( 'sports/' . $province['slug'] );
+			if ( $child && 'page' === $child->post_type ) {
+				sa_sports_seed_seo_meta( (int) $child->ID );
+			}
 		}
 	}
 }
