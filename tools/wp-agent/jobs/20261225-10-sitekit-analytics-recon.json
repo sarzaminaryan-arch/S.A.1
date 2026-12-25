@@ -1,0 +1,24 @@
+{
+  "note": "بازرسی فقط‌خواندنی برای پاسخ به پرسش مالک «چرا افزونهٔ اتصال سرچ کنسول و آنالیتیک و بینگ وصل نشده؟»: در سورس زندهٔ صفحهٔ اصلی دنبال تگ آنالیتیک قالب (G-VVY5879ZFG)، تگ قدیمی Site Kit (G-9WJL5TRDL2 و GTM)، امضای Site Kit، متا‌های راستی‌آزمایی گوگل و بینگ و Clarity می‌گردیم.",
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/"
+      ],
+      "marker": [
+        "G-VVY5879ZFG",
+        "G-9WJL5TRDL2",
+        "GTM-PH75RWZD",
+        "GTM-NQQNH38Z",
+        "googlesitekit",
+        "google-site-verification",
+        "msvalidate.01",
+        "clarity.ms"
+      ]
+    }
+  ]
+}
