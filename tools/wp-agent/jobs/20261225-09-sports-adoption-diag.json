@@ -1,0 +1,30 @@
+{
+  "note": "تشخیص فقط‌خواندنی: چرا /sports/tehran/ پس از نصب 2.55.5 هنوز 301 است؟ فهرست برگه‌های هم‌اسلاگ tehran (والد/وضعیت)، برگهٔ sports، و پروب هر دو مسیر. نتیجه مشخص می‌کند تعمیر 2.55.6 (فرزندی‌شدن سخت‌گیرانه) باید برگهٔ یتیم را فرزندی کند یا فقط کش است.",
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "list",
+      "type": "page",
+      "slug": "tehran",
+      "per_page": 20
+    },
+    {
+      "cmd": "list",
+      "type": "page",
+      "slug": "sports",
+      "per_page": 20
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/sports/tehran/",
+        "/tehran/"
+      ],
+      "marker": [
+        "sa-sports-province"
+      ]
+    }
+  ]
+}

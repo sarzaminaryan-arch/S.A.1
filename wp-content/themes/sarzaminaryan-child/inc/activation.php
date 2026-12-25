@@ -76,6 +76,12 @@ function sa_maybe_upgrade() {
 		sa_sports_repair();
 		update_option( 'sa_sports_repair_done_2555', 1, false );
 	}
+	// v2.55.6: فرزندی‌شدن سخت‌گیرانهٔ برگه‌های استانی (بازبینی جاب 08:
+	// /sports/tehran/ پس از نصب 2.55.5 هنوز 301 بود).
+	if ( ! get_option( 'sa_sports_repair_done_2556' ) ) {
+		sa_sports_repair();
+		update_option( 'sa_sports_repair_done_2556', 1, false );
+	}
 	if ( get_option( 'sa_flush_rewrite' ) ) {
 		delete_option( 'sa_flush_rewrite' );
 		flush_rewrite_rules();
@@ -402,20 +408,54 @@ function sa_sports_repair() {
 	$ids['sports'] = $id;
 	update_option( 'sa_default_pages', $ids, false );
 
-	if ( function_exists( 'sa_sports_provinces' ) ) {
+		if ( function_exists( 'sa_sports_provinces' ) ) {
 		$order = 0;
 		foreach ( sa_sports_provinces() as $province ) {
 			$order++;
-			$child = get_page_by_path( 'sports/' . $province['slug'] );
-			if ( $child && 'page' === $child->post_type ) {
+			// v2.55.6 (hardened adoption): live check after the 2.55.5 install
+			// showed /sports/<slug>/ still 301 — the old path-only lookups
+			// missed the published top-level pages. Collect every page with
+			// this slug (any parent/status) and settle it deterministically:
+			// a published child under the hub wins; otherwise a published
+			// orphan carrying the shortcode is adopted (and competing draft
+			// children the repair itself created earlier are trashed).
+			$same_slug = get_posts(
+				array(
+					'post_type'      => 'page',
+					'post_name'      => $province['slug'],
+					'post_status'    => 'any',
+					'posts_per_page' => -1,
+					'no_found_rows'  => true,
+				)
+			);
+			$settled = false;
+			foreach ( (array) $same_slug as $candidate ) {
+				if ( 'publish' === $candidate->post_status && (int) $candidate->post_parent === $id ) {
+					$settled = true;
+					break;
+				}
+			}
+			if ( ! $settled ) {
+				foreach ( (array) $same_slug as $candidate ) {
+					$is_sports_page = false !== strpos( (string) $candidate->post_content, '[sa_sports province="' );
+					if ( ! $is_sports_page ) {
+						continue;
+					}
+					if ( ! $settled && 'publish' === $candidate->post_status && 0 === (int) $candidate->post_parent ) {
+						wp_update_post( array( 'ID' => (int) $candidate->ID, 'post_parent' => $id ) );
+						$settled = true;
+					} elseif ( 'draft' === $candidate->post_status && (int) $candidate->post_parent === $id ) {
+						// Competing repair-made draft child — park it in the
+						// trash so the adopted page alone owns the slug path.
+						wp_trash_post( (int) $candidate->ID );
+					}
+				}
+			}
+			if ( $settled ) {
 				continue;
 			}
-			// v2.55.4 (gathering): برگه‌های استانی که پیش‌تر بی‌والد ساخته شده‌اند
-			// (جاب wp-agent 20261225-04) به هاب فرزندی می‌گیرند تا /sports/<slug>/
-			// کامل شود و تعمیر آینده نسخهٔ تکراری نسازد.
-			$orphan = get_page_by_path( $province['slug'] );
-			if ( $orphan && 'page' === $orphan->post_type && false !== strpos( (string) $orphan->post_content, '[sa_sports province="' ) ) {
-				wp_update_post( array( 'ID' => (int) $orphan->ID, 'post_parent' => $id ) );
+			$child = get_page_by_path( 'sports/' . $province['slug'] );
+			if ( $child && 'page' === $child->post_type ) {
 				continue;
 			}
 			wp_insert_post(
