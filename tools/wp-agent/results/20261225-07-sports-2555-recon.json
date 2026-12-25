@@ -1,0 +1,94 @@
+{
+  "job": "tools/wp-agent/jobs/20261225-07-sports-2555-recon.json",
+  "started_utc": "2026-12-25T06:38:42+00:00",
+  "note": "بازرسی فقط‌خواندنی پیش از نصب قالب 2.55.5: نسخهٔ زندهٔ قالب روی سایت (ping)، وجود رتبه‌بندی ورزشی در هاب /sports/ (انتظار: غایب تا نصب)، رندر برگهٔ استان تهران در مسیر فرزندی /sports/tehran/ (انتظار: 301 تا اجرای تعمیر)، و آیتم «ورزش ایران» در نوار دسکتاپ صفحهٔ اصلی (انتظار: غایب تا نصب).",
+  "ok": true,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.55.3",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-12-25T06:38:44+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "content-probe",
+      "result": {
+        "ok": false,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/sports/",
+            "status": 200,
+            "bytes": 81377,
+            "markers": {
+              "sa-sports-hub__grid": true,
+              "رتبه‌بندی ورزشی استان‌ها": false
+            },
+            "missing": [
+              "رتبه‌بندی ورزشی استان‌ها"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "cmd": "content-probe",
+      "result": {
+        "ok": false,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/sports/tehran/",
+            "status": 301,
+            "bytes": 0,
+            "markers": {
+              "sa-sports-province": false
+            },
+            "missing": [
+              "sa-sports-province"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "cmd": "content-probe",
+      "result": {
+        "ok": false,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/",
+            "status": 200,
+            "bytes": 169367,
+            "markers": {
+              "ورزش ایران": false
+            },
+            "missing": [
+              "ورزش ایران"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "finished_utc": "2026-12-25T06:38:50+00:00"
+}
