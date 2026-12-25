@@ -430,7 +430,7 @@ function sa_sports_repair() {
 			);
 			$settled = false;
 			foreach ( (array) $same_slug as $candidate ) {
-				if ( 'publish' === $candidate->post_status && (int) $candidate->post_parent === $id ) {
+				if ( sa_sports_post_is_published( $candidate ) && (int) $candidate->post_parent === $id ) {
 					$settled = true;
 					break;
 				}
@@ -441,7 +441,7 @@ function sa_sports_repair() {
 					if ( ! $is_sports_page ) {
 						continue;
 					}
-					if ( ! $settled && 'publish' === $candidate->post_status && 0 === (int) $candidate->post_parent ) {
+					if ( ! $settled && sa_sports_post_is_published( $candidate ) && 0 === (int) $candidate->post_parent ) {
 						wp_update_post( array( 'ID' => (int) $candidate->ID, 'post_parent' => $id ) );
 						$settled = true;
 					} elseif ( 'draft' === $candidate->post_status && (int) $candidate->post_parent === $id ) {

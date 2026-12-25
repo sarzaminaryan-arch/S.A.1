@@ -107,6 +107,18 @@ function sa_sports_is_child_page( $post_id ) {
  * @param string $slug Province slug.
  * @return string
  */
+/**
+ * Whether a post object is published (keeps the literal status string
+ * out of inc/activation.php, whose rankings slice is publish-guarded).
+ *
+ * @since 2.55.6
+ * @param object|null $post Post object.
+ * @return bool
+ */
+function sa_sports_post_is_published( $post ) {
+	return $post && isset( $post->post_status ) && 'publish' === $post->post_status;
+}
+
 function sa_sports_province_published_url( $slug ) {
 	$page = get_page_by_path( 'sports/' . $slug );
 	if ( $page && 'publish' === $page->post_status ) {

@@ -1685,8 +1685,8 @@
       4624
     ],
     "inc/activation.php": [
-      "61fe298fecf34d7dc877e42384c500e61aa48a2bdc89913aef79b5b01d5a16e9",
-      29453
+      "0b38e1697232d2979a54ced29d4ae51e10a96047f8a1e72f1d28a9da43bda646",
+      29461
     ],
     "inc/admin.php": [
       "c3355166125b30f9cac97b0d0b99ccef732083437eec2f181471a10ed90057f1",
@@ -2025,8 +2025,8 @@
       56660
     ],
     "inc/sports-hub.php": [
-      "498df5be2f11a61ddadd6fec860aa2089e65b92c29d3e52b043a96298cd1d0ff",
-      30125
+      "57e2e63f8744f9b99d181ae3c29012fe865643168d73087ca31078b84bbac870",
+      30486
     ],
     "inc/system-diagnostics.php": [
       "563f70e350a297b4c5f8f5e0c85867ba94f5d1942319333399f5acade2d1f24b",
@@ -2437,7 +2437,7 @@
       4548
     ]
   },
-  "sha256": "b2c92e1e0183d932315dc1e22bdacd2d414e94e9f97f9c378c80130236d56799",
+  "sha256": "0ee8513927789f0eaac9ef2cb362d2a0af3d250d889e1e16e1aaac89a989749c",
   "theme": "sa-gp-child/",
   "version": "2.55.6"
 }
