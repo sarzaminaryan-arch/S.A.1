@@ -585,3 +585,7 @@
 - **مبنا:** ۶۲۲ رکورد زنده (۴۸۵ شهرستان، ۶۷ نوشته، ۳۹ جاذبه، ۳۱ استان)، منبع سئو `sa_*`؛ `rank_math_*` فقط گزارش؛ `post_title` فقط در فاز بعد از L2 و بدون تغییر نامک.
 - **هیچ نوشتن زنده‌ای انجام نشده و نمی‌شود** تا `dry-run` + پشتیبان + `base_hash` + تأیید صریح مالک.
 - **گام بعد:** استقرار افزونه → `GET /status` و `GET /export?layer=L0` → پر کردن ۶۲۲ ردیف در ۶ بچ ۱۰۰تایی → تأیید → `/preview` → `/apply` ≤۵۰ ردیف → `/verify` → `cache-purge` → probe.
+
+- **نتیجهٔ جاب 09 (تشخیص فرزندی‌شدن، سبز):** برگهٔ تهران (id 8358) منتشره و هنوز یتیم است — /tehran/ ‏200 ولی /sports/tehran/ ‏301. تعمیر سخت‌گیرانهٔ 2.55.6 (جستجوی هم‌اسلاگ با get_posts) هنگام نصب اجرا می‌شود و همهٔ ۳۱ برگه را فرزندی هاب می‌کند.
+- **تحویل درایو 2.55.6:** دلتا درایو `1r-syw8X5wKJ-amH8gil44HcAJSJ-U1Vw`؛ ZIP کامل درایو `1XbCE-AWo1OBEdsA2uKFIsV_28JoMRaCD`.
+- **یادداشت گارد:** تست test-rankings.php برش activation بین sa_rankings_repair و sa_create_default_menu را برای نبودن رشتهٔ 'publish' می‌گردد — رشتهٔ وضعیت در کمکی `sa_sports_post_is_published` (sports-hub.php) متمرکز شد.
