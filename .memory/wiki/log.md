@@ -1156,3 +1156,7 @@
 - **جاب 09** تشخیصی فرزندی‌شدن (فقط‌خواندنی) پس از merge از main اجرا می‌شود.
 - **باز:** چک GA4 هنوز بی‌جواب از مالک.
 
+
+- **نتیجهٔ جاب 09 (تشخیص فرزندی‌شدن، سبز):** برگهٔ تهران (id 8358) منتشره و هنوز یتیم است — /tehran/ ‏200 ولی /sports/tehran/ ‏301. تعمیر سخت‌گیرانهٔ 2.55.6 (جستجوی هم‌اسلاگ با get_posts) هنگام نصب اجرا می‌شود و همهٔ ۳۱ برگه را فرزندی هاب می‌کند.
+- **تحویل درایو 2.55.6:** دلتا درایو `1r-syw8X5wKJ-amH8gil44HcAJSJ-U1Vw`؛ ZIP کامل درایو `1XbCE-AWo1OBEdsA2uKFIsV_28JoMRaCD`.
+- **یادداشت گارد:** تست test-rankings.php برش activation بین sa_rankings_repair و sa_create_default_menu را برای نبودن رشتهٔ 'publish' می‌گردد — رشتهٔ وضعیت در کمکی `sa_sports_post_is_published` (sports-hub.php) متمرکز شد.
