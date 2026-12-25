@@ -198,6 +198,14 @@ $GLOBALS['sa_sports_pages']['sports/tehran'] = (object) array( 'post_name' => 's
 sa_sports_check( false !== strpos( sa_sports_county_honors_html( array( 'tehran-city' ) ), 'بخش کامل ورزش' ), 'honors box links the sports section once published' );
 unset( $GLOBALS['sa_sports_pages']['sports/tehran'] );
 
+/* 7. v2.55.4 — hamburger + footer nav carry the sports link when the hub is live */
+$topics = file_get_contents( SA_CHILD_DIR . 'inc/topics.php' );
+sa_sports_check( false !== strpos( $topics, 'sa_topic_hub_url' ) && false !== strpos( $topics, '? $hub : sa_topic_url( $slug )' ), 'hamburger sport item uses the published hub URL' );
+$design = file_get_contents( SA_CHILD_DIR . 'inc/design-2026.php' );
+sa_sports_check( false !== strpos( $design, "sa_topic_hub_url( 'sport-iran' )" ) && false !== strpos( $design, 'ورزش و فوتبال' ), 'footer explore carries the conditional sports link' );
+$act = file_get_contents( SA_CHILD_DIR . 'inc/activation.php' );
+sa_sports_check( false !== strpos( $act, 'sa_sports_repair_done_2554' ) && false !== strpos( $act, '[sa_sports province="' ), 'repair adopts orphan province pages and runs once outside the version gate' );
+
 if ( $failed ) {
 	echo "{$failed} check(s) failed\n";
 	exit( 1 );
