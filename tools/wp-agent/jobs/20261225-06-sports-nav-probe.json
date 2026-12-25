@@ -1,0 +1,18 @@
+{
+  "note": "بازرسی فقط‌خواندنی: آیا آیتم شرطی ورزش در همبرگری موبایل (sa_topic_nav_item) پس از انتشار برگه‌ها رندر می‌شود؟ پروب /province/ (سرصفحهٔ کامل با همبرگری) و /sports/tehran/ (برگهٔ تازه منتشرشده).",
+  "steps": [
+    {
+      "cmd": "ping"
+    },
+    {
+      "cmd": "content-probe",
+      "url": [
+        "/province/",
+        "/sports/tehran/"
+      ],
+      "marker": [
+        "sarzaminaryan.ir/sports/"
+      ]
+    }
+  ]
+}
