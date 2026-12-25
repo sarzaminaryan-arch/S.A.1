@@ -1,0 +1,106 @@
+{
+  "job": "tools/wp-agent/jobs/20261225-09-sports-adoption-diag.json",
+  "started_utc": "2026-12-25T07:14:31+00:00",
+  "note": "تشخیص فقط‌خواندنی: چرا /sports/tehran/ پس از نصب 2.55.5 هنوز 301 است؟ فهرست برگه‌های هم‌اسلاگ tehran (والد/وضعیت)، برگهٔ sports، و پروب هر دو مسیر. نتیجه مشخص می‌کند تعمیر 2.55.6 (فرزندی‌شدن سخت‌گیرانه) باید برگهٔ یتیم را فرزندی کند یا فقط کش است.",
+  "ok": true,
+  "steps": [
+    {
+      "n": 1,
+      "cmd": "ping",
+      "result": {
+        "ok": true,
+        "theme": "2.55.5",
+        "user": "sa-agent",
+        "can_write": true,
+        "can_theme": true,
+        "can_admin": true,
+        "post_types": [
+          "post",
+          "page",
+          "guide",
+          "province",
+          "city",
+          "attraction",
+          "travel_route",
+          "local_food",
+          "souvenir"
+        ],
+        "time_gmt": "2026-12-25T07:14:31+00:00"
+      }
+    },
+    {
+      "n": 2,
+      "cmd": "list",
+      "result": {
+        "total": 1,
+        "pages": 0,
+        "items": [
+          {
+            "id": 8358,
+            "type": "page",
+            "status": "publish",
+            "slug": "tehran",
+            "title": "ورزش تهران",
+            "modified_gmt": "0000-00-00 00:00:00",
+            "link": "https://sarzaminaryan.ir/tehran/",
+            "words": 2,
+            "featured_media": 0,
+            "featured_media_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "cmd": "list",
+      "result": {
+        "total": 1,
+        "pages": 0,
+        "items": [
+          {
+            "id": 8286,
+            "type": "page",
+            "status": "publish",
+            "slug": "sports",
+            "title": "ورزش ایران — باشگاه‌ها و ورزشکاران استان‌ها",
+            "modified_gmt": "0000-00-00 00:00:00",
+            "link": "https://sarzaminaryan.ir/sports/",
+            "words": 1,
+            "featured_media": 0,
+            "featured_media_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "cmd": "content-probe",
+      "result": {
+        "ok": false,
+        "probes": [
+          {
+            "url": "https://sarzaminaryan.ir/sports/tehran/",
+            "status": 301,
+            "bytes": 0,
+            "markers": {
+              "sa-sports-province": false
+            },
+            "missing": [
+              "sa-sports-province"
+            ]
+          },
+          {
+            "url": "https://sarzaminaryan.ir/tehran/",
+            "status": 200,
+            "bytes": 103226,
+            "markers": {
+              "sa-sports-province": true
+            },
+            "missing": []
+          }
+        ]
+      }
+    }
+  ],
+  "finished_utc": "2026-12-25T07:14:36+00:00"
+}
