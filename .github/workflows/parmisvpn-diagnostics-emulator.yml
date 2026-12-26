@@ -168,6 +168,7 @@ jobs:
           adb install -r -t "$test_apk"
 
       - name: Run diagnostics instrumentation tests
+        id: instrumentation
         run: |
           set +e
           adb shell am instrument -w -r \
@@ -198,6 +199,19 @@ jobs:
             exit 1
           fi
           exit "$rc"
+
+      - name: Annotate instrumentation failure
+        if: always() && steps.instrumentation.outcome == 'failure'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("/tmp/pamisvpn-instrument.log")
+          text = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else "<missing>"
+          text = text[-7000:]
+          for index, chunk in enumerate([text[i:i + 1800] for i in range(0, len(text), 1800)][:4], 1):
+              escaped = chunk.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              print(f"::error title=\"Instrumentation log {index}\"::{escaped}")
+          PY
 
       - name: Upload non-sensitive instrumentation result
         if: always()
