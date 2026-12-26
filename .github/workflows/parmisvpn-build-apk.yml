@@ -1,0 +1,90 @@
+name: Build PamisVPN APK
+
+# GitHub only discovers workflows in the repository-root .github/workflows.
+# This is the root entry point for the independent parmisvpn/ Android project.
+on:
+  pull_request:
+    paths:
+      - "parmisvpn/pamisvpn-android/**"
+      - ".github/workflows/parmisvpn-build-apk.yml"
+  push:
+    branches: [main, master]
+    paths:
+      - "parmisvpn/pamisvpn-android/**"
+      - ".github/workflows/parmisvpn-build-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pamisvpn-apk-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build PamisVPN release APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: parmisvpn/pamisvpn-android
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android 35 SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      # Download the Xray core; it is intentionally not committed to Git.
+      - name: Download Xray core (libv2ray.aar)
+        run: |
+          mkdir -p app/libs
+          curl -fL --retry 3 -o app/libs/libv2ray.aar \
+            https://github.com/2dust/AndroidLibXrayLite/releases/latest/download/libv2ray.aar
+
+      # Download the Iran geo rules used by XrayConfigBuilder.
+      - name: Download Iran geo rules
+        run: |
+          mkdir -p app/src/main/assets
+          curl -fL --retry 3 -o app/src/main/assets/geoip.dat \
+            https://github.com/Chocolate4U/Iran-v2ray-rules/releases/latest/download/geoip.dat
+          curl -fL --retry 3 -o app/src/main/assets/geosite.dat \
+            https://github.com/Chocolate4U/Iran-v2ray-rules/releases/latest/download/geosite.dat
+
+      # Keep an offline fallback when the public config list is unavailable.
+      - name: Snapshot seed configs
+        continue-on-error: true
+        run: |
+          curl -fL --max-time 90 \
+            https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Splitted-By-Protocol/vless.txt \
+            | grep -E '^vless://' | head -n 400 > app/src/main/assets/seed_configs.txt || true
+          wc -l app/src/main/assets/seed_configs.txt || true
+
+      - name: Build release APK
+        run: gradle :app:assembleRelease --stacktrace --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pamisvpn-apk
+          path: parmisvpn/pamisvpn-android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
+      # Releases are published only from the main/master push, never from a PR.
+      - name: Publish release
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: pamisvpn-build-${{ github.run_number }}
+          name: PamisVPN build ${{ github.run_number }}
+          files: parmisvpn/pamisvpn-android/app/build/outputs/apk/release/*.apk
