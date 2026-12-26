@@ -189,22 +189,219 @@ function sa_seo_plugin_active() {
 }
 
 /**
- * v2.41.0 — Build CTR-optimized county <title> matching real Iranian Search Console intents
- * («کجاست»، «جمعیت»، «نقشه»، «جاهای دیدنی» + province) while keeping the high-intent
- * prefix intact on mobile SERPs (≤ 72 chars overall, deduplicating when county === province).
+ * v2.55.9 — Convert ASCII digits to Persian digits inside SEO ranking hooks.
  *
- * @param string $county_name   County display name without leading «شهرستان».
- * @param string $province_name Province display name without leading «استان».
- * @param string $site          Brand name (defaults to sa_brand_name()).
+ * @param string|int $val Value to format.
  * @return string
  */
-function sa_seo_city_title( $county_name, $province_name, $site = '' ) {
+function sa_seo_fa_digits( $val ) {
+	if ( function_exists( 'sa_digits' ) ) {
+		return sa_digits( (string) $val );
+	}
+	return str_replace(
+		array( '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ),
+		array( '۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹' ),
+		(string) $val
+	);
+}
+
+/**
+ * v2.55.9 — Compute verified competitive ranking hooks (population rank,
+ * intra-province rank, and top standout indicators) for a county or province
+ * strictly from `inc/rankings.php` (never guesses or fabricates numbers).
+ *
+ * @param string $level `county` or `province`.
+ * @param string $slug  Post slug (`post_name`).
+ * @return array|null Ranking summary array, or null when unavailable.
+ */
+function sa_seo_ranking_hook( $level, $slug ) {
+	$level = ( 'province' === $level ) ? 'province' : 'county';
+	$slug  = trim( (string) $slug );
+	if ( '' === $slug ) {
+		return null;
+	}
+	if ( ! function_exists( 'sa_rankings_dataset_slug' ) || ! function_exists( 'sa_rankings_rank' ) ) {
+		return null;
+	}
+	if ( function_exists( 'sa_rankings_enabled' ) && ! sa_rankings_enabled() ) {
+		return null;
+	}
+
+	$dataset_slug = (string) sa_rankings_dataset_slug( $level, $slug );
+	if ( '' === $dataset_slug ) {
+		return null;
+	}
+
+	if ( 'province' === $level ) {
+		$specs = array(
+			'population'             => array( 'short' => 'جمعیت', 'top1' => 'پرجمعیت‌ترین استان', 'dir' => 'desc' ),
+			'area_km2'               => array( 'short' => 'مساحت', 'top1' => 'پهناورترین استان', 'dir' => 'desc' ),
+			'annual_mean_temp_c'     => array( 'short' => 'گرما', 'top1' => 'گرم‌ترین استان ایران', 'dir' => 'desc' ),
+			'annual_precip_mm'       => array( 'short' => 'بارندگی', 'top1' => 'پرباران‌ترین استان', 'dir' => 'desc' ),
+			'literacy_rate'          => array( 'short' => 'باسوادی', 'top1' => 'باسوادترین استان', 'dir' => 'desc' ),
+			'higher_education_share' => array( 'short' => 'تحصیلات عالی', 'top1' => 'تحصیل‌کرده‌ترین استان', 'dir' => 'desc' ),
+			'unemployment_rate'      => array( 'short' => 'کم‌بیکاری', 'top1' => 'کم‌بیکاری‌ترین استان', 'dir' => 'asc' ),
+			'lfs_unemployment'       => array( 'short' => 'کم‌بیکاری', 'top1' => 'کم‌بیکاری‌ترین استان', 'dir' => 'asc' ),
+			'world_honors_total'     => array( 'short' => 'افتخارات جهانی', 'top1' => 'پرافتخارترین استان', 'dir' => 'desc' ),
+			'antiquity'              => array( 'short' => 'اصالت', 'top1' => 'قدیمی‌ترین استان', 'dir' => 'desc' ),
+			'annual_solar_kwh_m2'    => array( 'short' => 'تابش آفتاب', 'top1' => 'آفتابی‌ترین استان', 'dir' => 'desc' ),
+			'sis'                    => array( 'short' => 'شاخص سرزمین', 'top1' => 'برترین استان ایران', 'dir' => 'desc' ),
+		);
+	} else {
+		$specs = array(
+			'population'             => array( 'short' => 'جمعیت', 'top1' => 'پرجمعیت‌ترین شهرستان ایران', 'dir' => 'desc' ),
+			'literacy_rate'          => array( 'short' => 'باسوادی', 'top1' => 'باسوادترین شهرستان ایران', 'dir' => 'desc' ),
+			'higher_education_share' => array( 'short' => 'تحصیلات عالی', 'top1' => 'تحصیل‌کرده‌ترین شهرستان ایران', 'dir' => 'desc' ),
+			'urban_share'            => array( 'short' => 'شهرنشینی', 'top1' => 'شهری‌ترین شهرستان ایران', 'dir' => 'desc' ),
+			'unemployment_rate'      => array( 'short' => 'کم‌بیکاری', 'top1' => 'کم‌بیکاری‌ترین شهرستان ایران', 'dir' => 'asc' ),
+			'antiquity'              => array( 'short' => 'اصالت', 'top1' => 'قدیمی‌ترین شهرستان ایران', 'dir' => 'desc' ),
+			'sis'                    => array( 'short' => 'شاخص سرزمین', 'top1' => 'برترین شهرستان ایران', 'dir' => 'desc' ),
+		);
+	}
+
+	$ranked = array();
+	foreach ( $specs as $key => $meta ) {
+		$dir = function_exists( 'sa_rankings_indicator_direction' )
+			? (string) sa_rankings_indicator_direction( $key )
+			: $meta['dir'];
+		if ( 'asc' !== $dir && 'desc' !== $dir ) {
+			$dir = $meta['dir'];
+		}
+		$r = sa_rankings_rank( $level, $dataset_slug, $key, $dir );
+		if ( is_array( $r ) && ! empty( $r['rank'] ) && ! empty( $r['total'] ) ) {
+			$ranked[ $key ] = array(
+				'key'   => $key,
+				'rank'  => (int) $r['rank'],
+				'total' => (int) $r['total'],
+				'short' => $meta['short'],
+				'top1'  => $meta['top1'],
+			);
+		}
+	}
+
+	if ( empty( $ranked ) ) {
+		return null;
+	}
+
+	$pop       = isset( $ranked['population'] ) ? $ranked['population'] : null;
+	$prov_pop  = null;
+	if ( 'county' === $level && $pop && function_exists( 'sa_rankings_province_rank' ) ) {
+		$pr = sa_rankings_province_rank( $dataset_slug, 'population', 'desc' );
+		if ( is_array( $pr ) && ! empty( $pr['rank'] ) && ! empty( $pr['total'] ) ) {
+			$prov_pop = array(
+				'rank'  => (int) $pr['rank'],
+				'total' => (int) $pr['total'],
+			);
+		}
+	}
+
+	$spotlights = array_values( $ranked );
+	usort(
+		$spotlights,
+		static function ( $a, $b ) {
+			if ( $a['rank'] === $b['rank'] ) {
+				// Prefer broader coverage (e.g. 429 counties over 98) and population on ties.
+				if ( 'population' === $a['key'] ) {
+					return -1;
+				}
+				if ( 'population' === $b['key'] ) {
+					return 1;
+				}
+				return $b['total'] <=> $a['total'];
+			}
+			return $a['rank'] <=> $b['rank'];
+		}
+	);
+
+	// Prefer a non-population standout for the secondary hook so the title/meta shows two distinct angles.
+	$non_pop = array_values(
+		array_filter(
+			$spotlights,
+			static function ( $item ) {
+				return 'population' !== $item['key'];
+			}
+		)
+	);
+
+	return array(
+		'level'      => $level,
+		'slug'       => $dataset_slug,
+		'pop'        => $pop,
+		'prov_pop'   => $prov_pop,
+		'best'       => $spotlights[0],
+		'best_alt'   => isset( $non_pop[0] ) ? $non_pop[0] : null,
+		'second_alt' => isset( $non_pop[1] ) ? $non_pop[1] : null,
+		'indicators' => 'province' === $level ? 43 : 25,
+	);
+}
+
+/**
+ * v2.41.0 + v2.55.9 — Build CTR-optimized county <title> matching real Iranian Search
+ * Console intents («کجاست؟») while leading with a verified national ranking & comparison
+ * hook when `$ranking` is provided (keeping ≤ 72 chars overall).
+ *
+ * When `$ranking` is null/empty (e.g. county missing census row or standalone legacy
+ * checks), falls back to the classic intent-matched title format.
+ *
+ * @param string     $county_name   County display name without leading «شهرستان».
+ * @param string     $province_name Province display name without leading «استان».
+ * @param string     $site          Brand name (defaults to sa_brand_name()).
+ * @param array|null $ranking       Optional output of sa_seo_ranking_hook( 'county', $slug ).
+ * @return string
+ */
+function sa_seo_city_title( $county_name, $province_name, $site = '', $ranking = null ) {
 	$county_name   = trim( (string) preg_replace( '~^شهرستان[\s\x{200C}]+~u', '', trim( (string) $county_name ) ) );
 	$province_name = trim( (string) preg_replace( '~^استان[\s\x{200C}]+~u', '', trim( (string) $province_name ) ) );
 	$site          = '' !== trim( (string) $site ) ? trim( (string) $site ) : sa_brand_name();
 
 	if ( '' === $county_name ) {
 		return $site;
+	}
+
+	if ( is_array( $ranking ) && ( ! empty( $ranking['best'] ) || ! empty( $ranking['pop'] ) ) ) {
+		$ind_fa   = sa_seo_fa_digits( isset( $ranking['indicators'] ) ? (int) $ranking['indicators'] : 25 );
+		$pop      = isset( $ranking['pop'] ) && is_array( $ranking['pop'] ) ? $ranking['pop'] : null;
+		$best     = isset( $ranking['best'] ) && is_array( $ranking['best'] ) ? $ranking['best'] : null;
+		$best_alt = isset( $ranking['best_alt'] ) && is_array( $ranking['best_alt'] ) ? $ranking['best_alt'] : null;
+
+		$candidates = array();
+
+		// 1) National #1 standout earns the authentic «ترین» superlative right after «کجاست؟».
+		if ( $best && 1 === (int) $best['rank'] && ! empty( $best['top1'] ) ) {
+			$candidates[] = sprintf( '%s کجاست؟ %s، مقایسه %s شاخص | %s', $county_name, $best['top1'], $ind_fa, $site );
+			$candidates[] = sprintf( '%s کجاست؟ %s | %s', $county_name, $best['top1'], $site );
+		}
+
+		// 2) Dual hook: population rank + a stronger non-population standout (e.g. بوشهر: ۵۱ جمعیت و ۴ باسوادی).
+		if ( $pop && $best_alt && (int) $best_alt['rank'] < (int) $pop['rank'] && (int) $best_alt['rank'] <= 25 ) {
+			$pr = sa_seo_fa_digits( (int) $pop['rank'] );
+			$br = sa_seo_fa_digits( (int) $best_alt['rank'] );
+			$candidates[] = sprintf( 'شهرستان %s کجاست؟ رتبه %s جمعیت و %s %s | %s', $county_name, $pr, $br, $best_alt['short'], $site );
+			$candidates[] = sprintf( '%s کجاست؟ رتبه %s جمعیت و %s %s کشور | %s', $county_name, $pr, $br, $best_alt['short'], $site );
+			$candidates[] = sprintf( '%s کجاست؟ رتبه %s جمعیت، %s %s | %s', $county_name, $pr, $br, $best_alt['short'], $site );
+			$candidates[] = sprintf( '%s کجاست؟ رتبه %s %s کشور | %s', $county_name, $br, $best_alt['short'], $site );
+		}
+
+		// 3) Population rank + multi-indicator comparison hook (e.g. تبریز: رتبه ۶ کشور در جمعیت).
+		if ( $pop ) {
+			$pr = sa_seo_fa_digits( (int) $pop['rank'] );
+			$pt = sa_seo_fa_digits( (int) $pop['total'] );
+			$candidates[] = sprintf( '%s کجاست؟ رتبه %s کشور در جمعیت و مقایسه %s شاخص | %s', $county_name, $pr, $ind_fa, $site );
+			$candidates[] = sprintf( '%s کجاست؟ رتبه %s در %s شهر؛ مقایسه %s شاخص | %s', $county_name, $pr, $pt, $ind_fa, $site );
+			$candidates[] = sprintf( '%s کجاست؟ رتبه %s کشور؛ مقایسه %s شاخص | %s', $county_name, $pr, $ind_fa, $site );
+			$candidates[] = sprintf( '%s کجاست؟ رتبه %s کشور (%s) | %s', $county_name, $pr, $province_name, $site );
+			$candidates[] = sprintf( '%s کجاست؟ رتبه %s کشور | %s', $county_name, $pr, $site );
+		} elseif ( $best ) {
+			$br = sa_seo_fa_digits( (int) $best['rank'] );
+			$candidates[] = sprintf( '%s کجاست؟ رتبه %s %s؛ مقایسه %s شاخص | %s', $county_name, $br, $best['short'], $ind_fa, $site );
+			$candidates[] = sprintf( '%s کجاست؟ رتبه %s %s | %s', $county_name, $br, $best['short'], $site );
+		}
+
+		foreach ( $candidates as $cand ) {
+			if ( mb_strlen( $cand, 'UTF-8' ) <= 72 ) {
+				return $cand;
+			}
+		}
 	}
 
 	$same_as_province = ( '' === $province_name || 'ایران' === $province_name || $county_name === $province_name );
@@ -231,20 +428,62 @@ function sa_seo_city_title( $county_name, $province_name, $site = '' ) {
 }
 
 /**
- * v2.55.7 — Build CTR-optimized province <title> matching «کجاست؟» intent
- * (e.g. «هرمزگان کجاست»، «بوشهر کجاست») while keeping ≤ 72 chars and preserving
- * the `|` separator and brand name.
+ * v2.55.7 + v2.55.9 — Build CTR-optimized province <title> matching «کجاست؟» intent
+ * and leading with a verified national ranking/comparison hook when `$ranking` is
+ * supplied (keeping ≤ 72 chars and preserving the `|` separator and brand name).
  *
- * @param string $province_name Province display name without leading «استان».
- * @param string $site          Brand name (defaults to sa_brand_name()).
+ * @param string     $province_name Province display name without leading «استان».
+ * @param string     $site          Brand name (defaults to sa_brand_name()).
+ * @param array|null $ranking       Optional output of sa_seo_ranking_hook( 'province', $slug ).
  * @return string
  */
-function sa_seo_province_title( $province_name, $site = '' ) {
+function sa_seo_province_title( $province_name, $site = '', $ranking = null ) {
 	$province_name = trim( (string) preg_replace( '~^استان[\s\x{200C}]+~u', '', trim( (string) $province_name ) ) );
 	$site          = '' !== trim( (string) $site ) ? trim( (string) $site ) : sa_brand_name();
 
 	if ( '' === $province_name ) {
 		return $site;
+	}
+
+	if ( is_array( $ranking ) && ( ! empty( $ranking['best'] ) || ! empty( $ranking['pop'] ) ) ) {
+		$ind_fa   = sa_seo_fa_digits( isset( $ranking['indicators'] ) ? (int) $ranking['indicators'] : 43 );
+		$pop      = isset( $ranking['pop'] ) && is_array( $ranking['pop'] ) ? $ranking['pop'] : null;
+		$best     = isset( $ranking['best'] ) && is_array( $ranking['best'] ) ? $ranking['best'] : null;
+		$best_alt = isset( $ranking['best_alt'] ) && is_array( $ranking['best_alt'] ) ? $ranking['best_alt'] : null;
+
+		$candidates = array();
+
+		if ( $best && 1 === (int) $best['rank'] && ! empty( $best['top1'] ) ) {
+			if ( $pop && 'population' !== $best['key'] ) {
+				$pr = sa_seo_fa_digits( (int) $pop['rank'] );
+				$candidates[] = sprintf( 'استان %s کجاست؟ %s، رتبه %s جمعیت | %s', $province_name, $best['top1'], $pr, $site );
+			}
+			$candidates[] = sprintf( 'استان %s کجاست؟ %s و مقایسه %s شاخص | %s', $province_name, $best['top1'], $ind_fa, $site );
+			$candidates[] = sprintf( 'استان %s کجاست؟ %s | %s', $province_name, $best['top1'], $site );
+		}
+
+		if ( $best_alt && (int) $best_alt['rank'] <= 15 ) {
+			$br = sa_seo_fa_digits( (int) $best_alt['rank'] );
+			$candidates[] = sprintf( 'استان %s کجاست؟ رتبه %s %s و مقایسه %s شاخص | %s', $province_name, $br, $best_alt['short'], $ind_fa, $site );
+			if ( $pop ) {
+				$pr = sa_seo_fa_digits( (int) $pop['rank'] );
+				$candidates[] = sprintf( 'استان %s کجاست؟ رتبه %s %s، %s جمعیت | %s', $province_name, $br, $best_alt['short'], $pr, $site );
+			}
+			$candidates[] = sprintf( 'استان %s کجاست؟ رتبه %s %s کشور | %s', $province_name, $br, $best_alt['short'], $site );
+		}
+
+		if ( $pop ) {
+			$pr = sa_seo_fa_digits( (int) $pop['rank'] );
+			$candidates[] = sprintf( 'استان %s کجاست؟ رتبه %s جمعیت و مقایسه %s شاخص | %s', $province_name, $pr, $ind_fa, $site );
+			$candidates[] = sprintf( 'استان %s کجاست؟ رتبه %s کشور؛ مقایسه %s شاخص | %s', $province_name, $pr, $ind_fa, $site );
+			$candidates[] = sprintf( 'استان %s کجاست؟ رتبه %s جمعیت کشور | %s', $province_name, $pr, $site );
+		}
+
+		foreach ( $candidates as $cand ) {
+			if ( mb_strlen( $cand, 'UTF-8' ) <= 72 ) {
+				return $cand;
+			}
+		}
 	}
 
 	$full = sprintf( 'استان %s کجاست؟ نقشه، شهرستان‌ها و جاهای دیدنی | %s', $province_name, $site );
@@ -293,7 +532,7 @@ function sa_seo_title() {
 				return $sports_title . ' | ' . $site;
 			}
 		}
-		// Phase 7 §3 + v2.41.0 CTR upgrade: intent-matched county title.
+		// Phase 7 §3 + v2.41.0 + v2.55.9: intent-matched county title with verified ranking hook.
 		if ( $post && 'city' === $post->post_type ) {
 			$county_name = function_exists( 'sa_county_name' ) ? sa_county_name( $post->ID, false ) : get_the_title( $post );
 			$county_name = trim( (string) $county_name );
@@ -309,20 +548,24 @@ function sa_seo_title() {
 			if ( '' === $province_name ) {
 				$province_name = 'ایران';
 			}
-			return sa_seo_city_title( $county_name, $province_name, $site );
+			$city_slug = isset( $post->post_name ) ? (string) $post->post_name : '';
+			$ranking   = sa_seo_ranking_hook( 'county', $city_slug );
+			return sa_seo_city_title( $county_name, $province_name, $site, $ranking );
 		}
 		$custom = get_post_meta( $id, 'sa_seo_title', true );
 		if ( $custom ) {
 			return sa_seo_dedupe_brand_title( (string) $custom, $site );
 		}
-		// v2.55.7: عنوان پیش‌فرض استان‌ها هم‌تراز با نیت «کجاست؟»، با | و حفظ برند.
+		// v2.55.7 + v2.55.9: عنوان پیش‌فرض استان‌ها با نیت «کجاست؟» و قلاب رتبه‌بندی واقعی.
 		if ( $post && 'province' === $post->post_type ) {
 			$province_name = function_exists( 'sa_province_name_for_post' ) ? sa_province_name_for_post( $post, false ) : get_the_title( $post );
 			$province_name = trim( (string) $province_name );
 			if ( '' === $province_name ) {
 				$province_name = get_the_title( $post );
 			}
-			return sa_seo_province_title( $province_name, $site );
+			$prov_slug = isset( $post->post_name ) ? (string) $post->post_name : '';
+			$ranking   = sa_seo_ranking_hook( 'province', $prov_slug );
+			return sa_seo_province_title( $province_name, $site, $ranking );
 		}
 		$name = sa_seo_strip_trailing_brand( (string) get_the_title( $post ), $site );
 		if ( sa_is_entity( $post ) ) {
@@ -359,10 +602,10 @@ function sa_seo_title() {
 			return 'گنجینه دیدنی‌ها و جاذبه‌های گردشگری ایران | ' . $site;
 		}
 		if ( is_post_type_archive( 'province' ) ) {
-			return 'استان‌های ایران؛ اطلس، شناسنامه و راهنمای سفر | ' . $site;
+			return 'رتبه‌بندی و مقایسه ۳۱ استان ایران در ۴۳ شاخص رسمی | ' . $site;
 		}
 		if ( is_post_type_archive( 'city' ) ) {
-			return 'شهرستان‌های ایران؛ فهرست کامل، جمعیت و راهنمای سفر | ' . $site;
+			return 'رتبه‌بندی و مقایسه ۴۸۳ شهرستان ایران در ۲۵ شاخص | ' . $site;
 		}
 		$archive_label = (string) preg_replace( '/ها$/u', 'های', $archive_label );
 		return $archive_label . ' ایران | ' . $site;
@@ -508,9 +751,148 @@ function sa_seo_is_boilerplate_city_desc( $text ) {
 }
 
 /**
- * v2.41.0 — Build a fact-rich, ≤155-char county meta description from verified
- * profile data (province, capital, positive distance, verified census population,
- * best season + travel CTA) to directly answer «کجاست؟», «جمعیت» and «جاهای دیدنی».
+ * v2.55.9 — Build a ≤ 155-char ranking & comparison meta description for a county
+ * from verified `sa_seo_ranking_hook()` data (population rank in Iran + province,
+ * top standout indicators, and 25-indicator comparison hook).
+ *
+ * @param string $name     County display name without leading «شهرستان».
+ * @param string $province Province display name without leading «استان».
+ * @param array  $ranking  Output of sa_seo_ranking_hook( 'county', $slug ).
+ * @return string
+ */
+function sa_seo_city_rank_description( $name, $province, array $ranking ) {
+	$name     = trim( (string) preg_replace( '~^شهرستان[\s\x{200C}]+~u', '', (string) $name ) );
+	$province = trim( (string) preg_replace( '~^استان[\s\x{200C}]+~u', '', (string) $province ) );
+	if ( '' === $name ) {
+		return '';
+	}
+
+	$ind_fa   = sa_seo_fa_digits( isset( $ranking['indicators'] ) ? (int) $ranking['indicators'] : 25 );
+	$pop      = isset( $ranking['pop'] ) && is_array( $ranking['pop'] ) ? $ranking['pop'] : null;
+	$prov_pop = isset( $ranking['prov_pop'] ) && is_array( $ranking['prov_pop'] ) ? $ranking['prov_pop'] : null;
+	$best_alt = isset( $ranking['best_alt'] ) && is_array( $ranking['best_alt'] ) ? $ranking['best_alt'] : null;
+	$sec_alt  = isset( $ranking['second_alt'] ) && is_array( $ranking['second_alt'] ) ? $ranking['second_alt'] : null;
+
+	$lead = '' !== $province
+		? sprintf( 'شهرستان %s در استان %s', $name, $province )
+		: sprintf( 'شهرستان %s', $name );
+
+	$facts = array();
+	if ( $pop ) {
+		$pr = sa_seo_fa_digits( (int) $pop['rank'] );
+		$pt = sa_seo_fa_digits( (int) $pop['total'] );
+		if ( $prov_pop ) {
+			$facts[] = sprintf( 'رتبه %s جمعیت در %s شهرستان ایران (%s استان)', $pr, $pt, sa_seo_fa_digits( (int) $prov_pop['rank'] ) );
+		} else {
+			$facts[] = sprintf( 'رتبه %s جمعیت در %s شهرستان ایران', $pr, $pt );
+		}
+	}
+
+	$alts = array();
+	if ( $best_alt ) {
+		$alts[] = sprintf( '%s %s', sa_seo_fa_digits( (int) $best_alt['rank'] ), $best_alt['short'] );
+	}
+	if ( $sec_alt ) {
+		$alts[] = sprintf( '%s %s', sa_seo_fa_digits( (int) $sec_alt['rank'] ), $sec_alt['short'] );
+	}
+	if ( ! empty( $alts ) ) {
+		$facts[] = 'رتبه ' . implode( ' و ', $alts );
+	}
+
+	if ( empty( $facts ) ) {
+		return '';
+	}
+
+	$core = $lead . '؛ ' . implode( '، ', $facts );
+	$ctas = array(
+		sprintf( '. مقایسه با شهرهای دیگر در %s شاخص رسمی و نقشه.', $ind_fa ),
+		sprintf( '. مقایسه در %s شاخص رسمی و نقشه.', $ind_fa ),
+		sprintf( '. مقایسه در %s شاخص رسمی.', $ind_fa ),
+		'. مقایسهٔ شهرها و نقشه.',
+	);
+	foreach ( $ctas as $cta ) {
+		if ( mb_strlen( $core . $cta, 'UTF-8' ) <= 155 ) {
+			return $core . $cta;
+		}
+	}
+
+	// Trim secondary stat before truncating hard.
+	if ( count( $facts ) > 1 ) {
+		$short_core = $lead . '؛ ' . $facts[0];
+		foreach ( $ctas as $cta ) {
+			if ( mb_strlen( $short_core . $cta, 'UTF-8' ) <= 155 ) {
+				return $short_core . $cta;
+			}
+		}
+	}
+
+	return sa_truncate_to_155( $core . '.' );
+}
+
+/**
+ * v2.55.9 — Build a ≤ 155-char ranking & comparison meta description for a province
+ * from verified `sa_seo_ranking_hook()` data.
+ *
+ * @param string $province Province display name without leading «استان».
+ * @param array  $ranking  Output of sa_seo_ranking_hook( 'province', $slug ).
+ * @return string
+ */
+function sa_seo_province_rank_description( $province, array $ranking ) {
+	$province = trim( (string) preg_replace( '~^استان[\s\x{200C}]+~u', '', (string) $province ) );
+	if ( '' === $province ) {
+		return '';
+	}
+
+	$ind_fa   = sa_seo_fa_digits( isset( $ranking['indicators'] ) ? (int) $ranking['indicators'] : 43 );
+	$pop      = isset( $ranking['pop'] ) && is_array( $ranking['pop'] ) ? $ranking['pop'] : null;
+	$best     = isset( $ranking['best'] ) && is_array( $ranking['best'] ) ? $ranking['best'] : null;
+	$best_alt = isset( $ranking['best_alt'] ) && is_array( $ranking['best_alt'] ) ? $ranking['best_alt'] : null;
+	$sec_alt  = isset( $ranking['second_alt'] ) && is_array( $ranking['second_alt'] ) ? $ranking['second_alt'] : null;
+
+	$parts = array();
+	if ( $best && 1 === (int) $best['rank'] && ! empty( $best['top1'] ) ) {
+		$parts[] = $best['top1'];
+		if ( $sec_alt && $best_alt && 'population' !== $best['key'] && $sec_alt['key'] !== $best['key'] ) {
+			$parts[] = sprintf( 'رتبه %s %s', sa_seo_fa_digits( (int) $sec_alt['rank'] ), $sec_alt['short'] );
+		}
+	} else {
+		if ( $best_alt ) {
+			$parts[] = sprintf( 'رتبه %s %s', sa_seo_fa_digits( (int) $best_alt['rank'] ), $best_alt['short'] );
+		}
+		if ( $sec_alt ) {
+			$parts[] = sprintf( '%s %s', sa_seo_fa_digits( (int) $sec_alt['rank'] ), $sec_alt['short'] );
+		}
+	}
+
+	$pop_bit = $pop
+		? sprintf( ' (%s جمعیت در %s استان)', sa_seo_fa_digits( (int) $pop['rank'] ), sa_seo_fa_digits( (int) $pop['total'] ) )
+		: '';
+
+	if ( empty( $parts ) && '' === $pop_bit ) {
+		return '';
+	}
+
+	$body = sprintf( 'استان %s کجاست؟ ', $province ) . ( ! empty( $parts ) ? implode( ' و ', $parts ) : 'رتبه‌بندی ملی' ) . $pop_bit;
+	$ctas = array(
+		sprintf( '. مقایسه با همهٔ استان‌ها در %s شاخص رسمی، شهرستان‌ها و نقشه.', $ind_fa ),
+		sprintf( '. مقایسه در %s شاخص رسمی، شهرستان‌ها و نقشه.', $ind_fa ),
+		sprintf( '. مقایسه در %s شاخص رسمی و نقشه.', $ind_fa ),
+	);
+	foreach ( $ctas as $cta ) {
+		if ( mb_strlen( $body . $cta, 'UTF-8' ) <= 155 ) {
+			return $body . $cta;
+		}
+	}
+
+	return sa_truncate_to_155( $body . '.' );
+}
+
+/**
+ * v2.41.0 + v2.55.9 — Build structured, fact-packed meta description for a county
+ * (≤ 155 chars, no truncation mid-sentence, verified numbers only).
+ *
+ * When real ranking data is available from `inc/rankings.php`, prefers the competitive
+ * ranking & comparison description so every county stands out in mobile SERPs.
  *
  * @param int $id City post ID.
  * @return string
@@ -537,6 +919,19 @@ function sa_seo_city_data_description( $id ) {
 		$pid = function_exists( 'sa_gallery_city_province_id' ) ? (int) sa_gallery_city_province_id( $id ) : 0;
 		if ( $pid && function_exists( 'sa_province_name_for_post' ) ) {
 			$province = trim( (string) preg_replace( '~^استان[\s\x{200C}]+~u', '', (string) sa_province_name_for_post( $pid ) ) );
+		}
+	}
+
+	// v2.55.9: Prefer live ranking & comparison hook when verified rankings exist.
+	$post_obj = function_exists( 'get_post' ) ? get_post( $id ) : null;
+	$slug     = ( $post_obj && isset( $post_obj->post_name ) ) ? (string) $post_obj->post_name : '';
+	if ( '' !== $slug ) {
+		$ranking = sa_seo_ranking_hook( 'county', $slug );
+		if ( is_array( $ranking ) ) {
+			$rank_desc = sa_seo_city_rank_description( $name, $province, $ranking );
+			if ( '' !== $rank_desc ) {
+				return $rank_desc;
+			}
 		}
 	}
 
@@ -646,12 +1041,14 @@ function sa_seo_description() {
 	if ( is_singular() ) {
 		$id   = get_queried_object_id();
 		$post = get_queried_object();
-		// v2.22.75 + v2.41.0 CTR upgrade:
-		// 1) Keep strong, unique, non-boilerplate editorial custom meta descriptions (≥70 chars).
-		// 2) For the 105+ counties with generic boilerplate / empty / short meta, prefer
-		//    the verified fact-packed structured description (province, capital, distance,
-		//    census population, map & attractions CTA) to lift CTR on «کجاست» & «جمعیت» queries.
+		// v2.22.75 + v2.41.0 + v2.55.9 CTR upgrade:
+		// 1) When verified ranking data exists for the county, prioritize the competitive
+		//    ranking & comparison meta description (our unique differentiator vs travel blogs).
+		// 2) Otherwise keep strong editorial custom meta descriptions (≥70 chars) or structured
+		//    distance/population facts.
 		if ( $post && 'city' === $post->post_type ) {
+			$city_slug   = isset( $post->post_name ) ? (string) $post->post_name : '';
+			$has_ranking = null !== sa_seo_ranking_hook( 'county', $city_slug );
 			$custom_desc = trim( (string) get_post_meta( $id, 'sa_seo_description', true ) );
 			if ( sa_seo_is_boilerplate_city_desc( $custom_desc ) ) {
 				$custom_desc = '';
@@ -660,16 +1057,23 @@ function sa_seo_description() {
 			if ( sa_seo_is_boilerplate_city_desc( $lead_desc ) ) {
 				$lead_desc = '';
 			}
-			$data_desc = sa_seo_city_data_description( $id );
-			$pick      = sa_seo_city_pick_description(
-				array(
-					$custom_desc,
-					$data_desc,
-					$lead_desc,
-					(string) sa_summary( $id, 28 ),
-				)
-			);
+			$data_desc  = sa_seo_city_data_description( $id );
+			$candidates = $has_ranking
+				? array( $data_desc, $custom_desc, $lead_desc, (string) sa_summary( $id, 28 ) )
+				: array( $custom_desc, $data_desc, $lead_desc, (string) sa_summary( $id, 28 ) );
+			$pick       = sa_seo_city_pick_description( $candidates );
 			return '' !== $pick ? $pick : sa_seo_city_fallback_description( $id );
+		}
+		if ( $post && 'province' === $post->post_type ) {
+			$prov_slug = isset( $post->post_name ) ? (string) $post->post_name : '';
+			$ranking   = sa_seo_ranking_hook( 'province', $prov_slug );
+			if ( is_array( $ranking ) ) {
+				$prov_name = function_exists( 'sa_province_name_for_post' ) ? sa_province_name_for_post( $post, false ) : get_the_title( $post );
+				$rank_desc = sa_seo_province_rank_description( $prov_name, $ranking );
+				if ( '' !== $rank_desc ) {
+					return $rank_desc;
+				}
+			}
 		}
 		$custom = get_post_meta( $id, 'sa_seo_description', true );
 		if ( $custom && false === strpos( (string) $custom, ':root{' ) && false === strpos( (string) $custom, '--navy-' ) ) {

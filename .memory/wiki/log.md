@@ -1,8 +1,8 @@
-## ۲۰۲۶-۱۲-۲۶ | **ریلیز 2.55.8 — ارتقا از 2.55.7 جهت جلوگیری از تداخل با نسخهٔ قبلی ترین‌ها**
+## ۲۰۲۶-۱۲-۲۶ | **ریلیز 2.55.9 — قلاب رتبه‌بندی و مقایسه در عنوان و متای شهرها و استان‌ها**
 
-- نسخه به **`2.55.8`** ارتقا یافت (`style.css`، `functions.php`، `CHANGELOG.md`، `tools/gp-release/build.py`، `tools/gp-release/theme.patch`، `tests/test-seo-coord-archive-fixes.php`، `tools/gp-release/baselines/2.55.8.json`؛ `2.55.7.json` حذف شد).
-- بررسی استاتیک `tools/gp-release/test_v01_and_build.py` سبز.
-- آپلود درایو (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`): `2.55.7→2.55.8` (`172seUXoiyngFBqjMrkXFwULHUg3GU4iO`، ۲۵۵٬۷۱۷ بایت، SHA-256 `9453f9d51463acf81adc277b6266c5cf9489ed059b7fe3496ba9350478056383`؛ فایل‌های `tarin-ha` دست‌نخورده)، `2.55.6→2.55.8` (`1IfnbVHMnxXSlb1V2Wwf5ohpDUCf2mRtz`، ۲۵۵٬۷۱۴ بایت، SHA-256 `0a3cd94dd05c54f06a21b2780fefc0d9cd877ab17c9d174ec2eddf2bdef7cc5c`)، `2.55.5→2.55.8` (`1KTM5-wVMy3tjk_5lVIzIHiNmHuT8N8Ei`، ۳۸۲٬۸۳۸ بایت، SHA-256 `df25273eaea27edef9f431a1a573af4fceb96cfa8f7d5c30136c4d170e3c14d8`)، ZIP کامل (`19Sr2mv6Pl075Cp3OErCrrWKp_ikprIwm`، ۲۸٬۸۴۴٬۱۵۵ بایت، SHA-256 `d606769c1e50fde3cc3f99f24874370d9559cd10ef567688f852737dc2ebee39`).
+- افزودن `sa_seo_fa_digits()`، `sa_seo_ranking_hook()`، `sa_seo_city_rank_description()` و `sa_seo_province_rank_description()` در `inc/seo.php` + اتصال به `sa_seo_city_title()`، `sa_seo_province_title()`، `sa_seo_city_data_description()` و `sa_seo_description()` + به‌روزرسانی آرشیو استان‌ها و شهرستان‌ها.
+- ارتقا به **`2.55.9`** (`style.css`، `functions.php`، `CHANGELOG.md`، `build.py`، `theme.patch`، `baselines/2.55.9.json`، `tests/test-seo-coord-archive-fixes.php`، `tests/test-seo-ranking-hooks-v2559.php`). `test_v01_and_build.py` سبز (`609 files`).
+- آپلود درایو (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`): `2.55.7→2.55.9` (`1IGYEWKRV-evylqBBHbUs2YYeRLZT2lA-`، `75866142826aa2ec324e37639577c74f689475ab3da4e16e87f65d9230ddbd2c`)، `2.55.6→2.55.9` (`1r00qu_V8yLUtUjE48yVF_Z4RrlbMkAGP`، `27da5326868566f12de8729d0985f33f06557319c6fb22adf2d2b4982c57e7cb`)، `2.55.5→2.55.9` (`1SxztIlej1gwbccz4s-VWToMemeygpb16`، `fa1d7a937ee6559eebcf9747596287ceeb22f71608cd0b618aed9d83595ab28a`)، کامل (`1uHK-u47511z8iZBCCwr1Tj77yYUKHqTY`، `d05c2fc118cdc09ec33594daece3c12f525d20f0c9d3299467863164f825746b`).
 
 ## ۲۰۲۶-۱۲-۲۵ | **فهرست نهایی ورزش: راستی‌آزمایی کامل تمام شد — ۱۲۳ باشگاه، شیت‌های نهایی در درایو**
 

@@ -1,18 +1,18 @@
-## ۲۰۲۶-۱۲-۲۶ | **اصلاحات سئوی SERP موبایل — ریلیز 2.55.8 (ارتقا برای جلوگیری از تداخل با `2.55.7` ترین‌ها)**
+## ۲۰۲۶-۱۲-۲۶ | **قلاب رتبه‌بندی و مقایسه در SERP موبایل — ریلیز 2.55.9 (ادامهٔ 2.55.8 + جایگزین تیترهای گردشگری عمومی)**
 
-- **فرمان مالک ۲۶ دسامبر:** پس از ارائهٔ تحلیل ۸ اسکرین‌شات زندهٔ SERP موبایل (`سئو سایت` `1G7al8tlLUaSbrq6Cor6foS6W2DNQ6gO8`) و گزارش GSC/KPI، مالک تأیید کامل داد که تمام اصلاحات کدی اعمال شوند و فایل دلتا + هش تحویل شود. به‌دلیل وجود قبلی نسخهٔ `2.55.7` (`Tarin-ha +183 people` روی Drive: `1llXjR6KnqvH4kGxbg_2z37PjojPSS6vh`)، نسخه به **`2.55.8`** ارتقا یافت.
-- **اصلاحات اجراشده در قالب فرزند (`2.55.8`):**
-  1. **`inc/toc.php`:** افزودن `data-nosnippet` به `<nav class="sa-toc ...">` برای جلوگیری از نشت فهرست مطالب در اسنیپت گوگل (مثل نتیجهٔ `تبریز کجاست`) با حفظ لینک‌های پرش.
-  2. **`inc/schema.php`:** افزودن `alternateName: ["Sarzamin Aryan", "sarzaminaryan.ir"]` به `WebSite`؛ پشتیبان `sa_schema_image()` روی کارت یکتای ۱۲۰۰×۶۳۰ (`sa_og_card_url`) در نبود تصویر شاخص واقعی؛ افزودن `thumbnailUrl` به موجودیت‌ها و `dateModified` به استان‌ها؛ انتشار گرهٔ `WebPage` پیونددار (`primaryImageOfPage`, `thumbnailUrl`, `about`, `mainEntity`, `datePublished`, `dateModified`) برای صفحات موجودیت.
-  3. **`inc/seo.php`:** نرمال‌سازی دامنهٔ خام `sarzaminaryan.ir` در `sa_brand_filter_blogname()`؛ افزودن `sa_seo_province_title()` برای نیت «کجاست؟» در استان‌ها (≤۷۲ نویسه، جداکنندهٔ `|`، حفظ برند؛ حفظ `sa_seo_title` سفارشی مالک)؛ افزودن `og:image:type` (`image/webp`, `image/jpeg`, `image/png`) برای تصاویر واقعی؛ افزودن `sa_seo_sitemap_exclude_noindex()` برای حذف سراسری `sa_noindex=1` از تمام زیرنقشه‌های XML (`DEBT-03`).
-  4. **تست‌ها:** افزودن گارد `data-nosnippet` در `tests/test-toc.php`، به‌روزرسانی پین `tests/test-seo-coord-archive-fixes.php` به `2.55.8`، و تست مستقل `tests/test-seo-serp-fixes-v2557.php`. (`build.py` + `baseline 2.55.8.json` + V01/V02 سبز؛ اجرای PHP روی CI.)
-- **موارد غیرداخل‌قالب / دستی:** ریدایرکت ۳۰۱ بوشهر (`/city/bushehr-county/` و `/city/bushehr-city/` → `/city/bushehr/`) از قبل در `data/redirects.php` فعال است. ۵۴ نوشته بدون تصویر شاخص (`DEBT-05`) و ۵ لینک ۴۰۴ داخلی (`DEBT-01`) نیازمند اقدام محتوایی/مدیریتی یا جاب wp-agent جداگانه‌اند.
-- **تحویل 2.55.8 در گوگل درایو (پوشهٔ `1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`):**
-  - دلتای **2.55.7 (Tarin-ha) → 2.55.8** (۶ فایل، ۲۵۵٬۷۱۷ بایت؛ **فایل‌های `inc/tarin-ha.php` و `assets/css/tarin-ha.css` روی سایت زنده دست‌نخورده می‌مانند**): درایو `172seUXoiyngFBqjMrkXFwULHUg3GU4iO` — SHA-256 `9453f9d51463acf81adc277b6266c5cf9489ed059b7fe3496ba9350478056383`
-  - دلتای **2.55.6 → 2.55.8** (۶ فایل، ۲۵۵٬۷۱۴ بایت): درایو `1IfnbVHMnxXSlb1V2Wwf5ohpDUCf2mRtz` — SHA-256 `0a3cd94dd05c54f06a21b2780fefc0d9cd877ab17c9d174ec2eddf2bdef7cc5c`
-  - دلتای مستقیم **2.55.5 → 2.55.8** (۱۲ فایل، ۳۸۲٬۸۳۸ بایت): درایو `1KTM5-wVMy3tjk_5lVIzIHiNmHuT8N8Ei` — SHA-256 `df25273eaea27edef9f431a1a573af4fceb96cfa8f7d5c30136c4d170e3c14d8`
-  - ZIP کامل **2.55.8** (۶۰۹ فایل، ۲۸٬۸۴۴٬۱۵۵ بایت): درایو `19Sr2mv6Pl075Cp3OErCrrWKp_ikprIwm` — SHA-256 `d606769c1e50fde3cc3f99f24874370d9559cd10ef567688f852737dc2ebee39`
-- **گام بعدی:** نصب دلتای منطبق با نسخهٔ زنده (`2.55.7→2.55.8` یا `2.55.6→2.55.8` یا `2.55.5→2.55.8`) در `sa-gp-delta` ← پاک‌سازی کش LiteSpeed/Cloudflare ← Request Indexing در GSC.
+- **فرمان مالک ۲۶ دسامبر:** تبدیل تیتر و متادیسکریپشن شهرستان‌ها و استان‌ها به **قلاب رقابتی و مقایسهٔ رتبه‌بندی رسمی** (بر پایهٔ داده‌های زندهٔ `inc/rankings.php`: ۴۳ شاخص استانی و ۲۵ شاخص شهرستانی بین ۳۱ استان و ۴۲۹ شهرستان دارای رتبه از ۴۸۳ شهرستان ثبت‌شده) به‌جای الگوی گردشگری عمومی.
+- **تغییرات تازه در `2.55.9` (`inc/seo.php` + شامل تمام اصلاحات `2.55.8`):**
+  1. `sa_seo_ranking_hook( $level, $slug )`: استخراج زندهٔ رتبهٔ جمعیت ملی و استانی + برترین شاخص‌های متمایز (`باسوادی`، `تحصیلات عالی`، `شهرنشینی`، `کم‌بیکاری`، `اصالت`، `شاخص سرزمین`، `گرما`، `بارندگی`، `مساحت`، `افتخارات جهانی`، `تابش آفتاب`) بدون هیچ عدد ساختگی.
+  2. `sa_seo_city_title()` و `sa_seo_province_title()` (≤۷۲ نویسه): قلاب رتبه‌بندی درست بعد از `کجاست؟` + برچسب واقعی «ترین» برای رتبهٔ ۱ ملی (مثل `گرم‌ترین استان ایران`). در نبود دادهٔ رتبه‌بندی، بازگشت ایمن به قالب قبلی.
+  3. `sa_seo_city_rank_description()` و `sa_seo_province_rank_description()` (≤۱۵۵ نویسه): اولویت بالاتر از متای گردشگری عمومی وقتی دادهٔ رتبه‌بندی واقعی موجود است.
+  4. آرشیو استان‌ها و شهرستان‌ها: `رتبه‌بندی و مقایسه ۳۱ استان ایران در ۴۳ شاخص رسمی` و `رتبه‌بندی و مقایسه ۴۸۳ شهرستان ایران در ۲۵ شاخص`.
+  5. **گاردها:** `tests/test-seo-ranking-hooks-v2559.php` + پین `2.55.9` در `tests/test-seo-coord-archive-fixes.php` + `baseline 2.55.9.json`. فایل‌های `inc/tarin-ha.php` و `assets/css/tarin-ha.css` همچنان دست‌نخورده مانده‌اند.
+- **تحویل 2.55.9 در گوگل درایو (پوشهٔ `1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`):**
+  - دلتای **2.55.7 (Tarin-ha) → 2.55.9** (۶ فایل، ۲۵۹٬۷۸۱ بایت): `1IGYEWKRV-evylqBBHbUs2YYeRLZT2lA-` — SHA-256 `75866142826aa2ec324e37639577c74f689475ab3da4e16e87f65d9230ddbd2c`
+  - دلتای **2.55.6 → 2.55.9** (۶ فایل، ۲۵۹٬۷۸۰ بایت): `1r00qu_V8yLUtUjE48yVF_Z4RrlbMkAGP` — SHA-256 `27da5326868566f12de8729d0985f33f06557319c6fb22adf2d2b4982c57e7cb`
+  - دلتای **2.55.5 → 2.55.9** (۱۲ فایل، ۳۸۶٬۹۰۳ بایت): `1SxztIlej1gwbccz4s-VWToMemeygpb16` — SHA-256 `fa1d7a937ee6559eebcf9747596287ceeb22f71608cd0b618aed9d83595ab28a`
+  - ZIP کامل **2.55.9** (۶۰۹ فایل، ۲۸٬۸۴۸٬۲۲۲ بایت): `1uHK-u47511z8iZBCCwr1Tj77yYUKHqTY` — SHA-256 `d05c2fc118cdc09ec33594daece3c12f525d20f0c9d3299467863164f825746b`
+- **یادداشت دانلود:** فایل‌ها `PRIVATE` و متعلق به `lakanzendofall@gmail.com` هستند (مثل `2.55.7` قبلی)؛ برای دانلود بدون پیش‌نمایش درایو، لینک مستقیم `https://drive.google.com/uc?id=...&export=download` ارائه شد.
 
 ## ۲۰۲۶-۱۲-۲۵ (ادامه) | **تحلیل دو اکسپورت سرچ کنسول مالک: Breadcrumbs و Subscribed Content هر دو سبز**
 

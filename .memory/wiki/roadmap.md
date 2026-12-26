@@ -1,7 +1,7 @@
-## ۲۰۲۶-۱۲-۲۶ | **ریلیز 2.55.8 — اصلاحات سئوی SERP موبایل**
+## ۲۰۲۶-۱۲-۲۶ | **ریلیز 2.55.9 — قلاب رتبه‌بندی، مقایسه و «ترین‌ها» در SERP موبایل**
 
-- پس از تحلیل ۸ اسکرین‌شات SERP موبایل (`سئو سایت`) و تأیید کامل مالک: ارتقا به **`2.55.8`** (جلوگیری از تداخل با نسخهٔ قبلی `2.55.7` ترین‌ها روی درایو: `1llXjR6KnqvH4kGxbg_2z37PjojPSS6vh`). تغییرات: `inc/toc.php` (`data-nosnippet`)، `inc/schema.php` (`WebSite.alternateName`، پشتیبان `ImageObject` کارت OG، `thumbnailUrl` موجودیت‌ها، `dateModified` استان، گرهٔ `WebPage` با `primaryImageOfPage`)، `inc/seo.php` (نرمال‌سازی دامنهٔ خام، `sa_seo_province_title()`، `og:image:type`، حذف سراسری `sa_noindex=1` از همهٔ زیرنقشه‌ها).
-- دلتاهای تحویلی در درایو: `2.55.7→2.55.8` (`172seUXoiyngFBqjMrkXFwULHUg3GU4iO`، `9453f9d5…`، حفظ فایل‌های `tarin-ha`)، `2.55.6→2.55.8` (`1IfnbVHMnxXSlb1V2Wwf5ohpDUCf2mRtz`، `0a3cd94d…`)، `2.55.5→2.55.8` (`1KTM5-wVMy3tjk_5lVIzIHiNmHuT8N8Ei`، `df25273e…`) و ZIP کامل (`19Sr2mv6Pl075Cp3OErCrrWKp_ikprIwm`). گام بعدی: نصب دستی مالک ← پاک‌سازی کش ← Request Indexing در GSC.
+- بر پایهٔ فرمان مالک ۲۶ دسامبر: تمام تیترها و متادیسکریپشن‌های شهرستان‌ها و استان‌ها (`inc/seo.php`) به **رتبه‌بندی واقعی `inc/rankings.php`** (۴۳ شاخص استانی / ۲۵ شهرستانی، ۳۱ استان، ۴۲۹ شهرستان دارای رتبه) وصل شدند و برچسب واقعی «ترین» برای رتبهٔ ۱ ملی اضافه شد (`tests/test-seo-ranking-hooks-v2559.php`).
+- درایو (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`): `2.55.7→2.55.9` (`1IGYEWKRV-evylqBBHbUs2YYeRLZT2lA-`، `75866142…`)، `2.55.6→2.55.9` (`1r00qu_V8yLUtUjE48yVF_Z4RrlbMkAGP`، `27da5326…`)، `2.55.5→2.55.9` (`1SxztIlej1gwbccz4s-VWToMemeygpb16`، `fa1d7a93…`)، کامل (`1uHK-u47511z8iZBCCwr1Tj77yYUKHqTY`).
 
 ## ۲۰۲۶-۱۲-۲۴ (شب) | **زنده 2.54.1 است — دلتای درست 2.54.1→2.55.1 ساخته و تحویل شد**
 
