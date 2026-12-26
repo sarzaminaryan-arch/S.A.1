@@ -29,32 +29,36 @@ object XrayConfigBuilder {
         when (p.proto) {
             Proto.VLESS -> {
                 o.put("protocol", "vless")
-                val user = JSONObject().put("id", p.secret).put("encryption", p.encryption.ifBlank { "none" })
-                if (p.flow.isNotBlank()) user.put("flow", p.flow)
-                o.put("settings", JSONObject().put("vnext", arr(
-                    JSONObject().put("address", p.host).put("port", p.port).put("users", arr(user))
-                )))
+                val settings = JSONObject()
+                    .put("address", p.host)
+                    .put("port", p.port)
+                    .put("id", p.secret)
+                    .put("encryption", p.encryption.ifBlank { "none" })
+                if (p.flow.isNotBlank()) settings.put("flow", p.flow)
+                o.put("settings", settings)
             }
             Proto.VMESS -> {
                 o.put("protocol", "vmess")
-                val user = JSONObject().put("id", p.secret).put("alterId", 0)
-                    .put("security", p.method.ifBlank { "auto" })
-                o.put("settings", JSONObject().put("vnext", arr(
-                    JSONObject().put("address", p.host).put("port", p.port).put("users", arr(user))
-                )))
+                o.put("settings", JSONObject()
+                    .put("address", p.host)
+                    .put("port", p.port)
+                    .put("id", p.secret)
+                    .put("security", p.method.ifBlank { "auto" }))
             }
             Proto.TROJAN -> {
                 o.put("protocol", "trojan")
-                o.put("settings", JSONObject().put("servers", arr(
-                    JSONObject().put("address", p.host).put("port", p.port).put("password", p.secret)
-                )))
+                o.put("settings", JSONObject()
+                    .put("address", p.host)
+                    .put("port", p.port)
+                    .put("password", p.secret))
             }
             Proto.SS -> {
                 o.put("protocol", "shadowsocks")
-                o.put("settings", JSONObject().put("servers", arr(
-                    JSONObject().put("address", p.host).put("port", p.port)
-                        .put("method", p.method).put("password", p.secret)
-                )))
+                o.put("settings", JSONObject()
+                    .put("address", p.host)
+                    .put("port", p.port)
+                    .put("method", p.method)
+                    .put("password", p.secret))
             }
         }
         o.put("streamSettings", stream(p, useFragment))
@@ -63,7 +67,11 @@ object XrayConfigBuilder {
 
     private fun stream(p: Profile, useFragment: Boolean): JSONObject {
         val s = JSONObject()
-        val net = if (p.network == "http") "h2" else p.network
+        // Xray-core v26.12.22 removed the HTTP/2 transport. Legacy HTTP/2
+        // share links are imported as XHTTP stream-one instead of emitting
+        // the removed h2 network and nonexistent httpSettings object.
+        val legacyHttp = p.network == "http" || p.network == "h2"
+        val net = if (legacyHttp) "xhttp" else p.network
         s.put("network", net)
         s.put("security", p.security)
 
@@ -102,10 +110,7 @@ object XrayConfigBuilder {
                 .put("path", p.path.ifBlank { "/" }).put("host", hostH))
             "xhttp" -> s.put("xhttpSettings", JSONObject()
                 .put("path", p.path.ifBlank { "/" }).put("host", hostH)
-                .put("mode", p.mode.ifBlank { "auto" }))
-            "h2" -> s.put("httpSettings", JSONObject()
-                .put("path", p.path.ifBlank { "/" })
-                .put("host", if (hostH.isBlank()) JSONArray() else csv(hostH)))
+                .put("mode", if (legacyHttp) "stream-one" else p.mode.ifBlank { "auto" }))
         }
 
         // Fragment فقط روی TLS معمولی؛ روی Reality لازم نیست و گاهی ضرر دارد
