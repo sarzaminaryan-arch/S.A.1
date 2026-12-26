@@ -168,4 +168,17 @@ return array(
 	'/city/tehran-city/'         => '/city/tehran/',
 	'/سلام-دنیا/'                 => '/',
 	'/hello-world/'              => '/',
+
+	/*
+	 * رفع بدهی P0 داخلی DEBT-01 (۲۰۲۶-۱۲-۲۶، قالب v2.55.10):
+	 *   ۵ لینک داخلی ۴۰۴ واقعیِ باقی‌مانده در کل سایت (تأییدشده در Supabase cm_links و seo-audit.json):
+	 *   - در مقالهٔ درگزین (1298): /city/hamadan/ → /city/hamedan/ (ID=1923، منتشرشده)
+	 *   - در مقالهٔ تفت (1942): ۴ لینک پسونددار *-city → نامک کانونی منتشرشده (1940, 1944, 1939, 1936)
+	 *   این قواعد هم ۳۰۱ می‌فرستند و هم از طریق sa_redirect_rewrite_links() نشانی داخل HTML را خودکار اصلاح می‌کنند.
+	 */
+	'/city/hamadan/'             => '/city/hamedan/',
+	'/city/abarkuh-city/'        => '/city/abarkuh/',
+	'/city/ashkezar-city/'       => '/city/ashkezar/',
+	'/city/mehriz-city/'         => '/city/mehriz/',
+	'/city/yazd-city/'           => '/city/yazd/',
 );

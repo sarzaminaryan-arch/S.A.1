@@ -2710,6 +2710,11 @@ body .sa-2026-prose .sa-rank .sa-rank__dir-name {
 	background: var(--sa-rank-canvas, rgb(250 249 245));
 }
 
+/* DEBT-21 (v2.55.10): prevent English normalization tokens from breaking mid-word. */
+.sa-rank-method__table td code {
+	white-space: nowrap;
+}
+
 .sa-rank-method__grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
