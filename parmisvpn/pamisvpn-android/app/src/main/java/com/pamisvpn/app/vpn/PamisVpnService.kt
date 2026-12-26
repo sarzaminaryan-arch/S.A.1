@@ -125,7 +125,7 @@ class PamisVpnService : VpnService() {
             // تأیید واقعی: از داخل هسته‌ای که الان بالا آمده یک درخواست می‌زنیم
             val d = try { CoreManager.measure(ctl) } catch (e: Throwable) { -1L }
             VpnState.connectedDelay.value = d
-            d > 0
+            d >= 0 // -1 means failure; zero is a valid sub-millisecond measurement.
         } catch (e: Throwable) {
             false
         }
