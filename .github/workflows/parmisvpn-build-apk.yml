@@ -82,7 +82,12 @@ jobs:
       - name: Annotate Gradle failure
         if: always() && steps.gradle.outcome == 'failure'
         run: |
-          tail -n 140 /tmp/pamisvpn-gradle.log | while IFS= read -r line; do
+          {
+            echo "Gradle log: $(wc -l < /tmp/pamisvpn-gradle.log) lines, $(wc -c < /tmp/pamisvpn-gradle.log) bytes"
+            head -n 50 /tmp/pamisvpn-gradle.log
+            grep -n -i -E -C 2 '(^e: |error:|exception|failed|failure|could not|unresolved|compilation|what went wrong|execution failed|unknown)' /tmp/pamisvpn-gradle.log | head -n 160 || true
+            tail -n 50 /tmp/pamisvpn-gradle.log
+          } | while IFS= read -r line; do
             line=$(printf '%s' "$line" | sed 's/%/%25/g')
             echo "::error::$line"
           done
