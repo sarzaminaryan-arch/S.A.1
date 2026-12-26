@@ -81,10 +81,24 @@ jobs:
         run: |
           exec > >(tee /tmp/pamisvpn-emulator-step.log) 2>&1
           set -x
-          # The device profile is optional; omitting it also supports system images
-          # that do not ship the optional devices.xml manifest.
-          echo no | avdmanager create avd --name pamis-diagnostics --force \
-            --package "system-images;android-35;google_apis;x86_64"
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          image_dir="$ANDROID_HOME/system-images/android-35/google_apis/x86_64"
+          if [ ! -f "$image_dir/devices.xml" ]; then
+            # Some current system-image archives omit this optional manifest. An empty
+            # valid document lets avdmanager use its built-in hardware profiles.
+            cat > "$image_dir/devices.xml" <<'XML'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <d:devices xmlns:d="http://schemas.android.com/sdk/devices/7"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+          </d:devices>
+          XML
+          fi
+          rm -rf "$ANDROID_AVD_HOME/pamis-diagnostics.avd" "$ANDROID_AVD_HOME/pamis-diagnostics.ini"
+          printf 'no\n' | avdmanager create avd --name pamis-diagnostics --force \
+            --package "system-images;android-35;google_apis;x86_64" --device pixel_6
+          avdmanager list avd
+          test -f "$ANDROID_AVD_HOME/pamis-diagnostics.ini"
           accel=on
           if [ ! -e /dev/kvm ]; then accel=off; fi
           nohup "$ANDROID_HOME/emulator/emulator" -avd pamis-diagnostics \
