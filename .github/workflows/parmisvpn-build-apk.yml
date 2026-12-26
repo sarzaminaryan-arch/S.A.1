@@ -75,7 +75,7 @@ jobs:
         id: gradle
         run: |
           set -o pipefail
-          gradle :app:assembleRelease --stacktrace --no-daemon 2>&1 | tee /tmp/pamisvpn-gradle.log
+          gradle :app:assembleRelease --no-daemon --console=plain 2>&1 | tee /tmp/pamisvpn-gradle.log
 
       # Actions log archives are not always readable from API clients. Keep a
       # compact annotation trail so compiler failures remain diagnosable.

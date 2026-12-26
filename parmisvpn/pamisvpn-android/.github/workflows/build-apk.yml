@@ -58,7 +58,7 @@ jobs:
         id: gradle
         run: |
           set -o pipefail
-          gradle :app:assembleRelease --stacktrace --no-daemon 2>&1 | tee /tmp/pamisvpn-gradle.log
+          gradle :app:assembleRelease --no-daemon --console=plain 2>&1 | tee /tmp/pamisvpn-gradle.log
 
       - name: Annotate Gradle failure
         if: always() && steps.gradle.outcome == 'failure'
