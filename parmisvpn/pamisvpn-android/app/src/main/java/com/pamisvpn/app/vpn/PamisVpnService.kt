@@ -123,7 +123,7 @@ class PamisVpnService : VpnService() {
             controller = ctl
 
             // تأیید واقعی: از داخل هسته‌ای که الان بالا آمده یک درخواست می‌زنیم
-            val d = try { ctl.measureDelay(CoreManager.PROBE_URL) } catch (e: Throwable) { -1L }
+            val d = try { CoreManager.measure(ctl) } catch (e: Throwable) { -1L }
             VpnState.connectedDelay.value = d
             d > 0
         } catch (e: Throwable) {

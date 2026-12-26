@@ -1,6 +1,8 @@
 package com.pamisvpn.app.core
 
 import android.content.Context
+import android.util.Log
+import go.Seq
 import libv2ray.CoreCallbackHandler
 import libv2ray.CoreController
 import libv2ray.Libv2ray
@@ -16,25 +18,50 @@ import java.util.concurrent.TimeUnit
  *    فقط همین یک فایل به AAR وابسته است.
  */
 object CoreManager {
+    private const val TAG = "PamisVPN/Core"
     private val assetsReady = CountDownLatch(1)
+    private val initLock = Any()
+
+    @Volatile private var initialized = false
+    private var appContext: Context? = null
     private lateinit var dir: File
 
     const val PROBE_URL = "https://www.gstatic.com/generate_204"
+    /** همان دو endpoint که v2rayNG برای تست تأخیر استفاده می‌کند. */
+    val PROBE_URLS = listOf(PROBE_URL, "https://www.google.com/generate_204")
 
-    val xrayDir: File get() = dir
-    fun hasGeoFiles(): Boolean = File(dir, "geoip.dat").length() > 0 && File(dir, "geosite.dat").length() > 0
+    val xrayDir: File get() {
+        ensureEnvironment()
+        return dir
+    }
 
+    fun hasGeoFiles(): Boolean {
+        ensureEnvironment()
+        return File(dir, "geoip.dat").length() > 0 && File(dir, "geosite.dat").length() > 0
+    }
+
+    /**
+     * Seq context برای gomobile asset لازم است؛ بدون آن Libv2ray می‌تواند نسخه را نشان دهد
+     * اما measureOutboundDelay در شروع سرد با -1 شکست بخورد.
+     */
     fun init(ctx: Context) {
-        dir = File(ctx.filesDir, "xray").apply { mkdirs() }
-        Libv2ray.initCoreEnv(dir.absolutePath, "")
+        val appCtx = ctx.applicationContext
+        synchronized(initLock) {
+            if (initialized) return
+            appContext = appCtx
+            Seq.setContext(appCtx)
+            dir = File(appCtx.filesDir, "xray").apply { mkdirs() }
+            Libv2ray.initCoreEnv(dir.absolutePath, "")
+            initialized = true
+        }
         // کپی فایل‌های geo (۲۵ مگابایت) در پس‌زمینه
         Thread {
             try {
                 for (n in listOf("geoip.dat", "geosite.dat")) {
                     val out = File(dir, n)
-                    val size = try { ctx.assets.openFd(n).use { it.length } } catch (e: Exception) { -1L }
+                    val size = try { appCtx.assets.openFd(n).use { it.length } } catch (e: Exception) { -1L }
                     if (size > 0 && out.length() != size) {
-                        ctx.assets.open(n).use { i -> out.outputStream().use { o -> i.copyTo(o) } }
+                        appCtx.assets.open(n).use { i -> out.outputStream().use { o -> i.copyTo(o) } }
                     }
                 }
             } catch (_: Exception) {
@@ -44,19 +71,49 @@ object CoreManager {
         }.start()
     }
 
-    fun awaitAssets() { assetsReady.await(60, TimeUnit.SECONDS) }
+    private fun ensureEnvironment() {
+        if (initialized) return
+        appContext?.let { init(it) }
+    }
 
-    fun version(): String = try { Libv2ray.checkVersionX() } catch (e: Throwable) { "?" }
+    fun awaitAssets() {
+        ensureEnvironment()
+        assetsReady.await(60, TimeUnit.SECONDS)
+    }
+
+    fun version(): String = try {
+        ensureEnvironment()
+        Libv2ray.checkVersionX()
+    } catch (e: Throwable) {
+        "?"
+    }
 
     /**
      * تست واقعی: یک نمونه موقت از Xray با همین کانفیگ بالا می‌آید و یک درخواست HTTPS
      * به generate_204 از مسیر پروکسی می‌فرستد. اگر جواب 204/200 برگشت یعنی کانفیگ واقعاً کار می‌کند.
      * خروجی: تأخیر به میلی‌ثانیه، یا -1 در صورت شکست.
      */
-    fun measure(configJson: String, url: String = PROBE_URL): Long = try {
-        Libv2ray.measureOutboundDelay(configJson, url)
-    } catch (e: Throwable) {
-        -1L
+    fun measure(configJson: String, url: String = PROBE_URL): Long =
+        measureWithFallback(url) { Libv2ray.measureOutboundDelay(configJson, it) }
+
+    /** همان fallback برای سرویسی که هسته VPN را قبلاً راه‌اندازی کرده است. */
+    fun measure(controller: CoreController, url: String = PROBE_URL): Long =
+        measureWithFallback(url) { controller.measureDelay(it) }
+
+    private fun measureWithFallback(url: String, probe: (String) -> Long): Long {
+        val candidates = if (url == PROBE_URL) PROBE_URLS else listOf(url)
+        for (candidate in candidates) {
+            try {
+                ensureEnvironment()
+                val delay = probe(candidate)
+                if (delay >= 0) return delay
+                Log.w(TAG, "Xray probe returned -1 for $candidate")
+            } catch (e: Throwable) {
+                // خطا را نگه می‌داریم تا در logcat قابل تشخیص باشد؛ کانفیگ یا رمز را لاگ نمی‌کنیم.
+                Log.w(TAG, "Xray probe failed for $candidate", e)
+            }
+        }
+        return -1L
     }
 
     private val callback = object : CoreCallbackHandler {
@@ -66,5 +123,8 @@ object CoreManager {
         override fun onEmitStatus(code: Long, msg: String?): Long = 0
     }
 
-    fun newController(): CoreController = Libv2ray.newCoreController(callback)
+    fun newController(): CoreController {
+        ensureEnvironment()
+        return Libv2ray.newCoreController(callback)
+    }
 }
