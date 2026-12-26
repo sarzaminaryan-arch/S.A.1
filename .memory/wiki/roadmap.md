@@ -1,7 +1,7 @@
-## ۲۰۲۶-۱۲-۲۶ | **ریلیز 2.55.7 — اصلاحات سئوی SERP موبایل**
+## ۲۰۲۶-۱۲-۲۶ | **ریلیز 2.55.8 — اصلاحات سئوی SERP موبایل**
 
-- پس از تحلیل ۸ اسکرین‌شات SERP موبایل (`سئو سایت`) و تأیید کامل مالک: `inc/toc.php` (`data-nosnippet`)، `inc/schema.php` (`WebSite.alternateName`، پشتیبان `ImageObject` کارت OG، `thumbnailUrl` موجودیت‌ها، `dateModified` استان، گرهٔ `WebPage` با `primaryImageOfPage`)، `inc/seo.php` (نرمال‌سازی دامنهٔ خام، `sa_seo_province_title()` با «کجاست؟»، `og:image:type`، حذف سراسری `sa_noindex=1` از همهٔ زیرنقشه‌ها)، و تست‌های `test-toc.php` + `test-seo-serp-fixes-v2557.php`.
-- دلتاهای تحویلی در درایو: `2.55.6→2.55.7` (`1UB-_Ic38Lb7Oe4TODgZPVC-aT-X-i8cZ`، `d07b3132…`) و مستقیم `2.55.5→2.55.7` (`1tIrL7L4a9qduWRxPgDoDlbb6K0HBnnyX`، `9138c42a…`) + ZIP کامل (`1PrpoYEKZcnuiCyvti_hiqIR-aLjWcSQA`). گام بعدی: نصب دستی مالک ← پاک‌سازی کش ← Request Indexing در GSC.
+- پس از تحلیل ۸ اسکرین‌شات SERP موبایل (`سئو سایت`) و تأیید کامل مالک: ارتقا به **`2.55.8`** (جلوگیری از تداخل با نسخهٔ قبلی `2.55.7` ترین‌ها روی درایو: `1llXjR6KnqvH4kGxbg_2z37PjojPSS6vh`). تغییرات: `inc/toc.php` (`data-nosnippet`)، `inc/schema.php` (`WebSite.alternateName`، پشتیبان `ImageObject` کارت OG، `thumbnailUrl` موجودیت‌ها، `dateModified` استان، گرهٔ `WebPage` با `primaryImageOfPage`)، `inc/seo.php` (نرمال‌سازی دامنهٔ خام، `sa_seo_province_title()`، `og:image:type`، حذف سراسری `sa_noindex=1` از همهٔ زیرنقشه‌ها).
+- دلتاهای تحویلی در درایو: `2.55.7→2.55.8` (`172seUXoiyngFBqjMrkXFwULHUg3GU4iO`، `9453f9d5…`، حفظ فایل‌های `tarin-ha`)، `2.55.6→2.55.8` (`1IfnbVHMnxXSlb1V2Wwf5ohpDUCf2mRtz`، `0a3cd94d…`)، `2.55.5→2.55.8` (`1KTM5-wVMy3tjk_5lVIzIHiNmHuT8N8Ei`، `df25273e…`) و ZIP کامل (`19Sr2mv6Pl075Cp3OErCrrWKp_ikprIwm`). گام بعدی: نصب دستی مالک ← پاک‌سازی کش ← Request Indexing در GSC.
 
 ## ۲۰۲۶-۱۲-۲۴ (شب) | **زنده 2.54.1 است — دلتای درست 2.54.1→2.55.1 ساخته و تحویل شد**
 

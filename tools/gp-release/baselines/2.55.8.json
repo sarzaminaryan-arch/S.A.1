@@ -5,8 +5,8 @@
       1264
     ],
     "CHANGELOG.md": [
-      "eb1a3d4c90847d048c4f94b16ea410e788d31ccb93a6e3c32690ff044813c129",
-      732880
+      "71b7424d74dedc6d88c20b7b0b2507053298cfe815cd711c9c308ff1679c0db3",
+      733207
     ],
     "SA-NOTICE.txt": [
       "ed252241208d8b421e1e8b44818b93b74be62fa08ca1d7a9225396b809a33596",
@@ -1665,7 +1665,7 @@
       14054
     ],
     "functions.php": [
-      "475acb209f5a21b4c84eaf53614a20ecf692a84fbb316646a6020fac7f2666cb",
+      "591727193e0e1d34c7c169fe9a11bb8e8eb37dc82b95c8d615468635c2faea6f",
       22141
     ],
     "header-home.php": [
@@ -2189,7 +2189,7 @@
       902
     ],
     "style.css": [
-      "6e2353a70ea80e434e7a92991cb937463a2e8ef2471b8528e6c6220ac0111c01",
+      "8b141c35fe5a958cc8360afe8d3fd7c7df90beb6c89a62ef7a7dba937eabc14e",
       1982
     ],
     "taxonomy-province_tax.php": [
@@ -2437,7 +2437,7 @@
       4548
     ]
   },
-  "sha256": "88f9d5e70f0831a34e5a8e18ebb0b530bcc305ba3a1cedbf97d073696e590e4a",
+  "sha256": "d606769c1e50fde3cc3f99f24874370d9559cd10ef567688f852737dc2ebee39",
   "theme": "sa-gp-child/",
-  "version": "2.55.7"
+  "version": "2.55.8"
 }

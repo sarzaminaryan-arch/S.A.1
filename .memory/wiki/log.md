@@ -1,8 +1,8 @@
-## ۲۰۲۶-۱۲-۲۶ | **ریلیز 2.55.7 — اصلاحات سئوی SERP موبایل و ساخت دلتاها**
+## ۲۰۲۶-۱۲-۲۶ | **ریلیز 2.55.8 — ارتقا از 2.55.7 جهت جلوگیری از تداخل با نسخهٔ قبلی ترین‌ها**
 
-- اصلاحات قالب فرزند (`inc/toc.php`، `inc/schema.php`، `inc/seo.php`) + به‌روزرسانی نسخه به `2.55.7` (`style.css`، `functions.php`، `CHANGELOG.md`، `tools/gp-release/build.py`، `tools/gp-release/theme.patch`، `tools/gp-release/baselines/2.55.7.json`) + گاردهای `tests/test-toc.php` و `tests/test-seo-serp-fixes-v2557.php`.
-- بررسی استاتیک `tools/gp-release/test_v01_and_build.py` سبز (`php` CLI روی سندباکس موجود نبود؛ آزمون‌های PHP در CI اجرا می‌شوند).
-- آپلود درایو (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`): دلتا `2.55.6→2.55.7` (`1UB-_Ic38Lb7Oe4TODgZPVC-aT-X-i8cZ`، ۲۵۵٬۵۸۰ بایت، SHA-256 `d07b3132968154f4bb3b827de3b9982fa50c5fc51ff347f9388f0649a3352950`)، دلتای مستقیم `2.55.5→2.55.7` (`1tIrL7L4a9qduWRxPgDoDlbb6K0HBnnyX`، ۳۸۲٬۷۰۳ بایت، SHA-256 `9138c42aed6dadb6f995a4df8571388d411a0afbcfc943875e9191aed09f1ea0`)، ZIP کامل (`1PrpoYEKZcnuiCyvti_hiqIR-aLjWcSQA`، ۲۸٬۸۴۴٬۰۲۲ بایت، SHA-256 `88f9d5e70f0831a34e5a8e18ebb0b530bcc305ba3a1cedbf97d073696e590e4a`).
+- نسخه به **`2.55.8`** ارتقا یافت (`style.css`، `functions.php`، `CHANGELOG.md`، `tools/gp-release/build.py`، `tools/gp-release/theme.patch`، `tests/test-seo-coord-archive-fixes.php`، `tools/gp-release/baselines/2.55.8.json`؛ `2.55.7.json` حذف شد).
+- بررسی استاتیک `tools/gp-release/test_v01_and_build.py` سبز.
+- آپلود درایو (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`): `2.55.7→2.55.8` (`172seUXoiyngFBqjMrkXFwULHUg3GU4iO`، ۲۵۵٬۷۱۷ بایت، SHA-256 `9453f9d51463acf81adc277b6266c5cf9489ed059b7fe3496ba9350478056383`؛ فایل‌های `tarin-ha` دست‌نخورده)، `2.55.6→2.55.8` (`1IfnbVHMnxXSlb1V2Wwf5ohpDUCf2mRtz`، ۲۵۵٬۷۱۴ بایت، SHA-256 `0a3cd94dd05c54f06a21b2780fefc0d9cd877ab17c9d174ec2eddf2bdef7cc5c`)، `2.55.5→2.55.8` (`1KTM5-wVMy3tjk_5lVIzIHiNmHuT8N8Ei`، ۳۸۲٬۸۳۸ بایت، SHA-256 `df25273eaea27edef9f431a1a573af4fceb96cfa8f7d5c30136c4d170e3c14d8`)، ZIP کامل (`19Sr2mv6Pl075Cp3OErCrrWKp_ikprIwm`، ۲۸٬۸۴۴٬۱۵۵ بایت، SHA-256 `d606769c1e50fde3cc3f99f24874370d9559cd10ef567688f852737dc2ebee39`).
 
 ## ۲۰۲۶-۱۲-۲۵ | **فهرست نهایی ورزش: راستی‌آزمایی کامل تمام شد — ۱۲۳ باشگاه، شیت‌های نهایی در درایو**
 

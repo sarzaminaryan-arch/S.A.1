@@ -1,8 +1,8 @@
-## ۲۰۲۶-۱۲-۲۶ | **ریلیز 2.55.7: اصلاحات سئوی SERP موبایل (تامبنیل، نام سایت، TOC، عنوان استان‌ها، سایت‌مپ)**
+## ۲۰۲۶-۱۲-۲۶ | **ریلیز 2.55.8: اصلاحات سئوی SERP موبایل (ارتقا از 2.55.7 جهت عدم تداخل با بستهٔ ترین‌ها)**
 
-- به فرمان مالک ۲۶ دسامبر پس از بررسی ۸ اسکرین‌شات SERP موبایل: `data-nosnippet` روی TOC (`inc/toc.php`)؛ `alternateName` در `WebSite` + نرمال‌سازی دامنهٔ خام در `sa_brand_filter_blogname()`؛ پشتیبان `sa_schema_image()` روی کارت ۱۲۰۰×۶۳۰ + `thumbnailUrl` موجودیت + `dateModified` استان + گرهٔ `WebPage` با `primaryImageOfPage`؛ `sa_seo_province_title()` با الگوی «کجاست؟» (≤۷۲ نویسه، `|`، برند)؛ `og:image:type` برای WebP/JPEG/PNG؛ `sa_seo_sitemap_exclude_noindex()` برای حذف سراسری `sa_noindex=1` از تمام زیرنقشه‌های XML.
-- تست تازه: `tests/test-seo-serp-fixes-v2557.php` + گارد `data-nosnippet` در `tests/test-toc.php` (اجرای PHP روی CI؛ روی سندباکس `build.py` + `baseline 2.55.7.json` + V01/V02 سبز).
-- درایو (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`): دلتا `2.55.6→2.55.7` (`1UB-_Ic38Lb7Oe4TODgZPVC-aT-X-i8cZ`, SHA `d07b3132…`)؛ دلتای مستقیم `2.55.5→2.55.7` (`1tIrL7L4a9qduWRxPgDoDlbb6K0HBnnyX`, SHA `9138c42a…`)؛ ZIP کامل (`1PrpoYEKZcnuiCyvti_hiqIR-aLjWcSQA`, SHA `88f9d5e7…`).
+- به فرمان مالک ۲۶ دسامبر پس از بررسی ۸ اسکرین‌شات SERP موبایل: نسخه از `2.55.7` (رزروشده برای بستهٔ قبلی `Tarin-ha +183` در درایو: `1llXjR6KnqvH4kGxbg_2z37PjojPSS6vh`) به **`2.55.8`** ارتقا یافت. تغییرات: `data-nosnippet` روی TOC (`inc/toc.php`)؛ `alternateName` در `WebSite` + نرمال‌سازی دامنهٔ خام؛ پشتیبان `sa_schema_image()` + `thumbnailUrl` موجودیت + `dateModified` استان + گرهٔ `WebPage` با `primaryImageOfPage`؛ `sa_seo_province_title()`؛ `og:image:type`؛ `sa_seo_sitemap_exclude_noindex()`.
+- تست‌ها: `tests/test-seo-serp-fixes-v2557.php` + گارد `data-nosnippet` در `tests/test-toc.php` + پین `2.55.8` در `tests/test-seo-coord-archive-fixes.php` (`build.py` + `baseline 2.55.8.json` + V01/V02 سبز).
+- درایو (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`): دلتا `2.55.7→2.55.8` (`172seUXoiyngFBqjMrkXFwULHUg3GU4iO`, SHA `9453f9d5…`, حفظ `tarin-ha`)؛ `2.55.6→2.55.8` (`1IfnbVHMnxXSlb1V2Wwf5ohpDUCf2mRtz`, SHA `0a3cd94d…`)؛ `2.55.5→2.55.8` (`1KTM5-wVMy3tjk_5lVIzIHiNmHuT8N8Ei`, SHA `df25273e…`)؛ ZIP کامل (`19Sr2mv6Pl075Cp3OErCrrWKp_ikprIwm`, SHA `d606769c…`).
 
 ## ۲۰۲۶-۱۲-۲۵ | **دو اکسپورت Enhancements سرچ کنسول هر دو سبز (Breadcrumbs + Subscribed Content)**
 

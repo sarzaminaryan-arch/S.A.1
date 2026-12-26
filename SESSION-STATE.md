@@ -1,17 +1,18 @@
-## ۲۰۲۶-۱۲-۲۶ | **اصلاحات سئوی SERP موبایل — ریلیز 2.55.7 (تامبنیل، نام فارسی سایت، TOC `data-nosnippet`، عنوان استان‌ها و سایت‌مپ `noindex`)**
+## ۲۰۲۶-۱۲-۲۶ | **اصلاحات سئوی SERP موبایل — ریلیز 2.55.8 (ارتقا برای جلوگیری از تداخل با `2.55.7` ترین‌ها)**
 
-- **فرمان مالک ۲۶ دسامبر:** پس از ارائهٔ تحلیل ۸ اسکرین‌شات زندهٔ SERP موبایل (`سئو سایت` `1G7al8tlLUaSbrq6Cor6foS6W2DNQ6gO8`) و گزارش GSC/KPI، مالک تأیید کامل داد که تمام اصلاحات کدی اعمال شوند و فایل دلتا + هش تحویل شود.
-- **اصلاحات اجراشده در قالب فرزند (`2.55.6 → 2.55.7`):**
+- **فرمان مالک ۲۶ دسامبر:** پس از ارائهٔ تحلیل ۸ اسکرین‌شات زندهٔ SERP موبایل (`سئو سایت` `1G7al8tlLUaSbrq6Cor6foS6W2DNQ6gO8`) و گزارش GSC/KPI، مالک تأیید کامل داد که تمام اصلاحات کدی اعمال شوند و فایل دلتا + هش تحویل شود. به‌دلیل وجود قبلی نسخهٔ `2.55.7` (`Tarin-ha +183 people` روی Drive: `1llXjR6KnqvH4kGxbg_2z37PjojPSS6vh`)، نسخه به **`2.55.8`** ارتقا یافت.
+- **اصلاحات اجراشده در قالب فرزند (`2.55.8`):**
   1. **`inc/toc.php`:** افزودن `data-nosnippet` به `<nav class="sa-toc ...">` برای جلوگیری از نشت فهرست مطالب در اسنیپت گوگل (مثل نتیجهٔ `تبریز کجاست`) با حفظ لینک‌های پرش.
   2. **`inc/schema.php`:** افزودن `alternateName: ["Sarzamin Aryan", "sarzaminaryan.ir"]` به `WebSite`؛ پشتیبان `sa_schema_image()` روی کارت یکتای ۱۲۰۰×۶۳۰ (`sa_og_card_url`) در نبود تصویر شاخص واقعی؛ افزودن `thumbnailUrl` به موجودیت‌ها و `dateModified` به استان‌ها؛ انتشار گرهٔ `WebPage` پیونددار (`primaryImageOfPage`, `thumbnailUrl`, `about`, `mainEntity`, `datePublished`, `dateModified`) برای صفحات موجودیت.
   3. **`inc/seo.php`:** نرمال‌سازی دامنهٔ خام `sarzaminaryan.ir` در `sa_brand_filter_blogname()`؛ افزودن `sa_seo_province_title()` برای نیت «کجاست؟» در استان‌ها (≤۷۲ نویسه، جداکنندهٔ `|`، حفظ برند؛ حفظ `sa_seo_title` سفارشی مالک)؛ افزودن `og:image:type` (`image/webp`, `image/jpeg`, `image/png`) برای تصاویر واقعی؛ افزودن `sa_seo_sitemap_exclude_noindex()` برای حذف سراسری `sa_noindex=1` از تمام زیرنقشه‌های XML (`DEBT-03`).
-  4. **تست‌ها:** افزودن گارد `data-nosnippet` در `tests/test-toc.php` و تست مستقل `tests/test-seo-serp-fixes-v2557.php`. (`php` CLI روی سندباکس نصب نیست؛ بررسی استاتیک V01/V02 و ساخت `build.py` + `baseline 2.55.7.json` سبز شدند — اجرای واقعی PHP در CI انجام می‌شود.)
-- **موارد غیرداخل‌قالب / دستی:** ریدایرکت ۳۰۱ بوشهر (`/city/bushehr-county/` و `/city/bushehr-city/` → `/city/bushehr/`) از قبل در `data/redirects.php` فعال است (نیازمند پاک‌سازی کش/خزش مجدد در GSC). ۵۴ نوشته بدون تصویر شاخص (`DEBT-05`) و ۵ لینک ۴۰۴ داخلی (`DEBT-01`) نیازمند اقدام محتوایی/مدیریتی یا جاب wp-agent جداگانه‌اند.
-- **تحویل 2.55.7 در گوگل درایو (پوشهٔ `1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`):**
-  - دلتای **2.55.6→2.55.7** (۶ فایل، ۲۵۵٬۵۸۰ بایت): درایو `1UB-_Ic38Lb7Oe4TODgZPVC-aT-X-i8cZ` — SHA-256 `d07b3132968154f4bb3b827de3b9982fa50c5fc51ff347f9388f0649a3352950`
-  - دلتای مستقیم **2.55.5→2.55.7** (۱۲ فایل، ۳۸۲٬۷۰۳ بایت؛ در صورت ماندن سایت زنده روی 2.55.5): درایو `1tIrL7L4a9qduWRxPgDoDlbb6K0HBnnyX` — SHA-256 `9138c42aed6dadb6f995a4df8571388d411a0afbcfc943875e9191aed09f1ea0`
-  - ZIP کامل **2.55.7** (۶۰۹ فایل، ۲۸٬۸۴۴٬۰۲۲ بایت): درایو `1PrpoYEKZcnuiCyvti_hiqIR-aLjWcSQA` — SHA-256 `88f9d5e70f0831a34e5a8e18ebb0b530bcc305ba3a1cedbf97d073696e590e4a`
-- **گام بعدی:** نصب دلتای مناسب (`2.55.5→2.55.7` یا `2.55.6→2.55.7`) توسط مالک در `sa-gp-delta` ← پاک‌سازی کش LiteSpeed/Cloudflare ← Request Indexing در GSC برای URLهای کلیدی (تبریز، کرج، آبادان، بوشهر، هرمزگان).
+  4. **تست‌ها:** افزودن گارد `data-nosnippet` در `tests/test-toc.php`، به‌روزرسانی پین `tests/test-seo-coord-archive-fixes.php` به `2.55.8`، و تست مستقل `tests/test-seo-serp-fixes-v2557.php`. (`build.py` + `baseline 2.55.8.json` + V01/V02 سبز؛ اجرای PHP روی CI.)
+- **موارد غیرداخل‌قالب / دستی:** ریدایرکت ۳۰۱ بوشهر (`/city/bushehr-county/` و `/city/bushehr-city/` → `/city/bushehr/`) از قبل در `data/redirects.php` فعال است. ۵۴ نوشته بدون تصویر شاخص (`DEBT-05`) و ۵ لینک ۴۰۴ داخلی (`DEBT-01`) نیازمند اقدام محتوایی/مدیریتی یا جاب wp-agent جداگانه‌اند.
+- **تحویل 2.55.8 در گوگل درایو (پوشهٔ `1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`):**
+  - دلتای **2.55.7 (Tarin-ha) → 2.55.8** (۶ فایل، ۲۵۵٬۷۱۷ بایت؛ **فایل‌های `inc/tarin-ha.php` و `assets/css/tarin-ha.css` روی سایت زنده دست‌نخورده می‌مانند**): درایو `172seUXoiyngFBqjMrkXFwULHUg3GU4iO` — SHA-256 `9453f9d51463acf81adc277b6266c5cf9489ed059b7fe3496ba9350478056383`
+  - دلتای **2.55.6 → 2.55.8** (۶ فایل، ۲۵۵٬۷۱۴ بایت): درایو `1IfnbVHMnxXSlb1V2Wwf5ohpDUCf2mRtz` — SHA-256 `0a3cd94dd05c54f06a21b2780fefc0d9cd877ab17c9d174ec2eddf2bdef7cc5c`
+  - دلتای مستقیم **2.55.5 → 2.55.8** (۱۲ فایل، ۳۸۲٬۸۳۸ بایت): درایو `1KTM5-wVMy3tjk_5lVIzIHiNmHuT8N8Ei` — SHA-256 `df25273eaea27edef9f431a1a573af4fceb96cfa8f7d5c30136c4d170e3c14d8`
+  - ZIP کامل **2.55.8** (۶۰۹ فایل، ۲۸٬۸۴۴٬۱۵۵ بایت): درایو `19Sr2mv6Pl075Cp3OErCrrWKp_ikprIwm` — SHA-256 `d606769c1e50fde3cc3f99f24874370d9559cd10ef567688f852737dc2ebee39`
+- **گام بعدی:** نصب دلتای منطبق با نسخهٔ زنده (`2.55.7→2.55.8` یا `2.55.6→2.55.8` یا `2.55.5→2.55.8`) در `sa-gp-delta` ← پاک‌سازی کش LiteSpeed/Cloudflare ← Request Indexing در GSC.
 
 ## ۲۰۲۶-۱۲-۲۵ (ادامه) | **تحلیل دو اکسپورت سرچ کنسول مالک: Breadcrumbs و Subscribed Content هر دو سبز**
 
