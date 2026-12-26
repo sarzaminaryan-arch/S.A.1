@@ -61,7 +61,7 @@ jobs:
           gradle :app:assembleRelease --stacktrace --no-daemon 2>&1 | tee /tmp/pamisvpn-gradle.log
 
       - name: Annotate Gradle failure
-        if: steps.gradle.outcome == 'failure'
+        if: always() && steps.gradle.outcome == 'failure'
         run: |
           tail -n 140 /tmp/pamisvpn-gradle.log | while IFS= read -r line; do
             line=$(printf '%s' "$line" | sed 's/%/%25/g')

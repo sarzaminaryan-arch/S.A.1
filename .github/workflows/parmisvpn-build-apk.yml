@@ -80,7 +80,7 @@ jobs:
       # Actions log archives are not always readable from API clients. Keep a
       # compact annotation trail so compiler failures remain diagnosable.
       - name: Annotate Gradle failure
-        if: steps.gradle.outcome == 'failure'
+        if: always() && steps.gradle.outcome == 'failure'
         run: |
           tail -n 140 /tmp/pamisvpn-gradle.log | while IFS= read -r line; do
             line=$(printf '%s' "$line" | sed 's/%/%25/g')
