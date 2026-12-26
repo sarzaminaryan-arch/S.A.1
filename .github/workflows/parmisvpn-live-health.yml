@@ -1,0 +1,106 @@
+name: PamisVPN live health scan
+
+# The phone log is redacted; this reproduces its public sources at the scan time.
+# A push on an arena branch runs it without a PR or merge. It never uploads raw configs.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["arena/**"]
+    paths:
+      - "parmisvpn/pamisvpn-android/tools/live-scan/**"
+      - ".github/workflows/parmisvpn-live-health.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pamisvpn-live-health-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    name: Real Xray health from pinned public sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build unchanged Android scanner classes for the JVM
+        run: python3 parmisvpn/pamisvpn-android/tools/live-scan/build_harness.py --work "$RUNNER_TEMP/pamis-live"
+
+      - name: Offline parser and builder tests
+        run: |
+          python3 -m unittest discover -s parmisvpn/pamisvpn-android/tools/live-scan -p 'test_*.py'
+          java -cp "$RUNNER_TEMP/pamis-live/classes:$RUNNER_TEMP/pamis-live/kotlin/lib/kotlin-stdlib.jar:$RUNNER_TEMP/pamis-live/kotlin/lib/kotlinx-coroutines-core-jvm.jar" \
+            com.pamisvpn.live.LiveScanKt selftest
+
+      - name: Pin the public Drive-archive source manifest to the phone scan time
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 parmisvpn/pamisvpn-android/tools/live-scan/fetch_sources.py \
+            --out "$RUNNER_TEMP/pamis-live/sources" --as-of 2026-12-26T15:39:41Z
+
+      - name: Download and verify official Xray v26.12.22
+        run: |
+          curl -fL --retry 3 -o "$RUNNER_TEMP/pamis-live/Xray-linux-64.zip" \
+            https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-linux-64.zip
+          echo "70d9c5eaee8950b117c1a00ee118ae1e65d3bfd4217c7447a4b37b0cb9d7d34e  $RUNNER_TEMP/pamis-live/Xray-linux-64.zip" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/pamis-live/xray-bin"
+          unzip -q -j "$RUNNER_TEMP/pamis-live/Xray-linux-64.zip" xray -d "$RUNNER_TEMP/pamis-live/xray-bin"
+          chmod +x "$RUNNER_TEMP/pamis-live/xray-bin/xray"
+          "$RUNNER_TEMP/pamis-live/xray-bin/xray" version
+
+      - name: Parse and validate the pinned data (no network probes)
+        run: |
+          mkdir -p .tmp/pamis-live-output
+          java -cp "$RUNNER_TEMP/pamis-live/classes:$RUNNER_TEMP/pamis-live/kotlin/lib/kotlin-stdlib.jar:$RUNNER_TEMP/pamis-live/kotlin/lib/kotlinx-coroutines-core-jvm.jar" \
+            com.pamisvpn.live.LiveScanKt parse "$RUNNER_TEMP/pamis-live/sources" .tmp/pamis-live-output/parse.json
+          cp "$RUNNER_TEMP/pamis-live/sources/manifest.json" .tmp/pamis-live-output/manifest.json
+
+      - name: Real TCP and Xray HTTP health (not a VPN device test)
+        run: |
+          java -cp "$RUNNER_TEMP/pamis-live/classes:$RUNNER_TEMP/pamis-live/kotlin/lib/kotlin-stdlib.jar:$RUNNER_TEMP/pamis-live/kotlin/lib/kotlinx-coroutines-core-jvm.jar" \
+            com.pamisvpn.live.LiveScanKt scan "$RUNNER_TEMP/pamis-live/sources" .tmp/pamis-live-output/result.json \
+            "$RUNNER_TEMP/pamis-live/xray-bin/xray"
+
+      - name: Summarize health separately from workflow status
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path('.tmp/pamis-live-output')
+          lines = ['## PamisVPN live health', 'Workflow success is not evidence of healthy configs.']
+          if (p / 'parse.json').exists():
+              x = json.loads((p / 'parse.json').read_text())['parse']
+              lines.append(f"Pinned parse: total={x['total']}, valid={x['validation']['valid']}, invalid={x['validation']['invalid']}")
+          if (p / 'result.json').exists():
+              x = json.loads((p / 'result.json').read_text())
+              h = x['health']; c = x['control']
+              lines.append(f"Health: good={h['good']}, bad={h['bad']}, unknown={h['unknown']}, total={h['total']}, deep={h['deep_attempted']}")
+              lines.append(f"Freedom control: success={c['success']}, delay_ms={c['delay_ms']}")
+          else:
+              lines.append('Health: not measured (no result artifact).')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write('\n'.join(lines) + '\n')
+          PY
+
+      - name: Upload sanitized reports only (never raw subscriptions)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pamisvpn-live-health
+          path: |
+            .tmp/pamis-live-output/parse.json
+            .tmp/pamis-live-output/result.json
+            .tmp/pamis-live-output/manifest.json
+          if-no-files-found: warn
+          retention-days: 7
