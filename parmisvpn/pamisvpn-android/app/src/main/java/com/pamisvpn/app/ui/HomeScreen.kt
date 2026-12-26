@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pamisvpn.app.data.Store
+import com.pamisvpn.app.diagnostics.DiagnosticLog
 import com.pamisvpn.app.model.Health
 import com.pamisvpn.app.model.Profile
 import com.pamisvpn.app.vpn.VpnState
@@ -81,6 +82,8 @@ fun HomeScreen(vm: MainViewModel, onToggle: () -> Unit) {
 
     val ctx = LocalContext.current
     val clipboard = LocalClipboardManager.current
+    var showReport by remember { mutableStateOf(false) }
+    var reportText by remember { mutableStateOf("") }
 
     CrystalBackground {
         LazyColumn(
@@ -147,6 +150,13 @@ fun HomeScreen(vm: MainViewModel, onToggle: () -> Unit) {
                 }
             }
 
+            item {
+                GlassButton("🐞 گزارش برنامه", Modifier.fillMaxWidth()) {
+                    reportText = DiagnosticLog.reportText()
+                    showReport = true
+                }
+            }
+
             item { SettingsCard() }
 
             item {
@@ -182,6 +192,14 @@ fun HomeScreen(vm: MainViewModel, onToggle: () -> Unit) {
             }
             item { Spacer(Modifier.height(24.dp)) }
         }
+    }
+
+    if (showReport) {
+        ReportDialog(
+            report = reportText,
+            onDismiss = { showReport = false },
+            onClear = { reportText = DiagnosticLog.reportText() },
+        )
     }
 }
 

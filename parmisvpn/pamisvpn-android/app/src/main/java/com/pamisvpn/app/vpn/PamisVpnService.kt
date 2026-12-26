@@ -19,8 +19,10 @@ import com.pamisvpn.app.core.CoreManager
 import com.pamisvpn.app.core.CoreOptions
 import com.pamisvpn.app.core.XrayConfigBuilder
 import com.pamisvpn.app.data.Store
+import com.pamisvpn.app.diagnostics.DiagnosticLog
 import com.pamisvpn.app.model.Profile
 import libv2ray.CoreController
+import java.io.IOException
 
 /**
  * سرویس VPN:
@@ -54,9 +56,11 @@ class PamisVpnService : VpnService() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_STOP) {
+            DiagnosticLog.event("vpn", "stop requested")
             Thread { shutdown() }.start()
             return START_NOT_STICKY
         }
+        DiagnosticLog.event("vpn", "service started")
         startForegroundCompat()
         VpnState.status.value = VpnStatus.CONNECTING
         VpnState.message.value = "در حال اتصال…"
@@ -65,10 +69,12 @@ class PamisVpnService : VpnService() {
     }
 
     override fun onRevoke() {
+        DiagnosticLog.event("vpn", "VPN permission revoked")
         shutdown()
     }
 
     override fun onDestroy() {
+        DiagnosticLog.event("vpn", "service destroyed")
         teardown()
         super.onDestroy()
     }
@@ -76,29 +82,51 @@ class PamisVpnService : VpnService() {
     // ------------------------------------------------------------------ منطق اتصال
 
     private fun runQueue() {
-        CoreManager.awaitAssets()
+        DiagnosticLog.event("vpn", "connection queue started")
+        try {
+            CoreManager.awaitAssets()
+        } catch (e: Throwable) {
+            DiagnosticLog.failure("vpn_assets", error = e)
+            VpnState.status.value = VpnStatus.ERROR
+            VpnState.message.value = "آماده‌سازی هسته ناموفق بود؛ گزارش را بررسی کنید."
+            stopSelf()
+            return
+        }
         while (true) {
             val p = VpnState.next() ?: break
             VpnState.active.value = p
             VpnState.message.value = "اتصال به ${p.title}…"
+            DiagnosticLog.event(
+                "vpn",
+                "connect attempt",
+                mapOf(
+                    "protocol" to p.proto.name,
+                    "transport" to p.network,
+                    "security" to p.security,
+                ),
+            )
             if (tryStart(p)) {
                 running = true
                 VpnState.status.value = VpnStatus.CONNECTED
                 VpnState.message.value = "متصل شدید"
+                DiagnosticLog.event("vpn", "connected")
                 updateNotification(p)
                 return
             }
             teardown()
+            DiagnosticLog.event("vpn", "connect attempt failed")
             VpnState.failed.tryEmit(p.id)
         }
         VpnState.active.value = null
         VpnState.status.value = VpnStatus.ERROR
         VpnState.message.value = "هیچ کانفیگ سالمی وصل نشد. دوباره اسکن کنید."
+        DiagnosticLog.event("vpn", "connection queue exhausted")
         stopForegroundCompat()
         stopSelf()
     }
 
     private fun tryStart(p: Profile): Boolean {
+        var stage = "vpn_builder"
         return try {
             val b = Builder()
                 .setSession("PamisVPN")
@@ -110,7 +138,12 @@ class PamisVpnService : VpnService() {
             b.addDisallowedApplication(packageName)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) b.setMetered(false)
 
-            val pfd = b.establish() ?: return false
+            stage = "vpn_establish"
+            val pfd = b.establish()
+            if (pfd == null) {
+                DiagnosticLog.failure(stage, error = IOException("VPN establish returned null"), profile = p)
+                return false
+            }
             tun = pfd
 
             val opts = CoreOptions(
@@ -118,34 +151,51 @@ class PamisVpnService : VpnService() {
                 bypassIran = Store.bypassIran,
                 geoFilesPresent = CoreManager.hasGeoFiles(),
             )
+            stage = "core_start"
             val ctl = CoreManager.newController()
             ctl.startLoop(XrayConfigBuilder.forVpn(p, opts), pfd.fd)
             controller = ctl
+            DiagnosticLog.event("vpn", "core started")
 
             // تأیید واقعی: از داخل هسته‌ای که الان بالا آمده یک درخواست می‌زنیم
-            val d = try { CoreManager.measure(ctl) } catch (e: Throwable) { -1L }
-            VpnState.connectedDelay.value = d
-            d >= 0 // -1 means failure; zero is a valid sub-millisecond measurement.
+            stage = "vpn_probe"
+            val probe = CoreManager.measureDetailed(ctl)
+            VpnState.connectedDelay.value = probe.delay
+            if (probe.delay < 0) {
+                DiagnosticLog.failure(
+                    stage,
+                    error = probe.error,
+                    profile = p,
+                    reason = if (probe.error == null) "VPN probe returned -1" else null,
+                )
+                false
+            } else {
+                DiagnosticLog.event("vpn", "probe succeeded", mapOf("delay_ms" to probe.delay.toString()))
+                true
+            }
         } catch (e: Throwable) {
+            DiagnosticLog.failure(stage, error = e, profile = p)
             false
         }
     }
 
     private fun shutdown() {
+        DiagnosticLog.event("vpn", "disconnect requested")
         teardown()
         VpnState.active.value = null
         VpnState.connectedDelay.value = -1
         VpnState.status.value = VpnStatus.IDLE
         VpnState.message.value = ""
+        DiagnosticLog.event("vpn", "disconnected")
         stopForegroundCompat()
         stopSelf()
     }
 
     private fun teardown() {
         running = false
-        try { controller?.stopLoop() } catch (_: Throwable) {}
+        try { controller?.stopLoop() } catch (e: Throwable) { DiagnosticLog.failure("vpn_stop", error = e) }
         controller = null
-        try { tun?.close() } catch (_: Throwable) {}
+        try { tun?.close() } catch (e: Throwable) { DiagnosticLog.failure("vpn_close", error = e) }
         tun = null
     }
 

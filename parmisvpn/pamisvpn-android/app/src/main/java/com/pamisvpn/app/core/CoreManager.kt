@@ -6,15 +6,21 @@ import go.Seq
 import libv2ray.CoreCallbackHandler
 import libv2ray.CoreController
 import libv2ray.Libv2ray
+import com.pamisvpn.app.diagnostics.DiagnosticLog
+import com.pamisvpn.app.diagnostics.LogRedactor
 import java.io.File
+import java.io.IOException
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+
+/** نتیجهٔ تست هسته؛ error برای گزارش دقیق نگهداری می‌شود، نه برای تغییر رفتار موجود. */
+data class CoreMeasureResult(val delay: Long, val error: Throwable? = null)
 
 /**
  * پوشش نازک روی libv2ray.aar (پروژه 2dust/AndroidLibXrayLite — هسته Xray).
  *
  * ⚠️ API این AAR گاهی تغییر می‌کند. اگر کامپایل خطا داد، امضای توابع را با
- *    https://github.com/2dust/AndroidLibXrayLite (libv2ray_main.go و libv2ray_utils.go) تطبیق دهید.
+ *    https://github.com/2dust/AndroidLibXrayLite (libv2ray_main.go, libv2ray_utils.go) تطبیق دهید.
  *    فقط همین یک فایل به AAR وابسته است.
  */
 object CoreManager {
@@ -35,9 +41,23 @@ object CoreManager {
         return dir
     }
 
-    fun hasGeoFiles(): Boolean {
+    fun hasGeoFiles(): Boolean = geoFile("geoip.dat").let { it.isFile && it.length() > 0 } &&
+        geoFile("geosite.dat").let { it.isFile && it.length() > 0 }
+
+    private fun geoFile(name: String): File {
         ensureEnvironment()
-        return File(dir, "geoip.dat").length() > 0 && File(dir, "geosite.dat").length() > 0
+        return File(dir, name)
+    }
+
+    private fun geoState(name: String): String {
+        val file = try { geoFile(name) } catch (_: Throwable) { return "unavailable" }
+        return if (file.isFile && file.length() > 0) "present:${file.length()}" else "missing"
+    }
+
+    private fun coreVersionOrUnknown(): String = try {
+        Libv2ray.checkVersionX()
+    } catch (_: Throwable) {
+        "unknown"
     }
 
     /**
@@ -49,10 +69,25 @@ object CoreManager {
         synchronized(initLock) {
             if (initialized) return
             appContext = appCtx
-            Seq.setContext(appCtx)
-            dir = File(appCtx.filesDir, "xray").apply { mkdirs() }
-            Libv2ray.initCoreEnv(dir.absolutePath, "")
-            initialized = true
+            try {
+                dir = File(appCtx.filesDir, "xray").apply { mkdirs() }
+                Seq.setContext(appCtx)
+                Libv2ray.initCoreEnv(dir.absolutePath, "")
+                initialized = true
+                DiagnosticLog.event(
+                    "core",
+                    "initCoreEnv succeeded",
+                    mapOf(
+                        "libv2ray_xray" to coreVersionOrUnknown(),
+                        "geoip" to geoState("geoip.dat"),
+                        "geosite" to geoState("geosite.dat"),
+                    ),
+                )
+            } catch (e: Throwable) {
+                DiagnosticLog.failure("core_init", error = e)
+                Log.w(TAG, LogRedactor.exceptionText(e))
+                throw e
+            }
         }
         // کپی فایل‌های geo (۲۵ مگابایت) در پس‌زمینه
         Thread {
@@ -61,10 +96,16 @@ object CoreManager {
                     val out = File(dir, n)
                     val size = try { appCtx.assets.openFd(n).use { it.length } } catch (e: Exception) { -1L }
                     if (size > 0 && out.length() != size) {
-                        appCtx.assets.open(n).use { i -> out.outputStream().use { o -> i.copyTo(o) } }
+                        appCtx.assets.open(n).use { input -> out.outputStream().use { output -> input.copyTo(output) } }
                     }
                 }
-            } catch (_: Exception) {
+                DiagnosticLog.event(
+                    "core_assets",
+                    "geo asset copy finished",
+                    mapOf("geoip" to geoState("geoip.dat"), "geosite" to geoState("geosite.dat")),
+                )
+            } catch (e: Exception) {
+                DiagnosticLog.failure("core_assets", error = e)
             } finally {
                 assetsReady.countDown()
             }
@@ -78,13 +119,17 @@ object CoreManager {
 
     fun awaitAssets() {
         ensureEnvironment()
-        assetsReady.await(60, TimeUnit.SECONDS)
+        val ready = assetsReady.await(60, TimeUnit.SECONDS)
+        if (!ready) DiagnosticLog.event("core_assets", "asset wait timed out")
     }
 
     fun version(): String = try {
         ensureEnvironment()
-        Libv2ray.checkVersionX()
+        Libv2ray.checkVersionX().also {
+            DiagnosticLog.event("core", "core version", mapOf("libv2ray_xray" to it))
+        }
     } catch (e: Throwable) {
+        DiagnosticLog.failure("core_version", error = e)
         "?"
     }
 
@@ -94,37 +139,62 @@ object CoreManager {
      * خروجی: تأخیر به میلی‌ثانیه، یا -1 در صورت شکست.
      */
     fun measure(configJson: String, url: String = PROBE_URL): Long =
+        measureDetailed(configJson, url).delay
+
+    fun measureDetailed(configJson: String, url: String = PROBE_URL): CoreMeasureResult =
         measureWithFallback(url) { Libv2ray.measureOutboundDelay(configJson, it) }
 
     /** همان fallback برای سرویسی که هسته VPN را قبلاً راه‌اندازی کرده است. */
     fun measure(controller: CoreController, url: String = PROBE_URL): Long =
+        measureDetailed(controller, url).delay
+
+    fun measureDetailed(controller: CoreController, url: String = PROBE_URL): CoreMeasureResult =
         measureWithFallback(url) { controller.measureDelay(it) }
 
-    private fun measureWithFallback(url: String, probe: (String) -> Long): Long {
+    private fun measureWithFallback(url: String, probe: (String) -> Long): CoreMeasureResult {
         val candidates = if (url == PROBE_URL) PROBE_URLS else listOf(url)
-        for (candidate in candidates) {
+        var lastError: Throwable? = null
+        candidates.forEachIndexed { index, candidate ->
             try {
                 ensureEnvironment()
+                if (!initialized) {
+                    lastError = IllegalStateException("core environment is not initialized")
+                    return@forEachIndexed
+                }
                 val delay = probe(candidate)
-                if (delay >= 0) return delay
-                Log.w(TAG, "Xray probe returned -1 for $candidate")
+                if (delay >= 0) return CoreMeasureResult(delay)
+                lastError = IOException("measureOutboundDelay returned -1")
             } catch (e: Throwable) {
-                // خطا را نگه می‌داریم تا در logcat قابل تشخیص باشد؛ کانفیگ یا رمز را لاگ نمی‌کنیم.
-                Log.w(TAG, "Xray probe failed for $candidate", e)
+                lastError = e
+            }
+            if (index < candidates.lastIndex) {
+                DiagnosticLog.event("core_probe", "trying fallback probe", mapOf("attempt" to (index + 2).toString()))
             }
         }
-        return -1L
+        return CoreMeasureResult(-1, lastError ?: IOException("probe failed"))
     }
 
     private val callback = object : CoreCallbackHandler {
         // gomobile maps Go's platform-width int to Java/Kotlin Long.
-        override fun startup(): Long = 0
-        override fun shutdown(): Long = 0
-        override fun onEmitStatus(code: Long, msg: String?): Long = 0
+        override fun startup(): Long = 0L.also { DiagnosticLog.event("core_lifecycle", "core startup") }
+        override fun shutdown(): Long = 0L.also { DiagnosticLog.event("core_lifecycle", "core shutdown") }
+        override fun onEmitStatus(code: Long, msg: String?): Long {
+            // This is the app-side bridge for Go/core status messages (GoLog). The message is
+            // sanitized before entering the journal; no config or server value is retained.
+            DiagnosticLog.event(
+                "core_golog",
+                "Go/core status",
+                mapOf("code" to code.toString(), "message" to msg.orEmpty()),
+            )
+            return 0
+        }
     }
 
-    fun newController(): CoreController {
+    fun newController(): CoreController = try {
         ensureEnvironment()
-        return Libv2ray.newCoreController(callback)
+        Libv2ray.newCoreController(callback)
+    } catch (e: Throwable) {
+        DiagnosticLog.failure("core_controller", error = e)
+        throw e
     }
 }

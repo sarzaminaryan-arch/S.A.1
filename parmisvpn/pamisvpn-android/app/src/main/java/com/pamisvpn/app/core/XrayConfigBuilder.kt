@@ -135,6 +135,15 @@ object XrayConfigBuilder {
             .toString()
     }
 
+    /** کنترل بدون کانفیگ کاربر: تنها یک outbound مستقیم freedom برای measureOutboundDelay. */
+    fun freedomProbeConfig(): String = JSONObject()
+        .put("log", JSONObject().put("loglevel", "none"))
+        .put("outbounds", JSONArray().put(JSONObject()
+            .put("tag", "proxy")
+            .put("protocol", "freedom")
+            .put("settings", JSONObject())))
+        .toString()
+
     /** کانفیگ کامل VPN با ورودی TUN (fd توسط VpnService به هسته داده می‌شود) */
     fun forVpn(p: Profile, o: CoreOptions): String {
         val useFrag = o.fragment && p.security == "tls"

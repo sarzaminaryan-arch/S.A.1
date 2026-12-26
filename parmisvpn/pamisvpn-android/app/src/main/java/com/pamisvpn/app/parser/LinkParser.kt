@@ -6,6 +6,15 @@ import com.pamisvpn.app.model.Proto
 import org.json.JSONObject
 import java.net.URLDecoder
 
+/** Aggregate parser outcome; rejected links themselves are never retained in this object. */
+data class ParseBatch(
+    val profiles: List<Profile>,
+    val rejected: Map<String, Int>,
+    val skipped: Int = 0,
+) {
+    val rejectedCount: Int get() = rejected.values.sum()
+}
+
 /** تبدیل لینک‌های اشتراکی (vless:// vmess:// trojan:// ss://) به Profile */
 object LinkParser {
 
@@ -23,16 +32,46 @@ object LinkParser {
     }
 
     /** متن کامل یک ساب‌اسکریپشن (متن ساده یا base64) → لیست پروفایل */
-    fun parseMany(body: String, source: String, limit: Int = Int.MAX_VALUE): List<Profile> {
+    fun parseMany(body: String, source: String, limit: Int = Int.MAX_VALUE): List<Profile> =
+        parseManyDetailed(body, source, limit).profiles
+
+    /**
+     * Same parsing behavior as parseMany, plus aggregate counters for the local report.
+     * Only fixed reason categories are returned; raw rejected lines are not stored.
+     */
+    fun parseManyDetailed(body: String, source: String, limit: Int = Int.MAX_VALUE): ParseBatch {
         val text = decodeSubscription(body)
         val out = ArrayList<Profile>()
+        val rejected = LinkedHashMap<String, Int>()
+        var skipped = 0
         for (line in text.lineSequence()) {
             if (out.size >= limit) break
             val t = line.trim()
-            if (t.isEmpty() || t.startsWith("#")) continue
-            parse(t, source).getOrNull()?.let { out.add(it) }
+            if (t.isEmpty() || t.startsWith("#")) {
+                skipped++
+                continue
+            }
+            val result = parse(t, source)
+            val profile = result.getOrNull()
+            if (profile != null) out.add(profile)
+            else {
+                val reason = rejectionReason(result.exceptionOrNull())
+                rejected[reason] = (rejected[reason] ?: 0) + 1
+            }
         }
-        return out
+        return ParseBatch(out, rejected, skipped)
+    }
+
+    private fun rejectionReason(error: Throwable?): String {
+        val message = error?.message.orEmpty()
+        return when {
+            message.contains("پروتکل") -> "unsupported_protocol"
+            message.contains("لینک ناقص") -> "incomplete_link"
+            message.contains("plugin", ignoreCase = true) -> "plugin"
+            message.contains("پورت") || message.contains("port", ignoreCase = true) -> "invalid_port"
+            message.contains("ss") -> "invalid_shadowsocks"
+            else -> error?.javaClass?.simpleName ?: "parse_error"
+        }
     }
 
     fun decodeSubscription(body: String): String {

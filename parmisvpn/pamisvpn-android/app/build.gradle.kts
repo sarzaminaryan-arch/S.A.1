@@ -4,6 +4,13 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// The value is informational only. Source archives without .git simply report "unknown".
+val vcsCommit = providers.exec {
+    commandLine("git", "rev-parse", "HEAD")
+    workingDir(rootDir)
+}.standardOutput.asText.getOrElse("unknown").trim()
+val vcsCommitLiteral = vcsCommit.replace("\\", "\\\\").replace("\"", "\\\"")
+
 android {
     namespace = "com.pamisvpn.app"
     compileSdk = 35
@@ -14,9 +21,12 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "PAMIS_VCS_COMMIT", "\"$vcsCommitLiteral\"")
 
         // هسته Xray برای این ABIها در libv2ray.aar موجود است
-        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+        // x86_64 is included so the same AAR can be exercised by an x86_64 CI emulator.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
 
     buildTypes {
@@ -46,6 +56,10 @@ android {
 
     lint { abortOnError = false; checkReleaseBuilds = false }
 
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+    }
+
     // geoip.dat / geosite.dat فشرده نشوند (سریع‌تر کپی می‌شوند)
     androidResources { noCompress += listOf("dat") }
 }
@@ -66,4 +80,14 @@ dependencies {
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.material3:material3")
+
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
+
+    androidTestImplementation("androidx.test:core:1.6.1")
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test:rules:1.6.1")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4:1.7.6")
+    debugAndroidTestImplementation("androidx.compose.ui:ui-test-manifest:1.7.6")
 }

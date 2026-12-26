@@ -2,6 +2,7 @@ package com.pamisvpn.app.health
 
 import com.pamisvpn.app.core.CoreManager
 import com.pamisvpn.app.core.XrayConfigBuilder
+import com.pamisvpn.app.diagnostics.DiagnosticLog
 import com.pamisvpn.app.model.Health
 import com.pamisvpn.app.model.Profile
 import com.pamisvpn.app.model.Proto
@@ -13,6 +14,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
+import java.io.IOException
 import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.Socket
@@ -44,6 +46,8 @@ class HealthChecker(
         private const val TCP_TIMEOUT = 3500
     }
 
+    private data class TcpResult(val ms: Long, val reason: String?, val error: Throwable?)
+
     /** انتخاب هوشمند کاندیداها: Reality و پورت 443 اولویت دارند؛ از هر هاست حداکثر ۲ کانفیگ */
     fun prioritize(list: List<Profile>): List<Profile> {
         fun score(p: Profile): Int {
@@ -70,6 +74,8 @@ class HealthChecker(
 
     /** اجرای کامل. خروجی: همه پروفایل‌ها با وضعیت نهایی */
     suspend fun run(input: List<Profile>): List<Profile> = coroutineScope {
+        val startedAt = System.currentTimeMillis()
+        DiagnosticLog.scanStarted(input.size)
         val result = LinkedHashMap<String, Profile>()
         fun put(p: Profile) { synchronized(result) { result[p.id] = p }; onUpdate(p) }
 
@@ -78,12 +84,19 @@ class HealthChecker(
         val valid = ArrayList<Profile>()
         for (p in input) {
             val why = Validator.check(p)
-            if (why != null) put(p.copy(health = Health.INVALID, delayMs = -1, reason = why))
-            else valid.add(p)
+            if (why != null) {
+                DiagnosticLog.failure("validation", profile = p, reason = why)
+                put(p.copy(health = Health.INVALID, delayMs = -1, reason = why))
+            } else valid.add(p)
         }
         val candidates = prioritize(valid)
         candidates.forEach { put(it.copy(health = Health.TESTING, reason = "")) }
         onProgress(0.05f)
+        DiagnosticLog.event(
+            "health_stage",
+            "validation completed",
+            mapOf("valid" to valid.size.toString(), "invalid" to (input.size - valid.size).toString()),
+        )
 
         // ---- مرحله ۱: TCP
         onPhase("تست اتصال شبکه (${candidates.size} کانفیگ)…")
@@ -94,20 +107,34 @@ class HealthChecker(
                 async(Dispatchers.IO) {
                     tcpSem.withPermit {
                         ensureActive()
-                        val (ms, err) = tcpPing(p.host, p.port)
+                        val tcp = tcpPing(p.host, p.port)
                         val i = done.incrementAndGet()
                         if (i % 5 == 0) onProgress(0.05f + 0.45f * i / candidates.size)
-                        if (err != null) {
-                            put(p.copy(health = Health.DEAD, delayMs = -1, reason = err)); null
-                        } else p.copy(delayMs = ms)
+                        if (tcp.reason != null || tcp.error != null) {
+                            DiagnosticLog.failure("tcp", error = tcp.error, profile = p, reason = tcp.reason)
+                            put(p.copy(health = Health.DEAD, delayMs = -1, reason = tcp.reason ?: "اتصال رد شد"))
+                            null
+                        } else p.copy(delayMs = tcp.ms)
                     }
                 }
             }.awaitAll().filterNotNull()
         }
+        DiagnosticLog.event(
+            "health_stage",
+            "TCP completed",
+            mapOf("reachable" to reachable.size.toString(), "failed" to (candidates.size - reachable.size).toString()),
+        )
 
         // ---- مرحله ۲: تست واقعی با هسته Xray
         val deep = reachable.sortedBy { it.delayMs }.take(MAX_DEEP)
-        reachable.drop(MAX_DEEP).forEach { put(it.copy(health = Health.UNTESTED, reason = "پورت باز است؛ تست عمیق نشد")) }
+        reachable.drop(MAX_DEEP).forEach { p ->
+            DiagnosticLog.failure(
+                "deep_test_skipped",
+                profile = p,
+                reason = "پورت باز است؛ تست عمیق نشد",
+            )
+            put(p.copy(health = Health.UNTESTED, reason = "پورت باز است؛ تست عمیق نشد"))
+        }
         onPhase("تست واقعی با هسته Xray (${deep.size} کانفیگ)…")
         val deepSem = Semaphore(5)
         val good = AtomicInteger(0)
@@ -118,14 +145,34 @@ class HealthChecker(
                     deepSem.withPermit {
                         ensureActive()
                         if (good.get() >= TARGET_GOOD) {
+                            DiagnosticLog.failure(
+                                "deep_test_skipped",
+                                profile = p,
+                                reason = "تست نشد (کانفیگ سالم کافی پیدا شد)",
+                            )
                             put(p.copy(health = Health.UNTESTED, reason = "تست نشد (کانفیگ سالم کافی پیدا شد)"))
                         } else {
-                            val d = CoreManager.measure(XrayConfigBuilder.forProbe(p, fragment))
+                            val probe = CoreManager.measureDetailed(XrayConfigBuilder.forProbe(p, fragment))
+                            val d = probe.delay
                             when {
-                                d < 0 -> put(p.copy(health = Health.DEAD, delayMs = -1,
-                                    reason = "پورت باز است ولی ترافیک عبور نمی‌دهد"))
-                                d > SLOW_MS -> { good.incrementAndGet(); put(p.copy(health = Health.SLOW, delayMs = d, reason = "کند")) }
-                                else -> { good.incrementAndGet(); put(p.copy(health = Health.OK, delayMs = d, reason = "")) }
+                                d < 0 -> {
+                                    DiagnosticLog.failure(
+                                        "xray_measure",
+                                        error = probe.error,
+                                        profile = p,
+                                        reason = if (probe.error == null) "measureOutboundDelay returned -1" else null,
+                                    )
+                                    put(p.copy(health = Health.DEAD, delayMs = -1,
+                                        reason = "پورت باز است ولی ترافیک عبور نمی‌دهد"))
+                                }
+                                d > SLOW_MS -> {
+                                    good.incrementAndGet()
+                                    put(p.copy(health = Health.SLOW, delayMs = d, reason = "کند"))
+                                }
+                                else -> {
+                                    good.incrementAndGet()
+                                    put(p.copy(health = Health.OK, delayMs = d, reason = ""))
+                                }
                             }
                         }
                         onProgress(0.5f + 0.5f * finished.incrementAndGet() / deep.size)
@@ -134,24 +181,27 @@ class HealthChecker(
             }.awaitAll()
         }
         onProgress(1f)
-        synchronized(result) { result.values.toList() }
+        val snapshot = synchronized(result) { result.values.toList() }
+        DiagnosticLog.scanFinished(startedAt, snapshot)
+        snapshot
     }
 
-    private fun tcpPing(host: String, port: Int): Pair<Long, String?> {
+    private fun tcpPing(host: String, port: Int): TcpResult {
         return try {
             val addr = InetAddress.getByName(host)
             if (addr.isAnyLocalAddress || addr.isLoopbackAddress || addr.isSiteLocalAddress || addr.isLinkLocalAddress) {
-                return -1L to "دامنه به آی‌پی محلی resolve شد (DNS مسموم/ساختگی)"
+                val error = IOException("DNS resolved to a local address")
+                return TcpResult(-1L, "دامنه به آی‌پی محلی resolve شد (DNS مسموم/ساختگی)", error)
             }
             val t0 = System.nanoTime()
             Socket().use { it.connect(InetSocketAddress(addr, port), TCP_TIMEOUT) }
-            ((System.nanoTime() - t0) / 1_000_000) to null
+            TcpResult((System.nanoTime() - t0) / 1_000_000, null, null)
         } catch (e: UnknownHostException) {
-            -1L to "دامنه resolve نشد"
+            TcpResult(-1L, "دامنه resolve نشد", e)
         } catch (e: SocketTimeoutException) {
-            -1L to "تایم‌اوت؛ سرور پاسخ نمی‌دهد"
+            TcpResult(-1L, "تایم‌اوت؛ سرور پاسخ نمی‌دهد", e)
         } catch (e: Exception) {
-            -1L to "اتصال رد شد"
+            TcpResult(-1L, "اتصال رد شد", e)
         }
     }
 }

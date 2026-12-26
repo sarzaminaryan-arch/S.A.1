@@ -51,7 +51,9 @@ jobs:
         run: |
           mkdir -p app/libs
           curl -fL --retry 3 -o app/libs/libv2ray.aar \
-            https://github.com/2dust/AndroidLibXrayLite/releases/latest/download/libv2ray.aar
+            https://github.com/2dust/AndroidLibXrayLite/releases/download/v26.12.22/libv2ray.aar
+          echo "6dd2e2a0d7a07713790b96109020667594db920153c5a0e924a7dbfa166330e0  app/libs/libv2ray.aar" | sha256sum -c -
+          unzip -l app/libs/libv2ray.aar | grep -E 'jni/(arm64-v8a|armeabi-v7a|x86_64)/' || true
 
       # Download the Iran geo rules used by XrayConfigBuilder.
       - name: Download Iran geo rules
@@ -70,6 +72,11 @@ jobs:
             https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Splitted-By-Protocol/vless.txt \
             | grep -E '^vless://' | head -n 400 > app/src/main/assets/seed_configs.txt || true
           wc -l app/src/main/assets/seed_configs.txt || true
+
+      - name: Run diagnostic redaction unit tests
+        run: |
+          set -o pipefail
+          gradle :app:testDebugUnitTest --no-daemon --console=plain 2>&1 | tee /tmp/pamisvpn-unit-tests.log
 
       - name: Build release APK
         id: gradle

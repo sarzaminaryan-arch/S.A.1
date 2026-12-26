@@ -4,18 +4,22 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.pamisvpn.app.core.CoreManager
+import com.pamisvpn.app.core.XrayConfigBuilder
 import com.pamisvpn.app.data.SourceRepository
 import com.pamisvpn.app.data.Store
+import com.pamisvpn.app.diagnostics.DiagnosticLog
 import com.pamisvpn.app.health.HealthChecker
 import com.pamisvpn.app.model.Health
 import com.pamisvpn.app.model.Profile
 import com.pamisvpn.app.parser.LinkParser
 import com.pamisvpn.app.vpn.VpnState
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 enum class Filter { ALL, GOOD, BAD }
 
@@ -76,15 +80,24 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 phase.value = "دریافت لیست‌ها از GitHub…"
                 val fetched = SourceRepository.fetchAll(getApplication()) { phase.value = it }
-                val custom = Store.customConfigs().mapNotNull { LinkParser.parse(it, "custom").getOrNull() }
-                val all = (custom + fetched).distinctBy { it.id }
+                val customBatch = LinkParser.parseManyDetailed(Store.customConfigs().joinToString("\n"), "custom")
+                DiagnosticLog.parseResult("custom", customBatch.profiles.size, customBatch.rejected, customBatch.skipped)
+                val all = (customBatch.profiles + fetched).distinctBy { it.id }
                 if (all.isEmpty()) {
+                    DiagnosticLog.event("scan", "no configs received")
                     phase.value = "هیچ کانفیگی دریافت نشد؛ اینترنت را بررسی کنید."
                     return@launch
                 }
                 phase.value = "${all.size} کانفیگ دریافت شد"
+                DiagnosticLog.event("scan", "configs received", mapOf("total" to all.size.toString()))
                 synchronized(map) { map.clear() }
                 runChecks(all)
+            } catch (e: CancellationException) {
+                DiagnosticLog.event("scan", "scan cancelled")
+                throw e
+            } catch (e: Exception) {
+                DiagnosticLog.failure("scan", error = e)
+                phase.value = "خطا در اسکن؛ گزارش برنامه را بررسی کنید."
             } finally {
                 scanning.value = false
             }
@@ -99,19 +112,31 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             scan()
             return 1
         }
-        val parsed = LinkParser.parseMany(t, "custom")
+        val batch = LinkParser.parseManyDetailed(t, "custom")
+        val parsed = batch.profiles
+        DiagnosticLog.parseResult("custom", parsed.size, batch.rejected, batch.skipped)
         if (parsed.isEmpty()) return 0
         Store.addCustomConfigs(parsed.map { it.raw })
         if (!scanning.value) {
             job = viewModelScope.launch(Dispatchers.Default) {
                 scanning.value = true
-                try { runChecks(parsed) } finally { scanning.value = false }
+                try {
+                    runChecks(parsed)
+                } catch (e: CancellationException) {
+                    DiagnosticLog.event("scan", "import scan cancelled")
+                    throw e
+                } catch (e: Exception) {
+                    DiagnosticLog.failure("import_scan", error = e)
+                } finally {
+                    scanning.value = false
+                }
             }
         }
         return parsed.size
     }
 
     private suspend fun runChecks(list: List<Profile>) {
+        runControlProbe()
         val checker = HealthChecker(
             fragment = Store.fragment,
             onUpdate = { update(it) },
@@ -132,7 +157,32 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun stopScan() { job?.cancel(); scanning.value = false; phase.value = "اسکن متوقف شد"; publish(true) }
+    /** A user-config-free control probe, run before every real health scan. */
+    private suspend fun runControlProbe() {
+        DiagnosticLog.event("control", "freedom control probe started")
+        val result = withContext(Dispatchers.IO) {
+            CoreManager.measureDetailed(XrayConfigBuilder.freedomProbeConfig())
+        }
+        result.error?.let {
+            DiagnosticLog.failure("control_freedom", error = it, reason = "freedom control probe failed")
+        }
+        DiagnosticLog.event(
+            "control",
+            "freedom control probe finished",
+            mapOf(
+                "delay_ms" to result.delay.toString(),
+                "success" to (result.delay >= 0).toString(),
+            ),
+        )
+    }
+
+    fun stopScan() {
+        DiagnosticLog.event("scan", "scan stopped by user")
+        job?.cancel()
+        scanning.value = false
+        phase.value = "اسکن متوقف شد"
+        publish(true)
+    }
 
     fun select(id: String) { selectedId.value = id; Store.selectedId = id }
 
