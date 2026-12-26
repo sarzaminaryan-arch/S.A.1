@@ -174,8 +174,28 @@ jobs:
             com.pamisvpn.app.test/androidx.test.runner.AndroidJUnitRunner \
             2>&1 | tee /tmp/pamisvpn-instrument.log
           rc=${PIPESTATUS[0]}
-          if [ "$rc" -ne 0 ]; then
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          path = Path("/tmp/pamisvpn-instrument.log")
+          text = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+          match = re.search(r"INSTRUMENTATION_RESULT: shortMsg=(\d+) tests?, (\d+) failures?", text)
+          summary = match.group(0) if match else "missing/invalid instrumentation result"
+          with path.open("a", encoding="utf-8") as log:
+              log.write("\n" + summary + "\n")
+          failed = (
+              "INSTRUMENTATION_FAILED" in text
+              or match is None
+              or int(match.group(1)) < 1
+              or int(match.group(2)) != 0
+          )
+          if failed:
+              raise SystemExit(1)
+          PY
+          validation_rc=$?
+          if [ "$rc" -ne 0 ] || [ "$validation_rc" -ne 0 ]; then
             adb logcat -d -s PamisVPN/Core GoLog AndroidRuntime | tail -200
+            exit 1
           fi
           exit "$rc"
 
