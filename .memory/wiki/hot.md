@@ -1,8 +1,8 @@
-## ۲۰۲۶-۱۲-۲۶ | **ریلیز 2.55.9: قلاب رتبه‌بندی و مقایسه در `<title>` و متادیسکریپشن شهرها/استان‌ها**
+## ۲۰۲۶-۱۲-۲۶ | **زنده: `2.55.9` نصب شد ✓ — قلاب رتبه‌بندی و مقایسه + اصلاحات سئوی SERP موبایل**
 
-- به فرمان مالک ۲۶ دسامبر: افزودن `sa_seo_ranking_hook()`، `sa_seo_city_rank_description()` و `sa_seo_province_rank_description()` در `inc/seo.php` (بر پایهٔ داده‌های واقعی `inc/rankings.php`: ۴۳ شاخص استانی / ۲۵ شاخص شهرستانی، ۳۱ استان و ۴۲۹ شهرستان دارای رتبه) + به‌روزرسانی عنوان و آرشیوها + حفظ `inc/tarin-ha.php` و تمام اصلاحات `2.55.8`.
-- تست تازه: `tests/test-seo-ranking-hooks-v2559.php` + پین `2.55.9` در `tests/test-seo-coord-archive-fixes.php` + `baseline 2.55.9.json`.
-- درایو (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`): دلتا `2.55.7→2.55.9` (`1IGYEWKRV-evylqBBHbUs2YYeRLZT2lA-`, SHA `75866142…`)؛ `2.55.6→2.55.9` (`1r00qu_V8yLUtUjE48yVF_Z4RrlbMkAGP`, SHA `27da5326…`)؛ `2.55.5→2.55.9` (`1SxztIlej1gwbccz4s-VWToMemeygpb16`, SHA `fa1d7a93…`)؛ کامل (`1uHK-u47511z8iZBCCwr1Tj77yYUKHqTY`).
+- مالک نصب **`2.55.9`** روی سایت زنده را تأیید کرد (سازگار با `2.55.7` ترین‌ها؛ `inc/tarin-ha.php` و `assets/css/tarin-ha.css` دست‌نخورده). CI کامیت `89053a8` (PR #559) کاملاً سبز: `52006051278` (PR)، `52006051295` (Protect Critical Files)، `52006045986` (push).
+- فعال روی زنده: `sa_seo_ranking_hook()` / `sa_seo_city_rank_description()` / `sa_seo_province_rank_description()` + تیتر و آرشیوهای رتبه‌بندی (۴۳ استانی / ۲۵ شهرستانی، ۳۱ استان، ۴۲۹ شهرستان) + `data-nosnippet` روی TOC + `WebSite.alternateName` و حذف دامنهٔ خام + `sa_schema_image()` / `WebPage.primaryImageOfPage` / `og:image:type` + حذف سراسری `sa_noindex=1` از همهٔ زیرنقشه‌های XML (`DEBT-03`).
+- بعدی: پاک‌سازی کش LiteSpeed/Cloudflare، Request Indexing در GSC، پایش CTR، و پیگیری بدهی‌های باز (`DEBT-01`، `DEBT-04`، `DEBT-05`).
 
 ## ۲۰۲۶-۱۲-۲۵ | **دو اکسپورت Enhancements سرچ کنسول هر دو سبز (Breadcrumbs + Subscribed Content)**
 

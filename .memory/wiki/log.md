@@ -1,3 +1,9 @@
+## ۲۰۲۶-۱۲-۲۶ | **نصب زندهٔ `2.55.9` تأیید شد ✓**
+
+- مالک نصب نسخهٔ **`2.55.9`** روی سایت زنده را تأیید کرد. CI روی کامیت `89053a8` (PR #559): `52006051295` (`Protect Critical Files` — `success`)، `52006051278` (`Build gates` PR — `success`، هر دو جاب سبز)، `52006045986` (`Build gates` push — `success`).
+- نسخهٔ فعلی ثبت‌شده در حافظه: **`2.55.9`** (جایگزین `2.55.7` ترین‌ها در متادیتای نسخه؛ فایل‌های `inc/tarin-ha.php` و `assets/css/tarin-ha.css` بدون تغییر حفظ شدند).
+- اقدامات باقی‌مانده: پاک‌سازی کش LiteSpeed/Cloudflare، Request Indexing در GSC، پایش CTR و رسیدگی به `DEBT-01`، `DEBT-04` و `DEBT-05`.
+
 ## ۲۰۲۶-۱۲-۲۶ | **ریلیز 2.55.9 — قلاب رتبه‌بندی و مقایسه در عنوان و متای شهرها و استان‌ها**
 
 - افزودن `sa_seo_fa_digits()`، `sa_seo_ranking_hook()`، `sa_seo_city_rank_description()` و `sa_seo_province_rank_description()` در `inc/seo.php` + اتصال به `sa_seo_city_title()`، `sa_seo_province_title()`، `sa_seo_city_data_description()` و `sa_seo_description()` + به‌روزرسانی آرشیو استان‌ها و شهرستان‌ها.

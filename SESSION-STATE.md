@@ -1,18 +1,25 @@
-## ۲۰۲۶-۱۲-۲۶ | **قلاب رتبه‌بندی و مقایسه در SERP موبایل — ریلیز 2.55.9 (ادامهٔ 2.55.8 + جایگزین تیترهای گردشگری عمومی)**
+## ۲۰۲۶-۱۲-۲۶ | **نسخهٔ زنده: `2.55.9` (نصب شد ✓) — قلاب رتبه‌بندی و مقایسه + اصلاحات سئوی SERP موبایل**
 
-- **فرمان مالک ۲۶ دسامبر:** تبدیل تیتر و متادیسکریپشن شهرستان‌ها و استان‌ها به **قلاب رقابتی و مقایسهٔ رتبه‌بندی رسمی** (بر پایهٔ داده‌های زندهٔ `inc/rankings.php`: ۴۳ شاخص استانی و ۲۵ شاخص شهرستانی بین ۳۱ استان و ۴۲۹ شهرستان دارای رتبه از ۴۸۳ شهرستان ثبت‌شده) به‌جای الگوی گردشگری عمومی.
-- **تغییرات تازه در `2.55.9` (`inc/seo.php` + شامل تمام اصلاحات `2.55.8`):**
-  1. `sa_seo_ranking_hook( $level, $slug )`: استخراج زندهٔ رتبهٔ جمعیت ملی و استانی + برترین شاخص‌های متمایز (`باسوادی`، `تحصیلات عالی`، `شهرنشینی`، `کم‌بیکاری`، `اصالت`، `شاخص سرزمین`، `گرما`، `بارندگی`، `مساحت`، `افتخارات جهانی`، `تابش آفتاب`) بدون هیچ عدد ساختگی.
-  2. `sa_seo_city_title()` و `sa_seo_province_title()` (≤۷۲ نویسه): قلاب رتبه‌بندی درست بعد از `کجاست؟` + برچسب واقعی «ترین» برای رتبهٔ ۱ ملی (مثل `گرم‌ترین استان ایران`). در نبود دادهٔ رتبه‌بندی، بازگشت ایمن به قالب قبلی.
-  3. `sa_seo_city_rank_description()` و `sa_seo_province_rank_description()` (≤۱۵۵ نویسه): اولویت بالاتر از متای گردشگری عمومی وقتی دادهٔ رتبه‌بندی واقعی موجود است.
-  4. آرشیو استان‌ها و شهرستان‌ها: `رتبه‌بندی و مقایسه ۳۱ استان ایران در ۴۳ شاخص رسمی` و `رتبه‌بندی و مقایسه ۴۸۳ شهرستان ایران در ۲۵ شاخص`.
-  5. **گاردها:** `tests/test-seo-ranking-hooks-v2559.php` + پین `2.55.9` در `tests/test-seo-coord-archive-fixes.php` + `baseline 2.55.9.json`. فایل‌های `inc/tarin-ha.php` و `assets/css/tarin-ha.css` همچنان دست‌نخورده مانده‌اند.
-- **تحویل 2.55.9 در گوگل درایو (پوشهٔ `1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`):**
+- **تأیید مالک ۲۶ دسامبر:** بستهٔ **`2.55.9`** روی سایت زنده **نصب شد** (با حفظ فایل‌های `inc/tarin-ha.php` و `assets/css/tarin-ha.css` از نسخهٔ `2.55.7` قبلی).
+- **وضعیت کد و CI (کامیت `89053a8`، PR #559، شاخهٔ `arena/54c52ce5-s-a-1`):**
+  - `🛡️ Protect Critical Files` (`52006051295`): ✅ `success`
+  - `Build gates` — PR (`52006051278`): ✅ `success` (هر دو جاب: `Persian lint + county template + photo rules` و `Build county pages changed in this push`)
+  - `Build gates` — push (`52006045986`): ✅ `success`
+  - `build.py` + `baselines/2.55.9.json` (۶۰۹ فایل): ✅ سبز؛ آزمون مستقل تازه: `tests/test-seo-ranking-hooks-v2559.php`.
+- **خلاصهٔ تغییرات فعال‌شده در `2.55.9` (شامل تمام اصلاحات `2.55.8`):**
+  1. **قلاب رتبه‌بندی و مقایسه (`inc/seo.php`):** `sa_seo_ranking_hook( $level, $slug )` (استخراج زندهٔ رتبهٔ جمعیت ملی و استانی + برترین شاخص‌ها از ۴۳ شاخص استانی / ۲۵ شهرستانی در ۳۱ استان و ۴۲۹ شهرستان دارای رتبه بدون هیچ عدد ساختگی)؛ `sa_seo_city_title()` و `sa_seo_province_title()` (≤۷۲ نویسه، قلاب رتبه‌بندی بلافاصله بعد از `کجاست؟` + برچسب واقعی «ترین» برای رتبهٔ ۱ ملی)؛ `sa_seo_city_rank_description()` و `sa_seo_province_rank_description()` (≤۱۵۵ نویسه، اولویت بالاتر از متای گردشگری عمومی)؛ عنوان آرشیو `/province/` و `/city/`.
+  2. **جلوگیری از نشت فهرست مطالب (`inc/toc.php`):** `data-nosnippet` روی `<nav class="sa-toc ...">` (حفظ jump-links).
+  3. **نام فارسی برند و سیگنال تصویر/اسکیما (`inc/schema.php`، `inc/seo.php`):** `WebSite.alternateName: ["Sarzamin Aryan", "sarzaminaryan.ir"]`؛ نرمال‌سازی دامنهٔ خام در `sa_brand_filter_blogname()`؛ پشتیبان `sa_schema_image()` روی کارت ۱۲۰۰×۶۳۰؛ `thumbnailUrl` موجودیت‌ها و `dateModified` استان‌ها؛ گرهٔ `WebPage` پیونددار (`primaryImageOfPage`، `thumbnailUrl`، `about`، `mainEntity`)؛ انتشار `og:image:type` (`image/webp`, `image/jpeg`, `image/png`).
+  4. **بستن شکاف `noindex` در سایت‌مپ (`inc/seo.php` — `DEBT-03`):** `sa_seo_sitemap_exclude_noindex()` روی `wp_sitemaps_posts_query_args` برای حذف سراسری `sa_noindex=1` از همهٔ زیرنقشه‌های XML.
+- **آرشیو درایو `2.55.9` (پوشهٔ `1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`):**
   - دلتای **2.55.7 (Tarin-ha) → 2.55.9** (۶ فایل، ۲۵۹٬۷۸۱ بایت): `1IGYEWKRV-evylqBBHbUs2YYeRLZT2lA-` — SHA-256 `75866142826aa2ec324e37639577c74f689475ab3da4e16e87f65d9230ddbd2c`
   - دلتای **2.55.6 → 2.55.9** (۶ فایل، ۲۵۹٬۷۸۰ بایت): `1r00qu_V8yLUtUjE48yVF_Z4RrlbMkAGP` — SHA-256 `27da5326868566f12de8729d0985f33f06557319c6fb22adf2d2b4982c57e7cb`
   - دلتای **2.55.5 → 2.55.9** (۱۲ فایل، ۳۸۶٬۹۰۳ بایت): `1SxztIlej1gwbccz4s-VWToMemeygpb16` — SHA-256 `fa1d7a937ee6559eebcf9747596287ceeb22f71608cd0b618aed9d83595ab28a`
   - ZIP کامل **2.55.9** (۶۰۹ فایل، ۲۸٬۸۴۸٬۲۲۲ بایت): `1uHK-u47511z8iZBCCwr1Tj77yYUKHqTY` — SHA-256 `d05c2fc118cdc09ec33594daece3c12f525d20f0c9d3299467863164f825746b`
-- **یادداشت دانلود:** فایل‌ها `PRIVATE` و متعلق به `lakanzendofall@gmail.com` هستند (مثل `2.55.7` قبلی)؛ برای دانلود بدون پیش‌نمایش درایو، لینک مستقیم `https://drive.google.com/uc?id=...&export=download` ارائه شد.
+- **گام‌های باز پس از نصب:**
+  1. پاک‌سازی کش LiteSpeed / Cloudflare و بررسی خروجی زندهٔ `<title>` و `<meta name="description">` روی نمونه‌ها (`/city/bushehr/`، `/city/tabriz/`، `/city/karaj/`، `/city/abadan/`، `/city/khorramabad/`، `/province/hormozgan/`، `/province/bushehr/`).
+  2. ثبت **Request Indexing** در GSC برای همین URLها و پایش CTR و نمایش در ۲ تا ۴ هفتهٔ آینده.
+  3. پیگیری بدهی‌های باز غیرداخل‌قالب: `DEBT-01` (۵ لینک ۴۰۴ داخلی)، `DEBT-04` (Action ناموفق GA/GSC)، `DEBT-05` (۵۴ نوشته بدون تصویر شاخص).
 
 ## ۲۰۲۶-۱۲-۲۵ (ادامه) | **تحلیل دو اکسپورت سرچ کنسول مالک: Breadcrumbs و Subscribed Content هر دو سبز**
 
