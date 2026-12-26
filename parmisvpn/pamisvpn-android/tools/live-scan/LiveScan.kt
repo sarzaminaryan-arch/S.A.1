@@ -138,7 +138,8 @@ fun main(args: Array<String>) {
     val report = obj(mapOf(
         "mode" to mode, "generated_at" to Instant.now().toString(),
         "environment" to obj(mapOf("os" to System.getProperty("os.name"), "arch" to System.getProperty("os.arch"),
-            "java" to System.getProperty("java.version"), "runner" to (System.getenv("GITHUB_RUN_ID") ?: "local"))),
+            "java" to System.getProperty("java.version"), "runner" to (System.getenv("GITHUB_RUN_ID") ?: "local"),
+            "run_url" to (if (System.getenv("GITHUB_RUN_ID") != null) "${System.getenv("GITHUB_SERVER_URL")}/${System.getenv("GITHUB_REPOSITORY")}/actions/runs/${System.getenv("GITHUB_RUN_ID")}" else null))),
         "source_manifest" to manifest, "drive_baseline" to baseline(), "parse" to summary,
     ))
     if (mode == "parse") {
