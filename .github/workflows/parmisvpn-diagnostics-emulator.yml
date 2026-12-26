@@ -108,7 +108,7 @@ jobs:
             -accel "$accel" -no-snapshot -wipe-data > /tmp/pamisvpn-emulator.log 2>&1 &
           emulator_pid=$!
           echo "Emulator PID: $emulator_pid; acceleration: $accel"
-          if ! timeout 60 adb wait-for-device; then
+          if ! timeout 300 adb wait-for-device; then
             echo "adb did not connect to the emulator"
             tail -200 /tmp/pamisvpn-emulator.log
             exit 1
