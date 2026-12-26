@@ -60,10 +60,10 @@ object CoreManager {
     }
 
     private val callback = object : CoreCallbackHandler {
-        // AndroidLibXrayLite uses Go int callbacks (not int64).
-        override fun startup(): Int = 0
-        override fun shutdown(): Int = 0
-        override fun onEmitStatus(code: Int, msg: String?): Int = 0
+        // gomobile maps Go's platform-width int to Java/Kotlin Long.
+        override fun startup(): Long = 0
+        override fun shutdown(): Long = 0
+        override fun onEmitStatus(code: Long, msg: String?): Long = 0
     }
 
     fun newController(): CoreController = Libv2ray.newCoreController(callback)
