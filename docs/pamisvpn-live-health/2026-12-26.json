@@ -1,0 +1,287 @@
+{
+  "mode": "scan",
+  "environment": {
+    "java": "17.0.21.1",
+    "run_url": "https://github.com/sarzaminaryan-arch/S.A.1/actions/runs/51982202414",
+    "os": "Linux",
+    "arch": "amd64",
+    "runner": "51982202414"
+  },
+  "source_manifest": {
+    "sources_manifest_sha256": "3e843b87485e50ef4bd1ad4369e45c4586c2d79859f5ec7220dacb3967ba400d",
+    "sources": [
+      {
+        "path": "Splitted-By-Protocol/vless.txt",
+        "file": "source-0.txt",
+        "sha256": "ef792fcb92015fd66fb984b0b737afdf491d249f796a58f5e54dd952e39fee37",
+        "committed_at": "2026-12-26T14:26:20Z",
+        "bytes": 1280460,
+        "name": "barry-far / VLESS",
+        "commit": "0a5d48c524419ab1e1d91a28757ecbfb0d2cfc7c",
+        "blob_sha": "e291dae07a90f35f6f825b1fd0d0d3987e8d20ee",
+        "repository": "barry-far/V2ray-Config",
+        "branch": "main"
+      },
+      {
+        "path": "Splitted-By-Protocol/trojan.txt",
+        "file": "source-1.txt",
+        "sha256": "b5e3150caab1e2451bfa7f79d00adaa312e10f1f8a5ccb2c6d364025c0e231db",
+        "committed_at": "2026-12-26T07:26:01Z",
+        "bytes": 60543,
+        "name": "barry-far / Trojan",
+        "commit": "9ecbbc118b2022096ad7dd850de618363d361033",
+        "blob_sha": "9b6fdee97b38b8e1ad696e0dec4db4d22764b47b",
+        "repository": "barry-far/V2ray-Config",
+        "branch": "main"
+      },
+      {
+        "path": "All_Configs_Sub.txt",
+        "file": "source-2.txt",
+        "sha256": "38236f2dcb8760fffd1e9c00fdc4121296466ef0cede5db927a423baf5988198",
+        "committed_at": "2026-12-26T14:26:20Z",
+        "bytes": 1967267,
+        "name": "barry-far / All",
+        "commit": "0a5d48c524419ab1e1d91a28757ecbfb0d2cfc7c",
+        "blob_sha": "2933e43fced97068cae269922315ec3f12c6191e",
+        "repository": "barry-far/V2ray-Config",
+        "branch": "main"
+      },
+      {
+        "path": "subscriptions/v2ray/super-sub.txt",
+        "file": "source-3.txt",
+        "sha256": "94ff4b7020d7e0dedacf03d5d8eee9db229b5bbca1502750c7c2856ef0b7636a",
+        "committed_at": "2026-12-26T12:24:19Z",
+        "bytes": 73176,
+        "name": "MatinGhanbari / super-sub",
+        "commit": "a7dbbcfb95ab48b5dbb978d0f678ea1d847e3cc8",
+        "blob_sha": "3cc1ad19e51ddf41402523a3dce13e0dcb960317",
+        "repository": "MatinGhanbari/v2ray-configs",
+        "branch": "main"
+      },
+      {
+        "path": "sub/mix",
+        "file": "source-4.txt",
+        "sha256": "ee80358c4da52a0c31972aad7c87d1347a4d169ec2f066534fdc4269fd6a94e6",
+        "committed_at": "2026-12-26T15:29:21Z",
+        "bytes": 504767,
+        "name": "MhdiTaheri / V2rayCollector",
+        "commit": "df32397d82f1caf78ff6a5bf9e691b0cda4f7420",
+        "blob_sha": "709a5cb2858180e561f2ee4558ea3f14b0641e15",
+        "repository": "MhdiTaheri/V2rayCollector",
+        "branch": "main"
+      },
+      {
+        "path": "merged_base64",
+        "file": "source-5.txt",
+        "sha256": "6b37271a566359b6733088a97b903d85f77e3d61b836ece6f29d0b4724a124a9",
+        "committed_at": "2026-12-26T14:03:58Z",
+        "bytes": 773060,
+        "name": "10ium / V2Hub3",
+        "commit": "aa28b523111c50ddba409fa57433e86cec028421",
+        "blob_sha": "680ba94ced182066d24e3f4091f279621e5e2bb4",
+        "repository": "10ium/V2Hub3",
+        "branch": "main"
+      },
+      {
+        "path": "sub/sub_merge.txt",
+        "file": "source-6.txt",
+        "sha256": "059e7b690918f086760bd11d9ab4dc2c7857963d2f498b6a8d11d0eb7ed8443a",
+        "committed_at": "2026-12-26T06:09:31Z",
+        "bytes": 1176781,
+        "name": "mahdibland / V2RayAggregator",
+        "commit": "2ff9571cb8d8e7784b23af5d6febf419b4ff8316",
+        "blob_sha": "12e1a1bf37a525f3e9eb55ec86423ea84f28eaad",
+        "repository": "mahdibland/V2RayAggregator",
+        "branch": "master"
+      }
+    ],
+    "max_per_source": 2500,
+    "as_of": "2026-12-26T15:39:41Z"
+  },
+  "diagnostics": {
+    "deep_skipped": {"deep_cap": 210},
+    "deep_errors": {"config_load": 90},
+    "ss_method_kinds": {
+      "control_character": 2,
+      "unknown_ascii": 174,
+      "replacement_character": 258
+    },
+    "stages": {
+      "tcp": 100,
+      "fallbacks": 91,
+      "deep_test_skipped": 210,
+      "validation": 611,
+      "xray_measure": 90
+    },
+    "fields": {
+      "duration_ms": "9528",
+      "valid": "5974",
+      "bad": "801",
+      "scan_total": "6585",
+      "invalid": "611",
+      "failed": "100",
+      "good": "0",
+      "reachable": "300",
+      "unknown": "5784"
+    },
+    "validation": {
+      "port": 1,
+      "domain": 1,
+      "local_address": 3,
+      "reality": 119,
+      "ss_method": 434,
+      "transport": 20,
+      "uuid": 31,
+      "flow": 2
+    },
+    "tcp_errors": {
+      "dns": 15,
+      "other": 2,
+      "refused": 12,
+      "timeout": 71
+    }
+  },
+  "xray_version": "26.12.22",
+  "generated_at": "2026-12-26T17:25:27.600387834Z",
+  "health": {
+    "total": 6585,
+    "bad": 801,
+    "deep_attempted": 90,
+    "statuses": {
+      "TESTING": 67,
+      "DEAD": 190,
+      "INVALID": 611,
+      "UNTESTED": 5717
+    },
+    "deep_failed": 90,
+    "good": 0,
+    "unknown": 5784
+  },
+  "drive_baseline": {
+    "drive_log_sha256": "ba3fc5abea7f448306e38ac3bb64aa59af8d6e1c4eed05e28f80297fe0bb7c8f",
+    "drive_file_id": "1AmR6ZVLtxJE3KCadiisA16yEtDdogzJs",
+    "bad": 896,
+    "deep_skipped": 115,
+    "commit": "5cd453439b12",
+    "deep_attempted": 90,
+    "deep_failed": 90,
+    "tcp_reachable": 205,
+    "good": 0,
+    "duplicate_drive_file_id": "102wptoepja5G9KqCcBW_12iSp9k6zfw8",
+    "unknown": 5692,
+    "valid": 5977,
+    "duration_ms": 16721,
+    "total": 6588,
+    "tcp_failed": 195,
+    "generated_at": "2026-12-26T15:40:02.549Z",
+    "invalid": 611
+  },
+  "control": {
+    "success": false,
+    "delay_ms": -1,
+    "error_type": "ConfigLoadException"
+  },
+  "parse": {
+    "candidates": {
+      "transports": {
+        "tcp": 339,
+        "xhttp": 36,
+        "grpc": 25
+      },
+      "total": 400,
+      "security": {"reality": 400},
+      "protocols": {"VLESS": 400}
+    },
+    "total": 6585,
+    "source_stats": [
+      {
+        "rejected": 0,
+        "rejection_reasons": {},
+        "parsed": 2500,
+        "source": "barry-far / VLESS",
+        "skipped": 5
+      },
+      {
+        "rejected": 4,
+        "rejection_reasons": {"incomplete_link": 4},
+        "parsed": 233,
+        "source": "barry-far / Trojan",
+        "skipped": 5
+      },
+      {
+        "rejected": 53,
+        "rejection_reasons": {
+          "invalid_port": 1,
+          "incomplete_link": 4,
+          "unsupported_protocol": 40,
+          "IllegalArgumentException": 7,
+          "invalid_shadowsocks": 1
+        },
+        "parsed": 2500,
+        "source": "barry-far / All",
+        "skipped": 8
+      },
+      {
+        "rejected": 1,
+        "rejection_reasons": {"unsupported_protocol": 1},
+        "parsed": 199,
+        "source": "MatinGhanbari / super-sub",
+        "skipped": 5
+      },
+      {
+        "rejected": 768,
+        "rejection_reasons": {
+          "invalid_port": 140,
+          "IllegalArgumentException": 51,
+          "invalid_shadowsocks": 577
+        },
+        "parsed": 1055,
+        "source": "MhdiTaheri / V2rayCollector",
+        "skipped": 430
+      },
+      {
+        "rejected": 0,
+        "rejection_reasons": {},
+        "parsed": 2218,
+        "source": "10ium / V2Hub3",
+        "skipped": 1
+      },
+      {
+        "rejected": 134,
+        "rejection_reasons": {
+          "incomplete_link": 1,
+          "unsupported_protocol": 133
+        },
+        "parsed": 2500,
+        "source": "mahdibland / V2RayAggregator",
+        "skipped": 0
+      }
+    ],
+    "protocols": {
+      "SS": 1872,
+      "VLESS": 2553,
+      "VMESS": 1365,
+      "TROJAN": 795
+    },
+    "validation": {
+      "valid": 5974,
+      "reasons": {
+        "port": 1,
+        "domain": 1,
+        "local_address": 3,
+        "reality": 119,
+        "ss_method": 434,
+        "transport": 20,
+        "uuid": 31,
+        "flow": 2
+      },
+      "ss_method_kinds": {
+        "unknown_ascii": 174,
+        "control_character": 2,
+        "replacement_character": 258
+      },
+      "invalid": 611
+    },
+    "parsed_before_dedup": 11205
+  }
+}
