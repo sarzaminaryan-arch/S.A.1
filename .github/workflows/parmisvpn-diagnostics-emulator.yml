@@ -99,8 +99,9 @@ jobs:
             --package "system-images;android-35;google_apis;x86_64" --device pixel_6
           avdmanager list avd
           test -f "$ANDROID_AVD_HOME/pamis-diagnostics.ini"
-          accel=on
-          if [ ! -e /dev/kvm ]; then accel=off; fi
+          # Hosted runners can expose /dev/kvm without granting this user access.
+          # TCG software emulation is slower but works without KVM permissions.
+          accel=off
           nohup "$ANDROID_HOME/emulator/emulator" -avd pamis-diagnostics \
             -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect \
             -accel "$accel" -no-snapshot -wipe-data > /tmp/pamisvpn-emulator.log 2>&1 &
@@ -112,7 +113,7 @@ jobs:
             exit 1
           fi
           ready=0
-          for _ in $(seq 1 120); do
+          for _ in $(seq 1 180); do
             if ! kill -0 "$emulator_pid" 2>/dev/null; then
               echo "Emulator process exited before boot completed"
               tail -200 /tmp/pamisvpn-emulator.log
