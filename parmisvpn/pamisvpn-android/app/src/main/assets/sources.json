@@ -1,0 +1,55 @@
+{
+  "_comment": "منابع رایگان GitHub. هر منبع چند آدرس (mirror) دارد؛ اگر raw.githubusercontent.com فیلتر بود، اپ خودکار با jsDelivr امتحان می‌کند. فقط همین فایل را ویرایش کنید تا منبع اضافه/حذف شود. همه آدرس‌ها در تاریخ ساخت پروژه تست شده‌اند.",
+  "maxPerSource": 2500,
+  "sources": [
+    {
+      "name": "barry-far / VLESS",
+      "urls": [
+        "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Splitted-By-Protocol/vless.txt",
+        "https://cdn.jsdelivr.net/gh/barry-far/V2ray-Config@main/Splitted-By-Protocol/vless.txt"
+      ]
+    },
+    {
+      "name": "barry-far / Trojan",
+      "urls": [
+        "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Splitted-By-Protocol/trojan.txt",
+        "https://cdn.jsdelivr.net/gh/barry-far/V2ray-Config@main/Splitted-By-Protocol/trojan.txt"
+      ]
+    },
+    {
+      "name": "barry-far / All",
+      "urls": [
+        "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+        "https://cdn.jsdelivr.net/gh/barry-far/V2ray-Config@main/All_Configs_Sub.txt"
+      ]
+    },
+    {
+      "name": "MatinGhanbari / super-sub",
+      "urls": [
+        "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/super-sub.txt",
+        "https://cdn.jsdelivr.net/gh/MatinGhanbari/v2ray-configs@main/subscriptions/v2ray/super-sub.txt"
+      ]
+    },
+    {
+      "name": "MhdiTaheri / V2rayCollector",
+      "urls": [
+        "https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/mix",
+        "https://cdn.jsdelivr.net/gh/MhdiTaheri/V2rayCollector@main/sub/mix"
+      ]
+    },
+    {
+      "name": "10ium / V2Hub3",
+      "urls": [
+        "https://raw.githubusercontent.com/10ium/V2Hub3/main/merged_base64",
+        "https://cdn.jsdelivr.net/gh/10ium/V2Hub3@main/merged_base64"
+      ]
+    },
+    {
+      "name": "mahdibland / V2RayAggregator",
+      "urls": [
+        "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt",
+        "https://cdn.jsdelivr.net/gh/mahdibland/V2RayAggregator@master/sub/sub_merge.txt"
+      ]
+    }
+  ]
+}

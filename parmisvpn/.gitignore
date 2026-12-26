@@ -1,0 +1,16 @@
+# Local web build and dependencies
+node_modules/
+dist/
+*.log
+
+# Android build outputs and downloaded native/core artifacts
+pamisvpn-android/.gradle/
+pamisvpn-android/app/build/
+pamisvpn-android/app/libs/*.aar
+pamisvpn-android/app/src/main/assets/geoip.dat
+pamisvpn-android/app/src/main/assets/geosite.dat
+pamisvpn-android/app/src/main/assets/seed_configs.txt
+*.apk
+*.aab
+*.jks
+*.keystore
