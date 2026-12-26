@@ -100,9 +100,17 @@ jobs:
           avdmanager list avd
           test -f "$ANDROID_AVD_HOME/pamis-diagnostics.ini"
           # Hosted runners can expose /dev/kvm without granting this user access.
-          # TCG software emulation is slower but works without KVM permissions.
-          accel=off
-          export ANDROID_I_WANT_MY_TCG=yes
+          # Grant access on the disposable runner when possible; otherwise use TCG.
+          accel=on
+          if [ -e /dev/kvm ]; then
+            if [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; then
+              sudo chmod a+rw /dev/kvm || true
+            fi
+          fi
+          if [ ! -e /dev/kvm ] || [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; then
+            accel=off
+            export ANDROID_I_WANT_MY_TCG=yes
+          fi
           nohup "$ANDROID_HOME/emulator/emulator" -avd pamis-diagnostics \
             -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect \
             -accel "$accel" -no-snapshot -wipe-data > /tmp/pamisvpn-emulator.log 2>&1 &
