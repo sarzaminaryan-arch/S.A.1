@@ -180,16 +180,28 @@ jobs:
           from pathlib import Path
           path = Path("/tmp/pamisvpn-instrument.log")
           text = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
-          match = re.search(r"INSTRUMENTATION_RESULT: shortMsg=(\d+) tests?, (\d+) failures?", text)
-          summary = match.group(0) if match else "missing/invalid instrumentation result"
+          ok_match = re.search(r"\bOK \((\d+) tests?\)", text)
+          short_match = re.search(r"INSTRUMENTATION_RESULT: shortMsg=(\d+) tests?, (\d+) failures?", text)
+          failure_markers = "INSTRUMENTATION_FAILED" in text or "FAILURES!!!" in text
+          if ok_match:
+              summary = ok_match.group(0)
+              failed = (
+                  int(ok_match.group(1)) < 1
+                  or failure_markers
+                  or (short_match is not None and int(short_match.group(2)) != 0)
+              )
+          elif short_match:
+              summary = short_match.group(0)
+              failed = (
+                  failure_markers
+                  or int(short_match.group(1)) < 1
+                  or int(short_match.group(2)) != 0
+              )
+          else:
+              summary = "missing/invalid instrumentation result"
+              failed = True
           with path.open("a", encoding="utf-8") as log:
               log.write("\n" + summary + "\n")
-          failed = (
-              "INSTRUMENTATION_FAILED" in text
-              or match is None
-              or int(match.group(1)) < 1
-              or int(match.group(2)) != 0
-          )
           if failed:
               raise SystemExit(1)
           PY
