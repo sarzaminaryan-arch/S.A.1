@@ -9,6 +9,8 @@ from pathlib import Path
 import shutil
 import subprocess
 import tarfile
+import time
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from fetch_sources import github
@@ -24,8 +26,15 @@ AOSP_BLOB = "1f2a5a7ca9601821daba51beac3e2c655925b985"
 
 
 def download(url, target):
-    with urlopen(Request(url, headers={"User-Agent": "PamisVPN-live-health"}), timeout=90) as response:
-        target.write_bytes(response.read())
+    for attempt in range(4):
+        try:
+            with urlopen(Request(url, headers={"User-Agent": "PamisVPN-live-health"}), timeout=90) as response:
+                target.write_bytes(response.read())
+            return
+        except (HTTPError, URLError, TimeoutError):
+            if attempt == 3:
+                raise
+            time.sleep(2 ** attempt)
 
 
 def checked(path, algorithm, expected):

@@ -11,7 +11,7 @@ on:
       - ".github/workflows/parmisvpn-live-health.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: pamisvpn-live-health-${{ github.ref }}
@@ -33,7 +33,22 @@ jobs:
           node-version: "20"
 
       - name: Build unchanged Android scanner classes for the JVM
-        run: python3 parmisvpn/pamisvpn-android/tools/live-scan/build_harness.py --work "$RUNNER_TEMP/pamis-live"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python3 parmisvpn/pamisvpn-android/tools/live-scan/build_harness.py --work "$RUNNER_TEMP/pamis-live" 2>&1 | tee "$RUNNER_TEMP/pamis-live-build.log"
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            python3 - <<'PY'
+          import os
+          from pathlib import Path
+          text = Path(os.environ['RUNNER_TEMP'], 'pamis-live-build.log').read_text(errors='replace')[-2500:]
+          text = text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print('::error title=PamisVPN harness build::' + text)
+          PY
+          fi
+          exit "$status"
 
       - name: Offline parser and builder tests
         run: |
@@ -70,6 +85,19 @@ jobs:
           java -cp "$RUNNER_TEMP/pamis-live/classes:$RUNNER_TEMP/pamis-live/kotlin/lib/kotlin-stdlib.jar:$RUNNER_TEMP/pamis-live/kotlin/lib/kotlinx-coroutines-core-jvm.jar" \
             com.pamisvpn.live.LiveScanKt scan "$RUNNER_TEMP/pamis-live/sources" .tmp/pamis-live-output/result.json \
             "$RUNNER_TEMP/pamis-live/xray-bin/xray"
+
+      - name: Record sanitized result on the current arena branch (no merge)
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/arena/') && success()
+        run: |
+          mkdir -p docs/pamisvpn-live-health
+          cp .tmp/pamis-live-output/result.json docs/pamisvpn-live-health/2026-12-26.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/pamisvpn-live-health/2026-12-26.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record PamisVPN live health 2026-12-26 [skip ci]'
+            git push origin "HEAD:${GITHUB_REF#refs/heads/}"
+          fi
 
       - name: Summarize health separately from workflow status
         if: always()
