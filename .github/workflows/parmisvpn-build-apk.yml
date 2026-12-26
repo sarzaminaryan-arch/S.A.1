@@ -82,15 +82,14 @@ jobs:
       - name: Annotate Gradle failure
         if: always() && steps.gradle.outcome == 'failure'
         run: |
-          {
-            echo "Gradle log: $(wc -l < /tmp/pamisvpn-gradle.log) lines, $(wc -c < /tmp/pamisvpn-gradle.log) bytes"
-            head -n 50 /tmp/pamisvpn-gradle.log
-            grep -n -i -E -C 2 '(^e: |error:|exception|failed|failure|could not|unresolved|compilation|what went wrong|execution failed|unknown)' /tmp/pamisvpn-gradle.log | head -n 160 || true
-            tail -n 50 /tmp/pamisvpn-gradle.log
-          } | while IFS= read -r line; do
-            line=$(printf '%s' "$line" | sed 's/%/%25/g')
-            echo "::error::$line"
-          done
+          python3 - <<'PY'
+          from pathlib import Path
+          text = Path("/tmp/pamisvpn-gradle.log").read_text(encoding="utf-8", errors="replace")
+          chunks = [text[i:i + 1800] for i in range(0, len(text), 1800)] or ["<empty log>"]
+          for index, chunk in enumerate(chunks[:12], 1):
+              escaped = chunk.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              print(f"::error title=\"Gradle log {index}/{len(chunks)}\"::{escaped}")
+          PY
 
       - uses: actions/upload-artifact@v4
         with:
