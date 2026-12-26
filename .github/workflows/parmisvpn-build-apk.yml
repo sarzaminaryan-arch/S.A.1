@@ -5,7 +5,7 @@ name: Build PamisVPN APK
 on:
   pull_request:
     paths:
-      - "parmisvpn/pamisvpn-android/**"
+      - "parmisvpn/**"
       - ".github/workflows/parmisvpn-build-apk.yml"
   push:
     branches: [main, master]
