@@ -72,6 +72,8 @@ jobs:
           unzip -q -j "$RUNNER_TEMP/pamis-live/Xray-linux-64.zip" xray -d "$RUNNER_TEMP/pamis-live/xray-bin"
           chmod +x "$RUNNER_TEMP/pamis-live/xray-bin/xray"
           "$RUNNER_TEMP/pamis-live/xray-bin/xray" version
+          java -cp "$RUNNER_TEMP/pamis-live/classes:$RUNNER_TEMP/pamis-live/kotlin/lib/kotlin-stdlib.jar:$RUNNER_TEMP/pamis-live/kotlin/lib/kotlinx-coroutines-core-jvm.jar" \
+            com.pamisvpn.live.LiveScanKt core-selftest "$RUNNER_TEMP/pamis-live/xray-bin/xray"
 
       - name: Parse and validate the pinned data (no network probes)
         run: |
@@ -115,6 +117,8 @@ jobs:
               h = x['health']; c = x['control']
               lines.append(f"Health: good={h['good']}, bad={h['bad']}, unknown={h['unknown']}, total={h['total']}, deep={h['deep_attempted']}")
               lines.append(f"Freedom control: success={c['success']}, delay_ms={c['delay_ms']}")
+              if not c['success']:
+                  lines.append('Control failed: proxy health is not evidence that all configurations are dead.')
               notice = {'health': h, 'control': c, 'parse': {'total': x['parse']['total'], 'valid': x['parse']['validation']['valid'], 'invalid': x['parse']['validation']['invalid']}, 'diagnostics': x['diagnostics']}
               print('::notice title=PamisVPN live health::' + json.dumps(notice, separators=(',', ':'), ensure_ascii=False))
           else:

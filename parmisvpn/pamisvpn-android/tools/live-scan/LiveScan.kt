@@ -1,5 +1,6 @@
 package com.pamisvpn.live
 
+import com.pamisvpn.app.core.ConfigLoadException
 import com.pamisvpn.app.core.CoreManager
 import com.pamisvpn.app.core.XrayConfigBuilder
 import com.pamisvpn.app.diagnostics.DiagnosticLog
@@ -13,7 +14,9 @@ import com.pamisvpn.app.parser.Validator
 import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
 import org.json.JSONObject
+import com.sun.net.httpserver.HttpServer
 import java.io.File
+import java.net.InetSocketAddress
 import java.time.Instant
 import java.util.Base64
 
@@ -115,6 +118,21 @@ private fun selfTest() {
     println("offline harness self-test passed")
 }
 
+private fun coreSelfTest() {
+    val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
+    server.createContext("/") { exchange ->
+        exchange.sendResponseHeaders(204, -1)
+        exchange.close()
+    }
+    server.start()
+    try {
+        val url = "http://127.0.0.1:${server.address.port}/generate_204"
+        val result = CoreManager.measureDetailed(XrayConfigBuilder.freedomProbeConfig(), url)
+        check(result.delay >= 0) { "Xray freedom control failed: ${errorType(result.error)}" }
+        println("official Xray loopback HTTP control passed")
+    } finally { server.stop(0) }
+}
+
 private fun baseline(): JSONObject = obj(mapOf(
     "drive_file_id" to "1AmR6ZVLtxJE3KCadiisA16yEtDdogzJs",
     "duplicate_drive_file_id" to "102wptoepja5G9KqCcBW_12iSp9k6zfw8",
@@ -128,6 +146,10 @@ private fun baseline(): JSONObject = obj(mapOf(
 
 fun main(args: Array<String>) {
     if (args.firstOrNull() == "selftest") { selfTest(); return }
+    if (args.firstOrNull() == "core-selftest") {
+        if (args.size >= 2) System.setProperty("pamis.xray", args[1])
+        coreSelfTest(); return
+    }
     require(args.size >= 3) { "usage: LiveScanKt parse|scan <sources-directory> <output-json> [xray-binary]" }
     val mode = args[0]
     val directory = File(args[1])
@@ -151,6 +173,9 @@ fun main(args: Array<String>) {
     val version = CoreManager.version()
     require(version != "unavailable") { "Xray binary unavailable" }
     val control = CoreManager.measureDetailed(XrayConfigBuilder.freedomProbeConfig())
+    if (control.error is ConfigLoadException) {
+        throw IllegalStateException("Xray control configuration was rejected; refusing to report proxy health", control.error)
+    }
     val result = runBlocking {
         HealthChecker(true, {}, { println(it) }, {}).run(profiles)
     }

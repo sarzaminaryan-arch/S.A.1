@@ -58,14 +58,15 @@ object CoreManager {
         return CoreMeasureResult(-1, last ?: ProbeIOException())
     }
 
-    private fun privateTemp(prefix: String): java.nio.file.Path = try {
-        Files.createTempFile(prefix, ".tmp", PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------")))
-    } catch (_: UnsupportedOperationException) { Files.createTempFile(prefix, ".tmp") }
+    private fun privateTemp(prefix: String, suffix: String): java.nio.file.Path = try {
+        Files.createTempFile(prefix, suffix, PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------")))
+    } catch (_: UnsupportedOperationException) { Files.createTempFile(prefix, suffix) }
 
     private fun probeUrl(configJson: String, url: String): CoreMeasureResult {
         val deadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(TIMEOUT_MS)
-        val config = privateTemp("pamis-xray-config-")
-        val log = privateTemp("pamis-xray-log-")
+        // Xray's default auto format uses the filename extension; .tmp is rejected before loading JSON.
+        val config = privateTemp("pamis-xray-config-", ".json")
+        val log = privateTemp("pamis-xray-log-", ".log")
         var process: Process? = null
         try {
             val port = ServerSocket(0, 1, InetAddress.getByName("127.0.0.1")).use { it.localPort }
@@ -81,7 +82,7 @@ object CoreManager {
             while (System.nanoTime() < readyDeadline) {
                 if (!process.isAlive) {
                     val text = try { Files.readString(log).lowercase() } catch (_: Exception) { "" }
-                    return CoreMeasureResult(-1, if (text.contains("config") || text.contains("invalid")) ConfigLoadException() else CoreStartException())
+                    return CoreMeasureResult(-1, if (process.exitValue() == 23 || text.contains("failed to get format") || text.contains("failed to parse") || text.contains("invalid config")) ConfigLoadException() else CoreStartException())
                 }
                 try { Socket().use { it.connect(InetSocketAddress("127.0.0.1", port), 100) }; ready = true; break }
                 catch (_: IOException) { Thread.sleep(35) }
