@@ -72,7 +72,20 @@ jobs:
           wc -l app/src/main/assets/seed_configs.txt || true
 
       - name: Build release APK
-        run: gradle :app:assembleRelease --stacktrace --no-daemon
+        id: gradle
+        run: |
+          set -o pipefail
+          gradle :app:assembleRelease --stacktrace --no-daemon 2>&1 | tee /tmp/pamisvpn-gradle.log
+
+      # Actions log archives are not always readable from API clients. Keep a
+      # compact annotation trail so compiler failures remain diagnosable.
+      - name: Annotate Gradle failure
+        if: steps.gradle.outcome == 'failure'
+        run: |
+          tail -n 140 /tmp/pamisvpn-gradle.log | while IFS= read -r line; do
+            line=$(printf '%s' "$line" | sed 's/%/%25/g')
+            echo "::error::$line"
+          done
 
       - uses: actions/upload-artifact@v4
         with:
