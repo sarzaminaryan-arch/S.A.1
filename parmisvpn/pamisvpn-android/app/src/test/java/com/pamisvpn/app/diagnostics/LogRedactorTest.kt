@@ -1,5 +1,6 @@
 package com.pamisvpn.app.diagnostics
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -53,14 +54,17 @@ class LogRedactorTest {
     }
 
     @Test
+    fun `utf8 budget never splits a code point`() {
+        val clean = LogRedactor.boundedUtf8("خ".repeat(1_000), 100)
+        assertTrue(clean.toByteArray(Charsets.UTF_8).size <= 100)
+        assertFalse(clean.contains('\uFFFD'))
+    }
+
+    @Test
     fun `null and ordinary diagnostics remain readable`() {
         assertEquals("", LogRedactor.sanitize(null))
         val clean = LogRedactor.sanitize("scan finished; good=2; bad=1")
         assertTrue(clean.contains("scan finished"))
         assertTrue(clean.contains("good=2"))
-    }
-
-    private fun assertEquals(expected: String, actual: String) {
-        org.junit.Assert.assertEquals(expected, actual)
     }
 }

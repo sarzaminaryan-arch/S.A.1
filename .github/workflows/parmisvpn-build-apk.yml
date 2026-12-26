@@ -74,9 +74,22 @@ jobs:
           wc -l app/src/main/assets/seed_configs.txt || true
 
       - name: Run diagnostic redaction unit tests
+        id: unit
         run: |
           set -o pipefail
           gradle :app:testDebugUnitTest --no-daemon --console=plain 2>&1 | tee /tmp/pamisvpn-unit-tests.log
+
+      - name: Annotate unit test failure
+        if: always() && steps.unit.outcome == 'failure'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          text = Path("/tmp/pamisvpn-unit-tests.log").read_text(encoding="utf-8", errors="replace")
+          chunks = [text[i:i + 1800] for i in range(0, len(text), 1800)] or ["<empty log>"]
+          for index, chunk in enumerate(chunks[:12], 1):
+              escaped = chunk.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              print(f"::error title=\"Unit test log {index}/{len(chunks)}\"::{escaped}")
+          PY
 
       - name: Build release APK
         id: gradle

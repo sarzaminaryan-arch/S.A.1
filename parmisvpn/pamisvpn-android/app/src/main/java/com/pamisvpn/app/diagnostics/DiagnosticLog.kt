@@ -260,7 +260,7 @@ object DiagnosticLog {
             bytes += nextBytes
         }
         val truncated = selected.size < rendered.size
-        return boundedUtf8(header + selected.joinToString("") + if (truncated) suffix else "")
+        return LogRedactor.boundedUtf8(header + selected.joinToString("") + if (truncated) suffix else "", MAX_BYTES)
     }
 
     /** Write the exact report shown to the user to the app-private export file. */
@@ -394,14 +394,6 @@ object DiagnosticLog {
             file.writeText(text, Charsets.UTF_8)
             temporary.delete()
         }
-    }
-
-    private fun boundedUtf8(text: String): String {
-        val bytes = text.toByteArray(Charsets.UTF_8)
-        if (bytes.size <= MAX_BYTES) return text
-        val suffix = "\n[truncated]"
-        val keep = (MAX_BYTES - suffix.toByteArray(Charsets.UTF_8).size).coerceAtLeast(0)
-        return String(bytes, 0, keep, Charsets.UTF_8) + suffix
     }
 
     private fun digest(value: String): String = MessageDigest.getInstance("SHA-256")

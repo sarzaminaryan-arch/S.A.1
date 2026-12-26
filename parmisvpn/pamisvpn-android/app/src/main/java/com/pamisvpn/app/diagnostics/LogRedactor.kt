@@ -2,6 +2,9 @@ package com.pamisvpn.app.diagnostics
 
 import java.io.PrintWriter
 import java.io.StringWriter
+import java.nio.ByteBuffer
+import java.nio.charset.CharacterCodingException
+import java.nio.charset.CodingErrorAction
 
 /**
  * Central, fail-closed redaction for every value that can enter the diagnostic report.
@@ -67,6 +70,29 @@ object LogRedactor {
         .trim()
         .take(500)
         .ifEmpty { "unknown" }
+
+    /** Truncate without splitting a UTF-8 code point, and always include the suffix in the budget. */
+    fun boundedUtf8(value: String, maxBytes: Int): String {
+        val bytes = value.toByteArray(Charsets.UTF_8)
+        if (bytes.size <= maxBytes) return value
+        val suffix = "\n[truncated]"
+        val suffixBytes = suffix.toByteArray(Charsets.UTF_8).size
+        val target = (maxBytes - suffixBytes).coerceAtLeast(0)
+        val decoder = Charsets.UTF_8.newDecoder()
+            .onMalformedInput(CodingErrorAction.REPORT)
+            .onUnmappableCharacter(CodingErrorAction.REPORT)
+        var end = target
+        while (end > 0) {
+            try {
+                decoder.reset()
+                decoder.decode(ByteBuffer.wrap(bytes, 0, end))
+                return String(bytes, 0, end, Charsets.UTF_8) + suffix
+            } catch (_: CharacterCodingException) {
+                end--
+            }
+        }
+        return suffix
+    }
 
     /**
      * Keep the complete Throwable chain/stack trace, but never hand the raw text to storage.

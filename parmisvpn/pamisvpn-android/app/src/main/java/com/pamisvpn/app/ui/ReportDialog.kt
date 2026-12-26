@@ -1,6 +1,11 @@
 package com.pamisvpn.app.ui
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,6 +28,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 import com.pamisvpn.app.diagnostics.DiagnosticLog
 import com.pamisvpn.app.diagnostics.LogRedactor
 import com.pamisvpn.app.diagnostics.ReportFiles
@@ -38,6 +44,37 @@ fun ReportDialog(
     val clipboard = LocalClipboardManager.current
     val safeReport = remember(report) { LogRedactor.sanitize(report) }
     var actionMessage by remember { mutableStateOf("") }
+
+    fun performDownload() {
+        try {
+            ReportFiles.download(context, safeReport)
+            actionMessage = "در Downloads ذخیره شد"
+            DiagnosticLog.event("report", "report downloaded")
+        } catch (e: Throwable) {
+            DiagnosticLog.failure("report_download", error = e)
+            actionMessage = "دانلود ناموفق بود"
+            Toast.makeText(context, "دانلود ناموفق بود", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    // Legacy permission is requested only after the user explicitly taps Download.
+    val storagePermission = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (granted) performDownload()
+        else actionMessage = "برای ذخیره در Downloads اجازه ذخیره‌سازی لازم است"
+    }
+
+    fun downloadReport() {
+        if (Build.VERSION.SDK_INT <= 28 &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            storagePermission.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+        } else {
+            performDownload()
+        }
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -74,17 +111,7 @@ fun ReportDialog(
                     actionMessage = "در کلیپ‌بورد کپی شد"
                     DiagnosticLog.event("report", "report copied")
                 }) { Text("کپی") }
-                TextButton(onClick = {
-                    try {
-                        ReportFiles.download(context, safeReport)
-                        actionMessage = "در Downloads ذخیره شد"
-                        DiagnosticLog.event("report", "report downloaded")
-                    } catch (e: Throwable) {
-                        DiagnosticLog.failure("report_download", error = e)
-                        actionMessage = "دانلود ناموفق بود"
-                        Toast.makeText(context, "دانلود ناموفق بود", Toast.LENGTH_SHORT).show()
-                    }
-                }) { Text("دانلود") }
+                TextButton(onClick = { downloadReport() }) { Text("دانلود") }
                 TextButton(onClick = {
                     try {
                         ReportFiles.share(context, safeReport)

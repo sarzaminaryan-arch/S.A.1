@@ -17,14 +17,8 @@ import java.io.IOException
 object ReportFiles {
     const val FILE_NAME = "pamisvpn-log.txt"
 
-    private fun safeText(text: String): String {
-        val clean = LogRedactor.sanitize(text)
-        val bytes = clean.toByteArray(Charsets.UTF_8)
-        if (bytes.size <= DiagnosticLog.MAX_BYTES) return clean
-        val suffix = "\n[truncated]"
-        val keep = (DiagnosticLog.MAX_BYTES - suffix.toByteArray(Charsets.UTF_8).size).coerceAtLeast(0)
-        return String(bytes, 0, keep, Charsets.UTF_8) + suffix
-    }
+    private fun safeText(text: String): String =
+        LogRedactor.boundedUtf8(LogRedactor.sanitize(text), DiagnosticLog.MAX_BYTES)
 
     /** Save to the public Downloads collection (MediaStore on Android 10+). */
     fun download(context: Context, text: String) {

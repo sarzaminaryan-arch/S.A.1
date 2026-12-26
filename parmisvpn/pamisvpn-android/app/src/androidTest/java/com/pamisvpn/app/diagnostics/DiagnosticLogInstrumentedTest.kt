@@ -74,7 +74,7 @@ class DiagnosticLogInstrumentedTest {
         DiagnosticLog.clear()
         assertFalse(DiagnosticLog.reportText().contains("temporary entry"))
 
-        val batch = LinkParser.parseManyDetailed("not-a-link ://\n# comment\n", "test")
+        val batch = LinkParser.parseManyDetailed("not-a-link ://\n# comment", "test")
         assertEquals(0, batch.profiles.size)
         assertEquals(1, batch.rejectedCount)
         assertEquals(1, batch.skipped)

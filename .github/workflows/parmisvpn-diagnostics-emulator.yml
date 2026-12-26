@@ -58,10 +58,23 @@ jobs:
             https://github.com/Chocolate4U/Iran-v2ray-rules/releases/latest/download/geosite.dat
 
       - name: Build debug and instrumentation APKs
+        id: emulator_build
         run: |
           set -o pipefail
           gradle :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon --console=plain \
             2>&1 | tee /tmp/pamisvpn-emulator-build.log
+
+      - name: Annotate emulator build failure
+        if: always() && steps.emulator_build.outcome == 'failure'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          text = Path("/tmp/pamisvpn-emulator-build.log").read_text(encoding="utf-8", errors="replace")
+          chunks = [text[i:i + 1800] for i in range(0, len(text), 1800)] or ["<empty log>"]
+          for index, chunk in enumerate(chunks[:12], 1):
+              escaped = chunk.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              print(f"::error title=\"Emulator build log {index}/{len(chunks)}\"::{escaped}")
+          PY
 
       - name: Create and start x86_64 emulator
         run: |
