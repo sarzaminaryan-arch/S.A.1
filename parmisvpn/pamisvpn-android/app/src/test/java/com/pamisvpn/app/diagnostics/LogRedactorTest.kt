@@ -54,10 +54,19 @@ class LogRedactorTest {
     }
 
     @Test
+    fun `redacts bare credential tokens in exception messages`() {
+        val clean = LogRedactor.exceptionText(IllegalStateException("failed: $dummyPassword"))
+        assertFalse(clean.contains(dummyPassword))
+        assertTrue(clean.contains("IllegalStateException"))
+    }
+
+    @Test
     fun `utf8 budget never splits a code point`() {
         val clean = LogRedactor.boundedUtf8("خ".repeat(1_000), 100)
         assertTrue(clean.toByteArray(Charsets.UTF_8).size <= 100)
         assertFalse(clean.contains('\uFFFD'))
+        assertTrue(LogRedactor.boundedUtf8("خ", 1).toByteArray(Charsets.UTF_8).size <= 1)
+        assertEquals("", LogRedactor.boundedUtf8("خ", 0))
     }
 
     @Test

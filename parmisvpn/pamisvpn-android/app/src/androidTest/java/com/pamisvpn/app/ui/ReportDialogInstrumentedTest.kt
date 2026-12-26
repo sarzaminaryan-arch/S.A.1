@@ -1,7 +1,6 @@
 package com.pamisvpn.app.ui
 
 import android.content.ClipboardManager
-import android.content.ContentUris
 import android.content.Context
 import android.net.Uri
 import android.provider.MediaStore
@@ -66,18 +65,18 @@ class ReportDialogInstrumentedTest {
         composeRule.onNodeWithText("دانلود").performClick()
 
         val projection = arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DISPLAY_NAME)
+        val downloads = MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
         context.contentResolver.query(
-            MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY),
+            downloads,
             projection,
             "${MediaStore.MediaColumns.DISPLAY_NAME} = ?",
             arrayOf(ReportFiles.FILE_NAME),
             null,
         )?.use { cursor ->
             while (cursor.moveToNext()) {
-                downloaded = ContentUris.withAppId(
-                    MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY),
-                    cursor.getLong(0),
-                )
+                downloaded = downloads.buildUpon()
+                    .appendPath(cursor.getLong(0).toString())
+                    .build()
             }
         }
         assertTrue("pamisvpn-log.txt was not created in Downloads", downloaded != null)

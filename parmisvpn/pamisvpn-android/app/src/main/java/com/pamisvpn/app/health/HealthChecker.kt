@@ -76,7 +76,10 @@ class HealthChecker(
     suspend fun run(input: List<Profile>): List<Profile> = coroutineScope {
         val startedAt = System.currentTimeMillis()
         DiagnosticLog.scanStarted(input.size)
+        // Keep every input profile in the diagnostic snapshot, including candidates that
+        // were not selected for TCP/deep testing. This makes scan counts cover the whole scan.
         val result = LinkedHashMap<String, Profile>()
+        input.forEach { result[it.id] = it }
         fun put(p: Profile) { synchronized(result) { result[p.id] = p }; onUpdate(p) }
 
         // ---- مرحله ۰

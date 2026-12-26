@@ -33,6 +33,14 @@ object LogRedactor {
             "host|hostname|url|uri|subscription|link)\\b[\"']?)(\\s*[:=]\\s*)" +
             "(\"[^\"]*\"|'[^']*'|[^\\s,;}]+)"
     )
+    // A credential can appear without an assignment (for example in an exception message).
+    // Redact the whole suspicious token as a fail-closed fallback; ordinary diagnostics do
+    // not need to retain words such as "password" or "token" verbatim.
+    private val credentialToken = Regex(
+        "(?i)(?<![A-Za-z0-9_])[A-Za-z0-9_+/_-]*" +
+            "(?:password|passwd|secret|token|credential|private[_-]?key|public[_-]?key|api[_-]?key|access[_-]?key)" +
+            "[A-Za-z0-9_+/_-]*(?:\\s*[:=]\\s*[^\\s,;}]+)?"
+    )
     private val domain = Regex(
         "(?<![A-Za-z0-9_.-])(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.)+" +
             "[A-Za-z]{2,63}(?::[0-9]{1,5})?"
@@ -56,6 +64,7 @@ object LogRedactor {
         text = text.replace(assignment) { match ->
             match.groupValues[1] + match.groupValues[2] + REDACTED
         }
+        text = text.replace(credentialToken, REDACTED)
         text = text.replace(domain, REDACTED)
         text = text.replace(localhost, REDACTED)
         text = text.replace(longToken, REDACTED)
@@ -73,11 +82,14 @@ object LogRedactor {
 
     /** Truncate without splitting a UTF-8 code point, and always include the suffix in the budget. */
     fun boundedUtf8(value: String, maxBytes: Int): String {
+        if (maxBytes <= 0) return ""
         val bytes = value.toByteArray(Charsets.UTF_8)
         if (bytes.size <= maxBytes) return value
         val suffix = "\n[truncated]"
         val suffixBytes = suffix.toByteArray(Charsets.UTF_8).size
-        val target = (maxBytes - suffixBytes).coerceAtLeast(0)
+        // The suffix is ASCII; this also keeps tiny-budget callers within their byte cap.
+        if (maxBytes <= suffixBytes) return suffix.take(maxBytes)
+        val target = maxBytes - suffixBytes
         val decoder = Charsets.UTF_8.newDecoder()
             .onMalformedInput(CodingErrorAction.REPORT)
             .onUnmappableCharacter(CodingErrorAction.REPORT)
