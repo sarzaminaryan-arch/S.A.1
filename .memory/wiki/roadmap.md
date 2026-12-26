@@ -1,3 +1,8 @@
+## ۲۰۲۶-۱۲-۲۶ | **ریلیز 2.55.7 — اصلاحات سئوی SERP موبایل**
+
+- پس از تحلیل ۸ اسکرین‌شات SERP موبایل (`سئو سایت`) و تأیید کامل مالک: `inc/toc.php` (`data-nosnippet`)، `inc/schema.php` (`WebSite.alternateName`، پشتیبان `ImageObject` کارت OG، `thumbnailUrl` موجودیت‌ها، `dateModified` استان، گرهٔ `WebPage` با `primaryImageOfPage`)، `inc/seo.php` (نرمال‌سازی دامنهٔ خام، `sa_seo_province_title()` با «کجاست؟»، `og:image:type`، حذف سراسری `sa_noindex=1` از همهٔ زیرنقشه‌ها)، و تست‌های `test-toc.php` + `test-seo-serp-fixes-v2557.php`.
+- دلتاهای تحویلی در درایو: `2.55.6→2.55.7` (`1UB-_Ic38Lb7Oe4TODgZPVC-aT-X-i8cZ`، `d07b3132…`) و مستقیم `2.55.5→2.55.7` (`1tIrL7L4a9qduWRxPgDoDlbb6K0HBnnyX`، `9138c42a…`) + ZIP کامل (`1PrpoYEKZcnuiCyvti_hiqIR-aLjWcSQA`). گام بعدی: نصب دستی مالک ← پاک‌سازی کش ← Request Indexing در GSC.
+
 ## ۲۰۲۶-۱۲-۲۴ (شب) | **زنده 2.54.1 است — دلتای درست 2.54.1→2.55.1 ساخته و تحویل شد**
 
 - **شواهد زنده (اسکرین‌شات مالک ۲۰:۱۹):** صفحهٔ sa-gp-delta «نسخهٔ بارگذاری‌شده: 2.54.1» نشان می‌دهد — مالک 2.54.1 را نصب کرده؛ حافظهٔ قبلی که «زنده 2.53.0» می‌گفت کهنه است. هشدار قرمز صفحهٔ دلتا یعنی «هش با فایل نمی‌خواند یا فایل از ۴ مگابایت بزرگ‌تر است».

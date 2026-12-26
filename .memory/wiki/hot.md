@@ -1,3 +1,9 @@
+## ۲۰۲۶-۱۲-۲۶ | **ریلیز 2.55.7: اصلاحات سئوی SERP موبایل (تامبنیل، نام سایت، TOC، عنوان استان‌ها، سایت‌مپ)**
+
+- به فرمان مالک ۲۶ دسامبر پس از بررسی ۸ اسکرین‌شات SERP موبایل: `data-nosnippet` روی TOC (`inc/toc.php`)؛ `alternateName` در `WebSite` + نرمال‌سازی دامنهٔ خام در `sa_brand_filter_blogname()`؛ پشتیبان `sa_schema_image()` روی کارت ۱۲۰۰×۶۳۰ + `thumbnailUrl` موجودیت + `dateModified` استان + گرهٔ `WebPage` با `primaryImageOfPage`؛ `sa_seo_province_title()` با الگوی «کجاست؟» (≤۷۲ نویسه، `|`، برند)؛ `og:image:type` برای WebP/JPEG/PNG؛ `sa_seo_sitemap_exclude_noindex()` برای حذف سراسری `sa_noindex=1` از تمام زیرنقشه‌های XML.
+- تست تازه: `tests/test-seo-serp-fixes-v2557.php` + گارد `data-nosnippet` در `tests/test-toc.php` (اجرای PHP روی CI؛ روی سندباکس `build.py` + `baseline 2.55.7.json` + V01/V02 سبز).
+- درایو (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`): دلتا `2.55.6→2.55.7` (`1UB-_Ic38Lb7Oe4TODgZPVC-aT-X-i8cZ`, SHA `d07b3132…`)؛ دلتای مستقیم `2.55.5→2.55.7` (`1tIrL7L4a9qduWRxPgDoDlbb6K0HBnnyX`, SHA `9138c42a…`)؛ ZIP کامل (`1PrpoYEKZcnuiCyvti_hiqIR-aLjWcSQA`, SHA `88f9d5e7…`).
+
 ## ۲۰۲۶-۱۲-۲۵ | **دو اکسپورت Enhancements سرچ کنسول هر دو سبز (Breadcrumbs + Subscribed Content)**
 
 - Breadcrumbs: Invalid همیشه صفر، Valid ‏۱←۱۲۷ (۸ اکتبر تا ۲۳ دسامبر) — BreadcrumbList یکدست قالب.
