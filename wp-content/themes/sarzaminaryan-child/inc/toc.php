@@ -374,7 +374,7 @@ function sa_toc_markup( $items, $county_accordion = false ) {
 	 */
 	// The `<nav>` keeps the plain `sa-toc` class (guard: a hand-written list is detected and
 	// counted with class="sa-toc") and the county flavour only adds its modifier.
-	$out  = '<nav class="sa-toc' . ( $county_accordion ? ' sa-toc--county' : '' ) . '" id="sa-toc" aria-labelledby="sa-toc-title">';
+	$out  = '<nav class="sa-toc' . ( $county_accordion ? ' sa-toc--county' : '' ) . '" id="sa-toc" aria-labelledby="sa-toc-title" data-nosnippet>';
 	$out .= '<details class="sa-county-accordion">';
 	$out .= '<summary class="sa-county-accordion__summary sa-toc__summary">';
 	$out .= '<h2 class="sa-county-accordion__title sa-toc__title" id="sa-toc-title">' . esc_html( sa_toc_title() ) . '</h2>';

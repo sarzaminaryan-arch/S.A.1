@@ -70,12 +70,13 @@ function sa_schema_organization() {
 function sa_schema_website() {
 	$brand = function_exists( 'sa_brand_name' ) ? sa_brand_name() : get_bloginfo( 'name' );
 	$node = array(
-		'@type'      => 'WebSite',
-		'@id'        => home_url( '/#website' ),
-		'url'        => home_url( '/' ),
-		'name'       => $brand,
-		'inLanguage' => 'fa-IR',
-		'publisher'  => array( '@id' => home_url( '/#organization' ) ),
+		'@type'         => 'WebSite',
+		'@id'           => home_url( '/#website' ),
+		'url'           => home_url( '/' ),
+		'name'          => $brand,
+		'alternateName' => array( 'Sarzamin Aryan', 'sarzaminaryan.ir' ),
+		'inLanguage'    => 'fa-IR',
+		'publisher'     => array( '@id' => home_url( '/#organization' ) ),
 	);
 	if ( is_front_page() ) {
 		$node['potentialAction'] = array(
@@ -97,16 +98,23 @@ function sa_schema_website() {
  * @return array|null
  */
 function sa_schema_image( $post_id ) {
-	if ( ! has_post_thumbnail( $post_id ) ) {
-		return null;
-	}
-	$sa_thumb_id = (int) get_post_thumbnail_id( $post_id );
+	$sa_thumb_id = has_post_thumbnail( $post_id ) ? (int) get_post_thumbnail_id( $post_id ) : 0;
 	// v2.15.0: تصویرِ بی‌فایل در داده ساخت‌یافته اعلام نمی‌شود.
-	if ( $sa_thumb_id && function_exists( 'sa_media_attachment_missing' ) && sa_media_attachment_missing( $sa_thumb_id ) ) {
-		return null;
-	}
-	$img = wp_get_attachment_image_src( $sa_thumb_id, function_exists( 'sa_cover_image_size' ) ? sa_cover_image_size( $post_id ) : 'sa-hero' );
+	$sa_thumb_ok = $sa_thumb_id && ( ! function_exists( 'sa_media_attachment_missing' ) || ! sa_media_attachment_missing( $sa_thumb_id ) );
+	$img         = $sa_thumb_ok ? wp_get_attachment_image_src( $sa_thumb_id, function_exists( 'sa_cover_image_size' ) ? sa_cover_image_size( $post_id ) : 'sa-hero' ) : false;
 	if ( ! $img ) {
+		// v2.55.7: اگر تصویر شاخص واقعی موجود نبود، کارت یکتای ۱۲۰۰×۶۳۰ را به‌عنوان ImageObject اعلام کن.
+		if ( function_exists( 'sa_og_card_url' ) ) {
+			$sa_card = (string) sa_og_card_url( $post_id );
+			if ( '' !== $sa_card ) {
+				return array(
+					'@type'  => 'ImageObject',
+					'url'    => $sa_card,
+					'width'  => 1200,
+					'height' => 630,
+				);
+			}
+		}
 		return null;
 	}
 	$cover = array(
@@ -186,7 +194,8 @@ function sa_schema_entity( $post ) {
 	);
 	$img = sa_schema_image( $id );
 	if ( $img ) {
-		$node['image'] = $img;
+		$node['image']        = $img;
+		$node['thumbnailUrl'] = isset( $img['url'] ) ? $img['url'] : $img[0]['url'];
 	}
 	$geo = sa_schema_geo( $id );
 	if ( $geo ) {
@@ -197,8 +206,9 @@ function sa_schema_entity( $post ) {
 
 	switch ( $type ) {
 		case 'province':
-			$node['@type']          = array( 'AdministrativeArea', 'TouristDestination' );
+			$node['@type']            = array( 'AdministrativeArea', 'TouristDestination' );
 			$node['containedInPlace'] = array( '@type' => 'Country', 'name' => 'ایران', 'sameAs' => 'https://www.wikidata.org/wiki/Q794' );
+			$node['dateModified']     = get_the_modified_date( 'c', $id );
 			$cities = array_slice( sa_get_children( $id, 'city' ), 0, 20 );
 			if ( $cities ) {
 				$node['containsPlace'] = array_map( function ( $c ) { return sa_schema_ref( $c, 'AdministrativeArea' ); }, $cities );
@@ -523,7 +533,31 @@ function sa_schema_output() {
 	if ( is_singular() ) {
 		$post = get_queried_object();
 		if ( sa_is_entity( $post ) ) {
-			$graph[] = sa_schema_entity( $post );
+			$entity_node = sa_schema_entity( $post );
+			if ( ! $plugin ) {
+				// v2.55.7: گرهٔ WebPage پیونددار با primaryImageOfPage و thumbnailUrl برای سیگنال صریح تامبنیل در گوگل.
+				$page_title   = function_exists( 'sa_seo_title' ) ? wp_strip_all_tags( (string) sa_seo_title() ) : '';
+				$webpage_node = array(
+					'@type'         => 'WebPage',
+					'@id'           => get_permalink( $post ) . '#webpage',
+					'url'           => get_permalink( $post ),
+					'name'          => '' !== $page_title ? $page_title : get_the_title( $post ),
+					'description'   => isset( $entity_node['description'] ) ? $entity_node['description'] : '',
+					'inLanguage'    => 'fa-IR',
+					'isPartOf'      => array( '@id' => home_url( '/#website' ) ),
+					'about'         => array( '@id' => $entity_node['@id'] ),
+					'mainEntity'    => array( '@id' => $entity_node['@id'] ),
+					'datePublished' => get_the_date( 'c', $post ),
+					'dateModified'  => isset( $entity_node['dateModified'] ) ? $entity_node['dateModified'] : get_the_modified_date( 'c', $post ),
+				);
+				if ( isset( $entity_node['image'] ) ) {
+					$primary_img                        = isset( $entity_node['image']['@type'] ) ? $entity_node['image'] : $entity_node['image'][0];
+					$webpage_node['primaryImageOfPage'] = $primary_img;
+					$webpage_node['thumbnailUrl']       = $primary_img['url'];
+				}
+				$graph[] = $webpage_node;
+			}
+			$graph[] = $entity_node;
 			// Phase 7 §2: FAQPage exactly matches rendered FAQ (filtered via sa_get_valid_faq), even with plugin
 			$faq_node = sa_schema_faq( $post->ID );
 			if ( $faq_node ) {

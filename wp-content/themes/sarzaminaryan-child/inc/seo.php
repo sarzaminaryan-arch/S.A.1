@@ -169,8 +169,8 @@ function sa_brand_filter_blogname( $value ) {
 	if ( is_string( $value ) && '' !== trim( $value ) ) {
 		// Normalize both old and new variants to canonical.
 		$norm = trim( $value );
-		// If value contains old brand with "ها", replace.
-		if ( false !== mb_strpos( $norm, 'سرزمین آریایی' ) ) {
+		// If value contains old brand with "ها" or raw domain name, replace.
+		if ( false !== mb_strpos( $norm, 'سرزمین آریایی' ) || preg_match( '~^(?:www\.)?sarzaminaryan\.ir$~i', $norm ) ) {
 			return sa_brand_name();
 		}
 	}
@@ -231,6 +231,36 @@ function sa_seo_city_title( $county_name, $province_name, $site = '' ) {
 }
 
 /**
+ * v2.55.7 — Build CTR-optimized province <title> matching «کجاست؟» intent
+ * (e.g. «هرمزگان کجاست»، «بوشهر کجاست») while keeping ≤ 72 chars and preserving
+ * the `|` separator and brand name.
+ *
+ * @param string $province_name Province display name without leading «استان».
+ * @param string $site          Brand name (defaults to sa_brand_name()).
+ * @return string
+ */
+function sa_seo_province_title( $province_name, $site = '' ) {
+	$province_name = trim( (string) preg_replace( '~^استان[\s\x{200C}]+~u', '', trim( (string) $province_name ) ) );
+	$site          = '' !== trim( (string) $site ) ? trim( (string) $site ) : sa_brand_name();
+
+	if ( '' === $province_name ) {
+		return $site;
+	}
+
+	$full = sprintf( 'استان %s کجاست؟ نقشه، شهرستان‌ها و جاهای دیدنی | %s', $province_name, $site );
+	if ( mb_strlen( $full, 'UTF-8' ) <= 72 ) {
+		return $full;
+	}
+
+	$medium = sprintf( 'استان %s کجاست؟ نقشه، شهرها و دیدنی‌ها | %s', $province_name, $site );
+	if ( mb_strlen( $medium, 'UTF-8' ) <= 72 ) {
+		return $medium;
+	}
+
+	return sprintf( 'استان %s کجاست؟ نقشه و دیدنی‌ها | %s', $province_name, $site );
+}
+
+/**
  * Compute the SEO title for the current view.
  *
  * @return string
@@ -284,6 +314,15 @@ function sa_seo_title() {
 		$custom = get_post_meta( $id, 'sa_seo_title', true );
 		if ( $custom ) {
 			return sa_seo_dedupe_brand_title( (string) $custom, $site );
+		}
+		// v2.55.7: عنوان پیش‌فرض استان‌ها هم‌تراز با نیت «کجاست؟»، با | و حفظ برند.
+		if ( $post && 'province' === $post->post_type ) {
+			$province_name = function_exists( 'sa_province_name_for_post' ) ? sa_province_name_for_post( $post, false ) : get_the_title( $post );
+			$province_name = trim( (string) $province_name );
+			if ( '' === $province_name ) {
+				$province_name = get_the_title( $post );
+			}
+			return sa_seo_province_title( $province_name, $site );
 		}
 		$name = sa_seo_strip_trailing_brand( (string) get_the_title( $post ), $site );
 		if ( sa_is_entity( $post ) ) {
@@ -911,6 +950,18 @@ function sa_seo_head() {
 		}
 		if ( $og_card ) {
 			echo '<meta property="og:image:type" content="image/jpeg">' . "\n";
+		} else {
+			$og_path = (string) wp_parse_url( (string) $og_image, PHP_URL_PATH );
+			$og_ext  = strtolower( (string) pathinfo( $og_path, PATHINFO_EXTENSION ) );
+			$og_mime = array(
+				'webp' => 'image/webp',
+				'jpg'  => 'image/jpeg',
+				'jpeg' => 'image/jpeg',
+				'png'  => 'image/png',
+			);
+			if ( isset( $og_mime[ $og_ext ] ) ) {
+				echo '<meta property="og:image:type" content="' . esc_attr( $og_mime[ $og_ext ] ) . '">' . "\n";
+			}
 		}
 		echo '<meta property="og:image:alt" content="' . esc_attr( wp_strip_all_tags( $og_title ) ) . '">' . "\n";
 		echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
@@ -1186,6 +1237,42 @@ function sa_seo_sitemap_exclude_utility_pages( $args, $post_type ) {
 	return $args;
 }
 add_filter( 'wp_sitemaps_posts_query_args', 'sa_seo_sitemap_exclude_utility_pages', 12, 2 );
+
+/**
+ * v2.55.7: exclude any published post/entity carrying manual `sa_noindex=1`
+ * from ALL XML sitemaps (not just `page`), closing the DEBT-03 sitemap/noindex gap.
+ *
+ * @param array  $args      Query args.
+ * @param string $post_type Post type.
+ * @return array
+ */
+function sa_seo_sitemap_exclude_noindex( $args, $post_type ) {
+	$post_type = (string) $post_type;
+	if ( '' === $post_type || 'page' === $post_type ) {
+		return $args;
+	}
+	if ( ! function_exists( 'get_posts' ) ) {
+		return $args;
+	}
+	$exclude = get_posts(
+		array(
+			'post_type'      => $post_type,
+			'post_status'    => 'publish',
+			'posts_per_page' => 500,
+			'fields'         => 'ids',
+			'meta_key'       => 'sa_noindex',
+			'meta_value'     => '1',
+			'no_found_rows'  => true,
+		)
+	);
+	$exclude = array_values( array_unique( array_filter( array_map( 'intval', (array) $exclude ) ) ) );
+	if ( $exclude ) {
+		$existing             = isset( $args['post__not_in'] ) ? array_map( 'intval', (array) $args['post__not_in'] ) : array();
+		$args['post__not_in'] = array_values( array_unique( array_merge( $existing, $exclude ) ) );
+	}
+	return $args;
+}
+add_filter( 'wp_sitemaps_posts_query_args', 'sa_seo_sitemap_exclude_noindex', 18, 2 );
 
 /**
  * v2.40.0: exclude uncategorized, unused legacy categories and duplicate attraction_type terms from taxonomy sitemaps.

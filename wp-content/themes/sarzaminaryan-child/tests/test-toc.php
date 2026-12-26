@@ -149,6 +149,7 @@ $GLOBALS['t']['post_type'] = 'post';
 sa_toc_reset();
 $out = sa_toc_filter( $article );
 sa_t_assert( 0 === strpos( $out, '<nav class="sa-toc"' ), 'the list is the first thing in the body' );
+sa_t_assert( false !== strpos( $out, ' data-nosnippet>' ), 'the table of contents carries data-nosnippet so it never leaks into SERP snippets (v2.55.7)' );
 sa_t_assert( false !== strpos( $out, '>فهرست مطالب</h2>' ), 'the box is titled «فهرست مطالب»' );
 sa_t_assert( false !== strpos( $out, '>۴ سرفصل<' ), 'the count line uses Persian digits' );
 sa_t_assert( false !== strpos( $out, 'href="#sa-sec-شناسنامه-سریع"' ), 'a Persian, readable anchor is generated' );

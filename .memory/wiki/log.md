@@ -1,3 +1,9 @@
+## ۲۰۲۶-۱۲-۲۶ | **ریلیز 2.55.7 — اصلاحات سئوی SERP موبایل و ساخت دلتاها**
+
+- اصلاحات قالب فرزند (`inc/toc.php`، `inc/schema.php`، `inc/seo.php`) + به‌روزرسانی نسخه به `2.55.7` (`style.css`، `functions.php`، `CHANGELOG.md`، `tools/gp-release/build.py`، `tools/gp-release/theme.patch`، `tools/gp-release/baselines/2.55.7.json`) + گاردهای `tests/test-toc.php` و `tests/test-seo-serp-fixes-v2557.php`.
+- بررسی استاتیک `tools/gp-release/test_v01_and_build.py` سبز (`php` CLI روی سندباکس موجود نبود؛ آزمون‌های PHP در CI اجرا می‌شوند).
+- آپلود درایو (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`): دلتا `2.55.6→2.55.7` (`1UB-_Ic38Lb7Oe4TODgZPVC-aT-X-i8cZ`، ۲۵۵٬۵۸۰ بایت، SHA-256 `d07b3132968154f4bb3b827de3b9982fa50c5fc51ff347f9388f0649a3352950`)، دلتای مستقیم `2.55.5→2.55.7` (`1tIrL7L4a9qduWRxPgDoDlbb6K0HBnnyX`، ۳۸۲٬۷۰۳ بایت، SHA-256 `9138c42aed6dadb6f995a4df8571388d411a0afbcfc943875e9191aed09f1ea0`)، ZIP کامل (`1PrpoYEKZcnuiCyvti_hiqIR-aLjWcSQA`، ۲۸٬۸۴۴٬۰۲۲ بایت، SHA-256 `88f9d5e70f0831a34e5a8e18ebb0b530bcc305ba3a1cedbf97d073696e590e4a`).
+
 ## ۲۰۲۶-۱۲-۲۵ | **فهرست نهایی ورزش: راستی‌آزمایی کامل تمام شد — ۱۲۳ باشگاه، شیت‌های نهایی در درایو**
 
 - **راستی‌آزمایی نهایی:** ترکیب لیگ برتر ۰۶–۱۴۰۵ (۱۸ تیم) و آزادگان ۰۶–۱۴۰۵ (۱۶ تیم) با جدول‌های رسمی/ویکی‌پدیا تطبیق داده شد — مطابقت کامل. مس شهربابک: صعود به‌عنوان نایب‌قهرمان آزادگان (ادعای قبلی «شکست نساجی در فینال» غلط بود) — کیومانfootball.csv و ردیف id 30 فایل یکپارچه اصلاح شد. مس رفسنجان: سقوط با حکم پلی‌آف (عدم حضور مقابل صنعت نفت آبادان، ۳۱ تیر ۱۴۰۵، ماده ۶۲) به ردیفش افزوده شد.
