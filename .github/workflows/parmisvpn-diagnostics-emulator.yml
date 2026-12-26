@@ -77,21 +77,26 @@ jobs:
           PY
 
       - name: Create and start x86_64 emulator
+        id: emulator_boot
         run: |
-          echo no | avdmanager create avd --name pamis-diagnostics \
+          exec > >(tee /tmp/pamisvpn-emulator-step.log) 2>&1
+          set -x
+          echo no | avdmanager create avd --name pamis-diagnostics --force \
             --package "system-images;android-35;google_apis;x86_64" --device pixel_6
+          accel=on
+          if [ ! -e /dev/kvm ]; then accel=off; fi
           nohup "$ANDROID_HOME/emulator/emulator" -avd pamis-diagnostics \
             -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect \
-            -accel on -no-snapshot -wipe-data > /tmp/pamisvpn-emulator.log 2>&1 &
+            -accel "$accel" -no-snapshot -wipe-data > /tmp/pamisvpn-emulator.log 2>&1 &
           emulator_pid=$!
-          echo "Emulator PID: $emulator_pid"
-          if ! timeout 45 adb wait-for-device; then
+          echo "Emulator PID: $emulator_pid; acceleration: $accel"
+          if ! timeout 60 adb wait-for-device; then
             echo "adb did not connect to the emulator"
             tail -200 /tmp/pamisvpn-emulator.log
             exit 1
           fi
           ready=0
-          for _ in $(seq 1 90); do
+          for _ in $(seq 1 120); do
             if ! kill -0 "$emulator_pid" 2>/dev/null; then
               echo "Emulator process exited before boot completed"
               tail -200 /tmp/pamisvpn-emulator.log
@@ -110,6 +115,22 @@ jobs:
             exit 1
           fi
           adb shell input keyevent WP
+
+      - name: Annotate emulator boot failure
+        if: always() && steps.emulator_boot.outcome == 'failure'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          chunks = []
+          for name in ("/tmp/pamisvpn-emulator-step.log", "/tmp/pamisvpn-emulator.log"):
+              path = Path(name)
+              text = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else "<missing>"
+              chunks.append(name + "\n" + text[-7000:])
+          text = "\n".join(chunks)
+          for index, chunk in enumerate([text[i:i + 1800] for i in range(0, len(text), 1800)][:4], 1):
+              escaped = chunk.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              print(f"::error title=\"Emulator boot log {index}\"::{escaped}")
+          PY
 
       - name: Install app and tests
         run: |
