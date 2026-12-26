@@ -83,17 +83,30 @@ jobs:
           nohup "$ANDROID_HOME/emulator/emulator" -avd pamis-diagnostics \
             -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect \
             -accel on -no-snapshot -wipe-data > /tmp/pamisvpn-emulator.log 2>&1 &
-          adb wait-for-device
+          emulator_pid=$!
+          echo "Emulator PID: $emulator_pid"
+          if ! timeout 45 adb wait-for-device; then
+            echo "adb did not connect to the emulator"
+            tail -200 /tmp/pamisvpn-emulator.log
+            exit 1
+          fi
           ready=0
           for _ in $(seq 1 90); do
-            if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then
+            if ! kill -0 "$emulator_pid" 2>/dev/null; then
+              echo "Emulator process exited before boot completed"
+              tail -200 /tmp/pamisvpn-emulator.log
+              exit 1
+            fi
+            if [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" = "1" ]; then
               ready=1
               break
             fi
             sleep 2
           done
           if [ "$ready" != "1" ]; then
-            tail -100 /tmp/pamisvpn-emulator.log
+            echo "Emulator did not finish booting"
+            tail -200 /tmp/pamisvpn-emulator.log
+            adb logcat -d -t 200 || true
             exit 1
           fi
           adb shell input keyevent WP
