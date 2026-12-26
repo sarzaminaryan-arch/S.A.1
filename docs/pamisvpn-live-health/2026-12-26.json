@@ -2,10 +2,10 @@
   "mode": "scan",
   "environment": {
     "java": "17.0.21.1",
-    "run_url": "https://github.com/sarzaminaryan-arch/S.A.1/actions/runs/51982202414",
+    "run_url": "https://github.com/sarzaminaryan-arch/S.A.1/actions/runs/51982923106",
     "os": "Linux",
     "arch": "amd64",
-    "runner": "51982202414"
+    "runner": "51982923106"
   },
   "source_manifest": {
     "sources_manifest_sha256": "3e843b87485e50ef4bd1ad4369e45c4586c2d79859f5ec7220dacb3967ba400d",
@@ -99,30 +99,33 @@
     "as_of": "2026-12-26T15:39:41Z"
   },
   "diagnostics": {
-    "deep_skipped": {"deep_cap": 210},
-    "deep_errors": {"config_load": 90},
+    "deep_skipped": {"deep_cap": 211},
+    "deep_errors": {
+      "io": 31,
+      "tls": 35
+    },
     "ss_method_kinds": {
       "control_character": 2,
       "unknown_ascii": 174,
       "replacement_character": 258
     },
     "stages": {
-      "tcp": 100,
-      "fallbacks": 91,
-      "deep_test_skipped": 210,
+      "tcp": 99,
+      "fallbacks": 66,
+      "deep_test_skipped": 211,
       "validation": 611,
-      "xray_measure": 90
+      "xray_measure": 66
     },
     "fields": {
-      "duration_ms": "9528",
+      "duration_ms": "83713",
       "valid": "5974",
-      "bad": "801",
+      "bad": "776",
       "scan_total": "6585",
       "invalid": "611",
-      "failed": "100",
-      "good": "0",
-      "reachable": "300",
-      "unknown": "5784"
+      "failed": "99",
+      "good": "24",
+      "reachable": "301",
+      "unknown": "5785"
     },
     "validation": {
       "port": 1,
@@ -138,24 +141,26 @@
       "dns": 15,
       "other": 2,
       "refused": 12,
-      "timeout": 71
+      "timeout": 70
     }
   },
   "xray_version": "26.12.22",
-  "generated_at": "2026-12-26T17:25:27.600387834Z",
+  "generated_at": "2026-12-26T17:31:37.940729122Z",
   "health": {
     "total": 6585,
-    "bad": 801,
+    "bad": 776,
     "deep_attempted": 90,
     "statuses": {
-      "TESTING": 67,
-      "DEAD": 190,
+      "TESTING": 66,
+      "SLOW": 1,
+      "DEAD": 165,
       "INVALID": 611,
-      "UNTESTED": 5717
+      "OK": 23,
+      "UNTESTED": 5719
     },
-    "deep_failed": 90,
-    "good": 0,
-    "unknown": 5784
+    "deep_failed": 66,
+    "good": 24,
+    "unknown": 5785
   },
   "drive_baseline": {
     "drive_log_sha256": "ba3fc5abea7f448306e38ac3bb64aa59af8d6e1c4eed05e28f80297fe0bb7c8f",
@@ -177,9 +182,8 @@
     "invalid": 611
   },
   "control": {
-    "success": false,
-    "delay_ms": -1,
-    "error_type": "ConfigLoadException"
+    "success": true,
+    "delay_ms": 58
   },
   "parse": {
     "candidates": {
