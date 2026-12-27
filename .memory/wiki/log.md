@@ -4,7 +4,8 @@
 - ارتقای موتور به `tools/infographics/render_versus_v3.mjs` (با `Cinzel-Black 900` استخراج‌شده از `@fontsource/cinzel` woff2)، `versus_v3_data.py` و `versus-v3-batch3-data.json`؛ ثبت حسابرسی دومنبعی `content-catalog/external-verified/versus-batch3-sources.json`.
 - ۳ اصلاح نهایی روی `render_versus_v3.mjs`: (۱) جایگزینی برش‌های مثلثی با منحنی‌های شعله‌ای/سوخته ارگانیک، (۲) بازکردن خط پایین قاب داخلی بالای شعله‌ها، (۳) بالابردن `۴px` برچسب `تساوی`.
 - رندر کامل ۲۴ WebP بدون هیچ خطای بودجه (`15.4–64.5 KB`) + بازبینی دیداری ۵ PNG (`VS-07`/`08`/`09` featured، `VS-07` shorts، `VS-09` stats) + ساخت `preview.html` و ZIP (`1,006,936 B`, SHA-256 `ab089183fa8bfe57631cb4ab29fd450f82b9e15c25361625cbd8a164c8fc8e8d`).
-- Drive `VS-Batch-3-GoT-Banners-VS07-VS09` (`1cwOtkdy7XxQfh9cWLxt4V3Rkn5rHQswM`): ZIP `1oK0dvlv9ao9utosn5XPM4S9ggHeUbxEh` + PNGهای `01..05` (`06` منتظر رفع rate-limit ۱۵ثانیه‌ای Merge).
+- **Drive `1cwOtkdy7XxQfh9cWLxt4V3Rkn5rHQswM`:** آپلود `06-VS-09-stats-hamadan-ardabil-1200x675.png` (`1IlalHQFg3Idq4QUzoY_vVzP2mIkvWhvW`) + نسخهٔ همگن `VS-08` با ۷ شاخص ثابت (`04-VS-08-stats-bushehr-hormozgan-FIXED7-1200x675.png` = `1YSQsEQU5sserpHe6P1CATaTVurvx5-KA` و `sarzaminaryan-infographics-versus-batch-3-fixed7.zip` = `1VrDpjuJ-RTMhChGrV-l5ZxKz_4JwID6Q`).
+- قفل دائمی ۷ شاخص ثابت به دستور مالک («این هفت مورد رو دیگه ثابت نگه دار»): میراث جهانی، آزادراه/بزرگراه، سواد، پزشک، کتابخانه ثابت، تنوع ورزشی، HDI.
 
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **سری دوئل استانی v2 (`VS-04`..`VS-06` — ۲۴ WebP، ۲ تصویر × ۴ سایز/دوئل) → تحویل و آپلود درایو**
 

@@ -58,28 +58,20 @@ def main():
     def row(key, icon, label, av, astr, bv, bstr):
         return {"key": key, "icon": icon, "label": label, "a": av, "aStr": astr, "b": bv, "bStr": bstr}
 
-    def build(vid, sa, sb, pa_theme, pb_theme, glow_a, glow_b, use_antiquity=False):
+    FIXED_7_KEYS = ["heritage", "roads", "education", "health", "library", "sports", "hdi"]
+
+    def build(vid, sa, sb, pa_theme, pb_theme, glow_a, glow_b):
         pa, pb = provs[sa], provs[sb]
-        if use_antiquity:
-            metrics = [
-                row("antiquity", "landmark", "قدمت تاریخی (امتیاز)", r_dec(ant[sa]["value"], 1), f"{r_dec(ant[sa]['value'], 1):.1f}", r_dec(ant[sb]["value"], 1), f"{r_dec(ant[sb]['value'], 1):.1f}"),
-                row("heritage",  "star",     "میراث و آثار جهانی", int(wh[sa]["value"]), f"{int(wh[sa]['value'])}", int(wh[sb]["value"]), f"{int(wh[sb]['value'])}"),
-                row("roads",     "road",     "آزادراه و بزرگراه (کیلومتر)", roads_km[sa], f"{roads_km[sa]:,}", roads_km[sb], f"{roads_km[sb]:,}"),
-                row("education", "grad",     "نرخ سواد (درصد)", r_dec(pa["literacy_10_49_1400"], 1), f"{r_dec(pa['literacy_10_49_1400'], 1):.1f}", r_dec(pb["literacy_10_49_1400"], 1), f"{r_dec(pb['literacy_10_49_1400'], 1):.1f}"),
-                row("health",    "heart",    "پزشک (در ۱۰ هزار نفر)", r_dec(pa["doctors_per_10k_1405"], 1), f"{r_dec(pa['doctors_per_10k_1405'], 1):.1f}", r_dec(pb["doctors_per_10k_1405"], 1), f"{r_dec(pb['doctors_per_10k_1405'], 1):.1f}"),
-                row("library",   "book",     "کتابخانه عمومی (ثابت)", libs_fixed[sa], f"{libs_fixed[sa]}", libs_fixed[sb], f"{libs_fixed[sb]}"),
-                row("sports",    "trophy",   "تنوع رشته‌های ورزشی", cs_cnt[sa], f"{cs_cnt[sa]}", cs_cnt[sb], f"{cs_cnt[sb]}"),
-            ]
-        else:
-            metrics = [
-                row("heritage",  "star",     "میراث و آثار جهانی", int(wh[sa]["value"]), f"{int(wh[sa]['value'])}", int(wh[sb]["value"]), f"{int(wh[sb]['value'])}"),
-                row("roads",     "road",     "آزادراه و بزرگراه (کیلومتر)", roads_km[sa], f"{roads_km[sa]:,}", roads_km[sb], f"{roads_km[sb]:,}"),
-                row("education", "grad",     "نرخ سواد (درصد)", r_dec(pa["literacy_10_49_1400"], 1), f"{r_dec(pa['literacy_10_49_1400'], 1):.1f}", r_dec(pb["literacy_10_49_1400"], 1), f"{r_dec(pb['literacy_10_49_1400'], 1):.1f}"),
-                row("health",    "heart",    "پزشک (در ۱۰ هزار نفر)", r_dec(pa["doctors_per_10k_1405"], 1), f"{r_dec(pa['doctors_per_10k_1405'], 1):.1f}", r_dec(pb["doctors_per_10k_1405"], 1), f"{r_dec(pb['doctors_per_10k_1405'], 1):.1f}"),
-                row("library",   "book",     "کتابخانه عمومی (ثابت)", libs_fixed[sa], f"{libs_fixed[sa]}", libs_fixed[sb], f"{libs_fixed[sb]}"),
-                row("sports",    "trophy",   "تنوع رشته‌های ورزشی", cs_cnt[sa], f"{cs_cnt[sa]}", cs_cnt[sb], f"{cs_cnt[sb]}"),
-                row("hdi",       "chart",    "شاخص توسعه انسانی", r_dec(pa["hdi_2023"], 3), f"{r_dec(pa['hdi_2023'], 3):.3f}", r_dec(pb["hdi_2023"], 3), f"{r_dec(pb['hdi_2023'], 3):.3f}"),
-            ]
+        metrics = [
+            row("heritage",  "star",   "میراث و آثار جهانی", int(wh[sa]["value"]), f"{int(wh[sa]['value'])}", int(wh[sb]["value"]), f"{int(wh[sb]['value'])}"),
+            row("roads",     "road",   "آزادراه و بزرگراه (کیلومتر)", roads_km[sa], f"{roads_km[sa]:,}", roads_km[sb], f"{roads_km[sb]:,}"),
+            row("education", "grad",   "نرخ سواد (درصد)", r_dec(pa["literacy_10_49_1400"], 1), f"{r_dec(pa['literacy_10_49_1400'], 1):.1f}", r_dec(pb["literacy_10_49_1400"], 1), f"{r_dec(pb['literacy_10_49_1400'], 1):.1f}"),
+            row("health",    "heart",  "پزشک (در ۱۰ هزار نفر)", r_dec(pa["doctors_per_10k_1405"], 1), f"{r_dec(pa['doctors_per_10k_1405'], 1):.1f}", r_dec(pb["doctors_per_10k_1405"], 1), f"{r_dec(pb['doctors_per_10k_1405'], 1):.1f}"),
+            row("library",   "book",   "کتابخانه عمومی (ثابت)", libs_fixed[sa], f"{libs_fixed[sa]}", libs_fixed[sb], f"{libs_fixed[sb]}"),
+            row("sports",    "trophy", "تنوع رشته‌های ورزشی", cs_cnt[sa], f"{cs_cnt[sa]}", cs_cnt[sb], f"{cs_cnt[sb]}"),
+            row("hdi",       "chart",  "شاخص توسعه انسانی", r_dec(pa["hdi_2023"], 3), f"{r_dec(pa['hdi_2023'], 3):.3f}", r_dec(pb["hdi_2023"], 3), f"{r_dec(pb['hdi_2023'], 3):.3f}"),
+        ]
+        assert [m["key"] for m in metrics] == FIXED_7_KEYS, "Fixed 7-metric contract violated!"
         return {
             "id": vid,
             "badge": "دوئل استانی سرزمین آریان",
@@ -98,7 +90,6 @@ def main():
             {"en": "MAZANDARAN", "house": "tyrell",    "b1": "#1f8a4c", "b2": "#0d4b26", "ink": "#fff8e7", "accent": "#e9d44d", "sigil": "damavand", "textShadow": True},
             {"en": "KHUZESTAN",  "house": "martell",   "b1": "#f08500", "b2": "#b84300", "ink": "#180a02", "accent": "#9b1c1c", "sigil": "ziggurat", "textShadow": False},
             glow_a="#22c55e", glow_b="#f97316",
-            use_antiquity=False,
         ),
         # VS-08: Baratheon Royal Gold vs Arryn Deep Cobalt Blue
         build(
@@ -106,7 +97,6 @@ def main():
             {"en": "BUSHEHR",    "house": "baratheon", "b1": "#f4c400", "b2": "#b58300", "ink": "#0c0a05", "accent": "#111827", "sigil": "dhow",     "textShadow": False},
             {"en": "HORMOZGAN",  "house": "arryn",     "b1": "#1668c7", "b2": "#0a3470", "ink": "#f8fafc", "accent": "#ffffff", "sigil": "hormoz",   "textShadow": True},
             glow_a="#eab308", glow_b="#3b82f6",
-            use_antiquity=True,
         ),
         # VS-09: Lannister Deep Crimson vs Stark Frost-White
         build(
@@ -114,7 +104,6 @@ def main():
             {"en": "HAMADAN",    "house": "lannister", "b1": "#b3191f", "b2": "#5d090e", "ink": "#fff8e1", "accent": "#f6c945", "sigil": "avicenna", "textShadow": True},
             {"en": "ARDABIL",    "house": "stark",     "b1": "#f8fafc", "b2": "#cbd5e1", "ink": "#0f172a", "accent": "#1e293b", "sigil": "sabalan",  "textShadow": False},
             glow_a="#ef4444", glow_b="#e2e8f0",
-            use_antiquity=False,
         ),
     ]
 
