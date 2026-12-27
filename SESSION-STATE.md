@@ -1,15 +1,17 @@
-## ۲۰۲۶-۱۲-۲۷ (ادامه) | **پروژه اینفوگرافیک اول (`DEBT-22`): ۱۵/۱۰۰ مقاله (۶۰/۴۰۰ تصویر WebP) آماده و تاییدشده روی درایو ✓**
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **پروژه اینفوگرافیک اول (`DEBT-22`): ۳۰/۱۰۰ مقاله (۱۲۰/۴۰۰ تصویر WebP) آماده روی درایو ✓**
 
 - **گردش‌کار مصوب مالک:** پیش از نگارش متن هیچ مقاله‌ای، ابتدا همه ۴ سایز اینفوگرافیک برای هر ۱۰۰ مقاله (`featured 1200×675`، `instagram 1080×1350`، `shorts 1080×1920`، `serp_thumb 600×450`) تولید، در برابر دیتابیس زنده (`Gate 1`) و املا/RTL/نیم‌فاصلهٔ فارسی (`Gate 2`) تایید و پس از تایید چشمی مالک به نگارش مقالات با استاندارد واحد (`docs/ranking-articles/WRITING-AND-FILTER-STANDARD.md`) وارد می‌شویم.
-- **موتور بومی فارسی:** `Sharp 0.35.6` (`Pango 1.58` + `HarfBuzz 15.2` + `FriBidi 1.0` + `librsvg 2.63`) + فونت‌های رسمی `Vazirmatn` و `Yekan` + لوگوی رسمی `logo-light-480.webp` / `logo-dark-600.webp` + `sarzaminaryan.ir` روی همه ۴ سایز + نام شهر/استان‌های Bold + کنتراست WCAG ≥ 4.5:1.
+- **موتور بومی و قابل استفادهٔ مجدد فارسی:** `tools/infographics/render_batch.mjs` (`Sharp 0.35.6` / Pango + HarfBuzz + FriBidi + librsvg 2.63) + `tools/infographics/qa_and_pack.py` — با رفع قطعی دو باگ `librsvg 2.63`: (۱) تفکیک حروف از ارقام فارسی در `hasArabic()`، (۲) جداسازی علامت `−` به دو گره `<text>` مجزا برای اعداد منفی (`−۶٫۲°C`، `−۲۳m`).
 - **بچ‌های تحویل‌شده (پوشه درایو `1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`):**
   1. **پایلوت بچ ۱ (`5` مقاله × `4` سایز = `20` WebP):** `RNK-001`، `RNK-004`، `RNK-021`، `RNK-033`، `RNK-051` — حجم `12.8–60.8 KB`، WCAG `7.13–17.85:1`، **QA ۱۰۰٪ PASS**.
      - Drive ID: `1cyAP4-EKONky8pkQ3Ek848fLZTwjZZFM` (`769,603 B`) — SHA-256: `2fa298662be77a64b20ff22b6d2eb7cd0513c6bf1fced03c64631a48de6245f6`
   2. **بچ ۲ (`10` مقاله × `4` سایز = `40` WebP):** `RNK-002`، `RNK-003`، `RNK-006`، `RNK-007`، `RNK-008`، `RNK-052`، `RNK-053`، `RNK-054`، `RNK-061`، `RNK-071` — حجم `12.1–55.5 KB`، WCAG `6.18–17.14:1`، **QA ۱۰۰٪ PASS**.
      - Drive ID: `1Ntys_6dFLqirBQDvYIYfXtzcQDhtar5F` (`1,414,147 B`) — SHA-256: `9341f637232b73793b0daeee0a0e51ac5f55f2a45d160c8494a481580511833b`
-- **یادداشت‌های شفاف‌سازی روش‌شناسی برای نگارش مقاله:** `RNK-051` (NASA POWER centroid: ایلام `19.1°C` بالاتر از سیستان و بلوچستان `18.2°C`؛ البرز `7.3°C`)؛ `RNK-033` (میانگین ساده ۳۱ استان `7.6%` vs نرخ رسمی کشوری `7.8%`).
-- **فایل‌های مخزن:** `docs/ranking-articles/WRITING-AND-FILTER-STANDARD.md`، `tools/infographics/{pilot_data.py,pilot-data.json,render_pilot.mjs,qa_check.py,batch2_data.py,batch2-data.json,render_batch2.mjs,qa_batch2.py}`. *(خروجی‌های ZIP/WebP در `.gitignore`: `/deliverables/`.)*
-- **پیشرفت کل:** **۱۵ از ۱۰۰ مقاله (۶۰ از ۴۰۰ تصویر WebP) تکمیل شد** · **گام بعدی:** تولید **بچ ۳** (`15` مقاله جدید = `60` WebP → مجموع `30/100`).
+  3. **بچ ۳ (`15` مقاله × `4` سایز = `60` WebP):** `RNK-012`، `RNK-013`، `RNK-014`، `RNK-038`، `RNK-039`، `RNK-045`، `RNK-055`، `RNK-056`، `RNK-057`، `RNK-062`، `RNK-063`، `RNK-066`، `RNK-069`، `RNK-072`، `RNK-076` — حجم `10.5–67.7 KB`، WCAG `6.22–17.57:1`، **QA ۱۰۰٪ PASS**.
+     - Drive ID: `1ZEEBolQ_0wKxNPoHzEupDt3Z8senC59S` (`2,015,977 B`) — SHA-256: `79b4f9ab6df3fe7ecf5c9f2f4cca7b9a2b919ddc7961bc8482483bb927721bb3`
+- **یادداشت‌های دقیق برای نگارش مقالات:** `RNK-051` (داده واقعی `pilot-data.json`: هرمزگان `27.9°C` / خوزستان `26.7°C` در برابر البرز `7.3°C` / زنجان `9.5°C`)؛ `RNK-033` (میانگین ساده ۳۱ استان `7.6%` vs نرخ رسمی کشوری `7.8%`)؛ `RNK-014`/`039`/`045` (جزیره ابوموسی با جمعیت پایین رتبه ۱ — توضیح شفاف آماری در متن لازم است).
+- **فایل‌های مخزن:** `docs/ranking-articles/WRITING-AND-FILTER-STANDARD.md`، `tools/infographics/{pilot_*,batch2_*,batch3_*,render_batch.mjs,qa_and_pack.py}`. *(خروجی‌های ZIP/WebP در `.gitignore`: `/deliverables/`.)*
+- **پیشرفت کل:** **۳۰ از ۱۰۰ مقاله (۱۲۰ از ۴۰۰ تصویر WebP) تکمیل شد** · **گام بعدی:** تولید **بچ ۴** (`15`–`20` مقاله جدید) با موتور آماده `render_batch.mjs`.
 
 ## ۲۰۲۶-۱۲-۲۷ | **چرخش راهبردی مالک: ۱۰۰ مقالهٔ رقابتی و رتبه‌بندی (`DEBT-22`) — تنها بدهی اصلی باقی‌مانده سایت**
 
