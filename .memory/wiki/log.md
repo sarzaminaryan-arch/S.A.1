@@ -1,3 +1,8 @@
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **بچ ۸ اَبَردربی‌های فصل ۱ (`VS-24`..`VS-26` — ۲۴ WebP, GoT v3)**
+
+- ساخت ۳ اَبَردربی تمام‌ستاره با تیتر **`اَبَردربی استانی سرزمین آریان`** و ۷ شاخص ثابت یکپارچه (با `sports_diversity`): `VS-24` خوزستان vs کرمان (`۴–۳`), `VS-25` آذربایجان شرقی vs خراسان رضوی (`۳–۴`), `VS-26` تهران vs فارس (`۵–۲` — ال‌کلاسیکوی ایران).
+- رندر ۲۴ WebP (`15.7–60.8 KB`, `budget_fails=[]`) + بازبینی دیداری ۶ featured PNG + ZIP (`1,010,507 B`, SHA-256 `022f652d…`) + آپلود ۷/۷ در Drive `17Qw5rTfauFtoLFKgvo8QT6tN7HAuz5S3` (ZIP `1Z3zKZ77w-FAr7YeEHAXROUzUXbikYodb`؛ PNGs `01` `1TvuJk0i6uFfvW_fnoG9g7Xpefsp4wULt` · `02` `18RQLlKJSzKKtOeik5NBv879efGg0US6R` · `03` `1Lq4BcOeuJIkYApDRBt8U54Esbkm_3XIF` · `04` `1wLEEE-R6tjWDcPYPMWBQB9AtSxFnWWUe` · `05` `1803U1wECP9eZ_lEtrXxTqSoq7qU-AmIk` · `06` `1rnp2B-SapdxOHluNQsBtEzDLmcTKkBM1`) + به‌روزرسانی `DEBT-23` ردیف ۳۱ و `VERSUS-CAMPAIGN-ROADMAP.md`.
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **فینال بزرگ بچ ۷ (`VS-19`..`VS-23` — ۴۰ WebP، تکمیل ۳۱/۳۱ استان ایران!)**
 
 - طبق دستور صریح مالک (`شاخص جایگزین قبلی ورزش رو برگردون`)، شاخص `sports_diversity` (`county-sports.csv` record count، مطابق B1–B3) بازگردانده شد و ۵ دوئل فینال بزرگ با نتیجهٔ نزدیک بدون تساوی (`۴–۳` / `۴–۳` / `۴–۳` / `۴–۳` / `۳–۴`) رندر شدند: `VS-19` خراسان جنوبی vs قزوین، `VS-20` چهارمحال و بختیاری vs کهگیلویه و بویراحمد، `VS-21` قم vs ایلام، `VS-22` خراسان شمالی vs زنجان، `VS-23` کردستان vs البرز.
