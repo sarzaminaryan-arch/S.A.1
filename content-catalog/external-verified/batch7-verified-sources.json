@@ -1,0 +1,292 @@
+{
+  "schema": "sa-external-verified-sources/1",
+  "batch": "batch-7",
+  "verified_date": "2026-12-26",
+  "policy": "Every infographic dataset in Batch 7 is confirmed by at least two independent credible sources. Topics without two confirming sources are held transparently.",
+  "topics_verified_count": 9,
+  "topics_held_count": 1,
+  "rows": [
+    {
+      "id": "RNK-030",
+      "status": "VERIFIED_2_SOURCES",
+      "primary_body": "بانک مرکزی جمهوری اسلامی ایران",
+      "period": "پایان اسفند ۱۴۰۳",
+      "unit": "هزار میلیارد تومان (همت)",
+      "national_total": 13525,
+      "sources": [
+        "https://www.hamshahrionline.ir/news/947539/",
+        "https://banker.ir/%DB%B1%DB%B0-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D8%A8%D8%A7-%D8%A8%DB%8C%B4%D8%AA%D8%B1%DB%8C%D9%86-%D8%B3%D9%BE%D8%B1%D8%AF%D9%87-%D8%A8%D8%A7%D9%86%DA%A9%DB%8C-%D8%AF%D8%B1-%D8%A7%DB%8C%D8%B1%D8%A7/",
+        "https://www.tabnak.ir/fa/news/1306430/"
+      ],
+      "data": {
+        "top10": [
+          {"rank": 1, "name": "تهران", "value": 8074.7, "share_pct": 59.7},
+          {"rank": 2, "name": "خراسان رضوی", "value": 558.0},
+          {"rank": 3, "name": "اصفهان", "value": 543.9},
+          {"rank": 4, "name": "فارس", "value": 389.4},
+          {"rank": 5, "name": "آذربایجان شرقی", "value": 344.0},
+          {"rank": 6, "name": "مازندران", "value": 286.5},
+          {"rank": 7, "name": "البرز", "value": 278.1},
+          {"rank": 8, "name": "گیلان", "value": 227.3},
+          {"rank": 9, "name": "یزد", "value": 203.5},
+          {"rank": 10, "name": "خوزستان", "value": 198.9}
+        ],
+        "bottom5": [
+          {"name": "کهگیلویه و بویراحمد", "value": 35.9},
+          {"name": "ایلام", "value": 41.0},
+          {"name": "خراسان جنوبی", "value": 49.5},
+          {"name": "سمنان", "value": 55.0},
+          {"name": "چهارمحال و بختیاری", "value": 62.9}
+        ]
+      }
+    },
+    {
+      "id": "RNK-048",
+      "status": "VERIFIED_2_SOURCES",
+      "primary_body": "نهاد کتابخانه‌های عمومی کشور",
+      "period": "بهمن ۱۴۰۳",
+      "unit": "تعداد کتابخانه عمومی به ازای هر ۱۰۰ هزار نفر",
+      "national_total_libraries": 3861,
+      "national_avg_per_100k": 4.62,
+      "sources": [
+        "https://namafar.ir/analysis/28181/",
+        "https://jamejamonline.ir/fa/news/1574902/",
+        "https://donya-e-eqtesad.com/%D8%A8%D8%AE%D8%B4-%D9%81%D8%B1%D9%87%D9%86%DA%AF-%D9%87%D9%86%D8%B1-32/3866027-"
+      ],
+      "data": {
+        "per_100k": [
+          {"name": "سمنان", "value": 11.4},
+          {"name": "خراسان جنوبی", "value": 10.9},
+          {"name": "یزد", "value": 10.2},
+          {"name": "میانگین ایران", "value": 4.62},
+          {"name": "تهران", "value": 2.7}
+        ],
+        "total_count_context": {
+          "highest": [{"name": "تهران", "value": 341}, {"name": "اصفهان", "value": 289}, {"name": "فارس", "value": 270}, {"name": "خراسان رضوی", "value": 239}],
+          "lowest": [{"name": "قم", "value": 45}, {"name": "ایلام", "value": 58}, {"name": "لرستان", "value": 61}]
+        }
+      }
+    },
+    {
+      "id": "RNK-049",
+      "status": "VERIFIED_2_SOURCES",
+      "primary_body": "سازمان سنجش آموزش کشور",
+      "period": "مهر ۱۴۰۵ (آزمون سراسری ۱۴۰۵ — ۴۰ نفر برتر ۵ گروه آزمایشی)",
+      "unit": "تعداد رتبه برتر در فهرست ۴۰ نفره",
+      "national_total": 40,
+      "provinces_represented": 12,
+      "provinces_zero": 19,
+      "sources": [
+        "https://www.irib-news.ir/fa/news/5928447/",
+        "https://eghtesadpress.com/%D8%B1%D8%AA%D8%A8%D9%87%D9%87%D8%A7%DB%8C-%D8%A8%D8%B1%D8%AA%D8%B1-%DA%A9%D9%86%DA%A9%D9%88%D8%B1-%DB%B1%DB%B4%DB%B0%DB%B5-",
+        "https://ketabonline.ir/mag/%D9%85%D8%AF%D8%A7%D8%B1%D8%B3-%D8%B1%D8%AA%D8%A8%D9%87-%D9%87%D8%A7%DB%8C-%D8%A8%D8%B1%D8%AA%D8%B1-%DA%A9%D9%86%DA%A9%D9%88%D8%B1-%DB%B1%DB%B4%DB%B0%DB%B5",
+        "https://avash.ir/%D8%A8%D8%AE%D8%B4-%DA%AF%D8%B2%D8%A7%D8%B1%D8%B4-%D9%88%DB%8C%DA%98%D9%87-112/109762-"
+      ],
+      "data": {
+        "provinces": [
+          {"rank": 1, "name": "تهران", "value": 21, "note": "۵۲٫۵٪ کل (۵/۵ هنر، ۴/۵ زبان)"},
+          {"rank": 2, "name": "مازندران", "value": 6, "note": "قائم‌شهر ۳، آمل ۲، بابل ۱"},
+          {"rank": 3, "tied": true, "name": "همدان", "value": 2},
+          {"rank": 3, "tied": true, "name": "آذربایجان شرقی", "value": 2},
+          {"rank": 3, "tied": true, "name": "یزد", "value": 2},
+          {"rank": 6, "tied": true, "name": "اصفهان، البرز، خراسان شمالی، فارس، قزوین، کرمان، کرمانشاه", "value": 1, "count": 7}
+        ]
+      }
+    },
+    {
+      "id": "RNK-084",
+      "status": "HELD_NO_2_SOURCE_CITY_RANKING",
+      "primary_body": "—",
+      "period": "—",
+      "reason": "Two independent sources (tabnak.ir & akharinkhabar.ir, Sep/Nov 2026) explicitly confirm that no unified, publicly available official crime-rate table exists by city or province in Iran. Provincial homicide-rate snapshots differ across years (1402 SCI via iranopendata.org/kayhan.london vs 1404 iranstatis.com). Per user's strict two-source rule, no '7 safest cities' infographic is fabricated.",
+      "sources": [
+        "https://tabnak.ir/fa/news/1394733/",
+        "https://akharinkhabar.ir/local/11007852/",
+        "https://iranopendata.org/fa/article/293-40-percent-increase-in-murder-rate-in-iran-over-a-decade/",
+        "https://iranstatis.com/infographic/iran-homicide-statistics/"
+      ]
+    },
+    {
+      "id": "RNK-085",
+      "status": "VERIFIED_2_SOURCES",
+      "primary_body": "سازمان پزشکی قانونی کشور",
+      "period": "سال ۱۳۹۸ (آخرین جدول کامل مقایسه سرانه چنداستانه تاییدشده در ۳ منبع)",
+      "unit": "مراجعه نزاع در هر ۱۰۰ هزار نفر جمعیت",
+      "national_total_cases": 574961,
+      "national_avg_per_100k": 692,
+      "methodological_note": "آمار پزشکی قانونی نشان‌دهنده نرخ پیگیری رسمی/گواهی پزشکی است، نه نرخ واقعی کل خشونت.",
+      "sources": [
+        "https://www.javanonline.ir/fa/news/1010191/",
+        "https://www.hamshahrionline.ir/news/530246/",
+        "https://www.mojnews.com/%D8%A8%D8%AE%D8%B4-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%DB%8C-5/337331-",
+        "https://tabnak.ir/fa/news/1394733/"
+      ],
+      "data": {
+        "highest": [
+          {"rank": 1, "name": "اردبیل", "value": 969},
+          {"rank": 2, "name": "آذربایجان شرقی", "value": 906},
+          {"rank": 3, "name": "البرز", "value": 882},
+          {"rank": 4, "name": "زنجان", "value": 879}
+        ],
+        "lowest": [
+          {"rank": 29, "name": "بوشهر", "value": 309},
+          {"rank": 30, "name": "سیستان و بلوچستان", "value": 280},
+          {"rank": 31, "name": "هرمزگان", "value": 256}
+        ]
+      }
+    },
+    {
+      "id": "RNK-086",
+      "status": "VERIFIED_2_SOURCES",
+      "primary_body": "وزارت بهداشت، درمان و آموزش پزشکی",
+      "period": "سال ۱۴۰۳",
+      "unit": "میکروگرم بر مترمکعب (PM2.5 میانگین سالانه مراکز استان)",
+      "national_standard": 12,
+      "who_guideline": 5,
+      "deaths_attributed": 58975,
+      "sources": [
+        "https://www.zoomit.ir/tech-iran/451670-iran-air-pollution-crisis-deaths-closures-1403-report/",
+        "https://alikonline.ir/fa/social/70179",
+        "https://aftabeghtesad.com/%D8%B3%D8%A7%D9%84%D8%A7%D9%86%D9%87-%D8%A8%DB%8C%D8%B4-%D8%A7%D8%B2-%DB%B5%DB%B8-%D9%87%D8%B2%D8%A7%D8%B1-%D9%85%D8%B1%DA%AF-%D8%AF%D8%B1-%DA%A9%D8%B4%D9%88%D8%B1-%D9%85%D9%86%D8%AA%D8%B3%D8%A8/",
+        "https://www.parsine.com/%D8%A8%D8%AE%D8%B4-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%DB%8C-117/951341-"
+      ],
+      "data": {
+        "capitals_pm25": [
+          {"name": "اهواز", "value": 42.0, "who_days": 362},
+          {"name": "اصفهان", "value": 34.0, "who_days": 348},
+          {"name": "تهران", "value": 32.9, "who_days": 350},
+          {"name": "اراک", "value": 32.0, "who_days": 351},
+          {"name": "کرج", "value": 31.0, "who_days": 345},
+          {"name": "مشهد", "value": 29.0, "who_days": 335},
+          {"name": "رشت", "value": 11.0},
+          {"name": "سنندج", "value": 9.0}
+        ]
+      }
+    },
+    {
+      "id": "RNK-087",
+      "status": "VERIFIED_2_SOURCES",
+      "primary_body": "سازمان پزشکی قانونی کشور",
+      "period": "سال ۱۴۰۳ (آخرین جدول کامل ۳۱ استان؛ کل ۱۴۰۴: ۱۹٬۵۴۰ نفر)",
+      "unit": "نفر فوتی در تصادفات رانندگی",
+      "national_total_1403": 19435,
+      "national_total_1404": 19540,
+      "sources": [
+        "https://transportsafety.ir/%D8%A2%D9%85%D8%A7%D8%B1-%D8%AA%D8%B5%D8%A7%D8%AF%D9%81%D8%A7%D8%AA-%DB%B1%DB%B4%DB%B0%DB%B3/",
+        "https://borna.news/fa/news/2217365/",
+        "https://www.mehrnews.com/news/6464622/",
+        "https://www.mehrnews.com/news/6465808/",
+        "https://www.javanonline.ir/fa/news/1383611/"
+      ],
+      "data": {
+        "top10": [
+          {"rank": 1, "name": "فارس", "value": 1560},
+          {"rank": 2, "name": "تهران", "value": 1439},
+          {"rank": 3, "name": "خراسان رضوی", "value": 1335},
+          {"rank": 4, "name": "کرمان", "value": 1311},
+          {"rank": 5, "name": "سیستان و بلوچستان", "value": 1280},
+          {"rank": 6, "name": "خوزستان", "value": 1210},
+          {"rank": 7, "name": "اصفهان", "value": 1186},
+          {"rank": 8, "name": "آذربایجان شرقی", "value": 901},
+          {"rank": 9, "name": "آذربایجان غربی", "value": 628},
+          {"rank": 10, "name": "مازندران", "value": 579}
+        ],
+        "bottom3": [
+          {"name": "ایلام", "value": 157},
+          {"name": "کهگیلویه و بویراحمد", "value": 230},
+          {"name": "اردبیل", "value": 272}
+        ]
+      }
+    },
+    {
+      "id": "RNK-088",
+      "status": "VERIFIED_2_SOURCES",
+      "primary_body": "مرکز لرزه‌نگاری کشوری (مؤسسه ژئوفیزیک دانشگاه تهران)",
+      "period": "سال ۱۴۰۱ (آخرین گزارش کامل مقایسه بیشترین/کمترین تاییدشده در ۳ منبع)",
+      "unit": "تعداد زمین‌لرزه ثبت‌شده در سال",
+      "national_total_1401": 7000,
+      "over_m4_1401": 185,
+      "tehran_1401": 70,
+      "sources": [
+        "https://www.mehrnews.com/news/5734767/",
+        "https://ecofact.ir/%D8%AB%D8%A8%D8%AA-%DB%B7%D9%87%D8%B2%D8%A7%D8%B1-%D8%B2%D9%85%DB%8C%D9%86-%D9%84%D8%B1%D8%B2%D9%87-%D8%AF%D8%B1-%D8%B3%D8%A7%D9%84-%DB%B1%DB%B4%DB%B0%DB%B1-",
+        "https://econews.ir/fa/content/3480485"
+      ],
+      "data": {
+        "highest": [
+          {"rank": 1, "name": "آذربایجان غربی", "value": 838},
+          {"rank": 2, "name": "خراسان رضوی", "value": 813},
+          {"rank": 3, "name": "کرمان", "value": 740}
+        ],
+        "lowest": [
+          {"rank": 29, "name": "قزوین", "value": 21},
+          {"rank": 30, "name": "زنجان", "value": 9},
+          {"rank": 31, "name": "البرز", "value": 2}
+        ],
+        "over_m4_top3": [
+          {"name": "هرمزگان", "value": 73},
+          {"name": "کرمان", "value": 20},
+          {"name": "آذربایجان غربی", "value": 17}
+        ]
+      }
+    },
+    {
+      "id": "RNK-089",
+      "status": "VERIFIED_2_SOURCES",
+      "primary_body": "سازمان نقشه‌برداری کشور و سازمان حفاظت محیط زیست",
+      "period": "گزارش بهمن ۱۴۰۳",
+      "unit": "بیشینه نرخ فرونشست سالانه (سانتی‌متر در سال)",
+      "provinces_affected": 30,
+      "provinces_over_10cm": 18,
+      "sources": [
+        "https://ensafnews.com/574698/",
+        "https://www.rokna.net/%D8%A8%D8%AE%D8%B4-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%DB%8C-95/1086748-",
+        "https://www.iranjib.ir/shownews/138615/"
+      ],
+      "data": {
+        "top10": [
+          {"rank": 1, "name": "کرمان", "sub": "بهرمان رفسنجان", "value": 40.0},
+          {"rank": 2, "name": "البرز", "sub": "جنوب هشتگرد", "value": 30.0},
+          {"rank": 3, "name": "قم", "sub": "شمال جعفریه", "value": 26.5},
+          {"rank": 4, "name": "خراسان رضوی", "sub": "شمال غرب مشهد", "value": 22.0},
+          {"rank": 5, "name": "گلستان", "sub": "جنوب بندر ترکمن", "value": 20.0},
+          {"rank": 6, "name": "تهران", "sub": "چهاردانگه", "value": 19.2},
+          {"rank": 7, "name": "مرکزی", "sub": "جنوب ساوه", "value": 19.0},
+          {"rank": 8, "tied": true, "name": "همدان", "sub": "جنوب اسدآباد", "value": 18.0},
+          {"rank": 8, "tied": true, "name": "آذربایجان شرقی", "sub": "شمال غرب مرند", "value": 18.0},
+          {"rank": 10, "name": "قزوین", "sub": "بوئین‌زهرا", "value": 17.5}
+        ]
+      }
+    },
+    {
+      "id": "RNK-090",
+      "status": "VERIFIED_2_SOURCES",
+      "primary_body": "پژوهش بار جهانی بیماری‌ها (GBD 2023، مجله لنست)",
+      "period": "سال ۲۰۲۳ (منتشرشده ۲۰۲۶)",
+      "unit": "امید به زندگی در بدو تولد (سال، میانگین زن و مرد)",
+      "national_avg": 78.8,
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13122295/",
+        "https://www.healthdata.org/research-analysis/library/burden-292-causes-death-and-life-expectancy-decomposition-iran-1990-2023",
+        "https://khabarjadid.com/%D8%A7%D9%85%DB%8C%D8%AF-%D8%A8%D9%87-%D8%B2%D9%86%D8%AF%DA%AF%DB%8C-%D8%AF%D8%B1-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%A8%D9%87-%DB%B7%DB%B8%D9%AB%DB%B8-%D8%B3%D8%A7%D9%84-%D8%B1%D8%B3%DB%8C%D8%AF%D8%9B/",
+        "https://tasvirefardaa.com/%D8%A8%D8%AE%D8%B4-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-2/7620-"
+      ],
+      "data": {
+        "top5": [
+          {"rank": 1, "name": "تهران", "value": 81.5},
+          {"rank": 2, "name": "مازندران", "value": 80.1},
+          {"rank": 3, "tied": true, "name": "اصفهان", "value": 80.0},
+          {"rank": 3, "tied": true, "name": "فارس", "value": 80.0},
+          {"rank": 5, "name": "کهگیلویه و بویراحمد", "value": 79.6}
+        ],
+        "bottom5": [
+          {"rank": 27, "name": "خراسان شمالی", "value": 76.9},
+          {"rank": 28, "name": "آذربایجان غربی", "value": 76.8},
+          {"rank": 29, "name": "سیستان و بلوچستان", "value": 76.5},
+          {"rank": 30, "name": "قم", "value": 76.4},
+          {"rank": 31, "name": "زنجان", "value": 74.8}
+        ]
+      }
+    }
+  ]
+}

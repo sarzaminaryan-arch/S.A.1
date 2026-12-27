@@ -1,3 +1,11 @@
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **تحویل بچ ۷ (`glass3d` — ۳۶ WebP با راستی‌آزمایی دومنبعی) → ۹۹/۱۰۰ مقاله (۳۹۶/۴۰۰ WebP)**
+
+- راستی‌آزمایی ۱۰ موضوع غیردیتابیسی (`RNK-030, 048, 049, 084, 085, 086, 087, 088, 089, 090`) برابر شرط سخت‌گیرانهٔ مالک (**تأیید در حداقل ۲ منبع مستقل معتبر**)؛ ثبت کامل لینک‌ها و ارقام در `content-catalog/external-verified/batch7-verified-sources.json`.
+- **۹ موضوع تأییدشده (`36` WebP):** `RNK-030` (بانک مرکزی اسفند ۱۴۰۳ — `hamshahrionline`/`banker`/`tabnak`), `RNK-048` (کتابخانه‌های عمومی بهمن ۱۴۰۳ — `namafar`/`jamejam`/`donya-e-eqtesad`), `RNK-049` (۴۰ رتبه برتر کنکور ۱۴۰۵ — شمارش دستی فهرست کامل `irib-news` + `eghtesadpress`/`ketabonline`/`avash`), `RNK-085` (نزاع پزشکی قانونی ۱۳۹۸ با تذکر روش‌شناختی پیگیری قانونی ≠ کل خشونت — `javanonline`/`hamshahrionline`/`mojnews`), `RNK-086` (PM2.5 وزارت بهداشت ۱۴۰۳ — `zoomit`/`alikonline`/`aftabeghtesad`/`parsine`), `RNK-087` (تلفات جاده‌ای ۱۴۰۳ — `transportsafety`/`borna`/`mehr`/`javanonline`), `RNK-088` (زلزله ۱۴۰۱ — `mehr`/`ecofact`/`econews`), `RNK-089` (فرونشست زمین بهمن ۱۴۰۳ — `ensafnews`/`rokna`/`iranjib`), `RNK-090` (امید به زندگی GBD 2023 — `PMC13122295`/`Lancet Global Health` + `healthdata.org` + `khabarjadid`/`tasvirefardaa`).
+- **توقف صادقانهٔ `RNK-084`:** هیچ جدول رسمی واحد نرخ کل جرم شهری در ایران در ۲ منبع مستقل یافت نشد (`tabnak.ir`/`akharinkhabar.ir`)؛ بدون دادهٔ تأییدشده ساخته نشد.
+- **اصلاح‌های دیداری پیش از تحویل:** تغییر `RNK-049` به `hero_bars`، فارسی‌سازی کامل زیرتیتر `RNK-086`، یکدست‌سازی `cm` روی `RNK-089`.
+- **QA & آپلود:** `14.1–67.8 KB`، WCAG `7.45–17.85:1`، **۰ خطا و ۰ هشدار**. آپلود درایو **`1vHcEj9_sDZkIDXHzwL96TY0UNoh2YFaH`** (`1,402,838 B`، SHA-256 `ff576118aa4dea2695444c2b3ec8db7e9e16ec7b26e95997fc794567b3fb358d`). پیشرفت کل `DEBT-22`: **۹۹/۱۰۰ مقاله (۳۹۶/۴۰۰ WebP)**.
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **تحویل بچ ۶ (`glass3d` — ۸۰ WebP) → تکمیل ۱۰۰٪ `READY_IN_DB` (۹۰/۱۰۰ مقاله، ۳۶۰/۴۰۰ WebP)**
 
 - ساخت `tools/infographics/batch6_data.py` و `batch6-data.json` برای ۲۰ مقالهٔ پایانی `READY_IN_DB` با استخراج مستقیم از `tourism_phase9.json`، `attractions.php`، `borders.php`، `rankings.php`، `county-sports.csv` و ۳۱ فایل `content-catalog/sports/provinces/*-football-born.csv`.
