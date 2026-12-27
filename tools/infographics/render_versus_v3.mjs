@@ -429,6 +429,17 @@ function sigilCrest(kind, cx, cy, s, color, ink) {
       <path d="M18 102 Q60 108 102 102" fill="none" stroke-width="2.6"/>
     `);
   }
+  if (kind === "kermanshah") {
+    // Taq-e Bostan monumental carved rock arch + Mount Bisotun cliff silhouette
+    return wrap(`
+      <path d="M10 92 L24 28 L46 16 H74 L96 28 L110 92 Z" stroke-width="2.2" opacity="0.45"/>
+      <rect x="24" y="28" width="72" height="64" rx="2"/>
+      <path d="M38 92 V56 A22 24 0 0 1 82 56 V92 Z" fill="${ink}" stroke="none"/>
+      <path d="M38 56 Q60 28 82 56" fill="none" stroke="${ink}" stroke-width="2.6" opacity="0.5"/>
+      <circle cx="60" cy="40" r="4" fill="${ink}" stroke="none"/>
+      <path d="M12 98 Q60 106 108 98" fill="none" stroke-width="3.2"/>
+    `);
+  }
   // sabalan: Twin snowy volcanic peak + Sheikh Safi turquoise dome silhouette
   return wrap(`
     <path d="M10 86 L34 38 L52 54 L60 22 L72 52 L88 36 L110 86 Z" stroke-width="2.5"/>

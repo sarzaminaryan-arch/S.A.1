@@ -1,0 +1,23 @@
+{
+  "batch": "versus-batch-10-super-derbies-s3",
+  "duels": ["VS-30", "VS-31", "VS-32"],
+  "theme": "Super-Derby Season 3 — completes 31/31 provinces in GoT v3 (adding Kermanshah Taq-e Bostan crest!) — all 3 duels finish 4-3 with zero ties under Unified Fixed-7 w/ sports_diversity",
+  "verified_date": "2026-12-27",
+  "fixed_7_indicators": [
+    "world_honors_total_province (UNESCO + global honors)",
+    "roads_freeway_plus_highway_km (RMTO / official reports)",
+    "literacy_10_49_1400 (SCI %)",
+    "doctors_per_10k_1405 (IRIMC per 10k)",
+    "public_libraries_fixed (IPLF institutional + participatory)",
+    "sports_diversity (content-catalog/sports/county-sports.csv record count)",
+    "hdi_2023 (Human Development Index 0-1)"
+  ],
+  "reused_verified_sources": {
+    "mazandaran": { "roads": 856, "libraries": 94, "ref": "versus-batch3-sources.json (IranPL Oct 30, 2026)" },
+    "yazd": { "roads": 814, "libraries": 111, "ref": "versus-batch5-sources.json (YJC Nov 10, 2026)" },
+    "kermanshah": { "roads": 452, "libraries": 108, "ref": "versus-batch2-sources.json (Shahrivar 1405: 85 + 23 = 108)" },
+    "south-khorasan": { "roads": 849, "libraries": 83, "ref": "versus-batch7-sources.json (RMTO 1403 + YJC/Mehr 2026)" },
+    "gilan": { "roads": 551, "libraries": 104, "ref": "versus-batch2-sources.json (Tir 1405: 88 + 16 = 104)" },
+    "semnan": { "roads": 723, "libraries": 79, "ref": "versus-batch4-sources.json" }
+  }
+}

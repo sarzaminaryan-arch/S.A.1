@@ -1,3 +1,8 @@
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **بچ ۱۰ اَبَردربی‌های فصل ۳ (`VS-30`..`VS-32` — ۲۴ WebP، ۳۱/۳۱ در GoT v3!)**
+
+- افزودن نشان **`kermanshah`** (طاق‌بستان) به `render_versus_v3.mjs` → **۱۰۰٪ (`۳۱/۳۱`) استان‌های ایران اکنون در قالب GoT v3 با نشان هِرالدیک اختصاصی!**
+- رندر ۳ اَبَردربی فصل ۳ همگی `۴–۳` بدون تساوی (`VS-30` مازندران vs یزد، `VS-31` کرمانشاه vs خراسان جنوبی، `VS-32` گیلان vs سمنان) + بازبینی دیداری ۶ featured PNG + ZIP (`1,001,172 B`, SHA-256 `f6483a33…`) + آپلود ۷/۷ در Drive `1nGrtkW7vsoPGzcys1g3PWRZ54G9fkBYl` (ZIP `1iHNCUIBCe0_BF-kuz77IeOFCi5f4J2As`؛ PNGs `01` `1-kQxhQ2vta5RTE_R_rB00yikT_SAbIOg` · `02` `1S_vPUuDcWjctBLxfGqC8pvj-1wVEHgk7` · `03` `1RB0_m7rJQ6dlsCoRaerJjVJIdFKckQU7` · `04` `1CrgWLQrMVoccK-sKep2x-ZOSEQUfY4MU` · `05` `1ChOVv41L0-9h92mcBkhpSW-MowYqDuIG` · `06` `1_sm79OemNwrfAAq8HW-Slqn9tZgkE5Th`) + به‌روزرسانی `DEBT-23` ردیف ۳۱ و `VERSUS-CAMPAIGN-ROADMAP.md`.
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **بچ ۹ اَبَردربی‌های فصل ۲ (`VS-27`..`VS-29` — ۲۴ WebP, GoT v3)**
 
 - ساخت ۳ اَبَردربی فصل ۲ با ۷ شاخص ثابت یکپارچه (با `sports_diversity`): `VS-27` خراسان رضوی vs یزد (`۳–۴`), `VS-28` خوزستان vs آذربایجان شرقی (`۴–۳`), `VS-29` اصفهان vs فارس (`۵–۲` — ال‌کلاسیکوی میراث ایران).
