@@ -1,3 +1,10 @@
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **هدف جدید `DEBT-23` + دوئل استانی v3 (`VS-07`..`VS-09`, قالب GoT، ۲۴ WebP) ✓**
+
+- **هدف جدید (`DEBT-23`):** کمپین مداوم دوئل‌های ۳۱ استان در ردیف ۳۱ دفترکل (`1QB3A-D_b7iStQreyAO04Pptl-8n3TcRHMC33YZc3Ofs`) و **`content-catalog/ranking-articles/VERSUS-CAMPAIGN-ROADMAP.md`** (۹ دوئل / ۱۸ استان پوشش‌داده‌شده / ۶۰ WebP؛ باقی‌مانده: ۱۳ استان تازه + دربی‌های بین‌منطقه‌ای).
+- **موتور v3 (`tools/infographics/render_versus_v3.mjs`):** پرچم‌های نبرد Game of Thrones با لبهٔ شعله‌ای/سوخته ارگانیک، `Cinzel-Black 900`، شمشیر متقاطع، نشان `VS`؛ اینفوگرافی آمار ۷ شاخص با عدد خالص + برندهٔ سبز زمردی (`#34d399`) بدون جمع کل/تاج/CTA.
+- **بچ ۳ (`VS-07` مازندران vs خوزستان `۳–۳–۱` · `VS-08` بوشهر vs هرمزگان `۳–۴` · `VS-09` همدان vs اردبیل `۴–۲–۱`):** `15.4–64.5 KB`، ۰ تخطی بودجه. حسابرسی: `versus-batch3-sources.json`.
+- **Drive (`1cwOtkdy7XxQfh9cWLxt4V3Rkn5rHQswM`):** ZIP **`1oK0dvlv9ao9utosn5XPM4S9ggHeUbxEh`** (`1,006,936 B`, SHA `ab089183…`) + PNGهای `01..05` (`06` در صف آپلود به‌دلیل محدودیت لحظه‌ای Merge).
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **سری دوئل استانی v2 (`VS-04`..`VS-06`): ۲۴ WebP بافت‌دار و بی‌طرف ✓**
 
 - **موتور v2:** `tools/infographics/render_versus_v2.mjs` + `versus_v2_data.py` + `versus-v2-data.json` + حسابرسی `content-catalog/external-verified/versus-batch2-sources.json`.
