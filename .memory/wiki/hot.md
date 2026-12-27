@@ -10,8 +10,9 @@
   - Batch 5 (`VS-19..23`, ۵ دوئل): `1-JYW2yyEhpedj4duz3fuaKL_Qb1R61xK` (`16.06 MB`, SHA `e4b0eefd…`).
   - Batch 6 (`VS-16..18`, ۳ دوئل): `1YKw4H_h7h8C8lUZYkqInkyf6ymoejH7e` (`9.55 MB`, SHA `b7169979…`).
   - Batch 7 (`VS-13..15`, ۳ دوئل): `1oKMZvqmTZSTlhgCc9GkmCxEIhpwTtHg2` (`9.39 MB`, SHA `a88899b1…`).
-  - Batch 8 (`VS-10..12`, ۳ دوئل): `1KuapEpGEOkeHQfEz908uU6MCZyMWUIAh` (`9.45 MB`, SHA `2c7f33ed…`) — **۲۶/۲۹ کامل!** (اصلاح پویای فونت هدر آمار روی `VS-12`).
-  - پایانی: Batch 9 (`VS-07..09` در `versus-v3-batch3-data.json`).
+  - Batch 8 (`VS-10..12`, ۳ دوئل): `1KuapEpGEOkeHQfEz908uU6MCZyMWUIAh` (`9.45 MB`, SHA `2c7f33ed…`).
+  - Batch 9 (`VS-07..09`, ۳ دوئل — فینال!): `1tCMOXGTxQdmk2xa6cWCNvOMjRQe3K3pV` (`9.83 MB`, SHA `d439a22a…`).
+  - **✅ ۲۹/۲۹ دوئل GoT v3 کامل شد (`9` بچ‌زیپ · `116` فایل · `92.39 MB`).**
 - **مولد پکیج متن ۲۹ دوئل:** `tools/infographics/build_anim_social_packs.py`.
 
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 پایلوت انیمیشن دوئل `VS-33` (تهران vs مازندران — منتظر تأیید) ✓**
