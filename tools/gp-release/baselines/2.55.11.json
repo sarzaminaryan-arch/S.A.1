@@ -5,8 +5,8 @@
       1264
     ],
     "CHANGELOG.md": [
-      "752d79511f33c435fe13c52e087d350e2a1be9affed333dba92b4bb83699901f",
-      733067
+      "919803ec298675bc99e0934a51953911aa667879e8f45cd04e012ad019dee963",
+      741833
     ],
     "SA-NOTICE.txt": [
       "ed252241208d8b421e1e8b44818b93b74be62fa08ca1d7a9225396b809a33596",
@@ -93,8 +93,8 @@
       8413
     ],
     "assets/css/rankings.css": [
-      "569235cb1fffb00670d88ebe7df7c23bd893506e73e618b77a7d936c2356880d",
-      99085
+      "2a98bbe62419c82aee81b31682311fb4dbb216dae1be76e23a37783b42388dd5",
+      99230
     ],
     "assets/css/ready-articles.css": [
       "224fff509029068ba7c2e77f802ba8f60aa41ed27b741b1129528245dac4ee87",
@@ -1633,8 +1633,8 @@
       1583175
     ],
     "data/redirects.php": [
-      "a7a8a725e7ff632c5b2dfcdbe72ab6d289ed98bd1cd1e4e747e7c86e81efd52c",
-      12720
+      "b1e13dba285167b19d98eef1930e8f99bbbc2a182853c1b14d36695a01592306",
+      13649
     ],
     "data/region-facts.php": [
       "702f979ec673c5b0b11f207b5c3d809cf0bfb128bc219d3da125d9af2ba781b9",
@@ -1997,16 +1997,16 @@
       7630
     ],
     "inc/schema.php": [
-      "a39f153ba50c69401888a502e1658f43dcb157db9ba5372a194dc5f9b98512f2",
-      20448
+      "d2e7aa47a163a0db410542cc09df7cfe66dd0c70f6d635c02e1646a68b86c30a",
+      22540
     ],
     "inc/security.php": [
       "49dc2bd813249cc6ec07ac11fae6758e01b85a46faacbb8fa9d293bd08e824ed",
       3872
     ],
     "inc/seo.php": [
-      "abf650d05bab414e4f3a5b2be68265d713d4f534e180cb0cc166a3f80f57dbe4",
-      63153
+      "1aef9b0560b932812d49fa8b5469050a592661377d68040d361375c8e8096ef0",
+      86046
     ],
     "inc/setup.php": [
       "4440ce049c8c3abcae3843fe1a6b7c018df7db4e296c9cae8025306e81a32989",
@@ -2053,8 +2053,8 @@
       2571
     ],
     "inc/toc.php": [
-      "57c3fb6829aeaaa5cb54e326567c1a9bfec76ba78994c5881ec3f45074e4efcd",
-      19208
+      "be6b05561129da875b4b9105ad777a88a4f1e45b50ba2f3a7b9a58ae16c37681",
+      19223
     ],
     "inc/topics.php": [
       "93fc2a9f523b865d3d0360315b1ede1a0938cc38df63c7745c0e3634abe9383a",
@@ -2437,7 +2437,7 @@
       4548
     ]
   },
-  "sha256": "9d2d7f0f305545a98650ebe91c966ee9f84d90368c0547787a53794e252bd063",
+  "sha256": "0289f3cd0c2528fa1598ea1bfc94a957610276a5f0361d1e9450c81170f44faa",
   "theme": "sa-gp-child/",
   "version": "2.55.11"
 }
