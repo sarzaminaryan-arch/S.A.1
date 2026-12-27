@@ -1,3 +1,7 @@
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **بچ ۱۱ اَبَردربی‌های فصل ۴ (`VS-33`..`VS-35` — ۲۴ WebP, GoT v3)**
+
+- رندر ۳ اَبَردربی فصل ۴ همگی `۴–۳` بدون تساوی (`VS-33` تهران vs مازندران، `VS-34` هرمزگان vs آذربایجان غربی، `VS-35` کرمان vs سمنان) + بازبینی دیداری ۶ featured PNG + ZIP (`1,014,038 B`, SHA-256 `a33ca00a…`) + آپلود ۷/۷ در Drive `1gUtM4BGqah_GQvVK-vAGw05kQnNRVQhp` (ZIP `1jlF65NCxrNqCkwreueGORceyqwhx5HTj`؛ PNGs `01` `1uWX0EV85n9B969zmtcIx7Qiz7e0M-xrA` · `02` `158xbXGQ88nZWBk942ELXCvWQS0vGSUaj` · `03` `1gTwEqWJyYyxrKvRmxMeicyvW2WUImcnO` · `04` `174-sLuSdZqg4R98je0QdFSZhPEROEPsl` · `05` `1Tfm95meUBx-7vMCgxRNhEzQAghkt5XRa` · `06` `14o16XhuR3I7o80osR7f8wzAiywHwJ7V-`) + به‌روزرسانی `DEBT-23` ردیف ۳۱ و `VERSUS-CAMPAIGN-ROADMAP.md`.
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **بچ ۱۰ اَبَردربی‌های فصل ۳ (`VS-30`..`VS-32` — ۲۴ WebP، ۳۱/۳۱ در GoT v3!)**
 
 - افزودن نشان **`kermanshah`** (طاق‌بستان) به `render_versus_v3.mjs` → **۱۰۰٪ (`۳۱/۳۱`) استان‌های ایران اکنون در قالب GoT v3 با نشان هِرالدیک اختصاصی!**
