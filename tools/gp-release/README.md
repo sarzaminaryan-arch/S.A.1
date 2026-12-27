@@ -1,4 +1,11 @@
-# قالب فعال GeneratePress — sa-gp-child 2.51.1
+# قالب فعال GeneratePress — sa-gp-child 2.55.11
+
+## تحویل 2.55.11 — سپر ربات‌های `/rankings/` (۲۷ دسامبر ۲۰۲۶) — آمادهٔ نصب ⏳
+
+- **2.55.11 (سپر robots و nofollow لینک‌های پارامتری `/rankings/`؛ فرمان مالک ۲۷ دسامبر بر پایهٔ گزارش GA4 ‏۲۱–۲۷ دسامبر ۲۰۲۶):** در `robots.txt` مجازی مسیر `/rankings/?*` برای ربات‌های عمومی بسته و برای `Googlebot`/`Bingbot` باز می‌ماند (گروه‌های AI و Sitemap دست‌نخورده، بدون تکرار) و لینک‌های پارامتری باقی‌مانده (`sa_rankings_detail_html`، «جدول کامل» شهرستان‌ها، «حذف این انتخاب» پارامتری، پیشنهادهای `?lfs=`، لینک‌های آزمونک و CSV پویای LFS) ‏`rel="nofollow"` گرفتند؛ آدرس‌های تمیز دست‌نخورده‌اند.
+- **شمارهٔ نسخه:** این انتشار ابتدا 2.55.7 نام گرفت، اما هنگام تحویل روشن شد دو نشست موازی هم با همان نام در درایو دلتا گذاشته‌اند (SERP با SHA-256‏ `d07b3132…` در شناسهٔ `1UB-_Ic38Lb7Oe4TODgZPVC-aT-X-i8cZ` و Tarin-ha با MD5‏ `e6c3e619…` در شناسهٔ `1llXjR6KnqvH4kGxbg_2z37PjojPSS6vh`) و زنجیرهٔ موازی تا 2.55.10 رفته است؛ برای جلوگیری از نصب فایل اشتباه، انتشار با شمارهٔ آزاد بعدی **2.55.11** تحویل شد. **فقط فایل زیر را نصب کنید.**
+- دلتا: [`sa-delta-2.55.6-to-2.55.11.zip`](https://drive.google.com/file/d/1231_F0kKe335TgU1NSUeXkE0Mq2ZLFfH/view) — ۸ فایل، 354,284 B، SHA-256 `7c2888f61d16500d0f209f3c97afa08c792a5eb202fb84a627cea1e163350f21`، MD5 `bd5897daf527148fdabc773c6b8c9cec` (تطابق MD5/حجم درایو با فایل محلی تأیید شد). فایل checksum: [`sa-delta-2.55.6-to-2.55.11.zip.sha256`](https://drive.google.com/file/d/18mzZtUrTYolygH6BDoyD6KE4vSguMvaG/view). مبنا: `baselines/2.55.6.json`. ZIP کامل `sa-gp-child-2.55.11.zip` (28,844,146 B، SHA-256 `9d2d7f0f305545a98650ebe91c966ee9f84d90368c0547787a53794e252bd063`) فقط محلی ساخته شد و در درایو نیست.
+- راستی‌آزمایی: اعمال دلتا روی baseline ‏2.55.6 هر ۶۰۹ فایل 2.55.11 را عیناً بازسازی کرد؛ `test_v01_and_build.py` با baseline ‏2.55.11 منطبق است؛ تست‌های قالب (`test-rankings`، `test-rankings-lfs`، `test-rankings-hub`، `test-ai-visibility`، `test-topics`، `test-index-gate`، `test-seo-coord-archive-fixes`) پاس شدند. گزارش: `docs/live-site/theme-2.55.6-2.55.11-delivery-2026-12-27.md`.
 
 ## نصب‌شده روی سایت | 2.51.1 (تحویل ۲۰۲۶-۱۲-۲۲، نصب ۲۰۲۶-۱۲-۲۳)
 

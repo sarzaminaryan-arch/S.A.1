@@ -844,7 +844,7 @@ function sa_rankings_quiz_html() {
 	$out .= '<p class="sa-quiz__verdict" data-sa-quiz-verdict></p>';
 	$out .= '<p class="sa-quiz__explain" data-sa-quiz-explain></p>';
 	$out .= '<p class="sa-quiz__source" data-sa-quiz-source></p>';
-	// v2.55.7: quiz links into the official table are parametric
+	// v2.55.11: quiz links into the official table are parametric
 	// («?level=&indicator=&dir=…») → nofollow; the few clean /rankings/
 	// items (no query string) stay followable, per the same order.
 	// rankings.js re-applies this rule when it swaps the href per question.

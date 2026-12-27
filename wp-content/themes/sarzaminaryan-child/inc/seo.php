@@ -1338,7 +1338,7 @@ add_filter( 'wp_get_attachment_image_attributes', 'sa_seo_thumbnail_alt', 10, 2 
  *    advertised explicitly.
  *  - Parametric /rankings/ URLs («?level=&indicator=&county=…») are closed
  *    to generic crawlers («User-agent: *») but stay open to Googlebot and
- *    Bingbot (v2.55.7, owner order 2026-12-27 after the GA4 report of
+ *    Bingbot (v2.55.11, owner order 2026-12-27 after the GA4 report of
  *    21–27 Dec 2026: ~1,006 of 1,549 sessions were direct desktop
  *    bot-like traffic, 916 of them parametric /rankings/ hits). Clean
  *    /rankings/ URLs are unaffected.
@@ -1355,7 +1355,7 @@ add_filter( 'wp_get_attachment_image_attributes', 'sa_seo_thumbnail_alt', 10, 2 
  * Sitemap line are appended. When the site is not public, core's blanket
  * "Disallow: /" is left untouched.
  *
- * v2.55.7 (owner order 2026-12-27): parametric /rankings/ URLs are also
+ * v2.55.11 (owner order 2026-12-27): parametric /rankings/ URLs are also
  * closed to generic crawlers while Googlebot/Bingbot keep full access —
  * the AI groups and the Sitemap line above/below stay untouched, and
  * every group is appended only when missing, so a re-run (or an output
