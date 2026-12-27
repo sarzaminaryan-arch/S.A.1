@@ -1,0 +1,52 @@
+{
+  "series": "province-versus",
+  "batch": "versus-batch-1",
+  "audit_date": "2026-12-26",
+  "matchups": ["VS-01", "VS-02", "VS-03"],
+  "internal_repo_indicators": {
+    "antiquity": "irangeo/data/out/antiquity_province.json",
+    "heritage_world_honors": "irangeo/data/out/world_honors_total_province.json",
+    "literacy_10_49_1400": "content-catalog/new-goals/province-data.csv (Statistical Center of Iran 1400)",
+    "doctors_per_10k_1405": "content-catalog/new-goals/province-data.csv (Iran Medical Council 1405)",
+    "sports_disciplines": "content-catalog/sports/county-sports.csv (distinct sports records count)"
+  },
+  "external_indicators": {
+    "roads_freeway_plus_highway_km": {
+      "unit": "km (freeway + highway combined)",
+      "values": {
+        "tehran": {"freeway": 320, "highway": 455, "combined": 775},
+        "isfahan": {"freeway": 462, "highway": 2038, "combined": 2500},
+        "fars": {"freeway": 210, "highway": 1981, "combined": 2191},
+        "razavi-khorasan": {"freeway": 111, "highway": 1191, "combined": 1302},
+        "yazd": {"freeway": 0, "highway": 814, "combined": 814},
+        "kerman": {"freeway": 56, "highway": 2019, "combined": 2075}
+      },
+      "sources": [
+        "https://fa.wikipedia.org/wiki/%D9%81%D9%87%D8%B1%D8%B3%D8%AA_%D8%A8%D8%B2%D8%B1%DA%AF%D8%B1%D8%A7%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86",
+        "https://amarfact.com/statistic/iran-freeway-length-statistics-by-prvince",
+        "https://digiato.com/car-news/toll-rate-of-isfahan-shiraz-freeway-determined"
+      ],
+      "note": "Tehran 320 km and Isfahan 462 km freeways match across RMTO 1401 (amarfact.com) and Wikipedia road table. Fars reflects post-1402 Isfahan-Shiraz freeway opening (225 km; 210 km in Wikipedia table vs 0 km in 1401 snapshot)."
+    },
+    "public_libraries": {
+      "VS-01_VS-02_total_count_bahman_1403": {
+        "tehran": 341,
+        "isfahan": 289,
+        "fars": 270,
+        "razavi-khorasan": 239,
+        "note": "Total fixed public library count (Bahman 1403, IranPL). Footnote on VS-01 notes Isfahan leads on per-capita ratio."
+      },
+      "VS-03_per_100k": {
+        "yazd": 10.2,
+        "kerman": 4.9,
+        "note": "Yazd per 100k published directly (namafar.ir / IranPL, Bahman 1403; 111-113 total libraries). Kerman = 100,000 / 20,379 from published official provincial directorate quote (1 library per 20,379 residents; 132 libraries)."
+      },
+      "sources": [
+        "https://namafar.ir/are-public-libraries-truly-open-to-the-public/",
+        "https://www.irib-news.ir/fa/news/5962236/",
+        "https://www.shabestan.news/news/667889/",
+        "https://jamejamonline.ir/fa/news/1574103/"
+      ]
+    }
+  }
+}
