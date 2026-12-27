@@ -545,14 +545,19 @@ function sceneStats(m, logo, t, id) {
   const rowH = Math.min(isShorts ? 166 : 122, step - 14);
   const barMax = 415;
 
+  const headFaA = [...pA.fa].length >= 17 ? (isShorts ? 38 : 32) : [...pA.fa].length >= 15 ? (isShorts ? 42 : 36) : (isShorts ? 48 : 40);
+  const headFaB = [...pB.fa].length >= 17 ? (isShorts ? 38 : 32) : [...pB.fa].length >= 15 ? (isShorts ? 42 : 36) : (isShorts ? 48 : 40);
+  const headEnA = pA.en.length >= 18 ? (isShorts ? 16.5 : 15) : (isShorts ? 20 : 17.5);
+  const headEnB = pB.en.length >= 18 ? (isShorts ? 16.5 : 15) : (isShorts ? 20 : 17.5);
+
   const head = `<g transform="translate(0,${headSlide.toFixed(1)})" opacity="${headP.toFixed(3)}">
     <rect x="${cx - 190}" y="${badgeY}" width="380" height="40" rx="20" fill="${cardBg}" fill-opacity="0.88" stroke="#f5c451" stroke-opacity="0.52" stroke-width="1.4"/>
     ${rtlText(cx, badgeY + 26, m.badge, { size: 16, weight: 800, color: "#fef3c7", anchor: "middle" })}
     <rect x="${pad}" y="${headY}" width="${W - pad * 2}" height="${headH}" rx="26" fill="${cardBg}" fill-opacity="0.92" stroke="${cardStroke}" stroke-width="1.8"/>
-    ${rtlText(cx + 265, headY + Math.round(headH * 0.46), pA.fa, { size: isShorts ? 48 : 40, weight: 900, color: "#fff8eb", anchor: "middle" })}
-    ${warEnText(cx + 265, headY + Math.round(headH * 0.80), pA.en, { size: isShorts ? 20 : 17.5, color: "#cbd5e1", ls: 2.6 })}
-    ${rtlText(cx - 265, headY + Math.round(headH * 0.46), pB.fa, { size: isShorts ? 48 : 40, weight: 900, color: "#fff8eb", anchor: "middle" })}
-    ${warEnText(cx - 265, headY + Math.round(headH * 0.80), pB.en, { size: isShorts ? 20 : 17.5, color: "#cbd5e1", ls: 2.6 })}
+    ${rtlText(cx + 265, headY + Math.round(headH * 0.46), pA.fa, { size: headFaA, weight: 900, color: "#fff8eb", anchor: "middle" })}
+    ${warEnText(cx + 265, headY + Math.round(headH * 0.80), pA.en, { size: headEnA, color: "#cbd5e1", ls: pA.en.length >= 18 ? 1.8 : 2.6 })}
+    ${rtlText(cx - 265, headY + Math.round(headH * 0.46), pB.fa, { size: headFaB, weight: 900, color: "#fff8eb", anchor: "middle" })}
+    ${warEnText(cx - 265, headY + Math.round(headH * 0.80), pB.en, { size: headEnB, color: "#cbd5e1", ls: pB.en.length >= 18 ? 1.8 : 2.6 })}
     ${vsEmblemSvg(cx, headY + headH / 2, isShorts ? 46 : 40, id, 1 + 0.03 * Math.sin(t * 3.5), 1)}
   </g>`;
 
