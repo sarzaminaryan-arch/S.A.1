@@ -177,10 +177,10 @@ function buildDefs(id, p, isDark, W = 1200, H = 675) {
 }
 
 function glassBg(id, p, isDark, W = 1200, H = 675, idx = 0) {
-  const ox1 = [170, 990, 230, 920][idx % 4];
-  const oy1 = [130, 120, 520, 510][idx % 4];
-  const ox2 = [1030, 190, 980, 210][idx % 4];
-  const oy2 = [540, 510, 140, 150][idx % 4];
+  const ox1 = [170, 180, 230, 220][idx % 4];
+  const oy1 = [130, 500, 520, 150][idx % 4];
+  const ox2 = [1030, 960, 980, 940][idx % 4];
+  const oy2 = [540, 520, 500, 510][idx % 4];
   const sc = W / 1200;
   // Soft perspective 3D floor grid for depth
   let grid = "";
@@ -244,8 +244,8 @@ function header(id, W, p, a, isDark, titleSize = 34) {
   const bw = Math.min(440, bStr.length * 9.5 + 52);
   const bx = W - 44 - bw;
   return `
-  ${glassCard(id, bx, 28, bw, 32, 16, p, isDark, { accentBorder: true, small: true })}
-  ${rtlText(bx + bw / 2, 49, bStr, { size: 13, weight: 700, color: isDark ? p.accent : p.text, anchor: "middle" })}
+  ${glassCard(id, bx, 28, bw, 32, 16, p, isDark, { accentBorder: true, strong: true, small: true })}
+  ${rtlText(bx + bw / 2, 49, bStr, { size: 13, weight: 700, color: isDark ? p.text : p.text, anchor: "middle" })}
   <g filter="url(#shdSm_${id})">
     <rect x="44" y="26" width="46" height="46" rx="14" fill="url(#glFill_${id})" stroke="url(#glRim_${id})" stroke-width="1.3"/>
     ${icon(a.icon, 53, 35, 28, p.accent)}

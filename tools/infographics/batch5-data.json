@@ -1,0 +1,2037 @@
+{
+  "batch": "batch-5",
+  "style": "glass3d",
+  "count": 20,
+  "articles": [
+    {
+      "id": "RNK-009",
+      "layout": "split_versus",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "city",
+      "data_file": "wp-content/themes/sarzaminaryan-child/data/rankings.php",
+      "badge": "شهرنشینی ۱۳۹۵ | ۴۲۹ شهرستان",
+      "title": "شهری‌ترین و روستایی‌ترین شهرستان‌های ایران",
+      "subtitle": "مقایسه ۵ شهرستان با بالاترین و پایین‌ترین نرخ شهرنشینی کشور",
+      "source": "منبع: مرکز آمار ایران | سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "left_label": "بیشترین شهرنشینی",
+      "right_label": "کمترین شهرنشینی",
+      "gap_note": "دامنه شهرنشینی در ایران: از 99.5 درصد تا 5.8 درصد",
+      "palette": {
+        "bg1": "#0b1426",
+        "bg2": "#172a4f",
+        "card": "#101e38",
+        "text": "#f1f5ff",
+        "muted": "#b8caf0",
+        "accent": "#38bdf8",
+        "accent2": "#4ade80",
+        "stroke": "#29447a"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "تهران",
+          "value": 99.5,
+          "display": "99.5%"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "خمینی‌شهر",
+          "value": 98.5,
+          "display": "98.5%"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "کرج",
+          "value": 98.3,
+          "display": "98.3%"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "قدس",
+          "value": 97.8,
+          "display": "97.8%"
+        },
+        {
+          "rank": 5,
+          "tied": false,
+          "name": "قم",
+          "value": 95.2,
+          "display": "95.2%"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 429,
+          "tied": false,
+          "name": "خداآفرین",
+          "value": 5.8,
+          "display": "5.8%"
+        },
+        {
+          "rank": 428,
+          "tied": false,
+          "name": "نیمروز",
+          "value": 7.5,
+          "display": "7.5%"
+        },
+        {
+          "rank": 427,
+          "tied": false,
+          "name": "بشاگرد",
+          "value": 8.3,
+          "display": "8.3%"
+        },
+        {
+          "rank": 426,
+          "tied": false,
+          "name": "راز و جرگلان",
+          "value": 8.5,
+          "display": "8.5%"
+        },
+        {
+          "rank": 425,
+          "tied": false,
+          "name": "اندیکا",
+          "value": 8.6,
+          "display": "8.6%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-010",
+      "layout": "split_versus",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "users",
+      "data_file": "wp-content/themes/sarzaminaryan-child/data/rankings.php",
+      "badge": "ترکیب جنسیتی ۱۳۹۵ | ۴۲۹ شهرستان",
+      "title": "بیشترین و کمترین نسبت جنسی در ایران",
+      "subtitle": "تعداد مردان به ازای هر ۱۰۰ زن (سرشماری نفوس و مسکن ۱۳۹۵)",
+      "source": "منبع: مرکز آمار ایران | سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "left_label": "بیشترین مردان",
+      "right_label": "کمترین مردان",
+      "gap_note": "ابوموسی با 392.5 مرد در برابر رستم با 97.2",
+      "palette": {
+        "bg1": "#f0f7ff",
+        "bg2": "#dcecff",
+        "card": "#ffffff",
+        "text": "#0f2036",
+        "muted": "#3d5b80",
+        "accent": "#2563eb",
+        "accent2": "#db2777",
+        "stroke": "#bdd6f7"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "ابوموسی",
+          "value": 392.5,
+          "display": "392.5"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "عسلویه",
+          "value": 231.4,
+          "display": "231.4"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "کنگان",
+          "value": 180.5,
+          "display": "180.5"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "خوسف",
+          "value": 130.9,
+          "display": "130.9"
+        },
+        {
+          "rank": 5,
+          "tied": false,
+          "name": "اردکان",
+          "value": 120.4,
+          "display": "120.4"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 429,
+          "tied": false,
+          "name": "رستم",
+          "value": 97.2,
+          "display": "97.2"
+        },
+        {
+          "rank": 428,
+          "tied": false,
+          "name": "آغاجاری",
+          "value": 97.4,
+          "display": "97.4"
+        },
+        {
+          "rank": 427,
+          "tied": false,
+          "name": "دلگان",
+          "value": 97.9,
+          "display": "97.9"
+        },
+        {
+          "rank": 426,
+          "tied": false,
+          "name": "لامرد",
+          "value": 98.1,
+          "display": "98.1"
+        },
+        {
+          "rank": 424,
+          "tied": true,
+          "name": "سیاهکل",
+          "value": 98.2,
+          "display": "98.2"
+        }
+      ]
+    },
+    {
+      "id": "RNK-011",
+      "layout": "pill_grid",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "users",
+      "data_file": "wp-content/themes/sarzaminaryan-child/data/rankings.php",
+      "badge": "جوانی جمعیت ۱۳۹۵ | ۴۲۹ شهرستان",
+      "title": "جوان‌ترین شهرستان‌های ایران",
+      "subtitle": "۱۰ شهرستان با پایین‌ترین میانه سنی جمعیت کشور (به سال)",
+      "source": "منبع: مرکز آمار ایران | سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "gap_note": "میانه سنی مهرستان تنها 17.6 سال است",
+      "palette": {
+        "bg1": "#08201e",
+        "bg2": "#0e3b36",
+        "card": "#0b2e2a",
+        "text": "#ecfdf9",
+        "muted": "#a8e0d5",
+        "accent": "#2dd4bf",
+        "accent2": "#a3e635",
+        "stroke": "#1d5e56"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "مهرستان",
+          "sub": "سیستان و بلوچستان",
+          "value": 17.6,
+          "display": "17.6 سال"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "سیب و سوران",
+          "sub": "سیستان و بلوچستان",
+          "value": 17.8,
+          "display": "17.8 سال"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "سرباز",
+          "sub": "سیستان و بلوچستان",
+          "value": 19.3,
+          "display": "19.3 سال"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "سراوان",
+          "sub": "سیستان و بلوچستان",
+          "value": 19.5,
+          "display": "19.5 سال"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "هیرمند",
+          "sub": "سیستان و بلوچستان",
+          "value": 19.5,
+          "display": "19.5 سال"
+        },
+        {
+          "rank": 6,
+          "tied": false,
+          "name": "میرجاوه",
+          "sub": "سیستان و بلوچستان",
+          "value": 19.6,
+          "display": "19.6 سال"
+        },
+        {
+          "rank": 7,
+          "tied": false,
+          "name": "دلگان",
+          "sub": "سیستان و بلوچستان",
+          "value": 19.9,
+          "display": "19.9 سال"
+        },
+        {
+          "rank": 8,
+          "tied": false,
+          "name": "چابهار",
+          "sub": "سیستان و بلوچستان",
+          "value": 20.4,
+          "display": "20.4 سال"
+        },
+        {
+          "rank": 9,
+          "tied": true,
+          "name": "خاش",
+          "sub": "سیستان و بلوچستان",
+          "value": 20.9,
+          "display": "20.9 سال"
+        },
+        {
+          "rank": 9,
+          "tied": true,
+          "name": "کنارک",
+          "sub": "سیستان و بلوچستان",
+          "value": 20.9,
+          "display": "20.9 سال"
+        }
+      ]
+    },
+    {
+      "id": "RNK-015",
+      "layout": "hero_bars",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "scale",
+      "data_file": "wp-content/themes/sarzaminaryan-child/data/rankings.php",
+      "badge": "بار تکفل ۱۳۹۵ | ۴۲۹ شهرستان",
+      "title": "بالاترین بار تکفل در شهرستان‌های ایران",
+      "subtitle": "نسبت جمعیت غیرفعال سنی (زیر ۱۵ و ۶۵+) به هر ۱۰۰ نفر در سن کار",
+      "source": "منبع: مرکز آمار ایران | سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "hero_label": "بیشترین بار تکفل",
+      "hero_name": "مهرستان",
+      "hero_value": "95.9",
+      "hero_unit": "به ازای ۱۰۰ نفر فعال",
+      "palette": {
+        "bg1": "#1c1208",
+        "bg2": "#36230f",
+        "card": "#291a0b",
+        "text": "#fff8ee",
+        "muted": "#ebd0ad",
+        "accent": "#fb923c",
+        "accent2": "#fde047",
+        "stroke": "#5e3c1a"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "مهرستان",
+          "sub": "سیستان و بلوچستان",
+          "value": 95.9,
+          "display": "95.9"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "سیب و سوران",
+          "sub": "سیستان و بلوچستان",
+          "value": 94.3,
+          "display": "94.3"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "سراوان",
+          "sub": "سیستان و بلوچستان",
+          "value": 83.0,
+          "display": "83.0"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "سرباز",
+          "sub": "سیستان و بلوچستان",
+          "value": 81.6,
+          "display": "81.6"
+        },
+        {
+          "rank": 5,
+          "tied": false,
+          "name": "میرجاوه",
+          "sub": "سیستان و بلوچستان",
+          "value": 78.1,
+          "display": "78.1"
+        },
+        {
+          "rank": 6,
+          "tied": false,
+          "name": "هیرمند",
+          "sub": "سیستان و بلوچستان",
+          "value": 78.0,
+          "display": "78.0"
+        },
+        {
+          "rank": 7,
+          "tied": false,
+          "name": "دلگان",
+          "sub": "سیستان و بلوچستان",
+          "value": 76.1,
+          "display": "76.1"
+        },
+        {
+          "rank": 8,
+          "tied": false,
+          "name": "نیک‌شهر",
+          "sub": "سیستان و بلوچستان",
+          "value": 75.2,
+          "display": "75.2"
+        },
+        {
+          "rank": 9,
+          "tied": false,
+          "name": "قصرقند",
+          "sub": "سیستان و بلوچستان",
+          "value": 75.0,
+          "display": "75.0"
+        },
+        {
+          "rank": 10,
+          "tied": false,
+          "name": "فنوج",
+          "sub": "سیستان و بلوچستان",
+          "value": 73.9,
+          "display": "73.9"
+        }
+      ]
+    },
+    {
+      "id": "RNK-016",
+      "layout": "split_versus",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "users",
+      "data_file": "wp-content/themes/sarzaminaryan-child/data/rankings.php",
+      "badge": "ساختار سنی ۳۱ استان | سرشماری ۱۳۹۵",
+      "title": "کودک‌دارترین و سالمندترین استان‌های ایران",
+      "subtitle": "سهم جمعیت زیر ۱۵ سال در برابر سهم جمعیت ۶۵ سال و بالاتر",
+      "source": "منبع: مرکز آمار ایران | میانگین وزنی شهرستان‌های سرشماری ۱۳۹۵",
+      "left_label": "بیشترین سهم زیر ۱۵ سال",
+      "right_label": "بیشترین سهم ۶۵ سال+",
+      "gap_note": "سیستان و بلوچستان (38.3 درصد کودک) در برابر گیلان (8.9 درصد سالمند)",
+      "palette": {
+        "bg1": "#130f29",
+        "bg2": "#241d4d",
+        "card": "#1b163b",
+        "text": "#f5f3ff",
+        "muted": "#c9c0f2",
+        "accent": "#34d399",
+        "accent2": "#f472b6",
+        "stroke": "#3c3078"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "name": "سیستان و بلوچستان",
+          "value": 38.3,
+          "display": "38.3%"
+        },
+        {
+          "rank": 2,
+          "name": "هرمزگان",
+          "value": 29.8,
+          "display": "29.8%"
+        },
+        {
+          "rank": 3,
+          "name": "خراسان جنوبی",
+          "value": 28.3,
+          "display": "28.3%"
+        },
+        {
+          "rank": 4,
+          "name": "کهگیلویه و بویراحمد",
+          "value": 27.4,
+          "display": "27.4%"
+        },
+        {
+          "rank": 5,
+          "name": "خراسان شمالی",
+          "value": 27.3,
+          "display": "27.3%"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 1,
+          "name": "گیلان",
+          "value": 8.9,
+          "display": "8.9%"
+        },
+        {
+          "rank": 2,
+          "name": "مازندران",
+          "value": 7.6,
+          "display": "7.6%"
+        },
+        {
+          "rank": 3,
+          "name": "مرکزی",
+          "value": 7.6,
+          "display": "7.6%"
+        },
+        {
+          "rank": 4,
+          "name": "همدان",
+          "value": 7.3,
+          "display": "7.3%"
+        },
+        {
+          "rank": 5,
+          "name": "آذربایجان شرقی",
+          "value": 7.2,
+          "display": "7.2%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-017",
+      "layout": "podium_list",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "star",
+      "data_file": "wp-content/themes/sarzaminaryan-child/data/rankings.php",
+      "badge": "مشارکت اقتصادی زنان | ۴۲۹ شهرستان",
+      "title": "شهرستان‌های پیشرو در مشارکت اقتصادی زنان",
+      "subtitle": "۱۰ شهرستان با بالاترین درصد حضور زنان ۱۵+ در بازار کار (۱۳۹۵)",
+      "source": "منبع: مرکز آمار ایران | سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "gap_note": "سرباز با نرخ 38.5 درصد صدرنشین مشارکت زنان است",
+      "palette": {
+        "bg1": "#fdf2f8",
+        "bg2": "#fae1ef",
+        "card": "#ffffff",
+        "text": "#360c24",
+        "muted": "#7a365b",
+        "accent": "#db2777",
+        "accent2": "#7c3aed",
+        "stroke": "#f2bcd9"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "سرباز",
+          "sub": "سیستان و بلوچستان",
+          "value": 38.5,
+          "display": "38.5%"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "چرداول",
+          "sub": "ایلام",
+          "value": 31.3,
+          "display": "31.3%"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "لنده",
+          "sub": "کهگیلویه و بویراحمد",
+          "value": 30.4,
+          "display": "30.4%"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "سردشت",
+          "sub": "آذربایجان غربی",
+          "value": 30.1,
+          "display": "30.1%"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "مسجدسلیمان",
+          "sub": "خوزستان",
+          "value": 30.1,
+          "display": "30.1%"
+        },
+        {
+          "rank": 6,
+          "tied": false,
+          "name": "بهمئی",
+          "sub": "کهگیلویه و بویراحمد",
+          "value": 27.6,
+          "display": "27.6%"
+        },
+        {
+          "rank": 7,
+          "tied": false,
+          "name": "مراوه‌تپه",
+          "sub": "گلستان",
+          "value": 25.9,
+          "display": "25.9%"
+        },
+        {
+          "rank": 8,
+          "tied": false,
+          "name": "هریس",
+          "sub": "آذربایجان شرقی",
+          "value": 25.4,
+          "display": "25.4%"
+        },
+        {
+          "rank": 9,
+          "tied": false,
+          "name": "عسلویه",
+          "sub": "بوشهر",
+          "value": 25.2,
+          "display": "25.2%"
+        },
+        {
+          "rank": 10,
+          "tied": false,
+          "name": "راز و جرگلان",
+          "sub": "خراسان شمالی",
+          "value": 25.1,
+          "display": "25.1%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-026",
+      "layout": "stepped_bars",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "scale",
+      "data_file": "content-catalog/new-goals/county-welfare.csv",
+      "badge": "شکاف شهری–روستایی | ۴۲۸ شهرستان",
+      "title": "بیشترین شکاف فقر روستایی و شهری",
+      "subtitle": "اختلاف امتیاز فقر مناطق روستایی منهای مناطق شهری شهرستان",
+      "source": "منبع: پایگاه داده رفاه شهرستانی سرزمین آریان (۴۲۸ شهرستان)",
+      "gap_note": "تفرش با اختلاف 30 امتیاز بیشترین شکاف روستایی–شهری را دارد",
+      "palette": {
+        "bg1": "#1c0f0e",
+        "bg2": "#361d1b",
+        "card": "#291514",
+        "text": "#fff4f2",
+        "muted": "#edc2bc",
+        "accent": "#f87171",
+        "accent2": "#fbbf24",
+        "stroke": "#61322e"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "تفرش",
+          "sub": "مرکزی",
+          "value": 30,
+          "display": "+30 امتیاز"
+        },
+        {
+          "rank": 2,
+          "tied": true,
+          "name": "الیگودرز",
+          "sub": "لرستان",
+          "value": 29,
+          "display": "+29 امتیاز"
+        },
+        {
+          "rank": 2,
+          "tied": true,
+          "name": "سربیشه",
+          "sub": "خراسان جنوبی",
+          "value": 29,
+          "display": "+29 امتیاز"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "فریدونشهر",
+          "sub": "اصفهان",
+          "value": 28,
+          "display": "+28 امتیاز"
+        },
+        {
+          "rank": 5,
+          "tied": true,
+          "name": "لاهیجان",
+          "sub": "گیلان",
+          "value": 26,
+          "display": "+26 امتیاز"
+        },
+        {
+          "rank": 5,
+          "tied": true,
+          "name": "سیاهکل",
+          "sub": "گیلان",
+          "value": 26,
+          "display": "+26 امتیاز"
+        },
+        {
+          "rank": 5,
+          "tied": true,
+          "name": "جوانرود",
+          "sub": "کرمانشاه",
+          "value": 26,
+          "display": "+26 امتیاز"
+        },
+        {
+          "rank": 5,
+          "tied": true,
+          "name": "ایذه",
+          "sub": "خوزستان",
+          "value": 26,
+          "display": "+26 امتیاز"
+        }
+      ]
+    },
+    {
+      "id": "RNK-029",
+      "layout": "vertical_cols",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "money",
+      "data_file": "content-catalog/new-goals/province-data.csv",
+      "badge": "دهک‌های مرفه استانی | ۳۱ استان",
+      "title": "بیشترین سهم سه دهک بالای درآمدی",
+      "subtitle": "۱۰ استان با بالاترین سهم خانوارها در سه دهک هشتم تا دهم (۱۳۹۷)",
+      "source": "منبع: پایگاه داده رفاه استانی سرزمین آریان (۱۳۹۷)",
+      "gap_note": "تهران با 41.6 درصد پیشتاز است",
+      "palette": {
+        "bg1": "#0a171f",
+        "bg2": "#122c3d",
+        "card": "#0e222f",
+        "text": "#eff9ff",
+        "muted": "#b0d5eb",
+        "accent": "#38bdf8",
+        "accent2": "#34d399",
+        "stroke": "#204e6b"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "تهران",
+          "value": 41.6,
+          "display": "41.6%"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "یزد",
+          "value": 36.0,
+          "display": "36.0%"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "اصفهان",
+          "value": 33.2,
+          "display": "33.2%"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "البرز",
+          "value": 32.2,
+          "display": "32.2%"
+        },
+        {
+          "rank": 5,
+          "tied": false,
+          "name": "مازندران",
+          "value": 30.5,
+          "display": "30.5%"
+        },
+        {
+          "rank": 6,
+          "tied": true,
+          "name": "فارس",
+          "value": 30.0,
+          "display": "30.0%"
+        },
+        {
+          "rank": 6,
+          "tied": true,
+          "name": "سمنان",
+          "value": 30.0,
+          "display": "30.0%"
+        },
+        {
+          "rank": 8,
+          "tied": false,
+          "name": "قم",
+          "value": 29.8,
+          "display": "29.8%"
+        },
+        {
+          "rank": 9,
+          "tied": false,
+          "name": "بوشهر",
+          "value": 29.4,
+          "display": "29.4%"
+        },
+        {
+          "rank": 10,
+          "tied": false,
+          "name": "ایلام",
+          "value": 28.0,
+          "display": "28.0%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-031",
+      "layout": "hero_bars",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "trend",
+      "data_file": "wp-content/themes/sarzaminaryan-child/data/rankings.php",
+      "badge": "بیکاری ۱۳۹۵ | ۴۲۹ شهرستان",
+      "title": "پربیکارترین شهرستان‌های ایران",
+      "subtitle": "۱۰ شهرستان با بالاترین نرخ بیکاری جمعیت فعال ۱۵ ساله و بیشتر",
+      "source": "منبع: مرکز آمار ایران | سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "hero_label": "بالاترین بیکاری",
+      "hero_name": "اسلام‌آباد غرب",
+      "hero_value": "38.7%",
+      "hero_unit": "از جمعیت فعال",
+      "palette": {
+        "bg1": "#fff5f5",
+        "bg2": "#ffe0e0",
+        "card": "#ffffff",
+        "text": "#360d0d",
+        "muted": "#7d3b3b",
+        "accent": "#dc2626",
+        "accent2": "#475569",
+        "stroke": "#f5baba"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "اسلام‌آباد غرب",
+          "sub": "کرمانشاه",
+          "value": 38.7,
+          "display": "38.7%"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "ثلاث باباجانی",
+          "sub": "کرمانشاه",
+          "value": 36.1,
+          "display": "36.1%"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "جوانرود",
+          "sub": "کرمانشاه",
+          "value": 32.6,
+          "display": "32.6%"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "روانسر",
+          "sub": "کرمانشاه",
+          "value": 31.5,
+          "display": "31.5%"
+        },
+        {
+          "rank": 5,
+          "tied": true,
+          "name": "فارسان",
+          "sub": "چهارمحال و بختیاری",
+          "value": 29.7,
+          "display": "29.7%"
+        },
+        {
+          "rank": 5,
+          "tied": true,
+          "name": "هرسین",
+          "sub": "کرمانشاه",
+          "value": 29.7,
+          "display": "29.7%"
+        },
+        {
+          "rank": 7,
+          "tied": false,
+          "name": "مریوان",
+          "sub": "کردستان",
+          "value": 28.6,
+          "display": "28.6%"
+        },
+        {
+          "rank": 8,
+          "tied": false,
+          "name": "پاوه",
+          "sub": "کرمانشاه",
+          "value": 28.3,
+          "display": "28.3%"
+        },
+        {
+          "rank": 9,
+          "tied": false,
+          "name": "کوهرنگ",
+          "sub": "چهارمحال و بختیاری",
+          "value": 27.1,
+          "display": "27.1%"
+        },
+        {
+          "rank": 10,
+          "tied": false,
+          "name": "گیلانغرب",
+          "sub": "کرمانشاه",
+          "value": 25.9,
+          "display": "25.9%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-032",
+      "layout": "pill_grid",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "star",
+      "data_file": "wp-content/themes/sarzaminaryan-child/data/rankings.php",
+      "badge": "اشتغال بالا ۱۳۹۵ | ۴۲۹ شهرستان",
+      "title": "کم‌بیکارترین شهرستان‌های ایران",
+      "subtitle": "۱۰ شهرستان با پایین‌ترین نرخ بیکاری در سرشماری ۱۳۹۵",
+      "source": "منبع: مرکز آمار ایران | سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "gap_note": "ابوموسی با تنها 1.0 درصد کمترین نرخ بیکاری را دارد",
+      "palette": {
+        "bg1": "#f0fdf4",
+        "bg2": "#d6f7df",
+        "card": "#ffffff",
+        "text": "#0b2e16",
+        "muted": "#2d6b41",
+        "accent": "#16a34a",
+        "accent2": "#0284c7",
+        "stroke": "#aee8be"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "ابوموسی",
+          "sub": "هرمزگان",
+          "value": 1.0,
+          "display": "1.0%"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "ایجرود",
+          "sub": "زنجان",
+          "value": 3.4,
+          "display": "3.4%"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "خوشاب",
+          "sub": "خراسان رضوی",
+          "value": 3.6,
+          "display": "3.6%"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "نیر",
+          "sub": "اردبیل",
+          "value": 3.7,
+          "display": "3.7%"
+        },
+        {
+          "rank": 5,
+          "tied": true,
+          "name": "آرادان",
+          "sub": "سمنان",
+          "value": 4.1,
+          "display": "4.1%"
+        },
+        {
+          "rank": 5,
+          "tied": true,
+          "name": "گراش",
+          "sub": "فارس",
+          "value": 4.1,
+          "display": "4.1%"
+        },
+        {
+          "rank": 7,
+          "tied": false,
+          "name": "عسلویه",
+          "sub": "بوشهر",
+          "value": 4.2,
+          "display": "4.2%"
+        },
+        {
+          "rank": 8,
+          "tied": false,
+          "name": "سلطانیه",
+          "sub": "زنجان",
+          "value": 5.3,
+          "display": "5.3%"
+        },
+        {
+          "rank": 9,
+          "tied": false,
+          "name": "خوسف",
+          "sub": "خراسان جنوبی",
+          "value": 5.4,
+          "display": "5.4%"
+        },
+        {
+          "rank": 10,
+          "tied": true,
+          "name": "دلیجان",
+          "sub": "مرکزی",
+          "value": 5.6,
+          "display": "5.6%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-034",
+      "layout": "hero_bars",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "trend",
+      "data_file": "wp-content/themes/sarzaminaryan-child/data/rankings.php",
+      "badge": "مشارکت اقتصادی ۱۳۹۵ | ۴۲۹ شهرستان",
+      "title": "پرتلاش‌ترین و فعال‌ترین شهرستان‌های ایران",
+      "subtitle": "۱۰ شهرستان با بالاترین نرخ مشارکت اقتصادی جمعیت ۱۵ سال و بیشتر",
+      "source": "منبع: مرکز آمار ایران | سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "hero_label": "بیشترین مشارکت",
+      "hero_name": "ابوموسی",
+      "hero_value": "81.5%",
+      "hero_unit": "مشارکت اقتصادی",
+      "palette": {
+        "bg1": "#0d1b12",
+        "bg2": "#193624",
+        "card": "#12261a",
+        "text": "#f2fdf6",
+        "muted": "#b2dbbf",
+        "accent": "#22c55e",
+        "accent2": "#eab308",
+        "stroke": "#29573a"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "ابوموسی",
+          "sub": "هرمزگان",
+          "value": 81.5,
+          "display": "81.5%"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "عسلویه",
+          "sub": "بوشهر",
+          "value": 73.5,
+          "display": "73.5%"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "کنگان",
+          "sub": "بوشهر",
+          "value": 68.1,
+          "display": "68.1%"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "سرباز",
+          "sub": "سیستان و بلوچستان",
+          "value": 55.0,
+          "display": "55.0%"
+        },
+        {
+          "rank": 5,
+          "tied": false,
+          "name": "سردشت",
+          "sub": "آذربایجان غربی",
+          "value": 54.8,
+          "display": "54.8%"
+        },
+        {
+          "rank": 6,
+          "tied": false,
+          "name": "مریوان",
+          "sub": "کردستان",
+          "value": 53.6,
+          "display": "53.6%"
+        },
+        {
+          "rank": 7,
+          "tied": false,
+          "name": "خوشاب",
+          "sub": "خراسان رضوی",
+          "value": 52.2,
+          "display": "52.2%"
+        },
+        {
+          "rank": 8,
+          "tied": false,
+          "name": "کنارک",
+          "sub": "سیستان و بلوچستان",
+          "value": 51.9,
+          "display": "51.9%"
+        },
+        {
+          "rank": 9,
+          "tied": false,
+          "name": "راز و جرگلان",
+          "sub": "خراسان شمالی",
+          "value": 51.7,
+          "display": "51.7%"
+        },
+        {
+          "rank": 10,
+          "tied": false,
+          "name": "مراوه‌تپه",
+          "sub": "گلستان",
+          "value": 51.6,
+          "display": "51.6%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-035",
+      "layout": "stepped_bars",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "users",
+      "data_file": "wp-content/themes/sarzaminaryan-child/data/rankings.php",
+      "badge": "بازار کار زنان ۱۳۹۵ | ۴۲۹ شهرستان",
+      "title": "کمترین نرخ مشارکت اقتصادی زنان",
+      "subtitle": "۱۰ شهرستان با پایین‌ترین حضور ثبت‌شده زنان در نیروی کار (۱۳۹۵)",
+      "source": "منبع: مرکز آمار ایران | سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "gap_note": "کمترین نرخ ثبت‌شده در بهار برابر با 4.6 درصد است",
+      "palette": {
+        "bg1": "#1b0d24",
+        "bg2": "#331745",
+        "card": "#261233",
+        "text": "#faf5ff",
+        "muted": "#dec2f2",
+        "accent": "#c084fc",
+        "accent2": "#38bdf8",
+        "stroke": "#562973"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "بهار",
+          "sub": "همدان",
+          "value": 4.6,
+          "display": "4.6%"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "کبودرآهنگ",
+          "sub": "همدان",
+          "value": 5.7,
+          "display": "5.7%"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "سرعین",
+          "sub": "اردبیل",
+          "value": 5.8,
+          "display": "5.8%"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "بهارستان",
+          "sub": "تهران",
+          "value": 5.8,
+          "display": "5.8%"
+        },
+        {
+          "rank": 5,
+          "tied": false,
+          "name": "فامنین",
+          "sub": "همدان",
+          "value": 6.8,
+          "display": "6.8%"
+        },
+        {
+          "rank": 6,
+          "tied": true,
+          "name": "سلطانیه",
+          "sub": "زنجان",
+          "value": 7.1,
+          "display": "7.1%"
+        },
+        {
+          "rank": 6,
+          "tied": true,
+          "name": "رزن",
+          "sub": "همدان",
+          "value": 7.1,
+          "display": "7.1%"
+        },
+        {
+          "rank": 8,
+          "tied": true,
+          "name": "قرچک",
+          "sub": "تهران",
+          "value": 7.4,
+          "display": "7.4%"
+        },
+        {
+          "rank": 8,
+          "tied": true,
+          "name": "فریمان",
+          "sub": "خراسان رضوی",
+          "value": 7.4,
+          "display": "7.4%"
+        },
+        {
+          "rank": 10,
+          "tied": false,
+          "name": "کیار",
+          "sub": "چهارمحال و بختیاری",
+          "value": 7.6,
+          "display": "7.6%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-036",
+      "layout": "pill_grid",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "scale",
+      "data_file": "wp-content/themes/sarzaminaryan-child/data/rankings.php",
+      "badge": "بیکاری زنان ۱۳۹۵ | ۴۲۹ شهرستان",
+      "title": "بالاترین نرخ بیکاری زنان در ایران",
+      "subtitle": "۱۰ شهرستان با بیشترین نرخ بیکاری زنان فعال ۱۵ ساله و بیشتر",
+      "source": "منبع: مرکز آمار ایران | سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "gap_note": "اسلام‌آباد غرب با 65.0 درصد بالاترین بیکاری زنان را دارد",
+      "palette": {
+        "bg1": "#1e0c18",
+        "bg2": "#38142d",
+        "card": "#2a1022",
+        "text": "#fff1f9",
+        "muted": "#edb8d8",
+        "accent": "#f472b6",
+        "accent2": "#fbbf24",
+        "stroke": "#63254f"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "اسلام‌آباد غرب",
+          "sub": "کرمانشاه",
+          "value": 65.0,
+          "display": "65.0%"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "جوانرود",
+          "sub": "کرمانشاه",
+          "value": 59.2,
+          "display": "59.2%"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "ثلاث باباجانی",
+          "sub": "کرمانشاه",
+          "value": 55.6,
+          "display": "55.6%"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "هرسین",
+          "sub": "کرمانشاه",
+          "value": 53.6,
+          "display": "53.6%"
+        },
+        {
+          "rank": 5,
+          "tied": false,
+          "name": "روانسر",
+          "sub": "کرمانشاه",
+          "value": 51.9,
+          "display": "51.9%"
+        },
+        {
+          "rank": 6,
+          "tied": false,
+          "name": "گیلانغرب",
+          "sub": "کرمانشاه",
+          "value": 46.1,
+          "display": "46.1%"
+        },
+        {
+          "rank": 7,
+          "tied": false,
+          "name": "بهاباد",
+          "sub": "یزد",
+          "value": 45.8,
+          "display": "45.8%"
+        },
+        {
+          "rank": 8,
+          "tied": false,
+          "name": "بن",
+          "sub": "چهارمحال و بختیاری",
+          "value": 44.2,
+          "display": "44.2%"
+        },
+        {
+          "rank": 9,
+          "tied": true,
+          "name": "ملکان",
+          "sub": "آذربایجان شرقی",
+          "value": 44.1,
+          "display": "44.1%"
+        },
+        {
+          "rank": 9,
+          "tied": true,
+          "name": "مریوان",
+          "sub": "کردستان",
+          "value": 44.1,
+          "display": "44.1%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-037",
+      "layout": "vertical_cols",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "scale",
+      "data_file": "wp-content/themes/sarzaminaryan-child/data/rankings.php",
+      "badge": "بیکاری مردان ۱۳۹۵ | ۴۲۹ شهرستان",
+      "title": "بالاترین نرخ بیکاری مردان در ایران",
+      "subtitle": "۱۰ شهرستان با بیشترین نرخ بیکاری مردان فعال ۱۵ ساله و بیشتر",
+      "source": "منبع: مرکز آمار ایران | سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "gap_note": "ثلاث باباجانی با 32.3 درصد در صدر جدول بیکاری مردان است",
+      "palette": {
+        "bg1": "#121622",
+        "bg2": "#212940",
+        "card": "#191f30",
+        "text": "#f3f6fc",
+        "muted": "#bcc7de",
+        "accent": "#60a5fa",
+        "accent2": "#fb7185",
+        "stroke": "#354163"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "ثلاث باباجانی",
+          "sub": "کرمانشاه",
+          "value": 32.3,
+          "display": "32.3%"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "اسلام‌آباد غرب",
+          "sub": "کرمانشاه",
+          "value": 32.0,
+          "display": "32.0%"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "فارسان",
+          "sub": "چهارمحال و بختیاری",
+          "value": 29.3,
+          "display": "29.3%"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "روانسر",
+          "sub": "کرمانشاه",
+          "value": 29.0,
+          "display": "29.0%"
+        },
+        {
+          "rank": 5,
+          "tied": false,
+          "name": "جوانرود",
+          "sub": "کرمانشاه",
+          "value": 28.1,
+          "display": "28.1%"
+        },
+        {
+          "rank": 6,
+          "tied": false,
+          "name": "هرسین",
+          "sub": "کرمانشاه",
+          "value": 25.6,
+          "display": "25.6%"
+        },
+        {
+          "rank": 7,
+          "tied": false,
+          "name": "پاوه",
+          "sub": "کرمانشاه",
+          "value": 25.0,
+          "display": "25.0%"
+        },
+        {
+          "rank": 8,
+          "tied": false,
+          "name": "کوهرنگ",
+          "sub": "چهارمحال و بختیاری",
+          "value": 24.9,
+          "display": "24.9%"
+        },
+        {
+          "rank": 9,
+          "tied": false,
+          "name": "مریوان",
+          "sub": "کردستان",
+          "value": 24.1,
+          "display": "24.1%"
+        },
+        {
+          "rank": 10,
+          "tied": true,
+          "name": "هشترود",
+          "sub": "آذربایجان شرقی",
+          "value": 23.1,
+          "display": "23.1%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-041",
+      "layout": "podium_list",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "star",
+      "data_file": "wp-content/themes/sarzaminaryan-child/data/rankings.php",
+      "badge": "تحصیلات عالی ۱۳۹۵ | ۴۲۹ شهرستان",
+      "title": "تحصیل‌کرده‌ترین شهرستان‌های ایران",
+      "subtitle": "۱۰ شهرستان با بالاترین سهم فارغ‌التحصیلان دانشگاهی (۱۵+ سال)",
+      "source": "منبع: مرکز آمار ایران | سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "gap_note": "سمنان با 42.3 درصد رکورددار تحصیلات عالی است",
+      "palette": {
+        "bg1": "#0d122e",
+        "bg2": "#192359",
+        "card": "#131a42",
+        "text": "#f2f5ff",
+        "muted": "#bbc6f2",
+        "accent": "#818cf8",
+        "accent2": "#22d3ee",
+        "stroke": "#2e3d8a"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "سمنان",
+          "sub": "سمنان",
+          "value": 42.3,
+          "display": "42.3%"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "ابوموسی",
+          "sub": "هرمزگان",
+          "value": 40.1,
+          "display": "40.1%"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "تهران",
+          "sub": "تهران",
+          "value": 36.9,
+          "display": "36.9%"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "کنگان",
+          "sub": "بوشهر",
+          "value": 36.7,
+          "display": "36.7%"
+        },
+        {
+          "rank": 5,
+          "tied": false,
+          "name": "جم",
+          "sub": "بوشهر",
+          "value": 36.0,
+          "display": "36.0%"
+        },
+        {
+          "rank": 6,
+          "tied": false,
+          "name": "ایلام",
+          "sub": "ایلام",
+          "value": 35.6,
+          "display": "35.6%"
+        },
+        {
+          "rank": 7,
+          "tied": false,
+          "name": "بوشهر",
+          "sub": "بوشهر",
+          "value": 33.1,
+          "display": "33.1%"
+        },
+        {
+          "rank": 8,
+          "tied": false,
+          "name": "شهرکرد",
+          "sub": "چهارمحال و بختیاری",
+          "value": 32.3,
+          "display": "32.3%"
+        },
+        {
+          "rank": 9,
+          "tied": false,
+          "name": "بیرجند",
+          "sub": "خراسان جنوبی",
+          "value": 32.2,
+          "display": "32.2%"
+        },
+        {
+          "rank": 10,
+          "tied": false,
+          "name": "ساری",
+          "sub": "مازندران",
+          "value": 31.7,
+          "display": "31.7%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-042",
+      "layout": "hero_bars",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "scale",
+      "data_file": "wp-content/themes/sarzaminaryan-child/data/rankings.php",
+      "badge": "تحصیلات عالی ۱۳۹۵ | ۴۲۹ شهرستان",
+      "title": "کمترین سهم تحصیلات دانشگاهی در ایران",
+      "subtitle": "۱۰ شهرستان با پایین‌ترین درصد جمعیت دارای مدرک آموزش عالی",
+      "source": "منبع: مرکز آمار ایران | سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "hero_label": "کمترین سهم",
+      "hero_name": "سرباز",
+      "hero_value": "3.8%",
+      "hero_unit": "مدرک دانشگاهی",
+      "palette": {
+        "bg1": "#f8fafc",
+        "bg2": "#e2e8f0",
+        "card": "#ffffff",
+        "text": "#0f172a",
+        "muted": "#475569",
+        "accent": "#4f46e5",
+        "accent2": "#0891b2",
+        "stroke": "#cbd5e1"
+      },
+      "items": [
+        {
+          "rank": 429,
+          "tied": false,
+          "name": "سرباز",
+          "sub": "سیستان و بلوچستان",
+          "value": 3.8,
+          "display": "3.8%"
+        },
+        {
+          "rank": 428,
+          "tied": false,
+          "name": "زاوه",
+          "sub": "خراسان رضوی",
+          "value": 4.1,
+          "display": "4.1%"
+        },
+        {
+          "rank": 427,
+          "tied": false,
+          "name": "ایجرود",
+          "sub": "زنجان",
+          "value": 4.2,
+          "display": "4.2%"
+        },
+        {
+          "rank": 426,
+          "tied": false,
+          "name": "هیرمند",
+          "sub": "سیستان و بلوچستان",
+          "value": 4.3,
+          "display": "4.3%"
+        },
+        {
+          "rank": 425,
+          "tied": false,
+          "name": "فیروزه",
+          "sub": "خراسان رضوی",
+          "value": 4.4,
+          "display": "4.4%"
+        },
+        {
+          "rank": 424,
+          "tied": false,
+          "name": "خوشاب",
+          "sub": "خراسان رضوی",
+          "value": 4.8,
+          "display": "4.8%"
+        },
+        {
+          "rank": 423,
+          "tied": true,
+          "name": "مهرستان",
+          "sub": "سیستان و بلوچستان",
+          "value": 5.0,
+          "display": "5.0%"
+        },
+        {
+          "rank": 423,
+          "tied": true,
+          "name": "میرجاوه",
+          "sub": "سیستان و بلوچستان",
+          "value": 5.0,
+          "display": "5.0%"
+        },
+        {
+          "rank": 421,
+          "tied": false,
+          "name": "رودبار جنوب",
+          "sub": "کرمان",
+          "value": 5.5,
+          "display": "5.5%"
+        },
+        {
+          "rank": 420,
+          "tied": false,
+          "name": "قصرقند",
+          "sub": "سیستان و بلوچستان",
+          "value": 5.6,
+          "display": "5.6%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-043",
+      "layout": "pill_grid",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "star",
+      "data_file": "wp-content/themes/sarzaminaryan-child/data/rankings.php",
+      "badge": "سواد کل ۱۳۹۵ | ۴۲۹ شهرستان",
+      "title": "باسوادترین شهرستان‌های ایران",
+      "subtitle": "۱۰ شهرستان با بالاترین نرخ سواد جمعیت ۱۵ ساله و بیشتر (۱۳۹۵)",
+      "source": "منبع: مرکز آمار ایران | سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "gap_note": "ابوموسی با نرخ 99.4 درصد پیشتاز سواد کشور است",
+      "palette": {
+        "bg1": "#ecfeff",
+        "bg2": "#ccf5fa",
+        "card": "#ffffff",
+        "text": "#083344",
+        "muted": "#2d6073",
+        "accent": "#0891b2",
+        "accent2": "#7c3aed",
+        "stroke": "#a5e6f0"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "ابوموسی",
+          "sub": "هرمزگان",
+          "value": 99.4,
+          "display": "99.4%"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "تهران",
+          "sub": "تهران",
+          "value": 94.4,
+          "display": "94.4%"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "پردیس",
+          "sub": "تهران",
+          "value": 93.5,
+          "display": "93.5%"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "بوشهر",
+          "sub": "بوشهر",
+          "value": 93.1,
+          "display": "93.1%"
+        },
+        {
+          "rank": 5,
+          "tied": false,
+          "name": "سمنان",
+          "sub": "سمنان",
+          "value": 93.0,
+          "display": "93.0%"
+        },
+        {
+          "rank": 6,
+          "tied": false,
+          "name": "فردیس",
+          "sub": "البرز",
+          "value": 92.7,
+          "display": "92.7%"
+        },
+        {
+          "rank": 7,
+          "tied": false,
+          "name": "کرج",
+          "sub": "البرز",
+          "value": 92.6,
+          "display": "92.6%"
+        },
+        {
+          "rank": 8,
+          "tied": true,
+          "name": "شاهین‌شهر",
+          "sub": "اصفهان",
+          "value": 92.5,
+          "display": "92.5%"
+        },
+        {
+          "rank": 8,
+          "tied": true,
+          "name": "شیراز",
+          "sub": "فارس",
+          "value": 92.5,
+          "display": "92.5%"
+        },
+        {
+          "rank": 10,
+          "tied": false,
+          "name": "بافق",
+          "sub": "یزد",
+          "value": 92.0,
+          "display": "92.0%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-044",
+      "layout": "stepped_bars",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "scale",
+      "data_file": "wp-content/themes/sarzaminaryan-child/data/rankings.php",
+      "badge": "نرخ سواد ۱۳۹۵ | ۴۲۹ شهرستان",
+      "title": "پایین‌ترین نرخ سواد در شهرستان‌های ایران",
+      "subtitle": "۱۰ شهرستان نیازمند توجه ویژه در آموزش پایه بزرگسالان (۱۵+ سال)",
+      "source": "منبع: مرکز آمار ایران | سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "gap_note": "کمترین نرخ سواد در سرباز برابر با 52.1 درصد ثبت شده است",
+      "palette": {
+        "bg1": "#fffbeb",
+        "bg2": "#fef0c7",
+        "card": "#ffffff",
+        "text": "#332203",
+        "muted": "#75551a",
+        "accent": "#d97706",
+        "accent2": "#dc2626",
+        "stroke": "#f5dca0"
+      },
+      "items": [
+        {
+          "rank": 429,
+          "tied": false,
+          "name": "سرباز",
+          "sub": "سیستان و بلوچستان",
+          "value": 52.1,
+          "display": "52.1%"
+        },
+        {
+          "rank": 428,
+          "tied": false,
+          "name": "قصرقند",
+          "sub": "سیستان و بلوچستان",
+          "value": 55.9,
+          "display": "55.9%"
+        },
+        {
+          "rank": 427,
+          "tied": false,
+          "name": "فنوج",
+          "sub": "سیستان و بلوچستان",
+          "value": 57.4,
+          "display": "57.4%"
+        },
+        {
+          "rank": 426,
+          "tied": false,
+          "name": "مهرستان",
+          "sub": "سیستان و بلوچستان",
+          "value": 57.9,
+          "display": "57.9%"
+        },
+        {
+          "rank": 425,
+          "tied": false,
+          "name": "نیک‌شهر",
+          "sub": "سیستان و بلوچستان",
+          "value": 58.1,
+          "display": "58.1%"
+        },
+        {
+          "rank": 424,
+          "tied": false,
+          "name": "چابهار",
+          "sub": "سیستان و بلوچستان",
+          "value": 61.1,
+          "display": "61.1%"
+        },
+        {
+          "rank": 423,
+          "tied": false,
+          "name": "دلگان",
+          "sub": "سیستان و بلوچستان",
+          "value": 61.3,
+          "display": "61.3%"
+        },
+        {
+          "rank": 422,
+          "tied": false,
+          "name": "سیب و سوران",
+          "sub": "سیستان و بلوچستان",
+          "value": 62.6,
+          "display": "62.6%"
+        },
+        {
+          "rank": 421,
+          "tied": false,
+          "name": "اندیکا",
+          "sub": "خوزستان",
+          "value": 63.5,
+          "display": "63.5%"
+        },
+        {
+          "rank": 420,
+          "tied": false,
+          "name": "خداآفرین",
+          "sub": "آذربایجان شرقی",
+          "value": 64.3,
+          "display": "64.3%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-075",
+      "layout": "hero_bars",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "leaf",
+      "data_file": "irangeo/data/out/tourism_phase9.json",
+      "badge": "گردشگری جهانی یونسکو | ۷ روستای ایران",
+      "title": "روستاهای جهانی گردشگری ایران",
+      "subtitle": "فهرست روستاهای برگزیده ایران در سازمان جهانی گردشگری (UN Tourism)",
+      "source": "منبع: پایگاه گردشگری و یونسکو سرزمین آریان (UN Tourism)",
+      "hero_label": "نخستین ثبت",
+      "hero_name": "کندوان",
+      "hero_value": "2023",
+      "hero_unit": "سال ثبت جهانی",
+      "palette": {
+        "bg1": "#081e18",
+        "bg2": "#103b2f",
+        "card": "#0c2c23",
+        "text": "#ecfdf7",
+        "muted": "#a8decb",
+        "accent": "#10b981",
+        "accent2": "#fbbf24",
+        "stroke": "#1e5e4b"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "کندوان",
+          "sub": "آذربایجان شرقی",
+          "value": 3,
+          "display": "2023"
+        },
+        {
+          "rank": 2,
+          "name": "اصفهک",
+          "sub": "خراسان جنوبی",
+          "value": 4,
+          "display": "2024"
+        },
+        {
+          "rank": 3,
+          "name": "کندلوس",
+          "sub": "مازندران",
+          "value": 5,
+          "display": "2025"
+        },
+        {
+          "rank": 4,
+          "name": "شفیع‌آباد",
+          "sub": "کرمان",
+          "value": 5,
+          "display": "2025"
+        },
+        {
+          "rank": 5,
+          "name": "سهیلی",
+          "sub": "هرمزگان",
+          "value": 5,
+          "display": "2025"
+        },
+        {
+          "rank": 6,
+          "name": "قلعه‌بالا",
+          "sub": "سمنان",
+          "value": 6,
+          "display": "2026"
+        },
+        {
+          "rank": 7,
+          "name": "موئیل",
+          "sub": "اردبیل",
+          "value": 6,
+          "display": "2026"
+        }
+      ]
+    },
+    {
+      "id": "RNK-093",
+      "layout": "podium_list",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "trophy",
+      "data_file": "content-catalog/sports/county-sports.csv",
+      "badge": "ورزش شهرستانی | ۶۴۷ رکورد تاییدشده",
+      "title": "پرافتخارترین شهرستان‌های ورزشی ایران",
+      "subtitle": "۱۰ شهرستان دارای بیشترین حضور، باشگاه و رکورد ورزشی ثبت‌شده",
+      "source": "منبع: پایگاه داده ورزش شهرستانی سرزمین آریان (۶۴۷ رکورد)",
+      "gap_note": "تهران با 22 رکورد ورزشی تاییدشده صدرنشین است",
+      "palette": {
+        "bg1": "#0a1c17",
+        "bg2": "#14382e",
+        "card": "#0f2b23",
+        "text": "#f0fdfa",
+        "muted": "#b0e0d5",
+        "accent": "#2dd4bf",
+        "accent2": "#facc15",
+        "stroke": "#245c4c"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "تهران",
+          "sub": "تهران",
+          "value": 22,
+          "display": "22 رکورد"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "تبریز",
+          "sub": "آذربایجان شرقی",
+          "value": 12,
+          "display": "12 رکورد"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "اصفهان",
+          "sub": "اصفهان",
+          "value": 11,
+          "display": "11 رکورد"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "مشهد",
+          "sub": "خراسان رضوی",
+          "value": 10,
+          "display": "10 رکورد"
+        },
+        {
+          "rank": 5,
+          "tied": true,
+          "name": "اهواز",
+          "sub": "خوزستان",
+          "value": 9,
+          "display": "9 رکورد"
+        },
+        {
+          "rank": 5,
+          "tied": true,
+          "name": "اردبیل",
+          "sub": "اردبیل",
+          "value": 9,
+          "display": "9 رکورد"
+        },
+        {
+          "rank": 7,
+          "tied": true,
+          "name": "رشت",
+          "sub": "گیلان",
+          "value": 7,
+          "display": "7 رکورد"
+        },
+        {
+          "rank": 7,
+          "tied": true,
+          "name": "بندرعباس",
+          "sub": "هرمزگان",
+          "value": 7,
+          "display": "7 رکورد"
+        },
+        {
+          "rank": 9,
+          "tied": true,
+          "name": "شهرکرد",
+          "sub": "چهارمحال و بختیاری",
+          "value": 6,
+          "display": "6 رکورد"
+        },
+        {
+          "rank": 9,
+          "tied": true,
+          "name": "کرج",
+          "sub": "البرز",
+          "value": 6,
+          "display": "6 رکورد"
+        }
+      ]
+    }
+  ]
+}

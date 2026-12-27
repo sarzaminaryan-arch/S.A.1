@@ -27,10 +27,12 @@ def load_source(rel):
         import csv
         with open(p, encoding="utf-8") as f:
             return list(csv.DictReader(f))
+    if p.suffix.lower() == ".php":
+        return [ln for ln in p.read_text(encoding="utf-8").splitlines() if "=>" in ln]
     raw = json.loads(p.read_text(encoding="utf-8"))
     if isinstance(raw, list):
         return raw
-    for k in ("rows", "items", "counties", "provinces", "data"):
+    for k in ("rows", "items", "counties", "provinces", "data", "btv_villages", "creative_cities", "geoparks", "province_honors"):
         if k in raw and isinstance(raw[k], list):
             return raw[k]
     raise RuntimeError(f"Unknown source schema: {rel}")
