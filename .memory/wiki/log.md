@@ -1,3 +1,9 @@
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **انیمیشن سریالی فصل ۴ (`VS-33..VS-35`) + پکیج متن ۲۹ دوئل (`Instagram + YouTube Shorts`)**
+
+- تأیید مالک و اصلاح نشانگر تایپ (`clipPath` هم‌عرض واژه در `render_versus_v3_anim.mjs`).
+- ساخت `tools/infographics/build_anim_social_packs.py` برای تولید خودکار `instagram-caption.txt` و `youtube-shorts.txt` با لینک‌های واقعی `https://sarzaminaryan.ir/province/<slug>/` برای هر ۲۹ دوئل GoT v3 (`VS-07..VS-35`).
+- رندر و آپلود ۳ پوشهٔ اختصاصی فصل ۴ در Drive `1RHRpKtjdtWh1TVwK__tYaXVSZUq7JI9H`: `VS-33` (`1USbv7NndqUwIlOP3hakAyHPRDwBtuBDe`, ۴/۴)، `VS-34` (`1B_yaPjIESvLbPdqhr8ibsJgQxgYiWanB`, ۴/۴)، `VS-35` (`1NFgUU9xlIyx7-K4VMIirRWn_RlDHBlHO`, ۴/۴).
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **پروژهٔ انیمیشن دوئل‌ها — پایلوت `VS-33` + پژوهش ابزار و موسیقی مجاز GoT**
 
 - نصب `imageio-ffmpeg` در `/tmp/pyff/` (`ffmpeg-linux-x86_64-v9.0.2`)، ساخت `tools/infographics/render_versus_v3_anim.mjs` و رندر پایلوت `VS-33` (`1080×1920`, `24fps`, `15s`, `360` فریم، `2,332,281 B` MP4) با بازبینی دیداری ۴ کی‌فریم (`2.2s`, `4.2s`, `9.0s`, `13.5s`).

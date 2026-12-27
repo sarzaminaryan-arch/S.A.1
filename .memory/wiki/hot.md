@@ -1,3 +1,9 @@
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 انیمیشن فصل ۴ (`VS-33..VS-35`) — پوشهٔ اختصاصی + Reels/Shorts ✓**
+
+- **قالب واحد:** `1080×1920` (`9:16`, `24fps`, `15s` H.264) برای Instagram Reels و YouTube Shorts + کاور PNG + کپشن IG + تیتر/هشتگ/توضیحات YouTube با لینک زندهٔ `sarzaminaryan.ir/province/<slug>/`.
+- **پوشهٔ مادر Drive:** `1RHRpKtjdtWh1TVwK__tYaXVSZUq7JI9H` (`VS-33` `1USbv7NndqUwIlOP3hakAyHPRDwBtuBDe` · `VS-34` `1B_yaPjIESvLbPdqhr8ibsJgQxgYiWanB` · `VS-35` `1NFgUU9xlIyx7-K4VMIirRWn_RlDHBlHO`).
+- **مولد پکیج متن ۲۹ دوئل:** `tools/infographics/build_anim_social_packs.py`.
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 پایلوت انیمیشن دوئل `VS-33` (تهران vs مازندران — منتظر تأیید) ✓**
 
 - **موتور:** `tools/infographics/render_versus_v3_anim.mjs` (`SVG + Sharp + FFmpeg`، `1080×1920`, `24fps`, `15s`, `2.22 MB` MP4).

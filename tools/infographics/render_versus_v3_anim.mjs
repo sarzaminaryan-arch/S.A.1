@@ -365,9 +365,14 @@ function renderBannerAnim(cx, topY, bw, bh, p, sideId, id, t, phase, dropP, text
   const barH = Math.max(10, Math.round(bh * 0.036));
   const grommetR = Math.max(3.5, Math.round(bw * 0.015));
 
-  // Typewriter clip wipes (Persian RTL + English LTR!)
-  const wFa = typeWipe(`wf_${sideId}_${id}`, "rtl", cx - bw * 0.45, cx + bw * 0.45, faY - faSize * 1.15, faY + faSize * 0.42, easeOutCubic(textP), p.accent);
-  const wEn = typeWipe(`we_${sideId}_${id}`, "ltr", cx - bw * 0.45, cx + bw * 0.45, enY - enSize * 1.1, enY + enLines.length * enSize * 1.15, easeOutCubic(enP), p.ink);
+  // Estimate actual rendered text widths so the glowing typewriter cursor hugs the final letter tightly!
+  const estFaW = Math.min(bw * 0.86, Math.max(bw * 0.28, [...p.fa].reduce((a, c) => a + (c === " " ? faSize * 0.30 : c === "‌" ? 0 : "آادذرزژو".includes(c) ? faSize * 0.43 : faSize * 0.56), 0) + 28));
+  const longestEn = enLines.reduce((a, b) => (a.length >= b.length ? a : b), "");
+  const estEnW = Math.min(bw * 0.88, Math.max(bw * 0.32, longestEn.length * (enSize * 0.82 + 1.8 * fSc) + 24));
+
+  // Typewriter clip wipes (Persian RTL + English LTR!) hugging the real word bounds
+  const wFa = typeWipe(`wf_${sideId}_${id}`, "rtl", cx - estFaW / 2, cx + estFaW / 2, faY - faSize * 1.15, faY + faSize * 0.42, easeOutCubic(textP), p.accent);
+  const wEn = typeWipe(`we_${sideId}_${id}`, "ltr", cx - estEnW / 2, cx + estEnW / 2, enY - enSize * 1.1, enY + enLines.length * enSize * 1.15, easeOutCubic(enP), p.ink);
 
   const enBlock = enLines.map((ln, idx) =>
     warEnText(cx, enY + idx * Math.round(enSize * 1.15), ln, { size: enSize, color: p.ink, strokeColor: p.textShadow ? "#000000" : null, ls: Math.max(1.0, +(1.8 * fSc).toFixed(1)) })
@@ -570,7 +575,9 @@ function sceneStats(m, logo, t, id) {
     const wB = Math.round(Math.max(24, Math.round((mt.b / maxV) * barMax)) * fillP);
     const barY = y + rowH - (isShorts ? 38 : 30);
 
-    const wLbl = typeWipe(`wl_${i}_${id}`, "rtl", cx - 260, cx + 260, y + 18, y + (isShorts ? 84 : 68), labelP, "#f5c451");
+  // Estimate label width so the center stat cursor stays tight on the Persian title
+    const estLblW = Math.min(500, Math.max(180, [...mt.label].reduce((a, c) => a + (c === " " ? 7 : c === "‌" ? 0 : 14), 0) + 46));
+    const wLbl = typeWipe(`wl_${i}_${id}`, "rtl", cx - estLblW / 2, cx + estLblW / 2, y + 18, y + (isShorts ? 84 : 68), labelP, "#f5c451");
     defs += wLbl.clipDef;
 
     const aNumStr = fillP >= 0.99 ? fa(mt.aStr) : fmtCount({ key: mt.key, aStr: mt.aStr, bStr: mt.bStr, val: mt.a }, fillP);

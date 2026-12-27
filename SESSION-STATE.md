@@ -1,3 +1,13 @@
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 تولید سریالی انیمیشن دوئل‌ها (Reels + Shorts واحد `1080×1920`) — فصل ۴ (`VS-33..VS-35`) تکمیل شد! ✓**
+
+- **استاندارد نهایی تأییدشده:** هر دوئل یک ویدیوی واحد `1080×1920` (`9:16`, `24fps`, `15s`, H.264 — مشترک برای Instagram Reels و YouTube Shorts!) + کاور PNG + کپشن اینستاگرام + فایل مجزای تیتر/هشتگ/توضیحات YouTube Shorts همراه لینک‌های واقعی `https://sarzaminaryan.ir/province/<slug>/`.
+- **بهینه‌سازی نشانگر تایپ (`render_versus_v3_anim.mjs`):** عرض `clipPath` دقیقاً متناسب با عرض واژه فارسی/انگلیسی تنظیم شد تا نشانگر دقیقاً چسبیده به حرف آخر حرکت کند.
+- **مولد پکیج متن ۲۹ دوئل GoT v3 (`VS-07..VS-35`):** `tools/infographics/build_anim_social_packs.py` (تولید کامل `instagram-caption.txt` + `youtube-shorts.txt` برای کل ۲۹ دوئل).
+- **پوشهٔ مادر Drive (`VS-Animated-Reels-Shorts`):** **`1RHRpKtjdtWh1TVwK__tYaXVSZUq7JI9H`**:
+  - **`VS-33-Tehran-vs-Mazandaran`** (`1USbv7NndqUwIlOP3hakAyHPRDwBtuBDe`, ۴/۴ فایل؛ MP4 `1fosNvGteMTKTROTLs9E8LdWhKD3rjUvW`, `2.23 MB`).
+  - **`VS-34-Hormozgan-vs-West-Azerbaijan`** (`1B_yaPjIESvLbPdqhr8ibsJgQxgYiWanB`, ۴/۴ فایل؛ MP4 `1D8-m2gh7vQs51mrz3xA5SSosh1tazD8f`, `2.39 MB`).
+  - **`VS-35-Kerman-vs-Semnan`** (`1NFgUU9xlIyx7-K4VMIirRWn_RlDHBlHO`, ۴/۴ فایل؛ MP4 آپلودشده، `2.33 MB`).
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 پروژهٔ جدید: انیمیشن‌سازی دوئل‌های استانی — پایلوت `VS-33` (تهران vs مازندران) آمادهٔ تأیید! ✓**
 
 - **موتور برنامه‌ای ساخته‌شده:** `tools/infographics/render_versus_v3_anim.mjs` (`SVG + Sharp + FFmpeg`، بازاستفادهٔ خودکار از تمام ۳۱ نشان هِرالدیک `render_versus_v3.mjs`، بدون تحریف حروف فارسی با `clipPath` RTL/LTR).
