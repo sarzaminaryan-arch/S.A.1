@@ -9,7 +9,8 @@
   - **فصل ۳ (`VS-30..VS-32`):** رندر و بررسی بصری ۶/۶ کی‌فریم کامل؛ **`VS-Anim-Batch2-S3-VS30-32.zip`** (`1QXTd-HjKpQv_k12-m5CSD7t-p51v5sZc`, `9,487,073 B`, SHA-256 `aea1274f0dd12c8eb2ac8225c14efc0c22fefefd30be71a710c6bb696ba4acb3`, ۱۲ فایل).
   - **فصل ۲ (`VS-27..VS-29`):** رندر و بررسی بصری ۶/۶ کی‌فریم کامل؛ **`VS-Anim-Batch3-S2-VS27-29.zip`** (`15ExTh5SKKwJpyxLuTj8k2G9uuyi5P8iw`, `9,539,603 B`, SHA-256 `34b4b712515878048e30ebc21f1357f76858671336ae7cc35f67d8211cc1ae8e`, ۱۲ فایل).
   - **فصل ۱ (`VS-24..VS-26`):** رندر و بررسی بصری ۶/۶ کی‌فریم کامل؛ **`VS-Anim-Batch4-S1-VS24-26.zip`** (`1HxBsB81QTRiX4f3gYufGBBf-DB_BCjPo`, `9,515,300 B`, SHA-256 `9ac19fcce2d5f00e7e559eb23ddcc4198fb7700555e062e8dfaccab4fbb97ce5`, ۱۲ فایل). **۱۲/۱۲ ابردربی (فصل‌های ۱–۴: `VS-24..VS-35`) کامل شد!**
-  - نوبت بعدی: **`Batch 5 — VS-19..VS-23`** (`versus-v3-batch7-data.json`: خراسان جنوبی vs قزوین · چهارمحال و بختیاری vs کهگیلویه و بویراحمد · قم vs ایلام · خراسان شمالی vs زنجان · کردستان vs البرز).
+  - **فینال ۳۱/۳۱ (`VS-19..VS-23`):** رندر و بررسی بصری ۱۰/۱۰ کی‌فریم کامل؛ **`VS-Anim-Batch5-VS19-23.zip`** (`1-JYW2yyEhpedj4duz3fuaKL_Qb1R61xK`, `16,056,586 B`, SHA-256 `e4b0eefde2b793b445979778bebceca3e5a94f3410e42aae08bc22cb7d2a94bd`, ۲۰ فایل / ۵ دوئل).
+  - نوبت بعدی: **`Batch 6 — VS-16..VS-18`** (`versus-v3-batch6-data.json`: آذربایجان شرقی vs گیلان · لرستان vs آذربایجان غربی · گلستان vs هرمزگان).
   - پوشه‌های انفرادی فصل ۴: `VS-33` (`1USbv7NndqUwIlOP3hakAyHPRDwBtuBDe`), `VS-34` (`1B_yaPjIESvLbPdqhr8ibsJgQxgYiWanB`), `VS-35` (`1NFgUU9xlIyx7-K4VMIirRWn_RlDHBlHO`).
 
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 پروژهٔ جدید: انیمیشن‌سازی دوئل‌های استانی — پایلوت `VS-33` (تهران vs مازندران) آمادهٔ تأیید! ✓**
