@@ -2,8 +2,9 @@
 
 - **تنظیمات تأییدشدهٔ مالک:** ریتم آرام‌تر (`1.25s` / `1.75s`, ~`30s`) + صدای نرم‌تر و زیرتر کیبورد لپ‌تاپ (`4.2–6.8 kHz`, `mean -28.2 dB`) + تحویل به‌صورت **بچ‌زیپ ۱۰تایی**.
 - **پوشهٔ مادر Drive (`RNK-Animated-Reels-Shorts`):** `1VmyTuTqYSCLgsAH9BdDGvgPBQxFiON_F`
-  - **Batch 1 (`RNK-001..010`):** `1j55KZILXOx-gDs-LIbtp0Gg3rJu2nuA4` (`12.53 MB`, ۲۰ فایل, SHA `0c7f83c8…`) — **۱۰/۹۹ کامل!**
-- **ابزارها:** `synth_laptop_typing.py` · `render_ranking_anim.mjs` · `run_rnk_batch.py`. بعدی: **Batch 2 (`RNK-011..020`)**.
+  - **Batch 1 (`RNK-001..010`):** `1j55KZILXOx-gDs-LIbtp0Gg3rJu2nuA4` (`12.53 MB`, ۲۰ فایل, SHA `0c7f83c8…`)
+  - **Batch 2 (`RNK-011..020`):** `1EYkmyUtObF488zuAeec9f0_CJQoA5yOX` (`13.51 MB`, ۲۰ فایل, SHA `e6bacbae…`) — **۲۰/۹۹ کامل!**
+- **ابزارها:** `synth_laptop_typing.py` · `render_ranking_anim.mjs` · `run_rnk_batch.py`. بعدی: **Batch 3 (`RNK-021..030`)**.
 
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 انیمیشن فصل ۴ (`VS-33..VS-35`) — پوشهٔ اختصاصی + Reels/Shorts ✓**
 
