@@ -139,6 +139,21 @@ function normalizeRows(article) {
       })),
     };
   }
+  if (Array.isArray(article.hot_items) && article.hot_items.length > 0) {
+    const hot = article.hot_items.slice(0, 5).map((it, idx) => ({
+      ...it,
+      rankLabel: fa(it.rank ?? idx + 1) + (it.tied ? "=" : ""),
+      sectionHeader: idx === 0 ? (article.hot_label || "گرم‌ترین") : null,
+      tone: "hot",
+    }));
+    const cold = (article.cold_items || []).slice(0, 5).map((it, idx) => ({
+      ...it,
+      rankLabel: fa(it.rank ?? idx + 1) + (it.tied ? "=" : ""),
+      sectionHeader: idx === 0 ? (article.cold_label || "سردترین") : null,
+      tone: "cold",
+    }));
+    return { mode: "split", rows: [...hot, ...cold] };
+  }
   const top = (article.top_items || []).slice(0, 5).map((it, idx) => ({
     ...it,
     rankLabel: fa(it.rank ?? idx + 1) + (it.tied ? "=" : ""),
@@ -238,6 +253,10 @@ function buildFrameSvg(article, norm, tl, logo, frameIdx) {
     <linearGradient id="barAccentBot" x1="1" y1="0" x2="0" y2="0">
       <stop offset="0%" stop-color="#f43f5e"/>
       <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+    <linearGradient id="barAccentCold" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
     </linearGradient>
   `;
 
@@ -361,6 +380,7 @@ function buildFrameSvg(article, norm, tl, logo, frameIdx) {
     const e = easeOutCubic(p);
     const active = t >= rt.start && t <= rt.end;
     const isBottom = r.tone === "bottom";
+    const isCold = r.tone === "cold";
     const splitGap = norm.mode === "split" && i >= 5 ? splitGapPx : 0;
     const ry = listStartY + i * stepY + splitGap + (1 - e) * 14;
 
@@ -369,7 +389,7 @@ function buildFrameSvg(article, norm, tl, logo, frameIdx) {
       rowsSvg += rtlText(W - pad - 6, ry - 18, r.sectionHeader, {
         size: 23,
         weight: 800,
-        color: isBottom ? (isLight ? "#be123c" : "#fb7185") : (isLight ? textCol : accent),
+        color: isBottom ? (isLight ? "#be123c" : "#fb7185") : isCold ? "#38bdf8" : (isLight ? textCol : accent),
         anchor: "right",
         op: Math.min(1, p * 2.5),
       });
@@ -384,9 +404,13 @@ function buildFrameSvg(article, norm, tl, logo, frameIdx) {
         ? "#d97706"
         : isBottom
         ? "#f43f5e"
+        : isCold
+        ? "#0ea5e9"
+        : r.tone === "hot"
+        ? "#fb923c"
         : accent2;
     const rankInk = r.tone === "gold" || r.tone === "silver" ? "#0f172a" : "#f8fafc";
-    const cardBorder = active ? accent : i === 0 && !isBottom ? accent : stroke;
+    const cardBorder = active ? (isCold ? "#38bdf8" : accent) : i === 0 && !isBottom && !isCold ? accent : stroke;
     const cardBorderOp = active ? 0.95 : i === 0 ? 0.65 : isLight ? 0.85 : 0.7;
     const cardBorderW = active ? 2.8 : i === 0 ? 2.0 : 1.4;
 
@@ -415,7 +439,7 @@ function buildFrameSvg(article, norm, tl, logo, frameIdx) {
     const liveVal = formatLiveCounter(rawDisp, p);
     const unitStr = r.unit ? ` ${r.unit}` : "";
     const valSize = liveVal.length > 10 ? 23 : 27;
-    const valCol = isBottom ? (isLight ? "#be123c" : "#fb7185") : active || i === 0 ? (isLight ? textCol : accent) : textCol;
+    const valCol = isBottom ? (isLight ? "#be123c" : "#fb7185") : isCold ? "#38bdf8" : active || i === 0 ? (isLight ? textCol : accent) : textCol;
 
     const nameWithSub = subStr
       ? `<text x="${nameRightX}" y="${ry + 48}" font-family="Vazirmatn, sans-serif" text-anchor="start" direction="rtl" unicode-bidi="isolate"><tspan font-size="${nameSize}" font-weight="800" fill="${textCol}">${esc(r.name)}</tspan><tspan font-size="21" font-weight="600" fill="${muted}" fill-opacity="0.88">${esc(subStr)}</tspan></text>`
@@ -432,7 +456,7 @@ function buildFrameSvg(article, norm, tl, logo, frameIdx) {
       ${wipe.cursor}
       ${rtlText(valLeftX, ry + 48, `${liveVal}${unitStr}`, { size: valSize, weight: 800, color: valCol, anchor: "left" })}
       <rect x="${barLeftX}" y="${barY.toFixed(1)}" width="${barMaxW}" height="${barH}" rx="5" fill="${barBg}"/>
-      <rect x="${(barRightX - barW).toFixed(1)}" y="${barY.toFixed(1)}" width="${barW}" height="${barH}" rx="5" fill="${isBottom ? "url(#barAccentBot)" : "url(#barAccent)"}"/>
+      <rect x="${(barRightX - barW).toFixed(1)}" y="${barY.toFixed(1)}" width="${barW}" height="${barH}" rx="5" fill="${isBottom ? "url(#barAccentBot)" : isCold ? "url(#barAccentCold)" : "url(#barAccent)"}"/>
     </g>`;
   });
 

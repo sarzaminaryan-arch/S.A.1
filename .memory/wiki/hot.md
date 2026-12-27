@@ -6,8 +6,9 @@
   - **Batch 2 (`RNK-011..020`):** `1EYkmyUtObF488zuAeec9f0_CJQoA5yOX` (`13.51 MB`, ۲۰ فایل, SHA `e6bacbae…`)
   - **Batch 3 (`RNK-021..030`):** `1mnoOS6j-IaiEOnCYsQjDe67glYfuoIp1` (`12.56 MB`, ۲۰ فایل, SHA `8bb21eeb…`)
   - **Batch 4 (`RNK-031..040`):** `1TkanIHbaqaKoIeM3DwO_3FbyyVU1J6Lq` (`13.83 MB`, ۲۰ فایل, SHA `c88dbf23…`)
-  - **Batch 5 (`RNK-041..050`):** `1HJnkEPMbyfhRweUebYSj4uo_xnFs_VzZ` (`12.66 MB`, ۲۰ فایل, SHA `2fedba10…`) — **۵۰/۹۹ (نیمهٔ پروژه)!**
-- **ابزارها:** `synth_laptop_typing.py` · `render_ranking_anim.mjs` · `run_rnk_batch.py`. بعدی: **Batch 6 (`RNK-051..060`)**.
+  - **Batch 5 (`RNK-041..050`):** `1HJnkEPMbyfhRweUebYSj4uo_xnFs_VzZ` (`12.66 MB`, ۲۰ فایل, SHA `2fedba10…`)
+  - **Batch 6 (`RNK-051..060`):** `1jVbrIAx8kW1PiU7oY59RiE2rT1uMs78N` (`11.99 MB`, ۲۰ فایل, SHA `4dde4fea…`, شامل `thermal_spectrum`) — **۶۰/۹۹ کامل!**
+- **ابزارها:** `synth_laptop_typing.py` · `render_ranking_anim.mjs` · `run_rnk_batch.py`. بعدی: **Batch 7 (`RNK-061..070`)**.
 
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 انیمیشن فصل ۴ (`VS-33..VS-35`) — پوشهٔ اختصاصی + Reels/Shorts ✓**
 
