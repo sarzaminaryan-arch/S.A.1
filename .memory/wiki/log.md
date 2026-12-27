@@ -1,3 +1,12 @@
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **بچ ۴ دوئل استانی v3 (`VS-10`..`VS-12`, ۲۴ WebP GoT) + جایگزینی `اصالت و دیرینگی`**
+
+- اعمال تغییر ۷ شاخص ثابت به دستور مالک: جایگزینی `تنوع رشته‌های ورزشی` با `اصالت و دیرینگی (antiquity_province.json)`؛ حفظ ۶ شاخص قبلی از جمله `HDI`.
+- ممیزی ۳۱ استان نشان داد ۱۰ استان مقدار `antiquity = None` دارند و دقیقاً ۶ استان بازی‌نشده دارای داده کامل هستند → طراحی ۳ دوئل متعادل: `VS-10` سمنان vs البرز (`۵–۲`)، `VS-11` مرکزی vs زنجان (`۵–۲`)، `VS-12` سیستان و بلوچستان vs ایلام (`۴–۳`).
+- تکمیل حسابرسی دومنبعی `content-catalog/external-verified/versus-batch4-sources.json` (جاده‌ها: `fa.wikipedia` سپتامبر ۲۰۲۶ + `amarfact` RMTO 1403 + `tabnak`؛ کتابخانه‌های ثابت: `irib-news`, `mehrnews`, `defapress`, `hawarzagros`, `ensafnews`, `ghatreh/isna`, `iqna`).
+- ارتقای `tools/infographics/render_versus_v3.mjs` (آرگومان‌های CLI، ۶ نشان خطی تازه، دوخطی‌سازی `SISTAN & BALUCHESTAN` روی پرچم و نرمال‌سازی فاصله در `warEnText`) + ساخت `versus_v3_batch4_data.py` و `versus-v3-batch4-data.json`.
+- رندر ۲۴ WebP (`15.6–61.7 KB`, `budget_fails=[]`) + بازبینی دیداری ۶ featured + ۲ نمونه `instagram` + ZIP (`994,118 B`, SHA-256 `fe95319c…`).
+- آپلود ۷/۷ فایل در Drive `13ii6ZruNi8VM3g-moAlKEQZ692bYOCXz` (ZIP `1oc5XGaalRnkTmnUUANgePwLCyAKPTUow` + PNGهای `01..06`) + به‌روزرسانی `DEBT-23` ردیف ۳۱ Google Sheet و `VERSUS-CAMPAIGN-ROADMAP.md`.
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **ثبت هدف جدید `DEBT-23` + تحویل بچ ۳ دوئل استانی v3 (`VS-07`..`VS-09`, ۲۴ WebP GoT)**
 
 - ثبت رسمی هدف مداوم دوئل‌های ۳۱ استان (`DEBT-23`) در ردیف ۳۱ دفترکل Google Sheets و ساخت نقشهٔ راه `content-catalog/ranking-articles/VERSUS-CAMPAIGN-ROADMAP.md`.

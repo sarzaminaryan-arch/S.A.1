@@ -1,0 +1,131 @@
+{
+  "batch": "versus-batch-4",
+  "duels": ["VS-10", "VS-11", "VS-12"],
+  "verified_date": "2026-12-27",
+  "fixed_7_indicators": [
+    "antiquity (IranGeo composite score 0-100)",
+    "world_honors_total_province (UNESCO + global honors)",
+    "roads_freeway_plus_highway_km (RMTO / Wikipedia)",
+    "literacy_10_49_1400 (SCI %)",
+    "doctors_per_10k_1405 (IRIMC per 10k)",
+    "public_libraries_fixed (IPLF institutional + participatory + independent)",
+    "hdi_2023 (Human Development Index 0-1)"
+  ],
+  "roads_freeway_plus_highway_km": {
+    "semnan": {
+      "freeway": 30,
+      "highway": 693,
+      "total": 723,
+      "sources": [
+        "https://fa.wikipedia.org/wiki/%D9%81%D9%87%D8%B1%D8%B3%D8%AA_%D8%AC%D8%A7%D8%AF%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86 (Sep 2026: 30 freeway + 693 highway = 723 km)"
+      ]
+    },
+    "alborz": {
+      "freeway": 143,
+      "highway": 93,
+      "total": 236,
+      "sources": [
+        "https://fa.wikipedia.org/wiki/%D9%81%D9%87%D8%B1%D8%B3%D8%AA_%D8%AC%D8%A7%D8%AF%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86 (Sep 2026: 143 + 93 = 236 km)",
+        "https://amarfact.com/statistic/alborz-roads-length-by-type-1403 (RMTO 1403: 143 + 92 = 235 km)"
+      ]
+    },
+    "markazi": {
+      "freeway": 259,
+      "highway": 567,
+      "total": 826,
+      "sources": [
+        "https://amarfact.com/statistic/road-lengths-markazi-province (RMTO 1403: 259 freeway + 567 highway = 826 km)"
+      ]
+    },
+    "zanjan": {
+      "freeway": 200,
+      "highway": 160,
+      "total": 360,
+      "sources": [
+        "https://fa.wikipedia.org/wiki/%D9%81%D9%87%D8%B1%D8%B3%D8%AA_%D8%AC%D8%A7%D8%AF%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86 (Sep 2026: 200 + 160 = 360 km)",
+        "https://tabnak.ir/fa/news/601164290/legacy-ostanha-1164290 (Apr 2024: 200 + 140 = 340 km)"
+      ]
+    },
+    "sistan-baluchestan": {
+      "freeway": 0,
+      "highway": 639,
+      "total": 639,
+      "sources": [
+        "https://fa.wikipedia.org/wiki/%D9%81%D9%87%D8%B1%D8%B3%D8%AA_%D8%AC%D8%A7%D8%AF%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86 (Sep 2026: 0 + 639 = 639 km)",
+        "https://amarfact.com/statistic/sistan-baluchestan-roads-length (RMTO 1403: 0 + 597 = 597 km)"
+      ]
+    },
+    "ilam": {
+      "freeway": 0,
+      "highway": 180,
+      "total": 180,
+      "sources": [
+        "https://fa.wikipedia.org/wiki/%D9%81%D9%87%D8%B1%D8%B3%D8%AA_%D8%AC%D8%A7%D8%AF%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86 (Sep 2026: 0 + 180 = 180 km)",
+        "https://amarfact.com/statistic/ilam-roads-by-type (RMTO 1403: 0 + 160 = 160 km)"
+      ]
+    }
+  },
+  "public_libraries_fixed_institutional_plus_participatory": {
+    "semnan": {
+      "institutional": 56,
+      "participatory": 20,
+      "independent": 3,
+      "total": 79,
+      "note": "IQNA & Khabaronline Nov 10, 2026 cite 83 total incl. other units; IRIB Nov 11, 2026 gives exact fixed breakdown 56 + 20 + 3 = 79.",
+      "sources": [
+        "https://www.irib-news.ir/fa/news/5963729/ (Nov 11, 2026 — exact 56 + 20 + 3 = 79)",
+        "https://iqna.ir/fa/news/4388465/ (Nov 10, 2026 — 56 institutional, 83 total)"
+      ]
+    },
+    "alborz": {
+      "total": 78,
+      "excluded": "6 mobile fleets / 120 total service points",
+      "sources": [
+        "https://www.irib-news.ir/fa/news/5970661/ (Nov 18, 2026 — 78 public libraries)",
+        "https://www.ghatreh.com/news/nn14050865096537856000/ (ISNA Nov 18, 2026 — 78 public libraries)",
+        "https://www.mehrnews.com/news/6661576/ (Nov 19, 2025 baseline — 76)"
+      ]
+    },
+    "markazi": {
+      "institutional": 78,
+      "participatory": 7,
+      "independent": 2,
+      "total": 87,
+      "note": "Ensafnews Dec 26, 2026 confirms 88 service points incl. 1 mobile (= 87 fixed). IRIB Nov 14, 2026 cites 84 active.",
+      "sources": [
+        "https://www.mehrnews.com/news/6586456/ (Sep 11, 2025 — exact 78 + 7 + 2 = 87)",
+        "https://ensafnews.com/686619/ (Dec 26, 2026 — 88 incl. 1 mobile = 87 fixed)"
+      ]
+    },
+    "zanjan": {
+      "institutional": 80,
+      "participatory": 14,
+      "total": 94,
+      "excluded": "6 mobile units (100 total incl. mobile)",
+      "sources": [
+        "https://www.mehrnews.com/news/6980051/ (Oct 17, 2026 — 44 urban + 36 rural + 14 participatory = 94 fixed; 100 incl. 6 mobile)",
+        "https://tadbireashena.ir/6597/ (Nov 12, 2025 baseline — 104)"
+      ]
+    },
+    "sistan-baluchestan": {
+      "institutional": 69,
+      "participatory": 17,
+      "independent": 2,
+      "total": 88,
+      "sources": [
+        "https://defapress.ir/fa/news/877998/ (Nov 15, 2026 — exact 69 + 17 + 2 = 88)",
+        "https://mehrnews.com/news/6303824/ (Dec 1, 2024 baseline — 86 pre-expansion)"
+      ]
+    },
+    "ilam": {
+      "institutional": 47,
+      "participatory": 6,
+      "total": 53,
+      "note": "Mehr Sep 24, 2025 & Namafar Feb 2025 report 58 total (incl. study halls/mobile); Sep 2026 local report gives exact fixed breakdown 33 urban + 14 rural + 6 participatory = 53.",
+      "sources": [
+        "https://www.hawarzagros.ir/%DA%A9%D8%AA%D8%A7%D8%A8-%D8%AC%D8%B2-%D8%AC%D8%AF%D8%A7-%D9%86%D8%A7%D9%BE%D8%B0%DB%8C%D8%B1%DB%8C-%D8%A7%D8%B2-%D8%B2%D9%86%D8%AF%DA%AF%DB%8C-%D9%85%D8%A7-%D8%A7%D8%B3%D8%AA/ (Sep 5, 2026 — 33 + 14 + 6 = 53)",
+        "https://www.mehrnews.com/news/6599981/ (Sep 24, 2025 — 58 total incl. mobile/other)"
+      ]
+    }
+  }
+}

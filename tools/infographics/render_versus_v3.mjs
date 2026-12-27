@@ -17,10 +17,14 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const sharp = require("/tmp/sh/node_modules/sharp");
 
+const args = Object.fromEntries(process.argv.slice(2).map((a) => {
+  const m = a.match(/^--([^=]+)=(.*)$/);
+  return m ? [m[1], m[2]] : [a.replace(/^--/, ""), true];
+}));
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
-const DATA_PATH = path.join(ROOT, "tools/infographics/versus-v3-batch3-data.json");
-const OUT_DIR = path.join(ROOT, "deliverables/ranking-infographics/versus-batch-3");
-const PREVIEW_DIR = "/tmp/sa-info-versus-batch-3";
+const DATA_PATH = args.data ? path.resolve(ROOT, args.data) : path.join(ROOT, "tools/infographics/versus-v3-batch3-data.json");
+const OUT_DIR = args.out ? path.resolve(ROOT, args.out) : path.join(ROOT, "deliverables/ranking-infographics/versus-batch-3");
+const PREVIEW_DIR = args.tmp || "/tmp/sa-info-versus-batch-3";
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 fs.mkdirSync(PREVIEW_DIR, { recursive: true });
@@ -48,8 +52,9 @@ function ltrText(x, y, text, { size = 22, weight = 800, color = "#fff", anchor =
   return `<text x="${x}" y="${y}" font-family="${family}" font-size="${size}" font-weight="${weight}" fill="${color}"${op} text-anchor="${anchor}" direction="ltr" unicode-bidi="isolate"${lsp}>${esc(text)}</text>`;
 }
 function warEnText(x, y, text, { size = 24, color = "#fff", strokeColor = null, ls = 2.6 } = {}) {
+  const clean = String(text).replace(/\s+/g, " ").trim();
   const stk = strokeColor ? ` stroke="${strokeColor}" stroke-width="${Math.max(0.6, size * 0.032).toFixed(2)}" paint-order="stroke"` : "";
-  return `<text x="${x}" y="${y}" font-family="Cinzel, DejaVu Serif, serif" font-size="${size}" font-weight="900" fill="${color}"${stk} text-anchor="middle" direction="ltr" unicode-bidi="isolate" letter-spacing="${ls}">${esc(text)}</text>`;
+  return `<text x="${x}" y="${y}" font-family="Cinzel, DejaVu Serif, serif" font-size="${size}" font-weight="900" fill="${color}"${stk} text-anchor="middle" direction="ltr" unicode-bidi="isolate" letter-spacing="${ls}">${esc(clean)}</text>`;
 }
 
 const ICONS = {
@@ -145,6 +150,69 @@ function sigilCrest(kind, cx, cy, s, color, ink) {
       <path d="M16 101 Q60 108 104 101" fill="none" stroke-width="3"/>
     `);
   }
+  if (kind === "semnan") {
+    // Bastam historical tower / Persian caravanserai portal + Silk Road desert star
+    return wrap(`
+      <path d="M22 92 V42 L60 16 L98 42 V92 Z" stroke-width="2.5"/>
+      <path d="M40 92 V56 Q40 34 60 28 Q80 34 80 56 V92 Z" fill="${ink}" stroke="none"/>
+      <path d="M60 44 L64 56 L76 56 L66 63 L70 75 L60 67 L50 75 L54 63 L44 56 L56 56 Z" stroke="none"/>
+      <path d="M12 97 Q60 106 108 97" fill="none" stroke-width="3.5"/>
+    `);
+  }
+  if (kind === "alborz") {
+    // Alborz sharp snow ridge + iconic Karaj/Amir Kabir arch dam silhouette
+    return wrap(`
+      <path d="M10 66 L36 22 L54 46 L72 16 L90 44 L110 66 Z" stroke-width="2.2"/>
+      <path d="M72 16 L80 34 L72 29 L64 36 Z" fill="${ink}" stroke="none" opacity="0.85"/>
+      <path d="M18 68 Q60 98 102 68 L102 92 Q60 108 18 92 Z" fill-opacity="0.92" stroke-width="2"/>
+      <path d="M26 78 Q60 100 94 78" fill="none" stroke="${ink}" stroke-width="2.5" opacity="0.8"/>
+    `);
+  }
+  if (kind === "markazi") {
+    // Arak historical arched dome + sunburst industrial heritage ring
+    return wrap(`
+      <circle cx="60" cy="48" r="36" fill="none" stroke-width="3.5" stroke-dasharray="10 6"/>
+      <path d="M36 86 V54 Q36 30 60 22 Q84 30 84 54 V86 Z" stroke-width="2.2"/>
+      <path d="M48 86 V62 A12 12 0 0 1 72 62 V86 Z" fill="${ink}" stroke="none"/>
+      <rect x="20" y="86" width="80" height="8" rx="1"/>
+      <path d="M16 101 Q60 108 104 101" fill="none" stroke-width="3"/>
+    `);
+  }
+  if (kind === "zanjan") {
+    // Soltaniyeh iconic turquoise egg dome + twin flanking minarets
+    return wrap(`
+      <rect x="20" y="34" width="10" height="58" rx="2"/>
+      <rect x="90" y="34" width="10" height="58" rx="2"/>
+      <circle cx="25" cy="30" r="4" stroke="none"/>
+      <circle cx="95" cy="30" r="4" stroke="none"/>
+      <path d="M34 62 Q34 18 60 12 Q86 18 86 62 Z" stroke-width="2.2"/>
+      <path d="M44 62 Q44 30 60 24 Q76 30 76 62 Z" fill="${ink}" stroke="none" opacity="0.35"/>
+      <rect x="30" y="62" width="60" height="30" rx="2"/>
+      <path d="M48 92 V74 A12 12 0 0 1 72 74 V92 Z" fill="${ink}" stroke="none"/>
+      <path d="M12 98 Q60 106 108 98" fill="none" stroke-width="3.2"/>
+    `);
+  }
+  if (kind === "sistan") {
+    // Shahr-e Sukhteh solar disk + desert fortress portal (Martell desert homage)
+    return wrap(`
+      <circle cx="60" cy="34" r="18" fill="none" stroke-width="3.5"/>
+      <circle cx="60" cy="34" r="8" stroke="none"/>
+      <path d="M60 6 V14 M60 54 V62 M32 34 H40 M80 34 H88 M40 14 L46 20 M80 14 L74 20 M40 54 L46 48 M80 54 L74 48" stroke-width="3"/>
+      <path d="M18 92 V64 H32 V72 H46 V60 H74 V72 H88 V64 H102 V92 Z" stroke-width="2"/>
+      <path d="M50 92 V76 A10 10 0 0 1 70 76 V92 Z" fill="${ink}" stroke="none"/>
+      <path d="M10 99 Q60 106 110 99" fill="none" stroke-width="3.2"/>
+    `);
+  }
+  if (kind === "ilam") {
+    // Zagros oak branch/crown + Vali Castle arch
+    return wrap(`
+      <path d="M60 14 C78 24 88 42 78 58 C72 68 64 66 60 60 C56 66 48 68 42 58 C32 42 42 24 60 14 Z" stroke-width="2.2"/>
+      <path d="M60 22 V62" fill="none" stroke="${ink}" stroke-width="2.6"/>
+      <path d="M24 92 V68 H96 V92 Z" stroke-width="2"/>
+      <path d="M46 92 V76 A14 14 0 0 1 74 76 V92 Z" fill="${ink}" stroke="none"/>
+      <path d="M14 99 Q60 107 106 99" fill="none" stroke-width="3.2"/>
+    `);
+  }
   // sabalan: Twin snowy volcanic peak + Sheikh Safi turquoise dome silhouette
   return wrap(`
     <path d="M10 86 L34 38 L52 54 L60 22 L72 52 L88 36 L110 86 Z" stroke-width="2.5"/>
@@ -203,12 +271,17 @@ function houseBanner(cx, topY, bw, bh, p, id, fontScale = 1) {
   const clipId = `clip_${id}`;
 
   // Typography placement INSIDE the clean upper 62% colored cloth zone!
-  const faSize = Math.round((p.fa.length > 8 ? 42 : 52) * fontScale);
-  const enSize = Math.round((p.en.length > 9 ? 23 : p.en.length > 7 ? 26 : 29) * fontScale);
-  const sigilY = topY + Math.round(bh * 0.25);
-  const faY = topY + Math.round(bh * 0.50);
+  const faSize = Math.round((p.fa.length > 14 ? 30 : p.fa.length > 8 ? 42 : 52) * fontScale);
+  const enLines = String(p.en).split("\n");
+  const maxEnLen = Math.max(...enLines.map((s) => s.length));
+  const enSize = Math.round((enLines.length > 1 ? (maxEnLen > 10 ? 19 : 22) : maxEnLen > 9 ? 23 : maxEnLen > 7 ? 26 : 29) * fontScale);
+  const sigilY = topY + Math.round(bh * 0.24);
+  const faY = topY + Math.round(bh * 0.49);
   const divY = faY + Math.round(16 * fontScale);
-  const enY = divY + Math.round(33 * fontScale);
+  const enY = divY + Math.round((enLines.length > 1 ? 26 : 33) * fontScale);
+  const enBlock = enLines.map((ln, idx) =>
+    warEnText(cx, enY + idx * Math.round(enSize * 1.15), ln, { size: enSize, color: p.ink, strokeColor: p.textShadow ? "#000000" : null, ls: Math.max(1.0, +(1.8 * fontScale).toFixed(1)) })
+  ).join("");
 
   const barH = Math.max(10, Math.round(bh * 0.036));
   const grommetR = Math.max(3.5, Math.round(bw * 0.015));
@@ -242,7 +315,7 @@ function houseBanner(cx, topY, bw, bh, p, id, fontScale = 1) {
       ${rtlText(cx, faY, p.fa, { size: faSize, weight: 900, color: p.ink, anchor: "middle" })}
       <line x1="${cx - bw * 0.28}" y1="${divY}" x2="${cx + bw * 0.28}" y2="${divY}" stroke="${p.accent}" stroke-width="2.4" opacity="0.92"/>
       <polygon points="${cx},${divY - 6} ${cx + 6},${divY} ${cx},${divY + 6} ${cx - 6},${divY}" fill="${p.accent}"/>
-      ${warEnText(cx, enY, p.en, { size: enSize, color: p.ink, strokeColor: p.textShadow ? "#000000" : null, ls: Math.max(1.2, +(2.2 * fontScale).toFixed(1)) })}
+      ${enBlock}
     </g>
   </g>`;
 }

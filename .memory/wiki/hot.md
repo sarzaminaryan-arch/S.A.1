@@ -1,3 +1,10 @@
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **بچ ۴ دوئل استانی v3 (`VS-10`..`VS-12`, ۲۴ WebP GoT) + جایگزینی `اصالت و دیرینگی` ✓**
+
+- **تغییر ۷ شاخص ثابت مالک:** `اصالت و دیرینگی (antiquity_province.json)` جایگزین `تنوع رشته‌های ورزشی` شد (۶ شاخص دیگر + `HDI` ثابت).
+- **بچ ۴ (`15.6–61.7 KB`, `budget_fails=[]`):** `VS-10` سمنان (`Targaryen`) vs البرز (`Arryn`) `۵–۲` · `VS-11` مرکزی (`Lannister`) vs زنجان (`Baratheon`) `۵–۲` · `VS-12` سیستان و بلوچستان (`Martell`) vs ایلام (`Tyrell`) `۴–۳`.
+- **Drive (`13ii6ZruNi8VM3g-moAlKEQZ692bYOCXz` — ۷/۷):** ZIP **`1oc5XGaalRnkTmnUUANgePwLCyAKPTUow`** (`994,118 B`, SHA `fe95319c…`) + ۶ PNG (`01..06`).
+- **ممیزی `antiquity`:** ۲۱ استان دارای مقدار، ۱۰ استان `None`. پوشش کل: **۱۲ دوئل / ۲۴ استان / ۸۴ WebP**؛ ۷ استان باقی‌مانده همگی `antiquity = None` دارند و منتظر تصمیم مالک هستند.
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **هدف جدید `DEBT-23` + دوئل استانی v3 (`VS-07`..`VS-09`, قالب GoT، ۲۴ WebP) ✓**
 
 - **هدف جدید (`DEBT-23`):** کمپین مداوم دوئل‌های ۳۱ استان در ردیف ۳۱ دفترکل (`1QB3A-D_b7iStQreyAO04Pptl-8n3TcRHMC33YZc3Ofs`) و **`content-catalog/ranking-articles/VERSUS-CAMPAIGN-ROADMAP.md`** (۹ دوئل / ۱۸ استان پوشش‌داده‌شده / ۶۰ WebP؛ باقی‌مانده: ۱۳ استان تازه + دربی‌های بین‌منطقه‌ای).
