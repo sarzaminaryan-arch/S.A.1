@@ -9,8 +9,9 @@
   - **`RNK-Anim-Batch01-RNK-001-RNK-010.zip`** (`1j55KZILXOx-gDs-LIbtp0Gg3rJu2nuA4`, `12,526,480 B`, SHA-256 `0c7f83c8f5025ebc183f6b25a12942c6363cb920d2ae9fa4795a63bcf4f31638`, ۲۰ فایل / ۱۰ ویدیو + ۱۰ کاور؛ ۵/۵ کنترل بصری تأیید شد).
   - **`RNK-Anim-Batch02-RNK-011-RNK-020.zip`** (`1EYkmyUtObF488zuAeec9f0_CJQoA5yOX`, `13,511,774 B`, SHA-256 `e6bacbae9622fcc24f08b6efc34bcf809bfb956ee059fde9857f82c48301ad73`, ۲۰ فایل / ۱۰ ویدیو + ۱۰ کاور؛ ۷/۷ کنترل بصری تأیید شد، `mean -27.8 dB`).
   - **`RNK-Anim-Batch03-RNK-021-RNK-030.zip`** (`1mnoOS6j-IaiEOnCYsQjDe67glYfuoIp1`, `12,556,202 B`, SHA-256 `8bb21eebf46e1018f5b206b9bee74fb0991f944cd9a5488b56b3a442339b1f55`, ۲۰ فایل / ۱۰ ویدیو + ۱۰ کاور؛ ۶/۶ کنترل بصری تأیید شد).
-  - **`RNK-Anim-Batch04-RNK-031-RNK-040.zip`** (`1TkanIHbaqaKoIeM3DwO_3FbyyVU1J6Lq`, `13,828,362 B`, SHA-256 `c88dbf238d4d97b4b948a2d23489def9a316a9090e20a03eae7e169bf556da29`, ۲۰ فایل / ۱۰ ویدیو + ۱۰ کاور؛ ۵/۵ کنترل بصری تأیید شد). **۴۰/۹۹ مقاله کامل!**
-  - نوبت بعدی: **`Batch 5 — RNK-041..RNK-050`** (سپس `Batch 6..10` تا `RNK-100`).
+  - **`RNK-Anim-Batch04-RNK-031-RNK-040.zip`** (`1TkanIHbaqaKoIeM3DwO_3FbyyVU1J6Lq`, `13,828,362 B`, SHA-256 `c88dbf238d4d97b4b948a2d23489def9a316a9090e20a03eae7e169bf556da29`, ۲۰ فایل / ۱۰ ویدیو + ۱۰ کاور؛ ۵/۵ کنترل بصری تأیید شد).
+  - **`RNK-Anim-Batch05-RNK-041-RNK-050.zip`** (`1HJnkEPMbyfhRweUebYSj4uo_xnFs_VzZ`, `12,662,915 B`, SHA-256 `2fedba102663d7393f001a6a836bc78e7e1297b75ef7981cb68961e124159038`, ۲۰ فایل / ۱۰ ویدیو + ۱۰ کاور؛ ۶/۶ کنترل بصری تأیید شد). **۵۰/۹۹ مقاله کامل (نیمهٔ پروژه)!**
+  - نوبت بعدی: **`Batch 6 — RNK-051..RNK-060`** (سپس `Batch 7..10` تا `RNK-100`).
 - **پایلوت اولیه (`RNK-Anim-Pilot-RNK001`):** **`1jZ_mZTg-6lqnYX7p0upugcNJXIMZeozJ`** (MP4 `1pCKgqt-c44Nz1_M-Gmn9FEky7PI5guaa`, کاور `11P99BZdtCDXyq4-cRRcG6AvH1NqKhhW9`).
 
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 تولید سریالی انیمیشن دوئل‌ها (Reels + Shorts واحد `1080×1920`) — فصل ۴ (`VS-33..VS-35`) تکمیل شد! ✓**
