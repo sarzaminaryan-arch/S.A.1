@@ -1,3 +1,10 @@
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **تحویل بچ‌زیپ انیمیشن Batch 1 (`VS-33..35`) + رندر و آپلود Batch 2 (`VS-30..32`, S3)**
+
+- طبق دستور مالک (ارسال لینک دانلود فقط به‌صورت بچ‌زیپ در Drive):
+  - `VS-Anim-Batch1-S4-VS33-35.zip`: `1704YRXQwW2R3Jhg8mws9cCe6yumAUh4i` (`9,572,672 B`, SHA-256 `fdb6d01e8ab4db0d405ea4c7642745b17dd9fd2df0ab82ba01ae7f30d35990e5`).
+  - رندر و کنترل بصری ۶/۶ کی‌فریم `VS-30` (مازندران vs یزد)، `VS-31` (کرمانشاه vs خراسان جنوبی)، `VS-32` (گیلان vs سمنان).
+  - `VS-Anim-Batch2-S3-VS30-32.zip`: `1QXTd-HjKpQv_k12-m5CSD7t-p51v5sZc` (`9,487,073 B`, SHA-256 `aea1274f0dd12c8eb2ac8225c14efc0c22fefefd30be71a710c6bb696ba4acb3`).
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **انیمیشن سریالی فصل ۴ (`VS-33..VS-35`) + پکیج متن ۲۹ دوئل (`Instagram + YouTube Shorts`)**
 
 - تأیید مالک و اصلاح نشانگر تایپ (`clipPath` هم‌عرض واژه در `render_versus_v3_anim.mjs`).

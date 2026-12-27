@@ -1,7 +1,10 @@
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 انیمیشن فصل ۴ (`VS-33..VS-35`) — پوشهٔ اختصاصی + Reels/Shorts ✓**
 
 - **قالب واحد:** `1080×1920` (`9:16`, `24fps`, `15s` H.264) برای Instagram Reels و YouTube Shorts + کاور PNG + کپشن IG + تیتر/هشتگ/توضیحات YouTube با لینک زندهٔ `sarzaminaryan.ir/province/<slug>/`.
-- **پوشهٔ مادر Drive:** `1RHRpKtjdtWh1TVwK__tYaXVSZUq7JI9H` (`VS-33` `1USbv7NndqUwIlOP3hakAyHPRDwBtuBDe` · `VS-34` `1B_yaPjIESvLbPdqhr8ibsJgQxgYiWanB` · `VS-35` `1NFgUU9xlIyx7-K4VMIirRWn_RlDHBlHO`).
+- **سیاست تحویل مالک:** هر نوبت فقط لینک دانلود **بچ زیپ** از Drive فرستاده شود.
+- **بچ‌زیپ‌های آماده (`1RHRpKtjdtWh1TVwK__tYaXVSZUq7JI9H`):**
+  - Batch 1 (`VS-33..35`, S4): `1704YRXQwW2R3Jhg8mws9cCe6yumAUh4i` (`9.57 MB`, SHA `fdb6d01e…`).
+  - Batch 2 (`VS-30..32`, S3): `1QXTd-HjKpQv_k12-m5CSD7t-p51v5sZc` (`9.49 MB`, SHA `aea1274f…`).
 - **مولد پکیج متن ۲۹ دوئل:** `tools/infographics/build_anim_social_packs.py`.
 
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 پایلوت انیمیشن دوئل `VS-33` (تهران vs مازندران — منتظر تأیید) ✓**
