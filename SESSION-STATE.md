@@ -7,6 +7,8 @@
   - **سیاست تحویل مالک:** هر نوبت لینک دانلود **بچ زیپ** از درایو فرستاده شود.
   - **`VS-Anim-Batch1-S4-VS33-35.zip`** (`1704YRXQwW2R3Jhg8mws9cCe6yumAUh4i`, `9,572,672 B`, SHA-256 `fdb6d01e8ab4db0d405ea4c7642745b17dd9fd2df0ab82ba01ae7f30d35990e5`): ۱۲ فایل (۳ پوشه `VS-33..35`).
   - **فصل ۳ (`VS-30..VS-32`):** رندر و بررسی بصری ۶/۶ کی‌فریم کامل؛ **`VS-Anim-Batch2-S3-VS30-32.zip`** (`1QXTd-HjKpQv_k12-m5CSD7t-p51v5sZc`, `9,487,073 B`, SHA-256 `aea1274f0dd12c8eb2ac8225c14efc0c22fefefd30be71a710c6bb696ba4acb3`, ۱۲ فایل).
+  - **فصل ۲ (`VS-27..VS-29`):** رندر و بررسی بصری ۶/۶ کی‌فریم کامل؛ **`VS-Anim-Batch3-S2-VS27-29.zip`** (`15ExTh5SKKwJpyxLuTj8k2G9uuyi5P8iw`, `9,539,603 B`, SHA-256 `34b4b712515878048e30ebc21f1357f76858671336ae7cc35f67d8211cc1ae8e`, ۱۲ فایل).
+  - نوبت بعدی: فصل ۱ (`VS-24..VS-26` در `versus-v3-batch8-data.json`: خوزستان vs کرمان · آذربایجان شرقی vs خراسان رضوی · تهران vs فارس).
   - پوشه‌های انفرادی فصل ۴: `VS-33` (`1USbv7NndqUwIlOP3hakAyHPRDwBtuBDe`), `VS-34` (`1B_yaPjIESvLbPdqhr8ibsJgQxgYiWanB`), `VS-35` (`1NFgUU9xlIyx7-K4VMIirRWn_RlDHBlHO`).
 
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 پروژهٔ جدید: انیمیشن‌سازی دوئل‌های استانی — پایلوت `VS-33` (تهران vs مازندران) آمادهٔ تأیید! ✓**

@@ -5,6 +5,8 @@
 - **بچ‌زیپ‌های آماده (`1RHRpKtjdtWh1TVwK__tYaXVSZUq7JI9H`):**
   - Batch 1 (`VS-33..35`, S4): `1704YRXQwW2R3Jhg8mws9cCe6yumAUh4i` (`9.57 MB`, SHA `fdb6d01e…`).
   - Batch 2 (`VS-30..32`, S3): `1QXTd-HjKpQv_k12-m5CSD7t-p51v5sZc` (`9.49 MB`, SHA `aea1274f…`).
+  - Batch 3 (`VS-27..29`, S2): `15ExTh5SKKwJpyxLuTj8k2G9uuyi5P8iw` (`9.54 MB`, SHA `34b4b712…`).
+  - بعدی: Batch 4 — S1 (`VS-24..26`).
 - **مولد پکیج متن ۲۹ دوئل:** `tools/infographics/build_anim_social_packs.py`.
 
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 پایلوت انیمیشن دوئل `VS-33` (تهران vs مازندران — منتظر تأیید) ✓**
