@@ -1,3 +1,18 @@
+## ۲۰۲۶-۱۲-۲۷ | **چرخش راهبردی مالک: ۱۰۰ مقالهٔ رقابتی و رتبه‌بندی (`DEBT-22`) — تنها بدهی اصلی باقی‌مانده سایت**
+
+- **تصمیم راهبردی مالک (۲۰۲۶-۱۲-۲۷):** کار روی تک‌جاذبه‌ها متوقف شد (`DEBT-06` در شیت `دفترکل_بدهی_سئو` ردیف ۷ ← `SUPERSEDED (PIVOT 2026-12-27)` / `PARKED`). محور اصلی سایت از این پس **رتبه‌بندی و مقایسهٔ استان‌ها و شهرستان‌های ایران** در قالب مقالات رقابتی و اختصاصی سرزمین آریان است.
+- **تحویل بستهٔ کامل ۱۰۰ موضوع (`RNK-001`–`RNK-100`):**
+  - استخراج ۴۴ شاخص زنده از دیتابیس سایت (`rankings.php`: ۱۴، `rankings-irangeo.php`: ۲۹، `rankings-lfs.php`: ۱) + شاخص‌های `rankings-tourism.php`، `county-welfare.csv`، `medical-cities.csv`، `football-clubs.csv`، `county-sports.csv` و `county-plates.php`.
+  - **وضعیت داده:** **`90` مورد `READY_IN_DB`**، **`1` مورد `PARTIAL_DATA`** (`RNK-030` سپردهٔ بانکی)، **`9` مورد `EXTERNAL_DATA_NEEDED`** (کتابخانه، کنکور، امنیت/جرم، نزاع، هوا، تصادف، زلزله، آب، امید به زندگی).
+  - **تفکیک سطح و فاز:** `49` استان · `42` شهرستان · `9` ترکیبی | فاز ۱: `47` · فاز ۲: `33` · فاز ۳: `10` · فاز ۴: `10`.
+  - **کنترل کیفیت سئو:** ۰ تکرار در H1 / عنوان سئو / اسلاگ؛ حداکثر `meta_title` = **۶۱** نویسه؛ حداکثر `meta_desc` = **۱۲۳** نویسه؛ ۱۰۰٪ حضور دقیق `primary_kw` در `lead_subtitle`؛ میانگین `1,836` واژه (مجموع `183,650` واژه).
+- **مسیرهای مرجع (فقط متن مقاله و تصویر شاخص باقی مانده است):**
+  - **مخزن Git:** `content-catalog/ranking-articles/` (`topics-100.csv`, `topics-100-fa.csv`, `topics-100.json`, `README.md`, `seed_supabase.sql`, `topics_part1.py`, `topics_part2.py`).
+  - **Google Sheet مستقل (هر ۱۰۰ ردیف کامل با ۲۱ فیلد سئو):** [`سرزمین آریان | نقشه ۱۰۰ مقاله رقابتی و رتبه‌بندی (RNK-001..RNK-100)`](https://docs.google.com/spreadsheets/d/1KtqpGevo4Uiki8txRg7g3qrgwmB5OOcex-5VFsIWC7Y/edit) — ID: `1KtqpGevo4Uiki8txRg7g3qrgwmB5OOcex-5VFsIWC7Y`.
+  - **Google Sheet دفترکل اصلی (`1QB3A-D_b7iStQreyAO04Pptl-8n3TcRHMC33YZc3Ofs`):** `DEBT-06` (ردیف ۷) ← `PARKED`؛ **`DEBT-22`** (ردیف ۳۰) ← `P0 — SOLE PRIMARY OPEN DEBT`؛ تب خلاصه و لینک `۱۰۰_مقاله_رقابتی` (`sheet_id: 1607033593`) پر شد.
+  - **Supabase (`yesseutgyatmxsaswghb`):** جدول `public.ranking_article_topics` ساخته شده (۲۷ ستون، ۳ ایندکس، RLS فعال). اسکریپت `content-catalog/ranking-articles/seed_supabase.sql` (۱۰۰ ردیف دقیق، `ON CONFLICT DO UPDATE`) برای اجرای یک‌کلیک در SQL Editor آماده است.
+- **بدهی اصلی باقی‌مانده:** تنها بدهی اصلی باز سایت **نگارش متن و تولید تصویر شاخص این ۱۰۰ مقالهٔ رقابتی (`DEBT-22`)** به ترتیبی است که مالک تعیین می‌کند. نسخهٔ قالب زنده همچنان **`2.55.10`** است (بدون تغییر کد/قالب).
+
 ## ۲۰۲۶-۱۲-۲۶ | **نسخهٔ زنده: `2.55.10` (نصب شد ✓) — بستن کامل `DEBT-01` و اصلاح جزئی `DEBT-21`**
 
 - **تأیید مالک ۲۶ دسامبر:** بستهٔ **`2.55.10`** روی سایت زنده **نصب شد** و **`DEBT-01` پرداخت و بسته شد** (با حفظ `inc/tarin-ha.php` و `assets/css/tarin-ha.css` از نسخهٔ `2.55.7` قبلی).

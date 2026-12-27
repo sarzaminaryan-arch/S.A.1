@@ -1,3 +1,10 @@
+## ۲۰۲۶-۱۲-۲۷ | **تحویل ۱۰۰ موضوع مقالهٔ رقابتی و رتبه‌بندی (`DEBT-22`) و پارک‌شدن `DEBT-06`**
+
+- طبق چرخش راهبردی مالک (تمرکز ۱۰۰٪ روی رتبه‌بندی و مقایسهٔ استان‌ها و شهرستان‌ها، توقف تک‌جاذبه‌ها)، تمام ۴۴ شاخص زنده + منابع کمکی استخراج و ۱۰۰ مقالهٔ یکتا (`RNK-001`–`RNK-100`) با ۲۱ فیلد سئو ساخته و راستی‌آزمایی شدند (`content-catalog/ranking-articles/`).
+- گوگل شیت مستقل ۱۰۰ ردیفی با تبدیل CSV فارسی (`topics-100-fa.csv`) ساخته شد: `1KtqpGevo4Uiki8txRg7g3qrgwmB5OOcex-5VFsIWC7Y`.
+- دفترکل اصلی (`1QB3A-D_b7iStQreyAO04Pptl-8n3TcRHMC33YZc3Ofs`): `DEBT-06` ← `SUPERSEDED (PIVOT 2026-12-27)` / `PARKED`، ردیف ۳۰ **`DEBT-22`** ← `P0 — SOLE PRIMARY`، تب `۱۰۰_مقاله_رقابتی` (`1607033593`) با خلاصه و لینک شیت مستقل پر شد.
+- Supabase (`yesseutgyatmxsaswghb`): جدول `public.ranking_article_topics` (۲۷ ستون، ۳ ایندکس، RLS فعال) ساخته شد و فایل `content-catalog/ranking-articles/seed_supabase.sql` (۱۰۰ ردیف دقیق) در مخزن قرار گرفت تا بدون خطر تایپ دستی با یک کلیک در SQL Editor اجرا شود. (خواندن مستقیم شیت `1KtqpGevo4Uiki8txRg7g3qrgwmB5OOcex-5VFsIWC7Y` از کانکتور `google_sheets` به‌دلیل محدودیت دامنهٔ OAuth `drive.file` رد شد.)
+
 ## ۲۰۲۶-۱۲-۲۶ | **`DEBT-05` بسته شد ✓ — تصاویر شاخص `516` دورود و `8086` آسیاب خرابه جلفا**
 
 - تولید دو تصویر شاخص `WebP 800×600` با پس‌زمینهٔ طبیعت محوشده و نام فارسی واضح (`Vazirmatn Bold`، رندر شکل‌دهی‌شده RTL از الگوی `inc/og-card.php`) در مرکز قاب:

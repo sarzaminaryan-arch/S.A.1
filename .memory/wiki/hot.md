@@ -1,3 +1,14 @@
+## ۲۰۲۶-۱۲-۲۷ | **چرخش راهبردی مالک: ۱۰۰ مقالهٔ رقابتی و رتبه‌بندی (`DEBT-22` — تنها بدهی اصلی باز)**
+
+- **تصمیم مالک:** توقف کار روی تک‌جاذبه‌ها (`DEBT-06` ← `SUPERSEDED / PARKED`). تمرکز کل سایت روی **رتبه‌بندی و مقایسهٔ استان‌ها و شهرستان‌ها** با مقالات رقابتی اختصاصی.
+- **تحویل ۱۰۰ موضوع سئوشده (`RNK-001`–`RNK-100`):** `90 READY_IN_DB` / `1 PARTIAL_DATA` / `9 EXTERNAL_DATA_NEEDED` · `49 استان / 42 شهرستان / 9 ترکیبی` · `P1: 47 / P2: 33 / P3: 10 / P4: 10` · میانگین `1,836` واژه (`183,650` کل) · سقف متاتایتل `61` و متادسکریپشن `123` · ۱۰۰٪ حضور دقیق کلیدواژهٔ اصلی در لید.
+- **ذخیره‌سازی و لینک‌ها:**
+  - مخزن: `content-catalog/ranking-articles/` (`topics-100.csv`, `topics-100-fa.csv`, `topics-100.json`, `README.md`, `seed_supabase.sql`).
+  - شیت مستقل ۱۰۰ ردیف کامل: `1KtqpGevo4Uiki8txRg7g3qrgwmB5OOcex-5VFsIWC7Y`.
+  - دفترکل `1QB3A-D_b7iStQreyAO04Pptl-8n3TcRHMC33YZc3Ofs`: `DEBT-06` پارک شد، `DEBT-22` به‌عنوان **تنها بدهی اصلی باز** ثبت شد، تب `۱۰۰_مقاله_رقابتی` پر شد.
+  - Supabase `yesseutgyatmxsaswghb`: جدول `public.ranking_article_topics` (RLS فعال) + اسکریپت `seed_supabase.sql` آمادهٔ اجرای یک‌کلیک در SQL Editor.
+- **تنها کار باقی‌مانده:** تولید متن و تصویر شاخص ۱۰۰ مقاله طبق ترتیب انتخابی مالک (`2.55.10` بدون تغییر کد/قالب).
+
 ## ۲۰۲۶-۱۲-۲۶ | **`DEBT-05` بسته شد ✓ — تصاویر شاخص طبیعت محوشده برای دورود (`516`) و آسیاب خرابه (`8086`)**
 
 - دو تصویر شاخص `WebP 800×600` با پس‌زمینهٔ طبیعت محوشده و نام فارسی (`Vazirmatn Bold`) در مرکز ساخته، بررسی دیداری، در مخزن ثبت (`472ac5a`، PR #559) و در Drive (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`) آپلود شدند: `dorud.webp` (`12,484 B`، `1KsE3rhXeSuYpxLnRsnc8MBAhALUXuy3H`) و `asiab-kharabe-waterfall-jolfa.webp` (`15,580 B`، `1Fo7vTOoUNg35jUB5UxhoCzEx4NSiIcmh`).
