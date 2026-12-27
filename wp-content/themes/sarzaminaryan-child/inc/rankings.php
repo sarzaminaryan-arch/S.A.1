@@ -3709,7 +3709,10 @@ function sa_rankings_detail_html( $level, $slug, array $row, $open = false, $pla
 					'county'    => $slug,
 				)
 			) . '#sa-rank-row-' . $slug;
-			$ordinal = '<a href="' . esc_url( $url ) . '">' . esc_html( $ordinal ) . '</a>';
+			// v2.55.7: the rank link is always a parametric /rankings/ URL
+			// (?level=&indicator=&rank_page=&county=) — keep it out of the
+			// index paths generic crawlers follow (owner order 2026-12-27).
+			$ordinal = '<a href="' . esc_url( $url ) . '" rel="nofollow">' . esc_html( $ordinal ) . '</a>';
 		} else {
 			$ordinal = esc_html( $ordinal );
 		}
@@ -3896,7 +3899,10 @@ function sa_rankings_gadget_html( $args = array() ) {
 	$full = sa_rankings_page_url( ( 'province' === $level ) ? array() : array( 'county' => $slug ) );
 	if ( '' !== $full ) {
 		$label = ( 'province' === $level ) ? 'جدول کامل رتبه‌بندی استان‌ها' : 'جدول کامل رتبه‌بندی شهرستان‌ها';
-		$out  .= '<p class="sa-rank__link"><a href="' . esc_url( $full . ( 'province' === $level ? '' : '#sa-rank-panel' ) ) . '">' . esc_html( $label ) . '</a></p>';
+		// v2.55.7: the county variant carries «?county=…» (parametric →
+		// nofollow); the province variant is the clean /rankings/ URL.
+		$full_rel = ( 'province' === $level ) ? '' : ' rel="nofollow"';
+		$out     .= '<p class="sa-rank__link"><a href="' . esc_url( $full . ( 'province' === $level ? '' : '#sa-rank-panel' ) ) . '"' . $full_rel . '>' . esc_html( $label ) . '</a></p>';
 	}
 
 	$out .= sa_rankings_source_html();
@@ -4182,7 +4188,11 @@ function sa_rankings_county_panel_html( $slug, $clear = '' ) {
 	$out .= '<p class="sa-rank__panel-sub">' . esc_html( sprintf( 'استان %s · %s', $province, $census ) ) . '</p>';
 	$out .= '</div>';
 	if ( '' !== $clear ) {
-		$out .= '<a class="sa-rank__panel-clear" href="' . esc_url( $clear ) . '">حذف این انتخاب</a>';
+		// v2.55.7: nofollow only when the clear URL still carries a query
+		// string (other filters remain selected) — a clean /rankings/ URL
+		// stays followable.
+		$clear_rel = ( false !== strpos( (string) $clear, '?' ) ) ? ' rel="nofollow"' : '';
+		$out      .= '<a class="sa-rank__panel-clear" href="' . esc_url( $clear ) . '"' . $clear_rel . '>حذف این انتخاب</a>';
 	}
 	$out .= '</header>';
 

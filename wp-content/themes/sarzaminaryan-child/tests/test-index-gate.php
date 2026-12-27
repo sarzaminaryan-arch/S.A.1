@@ -20,7 +20,9 @@
  *  4. Manual sa_noindex always wins (reason "manual").
  *  5. All 7 group-A slugs in data/county-experiences.php open the gate.
  *  6. City meta description: first ≥ 70-char candidate (custom → lead → summary).
- *  7. robots.txt: no second «Sitemap:» line when core already printed one.
+ *  7. robots.txt: no second «Sitemap:» line when core already printed one;
+ *     v2.55.7 adds the parametric-/rankings/ shield (generic crawlers
+ *     disallowed, Googlebot/Bingbot allowed).
  *  8. R4 guard returns false (no HTML 500) in REST; the bridge pre-checks and
  *     answers 409 sa_agent_has_dependants; bridge meta updates flush caches.
  *  9. agent-ops: theme update refuses without owner flag / recent UpdraftPlus backup.
@@ -231,6 +233,7 @@ if ( ! function_exists( 'mb_strlen' ) ) {
 // 7. robots.txt.
 $seo = file_get_contents( $theme_dir . '/inc/seo.php' );
 sa_ig_assert( false !== strpos( $seo, "stripos( (string) \$output, 'Sitemap:' )" ), 'robots.txt adds Sitemap only when absent' );
+sa_ig_assert( false !== strpos( $seo, "'Disallow: /rankings/?*'" ) && false !== strpos( $seo, 'User-agent: Googlebot' ) && false !== strpos( $seo, 'User-agent: Bingbot' ), 'v2.55.7: robots.txt closes parametric /rankings/ to generic crawlers, opens it to Googlebot/Bingbot' );
 sa_ig_assert( false !== strpos( $seo, 'sa_seo_city_pick_description(' ), 'city description uses the picker' );
 // v2.24.22 — قواعد نهایی مالک: خروجی `noindex, follow` فقط با متای HTML؛ بدون Disallow روی /city/.
 sa_ig_assert( false !== strpos( $seo, '$robots' . "['noindex'] = true;" ) && false !== strpos( $seo, '$robots' . "['follow']  = true;" ), 'noindex pages emit noindex, follow (crawlable HTML meta)' );

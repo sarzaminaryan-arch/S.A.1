@@ -355,6 +355,11 @@ sa_lfs_assert( false !== strpos( $sa_message, 'چند استان با این ن�
 $sa_message_empty = sa_rankings_lfs_message_html( array( 'slug' => '', 'matches' => array(), 'typed' => 'ززززز', 'via' => '' ) );
 sa_lfs_assert( false !== strpos( $sa_message_empty, 'پیدا نشد' ), 'an unknown name gets a helpful message' );
 sa_lfs_assert( '' === sa_rankings_lfs_message_html( array( 'slug' => 'fars', 'matches' => array(), 'typed' => 'شیراز', 'via' => 'county' ) ), 'no message once the card shows' );
+// v2.55.7 (owner order 2026-12-27): the «?lfs=» suggestion links and the
+// dynamic JS CSV link are nofollow, like the server-rendered CSV link.
+sa_lfs_assert( 2 === substr_count( $sa_message, '?lfs=' ) && 2 === substr_count( $sa_message, '" rel="nofollow">' ), 'v2.55.7: LFS suggestion links (?lfs=) are nofollow' );
+$sa_lfs_js = (string) file_get_contents( dirname( __DIR__ ) . '/assets/js/rankings.js' );
+sa_lfs_assert( false !== strpos( $sa_lfs_js, '" download rel="nofollow">دانلود جدول کامل (CSV)</a>' ), 'v2.55.7: lfsCardHtml CSV link carries download + rel="nofollow"' );
 
 $sa_list = sa_rankings_lfs_list_html( 'fars' );
 sa_lfs_assert( 31 === substr_count( $sa_list, 'class="sa-lfs__row' ), 'the list holds all 31 rows' );

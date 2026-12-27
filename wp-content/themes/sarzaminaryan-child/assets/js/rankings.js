@@ -335,7 +335,9 @@
 			links += '<a class="sa-lfs__card-link" href="' + url + '">صفحهٔ استان ' + name + '</a>';
 		}
 		if ( lfsData.csv ) {
-			links += '<a class="sa-lfs__card-link" href="' + lfsData.csv + '" download>دانلود جدول کامل (CSV)</a>';
+			// v2.55.7: mirror the server card (sa_rankings_lfs_card_html) —
+			// the dynamic CSV download is nofollow.
+			links += '<a class="sa-lfs__card-link" href="' + lfsData.csv + '" download rel="nofollow">دانلود جدول کامل (CSV)</a>';
 		}
 		links += '<a class="sa-lfs__card-link sa-lfs__card-link--clear" href="' + lfsData.page + '#sa-lfs-hero-title">جست‌وجوی دیگر</a>';
 
@@ -1756,6 +1758,14 @@
 				if ( linkEl ) {
 					var rel = ( typeof q.u === 'string' && q.u.charAt( 0 ) === '/' ) ? q.u : '/rankings/';
 					linkEl.setAttribute( 'href', rel );
+					// v2.55.7: keep the server-rendered rel rule in sync as
+					// the href swaps per question — parametric → nofollow,
+					// clean /rankings/ → followable.
+					if ( rel.indexOf( '?' ) !== -1 ) {
+						linkEl.setAttribute( 'rel', 'nofollow' );
+					} else {
+						linkEl.removeAttribute( 'rel' );
+					}
 				}
 				if ( feedbackEl ) {
 					feedbackEl.classList.remove( 'is-correct', 'is-wrong' );

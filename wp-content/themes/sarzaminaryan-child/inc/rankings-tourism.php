@@ -844,8 +844,13 @@ function sa_rankings_quiz_html() {
 	$out .= '<p class="sa-quiz__verdict" data-sa-quiz-verdict></p>';
 	$out .= '<p class="sa-quiz__explain" data-sa-quiz-explain></p>';
 	$out .= '<p class="sa-quiz__source" data-sa-quiz-source></p>';
+	// v2.55.7: quiz links into the official table are parametric
+	// («?level=&indicator=&dir=…») → nofollow; the few clean /rankings/
+	// items (no query string) stay followable, per the same order.
+	// rankings.js re-applies this rule when it swaps the href per question.
+	$quiz_rel = ( false !== strpos( (string) $link, '?' ) ) ? ' rel="nofollow"' : '';
 	$out .= '<div class="sa-quiz__actions">';
-	$out .= '<a class="sa-quiz__link" data-sa-quiz-link href="' . esc_url( $link ) . '">مشاهده در جدول رسمی</a>';
+	$out .= '<a class="sa-quiz__link" data-sa-quiz-link href="' . esc_url( $link ) . '"' . $quiz_rel . '>مشاهده در جدول رسمی</a>';
 	$out .= '<button type="button" class="sa-quiz__next" data-sa-quiz-next>سؤال بعدی ←</button>';
 	$out .= '</div>';
 	$out .= '</div>';
@@ -854,7 +859,7 @@ function sa_rankings_quiz_html() {
 	$out .= '<summary>نمایش پاسخ و منبع (بدون جاوااسکریپت)</summary>';
 	$out .= '<p><strong>پاسخ درست: ' . esc_html( $ans_text ) . '</strong> — ' . esc_html( $explain ) . '</p>';
 	$out .= '<p class="sa-quiz__source">منبع: ' . esc_html( $source ) . '</p>';
-	$out .= '<p><a href="' . esc_url( $link ) . '">مشاهده در جدول رسمی</a></p>';
+	$out .= '<p><a href="' . esc_url( $link ) . '"' . $quiz_rel . '>مشاهده در جدول رسمی</a></p>';
 	$out .= '</details>';
 	$out .= '</div>';
 

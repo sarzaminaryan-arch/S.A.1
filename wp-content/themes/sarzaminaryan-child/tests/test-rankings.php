@@ -461,6 +461,15 @@ sa_rank_assert( false !== strpos( $sa_highlight, 'id="sa-rank-row-bileh-savar" c
 sa_rank_assert( false !== strpos( $sa_table, 'data-label="استان"' ) && false !== strpos( $sa_table, 'data-label="نرخ بیکاری"' ), 'table cells carry the label the stacked mobile layout prints' );
 sa_rank_assert( false !== strpos( $sa_province_gadget, 'data-label="جمعیت"' ) && false !== strpos( $sa_province_gadget, 'data-label="رتبه در کشور"' ), 'province board cells carry their labels' );
 sa_rank_assert( false !== strpos( $gadget, 'https://sarzaminaryan.ir/rankings/?county=bileh-savar#sa-rank-panel' ), 'the card links straight to the county\'s ranks on the rankings page' );
+// v2.55.7 (owner order 2026-12-27): parametric /rankings/ links carry
+// rel="nofollow"; the clean province-table link does not.
+sa_rank_assert( false !== strpos( $gadget, '#sa-rank-panel" rel="nofollow">جدول کامل رتبه‌بندی شهرستان‌ها</a>' ), 'v2.55.7: the county full-table link (?county=) is nofollow' );
+sa_rank_assert( false !== strpos( $sa_province_gadget, '">جدول کامل رتبه‌بندی استان‌ها</a>' ) && false === strpos( $sa_province_gadget, 'rel="nofollow">جدول کامل رتبه‌بندی استان‌ها' ), 'v2.55.7: the clean province full-table link stays followable' );
+sa_rank_assert( 0 < substr_count( $gadget, '#sa-rank-row-bileh-savar" rel="nofollow">' ), 'v2.55.7: detail rank links (?level=&indicator=&rank_page=&county=) are nofollow' );
+$sa_panel_clear_param = sa_rankings_county_panel_html( 'bileh-savar', 'https://sarzaminaryan.ir/rankings/?indicator=population#sa-rank-panel' );
+sa_rank_assert( false !== strpos( $sa_panel_clear_param, 'sa-rank__panel-clear" href="https://sarzaminaryan.ir/rankings/?indicator=population#sa-rank-panel" rel="nofollow">حذف این انتخاب</a>' ), 'v2.55.7: «حذف این انتخاب» is nofollow when the clear URL keeps parameters' );
+$sa_panel_clear_clean = sa_rankings_county_panel_html( 'bileh-savar', 'https://sarzaminaryan.ir/rankings/' );
+sa_rank_assert( false !== strpos( $sa_panel_clear_clean, 'sa-rank__panel-clear" href="https://sarzaminaryan.ir/rankings/">حذف این انتخاب</a>' ), 'v2.55.7: «حذف این انتخاب» to the clean /rankings/ URL stays followable' );
 
 /* 3b — county pickers, the selected county's ranks, plain-language readings --------------- */
 
@@ -1294,6 +1303,21 @@ $sa_quiz_data = sa_rankings_quiz_data();
 sa_rank_assert( is_array( $sa_quiz_data ) && 'sa-rankings-quiz/1' === (string) ( $sa_quiz_data['schema'] ?? '' ) && 24 === count( $sa_quiz_data['items'] ), 'v2.50.20: rankings-quiz.php loads 24 verified quiz items' );
 $sa_quiz_html = sa_rankings_quiz_html();
 sa_rank_assert( '' !== $sa_quiz_html && '' === sa_rank_tag_balance( $sa_quiz_html ) && false !== strpos( $sa_quiz_html, 'id="sa-rank-quiz"' ) && false !== strpos( $sa_quiz_html, 'id="sa-quiz-data"' ) && false !== strpos( $sa_quiz_html, 'sa-quiz__fallback' ) && 4 === substr_count( $sa_quiz_html, 'data-sa-quiz-opt="' ), 'v2.50.20: quiz widget renders balanced SSR HTML with 4 options and zero-JS fallback' );
+// v2.55.7: both «مشاهده در جدول رسمی» links follow the parametric rule —
+// nofollow exactly when the rendered href carries a query string.
+preg_match_all( '/<a\b[^>]*>مشاهده در جدول رسمی<\/a>/u', $sa_quiz_html, $sa_quiz_links );
+$sa_quiz_rel_ok = isset( $sa_quiz_links[0] ) && 2 === count( $sa_quiz_links[0] );
+if ( $sa_quiz_rel_ok ) {
+	foreach ( $sa_quiz_links[0] as $sa_quiz_tag ) {
+		$sa_quiz_param = preg_match( '/href="[^"]*\?[^"]*"/', $sa_quiz_tag );
+		$sa_quiz_rel   = false !== strpos( $sa_quiz_tag, 'rel="nofollow"' );
+		if ( (bool) $sa_quiz_param !== $sa_quiz_rel ) {
+			$sa_quiz_rel_ok = false;
+		}
+	}
+}
+sa_rank_assert( $sa_quiz_rel_ok, 'v2.55.7: quiz «مشاهده در جدول رسمی» links are nofollow exactly when parametric' );
+sa_rank_assert( false !== strpos( (string) sa_rank_file( 'assets/js/rankings.js' ), "linkEl.setAttribute( 'rel', 'nofollow' )" ), 'v2.55.7: quiz JS re-applies the rel rule when it swaps the href per question' );
 sa_rank_assert( false !== strpos( $sa_hub_p9, '#sa-rank-quiz' ), 'v2.50.20: section hub includes shortcut card to #sa-rank-quiz' );
 preg_match( '/<tr><th scope="row">عرض جغرافیایی.*?<\\/tr>/su', $sa_cmp_19, $sa_lat_row );
 sa_rank_assert( ! empty( $sa_lat_row[0] ) && false !== strpos( $sa_lat_row[0], '(توصیفی)' ) && false === strpos( $sa_lat_row[0], 'class="is-top"' ), 'v2.50.20: descriptive geographic rows in compare table are tagged (توصیفی) and not marked is-top' );

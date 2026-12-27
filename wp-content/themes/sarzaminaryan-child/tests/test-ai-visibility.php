@@ -9,7 +9,9 @@
  *     GPTBot (training crawler) is blocked by the owner's decision of
  *     2026-11-12, and the core sitemap URL is advertised. Existing output
  *     is preserved verbatim, a non-public site keeps core's blanket
- *     Disallow, and the rules are never duplicated.
+ *     Disallow, and the rules are never duplicated. v2.55.7 adds the
+ *     parametric-/rankings/ shield: generic crawlers are disallowed,
+ *     Googlebot/Bingbot keep access.
  *  2. /llms.txt is served by the theme (rewrite rule + query var +
  *     template_redirect fallback) with the site name, language, the real
  *     section archive URLs and the sitemap link.
@@ -84,12 +86,22 @@ sa_ai_assert( false !== strpos( $out, "User-agent: ChatGPT-User\nAllow: /\n" ), 
 sa_ai_assert( false !== strpos( $out, "User-agent: GPTBot\nDisallow: /\n" ), 'robots: GPTBot blocked (AI-2, owner decision 2026-11-12)' );
 sa_ai_assert( false !== strpos( $out, 'Sitemap: https://sarzaminaryan.ir/wp-sitemap.xml' ), 'robots: core sitemap advertised (AI-1)' );
 
+// v2.55.7 (owner order 2026-12-27, GA4 bot-traffic report 21–27 Dec 2026):
+// parametric /rankings/ URLs closed to generic crawlers, open to the two
+// search crawlers; the AI groups and Sitemap above stay untouched.
+sa_ai_assert( false !== strpos( $out, "User-agent: *\nDisallow: /rankings/?*\n" ), 'robots: generic crawlers cannot crawl parametric /rankings/ URLs (v2.55.7)' );
+sa_ai_assert( false !== strpos( $out, "User-agent: Googlebot\nAllow: /rankings/\nAllow: /rankings/?*\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n" ), 'robots: Googlebot keeps parametric /rankings/ access (v2.55.7)' );
+sa_ai_assert( false !== strpos( $out, "User-agent: Bingbot\nAllow: /rankings/\nAllow: /rankings/?*\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n" ), 'robots: Bingbot keeps parametric /rankings/ access (v2.55.7)' );
+
 $again = sa_ai_robots_txt( $out, true );
 sa_ai_assert( 1 === substr_count( $again, 'OAI-SearchBot' ), 'robots: rules are never duplicated on re-run' );
+sa_ai_assert( $out === $again, 'robots: a fully declared output is returned verbatim on re-run (v2.55.7)' );
+sa_ai_assert( 1 === substr_count( $again, 'Disallow: /rankings/?*' ) && 1 === substr_count( $again, 'User-agent: Googlebot' ) && 1 === substr_count( $again, 'User-agent: Bingbot' ) && 1 === substr_count( $again, 'Sitemap:' ), 'robots: rankings groups and Sitemap are never duplicated on re-run (v2.55.7)' );
 
 $private = sa_ai_robots_txt( "User-agent: *\nDisallow: /\n", 0 );
 sa_ai_assert( "User-agent: *\nDisallow: /\n" === $private, 'robots: non-public site keeps the blanket Disallow untouched' );
 sa_ai_assert( false === strpos( $private, 'GPTBot' ), 'robots: non-public site gets no AI groups' );
+sa_ai_assert( false === strpos( $private, 'Googlebot' ) && false === strpos( $private, '/rankings/?*' ), 'robots: non-public site gets no rankings groups either (v2.55.7)' );
 
 sa_ai_assert( isset( $GLOBALS['sa_ai_filters']['robots_txt'] ) && in_array( 'sa_ai_robots_txt', $GLOBALS['sa_ai_filters']['robots_txt'], true ), 'robots: robots_txt filter registered' );
 
@@ -152,4 +164,4 @@ sa_ai_assert( false !== strpos( $block, '.site-main p a:not(.sa-btn):not(.sa-chi
 sa_ai_assert( false !== strpos( $block, 'text-decoration: underline;' ), 'css: in-text links get a non-colour cue (underline)' );
 sa_ai_assert( false !== strpos( $block, 'text-underline-offset: 3px;' ), 'css: underline offset set for readability' );
 
-echo "PASS: AI visibility bundle (robots GPTBot blocked + AI search allowed, llms.txt, Organization alternateName/description, header aria-label/no-lazy, in-text link underline)\n";
+echo "PASS: AI visibility bundle (robots GPTBot blocked + AI search allowed + parametric /rankings/ shield for Google/Bing, llms.txt, Organization alternateName/description, header aria-label/no-lazy, in-text link underline)\n";

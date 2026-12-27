@@ -352,7 +352,8 @@ function sa_rankings_lfs_message_html( array $resolve ) {
 				continue;
 			}
 			$url = sa_rankings_page_url( array( 'lfs' => $slug ) ) . '#sa-lfs-card';
-			$out .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $name ) . '</a></li>';
+			// v2.55.7: suggestion links are parametric («?lfs=…») → nofollow.
+			$out .= '<li><a href="' . esc_url( $url ) . '" rel="nofollow">' . esc_html( $name ) . '</a></li>';
 		}
 		$out .= '</ul>';
 	} else {

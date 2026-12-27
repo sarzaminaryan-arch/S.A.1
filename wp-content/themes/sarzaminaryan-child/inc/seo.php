@@ -1336,6 +1336,12 @@ add_filter( 'wp_get_attachment_image_attributes', 'sa_seo_thumbnail_alt', 10, 2 
  *    2026-11-12 (AI-2). Search visibility does not depend on it.
  *  - The core sitemap URL (built by WordPress, pruned by this theme) is
  *    advertised explicitly.
+ *  - Parametric /rankings/ URLs («?level=&indicator=&county=…») are closed
+ *    to generic crawlers («User-agent: *») but stay open to Googlebot and
+ *    Bingbot (v2.55.7, owner order 2026-12-27 after the GA4 report of
+ *    21–27 Dec 2026: ~1,006 of 1,549 sessions were direct desktop
+ *    bot-like traffic, 916 of them parametric /rankings/ hits). Clean
+ *    /rankings/ URLs are unaffected.
  *
  * Like the rest of this file, everything steps aside when a dedicated SEO
  * plugin is active, so directives are never duplicated or in conflict.
@@ -1349,6 +1355,13 @@ add_filter( 'wp_get_attachment_image_attributes', 'sa_seo_thumbnail_alt', 10, 2 
  * Sitemap line are appended. When the site is not public, core's blanket
  * "Disallow: /" is left untouched.
  *
+ * v2.55.7 (owner order 2026-12-27): parametric /rankings/ URLs are also
+ * closed to generic crawlers while Googlebot/Bingbot keep full access —
+ * the AI groups and the Sitemap line above/below stay untouched, and
+ * every group is appended only when missing, so a re-run (or an output
+ * that already carries a group from core/another rule) never duplicates
+ * a rule.
+ *
  * @param string $output Existing robots.txt text.
  * @param bool   $public Whether the site is public (blog_public).
  * @return string
@@ -1357,22 +1370,48 @@ function sa_ai_robots_txt( $output, $public ) {
 	if ( ! $public || sa_seo_plugin_active() ) {
 		return $output;
 	}
-	if ( false !== strpos( $output, 'OAI-SearchBot' ) ) {
-		return $output; // Already declared (e.g. by a future core/plugin rule).
+	$sa_output = (string) $output;
+	$blocks    = array();
+	if ( false === strpos( $sa_output, 'OAI-SearchBot' ) ) {
+		// Already declared (e.g. by a future core/plugin rule): skip the AI groups only.
+		$blocks[] = "User-agent: OAI-SearchBot\n"
+			. "Allow: /\n"
+			. "\n"
+			. "User-agent: ChatGPT-User\n"
+			. "Allow: /\n"
+			. "\n"
+			. "User-agent: GPTBot\n"
+			. "Disallow: /";
 	}
-	$extra = "User-agent: OAI-SearchBot\n"
-		. "Allow: /\n"
-		. "\n"
-		. "User-agent: ChatGPT-User\n"
-		. "Allow: /\n"
-		. "\n"
-		. "User-agent: GPTBot\n"
-		. "Disallow: /\n";
+	if ( false === strpos( $sa_output, 'Disallow: /rankings/?*' ) ) {
+		$blocks[] = "User-agent: *\n"
+			. 'Disallow: /rankings/?*';
+	}
+	if ( false === strpos( $sa_output, 'User-agent: Googlebot' ) ) {
+		$blocks[] = "User-agent: Googlebot\n"
+			. "Allow: /rankings/\n"
+			. "Allow: /rankings/?*\n"
+			. "Disallow: /wp-admin/\n"
+			. 'Allow: /wp-admin/admin-ajax.php';
+	}
+	if ( false === strpos( $sa_output, 'User-agent: Bingbot' ) ) {
+		$blocks[] = "User-agent: Bingbot\n"
+			. "Allow: /rankings/\n"
+			. "Allow: /rankings/?*\n"
+			. "Disallow: /wp-admin/\n"
+			. 'Allow: /wp-admin/admin-ajax.php';
+	}
 	// v2.22.75: هسته خودش «Sitemap:» را می‌نویسد؛ فقط اگر نبود اضافه می‌کنیم (تکراری نشود).
 	if ( false === stripos( (string) $output, 'Sitemap:' ) ) {
-		$extra .= "\n" . 'Sitemap: ' . home_url( '/wp-sitemap.xml' ) . "\n";
+		$blocks[] = 'Sitemap: ' . home_url( '/wp-sitemap.xml' );
 	}
-	return rtrim( (string) $output ) . "\n\n" . $extra;
+	if ( ! $blocks ) {
+		return $output; // Everything already declared; leave the text verbatim.
+	}
+	$sa_joined = implode( "\n\n", $blocks );
+	return '' === trim( $sa_output )
+		? $sa_joined . "\n"
+		: rtrim( $sa_output ) . "\n\n" . $sa_joined . "\n";
 }
 add_filter( 'robots_txt', 'sa_ai_robots_txt', 20, 2 );
 
