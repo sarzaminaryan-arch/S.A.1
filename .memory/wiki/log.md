@@ -1,3 +1,9 @@
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **پروژهٔ انیمیشن دوئل‌ها — پایلوت `VS-33` + پژوهش ابزار و موسیقی مجاز GoT**
+
+- نصب `imageio-ffmpeg` در `/tmp/pyff/` (`ffmpeg-linux-x86_64-v9.0.2`)، ساخت `tools/infographics/render_versus_v3_anim.mjs` و رندر پایلوت `VS-33` (`1080×1920`, `24fps`, `15s`, `360` فریم، `2,332,281 B` MP4) با بازبینی دیداری ۴ کی‌فریم (`2.2s`, `4.2s`, `9.0s`, `13.5s`).
+- تدوین `docs/VERSUS-ANIMATION-AND-MUSIC-GUIDE.md` (مقایسهٔ ابزارها + ترک‌های مجاز Instagram Music و Royalty-Free `CC BY 4.0` از Alexander Nakarada، Scott Buckley، Pixabay، Uppbeat و AssetSmithy).
+- آپلود MP4 (`1d-pBhHRm3tJeojuewWc1RuYAJhLEpm0K`) + ۴ کی‌فریم + مستند در Drive `1cQMvTFkajMw39AWNCku5Kyp-9SOtmuQi`. در انتظار تأیید مالک پیش از تولید انبوه.
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **مستندسازی کامل اجرای دوئل‌ها + بستهٔ تقویم و کپشن `VS-01..VS-35`**
 
 - ثبت `docs/VERSUS-DUEL-PLAYBOOK.md` (روش گام‌به‌گام، قرارداد ثابت ۷ شاخص، پالت‌ها، جدول ۳۱/۳۱ نشان، اسکریپت `۴–۳`، ابزارها/کانکتورها و IDهای بچ ۱–۱۱) و آپلود در Drive (`19KITNPTzB96Ih9mkcxglnxVAASi2uZxj`).

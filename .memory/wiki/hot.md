@@ -1,3 +1,8 @@
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 پایلوت انیمیشن دوئل `VS-33` (تهران vs مازندران — منتظر تأیید) ✓**
+
+- **موتور:** `tools/infographics/render_versus_v3_anim.mjs` (`SVG + Sharp + FFmpeg`، `1080×1920`, `24fps`, `15s`, `2.22 MB` MP4).
+- **Drive (`1cQMvTFkajMw39AWNCku5Kyp-9SOtmuQi`):** MP4 **`1d-pBhHRm3tJeojuewWc1RuYAJhLEpm0K`** + ۴ کی‌فریم PNG + راهنمای ابزار و موسیقی مجاز (`docs/VERSUS-ANIMATION-AND-MUSIC-GUIDE.md`).
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **📘 پلی‌بوک اجرا + تقویم و کپشن‌های کامل `VS-01..VS-35` ✓**
 
 - **`docs/VERSUS-DUEL-PLAYBOOK.md`** (Drive `19KITNPTzB96Ih9mkcxglnxVAASi2uZxj`) — راهنمای ۱۲مرحله‌ای کامل، ابزارها/کانکتورها، جدول ۳۱/۳۱ نشان و پالت خاندان‌ها، تله‌های داده.
