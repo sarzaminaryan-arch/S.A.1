@@ -1,0 +1,303 @@
+{
+  "series": "province-versus-v3-got",
+  "batch": 6,
+  "fixed7": [
+    "antiquity",
+    "heritage",
+    "roads",
+    "education",
+    "health",
+    "library",
+    "hdi"
+  ],
+  "matchups": [
+    {
+      "id": "VS-16",
+      "badge": "دوئل استانی سرزمین آریان",
+      "source": "منابع: مرکز آمار، نظام پزشکی، سازمان راهداری، نهاد کتابخانه‌ها، یونسکو و ایران‌ژئو",
+      "glowA": "#dc2626",
+      "glowB": "#22c55e",
+      "provA": {
+        "slug": "east-azerbaijan",
+        "fa": "آذربایجان شرقی",
+        "en": "EAST\nAZERBAIJAN",
+        "house": "targaryen",
+        "b1": "#2d3138",
+        "b2": "#12151a",
+        "ink": "#f8fafc",
+        "accent": "#dc2626",
+        "sigil": "east_az",
+        "textShadow": true
+      },
+      "provB": {
+        "slug": "gilan",
+        "fa": "گیلان",
+        "en": "GILAN",
+        "house": "tyrell",
+        "b1": "#1f8a4c",
+        "b2": "#0d4b26",
+        "ink": "#fff8e7",
+        "accent": "#e9d44d",
+        "sigil": "gilan",
+        "textShadow": true
+      },
+      "metrics": [
+        {
+          "key": "antiquity",
+          "icon": "landmark",
+          "label": "اصالت و دیرینگی (امتیاز)",
+          "a": 35.6,
+          "aStr": "35.6",
+          "b": 30.7,
+          "bStr": "30.7"
+        },
+        {
+          "key": "heritage",
+          "icon": "star",
+          "label": "میراث و آثار جهانی",
+          "a": 6,
+          "aStr": "6",
+          "b": 3,
+          "bStr": "3"
+        },
+        {
+          "key": "roads",
+          "icon": "road",
+          "label": "آزادراه و بزرگراه (کیلومتر)",
+          "a": 905,
+          "aStr": "905",
+          "b": 551,
+          "bStr": "551"
+        },
+        {
+          "key": "education",
+          "icon": "grad",
+          "label": "نرخ سواد (درصد)",
+          "a": 96.4,
+          "aStr": "96.4",
+          "b": 98.0,
+          "bStr": "98.0"
+        },
+        {
+          "key": "health",
+          "icon": "heart",
+          "label": "پزشک (در ۱۰ هزار نفر)",
+          "a": 18.9,
+          "aStr": "18.9",
+          "b": 22.4,
+          "bStr": "22.4"
+        },
+        {
+          "key": "library",
+          "icon": "book",
+          "label": "کتابخانه عمومی (ثابت)",
+          "a": 154,
+          "aStr": "154",
+          "b": 104,
+          "bStr": "104"
+        },
+        {
+          "key": "hdi",
+          "icon": "chart",
+          "label": "شاخص توسعه انسانی",
+          "a": 0.786,
+          "aStr": "0.786",
+          "b": 0.803,
+          "bStr": "0.803"
+        }
+      ]
+    },
+    {
+      "id": "VS-17",
+      "badge": "دوئل استانی سرزمین آریان",
+      "source": "منابع: مرکز آمار، نظام پزشکی، سازمان راهداری، نهاد کتابخانه‌ها، یونسکو و ایران‌ژئو",
+      "glowA": "#ef4444",
+      "glowB": "#3b82f6",
+      "provA": {
+        "slug": "lorestan",
+        "fa": "لرستان",
+        "en": "LORESTAN",
+        "house": "lannister",
+        "b1": "#b3191f",
+        "b2": "#5d090e",
+        "ink": "#fff8e1",
+        "accent": "#f6c945",
+        "sigil": "lorestan",
+        "textShadow": true
+      },
+      "provB": {
+        "slug": "west-azerbaijan",
+        "fa": "آذربایجان غربی",
+        "en": "WEST\nAZERBAIJAN",
+        "house": "arryn",
+        "b1": "#1668c7",
+        "b2": "#0a3470",
+        "ink": "#f8fafc",
+        "accent": "#ffffff",
+        "sigil": "west_az",
+        "textShadow": true
+      },
+      "metrics": [
+        {
+          "key": "antiquity",
+          "icon": "landmark",
+          "label": "اصالت و دیرینگی (امتیاز)",
+          "a": 44.2,
+          "aStr": "44.2",
+          "b": 34.4,
+          "bStr": "34.4"
+        },
+        {
+          "key": "heritage",
+          "icon": "star",
+          "label": "میراث و آثار جهانی",
+          "a": 3,
+          "aStr": "3",
+          "b": 4,
+          "bStr": "4"
+        },
+        {
+          "key": "roads",
+          "icon": "road",
+          "label": "آزادراه و بزرگراه (کیلومتر)",
+          "a": 788,
+          "aStr": "788",
+          "b": 474,
+          "bStr": "474"
+        },
+        {
+          "key": "education",
+          "icon": "grad",
+          "label": "نرخ سواد (درصد)",
+          "a": 94.9,
+          "aStr": "94.9",
+          "b": 94.0,
+          "bStr": "94.0"
+        },
+        {
+          "key": "health",
+          "icon": "heart",
+          "label": "پزشک (در ۱۰ هزار نفر)",
+          "a": 12.6,
+          "aStr": "12.6",
+          "b": 12.8,
+          "bStr": "12.8"
+        },
+        {
+          "key": "library",
+          "icon": "book",
+          "label": "کتابخانه عمومی (ثابت)",
+          "a": 60,
+          "aStr": "60",
+          "b": 107,
+          "bStr": "107"
+        },
+        {
+          "key": "hdi",
+          "icon": "chart",
+          "label": "شاخص توسعه انسانی",
+          "a": 0.781,
+          "aStr": "0.781",
+          "b": 0.76,
+          "bStr": "0.760"
+        }
+      ]
+    },
+    {
+      "id": "VS-18",
+      "badge": "دوئل استانی سرزمین آریان",
+      "source": "منابع: مرکز آمار، نظام پزشکی، سازمان راهداری، نهاد کتابخانه‌ها، یونسکو و ایران‌ژئو",
+      "glowA": "#eab308",
+      "glowB": "#f97316",
+      "provA": {
+        "slug": "golestan",
+        "fa": "گلستان",
+        "en": "GOLESTAN",
+        "house": "baratheon",
+        "b1": "#f4c400",
+        "b2": "#b58300",
+        "ink": "#0c0a05",
+        "accent": "#111827",
+        "sigil": "golestan",
+        "textShadow": false
+      },
+      "provB": {
+        "slug": "hormozgan",
+        "fa": "هرمزگان",
+        "en": "HORMOZGAN",
+        "house": "martell",
+        "b1": "#e87500",
+        "b2": "#9c3800",
+        "ink": "#180a02",
+        "accent": "#7f1d1d",
+        "sigil": "hormoz",
+        "textShadow": false
+      },
+      "metrics": [
+        {
+          "key": "antiquity",
+          "icon": "landmark",
+          "label": "اصالت و دیرینگی (امتیاز)",
+          "a": 3.1,
+          "aStr": "3.1",
+          "b": 2.8,
+          "bStr": "2.8"
+        },
+        {
+          "key": "heritage",
+          "icon": "star",
+          "label": "میراث و آثار جهانی",
+          "a": 4,
+          "aStr": "4",
+          "b": 6,
+          "bStr": "6"
+        },
+        {
+          "key": "roads",
+          "icon": "road",
+          "label": "آزادراه و بزرگراه (کیلومتر)",
+          "a": 308,
+          "aStr": "308",
+          "b": 879,
+          "bStr": "879"
+        },
+        {
+          "key": "education",
+          "icon": "grad",
+          "label": "نرخ سواد (درصد)",
+          "a": 96.6,
+          "aStr": "96.6",
+          "b": 94.4,
+          "bStr": "94.4"
+        },
+        {
+          "key": "health",
+          "icon": "heart",
+          "label": "پزشک (در ۱۰ هزار نفر)",
+          "a": 15.4,
+          "aStr": "15.4",
+          "b": 10.1,
+          "bStr": "10.1"
+        },
+        {
+          "key": "library",
+          "icon": "book",
+          "label": "کتابخانه عمومی (ثابت)",
+          "a": 74,
+          "aStr": "74",
+          "b": 92,
+          "bStr": "92"
+        },
+        {
+          "key": "hdi",
+          "icon": "chart",
+          "label": "شاخص توسعه انسانی",
+          "a": 0.776,
+          "aStr": "0.776",
+          "b": 0.769,
+          "bStr": "0.769"
+        }
+      ]
+    }
+  ]
+}

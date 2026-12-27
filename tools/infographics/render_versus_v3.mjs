@@ -287,6 +287,71 @@ function sigilCrest(kind, cx, cy, s, color, ink) {
       <path d="M10 99 Q60 106 110 99" fill="none" stroke-width="3.2"/>
     `);
   }
+  if (kind === "east_az") {
+    // Arg-e Alishah monumental arched brick portal + Mount Sahand crest
+    return wrap(`
+      <path d="M12 88 L36 32 L54 54 L66 42 L90 88 Z" fill="none" stroke-width="2.2" opacity="0.4"/>
+      <rect x="24" y="26" width="72" height="66" rx="2"/>
+      <path d="M40 92 V56 A20 22 0 0 1 80 56 V92 Z" fill="${ink}" stroke="none"/>
+      <rect x="20" y="20" width="80" height="8" rx="1"/>
+      <path d="M12 98 Q60 106 108 98" fill="none" stroke-width="3.2"/>
+    `);
+  }
+  if (kind === "gilan") {
+    // Stepped Masuleh mountain village rooftops + Caspian wave & pine
+    return wrap(`
+      <polygon points="60,12 48,34 72,34" stroke-width="2"/>
+      <rect x="24" y="42" width="72" height="16" rx="1"/>
+      <rect x="36" y="46" width="10" height="8" fill="${ink}" stroke="none"/>
+      <rect x="55" y="46" width="10" height="8" fill="${ink}" stroke="none"/>
+      <rect x="74" y="46" width="10" height="8" fill="${ink}" stroke="none"/>
+      <rect x="16" y="60" width="88" height="22" rx="1"/>
+      <rect x="26" y="66" width="12" height="10" fill="${ink}" stroke="none"/>
+      <rect x="54" y="66" width="12" height="10" fill="${ink}" stroke="none"/>
+      <rect x="82" y="66" width="12" height="10" fill="${ink}" stroke="none"/>
+      <path d="M10 92 Q25 84 40 92 T70 92 T110 92" fill="none" stroke-width="3.4"/>
+      <path d="M14 102 Q34 96 60 102 T106 102" fill="none" stroke-width="2.4" opacity="0.7"/>
+    `);
+  }
+  if (kind === "lorestan") {
+    // Falak-ol-Aflak hilltop castle with twin round towers & Zagros ridge
+    return wrap(`
+      <path d="M12 94 L30 68 L90 68 L108 94 Z" stroke-width="2" opacity="0.55"/>
+      <rect x="24" y="24" width="18" height="48" rx="2"/>
+      <rect x="78" y="24" width="18" height="48" rx="2"/>
+      <path d="M24 24 H30 V18 H36 V24 H42 M78 24 H84 V18 H90 V24 H96" stroke-width="2"/>
+      <rect x="42" y="34" width="36" height="38" rx="1"/>
+      <path d="M52 72 V54 A8 8 0 0 1 68 54 V72 Z" fill="${ink}" stroke="none"/>
+      <path d="M12 98 Q60 106 108 98" fill="none" stroke-width="3.2"/>
+    `);
+  }
+  if (kind === "west_az") {
+    // Qareh Kelisa (St. Thaddeus) faceted conical dome + Lake Urmia wave
+    return wrap(`
+      <polygon points="60,10 38,44 82,44" stroke-width="2.2"/>
+      <line x1="60" y1="10" x2="50" y2="44" stroke="${ink}" stroke-width="1.8"/>
+      <line x1="60" y1="10" x2="60" y2="44" stroke="${ink}" stroke-width="1.8"/>
+      <line x1="60" y1="10" x2="70" y2="44" stroke="${ink}" stroke-width="1.8"/>
+      <rect x="38" y="44" width="44" height="14" rx="1"/>
+      <rect x="24" y="58" width="72" height="26" rx="1"/>
+      <path d="M50 84 V66 A10 10 0 0 1 70 66 V84 Z" fill="${ink}" stroke="none"/>
+      <path d="M12 94 Q32 87 60 94 T108 94" fill="none" stroke-width="3.4"/>
+      <path d="M18 103 Q42 97 66 103 T102 103" fill="none" stroke-width="2.4" opacity="0.65"/>
+    `);
+  }
+  if (kind === "golestan") {
+    // Gonbad-e Qabus iconic towering fluted brick spire + Turkmen desert sun
+    return wrap(`
+      <polygon points="60,10 42,30 78,30" stroke-width="2.2"/>
+      <rect x="44" y="30" width="32" height="60" rx="1"/>
+      <line x1="51" y1="30" x2="51" y2="90" stroke="${ink}" stroke-width="2"/>
+      <line x1="60" y1="30" x2="60" y2="90" stroke="${ink}" stroke-width="2"/>
+      <line x1="69" y1="30" x2="69" y2="90" stroke="${ink}" stroke-width="2"/>
+      <path d="M54 90 V76 A6 6 0 0 1 66 76 V90 Z" fill="${ink}" stroke="none"/>
+      <path d="M22 90 H98 V96 H22 Z" stroke-width="2"/>
+      <path d="M12 102 Q60 108 108 102" fill="none" stroke-width="3"/>
+    `);
+  }
   // sabalan: Twin snowy volcanic peak + Sheikh Safi turquoise dome silhouette
   return wrap(`
     <path d="M10 86 L34 38 L52 54 L60 22 L72 52 L88 36 L110 86 Z" stroke-width="2.5"/>

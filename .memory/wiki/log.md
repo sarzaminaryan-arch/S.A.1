@@ -1,3 +1,10 @@
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **بچ ۶ دوئل استانی v3 (`VS-16`..`VS-18` — ۲۱/۲۱ استان دارای قدمت در GoT v3، ۲۴ WebP)**
+
+- تکمیل پوشش GoT v3 برای تمام **۲۱ استان دارای امتیاز واقعی `اصالت و دیرینگی`**: `VS-16` آذربایجان شرقی vs گیلان (`۴–۳`، `ant` `35.6` گرد کردن استاندارد `35.55`), `VS-17` لرستان vs آذربایجان غربی (`۴–۳`), `VS-18` گلستان vs هرمزگان (`۴–۳`).
+- به‌روزرسانی منابع کتابخانه آبان ۱۴۰۵ / نوامبر ۲۰۲۶ در `content-catalog/external-verified/versus-batch6-sources.json`: آ. غربی `107` (`irib-news.ir/fa/news/5943852` + `kurdpress.com/news/2802152`)، گلستان `74` (`borna.news/fa/news/2414543` + `akharinkhabar.ir/local/11079762`)، آ. شرقی `154` (`mehrnews.com/news/7007893` + `irib-news.ir/fa/news/5963970`)، لرستان `60` (`mehrnews.com/news/7007816` + `iqna.ir/fa/news/4388748`).
+- افزودن ۵ نشان هِرالدیک تازه (`east_az`, `gilan`, `lorestan`, `west_az`, `golestan`) به `render_versus_v3.mjs`، تولید `versus_v3_batch6_data.py` و `versus-v3-batch6-data.json`.
+- رندر ۲۴ WebP (`16.9–62.3 KB`, `budget_fails=[]`) + بازبینی دیداری ۶ featured + ۲ instagram PNG + ZIP (`1,023,338 B`, SHA-256 `c75c8b99…`) + آپلود ۷/۷ در Drive `1ZQDID-sn-a6SCWxS-bkdhgKUf2knXKty` (ZIP `1GPXj8M01ipUmc64NvY6APchYhETf5ShA`؛ PNGs `01` `1YkEUTMvUqyf-pKroLGVZap24DV_ktJnS` · `02` `19lILRsAaRSQ79r0g8hBeB_rq4hauDKV3` · `03` `1dmIyPEdaxlujFVLUpyAL7Rqeis_tXg7T` · `04` `1R09LNg8X-3RY-6wom3NsiY46NE8NYt_l` · `05` `1Qb-E_hmXcGjGkGg5B9-CV_mKnqurk8ZA` · `06` `1G6lZP_9qOpNkkB-2p2XxQG5gp2Nm2eZh`) + به‌روزرسانی `DEBT-23` ردیف ۳۱ و `VERSUS-CAMPAIGN-ROADMAP.md`.
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **بچ ۵ دوئل استانی v3 (`VS-13`..`VS-15` — دربی‌های تمام‌ستاره، همگی ۴–۳، ۲۴ WebP)**
 
 - ارتقای ۳ دربی کلاسیک به قالب **GoT v3** با **۱۰۰٪ داده واقعی هر ۷ شاخص ثابت جدید** (`اصالت و دیرینگی` + `میراث` + `جاده` + `سواد` + `پزشک` + `کتابخانه ثابت` + `HDI`): `VS-13` تهران vs اصفهان (`۴–۳`)، `VS-14` فارس vs یزد (`۴–۳`)، `VS-15` خراسان رضوی vs کرمان (`۴–۳`).
