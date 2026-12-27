@@ -1,0 +1,43 @@
+{
+  "batch": "versus-batch-5",
+  "duels": ["VS-13", "VS-14", "VS-15"],
+  "theme": "All-Star Classic Derbies upgraded to GoT Battle-Torn Banners v3 with permanent Fixed-7 (incl. Antiquity + HDI)",
+  "verified_date": "2026-12-27",
+  "fixed_7_indicators": [
+    "antiquity (IranGeo composite score 0-100)",
+    "world_honors_total_province (UNESCO + global honors)",
+    "roads_freeway_plus_highway_km (RMTO / Wikipedia)",
+    "literacy_10_49_1400 (SCI %)",
+    "doctors_per_10k_1405 (IRIMC per 10k)",
+    "public_libraries_fixed (IPLF institutional + participatory + independent)",
+    "hdi_2023 (Human Development Index 0-1)"
+  ],
+  "roads_freeway_plus_highway_km": {
+    "tehran": { "freeway": 320, "highway": 455, "total": 775, "ref": "versus-batch1-sources.json (RMTO 1401 / amarfact + fa.wikipedia)" },
+    "isfahan": { "freeway": 462, "highway": 2038, "total": 2500, "ref": "versus-batch1-sources.json (RMTO 1401 / amarfact + fa.wikipedia)" },
+    "fars": { "freeway": 210, "highway": 1981, "total": 2191, "ref": "versus-batch1-sources.json (post-1402 Isfahan-Shiraz freeway + fa.wikipedia)" },
+    "yazd": { "freeway": 0, "highway": 814, "total": 814, "ref": "versus-batch1-sources.json (fa.wikipedia)" },
+    "razavi-khorasan": { "freeway": 111, "highway": 1191, "total": 1302, "ref": "versus-batch1-sources.json (fa.wikipedia)" },
+    "kerman": { "freeway": 56, "highway": 2019, "total": 2075, "ref": "versus-batch1-sources.json (fa.wikipedia)" }
+  },
+  "public_libraries_fixed": {
+    "tehran": { "total": 341, "ref": "versus-batch1-sources.json (Bahman 1403 IranPL / namafar.ir)" },
+    "isfahan": { "total": 289, "ref": "versus-batch1-sources.json (Bahman 1403 IranPL / namafar.ir)" },
+    "fars": { "total": 270, "ref": "versus-batch1-sources.json (Bahman 1403 IranPL / namafar.ir)" },
+    "razavi-khorasan": { "total": 239, "ref": "versus-batch1-sources.json (Bahman 1403 IranPL / namafar.ir)" },
+    "yazd": {
+      "total": 111,
+      "sources": [
+        "https://www.yjc.ir/fa/news/9147440/ (Nov 10, 2026 — 111 active public libraries; mobile units tracked separately under 136 service points)",
+        "https://tabnak.ir/fa/news/600993863/ (96 institutional + 15 participatory = 111 fixed)"
+      ]
+    },
+    "kerman": {
+      "total": 135,
+      "sources": [
+        "https://tabnak.ir/fa/news/4202208/ (Nov 16, 2026 — 135 active public libraries; 165 service points incl. mobile)",
+        "https://www.yjc.ir/fa/news/9024937/ (Nov 13, 2025 baseline — 134 public libraries)"
+      ]
+    }
+  }
+}

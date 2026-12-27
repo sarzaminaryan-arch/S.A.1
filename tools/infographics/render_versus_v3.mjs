@@ -213,6 +213,80 @@ function sigilCrest(kind, cx, cy, s, color, ink) {
       <path d="M14 99 Q60 107 106 99" fill="none" stroke-width="3.2"/>
     `);
   }
+  if (kind === "tehran") {
+    // Azadi Tower iconic inverted-Y sweeping arch silhouette
+    return wrap(`
+      <path d="M14 92 Q42 86 46 22 H74 Q78 86 106 92 Z" stroke-width="2"/>
+      <path d="M40 92 V68 A20 22 0 0 1 80 68 V92 Z" fill="${ink}" stroke="none"/>
+      <path d="M52 52 Q60 36 68 52 L64 60 H56 Z" fill="${ink}" stroke="none" opacity="0.85"/>
+      <rect x="46" y="14" width="28" height="8" rx="1"/>
+      <path d="M10 98 Q60 106 110 98" fill="none" stroke-width="3.2"/>
+    `);
+  }
+  if (kind === "isfahan") {
+    // Naqsh-e Jahan / Sheikh Lotfollah dome + Si-o-se-pol triple bridge arches
+    return wrap(`
+      <path d="M36 56 Q36 16 60 10 Q84 16 84 56 Z" stroke-width="2.2"/>
+      <path d="M46 56 Q46 28 60 22 Q74 28 74 56 Z" fill="${ink}" stroke="none" opacity="0.32"/>
+      <rect x="14" y="56" width="92" height="34" rx="2"/>
+      <path d="M22 90 V74 A10 10 0 0 1 42 74 V90 Z M50 90 V70 A10 12 0 0 1 70 70 V90 Z M78 90 V74 A10 10 0 0 1 98 74 V90 Z" fill="${ink}" stroke="none"/>
+      <path d="M10 97 Q35 92 60 97 T110 97" fill="none" stroke-width="3.2"/>
+    `);
+  }
+  if (kind === "fars") {
+    // Persepolis Achaemenid column capital + crown sunburst
+    return wrap(`
+      <circle cx="60" cy="24" r="10" stroke="none"/>
+      <path d="M16 40 Q32 22 48 34 L60 44 L72 34 Q88 22 104 40 L86 52 H34 Z" stroke-width="2.2"/>
+      <rect x="44" y="52" width="32" height="36" rx="1"/>
+      <line x1="52" y1="52" x2="52" y2="88" stroke="${ink}" stroke-width="2"/>
+      <line x1="60" y1="52" x2="60" y2="88" stroke="${ink}" stroke-width="2"/>
+      <line x1="68" y1="52" x2="68" y2="88" stroke="${ink}" stroke-width="2"/>
+      <rect x="28" y="88" width="64" height="8" rx="1"/>
+      <path d="M12 102 Q60 108 108 102" fill="none" stroke-width="3.2"/>
+    `);
+  }
+  if (kind === "yazd") {
+    // Iconic Yazd Badgir (windcatcher tower) + desert sun arc
+    return wrap(`
+      <path d="M22 40 A42 42 0 0 1 98 40" fill="none" stroke-width="3.2" stroke-dasharray="6 5" opacity="0.65"/>
+      <rect x="38" y="22" width="44" height="58" rx="2"/>
+      <line x1="47" y1="28" x2="47" y2="60" stroke="${ink}" stroke-width="3.4"/>
+      <line x1="56" y1="28" x2="56" y2="60" stroke="${ink}" stroke-width="3.4"/>
+      <line x1="64" y1="28" x2="64" y2="60" stroke="${ink}" stroke-width="3.4"/>
+      <line x1="73" y1="28" x2="73" y2="60" stroke="${ink}" stroke-width="3.4"/>
+      <path d="M18 80 H102 V92 H18 Z" stroke-width="2"/>
+      <path d="M50 92 V74 A10 10 0 0 1 70 74 V92 Z" fill="${ink}" stroke="none"/>
+      <path d="M12 99 Q60 106 108 99" fill="none" stroke-width="3"/>
+    `);
+  }
+  if (kind === "razavi") {
+    // Iconic Mashhad Golden Dome + twin tall minarets + iwan arch
+    return wrap(`
+      <rect x="18" y="20" width="9" height="72" rx="2"/>
+      <rect x="93" y="20" width="9" height="72" rx="2"/>
+      <circle cx="22.5" cy="15" r="4.5" stroke="none"/>
+      <circle cx="97.5" cy="15" r="4.5" stroke="none"/>
+      <path d="M35 58 Q35 20 60 12 Q85 20 85 58 Z" stroke-width="2.2"/>
+      <path d="M46 58 Q46 32 60 25 Q74 32 74 58 Z" fill="${ink}" stroke="none" opacity="0.28"/>
+      <rect x="30" y="58" width="60" height="34" rx="2"/>
+      <path d="M48 92 V70 A12 12 0 0 1 72 70 V92 Z" fill="${ink}" stroke="none"/>
+      <path d="M12 98 Q60 106 108 98" fill="none" stroke-width="3.2"/>
+    `);
+  }
+  if (kind === "kerman") {
+    // Arg-e Bam stepped adobe citadel + crenelated fortress walls
+    return wrap(`
+      <rect x="44" y="20" width="32" height="22" rx="1"/>
+      <path d="M44 20 H50 V15 H55 V20 H65 V15 H70 V20 H76" stroke-width="2.2"/>
+      <rect x="28" y="42" width="64" height="24" rx="1"/>
+      <path d="M28 42 H34 V36 H40 V42 H80 V36 H86 V42 H92" stroke-width="2.2"/>
+      <rect x="14" y="66" width="92" height="26" rx="1"/>
+      <path d="M48 92 V72 A12 12 0 0 1 72 72 V92 Z" fill="${ink}" stroke="none"/>
+      <path d="M54 42 V58 M66 42 V58" stroke="${ink}" stroke-width="3"/>
+      <path d="M10 99 Q60 106 110 99" fill="none" stroke-width="3.2"/>
+    `);
+  }
   // sabalan: Twin snowy volcanic peak + Sheikh Safi turquoise dome silhouette
   return wrap(`
     <path d="M10 86 L34 38 L52 54 L60 22 L72 52 L88 36 L110 86 Z" stroke-width="2.5"/>

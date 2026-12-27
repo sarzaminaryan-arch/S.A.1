@@ -1,3 +1,10 @@
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **بچ ۵ دوئل استانی v3 (`VS-13`..`VS-15` — دربی‌های تمام‌ستاره، همگی ۴–۳، ۲۴ WebP)**
+
+- ارتقای ۳ دربی کلاسیک به قالب **GoT v3** با **۱۰۰٪ داده واقعی هر ۷ شاخص ثابت جدید** (`اصالت و دیرینگی` + `میراث` + `جاده` + `سواد` + `پزشک` + `کتابخانه ثابت` + `HDI`): `VS-13` تهران vs اصفهان (`۴–۳`)، `VS-14` فارس vs یزد (`۴–۳`)، `VS-15` خراسان رضوی vs کرمان (`۴–۳`).
+- تأیید دومنبعی ۲۰۲۵/۲۰۲۶ کتابخانه‌های یزد (`111` — `yjc.ir/fa/news/9147440` + `tabnak.ir/fa/news/600993863`) و کرمان (`135` — `tabnak.ir/fa/news/4202208` + `yjc.ir/fa/news/9024937` `134`) در `content-catalog/external-verified/versus-batch5-sources.json`.
+- افزودن ۶ نشان هِرالدیک تازه (`tehran`, `isfahan`, `fars`, `yazd`, `razavi`, `kerman`) به `render_versus_v3.mjs`، ساخت `versus_v3_batch5_data.py` و `versus-v3-batch5-data.json`.
+- رندر ۲۴ WebP (`16.0–60.8 KB`, `budget_fails=[]`) + بازبینی دیداری ۶ featured PNG + ZIP (`990,609 B`, SHA-256 `a07a754e…`) + آپلود ۷/۷ در Drive `1oP7WhDmHjVfTpUFIgvh3-eSqeQ_4tGVN` + به‌روزرسانی `DEBT-23` ردیف ۳۱ و `VERSUS-CAMPAIGN-ROADMAP.md`.
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **بچ ۴ دوئل استانی v3 (`VS-10`..`VS-12`, ۲۴ WebP GoT) + جایگزینی `اصالت و دیرینگی`**
 
 - اعمال تغییر ۷ شاخص ثابت به دستور مالک: جایگزینی `تنوع رشته‌های ورزشی` با `اصالت و دیرینگی (antiquity_province.json)`؛ حفظ ۶ شاخص قبلی از جمله `HDI`.
