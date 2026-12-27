@@ -1,3 +1,10 @@
+## ۲۰۲۶-۱۲-۲۶ | **نصب زندهٔ `2.55.10` و بسته‌شدن `DEBT-01` تأیید شد ✓**
+
+- مالک نصب نسخهٔ **`2.55.10`** روی سایت زنده و پرداخت/بسته‌شدن **`DEBT-01`** را تأیید کرد. CI روی کامیت `c5963ec` (PR #559): `52021188342` (`Protect Critical Files` — `success`)، `52021188335` (`Build gates` PR — `success`)، `52021182640` (`Build gates` push — `success`)، `52021182570` (`Site probe` — `skipped`).
+- بسته در `2.55.10`: `DEBT-01` (۵ ریدایرکت ۳۰۱ + بازنویسی خودکار `href` در `data/redirects.php` + گارد `tests/test-trust-bundle.php`) و اصلاح جزئی `DEBT-21` (`white-space: nowrap` روی `.sa-rank-method__table td code` در `assets/css/rankings.css`).
+- آرشیو درایو (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`): `sa-delta-2.55.9-to-2.55.10.zip` (`1kjX5bPST_rsioQnqKGOr3l-or6njVha7`، `a596e7079637e65477a73bd72e0fec663fe7c83ce34ea4c994396a7e55065f1f`)، `sa-gp-child-2.55.10.zip` (`18HiIT2b8BeULwVJFQFdvnkMNgzuzUWZY`، `895895469fcd3b5c8d1244177c0fb4469046b542880a3ad2b06f6c009176ae4c`).
+- `DEBT-04` (`collect.yml`) به‌دلیل تحریم گوگل/بینگ پارک شد. بدهی P0 بعدی: **`DEBT-05`** (`516` دورود و `8086` آبشار آسیاب خرابه جلفا).
+
 ## ۲۰۲۶-۱۲-۲۶ | **نصب زندهٔ `2.55.9` تأیید شد ✓**
 
 - مالک نصب نسخهٔ **`2.55.9`** روی سایت زنده را تأیید کرد. CI روی کامیت `89053a8` (PR #559): `52006051295` (`Protect Critical Files` — `success`)، `52006051278` (`Build gates` PR — `success`، هر دو جاب سبز)، `52006045986` (`Build gates` push — `success`).

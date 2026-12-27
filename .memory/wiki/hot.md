@@ -1,4 +1,12 @@
-## ۲۰۲۶-۱۲-۲۶ | **زنده: `2.55.9` نصب شد ✓ — قلاب رتبه‌بندی و مقایسه + اصلاحات سئوی SERP موبایل**
+## ۲۰۲۶-۱۲-۲۶ | **زنده: `2.55.10` نصب شد ✓ — `DEBT-01` بسته شد + اصلاح جزئی `DEBT-21`**
+
+- مالک نصب **`2.55.10`** روی سایت زنده و بسته‌شدن **`DEBT-01`** را تأیید کرد. CI کامیت `c5963ec` (PR #559) کاملاً سبز: `52021188342` (`Protect Critical Files`)، `52021188335` (`Build gates` PR)، `52021182640` (`Build gates` push).
+- **`DEBT-01` ✅ بسته:** ۵ نگاشت ۳۰۱ بدون زنجیره در `data/redirects.php` (`1298` درگزین: `/city/hamadan/` → `/city/hamedan/`؛ `1942` تفت: `abarkuh-city`، `ashkezar-city`، `mehriz-city`، `yazd-city` → نامک کانونی منتشرشده) + بازنویسی خودکار `href` داخل `the_content` + گارد در `tests/test-trust-bundle.php`.
+- **`DEBT-21` (جزئی) ✅:** `white-space: nowrap` روی `.sa-rank-method__table td code` در `assets/css/rankings.css`.
+- درایو (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`): دلتا `2.55.9→2.55.10` (`1kjX5bPST_rsioQnqKGOr3l-or6njVha7`، `a596e707…`)، کامل `2.55.10` (`18HiIT2b8BeULwVJFQFdvnkMNgzuzUWZY`، `89589546…`).
+- وضعیت بدهی‌ها: `DEBT-03` ✅ (کد) | `DEBT-04` ⏸ (پارک به‌دلیل تحریم گوگل/بینگ) | بعدی: **`DEBT-05`** (`516` دورود و `8086` آبشار آسیاب خرابه جلفا).
+
+## ۲۰۲۶-۱۲-۲۶ | **قبلی: `2.55.9` — قلاب رتبه‌بندی و مقایسه + اصلاحات سئوی SERP موبایل**
 
 - مالک نصب **`2.55.9`** روی سایت زنده را تأیید کرد (سازگار با `2.55.7` ترین‌ها؛ `inc/tarin-ha.php` و `assets/css/tarin-ha.css` دست‌نخورده). CI کامیت `89053a8` (PR #559) کاملاً سبز: `52006051278` (PR)، `52006051295` (Protect Critical Files)، `52006045986` (push).
 - فعال روی زنده: `sa_seo_ranking_hook()` / `sa_seo_city_rank_description()` / `sa_seo_province_rank_description()` + تیتر و آرشیوهای رتبه‌بندی (۴۳ استانی / ۲۵ شهرستانی، ۳۱ استان، ۴۲۹ شهرستان) + `data-nosnippet` روی TOC + `WebSite.alternateName` و حذف دامنهٔ خام + `sa_schema_image()` / `WebPage.primaryImageOfPage` / `og:image:type` + حذف سراسری `sa_noindex=1` از همهٔ زیرنقشه‌های XML (`DEBT-03`).

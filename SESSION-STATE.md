@@ -1,4 +1,24 @@
-## ۲۰۲۶-۱۲-۲۶ | **نسخهٔ زنده: `2.55.9` (نصب شد ✓) — قلاب رتبه‌بندی و مقایسه + اصلاحات سئوی SERP موبایل**
+## ۲۰۲۶-۱۲-۲۶ | **نسخهٔ زنده: `2.55.10` (نصب شد ✓) — بستن کامل `DEBT-01` و اصلاح جزئی `DEBT-21`**
+
+- **تأیید مالک ۲۶ دسامبر:** بستهٔ **`2.55.10`** روی سایت زنده **نصب شد** و **`DEBT-01` پرداخت و بسته شد** (با حفظ `inc/tarin-ha.php` و `assets/css/tarin-ha.css` از نسخهٔ `2.55.7` قبلی).
+- **وضعیت کد و CI (کامیت `c5963ec`، PR #559، شاخهٔ `arena/54c52ce5-s-a-1`):**
+  - `🛡️ Protect Critical Files` (`52021188342`): ✅ `success`
+  - `Build gates` — PR (`52021188335`): ✅ `success`
+  - `Build gates` — push (`52021182640`): ✅ `success`
+  - `Site probe` (`52021182570`): `skipped`
+  - `build.py` + `test_v01_and_build.py` + `baselines/2.55.10.json` (۶۰۹ فایل): ✅ سبز.
+- **بدهی‌های بسته‌شده در `2.55.10`:**
+  1. **`DEBT-01` (P0 — ✅ PAID/CLOSED):** ۵ نگاشت ۳۰۱ بدون زنجیره در `data/redirects.php` برای ۵ لینک داخلی ۴۰۴ باقی‌مانده در کل سایت (`1298` درگزین: `/city/hamadan/` → `/city/hamedan/`؛ `1942` تفت: `/city/abarkuh-city/` → `/city/abarkuh/`، `/city/ashkezar-city/` → `/city/ashkezar/`، `/city/mehriz-city/` → `/city/mehriz/`، `/city/yazd-city/` → `/city/yazd/`). موتور `inc/redirects.php` (`sa_redirect_rewrite_links`) هم HTTP 301 می‌فرستد و هم `href` داخل HTML را هنگام نمایش خودکار بازنویسی می‌کند. گارد صریح در `tests/test-trust-bundle.php`.
+  2. **`DEBT-21` (P2 — اصلاح جزئی ✅):** افزودن `white-space: nowrap` روی `.sa-rank-method__table td code` در `assets/css/rankings.css` تا کلیدواژه‌های انگلیسی (`percentile`، `log_minmax`، `winsor_minmax`) وسط کلمه شکسته نشوند.
+- **وضعیت بدهی‌های دیگر:**
+  - **`DEBT-03` (P0 — ✅ بسته در کد `2.55.8`/`2.55.9`):** `sa_seo_sitemap_exclude_noindex()` فعال روی زنده؛ فقط Purge All کش و Submit/Validate مجدد `wp-sitemap.xml` در GSC.
+  - **`DEBT-04` (P0 — ⏸ پارک‌شده):** `collect.yml` به‌دلیل تحریم گوگل/بینگ و نبود Secretها پارک شد (دستور مالک ۲۶ دسامبر).
+  - **`DEBT-05` (P0 — باز، بعدی):** فقط ۲ صفحهٔ حیاتی بی‌تصویر شاخص زنده: شهرستان **دورود (`516`)** و جاذبهٔ **آبشار آسیاب خرابه جلفا (`8086`)** (بقیه ~۵۰ مورد `DEBT-13`: ۴۱ راهنما + ۹ برگه).
+- **آرشیو درایو `2.55.10` (پوشهٔ `1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`):**
+  - دلتای **2.55.9 → 2.55.10** (۵ فایل، ۲۴۶٬۸۰۱ بایت): `1kjX5bPST_rsioQnqKGOr3l-or6njVha7` — SHA-256 `a596e7079637e65477a73bd72e0fec663fe7c83ce34ea4c994396a7e55065f1f`
+  - ZIP کامل **2.55.10** (۶۰۹ فایل، ۲۸٬۸۴۹٬۱۹۶ بایت): `18HiIT2b8BeULwVJFQFdvnkMNgzuzUWZY` — SHA-256 `895895469fcd3b5c8d1244177c0fb4469046b542880a3ad2b06f6c009176ae4c`
+
+## ۲۰۲۶-۱۲-۲۶ | **نسخهٔ قبلی: `2.55.9` (جایگزین‌شده با `2.55.10`) — قلاب رتبه‌بندی و مقایسه + اصلاحات سئوی SERP موبایل**
 
 - **تأیید مالک ۲۶ دسامبر:** بستهٔ **`2.55.9`** روی سایت زنده **نصب شد** (با حفظ فایل‌های `inc/tarin-ha.php` و `assets/css/tarin-ha.css` از نسخهٔ `2.55.7` قبلی).
 - **وضعیت کد و CI (کامیت `89053a8`، PR #559، شاخهٔ `arena/54c52ce5-s-a-1`):**
