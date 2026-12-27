@@ -36,8 +36,8 @@ const DATA_PATH = path.resolve(ROOT, args.data || "tools/infographics/pilot-data
 const ARTICLE_ID = args.id || "RNK-001";
 const OUT_PATH = path.resolve(ROOT, args.out || `deliverables/ranking-anim-pilot/${ARTICLE_ID}-reels-shorts-1080x1920.mp4`);
 const TMP_DIR = args.tmp || `/tmp/sa-rnk-anim-${ARTICLE_ID.toLowerCase()}`;
-const ITEM_PAUSE = Number(args["item-pause"] ?? 1.0);
-const SECTION_PAUSE = Number(args["section-pause"] ?? 1.5);
+const ITEM_PAUSE = Number(args["item-pause"] ?? 1.25);
+const SECTION_PAUSE = Number(args["section-pause"] ?? 1.75);
 const FPS = Number(args.fps || 24);
 const W = 1080;
 const H = 1920;
@@ -108,8 +108,8 @@ function centerRtlTypeWipe(id, cx, widthPx, yTop, yBot, p, cursorColor, showCurs
 function formatLiveCounter(displayStr, p) {
   const s = String(displayStr ?? "");
   if (p >= 0.995) return fa(s);
-  // Extract first numeric token (supports commas & decimals)
-  const m = s.match(/^([^0-9]*)([0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);
+  // Extract first numeric token (supports optional +/-, commas & decimals)
+  const m = s.match(/^([^0-9+-]*[+-]?)([0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);
   if (!m) return fa(s);
   const [, pre, numRaw, post] = m;
   const clean = numRaw.replace(/,/g, "");
@@ -166,28 +166,28 @@ function buildTimeline(article, { mode, rows }) {
     return { start, end };
   };
 
-  const badge = article.badge ? pushBlock("badge", article.badge, 0.55, ITEM_PAUSE, true) : null;
+  const badge = article.badge ? pushBlock("badge", article.badge, 0.70, ITEM_PAUSE, true) : null;
   const titleText = String(article.title ?? "");
-  const titleDur = Math.max(0.75, Math.min(1.25, [...titleText].length * 0.036));
+  const titleDur = Math.max(0.95, Math.min(1.45, [...titleText].length * 0.044));
   const title = pushBlock("title", titleText, titleDur, ITEM_PAUSE, true);
 
   const subText = String(article.subtitle ?? "");
-  const subDur = subText ? Math.max(0.65, Math.min(1.15, [...subText].length * 0.028)) : 0;
+  const subDur = subText ? Math.max(0.85, Math.min(1.35, [...subText].length * 0.036)) : 0;
   const subtitle = subText ? pushBlock("subtitle", subText, subDur, SECTION_PAUSE, true) : null;
 
   const rowTimings = [];
   rows.forEach((r, i) => {
     // Extra subtle breathing space when entering bottom half of split rankings
-    if (mode === "split" && i === 5) cursorT += 0.5;
+    if (mode === "split" && i === 5) cursorT += 0.6;
     const isLast = i === rows.length - 1;
     const labelSample = `${r.name}${r.sub ? " " + r.sub : ""}`;
-    const typeDur = Math.max(0.60, Math.min(0.88, [...labelSample].length * 0.042 + 0.25));
+    const typeDur = Math.max(0.78, Math.min(1.08, [...labelSample].length * 0.048 + 0.30));
     const timing = pushBlock(`row_${i}`, labelSample, typeDur, isLast ? SECTION_PAUSE : ITEM_PAUSE, true);
     rowTimings.push(timing);
   });
 
-  // Clean final hold after last pause already baked in; add +0.6s visual cushion
-  const totalDuration = +(cursorT + 0.6).toFixed(3);
+  // Clean final hold after last pause already baked in; add +0.8s visual cushion
+  const totalDuration = +(cursorT + 0.8).toFixed(3);
 
   return {
     duration: totalDuration,
@@ -259,7 +259,7 @@ function buildFrameSvg(article, norm, tl, logo, frameIdx) {
   if (tl.badge && article.badge) {
     const bp = prog(t, tl.badge.start, tl.badge.end);
     const bOp = Math.min(1, bp * 3);
-    const badgeText = article.badge;
+    const badgeText = fa(article.badge);
     const bSize = 21;
     const bw = Math.min(cardW - 40, Math.max(320, estTextWidth(badgeText, bSize) + 56));
     const bx = cx - bw / 2;
@@ -345,11 +345,12 @@ function buildFrameSvg(article, norm, tl, logo, frameIdx) {
     listStartY = 420;
   }
 
-  // ---- Ranking Rows (10 cards) ----
-  const maxVal = Math.max(...norm.rows.map((r) => Number(r.value) || 0), 1);
-  const availH = 1756 - listStartY - (norm.mode === "split" ? 48 : 0);
+  // ---- Ranking Rows (up to 10 cards) ----
+  const maxVal = Math.max(...norm.rows.map((r) => Math.abs(Number(r.value) || 0)), 0.001);
+  const splitGapPx = norm.mode === "split" ? 64 : 0;
+  const availH = 1756 - listStartY - splitGapPx;
   const stepY = Math.floor(availH / Math.max(1, norm.rows.length));
-  const rowH = Math.min(114, stepY - 12);
+  const rowH = Math.min(126, stepY - 12);
 
   let rowsSvg = "";
   norm.rows.forEach((r, i) => {
@@ -360,15 +361,15 @@ function buildFrameSvg(article, norm, tl, logo, frameIdx) {
     const e = easeOutCubic(p);
     const active = t >= rt.start && t <= rt.end;
     const isBottom = r.tone === "bottom";
-    const splitGap = norm.mode === "split" && i >= 5 ? 48 : 0;
+    const splitGap = norm.mode === "split" && i >= 5 ? splitGapPx : 0;
     const ry = listStartY + i * stepY + splitGap + (1 - e) * 14;
 
     // Optional section label for split rankings
     if (r.sectionHeader) {
-      rowsSvg += rtlText(W - pad - 6, ry - 14, r.sectionHeader, {
+      rowsSvg += rtlText(W - pad - 6, ry - 18, r.sectionHeader, {
         size: 23,
         weight: 800,
-        color: isBottom ? "#f43f5e" : accent,
+        color: isBottom ? (isLight ? "#be123c" : "#fb7185") : (isLight ? textCol : accent),
         anchor: "right",
         op: Math.min(1, p * 2.5),
       });
@@ -398,13 +399,14 @@ function buildFrameSvg(article, norm, tl, logo, frameIdx) {
     const barMaxW = barRightX - barLeftX;
     const barY = ry + rowH - 22;
     const barH = 10;
-    const rawFrac = Math.max(0.06, (Number(r.value) || 0) / maxVal);
+    const rawFrac = Math.max(0.06, Math.abs(Number(r.value) || 0) / maxVal);
     const barW = Math.round(barMaxW * rawFrac * e);
 
-    // Tight RTL typewriter wipe on name + sub (single <text> with <tspan> for native Persian kerning!)
+    // Tight RTL typewriter wipe on name + sub/extra (single <text> with <tspan> for native Persian kerning!)
     const nameSize = [...String(r.name)].length > 18 ? 27 : 31;
-    const subStr = r.sub ? ` · ${r.sub}` : "";
-    const estFullW = Math.min(540, estTextWidth(r.name, nameSize) + (r.sub ? estTextWidth(` · ${r.sub}`, 21) : 0) + 18);
+    const subTxt = r.sub ? fa(r.sub) : r.extra ? fa(r.extra) : "";
+    const subStr = subTxt ? ` · ${subTxt}` : "";
+    const estFullW = Math.min(560, estTextWidth(r.name, nameSize) + (subTxt ? estTextWidth(` · ${subTxt}`, 21) : 0) + 18);
     const wipe = rtlTypeWipe(`clip_r_${i}`, nameRightX, estFullW, ry + 10, ry + rowH - 28, e, active ? accent : accent2, active);
     defs += wipe.clipDef;
 
@@ -412,7 +414,8 @@ function buildFrameSvg(article, norm, tl, logo, frameIdx) {
     const rawDisp = r.display ?? r.value ?? "";
     const liveVal = formatLiveCounter(rawDisp, p);
     const unitStr = r.unit ? ` ${r.unit}` : "";
-    const valSize = liveVal.length > 10 ? 24 : 28;
+    const valSize = liveVal.length > 10 ? 23 : 27;
+    const valCol = isBottom ? (isLight ? "#be123c" : "#fb7185") : active || i === 0 ? (isLight ? textCol : accent) : textCol;
 
     const nameWithSub = subStr
       ? `<text x="${nameRightX}" y="${ry + 48}" font-family="Vazirmatn, sans-serif" text-anchor="start" direction="rtl" unicode-bidi="isolate"><tspan font-size="${nameSize}" font-weight="800" fill="${textCol}">${esc(r.name)}</tspan><tspan font-size="21" font-weight="600" fill="${muted}" fill-opacity="0.88">${esc(subStr)}</tspan></text>`
@@ -427,7 +430,7 @@ function buildFrameSvg(article, norm, tl, logo, frameIdx) {
         ${nameWithSub}
       </g>
       ${wipe.cursor}
-      ${rtlText(valLeftX, ry + 48, `${liveVal}${unitStr}`, { size: valSize, weight: 800, color: active || i === 0 ? accent : textCol, anchor: "left" })}
+      ${rtlText(valLeftX, ry + 48, `${liveVal}${unitStr}`, { size: valSize, weight: 800, color: valCol, anchor: "left" })}
       <rect x="${barLeftX}" y="${barY.toFixed(1)}" width="${barMaxW}" height="${barH}" rx="5" fill="${barBg}"/>
       <rect x="${(barRightX - barW).toFixed(1)}" y="${barY.toFixed(1)}" width="${barW}" height="${barH}" rx="5" fill="${isBottom ? "url(#barAccentBot)" : "url(#barAccent)"}"/>
     </g>`;
@@ -526,6 +529,7 @@ async function main() {
     FFMPEG,
     [
       "-y",
+      "-loglevel", "error",
       "-framerate", String(FPS),
       "-i", path.join(framesDir, "f-%04d.png"),
       "-i", wavPath,

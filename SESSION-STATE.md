@@ -4,10 +4,11 @@
   - `tools/infographics/synth_laptop_typing.py`: سنتز صدای واقعی و بدون کپی‌رایت کیبورد لپ‌تاپ (scissor-switch transient + body thock + key-up bounce + space/enter + پنینگ استریو `48 kHz`) کاملاً هم‌زمان با تایم‌لاین تایپ.
   - `tools/infographics/render_ranking_anim.mjs`: رندرر یکپارچه `1080×1920` (`9:16`, `24fps`, H.264 + AAC `128k`) مخصوص Reels و YouTube Shorts؛ پشتیبانی از هر **۹۹ مقالهٔ تکمیل‌شده** (`pilot` + `batch2..7`، تم تاریک/روشن، لیست ۱۰تایی و دوتایی `top_items`/`bottom_items`).
 - **ریتم پایلوت (`RNK-001` — `۱۰ شهرستان پرجمعیت ایران`):** تایپ روان هر نوشته + مکث **`1.0s`** بین ردیف‌ها و مکث **`1.5s`** پس از زیرتیتر و پایان (`25.15s`, `604` فریم, `160` ضربهٔ کیبورد, `1.04 MB`, `max -1.9 dB`).
-- **آپلود Drive (`RNK-Anim-Pilot-RNK001`):** **`1jZ_mZTg-6lqnYX7p0upugcNJXIMZeozJ`**
-  - MP4: **`1pCKgqt-c44Nz1_M-Gmn9FEky7PI5guaa`** (`1,087,955 B`)
-  - Cover PNG: **`11P99BZdtCDXyq4-cRRcG6AvH1NqKhhW9`** (`299,587 B`)
-- **وضعیت:** منتظر تأیید مالک (ریتم `1.0s / 1.5s` یا `1.5s` یکنواخت + صدای تایپ)؛ پس از تأیید، تولید **بچ‌های ۱۰تایی** (۱۰ بچ‌زیپ برای کل ۹۹ مقاله) آغاز می‌شود.
+- **وضعیت تأیید و تولید بچ‌های ۱۰تایی (`RNK-Animated-Reels-Shorts` — Drive `1VmyTuTqYSCLgsAH9BdDGvgPBQxFiON_F`):**
+  - مالک پایلوت را با **ریتم آرام‌تر** (`item-pause=1.25s`, `section-pause=1.75s`, ~`30s`) و **صدای نرم‌تر و زیرتر کیبورد لپ‌تاپ** (`4.2–6.8 kHz`, `target=0.42`, `mean -28.2 dB`) تأیید کرد.
+  - **`run_rnk_batch.py`** (۲ کارگر هم‌زمان + زیپ خودکار) اضافه شد؛ **`RNK-Anim-Batch01-RNK-001-RNK-010.zip`** (`1j55KZILXOx-gDs-LIbtp0Gg3rJu2nuA4`, `12,526,480 B`, SHA-256 `0c7f83c8f5025ebc183f6b25a12942c6363cb920d2ae9fa4795a63bcf4f31638`, ۲۰ فایل / ۱۰ ویدیو + ۱۰ کاور؛ ۵/۵ کنترل بصری تم تاریک/روشن/دوتایی تأیید شد). **۱۰/۹۹ مقاله کامل!**
+  - نوبت بعدی: **`Batch 2 — RNK-011..RNK-020`** (سپس `Batch 3..10` تا `RNK-100`).
+- **پایلوت اولیه (`RNK-Anim-Pilot-RNK001`):** **`1jZ_mZTg-6lqnYX7p0upugcNJXIMZeozJ`** (MP4 `1pCKgqt-c44Nz1_M-Gmn9FEky7PI5guaa`, کاور `11P99BZdtCDXyq4-cRRcG6AvH1NqKhhW9`).
 
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 تولید سریالی انیمیشن دوئل‌ها (Reels + Shorts واحد `1080×1920`) — فصل ۴ (`VS-33..VS-35`) تکمیل شد! ✓**
 

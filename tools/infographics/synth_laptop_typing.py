@@ -21,76 +21,76 @@ def clamp(x: float, lo: float = -1.0, hi: float = 1.0) -> float:
 
 
 def make_keystroke(rng: random.Random, kind: str = "char") -> list[float]:
-    """Generate one crisp laptop scissor-switch keystroke (mono float samples)."""
+    """Generate one soft, delicate, high-pitched ultrabook/MacBook laptop key tap (mono float samples)."""
     if kind == "enter":
-        dur = 0.068
-        base_f0 = rng.uniform(260.0, 310.0)
-        base_f1 = rng.uniform(115.0, 145.0)
-        click_gain = rng.uniform(0.55, 0.72)
-        body_gain = rng.uniform(0.52, 0.64)
-        click_f = rng.uniform(1900.0, 2600.0)
+        dur = 0.052
+        base_f0 = rng.uniform(430.0, 520.0)
+        base_f1 = rng.uniform(220.0, 270.0)
+        click_gain = rng.uniform(0.32, 0.44)
+        body_gain = rng.uniform(0.16, 0.24)
+        click_f = rng.uniform(3200.0, 4400.0)
     elif kind == "space":
-        dur = 0.056
-        base_f0 = rng.uniform(290.0, 345.0)
-        base_f1 = rng.uniform(135.0, 165.0)
-        click_gain = rng.uniform(0.38, 0.50)
-        body_gain = rng.uniform(0.44, 0.55)
-        click_f = rng.uniform(2100.0, 2900.0)
-    else:
         dur = 0.044
-        base_f0 = rng.uniform(370.0, 560.0)
-        base_f1 = rng.uniform(155.0, 240.0)
-        click_gain = rng.uniform(0.42, 0.66)
-        body_gain = rng.uniform(0.28, 0.42)
-        click_f = rng.uniform(2800.0, 4900.0)
+        base_f0 = rng.uniform(460.0, 550.0)
+        base_f1 = rng.uniform(240.0, 295.0)
+        click_gain = rng.uniform(0.24, 0.34)
+        body_gain = rng.uniform(0.14, 0.21)
+        click_f = rng.uniform(3400.0, 4600.0)
+    else:
+        dur = 0.034
+        base_f0 = rng.uniform(540.0, 780.0)
+        base_f1 = rng.uniform(290.0, 420.0)
+        click_gain = rng.uniform(0.26, 0.42)
+        body_gain = rng.uniform(0.09, 0.16)
+        click_f = rng.uniform(4200.0, 6800.0)
 
     n = int(SR * dur)
     samples = [0.0] * n
 
-    # One-pole / two-pole state for crisply shaped noise click
+    # Gentle high-pass + soft band-limited noise for airy, crisp scissor-switch tick
     lp1 = 0.0
     hp_prev_in = 0.0
     hp_prev_out = 0.0
-    alpha_lp = min(0.85, (2.0 * math.pi * click_f) / SR)
-    alpha_hp = 0.82
+    alpha_lp = min(0.88, (2.0 * math.pi * click_f) / SR)
+    alpha_hp = 0.72
 
-    # Tiny release tick for realistic laptop scissor-switch bounce (~22-34 ms later)
-    bounce_i = int(SR * rng.uniform(0.022, 0.036)) if kind != "char" or rng.random() < 0.45 else -1
+    # Subtle scissor-switch return tick (~18-26 ms later)
+    bounce_i = int(SR * rng.uniform(0.018, 0.028)) if rng.random() < 0.38 else -1
     phase = 0.0
     phase2 = 0.0
-    res_f = rng.uniform(1100.0, 1900.0)
+    res_f = rng.uniform(2200.0, 3400.0)
 
     for i in range(n):
         t = i / SR
 
-        # 1) Keycap impact transient (band-limited white noise burst)
+        # 1) Delicate high-pitched keycap tap (softer attack, crisp fast decay)
         raw = rng.uniform(-1.0, 1.0)
         lp1 += alpha_lp * (raw - lp1)
         hp = alpha_hp * (hp_prev_out + lp1 - hp_prev_in)
         hp_prev_in = lp1
         hp_prev_out = hp
-        env_click = math.exp(-t / 0.0028) * (1.0 - math.exp(-t / 0.00035))
-        click = hp * env_click * click_gain * 1.65
+        env_click = math.exp(-t / 0.0022) * (1.0 - math.exp(-t / 0.00075))
+        click = hp * env_click * click_gain * 1.45
 
-        # 2) Scissor-switch plastic/aluminum body thock (fast pitch drop)
-        freq = base_f1 + (base_f0 - base_f1) * math.exp(-t / 0.006)
+        # 2) Very light plastic key-dome body (higher pitch, minimal low-end thump)
+        freq = base_f1 + (base_f0 - base_f1) * math.exp(-t / 0.0045)
         phase += 2.0 * math.pi * freq / SR
-        env_body = math.exp(-t / (0.011 if kind == "char" else 0.016)) * (1.0 - math.exp(-t / 0.0008))
-        body = (0.78 * math.sin(phase) + 0.22 * math.sin(phase * 2.07)) * env_body * body_gain
+        env_body = math.exp(-t / (0.008 if kind == "char" else 0.011)) * (1.0 - math.exp(-t / 0.0010))
+        body = math.sin(phase) * env_body * body_gain
 
-        # 3) Subtle crisp chassis overtone
+        # 3) Subtle airy chiclet sparkle overtone
         phase2 += 2.0 * math.pi * res_f / SR
-        env_res = math.exp(-t / 0.0055)
-        res = math.sin(phase2) * env_res * 0.08 * click_gain
+        env_res = math.exp(-t / 0.0038)
+        res = math.sin(phase2) * env_res * 0.09 * click_gain
 
         s = click + body + res
 
-        # 4) Subtle key-up return tick
+        # 4) Soft tiny key-up return tick
         if bounce_i > 0 and i >= bounce_i:
             tb = (i - bounce_i) / SR
-            if tb < 0.012:
-                env_b = math.exp(-tb / 0.0018) * (1.0 - math.exp(-tb / 0.00025))
-                s += rng.uniform(-0.35, 0.35) * env_b * 0.32 * click_gain
+            if tb < 0.009:
+                env_b = math.exp(-tb / 0.0015) * (1.0 - math.exp(-tb / 0.0004))
+                s += rng.uniform(-0.28, 0.28) * env_b * 0.24 * click_gain
 
         samples[i] = s
 

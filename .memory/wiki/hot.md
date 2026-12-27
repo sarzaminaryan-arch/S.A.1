@@ -1,8 +1,9 @@
-## ۲۰۲۶-۱۲-۲۷ (پروژه جدید) | **⌨️ پایلوت انیمیشن تایپ ۱۰۰ مقاله (`RNK-001`) با صدای کیبورد لپ‌تاپ**
+## ۲۰۲۶-۱۲-۲۷ (پروژه جدید) | **⌨️ انیمیشن تایپ ۱۰۰ مقاله (`DEBT-22`) — Batch 1 (`RNK-001..010`) آماده ✓**
 
-- ابزارها: `tools/infographics/synth_laptop_typing.py` + `tools/infographics/render_ranking_anim.mjs` (ساپورت ۹۹ مقاله، تم تاریک/روشن، `items` و `top_items`/`bottom_items`).
-- پایلوت **`RNK-001`** (`1080×1920`, `25.15s`, `1.04 MB`, `160` کلید، مکث `1.0s`/`1.5s`): پوشهٔ Drive `1jZ_mZTg-6lqnYX7p0upugcNJXIMZeozJ` (MP4 `1pCKgqt-c44Nz1_M-Gmn9FEky7PI5guaa`, کاور `11P99BZdtCDXyq4-cRRcG6AvH1NqKhhW9`).
-- **منتظر تأیید مالک** قبل از شروع بچ‌های ۱۰تایی.
+- **تنظیمات تأییدشدهٔ مالک:** ریتم آرام‌تر (`1.25s` / `1.75s`, ~`30s`) + صدای نرم‌تر و زیرتر کیبورد لپ‌تاپ (`4.2–6.8 kHz`, `mean -28.2 dB`) + تحویل به‌صورت **بچ‌زیپ ۱۰تایی**.
+- **پوشهٔ مادر Drive (`RNK-Animated-Reels-Shorts`):** `1VmyTuTqYSCLgsAH9BdDGvgPBQxFiON_F`
+  - **Batch 1 (`RNK-001..010`):** `1j55KZILXOx-gDs-LIbtp0Gg3rJu2nuA4` (`12.53 MB`, ۲۰ فایل, SHA `0c7f83c8…`) — **۱۰/۹۹ کامل!**
+- **ابزارها:** `synth_laptop_typing.py` · `render_ranking_anim.mjs` · `run_rnk_batch.py`. بعدی: **Batch 2 (`RNK-011..020`)**.
 
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 انیمیشن فصل ۴ (`VS-33..VS-35`) — پوشهٔ اختصاصی + Reels/Shorts ✓**
 
