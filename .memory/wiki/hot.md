@@ -1,10 +1,16 @@
+## ۲۰۲۶-۱۲-۲۶ | **`DEBT-05` بسته شد ✓ — تصاویر شاخص طبیعت محوشده برای دورود (`516`) و آسیاب خرابه (`8086`)**
+
+- دو تصویر شاخص `WebP 800×600` با پس‌زمینهٔ طبیعت محوشده و نام فارسی (`Vazirmatn Bold`) در مرکز ساخته، بررسی دیداری، در مخزن ثبت (`472ac5a`، PR #559) و در Drive (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`) آپلود شدند: `dorud.webp` (`12,484 B`، `1KsE3rhXeSuYpxLnRsnc8MBAhALUXuy3H`) و `asiab-kharabe-waterfall-jolfa.webp` (`15,580 B`، `1Fo7vTOoUNg35jUB5UxhoCzEx4NSiIcmh`).
+- CI کامیت `472ac5a` همگی سبز: `52078589637` (`Protect Critical Files`)، `52078589632` (`Build gates` PR)، `52078582646` (`Build gates` push). به دستور مالک `DEBT-05` در شیت `دفترکل_بدهی_سئو` بسته شد (`RESOLVED`).
+- **بدهی P1 بعدی:** **`DEBT-06`** (غنی‌سازی ۸ جاذبهٔ شاخص زیر ۶۰۰ واژه).
+
 ## ۲۰۲۶-۱۲-۲۶ | **زنده: `2.55.10` نصب شد ✓ — `DEBT-01` بسته شد + اصلاح جزئی `DEBT-21`**
 
 - مالک نصب **`2.55.10`** روی سایت زنده و بسته‌شدن **`DEBT-01`** را تأیید کرد. CI کامیت `c5963ec` (PR #559) کاملاً سبز: `52021188342` (`Protect Critical Files`)، `52021188335` (`Build gates` PR)، `52021182640` (`Build gates` push).
 - **`DEBT-01` ✅ بسته:** ۵ نگاشت ۳۰۱ بدون زنجیره در `data/redirects.php` (`1298` درگزین: `/city/hamadan/` → `/city/hamedan/`؛ `1942` تفت: `abarkuh-city`، `ashkezar-city`، `mehriz-city`، `yazd-city` → نامک کانونی منتشرشده) + بازنویسی خودکار `href` داخل `the_content` + گارد در `tests/test-trust-bundle.php`.
 - **`DEBT-21` (جزئی) ✅:** `white-space: nowrap` روی `.sa-rank-method__table td code` در `assets/css/rankings.css`.
 - درایو (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`): دلتا `2.55.9→2.55.10` (`1kjX5bPST_rsioQnqKGOr3l-or6njVha7`، `a596e707…`)، کامل `2.55.10` (`18HiIT2b8BeULwVJFQFdvnkMNgzuzUWZY`، `89589546…`).
-- وضعیت بدهی‌ها: `DEBT-03` ✅ (کد) | `DEBT-04` ⏸ (پارک به‌دلیل تحریم گوگل/بینگ) | بعدی: **`DEBT-05`** (`516` دورود و `8086` آبشار آسیاب خرابه جلفا).
+- وضعیت بدهی‌ها: `DEBT-03` ✅ (کد) | `DEBT-04` ⏸ (پارک به‌دلیل تحریم گوگل/بینگ) | `DEBT-05` ✅ (بسته شد، کامیت `472ac5a`) | بعدی: **`DEBT-06`** (۸ جاذبهٔ شاخص زیر ۶۰۰ واژه).
 
 ## ۲۰۲۶-۱۲-۲۶ | **قبلی: `2.55.9` — قلاب رتبه‌بندی و مقایسه + اصلاحات سئوی SERP موبایل**
 

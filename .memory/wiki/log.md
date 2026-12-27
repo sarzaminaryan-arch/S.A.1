@@ -1,3 +1,11 @@
+## ۲۰۲۶-۱۲-۲۶ | **`DEBT-05` بسته شد ✓ — تصاویر شاخص `516` دورود و `8086` آسیاب خرابه جلفا**
+
+- تولید دو تصویر شاخص `WebP 800×600` با پس‌زمینهٔ طبیعت محوشده و نام فارسی واضح (`Vazirmatn Bold`، رندر شکل‌دهی‌شده RTL از الگوی `inc/og-card.php`) در مرکز قاب:
+  - `tools/photos/files/owner-20261226-debt05/dorud.webp` (`12,484 B`، SHA `75165fb0…`، Drive `1KsE3rhXeSuYpxLnRsnc8MBAhALUXuy3H`).
+  - `tools/photos/files/owner-20261226-debt05/asiab-kharabe-waterfall-jolfa.webp` (`15,580 B`، SHA `761afe50…`، Drive `1Fo7vTOoUNg35jUB5UxhoCzEx4NSiIcmh`).
+- ثبت دسته `tools/photos/20261226-debt05-featured.json` + `README.md` در کامیت `472ac5a` (PR #559). `test_import_photos.py` و همهٔ چک‌های CI سبز (`52078589637`، `52078589632`، `52078582646`).
+- به تأیید مالک `DEBT-05` در شیت `دفترکل_بدهی_سئو` (`C6:D6`، `I6:J6`) با وضعیت **`RESOLVED`** بسته شد. بدهی P1 بعدی: **`DEBT-06`** (۸ جاذبهٔ شاخص زیر ۶۰۰ واژه).
+
 ## ۲۰۲۶-۱۲-۲۶ | **نصب زندهٔ `2.55.10` و بسته‌شدن `DEBT-01` تأیید شد ✓**
 
 - مالک نصب نسخهٔ **`2.55.10`** روی سایت زنده و پرداخت/بسته‌شدن **`DEBT-01`** را تأیید کرد. CI روی کامیت `c5963ec` (PR #559): `52021188342` (`Protect Critical Files` — `success`)، `52021188335` (`Build gates` PR — `success`)، `52021182640` (`Build gates` push — `success`)، `52021182570` (`Site probe` — `skipped`).
