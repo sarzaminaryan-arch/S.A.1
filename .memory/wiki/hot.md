@@ -1,3 +1,9 @@
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **سری دوئل استانی v2 (`VS-04`..`VS-06`): ۲۴ WebP بافت‌دار و بی‌طرف ✓**
+
+- **موتور v2:** `tools/infographics/render_versus_v2.mjs` + `versus_v2_data.py` + `versus-v2-data.json` + حسابرسی `content-catalog/external-verified/versus-batch2-sources.json`.
+- **قاعده ثابت مالک:** هر بار ۳ دوئل × ۲ تصویر (کاور گرافیکی با نمادهای خطی + اینفوگرافی ۷ شاخص) × ۴ سایز = ۸ WebP/دوئل (۲۴ WebP/بچ)؛ بافت‌دار دو رنگ متضاد؛ نشان `VS` متمایز؛ هر دو استان یک فرمت/سایز/رنگ؛ **بدون زیرنویس برنده، بدون امتیاز کل، بدون نشان `✓`/`−`**.
+- **سری دوم:** `VS-04` لرستان vs کرمانشاه · `VS-05` آ. شرقی vs آ. غربی · `VS-06` گیلان vs گلستان — Drive **`1Ub32bKYzj3U7rIuseG5Qn2GoW8NXWaQX`** (`1,322,063 B`، SHA `66102007…`، `18.7–91.6 KB`، WCAG `13.16–17.70:1`).
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **سری دوئل استانی (`VS-01`..`VS-03`): ۱۲ WebP مینیمال/بولد تحویل شد ✓**
 
 - **موتور جدید:** `tools/infographics/render_versus.mjs` + `versus_data.py` + `versus-data.json` + حسابرسی منابع `content-catalog/external-verified/versus-batch1-sources.json`.
