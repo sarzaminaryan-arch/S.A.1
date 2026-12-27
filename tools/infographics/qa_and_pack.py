@@ -22,13 +22,18 @@ BUDGETS = {
 }
 
 def load_source(rel):
-    raw = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+    p = ROOT / rel
+    if p.suffix.lower() == ".csv":
+        import csv
+        with open(p, encoding="utf-8") as f:
+            return list(csv.DictReader(f))
+    raw = json.loads(p.read_text(encoding="utf-8"))
     if isinstance(raw, list):
         return raw
     for k in ("rows", "items", "counties", "provinces", "data"):
         if k in raw and isinstance(raw[k], list):
             return raw[k]
-    raise RuntimeError(f"Unknown JSON schema: {rel}")
+    raise RuntimeError(f"Unknown source schema: {rel}")
 
 errors = []
 warnings = []
