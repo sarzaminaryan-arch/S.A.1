@@ -1,3 +1,9 @@
+## ۲۰۲۶-۱۲-۲۷ (پروژه جدید) | **⌨️ پایلوت انیمیشن تایپ ۱۰۰ مقاله (`RNK-001`) با صدای کیبورد لپ‌تاپ**
+
+- ابزارها: `tools/infographics/synth_laptop_typing.py` + `tools/infographics/render_ranking_anim.mjs` (ساپورت ۹۹ مقاله، تم تاریک/روشن، `items` و `top_items`/`bottom_items`).
+- پایلوت **`RNK-001`** (`1080×1920`, `25.15s`, `1.04 MB`, `160` کلید، مکث `1.0s`/`1.5s`): پوشهٔ Drive `1jZ_mZTg-6lqnYX7p0upugcNJXIMZeozJ` (MP4 `1pCKgqt-c44Nz1_M-Gmn9FEky7PI5guaa`, کاور `11P99BZdtCDXyq4-cRRcG6AvH1NqKhhW9`).
+- **منتظر تأیید مالک** قبل از شروع بچ‌های ۱۰تایی.
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 انیمیشن فصل ۴ (`VS-33..VS-35`) — پوشهٔ اختصاصی + Reels/Shorts ✓**
 
 - **قالب واحد:** `1080×1920` (`9:16`, `24fps`, `15s` H.264) برای Instagram Reels و YouTube Shorts + کاور PNG + کپشن IG + تیتر/هشتگ/توضیحات YouTube با لینک زندهٔ `sarzaminaryan.ir/province/<slug>/`.
