@@ -1,0 +1,1876 @@
+{
+  "batch": "batch-6",
+  "style": "glass3d",
+  "count": 20,
+  "articles": [
+    {
+      "id": "RNK-018",
+      "layout": "pill_grid",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "city",
+      "data_file": "irangeo/data/out/distance_to_tehran_km_county.json",
+      "badge": "کمربند جمعیتی پایتخت | ۴۲۹ شهرستان",
+      "title": "نزدیک‌ترین شهرستان‌ها به تهران",
+      "subtitle": "۱۰ شهرستان دارای کمترین فاصله مستقیم هوایی تا مرکز تهران (کیلومتر)",
+      "source": "منبع: محاسبه ژئودزیک پایگاه داده ایران‌ژئو (۴۲۹ شهرستان)",
+      "gap_note": "هسته جمعیتی تهران و البرز طی ۴۰ کیلومتر متراکم‌ترین پهنه کشور است",
+      "palette": {
+        "bg1": "#0a1529",
+        "bg2": "#142b52",
+        "card": "#0e1f3d",
+        "text": "#f1f6ff",
+        "muted": "#b8d0f2",
+        "accent": "#38bdf8",
+        "accent2": "#a78bfa",
+        "stroke": "#26477d"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "ری",
+          "sub": "تهران",
+          "value": 11.6,
+          "display": "11.6 کیلومتر"
+        },
+        {
+          "rank": 2,
+          "name": "شمیرانات",
+          "sub": "تهران",
+          "value": 13.2,
+          "display": "13.2 کیلومتر"
+        },
+        {
+          "rank": 3,
+          "name": "اسلامشهر",
+          "sub": "تهران",
+          "value": 20.6,
+          "display": "20.6 کیلومتر"
+        },
+        {
+          "rank": 4,
+          "name": "قدس",
+          "sub": "تهران",
+          "value": 25.5,
+          "display": "25.5 کیلومتر"
+        },
+        {
+          "rank": 5,
+          "name": "بهارستان",
+          "sub": "تهران",
+          "value": 26.7,
+          "display": "26.7 کیلومتر"
+        },
+        {
+          "rank": 6,
+          "name": "شهریار",
+          "sub": "تهران",
+          "value": 30.1,
+          "display": "30.1 کیلومتر"
+        },
+        {
+          "rank": 7,
+          "name": "قرچک",
+          "sub": "تهران",
+          "value": 33.6,
+          "display": "33.6 کیلومتر"
+        },
+        {
+          "rank": 8,
+          "name": "پاکدشت",
+          "sub": "تهران",
+          "value": 35.5,
+          "display": "35.5 کیلومتر"
+        },
+        {
+          "rank": 9,
+          "name": "رباط‌کریم",
+          "sub": "تهران",
+          "value": 35.8,
+          "display": "35.8 کیلومتر"
+        },
+        {
+          "rank": 10,
+          "name": "فردیس",
+          "sub": "البرز",
+          "value": 36.8,
+          "display": "36.8 کیلومتر"
+        }
+      ]
+    },
+    {
+      "id": "RNK-019",
+      "layout": "hero_bars",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "users",
+      "data_file": "irangeo/data/out/population_share_province.json",
+      "badge": "سهم جمعیت ملی | ۳۱ استان",
+      "title": "سهم ۱۰ استان پرجمعیت از کل ایران",
+      "subtitle": "درصد جمعیت کل کشور که در ۱۰ استان بزرگ ایران سکونت دارند (۱۳۹۵)",
+      "source": "منبع: مرکز آمار ایران | پایگاه داده ایران‌ژئو",
+      "hero_label": "مجموع ۱۰ استان",
+      "hero_name": "حدود دوسوم کشور",
+      "hero_value": "63.5%",
+      "hero_unit": "از جمعیت ۷۹٫۹ میلیونی",
+      "palette": {
+        "bg1": "#110d24",
+        "bg2": "#221a4a",
+        "card": "#191336",
+        "text": "#f5f3ff",
+        "muted": "#c9c0f0",
+        "accent": "#a78bfa",
+        "accent2": "#38bdf8",
+        "stroke": "#3c2e7a"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "تهران",
+          "value": 16.6,
+          "display": "16.6%"
+        },
+        {
+          "rank": 2,
+          "name": "خراسان رضوی",
+          "value": 8.1,
+          "display": "8.1%"
+        },
+        {
+          "rank": 3,
+          "name": "اصفهان",
+          "value": 6.4,
+          "display": "6.4%"
+        },
+        {
+          "rank": 4,
+          "name": "فارس",
+          "value": 6.1,
+          "display": "6.1%"
+        },
+        {
+          "rank": 5,
+          "name": "خوزستان",
+          "value": 5.9,
+          "display": "5.9%"
+        },
+        {
+          "rank": 6,
+          "name": "آذربایجان شرقی",
+          "value": 4.9,
+          "display": "4.9%"
+        },
+        {
+          "rank": 7,
+          "name": "مازندران",
+          "value": 4.1,
+          "display": "4.1%"
+        },
+        {
+          "rank": 8,
+          "name": "آذربایجان غربی",
+          "value": 4.1,
+          "display": "4.1%"
+        },
+        {
+          "rank": 9,
+          "name": "کرمان",
+          "value": 4.0,
+          "display": "4.0%"
+        },
+        {
+          "rank": 10,
+          "name": "سیستان و بلوچستان",
+          "value": 3.5,
+          "display": "3.5%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-020",
+      "layout": "podium_list",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "star",
+      "data_file": "irangeo/data/out/sis_county.json",
+      "badge": "ترکیب اصالت و توسعه | شهرستان‌های تاریخی",
+      "title": "شهرستان‌های متعادل در قدمت و توسعه",
+      "subtitle": "میانگین هم‌وزن امتیاز اصالت تاریخی و شاخص ترکیبی توسعه (SIS)",
+      "source": "منبع: پایگاه داده ترکیبی سرزمین آریان (SIS و اصالت تاریخی)",
+      "gap_note": "همدان با میانگین ترکیبی 81.1 از ۱۰۰ صدرنشین است",
+      "palette": {
+        "bg1": "#1a130b",
+        "bg2": "#332515",
+        "card": "#261c10",
+        "text": "#fefaf3",
+        "muted": "#ebd3b5",
+        "accent": "#f59e0b",
+        "accent2": "#2dd4bf",
+        "stroke": "#5c4326"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "همدان",
+          "sub": "همدان",
+          "value": 81.1,
+          "display": "81.1"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "کاشان",
+          "sub": "اصفهان",
+          "value": 80.2,
+          "display": "80.2"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "پاسارگاد",
+          "sub": "فارس",
+          "value": 79.6,
+          "display": "79.6"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "دامغان",
+          "sub": "سمنان",
+          "value": 78.2,
+          "display": "78.2"
+        },
+        {
+          "rank": 5,
+          "tied": false,
+          "name": "جیرفت",
+          "sub": "کرمان",
+          "value": 73.1,
+          "display": "73.1"
+        },
+        {
+          "rank": 6,
+          "tied": false,
+          "name": "ری",
+          "sub": "تهران",
+          "value": 71.8,
+          "display": "71.8"
+        },
+        {
+          "rank": 7,
+          "tied": false,
+          "name": "مرودشت",
+          "sub": "فارس",
+          "value": 69.4,
+          "display": "69.4"
+        },
+        {
+          "rank": 8,
+          "tied": false,
+          "name": "نیشابور",
+          "sub": "خراسان رضوی",
+          "value": 66.6,
+          "display": "66.6"
+        },
+        {
+          "rank": 9,
+          "tied": false,
+          "name": "شوش",
+          "sub": "خوزستان",
+          "value": 66.2,
+          "display": "66.2"
+        },
+        {
+          "rank": 10,
+          "tied": false,
+          "name": "کازرون",
+          "sub": "فارس",
+          "value": 63.8,
+          "display": "63.8"
+        }
+      ]
+    },
+    {
+      "id": "RNK-040",
+      "layout": "split_versus",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "scale",
+      "data_file": "irangeo/data/out/lfs_unemployment_province.json",
+      "badge": "طرح آمارگیری نیروی کار | ۳۱ استان",
+      "title": "بالاترین و پایین‌ترین نرخ بیکاری استان‌ها",
+      "subtitle": "مقایسه ۵ استان پربیکار و ۵ استان کم‌بیکار در جدیدترین آمار نیروی کار",
+      "source": "منبع: مرکز آمار ایران | طرح آمارگیری نیروی کار (LFS)",
+      "left_label": "بیشترین نرخ بیکاری",
+      "right_label": "کمترین نرخ بیکاری",
+      "gap_note": "فاصله البرز (11.6 درصد) تا خراسان جنوبی (3.8 درصد)",
+      "palette": {
+        "bg1": "#fff5f5",
+        "bg2": "#ffe3e3",
+        "card": "#ffffff",
+        "text": "#300d0d",
+        "muted": "#783c3c",
+        "accent": "#dc2626",
+        "accent2": "#059669",
+        "stroke": "#f5bdbd"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "name": "البرز",
+          "value": 11.6,
+          "display": "11.6%"
+        },
+        {
+          "rank": 2,
+          "name": "اصفهان",
+          "value": 11.3,
+          "display": "11.3%"
+        },
+        {
+          "rank": 3,
+          "name": "خوزستان",
+          "value": 11.1,
+          "display": "11.1%"
+        },
+        {
+          "rank": 4,
+          "name": "هرمزگان",
+          "value": 9.3,
+          "display": "9.3%"
+        },
+        {
+          "rank": 5,
+          "name": "کهگیلویه و بویراحمد",
+          "value": 9.1,
+          "display": "9.1%"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 31,
+          "name": "خراسان جنوبی",
+          "value": 3.8,
+          "display": "3.8%"
+        },
+        {
+          "rank": 30,
+          "name": "همدان",
+          "value": 4.7,
+          "display": "4.7%"
+        },
+        {
+          "rank": 29,
+          "name": "خراسان شمالی",
+          "value": 5.3,
+          "display": "5.3%"
+        },
+        {
+          "rank": 28,
+          "name": "آذربایجان غربی",
+          "value": 5.7,
+          "display": "5.7%"
+        },
+        {
+          "rank": 27,
+          "name": "مازندران",
+          "value": 6.0,
+          "display": "6.0%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-047",
+      "layout": "hero_bars",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "star",
+      "data_file": "irangeo/data/out/tourism_phase9.json",
+      "badge": "شهرهای خلاق یونسکو | ۶ شهر ایران",
+      "title": "۶ شهر خلاق ایران در شبکه یونسکو",
+      "subtitle": "شهرهای ثبت‌شده در حوزه‌های صنایع دستی، خوراک، موسیقی و معماری",
+      "source": "منبع: شبکه شهرهای خلاق یونسکو (تا ۲۰۲۵ | پایگاه سرزمین آریان)",
+      "hero_label": "تازه‌ترین ثبت",
+      "hero_name": "کاشان",
+      "hero_value": "2025",
+      "hero_unit": "معماری",
+      "palette": {
+        "bg1": "#f5f3ff",
+        "bg2": "#e6e0ff",
+        "card": "#ffffff",
+        "text": "#1f1647",
+        "muted": "#514585",
+        "accent": "#7c3aed",
+        "accent2": "#db2777",
+        "stroke": "#cec4f5"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "اصفهان",
+          "sub": "صنایع دستی",
+          "value": 2,
+          "display": "2015"
+        },
+        {
+          "rank": 2,
+          "name": "رشت",
+          "sub": "خوراک و آشپزی",
+          "value": 2,
+          "display": "2015"
+        },
+        {
+          "rank": 3,
+          "name": "بندرعباس",
+          "sub": "صنایع دستی",
+          "value": 6,
+          "display": "2019"
+        },
+        {
+          "rank": 4,
+          "name": "سنندج",
+          "sub": "موسیقی",
+          "value": 6,
+          "display": "2019"
+        },
+        {
+          "rank": 5,
+          "name": "کرمانشاه",
+          "sub": "خوراک و آشپزی",
+          "value": 8,
+          "display": "2021"
+        },
+        {
+          "rank": 6,
+          "name": "کاشان",
+          "sub": "معماری",
+          "value": 12,
+          "display": "2025"
+        }
+      ]
+    },
+    {
+      "id": "RNK-050",
+      "layout": "stepped_bars",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "trophy",
+      "data_file": "irangeo/data/out/tourism_phase9.json",
+      "badge": "مجموع افتخارات جهانی | یونسکو",
+      "title": "پرافتخارترین استان‌های ایران در یونسکو",
+      "subtitle": "جمع ثبت‌های میراث جهانی، زیست‌کره، ژئوپارک، شهر خلاق و روستای جهانی",
+      "source": "منبع: پایگاه افتخارات جهانی سرزمین آریان (یونسکو و UN Tourism)",
+      "gap_note": "اصفهان (8) و کرمان (7) پیشتاز ثبت‌های جهانی ایران‌اند",
+      "palette": {
+        "bg1": "#1c1406",
+        "bg2": "#36270b",
+        "card": "#291d09",
+        "text": "#fffbeb",
+        "muted": "#edd8a4",
+        "accent": "#fbbf24",
+        "accent2": "#34d399",
+        "stroke": "#614617"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "اصفهان",
+          "sub": "5 پرونده میراث",
+          "value": 8,
+          "display": "8 افتخار"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "کرمان",
+          "sub": "6 پرونده میراث",
+          "value": 7,
+          "display": "7 افتخار"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "فارس",
+          "sub": "5 پرونده میراث",
+          "value": 6,
+          "display": "6 افتخار"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "خراسان جنوبی",
+          "sub": "4 پرونده میراث",
+          "value": 6,
+          "display": "6 افتخار"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "آذربایجان شرقی",
+          "sub": "3 پرونده میراث",
+          "value": 6,
+          "display": "6 افتخار"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "هرمزگان",
+          "sub": "1 پرونده میراث",
+          "value": 6,
+          "display": "6 افتخار"
+        },
+        {
+          "rank": 7,
+          "tied": true,
+          "name": "خوزستان",
+          "sub": "5 پرونده میراث",
+          "value": 5,
+          "display": "5 افتخار"
+        },
+        {
+          "rank": 7,
+          "tied": true,
+          "name": "مازندران",
+          "sub": "3 پرونده میراث",
+          "value": 5,
+          "display": "5 افتخار"
+        },
+        {
+          "rank": 7,
+          "tied": true,
+          "name": "سمنان",
+          "sub": "2 پرونده میراث",
+          "value": 5,
+          "display": "5 افتخار"
+        },
+        {
+          "rank": 10,
+          "tied": false,
+          "name": "یزد",
+          "sub": "4 پرونده میراث",
+          "value": 4,
+          "display": "4 افتخار"
+        }
+      ]
+    },
+    {
+      "id": "RNK-058",
+      "layout": "pill_grid",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "sun",
+      "data_file": "irangeo/data/out/annual_precip_mm_province.json",
+      "badge": "اقلیم متعادل | بارش و دمای ۲۵ ساله",
+      "title": "خوش‌آب‌وهواترین استان‌های ایران",
+      "subtitle": "ترکیب دمای میانگین نزدیک به ۱۸ درجه و بارش مناسب سالانه",
+      "source": "منبع: NASA POWER (۲۰۰۱–۲۰۲۵) | محاسبه اقلیمی سرزمین آریان",
+      "gap_note": "مازندران با امتیاز تعادل اقلیمی 115.8 در صدر فهرست است",
+      "palette": {
+        "bg1": "#eefbf6",
+        "bg2": "#d3f2e7",
+        "card": "#ffffff",
+        "text": "#0b2b20",
+        "muted": "#306653",
+        "accent": "#059669",
+        "accent2": "#0284c7",
+        "stroke": "#ade3cf"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "مازندران",
+          "sub": "537 میلی‌متر بارش",
+          "value": 115.8,
+          "display": "17.6°C"
+        },
+        {
+          "rank": 2,
+          "name": "گیلان",
+          "sub": "1019 میلی‌متر بارش",
+          "value": 114.6,
+          "display": "16.9°C"
+        },
+        {
+          "rank": 3,
+          "name": "گلستان",
+          "sub": "281 میلی‌متر بارش",
+          "value": 108.8,
+          "display": "18.1°C"
+        },
+        {
+          "rank": 4,
+          "name": "ایلام",
+          "sub": "387 میلی‌متر بارش",
+          "value": 107.6,
+          "display": "19.1°C"
+        },
+        {
+          "rank": 5,
+          "name": "تهران",
+          "sub": "310 میلی‌متر بارش",
+          "value": 104.9,
+          "display": "16.9°C"
+        },
+        {
+          "rank": 6,
+          "name": "لرستان",
+          "sub": "358 میلی‌متر بارش",
+          "value": 103.4,
+          "display": "16.3°C"
+        },
+        {
+          "rank": 7,
+          "name": "فارس",
+          "sub": "274 میلی‌متر بارش",
+          "value": 102.5,
+          "display": "16.7°C"
+        },
+        {
+          "rank": 8,
+          "name": "سیستان و بلوچستان",
+          "sub": "66 میلی‌متر بارش",
+          "value": 101.4,
+          "display": "18.2°C"
+        },
+        {
+          "rank": 9,
+          "name": "قم",
+          "sub": "204 میلی‌متر بارش",
+          "value": 99.5,
+          "display": "16.5°C"
+        },
+        {
+          "rank": 10,
+          "name": "یزد",
+          "sub": "55 میلی‌متر بارش",
+          "value": 98.4,
+          "display": "17.3°C"
+        }
+      ]
+    },
+    {
+      "id": "RNK-060",
+      "layout": "vertical_cols",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "map",
+      "data_file": "irangeo/data/out/tourism_phase9.json",
+      "badge": "تقاضای سفر ایران | شاخص فصلی",
+      "title": "پرطرفدارترین مقاصد سفر ایران",
+      "subtitle": "۱۰ مقصد اول کشور در شاخص ترکیبی تقاضا، روند جست‌وجو و آمادگی میزبانی",
+      "source": "منبع: شاخص تقاضای فصلی سفر سرزمین آریان (۱۴۰۴–۱۴۰۵)",
+      "gap_note": "مشهد با امتیاز 67 پربازدیدترین مقصد گردشگری کشور است",
+      "palette": {
+        "bg1": "#0a1626",
+        "bg2": "#132c4d",
+        "card": "#0e2038",
+        "text": "#f0f7ff",
+        "muted": "#b2cfed",
+        "accent": "#38bdf8",
+        "accent2": "#fbbf24",
+        "stroke": "#24497a"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "مشهد",
+          "sub": "خراسان رضوی",
+          "value": 67.0,
+          "display": "67"
+        },
+        {
+          "rank": 2,
+          "name": "تهران",
+          "sub": "تهران",
+          "value": 54.2,
+          "display": "54"
+        },
+        {
+          "rank": 3,
+          "name": "شیراز",
+          "sub": "فارس",
+          "value": 40.6,
+          "display": "41"
+        },
+        {
+          "rank": 4,
+          "name": "رشت",
+          "sub": "گیلان",
+          "value": 36.4,
+          "display": "36"
+        },
+        {
+          "rank": 5,
+          "name": "اصفهان",
+          "sub": "اصفهان",
+          "value": 35.9,
+          "display": "36"
+        },
+        {
+          "rank": 6,
+          "name": "بندر لنگه (کیش)",
+          "sub": "هرمزگان",
+          "value": 31.8,
+          "display": "32"
+        },
+        {
+          "rank": 7,
+          "name": "یزد",
+          "sub": "یزد",
+          "value": 30.5,
+          "display": "30"
+        },
+        {
+          "rank": 8,
+          "name": "بندرعباس",
+          "sub": "هرمزگان",
+          "value": 27.5,
+          "display": "28"
+        },
+        {
+          "rank": 9,
+          "name": "اهواز",
+          "sub": "خوزستان",
+          "value": 27.0,
+          "display": "27"
+        },
+        {
+          "rank": 10,
+          "name": "رامسر",
+          "sub": "مازندران",
+          "value": 26.6,
+          "display": "27"
+        }
+      ]
+    },
+    {
+      "id": "RNK-064",
+      "layout": "hero_bars",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "city",
+      "data_file": "irangeo/data/out/distance_to_tehran_km_county.json",
+      "badge": "شهرهای بالای ۲۰۰ هزار نفر | فاصله از تهران",
+      "title": "دورترین شهرهای بزرگ ایران از پایتخت",
+      "subtitle": "فاصله هوایی شهرستان‌های پرجمعیت (+۲۰۰ هزار نفر) تا تهران (کیلومتر)",
+      "source": "منبع: مرکز آمار ایران و پایگاه ژئودزیک ایران‌ژئو",
+      "hero_label": "دورترین کلان‌شهر",
+      "hero_name": "چابهار",
+      "hero_value": "1,455",
+      "hero_unit": "کیلومتر تا تهران",
+      "palette": {
+        "bg1": "#180d1e",
+        "bg2": "#30193d",
+        "card": "#23122b",
+        "text": "#fcf4ff",
+        "muted": "#e0c2eb",
+        "accent": "#e879f9",
+        "accent2": "#38bdf8",
+        "stroke": "#562e6b"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "چابهار",
+          "sub": "سیستان و بلوچستان",
+          "value": 1455,
+          "display": "1,455 کیلومتر"
+        },
+        {
+          "rank": 2,
+          "name": "ایرانشهر",
+          "sub": "سیستان و بلوچستان",
+          "value": 1290,
+          "display": "1,290 کیلومتر"
+        },
+        {
+          "rank": 3,
+          "name": "زاهدان",
+          "sub": "سیستان و بلوچستان",
+          "value": 1122,
+          "display": "1,122 کیلومتر"
+        },
+        {
+          "rank": 4,
+          "name": "میناب",
+          "sub": "هرمزگان",
+          "value": 1094,
+          "display": "1,094 کیلومتر"
+        },
+        {
+          "rank": 5,
+          "name": "بندرعباس",
+          "sub": "هرمزگان",
+          "value": 1053,
+          "display": "1,053 کیلومتر"
+        },
+        {
+          "rank": 6,
+          "name": "جیرفت",
+          "sub": "کرمان",
+          "value": 982,
+          "display": "982 کیلومتر"
+        },
+        {
+          "rank": 7,
+          "name": "بم",
+          "sub": "کرمان",
+          "value": 981,
+          "display": "981 کیلومتر"
+        },
+        {
+          "rank": 8,
+          "name": "لارستان",
+          "sub": "فارس",
+          "value": 933,
+          "display": "933 کیلومتر"
+        },
+        {
+          "rank": 9,
+          "name": "تربت جام",
+          "sub": "خراسان رضوی",
+          "value": 837,
+          "display": "837 کیلومتر"
+        },
+        {
+          "rank": 10,
+          "name": "داراب",
+          "sub": "فارس",
+          "value": 826,
+          "display": "826 کیلومتر"
+        }
+      ]
+    },
+    {
+      "id": "RNK-067",
+      "layout": "pill_grid",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "map",
+      "data_file": "irangeo/data/out/neighbor_provinces_count_province.json",
+      "badge": "مرزهای داخلی | ۳۱ استان کشور",
+      "title": "کم‌همسایه‌ترین استان‌های ایران",
+      "subtitle": "استان‌های ساحلی و مرزی با کمترین تعداد استان هم‌مرز داخلی",
+      "source": "منبع: پایگاه داده مرزهای داخلی سرزمین آریان (borders.php)",
+      "gap_note": "اردبیل با تنها 3 استان همسایه کم‌همسایه‌ترین است",
+      "palette": {
+        "bg1": "#081c22",
+        "bg2": "#0e333e",
+        "card": "#0b262e",
+        "text": "#ecfbff",
+        "muted": "#aad8e6",
+        "accent": "#22d3ee",
+        "accent2": "#fbbf24",
+        "stroke": "#1b5566"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "اردبیل",
+          "value": 3,
+          "display": "3 همسایه"
+        },
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "آذربایجان شرقی",
+          "value": 3,
+          "display": "3 همسایه"
+        },
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "گلستان",
+          "value": 3,
+          "display": "3 همسایه"
+        },
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "ایلام",
+          "value": 3,
+          "display": "3 همسایه"
+        },
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "خراسان شمالی",
+          "value": 3,
+          "display": "3 همسایه"
+        },
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "خراسان رضوی",
+          "value": 3,
+          "display": "3 همسایه"
+        },
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "سیستان و بلوچستان",
+          "value": 3,
+          "display": "3 همسایه"
+        },
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "آذربایجان غربی",
+          "value": 3,
+          "display": "3 همسایه"
+        },
+        {
+          "rank": 9,
+          "tied": true,
+          "name": "البرز",
+          "value": 4,
+          "display": "4 همسایه"
+        },
+        {
+          "rank": 9,
+          "tied": true,
+          "name": "بوشهر",
+          "value": 4,
+          "display": "4 همسایه"
+        }
+      ]
+    },
+    {
+      "id": "RNK-074",
+      "layout": "podium_list",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "leaf",
+      "data_file": "irangeo/data/out/tourism_phase9.json",
+      "badge": "ژئوپارک‌های جهانی یونسکو | ۳ اثر ایران",
+      "title": "۳ ژئوپارک جهانی ایران در یونسکو",
+      "subtitle": "معجزه‌های زمین‌شناسی ایران که در شبکه جهانی ژئوپارک‌ها ثبت شده‌اند",
+      "source": "منبع: فهرست ژئوپارک‌های جهانی یونسکو (پایگاه سرزمین آریان)",
+      "gap_note": "قشم نخستین ژئوپارک خاورمیانه (۲۰۱۷) و ارس و طبس ثبت‌های ۲۰۲۳ هستند",
+      "palette": {
+        "bg1": "#0b1a12",
+        "bg2": "#163625",
+        "card": "#10281b",
+        "text": "#f0fdf6",
+        "muted": "#b2dec5",
+        "accent": "#4ade80",
+        "accent2": "#38bdf8",
+        "stroke": "#25573d"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "جزیره قشم",
+          "sub": "هرمزگان",
+          "value": 2017,
+          "display": "ثبت ۲۰۱۷"
+        },
+        {
+          "rank": 2,
+          "tied": true,
+          "name": "ارس (جلفا)",
+          "sub": "آذربایجان شرقی",
+          "value": 2023,
+          "display": "ثبت ۲۰۲۳"
+        },
+        {
+          "rank": 2,
+          "tied": true,
+          "name": "طبس",
+          "sub": "خراسان جنوبی",
+          "value": 2023,
+          "display": "ثبت ۲۰۲۳"
+        },
+        {
+          "rank": 4,
+          "name": "ذخیره‌گاه‌های زیست‌کره",
+          "sub": "ایران",
+          "value": 13,
+          "display": "۱۳ اثر"
+        },
+        {
+          "rank": 5,
+          "name": "روستاهای جهانی",
+          "sub": "UN Tourism",
+          "value": 7,
+          "display": "۷ روستا"
+        },
+        {
+          "rank": 6,
+          "name": "شهرهای خلاق",
+          "sub": "یونسکو",
+          "value": 6,
+          "display": "۶ شهر"
+        }
+      ]
+    },
+    {
+      "id": "RNK-077",
+      "layout": "stepped_bars",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "leaf",
+      "data_file": "wp-content/themes/sarzaminaryan-child/data/attractions.php",
+      "badge": "طبیعت شاخص ملی | ۲۲ جاذبه گزینش‌شده",
+      "title": "استان‌های شاخص در جاذبه‌های طبیعی",
+      "subtitle": "توزیع ۲۲ نماد طبیعی شاخص ایران در فهرست تحریریه سرزمین آریان",
+      "source": "منبع: فهرست جاذبه‌های شاخص ملی سرزمین آریان (گزینش تحریریه)",
+      "gap_note": "هرمزگان با 2 نماد طبیعی شاخص پیشتاز فهرست است",
+      "palette": {
+        "bg1": "#f0fdf4",
+        "bg2": "#d4f7df",
+        "card": "#ffffff",
+        "text": "#0a2e16",
+        "muted": "#2d6b42",
+        "accent": "#059669",
+        "accent2": "#0284c7",
+        "stroke": "#aae8be"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "هرمزگان",
+          "value": 2,
+          "display": "2 اثر"
+        },
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "لرستان",
+          "value": 2,
+          "display": "2 اثر"
+        },
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "مازندران",
+          "value": 2,
+          "display": "2 اثر"
+        },
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "کهگیلویه و بویراحمد",
+          "value": 2,
+          "display": "2 اثر"
+        },
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "چهارمحال و بختیاری",
+          "value": 2,
+          "display": "2 اثر"
+        },
+        {
+          "rank": 6,
+          "tied": true,
+          "name": "فارس",
+          "value": 1,
+          "display": "1 اثر"
+        },
+        {
+          "rank": 6,
+          "tied": true,
+          "name": "اصفهان",
+          "value": 1,
+          "display": "1 اثر"
+        },
+        {
+          "rank": 6,
+          "tied": true,
+          "name": "آذربایجان غربی",
+          "value": 1,
+          "display": "1 اثر"
+        },
+        {
+          "rank": 6,
+          "tied": true,
+          "name": "همدان",
+          "value": 1,
+          "display": "1 اثر"
+        },
+        {
+          "rank": 6,
+          "tied": true,
+          "name": "اردبیل",
+          "value": 1,
+          "display": "1 اثر"
+        }
+      ]
+    },
+    {
+      "id": "RNK-078",
+      "layout": "hero_bars",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "trophy",
+      "data_file": "wp-content/themes/sarzaminaryan-child/data/attractions.php",
+      "badge": "تاریخ شاخص ملی | ۵۱ اثر گزینش‌شده",
+      "title": "استان‌های شاخص در جاذبه‌های تاریخی",
+      "subtitle": "توزیع ۵۱ نماد تاریخی شاخص ایران (پوشش‌دهنده ۳۰ پرونده میراث جهانی)",
+      "source": "منبع: فهرست جاذبه‌های شاخص ملی سرزمین آریان (گزینش تحریریه)",
+      "hero_label": "رتبه نخست",
+      "hero_name": "اصفهان",
+      "hero_value": "9",
+      "hero_unit": "نماد تاریخی شاخص",
+      "palette": {
+        "bg1": "#1c1209",
+        "bg2": "#362312",
+        "card": "#291a0d",
+        "text": "#fff8f0",
+        "muted": "#ebd0b5",
+        "accent": "#fb923c",
+        "accent2": "#fde047",
+        "stroke": "#5e3d1e"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "اصفهان",
+          "value": 9,
+          "display": "9 اثر"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "فارس",
+          "value": 6,
+          "display": "6 اثر"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "خوزستان",
+          "value": 3,
+          "display": "3 اثر"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "کرمان",
+          "value": 3,
+          "display": "3 اثر"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "یزد",
+          "value": 3,
+          "display": "3 اثر"
+        },
+        {
+          "rank": 6,
+          "tied": true,
+          "name": "تهران",
+          "value": 2,
+          "display": "2 اثر"
+        },
+        {
+          "rank": 6,
+          "tied": true,
+          "name": "آذربایجان شرقی",
+          "value": 2,
+          "display": "2 اثر"
+        },
+        {
+          "rank": 6,
+          "tied": true,
+          "name": "لرستان",
+          "value": 2,
+          "display": "2 اثر"
+        },
+        {
+          "rank": 6,
+          "tied": true,
+          "name": "گیلان",
+          "value": 2,
+          "display": "2 اثر"
+        },
+        {
+          "rank": 6,
+          "tied": true,
+          "name": "همدان",
+          "value": 2,
+          "display": "2 اثر"
+        }
+      ]
+    },
+    {
+      "id": "RNK-079",
+      "layout": "vertical_cols",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "trophy",
+      "data_file": "irangeo/data/out/tourism_phase9.json",
+      "badge": "رتبه جهانی یونسکو ۲۰۲۶ | ۱۰ کشور اول",
+      "title": "جایگاه ایران در میراث جهانی یونسکو",
+      "subtitle": "۱۰ کشور اول جهان از نظر تعداد پرونده‌های ثبت‌شده (اجلاس بوسان ۲۰۲۶)",
+      "source": "منبع: فهرست رسمی کمیته میراث جهانی یونسکو (تا ژوئیه ۲۰۲۶)",
+      "gap_note": "ایران با ۳۰ پرونده رتبه ۱۰ جهان و رتبه ۱ خاورمیانه را در اختیار دارد",
+      "palette": {
+        "bg1": "#0c1428",
+        "bg2": "#16264d",
+        "card": "#101d3b",
+        "text": "#f2f6ff",
+        "muted": "#b8ccf2",
+        "accent": "#fbbf24",
+        "accent2": "#38bdf8",
+        "stroke": "#29427d"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "ایتالیا",
+          "value": 62,
+          "display": "62"
+        },
+        {
+          "rank": 2,
+          "name": "چین",
+          "value": 61,
+          "display": "61"
+        },
+        {
+          "rank": 3,
+          "name": "فرانسه",
+          "value": 56,
+          "display": "56"
+        },
+        {
+          "rank": 4,
+          "name": "آلمان",
+          "value": 55,
+          "display": "55"
+        },
+        {
+          "rank": 5,
+          "name": "اسپانیا",
+          "value": 50,
+          "display": "50"
+        },
+        {
+          "rank": 6,
+          "name": "هند",
+          "value": 45,
+          "display": "45"
+        },
+        {
+          "rank": 7,
+          "name": "مکزیک",
+          "value": 36,
+          "display": "36"
+        },
+        {
+          "rank": 8,
+          "name": "بریتانیا",
+          "value": 35,
+          "display": "35"
+        },
+        {
+          "rank": 9,
+          "name": "روسیه",
+          "value": 33,
+          "display": "33"
+        },
+        {
+          "rank": 10,
+          "name": "ایران",
+          "value": 30,
+          "display": "30"
+        }
+      ]
+    },
+    {
+      "id": "RNK-080",
+      "layout": "pill_grid",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "map",
+      "data_file": "irangeo/data/out/tourism_phase9.json",
+      "badge": "آمادگی مقصدها | ۴۸۳ شهرستان",
+      "title": "استان‌های دارای بیشترین شهر گردشگرپذیر",
+      "subtitle": "تعداد شهرستان‌هایی با زیرساخت و دسترسی گردشگری سطح متوسط و بالا",
+      "source": "منبع: پایگاه داده مقصدهای سفر سرزمین آریان (۴۸۳ شهرستان)",
+      "gap_note": "فارس با 2 مقصد آماده سفر در صدر کشور است",
+      "palette": {
+        "bg1": "#f0f9ff",
+        "bg2": "#d6eeff",
+        "card": "#ffffff",
+        "text": "#0b243d",
+        "muted": "#3a5e80",
+        "accent": "#0284c7",
+        "accent2": "#16a34a",
+        "stroke": "#b2d9f7"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "فارس",
+          "value": 2,
+          "display": "2 شهر"
+        },
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "اصفهان",
+          "value": 2,
+          "display": "2 شهر"
+        },
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "لرستان",
+          "value": 2,
+          "display": "2 شهر"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "خراسان رضوی",
+          "value": 1,
+          "display": "1 شهر"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "تهران",
+          "value": 1,
+          "display": "1 شهر"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "یزد",
+          "value": 1,
+          "display": "1 شهر"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "قم",
+          "value": 1,
+          "display": "1 شهر"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "هرمزگان",
+          "value": 1,
+          "display": "1 شهر"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "البرز",
+          "value": 1,
+          "display": "1 شهر"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "آذربایجان شرقی",
+          "value": 1,
+          "display": "1 شهر"
+        }
+      ]
+    },
+    {
+      "id": "RNK-091",
+      "layout": "hero_bars",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "trophy",
+      "data_file": "content-catalog/sports/county-sports.csv",
+      "badge": "قدرت ورزشی استان‌ها | ۷۷۰ رکورد",
+      "title": "برترین استان‌های ورزشی ایران",
+      "subtitle": "جمع باشگاه‌های فوتبال و رکوردهای تاییدشده ورزشی استان‌ها",
+      "source": "منبع: پایگاه داده ورزش سرزمین آریان (باشگاه‌ها و ۶۴۷ رکورد شهرستان)",
+      "hero_label": "رتبه نخست",
+      "hero_name": "تهران",
+      "hero_value": "62",
+      "hero_unit": "رکورد ورزشی تاییدشده",
+      "palette": {
+        "bg1": "#081f15",
+        "bg2": "#103b28",
+        "card": "#0c2b1d",
+        "text": "#ecfdf5",
+        "muted": "#a8dfc4",
+        "accent": "#10b981",
+        "accent2": "#facc15",
+        "stroke": "#1d5e41"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "تهران",
+          "value": 62,
+          "display": "62 رکورد"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "خوزستان",
+          "value": 55,
+          "display": "55 رکورد"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "خراسان رضوی",
+          "value": 48,
+          "display": "48 رکورد"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "اصفهان",
+          "value": 47,
+          "display": "47 رکورد"
+        },
+        {
+          "rank": 5,
+          "tied": false,
+          "name": "فارس",
+          "value": 45,
+          "display": "45 رکورد"
+        },
+        {
+          "rank": 6,
+          "tied": false,
+          "name": "آذربایجان شرقی",
+          "value": 40,
+          "display": "40 رکورد"
+        },
+        {
+          "rank": 7,
+          "tied": false,
+          "name": "مازندران",
+          "value": 39,
+          "display": "39 رکورد"
+        },
+        {
+          "rank": 8,
+          "tied": false,
+          "name": "گیلان",
+          "value": 33,
+          "display": "33 رکورد"
+        },
+        {
+          "rank": 9,
+          "tied": false,
+          "name": "کرمان",
+          "value": 32,
+          "display": "32 رکورد"
+        },
+        {
+          "rank": 10,
+          "tied": false,
+          "name": "سیستان و بلوچستان",
+          "value": 30,
+          "display": "30 رکورد"
+        }
+      ]
+    },
+    {
+      "id": "RNK-094",
+      "layout": "podium_list",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "trophy",
+      "data_file": "content-catalog/new-goals/football-clubs.csv",
+      "badge": "ستاره‌های فوتبال ایران | ۳۱ استان",
+      "title": "فوتبال‌خیزترین شهرستان‌های ایران",
+      "subtitle": "۱۰ شهرستان دارای بیشترین چهره ملی و تاریخی ثبت‌شده فوتبال",
+      "source": "منبع: پایگاه داده ۳۱ استانی چهره‌های فوتبال سرزمین آریان",
+      "gap_note": "تهران با 13 ستاره ثبت‌شده فوتبال پیشتاز است",
+      "palette": {
+        "bg1": "#f0fdf4",
+        "bg2": "#d7f7df",
+        "card": "#ffffff",
+        "text": "#0b2e16",
+        "muted": "#2d6b41",
+        "accent": "#16a34a",
+        "accent2": "#d97706",
+        "stroke": "#b0e6bf"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "تهران",
+          "sub": "تهران",
+          "value": 13,
+          "display": "13 چهره"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "بوشهر",
+          "sub": "بوشهر",
+          "value": 7,
+          "display": "7 چهره"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "تبریز",
+          "sub": "آذربایجان شرقی",
+          "value": 5,
+          "display": "5 چهره"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "خرم‌آباد",
+          "sub": "لرستان",
+          "value": 5,
+          "display": "5 چهره"
+        },
+        {
+          "rank": 5,
+          "tied": true,
+          "name": "شیراز",
+          "sub": "فارس",
+          "value": 3,
+          "display": "3 چهره"
+        },
+        {
+          "rank": 5,
+          "tied": true,
+          "name": "گرگان",
+          "sub": "گلستان",
+          "value": 3,
+          "display": "3 چهره"
+        },
+        {
+          "rank": 5,
+          "tied": true,
+          "name": "ساری",
+          "sub": "مازندران",
+          "value": 3,
+          "display": "3 چهره"
+        },
+        {
+          "rank": 8,
+          "tied": true,
+          "name": "رشت",
+          "sub": "گیلان",
+          "value": 2,
+          "display": "2 چهره"
+        },
+        {
+          "rank": 8,
+          "tied": true,
+          "name": "بندرعباس",
+          "sub": "هرمزگان",
+          "value": 2,
+          "display": "2 چهره"
+        },
+        {
+          "rank": 8,
+          "tied": true,
+          "name": "ایلام",
+          "sub": "ایلام",
+          "value": 2,
+          "display": "2 چهره"
+        }
+      ]
+    },
+    {
+      "id": "RNK-098",
+      "layout": "stepped_bars",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "star",
+      "data_file": "irangeo/data/out/tourism_phase9.json",
+      "badge": "قدرت گردشگری و فرهنگ | ۳۱ استان",
+      "title": "برترین استان‌های گردشگری و فرهنگی ایران",
+      "subtitle": "ترکیب افتخارات یونسکو، جاذبه‌های شاخص ملی و شبکه شهرهای آماده سفر",
+      "source": "منبع: شاخص ترکیبی گردشگری و فرهنگ سرزمین آریان",
+      "gap_note": "اصفهان با امتیاز 134 قطب اول فرهنگ و گردشگری است",
+      "palette": {
+        "bg1": "#150e29",
+        "bg2": "#281b4d",
+        "card": "#1d1438",
+        "text": "#f7f4ff",
+        "muted": "#cdc2f0",
+        "accent": "#c084fc",
+        "accent2": "#fbbf24",
+        "stroke": "#44307d"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "اصفهان",
+          "value": 134,
+          "display": "134 امتیاز"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "فارس",
+          "value": 99,
+          "display": "99 امتیاز"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "کرمان",
+          "value": 92,
+          "display": "92 امتیاز"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "هرمزگان",
+          "value": 77,
+          "display": "77 امتیاز"
+        },
+        {
+          "rank": 5,
+          "tied": false,
+          "name": "آذربایجان شرقی",
+          "value": 72,
+          "display": "72 امتیاز"
+        },
+        {
+          "rank": 6,
+          "tied": false,
+          "name": "خوزستان",
+          "value": 67,
+          "display": "67 امتیاز"
+        },
+        {
+          "rank": 7,
+          "tied": true,
+          "name": "مازندران",
+          "value": 65,
+          "display": "65 امتیاز"
+        },
+        {
+          "rank": 7,
+          "tied": true,
+          "name": "خراسان جنوبی",
+          "value": 65,
+          "display": "65 امتیاز"
+        },
+        {
+          "rank": 9,
+          "tied": false,
+          "name": "یزد",
+          "value": 57,
+          "display": "57 امتیاز"
+        },
+        {
+          "rank": 10,
+          "tied": false,
+          "name": "سمنان",
+          "value": 55,
+          "display": "55 امتیاز"
+        }
+      ]
+    },
+    {
+      "id": "RNK-099",
+      "layout": "podium_list",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "trophy",
+      "data_file": "irangeo/data/out/sis_province.json",
+      "badge": "ابرشاخص همه‌جانبه | ۳۱ استان",
+      "title": "برترین استان‌های همه‌جانبه ایران",
+      "subtitle": "ترکیب شاخص توسعه (۵۰٪)، میراث جهانی (۲۵٪) و ورزش (۲۵٪) از ۱۰۰",
+      "source": "منبع: ابرشاخص تحلیلی پایگاه داده سرزمین آریان",
+      "gap_note": "اصفهان با امتیاز 78.5 در صدر رتبه همه‌جانبه است",
+      "palette": {
+        "bg1": "#0b1224",
+        "bg2": "#16254a",
+        "card": "#101b36",
+        "text": "#f3f7ff",
+        "muted": "#b8caf0",
+        "accent": "#38bdf8",
+        "accent2": "#fbbf24",
+        "stroke": "#29417d"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "اصفهان",
+          "value": 78.5,
+          "display": "78.5"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "تهران",
+          "value": 76.4,
+          "display": "76.4"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "فارس",
+          "value": 72.8,
+          "display": "72.8"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "خوزستان",
+          "value": 64.4,
+          "display": "64.4"
+        },
+        {
+          "rank": 5,
+          "tied": false,
+          "name": "مازندران",
+          "value": 62.1,
+          "display": "62.1"
+        },
+        {
+          "rank": 6,
+          "tied": false,
+          "name": "کرمان",
+          "value": 59.8,
+          "display": "59.8"
+        },
+        {
+          "rank": 7,
+          "tied": false,
+          "name": "سمنان",
+          "value": 56.1,
+          "display": "56.1"
+        },
+        {
+          "rank": 8,
+          "tied": false,
+          "name": "آذربایجان شرقی",
+          "value": 55.8,
+          "display": "55.8"
+        },
+        {
+          "rank": 9,
+          "tied": false,
+          "name": "خراسان رضوی",
+          "value": 54.8,
+          "display": "54.8"
+        },
+        {
+          "rank": 10,
+          "tied": false,
+          "name": "گیلان",
+          "value": 51.8,
+          "display": "51.8"
+        }
+      ]
+    },
+    {
+      "id": "RNK-100",
+      "layout": "split_versus",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "heart",
+      "data_file": "content-catalog/new-goals/province-data.csv",
+      "badge": "کیفیت زندگی ۱۴۰۵ | ۶ شاخص هم‌زمان",
+      "title": "بهترین استان‌های ایران برای زندگی",
+      "subtitle": "امتیاز ترکیبی HDI، اشتغال، پزشک، اقتصاد غیرنفتی، سواد و اقلیم (از ۱۰۰)",
+      "source": "منبع: مدل ۶شاخصی کیفیت زندگی پایگاه داده سرزمین آریان",
+      "left_label": "رتبه‌های ۱ تا ۵",
+      "right_label": "رتبه‌های ۶ تا ۱۰",
+      "gap_note": "تهران (89.6) و یزد (82.7) بهترین تعادل ۶شاخصی را دارند",
+      "palette": {
+        "bg1": "#f0f9ff",
+        "bg2": "#dceeff",
+        "card": "#ffffff",
+        "text": "#0c2238",
+        "muted": "#3b5e80",
+        "accent": "#0284c7",
+        "accent2": "#059669",
+        "stroke": "#b5daf7"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "تهران",
+          "value": 89.6,
+          "display": "89.6"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "یزد",
+          "value": 82.7,
+          "display": "82.7"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "مازندران",
+          "value": 76.2,
+          "display": "76.2"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "سمنان",
+          "value": 69.6,
+          "display": "69.6"
+        },
+        {
+          "rank": 5,
+          "tied": false,
+          "name": "گیلان",
+          "value": 66.2,
+          "display": "66.2"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 6,
+          "tied": false,
+          "name": "فارس",
+          "value": 63.3,
+          "display": "63.3"
+        },
+        {
+          "rank": 7,
+          "tied": false,
+          "name": "قزوین",
+          "value": 62.2,
+          "display": "62.2"
+        },
+        {
+          "rank": 8,
+          "tied": false,
+          "name": "مرکزی",
+          "value": 61.8,
+          "display": "61.8"
+        },
+        {
+          "rank": 9,
+          "tied": false,
+          "name": "اصفهان",
+          "value": 60.7,
+          "display": "60.7"
+        },
+        {
+          "rank": 10,
+          "tied": false,
+          "name": "بوشهر",
+          "value": 59.3,
+          "display": "59.3"
+        }
+      ]
+    }
+  ]
+}
