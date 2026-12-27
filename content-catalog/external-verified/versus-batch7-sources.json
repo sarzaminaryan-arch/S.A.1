@@ -1,0 +1,124 @@
+{
+  "batch": "versus-batch-7-grand-finale",
+  "duels": ["VS-19", "VS-20", "VS-21", "VS-22", "VS-23"],
+  "theme": "GRAND FINALE — completes ALL 31/31 provinces of Iran in GoT v3 using owner-restored permanent Fixed-7 with sports_diversity (replacing antiquity for 100% coverage across all 31 provinces)",
+  "verified_date": "2026-12-27",
+  "owner_directive": "2026-12-27 — owner explicitly directed restoring previous substitute indicator sports_diversity (شاخص جایگزین قبلی ورزش رو برگردون) so all 7 remaining antiquity=None provinces achieve full 7-indicator coverage.",
+  "fixed_7_indicators": [
+    "world_honors_total_province (UNESCO + global honors)",
+    "roads_freeway_plus_highway_km (RMTO 1403 / official provincial reports)",
+    "literacy_10_49_1400 (SCI %)",
+    "doctors_per_10k_1405 (IRIMC per 10k)",
+    "public_libraries_fixed (IPLF institutional + participatory)",
+    "sports_diversity (content-catalog/sports/county-sports.csv record count, identical to B1-B3)",
+    "hdi_2023 (Human Development Index 0-1)"
+  ],
+  "roads_freeway_plus_highway_km": {
+    "qazvin": {
+      "freeway": 226, "highway": 430, "total": 656,
+      "sources": [
+        "https://amarfact.com/statistic/qazvin-roads-length-by-type (RMTO 1403: 226 + 430 = 656 km)",
+        "https://fa.wikipedia.org/wiki/%D9%81%D9%87%D8%B1%D8%B3%D8%AA_%D8%A8%D8%B2%D8%B1%DA%AF%D8%B1%D8%A7%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86 (226 + 427 = 653 km)"
+      ]
+    },
+    "qom": {
+      "freeway": 213, "highway": 232, "total": 445,
+      "sources": [
+        "https://www.qomefori.ir/news/22456/ (Dec 2025: 213 + 232 = 445 km)",
+        "https://www.yjc.ir/fa/news/8797676/ (Aug 2024: 213 + 232 = 445 km)"
+      ]
+    },
+    "kurdistan": {
+      "freeway": 0, "highway": 337, "total": 337,
+      "sources": [
+        "https://amarfact.com/statistic/kurdistan-roads-length (RMTO 1403: 0 + 337 = 337 km)",
+        "https://fa.wikipedia.org/wiki/%D9%81%D9%87%D8%B1%D8%B3%D8%AA_%D8%A8%D8%B2%D8%B1%DA%AF%D8%B1%D8%A7%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86 (0 + 337 = 337 km)"
+      ]
+    },
+    "north-khorasan": {
+      "freeway": 0, "highway": 219, "total": 219,
+      "sources": [
+        "https://amarfact.com/statistic/roads-length-north-khorasan (RMTO 1403: 0 + 219 = 219 km)",
+        "https://fa.wikipedia.org/wiki/%D9%81%D9%87%D8%B1%D8%B3%D8%AA_%D8%A8%D8%B2%D8%B1%DA%AF%D8%B1%D8%A7%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86 (0 + 214 = 214 km)"
+      ]
+    },
+    "south-khorasan": {
+      "freeway": 0, "highway": 849, "total": 849,
+      "note": "Wikipedia Jun 2026 table mistakenly copied Chaharmahal's row (276/631/1671/1731) into South Khorasan; official RMTO 1403 via amarfact reports 849 km highway + 0 freeway.",
+      "sources": [
+        "https://amarfact.com/statistic/roads-length-south-khorasan-1403 (RMTO 1403: 0 + 849 = 849 km)",
+        "https://37104996.khabarban.com/ (IRNA Feb 2023 baseline: 768 km highway)"
+      ]
+    },
+    "chaharmahal-bakhtiari": {
+      "freeway": 0, "highway": 276, "total": 276,
+      "sources": [
+        "https://fa.wikipedia.org/wiki/%D9%81%D9%87%D8%B1%D8%B3%D8%AA_%D8%A8%D8%B2%D8%B1%DA%AF%D8%B1%D8%A7%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86 (RMTO table: 0 + 276 = 276 km)"
+      ]
+    },
+    "kohgiluyeh-boyer-ahmad": {
+      "freeway": 0, "highway": 235, "total": 235,
+      "sources": [
+        "https://amarfact.com/statistic/kohgiluyeh-road-length-statistics-1403 (RMTO 1403: 0 + 235 = 235 km)",
+        "https://fa.wikipedia.org/wiki/%D9%81%D9%87%D8%B1%D8%B3%D8%AA_%D8%A8%D8%B2%D8%B1%DA%AF%D8%B1%D8%A7%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86 (0 + 253 = 253 km)"
+      ]
+    },
+    "ilam": { "freeway": 0, "highway": 180, "total": 180, "ref": "versus-batch4-sources.json" },
+    "zanjan": { "freeway": 124, "highway": 236, "total": 360, "ref": "versus-batch4-sources.json" },
+    "alborz": { "freeway": 143, "highway": 93, "total": 236, "ref": "versus-batch4-sources.json" }
+  },
+  "public_libraries_fixed": {
+    "qazvin": {
+      "total": 60,
+      "sources": [
+        "https://www.irib-news.ir/fa/news/5966064/ (Nov 14, 2026 — 43 institutional + 17 participatory = 60)",
+        "https://www.khabaronline.ir/photo/2302095/ (Nov 14, 2026 — 43 + 17 = 60)"
+      ]
+    },
+    "qom": {
+      "total": 35,
+      "sources": [
+        "https://www.mehrnews.com/news/7026412/ (Nov 29, 2026 — 27 institutional + 8 participatory = 35)",
+        "https://www.iranpl.ir/news/70310/ (Jul 29, 2026 — 27 licensed institutional)"
+      ]
+    },
+    "kurdistan": {
+      "total": 81,
+      "sources": [
+        "https://www.mehrnews.com/news/7017734/ (Nov 21, 2026 — 56 institutional + 25 participatory = 81)",
+        "https://www.mehrnews.com/news/7007405/ (Nov 11, 2026 — 56 + 25 = 81)"
+      ]
+    },
+    "north-khorasan": {
+      "total": 71,
+      "sources": [
+        "https://www.irib-news.ir/fa/news/5962850/ (Nov 10, 2026 — 64 institutional + 7 participatory = 71 fixed; 72 incl. 1 mobile)",
+        "https://www.irib-news.ir/fa/news/5925660/ (Sep 29, 2026 — 66 + 7 = 73)"
+      ]
+    },
+    "south-khorasan": {
+      "total": 83,
+      "sources": [
+        "https://www.yjc.ir/fa/news/8946265/ (2025 — 72 institutional + 11 participatory = 83 fixed)",
+        "https://www.mehrnews.com/news/7007786/ (Nov 11, 2026 — 72 institutional)"
+      ]
+    },
+    "chaharmahal-bakhtiari": {
+      "total": 68,
+      "sources": [
+        "https://www.khabaronline.ir/news/2272073/ (Sep 9, 2026 — 68 public + participatory)",
+        "https://iqna.ir/fa/news/4390215/ (Nov 17, 2026 — 68 active public libraries: 57 urban + 11 rural)"
+      ]
+    },
+    "kohgiluyeh-boyer-ahmad": {
+      "total": 70,
+      "sources": [
+        "https://www.iranpl.ir/news/69709/ (Jul 15, 2026 — ~70 active public libraries)",
+        "https://iqna.ir/fa/news/4112984/ (Apr 3, 2026 — 70 active public libraries; 3 mobile units only allocated Nov 2026)"
+      ]
+    },
+    "ilam": { "total": 53, "ref": "versus-batch4-sources.json" },
+    "zanjan": { "total": 94, "ref": "versus-batch4-sources.json" },
+    "alborz": { "total": 78, "ref": "versus-batch4-sources.json" }
+  }
+}

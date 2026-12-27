@@ -352,6 +352,83 @@ function sigilCrest(kind, cx, cy, s, color, ink) {
       <path d="M12 102 Q60 108 108 102" fill="none" stroke-width="3"/>
     `);
   }
+  if (kind === "south_kh") {
+    // Birjand Citadel / Akbariyeh Pavilion + saffron desert sun rays
+    return wrap(`
+      <path d="M22 36 A38 38 0 0 1 98 36" fill="none" stroke-width="2.6" stroke-dasharray="5 5" opacity="0.6"/>
+      <polygon points="60,16 32,42 88,42" stroke-width="2"/>
+      <rect x="24" y="42" width="72" height="44" rx="2"/>
+      <path d="M36 86 V62 A8 8 0 0 1 52 62 V86 Z M68 86 V62 A8 8 0 0 1 84 62 V86 Z" fill="${ink}" stroke="none"/>
+      <rect x="16" y="86" width="88" height="8" rx="1"/>
+      <path d="M12 102 Q60 108 108 102" fill="none" stroke-width="3.2"/>
+    `);
+  }
+  if (kind === "qazvin") {
+    // Chehel Sotun Qazvin Pavilion + Alamut mountain peak crest
+    return wrap(`
+      <path d="M10 88 L38 22 L60 50 L82 26 L110 88 Z" fill="none" stroke-width="2.4" opacity="0.38"/>
+      <rect x="26" y="34" width="68" height="10" rx="1"/>
+      <rect x="30" y="44" width="60" height="42" rx="1"/>
+      <path d="M40 86 V58 A6 6 0 0 1 52 58 V86 Z M68 86 V58 A6 6 0 0 1 80 58 V86 Z" fill="${ink}" stroke="none"/>
+      <rect x="22" y="86" width="76" height="8" rx="1"/>
+      <path d="M12 101 Q60 107 108 101" fill="none" stroke-width="3"/>
+    `);
+  }
+  if (kind === "chb") {
+    // Pol-e Zaman Khan twin river arches + towering Zard Kuh Zagros snowpeak
+    return wrap(`
+      <path d="M14 66 L42 18 L60 40 L78 16 L106 66 Z" stroke-width="2.2" opacity="0.45"/>
+      <rect x="14" y="62" width="92" height="24" rx="2"/>
+      <path d="M24 86 V72 A12 12 0 0 1 48 72 V86 Z M72 86 V72 A12 12 0 0 1 96 72 V86 Z" fill="${ink}" stroke="none"/>
+      <path d="M10 94 Q32 87 60 94 T110 94" fill="none" stroke-width="3.2"/>
+      <path d="M18 103 Q44 97 68 103 T102 103" fill="none" stroke-width="2.2" opacity="0.68"/>
+    `);
+  }
+  if (kind === "kba") {
+    // Mount Dena jagged peaks + cascading Yasuj waterfall
+    return wrap(`
+      <path d="M12 76 L34 22 L52 50 L68 16 L88 46 L108 76 Z" stroke-width="2.4"/>
+      <path d="M56 50 Q60 72 52 94" fill="none" stroke="${ink}" stroke-width="4.5" opacity="0.88"/>
+      <path d="M64 46 Q68 70 68 94" fill="none" stroke="${ink}" stroke-width="4.5" opacity="0.88"/>
+      <path d="M14 96 Q38 89 60 96 T106 96" fill="none" stroke-width="3.2"/>
+      <path d="M22 104 Q52 98 98 104" fill="none" stroke-width="2.2" opacity="0.65"/>
+    `);
+  }
+  if (kind === "qom") {
+    // Iconic Qom Golden Shrine dome + twin slender minarets + arched iwan
+    return wrap(`
+      <rect x="20" y="18" width="8" height="72" rx="2"/>
+      <rect x="92" y="18" width="8" height="72" rx="2"/>
+      <circle cx="24" cy="13" r="4" stroke="none"/>
+      <circle cx="96" cy="13" r="4" stroke="none"/>
+      <path d="M36 56 Q36 22 60 12 Q84 22 84 56 Z" stroke-width="2.2"/>
+      <rect x="30" y="56" width="60" height="34" rx="2"/>
+      <path d="M46 90 V68 A14 14 0 0 1 74 68 V90 Z" fill="${ink}" stroke="none"/>
+      <path d="M12 98 Q60 106 108 98" fill="none" stroke-width="3.2"/>
+    `);
+  }
+  if (kind === "north_kh") {
+    // Mofakham Mirror House octagonal pavilion + Aladagh rolling mountains
+    return wrap(`
+      <path d="M10 88 L36 38 L60 56 L84 34 L110 88 Z" fill="none" stroke-width="2" opacity="0.36"/>
+      <polygon points="60,16 32,36 88,36" stroke-width="2.2"/>
+      <rect x="26" y="36" width="68" height="50" rx="2"/>
+      <path d="M38 86 V54 A7 7 0 0 1 52 54 V86 Z M68 86 V54 A7 7 0 0 1 82 54 V86 Z" fill="${ink}" stroke="none"/>
+      <rect x="20" y="86" width="80" height="7" rx="1"/>
+      <path d="M12 101 Q60 107 108 101" fill="none" stroke-width="3"/>
+    `);
+  }
+  if (kind === "kurdistan") {
+    // Khosrowabad Mansion / Abidar peaks + twin cypress archway
+    return wrap(`
+      <path d="M12 80 L40 24 L62 52 L84 20 L108 80 Z" fill="none" stroke-width="2.4" opacity="0.4"/>
+      <rect x="24" y="38" width="72" height="48" rx="2"/>
+      <path d="M38 38 Q60 14 82 38 Z" stroke-width="2.2"/>
+      <path d="M46 86 V58 A14 14 0 0 1 74 58 V86 Z" fill="${ink}" stroke="none"/>
+      <path d="M14 94 H106" stroke-width="3"/>
+      <path d="M18 102 Q60 108 102 102" fill="none" stroke-width="2.6"/>
+    `);
+  }
   // sabalan: Twin snowy volcanic peak + Sheikh Safi turquoise dome silhouette
   return wrap(`
     <path d="M10 86 L34 38 L52 54 L60 22 L72 52 L88 36 L110 86 Z" stroke-width="2.5"/>

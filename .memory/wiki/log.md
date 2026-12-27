@@ -1,3 +1,10 @@
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **فینال بزرگ بچ ۷ (`VS-19`..`VS-23` — ۴۰ WebP، تکمیل ۳۱/۳۱ استان ایران!)**
+
+- طبق دستور صریح مالک (`شاخص جایگزین قبلی ورزش رو برگردون`)، شاخص `sports_diversity` (`county-sports.csv` record count، مطابق B1–B3) بازگردانده شد و ۵ دوئل فینال بزرگ با نتیجهٔ نزدیک بدون تساوی (`۴–۳` / `۴–۳` / `۴–۳` / `۴–۳` / `۳–۴`) رندر شدند: `VS-19` خراسان جنوبی vs قزوین، `VS-20` چهارمحال و بختیاری vs کهگیلویه و بویراحمد، `VS-21` قم vs ایلام، `VS-22` خراسان شمالی vs زنجان، `VS-23` کردستان vs البرز.
+- کشف و اصلاح خطای کپی‌پیست ویکی‌پدیا در جاده خراسان جنوبی (`849 km` از RMTO 1403 به‌جای ۲۷۶ کپی‌شده از چهارمحال) و تأیید دومنبعی جاده‌ها و کتابخانه‌های آبان/آذر ۱۴۰۵ برای هر ۷ استان در `content-catalog/external-verified/versus-batch7-sources.json`.
+- افزودن ۷ نشان هِرالدیک تازه (`south_kh`, `qazvin`, `chb`, `kba`, `qom`, `north_kh`, `kurdistan`) به `render_versus_v3.mjs`، تولید `versus_v3_batch7_data.py` و `versus-v3-batch7-data.json`.
+- رندر ۴۰ WebP (`15.6–65.2 KB`, `budget_fails=[]`) + بازبینی دیداری هر ۱۰ featured PNG + ZIP (`1,692,197 B`, SHA-256 `4c01b023…`) + آپلود ۱۱/۱۱ در Drive `148M7IfF4VcxNMcHtO3AMCk_y6dp0raHh` (ZIP `1vjxuMc-hJxCET0P58o894GQv_4AkdfJn`؛ PNGs `01` `1N9VJIPJtVCrYmSPeO_JqF_5x0LtnYUuY` · `02` `1_QGBIccnYMtGDrXGkkOCHezjCO5LTOi2` · `03` `1iaExxr9ijnMS-3PHlLrNx9WiT8re-Yvg` · `04` `1GHFRbsG3vLb4ansD9s67PtQdE5SxwEzK` · `05` `1cHjZQzLB5u_Tp6MK9ZAINHBh51SblhtK` · `06` `1HLzOES06ZKPqoemoDnMFGoTWxQ93HdNW` · `07` `1VLzthIOSlvoLtfEXHpKsGraznHMFE34J` · `08` `1I8sz9cRD-73wXCKlU9y1CRqeScMpNiLY` · `09` `19qp7_46cR3nY54hQEYv6RrXip2D4t0oB` · `10` `1brYbtFto718Cdx2M8CD7Q2MKjR-2a0Lb`) + به‌روزرسانی `DEBT-23` ردیف ۳۱ (`COMPLETE 31/31`) و `VERSUS-CAMPAIGN-ROADMAP.md`.
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **بچ ۶ دوئل استانی v3 (`VS-16`..`VS-18` — ۲۱/۲۱ استان دارای قدمت در GoT v3، ۲۴ WebP)**
 
 - تکمیل پوشش GoT v3 برای تمام **۲۱ استان دارای امتیاز واقعی `اصالت و دیرینگی`**: `VS-16` آذربایجان شرقی vs گیلان (`۴–۳`، `ant` `35.6` گرد کردن استاندارد `35.55`), `VS-17` لرستان vs آذربایجان غربی (`۴–۳`), `VS-18` گلستان vs هرمزگان (`۴–۳`).
