@@ -1,3 +1,8 @@
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **بچ ۹ اَبَردربی‌های فصل ۲ (`VS-27`..`VS-29` — ۲۴ WebP, GoT v3)**
+
+- ساخت ۳ اَبَردربی فصل ۲ با ۷ شاخص ثابت یکپارچه (با `sports_diversity`): `VS-27` خراسان رضوی vs یزد (`۳–۴`), `VS-28` خوزستان vs آذربایجان شرقی (`۴–۳`), `VS-29` اصفهان vs فارس (`۵–۲` — ال‌کلاسیکوی میراث ایران).
+- رندر ۲۴ WebP (`16.3–62.1 KB`, `budget_fails=[]`) + بازبینی دیداری ۶ featured PNG + ZIP (`1,009,342 B`, SHA-256 `6c7a6cac…`) + آپلود ۷/۷ در Drive `11WVezm6z0_F7yPXJDcx8hSS_RCuW-N3j` (ZIP `19_mm9tx10fttH7eHxCL8U_GDZySvVUnA`؛ PNGs `01` `1BpxqATYQs6qqR3-N1C_V55iBWF2uV5CP` · `02` `1AqpHEhTm9oRzbq0ZzD33yihsZNk29HUE` · `03` `1PqfOIC_W41EEdQH-huBhc7TrvVH7X8_Q` · `04` `1Pg0HqJ9NgGm7oEAgQLvZNKSJ1n-tfa6y` · `05` `1SRF2xHOL8C5hzDO7Q1g-WbrCevDAEDJp` · `06` `1SgOms9MjKilUfBlJ7YZzKiMEOtmmiLX-`) + به‌روزرسانی `DEBT-23` ردیف ۳۱ و `VERSUS-CAMPAIGN-ROADMAP.md`.
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **بچ ۸ اَبَردربی‌های فصل ۱ (`VS-24`..`VS-26` — ۲۴ WebP, GoT v3)**
 
 - ساخت ۳ اَبَردربی تمام‌ستاره با تیتر **`اَبَردربی استانی سرزمین آریان`** و ۷ شاخص ثابت یکپارچه (با `sports_diversity`): `VS-24` خوزستان vs کرمان (`۴–۳`), `VS-25` آذربایجان شرقی vs خراسان رضوی (`۳–۴`), `VS-26` تهران vs فارس (`۵–۲` — ال‌کلاسیکوی ایران).

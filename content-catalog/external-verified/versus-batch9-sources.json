@@ -1,0 +1,23 @@
+{
+  "batch": "versus-batch-9-super-derbies-s2",
+  "duels": ["VS-27", "VS-28", "VS-29"],
+  "theme": "Super-Derby Season 2 — Razavi Khorasan vs Yazd (3-4), Khuzestan vs East Azerbaijan (4-3), Isfahan vs Fars Heritage El Clasico (5-2) — GoT v3, Unified Fixed-7 w/ sports_diversity",
+  "verified_date": "2026-12-27",
+  "fixed_7_indicators": [
+    "world_honors_total_province (UNESCO + global honors)",
+    "roads_freeway_plus_highway_km (RMTO / official reports)",
+    "literacy_10_49_1400 (SCI %)",
+    "doctors_per_10k_1405 (IRIMC per 10k)",
+    "public_libraries_fixed (IPLF institutional + participatory)",
+    "sports_diversity (content-catalog/sports/county-sports.csv record count)",
+    "hdi_2023 (Human Development Index 0-1)"
+  ],
+  "reused_verified_sources": {
+    "razavi-khorasan": { "roads": 1302, "libraries": 239, "ref": "versus-batch1-sources.json" },
+    "yazd": { "roads": 814, "libraries": 111, "ref": "versus-batch5-sources.json (Nov 10, 2026 YJC)" },
+    "khuzestan": { "roads": 1476, "libraries": 215, "ref": "versus-batch3-sources.json (Nov 18, 2026 IRIB)" },
+    "east-azerbaijan": { "roads": 905, "libraries": 154, "ref": "versus-batch6-sources.json (Nov 11, 2026 Mehr + IRIB)" },
+    "isfahan": { "roads": 2500, "libraries": 289, "ref": "versus-batch1-sources.json" },
+    "fars": { "roads": 2191, "libraries": 270, "ref": "versus-batch1-sources.json" }
+  }
+}
