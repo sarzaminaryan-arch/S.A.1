@@ -8,7 +8,8 @@
   - Batch 3 (`VS-27..29`, S2): `15ExTh5SKKwJpyxLuTj8k2G9uuyi5P8iw` (`9.54 MB`, SHA `34b4b712…`).
   - Batch 4 (`VS-24..26`, S1): `1HxBsB81QTRiX4f3gYufGBBf-DB_BCjPo` (`9.52 MB`, SHA `9ac19fcc…`) — **۱۲/۱۲ ابردربی کامل شد!**
   - Batch 5 (`VS-19..23`, ۵ دوئل): `1-JYW2yyEhpedj4duz3fuaKL_Qb1R61xK` (`16.06 MB`, SHA `e4b0eefd…`).
-  - بعدی: Batch 6 (`VS-16..18` در `versus-v3-batch6-data.json`).
+  - Batch 6 (`VS-16..18`, ۳ دوئل): `1YKw4H_h7h8C8lUZYkqInkyf6ymoejH7e` (`9.55 MB`, SHA `b7169979…`) — **۲۰/۲۹ کامل!**
+  - بعدی: Batch 7 (`VS-13..15` در `versus-v3-batch5-data.json`).
 - **مولد پکیج متن ۲۹ دوئل:** `tools/infographics/build_anim_social_packs.py`.
 
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 پایلوت انیمیشن دوئل `VS-33` (تهران vs مازندران — منتظر تأیید) ✓**
