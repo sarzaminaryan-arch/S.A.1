@@ -414,6 +414,10 @@ while ( have_posts() ) :
 		if ( function_exists( 'sa_rankings_county_section' ) ) {
 			sa_rankings_county_section( $sa_id );
 		}
+		// v2.55.20: کارت گرافیکی راداری آمادهٔ اشتراک‌گذاری شهرستان (۱۰۸۰×۱۰۸۰ WebP).
+		if ( function_exists( 'sa_county_radar_card_section' ) ) {
+			sa_county_radar_card_section( $sa_id );
+		}
 		?>
 
 		<section id="story-section" aria-labelledby="story-heading" class="scroll-mt-32 bg-surface rounded-3xl border border-line p-6 sm:p-8 lg:p-10 shadow-sm space-y-5">
