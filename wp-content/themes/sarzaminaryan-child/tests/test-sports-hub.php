@@ -35,6 +35,11 @@ $GLOBALS['sa_sports_current_id'] = 0;
 $GLOBALS['sa_sports_in_loop']    = false;
 
 function add_action( $hook, $callback, $priority = 10, $args = 1 ) {}
+if ( ! function_exists( 'sa_fa_digits' ) ) {
+	function sa_fa_digits( $value ) {
+		return strtr( (string) $value, array( '0' => '۰', '1' => '۱', '2' => '۲', '3' => '۳', '4' => '۴', '5' => '۵', '6' => '۶', '7' => '۷', '8' => '۸', '9' => '۹' ) );
+	}
+}
 function add_filter( $hook, $callback, $priority = 10, $args = 1 ) {
 	$GLOBALS['sa_sports_filters'][ $hook ][ $priority ] = $callback;
 }
@@ -256,6 +261,17 @@ sa_sports_check( false !== strpos( $act, 'sa_sports_repair_done_2556' ) && false
 $css = file_get_contents( SA_CHILD_DIR . 'assets/css/child.css' );
 sa_sports_check( false !== strpos( $css, '.sa-sports-rank__grid' ) && false !== strpos( $css, 'repeat(3, 1fr)' ) && false !== strpos( $css, '#b45309' ), 'v2.55.6: card grid is 3-column with the amber score' );
 
+
+/* 10. v2.55.12 — live issues: /sports/<province>/, short hub title/meta, Persian digits - */
+$hub_title = sa_sports_seo_title( $hub_post );
+sa_sports_check( mb_strlen( $hub_title . ' | سرزمین آریان', 'UTF-8' ) <= 60, 'v2.55.12: hub title with brand stays within 60 chars' );
+$hub_desc = sa_sports_seo_description( $hub_post );
+sa_sports_check( mb_strlen( $hub_desc, 'UTF-8' ) <= 155 && false !== strpos( $hub_desc, '۳۱ استان.' ), 'v2.55.12: hub description is complete under 155 chars and keeps «۳۱ استان.»' );
+$prov_desc = sa_sports_seo_description( $province_post );
+sa_sports_check( false === preg_match( '/[0-9]/', $prov_desc ) && false !== strpos( $prov_desc, 'باشگاه فوتبال' ), 'v2.55.12: province description uses Persian digits' );
+sa_sports_check( false !== strpos( file_get_contents( SA_CHILD_DIR . 'inc/sports-hub.php' ), "add_action( 'parse_request', 'sa_sports_province_path_redirect'" ), 'v2.55.12: /sports/<province>/ redirect runs before core/plugin rules' );
+sa_sports_check( false !== strpos( file_get_contents( SA_CHILD_DIR . 'inc/sports-hub.php' ), "'ورزش ایران؛ باشگاه‌ها، قهرمانان و رتبه‌بندی ورزشی ۳۱ استان'" ), 'v2.55.12: legacy seeded hub title is refreshed' );
+sa_sports_check( false !== strpos( $act, 'sa_sports_repair_done_25512' ), 'v2.55.12: repair re-seeds once after update' );
 
 if ( $failed ) {
 	echo "{$failed} check(s) failed\n";
