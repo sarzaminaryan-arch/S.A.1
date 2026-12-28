@@ -1330,6 +1330,11 @@ function sa_seo_head() {
 			$og_image = $img[0];
 			$og_w     = isset( $img[1] ) ? (int) $img[1] : 0;
 			$og_h     = isset( $img[2] ) ? (int) $img[2] : 0;
+		} elseif ( function_exists( 'sa_county_radar_card_info' ) && ( $sa_radar = sa_county_radar_card_info( $id ) ) ) {
+			// v2.55.20: شهرستان بی‌تصویر شاخص → کارت راداری باکیفیت ۱۰۸۰×۱۰۸۰ (WebP) با دادهٔ واقعی SIS.
+			$og_image = $sa_radar['url'];
+			$og_w     = (int) $sa_radar['width'];
+			$og_h     = (int) $sa_radar['height'];
 		} elseif ( function_exists( 'sa_og_card_url' ) ) {
 			// v2.22.74: بی‌تصویر شاخص → کارت یکتای همین صفحه (۱۲۰۰×۶۳۰)، نه لوگوی عمومی.
 			$sa_card = sa_og_card_url( $id );
