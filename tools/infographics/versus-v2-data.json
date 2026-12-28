@@ -1,0 +1,267 @@
+{
+  "series": "province-versus-v2",
+  "count": 3,
+  "matchups": [
+    {
+      "id": "VS-04",
+      "data_file": "content-catalog/new-goals/province-data.csv",
+      "title": "استان لرستان در برابر استان کرمانشاه",
+      "subtitle": "مقایسه آماری دو قطب زاگرس در ۷ شاخص کلیدی",
+      "badge": "دوئل استانی سرزمین آریان",
+      "source": "منابع: مرکز آمار، نظام پزشکی، سازمان راهداری، نهاد کتابخانه‌ها، یونسکو و ایران‌ژئو",
+      "glow_a": "#ff5436",
+      "glow_b": "#00d2ff",
+      "prov_a": {
+        "slug": "lorestan",
+        "name": "لرستان",
+        "motifs": "falak_bisheh",
+        "landmarks": "قلعه فلک‌الافلاک · آبشار بیشه · جنگل بلوط"
+      },
+      "prov_b": {
+        "slug": "kermanshah",
+        "name": "کرمانشاه",
+        "motifs": "taq_bistoon",
+        "landmarks": "طاق‌بستان · کتیبه بیستون · قله پراو"
+      },
+      "metrics": [
+        {
+          "key": "heritage",
+          "icon": "star",
+          "label": "میراث و آثار جهانی",
+          "a_val": 3,
+          "a_display": "3 اثر",
+          "b_val": 4,
+          "b_display": "4 اثر"
+        },
+        {
+          "key": "roads",
+          "icon": "road",
+          "label": "آزادراه و بزرگراه",
+          "a_val": 788,
+          "a_display": "788 کم",
+          "b_val": 452,
+          "b_display": "452 کم"
+        },
+        {
+          "key": "education",
+          "icon": "grad",
+          "label": "سواد (۱۰ تا ۴۹ سال)",
+          "a_val": 94.9,
+          "a_display": "94.9%",
+          "b_val": 96.8,
+          "b_display": "96.8%"
+        },
+        {
+          "key": "health",
+          "icon": "heart",
+          "label": "پزشک (در ۱۰ هزار نفر)",
+          "a_val": 12.6,
+          "a_display": "12.6",
+          "b_val": 16.2,
+          "b_display": "16.2"
+        },
+        {
+          "key": "library",
+          "icon": "book",
+          "label": "کتابخانه عمومی (ثابت)",
+          "a_val": 60,
+          "a_display": "60 باب",
+          "b_val": 108,
+          "b_display": "108 باب"
+        },
+        {
+          "key": "sports",
+          "icon": "trophy",
+          "label": "تنوع رشته‌های ورزشی",
+          "a_val": 16,
+          "a_display": "16 رشته",
+          "b_val": 15,
+          "b_display": "15 رشته"
+        },
+        {
+          "key": "hdi",
+          "icon": "chart",
+          "label": "شاخص توسعه انسانی",
+          "a_val": 0.781,
+          "a_display": "0.781",
+          "b_val": 0.796,
+          "b_display": "0.796"
+        }
+      ]
+    },
+    {
+      "id": "VS-05",
+      "data_file": "content-catalog/new-goals/province-data.csv",
+      "title": "استان آذربایجان شرقی در برابر استان آذربایجان غربی",
+      "subtitle": "مقایسه آماری دو همسایه بزرگ شمال‌غرب در ۷ شاخص کلیدی",
+      "badge": "دوئل استانی سرزمین آریان",
+      "source": "منابع: مرکز آمار، نظام پزشکی، سازمان راهداری، نهاد کتابخانه‌ها، یونسکو و ایران‌ژئو",
+      "glow_a": "#ff9f1c",
+      "glow_b": "#7c3aed",
+      "prov_a": {
+        "slug": "east-azerbaijan",
+        "name": "آذربایجان شرقی",
+        "motifs": "elgoli_sahand",
+        "landmarks": "عمارت ائل‌گلی · مقبره‌الشعرا · سهند"
+      },
+      "prov_b": {
+        "slug": "west-azerbaijan",
+        "name": "آذربایجان غربی",
+        "motifs": "urmia_church",
+        "landmarks": "دریاچه ارومیه · قره‌کلیسا · تخت سلیمان"
+      },
+      "metrics": [
+        {
+          "key": "antiquity",
+          "icon": "landmark",
+          "label": "قدمت تاریخی (رتبه)",
+          "a_val": 35.6,
+          "a_display": "35.6 (#12)",
+          "b_val": 34.4,
+          "b_display": "34.4 (#13)"
+        },
+        {
+          "key": "heritage",
+          "icon": "star",
+          "label": "میراث و آثار جهانی",
+          "a_val": 6,
+          "a_display": "6 اثر",
+          "b_val": 4,
+          "b_display": "4 اثر"
+        },
+        {
+          "key": "roads",
+          "icon": "road",
+          "label": "آزادراه و بزرگراه",
+          "a_val": 905,
+          "a_display": "905 کم",
+          "b_val": 474,
+          "b_display": "474 کم"
+        },
+        {
+          "key": "education",
+          "icon": "grad",
+          "label": "سواد (۱۰ تا ۴۹ سال)",
+          "a_val": 96.4,
+          "a_display": "96.4%",
+          "b_val": 94.0,
+          "b_display": "94.0%"
+        },
+        {
+          "key": "health",
+          "icon": "heart",
+          "label": "پزشک (در ۱۰ هزار نفر)",
+          "a_val": 18.9,
+          "a_display": "18.9",
+          "b_val": 12.8,
+          "b_display": "12.8"
+        },
+        {
+          "key": "library",
+          "icon": "book",
+          "label": "کتابخانه عمومی (ثابت)",
+          "a_val": 154,
+          "a_display": "154 باب",
+          "b_val": 102,
+          "b_display": "102 باب"
+        },
+        {
+          "key": "sports",
+          "icon": "trophy",
+          "label": "تنوع رشته‌های ورزشی",
+          "a_val": 33,
+          "a_display": "33 رشته",
+          "b_val": 21,
+          "b_display": "21 رشته"
+        }
+      ]
+    },
+    {
+      "id": "VS-06",
+      "data_file": "content-catalog/new-goals/province-data.csv",
+      "title": "استان گیلان در برابر استان گلستان",
+      "subtitle": "مقایسه آماری دو استان سرسبز شمال در ۷ شاخص کلیدی",
+      "badge": "دوئل استانی سرزمین آریان",
+      "source": "منابع: مرکز آمار، نظام پزشکی، سازمان راهداری، نهاد کتابخانه‌ها، یونسکو و ایران‌ژئو",
+      "glow_a": "#10b981",
+      "glow_b": "#f43f5e",
+      "prov_a": {
+        "slug": "gilan",
+        "name": "گیلان",
+        "motifs": "masouleh_tea",
+        "landmarks": "ماسوله · مزارع چای · دریای خزر"
+      },
+      "prov_b": {
+        "slug": "golestan",
+        "name": "گلستان",
+        "motifs": "gonbad_hyrcanian",
+        "landmarks": "برج گنبد قابوس · جنگل هیرکانی · اسب ترکمن"
+      },
+      "metrics": [
+        {
+          "key": "antiquity",
+          "icon": "landmark",
+          "label": "قدمت تاریخی (رتبه)",
+          "a_val": 30.7,
+          "a_display": "30.7 (#16)",
+          "b_val": 3.1,
+          "b_display": "3.1 (#20)"
+        },
+        {
+          "key": "heritage",
+          "icon": "star",
+          "label": "میراث و آثار جهانی",
+          "a_val": 3,
+          "a_display": "3 اثر",
+          "b_val": 4,
+          "b_display": "4 اثر"
+        },
+        {
+          "key": "roads",
+          "icon": "road",
+          "label": "آزادراه و بزرگراه",
+          "a_val": 551,
+          "a_display": "551 کم",
+          "b_val": 308,
+          "b_display": "308 کم"
+        },
+        {
+          "key": "education",
+          "icon": "grad",
+          "label": "سواد (۱۰ تا ۴۹ سال)",
+          "a_val": 98.0,
+          "a_display": "98.0%",
+          "b_val": 96.6,
+          "b_display": "96.6%"
+        },
+        {
+          "key": "health",
+          "icon": "heart",
+          "label": "پزشک (در ۱۰ هزار نفر)",
+          "a_val": 22.4,
+          "a_display": "22.4",
+          "b_val": 15.4,
+          "b_display": "15.4"
+        },
+        {
+          "key": "library",
+          "icon": "book",
+          "label": "کتابخانه عمومی (ثابت)",
+          "a_val": 104,
+          "a_display": "104 باب",
+          "b_val": 77,
+          "b_display": "77 باب"
+        },
+        {
+          "key": "sports",
+          "icon": "trophy",
+          "label": "تنوع رشته‌های ورزشی",
+          "a_val": 24,
+          "a_display": "24 رشته",
+          "b_val": 15,
+          "b_display": "15 رشته"
+        }
+      ]
+    }
+  ]
+}

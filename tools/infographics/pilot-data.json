@@ -1,0 +1,509 @@
+{
+  "schema": "sa-infographic-pilot/1",
+  "generated": "2026-12-27",
+  "count": 5,
+  "sizes": {
+    "featured": [
+      1200,
+      675
+    ],
+    "instagram": [
+      1080,
+      1350
+    ],
+    "shorts": [
+      1080,
+      1920
+    ],
+    "serp_thumb": [
+      600,
+      450
+    ]
+  },
+  "articles": [
+    {
+      "id": "RNK-001",
+      "layout": "horizontal_bars",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "badge": "جمعیت و مقیاس · ۴۲۹ شهرستان",
+      "title": "۱۰ شهرستان پرجمعیت ایران",
+      "subtitle": "کدام شهرها به‌تنهایی اندازه یک کشورند؟",
+      "hero_label": "رتبه ۱ کشور",
+      "hero_name": "تهران",
+      "hero_value": "۸٫۷ میلیون",
+      "unit": "نفر (سرشماری ۱۳۹۵)",
+      "source": "منبع: مرکز آمار ایران · سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "data_file": "irangeo/data/out/aging_index_county.json",
+      "palette": {
+        "bg1": "#111633",
+        "bg2": "#1e2756",
+        "card": "#1b234d",
+        "text": "#f8fafc",
+        "muted": "#cbd5e1",
+        "accent": "#fbbf24",
+        "accent2": "#38bdf8",
+        "bar_bg": "#2b356e",
+        "stroke": "#334185"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "تهران",
+          "sub": "تهران",
+          "value": 8737510,
+          "display": "8,737,510",
+          "unit": "نفر"
+        },
+        {
+          "rank": 2,
+          "name": "مشهد",
+          "sub": "خراسان رضوی",
+          "value": 3372660,
+          "display": "3,372,660",
+          "unit": "نفر"
+        },
+        {
+          "rank": 3,
+          "name": "اصفهان",
+          "sub": "اصفهان",
+          "value": 2243249,
+          "display": "2,243,249",
+          "unit": "نفر"
+        },
+        {
+          "rank": 4,
+          "name": "کرج",
+          "sub": "البرز",
+          "value": 1973470,
+          "display": "1,973,470",
+          "unit": "نفر"
+        },
+        {
+          "rank": 5,
+          "name": "شیراز",
+          "sub": "فارس",
+          "value": 1869001,
+          "display": "1,869,001",
+          "unit": "نفر"
+        },
+        {
+          "rank": 6,
+          "name": "تبریز",
+          "sub": "آذربایجان شرقی",
+          "value": 1773033,
+          "display": "1,773,033",
+          "unit": "نفر"
+        },
+        {
+          "rank": 7,
+          "name": "اهواز",
+          "sub": "خوزستان",
+          "value": 1302591,
+          "display": "1,302,591",
+          "unit": "نفر"
+        },
+        {
+          "rank": 8,
+          "name": "قم",
+          "sub": "قم",
+          "value": 1292283,
+          "display": "1,292,283",
+          "unit": "نفر"
+        },
+        {
+          "rank": 9,
+          "name": "کرمانشاه",
+          "sub": "کرمانشاه",
+          "value": 1083833,
+          "display": "1,083,833",
+          "unit": "نفر"
+        },
+        {
+          "rank": 10,
+          "name": "ارومیه",
+          "sub": "آذربایجان غربی",
+          "value": 1040565,
+          "display": "1,040,565",
+          "unit": "نفر"
+        }
+      ]
+    },
+    {
+      "id": "RNK-004",
+      "layout": "split_versus",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "badge": "تراکم جمعیت · ۳۱ استان",
+      "title": "شلوغ‌ترین و خلوت‌ترین استان‌های ایران",
+      "subtitle": "مقایسه ۵ استان اول و ۵ استان آخر در هر کیلومترمربع",
+      "left_label": "پرتراکم‌ترین‌ها (نفر در km²)",
+      "right_label": "کم‌تراکم‌ترین‌ها (نفر در km²)",
+      "national_avg": "۴۹٫۱ نفر در km²",
+      "gap_note": "۱۹۰ برابر اختلاف بین تهران و خراسان جنوبی",
+      "unit": "نفر در کیلومترمربع",
+      "source": "منبع: مرکز آمار ایران · سرشماری ۱۳۹۵ (مساحت رسمی ۱٬۶۲۸٬۷۷۱ km²)",
+      "data_file": "irangeo/data/out/population_density_province.json",
+      "palette": {
+        "bg1": "#fbf8f1",
+        "bg2": "#f2ece0",
+        "card": "#ffffff",
+        "text": "#17211c",
+        "muted": "#4b5563",
+        "accent": "#047857",
+        "accent2": "#c2410c",
+        "bar_bg": "#e5e0d5",
+        "stroke": "#d6cfc0"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "name": "تهران",
+          "value": 969.0,
+          "display": "969.0",
+          "unit": "نفر/km²"
+        },
+        {
+          "rank": 2,
+          "name": "البرز",
+          "value": 529.6,
+          "display": "529.6",
+          "unit": "نفر/km²"
+        },
+        {
+          "rank": 3,
+          "name": "گیلان",
+          "value": 180.2,
+          "display": "180.2",
+          "unit": "نفر/km²"
+        },
+        {
+          "rank": 4,
+          "name": "مازندران",
+          "value": 137.7,
+          "display": "137.7",
+          "unit": "نفر/km²"
+        },
+        {
+          "rank": 5,
+          "name": "قم",
+          "value": 112.1,
+          "display": "112.1",
+          "unit": "نفر/km²"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 31,
+          "name": "خراسان جنوبی",
+          "value": 5.1,
+          "display": "5.1",
+          "unit": "نفر/km²"
+        },
+        {
+          "rank": 30,
+          "name": "سمنان",
+          "value": 7.2,
+          "display": "7.2",
+          "unit": "نفر/km²"
+        },
+        {
+          "rank": 29,
+          "name": "سیستان و بلوچستان",
+          "value": 15.3,
+          "display": "15.3",
+          "unit": "نفر/km²"
+        },
+        {
+          "rank": 28,
+          "name": "یزد",
+          "value": 15.5,
+          "display": "15.5",
+          "unit": "نفر/km²"
+        },
+        {
+          "rank": 27,
+          "name": "کرمان",
+          "value": 17.5,
+          "display": "17.5",
+          "unit": "نفر/km²"
+        }
+      ]
+    },
+    {
+      "id": "RNK-021",
+      "layout": "podium_cards",
+      "theme": "dark",
+      "font": "Yekan",
+      "badge": "ثروت و رفاه · ۴۲۸ شهرستان",
+      "title": "۷ شهرستان ثروتمند ایران کدام‌اند؟",
+      "subtitle": "رتبه‌بندی بر پایه سهم خانوارها در سه دهک بالای درآمدی",
+      "unit": "درصد خانوارهای ۳ دهک بالا",
+      "source": "منبع: اطلس رفاه ایرانیان (داده ۴۲۸ شهرستان، سال‌های ۱۳۹۵–۱۳۹۷)",
+      "data_file": "content-catalog/new-goals/county-welfare.csv",
+      "palette": {
+        "bg1": "#0b242a",
+        "bg2": "#123b42",
+        "card": "#16464f",
+        "text": "#f8fafc",
+        "muted": "#cce4e6",
+        "accent": "#e9b949",
+        "accent2": "#5eead4",
+        "bar_bg": "#1f5963",
+        "stroke": "#2a717d"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "تهران",
+          "sub": "تهران",
+          "value": 51.0,
+          "display": "51.0٪",
+          "extra": "دهک ۱۰: 15.3٪",
+          "households": 2170469,
+          "unit": "سهم ۳ دهک بالا"
+        },
+        {
+          "rank": 2,
+          "name": "شمیرانات",
+          "sub": "تهران",
+          "value": 42.1,
+          "display": "42.1٪",
+          "extra": "دهک ۱۰: 11.9٪",
+          "households": 11795,
+          "unit": "سهم ۳ دهک بالا"
+        },
+        {
+          "rank": 3,
+          "name": "اصفهان",
+          "sub": "اصفهان",
+          "value": 41.4,
+          "display": "41.4٪",
+          "extra": "دهک ۱۰: 11.4٪",
+          "households": 653428,
+          "unit": "سهم ۳ دهک بالا"
+        },
+        {
+          "rank": 4,
+          "name": "شیراز",
+          "sub": "فارس",
+          "value": 39.7,
+          "display": "39.7٪",
+          "extra": "دهک ۱۰: 10.8٪",
+          "households": 543661,
+          "unit": "سهم ۳ دهک بالا"
+        },
+        {
+          "rank": 5,
+          "name": "یزد",
+          "sub": "یزد",
+          "value": 39.4,
+          "display": "39.4٪",
+          "extra": "دهک ۱۰: 10.2٪",
+          "households": 196069,
+          "unit": "سهم ۳ دهک بالا"
+        },
+        {
+          "rank": 6,
+          "name": "کلاردشت",
+          "sub": "مازندران",
+          "value": 39.0,
+          "display": "39.0٪",
+          "extra": "دهک ۱۰: 11.1٪",
+          "households": 7274,
+          "unit": "سهم ۳ دهک بالا"
+        },
+        {
+          "rank": 7,
+          "name": "بوشهر",
+          "sub": "بوشهر",
+          "value": 37.9,
+          "display": "37.9٪",
+          "extra": "دهک ۱۰: 9.1٪",
+          "households": 69805,
+          "unit": "سهم ۳ دهک بالا"
+        }
+      ]
+    },
+    {
+      "id": "RNK-033",
+      "layout": "butterfly_lollipop",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "badge": "بازار کار · تابستان ۱۴۰۵",
+      "title": "بیکارترین و پرکارترین استان‌های ایران",
+      "subtitle": "مقایسه ۵ استان با بالاترین و پایین‌ترین نرخ بیکاری (تابستان ۱۴۰۵)",
+      "left_label": "بالاترین نرخ بیکاری",
+      "right_label": "پایین‌ترین نرخ بیکاری",
+      "national_avg": "میانگین ساده ۳۱ استان: 7.6٪",
+      "unit": "درصد نرخ بیکاری",
+      "source": "منبع: مرکز آمار ایران · طرح آمارگیری نیروی کار (تابستان ۱۴۰۵)",
+      "data_file": "wp-content/themes/sarzaminaryan-child/data/rankings-lfs.php",
+      "palette": {
+        "bg1": "#f7f9fc",
+        "bg2": "#eaf0f8",
+        "card": "#ffffff",
+        "text": "#0f172a",
+        "muted": "#475569",
+        "accent": "#be123c",
+        "accent2": "#0369a1",
+        "bar_bg": "#e2e8f0",
+        "stroke": "#cbd5e1"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "name": "البرز",
+          "value": 11.6,
+          "display": "11.6٪"
+        },
+        {
+          "rank": 2,
+          "name": "اصفهان",
+          "value": 11.3,
+          "display": "11.3٪"
+        },
+        {
+          "rank": 3,
+          "name": "خوزستان",
+          "value": 11.1,
+          "display": "11.1٪"
+        },
+        {
+          "rank": 4,
+          "name": "هرمزگان",
+          "value": 9.3,
+          "display": "9.3٪"
+        },
+        {
+          "rank": 5,
+          "name": "کهگیلویه و بویراحمد",
+          "value": 9.1,
+          "display": "9.1٪"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 31,
+          "name": "خراسان جنوبی",
+          "value": 3.8,
+          "display": "3.8٪"
+        },
+        {
+          "rank": 30,
+          "name": "همدان",
+          "value": 4.7,
+          "display": "4.7٪"
+        },
+        {
+          "rank": 29,
+          "name": "خراسان شمالی",
+          "value": 5.3,
+          "display": "5.3٪"
+        },
+        {
+          "rank": 28,
+          "name": "آذربایجان غربی",
+          "value": 5.7,
+          "display": "5.7٪"
+        },
+        {
+          "rank": 27,
+          "name": "مازندران",
+          "value": 6.0,
+          "display": "6.0٪"
+        }
+      ]
+    },
+    {
+      "id": "RNK-051",
+      "layout": "thermal_spectrum",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "badge": "اقلیم و آب‌وهوا · میانگین ۲۵ ساله",
+      "title": "گرم‌ترین و سردترین استان‌های ایران",
+      "subtitle": "مقایسه دمای میانگین سالانه ۳۱ استان (دوره ۲۰۰۱ تا ۲۰۲۵)",
+      "hot_label": "گرم‌ترین استان‌ها",
+      "cold_label": "سردترین استان‌ها",
+      "gap_note": "20.6 درجه اختلاف میانگین سالانه بین هرمزگان و البرز",
+      "unit": "درجه سانتی‌گراد",
+      "source": "منبع: NASA POWER (۲۰۰۱–۲۰۲۵) · تفکیک سلولی حدود ۵۰ کیلومتر",
+      "data_file": "irangeo/data/out/annual_mean_temp_c_province.json",
+      "palette": {
+        "bg1": "#16181f",
+        "bg2": "#222633",
+        "card": "#262b3a",
+        "text": "#f8fafc",
+        "muted": "#cbd5e1",
+        "accent": "#fb923c",
+        "accent2": "#38bdf8",
+        "bar_bg": "#32384c",
+        "stroke": "#3f465e"
+      },
+      "hot_items": [
+        {
+          "rank": 1,
+          "name": "هرمزگان",
+          "value": 27.9,
+          "display": "27.9°C"
+        },
+        {
+          "rank": 2,
+          "name": "خوزستان",
+          "value": 26.7,
+          "display": "26.7°C"
+        },
+        {
+          "rank": 3,
+          "name": "بوشهر",
+          "value": 26.2,
+          "display": "26.2°C"
+        },
+        {
+          "rank": 4,
+          "name": "ایلام",
+          "value": 19.1,
+          "display": "19.1°C"
+        },
+        {
+          "rank": 5,
+          "name": "سیستان و بلوچستان",
+          "value": 18.2,
+          "display": "18.2°C"
+        }
+      ],
+      "cold_items": [
+        {
+          "rank": 31,
+          "name": "البرز",
+          "value": 7.3,
+          "display": "7.3°C"
+        },
+        {
+          "rank": 30,
+          "name": "زنجان",
+          "value": 9.5,
+          "display": "9.5°C"
+        },
+        {
+          "rank": 29,
+          "name": "آذربایجان شرقی",
+          "value": 9.5,
+          "display": "9.5°C"
+        },
+        {
+          "rank": 28,
+          "name": "اردبیل",
+          "value": 9.6,
+          "display": "9.6°C"
+        },
+        {
+          "rank": 27,
+          "name": "قزوین",
+          "value": 10.3,
+          "display": "10.3°C"
+        }
+      ]
+    }
+  ]
+}

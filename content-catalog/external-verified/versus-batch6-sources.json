@@ -1,0 +1,63 @@
+{
+  "batch": "versus-batch-6",
+  "duels": ["VS-16", "VS-17", "VS-18"],
+  "theme": "GoT v3 Completion Wave — brings ALL 21/21 provinces with real antiquity scores into GoT v3 (all 4-3, permanent fixed-7)",
+  "verified_date": "2026-12-27",
+  "fixed_7_indicators": [
+    "antiquity (IranGeo composite score 0-100)",
+    "world_honors_total_province (UNESCO + global honors)",
+    "roads_freeway_plus_highway_km (RMTO / Wikipedia)",
+    "literacy_10_49_1400 (SCI %)",
+    "doctors_per_10k_1405 (IRIMC per 10k)",
+    "public_libraries_fixed (IPLF institutional + participatory + independent)",
+    "hdi_2023 (Human Development Index 0-1)"
+  ],
+  "roads_freeway_plus_highway_km": {
+    "east-azerbaijan": { "freeway": 282, "highway": 623, "total": 905, "ref": "versus-batch2-sources.json (fa.wikipedia + tinn.ir)" },
+    "gilan": { "freeway": 64, "highway": 487, "total": 551, "ref": "versus-batch2-sources.json (fa.wikipedia)" },
+    "lorestan": { "freeway": 160, "highway": 628, "total": 788, "ref": "versus-batch2-sources.json (fa.wikipedia)" },
+    "west-azerbaijan": { "freeway": 35, "highway": 439, "total": 474, "ref": "versus-batch2-sources.json (fa.wikipedia)" },
+    "golestan": { "freeway": 0, "highway": 308, "total": 308, "ref": "versus-batch2-sources.json (fa.wikipedia)" },
+    "hormozgan": { "freeway": 34, "highway": 845, "total": 879, "ref": "versus-batch3-sources.json (fa.wikipedia)" }
+  },
+  "public_libraries_fixed": {
+    "east-azerbaijan": {
+      "total": 154,
+      "sources": [
+        "https://www.mehrnews.com/news/7007893/ (Nov 11, 2026 — 154 public libraries; 122 institutional + 32 participatory)",
+        "https://www.irib-news.ir/fa/news/5963970/ (Nov 11, 2026 — 154 public libraries)"
+      ]
+    },
+    "gilan": {
+      "total": 104,
+      "ref": "versus-batch2-sources.json (88 institutional + 16 participatory/independent, Tir 1405)"
+    },
+    "lorestan": {
+      "total": 60,
+      "sources": [
+        "https://www.mehrnews.com/news/7007816/ (Nov 11, 2026 — 40 institutional + 20 participatory = 60)",
+        "https://iqna.ir/fa/news/4388748/ (Nov 11, 2026 — 40 institutional + 20 participatory = 60)"
+      ]
+    },
+    "west-azerbaijan": {
+      "total": 107,
+      "note": "Updated from 102 (Aban 1404) to 107 active public libraries (Oct 2026 Directorate report; 139 service points incl. 22 mobile stops).",
+      "sources": [
+        "https://www.irib-news.ir/fa/news/5943852/ (Oct 20, 2026 — 107 active public libraries, 139 service points)",
+        "https://www.kurdpress.com/news/2802152/ (Nov 15, 2026 — 139 service points incl. 22 mobile)"
+      ]
+    },
+    "golestan": {
+      "total": 74,
+      "note": "Updated from 77 (Tir 1404) to 74 fixed public libraries (62 institutional + 12 participatory/independent, Nov 2026).",
+      "sources": [
+        "https://borna.news/fa/news/2414543/ (Nov 14, 2026 — 62 institutional + 12 participatory/independent = 74)",
+        "https://akharinkhabar.ir/local/11079762/ (ISNA Nov 21, 2026 — 74 total, 62 institutional)"
+      ]
+    },
+    "hormozgan": {
+      "total": 92,
+      "ref": "versus-batch3-sources.json (74 institutional/counters + 18 participatory = 92, ibna.ir Nov 11 & 18, 2026)"
+    }
+  }
+}

@@ -1,0 +1,1860 @@
+{
+  "batch": "batch-4",
+  "style": "glass3d",
+  "count": 20,
+  "articles": [
+    {
+      "id": "RNK-005",
+      "layout": "podium_list",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "map",
+      "data_file": "content-catalog/new-goals/province-data.csv",
+      "badge": "تقسیمات کشوری ۱۴۰۴ | ۳۱ استان",
+      "title": "پرشهرستان‌ترین استان‌های ایران",
+      "subtitle": "رتبه‌بندی استان‌ها بر پایه تعداد شهرستان‌های مصوب تا سال ۱۴۰۴",
+      "source": "منبع: پایگاه داده تقسیمات کشوری سرزمین آریان (۱۴۰۴)",
+      "gap_note": "فارس با 37 شهرستان گسترده‌ترین شبکه اداری کشور را دارد",
+      "palette": {
+        "bg1": "#09142b",
+        "bg2": "#132952",
+        "card": "#0e2042",
+        "text": "#f1f6ff",
+        "muted": "#b8d0f5",
+        "accent": "#38bdf8",
+        "accent2": "#fbbf24",
+        "stroke": "#264880"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "فارس",
+          "value": 37,
+          "display": "37 شهرستان"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "خراسان رضوی",
+          "value": 34,
+          "display": "34 شهرستان"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "خوزستان",
+          "value": 30,
+          "display": "30 شهرستان"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "اصفهان",
+          "value": 28,
+          "display": "28 شهرستان"
+        },
+        {
+          "rank": 5,
+          "tied": false,
+          "name": "سیستان و بلوچستان",
+          "value": 26,
+          "display": "26 شهرستان"
+        },
+        {
+          "rank": 6,
+          "tied": false,
+          "name": "کرمان",
+          "value": 25,
+          "display": "25 شهرستان"
+        },
+        {
+          "rank": 7,
+          "tied": false,
+          "name": "آذربایجان شرقی",
+          "value": 23,
+          "display": "23 شهرستان"
+        },
+        {
+          "rank": 8,
+          "tied": false,
+          "name": "مازندران",
+          "value": 22,
+          "display": "22 شهرستان"
+        },
+        {
+          "rank": 9,
+          "tied": false,
+          "name": "آذربایجان غربی",
+          "value": 20,
+          "display": "20 شهرستان"
+        },
+        {
+          "rank": 10,
+          "tied": false,
+          "name": "گیلان",
+          "value": 17,
+          "display": "17 شهرستان"
+        }
+      ]
+    },
+    {
+      "id": "RNK-022",
+      "layout": "hero_bars",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "scale",
+      "data_file": "content-catalog/new-goals/county-welfare.csv",
+      "badge": "توزیع رفاه | ۴۲۸ شهرستان کشور",
+      "title": "بیشترین تمرکز دهک‌های کم‌درآمد",
+      "subtitle": "۱۰ شهرستان با بالاترین سهم خانوارها در سه دهک پایین درآمدی",
+      "source": "منبع: پایگاه رفاه شهرستانی سرزمین آریان (۴۲۸ شهرستان)",
+      "hero_label": "بالاترین سهم",
+      "hero_name": "قصرقند",
+      "hero_value": "74.3%",
+      "hero_unit": "در سه دهک پایین درآمدی",
+      "palette": {
+        "bg1": "#1c0b1d",
+        "bg2": "#331436",
+        "card": "#28102b",
+        "text": "#fdf4ff",
+        "muted": "#e9c5f0",
+        "accent": "#e879f9",
+        "accent2": "#fb7185",
+        "stroke": "#5c2461"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "قصرقند",
+          "sub": "سیستان و بلوچستان",
+          "value": 74.3,
+          "display": "74.3%"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "نیک‌شهر",
+          "sub": "سیستان و بلوچستان",
+          "value": 70.5,
+          "display": "70.5%"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "فنوج",
+          "sub": "سیستان و بلوچستان",
+          "value": 70.3,
+          "display": "70.3%"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "بشاگرد",
+          "sub": "هرمزگان",
+          "value": 69.6,
+          "display": "69.6%"
+        },
+        {
+          "rank": 5,
+          "tied": false,
+          "name": "سرباز",
+          "sub": "سیستان و بلوچستان",
+          "value": 67.7,
+          "display": "67.7%"
+        },
+        {
+          "rank": 6,
+          "tied": false,
+          "name": "میرجاوه",
+          "sub": "سیستان و بلوچستان",
+          "value": 66.9,
+          "display": "66.9%"
+        },
+        {
+          "rank": 7,
+          "tied": false,
+          "name": "سیب و سوران",
+          "sub": "سیستان و بلوچستان",
+          "value": 66.7,
+          "display": "66.7%"
+        },
+        {
+          "rank": 8,
+          "tied": false,
+          "name": "دلگان",
+          "sub": "سیستان و بلوچستان",
+          "value": 66.2,
+          "display": "66.2%"
+        },
+        {
+          "rank": 9,
+          "tied": false,
+          "name": "قلعه‌گنج",
+          "sub": "کرمان",
+          "value": 61.8,
+          "display": "61.8%"
+        },
+        {
+          "rank": 10,
+          "tied": true,
+          "name": "چابهار",
+          "sub": "سیستان و بلوچستان",
+          "value": 61.6,
+          "display": "61.6%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-023",
+      "layout": "hero_bars",
+      "theme": "light",
+      "font": "Yekan",
+      "icon": "money",
+      "data_file": "content-catalog/new-goals/province-data.csv",
+      "badge": "تولید ناخالص غیرنفتی ۱۴۰۲ | ۳۱ استان",
+      "title": "ثروتمندترین استان‌های ایران بدون نفت",
+      "subtitle": "سرانه تولید ناخالص داخلی بدون نفت (میلیون تومان به ازای هر نفر)",
+      "source": "منبع: حساب‌های منطقه‌ای ایران (سال ۱۴۰۲ | پایگاه داده سرزمین آریان)",
+      "hero_label": "رتبه نخست غیرنفتی",
+      "hero_name": "یزد",
+      "hero_value": "336.3",
+      "hero_unit": "میلیون تومان سرانه",
+      "palette": {
+        "bg1": "#eefbf3",
+        "bg2": "#d7f2e3",
+        "card": "#ffffff",
+        "text": "#0c281c",
+        "muted": "#2f6049",
+        "accent": "#059669",
+        "accent2": "#0284c7",
+        "stroke": "#b7e4cc"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "یزد",
+          "value": 336.3,
+          "display": "336.3"
+        },
+        {
+          "rank": 2,
+          "name": "تهران",
+          "value": 284.3,
+          "display": "284.3"
+        },
+        {
+          "rank": 3,
+          "name": "بوشهر",
+          "value": 271.3,
+          "display": "271.3"
+        },
+        {
+          "rank": 4,
+          "name": "سمنان",
+          "value": 230.7,
+          "display": "230.7"
+        },
+        {
+          "rank": 5,
+          "name": "مرکزی",
+          "value": 228.2,
+          "display": "228.2"
+        },
+        {
+          "rank": 6,
+          "name": "قزوین",
+          "value": 205.8,
+          "display": "205.8"
+        },
+        {
+          "rank": 7,
+          "name": "زنجان",
+          "value": 182.1,
+          "display": "182.1"
+        },
+        {
+          "rank": 8,
+          "name": "اصفهان",
+          "value": 175.3,
+          "display": "175.3"
+        },
+        {
+          "rank": 9,
+          "name": "مازندران",
+          "value": 171.0,
+          "display": "171.0"
+        },
+        {
+          "rank": 10,
+          "name": "کرمان",
+          "value": 169.1,
+          "display": "169.1"
+        }
+      ]
+    },
+    {
+      "id": "RNK-024",
+      "layout": "stepped_bars",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "trend",
+      "data_file": "content-catalog/new-goals/province-data.csv",
+      "badge": "وابستگی نفتی ۱۴۰۲ | ۳۱ استان",
+      "title": "بزرگ‌ترین شکاف نفتی اقتصاد استان‌ها",
+      "subtitle": "اختلاف سرانه تولید ناخالص با نفت و بدون نفت (میلیون تومان)",
+      "source": "منبع: حساب‌های منطقه‌ای ۱۴۰۲ (پایگاه داده سرزمین آریان)",
+      "gap_note": "بوشهر با 570.0 میلیون تومان بیشترین اختلاف نفتی را دارد",
+      "palette": {
+        "bg1": "#191206",
+        "bg2": "#2e210b",
+        "card": "#241908",
+        "text": "#fef9ec",
+        "muted": "#e8d1a0",
+        "accent": "#f59e0b",
+        "accent2": "#38bdf8",
+        "stroke": "#5c4217"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "بوشهر",
+          "value": 570.0,
+          "display": "570.0 میلیون"
+        },
+        {
+          "rank": 2,
+          "name": "کهگیلویه و بویراحمد",
+          "value": 442.3,
+          "display": "442.3 میلیون"
+        },
+        {
+          "rank": 3,
+          "name": "خوزستان",
+          "value": 404.6,
+          "display": "404.6 میلیون"
+        },
+        {
+          "rank": 4,
+          "name": "ایلام",
+          "value": 222.0,
+          "display": "222.0 میلیون"
+        },
+        {
+          "rank": 5,
+          "name": "هرمزگان",
+          "value": 49.7,
+          "display": "49.7 میلیون"
+        },
+        {
+          "rank": 6,
+          "name": "مرکزی",
+          "value": 15.8,
+          "display": "15.8 میلیون"
+        },
+        {
+          "rank": 7,
+          "name": "فارس",
+          "value": 12.4,
+          "display": "12.4 میلیون"
+        },
+        {
+          "rank": 8,
+          "name": "اصفهان",
+          "value": 12.2,
+          "display": "12.2 میلیون"
+        }
+      ]
+    },
+    {
+      "id": "RNK-025",
+      "layout": "pill_grid",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "star",
+      "data_file": "content-catalog/new-goals/county-welfare.csv",
+      "badge": "دهک دهم درآمدی | ۴۲۸ شهرستان",
+      "title": "بیشترین سهم دهک ثروتمند در شهرستان‌ها",
+      "subtitle": "۱۰ شهرستان با بالاترین درصد خانوار در بالاترین دهک درآمدی کشور",
+      "source": "منبع: پایگاه داده رفاه شهرستانی سرزمین آریان (۴۲۸ شهرستان)",
+      "gap_note": "تهران با 15.3 درصد پیشتاز دهک دهم است",
+      "palette": {
+        "bg1": "#0a1920",
+        "bg2": "#122f3c",
+        "card": "#0e2530",
+        "text": "#eefaff",
+        "muted": "#b2dbe8",
+        "accent": "#22d3ee",
+        "accent2": "#fbbf24",
+        "stroke": "#215368"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "تهران",
+          "sub": "تهران",
+          "value": 15.3,
+          "display": "15.3%"
+        },
+        {
+          "rank": 2,
+          "tied": true,
+          "name": "گناوه",
+          "sub": "بوشهر",
+          "value": 11.9,
+          "display": "11.9%"
+        },
+        {
+          "rank": 2,
+          "tied": true,
+          "name": "شمیرانات",
+          "sub": "تهران",
+          "value": 11.9,
+          "display": "11.9%"
+        },
+        {
+          "rank": 4,
+          "tied": false,
+          "name": "اصفهان",
+          "sub": "اصفهان",
+          "value": 11.5,
+          "display": "11.5%"
+        },
+        {
+          "rank": 5,
+          "tied": false,
+          "name": "کلاردشت",
+          "sub": "مازندران",
+          "value": 11.1,
+          "display": "11.1%"
+        },
+        {
+          "rank": 6,
+          "tied": false,
+          "name": "شیراز",
+          "sub": "فارس",
+          "value": 10.8,
+          "display": "10.8%"
+        },
+        {
+          "rank": 7,
+          "tied": false,
+          "name": "یزد",
+          "sub": "یزد",
+          "value": 10.2,
+          "display": "10.2%"
+        },
+        {
+          "rank": 8,
+          "tied": false,
+          "name": "دماوند",
+          "sub": "تهران",
+          "value": 9.9,
+          "display": "9.9%"
+        },
+        {
+          "rank": 9,
+          "tied": true,
+          "name": "عباس‌آباد",
+          "sub": "مازندران",
+          "value": 9.7,
+          "display": "9.7%"
+        },
+        {
+          "rank": 9,
+          "tied": true,
+          "name": "گراش",
+          "sub": "فارس",
+          "value": 9.7,
+          "display": "9.7%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-027",
+      "layout": "split_versus",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "trend",
+      "data_file": "content-catalog/new-goals/province-data.csv",
+      "badge": "توسعه انسانی ۲۰۲۳ | ۳۱ استان",
+      "title": "رتبه‌بندی استان‌ها در توسعه انسانی (HDI)",
+      "subtitle": "مقایسه ۵ استان صدرنشین و ۵ استان پایین جدول در شاخص جهانی HDI",
+      "source": "منبع: شاخص توسعه انسانی زیرملی (۲۰۲۳ | پایگاه سرزمین آریان)",
+      "left_label": "بالاترین توسعه انسانی",
+      "right_label": "پایین‌ترین توسعه انسانی",
+      "gap_note": "فاصله تهران (0.836) تا سیستان و بلوچستان (0.688): 0.148 امتیاز",
+      "palette": {
+        "bg1": "#f0f4ff",
+        "bg2": "#dde6ff",
+        "card": "#ffffff",
+        "text": "#0f172a",
+        "muted": "#3f4f73",
+        "accent": "#2563eb",
+        "accent2": "#e11d48",
+        "stroke": "#c0cff5"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "تهران",
+          "value": 0.836,
+          "display": "0.836"
+        },
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "البرز",
+          "value": 0.836,
+          "display": "0.836"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "اصفهان",
+          "value": 0.831,
+          "display": "0.831"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "سمنان",
+          "value": 0.824,
+          "display": "0.824"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "یزد",
+          "value": 0.824,
+          "display": "0.824"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 31,
+          "tied": false,
+          "name": "سیستان و بلوچستان",
+          "value": 0.688,
+          "display": "0.688"
+        },
+        {
+          "rank": 29,
+          "tied": true,
+          "name": "خراسان شمالی",
+          "value": 0.747,
+          "display": "0.747"
+        },
+        {
+          "rank": 29,
+          "tied": true,
+          "name": "کردستان",
+          "value": 0.747,
+          "display": "0.747"
+        },
+        {
+          "rank": 28,
+          "tied": false,
+          "name": "خراسان جنوبی",
+          "value": 0.757,
+          "display": "0.757"
+        },
+        {
+          "rank": 27,
+          "tied": false,
+          "name": "آذربایجان غربی",
+          "value": 0.76,
+          "display": "0.760"
+        }
+      ]
+    },
+    {
+      "id": "RNK-028",
+      "layout": "split_versus",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "scale",
+      "data_file": "content-catalog/new-goals/province-data.csv",
+      "badge": "تورم استانی ۱۴۰۵ | ۳۱ استان",
+      "title": "پرتورم‌ترین و کم‌تورم‌ترین استان‌های ایران",
+      "subtitle": "مقایسه ۵ استان با بیشترین و کمترین نرخ تورم (تابستان ۱۴۰۵)",
+      "source": "منبع: گزارش تورم استانی تابستان ۱۴۰۵ (پایگاه سرزمین آریان)",
+      "left_label": "بیشترین تورم",
+      "right_label": "کمترین تورم",
+      "gap_note": "شکاف تورمی: ایلام (113.8 درصد) در برابر تهران (74.2 درصد)",
+      "palette": {
+        "bg1": "#1e0d12",
+        "bg2": "#36141e",
+        "card": "#291017",
+        "text": "#fff1f2",
+        "muted": "#f0c2cc",
+        "accent": "#fb7185",
+        "accent2": "#34d399",
+        "stroke": "#612535"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "name": "ایلام",
+          "value": 113.8,
+          "display": "113.8%"
+        },
+        {
+          "rank": 2,
+          "name": "کردستان",
+          "value": 108.8,
+          "display": "108.8%"
+        },
+        {
+          "rank": 3,
+          "name": "هرمزگان",
+          "value": 108.7,
+          "display": "108.7%"
+        },
+        {
+          "rank": 4,
+          "name": "لرستان",
+          "value": 108.5,
+          "display": "108.5%"
+        },
+        {
+          "rank": 5,
+          "name": "آذربایجان غربی",
+          "value": 107.0,
+          "display": "107.0%"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 31,
+          "name": "تهران",
+          "value": 74.2,
+          "display": "74.2%"
+        },
+        {
+          "rank": 30,
+          "name": "البرز",
+          "value": 80.4,
+          "display": "80.4%"
+        },
+        {
+          "rank": 29,
+          "name": "اصفهان",
+          "value": 82.8,
+          "display": "82.8%"
+        },
+        {
+          "rank": 28,
+          "name": "سیستان و بلوچستان",
+          "value": 83.5,
+          "display": "83.5%"
+        },
+        {
+          "rank": 27,
+          "name": "قم",
+          "value": 84.0,
+          "display": "84.0%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-046",
+      "layout": "pill_grid",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "star",
+      "data_file": "content-catalog/new-goals/province-data.csv",
+      "badge": "سواد گروه سنی ۱۰ تا ۴۹ سال | ۳۱ استان",
+      "title": "باسوادترین استان‌های ایران (۱۴۰۰)",
+      "subtitle": "۱۰ استان پیشتاز در نرخ سواد جمعیت فعال و جوان ۱۰ تا ۴۹ سال",
+      "source": "منبع: پایگاه داده سواد استانی سرزمین آریان (۱۴۰۰)",
+      "gap_note": "استان‌های صدرنشین ایران از مرز 99.2 درصد سواد گذشته‌اند",
+      "palette": {
+        "bg1": "#f5f3ff",
+        "bg2": "#e5deff",
+        "card": "#ffffff",
+        "text": "#1e1b4b",
+        "muted": "#4c4680",
+        "accent": "#7c3aed",
+        "accent2": "#0d9488",
+        "stroke": "#ccc4f2"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "مازندران",
+          "value": 99.2,
+          "display": "99.2%"
+        },
+        {
+          "rank": 2,
+          "tied": true,
+          "name": "تهران",
+          "value": 99.0,
+          "display": "99.0%"
+        },
+        {
+          "rank": 2,
+          "tied": true,
+          "name": "قزوین",
+          "value": 99.0,
+          "display": "99.0%"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "مرکزی",
+          "value": 98.0,
+          "display": "98.0%"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "گیلان",
+          "value": 98.0,
+          "display": "98.0%"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "اصفهان",
+          "value": 98.0,
+          "display": "98.0%"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "یزد",
+          "value": 98.0,
+          "display": "98.0%"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "خراسان جنوبی",
+          "value": 98.0,
+          "display": "98.0%"
+        },
+        {
+          "rank": 9,
+          "tied": false,
+          "name": "البرز",
+          "value": 97.8,
+          "display": "97.8%"
+        },
+        {
+          "rank": 10,
+          "tied": false,
+          "name": "خراسان رضوی",
+          "value": 97.7,
+          "display": "97.7%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-059",
+      "layout": "vertical_cols",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "sun",
+      "data_file": "irangeo/data/out/annual_solar_kwh_m2_province.json",
+      "badge": "انرژی خورشیدی | تابش روزانه",
+      "title": "۱۰ استان برتر برای نیروگاه خورشیدی",
+      "subtitle": "میانگین تابش روزانه خورشید (کیلووات‌ساعت بر مترمربع)",
+      "source": "منبع: NASA POWER | پایگاه داده اقلیمی ایران‌ژئو",
+      "gap_note": "سیستان و بلوچستان با 6.00 کیلووات‌ساعت در مترمربع صدرنشین تابش است",
+      "palette": {
+        "bg1": "#1a1308",
+        "bg2": "#33240c",
+        "card": "#261b0a",
+        "text": "#fffbeb",
+        "muted": "#f2daa0",
+        "accent": "#fbbf24",
+        "accent2": "#fb923c",
+        "stroke": "#5e4318"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "سیستان و بلوچستان",
+          "value": 6.0,
+          "display": "6.00"
+        },
+        {
+          "rank": 2,
+          "name": "فارس",
+          "value": 5.93,
+          "display": "5.93"
+        },
+        {
+          "rank": 3,
+          "name": "کرمان",
+          "value": 5.9,
+          "display": "5.90"
+        },
+        {
+          "rank": 4,
+          "name": "یزد",
+          "value": 5.89,
+          "display": "5.89"
+        },
+        {
+          "rank": 5,
+          "name": "هرمزگان",
+          "value": 5.81,
+          "display": "5.81"
+        },
+        {
+          "rank": 6,
+          "name": "خراسان جنوبی",
+          "value": 5.78,
+          "display": "5.78"
+        },
+        {
+          "rank": 7,
+          "name": "اصفهان",
+          "value": 5.78,
+          "display": "5.78"
+        },
+        {
+          "rank": 8,
+          "name": "کهگیلویه و بویراحمد",
+          "value": 5.76,
+          "display": "5.76"
+        },
+        {
+          "rank": 9,
+          "name": "بوشهر",
+          "value": 5.64,
+          "display": "5.64"
+        },
+        {
+          "rank": 10,
+          "name": "خوزستان",
+          "value": 5.58,
+          "display": "5.58"
+        }
+      ]
+    },
+    {
+      "id": "RNK-065",
+      "layout": "hero_bars",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "map",
+      "data_file": "irangeo/data/out/distance_to_capital_km_county.json",
+      "badge": "فاصله تا مرکز استان | ۴۸۳ شهرستان",
+      "title": "دورافتاده‌ترین شهرستان‌ها از مرکز استان",
+      "subtitle": "۱۰ رکورددار فاصله هوایی از مرکز استان خود (کیلومتر)",
+      "source": "منبع: محاسبه ژئودزیک پایگاه داده ایران‌ژئو (۴۸۳ شهرستان)",
+      "hero_label": "بیشترین فاصله",
+      "hero_name": "چابهار",
+      "hero_value": "468",
+      "hero_unit": "کیلومتر تا مرکز استان",
+      "palette": {
+        "bg1": "#0b1a1c",
+        "bg2": "#133136",
+        "card": "#0f2529",
+        "text": "#f0fdfa",
+        "muted": "#aedbd5",
+        "accent": "#2dd4bf",
+        "accent2": "#facc15",
+        "stroke": "#22535c"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "چابهار",
+          "sub": "سیستان و بلوچستان",
+          "value": 468,
+          "display": "468 کیلومتر"
+        },
+        {
+          "rank": 2,
+          "name": "کنارک",
+          "sub": "سیستان و بلوچستان",
+          "value": 462,
+          "display": "462 کیلومتر"
+        },
+        {
+          "rank": 3,
+          "name": "نیک‌شهر",
+          "sub": "سیستان و بلوچستان",
+          "value": 369,
+          "display": "369 کیلومتر"
+        },
+        {
+          "rank": 4,
+          "name": "قصرقند",
+          "sub": "سیستان و بلوچستان",
+          "value": 363,
+          "display": "363 کیلومتر"
+        },
+        {
+          "rank": 5,
+          "name": "فنوج",
+          "sub": "سیستان و بلوچستان",
+          "value": 346,
+          "display": "346 کیلومتر"
+        },
+        {
+          "rank": 6,
+          "name": "خور و بیابانک",
+          "sub": "اصفهان",
+          "value": 341,
+          "display": "341 کیلومتر"
+        },
+        {
+          "rank": 7,
+          "name": "منوجان",
+          "sub": "کرمان",
+          "value": 323,
+          "display": "323 کیلومتر"
+        },
+        {
+          "rank": 8,
+          "name": "پارسیان",
+          "sub": "هرمزگان",
+          "value": 321,
+          "display": "321 کیلومتر"
+        },
+        {
+          "rank": 9,
+          "name": "سرباز",
+          "sub": "سیستان و بلوچستان",
+          "value": 321,
+          "display": "321 کیلومتر"
+        },
+        {
+          "rank": 10,
+          "name": "قلعه‌گنج",
+          "sub": "کرمان",
+          "value": 317,
+          "display": "317 کیلومتر"
+        }
+      ]
+    },
+    {
+      "id": "RNK-068",
+      "layout": "split_versus",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "map",
+      "data_file": "irangeo/data/out/latitude_deg_county.json",
+      "badge": "عرض جغرافیایی | ۴۸۳ شهرستان",
+      "title": "شمالی‌ترین و جنوبی‌ترین شهرستان‌های ایران",
+      "subtitle": "مقایسه ۵ نقطه بالایی و ۵ نقطه پایینی کشور بر پایه عرض جغرافیایی",
+      "source": "منبع: مختصات رسمی پایگاه داده ایران‌ژئو (درجه شمالی)",
+      "left_label": "شمالی‌ترین شهرستان‌ها",
+      "right_label": "جنوبی‌ترین شهرستان‌ها",
+      "gap_note": "گستره شمالی–جنوبی کشور: 14.36 درجه عرض جغرافیایی",
+      "palette": {
+        "bg1": "#f0f9ff",
+        "bg2": "#d8efff",
+        "card": "#ffffff",
+        "text": "#0c2238",
+        "muted": "#3b5f80",
+        "accent": "#0284c7",
+        "accent2": "#ea580c",
+        "stroke": "#b5dcf5"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "name": "پارس‌آباد",
+          "value": 39.65,
+          "display": "39.65°N"
+        },
+        {
+          "rank": 2,
+          "name": "بیله‌سوار",
+          "value": 39.38,
+          "display": "39.38°N"
+        },
+        {
+          "rank": 3,
+          "name": "پلدشت",
+          "value": 39.35,
+          "display": "39.35°N"
+        },
+        {
+          "rank": 4,
+          "name": "ماکو",
+          "value": 39.29,
+          "display": "39.29°N"
+        },
+        {
+          "rank": 5,
+          "name": "شوط",
+          "value": 39.22,
+          "display": "39.22°N"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 483,
+          "name": "چابهار",
+          "value": 25.29,
+          "display": "25.29°N"
+        },
+        {
+          "rank": 482,
+          "name": "کنارک",
+          "value": 25.36,
+          "display": "25.36°N"
+        },
+        {
+          "rank": 481,
+          "name": "جاسک",
+          "value": 25.65,
+          "display": "25.65°N"
+        },
+        {
+          "rank": 480,
+          "name": "ابوموسی",
+          "value": 25.88,
+          "display": "25.88°N"
+        },
+        {
+          "rank": 479,
+          "name": "نیک‌شهر",
+          "value": 26.23,
+          "display": "26.23°N"
+        }
+      ]
+    },
+    {
+      "id": "RNK-070",
+      "layout": "podium_list",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "shield",
+      "data_file": "irangeo/data/out/county_count_1395_province.json",
+      "badge": "پلاک خودروها | ۳۱ استان کشور",
+      "title": "رکوردداران تعداد کد پلاک در ایران",
+      "subtitle": "استان‌هایی با بیشترین کد عددی پلاک خودروی شخصی ثبت‌شده",
+      "source": "منبع: پایگاه داده کدهای پلاک سرزمین آریان (county-plates.php)",
+      "gap_note": "تهران با 13 کد عددی پلاک پیشتاز بلامنازع کشور است",
+      "palette": {
+        "bg1": "#111827",
+        "bg2": "#1f2b42",
+        "card": "#172033",
+        "text": "#f8fafc",
+        "muted": "#c2cde0",
+        "accent": "#60a5fa",
+        "accent2": "#f472b6",
+        "stroke": "#334566"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "تهران",
+          "value": 13,
+          "display": "13 کد"
+        },
+        {
+          "rank": 2,
+          "tied": true,
+          "name": "اصفهان",
+          "value": 5,
+          "display": "5 کد"
+        },
+        {
+          "rank": 2,
+          "tied": true,
+          "name": "خراسان رضوی",
+          "value": 5,
+          "display": "5 کد"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "البرز",
+          "value": 4,
+          "display": "4 کد"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "فارس",
+          "value": 4,
+          "display": "4 کد"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "مازندران",
+          "value": 4,
+          "display": "4 کد"
+        },
+        {
+          "rank": 7,
+          "tied": true,
+          "name": "آذربایجان شرقی",
+          "value": 3,
+          "display": "3 کد"
+        },
+        {
+          "rank": 7,
+          "tied": true,
+          "name": "آذربایجان غربی",
+          "value": 3,
+          "display": "3 کد"
+        },
+        {
+          "rank": 7,
+          "tied": true,
+          "name": "خراسان جنوبی",
+          "value": 3,
+          "display": "3 کد"
+        },
+        {
+          "rank": 7,
+          "tied": true,
+          "name": "خوزستان",
+          "value": 3,
+          "display": "3 کد"
+        }
+      ]
+    },
+    {
+      "id": "RNK-073",
+      "layout": "pill_grid",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "leaf",
+      "data_file": "irangeo/data/out/unesco_biosphere_count_province.json",
+      "badge": "ذخیره‌گاه‌های زیست‌کره یونسکو | ۱۲ استان",
+      "title": "استان‌های میزبان زیست‌کره یونسکو",
+      "subtitle": "۱۲ استان ایران دارای ذخیره‌گاه طبیعی ثبت‌شده در برنامه یونسکو",
+      "source": "منبع: فهرست ذخیره‌گاه‌های زیست‌کره یونسکو (پایگاه ایران‌ژئو)",
+      "gap_note": "هرمزگان و سمنان هر کدام با ۲ ذخیره‌گاه زیست‌کره مشترکاً در صدرند",
+      "palette": {
+        "bg1": "#081f17",
+        "bg2": "#103a2c",
+        "card": "#0b2b20",
+        "text": "#ecfdf5",
+        "muted": "#a7e0c9",
+        "accent": "#34d399",
+        "accent2": "#a3e635",
+        "stroke": "#1c5e47"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "هرمزگان",
+          "value": 2,
+          "display": "2 ذخیره‌گاه"
+        },
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "سمنان",
+          "value": 2,
+          "display": "2 ذخیره‌گاه"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "چهارمحال و بختیاری",
+          "value": 1,
+          "display": "1 ذخیره‌گاه"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "آذربایجان شرقی",
+          "value": 1,
+          "display": "1 ذخیره‌گاه"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "فارس",
+          "value": 1,
+          "display": "1 ذخیره‌گاه"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "گلستان",
+          "value": 1,
+          "display": "1 ذخیره‌گاه"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "اصفهان",
+          "value": 1,
+          "display": "1 ذخیره‌گاه"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "کهگیلویه و بویراحمد",
+          "value": 1,
+          "display": "1 ذخیره‌گاه"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "مازندران",
+          "value": 1,
+          "display": "1 ذخیره‌گاه"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "خراسان شمالی",
+          "value": 1,
+          "display": "1 ذخیره‌گاه"
+        }
+      ]
+    },
+    {
+      "id": "RNK-081",
+      "layout": "stepped_bars",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "heart",
+      "data_file": "content-catalog/new-goals/medical-cities.csv",
+      "badge": "قطب‌های درمانی کشور | دی ۱۴۰۵",
+      "title": "۹ قطب بزرگ پزشکی ایران",
+      "subtitle": "تعداد اعضای ثبت‌شده سازمان نظام پزشکی در کلان‌شهرهای درمانی",
+      "source": "منبع: آمار اعضای نظام پزشکی (دی ۱۴۰۵ | پایگاه سرزمین آریان)",
+      "gap_note": "تهران با 34,437 عضو و 165 بیمارستان قطب نخست است",
+      "palette": {
+        "bg1": "#fff5f7",
+        "bg2": "#ffe1e8",
+        "card": "#ffffff",
+        "text": "#310d1b",
+        "muted": "#75384c",
+        "accent": "#e11d48",
+        "accent2": "#0284c7",
+        "stroke": "#f5bdca"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "تهران",
+          "sub": "165 بیمارستان",
+          "value": 34437,
+          "display": "34,437"
+        },
+        {
+          "rank": 2,
+          "name": "مشهد",
+          "sub": "40 بیمارستان",
+          "value": 7621,
+          "display": "7,621"
+        },
+        {
+          "rank": 3,
+          "name": "شیراز",
+          "sub": "34 بیمارستان",
+          "value": 6442,
+          "display": "6,442"
+        },
+        {
+          "rank": 4,
+          "name": "اصفهان",
+          "sub": "33 بیمارستان",
+          "value": 6135,
+          "display": "6,135"
+        },
+        {
+          "rank": 5,
+          "name": "تبریز",
+          "sub": "25 بیمارستان",
+          "value": 4253,
+          "display": "4,253"
+        },
+        {
+          "rank": 6,
+          "name": "کرج",
+          "sub": "",
+          "value": 3757,
+          "display": "3,757"
+        },
+        {
+          "rank": 7,
+          "name": "اهواز",
+          "sub": "19 بیمارستان",
+          "value": 2996,
+          "display": "2,996"
+        },
+        {
+          "rank": 8,
+          "name": "رشت",
+          "sub": "",
+          "value": 2730,
+          "display": "2,730"
+        },
+        {
+          "rank": 9,
+          "name": "کرمان",
+          "sub": "",
+          "value": 2303,
+          "display": "2,303"
+        }
+      ]
+    },
+    {
+      "id": "RNK-082",
+      "layout": "vertical_cols",
+      "theme": "light",
+      "font": "Yekan",
+      "icon": "heart",
+      "data_file": "content-catalog/new-goals/province-data.csv",
+      "badge": "پزشکان کشور ۱۴۰۵ | ۳۱ استان",
+      "title": "۱۰ استان با بیشترین تعداد پزشک",
+      "subtitle": "مجموع پزشکان شاغل در استان‌های پرجمعیت و درمانی کشور",
+      "source": "منبع: پایگاه داده سلامت سرزمین آریان (۱۴۰۵)",
+      "gap_note": "تهران با 56,218 پزشک بیشترین تمرکز کادر درمان را دارد",
+      "palette": {
+        "bg1": "#f0fdfa",
+        "bg2": "#d1f7f0",
+        "card": "#ffffff",
+        "text": "#0b2e29",
+        "muted": "#2d665d",
+        "accent": "#0d9488",
+        "accent2": "#2563eb",
+        "stroke": "#aee8de"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "تهران",
+          "value": 56218,
+          "display": "56,218"
+        },
+        {
+          "rank": 2,
+          "name": "خراسان رضوی",
+          "value": 12974,
+          "display": "12,974"
+        },
+        {
+          "rank": 3,
+          "name": "فارس",
+          "value": 12357,
+          "display": "12,357"
+        },
+        {
+          "rank": 4,
+          "name": "اصفهان",
+          "value": 12101,
+          "display": "12,101"
+        },
+        {
+          "rank": 5,
+          "name": "مازندران",
+          "value": 8269,
+          "display": "8,269"
+        },
+        {
+          "rank": 6,
+          "name": "آذربایجان شرقی",
+          "value": 7796,
+          "display": "7,796"
+        },
+        {
+          "rank": 7,
+          "name": "خوزستان",
+          "value": 6763,
+          "display": "6,763"
+        },
+        {
+          "rank": 8,
+          "name": "گیلان",
+          "value": 5754,
+          "display": "5,754"
+        },
+        {
+          "rank": 9,
+          "name": "کرمان",
+          "value": 5470,
+          "display": "5,470"
+        },
+        {
+          "rank": 10,
+          "name": "البرز",
+          "value": 4750,
+          "display": "4,750"
+        }
+      ]
+    },
+    {
+      "id": "RNK-083",
+      "layout": "split_versus",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "heart",
+      "data_file": "content-catalog/new-goals/province-data.csv",
+      "badge": "سرانه پزشک ۱۴۰۵ | هر ۱۰ هزار نفر",
+      "title": "بیشترین و کمترین سرانه پزشک در ایران",
+      "subtitle": "تعداد پزشک به ازای هر ۱۰ هزار نفر جمعیت در ۵ استان برتر و پایین",
+      "source": "منبع: پایگاه داده سلامت سرزمین آریان (۱۴۰۵)",
+      "left_label": "بالاترین سرانه پزشک",
+      "right_label": "کمترین سرانه پزشک",
+      "gap_note": "شکاف 5.6 برابری بین تهران و سیستان و بلوچستان",
+      "palette": {
+        "bg1": "#0a1628",
+        "bg2": "#122a4d",
+        "card": "#0e203b",
+        "text": "#f0f9ff",
+        "muted": "#b2d0eb",
+        "accent": "#38bdf8",
+        "accent2": "#fb7185",
+        "stroke": "#234678"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "name": "تهران",
+          "value": 38.3,
+          "display": "38.3"
+        },
+        {
+          "rank": 2,
+          "name": "یزد",
+          "value": 24.9,
+          "display": "24.9"
+        },
+        {
+          "rank": 3,
+          "name": "مازندران",
+          "value": 24.1,
+          "display": "24.1"
+        },
+        {
+          "rank": 4,
+          "name": "فارس",
+          "value": 23.9,
+          "display": "23.9"
+        },
+        {
+          "rank": 5,
+          "name": "گیلان",
+          "value": 22.4,
+          "display": "22.4"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 31,
+          "name": "سیستان و بلوچستان",
+          "value": 6.8,
+          "display": "6.8"
+        },
+        {
+          "rank": 30,
+          "name": "هرمزگان",
+          "value": 10.1,
+          "display": "10.1"
+        },
+        {
+          "rank": 29,
+          "name": "زنجان",
+          "value": 11.9,
+          "display": "11.9"
+        },
+        {
+          "rank": 28,
+          "name": "کردستان",
+          "value": 11.9,
+          "display": "11.9"
+        },
+        {
+          "rank": 27,
+          "name": "بوشهر",
+          "value": 12.1,
+          "display": "12.1"
+        }
+      ]
+    },
+    {
+      "id": "RNK-092",
+      "layout": "podium_list",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "trophy",
+      "data_file": "content-catalog/new-goals/football-clubs.csv",
+      "badge": "فوتبال ایران ۱۴۰۵ | ۱۲۳ باشگاه",
+      "title": "بزرگ‌ترین قطب‌های باشگاهی فوتبال ایران",
+      "subtitle": "۱۰ استان دارای بیشترین باشگاه ثبت‌شده و تاریخی فوتبال کشور",
+      "source": "منبع: پایگاه داده ۱۲۳ باشگاه فوتبال سرزمین آریان (فصل ۱۴۰۵–۰۶)",
+      "gap_note": "تهران (19) و خوزستان (13) دو قطب اصلی فوتبال کشورند",
+      "palette": {
+        "bg1": "#0b1e10",
+        "bg2": "#14381e",
+        "card": "#0f2b17",
+        "text": "#f0fdf4",
+        "muted": "#b2e3be",
+        "accent": "#4ade80",
+        "accent2": "#facc15",
+        "stroke": "#245932"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "تهران",
+          "value": 19,
+          "display": "19 باشگاه"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "خوزستان",
+          "value": 13,
+          "display": "13 باشگاه"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "گیلان",
+          "value": 9,
+          "display": "9 باشگاه"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "اصفهان",
+          "value": 7,
+          "display": "7 باشگاه"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "آذربایجان شرقی",
+          "value": 7,
+          "display": "7 باشگاه"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "مازندران",
+          "value": 7,
+          "display": "7 باشگاه"
+        },
+        {
+          "rank": 7,
+          "tied": false,
+          "name": "هرمزگان",
+          "value": 6,
+          "display": "6 باشگاه"
+        },
+        {
+          "rank": 8,
+          "tied": true,
+          "name": "کرمان",
+          "value": 5,
+          "display": "5 باشگاه"
+        },
+        {
+          "rank": 8,
+          "tied": true,
+          "name": "خراسان رضوی",
+          "value": 5,
+          "display": "5 باشگاه"
+        },
+        {
+          "rank": 8,
+          "tied": true,
+          "name": "بوشهر",
+          "value": 5,
+          "display": "5 باشگاه"
+        }
+      ]
+    },
+    {
+      "id": "RNK-095",
+      "layout": "pill_grid",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "star",
+      "data_file": "irangeo/data/out/sis_county.json",
+      "badge": "شاخص ترکیبی SIS | ۴۲۹ شهرستان",
+      "title": "برترین شهرستان‌های ایران در شاخص SIS",
+      "subtitle": "۱۰ شهرستان پیشرو در شاخص ترکیبی اقتصاد، آموزش، جمعیت و زنان (از ۱۰۰)",
+      "source": "منبع: شاخص ترکیبی اختصاصی سرزمین آریان (SIS | ۴۲۹ شهرستان)",
+      "gap_note": "کنگان با امتیاز 85.6 صدرنشین شهرستان‌های کشور است",
+      "palette": {
+        "bg1": "#150e2b",
+        "bg2": "#281c52",
+        "card": "#1d143d",
+        "text": "#f5f3ff",
+        "muted": "#cbbff5",
+        "accent": "#a78bfa",
+        "accent2": "#38bdf8",
+        "stroke": "#443282"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "کنگان",
+          "sub": "بوشهر",
+          "value": 85.6,
+          "display": "85.6"
+        },
+        {
+          "rank": 2,
+          "name": "تهران",
+          "sub": "تهران",
+          "value": 84.8,
+          "display": "84.8"
+        },
+        {
+          "rank": 3,
+          "name": "ابوموسی",
+          "sub": "هرمزگان",
+          "value": 84.2,
+          "display": "84.2"
+        },
+        {
+          "rank": 4,
+          "name": "سمنان",
+          "sub": "سمنان",
+          "value": 81.6,
+          "display": "81.6"
+        },
+        {
+          "rank": 5,
+          "name": "شیراز",
+          "sub": "فارس",
+          "value": 80.8,
+          "display": "80.8"
+        },
+        {
+          "rank": 6,
+          "name": "عسلویه",
+          "sub": "بوشهر",
+          "value": 80.7,
+          "display": "80.7"
+        },
+        {
+          "rank": 7,
+          "name": "گرمسار",
+          "sub": "سمنان",
+          "value": 80.4,
+          "display": "80.4"
+        },
+        {
+          "rank": 8,
+          "name": "کرج",
+          "sub": "البرز",
+          "value": 77.9,
+          "display": "77.9"
+        },
+        {
+          "rank": 9,
+          "name": "اصفهان",
+          "sub": "اصفهان",
+          "value": 77.0,
+          "display": "77.0"
+        },
+        {
+          "rank": 10,
+          "name": "رشت",
+          "sub": "گیلان",
+          "value": 75.7,
+          "display": "75.7"
+        }
+      ]
+    },
+    {
+      "id": "RNK-096",
+      "layout": "hero_bars",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "scale",
+      "data_file": "irangeo/data/out/sis_county.json",
+      "badge": "شاخص ترکیبی SIS | ۴۲۹ شهرستان",
+      "title": "شهرستان‌های نیازمند توجه در شاخص SIS",
+      "subtitle": "۱۰ شهرستان دارای پایین‌ترین امتیاز در شاخص ترکیبی سرزمین آریان (از ۱۰۰)",
+      "source": "منبع: شاخص ترکیبی اختصاصی سرزمین آریان (SIS | ۴۲۹ شهرستان)",
+      "hero_label": "کمترین امتیاز",
+      "hero_name": "کوهرنگ",
+      "hero_value": "12.5",
+      "hero_unit": "امتیاز از ۱۰۰",
+      "palette": {
+        "bg1": "#fff8f1",
+        "bg2": "#ffead5",
+        "card": "#ffffff",
+        "text": "#2c1705",
+        "muted": "#6e4724",
+        "accent": "#ea580c",
+        "accent2": "#0284c7",
+        "stroke": "#f5cfa8"
+      },
+      "items": [
+        {
+          "rank": 429,
+          "name": "کوهرنگ",
+          "sub": "چهارمحال و بختیاری",
+          "value": 12.5,
+          "display": "12.5"
+        },
+        {
+          "rank": 428,
+          "name": "هامون",
+          "sub": "سیستان و بلوچستان",
+          "value": 16.4,
+          "display": "16.4"
+        },
+        {
+          "rank": 427,
+          "name": "لردگان",
+          "sub": "چهارمحال و بختیاری",
+          "value": 16.9,
+          "display": "16.9"
+        },
+        {
+          "rank": 426,
+          "name": "هیرمند",
+          "sub": "سیستان و بلوچستان",
+          "value": 17.0,
+          "display": "17.0"
+        },
+        {
+          "rank": 425,
+          "name": "میرجاوه",
+          "sub": "سیستان و بلوچستان",
+          "value": 18.7,
+          "display": "18.7"
+        },
+        {
+          "rank": 424,
+          "name": "نیمروز",
+          "sub": "سیستان و بلوچستان",
+          "value": 18.9,
+          "display": "18.9"
+        },
+        {
+          "rank": 423,
+          "name": "داورزن",
+          "sub": "خراسان رضوی",
+          "value": 18.9,
+          "display": "18.9"
+        },
+        {
+          "rank": 422,
+          "name": "ورزقان",
+          "sub": "آذربایجان شرقی",
+          "value": 19.2,
+          "display": "19.2"
+        },
+        {
+          "rank": 421,
+          "name": "مهرستان",
+          "sub": "سیستان و بلوچستان",
+          "value": 20.3,
+          "display": "20.3"
+        },
+        {
+          "rank": 420,
+          "name": "چاراویماق",
+          "sub": "آذربایجان شرقی",
+          "value": 20.6,
+          "display": "20.6"
+        }
+      ]
+    },
+    {
+      "id": "RNK-097",
+      "layout": "split_versus",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "trophy",
+      "data_file": "irangeo/data/out/sis_province.json",
+      "badge": "شاخص ترکیبی SIS | ۳۱ استان کشور",
+      "title": "برترین و ضعیف‌ترین استان‌ها در شاخص SIS",
+      "subtitle": "مقایسه ۵ استان صدرنشین و ۵ استان پایین جدول در امتیاز ترکیبی (از ۱۰۰)",
+      "source": "منبع: شاخص ترکیبی اختصاصی سرزمین آریان (SIS | ۳۱ استان)",
+      "left_label": "۵ استان صدرنشین",
+      "right_label": "۵ استان پایین جدول",
+      "gap_note": "شکاف تهران (84.0) تا سیستان و بلوچستان (28.0): 56.0 امتیاز",
+      "palette": {
+        "bg1": "#0c1221",
+        "bg2": "#172442",
+        "card": "#111b33",
+        "text": "#f8fafc",
+        "muted": "#b8c8e8",
+        "accent": "#38bdf8",
+        "accent2": "#fb923c",
+        "stroke": "#2a3f6e"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "name": "تهران",
+          "value": 84.0,
+          "display": "84.0"
+        },
+        {
+          "rank": 2,
+          "name": "فارس",
+          "value": 71.8,
+          "display": "71.8"
+        },
+        {
+          "rank": 3,
+          "name": "سمنان",
+          "value": 71.2,
+          "display": "71.2"
+        },
+        {
+          "rank": 4,
+          "name": "البرز",
+          "value": 69.6,
+          "display": "69.6"
+        },
+        {
+          "rank": 5,
+          "name": "اصفهان",
+          "value": 69.2,
+          "display": "69.2"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 31,
+          "name": "سیستان و بلوچستان",
+          "value": 28.0,
+          "display": "28.0"
+        },
+        {
+          "rank": 30,
+          "name": "چهارمحال و بختیاری",
+          "value": 28.3,
+          "display": "28.3"
+        },
+        {
+          "rank": 29,
+          "name": "خراسان شمالی",
+          "value": 33.6,
+          "display": "33.6"
+        },
+        {
+          "rank": 28,
+          "name": "کهگیلویه و بویراحمد",
+          "value": 33.8,
+          "display": "33.8"
+        },
+        {
+          "rank": 27,
+          "name": "اردبیل",
+          "value": 33.9,
+          "display": "33.9"
+        }
+      ]
+    }
+  ]
+}

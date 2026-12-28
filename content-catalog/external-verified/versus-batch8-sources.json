@@ -1,0 +1,23 @@
+{
+  "batch": "versus-batch-8-super-derbies",
+  "duels": ["VS-24", "VS-25", "VS-26"],
+  "theme": "Super-Derby Season 1 — Iran's 3 marquee inter-regional titan clashes (GoT v3, Unified Permanent Fixed-7 w/ owner-restored sports_diversity)",
+  "verified_date": "2026-12-27",
+  "fixed_7_indicators": [
+    "world_honors_total_province (UNESCO + global honors)",
+    "roads_freeway_plus_highway_km (RMTO / official reports)",
+    "literacy_10_49_1400 (SCI %)",
+    "doctors_per_10k_1405 (IRIMC per 10k)",
+    "public_libraries_fixed (IPLF institutional + participatory)",
+    "sports_diversity (content-catalog/sports/county-sports.csv record count)",
+    "hdi_2023 (Human Development Index 0-1)"
+  ],
+  "reused_verified_sources": {
+    "khuzestan": { "roads": 1476, "libraries": 215, "ref": "versus-batch3-sources.json (Nov 18, 2026 IRIB)" },
+    "kerman": { "roads": 2075, "libraries": 135, "ref": "versus-batch5-sources.json (Nov 16, 2026 Tabnak)" },
+    "east-azerbaijan": { "roads": 905, "libraries": 154, "ref": "versus-batch6-sources.json (Nov 11, 2026 Mehr + IRIB)" },
+    "razavi-khorasan": { "roads": 1302, "libraries": 239, "ref": "versus-batch1-sources.json (Bahman 1403 IranPL)" },
+    "tehran": { "roads": 775, "libraries": 341, "ref": "versus-batch1-sources.json (Bahman 1403 IranPL)" },
+    "fars": { "roads": 2191, "libraries": 270, "ref": "versus-batch1-sources.json (Bahman 1403 IranPL)" }
+  }
+}

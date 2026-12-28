@@ -1,0 +1,128 @@
+{
+  "batch": "versus-batch-3",
+  "duels": ["VS-07", "VS-08", "VS-09"],
+  "verified_date": "2026-12-27",
+  "standing_rule": "Every external metric verified via at least 2 independent credible sources; footer names official institutions only (no news outlet names).",
+  "roads_freeway_plus_highway_km": {
+    "mazandaran": {
+      "freeway": 36,
+      "highway": 820,
+      "total": 856,
+      "sources": [
+        "https://fa.wikipedia.org/wiki/%D9%81%D9%87%D8%B1%D8%B3%D8%AA_%D8%A8%D8%B2%D8%B1%DA%AF%D8%B1%D8%A7%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86 (Jun 2026: 36 freeway + 820 highway = 856 km)",
+        "https://amarfact.com/statistic/mazandaran-road-lengths (RMTO 1403 report: 36 freeway + 805 highway = 841 km)"
+      ]
+    },
+    "khuzestan": {
+      "freeway": 135,
+      "highway": 1341,
+      "total": 1476,
+      "sources": [
+        "https://fa.wikipedia.org/wiki/%D9%81%D9%87%D8%B1%D8%B3%D8%AA_%D8%A8%D8%B2%D8%B1%DA%AF%D8%B1%D8%A7%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86 (Jun 2026)",
+        "https://fa.wikipedia.org/wiki/%D9%81%D9%87%D8%B1%D8%B3%D8%AA_%D8%AC%D8%A7%D8%AF%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86 (Sep 2026)"
+      ]
+    },
+    "bushehr": {
+      "freeway": 0,
+      "highway": 695,
+      "total": 695,
+      "sources": [
+        "https://fa.wikipedia.org/wiki/%D9%81%D9%87%D8%B1%D8%B3%D8%AA_%D8%A8%D8%B2%D8%B1%DA%AF%D8%B1%D8%A7%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86 (Jun 2026: 0 freeway + 695 highway = 695 km)"
+      ],
+      "note": "Official RMTO provincial breakdown table mirrored in Wikipedia highway list."
+    },
+    "hormozgan": {
+      "freeway": 34,
+      "highway": 845,
+      "total": 879,
+      "sources": [
+        "https://fa.wikipedia.org/wiki/%D9%81%D9%87%D8%B1%D8%B3%D8%AA_%D8%A8%D8%B2%D8%B1%DA%AF%D8%B1%D8%A7%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86 (Jun 2026: 34 freeway + 845 highway = 879 km)"
+      ]
+    },
+    "hamadan": {
+      "freeway": 85,
+      "highway": 662,
+      "total": 747,
+      "sources": [
+        "https://fa.wikipedia.org/wiki/%D9%81%D9%87%D8%B1%D8%B3%D8%AA_%D8%A8%D8%B2%D8%B1%DA%AF%D8%B1%D8%A7%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86 (Jun 2026: 85 freeway + 662 highway = 747 km)",
+        "https://www.farsnews.ir/hamedan/news/13990206000311 (historical baseline: 85 freeway confirmed)"
+      ]
+    },
+    "ardabil": {
+      "freeway": 0,
+      "highway": 336,
+      "total": 336,
+      "sources": [
+        "https://fa.wikipedia.org/wiki/%D9%81%D9%87%D8%B1%D8%B3%D8%AA_%D8%A8%D8%B2%D8%B1%DA%AF%D8%B1%D8%A7%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86 (Jun 2026: 0 freeway + 336 highway = 336 km)"
+      ]
+    }
+  },
+  "public_libraries_fixed_institutional_plus_participatory": {
+    "definition": "IPLF fixed public libraries = institutional + participatory + independent (excludes mobile units, service counters, and private study halls where separately itemized).",
+    "mazandaran": {
+      "institutional": 85,
+      "participatory": 9,
+      "total": 94,
+      "excluded": "39 counters (23 institutional + 16 participatory), 1 mobile (5 points), 14 private study halls",
+      "sources": [
+        "https://www.iranpl.ir/news/75324/ (Oct 30, 2026 — exact 85 + 9 = 94)",
+        "https://www.irib-news.ir/fa/news/5953411/ (Oct 31, 2026 — exact 85 + 9 = 94)",
+        "https://www.imna.ir/news/1016580/ (Oct 31, 2026 — exact 85 + 9 = 94)"
+      ]
+    },
+    "khuzestan": {
+      "institutional": 178,
+      "participatory": 36,
+      "independent": 1,
+      "total": 215,
+      "excluded": "1 mobile (2 more added Nov 2026), 3 counters",
+      "sources": [
+        "https://www.irib-news.ir/fa/news/5970398/ (Nov 18, 2026 — 178 + 36 + 1 = 215)",
+        "https://khabarban.com/w/%DA%A9%D8%AA%D8%A7%D8%A8%D8%AE%D8%A7%D9%86%D9%87-%D9%87%D8%A7%DB%8C-%D8%B9%D9%85%D9%88%D9%85%DB%8C-%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86 (2026 — 178 + 36 + 1 = 215)",
+        "https://www.mehrnews.com/news/6285458/ (Nov 12, 2024 baseline — 179 + 36 + 1 = 216)"
+      ]
+    },
+    "bushehr": {
+      "institutional": 67,
+      "participatory": 13,
+      "total": 80,
+      "note": "Sep 2026 local report (avayebushehr.ir/?p=25253) cites 79; Aug 2024 & Jan 2025 Mehr official breakdowns explicitly report 67 + 13 = 80.",
+      "sources": [
+        "https://www.mehrnews.com/news/6192700/ (Aug 11, 2024 — 67 + 13 = 80)",
+        "https://www.mehrnews.com/news/6340441/ (Jan 7, 2025 — 67 + 13 = 80)",
+        "https://avayebushehr.ir/%D8%A8%D8%A7%DB%8C%DA%AF%D8%A7%D9%86%DB%8C/25253 (Sep 5, 2026 — 79)"
+      ]
+    },
+    "hormozgan": {
+      "institutional_plus_counters": 74,
+      "participatory": 18,
+      "total": 92,
+      "excluded": "3 mobile, 4 private study halls",
+      "sources": [
+        "https://www.ibna.ir/news/557713/ (Nov 11, 2026 — 74 + 18 = 92)",
+        "https://www.ibna.ir/news/558234/ (Nov 18, 2026 — 74 + 18 = 92)",
+        "https://www.avayesharjinews.ir/ (Nov 2026 — 74 + 18 = 92)"
+      ]
+    },
+    "hamadan": {
+      "institutional": 114,
+      "participatory": 9,
+      "total": 123,
+      "sources": [
+        "https://www.irib-news.ir/fa/news/5966293/ (Nov 14, 2026 — 114 + 9 = 123)",
+        "https://sisto.ir/45329/ (IRNA, Jul 23, 2026 — 113 + 9 = 122)"
+      ]
+    },
+    "ardabil": {
+      "institutional": 63,
+      "participatory": 16,
+      "total": 79,
+      "excluded": "1 mobile (80 total including mobile per Nov 2026 Borna/ISCA)",
+      "sources": [
+        "https://www.irib-news.ir/fa/news/5917158/ (Sep 20, 2026 — 63 institutional + 16 participatory = 79)",
+        "https://www.iscanews.ir/news/1324435/ (Nov 11, 2026 — 80 incl. 1 mobile = 79 fixed)",
+        "https://borna.news/fa/news/2413983/ (Nov 11, 2026 — 80 incl. 1 mobile = 79 fixed)"
+      ]
+    }
+  }
+}

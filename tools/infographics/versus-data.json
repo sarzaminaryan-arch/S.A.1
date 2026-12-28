@@ -1,0 +1,297 @@
+{
+  "series": "province-versus",
+  "count": 3,
+  "matchups": [
+    {
+      "id": "VS-01",
+      "data_file": "content-catalog/new-goals/province-data.csv",
+      "theme": "dark",
+      "title": "دوئل استان تهران و استان اصفهان",
+      "subtitle": "مقایسه رودرروی پایتخت و نصف‌جهان در ۷ شاخص سرنوشت‌ساز",
+      "badge": "دوئل استانی سرزمین آریان | ۷ شاخص کلیدی",
+      "cta": "برنده اصلی را شما انتخاب کنید! کدام استان برتر است؟",
+      "note": "تهران در تعداد کل کتابخانه پیشتاز است؛ اما سرانه کتابخانه اصفهان بالاتر است",
+      "source": "منابع: مرکز آمار، نظام پزشکی، سازمان راهداری، نهاد کتابخانه‌ها، یونسکو و ایران‌ژئو",
+      "prov_a": {
+        "slug": "tehran",
+        "name": "تهران",
+        "color": "#f59e0b",
+        "score": 4
+      },
+      "prov_b": {
+        "slug": "isfahan",
+        "name": "اصفهان",
+        "color": "#22d3ee",
+        "score": 3
+      },
+      "metrics": [
+        {
+          "key": "antiquity",
+          "icon": "landmark",
+          "label": "قدمت تاریخی",
+          "a_val": 61.9,
+          "a_display": "61.9",
+          "a_sub": "رتبه 7",
+          "b_val": 67.3,
+          "b_display": "67.3",
+          "b_sub": "رتبه 5",
+          "winner": "b"
+        },
+        {
+          "key": "heritage",
+          "icon": "star",
+          "label": "جاذبه و میراث جهانی",
+          "a_val": 3,
+          "a_display": "3 اثر",
+          "b_val": 8,
+          "b_display": "8 اثر",
+          "winner": "b"
+        },
+        {
+          "key": "roads",
+          "icon": "road",
+          "label": "آزادراه و بزرگراه",
+          "a_val": 775,
+          "a_display": "775 کم",
+          "b_val": 2500,
+          "b_display": "2,500 کم",
+          "winner": "b"
+        },
+        {
+          "key": "education",
+          "icon": "grad",
+          "label": "سواد (۱۰ تا ۴۹ سال)",
+          "a_val": 99.0,
+          "a_display": "99.0%",
+          "b_val": 98.0,
+          "b_display": "98.0%",
+          "winner": "a"
+        },
+        {
+          "key": "health",
+          "icon": "heart",
+          "label": "پزشک (در ۱۰ هزار نفر)",
+          "a_val": 38.3,
+          "a_display": "38.3",
+          "b_val": 22.1,
+          "b_display": "22.1",
+          "winner": "a"
+        },
+        {
+          "key": "library",
+          "icon": "book",
+          "label": "کتابخانه عمومی (تعداد)",
+          "a_val": 341,
+          "a_display": "341 باب",
+          "b_val": 289,
+          "b_display": "289 باب",
+          "winner": "a"
+        },
+        {
+          "key": "sports",
+          "icon": "trophy",
+          "label": "تنوع رشته‌های ورزشی",
+          "a_val": 43,
+          "a_display": "43 رشته",
+          "b_val": 40,
+          "b_display": "40 رشته",
+          "winner": "a"
+        }
+      ]
+    },
+    {
+      "id": "VS-02",
+      "data_file": "content-catalog/new-goals/province-data.csv",
+      "theme": "dark",
+      "title": "دوئل استان فارس و خراسان رضوی",
+      "subtitle": "رقابت دو قطب بزرگ تاریخ، فرهنگ و گردشگری ایران در ۷ شاخص",
+      "badge": "دوئل استانی سرزمین آریان | ۷ شاخص کلیدی",
+      "cta": "برنده اصلی را شما انتخاب کنید! کدام استان برتر است؟",
+      "note": "هر ۷ شاخص بر پایه آمار رسمی قابل مقایسه استانی محاسبه شده است",
+      "source": "منابع: مرکز آمار، نظام پزشکی، سازمان راهداری، نهاد کتابخانه‌ها، یونسکو و ایران‌ژئو",
+      "prov_a": {
+        "slug": "fars",
+        "name": "فارس",
+        "color": "#fb7185",
+        "score": 5
+      },
+      "prov_b": {
+        "slug": "razavi-khorasan",
+        "name": "خراسان رضوی",
+        "color": "#34d399",
+        "score": 2
+      },
+      "metrics": [
+        {
+          "key": "antiquity",
+          "icon": "landmark",
+          "label": "قدمت تاریخی",
+          "a_val": 82.6,
+          "a_display": "82.6",
+          "a_sub": "رتبه 1",
+          "b_val": 60.2,
+          "b_display": "60.2",
+          "b_sub": "رتبه 8",
+          "winner": "a"
+        },
+        {
+          "key": "heritage",
+          "icon": "star",
+          "label": "جاذبه و میراث جهانی",
+          "a_val": 6,
+          "a_display": "6 اثر",
+          "b_val": 2,
+          "b_display": "2 اثر",
+          "winner": "a"
+        },
+        {
+          "key": "roads",
+          "icon": "road",
+          "label": "آزادراه و بزرگراه",
+          "a_val": 2191,
+          "a_display": "2,191 کم",
+          "b_val": 1302,
+          "b_display": "1,302 کم",
+          "winner": "a"
+        },
+        {
+          "key": "education",
+          "icon": "grad",
+          "label": "سواد (۱۰ تا ۴۹ سال)",
+          "a_val": 96.5,
+          "a_display": "96.5%",
+          "b_val": 97.7,
+          "b_display": "97.7%",
+          "winner": "b"
+        },
+        {
+          "key": "health",
+          "icon": "heart",
+          "label": "پزشک (در ۱۰ هزار نفر)",
+          "a_val": 23.9,
+          "a_display": "23.9",
+          "b_val": 17.9,
+          "b_display": "17.9",
+          "winner": "a"
+        },
+        {
+          "key": "library",
+          "icon": "book",
+          "label": "کتابخانه عمومی (تعداد)",
+          "a_val": 270,
+          "a_display": "270 باب",
+          "b_val": 239,
+          "b_display": "239 باب",
+          "winner": "a"
+        },
+        {
+          "key": "sports",
+          "icon": "trophy",
+          "label": "تنوع رشته‌های ورزشی",
+          "a_val": 41,
+          "a_display": "41 رشته",
+          "b_val": 43,
+          "b_display": "43 رشته",
+          "winner": "b"
+        }
+      ]
+    },
+    {
+      "id": "VS-03",
+      "data_file": "content-catalog/new-goals/province-data.csv",
+      "theme": "light",
+      "title": "دوئل استان یزد و استان کرمان",
+      "subtitle": "مقایسه نزدیک دو همسایه کویر، تاریخ و صنعت در ۷ شاخص",
+      "badge": "دوئل استانی سرزمین آریان | ۷ شاخص کلیدی",
+      "cta": "برنده اصلی را شما انتخاب کنید! کدام استان برتر است؟",
+      "note": "به دلیل تفاوت جمعیت، شاخص کتابخانه در این دوئل به صورت سرانه لحاظ شده است",
+      "source": "منابع: مرکز آمار، نظام پزشکی، سازمان راهداری، نهاد کتابخانه‌ها، یونسکو و ایران‌ژئو",
+      "prov_a": {
+        "slug": "yazd",
+        "name": "یزد",
+        "color": "#d97706",
+        "score": 3
+      },
+      "prov_b": {
+        "slug": "kerman",
+        "name": "کرمان",
+        "color": "#0f766e",
+        "score": 4
+      },
+      "metrics": [
+        {
+          "key": "antiquity",
+          "icon": "landmark",
+          "label": "قدمت تاریخی",
+          "a_val": 47.0,
+          "a_display": "47.0",
+          "a_sub": "رتبه 10",
+          "b_val": 67.8,
+          "b_display": "67.8",
+          "b_sub": "رتبه 4",
+          "winner": "b"
+        },
+        {
+          "key": "heritage",
+          "icon": "star",
+          "label": "جاذبه و میراث جهانی",
+          "a_val": 4,
+          "a_display": "4 اثر",
+          "b_val": 7,
+          "b_display": "7 اثر",
+          "winner": "b"
+        },
+        {
+          "key": "roads",
+          "icon": "road",
+          "label": "آزادراه و بزرگراه",
+          "a_val": 814,
+          "a_display": "814 کم",
+          "b_val": 2075,
+          "b_display": "2,075 کم",
+          "winner": "b"
+        },
+        {
+          "key": "education",
+          "icon": "grad",
+          "label": "سواد (۱۰ تا ۴۹ سال)",
+          "a_val": 98.0,
+          "a_display": "98.0%",
+          "b_val": 94.0,
+          "b_display": "94.0%",
+          "winner": "a"
+        },
+        {
+          "key": "health",
+          "icon": "heart",
+          "label": "پزشک (در ۱۰ هزار نفر)",
+          "a_val": 24.9,
+          "a_display": "24.9",
+          "b_val": 15.8,
+          "b_display": "15.8",
+          "winner": "a"
+        },
+        {
+          "key": "library",
+          "icon": "book",
+          "label": "کتابخانه (در ۱۰۰ هزار)",
+          "a_val": 10.2,
+          "a_display": "10.2 باب",
+          "b_val": 4.9,
+          "b_display": "4.9 باب",
+          "winner": "a"
+        },
+        {
+          "key": "sports",
+          "icon": "trophy",
+          "label": "تنوع رشته‌های ورزشی",
+          "a_val": 16,
+          "a_display": "16 رشته",
+          "b_val": 27,
+          "b_display": "27 رشته",
+          "winner": "b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,156 @@
+## ۲۰۲۶-۱۲-۲۷ (پروژه جدید) | **⌨️ انیمیشن تایپ ۱۰۰ مقاله (`DEBT-22`) — Batch 1 (`RNK-001..010`) آماده ✓**
+
+- **تنظیمات تأییدشدهٔ مالک:** ریتم آرام‌تر (`1.25s` / `1.75s`, ~`30s`) + صدای نرم‌تر و زیرتر کیبورد لپ‌تاپ (`4.2–6.8 kHz`, `mean -28.2 dB`) + تحویل به‌صورت **بچ‌زیپ ۱۰تایی**.
+- **پوشهٔ مادر Drive (`RNK-Animated-Reels-Shorts`):** `1VmyTuTqYSCLgsAH9BdDGvgPBQxFiON_F`
+  - **Batch 1 (`RNK-001..010`):** `1j55KZILXOx-gDs-LIbtp0Gg3rJu2nuA4` (`12.53 MB`, ۲۰ فایل, SHA `0c7f83c8…`)
+  - **Batch 2 (`RNK-011..020`):** `1EYkmyUtObF488zuAeec9f0_CJQoA5yOX` (`13.51 MB`, ۲۰ فایل, SHA `e6bacbae…`)
+  - **Batch 3 (`RNK-021..030`):** `1mnoOS6j-IaiEOnCYsQjDe67glYfuoIp1` (`12.56 MB`, ۲۰ فایل, SHA `8bb21eeb…`)
+  - **Batch 4 (`RNK-031..040`):** `1TkanIHbaqaKoIeM3DwO_3FbyyVU1J6Lq` (`13.83 MB`, ۲۰ فایل, SHA `c88dbf23…`)
+  - **Batch 5 (`RNK-041..050`):** `1HJnkEPMbyfhRweUebYSj4uo_xnFs_VzZ` (`12.66 MB`, ۲۰ فایل, SHA `2fedba10…`)
+  - **Batch 6 (`RNK-051..060`):** `1jVbrIAx8kW1PiU7oY59RiE2rT1uMs78N` (`11.99 MB`, ۲۰ فایل, SHA `4dde4fea…`, شامل `thermal_spectrum`) — **۶۰/۹۹ کامل!**
+- **ابزارها:** `synth_laptop_typing.py` · `render_ranking_anim.mjs` · `run_rnk_batch.py`. بعدی: **Batch 7 (`RNK-061..070`)**.
+
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 انیمیشن فصل ۴ (`VS-33..VS-35`) — پوشهٔ اختصاصی + Reels/Shorts ✓**
+
+- **قالب واحد:** `1080×1920` (`9:16`, `24fps`, `15s` H.264) برای Instagram Reels و YouTube Shorts + کاور PNG + کپشن IG + تیتر/هشتگ/توضیحات YouTube با لینک زندهٔ `sarzaminaryan.ir/province/<slug>/`.
+- **سیاست تحویل مالک:** هر نوبت فقط لینک دانلود **بچ زیپ** از Drive فرستاده شود.
+- **بچ‌زیپ‌های آماده (`1RHRpKtjdtWh1TVwK__tYaXVSZUq7JI9H`):**
+  - Batch 1 (`VS-33..35`, S4): `1704YRXQwW2R3Jhg8mws9cCe6yumAUh4i` (`9.57 MB`, SHA `fdb6d01e…`).
+  - Batch 2 (`VS-30..32`, S3): `1QXTd-HjKpQv_k12-m5CSD7t-p51v5sZc` (`9.49 MB`, SHA `aea1274f…`).
+  - Batch 3 (`VS-27..29`, S2): `15ExTh5SKKwJpyxLuTj8k2G9uuyi5P8iw` (`9.54 MB`, SHA `34b4b712…`).
+  - Batch 4 (`VS-24..26`, S1): `1HxBsB81QTRiX4f3gYufGBBf-DB_BCjPo` (`9.52 MB`, SHA `9ac19fcc…`) — **۱۲/۱۲ ابردربی کامل شد!**
+  - Batch 5 (`VS-19..23`, ۵ دوئل): `1-JYW2yyEhpedj4duz3fuaKL_Qb1R61xK` (`16.06 MB`, SHA `e4b0eefd…`).
+  - Batch 6 (`VS-16..18`, ۳ دوئل): `1YKw4H_h7h8C8lUZYkqInkyf6ymoejH7e` (`9.55 MB`, SHA `b7169979…`).
+  - Batch 7 (`VS-13..15`, ۳ دوئل): `1oKMZvqmTZSTlhgCc9GkmCxEIhpwTtHg2` (`9.39 MB`, SHA `a88899b1…`).
+  - Batch 8 (`VS-10..12`, ۳ دوئل): `1KuapEpGEOkeHQfEz908uU6MCZyMWUIAh` (`9.45 MB`, SHA `2c7f33ed…`).
+  - Batch 9 (`VS-07..09`, ۳ دوئل — فینال!): `1tCMOXGTxQdmk2xa6cWCNvOMjRQe3K3pV` (`9.83 MB`, SHA `d439a22a…`).
+  - **✅ ۲۹/۲۹ دوئل GoT v3 کامل شد (`9` بچ‌زیپ · `116` فایل · `92.39 MB`).**
+- **مولد پکیج متن ۲۹ دوئل:** `tools/infographics/build_anim_social_packs.py`.
+
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🎬 پایلوت انیمیشن دوئل `VS-33` (تهران vs مازندران — منتظر تأیید) ✓**
+
+- **موتور:** `tools/infographics/render_versus_v3_anim.mjs` (`SVG + Sharp + FFmpeg`، `1080×1920`, `24fps`, `15s`, `2.22 MB` MP4).
+- **Drive (`1cQMvTFkajMw39AWNCku5Kyp-9SOtmuQi`):** MP4 **`1d-pBhHRm3tJeojuewWc1RuYAJhLEpm0K`** + ۴ کی‌فریم PNG + راهنمای ابزار و موسیقی مجاز (`docs/VERSUS-ANIMATION-AND-MUSIC-GUIDE.md`).
+
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **📘 پلی‌بوک اجرا + تقویم و کپشن‌های کامل `VS-01..VS-35` ✓**
+
+- **`docs/VERSUS-DUEL-PLAYBOOK.md`** (Drive `19KITNPTzB96Ih9mkcxglnxVAASi2uZxj`) — راهنمای ۱۲مرحله‌ای کامل، ابزارها/کانکتورها، جدول ۳۱/۳۱ نشان و پالت خاندان‌ها، تله‌های داده.
+- **`content-catalog/ranking-articles/VERSUS-PUBLISH-CALENDAR-AND-CAPTIONS.md`** — تقویم ۱۲ هفته‌ای (`2027-01-02` تا `2027-03-22`) + کپشن اینستاگرام/تلگرام/استوری/Alt-text هر ۳۵ دوئل با اعداد واقعی.
+
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **⚔️ بچ ۱۱ اَبَردربی‌های فصل ۴ (`VS-33`..`VS-35`, ۲۴ WebP, GoT v3) ✓**
+
+- **همگی `۴–۳` بدون تساوی (`budget_fails=[]`):** `VS-33` تهران vs مازندران · `VS-34` هرمزگان vs آذربایجان غربی · `VS-35` کرمان vs سمنان.
+- **Drive (`1gUtM4BGqah_GQvVK-vAGw05kQnNRVQhp` — ۷/۷):** ZIP **`1jlF65NCxrNqCkwreueGORceyqwhx5HTj`** (`1,014,038 B`, SHA `a33ca00a…`) + ۶ PNG.
+- **کل `DEBT-23`:** **۳۵ دوئل / `۳۱/۳۱` استان همگی در GoT v3 / `۲۶۸` WebP!**
+
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **👑 بچ ۱۰ اَبَردربی‌های فصل ۳ (`VS-30`..`VS-32`, ۲۴ WebP) — ۳۱/۳۱ در GoT v3! ✓**
+
+- **همگی `۴–۳` بدون تساوی (`budget_fails=[]`):** `VS-30` مازندران vs یزد (`0.823/0.824`!) · `VS-31` کرمانشاه (طاق‌بستان) vs خراسان جنوبی · `VS-32` گیلان vs سمنان.
+- **Drive (`1nGrtkW7vsoPGzcys1g3PWRZ54G9fkBYl` — ۷/۷):** ZIP **`1iHNCUIBCe0_BF-kuz77IeOFCi5f4J2As`** (`1,001,172 B`, SHA `f6483a33…`) + ۶ PNG.
+- **کل `DEBT-23`:** **۳۲ دوئل / `۳۱/۳۱` استان همگی در GoT v3 / `۲۴۴` WebP!**
+
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **⚔️ بچ ۹ اَبَردربی‌های فصل ۲ (`VS-27`..`VS-29`, ۲۴ WebP, GoT v3) ✓**
+
+- **۳ اَبَردربی فصل ۲ (`budget_fails=[]`, ۷ شاخص با ورزش):** `VS-27` خراسان رضوی vs یزد **`۳–۴`** · `VS-28` خوزستان vs آ. شرقی **`۴–۳`** · `VS-29` اصفهان vs فارس **`۵–۲`**.
+- **Drive (`11WVezm6z0_F7yPXJDcx8hSS_RCuW-N3j` — ۷/۷):** ZIP **`19_mm9tx10fttH7eHxCL8U_GDZySvVUnA`** (`1,009,342 B`, SHA `6c7a6cac…`) + ۶ PNG.
+- **کل `DEBT-23`:** **۲۹ دوئل / ۳۱ از ۳۱ استان / ۲۲۰ WebP!**
+
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **⚔️ بچ ۸ اَبَردربی‌های فصل ۱ (`VS-24`..`VS-26`, ۲۴ WebP, GoT v3) ✓**
+
+- **۳ اَبَردربی (۷ شاخص ثابت یکپارچه با ورزش, `budget_fails=[]`):** `VS-24` خوزستان vs کرمان **`۴–۳`** · `VS-25` آ. شرقی vs خراسان رضوی **`۳–۴`** · `VS-26` تهران vs فارس **`۵–۲`**.
+- **Drive (`17Qw5rTfauFtoLFKgvo8QT6tN7HAuz5S3` — ۷/۷):** ZIP **`1Z3zKZ77w-FAr7YeEHAXROUzUXbikYodb`** (`1,010,507 B`, SHA `022f652d…`) + ۶ PNG.
+- **کل `DEBT-23`:** **۲۶ دوئل / ۳۱ از ۳۱ استان / ۱۹۶ WebP!**
+
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **🏆 فینال بزرگ بچ ۷ (`VS-19`..`VS-23`، ۴۰ WebP، بازگشت `تنوع ورزشی`) — ۳۱/۳۱ استان کامل شد! ✓**
+
+- **دستور مالک:** بازگشت `sports_diversity` (`county-sports.csv`) → تکمیل **۳۱ از ۳۱ استان ایران** در قالب **GoT v3** با **۱۰۰٪ داده واقعی** (`VS-19` خراسان جنوبی vs قزوین `۴–۳` · `VS-20` چهارمحال و بختیاری vs کهگیلویه و بویراحمد `۴–۳` · `VS-21` قم vs ایلام `۴–۳` · `VS-22` خراسان شمالی vs زنجان `۴–۳` · `VS-23` کردستان vs البرز `۳–۴`).
+- **Drive (`148M7IfF4VcxNMcHtO3AMCk_y6dp0raHh` — ۱۱/۱۱):** ZIP **`1vjxuMc-hJxCET0P58o894GQv_4AkdfJn`** (`1,692,197 B`, SHA `4c01b023…`) + ۱۰ PNG.
+- **وضعیت کل `DEBT-23`:** **کامل شد — ۲۳ دوئل / ۳۱ از ۳۱ استان / ۱۷۲ WebP!**
+
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **بچ ۶ دوئل استانی v3 (`VS-16`..`VS-18` — ۲۱/۲۱ استان دارای قدمت در GoT v3، همگی ۴–۳، ۲۴ WebP) ✓**
+
+- **بچ ۶ (`16.9–62.3 KB`, `budget_fails=[]`, ۱۰۰٪ داده واقعی):** `VS-16` آ. شرقی (`Targaryen`) vs گیلان (`Tyrell`) **`۴–۳`** · `VS-17` لرستان (`Lannister`) vs آ. غربی (`Arryn`) **`۴–۳`** · `VS-18` گلستان (`Baratheon`) vs هرمزگان (`Martell`) **`۴–۳`**.
+- **آپدیت‌های تازه ۱۴۰۵:** آ. غربی `107` (قبلاً `102`) و گلستان `74` (قبلاً `77`).
+- **Drive (`1ZQDID-sn-a6SCWxS-bkdhgKUf2knXKty` — ۷/۷):** ZIP **`1GPXj8M01ipUmc64NvY6APchYhETf5ShA`** (`1,023,338 B`, SHA `c75c8b99…`) + ۶ PNG.
+- **پوشش کل `DEBT-23`:** **۱۸ دوئل / ۲۴ استان متمایز / ۱۳۲ WebP / `۲۱/۲۱` استان دارای قدمت در GoT v3!**
+
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **بچ ۵ دوئل استانی v3 (`VS-13`..`VS-15` — دربی‌های تمام‌ستاره، همگی ۴–۳، ۲۴ WebP) ✓**
+
+- **بچ ۵ (`16.0–60.8 KB`, `budget_fails=[]`, ۱۰۰٪ داده واقعی هر ۷ شاخص ثابت جدید):** `VS-13` تهران (`Targaryen`) vs اصفهان (`Arryn`) **`۴–۳`** · `VS-14` فارس (`Lannister`) vs یزد (`Baratheon`) **`۴–۳`** · `VS-15` خراسان رضوی (`Tyrell`) vs کرمان (`Martell`) **`۴–۳`**.
+- **Drive (`1oP7WhDmHjVfTpUFIgvh3-eSqeQ_4tGVN` — ۷/۷):** ZIP **`13XLeXeHBIkls7Y8qxz1pctsPbj6w-hOD`** (`990,609 B`, SHA `a07a754e…`) + ۶ PNG (`01..06`).
+- **پوشش کل `DEBT-23`:** **۱۵ دوئل / ۲۴ استان متمایز / ۱۰۸ WebP**.
+
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **بچ ۴ دوئل استانی v3 (`VS-10`..`VS-12`, ۲۴ WebP GoT) + جایگزینی `اصالت و دیرینگی` ✓**
+
+- **تغییر ۷ شاخص ثابت مالک:** `اصالت و دیرینگی (antiquity_province.json)` جایگزین `تنوع رشته‌های ورزشی` شد (۶ شاخص دیگر + `HDI` ثابت).
+- **بچ ۴ (`15.6–61.7 KB`, `budget_fails=[]`):** `VS-10` سمنان (`Targaryen`) vs البرز (`Arryn`) `۵–۲` · `VS-11` مرکزی (`Lannister`) vs زنجان (`Baratheon`) `۵–۲` · `VS-12` سیستان و بلوچستان (`Martell`) vs ایلام (`Tyrell`) `۴–۳`.
+- **Drive (`13ii6ZruNi8VM3g-moAlKEQZ692bYOCXz` — ۷/۷):** ZIP **`1oc5XGaalRnkTmnUUANgePwLCyAKPTUow`** (`994,118 B`, SHA `fe95319c…`) + ۶ PNG (`01..06`).
+- **ممیزی `antiquity`:** ۲۱ استان دارای مقدار، ۱۰ استان `None`. پوشش کل: **۱۲ دوئل / ۲۴ استان / ۸۴ WebP**؛ ۷ استان باقی‌مانده همگی `antiquity = None` دارند و منتظر تصمیم مالک هستند.
+
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **هدف جدید `DEBT-23` + دوئل استانی v3 (`VS-07`..`VS-09`, قالب GoT، ۲۴ WebP) ✓**
+
+- **هدف جدید (`DEBT-23`):** کمپین مداوم دوئل‌های ۳۱ استان در ردیف ۳۱ دفترکل (`1QB3A-D_b7iStQreyAO04Pptl-8n3TcRHMC33YZc3Ofs`) و **`content-catalog/ranking-articles/VERSUS-CAMPAIGN-ROADMAP.md`** (۹ دوئل / ۱۸ استان پوشش‌داده‌شده / ۶۰ WebP؛ باقی‌مانده: ۱۳ استان تازه + دربی‌های بین‌منطقه‌ای).
+- **موتور v3 (`tools/infographics/render_versus_v3.mjs`):** پرچم‌های نبرد Game of Thrones با لبهٔ شعله‌ای/سوخته ارگانیک، `Cinzel-Black 900`، شمشیر متقاطع، نشان `VS`؛ اینفوگرافی آمار ۷ شاخص با عدد خالص + برندهٔ سبز زمردی (`#34d399`) بدون جمع کل/تاج/CTA.
+- **بچ ۳ (`VS-07` مازندران vs خوزستان `۳–۳–۱` · `VS-08` بوشهر vs هرمزگان `۳–۴` · `VS-09` همدان vs اردبیل `۴–۲–۱`):** `15.4–64.5 KB`، ۰ تخطی بودجه. حسابرسی: `versus-batch3-sources.json`.
+- **Drive (`1cwOtkdy7XxQfh9cWLxt4V3Rkn5rHQswM`):** ZIP همگن `fixed7` (**`1VrDpjuJ-RTMhChGrV-l5ZxKz_4JwID6Q`**, `1,007,457 B`, SHA `ddc87df6…`) + **۷/۷ کامل** PNGها (`06`: `1IlalHQFg3Idq4QUzoY_vVzP2mIkvWhvW`، `04-FIXED7`: `1YSQsEQU5sserpHe6P1CATaTVurvx5-KA`).
+- **۷ شاخص ثابت دائمی (قفل‌شده ۲۰۲۶-۱۲-۲۷):** میراث و آثار جهانی · آزادراه و بزرگراه (کیلومتر) · نرخ سواد (درصد) · پزشک (در ۱۰ هزار نفر) · کتابخانه عمومی (ثابت) · تنوع رشته‌های ورزشی · شاخص توسعه انسانی (HDI).
+
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **سری دوئل استانی v2 (`VS-04`..`VS-06`): ۲۴ WebP بافت‌دار و بی‌طرف ✓**
+
+- **موتور v2:** `tools/infographics/render_versus_v2.mjs` + `versus_v2_data.py` + `versus-v2-data.json` + حسابرسی `content-catalog/external-verified/versus-batch2-sources.json`.
+- **قاعده ثابت مالک:** هر بار ۳ دوئل × ۲ تصویر (کاور گرافیکی با نمادهای خطی + اینفوگرافی ۷ شاخص) × ۴ سایز = ۸ WebP/دوئل (۲۴ WebP/بچ)؛ بافت‌دار دو رنگ متضاد؛ نشان `VS` متمایز؛ هر دو استان یک فرمت/سایز/رنگ؛ **بدون زیرنویس برنده، بدون امتیاز کل، بدون نشان `✓`/`−`**.
+- **سری دوم:** `VS-04` لرستان vs کرمانشاه · `VS-05` آ. شرقی vs آ. غربی · `VS-06` گیلان vs گلستان — Drive **`1Ub32bKYzj3U7rIuseG5Qn2GoW8NXWaQX`** (`1,322,063 B`، SHA `66102007…`، `18.7–91.6 KB`، WCAG `13.16–17.70:1`).
+
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **سری دوئل استانی (`VS-01`..`VS-03`): ۱۲ WebP مینیمال/بولد تحویل شد ✓**
+
+- **موتور جدید:** `tools/infographics/render_versus.mjs` + `versus_data.py` + `versus-data.json` + حسابرسی منابع `content-catalog/external-verified/versus-batch1-sources.json`.
+- **۳ دوئل نزدیک (۷ شاخص: قدمت، میراث، جاده، سواد، پزشک، کتابخانه، ورزش):** `VS-01` تهران **۴—۳** اصفهان (تیره) · `VS-02` فارس **۵—۲** خراسان رضوی (تیره) · `VS-03` یزد **۳—۴** کرمان (روشن). برنده نهایی به انتخاب مخاطب.
+- **QA & Drive:** `15.0–73.2 KB`، WCAG `7.24–17.85:1`، Drive **`1H_zrCASfotgmGXN7OvHgFsXGCQ1TaIfl`** (`599,041 B`، SHA `c0ce416f…`). فقط تصویرمحور (بدون مقاله).
+
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **اینفوگرافیک اول (`DEBT-22`): ۹۹/۱۰۰ مقاله (۳۹۶/۴۰۰ WebP — بچ ۷ تأییدشده با ۲ منبع ✓)**
+
+- **بچ ۱–۶ (`360` WebP):** `1cyAP4…` / `1Ntys_6…` / `1ZEEBol…` / `1EBG6t7…` / `1y81aP4…` / `1rSg7pK…` (۱۰۰٪ `READY_IN_DB`).
+- **بچ ۷ (`36` WebP — `glass3d`، ۹ مقالهٔ بیرونی ۲منبعی):** `RNK-030, 048, 049, 085, 086, 087, 088, 089, 090` — Drive **`1vHcEj9_sDZkIDXHzwL96TY0UNoh2YFaH`** (`1,402,838 B`، SHA `ff576118…`) — PASS (`14.1–67.8 KB`, WCAG `7.45–17.85:1`, ۰ هشدار). فایل حسابرسی: `content-catalog/external-verified/batch7-verified-sources.json`.
+- **`RNK-084` صادقانه متوقف شد:** هیچ جدول رسمی واحد نرخ کل جرم شهری در ایران وجود ندارد (تأیید `tabnak.ir` + `akharinkhabar.ir`)؛ بدون ۲ منبع مستقل اینفوگرافیک ساخته نشد.
+- **باقی‌مانده:** تصمیم مالک روی `RNK-084`، اجرای `seed_supabase.sql` در Supabase، و آغاز **نگارش متن مقاله‌ها**. قالب زنده `2.55.10` بدون تغییر.
+
+## ۲۰۲۶-۱۲-۲۷ (ادامه) | **اینفوگرافیک اول (`DEBT-22`): ۹۰/۱۰۰ مقاله (۳۶۰/۴۰۰ WebP — ۱۰۰٪ `READY_IN_DB` ✓)**
+
+- **بچ ۱–۵ (`280` WebP):** درایو `1cyAP4…` / `1Ntys_6…` / `1ZEEBol…` / `1EBG6t7…` / `1y81aP4…`.
+- **بچ ۶ (`80` WebP — `glass3d`، ۲۰ مقالهٔ پایانی `READY_IN_DB`):** `RNK-018, 019, 020, 040, 047, 050, 058, 060, 064, 067, 074, 077, 078, 079, 080, 091, 094, 098, 099, 100` — Drive **`1rSg7pK1i6SJHg1cCY3HmIjiHoYmaer-v`** (`3,271,156 B`، SHA `fbcbfb03…`) — PASS (`13.7–69.5 KB`, WCAG `6.09–17.66:1`, ۰ هشدار).
+- **باقی‌مانده:** ۱۰ موضوع نیازمند دادهٔ بیرونی/تکمیلی (`1 PARTIAL_DATA` + `9 EXTERNAL_DATA_NEEDED`) و نگارش متن مقاله‌ها. قالب زنده `2.55.10` بدون تغییر.
+
+## ۲۰۲۶-۱۲-۲۷ | **چرخش راهبردی مالک: ۱۰۰ مقالهٔ رقابتی و رتبه‌بندی (`DEBT-22` — تنها بدهی اصلی باز)**
+
+- **تصمیم مالک:** توقف کار روی تک‌جاذبه‌ها (`DEBT-06` ← `SUPERSEDED / PARKED`). تمرکز کل سایت روی **رتبه‌بندی و مقایسهٔ استان‌ها و شهرستان‌ها** با مقالات رقابتی اختصاصی.
+- **تحویل ۱۰۰ موضوع سئوشده (`RNK-001`–`RNK-100`):** `90 READY_IN_DB` / `1 PARTIAL_DATA` / `9 EXTERNAL_DATA_NEEDED` · `49 استان / 42 شهرستان / 9 ترکیبی` · `P1: 47 / P2: 33 / P3: 10 / P4: 10` · میانگین `1,836` واژه (`183,650` کل) · سقف متاتایتل `61` و متادسکریپشن `123` · ۱۰۰٪ حضور دقیق کلیدواژهٔ اصلی در لید.
+- **ذخیره‌سازی و لینک‌ها:**
+  - مخزن: `content-catalog/ranking-articles/` (`topics-100.csv`, `topics-100-fa.csv`, `topics-100.json`, `README.md`, `seed_supabase.sql`).
+  - شیت مستقل ۱۰۰ ردیف کامل: `1KtqpGevo4Uiki8txRg7g3qrgwmB5OOcex-5VFsIWC7Y`.
+  - دفترکل `1QB3A-D_b7iStQreyAO04Pptl-8n3TcRHMC33YZc3Ofs`: `DEBT-06` پارک شد، `DEBT-22` به‌عنوان **تنها بدهی اصلی باز** ثبت شد، تب `۱۰۰_مقاله_رقابتی` پر شد.
+  - Supabase `yesseutgyatmxsaswghb`: جدول `public.ranking_article_topics` (RLS فعال) + اسکریپت `seed_supabase.sql` آمادهٔ اجرای یک‌کلیک در SQL Editor.
+- **تنها کار باقی‌مانده:** تولید متن و تصویر شاخص ۱۰۰ مقاله طبق ترتیب انتخابی مالک (`2.55.10` بدون تغییر کد/قالب).
+
+## ۲۰۲۶-۱۲-۲۶ | **`DEBT-05` بسته شد ✓ — تصاویر شاخص طبیعت محوشده برای دورود (`516`) و آسیاب خرابه (`8086`)**
+
+- دو تصویر شاخص `WebP 800×600` با پس‌زمینهٔ طبیعت محوشده و نام فارسی (`Vazirmatn Bold`) در مرکز ساخته، بررسی دیداری، در مخزن ثبت (`472ac5a`، PR #559) و در Drive (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`) آپلود شدند: `dorud.webp` (`12,484 B`، `1KsE3rhXeSuYpxLnRsnc8MBAhALUXuy3H`) و `asiab-kharabe-waterfall-jolfa.webp` (`15,580 B`، `1Fo7vTOoUNg35jUB5UxhoCzEx4NSiIcmh`).
+- CI کامیت `472ac5a` همگی سبز: `52078589637` (`Protect Critical Files`)، `52078589632` (`Build gates` PR)، `52078582646` (`Build gates` push). به دستور مالک `DEBT-05` در شیت `دفترکل_بدهی_سئو` بسته شد (`RESOLVED`).
+- **بدهی P1 بعدی:** **`DEBT-06`** (غنی‌سازی ۸ جاذبهٔ شاخص زیر ۶۰۰ واژه).
+
+## ۲۰۲۶-۱۲-۲۶ | **زنده: `2.55.10` نصب شد ✓ — `DEBT-01` بسته شد + اصلاح جزئی `DEBT-21`**
+
+- مالک نصب **`2.55.10`** روی سایت زنده و بسته‌شدن **`DEBT-01`** را تأیید کرد. CI کامیت `c5963ec` (PR #559) کاملاً سبز: `52021188342` (`Protect Critical Files`)، `52021188335` (`Build gates` PR)، `52021182640` (`Build gates` push).
+- **`DEBT-01` ✅ بسته:** ۵ نگاشت ۳۰۱ بدون زنجیره در `data/redirects.php` (`1298` درگزین: `/city/hamadan/` → `/city/hamedan/`؛ `1942` تفت: `abarkuh-city`، `ashkezar-city`، `mehriz-city`، `yazd-city` → نامک کانونی منتشرشده) + بازنویسی خودکار `href` داخل `the_content` + گارد در `tests/test-trust-bundle.php`.
+- **`DEBT-21` (جزئی) ✅:** `white-space: nowrap` روی `.sa-rank-method__table td code` در `assets/css/rankings.css`.
+- درایو (`1ZD_h8UrW1bfmoG41h9eWRHrF7XXgToFz`): دلتا `2.55.9→2.55.10` (`1kjX5bPST_rsioQnqKGOr3l-or6njVha7`، `a596e707…`)، کامل `2.55.10` (`18HiIT2b8BeULwVJFQFdvnkMNgzuzUWZY`، `89589546…`).
+- وضعیت بدهی‌ها: `DEBT-03` ✅ (کد) | `DEBT-04` ⏸ (پارک به‌دلیل تحریم گوگل/بینگ) | `DEBT-05` ✅ (بسته شد، کامیت `472ac5a`) | بعدی: **`DEBT-06`** (۸ جاذبهٔ شاخص زیر ۶۰۰ واژه).
+
+## ۲۰۲۶-۱۲-۲۶ | **قبلی: `2.55.9` — قلاب رتبه‌بندی و مقایسه + اصلاحات سئوی SERP موبایل**
+
+- مالک نصب **`2.55.9`** روی سایت زنده را تأیید کرد (سازگار با `2.55.7` ترین‌ها؛ `inc/tarin-ha.php` و `assets/css/tarin-ha.css` دست‌نخورده). CI کامیت `89053a8` (PR #559) کاملاً سبز: `52006051278` (PR)، `52006051295` (Protect Critical Files)، `52006045986` (push).
+- فعال روی زنده: `sa_seo_ranking_hook()` / `sa_seo_city_rank_description()` / `sa_seo_province_rank_description()` + تیتر و آرشیوهای رتبه‌بندی (۴۳ استانی / ۲۵ شهرستانی، ۳۱ استان، ۴۲۹ شهرستان) + `data-nosnippet` روی TOC + `WebSite.alternateName` و حذف دامنهٔ خام + `sa_schema_image()` / `WebPage.primaryImageOfPage` / `og:image:type` + حذف سراسری `sa_noindex=1` از همهٔ زیرنقشه‌های XML (`DEBT-03`).
+- بعدی: پاک‌سازی کش LiteSpeed/Cloudflare، Request Indexing در GSC، پایش CTR، و پیگیری بدهی‌های باز (`DEBT-01`، `DEBT-04`، `DEBT-05`).
+
 ## ۲۰۲۶-۱۲-۲۵ | **دو اکسپورت Enhancements سرچ کنسول هر دو سبز (Breadcrumbs + Subscribed Content)**
 
 - Breadcrumbs: Invalid همیشه صفر، Valid ‏۱←۱۲۷ (۸ اکتبر تا ۲۳ دسامبر) — BreadcrumbList یکدست قالب.

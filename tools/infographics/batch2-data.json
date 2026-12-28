@@ -1,0 +1,902 @@
+{
+  "schema": "sa-infographic-batch/2",
+  "batch": "batch-2",
+  "count": 10,
+  "articles": [
+    {
+      "id": "RNK-002",
+      "layout": "compact_cards",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "city",
+      "data_file": "irangeo/data/out/aging_index_county.json",
+      "badge": "جمعیت و مقیاس · کم‌ترین از 429 شهرستان",
+      "title": "۱۰ شهرستان کم‌جمعیت ایران",
+      "subtitle": "خلوت‌ترین شهرستان‌های کشور بر پایهٔ سرشماری ۱۳۹۵",
+      "source": "منبع: مرکز آمار ایران · سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "palette": {
+        "bg1": "#1b1026",
+        "bg2": "#2a1938",
+        "card": "#231530",
+        "text": "#f8f4fc",
+        "muted": "#cdbfe0",
+        "accent": "#5eead4",
+        "accent2": "#fb7185",
+        "stroke": "#442c5c"
+      },
+      "hero_label": "کم‌جمعیت‌ترین شهرستان",
+      "hero_name": "ابوموسی",
+      "hero_value": "7,402",
+      "hero_unit": "نفر",
+      "hero_note": "رتبه 429 از 429 شهرستان کشور",
+      "items": [
+        {
+          "rank": 429,
+          "name": "ابوموسی",
+          "sub": "هرمزگان",
+          "value": 7402,
+          "display": "7,402"
+        },
+        {
+          "rank": 428,
+          "name": "آرادان",
+          "sub": "سمنان",
+          "value": 13884,
+          "display": "13,884"
+        },
+        {
+          "rank": 427,
+          "name": "سیروان",
+          "sub": "ایلام",
+          "value": 14404,
+          "display": "14,404"
+        },
+        {
+          "rank": 426,
+          "name": "سرخه",
+          "sub": "سمنان",
+          "value": 15523,
+          "display": "15,523"
+        },
+        {
+          "rank": 425,
+          "name": "بدره",
+          "sub": "ایلام",
+          "value": 15614,
+          "display": "15,614"
+        },
+        {
+          "rank": 424,
+          "name": "آشتیان",
+          "sub": "مرکزی",
+          "value": 16357,
+          "display": "16,357"
+        },
+        {
+          "rank": 423,
+          "name": "طالقان",
+          "sub": "البرز",
+          "value": 16815,
+          "display": "16,815"
+        },
+        {
+          "rank": 422,
+          "name": "بهاباد",
+          "sub": "یزد",
+          "value": 17221,
+          "display": "17,221"
+        },
+        {
+          "rank": 421,
+          "name": "آغاجاری",
+          "sub": "خوزستان",
+          "value": 17654,
+          "display": "17,654"
+        },
+        {
+          "rank": 420,
+          "name": "سرعین",
+          "sub": "اردبیل",
+          "value": 18200,
+          "display": "18,200"
+        }
+      ]
+    },
+    {
+      "id": "RNK-003",
+      "layout": "stacked_share",
+      "theme": "light",
+      "font": "Yekan",
+      "icon": "scale",
+      "data_file": "irangeo/data/out/population_province.json",
+      "badge": "جمعیت استان‌ها · مقایسه ۳۱ استان",
+      "title": "پرجمعیت‌ترین و کم‌جمعیت‌ترین استان‌های ایران",
+      "subtitle": "مقایسه ۵ استان اول و ۵ استان آخر (سرشماری ۱۳۹۵)",
+      "source": "منبع: مرکز آمار ایران · سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "left_label": "پرجمعیت‌ترین استان‌ها",
+      "right_label": "کم‌جمعیت‌ترین استان‌ها",
+      "unit": "نفر",
+      "gap_note": "جمعیت تهران 22٫9 برابر ایلام است",
+      "palette": {
+        "bg1": "#faf7f2",
+        "bg2": "#f2ece1",
+        "card": "#ffffff",
+        "text": "#172033",
+        "muted": "#4b5568",
+        "accent": "#1e3a8a",
+        "accent2": "#c2410c",
+        "stroke": "#d8cfbf"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "name": "تهران",
+          "value": 13267637,
+          "display": "13.27M",
+          "extra": "16.6% سهم"
+        },
+        {
+          "rank": 2,
+          "name": "خراسان رضوی",
+          "value": 6434501,
+          "display": "6.43M",
+          "extra": "8.1% سهم"
+        },
+        {
+          "rank": 3,
+          "name": "اصفهان",
+          "value": 5120850,
+          "display": "5.12M",
+          "extra": "6.4% سهم"
+        },
+        {
+          "rank": 4,
+          "name": "فارس",
+          "value": 4851274,
+          "display": "4.85M",
+          "extra": "6.1% سهم"
+        },
+        {
+          "rank": 5,
+          "name": "خوزستان",
+          "value": 4710509,
+          "display": "4.71M",
+          "extra": "5.9% سهم"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 31,
+          "name": "ایلام",
+          "value": 580158,
+          "display": "580K",
+          "extra": "0.7% سهم"
+        },
+        {
+          "rank": 30,
+          "name": "سمنان",
+          "value": 702360,
+          "display": "702K",
+          "extra": "0.9% سهم"
+        },
+        {
+          "rank": 29,
+          "name": "کهگیلویه و بویراحمد",
+          "value": 713052,
+          "display": "713K",
+          "extra": "0.9% سهم"
+        },
+        {
+          "rank": 28,
+          "name": "خراسان جنوبی",
+          "value": 768898,
+          "display": "769K",
+          "extra": "1.0% سهم"
+        },
+        {
+          "rank": 27,
+          "name": "خراسان شمالی",
+          "value": 863092,
+          "display": "863K",
+          "extra": "1.1% سهم"
+        }
+      ]
+    },
+    {
+      "id": "RNK-006",
+      "layout": "area_blocks",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "map",
+      "data_file": "irangeo/data/out/area_km2_province.json",
+      "badge": "وسعت جغرافیایی · ۳۱ استان کشور",
+      "title": "پهن‌آورترین و کوچک‌ترین استان‌های ایران",
+      "subtitle": "مقایسهٔ واقعی مساحت بر حسب کیلومترمربع",
+      "source": "منبع: مرکز آمار ایران · مساحت رسمی ۳۱ استان کشور",
+      "left_label": "پهن‌آورترین‌ها",
+      "right_label": "کوچک‌ترین‌ها",
+      "gap_note": "سیستان و بلوچستان 35٫5 برابر البرز است",
+      "palette": {
+        "bg1": "#0c1f1a",
+        "bg2": "#132d25",
+        "card": "#102721",
+        "text": "#f1fdf6",
+        "muted": "#b4d5c6",
+        "accent": "#a3e635",
+        "accent2": "#fbbf24",
+        "stroke": "#244c3f"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "name": "سیستان و بلوچستان",
+          "value": 181785.0,
+          "display": "181,785"
+        },
+        {
+          "rank": 2,
+          "name": "کرمان",
+          "value": 180726.0,
+          "display": "180,726"
+        },
+        {
+          "rank": 3,
+          "name": "خراسان جنوبی",
+          "value": 151193.0,
+          "display": "151,193"
+        },
+        {
+          "rank": 4,
+          "name": "فارس",
+          "value": 122608.0,
+          "display": "122,608"
+        },
+        {
+          "rank": 5,
+          "name": "خراسان رضوی",
+          "value": 118851.0,
+          "display": "118,851"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 31,
+          "name": "البرز",
+          "value": 5122.0,
+          "display": "5,122"
+        },
+        {
+          "rank": 30,
+          "name": "قم",
+          "value": 11526.0,
+          "display": "11,526"
+        },
+        {
+          "rank": 29,
+          "name": "تهران",
+          "value": 13692.0,
+          "display": "13,692"
+        },
+        {
+          "rank": 28,
+          "name": "گیلان",
+          "value": 14042.0,
+          "display": "14,042"
+        },
+        {
+          "rank": 27,
+          "name": "کهگیلویه و بویراحمد",
+          "value": 15504.0,
+          "display": "15,504"
+        }
+      ]
+    },
+    {
+      "id": "RNK-007",
+      "layout": "diverging_growth",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "trend",
+      "data_file": "irangeo/data/out/population_growth_1390_1395_province.json",
+      "badge": "رشد جمعیت · دوره ۱۳۹۰ تا ۱۳۹۵",
+      "title": "سریع‌ترین و کندترین رشد جمعیت استان‌ها",
+      "subtitle": "مقایسه میانگین رشد سالانه (۵ استان اول و ۵ استان آخر)",
+      "source": "منبع: مرکز آمار ایران · سرشماری‌های ۱۳۹۰ و ۱۳۹۵",
+      "left_label": "بیشترین رشد سالانه",
+      "right_label": "کمترین / رشد منفی",
+      "gap_note": "دو استان خراسان شمالی و همدان رشد منفی ثبت کردند",
+      "palette": {
+        "bg1": "#f4f8fb",
+        "bg2": "#e9f0f6",
+        "card": "#ffffff",
+        "text": "#0f2233",
+        "muted": "#4b5f73",
+        "accent": "#0f766e",
+        "accent2": "#be123c",
+        "stroke": "#cbd7e3"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "name": "یزد",
+          "value": 2.53,
+          "display": "+2.53%"
+        },
+        {
+          "rank": 2,
+          "name": "بوشهر",
+          "value": 2.41,
+          "display": "+2.41%"
+        },
+        {
+          "rank": 3,
+          "name": "هرمزگان",
+          "value": 2.39,
+          "display": "+2.39%"
+        },
+        {
+          "rank": 4,
+          "name": "البرز",
+          "value": 2.37,
+          "display": "+2.37%"
+        },
+        {
+          "rank": 5,
+          "name": "قم",
+          "value": 2.33,
+          "display": "+2.33%"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 31,
+          "name": "همدان",
+          "value": -0.23,
+          "display": "-0.23%"
+        },
+        {
+          "rank": 30,
+          "name": "خراسان شمالی",
+          "value": -0.11,
+          "display": "-0.11%"
+        },
+        {
+          "rank": 29,
+          "name": "لرستان",
+          "value": 0.07,
+          "display": "+0.07%"
+        },
+        {
+          "rank": 28,
+          "name": "کرمانشاه",
+          "value": 0.07,
+          "display": "+0.07%"
+        },
+        {
+          "rank": 27,
+          "name": "مرکزی",
+          "value": 0.22,
+          "display": "+0.22%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-008",
+      "layout": "horizontal_steps",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "users",
+      "data_file": "irangeo/data/out/household_size_1395_province.json",
+      "badge": "ساختار خانواده · ۳۱ استان کشور",
+      "title": "بزرگ‌ترین خانواده‌های ایران کجایند؟",
+      "subtitle": "رتبه‌بندی ۸ استان با بیشترین میانگین بُعد خانوار (۱۳۹۵)",
+      "source": "منبع: مرکز آمار ایران · سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "gap_note": "کمترین بُعد خانوار: گیلان با 2٫97 نفر",
+      "palette": {
+        "bg1": "#1e1612",
+        "bg2": "#2c201a",
+        "card": "#261b16",
+        "text": "#fff6ed",
+        "muted": "#d9c2b2",
+        "accent": "#fdba74",
+        "accent2": "#7dd3fc",
+        "stroke": "#4c362c"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "سیستان و بلوچستان",
+          "value": 3.94,
+          "display": "3.94"
+        },
+        {
+          "rank": 2,
+          "name": "کهگیلویه و بویراحمد",
+          "value": 3.83,
+          "display": "3.83"
+        },
+        {
+          "rank": 3,
+          "name": "خوزستان",
+          "value": 3.68,
+          "display": "3.68"
+        },
+        {
+          "rank": 4,
+          "name": "ایلام",
+          "value": 3.64,
+          "display": "3.64"
+        },
+        {
+          "rank": 5,
+          "name": "بوشهر",
+          "value": 3.61,
+          "display": "3.61"
+        },
+        {
+          "rank": 6,
+          "name": "هرمزگان",
+          "value": 3.6,
+          "display": "3.60"
+        },
+        {
+          "rank": 7,
+          "name": "چهارمحال و بختیاری",
+          "value": 3.5,
+          "display": "3.50"
+        },
+        {
+          "rank": 8,
+          "name": "آذربایجان غربی",
+          "value": 3.49,
+          "display": "3.49"
+        }
+      ]
+    },
+    {
+      "id": "RNK-052",
+      "layout": "rain_columns",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "drop",
+      "data_file": "irangeo/data/out/annual_precip_mm_province.json",
+      "badge": "اقلیم و بارش · میانگین ۲۵ ساله",
+      "title": "پربارش‌ترین و کم‌بارش‌ترین استان‌های ایران",
+      "subtitle": "مقایسه بارش سالانه به میلی‌متر (دوره ۲۰۰۱ تا ۲۰۲۵)",
+      "source": "منبع: NASA POWER (۲۰۰۱–۲۰۲۵) · تفکیک سلولی حدود ۵۰ کیلومتر",
+      "left_label": "پربارش‌ترین استان‌ها",
+      "right_label": "کم‌بارش‌ترین استان‌ها",
+      "gap_note": "بارش گیلان 18٫6 برابر یزد است",
+      "palette": {
+        "bg1": "#071a2b",
+        "bg2": "#0d2942",
+        "card": "#0b2236",
+        "text": "#f0f9ff",
+        "muted": "#b2d3ea",
+        "accent": "#22d3ee",
+        "accent2": "#f59e0b",
+        "stroke": "#1e4568"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "name": "گیلان",
+          "value": 1019.0,
+          "display": "1019.0"
+        },
+        {
+          "rank": 2,
+          "name": "قزوین",
+          "value": 613.6,
+          "display": "613.6"
+        },
+        {
+          "rank": 3,
+          "name": "مازندران",
+          "value": 536.9,
+          "display": "536.9"
+        },
+        {
+          "rank": 4,
+          "name": "البرز",
+          "value": 507.7,
+          "display": "507.7"
+        },
+        {
+          "rank": 5,
+          "name": "کهگیلویه و بویراحمد",
+          "value": 423.7,
+          "display": "423.7"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 31,
+          "name": "یزد",
+          "value": 54.8,
+          "display": "54.8"
+        },
+        {
+          "rank": 30,
+          "name": "سیستان و بلوچستان",
+          "value": 65.7,
+          "display": "65.7"
+        },
+        {
+          "rank": 29,
+          "name": "هرمزگان",
+          "value": 113.2,
+          "display": "113.2"
+        },
+        {
+          "rank": 28,
+          "name": "کرمان",
+          "value": 116.9,
+          "display": "116.9"
+        },
+        {
+          "rank": 27,
+          "name": "خراسان جنوبی",
+          "value": 120.5,
+          "display": "120.5"
+        }
+      ]
+    },
+    {
+      "id": "RNK-053",
+      "layout": "sun_leaderboard",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "sun",
+      "data_file": "irangeo/data/out/annual_solar_kwh_m2_province.json",
+      "badge": "انرژی خورشیدی · میانگین ۲۵ ساله",
+      "title": "آفتابی‌ترین استان‌های ایران",
+      "subtitle": "رتبه‌بندی ۸ استان با بیشترین تابش خورشیدی روزانه (kWh/m²)",
+      "source": "منبع: NASA POWER (۲۰۰۱–۲۰۲۵) · تابش خورشیدی روزانه",
+      "hero_label": "صدرنشین تابش کشور",
+      "hero_name": "سیستان و بلوچستان",
+      "hero_value": "6.00",
+      "hero_unit": "kWh/m²",
+      "hero_note": "کمترین استان: گیلان (3٫86)",
+      "palette": {
+        "bg1": "#fffdf5",
+        "bg2": "#fef4de",
+        "card": "#ffffff",
+        "text": "#231a0d",
+        "muted": "#66543a",
+        "accent": "#c2410c",
+        "accent2": "#3730a3",
+        "stroke": "#e5d5b7"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "سیستان و بلوچستان",
+          "value": 6.0,
+          "display": "6.00"
+        },
+        {
+          "rank": 2,
+          "name": "فارس",
+          "value": 5.93,
+          "display": "5.93"
+        },
+        {
+          "rank": 3,
+          "name": "کرمان",
+          "value": 5.9,
+          "display": "5.90"
+        },
+        {
+          "rank": 4,
+          "name": "یزد",
+          "value": 5.89,
+          "display": "5.89"
+        },
+        {
+          "rank": 5,
+          "name": "هرمزگان",
+          "value": 5.81,
+          "display": "5.81"
+        },
+        {
+          "rank": 6,
+          "name": "خراسان جنوبی",
+          "value": 5.78,
+          "display": "5.78"
+        },
+        {
+          "rank": 7,
+          "name": "اصفهان",
+          "value": 5.78,
+          "display": "5.78"
+        },
+        {
+          "rank": 8,
+          "name": "کهگیلویه و بویراحمد",
+          "value": 5.76,
+          "display": "5.76"
+        }
+      ]
+    },
+    {
+      "id": "RNK-054",
+      "layout": "gauge_duel",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "drop",
+      "data_file": "irangeo/data/out/annual_humidity_pct_province.json",
+      "badge": "رطوبت نسبی · میانگین ۲۵ ساله",
+      "title": "مرطوب‌ترین و خشک‌ترین استان‌های ایران",
+      "subtitle": "مقایسه رطوبت نسبی سالانه (۵ استان اول و ۵ استان آخر)",
+      "source": "منبع: NASA POWER (۲۰۰۱–۲۰۲۵) · رطوبت نسبی ۲ متری",
+      "left_label": "مرطوب‌ترین‌ها",
+      "right_label": "خشک‌ترین‌ها",
+      "gap_note": "اختلاف رطوبت گیلان و سیستان و بلوچستان: 43٫8 درصد",
+      "palette": {
+        "bg1": "#f2faf7",
+        "bg2": "#e5f4ef",
+        "card": "#ffffff",
+        "text": "#0e2922",
+        "muted": "#3f6359",
+        "accent": "#0369a1",
+        "accent2": "#b45309",
+        "stroke": "#c4dfd6"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "name": "گیلان",
+          "value": 73.0,
+          "display": "73.0%"
+        },
+        {
+          "rank": 2,
+          "name": "قزوین",
+          "value": 67.1,
+          "display": "67.1%"
+        },
+        {
+          "rank": 3,
+          "name": "زنجان",
+          "value": 63.0,
+          "display": "63.0%"
+        },
+        {
+          "rank": 4,
+          "name": "اردبیل",
+          "value": 62.7,
+          "display": "62.7%"
+        },
+        {
+          "rank": 5,
+          "name": "بوشهر",
+          "value": 61.8,
+          "display": "61.8%"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 31,
+          "name": "سیستان و بلوچستان",
+          "value": 29.2,
+          "display": "29.2%"
+        },
+        {
+          "rank": 30,
+          "name": "یزد",
+          "value": 30.5,
+          "display": "30.5%"
+        },
+        {
+          "rank": 29,
+          "name": "خوزستان",
+          "value": 31.5,
+          "display": "31.5%"
+        },
+        {
+          "rank": 28,
+          "name": "کرمان",
+          "value": 32.8,
+          "display": "32.8%"
+        },
+        {
+          "rank": 27,
+          "name": "خراسان جنوبی",
+          "value": 36.2,
+          "display": "36.2%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-061",
+      "layout": "mountain_skyline",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "mountain",
+      "data_file": "irangeo/data/out/elevation_m_county.json",
+      "badge": "جغرافیا و ارتفاع · ۴۸۳ شهرستان",
+      "title": "۱۰ شهرستان مرتفع ایران",
+      "subtitle": "بام‌های شهری کشور بر پایه ارتفاع متوسط از سطح دریا (متر)",
+      "source": "منبع: پایگاه داده ارتفاعی ایران‌ژئو · ۴۸۳ شهرستان کشور",
+      "gap_note": "۵ شهرستان از ۱۰ شهرستان مرتفع ایران در استان اصفهان قرار دارند",
+      "palette": {
+        "bg1": "#0d1526",
+        "bg2": "#162440",
+        "card": "#121e35",
+        "text": "#f1f5ff",
+        "muted": "#b8c9ea",
+        "accent": "#93c5fd",
+        "accent2": "#fcd34d",
+        "stroke": "#29406b"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "فریدونشهر",
+          "sub": "اصفهان",
+          "value": 2547,
+          "display": "2,547m"
+        },
+        {
+          "rank": 2,
+          "name": "سمیرم",
+          "sub": "اصفهان",
+          "value": 2431,
+          "display": "2,431m"
+        },
+        {
+          "rank": 3,
+          "name": "بوئین و میاندشت",
+          "sub": "اصفهان",
+          "value": 2411,
+          "display": "2,411m"
+        },
+        {
+          "rank": 4,
+          "name": "کوهرنگ",
+          "sub": "چهارمحال و بختیاری",
+          "value": 2340,
+          "display": "2,340m"
+        },
+        {
+          "rank": 5,
+          "name": "رابر",
+          "sub": "کرمان",
+          "value": 2330,
+          "display": "2,330m"
+        },
+        {
+          "rank": 6,
+          "name": "فریدن",
+          "sub": "اصفهان",
+          "value": 2314,
+          "display": "2,314m"
+        },
+        {
+          "rank": 7,
+          "name": "خرم‌بید",
+          "sub": "فارس",
+          "value": 2306,
+          "display": "2,306m"
+        },
+        {
+          "rank": 8,
+          "name": "بافت",
+          "sub": "کرمان",
+          "value": 2267,
+          "display": "2,267m"
+        },
+        {
+          "rank": 9,
+          "name": "دنا",
+          "sub": "کهگیلویه و بویراحمد",
+          "value": 2265,
+          "display": "2,265m"
+        },
+        {
+          "rank": 10,
+          "name": "خوانسار",
+          "sub": "اصفهان",
+          "value": 2230,
+          "display": "2,230m"
+        }
+      ]
+    },
+    {
+      "id": "RNK-071",
+      "layout": "medal_matrix",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "trophy",
+      "data_file": "irangeo/data/out/world_honors_total_province.json",
+      "badge": "میراث جهانی · یونسکو و UN Tourism",
+      "title": "۱۰ استان پرافتخار جهانی ایران",
+      "subtitle": "مجموع پرونده‌های ثبت جهانی، ذخیره‌گاه‌های زیست‌کره و روستاهای جهانی",
+      "source": "منبع: یونسکو و سازمان جهانی گردشگری (پایگاه داده سرزمین آریان)",
+      "gap_note": "۴ استان در رتبهٔ ۳ مشترک با ۶ افتخار جهانی قرار دارند",
+      "palette": {
+        "bg1": "#240d18",
+        "bg2": "#381526",
+        "card": "#2e111f",
+        "text": "#fff5f9",
+        "muted": "#e5bdd0",
+        "accent": "#facc15",
+        "accent2": "#f472b6",
+        "stroke": "#5c243e"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "اصفهان",
+          "value": 8,
+          "display": "8 عنوان"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "کرمان",
+          "value": 7,
+          "display": "7 عنوان"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "آذربایجان شرقی",
+          "value": 6,
+          "display": "6 عنوان"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "خراسان جنوبی",
+          "value": 6,
+          "display": "6 عنوان"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "فارس",
+          "value": 6,
+          "display": "6 عنوان"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "هرمزگان",
+          "value": 6,
+          "display": "6 عنوان"
+        },
+        {
+          "rank": 7,
+          "tied": true,
+          "name": "خوزستان",
+          "value": 5,
+          "display": "5 عنوان"
+        },
+        {
+          "rank": 7,
+          "tied": true,
+          "name": "سمنان",
+          "value": 5,
+          "display": "5 عنوان"
+        },
+        {
+          "rank": 7,
+          "tied": true,
+          "name": "مازندران",
+          "value": 5,
+          "display": "5 عنوان"
+        },
+        {
+          "rank": 10,
+          "tied": true,
+          "name": "آذربایجان غربی",
+          "value": 4,
+          "display": "4 عنوان"
+        }
+      ]
+    }
+  ]
+}

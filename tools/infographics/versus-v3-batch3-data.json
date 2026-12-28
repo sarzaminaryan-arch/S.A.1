@@ -1,0 +1,294 @@
+{
+  "series": "province-versus-v3-got",
+  "batch": 3,
+  "matchups": [
+    {
+      "id": "VS-07",
+      "badge": "دوئل استانی سرزمین آریان",
+      "source": "منابع: مرکز آمار، نظام پزشکی، سازمان راهداری، نهاد کتابخانه‌ها، یونسکو و ایران‌ژئو",
+      "glowA": "#22c55e",
+      "glowB": "#f97316",
+      "provA": {
+        "slug": "mazandaran",
+        "fa": "مازندران",
+        "en": "MAZANDARAN",
+        "house": "tyrell",
+        "b1": "#1f8a4c",
+        "b2": "#0d4b26",
+        "ink": "#fff8e7",
+        "accent": "#e9d44d",
+        "sigil": "damavand",
+        "textShadow": true
+      },
+      "provB": {
+        "slug": "khuzestan",
+        "fa": "خوزستان",
+        "en": "KHUZESTAN",
+        "house": "martell",
+        "b1": "#f08500",
+        "b2": "#b84300",
+        "ink": "#180a02",
+        "accent": "#9b1c1c",
+        "sigil": "ziggurat",
+        "textShadow": false
+      },
+      "metrics": [
+        {
+          "key": "heritage",
+          "icon": "star",
+          "label": "میراث و آثار جهانی",
+          "a": 5,
+          "aStr": "5",
+          "b": 5,
+          "bStr": "5"
+        },
+        {
+          "key": "roads",
+          "icon": "road",
+          "label": "آزادراه و بزرگراه (کیلومتر)",
+          "a": 856,
+          "aStr": "856",
+          "b": 1476,
+          "bStr": "1,476"
+        },
+        {
+          "key": "education",
+          "icon": "grad",
+          "label": "نرخ سواد (درصد)",
+          "a": 99.2,
+          "aStr": "99.2",
+          "b": 94.2,
+          "bStr": "94.2"
+        },
+        {
+          "key": "health",
+          "icon": "heart",
+          "label": "پزشک (در ۱۰ هزار نفر)",
+          "a": 24.1,
+          "aStr": "24.1",
+          "b": 13.0,
+          "bStr": "13.0"
+        },
+        {
+          "key": "library",
+          "icon": "book",
+          "label": "کتابخانه عمومی (ثابت)",
+          "a": 94,
+          "aStr": "94",
+          "b": 215,
+          "bStr": "215"
+        },
+        {
+          "key": "sports",
+          "icon": "trophy",
+          "label": "تنوع رشته‌های ورزشی",
+          "a": 32,
+          "aStr": "32",
+          "b": 42,
+          "bStr": "42"
+        },
+        {
+          "key": "hdi",
+          "icon": "chart",
+          "label": "شاخص توسعه انسانی",
+          "a": 0.823,
+          "aStr": "0.823",
+          "b": 0.802,
+          "bStr": "0.802"
+        }
+      ]
+    },
+    {
+      "id": "VS-08",
+      "badge": "دوئل استانی سرزمین آریان",
+      "source": "منابع: مرکز آمار، نظام پزشکی، سازمان راهداری، نهاد کتابخانه‌ها، یونسکو و ایران‌ژئو",
+      "glowA": "#eab308",
+      "glowB": "#3b82f6",
+      "provA": {
+        "slug": "bushehr",
+        "fa": "بوشهر",
+        "en": "BUSHEHR",
+        "house": "baratheon",
+        "b1": "#f4c400",
+        "b2": "#b58300",
+        "ink": "#0c0a05",
+        "accent": "#111827",
+        "sigil": "dhow",
+        "textShadow": false
+      },
+      "provB": {
+        "slug": "hormozgan",
+        "fa": "هرمزگان",
+        "en": "HORMOZGAN",
+        "house": "arryn",
+        "b1": "#1668c7",
+        "b2": "#0a3470",
+        "ink": "#f8fafc",
+        "accent": "#ffffff",
+        "sigil": "hormoz",
+        "textShadow": true
+      },
+      "metrics": [
+        {
+          "key": "heritage",
+          "icon": "star",
+          "label": "میراث و آثار جهانی",
+          "a": 1,
+          "aStr": "1",
+          "b": 6,
+          "bStr": "6"
+        },
+        {
+          "key": "roads",
+          "icon": "road",
+          "label": "آزادراه و بزرگراه (کیلومتر)",
+          "a": 695,
+          "aStr": "695",
+          "b": 879,
+          "bStr": "879"
+        },
+        {
+          "key": "education",
+          "icon": "grad",
+          "label": "نرخ سواد (درصد)",
+          "a": 97.2,
+          "aStr": "97.2",
+          "b": 94.4,
+          "bStr": "94.4"
+        },
+        {
+          "key": "health",
+          "icon": "heart",
+          "label": "پزشک (در ۱۰ هزار نفر)",
+          "a": 12.1,
+          "aStr": "12.1",
+          "b": 10.1,
+          "bStr": "10.1"
+        },
+        {
+          "key": "library",
+          "icon": "book",
+          "label": "کتابخانه عمومی (ثابت)",
+          "a": 80,
+          "aStr": "80",
+          "b": 92,
+          "bStr": "92"
+        },
+        {
+          "key": "sports",
+          "icon": "trophy",
+          "label": "تنوع رشته‌های ورزشی",
+          "a": 14,
+          "aStr": "14",
+          "b": 19,
+          "bStr": "19"
+        },
+        {
+          "key": "hdi",
+          "icon": "chart",
+          "label": "شاخص توسعه انسانی",
+          "a": 0.812,
+          "aStr": "0.812",
+          "b": 0.769,
+          "bStr": "0.769"
+        }
+      ]
+    },
+    {
+      "id": "VS-09",
+      "badge": "دوئل استانی سرزمین آریان",
+      "source": "منابع: مرکز آمار، نظام پزشکی، سازمان راهداری، نهاد کتابخانه‌ها، یونسکو و ایران‌ژئو",
+      "glowA": "#ef4444",
+      "glowB": "#e2e8f0",
+      "provA": {
+        "slug": "hamadan",
+        "fa": "همدان",
+        "en": "HAMADAN",
+        "house": "lannister",
+        "b1": "#b3191f",
+        "b2": "#5d090e",
+        "ink": "#fff8e1",
+        "accent": "#f6c945",
+        "sigil": "avicenna",
+        "textShadow": true
+      },
+      "provB": {
+        "slug": "ardabil",
+        "fa": "اردبیل",
+        "en": "ARDABIL",
+        "house": "stark",
+        "b1": "#f8fafc",
+        "b2": "#cbd5e1",
+        "ink": "#0f172a",
+        "accent": "#1e293b",
+        "sigil": "sabalan",
+        "textShadow": false
+      },
+      "metrics": [
+        {
+          "key": "heritage",
+          "icon": "star",
+          "label": "میراث و آثار جهانی",
+          "a": 2,
+          "aStr": "2",
+          "b": 2,
+          "bStr": "2"
+        },
+        {
+          "key": "roads",
+          "icon": "road",
+          "label": "آزادراه و بزرگراه (کیلومتر)",
+          "a": 747,
+          "aStr": "747",
+          "b": 336,
+          "bStr": "336"
+        },
+        {
+          "key": "education",
+          "icon": "grad",
+          "label": "نرخ سواد (درصد)",
+          "a": 96.0,
+          "aStr": "96.0",
+          "b": 95.1,
+          "bStr": "95.1"
+        },
+        {
+          "key": "health",
+          "icon": "heart",
+          "label": "پزشک (در ۱۰ هزار نفر)",
+          "a": 13.4,
+          "aStr": "13.4",
+          "b": 17.7,
+          "bStr": "17.7"
+        },
+        {
+          "key": "library",
+          "icon": "book",
+          "label": "کتابخانه عمومی (ثابت)",
+          "a": 123,
+          "aStr": "123",
+          "b": 79,
+          "bStr": "79"
+        },
+        {
+          "key": "sports",
+          "icon": "trophy",
+          "label": "تنوع رشته‌های ورزشی",
+          "a": 15,
+          "aStr": "15",
+          "b": 20,
+          "bStr": "20"
+        },
+        {
+          "key": "hdi",
+          "icon": "chart",
+          "label": "شاخص توسعه انسانی",
+          "a": 0.774,
+          "aStr": "0.774",
+          "b": 0.763,
+          "bStr": "0.763"
+        }
+      ]
+    }
+  ]
+}

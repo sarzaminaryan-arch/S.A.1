@@ -116,6 +116,18 @@ sa_tb_assert( isset( $sources['/city/savojbolagh/'] ) && '/city/savojablogh/' ==
 foreach ( array( '/city/isfahan/' => '/city/isfahan-city/', '/city/borazjan/' => '/city/dashtestan/', '/attraction/tabas-attractions/' => '/city/tabas/' ) as $from => $to ) {
 	sa_tb_assert( isset( $sources[ $from ] ) && $to === $sources[ $from ], "redirect map: owner-approved merge {$from} -> {$to} kept" );
 }
+// DEBT-01 (v2.55.10): all 5 remaining internal 404 county links redirect & rewrite to published canonical slugs.
+$debt01_map = array(
+	'/city/hamadan/'       => '/city/hamedan/',
+	'/city/abarkuh-city/'  => '/city/abarkuh/',
+	'/city/ashkezar-city/' => '/city/ashkezar/',
+	'/city/mehriz-city/'   => '/city/mehriz/',
+	'/city/yazd-city/'     => '/city/yazd/',
+);
+foreach ( $debt01_map as $from => $to ) {
+	sa_tb_assert( isset( $sources[ $from ] ) && $to === $sources[ $from ], "redirect map: DEBT-01 {$from} -> {$to}" );
+	sa_tb_assert( ! isset( $sources[ $to ] ), "redirect map: DEBT-01 target {$to} is never a redirect source" );
+}
 
 /* ---- 3–4: target existence + link rewrite -------------------------------- */
 

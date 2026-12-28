@@ -1,0 +1,1378 @@
+{
+  "schema": "sa-infographic-batch/3",
+  "batch": "batch-3",
+  "count": 15,
+  "articles": [
+    {
+      "id": "RNK-012",
+      "layout": "hero_bars",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "users",
+      "data_file": "irangeo/data/out/aging_index_county.json",
+      "badge": "سالمندی · ۴۲۹ شهرستان کشور",
+      "title": "۱۰ شهرستان پیر ایران",
+      "subtitle": "بالاترین شاخص سالمندی (نسبت ۶۵ سال به بالا به زیر ۱۵ سال)",
+      "source": "منبع: مرکز آمار ایران · سرشماری ۱۳۹۵",
+      "hero_label": "سالمندترین شهرستان",
+      "hero_name": "طالقان",
+      "hero_value": "142.4",
+      "hero_unit": "سالمند به ازای ۱۰۰ کودک",
+      "palette": {
+        "bg1": "#161224",
+        "bg2": "#251c3d",
+        "card": "#1d1730",
+        "text": "#f7f5fc",
+        "muted": "#c9c1df",
+        "accent": "#f59e0b",
+        "accent2": "#a78bfa",
+        "stroke": "#3c305d"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "طالقان",
+          "sub": "البرز",
+          "value": 142.4,
+          "display": "142.4"
+        },
+        {
+          "rank": 2,
+          "name": "تفرش",
+          "sub": "مرکزی",
+          "value": 85.0,
+          "display": "85.0"
+        },
+        {
+          "rank": 3,
+          "name": "املش",
+          "sub": "گیلان",
+          "value": 76.3,
+          "display": "76.3"
+        },
+        {
+          "rank": 4,
+          "name": "لاهیجان",
+          "sub": "گیلان",
+          "value": 74.7,
+          "display": "74.7"
+        },
+        {
+          "rank": 5,
+          "name": "رودسر",
+          "sub": "گیلان",
+          "value": 72.3,
+          "display": "72.3"
+        },
+        {
+          "rank": 6,
+          "name": "خوانسار",
+          "sub": "اصفهان",
+          "value": 70.2,
+          "display": "70.2"
+        },
+        {
+          "rank": 7,
+          "name": "آرادان",
+          "sub": "سمنان",
+          "value": 69.5,
+          "display": "69.5"
+        },
+        {
+          "rank": 8,
+          "name": "آستانه اشرفیه",
+          "sub": "گیلان",
+          "value": 69.1,
+          "display": "69.1"
+        },
+        {
+          "rank": 9,
+          "name": "سیاهکل",
+          "sub": "گیلان",
+          "value": 67.3,
+          "display": "67.3"
+        },
+        {
+          "rank": 10,
+          "name": "آشتیان",
+          "sub": "مرکزی",
+          "value": 67.1,
+          "display": "67.1"
+        }
+      ]
+    },
+    {
+      "id": "RNK-013",
+      "layout": "split_versus",
+      "theme": "light",
+      "font": "Yekan",
+      "icon": "scale",
+      "data_file": "irangeo/data/out/aging_index_province.json",
+      "badge": "سالمندی استان‌ها · ۳۱ استان",
+      "title": "سالمندترین و جوان‌ترین استان‌های ایران",
+      "subtitle": "شاخص سالمندی (تعداد ۶۵+ سال به ازای هر ۱۰۰ نفر زیر ۱۵ سال)",
+      "source": "منبع: مرکز آمار ایران · سرشماری ۱۳۹۵",
+      "left_label": "سالمندترین استان‌ها",
+      "right_label": "جوان‌ترین استان‌ها",
+      "gap_note": "گیلان 6٫0 برابر سیستان و بلوچستان سالمندتر است",
+      "palette": {
+        "bg1": "#faf8f5",
+        "bg2": "#f0ebe3",
+        "card": "#ffffff",
+        "text": "#1f1b16",
+        "muted": "#5c5349",
+        "accent": "#9f1239",
+        "accent2": "#047857",
+        "stroke": "#d9d0c4"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "name": "گیلان",
+          "value": 49.9,
+          "display": "49.9"
+        },
+        {
+          "rank": 2,
+          "name": "مازندران",
+          "value": 38.7,
+          "display": "38.7"
+        },
+        {
+          "rank": 3,
+          "name": "مرکزی",
+          "value": 34.7,
+          "display": "34.7"
+        },
+        {
+          "rank": 4,
+          "name": "تهران",
+          "value": 33.6,
+          "display": "33.6"
+        },
+        {
+          "rank": 5,
+          "name": "اصفهان",
+          "value": 32.7,
+          "display": "32.7"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 31,
+          "name": "سیستان و بلوچستان",
+          "value": 8.4,
+          "display": "8.4"
+        },
+        {
+          "rank": 30,
+          "name": "هرمزگان",
+          "value": 13.2,
+          "display": "13.2"
+        },
+        {
+          "rank": 29,
+          "name": "بوشهر",
+          "value": 16.1,
+          "display": "16.1"
+        },
+        {
+          "rank": 28,
+          "name": "خوزستان",
+          "value": 16.2,
+          "display": "16.2"
+        },
+        {
+          "rank": 27,
+          "name": "کهگیلویه و بویراحمد",
+          "value": 16.8,
+          "display": "16.8"
+        }
+      ]
+    },
+    {
+      "id": "RNK-014",
+      "layout": "pill_grid",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "trend",
+      "data_file": "irangeo/data/out/working_age_share_county.json",
+      "badge": "جمعیت در سن کار · ۴۲۹ شهرستان",
+      "title": "۱۰ شهرستان با بیشترین جمعیت فعال",
+      "subtitle": "بالاترین سهم جمعیت ۱۵ تا ۶۴ سال (موتور نیروی کار کشور)",
+      "source": "منبع: مرکز آمار ایران · سرشماری ۱۳۹۵ (ابوموسی: ۷٬۴۰۲ نفر)",
+      "gap_note": "جزیره ابوموسی و قطب انرژی عسلویه در صدر سهم سن کار هستند",
+      "palette": {
+        "bg1": "#0b1a1c",
+        "bg2": "#122c30",
+        "card": "#0f2428",
+        "text": "#effcfa",
+        "muted": "#b2d9d5",
+        "accent": "#2dd4bf",
+        "accent2": "#facc15",
+        "stroke": "#224a50"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "ابوموسی",
+          "sub": "هرمزگان",
+          "value": 85.7,
+          "display": "85.7%"
+        },
+        {
+          "rank": 2,
+          "name": "عسلویه",
+          "sub": "بوشهر",
+          "value": 77.4,
+          "display": "77.4%"
+        },
+        {
+          "rank": 3,
+          "name": "رشت",
+          "sub": "گیلان",
+          "value": 75.3,
+          "display": "75.3%"
+        },
+        {
+          "rank": 4,
+          "name": "سمنان",
+          "sub": "سمنان",
+          "value": 75.1,
+          "display": "75.1%"
+        },
+        {
+          "rank": 5,
+          "name": "کنگان",
+          "sub": "بوشهر",
+          "value": 74.8,
+          "display": "74.8%"
+        },
+        {
+          "rank": 6,
+          "name": "تهران",
+          "sub": "تهران",
+          "value": 74.1,
+          "display": "74.1%"
+        },
+        {
+          "rank": 7,
+          "name": "انزلی",
+          "sub": "گیلان",
+          "value": 74.0,
+          "display": "74.0%"
+        },
+        {
+          "rank": 8,
+          "name": "چالوس",
+          "sub": "مازندران",
+          "value": 74.0,
+          "display": "74.0%"
+        },
+        {
+          "rank": 9,
+          "name": "تنکابن",
+          "sub": "مازندران",
+          "value": 74.0,
+          "display": "74.0%"
+        },
+        {
+          "rank": 10,
+          "name": "ساری",
+          "sub": "مازندران",
+          "value": 73.7,
+          "display": "73.7%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-038",
+      "layout": "hero_bars",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "briefcase",
+      "data_file": "irangeo/data/out/graduate_unemployment_rate_county.json",
+      "badge": "بازار کار دانشگاهی · ۴۲۹ شهرستان",
+      "title": "بالاترین بیکاری فارغ‌التحصیلان ایران",
+      "subtitle": "۱۰ شهرستان با بیشترین نرخ بیکاری تحصیل‌کرده‌های دانشگاهی",
+      "source": "منبع: مرکز آمار ایران · لایه داده رتبه‌بندی سرزمین آریان",
+      "hero_label": "بیشترین نرخ بیکاری",
+      "hero_name": "اسلام‌آباد غرب",
+      "hero_value": "51.0%",
+      "hero_unit": "از فارغ‌التحصیلان فعال",
+      "palette": {
+        "bg1": "#fff7f7",
+        "bg2": "#fdeaea",
+        "card": "#ffffff",
+        "text": "#2c1111",
+        "muted": "#6f4444",
+        "accent": "#b91c1c",
+        "accent2": "#334155",
+        "stroke": "#e6c7c7"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "اسلام‌آباد غرب",
+          "sub": "کرمانشاه",
+          "value": 51.0,
+          "display": "51.0%"
+        },
+        {
+          "rank": 2,
+          "name": "گیلانغرب",
+          "sub": "کرمانشاه",
+          "value": 42.0,
+          "display": "42.0%"
+        },
+        {
+          "rank": 3,
+          "name": "شفت",
+          "sub": "گیلان",
+          "value": 41.0,
+          "display": "41.0%"
+        },
+        {
+          "rank": 4,
+          "name": "روانسر",
+          "sub": "کرمانشاه",
+          "value": 40.4,
+          "display": "40.4%"
+        },
+        {
+          "rank": 5,
+          "name": "سیروان",
+          "sub": "ایلام",
+          "value": 40.1,
+          "display": "40.1%"
+        },
+        {
+          "rank": 6,
+          "name": "هرسین",
+          "sub": "کرمانشاه",
+          "value": 37.7,
+          "display": "37.7%"
+        },
+        {
+          "rank": 7,
+          "name": "جوانرود",
+          "sub": "کرمانشاه",
+          "value": 37.3,
+          "display": "37.3%"
+        },
+        {
+          "rank": 8,
+          "name": "پاوه",
+          "sub": "کرمانشاه",
+          "value": 36.7,
+          "display": "36.7%"
+        },
+        {
+          "rank": 9,
+          "name": "ملکان",
+          "sub": "آذربایجان شرقی",
+          "value": 36.5,
+          "display": "36.5%"
+        },
+        {
+          "rank": 10,
+          "name": "کوهرنگ",
+          "sub": "چهارمحال و بختیاری",
+          "value": 36.4,
+          "display": "36.4%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-039",
+      "layout": "stepped_bars",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "briefcase",
+      "data_file": "irangeo/data/out/graduate_unemployment_rate_county.json",
+      "badge": "فرصت شغلی دانشگاهی · ۴۲۹ شهرستان",
+      "title": "بهترین شهرها برای اشتغال فارغ‌التحصیلان",
+      "subtitle": "۱۰ شهرستان با کمترین نرخ بیکاری تحصیل‌کرده‌های دانشگاهی",
+      "source": "منبع: مرکز آمار ایران · لایه داده رتبه‌بندی سرزمین آریان",
+      "gap_note": "شهرستان‌های بندری و انرژی‌محور پایین‌ترین بیکاری را دارند",
+      "palette": {
+        "bg1": "#081a14",
+        "bg2": "#0e2d22",
+        "card": "#0b241c",
+        "text": "#f0fdf7",
+        "muted": "#add8c6",
+        "accent": "#34d399",
+        "accent2": "#38bdf8",
+        "stroke": "#1f4d3d"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "ابوموسی",
+          "sub": "هرمزگان",
+          "value": 1.1,
+          "display": "1.1%"
+        },
+        {
+          "rank": 2,
+          "name": "عسلویه",
+          "sub": "بوشهر",
+          "value": 2.6,
+          "display": "2.6%"
+        },
+        {
+          "rank": 3,
+          "name": "خوسف",
+          "sub": "خراسان جنوبی",
+          "value": 5.4,
+          "display": "5.4%"
+        },
+        {
+          "rank": 4,
+          "name": "کنگان",
+          "sub": "بوشهر",
+          "value": 7.2,
+          "display": "7.2%"
+        },
+        {
+          "rank": 5,
+          "name": "گراش",
+          "sub": "فارس",
+          "value": 7.5,
+          "display": "7.5%"
+        },
+        {
+          "rank": 6,
+          "name": "کنارک",
+          "sub": "سیستان و بلوچستان",
+          "value": 8.0,
+          "display": "8.0%"
+        },
+        {
+          "rank": 7,
+          "name": "لنگه",
+          "sub": "هرمزگان",
+          "value": 8.1,
+          "display": "8.1%"
+        },
+        {
+          "rank": 8,
+          "name": "آران و بیدگل",
+          "sub": "اصفهان",
+          "value": 8.4,
+          "display": "8.4%"
+        },
+        {
+          "rank": 9,
+          "name": "اشکذر",
+          "sub": "یزد",
+          "value": 8.4,
+          "display": "8.4%"
+        },
+        {
+          "rank": 10,
+          "name": "دلگان",
+          "sub": "سیستان و بلوچستان",
+          "value": 9.5,
+          "display": "9.5%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-045",
+      "layout": "podium_list",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "trophy",
+      "data_file": "irangeo/data/out/female_literacy_rate_county.json",
+      "badge": "آموزش و سواد · ۴۲۹ شهرستان کشور",
+      "title": "۱۰ شهرستان با باسوادترین زنان ایران",
+      "subtitle": "رتبه‌بندی بر پایه بالاترین نرخ باسوادی زنان (سرشماری ۱۳۹۵)",
+      "source": "منبع: مرکز آمار ایران · سرشماری عمومی نفوس و مسکن ۱۳۹۵",
+      "gap_note": "۴ شهرستان استان تهران در جمع ۱۰ شهرستان برتر کشور قرار دارند",
+      "palette": {
+        "bg1": "#f9f7ff",
+        "bg2": "#efeaff",
+        "card": "#ffffff",
+        "text": "#1f1438",
+        "muted": "#5a4d78",
+        "accent": "#6d28d9",
+        "accent2": "#0f766e",
+        "stroke": "#d8cef0"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "ابوموسی",
+          "sub": "هرمزگان",
+          "value": 98.3,
+          "display": "98.3%"
+        },
+        {
+          "rank": 2,
+          "name": "تهران",
+          "sub": "تهران",
+          "value": 92.8,
+          "display": "92.8%"
+        },
+        {
+          "rank": 3,
+          "name": "پردیس",
+          "sub": "تهران",
+          "value": 92.3,
+          "display": "92.3%"
+        },
+        {
+          "rank": 4,
+          "name": "سمنان",
+          "sub": "سمنان",
+          "value": 91.7,
+          "display": "91.7%"
+        },
+        {
+          "rank": 5,
+          "name": "شمیرانات",
+          "sub": "تهران",
+          "value": 91.5,
+          "display": "91.5%"
+        },
+        {
+          "rank": 6,
+          "name": "بوشهر",
+          "sub": "بوشهر",
+          "value": 91.2,
+          "display": "91.2%"
+        },
+        {
+          "rank": 7,
+          "name": "شیراز",
+          "sub": "فارس",
+          "value": 90.6,
+          "display": "90.6%"
+        },
+        {
+          "rank": 8,
+          "name": "کرج",
+          "sub": "البرز",
+          "value": 90.4,
+          "display": "90.4%"
+        },
+        {
+          "rank": 9,
+          "name": "فردیس",
+          "sub": "البرز",
+          "value": 90.4,
+          "display": "90.4%"
+        },
+        {
+          "rank": 10,
+          "name": "شاهین‌شهر",
+          "sub": "اصفهان",
+          "value": 90.3,
+          "display": "90.3%"
+        }
+      ]
+    },
+    {
+      "id": "RNK-055",
+      "layout": "stepped_bars",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "snow",
+      "data_file": "irangeo/data/out/coldest_month_temp_c_province.json",
+      "badge": "سرمای زمستانی · میانگین ۲۵ ساله",
+      "title": "سردترین زمستان‌های ایران مال کدام استان‌هاست؟",
+      "subtitle": "میانگین دمای سردترین ماه سال به سانتی‌گراد (دوره ۲۰۰۱ تا ۲۰۲۵)",
+      "source": "منبع: NASA POWER (۲۰۰۱–۲۰۲۵) · تفکیک سلولی حدود ۵۰ کیلومتر",
+      "gap_note": "البرز با میانگین 6٫2 درجه زیر صفر سردترین ماه زمستان را دارد",
+      "palette": {
+        "bg1": "#091322",
+        "bg2": "#10213b",
+        "card": "#0d1a2e",
+        "text": "#f0f6ff",
+        "muted": "#b4c9e6",
+        "accent": "#7dd3fc",
+        "accent2": "#c4b5fd",
+        "stroke": "#243b5e"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "البرز",
+          "value": -6.2,
+          "display": "-6.2°C"
+        },
+        {
+          "rank": 2,
+          "name": "آذربایجان شرقی",
+          "value": -3.6,
+          "display": "-3.6°C"
+        },
+        {
+          "rank": 3,
+          "name": "آذربایجان غربی",
+          "value": -2.8,
+          "display": "-2.8°C"
+        },
+        {
+          "rank": 4,
+          "name": "زنجان",
+          "value": -2.6,
+          "display": "-2.6°C"
+        },
+        {
+          "rank": 5,
+          "name": "اردبیل",
+          "value": -2.5,
+          "display": "-2.5°C"
+        },
+        {
+          "rank": 6,
+          "name": "کردستان",
+          "value": -2.3,
+          "display": "-2.3°C"
+        },
+        {
+          "rank": 7,
+          "name": "قزوین",
+          "value": -2.3,
+          "display": "-2.3°C"
+        },
+        {
+          "rank": 8,
+          "name": "چهارمحال و بختیاری",
+          "value": -1.8,
+          "display": "-1.8°C"
+        }
+      ]
+    },
+    {
+      "id": "RNK-056",
+      "layout": "hero_bars",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "flame",
+      "data_file": "irangeo/data/out/warmest_month_temp_c_province.json",
+      "badge": "گرمای تابستانی · میانگین ۲۵ ساله",
+      "title": "داغ‌ترین تابستان‌های ایران",
+      "subtitle": "۸ استان با بالاترین میانگین دمای گرم‌ترین ماه (۲۰۰۱ تا ۲۰۲۵)",
+      "source": "منبع: NASA POWER (۲۰۰۱–۲۰۲۵) · تفکیک سلولی حدود ۵۰ کیلومتر",
+      "hero_label": "داغ‌ترین تابستان",
+      "hero_name": "خوزستان",
+      "hero_value": "39.6°C",
+      "hero_unit": "میانگین گرم‌ترین ماه",
+      "palette": {
+        "bg1": "#22100b",
+        "bg2": "#361910",
+        "card": "#2b140e",
+        "text": "#fff6f2",
+        "muted": "#e5c1b4",
+        "accent": "#fb923c",
+        "accent2": "#fde047",
+        "stroke": "#5c2f22"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "خوزستان",
+          "value": 39.6,
+          "display": "39.6°C"
+        },
+        {
+          "rank": 2,
+          "name": "هرمزگان",
+          "value": 34.5,
+          "display": "34.5°C"
+        },
+        {
+          "rank": 3,
+          "name": "بوشهر",
+          "value": 34.2,
+          "display": "34.2°C"
+        },
+        {
+          "rank": 4,
+          "name": "ایلام",
+          "value": 32.4,
+          "display": "32.4°C"
+        },
+        {
+          "rank": 5,
+          "name": "تهران",
+          "value": 30.5,
+          "display": "30.5°C"
+        },
+        {
+          "rank": 6,
+          "name": "لرستان",
+          "value": 30.4,
+          "display": "30.4°C"
+        },
+        {
+          "rank": 7,
+          "name": "قم",
+          "value": 29.8,
+          "display": "29.8°C"
+        },
+        {
+          "rank": 8,
+          "name": "گلستان",
+          "value": 29.3,
+          "display": "29.3°C"
+        }
+      ]
+    },
+    {
+      "id": "RNK-057",
+      "layout": "split_versus",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "scale",
+      "data_file": "irangeo/data/out/warmest_month_temp_c_province.json",
+      "badge": "تنوع فصلی · میانگین ۲۵ ساله",
+      "title": "چهارفصل‌ترین و پایدارترین استان‌های ایران",
+      "subtitle": "اختلاف دمای گرم‌ترین و سردترین ماه سال به درجه سانتی‌گراد",
+      "source": "منبع: NASA POWER (۲۰۰۱–۲۰۲۵) · محاسبه دقیق از تفاضل دو ماه اوج",
+      "left_label": "بیشترین اختلاف دما",
+      "right_label": "کمترین اختلاف دما",
+      "gap_note": "بیشترین دامنه: لرستان (27٫8°) در برابر هرمزگان (15٫1°)",
+      "palette": {
+        "bg1": "#101820",
+        "bg2": "#192633",
+        "card": "#141f2a",
+        "text": "#f3f7fa",
+        "muted": "#b8c9d9",
+        "accent": "#f43f5e",
+        "accent2": "#38bdf8",
+        "stroke": "#2c4154"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "name": "لرستان",
+          "value": 27.8,
+          "display": "27.8°C"
+        },
+        {
+          "rank": 2,
+          "name": "خوزستان",
+          "value": 27.4,
+          "display": "27.4°C"
+        },
+        {
+          "rank": 3,
+          "name": "کرمانشاه",
+          "value": 27.2,
+          "display": "27.2°C"
+        },
+        {
+          "rank": 4,
+          "name": "تهران",
+          "value": 27.2,
+          "display": "27.2°C"
+        },
+        {
+          "rank": 5,
+          "name": "همدان",
+          "value": 27.1,
+          "display": "27.1°C"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 31,
+          "name": "هرمزگان",
+          "value": 15.1,
+          "display": "15.1°C"
+        },
+        {
+          "rank": 30,
+          "name": "بوشهر",
+          "value": 17.0,
+          "display": "17.0°C"
+        },
+        {
+          "rank": 29,
+          "name": "گیلان",
+          "value": 18.2,
+          "display": "18.2°C"
+        },
+        {
+          "rank": 28,
+          "name": "مازندران",
+          "value": 20.7,
+          "display": "20.7°C"
+        },
+        {
+          "rank": 27,
+          "name": "سیستان و بلوچستان",
+          "value": 21.6,
+          "display": "21.6°C"
+        }
+      ]
+    },
+    {
+      "id": "RNK-062",
+      "layout": "vertical_cols",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "drop",
+      "data_file": "irangeo/data/out/elevation_m_county.json",
+      "badge": "پست‌ترین نقاط شهری · ۴۸۳ شهرستان",
+      "title": "۱۰ شهرستان کم‌ارتفاع ایران",
+      "subtitle": "شهرستان‌های زیر سطح دریای آزاد در حاشیه خزر (متر)",
+      "source": "منبع: پایگاه داده ارتفاعی ایران‌ژئو · ۴۸۳ شهرستان کشور",
+      "gap_note": "گمیشان و ترکمن در استان گلستان با ۲۳ متر زیر سطح دریا مشترکاً پست‌ترین شهرستان‌ها هستند",
+      "palette": {
+        "bg1": "#081c24",
+        "bg2": "#0d2e3b",
+        "card": "#0a242e",
+        "text": "#eefbff",
+        "muted": "#add6e3",
+        "accent": "#38bdf8",
+        "accent2": "#2dd4bf",
+        "stroke": "#1b495c"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "ترکمن",
+          "sub": "گلستان",
+          "value": -23,
+          "display": "-23m"
+        },
+        {
+          "rank": 1,
+          "tied": true,
+          "name": "گمیشان",
+          "sub": "گلستان",
+          "value": -23,
+          "display": "-23m"
+        },
+        {
+          "rank": 3,
+          "tied": false,
+          "name": "آستارا",
+          "sub": "گیلان",
+          "value": -22,
+          "display": "-22m"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "بابلسر",
+          "sub": "مازندران",
+          "value": -21,
+          "display": "-21m"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "رودسر",
+          "sub": "گیلان",
+          "value": -21,
+          "display": "-21m"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "عباس‌آباد",
+          "sub": "مازندران",
+          "value": -21,
+          "display": "-21m"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "محمودآباد",
+          "sub": "مازندران",
+          "value": -21,
+          "display": "-21m"
+        },
+        {
+          "rank": 4,
+          "tied": true,
+          "name": "نور",
+          "sub": "مازندران",
+          "value": -21,
+          "display": "-21m"
+        },
+        {
+          "rank": 9,
+          "tied": true,
+          "name": "فریدونکنار",
+          "sub": "مازندران",
+          "value": -19,
+          "display": "-19m"
+        },
+        {
+          "rank": 9,
+          "tied": true,
+          "name": "گز",
+          "sub": "گلستان",
+          "value": -19,
+          "display": "-19m"
+        }
+      ]
+    },
+    {
+      "id": "RNK-063",
+      "layout": "pill_grid",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "map",
+      "data_file": "irangeo/data/out/distance_to_tehran_km_county.json",
+      "badge": "فاصله هوایی از پایتخت · ۴۲۹ شهرستان",
+      "title": "دورافتاده‌ترین شهرستان‌های ایران از تهران",
+      "subtitle": "۱۰ رکورددار فاصلهٔ مستقیم هوایی تا پایتخت (کیلومتر)",
+      "source": "منبع: محاسبهٔ ژئودزیک پایگاه داده ایران‌ژئو (۴۲۹ شهرستان)",
+      "gap_note": "چابهار و کنارک با بیش از ۱٬۴۳۰ کیلومتر دورترین نقاط به تهران هستند",
+      "palette": {
+        "bg1": "#f6f8fb",
+        "bg2": "#eaf0f7",
+        "card": "#ffffff",
+        "text": "#111f33",
+        "muted": "#4b5e78",
+        "accent": "#1d4ed8",
+        "accent2": "#b45309",
+        "stroke": "#cbd6e6"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "name": "چابهار",
+          "sub": "سیستان و بلوچستان",
+          "value": 1455,
+          "display": "1,455 کیلومتر"
+        },
+        {
+          "rank": 2,
+          "name": "کنارک",
+          "sub": "سیستان و بلوچستان",
+          "value": 1435,
+          "display": "1,435 کیلومتر"
+        },
+        {
+          "rank": 3,
+          "name": "سراوان",
+          "sub": "سیستان و بلوچستان",
+          "value": 1388,
+          "display": "1,388 کیلومتر"
+        },
+        {
+          "rank": 4,
+          "name": "قصرقند",
+          "sub": "سیستان و بلوچستان",
+          "value": 1377,
+          "display": "1,377 کیلومتر"
+        },
+        {
+          "rank": 5,
+          "name": "سرباز",
+          "sub": "سیستان و بلوچستان",
+          "value": 1375,
+          "display": "1,375 کیلومتر"
+        },
+        {
+          "rank": 6,
+          "name": "سیب و سوران",
+          "sub": "سیستان و بلوچستان",
+          "value": 1371,
+          "display": "1,371 کیلومتر"
+        },
+        {
+          "rank": 7,
+          "name": "مهرستان",
+          "sub": "سیستان و بلوچستان",
+          "value": 1362,
+          "display": "1,362 کیلومتر"
+        },
+        {
+          "rank": 8,
+          "name": "نیک‌شهر",
+          "sub": "سیستان و بلوچستان",
+          "value": 1346,
+          "display": "1,346 کیلومتر"
+        },
+        {
+          "rank": 9,
+          "name": "ایرانشهر",
+          "sub": "سیستان و بلوچستان",
+          "value": 1290,
+          "display": "1,290 کیلومتر"
+        },
+        {
+          "rank": 10,
+          "name": "فنوج",
+          "sub": "سیستان و بلوچستان",
+          "value": 1281,
+          "display": "1,281 کیلومتر"
+        }
+      ]
+    },
+    {
+      "id": "RNK-066",
+      "layout": "podium_list",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "map",
+      "data_file": "irangeo/data/out/neighbor_provinces_count_province.json",
+      "badge": "مرزهای داخلی · ۳۱ استان کشور",
+      "title": "پرهمسایه‌ترین استان‌های ایران",
+      "subtitle": "چهارراه‌های جغرافیایی کشور بر پایه تعداد استان‌های هم‌مرز",
+      "source": "منبع: پایگاه داده مرزهای داخلی سرزمین آریان (borders.php)",
+      "gap_note": "اصفهان با ۹ استان همسایه قلب اتصال جغرافیایی ایران است",
+      "palette": {
+        "bg1": "#111a14",
+        "bg2": "#1c2b21",
+        "card": "#16221a",
+        "text": "#f3fcf5",
+        "muted": "#bdd9c3",
+        "accent": "#4ade80",
+        "accent2": "#facc15",
+        "stroke": "#2d4735"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "اصفهان",
+          "value": 9,
+          "display": "9 استان"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "سمنان",
+          "value": 8,
+          "display": "8 استان"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "زنجان",
+          "value": 7,
+          "display": "7 استان"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "لرستان",
+          "value": 7,
+          "display": "7 استان"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "مرکزی",
+          "value": 7,
+          "display": "7 استان"
+        },
+        {
+          "rank": 6,
+          "tied": true,
+          "name": "خراسان جنوبی",
+          "value": 6,
+          "display": "6 استان"
+        },
+        {
+          "rank": 6,
+          "tied": true,
+          "name": "فارس",
+          "value": 6,
+          "display": "6 استان"
+        },
+        {
+          "rank": 6,
+          "tied": true,
+          "name": "قزوین",
+          "value": 6,
+          "display": "6 استان"
+        },
+        {
+          "rank": 6,
+          "tied": true,
+          "name": "مازندران",
+          "value": 6,
+          "display": "6 استان"
+        },
+        {
+          "rank": 6,
+          "tied": true,
+          "name": "همدان",
+          "value": 6,
+          "display": "6 استان"
+        }
+      ]
+    },
+    {
+      "id": "RNK-069",
+      "layout": "split_versus",
+      "theme": "light",
+      "font": "Vazirmatn",
+      "icon": "mountain",
+      "data_file": "irangeo/data/out/elevation_m_province.json",
+      "badge": "ارتفاع ۳۱ استان · سطح دریا",
+      "title": "بلندترین و پست‌ترین استان‌های ایران",
+      "subtitle": "مقایسه ارتفاع مرکز استان‌ها از سطح دریاهای آزاد (متر)",
+      "source": "منبع: پایگاه داده ارتفاعی ایران‌ژئو · ۳۱ استان کشور",
+      "left_label": "بلندترین استان‌ها",
+      "right_label": "پست‌ترین استان‌ها",
+      "gap_note": "اختلاف ارتفاع چهارمحال و بختیاری و گیلان: 2,066 متر",
+      "palette": {
+        "bg1": "#f5f7fb",
+        "bg2": "#e8edf7",
+        "card": "#ffffff",
+        "text": "#121b2d",
+        "muted": "#4b5a78",
+        "accent": "#4338ca",
+        "accent2": "#0284c7",
+        "stroke": "#c9d4e8"
+      },
+      "top_items": [
+        {
+          "rank": 1,
+          "name": "چهارمحال و بختیاری",
+          "value": 2070,
+          "display": "2,070m"
+        },
+        {
+          "rank": 2,
+          "name": "کهگیلویه و بویراحمد",
+          "value": 1839,
+          "display": "1,839m"
+        },
+        {
+          "rank": 3,
+          "name": "همدان",
+          "value": 1823,
+          "display": "1,823m"
+        },
+        {
+          "rank": 4,
+          "name": "کرمان",
+          "value": 1762,
+          "display": "1,762m"
+        },
+        {
+          "rank": 5,
+          "name": "مرکزی",
+          "value": 1742,
+          "display": "1,742m"
+        }
+      ],
+      "bottom_items": [
+        {
+          "rank": 31,
+          "name": "گیلان",
+          "value": 4,
+          "display": "4m"
+        },
+        {
+          "rank": 30,
+          "name": "بوشهر",
+          "value": 8,
+          "display": "8m"
+        },
+        {
+          "rank": 29,
+          "name": "هرمزگان",
+          "value": 9,
+          "display": "9m"
+        },
+        {
+          "rank": 28,
+          "name": "خوزستان",
+          "value": 23,
+          "display": "23m"
+        },
+        {
+          "rank": 27,
+          "name": "مازندران",
+          "value": 44,
+          "display": "44m"
+        }
+      ]
+    },
+    {
+      "id": "RNK-072",
+      "layout": "podium_list",
+      "theme": "dark",
+      "font": "Vazirmatn",
+      "icon": "trophy",
+      "data_file": "irangeo/data/out/unesco_wh_dossiers_count_province.json",
+      "badge": "میراث جهانی یونسکو · پرونده‌های ثبت‌شده",
+      "title": "۷ استان صدرنشین میراث جهانی یونسکو",
+      "subtitle": "مجموع پرونده‌های ثبت جهانی تک‌استانی و سریالی در هر استان",
+      "source": "منبع: فهرست میراث جهانی یونسکو (پایگاه داده سرزمین آریان)",
+      "gap_note": "کرمان با ۶ پرونده صدرنشین است و ۳ استان مشترکاً در رتبهٔ ۲ قرار دارند",
+      "palette": {
+        "bg1": "#1f140d",
+        "bg2": "#332216",
+        "card": "#291b12",
+        "text": "#fff8f1",
+        "muted": "#e0cbb5",
+        "accent": "#f59e0b",
+        "accent2": "#fb7185",
+        "stroke": "#543825"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "کرمان",
+          "value": 6,
+          "display": "6 پرونده"
+        },
+        {
+          "rank": 2,
+          "tied": true,
+          "name": "اصفهان",
+          "value": 5,
+          "display": "5 پرونده"
+        },
+        {
+          "rank": 2,
+          "tied": true,
+          "name": "خوزستان",
+          "value": 5,
+          "display": "5 پرونده"
+        },
+        {
+          "rank": 2,
+          "tied": true,
+          "name": "فارس",
+          "value": 5,
+          "display": "5 پرونده"
+        },
+        {
+          "rank": 5,
+          "tied": true,
+          "name": "خراسان جنوبی",
+          "value": 4,
+          "display": "4 پرونده"
+        },
+        {
+          "rank": 5,
+          "tied": true,
+          "name": "یزد",
+          "value": 4,
+          "display": "4 پرونده"
+        },
+        {
+          "rank": 7,
+          "tied": true,
+          "name": "آذربایجان شرقی",
+          "value": 3,
+          "display": "3 پرونده"
+        }
+      ]
+    },
+    {
+      "id": "RNK-076",
+      "layout": "pill_grid",
+      "theme": "dark",
+      "font": "Yekan",
+      "icon": "trophy",
+      "data_file": "irangeo/data/out/antiquity_county.json",
+      "badge": "شاخص اصالت و قدمت · ۹۸ شهرستان تاریخی",
+      "title": "۱۰ شهرستان کهن و اصیل ایران",
+      "subtitle": "رتبه‌بندی بر پایهٔ امتیاز شاخص اصالت تاریخی (از ۱۰۰)",
+      "source": "منبع: پایگاه داده اصالت و قدمت ایران‌ژئو (۹۸ شهرستان)",
+      "gap_note": "پاسارگاد با امتیاز کامل ۱۰۰ و همدان با ۹۱٫۵ صدرنشین هستند",
+      "palette": {
+        "bg1": "#191318",
+        "bg2": "#2a2029",
+        "card": "#221921",
+        "text": "#fcf6fb",
+        "muted": "#d6bfd3",
+        "accent": "#fbbf24",
+        "accent2": "#38bdf8",
+        "stroke": "#4a3647"
+      },
+      "items": [
+        {
+          "rank": 1,
+          "tied": false,
+          "name": "پاسارگاد",
+          "sub": "فارس",
+          "value": 100.0,
+          "display": "100.0"
+        },
+        {
+          "rank": 2,
+          "tied": false,
+          "name": "همدان",
+          "sub": "همدان",
+          "value": 91.5,
+          "display": "91.5"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "جیرفت",
+          "sub": "کرمان",
+          "value": 87.3,
+          "display": "87.3"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "دامغان",
+          "sub": "سمنان",
+          "value": 87.3,
+          "display": "87.3"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "ری",
+          "sub": "تهران",
+          "value": 87.3,
+          "display": "87.3"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "شوش",
+          "sub": "خوزستان",
+          "value": 87.3,
+          "display": "87.3"
+        },
+        {
+          "rank": 3,
+          "tied": true,
+          "name": "کاشان",
+          "sub": "اصفهان",
+          "value": 87.3,
+          "display": "87.3"
+        },
+        {
+          "rank": 8,
+          "tied": false,
+          "name": "مرودشت",
+          "sub": "فارس",
+          "value": 82.4,
+          "display": "82.4"
+        },
+        {
+          "rank": 9,
+          "tied": false,
+          "name": "نیشابور",
+          "sub": "خراسان رضوی",
+          "value": 76.4,
+          "display": "76.4"
+        },
+        {
+          "rank": 10,
+          "tied": false,
+          "name": "کازرون",
+          "sub": "فارس",
+          "value": 73.8,
+          "display": "73.8"
+        }
+      ]
+    }
+  ]
+}
