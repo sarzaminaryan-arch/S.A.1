@@ -1,11 +1,14 @@
 <?php
 /**
- * Front page — minimal, text-only, soft 3D (v2.49.0).
+ * Front page — focused, visual-thumbnail, deduped hub layout (v2.55.17).
  *
- * مشخصات مالک (۲۵ آذر ۱۴۰۵): هیچ تصویری جز لوگوی هدر؛ توکن‌های --sa-* روی .sa-fp (نام sa-home در child.css اشغال است و قاب/حاشیه می‌دهد)؛
- * ردیف‌های لینک .sa-fp-row؛ صحنهٔ سه‌بعدی CSS در هیرو؛ آمار از دیتابیس با count-up؛
- * بدون بنر/خبرنامه/CTA؛ هدر و فوتر مینیمال اختصاصی (header-home.php / footer-home.php)
- * که wp_head/wp_footer را سالم نگه می‌دارند. یک h1. داده‌ها از پست‌تایپ‌های واقعی.
+ * مشخصات مالک (۲۸ دسامبر ۲۰۲۶ / ۷ دی ۱۴۰۵):
+ *  - آزادسازی تصاویر بندانگشتی (loading="lazy" decoding="async" + placeholder تمیز در نبود تصویر)؛
+ *  - «دیدنی‌های منتخب» و «راهنماها و مقالات تازه» هر کدام دقیقاً ۵ مورد به‌شکل ردیف باریک:
+ *    [تصویر کوچک] + [تیتر باریک و توضیح کوتاه]؛
+ *  - حذف کامل لینک‌های تکراری در صفحهٔ اول؛
+ *  - یک باکس مشخص با آیکون و نماد برای هر بخش مهم سایت جهت هدایت مستقیم؛
+ *  - حفظ بنر رتبه‌بندی بالا (بدون تصویر) و کارت پیش‌نمایش دادهٔ زنده در هیرو.
  *
  * @package Sarzaminaryan_Child
  */
@@ -23,10 +26,10 @@ get_header();
 $sa_td = 'sarzaminaryan-child';
 
 /* ---- URLs from real archives / terms (never guessed when a helper exists) ---- */
-$sa_url_province   = function_exists( 'sa_archive_url' ) ? sa_archive_url( 'province' ) : (string) get_post_type_archive_link( 'province' );
-$sa_url_city       = function_exists( 'sa_archive_url' ) ? sa_archive_url( 'city' ) : (string) get_post_type_archive_link( 'city' );
-$sa_url_attraction = function_exists( 'sa_archive_url' ) ? sa_archive_url( 'attraction' ) : (string) get_post_type_archive_link( 'attraction' );
-$sa_url_guide      = function_exists( 'sa_2026_guide_url' ) ? sa_2026_guide_url() : (string) get_post_type_archive_link( 'guide' );
+$sa_url_province   = function_exists( 'sa_archive_url' ) ? (string) sa_archive_url( 'province' ) : (string) get_post_type_archive_link( 'province' );
+$sa_url_city       = function_exists( 'sa_archive_url' ) ? (string) sa_archive_url( 'city' ) : (string) get_post_type_archive_link( 'city' );
+$sa_url_attraction = function_exists( 'sa_archive_url' ) ? (string) sa_archive_url( 'attraction' ) : (string) get_post_type_archive_link( 'attraction' );
+$sa_url_guide      = function_exists( 'sa_2026_guide_url' ) ? (string) sa_2026_guide_url() : (string) get_post_type_archive_link( 'guide' );
 $sa_url_posts      = '';
 if ( function_exists( 'sa_education_category' ) ) {
 	$sa_edu = sa_education_category();
@@ -37,12 +40,13 @@ if ( function_exists( 'sa_education_category' ) ) {
 if ( '' === $sa_url_posts && (int) get_option( 'page_for_posts' ) ) {
 	$sa_url_posts = (string) get_permalink( (int) get_option( 'page_for_posts' ) );
 }
-$sa_dash     = function_exists( 'sa_dashboard_nav_url' ) ? sa_dashboard_nav_url() : ( function_exists( 'sa_dashboard_page_url' ) ? sa_dashboard_page_url() : '' );
-$sa_tarin    = function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : '';
+$sa_dash     = function_exists( 'sa_dashboard_page_url' ) ? (string) sa_dashboard_page_url() : ( function_exists( 'sa_dashboard_nav_url' ) ? (string) sa_dashboard_nav_url() : '' );
+$sa_tarin    = function_exists( 'sa_tarin_ha_page_url' ) ? (string) sa_tarin_ha_page_url() : '';
 $sa_sports   = function_exists( 'sa_topic_hub_url' ) ? (string) sa_topic_hub_url( 'sport-iran' ) : '';
-$sa_rankings = ( function_exists( 'sa_rankings_enabled' ) && sa_rankings_enabled() && function_exists( 'sa_rankings_page_url' ) ) ? sa_rankings_page_url() : '';
+$sa_rankings = ( function_exists( 'sa_rankings_enabled' ) && sa_rankings_enabled() && function_exists( 'sa_rankings_page_url' ) ) ? (string) sa_rankings_page_url() : '';
+$sa_lfs_url  = function_exists( 'sa_rankings_section_url' ) ? (string) sa_rankings_section_url( 'unemployment' ) : '';
 
-/* ---- Stats straight from the database (wp_count_posts) ---- */
+/* ---- Stats straight from the database (informational; no duplicate links) ---- */
 $sa_count = static function ( $type ) {
 	if ( ! post_type_exists( $type ) ) {
 		return 0;
@@ -59,16 +63,16 @@ if ( function_exists( 'sa_guide_types' ) ) {
 $sa_prov_total   = max( 31, $sa_count( 'province' ) );
 $sa_county_total = function_exists( 'sa_counties' ) ? count( sa_counties() ) : $sa_count( 'city' );
 $sa_stats        = array(
-	array( 'n' => $sa_prov_total, 'label' => __( 'استان', $sa_td ), 'hint' => __( 'مشاهده همه', $sa_td ), 'url' => $sa_url_province ),
-	array( 'n' => $sa_county_total, 'label' => __( 'شهرستان', $sa_td ), 'hint' => __( 'جست‌وجو و فهرست', $sa_td ), 'url' => $sa_url_city ),
-	array( 'n' => $sa_count( 'attraction' ), 'label' => __( 'جاذبه گردشگری', $sa_td ), 'hint' => __( 'دیدنی‌های ایران', $sa_td ), 'url' => $sa_url_attraction ),
-	array( 'n' => $sa_guide_total + $sa_count( 'post' ), 'label' => __( 'راهنما و مقاله', $sa_td ), 'hint' => __( 'آموزش و مسیر', $sa_td ), 'url' => $sa_url_guide ? $sa_url_guide : $sa_url_posts ),
+	array( 'n' => $sa_prov_total, 'label' => __( 'استان کشور', $sa_td ) ),
+	array( 'n' => $sa_county_total, 'label' => __( 'شهرستان ایران', $sa_td ) ),
+	array( 'n' => $sa_count( 'attraction' ), 'label' => __( 'جاذبه گردشگری', $sa_td ) ),
+	array( 'n' => $sa_guide_total + $sa_count( 'post' ), 'label' => __( 'راهنما و مقاله', $sa_td ) ),
 );
 $sa_fa = static function ( $n ) {
 	return function_exists( 'sa_fa_digits' ) ? sa_fa_digits( (string) $n ) : (string) $n;
 };
 
-/* ---- Live preview data for Hero (real LFS dataset; text/SVG only, zero JS) ---- */
+/* ---- Live preview data for Hero (real LFS dataset; zero JS, zero HTTP requests) ---- */
 $sa_lfs_key  = function_exists( 'sa_rankings_lfs_indicator_key' ) ? (string) sa_rankings_lfs_indicator_key() : '';
 $sa_lfs_rows = function_exists( 'sa_rankings_lfs_full' ) ? (array) sa_rankings_lfs_full() : array();
 $sa_lfs_nat  = null;
@@ -80,39 +84,104 @@ if ( '' !== $sa_lfs_key && function_exists( 'sa_rankings_national' ) ) {
 }
 $sa_fp_lfs_period = function_exists( 'sa_rankings_lfs_period_label' ) ? (string) sa_rankings_lfs_period_label() : '';
 
-/* ---- Content ---- */
-$sa_paths = array(
+/* ---- One distinct icon-box per major site section (strict URL deduplication) ---- */
+$sa_raw_hubs = array(
 	array(
 		'title' => __( 'استان‌های ایران', $sa_td ),
-		'sub'   => __( '۳۱ استان با شناسنامه، اقلیم و مسیرها', $sa_td ),
+		'sub'   => __( 'شناسنامه، اقلیم و مسیر ۳۱ استان', $sa_td ),
 		'url'   => $sa_url_province,
+		'tone'  => 'navy',
 		'icon'  => '<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2Z"/><path d="M9 4v14M15 6v14"/>',
 	),
 	array(
 		'title' => __( 'شهرستان‌ها', $sa_td ),
-		'sub'   => __( 'صفحهٔ اختصاصی هر شهرستان', $sa_td ),
+		'sub'   => __( 'صفحهٔ اختصاصی هر شهرستان ایران', $sa_td ),
 		'url'   => $sa_url_city,
+		'tone'  => 'teal',
 		'icon'  => '<circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8Z"/>',
 	),
 	array(
 		'title' => __( 'جاذبه‌های گردشگری', $sa_td ),
 		'sub'   => __( 'دیدنی‌ها با مختصات و راه دسترسی', $sa_td ),
 		'url'   => $sa_url_attraction,
+		'tone'  => 'amber',
 		'icon'  => '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2Z"/>',
 	),
 	array(
 		'title' => __( 'آموزش و مهارت در طبیعت', $sa_td ),
 		'sub'   => __( 'کمپینگ، ایمنی و راهنمای سفر', $sa_td ),
 		'url'   => $sa_url_guide,
+		'tone'  => 'emerald',
 		'icon'  => '<path d="M4 19a2 2 0 0 1 2-2h14"/><path d="M6 17V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2Z"/>',
 	),
+	array(
+		'title' => __( 'نقشهٔ تعاملی ایران', $sa_td ),
+		'sub'   => __( 'کاوش استانی و شهرستانی روی نقشه', $sa_td ),
+		'url'   => $sa_dash,
+		'tone'  => 'blue',
+		'icon'  => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+	),
+	array(
+		'title' => __( 'ورزش ایران', $sa_td ),
+		'sub'   => __( 'باشگاه‌ها، فوتبال و قهرمانان استان‌ها', $sa_td ),
+		'url'   => $sa_sports,
+		'tone'  => 'rose',
+		'icon'  => '<path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>',
+	),
+	array(
+		'title' => __( 'ترین‌های ایران', $sa_td ),
+		'sub'   => __( 'مفاخر، رکوردها و چهره‌های نامدار', $sa_td ),
+		'url'   => $sa_tarin,
+		'tone'  => 'gold',
+		'icon'  => '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+	),
+	array(
+		'title' => __( 'مقالات و دانستنی‌ها', $sa_td ),
+		'sub'   => __( 'فهرست کامل مطالب و نوشته‌ها', $sa_td ),
+		'url'   => $sa_url_posts,
+		'tone'  => 'slate',
+		'icon'  => '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
+	),
 );
-$sa_popular = function_exists( 'sa_home_popular_treasures' ) ? sa_home_popular_treasures( 6 ) : array();
+$sa_hubs      = array();
+$sa_used_urls = array();
+if ( '' !== $sa_rankings ) {
+	$sa_used_urls[ untrailingslashit( $sa_rankings ) ] = true;
+}
+foreach ( $sa_raw_hubs as $sa_hub ) {
+	$sa_u = trim( (string) $sa_hub['url'] );
+	if ( '' === $sa_u ) {
+		continue;
+	}
+	$sa_norm = untrailingslashit( $sa_u );
+	if ( isset( $sa_used_urls[ $sa_norm ] ) ) {
+		continue;
+	}
+	$sa_used_urls[ $sa_norm ] = true;
+	$sa_hubs[]                = $sa_hub;
+}
+
+/* ---- 5 selected attractions & 5 recent articles (with safe thumbnails) ---- */
+$sa_popular = function_exists( 'sa_home_popular_treasures' ) ? sa_home_popular_treasures( 5 ) : array();
 $sa_regions = function_exists( 'sa_home_province_regions' ) ? sa_home_province_regions() : array();
-$sa_recent  = function_exists( 'sa_home_recent_articles' ) ? sa_home_recent_articles( 6 ) : array();
+$sa_recent  = function_exists( 'sa_home_recent_articles' ) ? sa_home_recent_articles( 5 ) : array();
+
+$sa_thumb_url = static function ( $post_id, $preset = '' ) {
+	$post_id = (int) $post_id;
+	if ( '' !== (string) $preset ) {
+		return (string) $preset;
+	}
+	if ( $post_id <= 0 ) {
+		return '';
+	}
+	if ( function_exists( 'sa_2026_cover' ) ) {
+		return (string) sa_2026_cover( $post_id, 'medium' );
+	}
+	return function_exists( 'get_the_post_thumbnail_url' ) ? (string) get_the_post_thumbnail_url( $post_id, 'medium' ) : '';
+};
 
 $sa_read_minutes = static function ( $post ) {
-	$text = wp_strip_all_tags( (string) get_post_field( 'post_content', $post ) );
+	$text  = wp_strip_all_tags( (string) get_post_field( 'post_content', $post ) );
 	$words = preg_match_all( '/\S+/u', $text );
 	return max( 1, (int) ceil( $words / 200 ) );
 };
@@ -169,9 +238,10 @@ if ( function_exists( 'sa_guide_types' ) ) {
 	<?php endif; ?>
 
 	<section class="sa-fp-hero" aria-labelledby="hero-heading">
-		<?php if ( ! empty( $sa_lfs_rows ) && $sa_rankings ) : ?>
+		<?php if ( ! empty( $sa_lfs_rows ) && ( '' !== $sa_lfs_url || '' !== $sa_rankings ) ) : ?>
 			<?php
-			$sa_max_val = 0.0;
+			$sa_live_url = ( '' !== $sa_lfs_url && untrailingslashit( $sa_lfs_url ) !== untrailingslashit( $sa_rankings ) ) ? $sa_lfs_url : '';
+			$sa_max_val  = 0.0;
 			foreach ( $sa_lfs_rows as $sa_lr ) {
 				$sa_lv = isset( $sa_lr['value'] ) ? (float) $sa_lr['value'] : 0.0;
 				if ( $sa_lv > $sa_max_val ) {
@@ -247,7 +317,9 @@ if ( function_exists( 'sa_guide_types' ) ) {
 							<line class="sa-fp-live__line" x1="0" y1="<?php echo esc_attr( (string) $sa_ny ); ?>" x2="<?php echo (int) $sa_svg_w; ?>" y2="<?php echo esc_attr( (string) $sa_ny ); ?>"/>
 						<?php endif; ?>
 					</svg>
-					<a class="sa-fp-live__cta" href="<?php echo esc_url( $sa_rankings ); ?>">مشاهدهٔ رتبه‌بندی کامل ۳۱ استان ←</a>
+					<?php if ( '' !== $sa_live_url ) : ?>
+						<a class="sa-fp-live__cta" href="<?php echo esc_url( $sa_live_url ); ?>">مشاهدهٔ جدول و نقشهٔ بازار کار ←</a>
+					<?php endif; ?>
 				</aside>
 			</div>
 		<?php else : ?>
@@ -272,57 +344,51 @@ if ( function_exists( 'sa_guide_types' ) ) {
 
 	<section class="sa-fp-stats" aria-label="<?php esc_attr_e( 'آمار دانشنامه', $sa_td ); ?>">
 		<?php foreach ( $sa_stats as $sa_stat ) : ?>
-			<?php if ( ! empty( $sa_stat['url'] ) ) : ?>
-				<a class="sa-fp-stat sa-fp-stat--link" href="<?php echo esc_url( $sa_stat['url'] ); ?>">
-					<strong class="sa-fp-stat__n" data-n="<?php echo (int) $sa_stat['n']; ?>"><?php echo esc_html( $sa_fa( number_format_i18n( (int) $sa_stat['n'] ) ) ); ?></strong>
-					<span class="sa-fp-stat__label"><?php echo esc_html( $sa_stat['label'] ); ?></span>
-					<small class="sa-fp-stat__hint" aria-hidden="true"><?php echo esc_html( $sa_stat['hint'] ); ?> ←</small>
-				</a>
-			<?php else : ?>
-				<div class="sa-fp-stat">
-					<strong class="sa-fp-stat__n" data-n="<?php echo (int) $sa_stat['n']; ?>"><?php echo esc_html( $sa_fa( number_format_i18n( (int) $sa_stat['n'] ) ) ); ?></strong>
-					<span class="sa-fp-stat__label"><?php echo esc_html( $sa_stat['label'] ); ?></span>
-				</div>
-			<?php endif; ?>
+			<div class="sa-fp-stat">
+				<strong class="sa-fp-stat__n" data-n="<?php echo (int) $sa_stat['n']; ?>"><?php echo esc_html( $sa_fa( number_format_i18n( (int) $sa_stat['n'] ) ) ); ?></strong>
+				<span class="sa-fp-stat__label"><?php echo esc_html( $sa_stat['label'] ); ?></span>
+			</div>
 		<?php endforeach; ?>
 	</section>
 
-	<section class="sa-fp-section" aria-labelledby="paths-heading">
-		<h2 id="paths-heading"><?php esc_html_e( 'چهار مسیر اصلی', $sa_td ); ?></h2>
-		<div class="sa-fp-rows sa-rows--2">
-			<?php foreach ( $sa_paths as $sa_path ) : ?>
-				<a class="sa-fp-row" href="<?php echo esc_url( $sa_path['url'] ); ?>">
-					<span class="sa-fp-row__lead">
-						<span class="sa-fp-row__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><?php echo $sa_path['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></svg></span>
-						<span class="sa-fp-row__copy"><?php echo esc_html( $sa_path['title'] ); ?><small><?php echo esc_html( $sa_path['sub'] ); ?></small></span>
-					</span>
-				</a>
-			<?php endforeach; ?>
-		</div>
-		<?php if ( $sa_dash || $sa_tarin || $sa_sports ) : ?>
-			<ul class="sa-fp-chips">
-				<?php if ( $sa_dash ) : ?><li><a href="<?php echo esc_url( $sa_dash ); ?>"><?php esc_html_e( 'نقشهٔ تعاملی ایران', $sa_td ); ?></a></li><?php endif; ?>
-				<?php if ( $sa_sports ) : ?><li><a href="<?php echo esc_url( $sa_sports ); ?>"><?php esc_html_e( 'ورزش ایران', $sa_td ); ?></a></li><?php endif; ?>
-				<?php if ( $sa_tarin ) : ?><li><a href="<?php echo esc_url( $sa_tarin ); ?>"><?php esc_html_e( 'ترین‌های ایران', $sa_td ); ?></a></li><?php endif; ?>
-			</ul>
-		<?php endif; ?>
-	</section>
+	<?php if ( ! empty( $sa_hubs ) ) : ?>
+		<section class="sa-fp-section" aria-labelledby="paths-heading">
+			<h2 id="paths-heading"><?php esc_html_e( 'بخش‌های اصلی سرزمین آریان', $sa_td ); ?></h2>
+			<div class="sa-fp-hubs">
+				<?php foreach ( $sa_hubs as $sa_hub ) : ?>
+					<a class="sa-fp-row sa-fp-hub sa-fp-hub--<?php echo esc_attr( $sa_hub['tone'] ); ?>" href="<?php echo esc_url( $sa_hub['url'] ); ?>">
+						<span class="sa-fp-row__lead">
+							<span class="sa-fp-hub__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><?php echo $sa_hub['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></svg></span>
+							<span class="sa-fp-row__copy">
+								<strong><?php echo esc_html( $sa_hub['title'] ); ?></strong>
+								<small><?php echo esc_html( $sa_hub['sub'] ); ?></small>
+							</span>
+						</span>
+					</a>
+				<?php endforeach; ?>
+			</div>
+		</section>
+	<?php endif; ?>
 
 	<?php if ( ! empty( $sa_popular ) ) : ?>
 		<section class="sa-fp-section" aria-labelledby="popular-heading">
 			<h2 id="popular-heading"><?php esc_html_e( 'دیدنی‌های منتخب', $sa_td ); ?></h2>
-			<div class="sa-fp-rows sa-rows--2">
-				<?php $sa_pop_idx = 0; ?>
+			<div class="sa-fp-slim-list">
 				<?php foreach ( $sa_popular as $sa_item ) : ?>
-					<?php ++$sa_pop_idx; ?>
-					<a class="sa-fp-row sa-fp-row--compact" href="<?php echo esc_url( $sa_item['url'] ); ?>">
-						<span class="sa-fp-row__lead">
-							<span class="sa-fp-row__num" aria-hidden="true"><?php echo esc_html( $sa_fa( sprintf( '%02d', $sa_pop_idx ) ) ); ?></span>
-							<span class="sa-fp-row__copy"><?php echo esc_html( $sa_item['title'] ); ?>
-								<?php
-								$sa_meta = array_filter( array( (string) ( $sa_item['county'] ?? '' ), (string) ( $sa_item['badge'] ?? '' ) ) );
-								if ( $sa_meta ) :
-									?>
+					<?php
+					$sa_pop_thumb = $sa_thumb_url( (int) ( $sa_item['id'] ?? 0 ), (string) ( $sa_item['cover'] ?? '' ) );
+					$sa_meta      = array_filter( array( (string) ( $sa_item['county'] ?? '' ), (string) ( $sa_item['badge'] ?? '' ) ) );
+					?>
+					<a class="sa-fp-row sa-fp-slim" href="<?php echo esc_url( $sa_item['url'] ); ?>">
+						<span class="sa-fp-slim__media">
+							<?php if ( '' !== $sa_pop_thumb ) : ?>
+								<img class="sa-fp-thumb" src="<?php echo esc_url( $sa_pop_thumb ); ?>" alt="<?php echo esc_attr( $sa_item['title'] ); ?>" width="96" height="68" loading="lazy" decoding="async">
+							<?php else : ?>
+								<span class="sa-fp-thumb sa-fp-thumb--empty" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2Z"/></svg></span>
+							<?php endif; ?>
+							<span class="sa-fp-slim__body">
+								<span class="sa-fp-slim__title"><?php echo esc_html( $sa_item['title'] ); ?></span>
+								<?php if ( $sa_meta ) : ?>
 									<small><?php echo esc_html( implode( ' · ', $sa_meta ) ); ?></small>
 								<?php endif; ?>
 							</span>
@@ -330,7 +396,30 @@ if ( function_exists( 'sa_guide_types' ) ) {
 					</a>
 				<?php endforeach; ?>
 			</div>
-			<p class="sa-fp-more"><a href="<?php echo esc_url( $sa_url_attraction ); ?>"><?php esc_html_e( 'مشاهده همه دیدنی‌ها', $sa_td ); ?></a></p>
+		</section>
+	<?php endif; ?>
+
+	<?php if ( ! empty( $sa_recent ) ) : ?>
+		<section class="sa-fp-section" aria-labelledby="recent-heading">
+			<h2 id="recent-heading"><?php esc_html_e( 'راهنماها و مقالات تازه', $sa_td ); ?></h2>
+			<div class="sa-fp-slim-list">
+				<?php foreach ( $sa_recent as $sa_post ) : ?>
+					<?php $sa_rec_thumb = $sa_thumb_url( $sa_post->ID ); ?>
+					<a class="sa-fp-row sa-fp-slim" href="<?php echo esc_url( get_permalink( $sa_post ) ); ?>">
+						<span class="sa-fp-slim__media">
+							<?php if ( '' !== $sa_rec_thumb ) : ?>
+								<img class="sa-fp-thumb" src="<?php echo esc_url( $sa_rec_thumb ); ?>" alt="<?php echo esc_attr( get_the_title( $sa_post ) ); ?>" width="96" height="68" loading="lazy" decoding="async">
+							<?php else : ?>
+								<span class="sa-fp-thumb sa-fp-thumb--empty sa-fp-thumb--article" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
+							<?php endif; ?>
+							<span class="sa-fp-slim__body">
+								<span class="sa-fp-slim__title"><?php echo esc_html( get_the_title( $sa_post ) ); ?></span>
+								<small><?php echo esc_html( sprintf( __( '%s دقیقه مطالعه', $sa_td ), $sa_fa( $sa_read_minutes( $sa_post ) ) ) ); ?></small>
+							</span>
+						</span>
+					</a>
+				<?php endforeach; ?>
+			</div>
 		</section>
 	<?php endif; ?>
 
@@ -353,30 +442,6 @@ if ( function_exists( 'sa_guide_types' ) ) {
 					</article>
 				<?php endforeach; ?>
 			</div>
-			<ul class="sa-fp-chips">
-				<li><a href="<?php echo esc_url( $sa_url_province ); ?>"><?php esc_html_e( 'فهرست کامل استان‌ها', $sa_td ); ?></a></li>
-				<?php if ( $sa_dash ) : ?><li><a href="<?php echo esc_url( $sa_dash ); ?>"><?php esc_html_e( 'نمایش روی نقشهٔ تعاملی', $sa_td ); ?></a></li><?php endif; ?>
-			</ul>
-		</section>
-	<?php endif; ?>
-
-	<?php if ( ! empty( $sa_recent ) ) : ?>
-		<section class="sa-fp-section" aria-labelledby="recent-heading">
-			<h2 id="recent-heading"><?php esc_html_e( 'راهنماها و مقالات تازه', $sa_td ); ?></h2>
-			<div class="sa-fp-rows sa-rows--2">
-				<?php foreach ( $sa_recent as $sa_post ) : ?>
-					<a class="sa-fp-row sa-fp-row--compact" href="<?php echo esc_url( get_permalink( $sa_post ) ); ?>">
-						<span class="sa-fp-row__lead">
-							<span class="sa-fp-row__icon sa-fp-row__icon--soft" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
-							<span class="sa-fp-row__copy"><?php echo esc_html( get_the_title( $sa_post ) ); ?><small><?php echo esc_html( sprintf( __( '%s دقیقه مطالعه', $sa_td ), $sa_fa( $sa_read_minutes( $sa_post ) ) ) ); ?></small></span>
-						</span>
-					</a>
-				<?php endforeach; ?>
-			</div>
-			<ul class="sa-fp-chips">
-				<?php if ( $sa_url_posts ) : ?><li><a href="<?php echo esc_url( $sa_url_posts ); ?>"><?php esc_html_e( 'دیدن همه مقالات', $sa_td ); ?></a></li><?php endif; ?>
-				<li><a href="<?php echo esc_url( $sa_url_guide ); ?>"><?php esc_html_e( 'همه راهنماهای سفر', $sa_td ); ?></a></li>
-			</ul>
 		</section>
 	<?php endif; ?>
 

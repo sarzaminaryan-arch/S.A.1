@@ -249,13 +249,13 @@ $front_tpl = sa_design_file( 'front-page.php' );
  * and the dedicated stylesheet is token-only.
  */
 sa_design_assert(
-	false !== strpos( $front_tpl, 'class="sa-fp-row"' )
+	false !== strpos( $front_tpl, 'class="sa-fp-row' )
 		&& false === strpos( $front_tpl, 'sa-stretched-link' ),
 	'front-page rows are whole-surface links without stretched anchors'
 );
 sa_design_assert(
-	false === strpos( $front_tpl, '<img' ),
-	'front-page is text-only: no image anywhere in the template (2.49.0 owner spec)'
+	false !== strpos( $front_tpl, 'loading="lazy"' ) && false !== strpos( $front_tpl, 'decoding="async"' ),
+	'front-page thumbnails are unlocked (2026-12-28 owner directive) and load lazily/async'
 );
 $home_css = sa_design_file( 'assets/home.css' );
 sa_design_assert(
