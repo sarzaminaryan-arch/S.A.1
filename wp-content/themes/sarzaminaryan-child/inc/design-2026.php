@@ -911,7 +911,7 @@ function sa_2026_unwrap_relation_links( $html, $keys ) {
 
 	$placeholders = array();
 	$protected    = preg_replace_callback(
-		'~<(script|style|iframe|noscript|template|svg|math|pre|code|kbd|samp|var|textarea)\b[^>]*>.*?</\1>~isu',
+		'~<(script|style|iframe|noscript|template|svg|math|pre|code|kbd|samp|var|textarea)\b[^>]*>.*?</\1>|<nav\b(?=[^>]*\bsa-rank-hub-strip\b)[^>]*>.*?</nav>~isu',
 		static function ( $match ) use ( &$placeholders ) {
 			$token                  = '<!--SA_REL_PROTECT_' . count( $placeholders ) . '-->';
 			$placeholders[ $token ] = $match[0];
@@ -928,6 +928,10 @@ function sa_2026_unwrap_relation_links( $html, $keys ) {
 			$inner = $match[2];
 
 			if ( preg_match( '/<(?:img|svg|picture|figure)\b/i', $inner ) ) {
+				return $match[0];
+			}
+			// Never unwrap navigation strip pills or explicit current-page nav markers (v2.55.18).
+			if ( preg_match( '/\bsa-rank-hub-strip__\w+|\baria-current\s*=\s*["\']page["\']/i', $attrs ) ) {
 				return $match[0];
 			}
 

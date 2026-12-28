@@ -1,3 +1,9 @@
+## 2.55.18 — رفع فوری به‌هم‌ریختگی عمودی نوار تب‌های `/rankings/` در موبایل، رنگ لینک‌ها و عنوان بنر سرمه‌ای (۲۸ دسامبر ۲۰۲۶)
+
+- **رفع ریشه‌ای عمودی شدن حرف‌به‌حرف تب فعال در `.sa-rank-hub-strip` (`inc/design-2026.php`):** `sa_2026_unwrap_relation_links()` تگ `<a class="sa-rank-hub-strip__link is-active" aria-current="page">` هم‌مقصد را از درون `<nav class="sa-rank-hub-strip">` حذف و به متن خام تبدیل می‌کرد که در حالت `display: flex; flex-wrap: nowrap` موبایل به عرض یک حرف فشرده می‌شد. اکنون کل `<nav class="sa-rank-hub-strip">` و تمام لینک‌های دارای `sa-rank-hub-strip__*` یا `aria-current="page"` محافظت می‌شوند (با تست رگرسیون در `tests/test-design-2026.php`).
+- **رفع خط زیر آبی لینک‌ها و خوانایی دکمهٔ تیرهٔ «هاب رتبه‌بندی ایران» (`assets/css/rankings.css`):** بازنویسی دقیق اولویت استایل در برابر `body.sa-2026 .sa-2026-prose a[href]:not([href=""]):not(.sa-source-box)` (`child.css`) بدون هیچ `!important`، همراه با پشتیبانی کامل حالت شب (`data-sa-color-scheme="dark"`/`auto` و `data-theme="dark"`) و قفل `flex: 0 0 auto; white-space: nowrap;` در موبایل.
+- **رفع نامرئی شدن عنوان «جمعیت کل — شهرستان‌ها» روی بنر سرمه‌ای (`assets/css/m3.css` + بازسازی `m3.min.css`):** مستثنا کردن `.sa-rank__title` از قاعدهٔ کلی `main:not(.sa-dash-page) h2:not(...)` تا عنوان داخل `.sa-rank__banner` با رنگ زرد روشن `#facc15` و بدون خط عمودی اضافی نمایش داده شود.
+
 ## 2.55.17 — آزادسازی تصاویر بندانگشتی صفحهٔ اول، ۵ ردیف باریک تصویردار، حذف لینک‌های تکراری و باکس آیکون‌دار بخش‌های اصلی (۲۸ دسامبر ۲۰۲۶)
 
 - **آزادسازی تصاویر بندانگشتی در `front-page.php` (لغو قفل بدون `<img>` نسخهٔ `2.49.0` به دستور صریح مالک):** استفاده از `sa_2026_cover()` / `get_the_post_thumbnail_url()` با `loading="lazy" decoding="async"` و آیکون جایگزین تمیز در نبود تصویر؛ به‌روزرسانی تست‌های `test-design-2026.php`، `test-rankings-lfs.php`، `test-home-rails.php` و `test-dashboard-home.php`.
