@@ -280,7 +280,7 @@ sa_hub_assert( '' === sa_rankings_render_section( 'nope' ), 'unknown section ren
 $GLOBALS['sa_hub_pages']['rankings/compare'] = sa_hub_post( 9003, 'compare', 8227, 'publish' );
 $strip = sa_rankings_hub_strip_html( 'unemployment' );
 sa_hub_assert( false !== strpos( $strip, 'https://example.test/rankings/' ), 'strip links back to the hub' );
-sa_hub_assert( false !== strpos( $strip, 'https://example.test/rankings/unemployment/' ), 'strip links the current section page' );
+sa_hub_assert( false !== strpos( $strip, '<span class="sa-rank-hub-strip__link is-active" aria-current="page"' ) && false === strpos( $strip, 'href="https://example.test/rankings/unemployment/"' ), 'v2.55.19: active section renders as non-link <span> pill so no self-link filter can unwrap it' );
 sa_hub_assert( false !== strpos( $strip, 'https://example.test/rankings/compare/' ), 'strip links other published child pages' );
 sa_hub_assert( false !== strpos( $strip, 'https://example.test/rankings/#sa-rank-quiz' ), 'strip falls back to anchors for unpublished sections' );
 sa_hub_assert( 1 === substr_count( $strip, 'aria-current="page"' ), 'strip marks exactly the current section' );

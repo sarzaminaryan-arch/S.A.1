@@ -1934,7 +1934,7 @@ body.sa-palette--treasure {
       سطوح تیره/هیرو/داشبورد/کارت‌عنوان مستثنا می‌شوند. */
 body.sa-2026 .sa-2026-prose h2,
 body.sa-2026 .sa-section-heading,
-main:not(.sa-dash-page) h2:not([id="story-heading"]):not(.font-bold):not(.sa-toc__title):not(.sa-dash__h2),
+main:not(.sa-dash-page) h2:not([id="story-heading"]):not(.font-bold):not(.sa-toc__title):not(.sa-dash__h2):not(.sa-rank__title),
 main:not(.sa-dash-page) .entry-content h2,
 main:not(.sa-dash-page) .entry-content h3,
 main:not(.sa-dash-page) .entry-content h4,
@@ -1996,10 +1996,12 @@ main:not(.sa-dash-page) .bg-petrol h4,
 main:not(.sa-dash-page) .sa-rank__banner h2,
 main:not(.sa-dash-page) .sa-rank__banner h3,
 main:not(.sa-dash-page) .sa-rank__banner .sa-rank__title,
+main:not(.sa-dash-page) .entry-content .sa-rank__banner h2.sa-rank__title,
+body.sa-2026 .sa-2026-prose .sa-rank .sa-rank__banner h2.sa-rank__title,
 body.sa-2026 .sa-2026-prose .sa-rank .sa-rank__banner .sa-rank__title,
 .sa-rank .sa-rank__banner .sa-rank__title,
 .sa-rank__banner h2, .sa-rank__banner h3 {
-	color: #ffffff;
+	color: #facc15;
 	border-inline-start: 0;
 	padding-inline-start: 0;
 }
@@ -2014,7 +2016,7 @@ main:not(.sa-dash-page) .entry-content h3.sa-step,
 /* Dark color scheme safeguard: retain amber start bar, brighten text ink. */
 html[data-sa-color-scheme="dark"] body.sa-2026 .sa-2026-prose h2,
 html[data-sa-color-scheme="dark"] body.sa-2026 .sa-section-heading,
-html[data-sa-color-scheme="dark"] main:not(.sa-dash-page) h2:not([id="story-heading"]):not(.font-bold):not(.sa-toc__title):not(.sa-dash__h2),
+html[data-sa-color-scheme="dark"] main:not(.sa-dash-page) h2:not([id="story-heading"]):not(.font-bold):not(.sa-toc__title):not(.sa-dash__h2):not(.sa-rank__title),
 html[data-sa-color-scheme="dark"] main:not(.sa-dash-page) .entry-content h2,
 html[data-sa-color-scheme="dark"] main:not(.sa-dash-page) .entry-content h3,
 html[data-sa-color-scheme="dark"] main:not(.sa-dash-page) .entry-content h4,
@@ -2034,7 +2036,7 @@ html[data-sa-color-scheme="dark"] .sa-facts__title {
 @media (prefers-color-scheme: dark) {
 	html[data-sa-color-scheme="auto"] body.sa-2026 .sa-2026-prose h2,
 	html[data-sa-color-scheme="auto"] body.sa-2026 .sa-section-heading,
-	html[data-sa-color-scheme="auto"] main:not(.sa-dash-page) h2:not([id="story-heading"]):not(.font-bold):not(.sa-toc__title):not(.sa-dash__h2),
+	html[data-sa-color-scheme="auto"] main:not(.sa-dash-page) h2:not([id="story-heading"]):not(.font-bold):not(.sa-toc__title):not(.sa-dash__h2):not(.sa-rank__title),
 	html[data-sa-color-scheme="auto"] main:not(.sa-dash-page) .entry-content h2,
 	html[data-sa-color-scheme="auto"] main:not(.sa-dash-page) .entry-content h3,
 	html[data-sa-color-scheme="auto"] main:not(.sa-dash-page) .entry-content h4,

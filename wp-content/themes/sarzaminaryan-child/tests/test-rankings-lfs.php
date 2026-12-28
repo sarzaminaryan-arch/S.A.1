@@ -494,7 +494,9 @@ $GLOBALS['sa_rank_page'] = false;
 sa_lfs_assert( false !== strpos( $sa_js, "insertAdjacentHTML( 'afterend', html )" ), 'lfsSelect inserts the first card after .sa-lfs__hero instead of replacing it' );
 
 $sa_front = sa_lfs_file( 'front-page.php' );
-sa_lfs_assert( false !== strpos( $sa_front, 'class="sa-fp-rank-banner"' ) && false !== strpos( $sa_front, 'sa_rankings_page_url()' ) && false === strpos( $sa_front, '<img' ), 'F15 front-page banner links via helper, stays pure HTML/CSS with zero <img>' );
+$sa_front_banner_pos = strpos( $sa_front, 'class="sa-fp-rank-banner"' );
+$sa_front_banner     = false !== $sa_front_banner_pos ? substr( $sa_front, $sa_front_banner_pos, 1400 ) : '';
+sa_lfs_assert( false !== $sa_front_banner_pos && false !== strpos( $sa_front, 'sa_rankings_page_url()' ) && false === strpos( $sa_front_banner, '<img' ), 'F15 front-page banner links via helper, stays pure HTML/CSS with zero <img>' );
 sa_lfs_assert( false === strpos( $sa_front, 'رتبه‌بندی نرخ بیکاری' ) && false !== strpos( $sa_front, 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران' ), 'front-page banner uses the broad multi-indicator title instead of unemployment-only' );
 sa_lfs_assert( false === strpos( $sa_front, 'تابستان ۱۴۰۴' ) && false !== strpos( $sa_front, 'sa_rankings_lfs_period_label' ), 'v2.50.21: front-page banner reads LFS period dynamically instead of hardcoding Summer 1404' );
 $sa_lfs_src_21 = sa_lfs_file( 'inc/rankings-lfs.php' );

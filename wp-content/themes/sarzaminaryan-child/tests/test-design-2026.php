@@ -200,6 +200,9 @@ sa_design_assert( false !== strpos( $rel_out, '<a href="/city/dorud/?preview=1">
 sa_design_assert( false !== strpos( $rel_out, '<a href="/city/dorud/"><img src="d.jpg" alt="دورود"></a>' ), 'linked image anchor stays untouched' );
 sa_design_assert( false !== strpos( $rel_out, '<a href="/attraction/bisheh/">آبشار بیشه</a>' ), 'non-relation attraction link stays untouched' );
 sa_design_assert( false !== strpos( $rel_out, '<pre><code><a href="/city/dorud/">code</a></code></pre>' ), 'protected code block stays untouched' );
+$hub_strip_sample = '<nav class="sa-rank-hub-strip" aria-label="بخش‌های رتبه‌بندی"><a class="sa-rank-hub-strip__link is-active" href="/province/lorestan/" aria-current="page">لرستان</a></nav>';
+$hub_strip_out    = sa_2026_unwrap_relation_links( $hub_strip_sample, $rel_keys );
+sa_design_assert( $hub_strip_out === $hub_strip_sample, 'v2.55.18: sa-rank-hub-strip current-page pill is never unwrapped into bare text' );
 
 $province_tpl = sa_design_file( 'single-province.php' );
 sa_design_assert( false === strpos( $province_tpl, 'لینک‌سازی افقی' ), 'single-province drops the «لینک‌سازی افقی» label above neighbor chips' );
@@ -249,13 +252,13 @@ $front_tpl = sa_design_file( 'front-page.php' );
  * and the dedicated stylesheet is token-only.
  */
 sa_design_assert(
-	false !== strpos( $front_tpl, 'class="sa-fp-row"' )
+	false !== strpos( $front_tpl, 'class="sa-fp-row' )
 		&& false === strpos( $front_tpl, 'sa-stretched-link' ),
 	'front-page rows are whole-surface links without stretched anchors'
 );
 sa_design_assert(
-	false === strpos( $front_tpl, '<img' ),
-	'front-page is text-only: no image anywhere in the template (2.49.0 owner spec)'
+	false !== strpos( $front_tpl, 'loading="lazy"' ) && false !== strpos( $front_tpl, 'decoding="async"' ),
+	'front-page thumbnails are unlocked (2026-12-28 owner directive) and load lazily/async'
 );
 $home_css = sa_design_file( 'assets/home.css' );
 sa_design_assert(
