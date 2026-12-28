@@ -268,7 +268,7 @@ sa_sports_check( mb_strlen( $hub_title . ' | سرزمین آریان', 'UTF-8' )
 $hub_desc = sa_sports_seo_description( $hub_post );
 sa_sports_check( mb_strlen( $hub_desc, 'UTF-8' ) <= 155 && false !== strpos( $hub_desc, '۳۱ استان.' ), 'v2.55.12: hub description is complete under 155 chars and keeps «۳۱ استان.»' );
 $prov_desc = sa_sports_seo_description( $province_post );
-sa_sports_check( false === preg_match( '/[0-9]/', $prov_desc ) && false !== strpos( $prov_desc, 'باشگاه فوتبال' ), 'v2.55.12: province description uses Persian digits' );
+sa_sports_check( 0 === preg_match( '/[0-9]/', $prov_desc ) && false !== strpos( $prov_desc, 'باشگاه فوتبال' ), 'v2.55.12: province description uses Persian digits' );
 sa_sports_check( false !== strpos( file_get_contents( SA_CHILD_DIR . 'inc/sports-hub.php' ), "add_action( 'parse_request', 'sa_sports_province_path_redirect'" ), 'v2.55.12: /sports/<province>/ redirect runs before core/plugin rules' );
 sa_sports_check( false !== strpos( file_get_contents( SA_CHILD_DIR . 'inc/sports-hub.php' ), "'ورزش ایران؛ باشگاه‌ها، قهرمانان و رتبه‌بندی ورزشی ۳۱ استان'" ), 'v2.55.12: legacy seeded hub title is refreshed' );
 sa_sports_check( false !== strpos( $act, 'sa_sports_repair_done_25512' ), 'v2.55.12: repair re-seeds once after update' );
