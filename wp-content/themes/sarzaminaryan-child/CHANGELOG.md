@@ -1,3 +1,8 @@
+## 2.55.19 — حذف لینک خودارجاعی تب فعال در `.sa-rank-hub-strip` و تبدیل آن به `<span>` ضد-حذف (۲۸ دسامبر ۲۰۲۶)
+
+- **رفع قطعی عمودی شدن حرف‌به‌حرف تب فعال روی سایت زنده (`inc/rankings-hub.php`):** در `2.55.18` رنگ و خط زیر همهٔ دکمه‌های لینک اصلاح شد، اما تب فعال که هنوز به‌شکل `<a href="current_url" aria-current="page">` چاپ می‌شد توسط لایهٔ حذف لینک خودارجاعی به متن خام تبدیل می‌گردید. اکنون تب فعال در `sa_rankings_hub_strip_html()` مستقیماً به‌شکل `<span class="sa-rank-hub-strip__hub|__link is-active" aria-current="page">` رندر می‌شود تا هیچ افزونه یا فیلتری نتواند آن را بشکند.
+- **قفل کامل استایل قرصی و `white-space: nowrap` (`assets/css/rankings.css`):** استایل کامل قرص فعال (لایت و دارک‌مد) روی `span.sa-rank-hub-strip__link` و `span.sa-rank-hub-strip__hub` اعمال شد و `white-space: nowrap` روی خود کانتینر `.sa-rank-hub-strip` قفل گردید تا شکستگی حرف‌به‌حرف حتی روی متن خام غیرممکن شود.
+
 ## 2.55.18 — رفع فوری به‌هم‌ریختگی عمودی نوار تب‌های `/rankings/` در موبایل، رنگ لینک‌ها و عنوان بنر سرمه‌ای (۲۸ دسامبر ۲۰۲۶)
 
 - **رفع ریشه‌ای عمودی شدن حرف‌به‌حرف تب فعال در `.sa-rank-hub-strip` (`inc/design-2026.php`):** `sa_2026_unwrap_relation_links()` تگ `<a class="sa-rank-hub-strip__link is-active" aria-current="page">` هم‌مقصد را از درون `<nav class="sa-rank-hub-strip">` حذف و به متن خام تبدیل می‌کرد که در حالت `display: flex; flex-wrap: nowrap` موبایل به عرض یک حرف فشرده می‌شد. اکنون کل `<nav class="sa-rank-hub-strip">` و تمام لینک‌های دارای `sa-rank-hub-strip__*` یا `aria-current="page"` محافظت می‌شوند (با تست رگرسیون در `tests/test-design-2026.php`).

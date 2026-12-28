@@ -4561,6 +4561,7 @@ body.sa-2026 .sa-2026-prose .sa-rank-method__list li {
 	background: rgba(248, 250, 252, 0.96);
 	backdrop-filter: blur(8px);
 	box-shadow: 0 4px 14px rgba(22, 35, 58, 0.06);
+	white-space: nowrap;
 }
 .sa-rank-hub-strip__hub,
 .sa-rank-hub-strip__link,
@@ -4617,10 +4618,36 @@ body.sa-2026 .sa-2026-prose .sa-rank-hub-strip a[href]:not([href=""]).sa-rank-hu
 	color: #0f2b4d;
 	text-decoration: none;
 }
-/* Ensure direct non-link spans inside strip never collapse vertically */
-.sa-rank-hub-strip > span {
+/* Ensure active non-link pills & any direct spans inside strip always keep full pill geometry (v2.55.19) */
+.sa-rank-hub-strip > span,
+span.sa-rank-hub-strip__hub,
+span.sa-rank-hub-strip__link {
+	display: inline-flex;
+	align-items: center;
 	flex: 0 0 auto;
+	padding: 0.4rem 0.85rem;
+	border: 1px solid #2a4262;
+	border-radius: 999px;
+	background: #e8eef5;
+	color: #0f2b4d;
+	font-size: 0.82rem;
+	font-weight: 700;
+	line-height: 1.4;
+	text-decoration: none;
 	white-space: nowrap;
+	word-break: normal;
+	overflow-wrap: normal;
+}
+span.sa-rank-hub-strip__hub {
+	background: #16233a;
+	border-color: #16233a;
+	color: #ffffff;
+}
+html[data-sa-color-scheme="dark"] span.sa-rank-hub-strip__link,
+html[data-theme="dark"] span.sa-rank-hub-strip__link {
+	background: #334155;
+	border-color: #fbbf24;
+	color: #fef3c7;
 }
 
 /* v2.55.13 + v2.55.15 — Lightweight /rankings/ Hub: KPI bar, 2-col cards + sticky live-data sidebar */
@@ -5158,6 +5185,7 @@ html[data-sa-color-scheme="dark"] .sa-rank-hub-spark__line {
 		-webkit-overflow-scrolling: touch;
 		scrollbar-width: thin;
 		gap: 0.45rem;
+		white-space: nowrap;
 	}
 	.sa-rank-hub-strip > a,
 	.sa-rank-hub-strip > span,
@@ -5165,6 +5193,8 @@ html[data-sa-color-scheme="dark"] .sa-rank-hub-spark__line {
 	body.sa-2026 .sa-2026-prose .sa-rank-hub-strip a[href]:not([href=""]).sa-rank-hub-strip__link {
 		flex: 0 0 auto;
 		white-space: nowrap;
+		word-break: normal;
+		overflow-wrap: normal;
 	}
 	.sa-rank-light-hub__grid,
 	.sa-rank-light-hub--split .sa-rank-light-hub__grid {

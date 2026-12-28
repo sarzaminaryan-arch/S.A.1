@@ -334,17 +334,24 @@ function sa_rankings_hub_strip_html( $current_key = '' ) {
 	if ( '' === $hub_url ) {
 		return '';
 	}
-	$out  = '<nav class="sa-rank-hub-strip" aria-label="بخش‌های رتبه‌بندی ایران">';
-	$out .= '<a class="sa-rank-hub-strip__hub' . ( '' === $current_key ? ' is-active' : '' ) . '" href="' . esc_url( $hub_url ) . '"'
-		. ( '' === $current_key ? ' aria-current="page"' : '' ) . '>هاب رتبه‌بندی ایران</a>';
+	$out = '<nav class="sa-rank-hub-strip" aria-label="بخش‌های رتبه‌بندی ایران">';
+	if ( '' === $current_key ) {
+		// Active item renders as <span> (not self-link <a>) so no self-link filter or plugin can unwrap it into bare flex text (v2.55.19).
+		$out .= '<span class="sa-rank-hub-strip__hub is-active" aria-current="page">هاب رتبه‌بندی ایران</span>';
+	} else {
+		$out .= '<a class="sa-rank-hub-strip__hub" href="' . esc_url( $hub_url ) . '">هاب رتبه‌بندی ایران</a>';
+	}
 	foreach ( sa_rankings_sections() as $section ) {
 		$url = sa_rankings_section_url( $section['key'] );
 		if ( '' === $url ) {
 			continue;
 		}
 		$active = ( $section['key'] === $current_key );
-		$out   .= '<a class="sa-rank-hub-strip__link' . ( $active ? ' is-active' : '' ) . '" href="' . esc_url( $url ) . '"'
-			. ( $active ? ' aria-current="page"' : '' ) . '>' . esc_html( $section['title'] ) . '</a>';
+		if ( $active ) {
+			$out .= '<span class="sa-rank-hub-strip__link is-active" aria-current="page" data-sa-url="' . esc_url( $url ) . '">' . esc_html( $section['title'] ) . '</span>';
+		} else {
+			$out .= '<a class="sa-rank-hub-strip__link" href="' . esc_url( $url ) . '">' . esc_html( $section['title'] ) . '</a>';
+		}
 	}
 	$out .= '</nav>';
 	return $out;
