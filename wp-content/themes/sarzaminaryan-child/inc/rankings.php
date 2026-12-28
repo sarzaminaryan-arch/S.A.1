@@ -5547,7 +5547,7 @@ function sa_rankings_page_content( $content ) {
 		return function_exists( 'sa_rankings_section_offloaded' ) && sa_rankings_section_offloaded( $key, $has_filter );
 	};
 
-	$cards     = function_exists( 'sa_rankings_hub_cards_html' ) ? sa_rankings_hub_cards_html() : sa_rankings_section_hub_html( $args, $base );
+	$cards     = function_exists( 'sa_rankings_hub_cards_html' ) ? sa_rankings_hub_cards_html( ! $has_filter ) : sa_rankings_section_hub_html( $args, $base );
 	$show_rows = ( '' === $sa_lfs_out || $sa_lfs_key !== $args['indicator'] || 'desc' === $args['direction'] );
 	$out       = '<div class="sa-rank-embed">';
 

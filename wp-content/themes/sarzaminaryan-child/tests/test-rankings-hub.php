@@ -353,6 +353,26 @@ sa_hub_assert( false !== strpos( $activation_src, 'sa_rankings_sections()' ) && 
 $page_src = file_get_contents( SA_CHILD_DIR . 'page.php' );
 sa_hub_assert( false !== strpos( $page_src, 'sa_rankings_is_section_page' ), 'page.php gives section pages the full-width layout' );
 
+/* 9. v2.55.15 desktop engagement upgrade (light hub + sidebar + icons) -------- */
+
+$compact_hub = sa_rankings_hub_cards_html( false );
+sa_hub_assert( false !== strpos( $compact_hub, 'sa-rank-light-hub__icon' ) && false !== strpos( $compact_hub, '<svg ' ), 'v2.55.15: hub cards carry inline SVG icons' );
+sa_hub_assert( false === strpos( $compact_hub, 'sa-rank-hub-side' ), 'v2.55.15: compact filtered hub omits the sidebar' );
+sa_hub_assert( 9 === substr_count( $compact_hub, 'sa-rank-light-hub__card' ), 'v2.55.15: compact hub renders all 9 cards' );
+
+$split_hub = sa_rankings_hub_cards_html( true );
+sa_hub_assert( false !== strpos( $split_hub, 'sa-rank-light-hub--split' ), 'v2.55.15: clean hub uses split 2-col + sidebar layout' );
+sa_hub_assert( false !== strpos( $split_hub, 'sa-rank-hub-strip' ), 'v2.55.15: clean hub includes sticky quick-jump strip' );
+sa_hub_assert( false !== strpos( $split_hub, 'sa-rank-hub-kpis' ), 'v2.55.15: clean hub includes KPI strip' );
+sa_hub_assert( false !== strpos( $split_hub, 'name="lfs"' ) && false === strpos( $split_hub, '?lfs=' ), 'v2.55.15: sidebar search uses GET form with zero ?lfs= crawl-trap links' );
+sa_hub_assert( false !== strpos( $split_hub, 'sa-rank-hub-quick' ), 'v2.55.15: sidebar renders clean quick links' );
+sa_hub_assert( '' !== sa_rankings_section_icon_svg( 'unknown-key' ), 'v2.55.15: icon helper falls back safely for unknown keys' );
+
+$tpl_rank_src = file_get_contents( SA_CHILD_DIR . 'template-rankings.php' );
+sa_hub_assert( false !== strpos( $tpl_rank_src, 'sa_rankings_hub_cards_html( true )' ), 'v2.55.15: template-rankings passes true on clean landing URL only' );
+$rank_css_src = file_get_contents( SA_CHILD_DIR . 'assets/css/rankings.css' );
+sa_hub_assert( false !== strpos( $rank_css_src, 'position: sticky;' ) && false !== strpos( $rank_css_src, '.sa-rank-hub-side' ) && false !== strpos( $rank_css_src, 'prefers-reduced-motion: reduce' ), 'v2.55.15: rankings.css styles sticky strip, sidebar and reduced-motion' );
+
 if ( $sa_hub_failures > 0 ) {
 	echo "test-rankings-hub: {$sa_hub_failures} failure(s)\n";
 	exit( 1 );

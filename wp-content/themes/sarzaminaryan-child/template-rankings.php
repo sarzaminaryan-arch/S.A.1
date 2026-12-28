@@ -134,7 +134,7 @@ while ( have_posts() ) :
 
 		if ( ! $sa_has_any_filter ) {
 			if ( function_exists( 'sa_rankings_hub_cards_html' ) ) {
-				echo sa_rankings_hub_cards_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo sa_rankings_hub_cards_html( true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 			if ( '' !== $sa_lfs_html && ! $sa_offload( 'unemployment' ) ) {
 				echo $sa_lfs_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
