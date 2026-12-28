@@ -302,13 +302,13 @@ function arch_split_versus(a, logo, idx) {
   const p = a.palette, f = a.font, id = a.id, isDark = a.theme === "dark";
   const maxAll = Math.max(...[...a.top_items, ...a.bottom_items].map((x) => Math.abs(x.value)));
   const renderCol = (items, xBase, colColor) => items.map((it, i) => {
-    const y = 248 + i * 61;
-    const bw = Math.round(Math.max(0.06, Math.abs(it.value) / maxAll) * 194);
+    const y = 246 + i * 62;
+    const bw = Math.round(Math.max(0.08, Math.abs(it.value) / maxAll) * 190);
     return `
-    ${sphereBadge(id, xBase + 494, y + 20, 14, colColor, "#ffffff", rankTxt(it), isDark ? p.bg1 : "#fff", 12, true)}
-    ${rtlText(xBase + 468, y + 26, it.name, { size: it.name.length > 14 ? 15 : 17.5, weight: 700, color: p.text, font: f, anchor: "end" })}
-    ${glossyBar(id, xBase + 24 + (194 - bw), y + 12, bw, 14, 7, colColor, 0.96)}
-    ${smartVal(xBase + 218, y + 46, it.display, { size: 13.5, weight: 700, color: colColor, anchor: "end" })}`;
+    ${sphereBadge(id, xBase + 494, y + 19, 15.5, colColor, "#ffffff", rankTxt(it), isDark ? p.bg1 : "#fff", 14, true)}
+    ${rtlText(xBase + 466, y + 26, it.name, { size: it.name.length > 14 ? 17 : 19.5, weight: 700, color: isDark ? "#f8fafc" : p.text, font: f, anchor: "end" })}
+    ${glossyBar(id, xBase + 24 + (190 - bw), y + 9, bw, 15, 7.5, colColor, 0.96)}
+    ${smartVal(xBase + 214, y + 48, it.display, { size: 17.5, weight: 700, color: isDark ? "#f8fafc" : p.text, anchor: "end" })}`;
   }).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
   ${buildDefs(id, p, isDark)}${glassBg(id, p, isDark, 1200, 675, idx)}${header(id, 1200, p, a, isDark, 32)}
@@ -547,7 +547,7 @@ async function main() {
     const files = {};
     for (const j of jobs) {
       const outPath = path.join(sub, `${a.id}-${j.key}-${j.w}x${j.h}.webp`);
-      await sharp(Buffer.from(j.svg), { density: 96 }).resize(j.w, j.h).webp({ quality: 84, effort: 5 }).toFile(outPath);
+      await sharp(Buffer.from(j.svg), { density: 192 }).resize(j.w, j.h, { kernel: "lanczos3" }).webp({ quality: 92, effort: 5 }).toFile(outPath);
       files[j.key] = { path: path.relative(ROOT, outPath), width: j.w, height: j.h, bytes: fs.statSync(outPath).size };
       if (j.key === "featured") await sharp(outPath).png().toFile(path.join(PREVIEW_DIR, `${a.id}-featured.png`));
       if (j.key === "instagram" && i < 2) await sharp(outPath).png().toFile(path.join(PREVIEW_DIR, `${a.id}-instagram.png`));

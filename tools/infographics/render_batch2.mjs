@@ -653,7 +653,7 @@ async function main() {
     const files = {};
     for (const j of jobs) {
       const outPath = path.join(sub, `${a.id}-${j.key}-${j.w}x${j.h}.webp`);
-      await sharp(Buffer.from(j.svg), { density: 96 }).resize(j.w, j.h).webp({ quality: 86, effort: 5 }).toFile(outPath);
+      await sharp(Buffer.from(j.svg), { density: 192 }).resize(j.w, j.h, { kernel: "lanczos3" }).webp({ quality: 92, effort: 5 }).toFile(outPath);
       files[j.key] = { path: path.relative(ROOT, outPath), width: j.w, height: j.h, bytes: fs.statSync(outPath).size };
       if (j.key === "featured") {
         await sharp(outPath).png().toFile(path.join(PREVIEW_DIR, `${a.id}-featured.png`));

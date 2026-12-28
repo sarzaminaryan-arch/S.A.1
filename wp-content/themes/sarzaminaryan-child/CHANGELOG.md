@@ -1,3 +1,8 @@
+## 2.55.23 — 2026-12-26
+- حفظ ساختار چندستونه جدول‌های رتبه‌بندی (`sa-rank-table`) در `sa_2026_tables_to_text()` و جلوگیری از تبدیل آن‌ها به فهرست دوستونه با خط تیره.
+- افزودن استایل واکنش‌گرا و بدون اسکرول افقی برای `.sa-rank-table` در موبایل با تنظیم خودکار اندازهٔ فونت، سرستون زرد کهربایی (`#f59e0b`) و پشتیبانی حالت تیره.
+- پنهان‌کردن تامبنیل تکراری `figure.sa-serp-thumb` داخل متن مقاله.
+
 ## 2.55.22
 - Added `sa-ranking-article/1` creation + `cover.webp` / `serp_thumb.webp` sideload + automatic category + 12-filter gate validation to `inc/article-zip.php` (defaults to safe `draft`, optional explicit publish checkbox, rejects deprecated `FAQPage`/`HowTo`).
 - Added ranking-article `BreadcrumbList` trail fallback in `inc/breadcrumbs.php` (`خانه › رتبه‌بندی استان‌ها و شهرها › خوشه › مقاله`) and ensured `BreadcrumbList` emits on `RNK-*` posts even alongside SEO plugins.

@@ -77,13 +77,8 @@ def write_article(art, body_html):
         "qa_required_entities": art["qa_required_entities"],
         "qa_required_numbers": art["qa_required_numbers"],
     }
-    # Ensure {{SERP_THUMB_URL}} is included as a clean thumbnail note if not already present
-    if "{{SERP_THUMB_URL}}" not in body_html:
-        body_html = (
-            f'<figure class="sa-serp-thumb">'
-            f'<img src="{{{{SERP_THUMB_URL}}}}" alt="{art["serp_thumb_alt"]}" width="600" height="450" loading="lazy" decoding="async" />'
-            f'</figure>\n' + body_html
-        )
+    # Do NOT inject duplicate <figure class="sa-serp-thumb"> inside article body
+    # (serp_thumb.webp remains in the ZIP package for SEO / card thumbnails).
     # Match exact QA filter expectations (meta_title, meta_desc, target_words, required_entities)
     meta["target_words"] = art["qa_target_words"]
     meta["meta_title"] = art["seo"]["title"]
