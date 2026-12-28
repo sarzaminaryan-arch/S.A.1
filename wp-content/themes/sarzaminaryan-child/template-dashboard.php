@@ -57,11 +57,6 @@ get_header();
 			<span class="sa-topbar__crumb">اطلس تعاملی ۳۱ استان و ۴۸۳ شهرستان</span>
 		</div>
 
-		<div class="sa-topsearch" role="search">
-			<svg class="sa-topsearch__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-			<input type="search" id="sa-top-search" placeholder="جست‌وجو در جدول ۳۱ استان (نام، مرکز، همسایه)…" aria-label="جست‌وجو در جدول استان‌ها" autocomplete="off">
-		</div>
-
 		<div class="sa-topbar__actions">
 			<span class="sa-livepill" title="دادهٔ رسمی ایران: سرشماری ۱۳۹۵ مرکز آمار ایران؛ مرزها از OpenStreetMap / ایران‌مپ‌کور"><span class="sa-livepill__dot" aria-hidden="true"></span>پایهٔ داده: سرشماری ۱۳۹۵</span>
 			<?php if ( '' !== $sa_tarin_url ) : ?>
@@ -84,11 +79,9 @@ get_header();
 			<p class="sa-hero2__sub">اطلس تعاملی ۳۱ استان و ۴۸۳ شهرستان ایران: مرزهای دقیق، جمعیت، مساحت، تراکم، جاذبه‌های ثبت‌شده و شناسنامهٔ کامل هر استان و شهرستان — با دو پوستهٔ تیره و روشن و ارقام فارسی.</p>
 			<nav class="sa-subnav" aria-label="بخش‌های داشبورد">
 				<a href="#map" class="is-primary-pill">نقشه و شناسنامه</a>
-				<a href="#kpis">شاخص‌های کلیدی</a>
-				<a href="#charts">نمودارها</a>
-				<a href="#table">جدول استان‌ها</a>
 				<a href="<?php echo esc_url( home_url( '/province/' ) ); ?>">آرشیو استان‌ها ↗</a>
 				<a href="<?php echo esc_url( home_url( '/city/' ) ); ?>">آرشیو شهرها ↗</a>
+				<a href="<?php echo esc_url( home_url( '/rankings/' ) ); ?>">رتبه‌بندی استان‌ها ↗</a>
 			</nav>
 		</div>
 		<aside class="sa-datecard" aria-label="تاریخ و ساعت">
@@ -184,148 +177,6 @@ get_header();
 					<div class="sa-id-frame sa-id-frame--county" id="sa-county-id-frame" aria-live="polite"></div>
 				</div>
 			</div>
-		</section>
-
-		<!-- ============ فیلترهای سراسری ============ -->
-		<section class="sa-filters" aria-label="فیلترهای سراسری">
-			<div class="sa-filters__head">
-				<h2 class="sa-dash__h2 sa-dash__h2--inline"><span>فیلتر و نمودارها</span></h2>
-				<p class="sa-dash__scope" id="sa-dash-scope" aria-live="polite"></p>
-			</div>
-			<div class="sa-filters__row">
-				<div class="sa-field">
-					<label for="sa-f-province">استان</label>
-					<select id="sa-f-province">
-						<option value="all">همهٔ استان‌ها (۳۱)</option>
-					</select>
-				</div>
-				<div class="sa-field">
-					<label for="sa-f-pop-min">جمعیت — از <output id="sa-f-pop-min-out" for="sa-f-pop-min">۰</output></label>
-					<input type="range" id="sa-f-pop-min" min="0" max="13500000" step="25000" value="0">
-				</div>
-				<div class="sa-field">
-					<label for="sa-f-pop-max">تا <output id="sa-f-pop-max-out" for="sa-f-pop-max">۱۳٬۵۰۰٬۰۰۰</output> نفر</label>
-					<input type="range" id="sa-f-pop-max" min="0" max="13500000" step="25000" value="13500000">
-				</div>
-				<div class="sa-field">
-					<label for="sa-f-area-min">مساحت — از <output id="sa-f-area-min-out" for="sa-f-area-min">۰</output></label>
-					<input type="range" id="sa-f-area-min" min="0" max="185000" step="1000" value="0">
-				</div>
-				<div class="sa-field">
-					<label for="sa-f-area-max">تا <output id="sa-f-area-max-out" for="sa-f-area-max">۱۸۵٬۰۰۰</output> km²</label>
-					<input type="range" id="sa-f-area-max" min="0" max="185000" step="1000" value="185000">
-				</div>
-				<div class="sa-field sa-field--check">
-					<label for="sa-f-border">
-						<input type="checkbox" id="sa-f-border">
-						فقط استان‌های مرزنشین
-					</label>
-				</div>
-				<div class="sa-field sa-field--btn">
-					<button type="button" class="sa-btn sa-btn--ghost" id="sa-f-reset">بازنشانی</button>
-				</div>
-			</div>
-			<p class="sa-filters__note">فیلترها روی شاخص‌های کلیدی، نمودارها، جدول ماتریسی و نقشه به‌صورت هم‌زمان اعمال می‌شوند.</p>
-		</section>
-
-		<!-- ============ شاخص‌های کلیدی (کارت‌های گرادیانی) ============ -->
-		<section id="kpis" class="sa-dash__sec" aria-label="شاخص‌های کلیدی">
-			<div class="sa-sec-head">
-				<h2 class="sa-dash__h2">شاخص‌های کلیدی ملی و استانی</h2>
-				<p class="sa-sec-head__hint">هر کارت، سهم فیلتر جاری از کل کشور را نشان می‌دهد.</p>
-			</div>
-			<div class="sa-kpis" id="sa-kpis">
-				<article class="sa-kpi sa-sk" aria-hidden="true"></article>
-				<article class="sa-kpi sa-sk" aria-hidden="true"></article>
-				<article class="sa-kpi sa-sk" aria-hidden="true"></article>
-				<article class="sa-kpi sa-sk" aria-hidden="true"></article>
-				<article class="sa-kpi sa-sk" aria-hidden="true"></article>
-			</div>
-			<p class="sa-dash__fineprint" id="sa-kpi-note"></p>
-		</section>
-
-		<!-- ============ نمودارها ============ -->
-		<section id="charts" class="sa-dash__sec" aria-label="نمودارها و ستون‌ها">
-			<div class="sa-sec-head">
-				<h2 class="sa-dash__h2">نمودارها و ستون‌های تحلیلی استان‌ها</h2>
-			</div>
-			<div class="sa-charts">
-				<section class="sa-panel sa-panel--wide" aria-label="مقایسه جمعیت استان‌ها">
-					<div class="sa-panel__head">
-						<h3>ستون مقایسه‌ای جمعیت ۳۱ استان <small>(نزولی، نفر — با کلیک روی هر استان، شناسنامهٔ آن باز می‌شود)</small></h3>
-					</div>
-					<div class="sa-chart" id="chart-pop"><div class="sa-sk sa-sk--tall"></div></div>
-				</section>
-				<section class="sa-panel" aria-label="سهم مساحت پنج استان بزرگ">
-					<div class="sa-panel__head">
-						<h3>سهم مساحت؛ ۵ استان پهناور و سایر <small>(کیلومتر مربع)</small></h3>
-					</div>
-					<div class="sa-chart" id="chart-area-donut"><div class="sa-sk sa-sk--tall"></div></div>
-				</section>
-				<section class="sa-panel" aria-label="شمار شهرستان‌ها به تفکیک استان">
-					<div class="sa-panel__head">
-						<h3>ستون شمار شهرستان‌ها به تفکیک استان <small>(از ۴۸۳ شهرستان کشور)</small></h3>
-					</div>
-					<div class="sa-chart" id="chart-counties"><div class="sa-sk sa-sk--tall"></div></div>
-				</section>
-				<section class="sa-panel" aria-label="استان‌های مرزنشین و کشورهای همسایه">
-					<div class="sa-panel__head">
-						<h3>مرزهای زمینی و کشورهای همسایه <small>(۱۶ استان مرزی)</small></h3>
-					</div>
-					<div class="sa-chart" id="chart-borders"><div class="sa-sk sa-sk--tall"></div></div>
-				</section>
-				<section class="sa-panel" aria-label="پراکندگی مساحت در برابر جمعیت">
-					<div class="sa-panel__head">
-						<h3>ماتریس پراکندگی: مساحت × جمعیت <small>(رنگ = تراکم)</small></h3>
-					</div>
-					<div class="sa-chart" id="chart-scatter"><div class="sa-sk sa-sk--tall"></div></div>
-				</section>
-				<section class="sa-panel" aria-label="تراکم جمعیت استان‌ها">
-					<div class="sa-panel__head">
-						<h3>ستون تراکم نسبی جمعیت استان‌ها <small>(نفر بر کیلومتر مربع)</small></h3>
-					</div>
-					<div class="sa-chart" id="chart-density"><div class="sa-sk sa-sk--tall"></div></div>
-				</section>
-			</div>
-		</section>
-
-		<!-- ============ جدول ماتریسی استان‌ها ============ -->
-		<section id="table" class="sa-dash__sec" aria-label="جدول استان‌ها">
-			<div class="sa-sec-head">
-				<h2 class="sa-dash__h2">جدول ماتریسی ۳۱ استان ایران</h2>
-			</div>
-			<div class="sa-table-tools">
-				<div class="sa-field sa-field--grow">
-					<label class="sa-visually-hidden" for="sa-t-search">جست‌وجو در جدول</label>
-					<input type="search" id="sa-t-search" placeholder="جست‌وجو: نام استان، مرکز یا همسایگان…" autocomplete="off">
-				</div>
-				<label class="sa-check-inline" for="sa-t-border">
-					<input type="checkbox" id="sa-t-border">
-					فقط مرزنشین
-				</label>
-				<button type="button" class="sa-btn sa-btn--gold" id="sa-t-csv">خروجی CSV</button>
-				<p class="sa-table-tools__hint" id="sa-t-hint">با کلیک روی هر ردیف استان، نقشه و شناسنامهٔ آن استان در بالای صفحه فعال می‌شود.</p>
-			</div>
-			<div class="sa-table-wrap" id="sa-table-wrap" tabindex="0" role="region" aria-label="جدول دادهٔ استان‌ها">
-				<table class="sa-table" id="sa-table">
-					<thead>
-						<tr>
-							<th scope="col"><button type="button" class="sa-sort" data-key="rank">#</button></th>
-							<th scope="col"><button type="button" class="sa-sort" data-key="name">نام استان</button></th>
-							<th scope="col"><button type="button" class="sa-sort" data-key="capital">مرکز</button></th>
-							<th scope="col"><button type="button" class="sa-sort is-desc" data-key="population">جمعیت</button></th>
-							<th scope="col"><button type="button" class="sa-sort" data-key="area">مساحت (km²)</button></th>
-							<th scope="col"><button type="button" class="sa-sort" data-key="density">تراکم</button></th>
-							<th scope="col"><button type="button" class="sa-sort" data-key="counties">شهرستان‌ها</button></th>
-							<th scope="col"><button type="button" class="sa-sort" data-key="border">مرز بین‌المللی</button></th>
-							<th scope="col">عملیات نقشه</th>
-							<th scope="col"><button type="button" class="sa-sort" data-key="attractions">جاذبه‌ها</button></th>
-						</tr>
-					</thead>
-					<tbody id="sa-tbody"><tr><td colspan="10"><div class="sa-sk sa-sk--tall"></div></td></tr></tbody>
-				</table>
-			</div>
-			<nav class="sa-pager" id="sa-pager" aria-label="صفحه‌بندی جدول"></nav>
 		</section>
 
 		<!-- ============ منابع و شفاف‌سازی داده ============ -->

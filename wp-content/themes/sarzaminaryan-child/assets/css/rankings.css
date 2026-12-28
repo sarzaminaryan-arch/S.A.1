@@ -4587,3 +4587,127 @@ body.sa-2026 .sa-2026-prose .sa-rank-method__list li {
 	border-color: #2a4262;
 	color: #1e324c;
 }
+
+/* v2.55.13 — Lightweight /rankings/ Hub cards & related encyclopedia hubs strip */
+.sa-rank-light-hub {
+	margin: 1.5rem 0 2rem;
+}
+.sa-rank-light-hub__intro {
+	margin: 0 0 1.25rem;
+	color: #334155;
+	font-size: 1rem;
+	line-height: 1.9;
+}
+.sa-rank-light-hub__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1rem;
+}
+.sa-rank-light-hub__card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.45rem;
+	padding: 1.15rem 1.25rem;
+	border: 1px solid #d8dee8;
+	border-inline-start: 4px solid #d97706;
+	border-radius: 14px;
+	background: #ffffff;
+	color: #16233a;
+	text-decoration: none;
+	box-shadow: 0 4px 14px rgba(22, 35, 58, 0.06);
+	transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.sa-rank-light-hub__card:hover,
+.sa-rank-light-hub__card:focus-visible {
+	transform: translateY(-2px);
+	border-color: #2a4262;
+	box-shadow: 0 10px 24px rgba(22, 35, 58, 0.12);
+}
+.sa-rank-light-hub__badge {
+	align-self: flex-start;
+	padding: 0.18rem 0.65rem;
+	border-radius: 999px;
+	background: #fef3c7;
+	color: #92400e;
+	font-size: 0.75rem;
+	font-weight: 800;
+}
+.sa-rank-light-hub__title {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	color: #16233a;
+	font-size: 1.08rem;
+	font-weight: 800;
+	line-height: 1.5;
+}
+.sa-rank-light-hub__desc {
+	margin: 0;
+	color: #475569;
+	font-size: 0.9rem;
+	line-height: 1.7;
+}
+.sa-rank-light-hub__cta {
+	margin-top: auto;
+	padding-top: 0.5rem;
+	color: #1b60a5;
+	font-size: 0.85rem;
+	font-weight: 800;
+}
+
+.sa-rank-related-hubs {
+	margin: 2rem 0 1rem;
+	padding: 1.25rem;
+	border: 1px solid #d8dee8;
+	border-radius: 16px;
+	background: #f8fafc;
+}
+.sa-rank-related-hubs__title {
+	margin: 0 0 0.9rem;
+	padding-inline-start: 0.6em;
+	border-inline-start: 4px solid #d97706;
+	color: #16233a;
+	font-size: 1.12rem;
+	font-weight: 800;
+}
+.sa-rank-related-hubs__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+	gap: 0.75rem;
+}
+.sa-rank-related-hubs__card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding: 0.85rem 1rem;
+	border: 1px solid #dbe3ec;
+	border-radius: 12px;
+	background: #ffffff;
+	color: #16233a;
+	text-decoration: none;
+}
+.sa-rank-related-hubs__card:hover,
+.sa-rank-related-hubs__card:focus-visible {
+	border-color: #d97706;
+}
+.sa-rank-related-hubs__card strong {
+	color: #16233a;
+	font-size: 0.92rem;
+	font-weight: 800;
+}
+.sa-rank-related-hubs__card span {
+	color: #475569;
+	font-size: 0.8rem;
+	line-height: 1.55;
+}
+
+@media (max-width: 960px) {
+	.sa-rank-light-hub__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (max-width: 640px) {
+	.sa-rank-light-hub__grid {
+		grid-template-columns: 1fr;
+	}
+}

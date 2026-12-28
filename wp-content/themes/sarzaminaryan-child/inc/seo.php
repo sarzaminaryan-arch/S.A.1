@@ -532,6 +532,13 @@ function sa_seo_title() {
 				return $sports_title . ' | ' . $site;
 			}
 		}
+		// v2.55.13: dedicated rankings hub and 9 child-page titles.
+		if ( function_exists( 'sa_rankings_seo_title' ) ) {
+			$rankings_title = sa_rankings_seo_title( $post );
+			if ( '' !== $rankings_title ) {
+				return $rankings_title . ' | ' . $site;
+			}
+		}
 		// Phase 7 §3 + v2.41.0 + v2.55.9: intent-matched county title with verified ranking hook.
 		if ( $post && 'city' === $post->post_type ) {
 			$county_name = function_exists( 'sa_county_name' ) ? sa_county_name( $post->ID, false ) : get_the_title( $post );
@@ -1087,6 +1094,13 @@ function sa_seo_description() {
 				$sports_desc = sa_sports_seo_description( $post );
 				if ( '' !== $sports_desc ) {
 					return sa_truncate_to_155( $sports_desc );
+				}
+			}
+			// v2.55.13: dedicated rankings hub and 9 child-page descriptions.
+			if ( function_exists( 'sa_rankings_seo_description' ) ) {
+				$rankings_desc = sa_rankings_seo_description( $post );
+				if ( '' !== $rankings_desc ) {
+					return sa_truncate_to_155( $rankings_desc );
 				}
 			}
 			if ( 'dashboard' === $slug || 'template-dashboard.php' === $tpl ) {
@@ -1848,22 +1862,54 @@ function sa_ai_robots_txt( $output, $public ) {
 	if ( ! $public || sa_seo_plugin_active() ) {
 		return $output;
 	}
-	if ( false !== strpos( $output, 'OAI-SearchBot' ) ) {
-		return $output; // Already declared (e.g. by a future core/plugin rule).
+	$sa_output = (string) $output;
+	$blocks    = array();
+	if ( false === strpos( $sa_output, 'OAI-SearchBot' ) ) {
+		$blocks[] = "User-agent: OAI-SearchBot\n"
+			. "Allow: /\n"
+			. "\n"
+			. "User-agent: ChatGPT-User\n"
+			. "Allow: /\n"
+			. "\n"
+			. "User-agent: GPTBot\n"
+			. 'Disallow: /';
 	}
-	$extra = "User-agent: OAI-SearchBot\n"
-		. "Allow: /\n"
-		. "\n"
-		. "User-agent: ChatGPT-User\n"
-		. "Allow: /\n"
-		. "\n"
-		. "User-agent: GPTBot\n"
-		. "Disallow: /\n";
+	// v2.55.11 + v2.55.13: block parameterized crawl traps on /rankings/ AND all child pages (/rankings/<slug>/?*)
+	// for generic crawlers/bots while keeping Googlebot & Bingbot free to discover clean and filtered views.
+	if ( false === strpos( $sa_output, 'Disallow: /rankings/*/?*' ) ) {
+		$blocks[] = "User-agent: *\n"
+			. "Disallow: /rankings/?*\n"
+			. 'Disallow: /rankings/*/?*';
+	}
+	if ( false === strpos( $sa_output, 'User-agent: Googlebot' ) ) {
+		$blocks[] = "User-agent: Googlebot\n"
+			. "Allow: /rankings/\n"
+			. "Allow: /rankings/?*\n"
+			. "Allow: /rankings/*/\n"
+			. "Allow: /rankings/*/?*\n"
+			. "Disallow: /wp-admin/\n"
+			. 'Allow: /wp-admin/admin-ajax.php';
+	}
+	if ( false === strpos( $sa_output, 'User-agent: Bingbot' ) ) {
+		$blocks[] = "User-agent: Bingbot\n"
+			. "Allow: /rankings/\n"
+			. "Allow: /rankings/?*\n"
+			. "Allow: /rankings/*/\n"
+			. "Allow: /rankings/*/?*\n"
+			. "Disallow: /wp-admin/\n"
+			. 'Allow: /wp-admin/admin-ajax.php';
+	}
 	// v2.22.75: هسته خودش «Sitemap:» را می‌نویسد؛ فقط اگر نبود اضافه می‌کنیم (تکراری نشود).
-	if ( false === stripos( (string) $output, 'Sitemap:' ) ) {
-		$extra .= "\n" . 'Sitemap: ' . home_url( '/wp-sitemap.xml' ) . "\n";
+	if ( false === stripos( $sa_output, 'Sitemap:' ) ) {
+		$blocks[] = 'Sitemap: ' . home_url( '/wp-sitemap.xml' );
 	}
-	return rtrim( (string) $output ) . "\n\n" . $extra;
+	if ( ! $blocks ) {
+		return $output;
+	}
+	$sa_joined = implode( "\n\n", $blocks );
+	return '' === trim( $sa_output )
+		? $sa_joined . "\n"
+		: rtrim( $sa_output ) . "\n\n" . $sa_joined . "\n";
 }
 add_filter( 'robots_txt', 'sa_ai_robots_txt', 20, 2 );
 

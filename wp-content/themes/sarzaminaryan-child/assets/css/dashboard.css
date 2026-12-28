@@ -2062,12 +2062,32 @@ body.sa-dash--framed .sa-topbar__context {
 }
 
 .sa-charts > .sa-panel:not(.sa-panel--wide) {
-	grid-column: span 5;
+	grid-column: span 6;
+}
+
+.sa-charts > .sa-panel--wide {
+	grid-column: 1 / -1;
 }
 
 .sa-chart {
+	display: block;
+	width: 100%;
 	min-height: 150px;
 	min-width: 0;
+	overflow: visible;
+}
+
+.sa-chart svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-width: 100%;
+}
+
+.sa-dash__h2 {
+	border-inline-start: 4px solid #d97706;
+	padding-inline-start: 0.6em;
+	font-weight: 800;
 }
 
 /* نمودار میله‌ای افقی */

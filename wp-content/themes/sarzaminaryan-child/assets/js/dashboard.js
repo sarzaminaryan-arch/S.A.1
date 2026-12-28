@@ -1577,15 +1577,23 @@
 			bindEmptyResets( box );
 			return;
 		}
-		var W = 660, H = 400, mR = 20, mL = 86, mT = 16, mB = 46;
-		var xMax = niceCeil( Math.max.apply( null, list.map( function ( p ) {
-			return p.area;
-		} ) ) );
-		var yMax = niceCeil( Math.max.apply( null, list.map( function ( p ) {
-			return p.population;
-		} ) ) );
-		var dens = list.map( function ( p ) {
-			return p.density || 0;
+		var W = 660, H = 400, mL = 94, mR = 24, mT = 20, mB = 50;
+		var valid = list.filter( function ( p ) {
+			return Number.isFinite( Number( p.area ) ) && Number.isFinite( Number( p.population ) ) && Number( p.area ) >= 0 && Number( p.population ) >= 0;
+		} );
+		if ( ! valid.length ) {
+			box.innerHTML = emptyHTML( 'دادهٔ معتبر برای نمودار پراکندگی در دسترس نیست.' );
+			bindEmptyResets( box );
+			return;
+		}
+		var xMax = niceCeil( Math.max.apply( null, valid.map( function ( p ) {
+			return Number( p.area ) || 0;
+		} ) ) || 1 );
+		var yMax = niceCeil( Math.max.apply( null, valid.map( function ( p ) {
+			return Number( p.population ) || 0;
+		} ) ) || 1 );
+		var dens = valid.map( function ( p ) {
+			return Number( p.density ) || 0;
 		} ).sort( function ( a, b ) {
 			return a - b;
 		} );
@@ -1593,10 +1601,19 @@
 		var t2 = dens[ Math.floor( ( dens.length * 2 ) / 3 ) ] || 0;
 
 		function x( v ) {
-			return mR + ( v / xMax ) * ( W - mL - mR );
+			return mL + ( v / xMax ) * ( W - mL - mR );
 		}
 		function y( v ) {
 			return H - mB - ( v / yMax ) * ( H - mT - mB );
+		}
+		function faCompact( v ) {
+			if ( v >= 1000000 ) {
+				return faN1( Math.round( ( v / 1000000 ) * 10 ) / 10 ) + ' م';
+			}
+			if ( v >= 1000 ) {
+				return faN( Math.round( v / 1000 ) ) + ' هـ';
+			}
+			return faN( Math.round( v ) );
 		}
 		var sp = getScatterPalette();
 		function dcolor( d ) {
@@ -1607,20 +1624,20 @@
 		var i, v;
 		for ( i = 0; i <= 4; i++ ) {
 			v = ( yMax / 4 ) * i;
-			svg += '<line x1="' + mR + '" x2="' + ( W - mL ) + '" y1="' + y( v ) + '" y2="' + y( v ) + '" class="grid"/>' +
-				'<text x="' + ( mR - 8 ) + '" y="' + ( y( v ) + 4 ) + '" text-anchor="end" class="tick">' + faN( v ) + '</text>';
+			svg += '<line x1="' + mL + '" x2="' + ( W - mR ) + '" y1="' + y( v ) + '" y2="' + y( v ) + '" class="grid"/>' +
+				'<text x="' + ( mL - 10 ) + '" y="' + ( y( v ) + 4 ) + '" text-anchor="end" class="tick">' + faCompact( v ) + '</text>';
 		}
 		for ( i = 0; i <= 4; i++ ) {
 			v = ( xMax / 4 ) * i;
 			svg += '<line x1="' + x( v ) + '" x2="' + x( v ) + '" y1="' + mT + '" y2="' + ( H - mB ) + '" class="grid"/>' +
-				'<text x="' + x( v ) + '" y="' + ( H - mB + 20 ) + '" text-anchor="middle" class="tick">' + faN( v ) + '</text>';
+				'<text x="' + x( v ) + '" y="' + ( H - mB + 20 ) + '" text-anchor="middle" class="tick">' + faCompact( v ) + '</text>';
 		}
-		svg += '<text x="' + ( ( W - mL + mR ) / 2 ) + '" y="' + ( H - 6 ) + '" text-anchor="middle" class="axis-label">مساحت (km²)</text>' +
+		svg += '<text x="' + ( ( mL + ( W - mR ) ) / 2 ) + '" y="' + ( H - 8 ) + '" text-anchor="middle" class="axis-label">مساحت (km²)</text>' +
 			'<text x="16" y="' + ( ( H - mB + mT ) / 2 ) + '" text-anchor="middle" class="axis-label" transform="rotate(-90 16 ' + ( ( H - mB + mT ) / 2 ) + ')">جمعیت</text>';
 
-		list.forEach( function ( p ) {
-			var cx = x( p.area ).toFixed( 1 ), cy = y( p.population ).toFixed( 1 );
-			svg += '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="' + dcolor( p.density || 0 ) + '" data-slug="' + esc( p.slug ) + '" tabindex="0" role="button"' +
+		valid.forEach( function ( p ) {
+			var cx = x( Number( p.area ) || 0 ).toFixed( 1 ), cy = y( Number( p.population ) || 0 ).toFixed( 1 );
+			svg += '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="' + dcolor( Number( p.density ) || 0 ) + '" data-slug="' + esc( p.slug ) + '" tabindex="0" role="button"' +
 				' aria-label="' + esc( p.name ) + ': جمعیت ' + faN( p.population ) + ' نفر، مساحت ' + faN( p.area ) + ' کیلومتر مربع"></circle>';
 		} );
 		svg += '</svg>';
@@ -1861,24 +1878,49 @@
 	}
 
 	function syncOutputs() {
-		var pop = clampPair( byId( 'sa-f-pop-min' ), byId( 'sa-f-pop-max' ) );
-		var area = clampPair( byId( 'sa-f-area-min' ), byId( 'sa-f-area-max' ) );
-		byId( 'sa-f-pop-min-out' ).textContent = faN( pop[ 0 ] );
-		byId( 'sa-f-pop-max-out' ).textContent = faN( pop[ 1 ] );
-		byId( 'sa-f-area-min-out' ).textContent = faN( area[ 0 ] );
-		byId( 'sa-f-area-max-out' ).textContent = faN( area[ 1 ] );
+		var popMinEl = byId( 'sa-f-pop-min' ), popMaxEl = byId( 'sa-f-pop-max' );
+		var areaMinEl = byId( 'sa-f-area-min' ), areaMaxEl = byId( 'sa-f-area-max' );
+		if ( popMinEl && popMaxEl ) {
+			var pop = clampPair( popMinEl, popMaxEl );
+			var popMinOut = byId( 'sa-f-pop-min-out' ), popMaxOut = byId( 'sa-f-pop-max-out' );
+			if ( popMinOut ) { popMinOut.textContent = faN( pop[ 0 ] ); }
+			if ( popMaxOut ) { popMaxOut.textContent = faN( pop[ 1 ] ); }
+		}
+		if ( areaMinEl && areaMaxEl ) {
+			var area = clampPair( areaMinEl, areaMaxEl );
+			var areaMinOut = byId( 'sa-f-area-min-out' ), areaMaxOut = byId( 'sa-f-area-max-out' );
+			if ( areaMinOut ) { areaMinOut.textContent = faN( area[ 0 ] ); }
+			if ( areaMaxOut ) { areaMaxOut.textContent = faN( area[ 1 ] ); }
+		}
+	}
+
+	function safeRenderChart( boxId, fn, list ) {
+		try {
+			fn( list );
+		} catch ( err ) {
+			var box = byId( boxId );
+			if ( box ) {
+				box.innerHTML = emptyHTML( 'نمودار موقتاً در دسترس نیست. لطفاً صفحه را تازه‌سازی کنید.' );
+			}
+			if ( window.console && console.error ) {
+				console.error( '[sa-dashboard] chart render error:', boxId, err );
+			}
+		}
 	}
 
 	function applyAll() {
 		var list = filtered();
-		byId( 'sa-dash-scope' ).textContent = scopeText( list );
+		var scopeEl = byId( 'sa-dash-scope' );
+		if ( scopeEl ) {
+			scopeEl.textContent = scopeText( list );
+		}
 		renderKpis( list );
-		renderPopChart( list );
-		renderDonut( list );
-		renderCountyChart( list );
-		renderBorderChart( list );
-		renderScatter( list );
-		renderDensityChart( list );
+		safeRenderChart( 'chart-pop', renderPopChart, list );
+		safeRenderChart( 'chart-area-donut', renderDonut, list );
+		safeRenderChart( 'chart-counties', renderCountyChart, list );
+		safeRenderChart( 'chart-borders', renderBorderChart, list );
+		safeRenderChart( 'chart-scatter', renderScatter, list );
+		safeRenderChart( 'chart-density', renderDensityChart, list );
 		state.page = 1;
 		renderTable();
 		colorMap();
@@ -1896,14 +1938,24 @@
 		state.areaMin = 0;
 		state.areaMax = AREA_LIMIT;
 		state.borderOnly = false;
-		byId( 'sa-f-province' ).value = 'all';
+		var fProvEl = byId( 'sa-f-province' );
+		if ( fProvEl ) {
+			fProvEl.value = 'all';
+		}
 		var popMin = byId( 'sa-f-pop-min' ), popMax = byId( 'sa-f-pop-max' );
 		var areaMin = byId( 'sa-f-area-min' ), areaMax = byId( 'sa-f-area-max' );
-		popMin.value = 0;
-		popMax.value = popMax.max;
-		areaMin.value = 0;
-		areaMax.value = areaMax.max;
-		byId( 'sa-f-border' ).checked = false;
+		if ( popMin && popMax ) {
+			popMin.value = 0;
+			popMax.value = popMax.max;
+		}
+		if ( areaMin && areaMax ) {
+			areaMin.value = 0;
+			areaMax.value = areaMax.max;
+		}
+		var fBorderEl = byId( 'sa-f-border' );
+		if ( fBorderEl ) {
+			fBorderEl.checked = false;
+		}
 		var tborder = byId( 'sa-t-border' );
 		if ( tborder ) {
 			tborder.checked = false;
@@ -1996,16 +2048,22 @@
 			} );
 		}
 
-		byId( 'sa-f-province' ).addEventListener( 'change', function ( e ) {
-			state.province = e.target.value;
-			if ( state.province !== 'all' ) {
-				selectProvince( state.province, false );
-			}
-			applyAll();
-		} );
+		var fProvSel = byId( 'sa-f-province' );
+		if ( fProvSel ) {
+			fProvSel.addEventListener( 'change', function ( e ) {
+				state.province = e.target.value;
+				if ( state.province !== 'all' ) {
+					selectProvince( state.province, false );
+				}
+				applyAll();
+			} );
+		}
 
 		[ [ 'sa-f-pop-min', 'sa-f-pop-max', 'popMin', 'popMax' ], [ 'sa-f-area-min', 'sa-f-area-max', 'areaMin', 'areaMax' ] ].forEach( function ( cfg ) {
 			var mn = byId( cfg[ 0 ] ), mx = byId( cfg[ 1 ] );
+			if ( ! mn || ! mx ) {
+				return;
+			}
 			function upd() {
 				var pair = clampPair( mn, mx );
 				state[ cfg[ 2 ] ] = pair[ 0 ];
@@ -2017,27 +2075,35 @@
 			mx.addEventListener( 'input', upd );
 		} );
 
-		byId( 'sa-f-border' ).addEventListener( 'change', function ( e ) {
-			state.borderOnly = e.target.checked;
-			var tborder = byId( 'sa-t-border' );
-			if ( tborder ) {
-				tborder.checked = e.target.checked;
-				state.tableBorder = e.target.checked;
-			}
-			applyAll();
-		} );
+		var fBorderCb = byId( 'sa-f-border' );
+		if ( fBorderCb ) {
+			fBorderCb.addEventListener( 'change', function ( e ) {
+				state.borderOnly = e.target.checked;
+				var tborder = byId( 'sa-t-border' );
+				if ( tborder ) {
+					tborder.checked = e.target.checked;
+					state.tableBorder = e.target.checked;
+				}
+				applyAll();
+			} );
+		}
 
 		var tborder2 = byId( 'sa-t-border' );
 		if ( tborder2 ) {
 			tborder2.addEventListener( 'change', function ( e ) {
 				state.tableBorder = e.target.checked;
-				byId( 'sa-f-border' ).checked = e.target.checked;
+				if ( fBorderCb ) {
+					fBorderCb.checked = e.target.checked;
+				}
 				state.borderOnly = e.target.checked;
 				applyAll();
 			} );
 		}
 
-		byId( 'sa-f-reset' ).addEventListener( 'click', resetFilters );
+		var fResetBtn = byId( 'sa-f-reset' );
+		if ( fResetBtn ) {
+			fResetBtn.addEventListener( 'click', resetFilters );
+		}
 
 		var searchEl = byId( 'sa-t-search' );
 		if ( searchEl ) {
@@ -2048,7 +2114,10 @@
 			} );
 		}
 
-		byId( 'sa-t-csv' ).addEventListener( 'click', exportCsv );
+		var csvBtn = byId( 'sa-t-csv' );
+		if ( csvBtn ) {
+			csvBtn.addEventListener( 'click', exportCsv );
+		}
 
 		var metricSel = byId( 'sa-map-metric' );
 		if ( metricSel ) {
@@ -2171,12 +2240,16 @@
 		initChrome();
 		var popMin = byId( 'sa-f-pop-min' ), popMax = byId( 'sa-f-pop-max' );
 		var areaMin = byId( 'sa-f-area-min' ), areaMax = byId( 'sa-f-area-max' );
-		popMax.max = String( POP_LIMIT );
-		popMin.max = String( POP_LIMIT );
-		popMax.value = String( POP_LIMIT );
-		areaMax.max = String( AREA_LIMIT );
-		areaMin.max = String( AREA_LIMIT );
-		areaMax.value = String( AREA_LIMIT );
+		if ( popMin && popMax ) {
+			popMax.max = String( POP_LIMIT );
+			popMin.max = String( POP_LIMIT );
+			popMax.value = String( POP_LIMIT );
+		}
+		if ( areaMin && areaMax ) {
+			areaMax.max = String( AREA_LIMIT );
+			areaMin.max = String( AREA_LIMIT );
+			areaMax.value = String( AREA_LIMIT );
+		}
 		state.popMax = POP_LIMIT;
 		state.areaMax = AREA_LIMIT;
 
