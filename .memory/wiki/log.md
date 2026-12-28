@@ -1,3 +1,13 @@
+## ۲۰۲۶-۱۲-۲۸ | **انتشار، تست و تأیید زندهٔ نسخهٔ `2.55.14` (`2.55.13 → 2.55.14`)**
+
+- **`2.55.13`:** رفع باگ سفیدروی‌سفید تیترهای مقالات (`child.css` و `m3.css` — آبی سرمه‌ای + خط عمودی کهربایی `#d97706` + بولد + بستن آکولاد `@media (max-width: 640px)` خط `2007` + استثنای `h3.sa-step` و حالت شب)؛ سبک‌سازی `/rankings/`؛ گسترش `robots.txt` (`/rankings/?*` و `/rankings/*/?*` مسدود برای `*`، مجاز برای `Googlebot`/`Bingbot`)؛ تکمیل سئو و JSON-LD برای `/rankings/` + ۹ فرزند + `/iran-map/`؛ پورت ورزش `2.55.12` (`sa_sports_repair_done_25513`)؛ اصلاح نمودارهای `dashboard.js` و حفظ ۴ ویژگی `rel="nofollow"` نسخهٔ `2.55.11/12`. بستهٔ کامل در Drive (`1tQQzQ5LdxGlxASpebsqRvzARGpPOpqXX`).
+- **`2.55.14` (بر پایهٔ اسکرین‌شات‌های زنده):**
+  - بستن کامل نشت مگاپِیج روی جست‌وجوی استان/شهر در `/rankings/` (`sa_rankings_section_offloaded`، حالت فشردهٔ `sa_rankings_lfs_sections_html( $resolve, true )`، فقط نتیجه + ۹ کارت پیشنهادی؛ `?sa_legacy=1` برای حالت قدیمی).
+  - حذف بخش‌های اضافی زیر نقشه در `/iran-map/` (`#sa-filters`، `#kpis`، `#charts`، `#table` + دکمه‌های پرش مرتبط) و null-safe کردن کامل `dashboard.js`.
+  - رفع کنتراست تیترهای سفید داخل `.bg-petrol` (`city/abarkuh` CTA) و `.sa-rank__banner` در `m3.css` + بازسازی `m3.min.css`.
+  - تولید اصلاحیهٔ رسمی `sa-gp-delta/1` با `tools/gp-release/delta.py` روی پایهٔ دقیق `sa-gp-child-2.55.13.zip` (`sa-delta-2.55.13-to-2.55.14-official.zip`, `1JKCugn_PsrpGi1OtRC9P_nviISa4XByD`, `370,977 B`, SHA-256 `25f5ef7cae620e4cc2649a6345d5bfc637fa77a5b6ec9a0a6afd773c7e155c8e`) و بستهٔ کامل `sa-gp-child-2.55.14.zip` (`1R9mhU5d76Tm-KtMIBidIZJMD2ow-l-wV`, `28,857,799 B`, SHA-256 `c94ec3df94149d01208c0af6bcead5f2f1002a620701494aa2e63a5cc4ed344c`). فایل دلتای دستی قبلی (`13xyAOWDMDhNAYeACxwLAYml-ZUTzoqZf`) به سطل زباله منتقل شد.
+  - مالک نصب و رفع ایرادات را روی سایت زنده تأیید کرد.
+
 ## ۲۰۲۶-۱۲-۲۷ (ادامه) | **تحویل بچ‌زیپ ششم انیمیشن تایپ مقالات (`RNK-051..060`, ۶۰/۹۹)**
 
 - افزودن پشتیبانی **`hot_items`/`cold_items` (`thermal_spectrum`)** و گرادیان آبی یخی `barAccentCold` در `render_ranking_anim.mjs` برای `RNK-051` (تنها فایل خاص کل `RNK-051..100`).

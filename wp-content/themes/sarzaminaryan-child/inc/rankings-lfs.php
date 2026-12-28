@@ -300,7 +300,7 @@ function sa_rankings_lfs_payload() {
  * @param array $resolve خروجی sa_rankings_lfs_resolve.
  * @return string
  */
-function sa_rankings_lfs_hero_html( array $resolve ) {
+function sa_rankings_lfs_hero_html( array $resolve, $compact = false ) {
 	$key = sa_rankings_lfs_indicator_key();
 	if ( '' === $key ) {
 		return '';
@@ -319,12 +319,17 @@ function sa_rankings_lfs_hero_html( array $resolve ) {
 	$out   .= '</form>';
 
 	$out .= '<p class="sa-lfs__hero-hint">';
-	$out .= esc_html(
-		sprintf(
-			'همهٔ %s استان در فهرست پایین صفحه هستند؛ یا مستقیم از نقشه انتخاب کنید.',
-			sa_rankings_number( count( sa_rankings_lfs_full() ) )
-		)
-	);
+	if ( $compact ) {
+		$lfs_hub = function_exists( 'sa_rankings_section_url' ) ? sa_rankings_section_url( 'unemployment' ) : $base;
+		$out    .= 'برای دیدن نقشه و جدول کامل ۳۱ استان، <a href="' . esc_url( $lfs_hub ) . '">صفحهٔ تخصصی نرخ بیکاری استان‌ها</a> را باز کنید.';
+	} else {
+		$out .= esc_html(
+			sprintf(
+				'همهٔ %s استان در فهرست پایین صفحه هستند؛ یا مستقیم از نقشه انتخاب کنید.',
+				sa_rankings_number( count( sa_rankings_lfs_full() ) )
+			)
+		);
+	}
 	$out .= '</p>';
 	$out .= '</section>';
 
@@ -352,7 +357,8 @@ function sa_rankings_lfs_message_html( array $resolve ) {
 				continue;
 			}
 			$url = sa_rankings_page_url( array( 'lfs' => $slug ) ) . '#sa-lfs-card';
-			$out .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $name ) . '</a></li>';
+			// v2.55.11: suggestion links are parametric («?lfs=…») → nofollow.
+			$out .= '<li><a href="' . esc_url( $url ) . '" rel="nofollow">' . esc_html( $name ) . '</a></li>';
 		}
 		$out .= '</ul>';
 	} else {
@@ -774,24 +780,30 @@ add_action( 'wp_ajax_nopriv_sa_lfs_report', 'sa_rankings_lfs_ajax_report' );
  * ---------------------------------------------------------------------- */
 
 /**
- * کل بلوک v0.1 در یک رشته: کارت/پیام + نقشه + فهرست + بازخورد (جست‌وجو را قالب جدا می‌گذارد).
+ * کل بلوک v0.1 در یک رشته: کارت/پیام (+ در حالت کامل: نقشه + فهرست + بازخورد).
+ *
+ * v2.55.14: پارامتر `$compact = true` برای نمایش جست‌وجوی سبک روی /rankings/?lfs=…
+ * تا با جست‌وجوی یک استان، کل نقشه و جدول ۳۱ استان و بقیه برگه روی صفحه نریزد.
  *
  * @param array $resolve خروجی sa_rankings_lfs_resolve.
+ * @param bool  $compact فقط کادر جست‌وجو + کارت/پیام نتیجه بدون نقشه و فهرست سنگین.
  * @return string
  */
-function sa_rankings_lfs_sections_html( array $resolve ) {
+function sa_rankings_lfs_sections_html( array $resolve, $compact = false ) {
 	$key = sa_rankings_lfs_indicator_key();
 	if ( '' === $key ) {
 		return '';
 	}
 
 	$slug    = isset( $resolve['slug'] ) ? (string) $resolve['slug'] : '';
-	$out     = sa_rankings_lfs_hero_html( $resolve );
+	$out     = sa_rankings_lfs_hero_html( $resolve, $compact );
 	$out    .= '' !== $slug ? sa_rankings_lfs_card_html( $slug ) : sa_rankings_lfs_message_html( $resolve );
-	$out    .= sa_rankings_lfs_map_html( $slug );
-	$out    .= sa_rankings_lfs_list_html( $slug );
-	$out    .= sa_rankings_lfs_feedback_html();
-	$out    .= sa_rankings_lfs_embed_html();
+	if ( ! $compact ) {
+		$out .= sa_rankings_lfs_map_html( $slug );
+		$out .= sa_rankings_lfs_list_html( $slug );
+		$out .= sa_rankings_lfs_feedback_html();
+		$out .= sa_rankings_lfs_embed_html();
+	}
 
 	return $out;
 }

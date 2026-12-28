@@ -82,6 +82,11 @@ function sa_maybe_upgrade() {
 		sa_sports_repair();
 		update_option( 'sa_sports_repair_done_2556', 1, false );
 	}
+	// v2.55.13: ادغام اصلاحات ورزش 2.55.12 (کوتاه‌شدن متا + ارقام فارسی + ریدایرکت امن /sports/<استان>/).
+	if ( ! get_option( 'sa_sports_repair_done_25513' ) ) {
+		sa_sports_repair();
+		update_option( 'sa_sports_repair_done_25513', 1, false );
+	}
 	if ( get_option( 'sa_flush_rewrite' ) ) {
 		delete_option( 'sa_flush_rewrite' );
 		flush_rewrite_rules();

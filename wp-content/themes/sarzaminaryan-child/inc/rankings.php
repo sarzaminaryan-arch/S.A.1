@@ -5507,8 +5507,25 @@ function sa_rankings_page_content( $content ) {
 	$args = sa_rankings_request_args();
 	$base = get_permalink( $post_id );
 
-	// v2.50.4: the labour-force sections ride along this fallback path too (a page that
-	// lost its template still gets the full ranking view), with the same clean-URL default.
+	$force_legacy = isset( $_GET['sa_legacy'] ) && '1' === (string) wp_unslash( $_GET['sa_legacy'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$has_compare  = false;
+	foreach ( array( 'c1', 'c2', 'c3' ) as $cp ) {
+		if ( isset( $_GET[ $cp ] ) && is_scalar( $_GET[ $cp ] ) && '' !== trim( (string) wp_unslash( $_GET[ $cp ] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$has_compare = true;
+			break;
+		}
+	}
+	$has_table = false;
+	foreach ( array( 'level', 'indicator', 'province', 'county', 'q', 'rank_page', 'dir' ) as $fp ) {
+		if ( isset( $_GET[ $fp ] ) && is_scalar( $_GET[ $fp ] ) && '' !== trim( (string) wp_unslash( $_GET[ $fp ] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$has_table = true;
+			break;
+		}
+	}
+	$has_lfs = isset( $_GET['lfs'] ) && is_scalar( $_GET['lfs'] ) && '' !== trim( (string) wp_unslash( $_GET['lfs'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$has_filter = $has_table || $has_compare || $has_lfs;
+
+	// v2.55.14: Keep offloaded sections closed on province/county lookups too.
 	$sa_lfs_out = '';
 	$sa_lfs_key = '';
 	if ( function_exists( 'sa_rankings_lfs_indicator_key' ) && '' !== sa_rankings_lfs_indicator_key() ) {
@@ -5518,27 +5535,67 @@ function sa_rankings_page_content( $content ) {
 			$args['indicator'] = $sa_lfs_key;
 			$args['direction'] = 'asc';
 		}
-		$sa_lfs_out = sa_rankings_lfs_sections_html( sa_rankings_lfs_resolve() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		if ( '' !== $sa_lfs_out ) {
-			// v2.50.5: all `.sa-lfs__*` selectors scope under `.sa-rank-page`.
-			$sa_lfs_out = '<div class="sa-rank-page sa-rank-page--embed">' . $sa_lfs_out . '</div>';
+		if ( $has_lfs || $force_legacy || ! ( function_exists( 'sa_rankings_section_offloaded' ) && sa_rankings_section_offloaded( 'unemployment', $has_filter ) ) ) {
+			$sa_lfs_out = sa_rankings_lfs_sections_html( sa_rankings_lfs_resolve(), $has_lfs && ! $force_legacy ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			if ( '' !== $sa_lfs_out ) {
+				$sa_lfs_out = '<div class="sa-rank-page sa-rank-page--embed">' . $sa_lfs_out . '</div>';
+			}
 		}
 	}
 
+	$offload = static function ( $key ) use ( $has_filter ) {
+		return function_exists( 'sa_rankings_section_offloaded' ) && sa_rankings_section_offloaded( $key, $has_filter );
+	};
+
+	$cards     = function_exists( 'sa_rankings_hub_cards_html' ) ? sa_rankings_hub_cards_html() : sa_rankings_section_hub_html( $args, $base );
 	$show_rows = ( '' === $sa_lfs_out || $sa_lfs_key !== $args['indicator'] || 'desc' === $args['direction'] );
-	$hub       = sa_rankings_section_hub_html( $args, $base );
-	$explore   = sa_rankings_explore_html( $args, $base );
 	$out       = '<div class="sa-rank-embed">';
-	$out      .= sa_rankings_table_html( array_merge( $args, array( 'base_url' => $base, 'jump' => true, 'show_table' => $show_rows ) ) );
-	$out      .= sa_rankings_compare_html( $args, $base );
-	if ( function_exists( 'sa_rankings_quiz_html' ) ) {
+
+	if ( ! $has_filter ) {
+		$out .= $cards;
+		if ( '' !== $sa_lfs_out && ! $offload( 'unemployment' ) ) {
+			$out .= $sa_lfs_out;
+		}
+		if ( ! $offload( 'indicators' ) ) {
+			$out .= sa_rankings_table_html( array_merge( $args, array( 'base_url' => $base, 'jump' => true, 'show_table' => $show_rows ) ) );
+		}
+		if ( ! $offload( 'compare' ) ) {
+			$out .= sa_rankings_compare_html( $args, $base );
+		}
+	} elseif ( ! $force_legacy ) {
+		if ( $has_lfs && '' !== $sa_lfs_out ) {
+			$out .= $sa_lfs_out;
+		}
+		if ( $has_compare ) {
+			$out .= sa_rankings_compare_html( $args, $base );
+		}
+		if ( $has_table && ! $has_compare ) {
+			$out .= sa_rankings_table_html( array_merge( $args, array( 'base_url' => $base, 'jump' => false, 'show_table' => true ) ) );
+		}
+		$out .= $cards;
+	} else {
+		$out .= sa_rankings_section_hub_html( $args, $base );
+		$out .= sa_rankings_explore_html( $args, $base );
+		$out .= $sa_lfs_out;
+		$out .= sa_rankings_table_html( array_merge( $args, array( 'base_url' => $base, 'jump' => true, 'show_table' => $show_rows ) ) );
+		$out .= sa_rankings_compare_html( $args, $base );
+	}
+
+	if ( function_exists( 'sa_rankings_quiz_html' ) && ! $offload( 'quiz' ) ) {
 		$out .= sa_rankings_quiz_html();
 	}
-	$out      .= sa_rankings_directory_html();
-	$out      .= sa_rankings_methodology_html();
-	$out      .= '</div>';
+	if ( ! $offload( 'directory' ) ) {
+		$out .= sa_rankings_directory_html();
+	}
+	if ( ! $offload( 'methodology' ) ) {
+		$out .= sa_rankings_methodology_html();
+	}
+	if ( function_exists( 'sa_rankings_related_hubs_html' ) ) {
+		$out .= sa_rankings_related_hubs_html();
+	}
+	$out .= '</div>';
 
-	return $content . $hub . $explore . $sa_lfs_out . $out;
+	return $content . $out;
 }
 add_filter( 'the_content', 'sa_rankings_page_content', 20 );
 

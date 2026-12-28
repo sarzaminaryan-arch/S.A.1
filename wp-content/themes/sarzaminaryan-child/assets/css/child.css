@@ -8719,16 +8719,20 @@ body.sa-2026 #neighbors-section a:focus-visible {
 body.sa-2026 .sa-section-heading,
 body.sa-2026 .sa-2026-prose h2 {
 	display: block;
-	width: fit-content;
+	width: auto;
 	max-width: 100%;
-	padding: 0.38rem 0.8rem;
-	border-radius: 0.75rem;
-	background-color: #f03f2b;
-	border: 1px solid #d83420;
-	color: #ffffff;
-	font-size: clamp(1rem, 4vw, 1.22rem);
+	padding: 0;
+	padding-inline-start: 0.6em;
+	border: 0;
+	border-inline-start: 4px solid #d97706;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	text-shadow: none;
+	color: #16233a;
+	font-size: clamp(1.1rem, 3.6vw, 1.38rem);
 	font-weight: 800;
-	line-height: 1.6;
+	line-height: 1.55;
 	/* هرگز تیتر بریده نشود: متن کاملِ تیتر، در صورت نیاز به خط بعد می‌رود (دستور مالک). */
 	white-space: normal;
 	overflow-wrap: break-word;

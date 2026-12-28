@@ -731,7 +731,8 @@ function sa_sports_page_kind( $post ) {
 function sa_sports_seo_title( $post ) {
 	$kind = sa_sports_page_kind( $post );
 	if ( 'hub' === $kind ) {
-		return 'ورزش ایران؛ باشگاه‌ها، قهرمانان و رتبه‌بندی ورزشی ۳۱ استان';
+		// v2.55.12: کوتاه‌شده تا با پسوند برند حدود ۶۰ نویسه بماند.
+		return 'ورزش ایران؛ باشگاه‌ها و قهرمانان ۳۱ استان';
 	}
 	if ( '' !== $kind ) {
 		$province = sa_sports_province( $kind );
@@ -750,15 +751,80 @@ function sa_sports_seo_title( $post ) {
 function sa_sports_seo_description( $post ) {
 	$kind = sa_sports_page_kind( $post );
 	if ( 'hub' === $kind ) {
-		return 'ورزش ایران در سرزمین آریان: باشگاه‌های فوتبال فصل ۱۴۰۵–۱۴۰۶ به تفکیک استان و شهرستان، فوتبالیست‌های متولد هر استان، قهرمانان جهانی و رتبه‌بندی ورزشی ۳۱ استان.';
+		// v2.55.12: متن کامل زیر ۱۵۵ نویسه تا در برش متا نیفتد.
+		return 'باشگاه‌های فوتبال فصل ۱۴۰۵–۱۴۰۶ به تفکیک استان و شهرستان، فوتبالیست‌های متولد هر استان، قهرمانان جهانی و رتبه‌بندی ورزشی ۳۱ استان.';
 	}
 	if ( '' !== $kind ) {
 		$stats = sa_sports_province_stats( $kind );
 		$name  = sa_sports_province( $kind )['name'];
-		return 'ورزش ' . $name . ' در فصل ۱۴۰۵–۱۴۰۶: ' . $stats['clubs'] . ' باشگاه فوتبال، ' . $stats['born'] . ' فوتبالیست متولد استان و ' . $stats['athletes'] . ' ورزشکار جهانی؛ تیم‌ها و قهرمانان هر شهرستان.';
+		$num   = static function ( $n ) {
+			return function_exists( 'sa_fa_digits' ) ? sa_fa_digits( (string) $n ) : (string) $n;
+		};
+		return 'ورزش ' . $name . ' در فصل ۱۴۰۵–۱۴۰۶: ' . $num( $stats['clubs'] ) . ' باشگاه فوتبال، ' . $num( $stats['born'] ) . ' فوتبالیست متولد استان و ' . $num( $stats['athletes'] ) . ' ورزشکار جهانی؛ تیم‌ها و قهرمانان هر شهرستان.';
 	}
 	return '';
 }
+
+/**
+ * «/sports/<slug>/» استان باید به صفحهٔ ورزشی منتشرشدهٔ همان استان برسد
+ * (نه به بایگانی نوع محتوای province).
+ *
+ * @since 2.55.12
+ * @return void
+ */
+function sa_sports_province_path_redirect() {
+	if ( function_exists( 'is_admin' ) && is_admin() ) {
+		return;
+	}
+	if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+		return;
+	}
+	if ( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() ) {
+		return;
+	}
+	if ( ! isset( $_SERVER['REQUEST_METHOD'] ) || ! in_array( strtoupper( (string) wp_unslash( $_SERVER['REQUEST_METHOD'] ) ), array( 'GET', 'HEAD' ), true ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		return;
+	}
+	if ( ! function_exists( 'wp_safe_redirect' ) ) {
+		return;
+	}
+
+	$uri   = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	$path  = function_exists( 'sa_redirect_request_path' ) ? (string) sa_redirect_request_path() : (string) wp_parse_url( $uri, PHP_URL_PATH );
+	$parts = array_values( array_filter( explode( '/', trim( $path, '/' ) ) ) );
+	if ( 2 !== count( $parts ) || 'sports' !== $parts[0] ) {
+		return;
+	}
+	$slug = sanitize_title( urldecode( (string) $parts[1] ) );
+	if ( '' === $slug || ! function_exists( 'sa_sports_province' ) || ! sa_sports_province( $slug ) ) {
+		return;
+	}
+
+	$child = get_page_by_path( 'sports/' . $slug, OBJECT, 'page' );
+	if ( $child && isset( $child->post_status ) && 'publish' === $child->post_status ) {
+		return;
+	}
+
+	$target = sa_sports_province_published_url( $slug );
+	if ( '' === $target ) {
+		$hub = get_page_by_path( 'sports' );
+		if ( $hub && isset( $hub->post_status ) && 'publish' === $hub->post_status ) {
+			$target = (string) get_permalink( $hub ) . '#sa-sports-' . $slug;
+		}
+	}
+	if ( '' === $target ) {
+		return;
+	}
+
+	// Safe fragment handling: never append ?query after #fragment.
+	$query = (string) wp_parse_url( $uri, PHP_URL_QUERY );
+	if ( '' !== $query && false === strpos( $target, '#' ) ) {
+		$target .= ( false === strpos( $target, '?' ) ? '?' : '&' ) . $query;
+	}
+	wp_safe_redirect( $target, 301 );
+	exit;
+}
+add_action( 'parse_request', 'sa_sports_province_path_redirect', 1 );
 
 /**
  * JSON-LD node for a sports page: CollectionPage + ItemList of the 31
@@ -803,6 +869,15 @@ function sa_sports_schema_node( $post ) {
 					'itemListElement' => $items,
 				),
 			),
+			'relatedLink' => array_values(
+				array_filter(
+					array(
+						function_exists( 'sa_rankings_page_url' ) ? sa_rankings_page_url() : home_url( '/rankings/' ),
+						function_exists( 'sa_dashboard_page_url' ) ? sa_dashboard_page_url() : home_url( '/iran-map/' ),
+						function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : '',
+					)
+				)
+			),
 		);
 	}
 	$province = sa_sports_province( $kind );
@@ -846,7 +921,13 @@ function sa_sports_seed_seo_meta( $post_id ) {
 		'sa_focus_keyword'   => 'hub' === $kind ? 'ورزش ایران' : 'ورزش ' . sa_sports_province( $kind )['name'],
 	);
 	foreach ( $seed as $key => $value ) {
-		if ( '' === (string) get_post_meta( (int) $post_id, $key, true ) ) {
+		$cur = (string) get_post_meta( (int) $post_id, $key, true );
+		$old = array(
+			'ورزش ایران؛ باشگاه‌ها، قهرمانان و رتبه‌بندی ورزشی ۳۱ استان',
+			'ورزش ایران در سرزمین آریان: باشگاه‌های فوتبال فصل ۱۴۰۵–۱۴۰۶ به تفکیک استان و شهرستان، فوتبالیست‌های متولد هر استان، قهرمانان جهانی و رتبه‌بندی ورزشی ۳۱ استان.',
+		);
+		$stale_digits = ( 'hub' !== $kind && 'sa_seo_description' === $key && preg_match( '/[0-9]/', $cur ) && false !== strpos( $cur, 'باشگاه فوتبال' ) );
+		if ( '' === $cur || in_array( $cur, $old, true ) || $stale_digits ) {
 			update_post_meta( (int) $post_id, $key, $value );
 		}
 	}

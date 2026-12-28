@@ -207,15 +207,17 @@ body *:focus-visible {
 .site-main .sa-2026-prose h2 {
 	position: static;
 	margin: 40px 0 16px;
-	padding: 0 0 8px;
+	padding: 0;
+	padding-inline-start: 0.6em;
 	border: 0;
-	border-bottom: 1px solid var(--md-sys-color-outline-variant);
+	border-inline-start: 4px solid #d97706;
 	border-radius: 0;
 	background: none;
 	box-shadow: none;
 	text-shadow: none;
-	color: var(--md-sys-color-on-surface);
+	color: #16233a;
 	font: var(--md-sys-typescale-headline-small);
+	font-weight: 800;
 	line-height: 1.5;
 }
 
@@ -226,19 +228,37 @@ body *:focus-visible {
 .site-main .sa-2026-prose h3 {
 	margin: 28px 0 12px;
 	padding: 0;
+	padding-inline-start: 0.6em;
 	border: 0;
+	border-inline-start: 4px solid #d97706;
 	background: none;
 	box-shadow: none;
-	color: var(--md-sys-color-on-surface);
+	color: #1e2f47;
 	font: var(--md-sys-typescale-title-large);
+	font-weight: 800;
 	line-height: 1.5;
 }
 
+.site-main .entry-content h3.sa-step {
+	padding-inline-start: 0;
+	border-inline-start: 0;
+}
+
 .site-main .entry-content h4,
-.site-main .sa-2026-prose h4 {
+.site-main .sa-2026-prose h4,
+.site-main .entry-content h5,
+.site-main .sa-2026-prose h5,
+.site-main .entry-content h6,
+.site-main .sa-2026-prose h6 {
 	margin: 20px 0 8px;
-	color: var(--md-sys-color-on-surface);
+	padding: 0;
+	padding-inline-start: 0.55em;
+	border: 0;
+	border-inline-start: 3px solid #d97706;
+	background: none;
+	color: #1e2f47;
 	font: var(--md-sys-typescale-title-medium);
+	font-weight: 700;
 	line-height: 1.6;
 }
 
@@ -1909,26 +1929,127 @@ body.sa-palette--treasure {
 	--sa-line: 201 209 224;
 }
 
-/* ۲) خط آبیِ ۴px در ابتدای عناوین داخل مقالات و بخش‌ها، بجای کادرِ بژ؛
-      همه جا ۸۰۰ (استثنا: تیتر شناسنامهٔ شهرستان و «داستان» دست‌نخورده). */
-main h2:not([id="story-heading"]):not(.font-bold):not(.sa-toc__title),
-main .entry-content h3,
-main .entry-content h4,
+/* ۲) تیترهای مقالات و بخش‌ها (v2.55.13): متن آبی سرمه‌ای، خط عمودی زرد کهربایی
+      (#d97706) در ابتدای عنوان، زیرعنوان‌های کاملاً بولد و بدون ریسک سفیدروی‌سفید.
+      سطوح تیره/هیرو/داشبورد/کارت‌عنوان مستثنا می‌شوند. */
+body.sa-2026 .sa-2026-prose h2,
+body.sa-2026 .sa-section-heading,
+main:not(.sa-dash-page) h2:not([id="story-heading"]):not(.font-bold):not(.sa-toc__title):not(.sa-dash__h2),
+main:not(.sa-dash-page) .entry-content h2,
+main:not(.sa-dash-page) .entry-content h3,
+main:not(.sa-dash-page) .entry-content h4,
+main:not(.sa-dash-page) .entry-content h5,
+main:not(.sa-dash-page) .entry-content h6,
 .sa-2026-prose h2,
 .sa-2026-prose h3,
 .sa-2026-prose h4,
+.sa-2026-prose h5,
+.sa-2026-prose h6,
 .sa-section__title,
 .sa-archive__title,
 .sa-facts__title {
+	color: #16233a;
 	font-weight: 800;
 	background: none;
 	border: 0;
-	border-inline-start: 4px solid currentColor;
+	border-inline-start: 4px solid #d97706;
 	border-radius: 0;
 	box-shadow: none;
 	text-shadow: none;
 	padding-block: 0;
 	padding-inline-start: .6em;
+	white-space: normal;
+	overflow-wrap: break-word;
+}
+
+main:not(.sa-dash-page) .entry-content h3,
+main:not(.sa-dash-page) .entry-content h4,
+main:not(.sa-dash-page) .entry-content h5,
+main:not(.sa-dash-page) .entry-content h6,
+.sa-2026-prose h3,
+.sa-2026-prose h4,
+.sa-2026-prose h5,
+.sa-2026-prose h6 {
+	color: #1e2f47;
+	font-weight: 700;
+}
+
+main:not(.sa-dash-page) .entry-content h4,
+main:not(.sa-dash-page) .entry-content h5,
+main:not(.sa-dash-page) .entry-content h6,
+.sa-2026-prose h4,
+.sa-2026-prose h5,
+.sa-2026-prose h6 {
+	border-inline-start-width: 3px;
+}
+
+/* Preserve white headings inside explicitly dark surfaces (v2.55.14: incl. .bg-petrol CTA & .sa-rank__banner). */
+.sa-hero h1, .sa-hero h2, .sa-hero h3,
+.sa-entity__hero h1, .sa-entity__hero h2, .sa-entity__hero h3,
+.sa-landing-story h2, .sa-landing-story h3,
+.sa-footer h2, .sa-footer h3,
+.sa-footer-dark h2, .sa-footer-dark h3,
+main:not(.sa-dash-page) .bg-petrol h2,
+main:not(.sa-dash-page) .bg-petrol h3,
+main:not(.sa-dash-page) .bg-petrol h4,
+.bg-petrol h2, .bg-petrol h3, .bg-petrol h4,
+main:not(.sa-dash-page) .sa-rank__banner h2,
+main:not(.sa-dash-page) .sa-rank__banner h3,
+main:not(.sa-dash-page) .sa-rank__banner .sa-rank__title,
+body.sa-2026 .sa-2026-prose .sa-rank .sa-rank__banner .sa-rank__title,
+.sa-rank .sa-rank__banner .sa-rank__title,
+.sa-rank__banner h2, .sa-rank__banner h3 {
+	color: #ffffff;
+	border-inline-start: 0;
+	padding-inline-start: 0;
+}
+
+/* Keep numbered step headings (.sa-step) clean without double bar. */
+main:not(.sa-dash-page) .entry-content h3.sa-step,
+.sa-2026-prose h3.sa-step {
+	border-inline-start: 0;
+	padding-inline-start: 0;
+}
+
+/* Dark color scheme safeguard: retain amber start bar, brighten text ink. */
+html[data-sa-color-scheme="dark"] body.sa-2026 .sa-2026-prose h2,
+html[data-sa-color-scheme="dark"] body.sa-2026 .sa-section-heading,
+html[data-sa-color-scheme="dark"] main:not(.sa-dash-page) h2:not([id="story-heading"]):not(.font-bold):not(.sa-toc__title):not(.sa-dash__h2),
+html[data-sa-color-scheme="dark"] main:not(.sa-dash-page) .entry-content h2,
+html[data-sa-color-scheme="dark"] main:not(.sa-dash-page) .entry-content h3,
+html[data-sa-color-scheme="dark"] main:not(.sa-dash-page) .entry-content h4,
+html[data-sa-color-scheme="dark"] main:not(.sa-dash-page) .entry-content h5,
+html[data-sa-color-scheme="dark"] main:not(.sa-dash-page) .entry-content h6,
+html[data-sa-color-scheme="dark"] .sa-2026-prose h2,
+html[data-sa-color-scheme="dark"] .sa-2026-prose h3,
+html[data-sa-color-scheme="dark"] .sa-2026-prose h4,
+html[data-sa-color-scheme="dark"] .sa-2026-prose h5,
+html[data-sa-color-scheme="dark"] .sa-2026-prose h6,
+html[data-sa-color-scheme="dark"] .sa-section__title,
+html[data-sa-color-scheme="dark"] .sa-archive__title,
+html[data-sa-color-scheme="dark"] .sa-facts__title {
+	color: var(--md-sys-color-on-surface, #eef2ff);
+}
+
+@media (prefers-color-scheme: dark) {
+	html[data-sa-color-scheme="auto"] body.sa-2026 .sa-2026-prose h2,
+	html[data-sa-color-scheme="auto"] body.sa-2026 .sa-section-heading,
+	html[data-sa-color-scheme="auto"] main:not(.sa-dash-page) h2:not([id="story-heading"]):not(.font-bold):not(.sa-toc__title):not(.sa-dash__h2),
+	html[data-sa-color-scheme="auto"] main:not(.sa-dash-page) .entry-content h2,
+	html[data-sa-color-scheme="auto"] main:not(.sa-dash-page) .entry-content h3,
+	html[data-sa-color-scheme="auto"] main:not(.sa-dash-page) .entry-content h4,
+	html[data-sa-color-scheme="auto"] main:not(.sa-dash-page) .entry-content h5,
+	html[data-sa-color-scheme="auto"] main:not(.sa-dash-page) .entry-content h6,
+	html[data-sa-color-scheme="auto"] .sa-2026-prose h2,
+	html[data-sa-color-scheme="auto"] .sa-2026-prose h3,
+	html[data-sa-color-scheme="auto"] .sa-2026-prose h4,
+	html[data-sa-color-scheme="auto"] .sa-2026-prose h5,
+	html[data-sa-color-scheme="auto"] .sa-2026-prose h6,
+	html[data-sa-color-scheme="auto"] .sa-section__title,
+	html[data-sa-color-scheme="auto"] .sa-archive__title,
+	html[data-sa-color-scheme="auto"] .sa-facts__title {
+		color: var(--md-sys-color-on-surface, #eef2ff);
+	}
 }
 
 /* ۳) بدنهٔ مقاله از فهرست به پایین: اندازهٔ استاندارد ۱۶px و رنگ کاملِ مرکّب. */
@@ -2070,4 +2191,5 @@ body .site-main #sa-toc .sa-toc__summary:focus-visible {
 body .site-main #sa-toc .sa-toc__num {
 	background: #f4f4f5;
 	color: #14161a;
+}
 }

@@ -566,12 +566,35 @@ function sa_schema_output() {
 		} elseif ( ! $plugin && ( 'post' === $post->post_type || ( function_exists( 'sa_is_guide_type' ) && sa_is_guide_type( $post->post_type ) ) ) ) {
 			$graph[] = sa_schema_article( $post );
 		} elseif ( ! $plugin ) {
-			// v2.55.5: sports hub (CollectionPage + ranked ItemList) and
-			// province pages get their dedicated nodes; every other page
-			// keeps the generic WebPage below.
-			$sports_node = function_exists( 'sa_sports_schema_node' ) ? sa_sports_schema_node( $post ) : null;
+			// v2.55.5 + v2.55.13: sports hub, rankings hub (+ 9 child pages)
+			// and /iran-map/ interactive atlas each emit rich JSON-LD nodes;
+			// every other page keeps the generic WebPage below.
+			$sports_node   = function_exists( 'sa_sports_schema_node' ) ? sa_sports_schema_node( $post ) : null;
+			$rankings_node = ( ! $sports_node && function_exists( 'sa_rankings_schema_node' ) ) ? sa_rankings_schema_node( $post ) : null;
+			$is_dash_page  = ! $sports_node && ! $rankings_node && function_exists( 'sa_is_dashboard_request' ) && sa_is_dashboard_request();
 			if ( $sports_node ) {
 				$graph[] = $sports_node;
+			} elseif ( $rankings_node ) {
+				$graph[] = $rankings_node;
+			} elseif ( $is_dash_page ) {
+				$dash_url = get_permalink( $post );
+				$graph[]  = array(
+					'@type'               => 'WebApplication',
+					'@id'                 => $dash_url . '#webpage',
+					'url'                 => $dash_url,
+					'name'                => 'داشبورد جامع گردشگری و نقشه تعاملی ایران',
+					'description'         => 'اطلس و نقشهٔ تعاملی ۳۱ استان و ۴۸۳ شهرستان ایران همراه با ۶ نمودار تحلیلی جمعیت، مساحت، تراکم و مرزها.',
+					'applicationCategory' => 'TravelApplication',
+					'operatingSystem'     => 'Web',
+					'inLanguage'          => 'fa-IR',
+					'isPartOf'            => array( '@id' => home_url( '/#website' ) ),
+					'about'               => array(
+						'@type'       => 'Dataset',
+						'name'        => 'اطلس آماری ۳۱ استان و ۴۸۳ شهرستان ایران',
+						'inLanguage'  => 'fa-IR',
+						'creator'     => array( '@id' => home_url( '/#organization' ) ),
+					),
+				);
 			} else {
 			$graph[] = array(
 				'@type'       => 'WebPage',

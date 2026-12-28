@@ -626,12 +626,16 @@ function sa_dashboard_assets() {
 			}
 		}
 	}
-	wp_enqueue_style( 'sa-dashboard', SA_CHILD_URI . 'assets/css/dashboard.css', array(), SA_CHILD_VERSION );
-	wp_enqueue_script( 'sa-map-shapes', SA_CHILD_URI . 'assets/js/iran-provinces-map.js', array(), SA_CHILD_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_enqueue_script( 'sa-county-shapes', SA_CHILD_URI . 'assets/js/iran-counties-map.js', array( 'sa-map-shapes' ), SA_CHILD_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_enqueue_script( 'sa-dashboard', SA_CHILD_URI . 'assets/js/dashboard.js', array( 'sa-map-shapes', 'sa-county-shapes' ), SA_CHILD_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	$sa_dash_deps = $sa_standalone ? array() : ( wp_style_is( 'sarzaminaryan-m3', 'enqueued' ) || wp_style_is( 'sarzaminaryan-m3', 'registered' ) ? array( 'sarzaminaryan-m3' ) : array() );
+	$sa_ver       = static function ( $rel ) {
+		return function_exists( 'sa_child_asset_version' ) ? sa_child_asset_version( $rel ) : SA_CHILD_VERSION;
+	};
+	wp_enqueue_style( 'sa-dashboard', SA_CHILD_URI . 'assets/css/dashboard.css', $sa_dash_deps, $sa_ver( 'assets/css/dashboard.css' ) );
+	wp_enqueue_script( 'sa-map-shapes', SA_CHILD_URI . 'assets/js/iran-provinces-map.js', array(), $sa_ver( 'assets/js/iran-provinces-map.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	wp_enqueue_script( 'sa-county-shapes', SA_CHILD_URI . 'assets/js/iran-counties-map.js', array( 'sa-map-shapes' ), $sa_ver( 'assets/js/iran-counties-map.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	wp_enqueue_script( 'sa-dashboard', SA_CHILD_URI . 'assets/js/dashboard.js', array( 'sa-map-shapes', 'sa-county-shapes' ), $sa_ver( 'assets/js/dashboard.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 }
-add_action( 'wp_enqueue_scripts', 'sa_dashboard_assets', 25 );
+add_action( 'wp_enqueue_scripts', 'sa_dashboard_assets', 35 );
 
 /**
  * v2.42.0 — Add `sa-dash--framed` (or `sa-dash-standalone`) body class on the

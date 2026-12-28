@@ -351,6 +351,282 @@ function sa_rankings_hub_strip_html( $current_key = '' ) {
 }
 
 /**
+ * Related encyclopedia hubs linked cleanly from /rankings/ and its children.
+ *
+ * @since 2.55.13
+ * @return array<int,array{label:string,desc:string,url:string}>
+ */
+function sa_rankings_related_hubs() {
+	$items = array();
+	$map   = function_exists( 'sa_dashboard_page_url' ) ? (string) sa_dashboard_page_url() : '';
+	if ( '' === $map ) {
+		$map = home_url( '/iran-map/' );
+	}
+	$items[] = array(
+		'label' => 'اطلس و نقشه تعاملی ایران',
+		'desc'  => 'نقشهٔ ۳۱ استان و ۴۸۳ شهرستان + ۶ نمودار تحلیلی',
+		'url'   => $map,
+	);
+	$sports = get_page_by_path( 'sports' );
+	if ( $sports && isset( $sports->post_status ) && 'publish' === $sports->post_status ) {
+		$items[] = array(
+			'label' => 'ورزش ایران و رتبه‌بندی ورزشی استان‌ها',
+			'desc'  => 'باشگاه‌ها، فوتبالیست‌ها و قهرمانان جهانی ۳۱ استان',
+			'url'   => (string) get_permalink( $sports ),
+		);
+	}
+	$tarin = function_exists( 'sa_tarin_ha_page_url' ) ? (string) sa_tarin_ha_page_url() : '';
+	if ( '' !== $tarin ) {
+		$items[] = array(
+			'label' => 'ترین‌ها و مفاخر ایران',
+			'desc'  => 'شناسنامهٔ چهره‌های نامدار ۳۱ استان',
+			'url'   => $tarin,
+		);
+	}
+	$items[] = array(
+		'label' => 'راهنمای ۳۱ استان',
+		'desc'  => 'پروندهٔ کامل هر استان',
+		'url'   => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'province' ) : home_url( '/province/' ),
+	);
+	$items[] = array(
+		'label' => 'فهرست ۴۸۳ شهرستان',
+		'desc'  => 'آرشیو شهرستان‌های ایران',
+		'url'   => function_exists( 'sa_archive_url' ) ? sa_archive_url( 'city' ) : home_url( '/city/' ),
+	);
+	return $items;
+}
+
+/**
+ * Compact HTML bar of related encyclopedia hubs (rankings ↔ iran-map ↔ sports ↔ tarin-ha).
+ *
+ * @since 2.55.13
+ * @return string
+ */
+function sa_rankings_related_hubs_html() {
+	$items = sa_rankings_related_hubs();
+	if ( ! $items ) {
+		return '';
+	}
+	$out  = '<section class="sa-rank-related-hubs" aria-label="بخش‌های مرتبط دانشنامه">';
+	$out .= '<h2 class="sa-rank-related-hubs__title">بخش‌های مرتبط سرزمین آریان</h2>';
+	$out .= '<div class="sa-rank-related-hubs__grid">';
+	foreach ( $items as $item ) {
+		$out .= '<a class="sa-rank-related-hubs__card" href="' . esc_url( $item['url'] ) . '">';
+		$out .= '<strong>' . esc_html( $item['label'] ) . '</strong>';
+		$out .= '<span>' . esc_html( $item['desc'] ) . '</span>';
+		$out .= '</a>';
+	}
+	$out .= '</div></section>';
+	return $out;
+}
+
+/**
+ * Clean 9-card Hub grid rendered on the lightweight /rankings/ landing page.
+ *
+ * @since 2.55.13
+ * @return string
+ */
+function sa_rankings_hub_cards_html() {
+	$out  = '<section class="sa-rank-light-hub" aria-label="بخش‌های تخصصی رتبه‌بندی ایران">';
+	$out .= '<p class="sa-rank-light-hub__intro">این صفحه دروازهٔ مرکزی ۹ ابزار و گزارش تخصصی رتبه‌بندی ایران است. برای مقایسهٔ سریع‌تر و بارگذاری سبک، هر بخش در صفحهٔ اختصاصی خود قرار دارد:</p>';
+	$out .= '<div class="sa-rank-light-hub__grid">';
+	foreach ( sa_rankings_sections() as $section ) {
+		$url = sa_rankings_section_url( $section['key'] );
+		if ( '' === $url ) {
+			continue;
+		}
+		$out .= '<a class="sa-rank-light-hub__card" href="' . esc_url( $url ) . '">';
+		$out .= '<span class="sa-rank-light-hub__badge">' . esc_html( $section['badge'] ) . '</span>';
+		$out .= '<h2 class="sa-rank-light-hub__title">' . esc_html( $section['title'] ) . '</h2>';
+		$out .= '<p class="sa-rank-light-hub__desc">' . esc_html( $section['desc'] ) . '</p>';
+		$out .= '<span class="sa-rank-light-hub__cta" aria-hidden="true">مشاهده بخش ←</span>';
+		$out .= '</a>';
+	}
+	$out .= '</div></section>';
+	return $out;
+}
+
+/**
+ * Whether a given section should be omitted from `/rankings/` because its
+ * dedicated child page is already published.
+ *
+ * v2.55.14: Keep offloaded sections closed on province/county search & filter
+ * URLs too (no more 1,000-link leak when checking e.g. Lorestan!). Only an
+ * explicit `?sa_legacy=1` query flag re-enables the full mega-page stack.
+ *
+ * @since 2.55.13
+ * @param string $key        Section key (`indicators`, `directory`, …).
+ * @param bool   $has_filter Whether the current request carries query filters.
+ * @return bool
+ */
+function sa_rankings_section_offloaded( $key, $has_filter = false ) {
+	$force_legacy = isset( $_GET['sa_legacy'] ) && '1' === (string) wp_unslash( $_GET['sa_legacy'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( $force_legacy ) {
+		return false;
+	}
+	$enabled = apply_filters( 'sa_rankings_light_hub', true, $key, $has_filter );
+	if ( ! $enabled ) {
+		return false;
+	}
+	return '' !== sa_rankings_section_page_url( $key );
+}
+
+/**
+ * Dedicated SEO title (without site suffix) for /rankings/ and its 9 child pages.
+ *
+ * @since 2.55.13
+ * @param object|null $post Post object.
+ * @return string
+ */
+function sa_rankings_seo_title( $post ) {
+	if ( ! $post || ! isset( $post->ID, $post->post_type ) || 'page' !== $post->post_type ) {
+		return '';
+	}
+	$id = (int) $post->ID;
+	if ( function_exists( 'sa_rankings_is_page' ) && sa_rankings_is_page( $id ) ) {
+		return 'رتبه‌بندی استان‌ها و شهرستان‌های ایران؛ هاب ۹ ابزار رسمی';
+	}
+	if ( ! sa_rankings_is_section_page( $id ) ) {
+		return '';
+	}
+	$key    = sa_rankings_section_key_by_slug( (string) $post->post_name );
+	$titles = array(
+		'unemployment' => 'رتبه‌بندی نرخ بیکاری ۳۱ استان ایران (طرح نیروی کار)',
+		'indicators'   => 'جدول شاخص‌ها و رتبه‌بندی ۳۱ استان و ۴۸۳ شهرستان',
+		'compare'      => 'مقایسهٔ دو یا سه شهرستان ایران در ۲۵ شاخص رسمی',
+		'unesco'       => 'جایگاه جهانی ایران و میراث یونسکو ۲۰۲۶',
+		'finder'       => 'کجا و کِی سفر کنیم؟ یابندهٔ مقصد ۴۸۳ شهرستان',
+		'seasonal'     => 'تقاضای فصلی سفر ایران؛ شهرستان‌ها و استان‌های پرتقاضا',
+		'quiz'         => 'آزمونک ایران‌شناسی سریع (۲۴ سؤال رسمی)',
+		'directory'    => 'فهرست کامل ۳۱ استان و ۴۸۳ شهرستان ایران',
+		'methodology'  => 'روش‌شناسی، فرمول‌ها و منابع رتبه‌بندی ایران',
+	);
+	return isset( $titles[ $key ] ) ? $titles[ $key ] : '';
+}
+
+/**
+ * Dedicated meta description (≤ 155 chars) for /rankings/ and its 9 child pages.
+ *
+ * @since 2.55.13
+ * @param object|null $post Post object.
+ * @return string
+ */
+function sa_rankings_seo_description( $post ) {
+	if ( ! $post || ! isset( $post->ID, $post->post_type ) || 'page' !== $post->post_type ) {
+		return '';
+	}
+	$id = (int) $post->ID;
+	if ( function_exists( 'sa_rankings_is_page' ) && sa_rankings_is_page( $id ) ) {
+		return 'دروازهٔ رسمی رتبه‌بندی ۳۱ استان و ۴۸۳ شهرستان ایران: نرخ بیکاری، جدول ۴۴ شاخص، مقایسهٔ شهرها، یونسکو، تقاضای فصلی و روش‌شناسی.';
+	}
+	if ( ! sa_rankings_is_section_page( $id ) ) {
+		return '';
+	}
+	$key   = sa_rankings_section_key_by_slug( (string) $post->post_name );
+	$descs = array(
+		'unemployment' => 'نقشه و جدول رسمی نرخ بیکاری و بازار کار ۳۱ استان ایران بر پایهٔ طرح آمارگیری نیروی کار مرکز آمار با دانلود CSV.',
+		'indicators'   => 'جدول لیگ قابل فیلتر و مرتب‌سازی ۴۴ شاخص رسمی برای ۳۱ استان و ۴۸۳ شهرستان ایران: جمعیت، باسوادی، شهرنشینی و اقلیم.',
+		'compare'      => 'مقایسهٔ رودررو و هم‌زمان دو یا سه شهرستان ایران در شاخص‌های جمعیت، باسوادی، اقلیم، مسافت و افتخارات جهانی.',
+		'unesco'       => 'رتبهٔ جهانی ایران در میراث یونسکو ۲۰۲۶، مقایسه با ۱۰ کشور برتر و همسایگان و شمار افتخارات جهانی هر یک از ۳۱ استان.',
+		'finder'       => 'فیلتر هوشمند ۴۸۳ شهرستان ایران بر اساس فصل سفر، اقلیم، فاصله از تهران و ثبت جهانی یونسکو برای انتخاب مقصد.',
+		'seasonal'     => 'بررسی تقاضای فصلی سفر در ۳۸ شهرستان پرتقاضا و ۱۰ استان برتر کشور بر پایهٔ داده‌های گردشگری مرکز آمار ایران.',
+		'quiz'         => '۲۴ سؤال چهارگزینه‌ای و جذاب ایران‌شناسی بر پایهٔ داده‌های رسمی مرکز آمار و فهرست میراث جهانی یونسکو ۲۰۲۶.',
+		'directory'    => 'دسترسی سریع و مستقیم به پروندهٔ کامل هر ۳۱ استان و ۴۸۳ شهرستان ایران به‌تفکیک استان، بدون جست‌وجوی پیچیده.',
+		'methodology'  => 'توضیح شفاف فرمول‌های نرمال‌سازی، وزن‌دهی شاخص ترکیبی SIS، منابع رسمی داده و شیوهٔ استناد به رتبه‌بندی‌های سرزمین آریان.',
+	);
+	return isset( $descs[ $key ] ) ? $descs[ $key ] : '';
+}
+
+/**
+ * JSON-LD schema node for /rankings/ (CollectionPage + ItemList + Dataset) and
+ * each of its 9 child pages (CollectionPage/WebPage + isPartOf + optional Dataset).
+ *
+ * @since 2.55.13
+ * @param object|null $post Post object.
+ * @return array<string,mixed>|null
+ */
+function sa_rankings_schema_node( $post ) {
+	if ( ! $post || ! isset( $post->ID, $post->post_type ) || 'page' !== $post->post_type || ! function_exists( 'get_permalink' ) ) {
+		return null;
+	}
+	$id  = (int) $post->ID;
+	$url = (string) get_permalink( $post );
+
+	if ( function_exists( 'sa_rankings_is_page' ) && sa_rankings_is_page( $id ) ) {
+		$items = array();
+		$pos   = 1;
+		foreach ( sa_rankings_sections() as $section ) {
+			$s_url = sa_rankings_section_url( $section['key'] );
+			if ( '' === $s_url ) {
+				continue;
+			}
+			$items[] = array(
+				'@type'    => 'ListItem',
+				'position' => $pos++,
+				'name'     => $section['title'],
+				'url'      => $s_url,
+			);
+		}
+		return array(
+			'@type'       => 'CollectionPage',
+			'@id'         => $url . '#webpage',
+			'url'         => $url,
+			'name'        => sa_rankings_seo_title( $post ),
+			'description' => sa_rankings_seo_description( $post ),
+			'inLanguage'  => 'fa-IR',
+			'isPartOf'    => array( '@id' => home_url( '/#website' ) ),
+			'about'       => array(
+				'@type'       => 'Dataset',
+				'name'        => 'پایگاه داده رتبه‌بندی استان‌ها و شهرستان‌های ایران',
+				'description' => '۴۴ شاخص رسمی استانی و ۲۵ شاخص شهرستانی برای ۳۱ استان و ۴۸۳ شهرستان ایران.',
+				'inLanguage'  => 'fa-IR',
+				'creator'     => array( '@id' => home_url( '/#organization' ) ),
+			),
+			'hasPart'     => array(
+				array(
+					'@type'           => 'ItemList',
+					'name'            => '۹ بخش تخصصی رتبه‌بندی ایران',
+					'numberOfItems'   => count( $items ),
+					'itemListElement' => $items,
+				),
+			),
+			'relatedLink' => array_map(
+				static function ( $r ) {
+					return $r['url'];
+				},
+				sa_rankings_related_hubs()
+			),
+		);
+	}
+
+	if ( ! sa_rankings_is_section_page( $id ) ) {
+		return null;
+	}
+	$key     = sa_rankings_section_key_by_slug( (string) $post->post_name );
+	$hub_url = function_exists( 'sa_rankings_page_url' ) ? (string) sa_rankings_page_url() : home_url( '/rankings/' );
+	$is_col  = in_array( $key, array( 'directory', 'indicators', 'unesco', 'seasonal' ), true );
+	$node    = array(
+		'@type'       => $is_col ? 'CollectionPage' : 'WebPage',
+		'@id'         => $url . '#webpage',
+		'url'         => $url,
+		'name'        => sa_rankings_seo_title( $post ),
+		'description' => sa_rankings_seo_description( $post ),
+		'inLanguage'  => 'fa-IR',
+		'isPartOf'    => array( '@id' => $hub_url . '#webpage' ),
+	);
+	if ( in_array( $key, array( 'unemployment', 'indicators', 'unesco', 'seasonal', 'finder' ), true ) ) {
+		$node['about'] = array(
+			'@type'       => 'Dataset',
+			'name'        => sa_rankings_seo_title( $post ),
+			'description' => sa_rankings_seo_description( $post ),
+			'inLanguage'  => 'fa-IR',
+			'creator'     => array( '@id' => home_url( '/#organization' ) ),
+		);
+	}
+	return $node;
+}
+
+/**
  * `[sa_rankings_section slug="indicators"]` — renders the hub strip plus one
  * section on a child page (or any page the owner places it on).
  *
@@ -370,6 +646,7 @@ function sa_rankings_section_shortcode( $atts ) {
 	}
 	$html = sa_rankings_hub_strip_html( $key );
 	$html .= '<div class="sa-rank-page sa-rank-page--embed" dir="rtl">' . sa_rankings_render_section( $key ) . '</div>';
+	$html .= sa_rankings_related_hubs_html();
 	return $html;
 }
 add_shortcode( 'sa_rankings_section', 'sa_rankings_section_shortcode' );
@@ -421,6 +698,7 @@ function sa_rankings_section_page_content( $content ) {
 	$done = true;
 	$out  = sa_rankings_hub_strip_html( $key );
 	$out .= '<div class="sa-rank-page sa-rank-page--embed" dir="rtl">' . sa_rankings_render_section( $key ) . '</div>';
+	$out .= sa_rankings_related_hubs_html();
 	return $content . $out;
 }
 add_filter( 'the_content', 'sa_rankings_section_page_content', 10 );

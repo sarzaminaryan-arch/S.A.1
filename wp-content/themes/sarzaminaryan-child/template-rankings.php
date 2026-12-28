@@ -112,46 +112,92 @@ while ( have_posts() ) :
 		</header>
 
 		<?php
-		if ( function_exists( 'sa_rankings_section_hub_html' ) ) {
-			echo sa_rankings_section_hub_html( $sa_rank_args, get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		// v2.55.14: Strict Light Hub Mode — prevent mega-page leak on ANY
+		// province/county lookup (`?lfs=lorestan`, `?county=…`, `?q=…`, etc.).
+		// Only the focused lookup result is shown, followed immediately by the
+		// clean 9-card suggestion grid and related hubs strip. All offloaded
+		// child sections (especially the 483-county directory) stay closed
+		// unless `?sa_legacy=1` is explicitly supplied.
+		$sa_force_legacy   = isset( $_GET['sa_legacy'] ) && '1' === (string) wp_unslash( $_GET['sa_legacy'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$sa_has_compare    = false;
+		foreach ( array( 'c1', 'c2', 'c3' ) as $sa_cp ) {
+			if ( isset( $_GET[ $sa_cp ] ) && is_scalar( $_GET[ $sa_cp ] ) && '' !== trim( (string) wp_unslash( $_GET[ $sa_cp ] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				$sa_has_compare = true;
+				break;
+			}
 		}
-		if ( function_exists( 'sa_rankings_explore_html' ) ) {
-			echo sa_rankings_explore_html( $sa_rank_args, get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		$sa_has_lfs_lookup = '' !== $sa_lfs_sel['slug'] || '' !== $sa_lfs_sel['typed'];
+		$sa_has_any_filter = $sa_has_table_filter || $sa_has_lfs_lookup;
+		$sa_offload        = static function ( $key ) use ( $sa_has_any_filter ) {
+			return function_exists( 'sa_rankings_section_offloaded' ) && sa_rankings_section_offloaded( $key, $sa_has_any_filter );
+		};
+
+		if ( ! $sa_has_any_filter ) {
+			if ( function_exists( 'sa_rankings_hub_cards_html' ) ) {
+				echo sa_rankings_hub_cards_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			if ( '' !== $sa_lfs_html && ! $sa_offload( 'unemployment' ) ) {
+				echo $sa_lfs_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			if ( ! $sa_offload( 'indicators' ) ) {
+				echo sa_rankings_table_html( array_merge( $sa_rank_args, array( 'base_url' => get_permalink(), 'jump' => true, 'show_table' => $sa_show_rows ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			if ( ! $sa_offload( 'compare' ) ) {
+				echo sa_rankings_compare_html( $sa_rank_args, get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+		} elseif ( ! $sa_force_legacy ) {
+			// Focused single-intent lookup: render ONLY what the user searched for!
+			if ( $sa_has_lfs_lookup && '' !== $sa_lfs_key && function_exists( 'sa_rankings_lfs_sections_html' ) ) {
+				echo sa_rankings_lfs_sections_html( $sa_lfs_sel, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			if ( $sa_has_compare ) {
+				echo sa_rankings_compare_html( $sa_rank_args, get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			if ( $sa_has_table_filter && ! $sa_has_compare ) {
+				echo sa_rankings_table_html( array_merge( $sa_rank_args, array( 'base_url' => get_permalink(), 'jump' => false, 'show_table' => true ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			// Right after the focused result: suggest the 9 dedicated child hubs instead of leaking full sections.
+			if ( function_exists( 'sa_rankings_hub_cards_html' ) ) {
+				echo sa_rankings_hub_cards_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+		} else {
+			if ( function_exists( 'sa_rankings_section_hub_html' ) ) {
+				echo sa_rankings_section_hub_html( $sa_rank_args, get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			if ( function_exists( 'sa_rankings_explore_html' ) ) {
+				echo sa_rankings_explore_html( $sa_rank_args, get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			if ( '' !== $sa_lfs_html && ! $sa_has_table_filter ) {
+				echo $sa_lfs_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			echo sa_rankings_table_html( array_merge( $sa_rank_args, array( 'base_url' => get_permalink(), 'jump' => true, 'show_table' => $sa_show_rows ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo sa_rankings_compare_html( $sa_rank_args, get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			if ( '' !== $sa_lfs_html && $sa_has_table_filter ) {
+				echo $sa_lfs_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
 		}
-		if ( '' !== $sa_lfs_html && ! $sa_has_table_filter ) {
-			echo $sa_lfs_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		}
-		echo sa_rankings_table_html( array_merge( $sa_rank_args, array( 'base_url' => get_permalink(), 'jump' => true, 'show_table' => $sa_show_rows ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo sa_rankings_compare_html( $sa_rank_args, get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		if ( '' !== $sa_lfs_html && $sa_has_table_filter ) {
-			echo $sa_lfs_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		} elseif ( $sa_skip_lfs_below ) {
-			$sa_lfs_period = function_exists( 'sa_rankings_lfs_period_label' ) ? sa_rankings_lfs_period_label() : 'آخرین دوره';
-			?>
-			<section class="sa-rank sa-rank--lfs-link" aria-labelledby="sa-rank-lfs-link-title">
-				<div>
-					<span class="sa-rank__kicker">طرح آمارگیری نیروی کار · <?php echo esc_html( $sa_lfs_period ); ?></span>
-					<h2 id="sa-rank-lfs-link-title" class="sa-rank__title">رتبه‌بندی و نقشهٔ نرخ بیکاری ۳۱ استان</h2>
-					<p class="sa-rank__lead">برای جست‌وجوی مستقیم استان، مشاهدهٔ نقشهٔ نرخ بیکاری و دانلود فایل CSV آخرین دوره به نمای اصلی صفحه برگردید.</p>
-				</div>
-				<a class="sa-rank__csv" href="<?php echo esc_url( get_permalink() ); ?>">مشاهدهٔ نمای نرخ بیکاری</a>
-			</section>
-			<?php
-		}
-		if ( function_exists( 'sa_rankings_global_unesco_html' ) ) {
+
+		if ( function_exists( 'sa_rankings_global_unesco_html' ) && ! $sa_offload( 'unesco' ) ) {
 			echo sa_rankings_global_unesco_html( get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
-		if ( function_exists( 'sa_rankings_destination_finder_html' ) ) {
+		if ( function_exists( 'sa_rankings_destination_finder_html' ) && ! $sa_offload( 'finder' ) ) {
 			echo sa_rankings_destination_finder_html( get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
-		if ( function_exists( 'sa_rankings_seasonal_html' ) ) {
+		if ( function_exists( 'sa_rankings_seasonal_html' ) && ! $sa_offload( 'seasonal' ) ) {
 			echo sa_rankings_seasonal_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
-		if ( function_exists( 'sa_rankings_quiz_html' ) ) {
+		if ( function_exists( 'sa_rankings_quiz_html' ) && ! $sa_offload( 'quiz' ) ) {
 			echo sa_rankings_quiz_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
-		echo sa_rankings_directory_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo sa_rankings_methodology_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( ! $sa_offload( 'directory' ) ) {
+			echo sa_rankings_directory_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+		if ( ! $sa_offload( 'methodology' ) ) {
+			echo sa_rankings_methodology_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+		if ( function_exists( 'sa_rankings_related_hubs_html' ) ) {
+			echo sa_rankings_related_hubs_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
 		?>
 
 	</main>
