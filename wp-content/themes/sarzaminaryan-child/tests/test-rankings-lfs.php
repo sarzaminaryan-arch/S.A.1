@@ -420,7 +420,7 @@ $sa_lfs_inc = sa_lfs_file( 'inc/rankings-lfs.php' );
 sa_lfs_assert( false !== strpos( $sa_lfs_inc, 'function sa_rankings_find_province(' ) && false !== strpos( $sa_lfs_inc, 'function sa_rankings_lfs_maybe_csv(' ) && false !== strpos( $sa_lfs_inc, "add_action( 'wp_ajax_nopriv_sa_lfs_vote'" ), 'the LFS include ships the finder, the CSV and the anonymous feedback handlers' );
 $sa_functions = sa_lfs_file( 'functions.php' );
 sa_lfs_assert( false !== strpos( $sa_functions, "'inc/rankings-lfs.php'" ), 'functions.php loads the LFS include' );
-sa_lfs_assert( false !== strpos( sa_lfs_file( 'inc/rankings.php' ), 'sa_rankings_lfs_sections_html( sa_rankings_lfs_resolve() )' ), 'the content-filter fallback path prints the LFS sections too' );
+sa_lfs_assert( false !== strpos( sa_lfs_file( 'inc/rankings.php' ), 'sa_rankings_lfs_sections_html( sa_rankings_lfs_resolve(), $has_lfs && ! $force_legacy )' ), 'the content-filter fallback path prints the LFS sections too (compact on filtered lookup)' );
 $sa_template = sa_lfs_file( 'template-rankings.php' );
 sa_lfs_assert( false !== strpos( $sa_template, 'sa_rankings_lfs_sections_html' ), 'the template prints the LFS sections' );
 sa_lfs_assert( false !== strpos( $sa_template, "['indicator'] = \$sa_lfs_key" ), 'the template defaults the clean URL to the LFS indicator' );
