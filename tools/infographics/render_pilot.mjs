@@ -591,9 +591,9 @@ async function main() {
     for (const j of jobs) {
       const buf = Buffer.from(j.svg);
       const outPath = path.join(outSub, `${a.id}-${j.key}-${j.w}x${j.h}.webp`);
-      await sharp(buf, { density: 96 })
-        .resize(j.w, j.h)
-        .webp({ quality: j.q, effort: 5 })
+      await sharp(buf, { density: 192 })
+        .resize(j.w, j.h, { kernel: "lanczos3" })
+        .webp({ quality: Math.max(j.q, 90), effort: 5 })
         .toFile(outPath);
 
       const stat = fs.statSync(outPath);
