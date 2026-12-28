@@ -731,7 +731,8 @@ function sa_sports_page_kind( $post ) {
 function sa_sports_seo_title( $post ) {
 	$kind = sa_sports_page_kind( $post );
 	if ( 'hub' === $kind ) {
-		return 'ورزش ایران؛ باشگاه‌ها، قهرمانان و رتبه‌بندی ورزشی ۳۱ استان';
+		// v2.55.12: کوتاه‌شده تا با پسوند برند حدود ۶۰ نویسه بماند (مالک، ۲۸ دسامبر ۲۰۲۶).
+		return 'ورزش ایران؛ باشگاه‌ها و قهرمانان ۳۱ استان';
 	}
 	if ( '' !== $kind ) {
 		$province = sa_sports_province( $kind );
@@ -750,15 +751,86 @@ function sa_sports_seo_title( $post ) {
 function sa_sports_seo_description( $post ) {
 	$kind = sa_sports_page_kind( $post );
 	if ( 'hub' === $kind ) {
-		return 'ورزش ایران در سرزمین آریان: باشگاه‌های فوتبال فصل ۱۴۰۵–۱۴۰۶ به تفکیک استان و شهرستان، فوتبالیست‌های متولد هر استان، قهرمانان جهانی و رتبه‌بندی ورزشی ۳۱ استان.';
+		// v2.55.12: متن کامل زیر ۱۵۵ نویسه تا «۳۱ استان.» در برش متا نیفتد.
+		return 'باشگاه‌های فوتبال فصل ۱۴۰۵–۱۴۰۶ به تفکیک استان و شهرستان، فوتبالیست‌های متولد هر استان، قهرمانان جهانی و رتبه‌بندی ورزشی ۳۱ استان.';
 	}
 	if ( '' !== $kind ) {
 		$stats = sa_sports_province_stats( $kind );
 		$name  = sa_sports_province( $kind )['name'];
-		return 'ورزش ' . $name . ' در فصل ۱۴۰۵–۱۴۰۶: ' . $stats['clubs'] . ' باشگاه فوتبال، ' . $stats['born'] . ' فوتبالیست متولد استان و ' . $stats['athletes'] . ' ورزشکار جهانی؛ تیم‌ها و قهرمانان هر شهرستان.';
+		$num   = static function ( $n ) {
+			return function_exists( 'sa_fa_digits' ) ? sa_fa_digits( (string) $n ) : (string) $n;
+		};
+		return 'ورزش ' . $name . ' در فصل ۱۴۰۵–۱۴۰۶: ' . $num( $stats['clubs'] ) . ' باشگاه فوتبال، ' . $num( $stats['born'] ) . ' فوتبالیست متولد استان و ' . $num( $stats['athletes'] ) . ' ورزشکار جهانی؛ تیم‌ها و قهرمانان هر شهرستان.';
 	}
 	return '';
 }
+
+/**
+ * «/sports/<slug>/» استان باید به صفحهٔ ورزشی منتشرشدهٔ همان استان برسد
+ * (نه به بایگانی نوع محتوای province).
+ *
+ * v2.55.12: تست زنده نشان داد `/sports/tehran/` به `/province/tehran/` و
+ * `/sports/isfahan/` به `/province/isfahan/` ۳۰۱ می‌شود. این قلاب پیش از
+ * هر قاعدهٔ هسته/افزونه در `parse_request` اجرا می‌شود: اگر برگهٔ فرزند
+ * منتشرشده‌ای زیر هاب باشد، کار وردپرس را رها می‌کند؛ وگرنه به نشانی همان
+ * صفحهٔ استانیِ منتشرشده (مثلاً `/tehran/`) یا لنگر کارت در `/sports/` می‌رود.
+ *
+ * @since 2.55.12
+ * @return void
+ */
+function sa_sports_province_path_redirect() {
+	if ( function_exists( 'is_admin' ) && is_admin() ) {
+		return;
+	}
+	if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+		return;
+	}
+	if ( function_exists( 'wp_doing_ajax' ) && wp_doing_ajax() ) {
+		return;
+	}
+	if ( ! isset( $_SERVER['REQUEST_METHOD'] ) || ! in_array( strtoupper( (string) wp_unslash( $_SERVER['REQUEST_METHOD'] ) ), array( 'GET', 'HEAD' ), true ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		return;
+	}
+	if ( ! function_exists( 'wp_safe_redirect' ) ) {
+		return;
+	}
+
+	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	$path = function_exists( 'sa_redirect_request_path' ) ? (string) sa_redirect_request_path() : (string) wp_parse_url( $uri, PHP_URL_PATH );
+	$parts = array_values( array_filter( explode( '/', trim( $path, '/' ) ) ) );
+	if ( 2 !== count( $parts ) || 'sports' !== $parts[0] ) {
+		return;
+	}
+	$slug = sanitize_title( urldecode( (string) $parts[1] ) );
+	if ( '' === $slug || ! function_exists( 'sa_sports_province' ) || ! sa_sports_province( $slug ) ) {
+		return;
+	}
+
+	// A published child page under /sports/ is served by WordPress itself.
+	$child = get_page_by_path( 'sports/' . $slug, OBJECT, 'page' );
+	if ( $child && isset( $child->post_status ) && 'publish' === $child->post_status ) {
+		return;
+	}
+
+	$target = sa_sports_province_published_url( $slug );
+	if ( '' === $target ) {
+		$hub = get_page_by_path( 'sports' );
+		if ( $hub && isset( $hub->post_status ) && 'publish' === $hub->post_status ) {
+			$target = (string) get_permalink( $hub ) . '#sa-sports-' . $slug;
+		}
+	}
+	if ( '' === $target ) {
+		return;
+	}
+
+	$query = isset( $_SERVER['QUERY_STRING'] ) ? (string) wp_unslash( $_SERVER['QUERY_STRING'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	if ( '' !== $query ) {
+		$target .= '?' . $query;
+	}
+	wp_safe_redirect( $target, 301, 'Sarzamin Aryan' );
+	exit;
+}
+add_action( 'parse_request', 'sa_sports_province_path_redirect', 1 );
 
 /**
  * JSON-LD node for a sports page: CollectionPage + ItemList of the 31
@@ -845,8 +917,20 @@ function sa_sports_seed_seo_meta( $post_id ) {
 		'sa_seo_description' => sa_sports_seo_description( $post ),
 		'sa_focus_keyword'   => 'hub' === $kind ? 'ورزش ایران' : 'ورزش ' . sa_sports_province( $kind )['name'],
 	);
+	// v2.55.12: مقدارهای بذرِ نسخه‌های قبل (عنوان/متای قدیمی هاب و متای
+	// لاتین استان‌ها) با نسخهٔ تازه عوض می‌شوند؛ ویرایش دستی مالک دست‌نخورده می‌ماند.
+	$legacy = array();
+	if ( 'hub' === $kind ) {
+		$legacy['sa_seo_title']       = 'ورزش ایران؛ باشگاه‌ها، قهرمانان و رتبه‌بندی ورزشی ۳۱ استان';
+		$legacy['sa_seo_description'] = 'ورزش ایران در سرزمین آریان: باشگاه‌های فوتبال فصل ۱۴۰۵–۱۴۰۶ به تفکیک استان و شهرستان، فوتبالیست‌های متولد هر استان، قهرمانان جهانی و رتبه‌بندی ورزشی ۳۱ استان.';
+	} else {
+		$stats = sa_sports_province_stats( $kind );
+		$name  = sa_sports_province( $kind )['name'];
+		$legacy['sa_seo_description'] = 'ورزش ' . $name . ' در فصل ۱۴۰۵–۱۴۰۶: ' . $stats['clubs'] . ' باشگاه فوتبال، ' . $stats['born'] . ' فوتبالیست متولد استان و ' . $stats['athletes'] . ' ورزشکار جهانی؛ تیم‌ها و قهرمانان هر شهرستان.';
+	}
 	foreach ( $seed as $key => $value ) {
-		if ( '' === (string) get_post_meta( (int) $post_id, $key, true ) ) {
+		$stored = (string) get_post_meta( (int) $post_id, $key, true );
+		if ( '' === $stored || ( isset( $legacy[ $key ] ) && $stored === $legacy[ $key ] ) ) {
 			update_post_meta( (int) $post_id, $key, $value );
 		}
 	}
