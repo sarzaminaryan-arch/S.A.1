@@ -69,8 +69,20 @@ def write_article(art, body_html):
         "serp_thumb_alt": art["serp_thumb_alt"],
         "secondary_kws": art.get("secondary_kws", ""),
         "seo": art["seo"],
-        "faq": art["faq"],
-        "sources": art["sources"],
+        "faq": [
+            {"q": str(r.get("q") or r.get("question") or ""), "a": str(r.get("a") or r.get("answer") or "")}
+            for r in art["faq"]
+        ],
+        "sources": [
+            {
+                "title": str(s.get("title") or s.get("label") or "مرجع آماری"),
+                "org": str(s.get("org") or "سرزمین آریان"),
+                "url": ("https://sarzaminaryan.ir" + s["url"]) if str(s.get("url", "")).startswith("/") else str(s.get("url", "")),
+                "date": str(s.get("date") or art["data_period"]),
+                "accessed_on": str(s.get("accessed_on") or "2026-12-26"),
+            }
+            for s in art["sources"]
+        ],
         "qa_min_words": art["qa_min_words"],
         "qa_max_words": art["qa_max_words"],
         "qa_target_words": art["qa_target_words"],
