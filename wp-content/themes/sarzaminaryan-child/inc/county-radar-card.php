@@ -214,13 +214,214 @@ function sa_county_radar_card_section( $post_id = 0 ) {
 	$tg_url     = 'https://t.me/share/url?url=' . rawurlencode( (string) $permalink ) . '&text=' . rawurlencode( $share_text );
 	$dl_name    = 'sarzaminaryan-' . $card['slug'] . '.webp';
 
-	static $js_printed = false;
+	static $assets_printed = false;
+	if ( ! $assets_printed ) {
+		?>
+		<style id="sa-radar-card-styles">
+			#rank-card-section {
+				box-sizing: border-box;
+				width: 100%;
+				max-width: 100%;
+				background: #ffffff;
+				border: 1px solid rgba(15, 23, 42, 0.10);
+				border-radius: 24px;
+				padding: 20px;
+				box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+				direction: rtl;
+				text-align: right;
+			}
+			#rank-card-section *,
+			#rank-card-section *::before,
+			#rank-card-section *::after {
+				box-sizing: border-box;
+			}
+			#rank-card-section .sa-rc-grid {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr);
+				gap: 20px;
+				align-items: center;
+				width: 100%;
+				min-width: 0;
+			}
+			#rank-card-section .sa-rc-media {
+				width: 100%;
+				max-width: 440px;
+				min-width: 0;
+				margin: 0 auto;
+			}
+			#rank-card-section .sa-rc-media figure {
+				margin: 0;
+				padding: 0;
+			}
+			#rank-card-section .sa-rc-media a {
+				display: block;
+				overflow: hidden;
+				border-radius: 16px;
+				border: 1px solid rgba(15, 23, 42, 0.10);
+				background: #020617;
+				box-shadow: 0 4px 16px rgba(2, 6, 23, 0.12);
+			}
+			#rank-card-section .sa-rc-media img {
+				display: block;
+				width: 100%;
+				height: auto;
+				aspect-ratio: 1 / 1;
+				object-fit: cover;
+				margin: 0;
+			}
+			#rank-card-section .sa-rc-body {
+				min-width: 0;
+				width: 100%;
+				display: flex;
+				flex-direction: column;
+				gap: 14px;
+			}
+			#rank-card-section .sa-rc-badge {
+				display: inline-flex;
+				align-items: center;
+				align-self: flex-start;
+				padding: 5px 12px;
+				border-radius: 999px;
+				background: #f9ebe4;
+				color: #9a521f;
+				font-size: 12px;
+				font-weight: 700;
+				line-height: 1.4;
+			}
+			#rank-card-section .sa-rc-title {
+				margin: 0;
+				font-size: 20px;
+				font-weight: 800;
+				color: #0f172a;
+				line-height: 1.45;
+				word-break: normal;
+				overflow-wrap: break-word;
+			}
+			#rank-card-section .sa-rc-desc {
+				margin: 0;
+				font-size: 14px;
+				color: #475569;
+				line-height: 1.85;
+				word-break: normal;
+				overflow-wrap: break-word;
+			}
+			#rank-card-section .sa-rc-actions {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 10px;
+				width: 100%;
+				padding-top: 4px;
+			}
+			#rank-card-section .sa-rc-btn {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 6px;
+				min-height: 44px;
+				padding: 10px 10px;
+				border-radius: 12px;
+				font-family: inherit;
+				font-size: 12.5px;
+				font-weight: 700;
+				line-height: 1.3;
+				text-decoration: none;
+				white-space: nowrap;
+				cursor: pointer;
+				transition: opacity 0.15s ease, background-color 0.15s ease;
+			}
+			#rank-card-section .sa-rc-btn svg {
+				flex: 0 0 auto;
+			}
+			#rank-card-section .sa-rc-btn-primary {
+				grid-column: 1 / -1;
+				background: #145388;
+				color: #ffffff;
+				border: 1px solid #145388;
+			}
+			#rank-card-section .sa-rc-btn-primary:hover {
+				opacity: 0.93;
+			}
+			#rank-card-section .sa-rc-btn-download {
+				background: #f9ebe4;
+				color: #0f172a;
+				border: 1px solid rgba(196, 122, 44, 0.42);
+			}
+			#rank-card-section .sa-rc-btn-download:hover {
+				background: #f3dfd4;
+			}
+			#rank-card-section .sa-rc-btn-telegram {
+				background: #f1f5f9;
+				color: #0f172a;
+				border: 1px solid rgba(15, 23, 42, 0.12);
+			}
+			#rank-card-section .sa-rc-btn-telegram:hover {
+				background: #e2e8f0;
+			}
+			#rank-card-section .sa-rc-btn-copy {
+				grid-column: 1 / -1;
+				background: #ffffff;
+				color: #475569;
+				border: 1px solid rgba(15, 23, 42, 0.14);
+			}
+			#rank-card-section .sa-rc-btn-copy:hover {
+				color: #0f172a;
+				background: #f8fafc;
+			}
+			#rank-card-section .sa-rc-status {
+				margin: 0;
+				min-height: 18px;
+				font-size: 12px;
+				color: #145388;
+				font-weight: 600;
+			}
+			@media (min-width: 768px) {
+				#rank-card-section {
+					padding: 28px;
+				}
+				#rank-card-section .sa-rc-grid {
+					grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+					gap: 32px;
+				}
+				#rank-card-section .sa-rc-media {
+					max-width: 360px;
+					margin: 0;
+				}
+				#rank-card-section .sa-rc-title {
+					font-size: 23px;
+				}
+				#rank-card-section .sa-rc-actions {
+					display: flex;
+					flex-wrap: wrap;
+					align-items: center;
+					gap: 10px;
+				}
+				#rank-card-section .sa-rc-btn {
+					grid-column: auto;
+					padding: 10px 18px;
+					font-size: 14px;
+				}
+			}
+			@media (min-width: 1024px) {
+				#rank-card-section {
+					padding: 32px;
+				}
+				#rank-card-section .sa-rc-grid {
+					grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
+					gap: 36px;
+				}
+				#rank-card-section .sa-rc-media {
+					max-width: 400px;
+				}
+			}
+		</style>
+		<?php
+	}
 	?>
-	<section id="rank-card-section" aria-labelledby="rank-card-heading" class="scroll-mt-32 bg-surface rounded-3xl border border-line p-5 sm:p-7 lg:p-8 shadow-sm">
-		<div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-center">
-			<div class="md:col-span-5 lg:col-span-5">
-				<figure class="m-0">
-					<a href="<?php echo esc_url( $card['url'] ); ?>" target="_blank" rel="noopener" class="block overflow-hidden rounded-2xl border border-line shadow-sm bg-slate-950 focus:outline-none focus:ring-2 focus:ring-petrol" aria-label="<?php echo esc_attr( 'نمایش بزرگ ' . $card['alt'] ); ?>">
+	<section id="rank-card-section" aria-labelledby="rank-card-heading" class="scroll-mt-32">
+		<div class="sa-rc-grid">
+			<div class="sa-rc-media">
+				<figure>
+					<a href="<?php echo esc_url( $card['url'] ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( 'نمایش بزرگ ' . $card['alt'] ); ?>">
 						<img
 							src="<?php echo esc_url( $card['url'] ); ?>"
 							alt="<?php echo esc_attr( $card['alt'] ); ?>"
@@ -228,39 +429,36 @@ function sa_county_radar_card_section( $post_id = 0 ) {
 							height="1080"
 							loading="lazy"
 							decoding="async"
-							class="w-full h-auto block aspect-square object-cover"
 						/>
 					</a>
 					<figcaption class="sr-only"><?php echo esc_html( $share_text ); ?></figcaption>
 				</figure>
 			</div>
 
-			<div class="md:col-span-7 lg:col-span-7 space-y-4">
-				<div class="space-y-1.5">
-					<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ochreSoft text-ochre text-xs font-bold">
-						کارت آمادهٔ اشتراک‌گذاری · ۱۰۸۰×۱۰۸۰
-					</span>
-					<h2 id="rank-card-heading" class="text-xl sm:text-2xl font-extrabold text-ink leading-snug">
-						<?php echo esc_html( 'نمودار رتبهٔ شهرستان ' . $meta['name'] . ' را به اشتراک بگذارید' ); ?>
-					</h2>
-					<p class="text-sm text-muted leading-relaxed">
-						<?php
-						echo esc_html(
-							sprintf(
-								'رتبهٔ نهایی در ایران: %1$s از %2$s · جایگاه در استان %3$s: %4$s از %5$s · رتبهٔ جمعیت کشور: %6$s. تصویر با اندازهٔ استاندارد مربع آمادهٔ استوری، پست اینستاگرام، تلگرام و واتساپ است.',
-								$sis_fa,
-								$total_fa,
-								$meta['province_name'],
-								$prov_fa,
-								$ptot_fa,
-								$pop_fa
-							)
-						);
-						?>
-					</p>
-				</div>
+			<div class="sa-rc-body">
+				<span class="sa-rc-badge">
+					کارت آمادهٔ اشتراک‌گذاری · ۱۰۸۰×۱۰۸۰
+				</span>
+				<h2 id="rank-card-heading" class="sa-rc-title">
+					<?php echo esc_html( 'نمودار رتبهٔ شهرستان ' . $meta['name'] . ' را به اشتراک بگذارید' ); ?>
+				</h2>
+				<p class="sa-rc-desc">
+					<?php
+					echo esc_html(
+						sprintf(
+							'رتبهٔ نهایی در ایران: %1$s از %2$s · جایگاه در استان %3$s: %4$s از %5$s · رتبهٔ جمعیت کشور: %6$s. تصویر با اندازهٔ استاندارد مربع آمادهٔ استوری، پست اینستاگرام، تلگرام و واتساپ است.',
+							$sis_fa,
+							$total_fa,
+							$meta['province_name'],
+							$prov_fa,
+							$ptot_fa,
+							$pop_fa
+						)
+					);
+					?>
+				</p>
 
-				<div class="flex flex-wrap items-center gap-2.5 pt-1" data-sa-radar-card>
+				<div class="sa-rc-actions" data-sa-radar-card>
 					<button
 						type="button"
 						data-sa-card-share
@@ -269,7 +467,7 @@ function sa_county_radar_card_section( $post_id = 0 ) {
 						data-card-title="<?php echo esc_attr( 'رتبهٔ شهرستان ' . $meta['name'] . ' | سرزمین آریان' ); ?>"
 						data-card-text="<?php echo esc_attr( $share_text ); ?>"
 						data-card-page="<?php echo esc_url( (string) $permalink ); ?>"
-						class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-petrol text-white text-sm font-bold hover:opacity-95 transition-opacity cursor-pointer"
+						class="sa-rc-btn sa-rc-btn-primary"
 					>
 						<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
 						<span>اشتراک‌گذاری عکس (استوری / پست)</span>
@@ -278,7 +476,7 @@ function sa_county_radar_card_section( $post_id = 0 ) {
 					<a
 						href="<?php echo esc_url( $card['url'] ); ?>"
 						download="<?php echo esc_attr( $dl_name ); ?>"
-						class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-ochreSoft text-ink border border-ochre/40 text-sm font-bold hover:bg-ochre/20 transition-colors"
+						class="sa-rc-btn sa-rc-btn-download"
 					>
 						<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
 						<span>دانلود تصویر</span>
@@ -288,7 +486,7 @@ function sa_county_radar_card_section( $post_id = 0 ) {
 						href="<?php echo esc_url( $tg_url ); ?>"
 						target="_blank"
 						rel="noopener nofollow"
-						class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 text-ink border border-line text-sm font-bold hover:bg-slate-200/70 transition-colors"
+						class="sa-rc-btn sa-rc-btn-telegram"
 					>
 						<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
 						<span>ارسال به تلگرام</span>
@@ -297,18 +495,18 @@ function sa_county_radar_card_section( $post_id = 0 ) {
 					<button
 						type="button"
 						data-sa-card-copy="<?php echo esc_url( (string) $permalink ); ?>"
-						class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-surface text-muted border border-line text-sm font-bold hover:text-ink hover:bg-slate-100 transition-colors cursor-pointer"
+						class="sa-rc-btn sa-rc-btn-copy"
 					>
-						<span>کپی لینک</span>
+						<span>کپی لینک صفحه</span>
 					</button>
 				</div>
-				<p class="text-[11px] text-muted" data-sa-card-status role="status" aria-live="polite"></p>
+				<p class="sa-rc-status" data-sa-card-status role="status" aria-live="polite"></p>
 			</div>
 		</div>
 	</section>
 	<?php
-	if ( ! $js_printed ) {
-		$js_printed = true;
+	if ( ! $assets_printed ) {
+		$assets_printed = true;
 		?>
 		<script>
 		(function () {
