@@ -1,3 +1,8 @@
+## 2.55.22
+- Added `sa-ranking-article/1` creation + `cover.webp` / `serp_thumb.webp` sideload + automatic category + 12-filter gate validation to `inc/article-zip.php` (defaults to safe `draft`, optional explicit publish checkbox, rejects deprecated `FAQPage`/`HowTo`).
+- Added ranking-article `BreadcrumbList` trail fallback in `inc/breadcrumbs.php` (`خانه › رتبه‌بندی استان‌ها و شهرها › خوشه › مقاله`) and ensured `BreadcrumbList` emits on `RNK-*` posts even alongside SEO plugins.
+- Upgraded `sa_schema_article()` in `inc/schema.php` to emit full `headline` (up to 110 chars), `@type: "Article"` with `Organization` author, and `about: Dataset` on ranking articles (zero `FAQPage`).
+
 ## 2.55.21
 - رفع کامل به‌هم‌ریختگی چیدمان بخش کارت راداری شهرستان (`#rank-card-section`) در حالت دسکتاپ/«Desktop site» و موبایل: جایگزینی کلاس‌های `md:grid-cols-12` / `md:col-span-5` / `md:col-span-7` (که در CSS کامپایل‌شده نبودند و باعث فشرده‌شدن ستون متن در دسکتاپ می‌شدند) با CSS اختصاصی و مستقل `#rank-card-section .sa-rc-*` (`minmax(260px, 360px) minmax(0, 1fr)` در دسکتاپ و چیدمان متقارن دکمه‌های ۲×۲ / تمام‌عرض در موبایل).
 - افزودن `white-space: nowrap` برای دکمه‌ها تا متن دکمه‌ها هیچ‌گاه وسط کلمه نشکند.
