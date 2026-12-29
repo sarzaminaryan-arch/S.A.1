@@ -1,0 +1,109 @@
+{
+  "id": "RNK-038",
+  "source": "irangeo/data/out/graduate_unemployment_rate_county.json",
+  "metric": "نرخ بیکاری جمعیت دارای تحصیلات عالی (۱۵ ساله و بیشتر)",
+  "rows_total": 483,
+  "rows_with_value": 429,
+  "rows_excluded_null": 54,
+  "summary": {
+    "n_universe": 483,
+    "n_ranked": 429,
+    "n_no_data": 54,
+    "n_low_population": 0,
+    "coverage_ratio": 0.8882,
+    "min_coverage": 0.6,
+    "coverage_ok": true,
+    "insufficient_coverage": false,
+    "publishable": true,
+    "min_value": 1.10854503,
+    "max_value": 50.96144647,
+    "outlier_warnings": [
+      "IR-0112",
+      "IR-0508",
+      "IR-0501"
+    ],
+    "coverage_census_1395": 1.0
+  },
+  "highest10": [
+    {
+      "rank_country": 429,
+      "name_fa": "اسلام‌آباد غرب",
+      "slug": "eslamabad-e-gharb",
+      "value": 50.96,
+      "confidence": "A",
+      "flag": null
+    },
+    {
+      "rank_country": 428,
+      "name_fa": "گیلانغرب",
+      "slug": "gilan-e-gharb",
+      "value": 42.03,
+      "confidence": "A",
+      "flag": null
+    },
+    {
+      "rank_country": 427,
+      "name_fa": "شفت",
+      "slug": "shaft",
+      "value": 41.03,
+      "confidence": "A",
+      "flag": null
+    },
+    {
+      "rank_country": 426,
+      "name_fa": "روانسر",
+      "slug": "ravansar",
+      "value": 40.38,
+      "confidence": "A",
+      "flag": null
+    },
+    {
+      "rank_country": 425,
+      "name_fa": "سیروان",
+      "slug": "sirvan",
+      "value": 40.14,
+      "confidence": "A",
+      "flag": null
+    },
+    {
+      "rank_country": 424,
+      "name_fa": "هرسین",
+      "slug": "harsin",
+      "value": 37.71,
+      "confidence": "A",
+      "flag": null
+    },
+    {
+      "rank_country": 423,
+      "name_fa": "جوانرود",
+      "slug": "javanrud",
+      "value": 37.33,
+      "confidence": "A",
+      "flag": null
+    },
+    {
+      "rank_country": 422,
+      "name_fa": "پاوه",
+      "slug": "paveh",
+      "value": 36.75,
+      "confidence": "A",
+      "flag": null
+    },
+    {
+      "rank_country": 421,
+      "name_fa": "ملکان",
+      "slug": "malekan",
+      "value": 36.53,
+      "confidence": "A",
+      "flag": null
+    },
+    {
+      "rank_country": 420,
+      "name_fa": "کوهرنگ",
+      "slug": "kuhrang",
+      "value": 36.43,
+      "confidence": "A",
+      "flag": null
+    }
+  ]
+}

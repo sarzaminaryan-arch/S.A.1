@@ -1,0 +1,86 @@
+{
+  "id": "RNK-039",
+  "source": "same as RNK-038",
+  "lowest10": [
+    {
+      "rank_country": 1,
+      "name_fa": "ابوموسی",
+      "slug": "abumusa",
+      "value": 1.11,
+      "confidence": "A",
+      "flag": null
+    },
+    {
+      "rank_country": 2,
+      "name_fa": "عسلویه",
+      "slug": "asaluyeh",
+      "value": 2.61,
+      "confidence": "A",
+      "flag": null
+    },
+    {
+      "rank_country": 3,
+      "name_fa": "خوسف",
+      "slug": "khusf",
+      "value": 5.39,
+      "confidence": "A",
+      "flag": null
+    },
+    {
+      "rank_country": 4,
+      "name_fa": "کنگان",
+      "slug": "kangan",
+      "value": 7.21,
+      "confidence": "A",
+      "flag": null
+    },
+    {
+      "rank_country": 5,
+      "name_fa": "گراش",
+      "slug": "gerash",
+      "value": 7.49,
+      "confidence": "A",
+      "flag": null
+    },
+    {
+      "rank_country": 6,
+      "name_fa": "کنارک",
+      "slug": "konarak",
+      "value": 7.95,
+      "confidence": "A",
+      "flag": null
+    },
+    {
+      "rank_country": 7,
+      "name_fa": "لنگه",
+      "slug": "bandar-lengeh",
+      "value": 8.06,
+      "confidence": "A",
+      "flag": null
+    },
+    {
+      "rank_country": 8,
+      "name_fa": "آران و بیدگل",
+      "slug": "aran-bidgol",
+      "value": 8.39,
+      "confidence": "A",
+      "flag": null
+    },
+    {
+      "rank_country": 9,
+      "name_fa": "اشکذر",
+      "slug": "ashkezar",
+      "value": 8.41,
+      "confidence": "A",
+      "flag": null
+    },
+    {
+      "rank_country": 10,
+      "name_fa": "دلگان",
+      "slug": "dalgan",
+      "value": 9.52,
+      "confidence": "A",
+      "flag": null
+    }
+  ]
+}

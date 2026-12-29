@@ -1,0 +1,183 @@
+{
+  "id": "RNK-033",
+  "source": "irangeo/data/out/lfs_unemployment_province.json",
+  "period": "تابستان ۱۴۰۵",
+  "summary": {
+    "n_universe": 31,
+    "n_ranked": 31,
+    "n_no_data": 0,
+    "n_low_population": 0,
+    "coverage_ratio": 1.0,
+    "min_coverage": 0.6,
+    "coverage_ok": true,
+    "insufficient_coverage": false,
+    "publishable": true,
+    "min_value": 3.8,
+    "max_value": 11.6,
+    "outlier_warnings": []
+  },
+  "lowest10": [
+    {
+      "rank_country": 1,
+      "name_fa": "خراسان جنوبی",
+      "slug": "south-khorasan",
+      "value": 3.8,
+      "confidence": "B",
+      "flag": null
+    },
+    {
+      "rank_country": 2,
+      "name_fa": "همدان",
+      "slug": "hamadan",
+      "value": 4.7,
+      "confidence": "B",
+      "flag": null
+    },
+    {
+      "rank_country": 3,
+      "name_fa": "خراسان شمالی",
+      "slug": "north-khorasan",
+      "value": 5.3,
+      "confidence": "B",
+      "flag": null
+    },
+    {
+      "rank_country": 4,
+      "name_fa": "آذربایجان غربی",
+      "slug": "west-azerbaijan",
+      "value": 5.7,
+      "confidence": "B",
+      "flag": null
+    },
+    {
+      "rank_country": 5,
+      "name_fa": "مازندران",
+      "slug": "mazandaran",
+      "value": 6.0,
+      "confidence": "B",
+      "flag": null
+    },
+    {
+      "rank_country": 6,
+      "name_fa": "اردبیل",
+      "slug": "ardabil",
+      "value": 6.3,
+      "confidence": "B",
+      "flag": null
+    },
+    {
+      "rank_country": 6,
+      "name_fa": "قزوین",
+      "slug": "qazvin",
+      "value": 6.3,
+      "confidence": "B",
+      "flag": null
+    },
+    {
+      "rank_country": 6,
+      "name_fa": "زنجان",
+      "slug": "zanjan",
+      "value": 6.3,
+      "confidence": "B",
+      "flag": null
+    },
+    {
+      "rank_country": 9,
+      "name_fa": "تهران",
+      "slug": "tehran",
+      "value": 6.4,
+      "confidence": "B",
+      "flag": null
+    },
+    {
+      "rank_country": 10,
+      "name_fa": "سمنان",
+      "slug": "semnan",
+      "value": 6.5,
+      "confidence": "B",
+      "flag": null
+    }
+  ],
+  "highest10": [
+    {
+      "rank_country": 31,
+      "name_fa": "البرز",
+      "slug": "alborz",
+      "value": 11.6,
+      "confidence": "B",
+      "flag": null
+    },
+    {
+      "rank_country": 30,
+      "name_fa": "اصفهان",
+      "slug": "isfahan",
+      "value": 11.3,
+      "confidence": "B",
+      "flag": null
+    },
+    {
+      "rank_country": 29,
+      "name_fa": "خوزستان",
+      "slug": "khuzestan",
+      "value": 11.1,
+      "confidence": "B",
+      "flag": null
+    },
+    {
+      "rank_country": 28,
+      "name_fa": "هرمزگان",
+      "slug": "hormozgan",
+      "value": 9.3,
+      "confidence": "B",
+      "flag": null
+    },
+    {
+      "rank_country": 27,
+      "name_fa": "کهگیلویه و بویراحمد",
+      "slug": "kohgiluyeh-boyer-ahmad",
+      "value": 9.1,
+      "confidence": "B",
+      "flag": null
+    },
+    {
+      "rank_country": 26,
+      "name_fa": "ایلام",
+      "slug": "ilam",
+      "value": 9.0,
+      "confidence": "B",
+      "flag": null
+    },
+    {
+      "rank_country": 24,
+      "name_fa": "کردستان",
+      "slug": "kurdistan",
+      "value": 8.8,
+      "confidence": "B",
+      "flag": null
+    },
+    {
+      "rank_country": 24,
+      "name_fa": "بوشهر",
+      "slug": "bushehr",
+      "value": 8.8,
+      "confidence": "B",
+      "flag": null
+    },
+    {
+      "rank_country": 22,
+      "name_fa": "قم",
+      "slug": "qom",
+      "value": 8.6,
+      "confidence": "B",
+      "flag": null
+    },
+    {
+      "rank_country": 22,
+      "name_fa": "گلستان",
+      "slug": "golestan",
+      "value": 8.6,
+      "confidence": "B",
+      "flag": null
+    }
+  ]
+}
