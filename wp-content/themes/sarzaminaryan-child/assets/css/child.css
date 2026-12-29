@@ -12158,70 +12158,9 @@ body .sa-guide #sa-toc.sa-toc .sa-toc__num {
 }
 
 /* ==========================================================================
-   v2.55.29 — استاندارد یکپارچهٔ جدول‌های بدنه (درس کامل: docs/TABLES-STANDARD.md)
-   قانون واحد برای همهٔ جدول‌های وردپرس در متن نوشته‌ها:
-   - چیدمان خودکار (ستون‌ها به‌اندازهٔ محتوا؛ هرگز فشرده نمی‌شوند)
-   - اگر جدول از قاب باریک‌تر بود، پیمایش افقی داخل .sa-table-scroll (WCAG 1.4.10)
-   - ترازها: سرستون‌ها و خانه‌ها وسط‌چین؛ ستون اولِ برچسبی راست‌چین (start) و بولد
-   - اعداد با tabular-nums هم‌عرض تا ستون‌ها منظم بمانند
-   - جدول‌های رتبه‌بندی (sa-rank-table) همین قانون + سرستون کهربایی را از
-     sa_rank_shared_css (content-2026.php) می‌گیرند؛ اینجا تکرار نمی‌شوند.
+   v2.55.29 (استاندارد قبلی جدول‌ها) با قانون نهایی 2.55.31 جایگزین شد؛
+   بلاک نهایی در انتهای فایل است. درس: docs/TABLES-STANDARD.md
    ========================================================================== */
-.entry-content table {
-	width: 100%;
-	max-width: 100%;
-	border-collapse: collapse;
-	font-size: 0.92rem;
-	line-height: 1.65;
-	font-variant-numeric: tabular-nums;
-}
-.entry-content table caption {
-	caption-side: top;
-	text-align: right;
-	font-weight: 700;
-	padding: 0 0 0.5rem;
-}
-.entry-content table thead th {
-	text-align: center;
-	font-weight: 700;
-	padding: 0.6rem 0.7rem;
-	vertical-align: middle;
-	background: #f7f3e8;
-}
-.entry-content table thead th:first-child {
-	text-align: right;
-}
-.entry-content table tbody td,
-.entry-content table tbody th {
-	text-align: center;
-	padding: 0.55rem 0.7rem;
-	vertical-align: middle;
-	overflow-wrap: anywhere;
-	border-bottom: 1px solid #ece5d3;
-}
-.entry-content table tbody td:first-child,
-.entry-content table tbody th:first-child {
-	text-align: right;
-	font-weight: 700;
-}
-.entry-content .sa-table-scroll {
-	margin: 1.1rem 0;
-}
-@media (max-width: 640px) {
-	.entry-content table {
-		font-size: 0.84rem;
-		line-height: 1.6;
-	}
-	.entry-content table thead th,
-	.entry-content table tbody td,
-	.entry-content table tbody th {
-		padding: 0.45rem 0.55rem;
-	}
-	/* قاب پیمایش جلوی فشردن ستون‌ها را می‌گیرد؛ جدول زیر این عرض اسکرول می‌شود */
-	.sa-table-scroll > table {
-		min-width: 560px;
-	}
-}
 
 /* ==========================================================================
    v2.55.30 — ستون متن مقاله: پایان بریدگی برچسب‌های TOC و شکست تاریخ دسترسی
@@ -12256,4 +12195,79 @@ body .sa-guide #sa-toc.sa-toc .sa-toc__num {
 .sa-sources li,
 .sa-sources--compact li {
 	overflow-wrap: break-word;
+}
+
+/* ==========================================================================
+   v2.55.31 — قانون نهایی و یگانهٔ جدول‌ها (دستور مالک؛ جایگزین کامل قوانین
+   2.55.29 و لایه‌های قدیمی‌تر). این بلاک با !important بر هر سه لایهٔ پیشین
+   (child.css قدیمی، sa_rank_shared_css، sa-2026.css و gp-access) غالب است:
+   - هیچ جدولی اسکرول افقی ندارد؛ در موبایل مثل دسکتاپ است، فقط کوچک‌تر
+     (کوچک‌شدن خودکار فونت با assets/js/sa-table-fit.js).
+   - هیچ کلمه/عدد/جمله‌ای وسط کلمه نمی‌شکند؛ پیچیدن فقط در فاصله‌ها رخ می‌دهد.
+   - همهٔ خانه‌ها، سرستون‌ها و کپشن‌ها وسط‌چین‌اند، بدون استثنا.
+   - سرستون در صورت نیاز دوخطه می‌شود؛ عرض ستون‌ها را JS از روی محتوا می‌دهد.
+   درس کامل: docs/TABLES-STANDARD.md
+   ========================================================================== */
+.entry-content table,
+.sa-2026-prose table {
+	table-layout: fixed !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	margin-inline: 0 !important;
+	overflow: visible !important;
+	font-size: 0.92rem !important;
+	line-height: 1.6 !important;
+	font-variant-numeric: tabular-nums !important;
+}
+.entry-content table th,
+.entry-content table td,
+.sa-2026-prose table th,
+.sa-2026-prose table td {
+	text-align: center !important;
+	vertical-align: middle !important;
+	white-space: normal !important;
+	overflow-wrap: normal !important;
+	word-break: keep-all !important;
+	hyphens: none !important;
+	padding: 0.5rem 0.6rem !important;
+	line-height: 1.55 !important;
+}
+.entry-content table caption,
+.sa-2026-prose table caption {
+	caption-side: top !important;
+	text-align: center !important;
+	white-space: normal !important;
+	overflow-wrap: break-word !important;
+	overflow: visible !important;
+	font-weight: 700 !important;
+	padding: 0 0 0.5rem !important;
+}
+.entry-content .sa-table-scroll,
+.entry-content .wp-block-table,
+.sa-2026-prose .sa-table-scroll,
+.sa-2026-prose .wp-block-table {
+	overflow-x: visible !important;
+	overflow-y: visible !important;
+	max-width: 100% !important;
+}
+/* آخرین راه‌حل (JS فقط وقتی می‌زند که حتی کف فونت هم جا ندهد) */
+.entry-content table.sa-tablefit-overflow th,
+.entry-content table.sa-tablefit-overflow td,
+.sa-2026-prose table.sa-tablefit-overflow th,
+.sa-2026-prose table.sa-tablefit-overflow td {
+	overflow-wrap: anywhere !important;
+	word-break: break-word !important;
+}
+@media (max-width: 640px) {
+	.entry-content table,
+	.sa-2026-prose table {
+		font-size: 0.84rem !important;
+	}
+	.entry-content table th,
+	.entry-content table td,
+	.sa-2026-prose table th,
+	.sa-2026-prose table td {
+		padding: 0.42rem 0.5rem !important;
+	}
 }

@@ -255,9 +255,9 @@ if ( function_exists( 'add_filter' ) ) {
 /**
  * 2.55.24 — استایل یکپارچه برای موبایل (فرانت‌اند + پیش‌نمایش ویرایشگر گوتنبرگ):
  * - تصاویر اینفوگرافیک همیشه هم‌عرض صفحه با نسبت صحیح (بدون برش افقی)
- * - جدول‌های sa-rank-table طبق استاندارد یکپارچهٔ جدول‌ها (v2.55.29، درس: docs/TABLES-STANDARD.md):
- *   چیدمان خودکار، بدون فشردن ستون‌ها (پیمایش افقیِ مهارشده در قاب)، سرستون زرد کهربایی،
- *   سرستون‌ها و خانه‌های عددی وسط‌چین، ستون برچسب اول راست‌چین و بولد
+ * - جدول‌های sa-rank-table طبق قانون نهایی جدول‌ها (v2.55.31، درس: docs/TABLES-STANDARD.md):
+ *   هندسه/تراز/فونت فقط از بلاک قانون در child.css + فیت خودکار JS؛ اینجا فقط رنگ و هویت
+ *   (سرستون زرد کهربایی، حاشیه و سایه) می‌ماند
  * - آکاردئون شیک برای پرسش‌های متداول (details.sa-faq-item)
  * - باکس جداگانه، کوچک و ظریف برای منابع (aside/section.sa-sources)
  */
@@ -301,85 +301,44 @@ figure.sa-infographic-figure figcaption,
 	padding-inline: 0.35rem;
 }
 
-/* Ranking tables — site table standard v2.55.29 (docs/TABLES-STANDARD.md):
-   auto layout (columns size to content), contained horizontal scroll in the
-   wrapper when genuinely wide (WCAG 1.4.10) instead of crushing columns,
-   amber header. Alignment law: headers + numeric cells centered,
-   first (label) column start-aligned (right in RTL) and bold. */
+/* Ranking tables — colors/identity only. Geometry, alignment and type size
+   are governed solely by the final table law v2.55.31 in child.css
+   (no scroll, no word-break, all-centered, JS auto-fit; docs/TABLES-STANDARD.md). */
 .sa-table-scroll:has(> table.sa-rank-table),
 .sa-table-wrap:has(> table.sa-rank-table),
 .wp-block-table:has(> table.sa-rank-table) {
-	overflow-x: auto !important;
-	max-width: 100% !important;
-	width: 100% !important;
 	margin: 1.1rem 0 !important;
-	box-sizing: border-box !important;
-	-webkit-overflow-scrolling: touch;
-	overscroll-behavior-x: contain;
 }
 table.sa-rank-table {
-	box-sizing: border-box !important;
-	width: 100% !important;
-	max-width: none !important;
-	min-width: 0 !important;
-	table-layout: auto !important;
+	border: 1px solid #e5d5a7 !important;
 	border-collapse: separate !important;
 	border-spacing: 0 !important;
-	margin: 0 !important;
-	border: 1px solid #e5d5a7 !important;
 	border-radius: 10px !important;
-	overflow: hidden !important;
 	background: #ffffff !important;
-	font-size: 0.92rem !important;
-	line-height: 1.6 !important;
-	font-variant-numeric: tabular-nums;
 	box-shadow: 0 2px 10px rgba(24, 24, 27, 0.05);
 }
 table.sa-rank-table caption {
-	caption-side: top;
-	text-align: right;
 	font-weight: 700;
-	font-size: clamp(0.72rem, 1.4vw, 0.9rem);
 	color: #2a4262;
-	padding: 0 0 0.45rem;
 }
 table.sa-rank-table thead th {
 	background: #f59e0b !important;
 	color: #1a1200 !important;
 	font-weight: 800 !important;
-	text-align: center !important;
-	vertical-align: middle !important;
-	padding: 0.56rem 0.28rem !important;
 	border-bottom: 2px solid #d97706 !important;
 	border-inline-start: 1px solid rgba(120, 53, 15, 0.16) !important;
-	white-space: normal !important;
-	overflow-wrap: break-word !important;
-	word-break: break-word !important;
-	line-height: 1.3 !important;
-	min-width: 0 !important;
 }
 table.sa-rank-table thead th:first-child {
 	border-inline-start: 0 !important;
-	text-align: right !important;
 }
 table.sa-rank-table tbody td {
-	padding: 0.44rem 0.22rem !important;
-	text-align: center !important;
-	vertical-align: middle !important;
 	color: #1f2937 !important;
 	border-top: 1px solid #efe7cf !important;
 	border-inline-start: 1px solid #f3ecd9 !important;
-	white-space: normal !important;
-	overflow-wrap: anywhere !important;
-	word-break: break-word !important;
-	min-width: 0 !important;
 }
 table.sa-rank-table tbody td:first-child,
 table.sa-rank-table tbody th:first-child {
 	border-inline-start: 0 !important;
-	text-align: right !important;
-	font-weight: 700;
-	color: #92400e !important;
 }
 table.sa-rank-table tbody tr:nth-child(even) {
 	background: #fffbeb !important;
@@ -394,28 +353,6 @@ table.sa-rank-table tbody td a {
 }
 table.sa-rank-table tbody td a:hover {
 	text-decoration: underline !important;
-}
-
-@media (max-width: 640px) {
-	/* Never crush columns: the table keeps a readable minimum width and the
-	   wrapper (.sa-table-scroll, role=region tabindex=0) scrolls instead. */
-	table.sa-rank-table {
-		min-width: 560px !important;
-		font-size: 0.84rem !important;
-		line-height: 1.55 !important;
-		border-radius: 8px !important;
-	}
-	table.sa-rank-table thead th {
-		padding: 0.45rem 0.4rem !important;
-	}
-	table.sa-rank-table tbody td,
-	table.sa-rank-table tbody th {
-		padding: 0.42rem 0.5rem !important;
-		line-height: 1.55 !important;
-	}
-	table.sa-rank-table caption {
-		font-size: 0.84rem;
-	}
 }
 
 /* FAQ Accordion styling */

@@ -52,12 +52,14 @@ body .entry-content pre,
 body .sa-2026-prose pre,
 body .entry-content code { max-inline-size:100%; overflow-x:auto; overflow-wrap:anywhere; }
 
-/* Standalone and Gutenberg tables keep their own keyboard-scroll region. */
+/* v2.55.31 table law: tables never scroll horizontally (type auto-fits via
+   sa-table-fit.js + the !important law block in child.css). The scroll region
+   rule is neutralized here at the source; wrappers stay as focusable regions. */
 body .entry-content .sa-table-scroll,
 body .entry-content figure.wp-block-table,
 body .sa-2026-prose .sa-table-scroll,
 body .sa-2026-prose figure.wp-block-table {
- max-inline-size:100%; overflow-x:auto; overscroll-behavior-inline:contain;
+ max-inline-size:100%; overscroll-behavior-inline:contain;
  -webkit-overflow-scrolling:touch;
 }
 
