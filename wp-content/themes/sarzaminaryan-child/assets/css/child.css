@@ -8890,7 +8890,7 @@ body.sa-2026 .sa-map__frame {
 }
 
 /* 2) پشتیبان نهاییِ سرریز افقی؛ چیدمان اصلی با min-width:0 و اندازه‌گذاری
-      واکنش‌گرا انجام می‌شود و جدول‌ها فقط داخل قاب خودشان اسکرول می‌کنند. */
+      واکنش‌گرا انجام می‌شود و جدول‌ها طبق قانون ۲.۵۵.۳۱ بدون اسکرول در عرض ستون فیت می‌شوند. */
 body {
 	overflow-x: clip;
 	overflow-wrap: break-word;
@@ -12477,5 +12477,119 @@ body .sa-card__title {
 	body #related-articles .sa-card__title {
 		font-size: 0.92rem !important;
 		line-height: 1.5 !important;
+	}
+}
+
+/* ==========================================================================
+   v2.55.36 — ممیزی موبایل‌محور (دستور مالک؛ مستندات: docs/CSS-AUDIT.md)
+   همهٔ قواعد این بلاک به مقاله/بخش‌های مشخص محدودند؛ دسکتاپ دست‌نخورده می‌ماند.
+   قانون جدول ۲.۵۵.۳۱ (وسط‌چین، فیت بدون اسکرول با JS) عمداً تغییر نمی‌کند؛
+   تعارض‌های سند عمومی با آن در سند ممیزی ثبت شده‌اند. گارد:
+   tests/test-mobile-responsive.php.
+   ========================================================================== */
+@media (max-width: 768px) {
+	/* گاتر مقاله: ۱۶px و جعبهٔ درست (به‌جای پدینگ کانتینر والد) */
+	body .sa-main--post {
+		padding-inline: 1rem !important;
+		box-sizing: border-box;
+	}
+	/* تیترهای موبایل: H1‏ ۲۵px، H2‏ ۲۱px/۷۰۰، H3‏ ۱۸px، H4‏ ۱۶px */
+	body.single-post .entry-header .entry-title {
+		font-size: 1.5625rem !important;
+		line-height: 1.4 !important;
+	}
+	body .sa-article .entry-content h2 {
+		font-size: 1.3125rem !important;
+		font-weight: 700 !important;
+		line-height: 1.45 !important;
+		margin: 1.75rem 0 0.75rem !important;
+	}
+	body .sa-article .entry-content h3 {
+		font-size: 1.125rem !important;
+		line-height: 1.5 !important;
+	}
+	body .sa-article .entry-content h4 {
+		font-size: 1rem !important;
+		line-height: 1.5 !important;
+	}
+	/* نوار عمودی تیتر: ۴px + فاصلهٔ ۱۲px + گردی ۲px؛ پدینگ فیزیکیِ چپِ لایهٔ قدیمی صفر */
+	body .sa-article .entry-content h2,
+	body .sa-article .entry-content h3 {
+		border-inline-start-width: 4px !important;
+		padding-inline-start: 0.75rem !important;
+		padding-left: 0 !important;
+		border-radius: 2px !important;
+	}
+	/* متن بدنهٔ موبایل: فقط پاراگراف‌ها و فهرست‌های مستقیم متن (نه باکس منابع/TOC/FAQ) */
+	body .sa-article .entry-content p {
+		font-size: 1rem !important;
+		line-height: 1.85 !important;
+	}
+	body .sa-article .entry-content .sa-2026-prose > ul > li,
+	body .sa-article .entry-content .sa-2026-prose > ol > li,
+	body .sa-article .entry-content > ul > li,
+	body .sa-article .entry-content > ol > li {
+		font-size: 1rem !important;
+		line-height: 1.85 !important;
+	}
+	/* جدول موبایل: وزن خوانایی (سرستون و رنگ‌ها از قانون ۲.۵۵.۳۱/اینلاین رتبه‌بندی می‌مانند) */
+	body .sa-article .entry-content table tbody td {
+		font-weight: 500 !important;
+	}
+	body .sa-article .entry-content table tbody td:first-child {
+		font-weight: 600 !important;
+	}
+	/* فوتر موبایل: زیر دکمهٔ شناور و نوار ناوبری اندروید جا بماند */
+	body .site-footer {
+		padding-block-end: max(5rem, calc(env(safe-area-inset-bottom) + 1.5rem)) !important;
+	}
+}
+
+/* هاور روی نمایش لمسی گیر نمی‌کند (کارت پس از لمس در حالت‌های hover نمی‌ماند) */
+@media (hover: none) {
+	body .sa-card:hover {
+		transform: none !important;
+		box-shadow: none !important;
+	}
+}
+
+/* بخش «مقالات مرتبط» در موبایل: تیتر و «مشاهده همه» در یک ردیف، عنوان کارت خواناتر */
+@media (max-width: 640px) {
+	body #related-articles .sa-section__head {
+		flex-direction: row !important;
+		align-items: baseline !important;
+		gap: 0.75rem !important;
+	}
+	body #related-articles .sa-section__title {
+		white-space: normal !important;
+		overflow: visible !important;
+		text-overflow: clip !important;
+		font-size: 1.125rem !important;
+		line-height: 1.5 !important;
+	}
+	body #related-articles .sa-section__more {
+		flex: 0 0 auto;
+		padding: 0.2rem 0.35rem !important;
+		font-size: 0.85rem !important;
+	}
+	body #related-articles .sa-card__title {
+		font-weight: 600 !important;
+		line-height: 1.65 !important;
+	}
+}
+
+/* هدر باریک (۳۲۰–۴۳۰px): لوگو کوچک‌تر، دکمهٔ منوی فشرده، زیرعنوان زیر ۴۰۰px مخفی */
+@media (max-width: 430px) {
+	body .sa-hf-brand__logo {
+		max-inline-size: 2rem !important;
+		height: auto !important;
+	}
+	body .sa-site-header [data-sa-toggle-nav] {
+		padding-inline: 0.4rem !important;
+	}
+}
+@media (max-width: 400px) {
+	body .sa-hf-brand__text span {
+		display: none !important;
 	}
 }

@@ -1,0 +1,4171 @@
+{
+  "files": {
+    "404.php": [
+      "0459cee5be31bd124c8edcbc7d0d6b8960b22880e506497a42b15c017aba871a",
+      1264
+    ],
+    "CHANGELOG.md": [
+      "2da71f95e12e581d9f0996263269e2a4fd9c1cce8d52de06f0b3dbbaed2fe813",
+      780169
+    ],
+    "SA-NOTICE.txt": [
+      "ed252241208d8b421e1e8b44818b93b74be62fa08ca1d7a9225396b809a33596",
+      316
+    ],
+    "archive-attraction.php": [
+      "a0eb5a25ce2333d48b80579a5903b47dcfd2ffe6f333cbb4ed0a85c69a8ec5dc",
+      14599
+    ],
+    "archive-city.php": [
+      "85b6f8d7c3e49ca7c3161bb88c27b5858c5b77e26f73fbb0d1f78d6375a374b3",
+      17130
+    ],
+    "archive-guide.php": [
+      "92e7c7133ae5c64459d4f0d4c4bb87d7f5a9bb182a67aed6784f945c30c9e4cc",
+      530
+    ],
+    "archive-local_food.php": [
+      "5be0b179c5a47ccf0d76ab9435394b75a803f62caa862690d07fa4e8350277c5",
+      377
+    ],
+    "archive-province.php": [
+      "3385169988b10dc1edb283e57381fdd391c35ab042fd6ff3d53e8a96cfd8cddb",
+      14793
+    ],
+    "archive-souvenir.php": [
+      "71092bce29f65ab46a5385cde569536e9c23fca428b138cacd4c1804ca94e64b",
+      373
+    ],
+    "archive-travel_route.php": [
+      "85ace278838fe1ea79aa98fe3ec519fb868d3363655019bff57704ef5eea021c",
+      381
+    ],
+    "archive.php": [
+      "ca78bde36a33ba799a3a7a3039c1ca8e8f30deedff11cffb811626ffb7e52344",
+      420
+    ],
+    "assets/css/child.css": [
+      "70b2d9dbb9b0d48e83f89d44dbede924f5a2b10db71caa35451947d07c7da068",
+      323874
+    ],
+    "assets/css/child.min.css": [
+      "f5119689f90c2116c1006046337cbea0d09c5a43fd811a60d4a9625dc9823064",
+      213244
+    ],
+    "assets/css/city-contrib.css": [
+      "7d8f013615b04bfeb8f6646c72d9a124e1bf88445c2ce8fd50f0b4a4fce97e4c",
+      17865
+    ],
+    "assets/css/dashboard.css": [
+      "ad342e0af22943c66fa511c5781af8cd587159325d1cbeddcb63afdb498f7421",
+      62743
+    ],
+    "assets/css/editor-style.css": [
+      "b4a1e02dab931182873c8b5a707c0a6e7752c997ae7e616b7a620849f347a95a",
+      260
+    ],
+    "assets/css/fonts.css": [
+      "6e55de17eda5b6b646ab1838315b9c3fb6a274f15e7f93ad33d1a5d64ce179b1",
+      700
+    ],
+    "assets/css/gallery.css": [
+      "3fb5f343ca06e4c657918dcdf4ef2e1e2e1795c7c967d68ecece3e5819a04621",
+      20079
+    ],
+    "assets/css/landing.css": [
+      "f232a8d1a577f8d0c765ac380351e52877968a335bd5c4da5c6587319aa6f738",
+      11441
+    ],
+    "assets/css/m3.css": [
+      "813270b4b47226b5ed3b71dc8b163b05da900ac0f78c8334999a0852e6ab01b4",
+      65797
+    ],
+    "assets/css/m3.min.css": [
+      "768cc75431b74d6a7fd716e3ba487aba5b787ff877c9e5d174822eb09eaf2c72",
+      45869
+    ],
+    "assets/css/main-rtl.css": [
+      "014b159cf749781094f063a59f6968a8acb954d42970ea7ed5cc0e390d3e4831",
+      415
+    ],
+    "assets/css/main.css": [
+      "a9154dc3abad86d5bca13e554a9ba0680e97a74c0231700d8bcc040a78131256",
+      8413
+    ],
+    "assets/css/rankings.css": [
+      "9dfd964a9ec766890af057cd34d8b2c3c5ca245b6b3e80149095d5f90ab4ee0e",
+      115562
+    ],
+    "assets/css/ready-articles.css": [
+      "224fff509029068ba7c2e77f802ba8f60aa41ed27b741b1129528245dac4ee87",
+      3036
+    ],
+    "assets/css/sa-2026.css": [
+      "da32f3bb5c484c3e2c4a98bd27bf2de202dcf8490eeed4fb4363cb9f9a73178b",
+      56772
+    ],
+    "assets/css/share.css": [
+      "1cd85ee340a4ca1cd7ae211cb1fbb9aeb498f8c14756602762a4829a081ef132",
+      5195
+    ],
+    "assets/css/tarin-ha.css": [
+      "2157d97f9e5beaf5dccb511361d8d4259cbbbc82253d091eed21f42a142683a2",
+      22564
+    ],
+    "assets/css/trip.css": [
+      "c98a3d0a8c999b452b7790a65b42292655192ad2d3de022f7c7ee3110a9e0ebf",
+      3902
+    ],
+    "assets/css/visit.css": [
+      "4254d67491c1e906e995ce987d5148eeb69f7ebc750b28a2ab6d1f744571d17f",
+      1704
+    ],
+    "assets/fonts/fa/OFL.txt": [
+      "17e355067c8284f47743a1ee3b1ef7ff684ff0601eda357f9353b10b3016ab31",
+      4391
+    ],
+    "assets/fonts/fa/Vazirmatn-Bold.woff2": [
+      "836fae7d42d83faa249bc00e0099592be98a1fa260d22d82f269b6091e585627",
+      51020
+    ],
+    "assets/fonts/fa/Vazirmatn-Medium.woff2": [
+      "3333e31188a2b628db8780ca22fd5aad85bc083ccee9beb8d4d52db18cb98d48",
+      51128
+    ],
+    "assets/fonts/fa/Vazirmatn-Regular.woff2": [
+      "e382101336c6eb32cfb31381c027d02d2e0354bad08f6a395d4088beb3db3d91",
+      50684
+    ],
+    "assets/fonts/fa/Vazirmatn-Variable.woff2": [
+      "4e3fa217d38fdafc1fea4414ceb58ca5e662cf0ab5fa735a8c8c20e8b42cad92",
+      111152
+    ],
+    "assets/fonts/og/OFL.txt": [
+      "17e355067c8284f47743a1ee3b1ef7ff684ff0601eda357f9353b10b3016ab31",
+      4391
+    ],
+    "assets/fonts/og/Vazirmatn-Bold.ttf": [
+      "f635fdbea28f265de395ba83b4b1570dcf2f58d13c65469e61903b1c2d2ae723",
+      123036
+    ],
+    "assets/fonts/yekan/Yekan-LICENSE.md": [
+      "bfbdc69ebc3d44dfe46a18885cc413d1af0b3894cde921f9859b3696edb91757",
+      1101
+    ],
+    "assets/fonts/yekan/yekan.ttf": [
+      "1bd96aee406826c2fd3dc6b4f0156b94362d2618b1c4f6d6129dfb878f67ff74",
+      67252
+    ],
+    "assets/fonts/yekan/yekan.woff": [
+      "da78e001fab6f5d7b1c68e17d00fb1595c9b10085d6769a86aeb6a39dc7e43d6",
+      21500
+    ],
+    "assets/fonts/yekan/yekan.woff2": [
+      "74a8ca1e71107671f9816f22a387f90ebdcaee658c9d5e6a632832569cf3fc49",
+      22480
+    ],
+    "assets/home.css": [
+      "4311def8b801d89e3788a022b33285f0f201d751afd78f2d7fe82c61cd592f58",
+      26936
+    ],
+    "assets/home.js": [
+      "5ca9c9842ee801b27288a049b6e27109f2f8137528050d8e667bbd8d7391fd83",
+      2377
+    ],
+    "assets/img/articles/ATTRIBUTION.md": [
+      "78bd8263b02c57a193455aaaecb5051f1b739075d57a02c1dfea7a1bd3e48bd2",
+      10318
+    ],
+    "assets/img/articles/bishapur/01-drone-view.webp": [
+      "cbdd0850307a55bdb30e1b2ddf61fc5e32dc07e8787221351d5fcb298423d3c5",
+      231176
+    ],
+    "assets/img/articles/eram-garden/01-drone-view.webp": [
+      "2b26406bab68bfae1757ee418ba2cfd044cfef0bc4c5f4e670b92d44ad073764",
+      217618
+    ],
+    "assets/img/articles/khaju-bridge/01-drone-view.webp": [
+      "b1a8b8f54542a64a5e8fcf142eb698e7e041c3f674a655f6028c5677f2ebd4cd",
+      166066
+    ],
+    "assets/img/articles/margoon-falls/01-drone-view.webp": [
+      "51ee8ad2f8c2bd49200910295bfcd70c71dc003df7cc4a7bdce0cf5e718a39ef",
+      242904
+    ],
+    "assets/img/articles/naqsh-e-jahan/01-square-panorama.webp": [
+      "522b3ea7d7bfb56f388eaf201e17217521ec054e60d580743e00b97ec6b5913e",
+      35852
+    ],
+    "assets/img/articles/naqsh-e-jahan/02-shah-mosque-hall.webp": [
+      "40866a146945ca24df353db82199febb9b3c050fcd937af532a216a9fac73def",
+      409920
+    ],
+    "assets/img/articles/naqsh-e-jahan/03-portal.webp": [
+      "0c501768ea125eb514eb66aa35a2c3dc9060ea2568d0061793c3c3290e5b1659",
+      85546
+    ],
+    "assets/img/articles/naqsh-e-rostam/01-drone-view.webp": [
+      "165bc69c12754cb170ff56aab6c78536c5a80748de1e43a4d531cb16e31343b6",
+      157382
+    ],
+    "assets/img/articles/pasargadae/01-drone-view.webp": [
+      "5a21d4dd0ca40471f26bb76218575871a3b503981514c7bf6dc2c2e361fef4f8",
+      169590
+    ],
+    "assets/img/articles/persepolis/01-columns.webp": [
+      "ef609fccaed7dd84cff5c784f223053ca91c67b42d5609d3e75f21c9736bd329",
+      121592
+    ],
+    "assets/img/articles/persepolis/03-panorama.webp": [
+      "818b0a76e1f4cdf6f5fe0d58d3f2fcaeff9cb1f7fae5064fdafe4f3be6e85561",
+      79314
+    ],
+    "assets/img/articles/sar-agha-seyed-village/01-village-panorama.webp": [
+      "931eae9eec934d1f889058984930459d785c6eb59b5e72c686da44fd8a9dc3aa",
+      248200
+    ],
+    "assets/img/articles/sar-agha-seyed-village/02-terraced-houses.webp": [
+      "41963e31cd7428b944897fc9eb640dfa0fa0ee079068f2e45a069ea26662c56b",
+      208640
+    ],
+    "assets/img/articles/sar-agha-seyed-village/03-evening-village.webp": [
+      "ae239b6f3fea17da8ae15087d622335b67b66205add6dc0adaf49f2e4f90e8f5",
+      267010
+    ],
+    "assets/img/articles/shah-cheragh/01-drone-view.webp": [
+      "e1696f9446abbce13cf388740712335ef230dbdaecb51239cd0c25b26d0cebd5",
+      146118
+    ],
+    "assets/img/articles/shahdad-kaluts/01-yardangs.webp": [
+      "4ceeee2de657cc2ac2864003d5bc985624fe8472f34f19eae7f0286b24279362",
+      76018
+    ],
+    "assets/img/articles/shahdad-kaluts/02-lut-yardangs.webp": [
+      "371ae097f6375b892c9c1b15d86f5719eef420c8343ede09305df03ea452c185",
+      75836
+    ],
+    "assets/img/articles/shahdad-kaluts/03-kaluts-sunset.webp": [
+      "4a4b549521a4cec0b13445c552a9128932e07e675b71c8d6cfb17f3699abaeae",
+      84136
+    ],
+    "assets/img/articles/si-o-se-pol/01-drone-view.webp": [
+      "a7cceda44808d086c06189ed5de2c1d0b69eecd91ac1471ccd844d52d307c223",
+      194440
+    ],
+    "assets/img/articles/vakil-complex/01-drone-view.webp": [
+      "2e8ddc74916cb8dcd1a71c0afbd1271f298ff79bf19284f03183907dc0d335a9",
+      192216
+    ],
+    "assets/img/articles/vank-cathedral/01-drone-view.webp": [
+      "e7685419a7e073c71d2babac76d811791b1fa1f49ef0590121fa7db111a538ce",
+      165398
+    ],
+    "assets/img/brand/sarzaminaryan-logo-original.webp": [
+      "9fb90f4c299817eaf03a0e6d0d0f205ca341379ffa25c209358ae9d16e332e37",
+      27688
+    ],
+    "assets/img/captioned/1000102940.webp": [
+      "d3fbe5fcb0fd92145ad3e2c78a092df2220d193964ea8cfb6bea86c6fc36d26f",
+      60808
+    ],
+    "assets/img/captioned/1000102941.webp": [
+      "fd7f6970d394c18322bda8858f6b9e2e4c66b95f6fda8ea2b40e1360471246f2",
+      71734
+    ],
+    "assets/img/captioned/1000102942.webp": [
+      "bac0b4761c3822c847fd7cc8ef7e2e90b9a10e8934e8a0ee83e30b419a864167",
+      69562
+    ],
+    "assets/img/captioned/1000102943.webp": [
+      "a18f1f2ef075582a21fcd730aa0d741e7b2c395884d7d757b717d0018d36640c",
+      65120
+    ],
+    "assets/img/captioned/1000102944.webp": [
+      "a9d4fb9eb060981a7603afb12baebbc11ce19130dfd2f8e90f7263db84a935e1",
+      43034
+    ],
+    "assets/img/captioned/1000102945.webp": [
+      "8ffa8a2c6a5b6838bb141f4ba65d8f012f75091104641fb9969d28c09f01141f",
+      105710
+    ],
+    "assets/img/captioned/1000102946.webp": [
+      "e667d62a925a6bbbf2609c98bf91291905469e1f4a4b7b2cfb67f5f6e9378e99",
+      55680
+    ],
+    "assets/img/captioned/1000102947.webp": [
+      "fdee6bd38bf7425f7ac32fe0deae004d10050f0307471d3372d86e1dc1190c8a",
+      51408
+    ],
+    "assets/img/captioned/1000102948.webp": [
+      "3f08180407ac5514ec5763eaa9b3fc8067e60c14d9a60f81a84c212f2c63c58d",
+      112728
+    ],
+    "assets/img/captioned/1000102949.webp": [
+      "20773ae705cc117f7bd22cd8bd4396412979c20f172025fa0d5c929dfd36ca5f",
+      86160
+    ],
+    "assets/img/captioned/1000102952.webp": [
+      "8adefb810a1e46fe5db8cc17885c65d606f4910fa484a2ac43081a5da11b1af2",
+      89284
+    ],
+    "assets/img/captioned/1000102953.webp": [
+      "d6ff75aec2943dfe0adb077dd852898e2dda6a60c9e627a6d031d68c4df36418",
+      90298
+    ],
+    "assets/img/captioned/1000102954.webp": [
+      "a4f72f650c2d9325def068bbbf6d572e558f1d145b32e73c6cf18ea4524dcfe1",
+      105628
+    ],
+    "assets/img/captioned/1000102955.webp": [
+      "3f86cbc140fe666bc2e6449abfcdf1bd5974d4d1042e30ccda11371b0db12eb5",
+      60958
+    ],
+    "assets/img/captioned/1000102956.webp": [
+      "1b840c7854689ef42b14ab0c2aaa1ee0bd55759eb5e733252af7902b43e47ab9",
+      127044
+    ],
+    "assets/img/captioned/1000102957.webp": [
+      "d190c18e7e0293d72db46ba53f85530eb9377fe4aa9becce24236cf2b40a0efb",
+      178640
+    ],
+    "assets/img/captioned/1000102958.webp": [
+      "876fd347cdf2e0bcda38cefb806f64635cdb79370c1c232336f150181811e9ca",
+      126812
+    ],
+    "assets/img/captioned/1000102959.webp": [
+      "324f0206d12d837e1914af2231a282adbcd55b603dad1ed36ad5a62ede6b066b",
+      75310
+    ],
+    "assets/img/captioned/1000102960.webp": [
+      "67d52344580ab47eb4746b8d13b5d5a4f15f517626588e48c4084b109c0276f6",
+      138258
+    ],
+    "assets/img/captioned/1000102961.webp": [
+      "b3cc664bc5f2a3e26bf18148ef584c6b38779cf7aafd4a111b8900131f77bcf9",
+      158678
+    ],
+    "assets/img/captioned/1000102962.webp": [
+      "553749e5d2804c97641be7ea8c0a64006656b4351744858dd8b36324e60a770c",
+      152024
+    ],
+    "assets/img/captioned/1000102963.webp": [
+      "1e7c72dfc89ebf14f319d599aab2864b1322be053feadc6b2d703ad0ecacdb51",
+      102708
+    ],
+    "assets/img/captioned/1000102964.webp": [
+      "bb43ae8f58c5e0f22a0770f8125c3d7ea1be74660fb3718426eb696277fbd8e5",
+      87870
+    ],
+    "assets/img/captioned/1000102965.webp": [
+      "a47f926c499135c903bfde7acfb449143403a5b01916e17ae5501ccd511f9fba",
+      146510
+    ],
+    "assets/img/county-cards/abadan.webp": [
+      "13d1f4a15090f7aac5cf4016914f5d92cc55dd18f2782f2a2e8f5ba81d04acd7",
+      59348
+    ],
+    "assets/img/county-cards/abadeh.webp": [
+      "a0e342125b389e516f63ac7d3151722fa78eaebd02782b2a1711ad9b8b277653",
+      58444
+    ],
+    "assets/img/county-cards/abarkuh.webp": [
+      "6a39a8fbc971baef1a6a5426594f4e29eca08090ebb19ef9a4bc605f3ebdf673",
+      57158
+    ],
+    "assets/img/county-cards/abbasabad.webp": [
+      "834bbe15015ae86f48865764c1168c248902a49f2b7bc597ac271a14b1ba91be",
+      57362
+    ],
+    "assets/img/county-cards/abdanan.webp": [
+      "4940d4a53b0dbed966737ebbfdaf65e8c44ab894bcb5ef2a53f886469d57d0a9",
+      56696
+    ],
+    "assets/img/county-cards/abhar.webp": [
+      "c4eb9ce98161d80823655789241264f268255eb79ead4bd3d4978b300c807104",
+      57488
+    ],
+    "assets/img/county-cards/abumusa.webp": [
+      "0eb28b72647cf11ce81dcafa772751f6ae64967506f0b12b06d60f7f579f17cc",
+      58572
+    ],
+    "assets/img/county-cards/abyek.webp": [
+      "0ead146aece0ae31d6ce2570060b93321727a7e07c407c689840fb6219066739",
+      58690
+    ],
+    "assets/img/county-cards/aghajari.webp": [
+      "f1eca7fe9ecd9765ad0e49dd5114cf337409e8c50838d7cb077de37fd9d006b4",
+      57266
+    ],
+    "assets/img/county-cards/ahar.webp": [
+      "87a9b61b9c503178b0b4896260ec9e5aa93fccd3b0a1c3e3355388cf8509045f",
+      59108
+    ],
+    "assets/img/county-cards/ahram.webp": [
+      "16b555d8755060e948d059eeb2881f6b92c9c873c6a07d348eca4426f7c1e7f2",
+      57444
+    ],
+    "assets/img/county-cards/ahvaz-city.webp": [
+      "172cbc4d87bc4dc79b716bf01df49434de2acc060cea0a93d146209b264fe622",
+      58436
+    ],
+    "assets/img/county-cards/ajabshir.webp": [
+      "a66f3cda5a8fc87b352131c208e00c43d3e6c917c7ad59fffd50caf72313859c",
+      61032
+    ],
+    "assets/img/county-cards/alborz-qazvin.webp": [
+      "869b134d7b7f5cca385b2437f6ca691fd8822f322c80d2054f569177a476ce2f",
+      57692
+    ],
+    "assets/img/county-cards/aliabad.webp": [
+      "8d6eefe6a604b775d69daf3d28dcd77e4c32bf278796d7da4cd201754a5add65",
+      58576
+    ],
+    "assets/img/county-cards/aligudarz.webp": [
+      "0e77de85b4c3dfc2fad7388384fea0b5f579236fce9eb26b1e6e594a8a2e8bbd",
+      57780
+    ],
+    "assets/img/county-cards/amlash.webp": [
+      "91265dd91ed5fdf18793201d59509d8aa57c42829eb33c3f3dcc7db82806c2e2",
+      57660
+    ],
+    "assets/img/county-cards/amol.webp": [
+      "7c11a55fc0d1b3df773e69d27ba5b01f7dd3fc335659183c40f3ee09d2a57449",
+      59306
+    ],
+    "assets/img/county-cards/anar.webp": [
+      "c92983798a157cf5c41b9270cbe0bb90d41dacdf3b4e7cbf67b84e227e5e6bb1",
+      56314
+    ],
+    "assets/img/county-cards/anbarabad.webp": [
+      "2a356cad45380c4f7902ba3262b5adb7a0dde0976413af3ce433584ca1031cca",
+      57722
+    ],
+    "assets/img/county-cards/andika.webp": [
+      "5c3e1fb57b2085443d10a58e61329bb19f3cf01f85acfc978e62bdd4fc1e640a",
+      56116
+    ],
+    "assets/img/county-cards/andimeshk.webp": [
+      "82df40ee2a00ebbbf15cdd3bb317a30f91ebaf53359a24cf914cf1b56bc23ca9",
+      59492
+    ],
+    "assets/img/county-cards/aqqala.webp": [
+      "5c76f457f28709a9cbf078c7c3da069f4dddb5880325f85149330cf4962bcc39",
+      57690
+    ],
+    "assets/img/county-cards/aradan.webp": [
+      "bdd84cd00699a0ef55f67785fc859a2d36da85b7fee7334aef1f63c420e31690",
+      56034
+    ],
+    "assets/img/county-cards/arak.webp": [
+      "3544b7c5ac19ac2ffe3e25cff0dfd843f0f4a6fc10d596c9557dfc734be1773b",
+      58002
+    ],
+    "assets/img/county-cards/aran-bidgol.webp": [
+      "fcd9d48ef4cfca712d44c24510a0485eab79ec30efda20d54049247ac93d2071",
+      59324
+    ],
+    "assets/img/county-cards/ardabil-city.webp": [
+      "6e4cfd58b204e8e7482df09f7a2acf549f66bde68af13048615aefe4cfa66f60",
+      57824
+    ],
+    "assets/img/county-cards/ardakan.webp": [
+      "b17406d7e7704d4e28ebf8e1d49cad96021cad50738253e5bd9017e251593fff",
+      57698
+    ],
+    "assets/img/county-cards/ardal.webp": [
+      "e6dd8ae9967b21a7dfb8e57d50935b750bf0fc9a8987a03b8f3e1ed04e62370e",
+      57838
+    ],
+    "assets/img/county-cards/ardestan.webp": [
+      "bdf95448ec6cee615feb25aeb256cc08086057043db003f7f2702a9c62ca62aa",
+      58076
+    ],
+    "assets/img/county-cards/arsanjan.webp": [
+      "6d745dd98b67a6fa2bd44adfa3525768a2a1bbd41e9c58bf5b7f4f1a6b53ed2e",
+      58484
+    ],
+    "assets/img/county-cards/arzuiyeh.webp": [
+      "9aec32081680b42733978c7ad19f19355edee48497b142c62235847a10338491",
+      56538
+    ],
+    "assets/img/county-cards/asadabad.webp": [
+      "31db76662dad4cc176c1af1a8ec68d25293d53a9223044b70475060ac6d17722",
+      56564
+    ],
+    "assets/img/county-cards/asaluyeh.webp": [
+      "a49b9cbf7bd3cd8cc5e18b098738fd2e7c1fbf42e8eff820fda5feca480974a9",
+      57690
+    ],
+    "assets/img/county-cards/ashkezar.webp": [
+      "8f956455009b46cc1fc22a2b6fb837f77fec95a6da1ae02ab45e5f394af3e202",
+      57738
+    ],
+    "assets/img/county-cards/ashtian.webp": [
+      "d39a5c9bd69c75fd47ac5d748bae6c54dd52608c43e99ab7c80dd793f4bcf510",
+      57866
+    ],
+    "assets/img/county-cards/astaneh-ye-ashrafiyeh.webp": [
+      "9540d5d477524e80707f43c0c05098f5da9013e01842ea66d1164a93d1604a33",
+      58306
+    ],
+    "assets/img/county-cards/astara.webp": [
+      "1a9d4a449260118260c6c1310828ade8020b876ac51814d3c3572d0a90747446",
+      57856
+    ],
+    "assets/img/county-cards/avaj.webp": [
+      "77f9334e6fc39495d0e151316a7f1f4f7f79882575326798b01ed11f0e86fce7",
+      55582
+    ],
+    "assets/img/county-cards/azadshahr.webp": [
+      "c18530c09a8fc6071af3a9e61d0365471268dd5faa3ea05deeaa469479ebf0a2",
+      57676
+    ],
+    "assets/img/county-cards/azarshahr.webp": [
+      "8e864b7408c6d50851f5de03f423065766a8d79fff1ffe6e2d1fe68205d58aba",
+      61008
+    ],
+    "assets/img/county-cards/azna.webp": [
+      "56ac88a1069a82458776b134a694a840da13838295bf9d2276b66e0d9f45ca54",
+      56982
+    ],
+    "assets/img/county-cards/babol.webp": [
+      "ec27ebeaf7e856f7d7d0dc86e8a54b80e585381029b58c5c8957e3da93d25aa4",
+      59060
+    ],
+    "assets/img/county-cards/babolsar.webp": [
+      "dafb69713bcae2c65692f1a729faded4762b4586965bfdd26d7d2416cdc0660a",
+      58436
+    ],
+    "assets/img/county-cards/badreh.webp": [
+      "c666c2fafdd0ee4991ae495450cae82c3a284a77e64ca4c45acd99a4f5423f48",
+      56518
+    ],
+    "assets/img/county-cards/bafq.webp": [
+      "89e49bbd2fc53f8709b3256fda869235b784128e21dab6dcf9f113187b2bf3da",
+      57638
+    ],
+    "assets/img/county-cards/baft.webp": [
+      "0a2d678a78ec38daa59ea9c52ad1357ac6c0b1cb13e031b49f0b59922eac2963",
+      57986
+    ],
+    "assets/img/county-cards/bagh-e-malek.webp": [
+      "596958fec86e8803134aedd55166a64ee9e3c36ef0ca14b6167200505e6c0874",
+      58034
+    ],
+    "assets/img/county-cards/bahar.webp": [
+      "84fb264b461e6a46d95f25b9628f37d26bb2aed5bda22e684c20c8e20d632130",
+      57044
+    ],
+    "assets/img/county-cards/baharestan.webp": [
+      "d2c79eb4396f78fc4ece25750c367e5727a1a43d4299297e6ba9bacfebec8b0d",
+      58554
+    ],
+    "assets/img/county-cards/bahmai.webp": [
+      "6bf8cd5f66d8ce3c55b40761ccd475e169f71494ed55319ae847676330582da6",
+      59654
+    ],
+    "assets/img/county-cards/bajestan.webp": [
+      "d631c58a0c0b55f706ab045a7f4120c2ba4b3a64d1bbd2867eb189db2386a90c",
+      58414
+    ],
+    "assets/img/county-cards/bakharz.webp": [
+      "404831657cb47a497f65a4f2e57a152afb623abadf6a558b7fa7c2be9f60456e",
+      57042
+    ],
+    "assets/img/county-cards/bam.webp": [
+      "0a413f1c437bd9befb67afe40412deb77183c49782299def172eb96dde778180",
+      58594
+    ],
+    "assets/img/county-cards/bandar-e-abbas.webp": [
+      "5cb3fff1aee5da52b73a7d21ffe52c3ca4739ca657bfbe8777b1cf8bfad9c88d",
+      59876
+    ],
+    "assets/img/county-cards/bandar-e-anzali.webp": [
+      "ebb9601cf599eb60a4c8091d67ff758b3f235f371d32b95b7c731cb8bb8eb9a3",
+      58500
+    ],
+    "assets/img/county-cards/bandar-e-gaz.webp": [
+      "929ee6f0c380114962c3b5f0bd880b7f4adf08daa12a690b87bd88194c85ff5d",
+      57250
+    ],
+    "assets/img/county-cards/bandar-lengeh.webp": [
+      "d44829d4bf325814cde666694bac65e13f213e798e8013cbca64c2faffd87f49",
+      59712
+    ],
+    "assets/img/county-cards/baneh.webp": [
+      "fe9525f1edd9248c9c88cebf9f46b08fc02f34aa196ed1698dbae5386563e1e5",
+      57614
+    ],
+    "assets/img/county-cards/bardaskan.webp": [
+      "0c1d1f1dfd1632297f960bfbc7f1d71ad20040804cf88678357e3ec43e8e3e80",
+      60124
+    ],
+    "assets/img/county-cards/bardsir.webp": [
+      "dddb15de643d4e0219b6819ec12c454c8327a74a78197bff91a6bed8af57a61c",
+      58552
+    ],
+    "assets/img/county-cards/bashagard.webp": [
+      "a241ddbb6e3d53e76f0ae44f1be6ea817ce17801019dd7bbcebe62aa97b13918",
+      56658
+    ],
+    "assets/img/county-cards/basht.webp": [
+      "425d67b81387d25cfef26674645c7c455b538b818973ede1fe851fbe69b5bdf4",
+      59342
+    ],
+    "assets/img/county-cards/bastak.webp": [
+      "f3d85669edf37f0534015171077afdd0160da90e557f010053ed42352aa7d842",
+      58512
+    ],
+    "assets/img/county-cards/bavanat.webp": [
+      "26ef9fd5bd6b4bf6bdce7da02809953ac450a4c9502bc4eeb20bffa8502de39c",
+      57808
+    ],
+    "assets/img/county-cards/bavi.webp": [
+      "fbf57441b69a82e40506b71f0aae580fd123488a3481057ed5c60e80b35d5541",
+      56640
+    ],
+    "assets/img/county-cards/behabad.webp": [
+      "a26fb6785a9e57cb8040972d7576a6597146063a5c7563d0723a17a89c56865e",
+      54740
+    ],
+    "assets/img/county-cards/behbahan.webp": [
+      "a69fe84f184617eaf43d83ee13f4ddf23832fa7cf29aa50cae6ceee4a4aa80e8",
+      60464
+    ],
+    "assets/img/county-cards/behshahr.webp": [
+      "dc35a84b1e38b5f4040d4eda5f5d6c04b1b8d6c2224e145f24c8e6b74890b8fe",
+      59042
+    ],
+    "assets/img/county-cards/ben.webp": [
+      "eecefb29cad1a7b42b07437fcb0c746d413069390982016799ed6fba0b04f807",
+      57022
+    ],
+    "assets/img/county-cards/bijar.webp": [
+      "061f489af0e03925bbcf56eec17c66b6ac7d42342b5f9c0deea7d2aa7d48888d",
+      57942
+    ],
+    "assets/img/county-cards/bileh-savar.webp": [
+      "9dfb7d8ac7ad5f1f175e1abab3ae6178453cef4cea24d83ac7213db6eb0ce651",
+      57186
+    ],
+    "assets/img/county-cards/binalud.webp": [
+      "479e5852476e177c1da7e20ee64babffd9da85ec52085ae9606c4de045bd7b46",
+      58578
+    ],
+    "assets/img/county-cards/birjand.webp": [
+      "fa438acbdf5a64f3d2d1841dea905c2f45f835fe9653ee35a1c12424f444dd0b",
+      60720
+    ],
+    "assets/img/county-cards/bojnord.webp": [
+      "a643d2545e8c0ccffcb94fe05e8f77187ed9146832f3627a22a040586f045718",
+      59876
+    ],
+    "assets/img/county-cards/bonab.webp": [
+      "7c90ad211df8b983c2e67cf7b6066ddede8995d9d04c5940f0ca3b600761a0ba",
+      59870
+    ],
+    "assets/img/county-cards/borkhar.webp": [
+      "e251943b460e07fff36e9de401c1fdbe6e5da0b9d64930e2f65dd67ff004983e",
+      57462
+    ],
+    "assets/img/county-cards/borujen.webp": [
+      "8011ed1b8a6039a95e2c44bf838a1d975fee3b618dfebfc8a6d552dae770f07f",
+      61110
+    ],
+    "assets/img/county-cards/borujerd.webp": [
+      "98cc14780ddc61dc28d21f151edef203569ef5639ac545f7822204f6197b57af",
+      58864
+    ],
+    "assets/img/county-cards/boshruyeh.webp": [
+      "78b7dbd34ca88d32a2098a4aa542918b0e894d0441d5e2a833c2f243c998be15",
+      58562
+    ],
+    "assets/img/county-cards/bostanabad.webp": [
+      "1331f0932536a8f6dc4a065a22b7c6a9ab64f1f1ad2efab63f11d4f388cf2754",
+      59630
+    ],
+    "assets/img/county-cards/boyer-ahmad.webp": [
+      "f1d1191c7f5acdfc83ff1b19cf497ad92a32d1b416ba9fdc0f761a2bf08402e0",
+      62060
+    ],
+    "assets/img/county-cards/buin-miandasht.webp": [
+      "2071d794616b7eef3e17fc7353e2a75054cbf4a2c40f35cdc0e1c3a85343ff1a",
+      56356
+    ],
+    "assets/img/county-cards/buin-zahra.webp": [
+      "135dd3bd32022c31e6c5b316e20f2be1c5fca8aa3c7cdb5ac5a80b3b2ee7deec",
+      58212
+    ],
+    "assets/img/county-cards/bukan.webp": [
+      "f956afab7e36bf94929ab238ba3cc8fb2f2e8906d668ba37df0f0d207def9cc2",
+      60908
+    ],
+    "assets/img/county-cards/bushehr-county.webp": [
+      "d729a00a0c9c8027f1676709b9cf4d27748d126455d97e91fb055365d4c1b2b9",
+      58680
+    ],
+    "assets/img/county-cards/chabahar.webp": [
+      "c64af447c69caa96cf1c948e31f860a148005c9453c1ec6eeb2f294ae9936f6b",
+      60598
+    ],
+    "assets/img/county-cards/chadegan.webp": [
+      "fe63b3ed86c0f26ed9e737646a819490aa459768fbab9e844510e6a1c1a857e0",
+      57158
+    ],
+    "assets/img/county-cards/chaldoran.webp": [
+      "9875a74395393b68bc746d6d5722c83a6af3b1d2cf72972c69bc750c68be6038",
+      58756
+    ],
+    "assets/img/county-cards/chalus.webp": [
+      "4cedc7daab4e148501b53a19517386103fa04831e5ef88add3dfce53eb22bf5b",
+      59816
+    ],
+    "assets/img/county-cards/chardavol.webp": [
+      "33ddd81cd52abb53712202f128efef895df58b1210c184d467d7e995e33b4f3f",
+      57738
+    ],
+    "assets/img/county-cards/charoymaq.webp": [
+      "3684eddca7ed00ca41edc6d613bfeb5514e5d7b860d2014d58390cc0afc7327b",
+      59180
+    ],
+    "assets/img/county-cards/chaypareh.webp": [
+      "855cc1e8208a66eb5fa5f3a70778a3f929c469cd7e5cc13442857dce5470cbac",
+      58286
+    ],
+    "assets/img/county-cards/chegeni.webp": [
+      "4a8e853ea5e8a4673d715143a2a776fcfc85b74dd7193db8f64a6d0eee23a28e",
+      55602
+    ],
+    "assets/img/county-cards/chenaran.webp": [
+      "04c7b2a9d12968296825efb9fec6fa48a77089b63a47c11cda70397fa6425237",
+      60488
+    ],
+    "assets/img/county-cards/choram.webp": [
+      "979fb49c545b8804b85f6d4334e552e8bf61fd4db37fafa534a3f497474f48f5",
+      59600
+    ],
+    "assets/img/county-cards/dalahu.webp": [
+      "adcd0b32b1387d1ccd864eb5b44fcaf530bb057c41d67b7161f14770a80ca7d3",
+      56288
+    ],
+    "assets/img/county-cards/dalgan.webp": [
+      "916c2a401fa85a01a1b1358fe3a912e89926749b91c99f084bd9ffbffe3b4fd6",
+      58630
+    ],
+    "assets/img/county-cards/damavand.webp": [
+      "dc5cb58e6d2d19738655c296c99851c3ba6cd42a7da99b96c4a2b7e82a3600d5",
+      58856
+    ],
+    "assets/img/county-cards/damghan.webp": [
+      "ee7a431802ef37cb1f001c9f03116565d3fa50d10121428ee5bee4c021028eb6",
+      58634
+    ],
+    "assets/img/county-cards/darab.webp": [
+      "cb6ed4dd8e78be3ba2c6f2069b7b96e69212d53a312478b72ce670cc9a635c23",
+      58106
+    ],
+    "assets/img/county-cards/dargaz.webp": [
+      "449459b24c53fbd61ca2855583dfc378cf37147e215802a9350fd1417a266ecd",
+      60302
+    ],
+    "assets/img/county-cards/darmiyan.webp": [
+      "5b50a1341e1bef625a363cbeee6d84d242e91cad396a9049e707b07b7c532c53",
+      57344
+    ],
+    "assets/img/county-cards/darreh-shahr.webp": [
+      "a917d794a56a17ce2e877a6b21c68b6b98065ed3910db1b606eb47aac86acf8b",
+      57406
+    ],
+    "assets/img/county-cards/dasht-azadegan.webp": [
+      "1f1939a42da59d1bc5a9898a508d112feec209176462348e6ba3d89869c737e0",
+      58368
+    ],
+    "assets/img/county-cards/dashtestan.webp": [
+      "e5ebc832586d409bb9498f0371d2fcef287fb64bb4b70f852855baf7e88e0cfa",
+      58258
+    ],
+    "assets/img/county-cards/davarzan.webp": [
+      "1a7379914c4b4aa1707ffe41210f7411ad69ecdd4ce56d376aee4e42a46019e8",
+      57218
+    ],
+    "assets/img/county-cards/dehaqan.webp": [
+      "f0546345dfc204aee77cd8084621c3c65cc51541b9b65e683422dc753f6740ba",
+      58098
+    ],
+    "assets/img/county-cards/dehgolan.webp": [
+      "5bc524241c8928b382d34d2da68f75df467a03085951a4b3305f0118e385b8f0",
+      56758
+    ],
+    "assets/img/county-cards/dehloran.webp": [
+      "c94d5cdd510ae9534d262b5f51b6b537c5519a47ad85e7bb0361f6532ee39e63",
+      58104
+    ],
+    "assets/img/county-cards/delfan.webp": [
+      "70d7eb4b103e8bde77eb990a65f8f5209f8b63fbae3acd8ae67ae5c391332124",
+      57070
+    ],
+    "assets/img/county-cards/delijan.webp": [
+      "9dff24e5af8059c85c38c3ae0b3e90e781013ca0202c21d57cf2ce7c0faa7a5b",
+      58872
+    ],
+    "assets/img/county-cards/dena.webp": [
+      "69beb48bd2efeff96c49c672a5e631287a8099769d6675d813d4c483a23e2385",
+      59618
+    ],
+    "assets/img/county-cards/deylam.webp": [
+      "82aed5629ee1677b242deb51487e6d8b1d5cdb54c12ba41afa45275a061c1a3e",
+      57522
+    ],
+    "assets/img/county-cards/deyr.webp": [
+      "04753f70e387d108285cad353a96a6807f2754f1db925db8304f1933e57f143a",
+      57400
+    ],
+    "assets/img/county-cards/dezful.webp": [
+      "879a683021614aaef03598d6c0d397915619d1abe5bf55a56f137d1d214cb90b",
+      60158
+    ],
+    "assets/img/county-cards/divandarreh.webp": [
+      "daf236df1d57f31e700ada0cf84a85bfe479b3c30c341624a9784687ee074925",
+      57950
+    ],
+    "assets/img/county-cards/dorud.webp": [
+      "17bf55e7da646276ac85358c4444bf59a73ee6372e2b199426bbfe01b73a7540",
+      57936
+    ],
+    "assets/img/county-cards/ejrud.webp": [
+      "8ba504c4de43d18ffc58105041418c4de378b81f0e2ee8498c79e066f2082f43",
+      57110
+    ],
+    "assets/img/county-cards/eqlid.webp": [
+      "ffb289afe5ba77e35ff8a507ebc17581990542357f12289016619b0c61ea0a12",
+      57894
+    ],
+    "assets/img/county-cards/esfarayen.webp": [
+      "425745f5d1183c50dba398f34772afad0bd9f535cad8aa933043920c69b5314a",
+      59044
+    ],
+    "assets/img/county-cards/eshtehard.webp": [
+      "51b5b3c34b9d2a2f479cfcbc758fd06e6a8ba98b215dfb794aa0d8fbae8fc0f5",
+      57158
+    ],
+    "assets/img/county-cards/eslamabad-e-gharb.webp": [
+      "1003a4b3be39f78583615f60e9739f5350ec66041a2bba18738a675846b541ff",
+      58730
+    ],
+    "assets/img/county-cards/eslamshahr.webp": [
+      "7051e17444c2bb54ee94c6a794ce4f3d4c92d68642648baac44619f05a4363f0",
+      59416
+    ],
+    "assets/img/county-cards/estahban.webp": [
+      "b33ff42d9fe9b90c6ae67a7efb6aff3ffc649bce1989bd3dab6edfd134ca7f8f",
+      58506
+    ],
+    "assets/img/county-cards/eyvan.webp": [
+      "55b5bd504b85d45654d32d73ff13d3a26f7ffac60e641a147f46d6fefe95640a",
+      56838
+    ],
+    "assets/img/county-cards/fahraj.webp": [
+      "1555da1e4f3183c5771d88bc38c87c54d073a8fa8585ab6077015889dfb29737",
+      56748
+    ],
+    "assets/img/county-cards/falavarjan.webp": [
+      "6c188fe5881e6e37b3a79b6831387e97f70112ed63e50a84b24799e4092d6064",
+      59796
+    ],
+    "assets/img/county-cards/famenin.webp": [
+      "f354c70cb5f9c2c8052fb233bed1261e4e33f2a499eb86482d7a964c0d89fe92",
+      55254
+    ],
+    "assets/img/county-cards/fanuj.webp": [
+      "bcdcd609d9190ea8c402bc456975c1e9a9f90adb7e8a4bd48269a09f52d7b3a8",
+      59000
+    ],
+    "assets/img/county-cards/farahan.webp": [
+      "fe8d65c84b07c43993fdda51ac6c505a7a29f451007f51c3566ddc482b367db3",
+      55036
+    ],
+    "assets/img/county-cards/farashband.webp": [
+      "af1a0d6ab7f0fb12bb86a9fba94440b24636c85d4edce74ac3cb9d8e095294ce",
+      57704
+    ],
+    "assets/img/county-cards/fardis.webp": [
+      "f5e6ee4a62c9e55db5ca69d10bd688340964c820674e5b9fe2ec7a13aa27e93b",
+      58658
+    ],
+    "assets/img/county-cards/fariman.webp": [
+      "3e4afae6d26595f81cba9df40d35060461078c9e7223f57dbae2c3794aa6ce5f",
+      59938
+    ],
+    "assets/img/county-cards/farsan.webp": [
+      "19d6b5b82f944c34e848afb02197b9ca2230a40427561dc7ef595a1bd3482ed9",
+      60278
+    ],
+    "assets/img/county-cards/faruj.webp": [
+      "a944e52d32f8d75c1164b2104f1e27e889d94296b3b903ba18897b622229c00e",
+      57906
+    ],
+    "assets/img/county-cards/faryab.webp": [
+      "c7e9459348416eab4c2ebac962353322183cd3ad0ca48351dbb204f3f7226544",
+      55998
+    ],
+    "assets/img/county-cards/fasa.webp": [
+      "ea2ce1e17004c7900b5ecafc6ebeb2381c17f90b31457a0b2b18316b635498d9",
+      58558
+    ],
+    "assets/img/county-cards/ferdows.webp": [
+      "2e516ddacac824abcfc2d028c690a422f5e62c2a6b017c235e1da0f91527642d",
+      60538
+    ],
+    "assets/img/county-cards/fereydan.webp": [
+      "72f6c8b4f03da87e21a341f52a971e60c07d2c57702cb6263486e3fdfe6933f0",
+      57494
+    ],
+    "assets/img/county-cards/fereydunshahr.webp": [
+      "0861ca33ac5444ee1dc3a5da5c78e39432b4d98f4418ac01ffd5774b704772a1",
+      59084
+    ],
+    "assets/img/county-cards/firuzabad.webp": [
+      "08dd7e26ed041bb27425aa0c39a49a1cb2d4beb622fa76094b101da943c071c5",
+      58564
+    ],
+    "assets/img/county-cards/firuzeh.webp": [
+      "df1520571adec1fd52a26367e31bb9e2fdf32550eec88a81249ce222cdb8194d",
+      58200
+    ],
+    "assets/img/county-cards/firuzkuh.webp": [
+      "272609e1ad6ae624edf2b5fb80a4431157d8bb3138fb4eb59e0a1b4fed207e51",
+      58654
+    ],
+    "assets/img/county-cards/freydunkenar.webp": [
+      "caeec41c33e783131c55cda364a05e457630a78d30755ca8ab3754adcaa2ba32",
+      57734
+    ],
+    "assets/img/county-cards/fuman.webp": [
+      "0bb5f482e50420134f6bfa535e3260c63153f105bc5c2e228f410f332ce9c968",
+      57156
+    ],
+    "assets/img/county-cards/gachsaran.webp": [
+      "7ff361ed1a8fffab99b9bc7fda190e2a75ea0072b204c12dcdb2cb4fc2109697",
+      61534
+    ],
+    "assets/img/county-cards/galikash.webp": [
+      "f6614455624e7d0d54e7140217e0c9b80eff2b1a4634698f4ed78423fc5aa6cd",
+      56920
+    ],
+    "assets/img/county-cards/ganaveh.webp": [
+      "afd3675a6b380883e9d8fd91a902326cc2cc9aacfcf9c705bc9b885a4881d6be",
+      58216
+    ],
+    "assets/img/county-cards/garmeh.webp": [
+      "585c098b839882d22e6a110661c5572e939f55c26491224b44b6e1d7fda57c85",
+      58578
+    ],
+    "assets/img/county-cards/garmsar.webp": [
+      "41193ad1f4dd1c932876423e86490d990be946ab1dd91298f5a06e07e4414645",
+      58278
+    ],
+    "assets/img/county-cards/gerash.webp": [
+      "81d59d4c09b405b801d13959649e6f090046d47188fe68e1b4573c68bd2c9656",
+      56810
+    ],
+    "assets/img/county-cards/germi.webp": [
+      "2cd9d2a52fb0b13cd557712501a08c95bed4ab3adf7d552c75543ca9965658d9",
+      56864
+    ],
+    "assets/img/county-cards/ghorveh.webp": [
+      "76b25122034dacf67e04df40a3640613161ec6103ce7ea8c38bce14ec2d10e00",
+      58104
+    ],
+    "assets/img/county-cards/gilan-e-gharb.webp": [
+      "1328baa229b8400324591a9a607831ad57bb62f3ad4193477782e3fe623d2206",
+      58476
+    ],
+    "assets/img/county-cards/givi.webp": [
+      "43cf90b7a76e29998fb72e649ae6223b09ab8e9e0f56591cd4c5961a9c3ef935",
+      56160
+    ],
+    "assets/img/county-cards/gologah.webp": [
+      "7b6579cf44a570450862112866e2ef0bdd47eb7a85808d0a459f99a95178ad88",
+      57188
+    ],
+    "assets/img/county-cards/golpayegan.webp": [
+      "4c1f47c6fe1eec679627b6ec6237dd0eaba33b89de8fdc838d2ffaf5375564a3",
+      59354
+    ],
+    "assets/img/county-cards/gomishan.webp": [
+      "96ab50dc2f0ed5c63837e0ca5a14e9294b62ee5932fc1c762cb607121e302390",
+      56618
+    ],
+    "assets/img/county-cards/gonabad.webp": [
+      "22413ca589c4b5587b4b54ac848a07ea121924a884b93df7c57189b0f3e199c5",
+      60404
+    ],
+    "assets/img/county-cards/gonbad-e-kavus.webp": [
+      "2579b488c76ba25a57a2f260888b0188246f9f9eba34393544cae6f665972472",
+      59480
+    ],
+    "assets/img/county-cards/gorgan.webp": [
+      "e758ce4de353bd3bd30c2325f3d0b317358b537d6432e67b0e2ce5412006a6d8",
+      58830
+    ],
+    "assets/img/county-cards/gotvand.webp": [
+      "b3eefec479ac85ac6e8fad8232c9e4b74f3672e586b873c33e8b1e5b2f7ab162",
+      57658
+    ],
+    "assets/img/county-cards/haftkel.webp": [
+      "e166d2906bccb30e1add757c4eeabffef143a457d03243bc9a5886307fb450f7",
+      56532
+    ],
+    "assets/img/county-cards/hajjiabad.webp": [
+      "681a138d8bf3162989450ef067328ec7b246dcc81074eeea715ebbf77610bdfd",
+      58308
+    ],
+    "assets/img/county-cards/hamedan.webp": [
+      "c2897f7d0e121066a776856e7677197c25309b501f0d861e65114459c27265d7",
+      58142
+    ],
+    "assets/img/county-cards/hamidiyeh.webp": [
+      "699bff62b9ee190cc8c8b1b3dcb4169e054c8d7a71225b249e8dd3b091575c99",
+      56946
+    ],
+    "assets/img/county-cards/hamun.webp": [
+      "291bb47bd873e1bc42f1ccfb6aeebfa52158c7238528a159320dc6cc5ae1647c",
+      58786
+    ],
+    "assets/img/county-cards/harsin.webp": [
+      "657c9ca583127d592471cd8abaedc4fbc4460686d6ce76e40ea033322f018db6",
+      57718
+    ],
+    "assets/img/county-cards/hashtrud.webp": [
+      "f77adb0e83ca82dc1aed76d9c7e04f677e11add3b1b56c4e63d89b7174ae8d95",
+      59212
+    ],
+    "assets/img/county-cards/hendijan.webp": [
+      "db5266d5683811ef05349b34d5fc38bbc3ff4b9c2e03aed4168984a4cb65fcc8",
+      58768
+    ],
+    "assets/img/county-cards/heris.webp": [
+      "4de7cfec4d8ed7a1389ba858f6d93dda41d84cdaaba5b40e5a0f5d8476eaea7c",
+      59506
+    ],
+    "assets/img/county-cards/hirmand.webp": [
+      "fdcee2ffc2ee111249f271b13d752303784f9971f07aaa7e2278a2818e891fce",
+      59154
+    ],
+    "assets/img/county-cards/hoveyzeh.webp": [
+      "668b7f4dce5346ae1442789d15100c6904c93ba1557a8cfde53960accac69322",
+      57300
+    ],
+    "assets/img/county-cards/ilam-city.webp": [
+      "fc89ea0b68f97bfcd1138621a898ba926ad73817a7a904a5c14c5e6b2a292fbe",
+      57624
+    ],
+    "assets/img/county-cards/iranshahr.webp": [
+      "91e53f544410dde54ed6749cfdd65a1ac5e06d2680e419ec0628f7bd58faa991",
+      61310
+    ],
+    "assets/img/county-cards/isfahan-city.webp": [
+      "c3444fba91743d0fa0b8e3cc790612f4c740a3d9cb9b13ddd64d80021124a9a3",
+      59594
+    ],
+    "assets/img/county-cards/izeh.webp": [
+      "5c11aa0c5d0b375df538318dd4de6a3a4d8f8dbf9dc330acac6a418d75e9c6c3",
+      57746
+    ],
+    "assets/img/county-cards/jahrom.webp": [
+      "3eabb12c873938361f9dad9a48699c3110d76b874281284604949cf12ffca6b1",
+      59536
+    ],
+    "assets/img/county-cards/jajarm.webp": [
+      "cba946008951a2d9e1e7530316c94d9fb47fb9f4934c34c423042113e92ef9b3",
+      59202
+    ],
+    "assets/img/county-cards/jam.webp": [
+      "c31cb8be908112dd9c6d2e6fa76fb98ec661ab0b8fb983922137dc7dad4ff406",
+      57598
+    ],
+    "assets/img/county-cards/jask.webp": [
+      "102932155d46d431e0cdfba06b598e3c1d440780c0e64a510b604567a5e046e6",
+      58124
+    ],
+    "assets/img/county-cards/javanrud.webp": [
+      "9a5d42735e21b11bc1f27ef9abef6e134338bae60e05dd8ca185bece788ffd33",
+      57692
+    ],
+    "assets/img/county-cards/jiroft.webp": [
+      "5928ab9acbdf5d8cc234b46f67c40bb79689438a317929f5ffbcd188e2cfc5ab",
+      59774
+    ],
+    "assets/img/county-cards/joghatai.webp": [
+      "515a872266bc984c51c58420c63ee15bf76eec619a5bc2037768f50981571dcf",
+      57770
+    ],
+    "assets/img/county-cards/jolfa.webp": [
+      "a1a83e0d2af55b610afba8afa00053127d3ed43a9344d2790bcaab9fd5d19e89",
+      60072
+    ],
+    "assets/img/county-cards/jovein.webp": [
+      "d79c3760790ec620f6f79d2557265a6e0b8a9f73d75ad5cfa61e31011263d032",
+      58232
+    ],
+    "assets/img/county-cards/joybar.webp": [
+      "dd1b176c39327eb0fd9511bc542f37bd61118e7b8280b401a04c4311549eb663",
+      58178
+    ],
+    "assets/img/county-cards/kabutarahang.webp": [
+      "6a57a8981a4395799813f80cff5bc2805a107e1d98d310b4e1fb81537f548813",
+      57980
+    ],
+    "assets/img/county-cards/kahnuj.webp": [
+      "c87c8f5dc1cd14461ba1afae50f93f872216f4474a0088d756a145d692a74287",
+      58784
+    ],
+    "assets/img/county-cards/kalaleh.webp": [
+      "c6672e28d71bb7c31782db314b6e433a0db1093ba8cf84fce58cf6af8105f131",
+      56808
+    ],
+    "assets/img/county-cards/kalat.webp": [
+      "a47c50a8c3944fe3e88a9882e307ef5a636417794a6238b19df09e475b88ffaf",
+      58658
+    ],
+    "assets/img/county-cards/kaleybar.webp": [
+      "a8ca79674fbf9658a7052418e3858180a393dc5d462140695071d667cfe7f8cc",
+      58408
+    ],
+    "assets/img/county-cards/kamyaran.webp": [
+      "05abae82b5c1df47555e2aeff0210008da616770eba4291e066fc08adba32d63",
+      57576
+    ],
+    "assets/img/county-cards/kangan.webp": [
+      "07a6194a83cb6830c53e976885897f6e7d996d04bd993331669f902c27b95481",
+      58612
+    ],
+    "assets/img/county-cards/kangavar.webp": [
+      "867a40204207c760751288170c0611cba72b5be37193f344d925002302bfe3f5",
+      57948
+    ],
+    "assets/img/county-cards/karaj.webp": [
+      "91a5b96d3344a561868d4235f5db79f9fd1eff0c4f335fb7f54135c7ba9d87dd",
+      57262
+    ],
+    "assets/img/county-cards/karun.webp": [
+      "55c8bb66f2a0129d0c38a4335b48baf4f74d252b91e35a17e1c31d4b067b1f73",
+      57776
+    ],
+    "assets/img/county-cards/kashan.webp": [
+      "f6fb9c00bbcfa3a29a2c3dd54d66a6d9d034b13286c45f877b1427ac8d65666c",
+      60670
+    ],
+    "assets/img/county-cards/kashmar.webp": [
+      "86a31e9c6a6426ddf39d6722a05193ea6839e22259854f8039a02eed83f81e56",
+      61364
+    ],
+    "assets/img/county-cards/kavar.webp": [
+      "79d41efe49cbcd337905cb0a15278ad9bfb45259b27c6edce47e291e6a7f1459",
+      56006
+    ],
+    "assets/img/county-cards/kazerun.webp": [
+      "5f297da74bee6b9ce9849a0eafb004842ceff42b2c5479e8ebbb68b4bb90825d",
+      59082
+    ],
+    "assets/img/county-cards/kelardasht.webp": [
+      "f2e902453be3366d51c43f38522ea485c92724b173c27266e8efd1fe2f95f871",
+      57614
+    ],
+    "assets/img/county-cards/kerman.webp": [
+      "0d0bb148103c2599301fba8b6171ac73f720dc685069698bd3f444280c425f3c",
+      58696
+    ],
+    "assets/img/county-cards/kermanshah.webp": [
+      "cf6bd0b431ea67b30c16e40bbf94640acf6ef5d2bdf34b2a7a9df3679f06e55f",
+      58400
+    ],
+    "assets/img/county-cards/khaf.webp": [
+      "070bfdcc4d6f7f181a08330fcacb6e900623e48b00d7b4a85b849993f8d1a5af",
+      59242
+    ],
+    "assets/img/county-cards/khalilabad.webp": [
+      "81ae4f4cced43b7db1049f9a232666ffaca7f76b50e8b21d9d713c6dfc30daa9",
+      58088
+    ],
+    "assets/img/county-cards/khalkhal.webp": [
+      "2a83480b783fb490c8d5c82a00ac7d94d669491589c4ad9470a8dd8a645d528b",
+      56952
+    ],
+    "assets/img/county-cards/khamir.webp": [
+      "742ee7226915bc2a5d6d539c41cad31a0ea1b75200cfb83c33c184b59af8ef14",
+      56986
+    ],
+    "assets/img/county-cards/khansar.webp": [
+      "1731f850f614812154585ae9fac69766065667284efec49c9591c98d6568636b",
+      57478
+    ],
+    "assets/img/county-cards/kharadere.webp": [
+      "58d2e1b7f3feaa1f4ee6370831d358f4a13e710c7ca9820bee41a3fd7c3d2110",
+      58096
+    ],
+    "assets/img/county-cards/kharameh.webp": [
+      "d64f4a593bd876206b1881c4676f6e7e0c4448703340594939aafc43d9c6f443",
+      56506
+    ],
+    "assets/img/county-cards/khash.webp": [
+      "a6c9fce7bafef84cc4561ed8569bb7b2c190e6ca880483aaaafb28f651a27caf",
+      60508
+    ],
+    "assets/img/county-cards/khatam.webp": [
+      "7a76830c18234e466e15bcf11aff149d5d69643069267e4c825a6e97b1141821",
+      57012
+    ],
+    "assets/img/county-cards/khoda-afarin.webp": [
+      "4e8c2c394140e7be3eaec47109d0c5285f61b3fe43232800106de850cebbd4bc",
+      58326
+    ],
+    "assets/img/county-cards/khodabandeh.webp": [
+      "d6ad7ed2e0f2140fdac2bc3a413cf0882b4f161747757eeabd7047884d7b11e9",
+      56954
+    ],
+    "assets/img/county-cards/khomeyn.webp": [
+      "0ac440772e43c1234a9c0276af4823f004cd9285ead7103083f8a68f8ac23f38",
+      58114
+    ],
+    "assets/img/county-cards/khomeyni-shahr.webp": [
+      "e8ef1c5add4b5b376f3427a0fa4892d02bd7a1c8743e58cdf97272c98d3de9cc",
+      60468
+    ],
+    "assets/img/county-cards/khondab.webp": [
+      "e4a430623a595da8ae01f0c93d8cca3ec0c077a9ebecb3f7f7f2d21d55c3141c",
+      55798
+    ],
+    "assets/img/county-cards/khonj.webp": [
+      "27375198166650ede87f8556691f21801b2df93ad092081a8f260b37a21e53b1",
+      56782
+    ],
+    "assets/img/county-cards/khormoj.webp": [
+      "a514dce104b6d6fb491c2b2d5a7702372cde1bd566de8c657f17a02e986dae5c",
+      57314
+    ],
+    "assets/img/county-cards/khorramabad.webp": [
+      "d02bcd8cdd7e245c39d54ca312cf24df6d3c148042af22e12d8e0d8702350fa2",
+      58452
+    ],
+    "assets/img/county-cards/khorrambid.webp": [
+      "97742a006970c61c51c15cd401691ea43bdb499d15e3b8ab4ffd9b6471bd44e2",
+      58322
+    ],
+    "assets/img/county-cards/khorramshahr.webp": [
+      "1d42c970bcfcf3adbfd858d525944f99b7c4ea61557de65e115c57b44e919620",
+      60024
+    ],
+    "assets/img/county-cards/khoshab.webp": [
+      "0245105d897a3589e09312d24b96719ca7c0dc7557a9b03d1515f5c4b8dbd69f",
+      58730
+    ],
+    "assets/img/county-cards/khoy.webp": [
+      "3d044bb381f963732c4ff3bc8e4d40e97b0937156b15f6306e427240e37c5ca8",
+      60770
+    ],
+    "assets/img/county-cards/khur-biabanak.webp": [
+      "f7773107961caea6d89a2880ae774c54ab64c1a3e2487143d03ef89e8ed3d9d4",
+      57196
+    ],
+    "assets/img/county-cards/khusf.webp": [
+      "02811298c2805a5b641ffb5519b795df8772b165b5bae45f695c40d0bc6353e3",
+      58202
+    ],
+    "assets/img/county-cards/kiar.webp": [
+      "c54ff43f3e401305ebd8cd132ba58f7c94304ac77a3fc6108a2cf87bd9562437",
+      58000
+    ],
+    "assets/img/county-cards/kohgiluyeh.webp": [
+      "9734df55da17b1e81e53b3718e174ebd3a23d8d9af3f5684273cf4b7f4f32367",
+      59980
+    ],
+    "assets/img/county-cards/komijan.webp": [
+      "7355b9622341b65905363ff371d100230af28f71c4f0520afff2f1b01886c9d4",
+      57624
+    ],
+    "assets/img/county-cards/konarak.webp": [
+      "6e2f136c8e80b0bcd52968f02ee61b0a123d669bd0b3afb1f64612b564d434ae",
+      58796
+    ],
+    "assets/img/county-cards/kordkuy.webp": [
+      "ad40cf980f904f78d869e5351ab1bc100d886730cc50b11a45dd4aebcf749192",
+      58786
+    ],
+    "assets/img/county-cards/kuhbanan.webp": [
+      "e98157dde57d78ba2ab2fb2b1f8ad52e63496f9704c58b3f48495e313fc26056",
+      56592
+    ],
+    "assets/img/county-cards/kuhdasht.webp": [
+      "a248f51d80fdadceb64066a331c15c19fe8cbba1a6a2cc681389d0b02c325fb9",
+      58654
+    ],
+    "assets/img/county-cards/kuhrang.webp": [
+      "86a24ce80baf85aeb3a6125d170eeafbe384a4d8aee0dc91e97c65a755dde08c",
+      59700
+    ],
+    "assets/img/county-cards/lahijan.webp": [
+      "895f4065675fb7cb5b0615c3af3ca150f2872557bb78953f43e0f5cc991b8368",
+      59192
+    ],
+    "assets/img/county-cards/lali.webp": [
+      "c5600947e3baa46f3b3adf87e1316a9651ee060e273c3a847a12c10fe21e1241",
+      57328
+    ],
+    "assets/img/county-cards/lamerd.webp": [
+      "43e1e30ad2ac2b2d5c5229a3b5de8828afa5dd46080013bcb42c2323621bcd25",
+      57960
+    ],
+    "assets/img/county-cards/landeh.webp": [
+      "63752960553b4a9e740244c11d425bf963ef1420405074de7d19abe607d1d454",
+      59734
+    ],
+    "assets/img/county-cards/langarud.webp": [
+      "230a3dcaa23985fb0bcf7f40cbdf43a8afe774ef7d50dbfa7b3dddfbfe4336a8",
+      59002
+    ],
+    "assets/img/county-cards/larestan.webp": [
+      "1fec788924c166b1b6c7c5ba27e702d3c929e756216aca34dc9d6c8faf05a149",
+      59308
+    ],
+    "assets/img/county-cards/lenjan.webp": [
+      "d99a63048c81618c5c40f8a6f2eaeeafecc563c77912eadf02f1377e31451a7d",
+      59356
+    ],
+    "assets/img/county-cards/lordegan.webp": [
+      "e3313fa7809bcff14b40463aebc1c9cdf2950edfa9aae48ed84a722d60b5dec2",
+      59232
+    ],
+    "assets/img/county-cards/mahabad.webp": [
+      "eb059c54a55d930a1c1118d0f7c998055e35575c822c269e4d02edd6449c34ae",
+      60220
+    ],
+    "assets/img/county-cards/mahallat.webp": [
+      "01c9badc9528c99c0f7b73d861c9fcc15fb2bac859f6e7c6ad633d2f689e8c1f",
+      58788
+    ],
+    "assets/img/county-cards/mahmudabad.webp": [
+      "c385b23bf04d337dd2352fa9856078dce66a2a8bb01f0138f864e0afc6bf79bb",
+      58912
+    ],
+    "assets/img/county-cards/mahneshan.webp": [
+      "17e320c3b29867cdcac235b6e4ff67ea1b395c04e901264e5fa2d84c4a027e20",
+      57862
+    ],
+    "assets/img/county-cards/mahshahr.webp": [
+      "b2ef4633eb9ceacd92f3d88b5fdfaaa9362674af05998041e02a8408621f3868",
+      60728
+    ],
+    "assets/img/county-cards/mahvelat.webp": [
+      "52c612c0ef6b11bdac87f8f1688808616c37c2c6eea34b7427fce43821510671",
+      57452
+    ],
+    "assets/img/county-cards/maku.webp": [
+      "d913d78c82a27234ed45d26b377356051e491df7c2f4036eacd546bd6057bf8c",
+      59588
+    ],
+    "assets/img/county-cards/malard.webp": [
+      "b6ea5e1daec7a1995b334c49087421346469cf947fb1866110e769d499ada009",
+      58568
+    ],
+    "assets/img/county-cards/malayer.webp": [
+      "2c6f788288773ed907d10b508dc833c712a7536397671affe5f613eddf07f7c7",
+      58040
+    ],
+    "assets/img/county-cards/malekan.webp": [
+      "a5e3ec7accdd311b6472fa7e7beafe35dae66e84fda5fa7519712aae5a93f45a",
+      59312
+    ],
+    "assets/img/county-cards/malekshahi.webp": [
+      "7a764dc6ce4e10566bb630f2df41f8803c988269f82d06bfd32d2d9ca326aafe",
+      57450
+    ],
+    "assets/img/county-cards/mamasani.webp": [
+      "382b84a55478f19ca48b3e2722c711fee268ac164e7feed8a336f63409404f3b",
+      58068
+    ],
+    "assets/img/county-cards/maneh.webp": [
+      "5501b8e18e0fb971ea9928d312b30dd5b1191cc5c583b863fb71a6871131be9b",
+      57676
+    ],
+    "assets/img/county-cards/manujan.webp": [
+      "a46473416a8b5345468d61e70e0e90400733aaa123218e2a572114c2fae34832",
+      57542
+    ],
+    "assets/img/county-cards/maragheh.webp": [
+      "249acf958a8aaaefaff55c5a080d40f7ab4cd3b8a422bf7fee26e636070d4d58",
+      60636
+    ],
+    "assets/img/county-cards/marand.webp": [
+      "c98d4a69bab8b34749dfe5db7b72f01668b50e035a4d49a7f1db2cdd3f7051fb",
+      60216
+    ],
+    "assets/img/county-cards/maraveh-tappeh.webp": [
+      "ab401f35896429be1b5c17f75544d9b090355a319cc392829979cfe979e1604b",
+      55890
+    ],
+    "assets/img/county-cards/marivan.webp": [
+      "008043f4ecd4e914d3b933be0d040dc11beba0da4a1ef022af6ade460ab81ab9",
+      58554
+    ],
+    "assets/img/county-cards/marvdasht.webp": [
+      "99116376302ffb95e10a4f23a34d0322e8d563baf0a39eae3027f0a73f372e56",
+      59568
+    ],
+    "assets/img/county-cards/masal.webp": [
+      "329b606fbbbdfe74f963389cb8c97e1645f5c42a3e43493d83bb46f8bf8b056b",
+      57228
+    ],
+    "assets/img/county-cards/mashhad.webp": [
+      "22d250765ca37edce07a63ec0389137fda0fdac7554fa93fb03e403dc8409ae9",
+      61144
+    ],
+    "assets/img/county-cards/masjed-soleyman.webp": [
+      "1e1316a869a265dff0f6895c20fb5900696e0b1ce7382a53baa643dd8fbe1011",
+      59838
+    ],
+    "assets/img/county-cards/mehdishahr.webp": [
+      "01ccda67210c1674f6feb15cc2344762c970ebb3692d38a5cc1fe4499ac71a84",
+      58924
+    ],
+    "assets/img/county-cards/mehr.webp": [
+      "856711b222ff46219869bb923eb7f8174a4d940ace12eb95a4c648289199ceaa",
+      57484
+    ],
+    "assets/img/county-cards/mehran.webp": [
+      "74d8f4e19148779945bb2b7fd719db801dfe5eb52a24324abf8848f660fdd6c7",
+      57332
+    ],
+    "assets/img/county-cards/mehrestan.webp": [
+      "2af2ed0d3cfa5daa3fd6ae7ec4c5fbda25f436c3d0f3cbf524eecfe4c21070d9",
+      58752
+    ],
+    "assets/img/county-cards/mehriz.webp": [
+      "82d27809496e4fbf5332038c8cf09af04223073efa75f529eafd18835d694216",
+      57284
+    ],
+    "assets/img/county-cards/meshgin-shahr.webp": [
+      "d76dc85dadaabf0419936ae3e9db573f1d3b8913045713df582413afdaac867f",
+      58210
+    ],
+    "assets/img/county-cards/meyami.webp": [
+      "011aed360d624f35570e259ad2fabc22602a51c94f03a11ea717f07fe11a6beb",
+      55524
+    ],
+    "assets/img/county-cards/meybod.webp": [
+      "068c5aa14292ee4e4763e77e21eda5e2741850b54b7758a9a07083c7160ec518",
+      57672
+    ],
+    "assets/img/county-cards/miandoab.webp": [
+      "3911e1d2c8ac1c713080467afd2e00802478e0f967bb32577d19d5a75a8b17e1",
+      60414
+    ],
+    "assets/img/county-cards/miandorud.webp": [
+      "d7335a65781d87101e8a052fe73714b3cdbae03f4c4ace19c111df499e97de3c",
+      57148
+    ],
+    "assets/img/county-cards/mianeh.webp": [
+      "83012986611b8730a29a765fab6e77e087193de1076ecb703e66ba83522130fe",
+      59798
+    ],
+    "assets/img/county-cards/minab.webp": [
+      "a894759fab46e08346797c412919e7c6518779fd9937c6164db1988a369824fe",
+      58032
+    ],
+    "assets/img/county-cards/minudasht.webp": [
+      "62a1ef286719653f979732e841dfaa321f30671f06e72a9016b8ca68ef5ba58c",
+      58546
+    ],
+    "assets/img/county-cards/mirjaveh.webp": [
+      "a62a3c50effb1443c800289d6c73d982b0eff03b23513592b04d909617c2fd20",
+      58540
+    ],
+    "assets/img/county-cards/mobarakeh.webp": [
+      "b7fae6ff20f24662331c18bcc531dde8c6aecc463035ea37f2089d0ea4390db4",
+      59076
+    ],
+    "assets/img/county-cards/nahavand.webp": [
+      "0e27fd8139e123a553c49f7ba0a1731a085d6af77e8d0b1f5faa0b432802d052",
+      57674
+    ],
+    "assets/img/county-cards/nain.webp": [
+      "a5a7f77b4ba31e33d900420d1e171ee5a3d0de4bd2688810b57ae1170707e3f2",
+      58166
+    ],
+    "assets/img/county-cards/najafabad.webp": [
+      "752b102d013c68e1f7ce72952f7674861225f7873946eb403f86d79d19871e0a",
+      60270
+    ],
+    "assets/img/county-cards/namin.webp": [
+      "989aa8501a1886978e852139bb25a4c3b784535660005635ecfaf294305b2c01",
+      56284
+    ],
+    "assets/img/county-cards/naqadeh.webp": [
+      "a58a3eebf062736e8e9d54b708e9fa4c67332c9565a0dd9e88c14800729e50ba",
+      60118
+    ],
+    "assets/img/county-cards/narmashir.webp": [
+      "8385c8675b8decad1b74526d0fd4ce7b0b8ef2da9ac687209ef938c47a57d38d",
+      57186
+    ],
+    "assets/img/county-cards/natanz.webp": [
+      "50227d517c65ea7389c7904719e920ea84216471b8496abf3dede5f4ba962f4c",
+      58684
+    ],
+    "assets/img/county-cards/nazarabad.webp": [
+      "0f3c90d706082b9ac0e48382de94c766b7184966b788c230776e4cf32da10007",
+      57004
+    ],
+    "assets/img/county-cards/nehbandan.webp": [
+      "b282f089d211baecfcafeefadb5ae7872a93de28eb591ae93a029632c362f25a",
+      58532
+    ],
+    "assets/img/county-cards/neka.webp": [
+      "c212316016784507a5e2f32fb72dddd4c694ffa606d6989b157db00245c4a145",
+      57730
+    ],
+    "assets/img/county-cards/neyriz.webp": [
+      "f22688ebe70d59e1a1a795f34c8ab58465ac9a428b70a17b0cf9a516f64e9a3a",
+      57930
+    ],
+    "assets/img/county-cards/neyshabur.webp": [
+      "e5bc5450011596d3ebd5ea01c1de8ca9ecf17df5e053676107b5ab658f7d2b87",
+      61156
+    ],
+    "assets/img/county-cards/nik-shahr.webp": [
+      "d93fb74ea795b923ede41af9cbc21159c170257c1b9f7f3b44e240e57643ba63",
+      60346
+    ],
+    "assets/img/county-cards/nimruz.webp": [
+      "fca6ba57edbb74175464b7e4ea3ce19960e6bdadd969c9c04b125e5048694141",
+      59258
+    ],
+    "assets/img/county-cards/nir.webp": [
+      "399c14693f381501408916a70b28a1ea611b5a7fcb153e4f91154305849c814d",
+      56820
+    ],
+    "assets/img/county-cards/nowshahr.webp": [
+      "8b125b68fe575fb79110cdbf95abb32cb2063ab028c68c22016becb7018452e4",
+      59326
+    ],
+    "assets/img/county-cards/nur.webp": [
+      "4450797488280e168e2a6589b4d4b803c143eb9ae8571bf821b37e4f89570b1f",
+      58048
+    ],
+    "assets/img/county-cards/omidiyeh.webp": [
+      "ba8f9aadb35fcd89299435f31584677248d372d95014cf19312bb86a77a01a85",
+      59434
+    ],
+    "assets/img/county-cards/oshnavieh.webp": [
+      "7567359e078d293fcac438d8933fa05256cd0c78a72aaeea837d83f7db971f07",
+      58616
+    ],
+    "assets/img/county-cards/osku.webp": [
+      "fd01ccd58e18cd845f9efa6515d3df4246ff5a01f3df90704d862755c4e12c05",
+      61024
+    ],
+    "assets/img/county-cards/pakdasht.webp": [
+      "1db367bba9617c889b7edb2539a4822a784ab459efe106d216e72e03d8f92e23",
+      59072
+    ],
+    "assets/img/county-cards/pardis.webp": [
+      "70a7a290d576f5a5cdc766f3a9eab3ef0d248278ea4345636ef07fa28616f629",
+      59022
+    ],
+    "assets/img/county-cards/parsabad.webp": [
+      "08125ca218532b3d7b4c990fb234d2927dad8dfa7dab6a12d1d633309fbcba0a",
+      57682
+    ],
+    "assets/img/county-cards/parsian.webp": [
+      "9b8e753bb1da8a0c03a5c12bc62fc144bce066ffc04c3fa6a2a3b57b144d7606",
+      57846
+    ],
+    "assets/img/county-cards/pasargad.webp": [
+      "6b1bc8c503cde3b7d0fcbb7efb711a28fd90e2f62915ad5145b206e0738b5dcd",
+      56710
+    ],
+    "assets/img/county-cards/paveh.webp": [
+      "ddb57b6897209ec7948ed3bd804778e23d49aa79e7bb2692b953aeb16023e5bd",
+      57662
+    ],
+    "assets/img/county-cards/piranshahr.webp": [
+      "c925bd81b7bf935934df7844bc4731df9dfb2f075c707a05ccf87e925918d163",
+      59632
+    ],
+    "assets/img/county-cards/pishva.webp": [
+      "87c3a7697f99ac06c5b6563bebfbb919a37c960f61e733d7e14d995fb18736a2",
+      58102
+    ],
+    "assets/img/county-cards/pol-e-dokhtar.webp": [
+      "273b7c32d10ae49b36f59ca5f670ce71649e4f1f79cc49bcd1ba0e6b7d605f2c",
+      58204
+    ],
+    "assets/img/county-cards/poldasht.webp": [
+      "42439d46cef8c87f002054e3ef7f203c09ee9e9ccf44b6ebb689363e7994c1e4",
+      57906
+    ],
+    "assets/img/county-cards/qaemshahr.webp": [
+      "03e5d6e9e35817c812d210502fd89a04018e75e7eaed812e6ee87eccc0bdda94",
+      59710
+    ],
+    "assets/img/county-cards/qaleh-ganj.webp": [
+      "b2bc19f3f8861d67ffd6097f1f27efc5899238f90bf4ad968d6a588ca01503a2",
+      57136
+    ],
+    "assets/img/county-cards/qarchak.webp": [
+      "99e01b7905fa24db6021617ecfef4e8f2b1ad19350e37fe09ede568bff42126b",
+      58766
+    ],
+    "assets/img/county-cards/qasr-e-qand.webp": [
+      "ea60d4372c5a9887cebc8bb0f5278b1b2151cd72141c794a40663f2910b7caf7",
+      58924
+    ],
+    "assets/img/county-cards/qasr-e-shirin.webp": [
+      "4db86ac51d04694031f264998c08dbbaf93fd7b7c3e2d383db2c439b4849da31",
+      59174
+    ],
+    "assets/img/county-cards/qayenat.webp": [
+      "69dc7efeb7037f92db2f696260a9780d57f377f083e9e56efe5f64a0387a6f19",
+      59270
+    ],
+    "assets/img/county-cards/qazvin-city.webp": [
+      "2d03934dd7c2dd0e155a3952f45c8b13a480520b6c5c0d061a1a753d2ceb53e0",
+      58672
+    ],
+    "assets/img/county-cards/qeshm.webp": [
+      "1f28552a89bfea67d99bf5e3feb96f8e90bac65c5977877e19f7c0aa792759b7",
+      59472
+    ],
+    "assets/img/county-cards/qir-va-karzin.webp": [
+      "2d101aa44ab29e11780fc9d5b01deda58e57ff0c11c80f76c5759258b6cabd94",
+      57972
+    ],
+    "assets/img/county-cards/qods.webp": [
+      "8c625cd3005428b2bf74f8e9a668ba5bbc4591eef8f3fb535cc2140795a1c5e0",
+      58982
+    ],
+    "assets/img/county-cards/qom-city.webp": [
+      "3c8586385d907167c7b2b645f30bfd12e322ba3d2517daaa1bd607efc46cd28c",
+      57064
+    ],
+    "assets/img/county-cards/quchan.webp": [
+      "e25b5e3bbbd5c008af545ead7ede68e5d432bf7b18277fe6ed116e9baeb7d96c",
+      60478
+    ],
+    "assets/img/county-cards/rabor.webp": [
+      "9458cc2f021eb88106f90ee5538583aea84380b8f42e57b1ebe5a715cff59b5a",
+      56174
+    ],
+    "assets/img/county-cards/rafsanjan.webp": [
+      "2c09dd15a6da9ae0da9dba04590666aeed080b95ef4d377eeef571c2d1d8b805",
+      59568
+    ],
+    "assets/img/county-cards/ramhormoz.webp": [
+      "492c652a11d404e6d2d1d269508203ef60085f05b0916180ad160037f547d0a7",
+      58810
+    ],
+    "assets/img/county-cards/ramian.webp": [
+      "6fbe1e3a32a4f4b44d8f6568db0cad2e351e13670dc189de93dd3fe050794382",
+      56888
+    ],
+    "assets/img/county-cards/ramsar.webp": [
+      "374292d667d9efb7be60e1a77fb3904cf39d56b2fadf6e981b044da2c78c0d5c",
+      58588
+    ],
+    "assets/img/county-cards/ramshir.webp": [
+      "e072384e76e007998fb590b8cc236a34d266ee8fbee8722acc4e6a9a30ab6ac0",
+      57570
+    ],
+    "assets/img/county-cards/rasht.webp": [
+      "866f531359535487d3df87d5f06573f60888f3c1506cc4c79bb4db1383706187",
+      57664
+    ],
+    "assets/img/county-cards/ravansar.webp": [
+      "00ae931d0532c4a407d2f131d5518875bde245680aa29b4bc14a9f44bb8525b5",
+      56752
+    ],
+    "assets/img/county-cards/ravar.webp": [
+      "3022dfad35419b7b6fb798c8b19589a7e2be0208411f8d6cf2af7d3368abae71",
+      57608
+    ],
+    "assets/img/county-cards/raz-jargalan.webp": [
+      "b456e622cff4489666ac42cf4de9d112d8475473390cb1fa09c2266a7fd13ce8",
+      57082
+    ],
+    "assets/img/county-cards/razan.webp": [
+      "e112b2e697913c6f0352813517e70816dd220c68db6ae7fa16dc22bcf42b7081",
+      56604
+    ],
+    "assets/img/county-cards/rey.webp": [
+      "35342f09a7061b1b2adde4cf7a5e7ce68076e5860db139be6d4523abb06fa138",
+      57510
+    ],
+    "assets/img/county-cards/rezvanshahr.webp": [
+      "8ad09219146c6aadb234a7d7b44e001de3e8c76475ec692369f7e46cbd9f2c74",
+      58590
+    ],
+    "assets/img/county-cards/rigan.webp": [
+      "f61a662727884d224db8496d0040d31ded99fcf685fddfa6f368b3b51d2d2d8b",
+      56436
+    ],
+    "assets/img/county-cards/robat-karim.webp": [
+      "ba537963ce5ecca9a4286f6061525ee96da63e0ac41876a9caa713b1f48716e8",
+      59534
+    ],
+    "assets/img/county-cards/roshtkhar.webp": [
+      "dfca3b7e6d8a524707c95285e5387bc46bac18ad2b70c191c54034e1686ee150",
+      58822
+    ],
+    "assets/img/county-cards/rostam.webp": [
+      "738a36685a25451847477574edbb15549bd2041f175f1afc850158e1dd159666",
+      56356
+    ],
+    "assets/img/county-cards/rudan.webp": [
+      "0df6523f5883c9412f73893be59489bd51062f27e424625d678104d7aba3c9ac",
+      58002
+    ],
+    "assets/img/county-cards/rudbar-e-jonubi.webp": [
+      "34dfd1ae357b836b71c31fb1c764e3cdfce035b145261cdd39276b6fda027913",
+      56716
+    ],
+    "assets/img/county-cards/rudbar.webp": [
+      "99b0236a4ae3e34f6c80b3be8931e868397bf0cea68148f9077fc99f753d764a",
+      57222
+    ],
+    "assets/img/county-cards/rudsar.webp": [
+      "4c3c638bcb73a503868137b092eb2633da84e339ba8bda0c64060d831f833ed4",
+      58262
+    ],
+    "assets/img/county-cards/rumeshkan.webp": [
+      "f06c63823e3f983b8529dcb2739f8930449d1b3537823ce23fdacb8dd7887554",
+      55954
+    ],
+    "assets/img/county-cards/sabzevar.webp": [
+      "2595ceeaabf9a65940e9aef92dd22e7d515ae068a9e02681c4d7cffb18b44456",
+      61342
+    ],
+    "assets/img/county-cards/sahneh.webp": [
+      "8ae68ca0ffeb4807d85918d69ad9e86357869834f82b8375f41d1c8f613053d7",
+      57514
+    ],
+    "assets/img/county-cards/salas-e-babajani.webp": [
+      "7b024e80399f0ef4e817fdede3affbcef872ec0b777b4b9f62a506fe3550fe87",
+      57774
+    ],
+    "assets/img/county-cards/salmas.webp": [
+      "0c64d2fbfe694826ac84c31ce0201a91a1abb7fc02e400283f106f82821d8c88",
+      60016
+    ],
+    "assets/img/county-cards/saman.webp": [
+      "80d8404ff71402cd653b7b517bb2eb9e4d6cb651a7cba41f23b74019c69edd5f",
+      58202
+    ],
+    "assets/img/county-cards/sanandaj.webp": [
+      "f7e40be75f0ac9611982540e6fb2dbbb0c547335bdc69e31fedf067cdaed5356",
+      58406
+    ],
+    "assets/img/county-cards/saqqez.webp": [
+      "bc64b2c6b0526f6080a7b6446bff7bd105856a98837c0a324ed0cbe11aff1e03",
+      58296
+    ],
+    "assets/img/county-cards/sarab.webp": [
+      "11f28a5a4c9d2fd1e9af0f456d1cb46608b99b38ac24b3790801ac27e99babb1",
+      59428
+    ],
+    "assets/img/county-cards/sarakhs.webp": [
+      "7107614bfabd17e4411ccb3da4b7c029f645ce0fdecefd68ce834adc3aceb792",
+      59268
+    ],
+    "assets/img/county-cards/saravan.webp": [
+      "b512fd25a0f2a798a5f59ce9e7e07127c5a8b21ea24ffd4b9cb965dcab2ab5da",
+      60496
+    ],
+    "assets/img/county-cards/sarayan.webp": [
+      "92e3defba3fb01637dfac6b7c30f9b07a3f486d7de53cdce5eb2a45bb9288c9a",
+      57576
+    ],
+    "assets/img/county-cards/sarbaz.webp": [
+      "92872e3274da4b5e181d1cebf159a0ab8fa6b6afcf20dbccdf42de2f59d1593a",
+      60372
+    ],
+    "assets/img/county-cards/sarbisheh.webp": [
+      "23c7428556826df92525939de3f1cf71efb7c5d2d3fe94c624328187dea5039c",
+      59554
+    ],
+    "assets/img/county-cards/sardasht.webp": [
+      "908c74c4b6f3c2be07a63c5512eeb4cf15773adb892cedf15e9ea5e6011c1c83",
+      59162
+    ],
+    "assets/img/county-cards/sarein.webp": [
+      "1835ab9c5e21d12c61eacc0daf7ecb7b0331c77d69efdcabfbfe25d355489221",
+      54694
+    ],
+    "assets/img/county-cards/sari.webp": [
+      "95d16fef3942bb9587f932b04b9016da8098ea9d1e9a6a2e803d6cb9b8dcbc92",
+      58498
+    ],
+    "assets/img/county-cards/sarpol-e-zahab.webp": [
+      "fa4e2251e289ea90f2563f12552d12f614736ed58cc5bab7ceb15ac3687efec6",
+      58276
+    ],
+    "assets/img/county-cards/sarvabad.webp": [
+      "7a9a99e4efa37b53a5d31c0724e6582de87dd5d24ec5482293155eda9aa1a3ba",
+      57612
+    ],
+    "assets/img/county-cards/sarvestan.webp": [
+      "944ed61273f6cb55740bb312ec70bc0e7800ab42baee3277e6b86b9ef5f9c7f2",
+      56796
+    ],
+    "assets/img/county-cards/savadkuh-shomali.webp": [
+      "bbe3ab7292c1cf3e59cc2fc785c01e6c0d58c7b5ff084759eae8bf91ddcf0b3f",
+      58456
+    ],
+    "assets/img/county-cards/savadkuh.webp": [
+      "0b5f0439582aba821896fb4fe991b5bd43d8716eea46d93a24d543ad2287a41c",
+      58324
+    ],
+    "assets/img/county-cards/saveh.webp": [
+      "1174f373e8d89ccd099c186c5329ada271208c6d49c76cef403b1a9c05a4fa5b",
+      59494
+    ],
+    "assets/img/county-cards/savojablogh.webp": [
+      "b5b0c5c0d4225576310d2b8fd5a7dd36f99ccc68aeead24890eace05f8aa0a79",
+      58514
+    ],
+    "assets/img/county-cards/selseleh.webp": [
+      "efa1562631ca0748906c2ccc161d5f3b787e575aec9f39536dcb1fad9e0a14cd",
+      57598
+    ],
+    "assets/img/county-cards/semirom.webp": [
+      "e189b6cc748c26bcd489781ac4b35a226f00a79eb044f48ca3a0d3dab6e73ac4",
+      58590
+    ],
+    "assets/img/county-cards/semnan-city.webp": [
+      "17ecd37bbede37d077d6729679433204b4fd60f9e6f512f4a1d31b206f453165",
+      58034
+    ],
+    "assets/img/county-cards/sepidan.webp": [
+      "644cd94a0bbd63cb21dea1bbc3eea7342328c775f7377dc2d12a76f58c6f81cd",
+      57596
+    ],
+    "assets/img/county-cards/shabestar.webp": [
+      "83d62fe066f522355f9d11d29302b8bba9c7d7bd7c697520c62bab0a8685dc52",
+      60454
+    ],
+    "assets/img/county-cards/shadegan.webp": [
+      "27a7a1e41ae6c9bf6db425a5b5802f112cf0805dacff6671fd6e6bdc4ab2661f",
+      58796
+    ],
+    "assets/img/county-cards/shaft.webp": [
+      "60ad1caa2ccb937d87595c1ff710b1c8c31732108bf6839c481093ead17026c6",
+      57276
+    ],
+    "assets/img/county-cards/shahin-dezh.webp": [
+      "bff8f31c2c3bfcfe77e479c2ee408895b662b1b263949f6769f7c545dae04954",
+      59902
+    ],
+    "assets/img/county-cards/shahin-shahr-meymeh.webp": [
+      "8a201199c345849f598c091777a02123d8c4255cb36d6918ee08562d55eae334",
+      61398
+    ],
+    "assets/img/county-cards/shahr-e-babak.webp": [
+      "bf7740e00dd84d51abe26c969dedfca8c657f7943f7cb4c6ae12428f8f393240",
+      58966
+    ],
+    "assets/img/county-cards/shahreza.webp": [
+      "682eb74e323333ba502fa0ba9783b8f163db7dc192d18241c096bdfcd43c8d6f",
+      60018
+    ],
+    "assets/img/county-cards/shahriar.webp": [
+      "fda5b37af0aa1a20d8475887435cd10f1849481af1966745aa04410d23085a7e",
+      59788
+    ],
+    "assets/img/county-cards/shahrud.webp": [
+      "bf16ee2756384268841f4151546f740b427ab6103966ccf527abe52e55c09cfe",
+      58988
+    ],
+    "assets/img/county-cards/sharekurd.webp": [
+      "3ea48a9705dcd142a3f1b51e90c22507e4fcd0b00f60963a8131dea1aea391a2",
+      61860
+    ],
+    "assets/img/county-cards/shazand.webp": [
+      "b9224f6cda2bd03d7fadb22fc615d68e9797df306e508cd9e71a6d0d709d117f",
+      57212
+    ],
+    "assets/img/county-cards/shemiranat.webp": [
+      "78f293553294df0fbc248b2f97b46fe2c61eb9ed4addf055383428c37e74d2b0",
+      58332
+    ],
+    "assets/img/county-cards/shiraz.webp": [
+      "7cddd2ebc706d8aad9858b61230d7bbfbaef44ab8c9e5c29fe85ce62928ddc1a",
+      58178
+    ],
+    "assets/img/county-cards/shirvan.webp": [
+      "bbcf09c7fafc42104f9a1dc7ceca5f582f2984706fc0cc1ebf294b0181b5f684",
+      59804
+    ],
+    "assets/img/county-cards/showt.webp": [
+      "ae0c8aa3b3bae347b6a5225b87e37b272664a8ea53d0eb9f68df219e58fc0cd7",
+      57234
+    ],
+    "assets/img/county-cards/shush.webp": [
+      "2a7b2d9e39aeead7f1f7c0fb73913ac654332c19e7d355f8ab1bc80ab709e45a",
+      59428
+    ],
+    "assets/img/county-cards/shushtar.webp": [
+      "0c7402d788d75089e0c0802f0ee8465b59f519f4dbe5fd154245110f247a408d",
+      59542
+    ],
+    "assets/img/county-cards/siahkal.webp": [
+      "97a215d7c4dc674f8600d2a9e0e529f8b36f8a847ac0156241d832267adb5683",
+      57672
+    ],
+    "assets/img/county-cards/sib-va-suran.webp": [
+      "dd69b57388cda244580d6eba3e374cbcb8296b54207d4d484512ded51a5a6afa",
+      59638
+    ],
+    "assets/img/county-cards/simorgh.webp": [
+      "810504929be64dff3922f8127b97bb2f35b36248208c282a4ffbb40d1e81df00",
+      57008
+    ],
+    "assets/img/county-cards/sirik.webp": [
+      "09900e5f8ef3ba2a23a872110bbcb65c7fede96eee2cbeb307a605aa73810e08",
+      57500
+    ],
+    "assets/img/county-cards/sirjan.webp": [
+      "ae88dbf2310a26a5b6cce9f36d69e4d95fcf52502e70371ddedbe19bf8485d4d",
+      60054
+    ],
+    "assets/img/county-cards/sirvan.webp": [
+      "7c187794dcfe82ed8e434249011d7189cad2a00159bac383f9c4e7494b776da7",
+      56816
+    ],
+    "assets/img/county-cards/soltaniyeh.webp": [
+      "58e4919361e9fb71b53de7bf9fbe8704e18ba0632c2175e3aaaf78b42a88f00f",
+      55472
+    ],
+    "assets/img/county-cards/sonqor.webp": [
+      "4951cce11bf9287b4bdb949d227c07e809dcfaf33edbdc16e43e39ce10be7070",
+      57378
+    ],
+    "assets/img/county-cards/sorkheh.webp": [
+      "22206b07cade5f02b4c4c00c76db68e4190f3bdbba52be03bdb1bce9a6518c64",
+      55856
+    ],
+    "assets/img/county-cards/sowme-eh-sara.webp": [
+      "8096efbb3bb42f7cba76e13ee9f612bbaa25dbffdcb5ac8e53c2ef166bd34474",
+      57692
+    ],
+    "assets/img/county-cards/tabas.webp": [
+      "bdefb3b9616118a084963ddf3ced317a78366fe2edc9498a5f6849f3e063a845",
+      59680
+    ],
+    "assets/img/county-cards/tabriz.webp": [
+      "8043c41effb153f6bd48dab66cb0773a5f7a2a4e947f5edaa4f422f7aa271c86",
+      60612
+    ],
+    "assets/img/county-cards/tafresh.webp": [
+      "c9b3a586e5a2d710ebe47c82a67dc0dff17cc74234c4b90b3ae3e6161637a75c",
+      58022
+    ],
+    "assets/img/county-cards/taft.webp": [
+      "1d7b2be9661aec157bd6aa5352d0b875cb22e277b90508c2eedf7dc27abf02f9",
+      56162
+    ],
+    "assets/img/county-cards/takab.webp": [
+      "5ff68451a86d41b961e8c4edded608064d3a3e75ed4fee684bca1fa2e96a9924",
+      59110
+    ],
+    "assets/img/county-cards/takestan.webp": [
+      "5ffdfe0bbcad11ee1188e72065fb7984c8140fe88b30461da5d2a10b229bc43c",
+      58216
+    ],
+    "assets/img/county-cards/taleghan.webp": [
+      "8350528a4d2a8fdd8bf53ec26571425d679c0b8c44e1d8f64e9cf63afcf792a7",
+      57788
+    ],
+    "assets/img/county-cards/talesh.webp": [
+      "f628cfbe16a04dedaab7a0ce5cd526c606424222e6a654e658a59906df97d261",
+      57496
+    ],
+    "assets/img/county-cards/tarom.webp": [
+      "ec68620130e747a293bcb0857f061b4bc536fcae0a77749fa712f3f53a859d84",
+      56842
+    ],
+    "assets/img/county-cards/taybad.webp": [
+      "2ba47ccf7fdbc29dec6383632d54c7cd472e9eb9ff01f8512e964563292b27d7",
+      59052
+    ],
+    "assets/img/county-cards/tehran-city.webp": [
+      "655ca5e188aafde964d739381075c476ee11d4227b011e5028887f4fcf130343",
+      58756
+    ],
+    "assets/img/county-cards/tiran-karvan.webp": [
+      "8ebad124de62045dfb5b7d75ce115447583b581d2c45842d7a4df733d63cc4a1",
+      58962
+    ],
+    "assets/img/county-cards/tonekabon.webp": [
+      "662f9be6d74a52cf1ad130f1306b156e5f8c559ea775769ac91a33e7e4ab884a",
+      58942
+    ],
+    "assets/img/county-cards/torbat-heydarieh.webp": [
+      "07b386574782d011fab7df4104a6fc4955bf676ff8807ff442600ba464007dce",
+      60602
+    ],
+    "assets/img/county-cards/torbatjam.webp": [
+      "26a1640d634f86ed296070a388f35e7f59fd6ec94a9387452195487f8060852a",
+      60102
+    ],
+    "assets/img/county-cards/torkaman.webp": [
+      "561f0090d53ff49b8ca0306eb072aac9400f1ae18624b37da6c60d7c4a38c8b3",
+      57820
+    ],
+    "assets/img/county-cards/tuyserkan.webp": [
+      "157b1698b3518784c49af1e8e33817c8d0dafdca36657d1b61f4a4b4ad792fc6",
+      57964
+    ],
+    "assets/img/county-cards/urmia.webp": [
+      "6e28e490991f1fbe35ea2a1196fe2aa6bb0b7908d19250e2b837721ac107ddef",
+      60264
+    ],
+    "assets/img/county-cards/varamin.webp": [
+      "9f0f2edab3d4d163ac5efa2dcf2bfeb5fd0961e24ec99bd4a5c9f3fe0b30b9ae",
+      59090
+    ],
+    "assets/img/county-cards/varzaqan.webp": [
+      "552ed5402d9f87c376b48a978bf91fddb9f5352a99c7dad3c29da24fc53cb093",
+      59492
+    ],
+    "assets/img/county-cards/yazd.webp": [
+      "176466df059cd086a8f5ad27fcd00c14410b9ad286002a500c57153b4d65e7b3",
+      57424
+    ],
+    "assets/img/county-cards/zabol.webp": [
+      "b0c8e01f97dedb61e211f8c81f46fa39e962737ebeb707ef6c253cfa7a80026c",
+      61424
+    ],
+    "assets/img/county-cards/zahedan.webp": [
+      "98b9a2ecae88509fc6973ebde59272dc8f5cf2b6d5ea2d9ec5e20e6807975a9a",
+      61262
+    ],
+    "assets/img/county-cards/zanjan-city.webp": [
+      "2e6a02391d13be808831434184b36c7e540fcf3ecab21bc3c319dfb21530bd6e",
+      58388
+    ],
+    "assets/img/county-cards/zarand.webp": [
+      "a50c9ee54c4bca68f47b292799c6adefce375947c21b9de4ee24927ba73e9692",
+      57904
+    ],
+    "assets/img/county-cards/zarandieh.webp": [
+      "0f883d021df17a5c8af146f12e1410cea113dd1b5a6819ec66e2451cd4dacae3",
+      58622
+    ],
+    "assets/img/county-cards/zarrin-dasht.webp": [
+      "d99290889b3ce86db7853118ab9ef7e172666a729044af1af6b702ed34267765",
+      58206
+    ],
+    "assets/img/county-cards/zaveh.webp": [
+      "5a3a61fa1bb82e2517ae535730f791ba296be8fe38db0db7c46b0c0f303010ad",
+      58106
+    ],
+    "assets/img/county-cards/zehak.webp": [
+      "dd3dded13042d7c562992010f44c79962fd7e4d746c622bf3804831c19eee9f9",
+      58182
+    ],
+    "assets/img/county-cards/zirkuh.webp": [
+      "c40817e533ce5bbb64a4356f284211d1fd01a4b94bd910db9c0d4ad55c784640",
+      57340
+    ],
+    "assets/img/guides/README.md": [
+      "5b2bbed3eeb744c8233a9ffefca84e166e49d000df040519c29d441092790a29",
+      22092
+    ],
+    "assets/img/guides/ankle-sprain-first-aid.webp": [
+      "579f5d69721a2c0b523fa704a9a080f18bc7057f4773a4acedc3dafcae987ffc",
+      79914
+    ],
+    "assets/img/guides/bleeding-wound-first-aid.webp": [
+      "e97a222a2bab13d7b9cb14c0b12863ea05ff2843070d99e867dfb8eb98324612",
+      56986
+    ],
+    "assets/img/guides/burn-injury-first-aid.webp": [
+      "138fbbdc29d8e5381b1906be10cb220ad7fc3e5406fa79af8d27b25d98c86c5c",
+      68890
+    ],
+    "assets/img/guides/camping-essential-checklist.webp": [
+      "c6370150a6cb4199c661297d9da4adf5ea9752c27f28a0fe6e14d92789aced63",
+      95778
+    ],
+    "assets/img/guides/camping-water-planning.webp": [
+      "0208547911e3ca7402a39707735bcb49352d17867568f6abcfb55623d3bf4444",
+      69184
+    ],
+    "assets/img/guides/cpr-complete-guide.webp": [
+      "0b8c9e7c28d08f3dbafc792410b8fb704de0d2c13582fdeb9a3dcca2187a1256",
+      55570
+    ],
+    "assets/img/guides/diy-can-stove.webp": [
+      "a95231cc529d4d246bfe0950253597197e82257b81f6702fd10a06a9b9841db3",
+      98138
+    ],
+    "assets/img/guides/diy-compass.webp": [
+      "843cdb8b5622608ae0aae750c51734000f28af3b651fff79fd7bf318558ab9d0",
+      88832
+    ],
+    "assets/img/guides/diy-emergency-torch.webp": [
+      "b06e2f5fc59ce4e4b2e986c3d2f4664a42d748dd85ed2db12c4969203c13f675",
+      68892
+    ],
+    "assets/img/guides/diy-water-filter.webp": [
+      "b17bdfb3d2f641fa9e2f9bca229f5c55004324743fa30eb88f69c2fb245622ea",
+      78738
+    ],
+    "assets/img/guides/drinking-water-in-nature.webp": [
+      "708dcbf6828d726a09b9b9965ebea730d803bd9c7498e90271a9cba340decc6a",
+      73898
+    ],
+    "assets/img/guides/drowning-rescue-guide.webp": [
+      "08ad871d5c0f3cc5f1b7b2760107a6c215310913ab83914655b84a6650c336a3",
+      151804
+    ],
+    "assets/img/guides/emergency-water-purification.webp": [
+      "0334091bf251bc8d0a066d6d15aa646860c9e5c5ba43fc4b7884f040df081b7b",
+      72846
+    ],
+    "assets/img/guides/essential-camping-equipment.webp": [
+      "21e807b5a13d90fa8284d994dc4bd3a700887b70c1dc43daab7cf4bbce9f121d",
+      76684
+    ],
+    "assets/img/guides/fire-without-lighter.webp": [
+      "17cf92a5fdb320e5532c5223c61f80b3c344e43016a24cfcdc99c033580f03e0",
+      62062
+    ],
+    "assets/img/guides/first-aid-kit-checklist.webp": [
+      "79cdee4964483e13a31c1fee36deffa7b2cb6351ec0550298ecdaaffae263ea2",
+      71926
+    ],
+    "assets/img/guides/heatstroke-first-aid.webp": [
+      "4d458c479930f909f854bf7d06d3b9d8554f405d83f94a39bed20b9bfc3ef6c5",
+      50684
+    ],
+    "assets/img/guides/how-to-choose-camping-tent.webp": [
+      "b19d3f211abeca0829e37b3a4728fa81918e8f463c504cc975193cfc09ef861b",
+      119048
+    ],
+    "assets/img/guides/how-to-extinguish-campfire.webp": [
+      "710fdc106a5bc27ff7a0d52b3ca580d847d845f00168903e3130248b65ac6305",
+      68026
+    ],
+    "assets/img/guides/how-to-start-campfire.webp": [
+      "13e304ceb96a36eb7b1bfdf3f768a3a2b6a41e00b2648986a55c068c7f011156",
+      133878
+    ],
+    "assets/img/guides/hypothermia-first-aid.webp": [
+      "6e5bcbea3ebfe918110d64576d02dec2ceaabeb78d5589ea9f9df663ee872aae",
+      54902
+    ],
+    "assets/img/guides/maintain-fire-in-rain.webp": [
+      "2e54a5f647f52bb626631a07359aae7645de28ea6a1c91517d76010f18b9eb1f",
+      76508
+    ],
+    "assets/img/guides/outdoor-clothing-guide.webp": [
+      "d0c02feaec2f33e30061c000aee4bc666e121f1489c699ff37a0b76b1d29153d",
+      90256
+    ],
+    "assets/img/guides/outdoor-cooking-equipment.webp": [
+      "9f1cfca6c1212cfe7c57345bf3b2dce126f8a85e68406369d92d2193ea17644b",
+      122160
+    ],
+    "assets/img/guides/overdose-rescue-guide.webp": [
+      "f0b10670dbe4298bdac78c812c325992c100815893a011c41eaec02967c5a694",
+      58938
+    ],
+    "assets/img/guides/professional-rescue-kit.webp": [
+      "dcea34808651cb80480a561938a5999a427c5258b6e65a2316c0050b45e6f807",
+      136028
+    ],
+    "assets/img/guides/rope-alternatives-outdoor.webp": [
+      "345a345dc3ee258fb1bc326d04e325cb276948345babe56c7cafa59dbcde5e16",
+      100846
+    ],
+    "assets/img/guides/rope-carabiner-guide.webp": [
+      "60cd3c5a69cfbaecb63cf141f217bf65c350db43f234e415e1f5c0dd17a26428",
+      192772
+    ],
+    "assets/img/guides/self-rescue-drowning.webp": [
+      "bafc5241eb278674644bc4ebe671bc1469c83f7d1e0202d3e7a63618d9ca9457",
+      169978
+    ],
+    "assets/img/guides/sleeping-bag-guide.webp": [
+      "e7950f6b88856848d21178dfbeacfdb1161a47f4295ebb42857715d237548579",
+      113862
+    ],
+    "assets/img/guides/snake-insect-bite-first-aid.webp": [
+      "5d6a5c01a5e4f79433361695bb662a417032436eca8e73c4102b3debc058def1",
+      155178
+    ],
+    "assets/img/guides/topic-cards/ankle-sprain-first-aid-bone-tenderness.webp": [
+      "99dc0e1b9391849b95fb2ae5785ea39814de29de2120f127d1b6237c90005547",
+      79430
+    ],
+    "assets/img/guides/topic-cards/ankle-sprain-first-aid-cold-elevation.webp": [
+      "185bc4c2f9f922ec7b87860d641551b616ec63871127abe9f64ee315aef43b84",
+      118936
+    ],
+    "assets/img/guides/topic-cards/ankle-sprain-first-aid-stirrup-bandage.webp": [
+      "535a17ce5954417a7762a254a7f50f7d3637b1112d0b4ff691059d23f7c6c0fb",
+      88522
+    ],
+    "assets/img/guides/topic-cards/backpack-packing-guide-quick-access.webp": [
+      "51b33cca7ccee24d501843a256c34e57f1013fca648cc436134b8adb4d1da9e9",
+      106824
+    ],
+    "assets/img/guides/topic-cards/backpack-packing-guide-weight.webp": [
+      "f18f80735d93f34ccba036a5b028804a648d9c8e8015a27ac0fd636e946338c5",
+      96734
+    ],
+    "assets/img/guides/topic-cards/backpack-packing-guide-zones.webp": [
+      "7256199e0ee785aedf3a10af7a272c1c6b5114e5791335f896f52cb0a656c8e4",
+      108252
+    ],
+    "assets/img/guides/topic-cards/bear-encounter-guide-back-away.webp": [
+      "b84510d52f577e33f2158425f2aaf3af09cae84ef4acf4911db5127fd743ea18",
+      127198
+    ],
+    "assets/img/guides/topic-cards/bear-encounter-guide-distance.webp": [
+      "4f565d8cf7d85b860716d8c677f1d5a90e2db9a783cecdee245c366807e897ca",
+      81226
+    ],
+    "assets/img/guides/topic-cards/bear-encounter-guide-food-canister.webp": [
+      "962c854a68abc7e2da8ce07977a5c71e26efb0acf26698467ac33f3b03d5f2de",
+      69822
+    ],
+    "assets/img/guides/topic-cards/bleeding-wound-first-aid-direct-pressure.webp": [
+      "dafea32d23600c5562f3c33242b888b3e140f06255df9dc7ade58e9e67d941da",
+      95120
+    ],
+    "assets/img/guides/topic-cards/bleeding-wound-first-aid-shock-warmth.webp": [
+      "6002748ae4fe2913727c51ccd1204d0fbf70932022fc5903d0c1f9086c1f258f",
+      125568
+    ],
+    "assets/img/guides/topic-cards/bleeding-wound-first-aid-tourniquet.webp": [
+      "a111c2f900817de5eeb1df5fdf473579c3359224ce151303ff439be21719297d",
+      108016
+    ],
+    "assets/img/guides/topic-cards/build-shelter-branches-branch-frame.webp": [
+      "2f5db5d4be4fe3f1e866550d05fdf29183585d0ecc9ffdd62c44fc2b0d763a97",
+      164568
+    ],
+    "assets/img/guides/topic-cards/build-shelter-branches-ground-insulation.webp": [
+      "5119e021d091b05f4786533d7074ba80b83552acecf2653662e8953992432196",
+      135384
+    ],
+    "assets/img/guides/topic-cards/build-shelter-branches-leaf-roof.webp": [
+      "f142897f2a963b43a7c5facd12300910d86f8c4eb2c5cded4903ebd2ad416769",
+      171274
+    ],
+    "assets/img/guides/topic-cards/burn-injury-first-aid-cooling-water.webp": [
+      "0953547a5a1caa0785a1a811b42d34f4d24d43635053097ef5f8a132ea4a3957",
+      66358
+    ],
+    "assets/img/guides/topic-cards/burn-injury-first-aid-nonstick-dressing.webp": [
+      "e91a4303b4fbf59d7ce74216c3751b62e56cea9413d2ae4f20d51dbac498afcd",
+      50876
+    ],
+    "assets/img/guides/topic-cards/burn-injury-first-aid-smother-blanket.webp": [
+      "83e1246028cf7d7426b7b4c6fac955e8cc2192b13df039703b0b706b732d74a4",
+      120100
+    ],
+    "assets/img/guides/topic-cards/campfire-existing-ring.webp": [
+      "3954168eba86e963c18143c0d744717494e8ad55acebecef7b07d6d8c049187b",
+      76190
+    ],
+    "assets/img/guides/topic-cards/campfire-small-supervised.webp": [
+      "420d7cacc51eb337132d4de1d3197c8b9093e1b27f8224cea82f8b02c63e58c9",
+      66706
+    ],
+    "assets/img/guides/topic-cards/campfire-water-extinguishing.webp": [
+      "6ceda142ea227ccbddd5f6c51dfca25f69e853643194f7dd3f19d331d99238e7",
+      92826
+    ],
+    "assets/img/guides/topic-cards/camping-essential-checklist-safety-light.webp": [
+      "23d6a1baa372471852fa01f35966e5f1e1ad54344ad2cb6e2c477429b3ca33db",
+      67490
+    ],
+    "assets/img/guides/topic-cards/camping-essential-checklist-sleep-system.webp": [
+      "29da7d7447af6ee77041439772f6f8e68e9c096848bcc10e87ead966b8076dae",
+      90978
+    ],
+    "assets/img/guides/topic-cards/camping-essential-checklist-water-food.webp": [
+      "5770c4fc31708cd0bf10fdd5c4a329a34bd1946e3854df05b75547bd245de5dc",
+      66410
+    ],
+    "assets/img/guides/topic-cards/camping-lighting-flashlight.webp": [
+      "ed509decee0df524ab6baa9c41030b9095215af5babb6008420663152289551d",
+      58156
+    ],
+    "assets/img/guides/topic-cards/camping-lighting-headlamp.webp": [
+      "a80e7e5b6f33931cc2aff8ada906df4399c2808fc381f86a27e531a6fc04ca22",
+      49098
+    ],
+    "assets/img/guides/topic-cards/camping-lighting-lantern.webp": [
+      "c1a020296532b48225a6fb37489b91b59d5cfba0fec4285bbfa4b68695508334",
+      48058
+    ],
+    "assets/img/guides/topic-cards/camping-stove-canister.webp": [
+      "4e2c1fdcd166d18a85492c68099568f4879de1a9eb428c672ce1f2b0a6efcbb1",
+      55260
+    ],
+    "assets/img/guides/topic-cards/camping-stove-integrated.webp": [
+      "6acd607480a5506ef7120c101281731de07a0b7d4f4d7dcc7a723d439642189b",
+      84440
+    ],
+    "assets/img/guides/topic-cards/camping-stove-multifuel.webp": [
+      "3a722a7b6db1fa811c64fb3ad0302c82bae51201eb9870f8212de6971f22e8d1",
+      100228
+    ],
+    "assets/img/guides/topic-cards/camping-stove-picnic.webp": [
+      "83d18992bcd2251b00bb45d3cc25053696ea63d93b7469ebdbcaa296fbca4a41",
+      52080
+    ],
+    "assets/img/guides/topic-cards/camping-water-planning-count-consumption.webp": [
+      "28e0b02913462bbb5e39d9777a05d813db6ae288fce5e566a2e1a56dd8cec064",
+      94338
+    ],
+    "assets/img/guides/topic-cards/camping-water-planning-label-two-containers.webp": [
+      "2bfa3b2c6d4e30c8b6eb0b23a5be9e33c4a9bfd72c8db04065f4c2e52074a7e6",
+      81054
+    ],
+    "assets/img/guides/topic-cards/camping-water-planning-map-water-points.webp": [
+      "bc5b304e335b4eee3e9de5ec4384080a1089a5dcde7ea031d87e7343eb37d36a",
+      90932
+    ],
+    "assets/img/guides/topic-cards/can-cookware-diy-clean-can.webp": [
+      "64095f427fc7c925d9555258752153f334a77c175986e8b7e942e714c201af43",
+      61652
+    ],
+    "assets/img/guides/topic-cards/can-cookware-diy-cold-handle-test.webp": [
+      "423c5bd732ba49a183fb34d63a5492b88dfc5e8b9d512a56bd55a2085db6f5f0",
+      56992
+    ],
+    "assets/img/guides/topic-cards/can-cookware-diy-rim-pliers.webp": [
+      "7675d2ce68dc633d113df9c6fef0092b9d99cd40f5d5eea08623ac3a99c368b0",
+      57578
+    ],
+    "assets/img/guides/topic-cards/children-outdoor-safety-buddy-tag.webp": [
+      "ac79ca0257c3a04d3a4f3a8c5347ec3a476a36757d5dea5e733d0980998e4feb",
+      105750
+    ],
+    "assets/img/guides/topic-cards/children-outdoor-safety-hold-hands.webp": [
+      "cba4c12b3a57c381ef5a003bd950b4a52f43eb4142d0b48923e195391689f283",
+      74030
+    ],
+    "assets/img/guides/topic-cards/children-outdoor-safety-whistle.webp": [
+      "218f7498f4321983bfc3562de6571f593e5b6385797e6163fb595b10fb6e9b9c",
+      46384
+    ],
+    "assets/img/guides/topic-cards/choosing-campsite-flat-ground.webp": [
+      "8aba90097f9d39f61f290551f7e13520f9d2717847a2fc5befe7c7e0026a0af2",
+      137582
+    ],
+    "assets/img/guides/topic-cards/choosing-campsite-hazard-check.webp": [
+      "c904004256f5fcb867699e2914569708b23bf2a5d9a8251cfd9c82e30b3b6f20",
+      141996
+    ],
+    "assets/img/guides/topic-cards/choosing-campsite-water-distance.webp": [
+      "c9bcb5f862fe1238572214033897400232d1a8c0ee0c40bfc7f8fa9639edc484",
+      81610
+    ],
+    "assets/img/guides/topic-cards/cpr-complete-guide-airway-check.webp": [
+      "999977c3446a7f81390a50951baad5a41384a4e74bb4cb600bac4bd5e6481cf5",
+      75680
+    ],
+    "assets/img/guides/topic-cards/cpr-complete-guide-barrier-mask.webp": [
+      "c0000e6b02ab9160204c57fc02441168d025beccc84637e121ee98be2c4bfaf1",
+      113248
+    ],
+    "assets/img/guides/topic-cards/cpr-complete-guide-chest-compressions.webp": [
+      "a6a9b75797fedbe09c38f82b4c6495134d1a196e3e4ebd25d6166f4df4175790",
+      113214
+    ],
+    "assets/img/guides/topic-cards/diy-bottle-lantern-filled-bottle.webp": [
+      "7a424a2503ef01d6b1e5ebb87cda115dfc77c8716c50bedf6799fe80f4eea2bf",
+      46056
+    ],
+    "assets/img/guides/topic-cards/diy-bottle-lantern-inward-headlamp.webp": [
+      "6ad18920278bf5a80185cc38986b466095d9f7909510f8af5fc721d0c96b15ef",
+      36032
+    ],
+    "assets/img/guides/topic-cards/diy-bottle-lantern-reflector.webp": [
+      "75035230796f5a7ef3ab786a7b7c3466befedc52dea90bf73028074fb87cfe91",
+      36646
+    ],
+    "assets/img/guides/topic-cards/diy-can-stove-commercial-stove.webp": [
+      "11777f26f6a85475bbf23ac1256c60615a6dded7246adf482818138e674a3108",
+      16362
+    ],
+    "assets/img/guides/topic-cards/diy-can-stove-fire-safety.webp": [
+      "fcb206295b99c372cfb54c8590f675152386e35f2c4240c92ac95912467306e8",
+      16198
+    ],
+    "assets/img/guides/topic-cards/diy-can-stove-unlit.webp": [
+      "8cba4bacc09efac3b9e10eed02dd8530d108d3718d836d92fd3bca9bcf74941b",
+      12614
+    ],
+    "assets/img/guides/topic-cards/diy-compass-map-compass.webp": [
+      "a220f347b737fc0e821ef5448beb0f86b1b106483ed6d1310e20029b2e716274",
+      68972
+    ],
+    "assets/img/guides/topic-cards/diy-compass-navigation-kit.webp": [
+      "e73d716cd6fc1ded9cf7c99ece96d01dd52edff50f1bb43eff1ebf909d652869",
+      89366
+    ],
+    "assets/img/guides/topic-cards/diy-compass-needle-demo.webp": [
+      "eec7af247804459a4130c9118ec976a3f78f310deb7b22c9341948ea6ab9024c",
+      63490
+    ],
+    "assets/img/guides/topic-cards/diy-emergency-torch-flashlight.webp": [
+      "4e84f9b4a183d1f7819cd549965aba25924c6148697aa2f7ee2a4456d9a1e026",
+      38806
+    ],
+    "assets/img/guides/topic-cards/diy-emergency-torch-headlamp.webp": [
+      "65f497b48b9af464f5aa0e336b05d9750f510a1fd6a67780b94c5369409d0954",
+      58036
+    ],
+    "assets/img/guides/topic-cards/diy-emergency-torch-safety-lantern.webp": [
+      "eb643afb8475000e9ef4b3c2be3cdbc3b9e21633c6353f9e3bb66fa49eb6e3da",
+      38008
+    ],
+    "assets/img/guides/topic-cards/diy-hammock-trees-height.webp": [
+      "5be982f9ff03fc5597b2d6ed0d77d0e5a87824511479756b7ebde1c0fefb72a8",
+      137208
+    ],
+    "assets/img/guides/topic-cards/diy-hammock-trees-strap.webp": [
+      "8642b16e3fe77d298074518a3935e7a25afc15c2c3b015f1ea302ae49ee29138",
+      115544
+    ],
+    "assets/img/guides/topic-cards/diy-hammock-trees-tarp.webp": [
+      "35b8c989388ce85581db9f6763c4d16f32e1323ba66e1242a5c89b596ec15276",
+      115596
+    ],
+    "assets/img/guides/topic-cards/diy-water-container-bottle.webp": [
+      "2b036570123dea6ea4f4acfe777116f988f6f220cff0d065923dc157fa2c3db5",
+      85974
+    ],
+    "assets/img/guides/topic-cards/diy-water-container-collapsible-jug.webp": [
+      "946ab12645504345a1ff9fc9cc1c1f124023a2486f903a7cf29b1270b66e3b35",
+      61662
+    ],
+    "assets/img/guides/topic-cards/diy-water-container-separated-vessels.webp": [
+      "960dbaededba44cb4590baf402e630c8528e7c93a50e7a5f89eef8e578d26786",
+      51724
+    ],
+    "assets/img/guides/topic-cards/diy-water-filter-demo.webp": [
+      "ffae92995b4c5ee95339733fe4e27123970944d870db5e6ec8a5d6a1f167073e",
+      32722
+    ],
+    "assets/img/guides/topic-cards/diy-water-filter-layers.webp": [
+      "fb1970113950f04930eb7393bed12344a1d2d13c91c071165a21d12da7e196e1",
+      42734
+    ],
+    "assets/img/guides/topic-cards/diy-water-filter-safe-water.webp": [
+      "3752405da59ff6d3354d33125750932d81f7f1c506bdab65f492a1916736aa99",
+      23404
+    ],
+    "assets/img/guides/topic-cards/drinking-water-in-nature-cloth-prefilter.webp": [
+      "646941ffc724d799a284c043bccadd3308695ebef51e722230a398b34d275e8b",
+      81768
+    ],
+    "assets/img/guides/topic-cards/drinking-water-in-nature-draw-from-current.webp": [
+      "772c6805048b3f1657dba4ebd6442143d1437ea377b15bdc261037ed424239a1",
+      135404
+    ],
+    "assets/img/guides/topic-cards/drinking-water-in-nature-look-upstream.webp": [
+      "8fdb9dc2a3af980c6560f228352808eb9547226faa01541037e45bf52926566d",
+      150486
+    ],
+    "assets/img/guides/topic-cards/drowning-rescue-guide-after-out-of-water.webp": [
+      "e44e84a600ed06d06b0d22ed1d5523fa61675b4704c955d5cb1548fea6fedfe9",
+      86274
+    ],
+    "assets/img/guides/topic-cards/drowning-rescue-guide-never-enter-water.webp": [
+      "9933805bc590c55e9e4e36d7aeda2078d26e617db11b4a231b2b2b3a235a53e5",
+      131988
+    ],
+    "assets/img/guides/topic-cards/drowning-rescue-guide-tie-shirts-rope.webp": [
+      "fca558fb3e8d5290e55d7a71d82fb18e433334b50a9ebb02cec5b400bb2996d1",
+      113890
+    ],
+    "assets/img/guides/topic-cards/emergency-water-purification-bleach-drops.webp": [
+      "870bec95475693a42aa4fdc9943bd049be49f677c73e2e6fda0ee5c30bd2d2f9",
+      48186
+    ],
+    "assets/img/guides/topic-cards/emergency-water-purification-rolling-boil.webp": [
+      "7444e101bb8b5e98d0106309a62e719e94ecc329ea75fb20c54d1bbdb2edccbb",
+      108126
+    ],
+    "assets/img/guides/topic-cards/emergency-water-purification-sodis-bottle.webp": [
+      "d5d1374664d05637d3b69fe24f97265d76a832dfcf164a5fa1b9b2be67b510f0",
+      106652
+    ],
+    "assets/img/guides/topic-cards/essential-camping-equipment-core-gear.webp": [
+      "55ffc1534d141a6fc16127637d1e5b876f39438e53a3cf53597e47113339a144",
+      66718
+    ],
+    "assets/img/guides/topic-cards/essential-camping-equipment-pretrip-test.webp": [
+      "de217e0d94abd1c86250a068375a1e44d6e37847205b06befd405b425d1e0ba9",
+      61282
+    ],
+    "assets/img/guides/topic-cards/essential-camping-equipment-route-planning.webp": [
+      "1bd09e74ae5c9fd026265ea3f451bb2ff8d59aaca77ed8df218f2db600119313",
+      64984
+    ],
+    "assets/img/guides/topic-cards/fire-without-lighter-backup-light.webp": [
+      "4e0464562619d081bc58ba258e3d5fa22a82e7296eb9a4ef6a9c75d1d78c1ab7",
+      75892
+    ],
+    "assets/img/guides/topic-cards/fire-without-lighter-ferro-rod.webp": [
+      "acb5288496dfab0d138f277889e4b6d47556c1b0f08a4fefb23eea6663d7e885",
+      53082
+    ],
+    "assets/img/guides/topic-cards/fire-without-lighter-waterproof-matches.webp": [
+      "260c7fb02dceefa3fea1a54be385caff056f140a601cbf9fa9bf1ddc5b0dc709",
+      75646
+    ],
+    "assets/img/guides/topic-cards/first-aid-kit-checklist-personal-meds.webp": [
+      "e14624f40c92f6f312a76b2672a2fb538201870136431b87b58dc54926849034",
+      44598
+    ],
+    "assets/img/guides/topic-cards/first-aid-kit-checklist-tools.webp": [
+      "dba9cd9a27c89393bbc4b635a93f6a6e6fd93aa1b317c3bed9ec47a1a2447a3f",
+      69380
+    ],
+    "assets/img/guides/topic-cards/first-aid-kit-checklist-wound-supplies.webp": [
+      "72cdea295d3e939016827838d7b7a063a9c2fd76eeddf7656874d7ef8c679a3a",
+      81326
+    ],
+    "assets/img/guides/topic-cards/gps-handheld.webp": [
+      "5f55bf8196ac23c88114add97a9cf8dfd2460e519652415ed14be4dbcf3da0f7",
+      58886
+    ],
+    "assets/img/guides/topic-cards/gps-natural-landmarks.webp": [
+      "72fe326cf99a7d277ef7665b6d7aedc602f5432f918611d5e671548bd41a3b4e",
+      95694
+    ],
+    "assets/img/guides/topic-cards/gps-offline-map-phone.webp": [
+      "b090c5f67f2d7abac464cdac5f5cb253fef06c911f585d0769e6f198e167e286",
+      98236
+    ],
+    "assets/img/guides/topic-cards/gps-paper-map-compass.webp": [
+      "2edcac2e6564ce95de2fe946656fe08f4cfa19efef8e847f7926f72b9b93bd08",
+      154460
+    ],
+    "assets/img/guides/topic-cards/ground-insulation-sleeping-foam-pad.webp": [
+      "cbf418323a9edbed8e34bb2acdf95a7772892abcccc4000d6e36ba9d2323d6b6",
+      51338
+    ],
+    "assets/img/guides/topic-cards/ground-insulation-sleeping-leaf-litter.webp": [
+      "6fe1204af401cc528fa83f75e7699ca31e715597bd9fbda10e7ca21c13151b7e",
+      110656
+    ],
+    "assets/img/guides/topic-cards/ground-insulation-sleeping-underlayer.webp": [
+      "47564c47588f9bf809dd397bd67dcef21725463625aaf2c3909e6b801d8dd211",
+      56304
+    ],
+    "assets/img/guides/topic-cards/heatstroke-first-aid-cool-points.webp": [
+      "6e4cf0ad16d9efc269e977794172867359e9aa1b73b5b82a93a8f851c6cae90e",
+      59874
+    ],
+    "assets/img/guides/topic-cards/heatstroke-first-aid-shade-wrap.webp": [
+      "8c8f3d1e0d057f2bd36079f221a1fcbaaa1057efe63f47bdb1185ce9cbd0d3de",
+      125506
+    ],
+    "assets/img/guides/topic-cards/heatstroke-first-aid-water-and-fan.webp": [
+      "bce020005a5d6bc070d9b7022801d8afa39b6f6e35946c153a21589e63c4dc6f",
+      113772
+    ],
+    "assets/img/guides/topic-cards/how-to-choose-camping-tent-floor-space.webp": [
+      "3b23b01bc4623a23b28c89f81269ea34aca03ff6bfeede9ee35cc6d0cae249d3",
+      100864
+    ],
+    "assets/img/guides/topic-cards/how-to-choose-camping-tent-mesh-ventilation.webp": [
+      "e6128ec631ba14e547d9dfe124fe6efb89c645430441a7012601712630043c51",
+      93860
+    ],
+    "assets/img/guides/topic-cards/how-to-choose-camping-tent-packed-tent.webp": [
+      "6e97b9487856c17b9a40395f0ad904b30b862ce54c6823edccd8964e2dc9c997",
+      113094
+    ],
+    "assets/img/guides/topic-cards/how-to-extinguish-campfire-check-heat.webp": [
+      "cc05bb61a5506f6e786c3231125259aee1430f74acc08af27947cbc95fc577d5",
+      112168
+    ],
+    "assets/img/guides/topic-cards/how-to-extinguish-campfire-pour-water.webp": [
+      "35d6c97d8c87cf9280bd173206daa41abdc9d44feeb39c9801446e31086f78b2",
+      130962
+    ],
+    "assets/img/guides/topic-cards/how-to-extinguish-campfire-stir-ashes.webp": [
+      "0027cdc18fc38306a2d1dfca040df3f16950617b29a9b37544283b5568d2b6fb",
+      129434
+    ],
+    "assets/img/guides/topic-cards/hypothermia-first-aid-cut-heat-loss.webp": [
+      "7588de8dbbfc06da890602085f0b3c7a3db10004f4bb298a2af0c3ae0fb36f10",
+      111146
+    ],
+    "assets/img/guides/topic-cards/hypothermia-first-aid-layer-wrap.webp": [
+      "b8437b5f38d59c3d899bca7efe451bec8726a822efce1540bb2b6dcff504045d",
+      66912
+    ],
+    "assets/img/guides/topic-cards/hypothermia-first-aid-warm-bottle-center.webp": [
+      "cda47caeaab659d8db54e4f9e4c5cd96dad23856a80d0d8b7422ec7db67bf7e7",
+      87126
+    ],
+    "assets/img/guides/topic-cards/international-distress-signals-arms-v.webp": [
+      "3a217b58b490d4672c8c2d827fb41fe39191110b26acad4ad628880a9addb180",
+      75098
+    ],
+    "assets/img/guides/topic-cards/international-distress-signals-flags.webp": [
+      "0f9d27a70892bed364c410874b3eda6d194aab6e824e309ed24d153ca3c29ce9",
+      40756
+    ],
+    "assets/img/guides/topic-cards/international-distress-signals-three-fires.webp": [
+      "8d71a18d815d05611f918245f6a5dd36c1b0dc218783601522ec8976607a9593",
+      52106
+    ],
+    "assets/img/guides/topic-cards/knot-tying-guide-bowline.webp": [
+      "4a59136fdd1660564dea9860b6487fdf4bad7ad51999fb6bdddf26164b33ef95",
+      78180
+    ],
+    "assets/img/guides/topic-cards/knot-tying-guide-clove-hitch.webp": [
+      "bedb14c8cfcb77e417129e7312867968414abf00379eb98cb2db69d5601a14e7",
+      47860
+    ],
+    "assets/img/guides/topic-cards/knot-tying-guide-tautline.webp": [
+      "0e0da66988c05dde5d99773081bae7a93dd8e7a49111b106c247957a27f71f89",
+      79816
+    ],
+    "assets/img/guides/topic-cards/leg-fracture-first-aid-check-pulse.webp": [
+      "5c307183d9f793622c37a0b9148108d846c4636e194e1b38f3eaeaff89e04176",
+      41422
+    ],
+    "assets/img/guides/topic-cards/leg-fracture-first-aid-moldable-splint.webp": [
+      "84a6f7b665508bba5e4fba3a47c63e7937f99c70d8ec1229cc6f45e787a81d80",
+      50424
+    ],
+    "assets/img/guides/topic-cards/leg-fracture-first-aid-splint.webp": [
+      "6d846d5727bab5f0812cc9f5f0c49769ee3f9f662773e916e6dd9715769ef4a4",
+      57762
+    ],
+    "assets/img/guides/topic-cards/lost-in-nature-guide-stay-visible.webp": [
+      "a00b4736c9abc24deb7ff1af24d801edc7d1658b1fe15d485f87a269725135e1",
+      88488
+    ],
+    "assets/img/guides/topic-cards/lost-in-nature-guide-stop-sit.webp": [
+      "ed445c953117192af9202f84edfd33ce194e243d7d1291bbad179e05a1faa0de",
+      105594
+    ],
+    "assets/img/guides/topic-cards/lost-in-nature-guide-whistle-signal.webp": [
+      "2bf95ae20009f2cdbfdd132191e1008bcf879816e84d8bdd92ce862f929848db",
+      44880
+    ],
+    "assets/img/guides/topic-cards/maintain-fire-in-rain-dry-wood-core.webp": [
+      "5ab7d3adedd609b5581970499982fbdf15dddd6a90bdb84eafb91573d51d5643",
+      90534
+    ],
+    "assets/img/guides/topic-cards/maintain-fire-in-rain-star-fire.webp": [
+      "46ea0aa76ca3e9d8417be212fe648b6b8a9174d62dd5192daaac7d8336d90f6e",
+      146414
+    ],
+    "assets/img/guides/topic-cards/maintain-fire-in-rain-stone-windbreak.webp": [
+      "03170d677183c28759b6fb497fa857dbd929ce271e16a9ab4eb7f7748f409d35",
+      92442
+    ],
+    "assets/img/guides/topic-cards/multi-tool-fixed-blade.webp": [
+      "f779bd36c7db59816bfa3ce11898e778fbee5582c408f55cef547855589612fa",
+      117030
+    ],
+    "assets/img/guides/topic-cards/multi-tool-pliers.webp": [
+      "39702eab016e11df9f5d270bd84facb4d1f6496731f3983209d7e339ceae34dc",
+      88034
+    ],
+    "assets/img/guides/topic-cards/multi-tool-pocket.webp": [
+      "7e292c630678779cc1065316680c21d0517075b10901c05e66f0b28460643291",
+      64276
+    ],
+    "assets/img/guides/topic-cards/navigation-by-stars-big-dipper.webp": [
+      "f5b113eee66fe80e3223347a9112c5d3767a9a6298c80c8a990b9566d13c1fc4",
+      24190
+    ],
+    "assets/img/guides/topic-cards/navigation-by-stars-cassiopeia.webp": [
+      "4cb1805b12be4429cb0d2ef1723fe5ff26cc8f1eaab691a6a7ef4ef4eb35be00",
+      33542
+    ],
+    "assets/img/guides/topic-cards/navigation-by-stars-polaris.webp": [
+      "4ac9d3c81681574acdc7366f187a74742b419e35e076a0d27a72f3235a9da50f",
+      44146
+    ],
+    "assets/img/guides/topic-cards/navigation-by-sun-noon-shadow.webp": [
+      "e337f826c4938322ac937755df461998fdc454abe384842944bb3f87ac80271b",
+      99456
+    ],
+    "assets/img/guides/topic-cards/navigation-by-sun-shadow-stick.webp": [
+      "c84842021fe1fe076d8a2ff0c1f374daa23d182897bbc09dd25b3bc3cd00092d",
+      129876
+    ],
+    "assets/img/guides/topic-cards/navigation-by-sun-watch-method.webp": [
+      "e1122fd55f6467e723d9a0ebbd5ef712a70d4822b7bb1b042d879ecfd6a39d2f",
+      27134
+    ],
+    "assets/img/guides/topic-cards/newspaper-insulation-bed-crumpled-paper.webp": [
+      "ceab98c206efc7dd8191fa2f905efb20b4304dde09c077e61ac60f799889cace",
+      100934
+    ],
+    "assets/img/guides/topic-cards/newspaper-insulation-bed-sack-pillow.webp": [
+      "0a7c8ab8c152d62dfa7db0d6fc766309d0bdb8cff8707eba46058dc114d04c2a",
+      81572
+    ],
+    "assets/img/guides/topic-cards/newspaper-insulation-bed-waterproof-base.webp": [
+      "de39df617c232f869972317b77afd03e7f2846999018b836154c23bd3c13f770",
+      126580
+    ],
+    "assets/img/guides/topic-cards/night-wildlife-defense-camp-lights.webp": [
+      "f5bf5a0de139bbacaada6ed8a4e6cbe1a6811f199575bf9aa3f19a58e0944872",
+      29404
+    ],
+    "assets/img/guides/topic-cards/night-wildlife-defense-food-hung.webp": [
+      "cf1e2356397e74e46298a83588fd6225dde5c8356c9a98314272581a3537ce61",
+      82518
+    ],
+    "assets/img/guides/topic-cards/night-wildlife-defense-headlamp.webp": [
+      "88e4182a6664cec8e6b641b182339661854934863640df3f9d6fad3f9ef8eea8",
+      18854
+    ],
+    "assets/img/guides/topic-cards/old-clothes-bandage-wick-cotton-strips.webp": [
+      "d727a41429da112799b21335244247c9c43a04a438f0699560d9f516995f0c07",
+      54084
+    ],
+    "assets/img/guides/topic-cards/old-clothes-bandage-wick-cotton-wick.webp": [
+      "3d95ad280bc9aff9579513aea3f34866514f3c8bdb5606653c3d2adf6b517021",
+      94038
+    ],
+    "assets/img/guides/topic-cards/old-clothes-bandage-wick-sock-glove.webp": [
+      "c1dcde2e4df49d01e74fd97a3a037a5e317b872da7a4834ccaa40c4a66623dca",
+      92102
+    ],
+    "assets/img/guides/topic-cards/outdoor-clothing-guide-base-layer.webp": [
+      "e781cf2a79b7653cef0306e789bb42e768d0a4007981c5fabcc1aa28252b261c",
+      44468
+    ],
+    "assets/img/guides/topic-cards/outdoor-clothing-guide-insulation-layer.webp": [
+      "f2b4661bf76fe948a2d4f33d8bf26e053dffe443b4c8fb19e7ac860a051818d1",
+      83512
+    ],
+    "assets/img/guides/topic-cards/outdoor-clothing-guide-rain-shell.webp": [
+      "2a2de387161ed6809c08b457d52a6c72e11cd2135b3ef87e5e958cdcac828355",
+      70500
+    ],
+    "assets/img/guides/topic-cards/outdoor-cooking-equipment-lidded-pot.webp": [
+      "d64da088b1855e28fcfe1fdad7f11b45652d2b403e942cc2f142a993dd5b7575",
+      48386
+    ],
+    "assets/img/guides/topic-cards/outdoor-cooking-equipment-stable-stove.webp": [
+      "7f2b86f3d7e0f9a9ccc4ab6c46944b1c820daed74afe53794d95bcba63aca05e",
+      101442
+    ],
+    "assets/img/guides/topic-cards/outdoor-cooking-equipment-washup-kit.webp": [
+      "3836e28e82a0df476384b252e1a71fa0202246ee8ec0bdaa13fd3393edb59f7d",
+      87578
+    ],
+    "assets/img/guides/topic-cards/outdoor-cooking-minimal-foil-meal.webp": [
+      "c18b4fab45822419d182c4f670f1d70eb9234bf66976f75c92321950e2d1e1a4",
+      95034
+    ],
+    "assets/img/guides/topic-cards/outdoor-cooking-minimal-one-pot.webp": [
+      "e195d79ec0130342cfcdcf4f51ce8b9dfdcae9741ff94b16ffc5f06290cbf17d",
+      29494
+    ],
+    "assets/img/guides/topic-cards/outdoor-cooking-minimal-pot-on-stones.webp": [
+      "94d212f18944d2773f115c5758fe998353d58556f0023e49b7469cb633351825",
+      66404
+    ],
+    "assets/img/guides/topic-cards/overdose-rescue-guide-backpack-support.webp": [
+      "616bd02f8648dff443d4e3d403ca27e92257cbcd0c50c6214aa76f149a3d76a6",
+      89172
+    ],
+    "assets/img/guides/topic-cards/overdose-rescue-guide-keep-awake.webp": [
+      "38515cdd8ab2118ec0876d7a43821a3edba79425d157e34840541fd263940260",
+      44092
+    ],
+    "assets/img/guides/topic-cards/overdose-rescue-guide-pill-packaging.webp": [
+      "2f2492ff95f72826c91de6410f5a7ebc1b588d3788e58472698ebee9bcd55bee",
+      45436
+    ],
+    "assets/img/guides/topic-cards/paper-map-reading-compass-on-map.webp": [
+      "25e51e4f324355dd2597dcdf9f415ee190669f172164ad11b1cb6ce450e20bb2",
+      72860
+    ],
+    "assets/img/guides/topic-cards/paper-map-reading-contours.webp": [
+      "4b1625e3c2a363273a35b3202e368cca581b99f0f0fe33409c321e25bd7cd9c3",
+      64160
+    ],
+    "assets/img/guides/topic-cards/paper-map-reading-orient.webp": [
+      "f46ff2475cae50cca220853fa20b19ba2f04b7126bec072a1a9c29d4d6b68334",
+      67756
+    ],
+    "assets/img/guides/topic-cards/personal-hygiene-outdoor-cathole.webp": [
+      "4ca64cfa9bab46f6aa7d57808d3983f5eebfa99fdf6b12d642ad99d9530a74b3",
+      138162
+    ],
+    "assets/img/guides/topic-cards/personal-hygiene-outdoor-hand-wash.webp": [
+      "ffaf35aed64b308905d2b837067b9a1ec2dabb73df4b0bc2f5d60dcabf774ab1",
+      50432
+    ],
+    "assets/img/guides/topic-cards/personal-hygiene-outdoor-tooth-brush.webp": [
+      "02e6abfff865c8d614fd9fd11b5733fc7a6d51322779c9494973206120edd338",
+      59788
+    ],
+    "assets/img/guides/topic-cards/plastic-bottle-shovel-funnel-bottom-container.webp": [
+      "2b55af04ed0a386754b42c2539562a7d5d54a5f471b5e262758e98f4f80452c9",
+      56702
+    ],
+    "assets/img/guides/topic-cards/plastic-bottle-shovel-funnel-light-scoop.webp": [
+      "95a539f95140495ee82142a175cf4ca089a2289db9865d9b320487a145a4aba3",
+      100248
+    ],
+    "assets/img/guides/topic-cards/plastic-bottle-shovel-funnel-water-funnel.webp": [
+      "5b9b0ad639578ff7a663e47a9a9a20d2ad184ba95d50c197a7f7be1d3e6690df",
+      44138
+    ],
+    "assets/img/guides/topic-cards/portable-water-filter-pump.webp": [
+      "61216c29e76bc9c66894a8a4793484c14a86ee5265d103b07c1e5f3d259618a9",
+      111812
+    ],
+    "assets/img/guides/topic-cards/portable-water-filter-squeeze.webp": [
+      "69f9ffc05526871eecc747c1340a697ead3509dc437b6b10df0e202beb7f2a1d",
+      108782
+    ],
+    "assets/img/guides/topic-cards/portable-water-filter-straw.webp": [
+      "14e9476ec2b55a3bb572c8f39b82e21aeb748c7fd6c10fa51bb99bef7e8474d2",
+      96334
+    ],
+    "assets/img/guides/topic-cards/portable-water-filter-uv.webp": [
+      "c73e0d547bf96642f94c5e48d8ce8c7bad1d778e1f2b151ec217c651693efc94",
+      86446
+    ],
+    "assets/img/guides/topic-cards/pull-tab-tools-diy-collect-fragments.webp": [
+      "1d4c9c650eabf5fdb0c4a373ca2adb50f883dc61fb2431a04b910fdea8a79b99",
+      43278
+    ],
+    "assets/img/guides/topic-cards/pull-tab-tools-diy-cord-zip-pull.webp": [
+      "f6982ef3d3967c2b9dc068b7a4dc9967d460ebb7b0999fc5c5ad6ef6afb7b878",
+      84592
+    ],
+    "assets/img/guides/topic-cards/pull-tab-tools-diy-intact-tabs.webp": [
+      "eeb54015731db791160b3c8692c7f82a79cf7e5adf4b8db10635c9d38833de65",
+      94434
+    ],
+    "assets/img/guides/topic-cards/rescue-kit-first-aid.webp": [
+      "016aac70741c6bcc978c07c99857a42573728e544e13d14112fa6664c8a3a4ed",
+      28920
+    ],
+    "assets/img/guides/topic-cards/rescue-kit-signaling.webp": [
+      "c3b6956f1d88948359f078821946938d4384413fcbedbf85e21e8724acc8733b",
+      29850
+    ],
+    "assets/img/guides/topic-cards/rescue-kit-warmth.webp": [
+      "d5d5d66470761d1fc6a4aa70ae057caa6072d396d315cd7766c04e8fc25218ff",
+      26788
+    ],
+    "assets/img/guides/topic-cards/rescue-signaling-guide-ground-signals.webp": [
+      "65e770dc4ea8528f0d4fa3da66556a3796d74a9798dba55da6480cd21445fb33",
+      108666
+    ],
+    "assets/img/guides/topic-cards/rescue-signaling-guide-mirror.webp": [
+      "1ede5c09580d6778f328b1fd1db7777aac97549f431370a86c4b57ac135a74ee",
+      35480
+    ],
+    "assets/img/guides/topic-cards/rescue-signaling-guide-whistle.webp": [
+      "d546becb77c07e557ba213bf617682c6d919eec1709de47cc4c65cf9eebc1bee",
+      38758
+    ],
+    "assets/img/guides/topic-cards/rope-alternatives-backpack-strap.webp": [
+      "ed47dd845ee8df76d6ffa215e7895c453d80f51e4efd43358e9e9e23d7eb51a2",
+      28694
+    ],
+    "assets/img/guides/topic-cards/rope-alternatives-fabric-lashing.webp": [
+      "0f928050de305e48f9efbfe1ebc6d7b9c60204dc26e0b6a33ba81fc9929aea79",
+      12666
+    ],
+    "assets/img/guides/topic-cards/rope-alternatives-shoelace.webp": [
+      "f29afd979017de7dfbc7aacf2578c90c31c5fd33f5dfde1aca836877310bec16",
+      20164
+    ],
+    "assets/img/guides/topic-cards/rope-carabiner-locked-carabiner.webp": [
+      "9bf3453ca5d14836a547c88667f054d9700113de989230102aec68749d01409e",
+      19906
+    ],
+    "assets/img/guides/topic-cards/rope-carabiner-utility-cord.webp": [
+      "eefe6aa72fa041d5de0690243f27b2299202132452dc3d1b097243311bde6f7e",
+      13782
+    ],
+    "assets/img/guides/topic-cards/rope-types.webp": [
+      "8e2fae5dbc7de8cd3b0c81f900b75a328834ec18805607e16a476960656482ca",
+      36118
+    ],
+    "assets/img/guides/topic-cards/safe-food-storage-outdoor-cooler-car.webp": [
+      "47d38bed2879e6c7584535e58f1780cd0461e3e14ceaeb8fdf54b0b64b7c7931",
+      53252
+    ],
+    "assets/img/guides/topic-cards/safe-food-storage-outdoor-hang-bag.webp": [
+      "5b0df9e5d7c2a8d1ee05fa10c289502a08c13f080ba922b0939cc6d92030fbdf",
+      171936
+    ],
+    "assets/img/guides/topic-cards/safe-food-storage-outdoor-sealed-box.webp": [
+      "74dc80ba7dbc9675df45e54bbb0f56bc213fb9ea1379ec71e22b3d951de33897",
+      72006
+    ],
+    "assets/img/guides/topic-cards/self-rescue-drowning-feet-first-in-river.webp": [
+      "50f2d5206264ffced7a9b25ced7c5ecda27ec6689ae201dad30878aa8da95def",
+      159580
+    ],
+    "assets/img/guides/topic-cards/self-rescue-drowning-float-star-position.webp": [
+      "def7e9d42682ef6ca03225c0434d46ba2e20153db67989734e67356d56550117",
+      65242
+    ],
+    "assets/img/guides/topic-cards/self-rescue-drowning-out-of-water-warm.webp": [
+      "f70fdaaf25719f63725c34c674bc7536a168a2d4a3b451f1f164d2a19b6f0e9a",
+      125288
+    ],
+    "assets/img/guides/topic-cards/sleeping-bag-guide-bag-shapes.webp": [
+      "94d51522615e0415a6da155d932dd746aa6ffb854728fe7391c3caf3b10a2a8b",
+      73300
+    ],
+    "assets/img/guides/topic-cards/sleeping-bag-guide-fit-check.webp": [
+      "c43126a6227da604d4abe4aab279ce07f7a1826d27bef0016e32c0df2aa297ce",
+      57228
+    ],
+    "assets/img/guides/topic-cards/sleeping-bag-guide-insulated-pad.webp": [
+      "b1b4f89705434166037fc427b11eea8d0186eb6aed653c91d2dbc883d89056a9",
+      101960
+    ],
+    "assets/img/guides/topic-cards/snake-encounter-guide-boots-gaiters.webp": [
+      "39c7c5d448ce4656db7e14acbcee3bdddbd30239d74b80c15eaa31ecda18fd68",
+      77826
+    ],
+    "assets/img/guides/topic-cards/snake-encounter-guide-distance.webp": [
+      "db5eb05e6326cec94853be368c53dd7ade15211c8d83fbf51c9f8e329c1c7b93",
+      115480
+    ],
+    "assets/img/guides/topic-cards/snake-encounter-guide-night-light.webp": [
+      "b6ad139eb3d604589b94ccec38659479f63a5887c9afd98de0a91a50a4c16cf3",
+      21830
+    ],
+    "assets/img/guides/topic-cards/snake-insect-bite-first-aid-mark-and-splint.webp": [
+      "05fdf49e95bf026f8017fa1dc8a427624d1b40bdf8289cf5c6974a77ab179c77",
+      90886
+    ],
+    "assets/img/guides/topic-cards/snake-insect-bite-first-aid-scorpion-cold.webp": [
+      "e98f25bb91b08e32601643f5cbc78048406aea450f474cd33c709b1d448b15aa",
+      75796
+    ],
+    "assets/img/guides/topic-cards/snake-insect-bite-first-aid-scrape-sting.webp": [
+      "b43c9a82be11bcce9ac3232625e2e9a985b2613d8c0e3a2e88706a40f300ba89",
+      75282
+    ],
+    "assets/img/guides/topic-cards/stray-dog-encounter-barrier.webp": [
+      "8937e4d790e0448a291245b2d1bb3a505237e9a71bcd30de19c3e7bd4ad18fa6",
+      73514
+    ],
+    "assets/img/guides/topic-cards/stray-dog-encounter-food-away.webp": [
+      "d5c6823cee600f83383e492afaec6250b730c8513c01dc7dbfeebcb6898b7862",
+      102328
+    ],
+    "assets/img/guides/topic-cards/stray-dog-encounter-stand-still.webp": [
+      "d0dd46752caa4bd4dad334797689c7d59e395ac5193f7c716acdfcec1e8b48b8",
+      114380
+    ],
+    "assets/img/guides/topic-cards/trash-bag-emergency-raincoat-cut-openings.webp": [
+      "1390e8e447f59693c5c0bd787683bb2c51d7b962018eebec6404958329e98cc1",
+      90976
+    ],
+    "assets/img/guides/topic-cards/trash-bag-emergency-raincoat-flat-bag.webp": [
+      "c51b3fb036d3f440ab2d2ed991e13126bdb1ba78a9bf8b8b5029af2470687986",
+      75766
+    ],
+    "assets/img/guides/topic-cards/trash-bag-emergency-raincoat-loose-poncho.webp": [
+      "52d7931254b9dcf2b2bef0d2a550b417b57aa1bed7e3c7dc6ae95f369729092a",
+      73530
+    ],
+    "assets/img/guides/topic-cards/unconscious-drowning-cpr-breaths-before-compressions.webp": [
+      "819ab5f58678562c46715ae9f7528fcb76eb13ea36596c7f24906886bc3516c7",
+      94540
+    ],
+    "assets/img/guides/topic-cards/unconscious-drowning-cpr-enter-with-plan.webp": [
+      "168cf3a605d7e68b26ef6edac8550ac137b6b0cab43ba940a9bd35a64a287ce9",
+      92758
+    ],
+    "assets/img/guides/topic-cards/unconscious-drowning-cpr-tow-face-up.webp": [
+      "08389c07f0a03f4ee2f267e02132fe1441978e681d86e39b65d8111bd6612723",
+      54488
+    ],
+    "assets/img/guides/topic-cards/water-safety-children-life-jacket.webp": [
+      "0acbb48fa1d8cc9c4f4dba023691811f2d1460feb99268402af88f70d9f50e75",
+      43884
+    ],
+    "assets/img/guides/topic-cards/water-safety-children-reach-assist.webp": [
+      "32e5a48c8d109abe8e21429279fc5567426761116757bd0c1443cbae60d005f2",
+      60206
+    ],
+    "assets/img/guides/topic-cards/water-safety-children-shallow-play.webp": [
+      "af91e47b7af5772231c420680c63e2e691d0e1c362de52ced258b6055676b640",
+      67414
+    ],
+    "assets/img/guides/topic-cards/wild-boar-encounter-distance.webp": [
+      "c0d8eeb60899d3cce52e4a5c8d7a6a7f6961ae3c69e6e53fc5bcd4e6d6ad2439",
+      65140
+    ],
+    "assets/img/guides/topic-cards/wild-boar-encounter-food-storage.webp": [
+      "5f666b5d54d65204b857337b0b57afb565ee9b4b0a7b4b9768becb471a1594ba",
+      27614
+    ],
+    "assets/img/guides/topic-cards/wild-boar-encounter-path-retreat.webp": [
+      "45f56c23e2df9ddbdbc4efb10e81f9aa830302216c560e9df7904f4337888c24",
+      83934
+    ],
+    "assets/img/guides/unconscious-drowning-cpr.webp": [
+      "e674f98c58e7b1e3f7de7aa3036d9f6b79e0c170470644830fd6503c1e728e59",
+      62080
+    ],
+    "assets/img/home-iran-landscape.jpg": [
+      "1530b17c3cec49a85431786c8ed31aebc1f690567eff6e7a01c7ae3ed7708f75",
+      245454
+    ],
+    "assets/img/icon-dark-192.webp": [
+      "6810aefd66bf5246aafe66730f159a29754083208d4534919569dadf2637eec0",
+      15082
+    ],
+    "assets/img/icon-dark-512.webp": [
+      "4d9e7b35aae6bad66fdb4af2d6720b410b241e12dd22f8a4cf34bab09dd26ceb",
+      53416
+    ],
+    "assets/img/icon-dark-96.webp": [
+      "2fb36f27b3f75e152d63e0db0c6cd1b3eb910b42add729bf9177da9b8b6c1cd1",
+      4552
+    ],
+    "assets/img/icon-light-192.webp": [
+      "d4287e8c6aedc73372494b790007d18a0a117fb63428b4a5b14911a2625aac6c",
+      4330
+    ],
+    "assets/img/icon-light-512.webp": [
+      "88d5af01277c4c92e5a090ebb63400b3f235cbb752df6832c935523783984862",
+      18974
+    ],
+    "assets/img/icon-light-96.webp": [
+      "dc4935c7d6e2b244b2cb2c3f869cf70d280f602fb385e3ff9cdf76d5c506fcef",
+      1816
+    ],
+    "assets/img/jolfa.svg": [
+      "6a994fde19335d7d8923d372695926d4abad7e2c8b26f9b07f907f794c9d770b",
+      2951
+    ],
+    "assets/img/logo-dark-1200.webp": [
+      "67deba816e36bd431f512ac3ed00d9283a6b4d1bff695b9c1518b53076b7d14f",
+      114222
+    ],
+    "assets/img/logo-dark-600.webp": [
+      "dc228d7675e105f5597874a6f5a4841ea36884524713a84217412fddb02cf933",
+      51486
+    ],
+    "assets/img/logo-light-480.webp": [
+      "1aa193ea013c802bf89e18cfb9b4bf94c72849f74a19dcc8f2330fe856934e40",
+      14368
+    ],
+    "assets/img/logo-light-960.webp": [
+      "e4a47dc3ae76347779f3636b45f44cc84bb69dbfaa8837a65f45d601f0edc9e8",
+      38704
+    ],
+    "assets/img/og-logo-light-360.png": [
+      "a10708b3225bc7840c41592142ba74f65dbdb7cd21acc6521ee6e87450eaadc6",
+      17425
+    ],
+    "assets/js/child.js": [
+      "002f4dae64c8a8393e67667bba6a7235bdc183ceb97ac23cab978a4b1285f8a8",
+      5220
+    ],
+    "assets/js/city-contrib.js": [
+      "6b2540099959e231379ae26cb178bb1882befbe0b12514f46174fbe31e113340",
+      10273
+    ],
+    "assets/js/county-photos-admin.js": [
+      "248b2d8cd3466ad8ca5fddb7cc7ce0da5963d83ba78a9f625f4bda1811429e3f",
+      8600
+    ],
+    "assets/js/dashboard.js": [
+      "732360a366744c3fd55bfbe365da68a8a4a0979055437169c0d3b7b7ac095788",
+      87363
+    ],
+    "assets/js/gallery.js": [
+      "358bbb30d93fc6f79519779dc11d4c283b2dd878313b359473a2150f1371b9c0",
+      18911
+    ],
+    "assets/js/iran-counties-map.js": [
+      "00b2624951be17fc36b67f0c0cc520bf3a1fdf1c5d024fed42ff4b70045f4df7",
+      367820
+    ],
+    "assets/js/iran-provinces-map.js": [
+      "710468aa986b1a9f85f55e584daaf02f3632fe1cb1840a167a1953ad51604a90",
+      63846
+    ],
+    "assets/js/main.js": [
+      "c854a235af0447503ef96b80bddd552d9d8fb050a1db27f5cb2fe1b8b1009771",
+      1479
+    ],
+    "assets/js/motion.js": [
+      "a1970bcd16597fed60481d51fef3f35f8ad952b57cdb3070dfed479376347052",
+      7116
+    ],
+    "assets/js/pulse.js": [
+      "6d8466d7dbbe90e0a8926f738e63e39a096c62f486e223fa8fc7a2b96fc94952",
+      1494
+    ],
+    "assets/js/rankings.js": [
+      "d0851df52fae41561001a40e36d238711452c0ad8ba09f315df16040b55b9515",
+      57755
+    ],
+    "assets/js/ready-articles.js": [
+      "e84ecc87127f223c7e58f0843c443bc7b018f17be6ce371d0832e6451bbd1def",
+      20407
+    ],
+    "assets/js/sa-2026.js": [
+      "5057d9accd809e14d27abeaa7dd4b0ca7fd332da69258b1ee6f8f4f2860f2d61",
+      22517
+    ],
+    "assets/js/sa-table-fit.js": [
+      "6a66ea626b572355ced5ab6454ac31200aefa2dcc457a0651f93669b625ac4ef",
+      7541
+    ],
+    "assets/js/share.js": [
+      "6290498f16cd4e00fb8166ff9068d691e99a0df566918155be419e3a3f32b5be",
+      3414
+    ],
+    "assets/js/tarin-ha.js": [
+      "3a2b3f77070c7a9ba726d65de9a2c0913ae34ae1ee7b904ff4077b1a690d2c7c",
+      9476
+    ],
+    "assets/js/ticker.js": [
+      "627db1434e815cf7f93c5d4b33bbca605c2d1521689fc8554841342ea0a2c574",
+      3232
+    ],
+    "assets/js/trip.js": [
+      "6bce51e846cdbf9c827dcf0befd18211e4fd61a182baccb42e10f298f8761576",
+      2866
+    ],
+    "assets/svg/counties/alborz.svg": [
+      "e8cedc30a178d9c6ce96baeff2f5362025e7522cd7beb25ce20254e43bb1de9b",
+      5752
+    ],
+    "assets/svg/counties/ardabil.svg": [
+      "80d3223aa725378dd151a4e7e13a15f16f46fc2a8a13b179baa88757e3b1cfb6",
+      13782
+    ],
+    "assets/svg/counties/bushehr.svg": [
+      "289cba972565da0b65559346f59018bac2b0fbd1487abdf236ce49ddf59aba03",
+      10003
+    ],
+    "assets/svg/counties/chaharmahal-bakhtiari.svg": [
+      "092dc4cb96950a62fa4113f41d05c97457a1b9e1e3ee521968caedc4d0eac912",
+      11099
+    ],
+    "assets/svg/counties/east-azerbaijan.svg": [
+      "20a53b18a689b1bd15ffd6b9c718335f5174ff6c2149f637eda4e81c85586679",
+      27882
+    ],
+    "assets/svg/counties/fars.svg": [
+      "33f0214364599898165f917a18d0e07d8524119b972b2c340ebb7112d4b52742",
+      43799
+    ],
+    "assets/svg/counties/gilan.svg": [
+      "e8c3ddeecd30ea78fd8228637036a5d6ef00f0d5a9c803286b2b7ef4eb871201",
+      16148
+    ],
+    "assets/svg/counties/golestan.svg": [
+      "ce57a11fd8a99ad99b815400582e2af9307a0280018c7c3127d5ebe647fbb758",
+      12688
+    ],
+    "assets/svg/counties/hamadan.svg": [
+      "431e916a6df4e7cc1ed2bd1ab01b64e93d575fa179329476771cf1f8d6f41b83",
+      11412
+    ],
+    "assets/svg/counties/hormozgan.svg": [
+      "80b4a5cb282bd7b5b8ed2850940922accc4471301617c143e64f38858e0be222",
+      17559
+    ],
+    "assets/svg/counties/ilam.svg": [
+      "3ae691905ddf4ac52823d3c553396632f4c06cd2b1344c0a4452b90b03febff8",
+      14398
+    ],
+    "assets/svg/counties/isfahan.svg": [
+      "9526627447636a4903456b05b2983610adb642da097e724bcf36ef60f8affdb2",
+      30768
+    ],
+    "assets/svg/counties/kerman.svg": [
+      "3d77487ffe49466e446455ee563c5cc2e52f554377f2053960c26a36aecc2b4d",
+      32826
+    ],
+    "assets/svg/counties/kermanshah.svg": [
+      "7b26e7ba35641c922be130a856e259cd91e04aac0d674016757a90cfa936f717",
+      18421
+    ],
+    "assets/svg/counties/khuzestan.svg": [
+      "db0a19611cc20737282aa0774f015cefc361880906641056efc305cae7205be2",
+      35270
+    ],
+    "assets/svg/counties/kohgiluyeh-boyer-ahmad.svg": [
+      "377f3a592a68859a50185ac3f2503748a5f78fb6716c21acc84fd6688c8d7a51",
+      11495
+    ],
+    "assets/svg/counties/kurdistan.svg": [
+      "800db28718190116b531ca4accaec0e30e1fa7d99bba85747859d95f88cc176f",
+      13623
+    ],
+    "assets/svg/counties/lorestan.svg": [
+      "f359fdecf101e2eebf1bd6eeff468af83e34b00627bfaba7cfbb76d04104ac40",
+      16135
+    ],
+    "assets/svg/counties/markazi.svg": [
+      "abd7a021ebc5b8900fbfbb9d4b30d7b3af2d8316e8a9fb10e5f5da0551f9d102",
+      16438
+    ],
+    "assets/svg/counties/mazandaran.svg": [
+      "c9e58f3b0bb30f03eec5abcd8827dee1f8f99ddb04d3f4d4587b33a810c1ad06",
+      19257
+    ],
+    "assets/svg/counties/north-khorasan.svg": [
+      "37622f8bfe6677151c5e7ecabe1c1224014796d6c40b45b581110fc7d210eeed",
+      12735
+    ],
+    "assets/svg/counties/qazvin.svg": [
+      "04847559923a9d102110732a3afd705b1aea0a0724c66127f6e239f108c42c4b",
+      8742
+    ],
+    "assets/svg/counties/qom.svg": [
+      "1efa38fbd82dad20f0f383406e57f3d8ead74b63abf5a070428ada8ef630ca2e",
+      3866
+    ],
+    "assets/svg/counties/razavi-khorasan.svg": [
+      "f6f22829c376cd5cc0809838485b4e5667824ee7acf48cb5b6d6b1dc91514b57",
+      52559
+    ],
+    "assets/svg/counties/semnan.svg": [
+      "154f3721fb372757ed380a4515567807005998e02617997c1c9fd9e16da91f74",
+      13647
+    ],
+    "assets/svg/counties/sistan-baluchestan.svg": [
+      "05db57c67b1a42af6bf94cf8e2f056f1a4fbe3db80063b9ac15c9dd643ed2532",
+      42187
+    ],
+    "assets/svg/counties/south-khorasan.svg": [
+      "befb332efdedbb5f3823611503a245baa5cf43d609e2d0900529089a0ed05af5",
+      27294
+    ],
+    "assets/svg/counties/tehran.svg": [
+      "28cac52228e6f3916f064780ab6f6ae80adc83e74013c5eea935e0e55edad7fd",
+      12833
+    ],
+    "assets/svg/counties/west-azerbaijan.svg": [
+      "dab47067665c2ba676e26f939051c4b215bc8705d65708e395be8eb0f581b52a",
+      25140
+    ],
+    "assets/svg/counties/yazd.svg": [
+      "48b5ffd56cc9cb83e799cd262381fbcdc766efbdc0568eac1ef654e76ee0fdc2",
+      13419
+    ],
+    "assets/svg/counties/zanjan.svg": [
+      "50a2c848da4b2cb48595372595b8ae228b3b52f948d7e9df9f80ff87a3c11d62",
+      10970
+    ],
+    "category.php": [
+      "5150ff8bdcd13c686beea3cb706cb4ffc6ecf3667f4ddc1df890176fe8732c31",
+      1188
+    ],
+    "comments.php": [
+      "6cef52b1a1db1bba49efe8d282bf3e41560e46508696b452a8e10d38d7c01f6b",
+      3263
+    ],
+    "data/attractions.php": [
+      "ed57ba1c9ed03038e148ce20a14c0d4fa25800e41d4a2e641f972308486549c0",
+      23808
+    ],
+    "data/borders.php": [
+      "6b45112675fd21caec7c632651bcbe694e7c95e3553718c2c7ed6035a18b5998",
+      2757
+    ],
+    "data/counties.php": [
+      "0716501b02a0a00f5c770a37a1f4f98784fe5fbbd24accccb30b10e0b2ce9e55",
+      55955
+    ],
+    "data/county-cards-manifest.php": [
+      "ecaa8c44ebffdbedf3c04a2a356d17e65d4c3ff80a90f707f76a3ab64f045020",
+      110503
+    ],
+    "data/county-experiences.php": [
+      "cae5300a81818d99950fa6aee54e4c3bbee15ee5666f7e1d367ebd43bd048a75",
+      555812
+    ],
+    "data/county-plates.php": [
+      "11e94f3595dd1edc67dc00e3e4196de41a191a166ddefca21d25e7d494532e46",
+      22733
+    ],
+    "data/province-profiles.json": [
+      "3f5f60cbbc715f40fa174760de55a044acb2fd023f81c61f39521ef24b542f5d",
+      38366
+    ],
+    "data/provinces.php": [
+      "7c35d2d9ce2951a6d9cd51746c439be9d824126bd6b94f3a7053ad3cba329683",
+      5658
+    ],
+    "data/rankings-irangeo.php": [
+      "f9823a64c1356056f88e414ba27313afb89394b6a6a0051175c65a1e12ad3ce8",
+      1456696
+    ],
+    "data/rankings-lfs.php": [
+      "a168a25a1a39b2c9195b6e47f5dbcb3210e457c2ca7831c8ffef8fbae49e77d2",
+      4777
+    ],
+    "data/rankings-map.php": [
+      "7be993d0b805f04879e87c6d92e335f98d2e785990e8491f4ef4eeb43c1d1dc9",
+      55060
+    ],
+    "data/rankings-quiz.php": [
+      "1545070f6fbe7dd069701fdb995f48c245486ecd454ebfb540b9b83b54c28257",
+      18285
+    ],
+    "data/rankings-tourism.php": [
+      "d8eda0db5d2dfde86920e200c8c756631aea2d1d174f3e31565da02586f21d50",
+      167339
+    ],
+    "data/rankings.php": [
+      "b76c6ea6a2bf6540253b4a96fd51a64aad8323f976dcfeadb247c64d780446bb",
+      238772
+    ],
+    "data/ready-articles.php": [
+      "44b042ed2be4a9632af3f7c6412bcfc6c1544f24770342c72034796b7cce8b2d",
+      910423
+    ],
+    "data/ready-guides.php": [
+      "2688d7054956eee3c0f4b938b61c17d667da4424a87918174a15d5ca57ba90ac",
+      1583175
+    ],
+    "data/redirects.php": [
+      "b1e13dba285167b19d98eef1930e8f99bbbc2a182853c1b14d36695a01592306",
+      13649
+    ],
+    "data/region-facts.php": [
+      "702f979ec673c5b0b11f207b5c3d809cf0bfb128bc219d3da125d9af2ba781b9",
+      60924
+    ],
+    "data/sports-counties.php": [
+      "6db5fe26869714b6aac213c7629a244975a345c29a7905a72862d90dba4736c0",
+      186559
+    ],
+    "data/sports.php": [
+      "5c47b070fb185b76e1df234be8c0d455e7cbc5a49038d362f6e76297b4353aa8",
+      191252
+    ],
+    "data/topics.php": [
+      "3cda92bfdf0fc1b06eb007cd071e909f054e35f1ec2d591490d72dc64925991b",
+      11517
+    ],
+    "footer-home.php": [
+      "8d61302d1714c8a9e05709572e40cd7ac80c946f1e9bce9cbd2ac277a6d29abc",
+      2383
+    ],
+    "footer.php": [
+      "c03880fd990243491181e0335f22d51eed7d2a9d3d140c72782c361148214b4c",
+      5679
+    ],
+    "front-page.php": [
+      "f161a379342855bd0bd73aa89b29049ab5e7a671e99e45229b63a11135c1967e",
+      24317
+    ],
+    "functions.php": [
+      "da63e8432e9857f4caa0da2f4c426d35027efa0eb2e5c20d73b4678ab2b2976b",
+      22873
+    ],
+    "header-home.php": [
+      "9f33861b1bb54df71db9e5a20f9fd14698f630c1fcbcf9d05e8876b1ee674039",
+      3696
+    ],
+    "header.php": [
+      "df350dcb60fa8e9b135cb64091d099e03e96870b9f3e6f5d867eeeb3f599d753",
+      12919
+    ],
+    "home.php": [
+      "c7c536daac631b366b2113717d5075526701b72fbc50cc77f4407bb99ffa43d7",
+      1353
+    ],
+    "inc/accessibility.php": [
+      "d3aa8234f0a6e151b3e86357b1c4f304a70a40c6273a1dac6b9de00e918509a0",
+      4624
+    ],
+    "inc/activation.php": [
+      "7c8e53fc5d68084626dbb94e68da91021699e6bde3601e0b8dab2e37d3a9a306",
+      30509
+    ],
+    "inc/admin.php": [
+      "c3355166125b30f9cac97b0d0b99ccef732083437eec2f181471a10ed90057f1",
+      11968
+    ],
+    "inc/agent-bridge.php": [
+      "84b0ed8ac8e66f8b599c7d0faa4f02606d50ef7912e4f073dc06bd1a375e0f19",
+      78117
+    ],
+    "inc/agent-ops.php": [
+      "0c52f4852ab413158c8455e2da5fd6e6dc33de9e89c1d20633925675543dcc7a",
+      102349
+    ],
+    "inc/analytics.php": [
+      "c33a6c076a8315be011918efb586cdaad9200ce81d86a7b7cf42835c14587562",
+      3140
+    ],
+    "inc/article-zip.php": [
+      "404a6a557a5bce7078c56e8a9ec739899127d6f56c6b6a92eedb9680b4a74366",
+      37912
+    ],
+    "inc/breadcrumbs.php": [
+      "4bc994c03ba954496e552113fae84cfe06d1ffe08046bea60f8d33d8f6bb376f",
+      6094
+    ],
+    "inc/citations.php": [
+      "27525237af4f24fd5124889e45270454694fb39e082f98d157e596f502d03880",
+      28257
+    ],
+    "inc/city-contrib.php": [
+      "2a03e2be7d5c8dc4a76afc3ca92a08518cbd0f2827a62d3c311bfdb2c6e24be1",
+      2971
+    ],
+    "inc/city-contrib/includes/class-cc-admin.php": [
+      "57a4374c12cd70b3e7928b9a4eff2498813f3ea98b8449062294216f1310c817",
+      9718
+    ],
+    "inc/city-contrib/includes/class-cc-auth.php": [
+      "857ad3e681a367d180c190c754678bdde22004bb89236d6b16564e0731d3c3f1",
+      840
+    ],
+    "inc/city-contrib/includes/class-cc-contrib.php": [
+      "dd21e7e6b130e1802f2f751c50fa46ed9c2a0b6afce6fbf44a6c4b639a43c240",
+      1101
+    ],
+    "inc/city-contrib/includes/class-cc-dashboard.php": [
+      "27751e00dc952b955fcccab136e72d366e3ca0f13f12dfae83151239d466413e",
+      12474
+    ],
+    "inc/city-contrib/includes/class-cc-db.php": [
+      "36caaf029532b07305c1a5fa2def1b0896257370d0c682863fc8e61ac01074cb",
+      3444
+    ],
+    "inc/city-contrib/includes/class-cc-gamification.php": [
+      "3daaf88ee7fefe0063ac579ec40314cb6950d04e5edb8cacdde05a43158e4f22",
+      2117
+    ],
+    "inc/city-contrib/includes/class-cc-media.php": [
+      "2be1e48d3e789da50837f60bf11291b1a086ab38c48d0e1687c83722e99f39e9",
+      2813
+    ],
+    "inc/city-contrib/includes/class-cc-moderation.php": [
+      "c3e054f08cffaef70b1fec479f3dbba5e11a7aac6d9d5e5c603c8bca179abf96",
+      3126
+    ],
+    "inc/city-contrib/includes/class-cc-otp.php": [
+      "9cdb895d337105aca02a8e2285e8c31099659f711bc23b09e44e777b403d95c5",
+      2962
+    ],
+    "inc/city-contrib/includes/class-cc-plugin.php": [
+      "4c25932f5664756b458aaf1accb4b3da28f4006fa9b56bb05d0cd0539df7cd0e",
+      2927
+    ],
+    "inc/city-contrib/includes/class-cc-profile.php": [
+      "7c0884ee4886d4bfc12c262d9c16ecad2681a367527cee1cc86ce0495d7581d5",
+      1236
+    ],
+    "inc/city-contrib/includes/class-cc-rating.php": [
+      "d107de3f0a436f6ea8fd47911fc86a21780f1d2112146ed09776a8cef27f6feb",
+      9230
+    ],
+    "inc/city-contrib/includes/class-cc-rest.php": [
+      "4a6deca8685310b89613c3f3c6976b8f5c6e4ac3f601a17d9a86a7368c37509d",
+      13942
+    ],
+    "inc/city-contrib/includes/class-cc-roles.php": [
+      "a0c79f1599e4786a4e7239fb350b632d789e37a1aeb7bf38ebce8eafb730794d",
+      2286
+    ],
+    "inc/city-contrib/includes/class-cc-share.php": [
+      "147584468cb9b2807d1b567ad6e542f8b53707131dbf910e1ebad17fbd0860d8",
+      261
+    ],
+    "inc/city-contrib/includes/class-cc-ui.php": [
+      "8ef96a36a3ccd5203c2f349e0e6e943807b441dd3d45671641e4ae9b7e41abf3",
+      12626
+    ],
+    "inc/comments-2026.php": [
+      "f751764bcac23697e817e46bf25793bd93bea9d293c5ac21ec299d11a2e41255",
+      6047
+    ],
+    "inc/contact-form.php": [
+      "c22680b6dde65da2ac177dbb4c8ce52a5710b55b4cf313d960d29d186173841b",
+      9418
+    ],
+    "inc/content-2026.php": [
+      "4e42fe75037dc8cc3b7f46bc8316debacc301610aa38092760a4c4cfdd3fea8c",
+      23141
+    ],
+    "inc/content-health.php": [
+      "f6ec49e45826dc23013a67a2312603193b447047b2f4661baad0e0bc3fe7538f",
+      26114
+    ],
+    "inc/content-repair.php": [
+      "1ec8cc576f82fd2ac4b861635ac2b73f9378d2f2d2251e9c7af785dc7f319476",
+      36631
+    ],
+    "inc/county-fallback-card.php": [
+      "92069423c313a8cb8770092dac5f889a0d3ec6d0fb5e755054ed395ee6b6b2c8",
+      10221
+    ],
+    "inc/county-import.php": [
+      "397f4cb25847cf1e341fb02d50e502226578cb408b46ac129bd66a3795d1216f",
+      40900
+    ],
+    "inc/county-map.php": [
+      "a328b6b09ccdbf2d96c29a219cb31dd2384c848188dd060ac555c8fab0c8fa04",
+      11358
+    ],
+    "inc/county-media.php": [
+      "58c97389b941d184ca1fb66a123094fcf169e23608faae7f2694a15563bda048",
+      74171
+    ],
+    "inc/county-photos-admin.php": [
+      "dd8a5dfe8889cd91de52c05821666091178d97bdd48cfb4f8b0a26603d2b04b1",
+      27222
+    ],
+    "inc/county-profile.php": [
+      "34ca02fdb44d0418a15ab69535d8df7956682dea7b205df3a5daaa03501950ef",
+      37828
+    ],
+    "inc/county-radar-card.php": [
+      "584f7e3afb87a90d32f51153fcb7bdcb3fd0a8c4ceddd0aabc89a93d60eda9fa",
+      18605
+    ],
+    "inc/county-sections-loader.php": [
+      "aa8e79a1a894e756c29c26af5765547472ccaac9f9ffec7d463683f8146286ad",
+      8798
+    ],
+    "inc/county-sections.php": [
+      "c69817f768ef507a5e2cfba7230c8820aaa395b1bf95ee4202319dc9f33a369b",
+      11760
+    ],
+    "inc/customizer.php": [
+      "476d5e035ec49f0c412b188c903a3561be8cd13b2c5a1f28da08dcecface5b6a",
+      14397
+    ],
+    "inc/dashboard.php": [
+      "f185b7134e05ece57911597315a27d98ec6085159805ff5ac291959652d780c0",
+      30928
+    ],
+    "inc/design-2026.php": [
+      "369f265bb6a912a7e3c7824b8304f65631f126049700c1cd81ec7af346513f11",
+      47981
+    ],
+    "inc/draft-zip-import.php": [
+      "2cf82969dc3809b3748dbfe649e0e69ff5b89b311e454b6e8b37be784a9dc68b",
+      10752
+    ],
+    "inc/education.php": [
+      "36fc661c2c046311a75db545ea0c0638e73c66d57ec7bf1d3cdb280270a19cb8",
+      11937
+    ],
+    "inc/entities-config.php": [
+      "f0e74f0de8e7e8729efe8772de07403ceb235ee406061cd2b5c1deaaa3742721",
+      24041
+    ],
+    "inc/entity-bars.php": [
+      "034c88c3ba91e38b1f73e3ec1214734bad097076134cae566ba30ef0ac1d9bd5",
+      25871
+    ],
+    "inc/experience-form.php": [
+      "0e1f18c201457fdf900001a4a03085cf6cdb099ab133029bd6b76b65c6843010",
+      13531
+    ],
+    "inc/featured-images.php": [
+      "85174e6c52fdc808162614eda868881de4288e43fffe6fd547c74de664d4776a",
+      27421
+    ],
+    "inc/gallery.php": [
+      "cdc166a30f5da2ad6c3f1e581b24e6f0d0df954b9219f07f9da284dbac058e23",
+      39401
+    ],
+    "inc/geo-counties.php": [
+      "a808a0bd59c0691d2c51d8d5b0f091c71ed6ad51dc147f86b1c254dc71cb2991",
+      34772
+    ],
+    "inc/geo-import.php": [
+      "4068bbb3d85977da26dc31bd605604473ac20379191fcc62b1083610a2f5425f",
+      16926
+    ],
+    "inc/github-updater.php": [
+      "88cd055d3d311920cef782fa3b65bbb342eb4ce94c56f6dff71abdabdaf638c1",
+      29294
+    ],
+    "inc/gp-bridge.php": [
+      "6f49d169bce1953e3a31f1f3ad39e40ddcc9c8c532e276cb0245cb430aa3165e",
+      8339
+    ],
+    "inc/gp-delta.php": [
+      "a579d210f56aa9376f876e26ea89973033d71738236b9b215f6d5c82f5edb461",
+      16491
+    ],
+    "inc/gp-tools.php": [
+      "835a497fc0d49e279b0d751b9a21cec7fe9866419ba172a43457edf4c3ab9293",
+      5602
+    ],
+    "inc/guide-cpt.php": [
+      "95d8eb5a30cee462546a1235f23db9486fbfe8fa7df849595a30b31fb8f56f46",
+      13453
+    ],
+    "inc/guide-hub.php": [
+      "0105a44efd4d28529866d4a45024b4cb44cc38e538729e33dd170380302076eb",
+      17230
+    ],
+    "inc/guide-migrate.php": [
+      "d97126e709a9d1174f88f8d047ee8321fc870576933e9194d7d2d446891cc189",
+      19225
+    ],
+    "inc/helpers.php": [
+      "7e1611e4a3316eca243ac86b3a1bd70faa3171343dd02996376474263cda35f9",
+      37128
+    ],
+    "inc/home-sections.php": [
+      "db45267aaf58283a3c43cfd8cef20966b033a374363d437fd7924756f5f7921b",
+      15261
+    ],
+    "inc/internal-links.php": [
+      "5ad0b4be1721dc62ae826cb5558a03555680b50685be4a44627dd6add67cc928",
+      59811
+    ],
+    "inc/jalali.php": [
+      "182e20c981f230df33abc2948f623b0763b1d0d48355004025bd2dba8e79d6d7",
+      6917
+    ],
+    "inc/media-restore.php": [
+      "75b953ebb64b0b07a6c506b8ed8c9ff4dde53a4c249309699bf80ca94d4bb2a6",
+      58216
+    ],
+    "inc/meta-fields.php": [
+      "e42010304b82288b5e1c992eed1904e3b1a911df1a67d49b784f4e79ddffd40d",
+      22832
+    ],
+    "inc/og-card.php": [
+      "532bf172c6301cd3d1e940739d9d48ae1da0307e0da544fc27db1159dc56f750",
+      21051
+    ],
+    "inc/performance.php": [
+      "646387ac4daa8707d416ce4289749e2bda79e8b64d778e1c03d33c89a6519a64",
+      4345
+    ],
+    "inc/post-types.php": [
+      "33680725c1d1ff84ca2fb9b0025c1bc5dfad39ce4f60df10edf6e652c1d3c12b",
+      7389
+    ],
+    "inc/province-profile.php": [
+      "176cef48ee31325ee770fc21ea8483a0a50b7845fe9d429b7c819a06d27b229b",
+      13725
+    ],
+    "inc/provinces.php": [
+      "ce3b82054a2e4e5a2fde994b8d86e0d6110cfbb17147a2c6545432e87fc696c6",
+      1476
+    ],
+    "inc/publish-gate.php": [
+      "41997f000ff5f856ef8dcc48fdf596ec49dbba80c0ca17d38e2b914a7d4d6002",
+      31954
+    ],
+    "inc/rankings-hub.php": [
+      "5e63a34f1725855487abf7e196432e7a179700537f193e5e5115bb6a62f76264",
+      42435
+    ],
+    "inc/rankings-lfs.php": [
+      "95b80adff262b57ecf9de0c6b9e6ce26ce35061e8cd5a408f9d42e4285d484c1",
+      32604
+    ],
+    "inc/rankings-tourism.php": [
+      "dcc80fe7482c6c4d8a8cce7fbaf640abb263e38448a753a6e6a2e44715a2e8f1",
+      46805
+    ],
+    "inc/rankings.php": [
+      "b3057626dff96e1c23850d96c80fd5d799d6a90afe71a1553c0e55e287391a41",
+      318435
+    ],
+    "inc/ready-articles.php": [
+      "d9485b5ed5762efe1b311d64a9748cda1bc0cf22e7f31e6f82dc2f37f1d557e3",
+      74826
+    ],
+    "inc/redirects.php": [
+      "1f02158ebfc29e11f94f7e9f1e31b79c95b4f086cca39d95d346e14fad85b9da",
+      15254
+    ],
+    "inc/region-map.php": [
+      "e58e95b06a039150ab9ad81acd105217f9859c19fdee596f194825a62460f91c",
+      10302
+    ],
+    "inc/relations.php": [
+      "3fb19a2adcf442f68b70cb76de731e65b4a4d2240bceed061b28a100314d5cea",
+      11529
+    ],
+    "inc/rewrite-heal.php": [
+      "f83aa50db39756c689470d91a17d6cf0ec2a63eb4a84aeda01d49f10df4d2664",
+      7630
+    ],
+    "inc/schema.php": [
+      "b526ba737095537091291eaaaa8cc405864cfe59ea6b839f26a0fdc9719b56b4",
+      24811
+    ],
+    "inc/security.php": [
+      "49dc2bd813249cc6ec07ac11fae6758e01b85a46faacbb8fa9d293bd08e824ed",
+      3872
+    ],
+    "inc/seo.php": [
+      "f27442df3a478d699909c4d63533d3dada9fa607b777ff0b0a59d69d0afb851e",
+      86423
+    ],
+    "inc/setup.php": [
+      "4440ce049c8c3abcae3843fe1a6b7c018df7db4e296c9cae8025306e81a32989",
+      22312
+    ],
+    "inc/share.php": [
+      "322c728600f5b87afb76a9480ed8f2e0e3242e06c11010331bc764c914eeaf6c",
+      10568
+    ],
+    "inc/site-cleanup.php": [
+      "d06deeda7b7a10a9cbb3565986747ab8bb7473495ab93651e189cfa4d8741cdb",
+      49370
+    ],
+    "inc/social-publish.php": [
+      "e2475fbfb9fb85d0e0d500f3cf6a4913d073625ad7c19bd78e8e64740f088da5",
+      56660
+    ],
+    "inc/sports-hub.php": [
+      "fc12fdbc75665c1ac6a772c60768ca2b2542bdeed0fefebc8a6776d44b79cb4c",
+      34063
+    ],
+    "inc/system-diagnostics.php": [
+      "563f70e350a297b4c5f8f5e0c85867ba94f5d1942319333399f5acade2d1f24b",
+      17053
+    ],
+    "inc/tarin-ha.php": [
+      "b7de264f58d5464d26264091223e921c65a0758b6d012b13f079748968017252",
+      89400
+    ],
+    "inc/taxonomies.php": [
+      "bf4c195ff507555f819e2989b779f88f7babe90a53880f27fd30d3467d6f19bd",
+      6373
+    ],
+    "inc/telegram-bot.php": [
+      "a21412ea122cc9443b429e2ced9069b6706f54472b9a65c9e5b79b68ef6158e0",
+      44028
+    ],
+    "inc/template-tags.php": [
+      "456ec45e5f7132aa6887039303b335b4a0417309493da3ab4fd0a5bc8d6dcad7",
+      80183
+    ],
+    "inc/ticker.php": [
+      "809e2255d2dbd65a9d375f393df91a21658c634167fdb63959bf668e578cee3b",
+      2571
+    ],
+    "inc/toc.php": [
+      "4dda69d858a277a211ee4f266557d83fe1f461191422fcdca9c2bf39278b2137",
+      19117
+    ],
+    "inc/topics.php": [
+      "e8553830faddfaf241c45c681c83b61c8baf46814223ac6ba46d1d2407efd75a",
+      13738
+    ],
+    "inc/trip-art.php": [
+      "fe8bfcf0b7d3fcd6e10e315cea6ba079f7cc14be4fe76ed442f3512282339dae",
+      3114
+    ],
+    "inc/trip-panel.php": [
+      "c9724f0e495444d5333a0fb5fb583f718a839e36640cd3b8f2da4de5197023c4",
+      3651
+    ],
+    "inc/visit-guide.php": [
+      "9f1097e13fc16b9de19d4ba16e612ffb8c1dca2c2ed3d1b988ed5ca6ac78dc73",
+      3040
+    ],
+    "inc/visit-ratings.php": [
+      "169916238303700d231550ce8fc7ce0f811bcead23defb04b1a40cc2582cc076",
+      6139
+    ],
+    "index.php": [
+      "e136699b4424d0c7025a097e1621484a7c93d9ca4b35275748f9c0f6e5af0bfe",
+      757
+    ],
+    "legacy/archive-attraction.php": [
+      "05c36ea6ccd7e4b8898a844561fcb66081b18a3e0402e2a91412017079995190",
+      363
+    ],
+    "legacy/archive-city.php": [
+      "dcabbf465f2b47321b587757b98363979842d1e702bf96d9caa4fcb2165d3954",
+      369
+    ],
+    "legacy/archive-province.php": [
+      "f288f4f7c408b27bae6016e13f3ea5475f3bc1954c5381cd0d7dd6b43bfffbb7",
+      377
+    ],
+    "legacy/category.php": [
+      "194aeb16405422a475f72e8cd087f42a7c7c5e97a61eb4a30508c23cf779c762",
+      434
+    ],
+    "legacy/footer.php": [
+      "04ac9b6d9643515a5a77b0f923c7b72cbf5c774375b8194d30cccc166d874730",
+      7963
+    ],
+    "legacy/front-page.php": [
+      "90b480f826690ae88fe63c21a24b0ef790a8a03b9757a91bcf8ba415e1e6b684",
+      171
+    ],
+    "legacy/header.php": [
+      "9db040ddd464ae71aedca72a9dff01b8e5926420f700425e6cc23adffe2b5242",
+      3582
+    ],
+    "legacy/page.php": [
+      "0b75229269103109e8f10fba49c1a4542ff7e0712528cdbe755550b214e23d50",
+      553
+    ],
+    "legacy/search.php": [
+      "92a3bbbb8eddd595ade880d6f8c5fbddaa8804ca5e8f608872346cd28a846b10",
+      1052
+    ],
+    "legacy/single-attraction.php": [
+      "a21dc4990b934b5382170ee63d388f8caca8cc6e3e027bafafab18eacd78c0d0",
+      401
+    ],
+    "legacy/single-city.php": [
+      "94ddd2dd141f43cddec369f7ffc9ddd3769973e3ce3671cca9f0b2725abcc14f",
+      389
+    ],
+    "legacy/single-province.php": [
+      "e49aa8244c8232914f7f9d0fde50001d6f12a8e5da07b88924f445c1f4f0f518",
+      397
+    ],
+    "page-sports.php": [
+      "2e2417c707f78cde25e867547eb89ddbff3ced77e47d7172ed94eeea7d335724",
+      6076
+    ],
+    "page.php": [
+      "d2a9dd87835cae159231359b4b818301894a92f0b36b48a3e433ef8ad549063f",
+      7985
+    ],
+    "readme.txt": [
+      "af16ec004020013c66b25df6ea9f750d690002e1d8e8b5cbdddad5c008b6f651",
+      71238
+    ],
+    "screenshot.png": [
+      "92fc22cb65343fc41ddeb9442e547c36da22bc2ab518d82de14f0c51b661472d",
+      58348
+    ],
+    "search.php": [
+      "888be37da658e220bac94f837ce8fc2e402c9a989372c2e36ed22c640160895d",
+      9458
+    ],
+    "searchform.php": [
+      "ea37b4b34b6ef0cd9d50a72f5d1afcbf12ebaa870e6bfd6a377584d2f7883c30",
+      714
+    ],
+    "sidebar.php": [
+      "0ff8c7143606d9afe80ab404b25fbee79e913af5b2b76871936f9d1a38c9ba12",
+      326
+    ],
+    "single-attraction.php": [
+      "2961ae3f7f0369410c461e31df73ce21beeb32757dcfbda7679612e05366c0c8",
+      20456
+    ],
+    "single-city.php": [
+      "eda5cfdc4782c7771fccdcaab6fffb55148a2e8523f2bb187dcc80af88b7f514",
+      41600
+    ],
+    "single-guide.php": [
+      "fe164559395402efdadae8dcfc510076f1db85a5415534405486f32f2a68af66",
+      789
+    ],
+    "single-local_food.php": [
+      "e420d8a844c79979a6a31a6d8da50d113769e370674f5717266dabc2ea209b86",
+      402
+    ],
+    "single-province.php": [
+      "e9fbefe77b02f5c7aebd4e3c80b4dd218d42e768a06b11517f27fb08cf129bb5",
+      19062
+    ],
+    "single-souvenir.php": [
+      "fcaed75970f796ff11eac83343d240680073a69a58dcdc6c776bca2044006857",
+      398
+    ],
+    "single-travel_route.php": [
+      "618b55bb6319d28a89908ae400dc7840832b17ed9887086b0da8d859d60b1205",
+      406
+    ],
+    "single.php": [
+      "b0bab69e3ee3ab5e27cbe83068169de9595984c616d38ba268ced490873b641c",
+      902
+    ],
+    "style.css": [
+      "b07975c44413afd828bc50dee9d1357c02d3f68e351ad61b429e5832d49f4a0f",
+      1983
+    ],
+    "taxonomy-province_tax.php": [
+      "a1d40d31defe0f30ac370bcf5967b4dcc1a9da79cb83dd1cc711412010915eb9",
+      1661
+    ],
+    "taxonomy.php": [
+      "5eda98f0ddec698f8d02a9613487c85f35d809d30a660c9149e17231d6776bc2",
+      379
+    ],
+    "template-dashboard.php": [
+      "0a0292d1e67c51d4c0b0b4b934e28acbbaf710e1aa6c4c17b4d2d4339ff02957",
+      13535
+    ],
+    "template-experience.php": [
+      "9ea857b66d275f44abea6faf27687e301c055600ab5a7c8485b7b2a026299717",
+      432
+    ],
+    "template-guide.php": [
+      "51aabffd6d0bf1f2b6a33d18877203e780007b9f1ba01e06e0d6c1101f66c4a6",
+      1485
+    ],
+    "template-home.php": [
+      "e8636c85fed4ba686728e0b168cf2e026f5184ad304237ce52930c472411c56b",
+      7999
+    ],
+    "template-parts/2026/experience-modal.php": [
+      "caeeb1cf9679586f823f89d466ee12c1972babd2816189e6e0b9a08447f9f03d",
+      3488
+    ],
+    "template-parts/2026/experience-page.php": [
+      "75b51986b8317e96a254a2813f9cfc3f893628cadc15b1bd5c2d3bdb1fd31602",
+      8909
+    ],
+    "template-parts/2026/guide-hub.php": [
+      "8898679a39b87f719098e8c841a4bd34fd8b941c62f7d57dcd036e37d7741e4b",
+      12676
+    ],
+    "template-parts/2026/topic-hub.php": [
+      "a7995f4fbd5795a79c523f12ba7e3a6581487784f9403aefdd16d070f2a1f48d",
+      8047
+    ],
+    "template-parts/archive-entities.php": [
+      "18424b7d59ea08a5581b9f4046b057f4b6a41e463bc19bfb474640abec924a81",
+      7899
+    ],
+    "template-parts/attraction/random.php": [
+      "84def855114247e3d24dd371a1cb31256f78ca93efed37feafd3b53f4a6f8daf",
+      5976
+    ],
+    "template-parts/card-entity.php": [
+      "c10addddaa7c7c8f8d5ee971bf431a83296fc8e88c277d56ef4e2ad44a9af0ab",
+      6564
+    ],
+    "template-parts/content-attraction.php": [
+      "a0c3315371335d40fb7978c1ef79c249f91fc97f33f3c3683d95ce8bf3536ea9",
+      219
+    ],
+    "template-parts/content-city.php": [
+      "a0c3315371335d40fb7978c1ef79c249f91fc97f33f3c3683d95ce8bf3536ea9",
+      219
+    ],
+    "template-parts/content-local_food.php": [
+      "a0c3315371335d40fb7978c1ef79c249f91fc97f33f3c3683d95ce8bf3536ea9",
+      219
+    ],
+    "template-parts/content-none.php": [
+      "17e27d783199f851673e569792c78d2654b353638bc1911dec993430baab8f96",
+      969
+    ],
+    "template-parts/content-page.php": [
+      "66e78ca2886efc2a271138452c84cefe9c0e36b18a028a3b23f139ba4380e28e",
+      939
+    ],
+    "template-parts/content-province.php": [
+      "a0c3315371335d40fb7978c1ef79c249f91fc97f33f3c3683d95ce8bf3536ea9",
+      219
+    ],
+    "template-parts/content-search.php": [
+      "b5eb0d8b6d51a0e67a80e0e02f31c66f6a3bf2176a97ea2af2abb2795b516b74",
+      168
+    ],
+    "template-parts/content-single-post.php": [
+      "5d848fe88f7e4f492cbc9659c579fa2f2e140e9dcd8b0ff23646bfee0686fecc",
+      5356
+    ],
+    "template-parts/content-souvenir.php": [
+      "a0c3315371335d40fb7978c1ef79c249f91fc97f33f3c3683d95ce8bf3536ea9",
+      219
+    ],
+    "template-parts/content-travel_route.php": [
+      "a0c3315371335d40fb7978c1ef79c249f91fc97f33f3c3683d95ce8bf3536ea9",
+      219
+    ],
+    "template-parts/content.php": [
+      "a0c3315371335d40fb7978c1ef79c249f91fc97f33f3c3683d95ce8bf3536ea9",
+      219
+    ],
+    "template-parts/county/section-body.php": [
+      "601e2f4db944a6683f8bff537f4f5392126c6b8c8412389f11f89317a2f37eab",
+      1402
+    ],
+    "template-parts/county/section-contrib.php": [
+      "b4892ed7f60ca54665d75676d181ce08e38e707411e81444a909c46d89184be4",
+      706
+    ],
+    "template-parts/county/section-cover.php": [
+      "55d65053b71845efecf3be1b06bbc840e77e1e26ca4ad001098f9dea3449d17b",
+      1056
+    ],
+    "template-parts/county/section-faq.php": [
+      "b93b35b9c5d340d08c81c6fcdbf535f572249d934e504c843bc300be077c3235",
+      1474
+    ],
+    "template-parts/county/section-field-notes.php": [
+      "c66f1d2bfd6ecb361f9f0017881fc944d33b94535a787130300108e8ec8e654b",
+      9268
+    ],
+    "template-parts/county/section-identity.php": [
+      "a52eaa3e14a723f7c79f3a3556dd4b5b495c48fcef326329cd7a1711ab00e686",
+      26208
+    ],
+    "template-parts/county/section-nav.php": [
+      "36b6c569d10322415cafbd8837e7b3759afbbf68d4cf0d82a7e3872c5e61dd20",
+      814
+    ],
+    "template-parts/county/section-notes.php": [
+      "428e78c796f763b2b8c2b85f9a544cb96e2f253a703af783f5f017c7e9449c59",
+      1777
+    ],
+    "template-parts/county/section-photos.php": [
+      "4aedb9aeaa33f67fe190abfcaed322a437b5b0a24fc151cc0485cb831ffcc259",
+      881
+    ],
+    "template-parts/county/section-rating.php": [
+      "258177e39c9362b466eaa6488959921dfda6750d3774c6f4f59cba137024f4bb",
+      754
+    ],
+    "template-parts/county/section-related.php": [
+      "b13478e1f88f096457aed0acc055fa6e78bdd626fd020c027dc0483e7a3d7f2c",
+      762
+    ],
+    "template-parts/county/section-sources.php": [
+      "13e1b551979effd186842aa95f763c3414ee2c2f26ab5266b23240bcb90784a4",
+      1255
+    ],
+    "template-parts/county/section-summary.php": [
+      "c814a48006c1d3f6fafb4fd5b6d6207ceadaa9c5b0472282217ce7637b0b8e2f",
+      736
+    ],
+    "template-parts/county/section-toc.php": [
+      "96bb9c6ad292807743861ec173d504500ca67103b7b4f22a844a2a33556f0f1d",
+      871
+    ],
+    "template-parts/entity/county-profile.php": [
+      "5603b5954aceee5ea5cef471f7ada91809a0daf5b699f5a1dd3e0d95a4affdd9",
+      1436
+    ],
+    "template-parts/entity/facts.php": [
+      "dbc3ad84d7669dbb1685d7089fa7db8fb49aeb8a3a4a8a39abea4f6306819fe8",
+      1460
+    ],
+    "template-parts/entity/faq.php": [
+      "63344c1094ed80bc4b3a7a4b82b3170afcfeb5020fa07e9290496ed54c326e70",
+      1044
+    ],
+    "template-parts/entity/gallery.php": [
+      "e58696b69a5f0ae1e26f69dd2da62da248733b72b0ebad38dc9584c40ff77f3b",
+      244
+    ],
+    "template-parts/entity/hero.php": [
+      "59a49b78ef25fbb32f60cb84226246e8182273d5c8ab434c196cadfc9f76563e",
+      2060
+    ],
+    "template-parts/entity/identity-attraction.php": [
+      "58f25c56147597280309cd221be5443b00437bbb7581f1e1df0898889cf97216",
+      11671
+    ],
+    "template-parts/entity/province-identity.php": [
+      "478f4490af603438687b0a8c37abd3ffb73b1eb4e707915d31b36bdb3d93d74c",
+      12914
+    ],
+    "template-parts/entity/province-profile/county-links.php": [
+      "b4b7f024628d8dd977b066f7cd3d35a9dd268445f91f615413332dba7a2fc862",
+      2572
+    ],
+    "template-parts/entity/province-profile/geography.php": [
+      "4ff0b86280730c39d15aaddfef87a05a85d1e6fe6029a6f076077246da6e070a",
+      4289
+    ],
+    "template-parts/entity/province-profile/sources.php": [
+      "cc3e3a0edc18aca845f15f8710fc500f5ada4f2df9689eb37eda6b87859ca6bb",
+      942
+    ],
+    "template-parts/entity/province-profile/stats.php": [
+      "bc6e804d3b7bee336a824ec7cb829b6303eddfc0e03781e6e4c0eb94662619a7",
+      2285
+    ],
+    "template-parts/entity/related-attraction.php": [
+      "a3a1f387b6478749993186f4feebc6f92df991a3f518ce60ea5a6ee7d56e6f9b",
+      405
+    ],
+    "template-parts/entity/related-city.php": [
+      "107c6613a162806a0692e4d0d0754e1ea99b4d747aead3d96e8cd5bb6851ef72",
+      1082
+    ],
+    "template-parts/entity/related-local_food.php": [
+      "6ab6de38a76a78b5864cea0090255defd8d12a045939107cc42b3800a7e64c18",
+      731
+    ],
+    "template-parts/entity/related-province.php": [
+      "89367b6f75266b55c2853293a40eb875f1faae887558a3a958d538827181f9fa",
+      702
+    ],
+    "template-parts/entity/related-souvenir.php": [
+      "3138a97e7d5c6199defa742c3326a2a06f38a792ff3103039f1a4bd6fc0013a0",
+      723
+    ],
+    "template-parts/entity/related-travel_route.php": [
+      "d0902b9d7b4667e8b13bebec86af9a829f0c98d3dc4c04c20333be1dfbe02707",
+      898
+    ],
+    "template-parts/entity/related.php": [
+      "d5a4c20e6ec41b41d1219ad82b5acb5450c7ba420718190bf60ae7491f63f4de",
+      161
+    ],
+    "template-parts/entity/single.php": [
+      "235cc7880dc1532869eee0d0c9dc66ac8771f88c3542fc6dd1a09ccb5e3286ab",
+      4846
+    ],
+    "template-parts/ticker/provinces.php": [
+      "c84f169fa83bf249b1a0ab40396fd87ef29740a5385e7a74df7d8d8ca0a87d90",
+      3352
+    ],
+    "template-rankings.php": [
+      "9fb2cf00281866b1374333d74b84efae862dbd1c64c307dcf8c37b7c37d8ee40",
+      10862
+    ],
+    "template-tarin-ha.php": [
+      "49451cb16432a4b172c20cc7ec3bfd1a03d066df7082865b540c6c63c8cb4016",
+      17849
+    ],
+    "visit-guide.php": [
+      "f24c68bc1de1978b55737f7f014c057844400849324af6d3551888ad63fc8a45",
+      4548
+    ]
+  },
+  "sha256": "218f7759812237698e38f5d252422b3aaf8056883f27348efa17d33b493333d5",
+  "theme": "sa-gp-child/",
+  "version": "2.55.36"
+}
