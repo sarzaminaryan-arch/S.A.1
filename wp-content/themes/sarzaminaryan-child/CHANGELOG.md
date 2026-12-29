@@ -1,8 +1,24 @@
-## 2.55.22 — زیردستهٔ برنامه‌ریزی‌شدهٔ «۱۰۰ رنکینگ» برای مقالات RNK (۲۹ دسامبر ۲۰۲۶)
+## 2.55.25 — زیردستهٔ برنامه‌ریزی‌شدهٔ «۱۰۰ رنکینگ» برای مقالات RNK (۲۹ دسامبر ۲۰۲۶)
 
-- **درخواست مالک:** زیردستهٔ «۱۰۰ رنکینگ» (`100-rankings`) به‌عنوان فرزند مستقیم «رتبه‌بندی استان‌ها و شهرها» (`rankings-iran`) افزوده شد؛ یعنی در کنار زیردسته‌های موضوعی رتبه‌بندی قرار می‌گیرد، نه دسته‌ای هم‌سطح و جدا از آن‌ها.
-- **نگاشت کامل:** هر ۱۰۰ اسلاگ `RNK-001..100` از `content-catalog/ranking-articles/topics-100.json` در `100-rankings` برنامه‌ریزی شده است (`data-model/schema/build_topics.py` → `data/topics.php`، مدل داده ۱٫۶).
+- **درخواست مالک:** زیردستهٔ «۱۰۰ رنکینگ» (`100-rankings`) به‌عنوان فرزند مستقیم «رتبه‌بندی استان‌ها و شهرها» (`rankings-iran`) افزوده شد؛ یعنی در کنار زیردسته‌های موضوعی رتبه‌بندی قرار می‌گیرد، نه دسته‌ای هم‌سطح و جدا از آن‌ها. شمارهٔ نسخه در تحویل زنده `2.55.25` است، چون سایت زنده روی خط موازی تا `2.55.24` بود و این تغییر روی همان خط نشست.
+- **نگاشت کامل:** هر ۱۰۰ اسلاگ `RNK-001..100` از `content-catalog/ranking-articles/topics-100.json` در `100-rankings` برنامه‌ریزی شده است (`data-model/schema/build_topics.py` → `data/topics.php`، مدل داده ۱٫۶؛ `SA_MODEL_VERSION` از `1.5` به `1.6`).
 - **بدون دستهٔ خالی زنده:** قاعدهٔ `2.51.1` حفظ می‌شود؛ این زیردسته فقط هنگام انتشار اولین مقالهٔ RNK، همراه والدش ساخته می‌شود و دستهٔ خالی پیشاپیش ایجاد یا در ارتقای قالب باقی نمی‌ماند.
+
+## 2.55.24 — 2026-12-26
+- اعمال استایل واکنش‌گرا در فرانت‌اند و ویرایشگر گوتنبرگ برای تصاویر (`width: 100%; height: auto`) و پنهان‌کردن `sa-serp-figure` / `sa-serp-thumb` تکراری.
+- قفل `table-layout: fixed` و فونت خودکار برای `.sa-rank-table` در موبایل بدون اسکرول افقی با سرستون زرد کهربایی.
+- تبدیل خودکار پرسش‌های متداول (`div.sa-faq-item`) به آکاردئون (`details/summary`).
+- جداکردن خودکار فهرست `منابع` در باکس کوچک و ظریف `.sa-sources--compact`.
+
+## 2.55.23 — 2026-12-26
+- حفظ ساختار چندستونه جدول‌های رتبه‌بندی (`sa-rank-table`) در `sa_2026_tables_to_text()` و جلوگیری از تبدیل آن‌ها به فهرست دوستونه با خط تیره.
+- افزودن استایل واکنش‌گرا و بدون اسکرول افقی برای `.sa-rank-table` در موبایل با تنظیم خودکار اندازهٔ فونت، سرستون زرد کهربایی (`#f59e0b`) و پشتیبانی حالت تیره.
+- پنهان‌کردن تامبنیل تکراری `figure.sa-serp-thumb` داخل متن مقاله.
+
+## 2.55.22
+- Added `sa-ranking-article/1` creation + `cover.webp` / `serp_thumb.webp` sideload + automatic category + 12-filter gate validation to `inc/article-zip.php` (defaults to safe `draft`, optional explicit publish checkbox, rejects deprecated `FAQPage`/`HowTo`).
+- Added ranking-article `BreadcrumbList` trail fallback in `inc/breadcrumbs.php` (`خانه › رتبه‌بندی استان‌ها و شهرها › خوشه › مقاله`) and ensured `BreadcrumbList` emits on `RNK-*` posts even alongside SEO plugins.
+- Upgraded `sa_schema_article()` in `inc/schema.php` to emit full `headline` (up to 110 chars), `@type: "Article"` with `Organization` author, and `about: Dataset` on ranking articles (zero `FAQPage`).
 
 ## 2.55.21
 - رفع کامل به‌هم‌ریختگی چیدمان بخش کارت راداری شهرستان (`#rank-card-section`) در حالت دسکتاپ/«Desktop site» و موبایل: جایگزینی کلاس‌های `md:grid-cols-12` / `md:col-span-5` / `md:col-span-7` (که در CSS کامپایل‌شده نبودند و باعث فشرده‌شدن ستون متن در دسکتاپ می‌شدند) با CSS اختصاصی و مستقل `#rank-card-section .sa-rc-*` (`minmax(260px, 360px) minmax(0, 1fr)` در دسکتاپ و چیدمان متقارن دکمه‌های ۲×۲ / تمام‌عرض در موبایل).

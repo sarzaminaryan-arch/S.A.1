@@ -374,10 +374,12 @@ function sa_schema_entity( $post ) {
  * @return array
  */
 function sa_schema_article( $post ) {
-	$node = array(
+	$raw_title = wp_strip_all_tags( get_the_title( $post ) );
+	$headline  = mb_strlen( $raw_title, 'UTF-8' ) > 110 ? mb_substr( $raw_title, 0, 107, 'UTF-8' ) . '…' : $raw_title;
+	$node      = array(
 		'@type'            => 'BlogPosting',
 		'@id'              => get_permalink( $post ) . '#article',
-		'headline'         => wp_trim_words( get_the_title( $post ), 18, '' ),
+		'headline'         => $headline,
 		'url'              => get_permalink( $post ),
 		'datePublished'    => get_the_date( 'c', $post ),
 		'dateModified'     => get_the_modified_date( 'c', $post ),
@@ -400,6 +402,20 @@ function sa_schema_article( $post ) {
 			'name'  => $byline,
 			'url'   => home_url( '/' ),
 		);
+	}
+	$ranking_id     = trim( (string) get_post_meta( $post->ID, 'sa_ranking_id', true ) );
+	$ranking_source = trim( (string) get_post_meta( $post->ID, 'sa_ranking_source', true ) );
+	if ( '' !== $ranking_id ) {
+		$node['@type'] = 'Article';
+		if ( '' !== $ranking_source ) {
+			$node['about'] = array(
+				'@type'       => 'Dataset',
+				'name'        => $raw_title,
+				'description' => 'داده‌های رتبه‌بندی بر پایهٔ ' . $ranking_source,
+				'inLanguage'  => 'fa-IR',
+				'creator'     => array( '@id' => home_url( '/#organization' ) ),
+			);
+		}
 	}
 	$img = sa_schema_image( $post->ID );
 	if ( $img ) {
@@ -521,8 +537,8 @@ function sa_schema_output() {
 			$graph[] = $bc;
 		}
 	} else {
-		// Phase 7 §4: BreadcrumbList must exist for county even when SEO plugin owns site nodes
-		if ( is_singular( 'city' ) || is_singular( 'province' ) ) {
+		// Phase 7 §4: BreadcrumbList must exist for county/province and ranking articles even when SEO plugin owns site nodes
+		if ( is_singular( 'city' ) || is_singular( 'province' ) || ( is_singular( 'post' ) && '' !== trim( (string) get_post_meta( get_queried_object_id(), 'sa_ranking_id', true ) ) ) ) {
 			$bc = sa_schema_breadcrumbs();
 			if ( $bc ) {
 				$graph[] = $bc;
