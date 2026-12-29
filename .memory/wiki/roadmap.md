@@ -3,6 +3,8 @@
 - **`DEBT-06` (جاذبه‌ها):** `SUPERSEDED (PIVOT 2026-12-27)` / `PARKED`.
 - **`DEBT-22` (P0 — SOLE PRIMARY):** تکمیل متن و تصویر شاخص ۱۰۰ مقالهٔ رقابتی استان‌ها و شهرستان‌ها (`RNK-001`–`RNK-100`) به ترتیبی که مالک تعیین می‌کند.
   - `90 READY_IN_DB` / `1 PARTIAL_DATA` (`RNK-030`) / `9 EXTERNAL_DATA_NEEDED`.
+  - **پیشرفت متن (۲۰۲۶-۱۲-۲۹):** بچ‌های ۱–۴ تحویل شده‌اند (`RNK-001..040`، ۴۰/۱۰۰)؛ بچ چهارم در پوشهٔ `RNK-100-Publish-Ready` درایو (`RNK-Batch04a/b` + CSV `v4`). بعدی: `RNK-041..050`.
+  - **دستهٔ RNK (۲۰۲۶-۱۲-۲۹):** زیردستهٔ «۱۰۰ رنکینگ» (`100-rankings`) فرزند مستقیم `rankings-iran` در مدل داده ۱٫۶ / قالب ۲٫۵۵٫۲۲ ثبت شد و هر ۱۰۰ مقالهٔ RNK در آن برنامه‌ریزی شده‌اند؛ دستهٔ زنده هنگام انتشار اولین مقالهٔ RNK ساخته می‌شود (قاعدهٔ ۲٫۵۱٫۱، بدون دستهٔ خالی).
   - فاز ۱: `47` · فاز ۲: `33` · فاز ۳: `10` · فاز ۴: `10` | `49` استان · `42` شهرستان · `9` ترکیبی.
   - مخزن: `content-catalog/ranking-articles/` | شیت مستقل ۱۰۰ ردیفی: `1KtqpGevo4Uiki8txRg7g3qrgwmB5OOcex-5VFsIWC7Y` | دفترکل اصلی: `1QB3A-D_b7iStQreyAO04Pptl-8n3TcRHMC33YZc3Ofs` (`DEBT-22` + تب `۱۰۰_مقاله_رقابتی`) | Supabase: `public.ranking_article_topics` + `seed_supabase.sql`.
 

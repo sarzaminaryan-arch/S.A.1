@@ -3,6 +3,14 @@
 All notable changes to the data model are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: `MAJOR.MINOR` (MAJOR = breaking change to an active entity/URL, MINOR = additive).
 
+## [1.6] — 2026-12-29
+
+### Added
+- **Level 2 — `100-rankings` subcategory.** A planned child of `rankings-iran` named «۱۰۰ رنکینگ» for the 100 competitive ranking articles (`DEBT-22`, `RNK-001..100`). `schema/build_topics.py` now also reads `content-catalog/ranking-articles/topics-100.json` and plans every RNK slug in this subcategory. The empty-policy of 1.5 is unchanged: the term is still created only when its first article is published.
+
+### Notes
+- Additive only (MINOR). 2 parents and 9 children remain planned; no existing slug, name or URL changed.
+
 ## [1.5] — 2026-12-22
 
 ### Changed

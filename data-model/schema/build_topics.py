@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Generate the theme's data/topics.php: the category plan and the articles of each category.
 
-Categories come from `editorial_categories` in data-model.yaml, article slugs from topics.csv.
+Categories come from `editorial_categories` in data-model.yaml. Article slugs come from
+content-catalog/new-goals/topics.csv, plus RNK-001..100 from
+content-catalog/ranking-articles/topics-100.json (all planned in `100-rankings`).
 
 Usage:  python3 data-model/schema/build_topics.py [--check]
 """
 import csv
+import json
 import pathlib
 import sys
 
@@ -17,6 +20,8 @@ SRC = HERE / "data-model.yaml"
 OUT = ROOT / "wp-content" / "themes" / "sarzaminaryan-child" / "data" / "topics.php"
 SPECS = ROOT / "irangeo" / "specs"
 TOPICS = ROOT / "content-catalog" / "new-goals" / "topics.csv"
+RNK_TOPICS = ROOT / "content-catalog" / "ranking-articles" / "topics-100.json"
+RNK_CATEGORY = "100-rankings"
 # Empty terms with these slugs are redirected to /travel-guide/ by inc/guide-hub.php.
 FORBIDDEN = {"culture", "tourism-news", "travel-tips", "travel-guide", "uncategorized"}
 
@@ -47,6 +52,18 @@ def articles() -> dict:
         for row in csv.DictReader(handle):
             if row["slug"]:
                 plan.setdefault(row["category"], []).append(row["slug"])
+
+    # DEBT-22: every RNK article (RNK-001..100) is planned in the single collection
+    # subcategory `100-rankings` under `rankings-iran`. A slug may be planned only once,
+    # so an RNK slug already present in topics.csv would be a plan collision, not a merge.
+    planned = {slug for slugs in plan.values() for slug in slugs}
+    with open(RNK_TOPICS, encoding="utf-8") as handle:
+        rnk_topics = json.load(handle)["topics"]
+    for row in rnk_topics:
+        slug = row["slug"]
+        assert slug not in planned, f"{row.get('id')}: slug already planned in another category: {slug}"
+        plan.setdefault(RNK_CATEGORY, []).append(slug)
+        planned.add(slug)
     return plan
 
 
@@ -59,8 +76,9 @@ def render(model: dict, plan: dict) -> str:
         "<?php",
         "/**",
         " * GENERATED FILE — do not edit by hand.",
-        f" * Source: data-model/schema/data-model.yaml (model v{model['model']['version']}) and\n"
-        " *         content-catalog/new-goals/topics.csv via build_topics.py",
+        f" * Source: data-model/schema/data-model.yaml (model v{model['model']['version']}),\n"
+        " *         content-catalog/new-goals/topics.csv and\n"
+        " *         content-catalog/ranking-articles/topics-100.json via build_topics.py",
         " * Plan of the article categories, keyed by slug; parents come before their children.",
         " * Being listed here creates nothing: see inc/topics.php.",
         " *",
@@ -99,7 +117,7 @@ def main() -> int:
     check(model["editorial_categories"]["terms"])
     plan = articles()
     unknown = set(plan) - {term["slug"] for term in model["editorial_categories"]["terms"] if term.get("parent")}
-    assert not unknown, f"topics.csv: not a planned subcategory: {sorted(unknown)}"
+    assert not unknown, f"article plan: not a planned subcategory: {sorted(unknown)}"
     text = render(model, plan)
     if "--check" in sys.argv[1:]:
         if not OUT.is_file() or OUT.read_text(encoding="utf-8") != text:

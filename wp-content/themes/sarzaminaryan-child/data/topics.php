@@ -1,8 +1,9 @@
 <?php
 /**
  * GENERATED FILE — do not edit by hand.
- * Source: data-model/schema/data-model.yaml (model v1.5) and
- *         content-catalog/new-goals/topics.csv via build_topics.py
+ * Source: data-model/schema/data-model.yaml (model v1.6),
+ *         content-catalog/new-goals/topics.csv and
+ *         content-catalog/ranking-articles/topics-100.json via build_topics.py
  * Plan of the article categories, keyed by slug; parents come before their children.
  * Being listed here creates nothing: see inc/topics.php.
  *
@@ -76,6 +77,15 @@ return array(
 		'description' => 'مقایسهٔ رودرروی دو استان در شاخص‌های رسمی و کارنامهٔ هر استان.',
 		'indicators'  => array( 'sis', 'population', 'lfs_unemployment', 'literacy_rate' ),
 		'articles'    => array( 'iran-idi-31-provinces', 'best-provinces-to-live', 'isfahan-vs-fars', 'razavi-khorasan-vs-east-azerbaijan' ),
+	),
+	'100-rankings' => array(
+		'name'        => '۱۰۰ رنکینگ',
+		'nav'         => '۱۰۰ رنکینگ',
+		'parent'      => 'rankings-iran',
+		'section'     => 'rankings',
+		'description' => 'مجموعهٔ صد مقالهٔ رقابتی رتبه‌بندی استان‌ها و شهرستان‌های ایران (RNK-001 تا RNK-100) بر پایهٔ آمار رسمی.',
+		'indicators'  => array( 'population', 'lfs_unemployment', 'literacy_rate', 'sis' ),
+		'articles'    => array( 'top-10-most-populous-counties-iran', 'top-10-least-populous-counties-iran', 'most-and-least-populous-provinces-iran-1405', 'population-density-ranking-provinces-iran', 'most-counties-and-cities-provinces-iran', 'largest-and-smallest-provinces-iran-area', 'population-growth-rate-provinces-iran', 'household-size-and-count-provinces-iran', 'most-urban-vs-rural-counties-iran', 'sex-ratio-counties-provinces-iran', 'top-10-youngest-counties-iran', 'top-10-oldest-counties-iran', 'youngest-and-oldest-provinces-iran-aging', 'top-10-working-age-counties-iran', 'dependency-ratio-counties-iran', 'generational-gap-provinces-iran', 'top-10-female-economic-participation-counties-iran', 'distance-from-tehran-vs-demographics-iran', 'where-half-of-iran-population-lives', 'top-5-metropolises-iran-comparison', 'top-7-richest-counties-iran', 'top-7-poorest-counties-iran', 'top-7-richest-provinces-iran-oil-vs-no-oil', 'top-7-poorest-provinces-iran', 'top-10-decile-10-counties-iran', 'urban-rural-poverty-gap-counties-iran', 'hdi-ranking-provinces-iran', 'inflation-rate-ranking-provinces-iran-1405', 'gdp-vs-household-welfare-provinces-iran', 'bank-deposits-ranking-provinces-iran', 'top-10-lowest-unemployment-counties-iran', 'top-10-highest-unemployment-counties-iran', 'unemployment-rate-ranking-provinces-iran-1405', 'top-10-participation-rate-counties-iran', 'female-participation-gap-counties-iran', 'female-unemployment-counties-iran', 'male-unemployment-counties-iran', 'highest-graduate-unemployment-counties-iran', 'lowest-graduate-unemployment-counties-iran', 'unemployment-change-provinces-iran-1395-1405', 'top-10-most-educated-counties-iran', 'lowest-higher-education-counties-iran', 'top-10-most-literate-counties-iran', 'lowest-literacy-counties-iran', 'top-10-female-literacy-counties-iran', 'literacy-rate-ranking-provinces-iran-1400', 'creative-cities-and-art-hubs-iran-unesco', 'most-reading-provinces-iran-libraries', 'top-10-konkoor-provinces-iran', 'top-7-cultural-historical-cities-iran', 'hottest-and-coldest-provinces-iran', 'wettest-and-driest-provinces-iran-rainfall', 'sunniest-provinces-iran-solar', 'most-humid-and-dry-provinces-iran', 'coldest-winters-provinces-iran', 'hottest-summers-provinces-iran', 'temperature-range-four-season-provinces-iran', 'mildest-climate-provinces-iran', 'top-10-solar-energy-potential-provinces-iran', 'best-season-to-visit-31-provinces-iran', 'top-10-highest-elevation-counties-iran', 'top-10-lowest-elevation-counties-iran', 'farthest-counties-from-tehran-iran', 'closest-counties-to-tehran-iran', 'farthest-counties-from-province-capital-iran', 'provinces-with-most-neighbors-iran', 'provinces-with-fewest-neighbors-iran', 'four-extreme-counties-of-iran', 'elevation-of-iran-province-capitals', 'license-plate-codes-by-province-iran', 'world-honors-ranking-provinces-iran-2026', 'top-7-unesco-world-heritage-provinces-iran', 'unesco-biosphere-reserves-provinces-iran', 'unesco-global-geoparks-iran-comparison', 'iran-best-tourism-villages-un-tourism', 'top-10-most-authentic-ancient-counties-iran', 'top-7-natural-attractions-cities-provinces-iran', 'top-7-historical-attractions-cities-provinces-iran', 'iran-rank-top-10-unesco-world-heritage-2026', 'busiest-and-quietest-travel-destinations-iran', 'top-7-medical-hub-cities-iran', 'doctors-per-capita-31-provinces-iran-1405', 'lowest-doctors-per-capita-provinces-iran', 'top-7-safest-cities-iran-low-crime', 'provinces-most-conflicts-official-data-iran', 'most-polluted-and-cleanest-cities-iran-air', 'deadliest-roads-provinces-iran-ranking', 'most-earthquake-prone-provinces-iran', 'water-crisis-and-subsidence-provinces-iran', 'life-expectancy-provinces-iran-ranking', 'top-sports-provinces-iran-1405', 'top-7-football-provinces-iran-1405', 'top-10-sports-counties-iran', 'top-football-talent-producing-counties-iran', 'top-10-counties-iran-sis-composite-index', 'bottom-10-counties-iran-sis-index', 'all-31-provinces-sis-composite-ranking', 'battle-isfahan-vs-fars-12-indicators', 'battle-razavi-khorasan-vs-east-azerbaijan', 'best-province-to-live-in-iran-ranking' ),
 	),
 	'sport-iran' => array(
 		'name'        => 'ورزش ایران',

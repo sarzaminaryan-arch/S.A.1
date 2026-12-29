@@ -60,10 +60,15 @@ function sa_maybe_upgrade() {
 		sa_gate_policy_migrate();
 		sa_seo_cleanup_v240();
 		sa_topics_remove_unused(); // v2.51.1: دستهٔ بدون مقاله ساخته یا نگه داشته نمی‌شود.
+		sa_topics_file_existing_rankings(); // v2.55.27: مقالات RNK قبلی زیر «۱۰۰ رنکینگ» فایل می‌شوند.
 		update_option( 'sa_child_version', SA_CHILD_VERSION, false );
 		update_option( 'sa_flush_rewrite', 1, false );
 		// v2.22.77: خروجی قالب عوض شده؛ کش صفحه‌های LiteSpeed پاک شود تا بازدیدکننده و گوگل نسخهٔ تازه را ببینند (API رسمی افزونه).
 		do_action( 'litespeed_purge_all', 'sarzaminaryan-child ' . SA_CHILD_VERSION );
+	}
+	// v2.55.27: فایل‌کردن مقالات RNK موجود در «۱۰۰ رنکینگ» — مستقل از گیت نسخه.
+	if ( ! get_option( 'sa_100rankings_filed_25527' ) ) {
+		sa_topics_file_existing_rankings();
 	}
 	// v2.55.4: تضمین یک‌بارهٔ ساخت/اتصال برگه‌های ورزش — مستقل از گیت نسخه؛
 	// روی سایت زنده (بازرسی جاب 03) معلوم شد تعمیر هرگز اجرا نشده است.

@@ -97,16 +97,93 @@ function sa_topics_file_article( $post_id, $post, $update, $before ) {
 		return;
 	}
 	$slug = sa_topic_planned_for( $post->post_name );
-	if ( '' === $slug || '' !== sa_topic_of_post( $post_id ) ) {
+	if ( '' === $slug ) {
 		return;
+	}
+	$current = sa_topic_of_post( $post_id );
+	if ( '' !== $current && ( $current === $slug || '100-rankings' !== $slug ) ) {
+		return; // An owner-chosen category wins — except RNK articles, which belong to «۱۰۰ رنکینگ» (v2.55.27).
 	}
 	$term_id = sa_topic_term_id( $slug );
 	if ( $term_id ) {
-		$keep = array_diff( array_map( 'intval', wp_get_post_categories( $post_id ) ), array( (int) get_option( 'default_category' ) ) );
+		$data = sa_topics_data();
+		$keep = array();
+		foreach ( array_map( 'intval', wp_get_post_categories( $post_id ) ) as $cat_id ) {
+			if ( (int) get_option( 'default_category' ) === $cat_id ) {
+				continue;
+			}
+			$term = get_term( $cat_id, 'category' );
+			if ( $term && ! is_wp_error( $term ) && isset( $data[ $term->slug ] ) ) {
+				continue; // Drop transitional planned topics; the slug's planned topic wins.
+			}
+			$keep[] = $cat_id;
+		}
 		wp_set_post_categories( $post_id, array_merge( $keep, array( $term_id ) ) );
 	}
 }
 add_action( 'wp_after_insert_post', 'sa_topics_file_article', 10, 4 );
+
+/**
+ * v2.55.27 (owner order): file already-imported RNK articles in «۱۰۰ رنکینگ».
+ *
+ * Articles imported before model 1.6 were filed under transitional
+ * subcategories (or the default category) by their import packages, because
+ * filing only ran at first publish. This one-time pass re-files every
+ * existing post whose slug is planned under 100-rankings, creating the
+ * parent and child first when needed. Non-topic categories are kept;
+ * transitional planned topics are dropped.
+ *
+ * @return int Number of posts re-filed.
+ */
+function sa_topics_file_existing_rankings() {
+	$data    = sa_topics_data();
+	$planned = isset( $data['100-rankings']['articles'] ) ? (array) $data['100-rankings']['articles'] : array();
+	$filed   = 0;
+	$term_id = 0;
+	foreach ( $planned as $slug ) {
+		$posts = get_posts(
+			array(
+				'name'             => $slug,
+				'post_type'        => 'post',
+				'post_status'      => array( 'publish', 'draft', 'pending', 'private' ),
+				'numberposts'      => 2,
+				'suppress_filters' => true,
+			)
+		);
+		if ( ! $posts ) {
+			continue;
+		}
+		if ( ! $term_id ) {
+			$term_id = sa_topic_term_id( '100-rankings' );
+		}
+		if ( ! $term_id ) {
+			break;
+		}
+		foreach ( $posts as $post ) {
+			if ( ! $post || $post->post_name !== $slug ) {
+				continue;
+			}
+			$keep    = array();
+			$dropped = false;
+			foreach ( array_map( 'intval', wp_get_post_categories( $post->ID ) ) as $cat_id ) {
+				$term = get_term( $cat_id, 'category' );
+				if ( $term && ! is_wp_error( $term ) && '100-rankings' !== $term->slug && isset( $data[ $term->slug ] ) ) {
+					$dropped = true;
+					continue;
+				}
+				$keep[] = $cat_id;
+			}
+			if ( in_array( $term_id, $keep, true ) && ! $dropped ) {
+				continue; // Already filed only under «۱۰۰ رنکینگ».
+			}
+			$keep[] = $term_id;
+			wp_set_post_categories( $post->ID, array_values( array_unique( $keep ) ) );
+			++$filed;
+		}
+	}
+	update_option( 'sa_100rankings_filed_25527', $filed, false );
+	return $filed;
+}
 
 /**
  * Remove the planned categories that version 2.51.0 created without an article.

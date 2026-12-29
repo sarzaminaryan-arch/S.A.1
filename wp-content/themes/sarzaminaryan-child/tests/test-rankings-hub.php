@@ -287,6 +287,7 @@ sa_hub_assert( 1 === substr_count( $strip, 'aria-current="page"' ), 'strip marks
 foreach ( $sections as $s ) {
 	sa_hub_assert( false !== strpos( $strip, esc_html( $s['title'] ) ), 'strip names section ' . $s['key'] );
 }
+sa_hub_assert( false !== strpos( $strip, '۱۰۰ رنکینگ' ), 'v2.55.26: strip also carries the ۱۰۰ رنکینگ collection link' );
 
 /* 6. Shortcode and the_content safety net -------------------------------------- */
 
@@ -358,7 +359,7 @@ sa_hub_assert( false !== strpos( $page_src, 'sa_rankings_is_section_page' ), 'pa
 $compact_hub = sa_rankings_hub_cards_html( false );
 sa_hub_assert( false !== strpos( $compact_hub, 'sa-rank-light-hub__icon' ) && false !== strpos( $compact_hub, '<svg ' ), 'v2.55.15: hub cards carry inline SVG icons' );
 sa_hub_assert( false === strpos( $compact_hub, 'sa-rank-hub-side' ), 'v2.55.15: compact filtered hub omits the sidebar' );
-sa_hub_assert( 9 === substr_count( $compact_hub, 'sa-rank-light-hub__card' ), 'v2.55.15: compact hub renders all 9 cards' );
+sa_hub_assert( 10 === substr_count( $compact_hub, '<a class="sa-rank-light-hub__card' ), 'v2.55.15+v2.55.26: compact hub renders 9 section cards + the ۱۰۰ رنکینگ card' );
 
 $split_hub = sa_rankings_hub_cards_html( true );
 sa_hub_assert( false !== strpos( $split_hub, 'sa-rank-light-hub--split' ), 'v2.55.15: clean hub uses split 2-col + sidebar layout' );

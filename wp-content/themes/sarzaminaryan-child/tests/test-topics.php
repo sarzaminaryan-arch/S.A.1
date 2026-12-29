@@ -38,6 +38,9 @@ function is_wp_error() { return false; }
 function get_option() { return 1; }
 function wp_get_post_categories( $id ) { return isset( $GLOBALS['t']['post_cats'][ $id ] ) ? $GLOBALS['t']['post_cats'][ $id ] : array( 1 ); }
 function wp_set_post_categories( $id, $cats ) { $GLOBALS['t']['post_cats'][ $id ] = array_values( $cats ); }
+function get_posts( $args ) { $name = isset( $args['name'] ) ? $args['name'] : ''; return isset( $GLOBALS['t']['find_posts'][ $name ] ) ? $GLOBALS['t']['find_posts'][ $name ] : array(); }
+function get_term( $id, $taxonomy = '' ) { foreach ( $GLOBALS['t']['terms'] as $term ) { if ( (int) $term->term_id === (int) $id ) { return $term; } } return null; }
+function update_option( $key, $value ) { $GLOBALS['t']['options'][ $key ] = $value; return true; }
 function get_objects_in_term( $id ) { return isset( $GLOBALS['t']['objects'][ $id ] ) ? $GLOBALS['t']['objects'][ $id ] : array(); }
 function get_term_children( $id ) { return array_filter( $GLOBALS['t']['terms'], static function ( $term ) use ( $id ) { return $id === $term->parent; } ); }
 function wp_delete_term( $id ) {
@@ -105,6 +108,21 @@ foreach ( $data as $slug => $topic ) {
 sa_topic_assert( array() === $missing, 'every linked indicator is live on the site ' . implode( ',', $missing ) );
 sa_topic_assert( count( $planned ) === count( array_unique( $planned ) ) && count( $planned ) > 50, 'every planned article has one category' );
 sa_topic_assert( array() === $data['rankings-iran']['articles'] && array() === $data['sport-iran']['articles'], 'articles go to a child, not to the parent' );
+sa_topic_assert(
+	isset( $data['100-rankings'] )
+	&& 'rankings-iran' === $data['100-rankings']['parent']
+	&& '۱۰۰ رنکینگ' === $data['100-rankings']['name']
+	&& 'rankings' === $data['100-rankings']['section']
+	&& 100 === count( $data['100-rankings']['articles'] )
+	&& 'top-10-most-populous-counties-iran' === $data['100-rankings']['articles'][0]
+	&& 'best-province-to-live-in-iran-ranking' === $data['100-rankings']['articles'][99],
+	'RNK-001..100 are planned in the 100-rankings child of rankings-iran'
+);
+sa_topic_assert(
+	'100-rankings' === sa_topic_planned_for( 'top-10-most-populous-counties-iran' )
+	&& '100-rankings' === sa_topic_planned_for( 'best-province-to-live-in-iran-ranking' ),
+	'an RNK slug is planned for 100-rankings'
+);
 $terms = &$GLOBALS['t']['terms'];
 sa_topic_assert( array() === $terms && '' === sa_topic_url( 'sport-iran' ), 'loading the module creates no category' );
 sa_topic_assert( array() === sa_topic_nav_item( 'sport-iran' ), 'a planned section has no menu entry' );
@@ -195,6 +213,8 @@ $GLOBALS['t']['single']   = true;
 sa_topic_assert( 'iran-football' === sa_topic_current() && 'sport' === sa_topic_section(), 'the child category decides the topic of an article' );
 $trail = sa_topic_trail( 'iran-football' );
 sa_topic_assert( 'ورزش ایران' === $trail[0]['name'] && 'فوتبال ایران' === $trail[1]['name'], 'breadcrumb: parent, then child' );
+$trail_100 = sa_topic_trail( '100-rankings' );
+sa_topic_assert( 'رتبه‌بندی استان‌ها و شهرها' === $trail_100[0]['name'] && '۱۰۰ رنکینگ' === $trail_100[1]['name'], 'breadcrumb for 100-rankings: rankings parent, then child' );
 $guide                   = (object) array( 'slug' => 'camping-survival', 'name' => 'کمپینگ', 'count' => 0 );
 $GLOBALS['t']['cats'][7] = array( $guide );
 sa_topic_assert( '' === sa_topic_current(), 'a guide post is not a topic' );
@@ -212,6 +232,25 @@ sa_topic_assert( false !== strpos( $read( 'inc/activation.php' ), 'sa_topics_rem
 sa_topic_assert( strpos( $read( 'category.php' ), '2026/topic-hub' ) < strrpos( $read( 'category.php' ), '2026/guide-hub' ), 'category.php picks the topic template first' );
 sa_topic_assert( false !== strpos( $read( 'inc/guide-hub.php' ), "'' !== sa_topic_section()" ), 'the guide menu is not highlighted on a topic' );
 sa_topic_assert( 2 === substr_count( $read( 'inc/breadcrumbs.php' ), 'sa_topic_trail(' ), 'breadcrumbs use the topic trail for archives and articles' );
+
+/* 7 — v2.55.27: existing RNK articles are re-filed under «۱۰۰ رنکینگ» ----------------------- */
+
+$GLOBALS['t']['terms']['economy-jobs']                         = (object) array( 'term_id' => 55, 'slug' => 'economy-jobs', 'name' => 'اقتصاد و اشتغال', 'description' => '', 'parent' => 54, 'count' => 1, 'taxonomy' => 'category' );
+$GLOBALS['t']['post_cats'][501]                                = array( 55 );
+$GLOBALS['t']['find_posts']['top-10-most-populous-counties-iran'] = array( (object) array( 'ID' => 501, 'post_name' => 'top-10-most-populous-counties-iran', 'post_type' => 'post', 'post_status' => 'publish' ) );
+sa_topic_assert( 1 === sa_topics_file_existing_rankings(), 'v2.55.27: one existing RNK article re-filed' );
+sa_topic_assert( isset( $GLOBALS['t']['terms']['100-rankings'] ) && isset( $GLOBALS['t']['terms']['rankings-iran'] ), 'v2.55.27: parent then ۱۰۰ رنکینگ term created on demand' );
+$cat100 = $GLOBALS['t']['terms']['100-rankings'];
+sa_topic_assert( (int) $cat100->parent === (int) $GLOBALS['t']['terms']['rankings-iran']->term_id, 'v2.55.27: ۱۰۰ رنکینگ is a child of rankings-iran' );
+sa_topic_assert( array( (int) $cat100->term_id ) === array_map( 'intval', $GLOBALS['t']['post_cats'][501] ), 'v2.55.27: transitional topic replaced by ۱۰۰ رنکینگ' );
+sa_topic_assert( 0 === sa_topics_file_existing_rankings(), 'v2.55.27: second pass is a no-op' );
+
+$GLOBALS['t']['cats'][502]      = array( $GLOBALS['t']['terms']['economy-jobs'] );
+$GLOBALS['t']['post_cats'][502] = array( 55 );
+$draft502                       = (object) array( 'ID' => 502, 'post_name' => 'top-10-most-populous-counties-iran', 'post_type' => 'post', 'post_status' => 'draft' );
+$pub502                         = (object) array( 'ID' => 502, 'post_name' => 'top-10-most-populous-counties-iran', 'post_type' => 'post', 'post_status' => 'publish' );
+sa_topics_file_article( 502, $pub502, true, $draft502 );
+sa_topic_assert( array( (int) $cat100->term_id ) === array_map( 'intval', $GLOBALS['t']['post_cats'][502] ), 'v2.55.27: publishing an RNK article files it under ۱۰۰ رنکینگ even when the import package chose a transitional category' );
 
 echo $failures ? "\n{$failures} topic guard(s) failed\n" : "\nAll topic guards passed.\n";
 exit( $failures ? 1 : 0 );

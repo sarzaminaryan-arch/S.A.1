@@ -59,6 +59,16 @@ function sa_get_breadcrumb_items() {
 			}
 		} elseif ( 'post' === $type && function_exists( 'sa_topic_of_post' ) && '' !== sa_topic_of_post( $post->ID ) ) {
 			$items = array_merge( $items, sa_topic_trail( sa_topic_of_post( $post->ID ) ) );
+		} elseif ( 'post' === $type && '' !== trim( (string) get_post_meta( $post->ID, 'sa_ranking_id', true ) ) ) {
+			$rank_hub = function_exists( 'sa_rankings_page_url' ) ? (string) sa_rankings_page_url() : home_url( '/rankings/' );
+			$items[]  = array( 'name' => 'رتبه‌بندی استان‌ها و شهرها', 'url' => $rank_hub );
+			$cats     = get_the_category( $post->ID );
+			$cluster  = trim( (string) get_post_meta( $post->ID, 'sa_ranking_cluster', true ) );
+			if ( $cats && 'uncategorized' !== $cats[0]->slug ) {
+				$items[] = array( 'name' => $cats[0]->name, 'url' => get_category_link( $cats[0] ) );
+			} elseif ( '' !== $cluster ) {
+				$items[] = array( 'name' => $cluster, 'url' => $rank_hub );
+			}
 		} elseif ( 'post' === $type ) {
 			$blog = (int) get_option( 'page_for_posts' );
 			if ( $blog ) {

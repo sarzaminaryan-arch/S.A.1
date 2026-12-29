@@ -353,6 +353,11 @@ function sa_rankings_hub_strip_html( $current_key = '' ) {
 			$out .= '<a class="sa-rank-hub-strip__link" href="' . esc_url( $url ) . '">' . esc_html( $section['title'] ) . '</a>';
 		}
 	}
+	$rank100_url = function_exists( 'sa_topic_url' ) ? (string) sa_topic_url( '100-rankings' ) : '';
+	if ( '' === $rank100_url ) {
+		$rank100_url = rtrim( (string) $hub_url, '/' ) . '#sa-100-rankings';
+	}
+	$out .= '<a class="sa-rank-hub-strip__link" href="' . esc_url( $rank100_url ) . '">۱۰۰ رنکینگ</a>';
 	$out .= '</nav>';
 	return $out;
 }
@@ -673,17 +678,30 @@ function sa_rankings_hub_cards_html( $with_sidebar = false ) {
 		$cards .= '<span class="sa-rank-light-hub__cta" aria-hidden="true">مشاهده بخش ←</span>';
 		$cards .= '</a>';
 	}
+	$rank100_card_url = function_exists( 'sa_topic_url' ) ? (string) sa_topic_url( '100-rankings' ) : '';
+	if ( '' === $rank100_card_url ) {
+		$rank100_card_url = '#sa-100-rankings';
+	}
+	$cards .= '<a class="sa-rank-light-hub__card sa-rank-light-hub__card--100" href="' . esc_url( $rank100_card_url ) . '">';
+	$cards .= '<div class="sa-rank-light-hub__head">';
+	$cards .= '<span class="sa-rank-light-hub__icon" aria-hidden="true">' . sa_rankings_section_icon_svg( 'indicators' ) . '</span>';
+	$cards .= '<span class="sa-rank-light-hub__badge">۱۰۰ مقاله</span>';
+	$cards .= '</div>';
+	$cards .= '<h2 class="sa-rank-light-hub__title">۱۰۰ رنکینگ</h2>';
+	$cards .= '<p class="sa-rank-light-hub__desc">مجموعهٔ صد مقالهٔ رقابتی رتبه‌بندی استان‌ها و شهرستان‌های ایران بر پایهٔ آمار رسمی</p>';
+	$cards .= '<span class="sa-rank-light-hub__cta" aria-hidden="true">مشاهده مجموعه ←</span>';
+	$cards .= '</a>';
 	$cards .= '</div>';
 
 	if ( ! $with_sidebar ) {
-		$out  = '<section class="sa-rank-light-hub" aria-label="بخش‌های تخصصی رتبه‌بندی ایران">';
+		$out  = '<section class="sa-rank-light-hub" id="sa-100-rankings" aria-label="بخش‌های تخصصی رتبه‌بندی ایران">';
 		$out .= '<p class="sa-rank-light-hub__intro">این صفحه دروازهٔ مرکزی ۹ ابزار و گزارش تخصصی رتبه‌بندی ایران است. برای مقایسهٔ سریع‌تر و بارگذاری سبک، هر بخش در صفحهٔ اختصاصی خود قرار دارد:</p>';
 		$out .= $cards;
 		$out .= '</section>';
 		return $out;
 	}
 
-	$out  = '<section class="sa-rank-light-hub sa-rank-light-hub--split" aria-label="بخش‌های تخصصی رتبه‌بندی ایران">';
+	$out  = '<section class="sa-rank-light-hub sa-rank-light-hub--split" id="sa-100-rankings" aria-label="بخش‌های تخصصی رتبه‌بندی ایران">';
 	$out .= sa_rankings_hub_strip_html( '' );
 	$out .= sa_rankings_hub_kpi_strip_html();
 	$out .= '<p class="sa-rank-light-hub__intro">دروازهٔ مرکزی ۹ ابزار و گزارش تخصصی رتبه‌بندی ایران؛ برای مقایسهٔ سریع‌تر، پیش‌نمایش داده در کنار شماست و هر بخش کامل در صفحهٔ اختصاصی خود باز می‌شود:</p>';
