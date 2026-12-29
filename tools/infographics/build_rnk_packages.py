@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""
+Rebuild RNK article packages with new featured images.
+
+Takes the ORIGINAL Drive batch ZIPs (outer ZIP of inner RNK-XXX.zip packages:
+article.json + content.html + cover.webp + serp_thumb.webp + filter reports),
+swaps in the newly rendered featured cover (and a serp_thumb regenerated from
+it at the original 600x450), and emits one outer ZIP the GP article-ZIP
+importer accepts (30 inner packages max, matching its per-upload cap).
+
+On import the site replaces the featured image AND substitutes
+{{INFOGRAPHIC_URL}} in content.html with the new cover URL, so the same new
+image shows at the top of the article and inside the body.
+
+Usage:
+  python3 tools/infographics/build_rnk_packages.py --from 1 --to 30 \
+      --covers deliverables/rnk-featured-samples,deliverables/rnk-featured-030 \
+      --out deliverables/RNK-001-to-030-Featured-Updated.zip \
+      --covers-out deliverables/RNK-Featured-Covers-001-030.zip
+Requires Sharp for the serp thumbs (default /tmp/sh/node_modules/sharp).
+"""
+import argparse
+import io
+import json
+import pathlib
+import subprocess
+import sys
+import tempfile
+import zipfile
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+SERP_JS = r"""
+const sharp = require(process.env.SHARP_PATH || '/tmp/sh/node_modules/sharp');
+const [cover, out] = process.argv.slice(1);
+sharp(cover).resize(600, 450, { fit: 'cover', position: 'centre' })
+  .webp({ quality: 90 }).toFile(out)
+  .then(() => console.log('ok')).catch((e) => { console.error(e); process.exit(1); });
+"""
+ALLOWED = {"article.json", "content.html", "cover.webp", "serp_thumb.webp",
+           "filter-report.json", "filter-report.md"}
+ORDER = ["article.json", "content.html", "cover.webp", "serp_thumb.webp",
+         "filter-report.json", "filter-report.md"]
+
+
+def load_originals(patterns):
+    inners = {}
+    for pat in patterns:
+        for zp in sorted(ROOT.glob(pat)):
+            with zipfile.ZipFile(zp) as z:
+                for name in z.namelist():
+                    if not name.endswith(".zip"):
+                        continue
+                    rid = name[:-4]
+                    if rid in inners:
+                        continue
+                    data = z.read(name)
+                    with zipfile.ZipFile(io.BytesIO(data)) as iz:
+                        inners[rid] = {n: iz.read(n) for n in iz.namelist()}
+    return inners
+
+
+def find_cover(dirs, rid):
+    for d in dirs:
+        p = ROOT / d / f"{rid}-cover.webp"
+        if p.is_file():
+            return p
+    return None
+
+
+def make_serp(cover_path, tmpdir):
+    out = pathlib.Path(tmpdir) / (cover_path.stem + "-serp.webp")
+    subprocess.run(["node", "-e", SERP_JS, str(cover_path), str(out)],
+                   check=True, capture_output=True, text=True)
+    return out.read_bytes()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--from", dest="frm", type=int, required=True)
+    ap.add_argument("--to", type=int, required=True)
+    ap.add_argument("--covers", required=True, help="comma-separated cover dirs (searched in order)")
+    ap.add_argument("--orig", nargs="*", default=["google_drive/RNK-Batch*.zip"])
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--covers-out", default="")
+    args = ap.parse_args()
+
+    cover_dirs = [d.strip() for d in args.covers.split(",") if d.strip()]
+    originals = load_originals(args.orig)
+    ids = [f"RNK-{i:03d}" for i in range(args.frm, args.to + 1)]
+
+    missing = [r for r in ids if r not in originals or find_cover(cover_dirs, r) is None]
+    if missing:
+        print("MISSING originals/covers:", missing)
+        return 1
+
+    inner_blobs = {}
+    with tempfile.TemporaryDirectory() as td:
+        for rid in ids:
+            orig = originals[rid]
+            if set(orig) - ALLOWED:
+                print(f"{rid}: unexpected files {sorted(set(orig) - ALLOWED)}")
+                return 1
+            cover_path = find_cover(cover_dirs, rid)
+            files = dict(orig)
+            files["cover.webp"] = cover_path.read_bytes()
+            files["serp_thumb.webp"] = make_serp(cover_path, td)
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+                for name in ORDER:
+                    if name in files:
+                        z.writestr(name, files[name])
+            inner_blobs[rid] = buf.getvalue()
+
+    out_path = ROOT / args.out
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as z:
+        for rid in ids:
+            z.writestr(f"{rid}.zip", inner_blobs[rid])
+    print(f"wrote {out_path} ({out_path.stat().st_size} bytes, {len(ids)} packages)")
+
+    if args.covers_out:
+        covers_path = ROOT / args.covers_out
+        with zipfile.ZipFile(covers_path, "w", zipfile.ZIP_DEFLATED) as z:
+            for rid in ids:
+                z.write(find_cover(cover_dirs, rid), f"{rid}-cover.webp")
+        print(f"wrote {covers_path} ({covers_path.stat().st_size} bytes)")
+
+    # ---- validate the built outer ZIP the way the importer reads it ----
+    subprocess.run(["node", "-e", r"""
+const sharp = require(process.env.SHARP_PATH || '/tmp/sh/node_modules/sharp');
+const AdmZip = null;
+"""], capture_output=True)  # placeholder no-op; real validation below in python
+    ok = True
+    with zipfile.ZipFile(out_path) as z:
+        names = z.namelist()
+        assert names == [f"{r}.zip" for r in ids], names[:3]
+        for rid in ids:
+            with zipfile.ZipFile(io.BytesIO(z.read(f"{rid}.zip"))) as iz:
+                fnames = iz.namelist()
+                if set(fnames) != ALLOWED:
+                    print(rid, "BAD files", fnames); ok = False; continue
+                meta = json.loads(iz.read("article.json"))
+                if meta.get("id") != rid:
+                    print(rid, "BAD id", meta.get("id")); ok = False
+                if meta.get("filter", {}).get("passed") is not True:
+                    print(rid, "filter not passed"); ok = False
+                html = iz.read("content.html").decode("utf-8", "replace")
+                if html.count("{{INFOGRAPHIC_URL}}") != 1:
+                    print(rid, "placeholder count", html.count("{{INFOGRAPHIC_URL}}")); ok = False
+                pathlib.Path(f"/tmp/validate-{rid}-cover.webp").write_bytes(iz.read("cover.webp"))
+                pathlib.Path(f"/tmp/validate-{rid}-serp.webp").write_bytes(iz.read("serp_thumb.webp"))
+    # dimension check via sharp
+    js = r"""
+const sharp = require(process.env.SHARP_PATH || '/tmp/sh/node_modules/sharp');
+(async () => {
+  const ids = process.argv.slice(1);
+  for (const id of ids) {
+    const c = await sharp(`/tmp/validate-${id}-cover.webp`).metadata();
+    const s = await sharp(`/tmp/validate-${id}-serp.webp`).metadata();
+    if (c.width !== 1200 || c.height !== 675 || c.format !== 'webp') { console.log(id, 'BAD cover', c.width, c.height, c.format); process.exitCode = 1; }
+    if (s.width !== 600 || s.height !== 450 || s.format !== 'webp') { console.log(id, 'BAD serp', s.width, s.height, s.format); process.exitCode = 1; }
+  }
+  console.log('dims OK for', ids.length, 'packages');
+})();
+"""
+    r = subprocess.run(["node", "-e", js, *ids], capture_output=True, text=True)
+    print(r.stdout.strip() or r.stderr.strip())
+    if r.returncode != 0:
+        ok = False
+    print("VALIDATION", "PASS" if ok else "FAIL")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
