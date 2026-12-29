@@ -63,5 +63,9 @@ sa_mr_check( false !== strpos( $css, 'v2.55.38' ), 'v2.55.38 law block present i
 sa_mr_check( false !== strpos( $css, 'background: transparent !important;' ), 'mobile article sheet frame removed (transparent)' );
 sa_mr_check( false !== strpos( $css, 'body.single-post main.site-main.container.sa-main--post' ), 'frame removal scoped to single posts' );
 
+// 10) 2.55.39: third frame (.sa-guide__layout card) removed on mobile posts too
+sa_mr_check( false !== strpos( $css, 'v2.55.39' ), 'v2.55.39 law block present in child.css' );
+sa_mr_check( false !== strpos( $css, 'body.single-post .sa-main--post .sa-guide__layout' ), 'inner layout card frame removed on mobile posts' );
+
 if ( ! $ok ) { exit( 1 ); }
 echo "PASS mobile responsive audit (mobile headings + bar, body measure, table weights with law intact, footer clearance, touch-safe hover, narrow header, overflow guardrail)\n";
