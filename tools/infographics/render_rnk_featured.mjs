@@ -5,11 +5,18 @@
  * One separate 1200×675 (16:9, the site's standard featured size) image per
  * RNK article: a single simple chart graphic related to the topic, at most
  * three written data labels, nothing table-like — built to stay legible as a
- * thumbnail. The same file serves as the in-article infographic
- * (article packages embed it via {{INFOGRAPHIC_URL}} and set it featured).
+ * thumbnail.
+ *
+ * v2 safe zone (owner report 2026-12-29): archive cards display the featured
+ * image with object-fit:cover center-crop, which ate the left/right edges of
+ * the v1 layout (titles cut on category pages). All content now lives inside
+ * a horizontal safe zone (x 170..1030 of 1200, center 600) so center-crops up
+ * to 4:3 never touch text. The same file is the featured image; the OLD
+ * article infographic rides the package's serp slot into the article body
+ * (see build_rnk_packages.py).
  *
  * Data comes from the existing infographic batch JSONs (pilot/batch2/batch4…):
- *   node tools/infographics/render_rnk_featured.mjs --ids=RNK-001,RNK-002 --out=deliverables/rnk-featured-samples
+ *   node tools/infographics/render_rnk_featured.mjs --ids=RNK-001,RNK-002 --out=deliverables/rnk-featured-030
  * Requires Sharp at /tmp/sh/node_modules/sharp and Vazirmatn under
  * /tmp/sa-fonts (FONTCONFIG_FILE=/tmp/sa-fonts/fonts.conf), same as the
  * other renderers in this directory.
@@ -24,6 +31,9 @@ const sharp = require("/tmp/sh/node_modules/sharp");
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const INFO = path.join(ROOT, "tools/infographics");
+
+// Safe zone: all glyphs/layout stay within x ∈ [L, R]; center unchanged.
+const L = 170, R = 1030, CX = 600;
 
 const FA_DIGITS = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
 function fa(val) {
@@ -148,23 +158,23 @@ function header(art) {
   const bw = Math.round(74 + badge.length * 12.5);
   const title = SHORT_TITLE[art.id] || art.title;
   const titleSize = title.length > 38 ? 46 : title.length > 33 ? 52 : title.length > 28 ? 56 : 60;
-  const unit = UNIT_LINE[art.id] ? rtlText(1144, 228, UNIT_LINE[art.id], { size: 24, weight: 400, color: P.muted }) : "";
+  const unit = UNIT_LINE[art.id] ? rtlText(R, 228, UNIT_LINE[art.id], { size: 24, weight: 400, color: P.muted }) : "";
   return `
-  <rect x="${1144 - bw}" y="38" width="${bw}" height="46" rx="23" fill="${P.accent}"/>
-  ${rtlText(1144 - bw / 2, 71, badge, { size: 25, color: "#FFFFFF", anchor: "middle" })}
-  ${ltrText(56, 72, art.id, { size: 24, color: P.muted })}
-  ${rtlText(1144, 172, title, { size: titleSize, color: P.ink })}
-  <rect x="1004" y="192" width="140" height="9" rx="4.5" fill="${P.warm}"/>${unit}`;
+  <rect x="${R - bw}" y="38" width="${bw}" height="46" rx="23" fill="${P.accent}"/>
+  ${rtlText(R - bw / 2, 71, badge, { size: 25, color: "#FFFFFF", anchor: "middle" })}
+  ${ltrText(L, 72, art.id, { size: 24, color: P.muted })}
+  ${rtlText(R, 172, title, { size: titleSize, color: P.ink })}
+  <rect x="${R - 140}" y="192" width="140" height="9" rx="4.5" fill="${P.warm}"/>${unit}`;
 }
 function footer(art) {
   const source = (art.source || "").replace(/km²/g, "کیلومترمربع").replace(/km2/g, "کیلومترمربع");
   return `
-  <line x1="56" y1="608" x2="1144" y2="608" stroke="${P.line}" stroke-width="2"/>
-  ${rtlText(1144, 644, source, { size: 20, weight: 400, color: P.muted })}
-  ${ltrText(56, 644, "sarzaminaryan.ir", { size: 20, color: P.accent })}`;
+  <line x1="${L}" y1="608" x2="${R}" y2="608" stroke="${P.line}" stroke-width="2"/>
+  ${rtlText(R, 644, source, { size: 20, weight: 400, color: P.muted })}
+  ${ltrText(L, 644, "sarzaminaryan.ir", { size: 20, color: P.accent })}`;
 }
 function ground(y = 520) {
-  return `<rect x="56" y="${y}" width="1088" height="7" rx="3.5" fill="${P.ink}" fill-opacity="0.85"/>`;
+  return `<rect x="${L}" y="${y}" width="${R - L}" height="7" rx="3.5" fill="${P.ink}" fill-opacity="0.85"/>`;
 }
 function gapPill(cx, cy, big, small) {
   return `<circle cx="${cx}" cy="${cy}" r="68" fill="${P.warm}"/>
@@ -185,12 +195,12 @@ function vBars(items, { n = 5, fmt = fmtDisplay, scale = "linear", minH = 54, wi
   const list = items.slice(0, n);
   const max = Math.max(...list.map((x) => x.value));
   const baseline = 520, maxH = 248;
-  const w = n <= 3 ? 176 : 118, gap = n <= 3 ? 92 : 40;
+  const w = n <= 3 ? 196 : 132, gap = n <= 3 ? 92 : 50;
   let s = ground(baseline);
   list.forEach((it, i) => {
     const ratio = scale === "sqrt" ? Math.sqrt(it.value / max) : it.value / max;
     const h = Math.max(minH, Math.round(ratio * maxH));
-    const x = 1144 - w - i * (w + gap);
+    const x = R - w - i * (w + gap);
     const y = baseline - h;
     let win = "";
     if (windows) {
@@ -206,16 +216,16 @@ function vBars(items, { n = 5, fmt = fmtDisplay, scale = "linear", minH = 54, wi
   return s;
 }
 
-// Horizontal bars growing leftward from the right edge (RTL).
+// Horizontal bars growing leftward from the right part of the safe zone (RTL).
 function hBars(items, { n = 5, fmt = fmtDisplay } = {}) {
   const list = items.slice(0, n);
   const max = Math.max(...list.map((x) => x.value));
-  const trackRight = 868, maxLen = 560, rowY0 = 272, step = 56;
+  const trackRight = 772, maxLen = 500, rowY0 = 272, step = 56;
   let s = `<line x1="${trackRight}" y1="252" x2="${trackRight}" y2="${252 + n * step}" stroke="${P.line}" stroke-width="2"/>`;
   list.forEach((it, i) => {
     const len = Math.max(26, Math.round((it.value / max) * maxLen));
     const y = rowY0 + i * step;
-    s += rtlText(1144, y + 6, it.name, { size: nameSize(it.name, 30) });
+    s += rtlText(R, y + 6, it.name, { size: nameSize(it.name, 30) });
     s += `<rect x="${trackRight - len}" y="${y - 16}" width="${len}" height="26" rx="13" fill="${P.accentSoft[i % P.accentSoft.length]}"/>`;
     s += rtlText(trackRight - len - 16, y + 6, fmt(it), { size: 25, color: i === 0 ? P.accent : P.ink, anchor: "end" });
   });
@@ -226,11 +236,11 @@ function hBars(items, { n = 5, fmt = fmtDisplay } = {}) {
 function podium(items, { fmt = fmtDisplay } = {}) {
   const list = items.slice(0, 3);
   const heights = [262, 202, 158];
-  const w = 212, gap = 76, baseline = 520;
+  const w = 224, gap = 86, baseline = 520;
   let s = ground(baseline);
   list.forEach((it, i) => {
     const h = heights[i];
-    const x = 1144 - w - i * (w + gap);
+    const x = R - w - i * (w + gap);
     const y = baseline - h;
     s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${P.accentSoft[i]}"/>`;
     s += rtlText(x + w / 2, y + 62, fa(i + 1), { size: 52, color: "#FFFFFF", anchor: "middle" });
@@ -245,15 +255,16 @@ function versusBars(top, bot, { topFmt, botFmt, pillBig, pillSmall }) {
   const baseline = 520;
   const hTop = 248;
   const hBot = Math.max(12, Math.round(hTop * (bot.value / top.value)));
+  const topX = R - 308, botX = L;
   let s = ground(baseline);
-  s += `<rect x="776" y="${baseline - hTop}" width="308" height="${hTop}" rx="14" fill="${P.accent}"/>`;
-  s += rtlText(930, baseline - hTop - 22, topFmt(top), { size: 33, color: P.accent, anchor: "middle" });
-  s += rtlText(930, baseline + 48, top.name, { size: 38, anchor: "middle" });
-  s += `<rect x="116" y="${baseline - hBot}" width="308" height="${hBot}" rx="7" fill="${P.orange}"/>`;
+  s += `<rect x="${topX}" y="${baseline - hTop}" width="308" height="${hTop}" rx="14" fill="${P.accent}"/>`;
+  s += rtlText(topX + 154, baseline - hTop - 22, topFmt(top), { size: 33, color: P.accent, anchor: "middle" });
+  s += rtlText(topX + 154, baseline + 48, top.name, { size: 34, anchor: "middle" });
+  s += `<rect x="${botX}" y="${baseline - hBot}" width="308" height="${hBot}" rx="7" fill="${P.orange}"/>`;
   const labelY = Math.min(baseline - hBot - 66, baseline - 92);
-  s += rtlText(270, labelY, bot.name, { size: 35, anchor: "middle" });
-  s += rtlText(270, labelY + 40, botFmt(bot), { size: 26, color: P.orange, anchor: "middle" });
-  if (pillBig) s += gapPill(600, 368, pillBig, pillSmall);
+  s += rtlText(botX + 154, labelY, bot.name, { size: 32, anchor: "middle" });
+  s += rtlText(botX + 154, labelY + 40, botFmt(bot), { size: 25, color: P.orange, anchor: "middle" });
+  if (pillBig) s += gapPill(CX, 368, pillBig, pillSmall);
   return s;
 }
 function ratioPill(top, bot, small) {
@@ -262,7 +273,7 @@ function ratioPill(top, bot, small) {
   return { pillBig: big, pillSmall: small };
 }
 
-// ---------- RNK-001..005 (approved samples) ----------
+// ---------- RNK-001..005 (approved samples, safe-zone layout) ----------
 
 // RNK-001 — skyline bars: the five most populous counties as buildings.
 function chart001(a) {
@@ -274,12 +285,12 @@ function chart002(a) {
   const items = a.items.slice(0, 5);
   const baseline = 500;
   let s = ground(baseline);
-  for (const [x, y, r] of [[180, 300, 5], [330, 262, 4], [520, 330, 5], [690, 285, 4], [430, 405, 4]])
+  for (const [x, y, r] of [[260, 320, 5], [420, 275, 4], [620, 345, 5], [790, 295, 4], [520, 415, 4]])
     s += `<circle cx="${x}" cy="${y}" r="${r}" fill="${P.accent}" fill-opacity="0.16"/>`;
   const hero = items[0];
-  s += rtlText(1144, 318, `${hero.name}؛ فقط ${fa(hero.display)} نفر`, { size: 42, color: P.ink });
-  s += rtlText(1144, 362, "کم‌جمعیت‌ترین شهرستان کشور", { size: 27, weight: 400, color: P.muted });
-  const xs = [1020, 800, 580, 360, 150];
+  s += rtlText(R, 318, `${hero.name}؛ فقط ${fa(hero.display)} نفر`, { size: 42, color: P.ink });
+  s += rtlText(R, 362, "کم‌جمعیت‌ترین شهرستان کشور", { size: 27, weight: 400, color: P.muted });
+  const xs = [950, 765, 580, 395, 240];
   items.forEach((it, i) => {
     const x = xs[i], big = i === 0;
     const hw = big ? 46 : 32, hh = big ? 34 : 24;
@@ -314,15 +325,15 @@ function chart004(a) {
       d += `<circle cx="${x + 26 + c * ((size - 52) / (cols - 1))}" cy="${y + 26 + r * ((size - 52) / (rows - 1))}" r="8.5" fill="${color}"/>`;
     return d;
   };
-  s += `<rect x="${1144 - size}" y="${y0}" width="${size}" height="${size}" rx="18" fill="${P.soft}" stroke="${P.accent}" stroke-width="3"/>`;
-  s += dots(1144 - size, y0, 10, 9, P.accent);
-  s += rtlText(1144 - size / 2, y0 + size + 52, `${t.name} · ${fa(trimNum(t.display))}`, { size: 36, anchor: "middle" });
-  s += `<rect x="56" y="${y0}" width="${size}" height="${size}" rx="18" fill="${P.orangeSoft}" stroke="${P.orange}" stroke-width="3"/>`;
+  s += `<rect x="${R - size}" y="${y0}" width="${size}" height="${size}" rx="18" fill="${P.soft}" stroke="${P.accent}" stroke-width="3"/>`;
+  s += dots(R - size, y0, 10, 9, P.accent);
+  s += rtlText(R - size / 2, y0 + size + 52, `${t.name} · ${fa(trimNum(t.display))}`, { size: 36, anchor: "middle" });
+  s += `<rect x="${L}" y="${y0}" width="${size}" height="${size}" rx="18" fill="${P.orangeSoft}" stroke="${P.orange}" stroke-width="3"/>`;
   for (const [dx, dy] of [[52, 48], [150, 84], [96, 150], [205, 180], [60, 210], [185, 40]])
-    s += `<circle cx="${56 + dx}" cy="${y0 + dy}" r="8.5" fill="${P.orange}"/>`;
-  s += rtlText(56 + size / 2, y0 + size + 52, `${b.name} · ${fa(trimNum(b.display))}`, { size: 36, anchor: "middle" });
-  s += gapPill(600, y0 + size / 2, "۱۹۰ برابر", "تراکم");
-  s += rtlText(600, y0 - 20, "نفر در کیلومترمربع", { size: 24, weight: 400, color: P.muted, anchor: "middle" });
+    s += `<circle cx="${L + dx}" cy="${y0 + dy}" r="8.5" fill="${P.orange}"/>`;
+  s += rtlText(L + size / 2, y0 + size + 52, `${b.name} · ${fa(trimNum(b.display))}`, { size: 36, anchor: "middle" });
+  s += gapPill(CX, y0 + size / 2, "۱۹۰ برابر", "تراکم");
+  s += rtlText(CX, y0 - 20, "نفر در کیلومترمربع", { size: 24, weight: 400, color: P.muted, anchor: "middle" });
   return s;
 }
 
@@ -331,7 +342,8 @@ function chart005(a) {
   const items = a.items.slice(0, 3);
   const baseline = 512, sq = 32, gap = 7, cols = 6;
   const gw = cols * sq + (cols - 1) * gap;
-  let right = 1144;
+  const between = 89;
+  let right = R;
   let s = ground(baseline);
   items.forEach((it, i) => {
     const rows = Math.ceil(it.value / cols);
@@ -345,7 +357,7 @@ function chart005(a) {
     }
     s += rtlText(x0 + gw / 2, baseline + 42, it.name, { size: 32, anchor: "middle" });
     s += rtlText(x0 + gw / 2, baseline + 76, `${fa(it.value)} شهرستان`, { size: 24, weight: 400, color: i === 0 ? P.accent : P.muted, anchor: "middle" });
-    right = x0 - 150;
+    right = x0 - between;
   });
   return s;
 }
@@ -356,17 +368,16 @@ function chart005(a) {
 function chart006(a) {
   const t = a.top_items[0], b = a.bottom_items[0];
   const baseline = 520;
-  const big = 288, small = Math.max(44, Math.round(big * Math.sqrt(b.value / t.value)));
+  const big = 280, small = Math.max(44, Math.round(big * Math.sqrt(b.value / t.value)));
   let s = ground(baseline);
-  s += `<rect x="${1144 - big}" y="${baseline - big}" width="${big}" height="${big}" rx="16" fill="${P.soft}" stroke="${P.accent}" stroke-width="3"/>`;
-  s += rtlText(1144 - big / 2, baseline - big / 2 + 12, `${fa(trimNum(t.display))} کیلومترمربع`, { size: 33, color: P.accent, anchor: "middle" });
-  s += rtlText(1144 - big / 2, baseline + 46, t.name, { size: 32, anchor: "middle" });
-  const sx = 130;
+  s += `<rect x="${R - big}" y="${baseline - big}" width="${big}" height="${big}" rx="16" fill="${P.soft}" stroke="${P.accent}" stroke-width="3"/>`;
+  s += rtlText(R - big / 2, baseline - big / 2 + 12, `${fa(trimNum(t.display))} کیلومترمربع`, { size: 33, color: P.accent, anchor: "middle" });
+  s += rtlText(R - big / 2, baseline + 46, t.name, { size: 29, anchor: "middle" });
+  const sx = 250;
   s += `<rect x="${sx}" y="${baseline - small}" width="${small}" height="${small}" rx="9" fill="${P.orange}"/>`;
   s += rtlText(sx + small / 2, baseline - small - 58, b.name, { size: 30, anchor: "middle" });
   s += rtlText(sx + small / 2, baseline - small - 20, `${fa(trimNum(b.display))} کیلومترمربع`, { size: 23, color: P.orange, anchor: "middle" });
-  s += rtlText(sx + small / 2, baseline + 46, "", { size: 1, anchor: "middle" });
-  s += gapPill(600, 372, "۳۵ برابر", "مساحت");
+  s += gapPill(CX, 372, "۳۵ برابر", "مساحت");
   return s;
 }
 
@@ -374,17 +385,17 @@ function chart006(a) {
 function chart007(a) {
   const negs = [...(a.bottom_items || []).filter((x) => x.value < 0)].reverse();
   const rows = [...a.top_items.slice(0, 3), ...negs];
-  const axisX = 560, maxW = 400, y0 = 292, step = 42;
+  const axisX = 420, maxW = 360, y0 = 292, step = 42;
   let s = `<line x1="${axisX}" y1="262" x2="${axisX}" y2="${262 + rows.length * step + 8}" stroke="${P.ink}" stroke-width="3" stroke-opacity="0.7"/>`;
-  s += rtlText(axisX + 330, 252, "رشد جمعیت", { size: 22, weight: 400, color: P.muted, anchor: "middle" });
-  s += rtlText(axisX - 210, 252, "کاهش", { size: 22, weight: 400, color: P.orange, anchor: "middle" });
+  s += rtlText(axisX + 300, 252, "رشد جمعیت", { size: 22, weight: 400, color: P.muted, anchor: "middle" });
+  s += rtlText(axisX - 180, 252, "کاهش", { size: 22, weight: 400, color: P.orange, anchor: "middle" });
   rows.forEach((it, i) => {
     const y = y0 + i * step;
     const len = Math.max(10, Math.round((Math.abs(it.value) / 2.53) * maxW));
     const pos = it.value >= 0;
     const bx = pos ? axisX : axisX - len;
     s += `<rect x="${bx}" y="${y - 17}" width="${len}" height="24" rx="12" fill="${pos ? P.accentSoft[0] : P.orange}"/>`;
-    s += rtlText(1144, y + 3, it.name, { size: nameSize(it.name, 28) });
+    s += rtlText(R, y + 3, it.name, { size: nameSize(it.name, 28) });
     if (pos) s += rtlText(axisX + len + 16, y + 3, fmtDisplay(it), { size: 24, color: P.accent, anchor: "start" });
     else s += rtlText(axisX - len - 16, y + 3, fmtDisplay(it), { size: 24, color: P.orange, anchor: "end" });
   });
@@ -394,14 +405,14 @@ function chart007(a) {
 // RNK-009 — urban share as proportion tracks: Tehran 99.5% vs Khodaafrin 5.8%.
 function chart009(a) {
   const t = a.top_items[0], b = a.bottom_items[0];
-  const trackX = 56, trackW = 1088;
+  const trackX = L, trackW = R - L;
   let s = "";
   const row = (it, y, caption, inside) => {
     const segW = Math.max(10, Math.round((it.value / 100) * trackW));
-    let r = rtlText(1144, y - 18, caption, { size: 25, weight: 400, color: P.muted });
+    let r = rtlText(R, y - 18, caption, { size: 25, weight: 400, color: P.muted });
     r += `<rect x="${trackX}" y="${y}" width="${trackW}" height="54" rx="27" fill="#E8E4D8"/>`;
     r += `<rect x="${trackX + trackW - segW}" y="${y}" width="${segW}" height="54" rx="27" fill="${P.accent}"/>`;
-    if (inside) r += rtlText(1144 - 36, y + 38, `${it.name} · ${fmtDisplay(it)} شهری`, { size: 29, color: "#FFFFFF" });
+    if (inside) r += rtlText(R - 36, y + 38, `${it.name} · ${fmtDisplay(it)} شهری`, { size: 29, color: "#FFFFFF" });
     else {
       r += rtlText(trackX + trackW - segW - 22, y + 38, `${it.name} · ${fmtDisplay(it)} شهری`, { size: 29, color: P.ink });
     }
@@ -422,30 +433,31 @@ function chart010(a) {
     for (let i = 0; i < count; i++) d += `<circle cx="${xRight - r - i * gapD}" cy="${y}" r="${r}" fill="${color}"/>`;
     return d;
   };
-  s += rtlText(1144, 292, `${t.name} · ${fa(trimNum(t.display))} مرد به ازای هر ۱۰۰ زن`, { size: 32, color: P.accent });
+  s += rtlText(R, 292, `${t.name} · ${fa(trimNum(t.display))} مرد به ازای هر ۱۰۰ زن`, { size: 32, color: P.accent });
   let y = 330;
   for (let i = 0; i < men; i++) {
     const col = i % 14, rowI = Math.floor(i / 14);
-    s += `<circle cx="${1144 - 14 - col * 36}" cy="${y + rowI * 36}" r="12" fill="${P.accent}"/>`;
+    s += `<circle cx="${R - 14 - col * 36}" cy="${y + rowI * 36}" r="12" fill="${P.accent}"/>`;
   }
   y = 330 + Math.ceil(men / 14) * 36 + 34;
-  s += dotRow(10, 1144, y, 12, 36, P.orange);
-  s += rtlText(1144, y + 52, `به ازای هر ۱۰۰ زن در ${t.name}`, { size: 25, weight: 400, color: P.muted });
-  s += rtlText(1144, 572, `${b.name}: تقریباً برابر (${fa(trimNum(b.display))} مرد)`, { size: 26, weight: 400, color: P.ink });
+  s += dotRow(10, R, y, 12, 36, P.orange);
+  s += rtlText(R, y + 52, `به ازای هر ۱۰۰ زن در ${t.name}`, { size: 25, weight: 400, color: P.muted });
+  s += rtlText(R, 572, `${b.name}: تقریباً برابر (${fa(trimNum(b.display))} مرد)`, { size: 26, weight: 400, color: P.ink });
   return s;
 }
 
 // RNK-018 — route from Tehran: pins along a dashed road, distances along it.
 function chart018(a) {
   const items = a.items.slice(0, 3);
-  const y = 420, x0 = 1040, maxKm = 36.8;
-  const lastX = Math.round(x0 - 150 - Math.sqrt(items[items.length - 1].value / maxKm) * 760);
+  const y = 420, x0 = R - 90, maxKm = 36.8;
+  const px = (v) => Math.round(x0 - 150 - Math.sqrt(v / maxKm) * 540);
+  const lastX = px(items[items.length - 1].value);
   let s = `<line x1="${x0}" y1="${y}" x2="${lastX - 28}" y2="${y}" stroke="${P.muted}" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round"/>`;
   const pin = (x, cy, color, r = 13) => `<circle cx="${x}" cy="${cy}" r="${r}" fill="${color}"/><circle cx="${x}" cy="${cy}" r="${r + 7}" fill="none" stroke="${color}" stroke-width="3" stroke-opacity="0.45"/>`;
   s += pin(x0, y, P.accent, 17);
   s += rtlText(x0, y - 42, "تهران", { size: 34, color: P.accent, anchor: "middle" });
   items.forEach((it, i) => {
-    const x = Math.round(x0 - 150 - Math.sqrt(it.value / maxKm) * 760);
+    const x = px(it.value);
     const above = i % 2 === 0;
     s += pin(x, y, P.warmDark, 11);
     if (above) {
@@ -463,13 +475,13 @@ function chart018(a) {
 function chart019(a) {
   const c = 817.0, filled = 0.635 * c;
   let s = "";
-  s += `<circle cx="360" cy="395" r="130" fill="none" stroke="#E3E0D5" stroke-width="46"/>`;
-  s += `<circle cx="360" cy="395" r="130" fill="none" stroke="${P.accent}" stroke-width="46" stroke-dasharray="${filled} ${c}" transform="rotate(-90 360 395)" stroke-linecap="round"/>`;
-  s += rtlText(360, 392, "۶۳٫۵٪", { size: 56, anchor: "middle" });
-  s += rtlText(360, 434, "جمعیت کشور", { size: 26, weight: 400, color: P.muted, anchor: "middle" });
-  s += rtlText(1144, 336, "۱۰ استان پرجمعیت", { size: 38 });
-  s += rtlText(1144, 390, "حدود دوسوم جمعیت ایران", { size: 30, weight: 400, color: P.muted });
-  s += rtlText(1144, 452, "بزرگ‌ترین سهم: تهران ۱۶٫۶٪", { size: 29, color: P.accent });
+  s += `<circle cx="335" cy="395" r="130" fill="none" stroke="#E3E0D5" stroke-width="46"/>`;
+  s += `<circle cx="335" cy="395" r="130" fill="none" stroke="${P.accent}" stroke-width="46" stroke-dasharray="${filled} ${c}" transform="rotate(-90 335 395)" stroke-linecap="round"/>`;
+  s += rtlText(335, 392, "۶۳٫۵٪", { size: 56, anchor: "middle" });
+  s += rtlText(335, 434, "جمعیت کشور", { size: 26, weight: 400, color: P.muted, anchor: "middle" });
+  s += rtlText(R, 336, "۱۰ استان پرجمعیت", { size: 38 });
+  s += rtlText(R, 390, "حدود دوسوم جمعیت ایران", { size: 30, weight: 400, color: P.muted });
+  s += rtlText(R, 452, "بزرگ‌ترین سهم: تهران ۱۶٫۶٪", { size: 29, color: P.accent });
   return s;
 }
 
@@ -559,9 +571,9 @@ async function main() {
     ${rtlText(cellW - 36, 84, "تصویر شاخص RNK", { size: 33, color: "#FFFFFF" })}
     ${rtlText(cellW - 36, 136, "ساده و مینیمال · یک نمودار گرافیکی مرتبط با موضوع", { size: 24, weight: 400, color: "#CBD5E1" })}
     ${rtlText(cellW - 36, 176, "سایز استاندارد: ۱۲۰۰×۶۷۵ · WebP", { size: 24, weight: 400, color: "#CBD5E1" })}
-    ${rtlText(cellW - 36, 214, "مناسب تصویر شاخص و متن مقاله", { size: 24, weight: 400, color: "#CBD5E1" })}
-    ${rtlText(cellW - 36, 254, "خوانا در بندانگشتی · حداکثر ۳ برچسب داده", { size: 24, weight: 400, color: "#CBD5E1" })}
-    ${rtlText(cellW - 36, 302, "همین تصویر، تصویر شاخص و تصویر درون متن مقاله است", { size: 24, color: P.warm })}
+    ${rtlText(cellW - 36, 214, "همین تصویر، تصویر شاخص است؛ تصویر قدیمی داخل متن", { size: 24, weight: 400, color: "#CBD5E1" })}
+    ${rtlText(cellW - 36, 254, "حاشیهٔ امن: بدون برش در کارت‌های آرشیو", { size: 24, weight: 400, color: "#CBD5E1" })}
+    ${rtlText(cellW - 36, 302, "خوانا در بندانگشتی · حداکثر ۳ برچسب داده", { size: 24, color: P.warm })}
   </svg>`;
   const specIdx = pngs.length;
   comps.push({ input: Buffer.from(specTile), left: pad + (specIdx % 2) * (cellW + gap), top: pad + Math.floor(specIdx / 2) * (cellH + gap) });

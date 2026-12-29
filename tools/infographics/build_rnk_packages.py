@@ -4,13 +4,17 @@ Rebuild RNK article packages with new featured images.
 
 Takes the ORIGINAL Drive batch ZIPs (outer ZIP of inner RNK-XXX.zip packages:
 article.json + content.html + cover.webp + serp_thumb.webp + filter reports),
-swaps in the newly rendered featured cover (and a serp_thumb regenerated from
-it at the original 600x450), and emits one outer ZIP the GP article-ZIP
-importer accepts (30 inner packages max, matching its per-upload cap).
+swaps in the newly rendered featured cover, keeps the ORIGINAL cover as
+the in-article image, and emits outer ZIPs the GP article-ZIP importer
+accepts (live tool caps uploads at 20, so deliver in <=20 batches).
 
-On import the site replaces the featured image AND substitutes
-{{INFOGRAPHIC_URL}} in content.html with the new cover URL, so the same new
-image shows at the top of the article and inside the body.
+On import the new cover becomes the featured image. The old infographic
+rides the package's serp slot: content.html's infographic figure is pointed
+at {{SERP_THUMB_URL}} (the theme strips the sa-serp-figure on render but
+keeps sa-infographic-figure), so the body shows the old image — different
+from the featured image, no duplication. The new covers are rendered with
+a horizontal safe zone (see render_rnk_featured.mjs) so archive-card
+center-crops never cut text.
 
 Usage:
   python3 tools/infographics/build_rnk_packages.py --from 1 --to 30 \
@@ -161,7 +165,11 @@ def main():
             files = dict(orig)
             files["article.json"] = normalize_article(orig["article.json"])
             files["cover.webp"] = cover_path.read_bytes()
-            files["serp_thumb.webp"] = make_serp(cover_path, td)
+            # Body image = the ORIGINAL cover, riding the serp slot (see
+            # module docstring): infographic figure -> {{SERP_THUMB_URL}}.
+            files["serp_thumb.webp"] = orig["cover.webp"]
+            files["content.html"] = orig["content.html"].replace(
+                b"{{INFOGRAPHIC_URL}}", b"{{SERP_THUMB_URL}}")
             buf = io.BytesIO()
             with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
                 for name in ORDER:
@@ -184,6 +192,7 @@ def main():
         print(f"wrote {covers_path} ({covers_path.stat().st_size} bytes)")
 
     # ---- validate the built outer ZIP the way the importer reads it ----
+    orig_cover_bytes = {rid: originals[rid]["cover.webp"] for rid in ids}
     subprocess.run(["node", "-e", r"""
 const sharp = require(process.env.SHARP_PATH || '/tmp/sh/node_modules/sharp');
 const AdmZip = null;
@@ -220,8 +229,13 @@ const AdmZip = null;
                 if bad_seo:
                     print(rid, "BAD seo keys", bad_seo); ok = False
                 html = iz.read("content.html").decode("utf-8", "replace")
-                if html.count("{{INFOGRAPHIC_URL}}") != 1:
-                    print(rid, "placeholder count", html.count("{{INFOGRAPHIC_URL}}")); ok = False
+                # After the swap: no {{INFOGRAPHIC_URL}}; {{SERP_THUMB_URL}}
+                # appears twice (infographic figure + stripped serp figure).
+                if html.count("{{INFOGRAPHIC_URL}}") != 0 or html.count("{{SERP_THUMB_URL}}") != 2:
+                    print(rid, "placeholder counts INFO/SERP",
+                          html.count("{{INFOGRAPHIC_URL}}"), html.count("{{SERP_THUMB_URL}}")); ok = False
+                if iz.read("serp_thumb.webp") != orig_cover_bytes[rid]:
+                    print(rid, "serp_thumb is not the original cover"); ok = False
                 pathlib.Path(f"/tmp/validate-{rid}-cover.webp").write_bytes(iz.read("cover.webp"))
                 pathlib.Path(f"/tmp/validate-{rid}-serp.webp").write_bytes(iz.read("serp_thumb.webp"))
     # dimension check via sharp
@@ -233,7 +247,7 @@ const sharp = require(process.env.SHARP_PATH || '/tmp/sh/node_modules/sharp');
     const c = await sharp(`/tmp/validate-${id}-cover.webp`).metadata();
     const s = await sharp(`/tmp/validate-${id}-serp.webp`).metadata();
     if (c.width !== 1200 || c.height !== 675 || c.format !== 'webp') { console.log(id, 'BAD cover', c.width, c.height, c.format); process.exitCode = 1; }
-    if (s.width !== 600 || s.height !== 450 || s.format !== 'webp') { console.log(id, 'BAD serp', s.width, s.height, s.format); process.exitCode = 1; }
+    if (s.width !== 1200 || s.height !== 675 || s.format !== 'webp') { console.log(id, 'BAD serp(original cover)', s.width, s.height, s.format); process.exitCode = 1; }
   }
   console.log('dims OK for', ids.length, 'packages');
 })();
