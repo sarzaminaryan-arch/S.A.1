@@ -4,6 +4,7 @@
 Run from anywhere: python3 tools/check_new_goals.py
 """
 import csv
+import json
 import re
 import sys
 from collections import Counter
@@ -65,9 +66,14 @@ def main():
     check(sum(int(r['doctors_1405']) for r in provinces) == 176643, 'doctors_1405: not the national total')
 
     text = (THEME / 'data' / 'topics.php').read_text(encoding='utf-8')
-    categories = set(re.findall(r"^\t'([a-z-]+)'\s*=>", text, flags=re.M))
-    parents = set(re.findall(r"'parent'\s*=> '([a-z-]+)'", text))
+    categories = set(re.findall(r"^\t'([a-z0-9-]+)'\s*=>", text, flags=re.M))
+    parents = set(re.findall(r"'parent'\s*=> '([a-z0-9-]+)'", text))
     check(len(parents) == 2, 'data/topics.php: only two top-level categories')
+    check('100-rankings' in categories - parents, 'data/topics.php: 100-rankings is a subcategory')
+    block = re.search(r"'100-rankings' => array\(.*?'articles'\s*=> array\((.*?)\)", text, flags=re.S)
+    planned_100 = re.findall(r"'([a-z0-9-]+)'", block.group(1)) if block else []
+    rnk = json.loads((ROOT / 'content-catalog' / 'ranking-articles' / 'topics-100.json').read_text(encoding='utf-8'))['topics']
+    check([row['slug'] for row in rnk] == planned_100, 'data/topics.php: RNK-001..100 planned in 100-rankings')
     topics = read('topics.csv')
     check([int(r['id']) for r in topics] == list(range(1, 68)), 'topics.csv: ids 1-67')
     for row in topics:

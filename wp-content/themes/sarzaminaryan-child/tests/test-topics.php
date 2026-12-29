@@ -105,6 +105,21 @@ foreach ( $data as $slug => $topic ) {
 sa_topic_assert( array() === $missing, 'every linked indicator is live on the site ' . implode( ',', $missing ) );
 sa_topic_assert( count( $planned ) === count( array_unique( $planned ) ) && count( $planned ) > 50, 'every planned article has one category' );
 sa_topic_assert( array() === $data['rankings-iran']['articles'] && array() === $data['sport-iran']['articles'], 'articles go to a child, not to the parent' );
+sa_topic_assert(
+	isset( $data['100-rankings'] )
+	&& 'rankings-iran' === $data['100-rankings']['parent']
+	&& '۱۰۰ رنکینگ' === $data['100-rankings']['name']
+	&& 'rankings' === $data['100-rankings']['section']
+	&& 100 === count( $data['100-rankings']['articles'] )
+	&& 'top-10-most-populous-counties-iran' === $data['100-rankings']['articles'][0]
+	&& 'best-province-to-live-in-iran-ranking' === $data['100-rankings']['articles'][99],
+	'RNK-001..100 are planned in the 100-rankings child of rankings-iran'
+);
+sa_topic_assert(
+	'100-rankings' === sa_topic_planned_for( 'top-10-most-populous-counties-iran' )
+	&& '100-rankings' === sa_topic_planned_for( 'best-province-to-live-in-iran-ranking' ),
+	'an RNK slug is planned for 100-rankings'
+);
 $terms = &$GLOBALS['t']['terms'];
 sa_topic_assert( array() === $terms && '' === sa_topic_url( 'sport-iran' ), 'loading the module creates no category' );
 sa_topic_assert( array() === sa_topic_nav_item( 'sport-iran' ), 'a planned section has no menu entry' );
@@ -195,6 +210,8 @@ $GLOBALS['t']['single']   = true;
 sa_topic_assert( 'iran-football' === sa_topic_current() && 'sport' === sa_topic_section(), 'the child category decides the topic of an article' );
 $trail = sa_topic_trail( 'iran-football' );
 sa_topic_assert( 'ورزش ایران' === $trail[0]['name'] && 'فوتبال ایران' === $trail[1]['name'], 'breadcrumb: parent, then child' );
+$trail_100 = sa_topic_trail( '100-rankings' );
+sa_topic_assert( 'رتبه‌بندی استان‌ها و شهرها' === $trail_100[0]['name'] && '۱۰۰ رنکینگ' === $trail_100[1]['name'], 'breadcrumb for 100-rankings: rankings parent, then child' );
 $guide                   = (object) array( 'slug' => 'camping-survival', 'name' => 'کمپینگ', 'count' => 0 );
 $GLOBALS['t']['cats'][7] = array( $guide );
 sa_topic_assert( '' === sa_topic_current(), 'a guide post is not a topic' );

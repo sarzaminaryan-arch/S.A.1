@@ -6,7 +6,7 @@
 
 model:
   name: Iran Travel Knowledge Graph
-  version: "1.5"
+  version: "1.6"
   status_legend:
     active: Built in v1.0. Must exist before launch.
     reserved: Designed in v1.0, not built yet. Names/slugs/URLs/relation slots are locked.
@@ -263,7 +263,7 @@ taxonomies:
     applies_to: [accommodation]
 
 # ---------------------------------------------------------------------
-# LEVEL 2b — EDITORIAL CATEGORIES (v1.5): a plan, not terms to create
+# LEVEL 2b — EDITORIAL CATEGORIES (v1.6): a plan, not terms to create
 # ---------------------------------------------------------------------
 # Terms of the WordPress core taxonomy `category` for ordinary posts (articles).
 # Kept apart from `taxonomies` on purpose: that map is registered by the theme, and
@@ -311,6 +311,11 @@ editorial_categories:
       name: نبرد استان‌ها
       description: مقایسهٔ رودرروی دو استان در شاخص‌های رسمی و کارنامهٔ هر استان.
       indicators: [sis, population, lfs_unemployment, literacy_rate]
+    - slug: 100-rankings
+      parent: rankings-iran
+      name: ۱۰۰ رنکینگ
+      description: مجموعهٔ صد مقالهٔ رقابتی رتبه‌بندی استان‌ها و شهرستان‌های ایران (RNK-001 تا RNK-100) بر پایهٔ آمار رسمی.
+      indicators: [population, lfs_unemployment, literacy_rate, sis]
     - slug: sport-iran
       name: ورزش ایران
       nav: ورزش و فوتبال
