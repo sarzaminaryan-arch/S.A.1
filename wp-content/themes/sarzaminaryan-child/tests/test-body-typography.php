@@ -8,6 +8,9 @@
  * 4) v2.55.34 — ستون دسکتاپ استاندارد گوگل: --sa-max-text برابر min(44rem,100%)،
  *    سقف ستون مقاله در همهٔ عرض‌ها (قانون پایانی)، و دکمهٔ بازگشت بالای فوتر/
  *    زیر منوی موبایل ناپدید می‌شود (motion.js + :has در child.css).
+ * 5) v2.55.35 — دکمه‌های منابع موبایل بریده نمی‌شوند (بدون nowrap/… در منبع و قانون
+ *    پایانی)، عنوان کارت مرتبط دوخطی clamp است (نه تک‌خطی)، و مرتبط موبایل
+ *    دو ستون جمع‌وجور با چکیدهٔ پنهان است.
  * اجرای مستقل: php tests/test-body-typography.php
  */
 $sa_root = dirname( __DIR__ ) . '/';
@@ -51,5 +54,12 @@ $motion = file_get_contents($sa_root . 'assets/js/motion.js');
 sa_bt_check(false !== strpos($motion, 'IntersectionObserver'), 'back-to-top watches the footer');
 sa_bt_check(false !== strpos($motion, '! footerVisible'), 'back-to-top hides while the footer is on screen');
 
+// 5) v2.55.35 — sources buttons never truncate; related titles clamp; compact mobile related grid
+sa_bt_check(false !== strpos($css, 'v2.55.35'), 'v2.55.35 law block present');
+sa_bt_check(false !== strpos($css, 'overflow-wrap: anywhere !important;'), 'source labels wrap fully (long domains included)');
+sa_bt_check(false !== strpos($css, 'white-space: normal !important;'), 'no nowrap survives on sources buttons / card titles');
+sa_bt_check(false !== strpos($css, 'grid-template-columns: repeat(2, minmax(0, 1fr)) !important;'), 'related grid is two compact columns on mobile');
+sa_bt_check(false !== strpos($css, '#related-articles .sa-card__excerpt'), 'related excerpts hidden on mobile (scoped to the related section)');
+
 if (!$ok) { exit(1); }
-echo "PASS body typography (inline justify normalized, access date kept whole, TOC labels wrap, Google-standard desktop column, footer-aware back-to-top)\n";
+echo "PASS body typography (inline justify normalized, access date kept whole, TOC labels wrap, Google-standard desktop column, footer-aware back-to-top, untruncated sources, clamping related titles, compact mobile related grid)\n";

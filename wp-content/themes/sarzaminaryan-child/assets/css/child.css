@@ -458,9 +458,11 @@
 	font-weight: 800;
 	margin: 0;
 	line-height: 1.5;
-	white-space: nowrap;
+	/* v2.55.35: عنوان کارت دوخطی clamp می‌شود، نه تک‌خطی با … */
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
 	overflow: hidden;
-	text-overflow: ellipsis;
 }
 
 .sa-card__title a {
@@ -11655,11 +11657,10 @@ html.sa-mobile-nav-open {
 	.sa-guide .sa-sources__list > li > a {
 		display: inline-block;
 		max-width: 100%;
-		overflow: hidden;
 		box-sizing: border-box;
 		padding: .45rem .85rem;
 		border: 1px solid rgba(31, 39, 57, .14);
-		border-radius: 999px;
+		border-radius: .9rem;
 		background: #fff;
 		box-shadow: 0 3px 8px rgba(31, 39, 57, .08);
 		color: #131f33; /* 2.47.8: !important حذف شد — لایهٔ M3 (m3.css) با همان ویژگی بعدتر می‌آید */
@@ -11667,8 +11668,9 @@ html.sa-mobile-nav-open {
 		font-weight: 700;
 		line-height: 1.4;
 		text-decoration: none;
-		text-overflow: ellipsis;
-		white-space: nowrap;
+		/* v2.55.35: برچسب منبع هرگز با … بریده نمی‌شود؛ کامل می‌پیچد (گارد: بلاک ۲.۵۵.۳۵ پایین) */
+		white-space: normal;
+		overflow-wrap: anywhere;
 	}
 }
 
@@ -12435,4 +12437,45 @@ body .site-main #sa-toc .sa-toc__item--l3 .sa-toc__link {
 body:has(.sa-mobile-glass.is-open) .sa-to-top {
 	opacity: 0 !important;
 	visibility: hidden !important;
+}
+
+/* ==========================================================================
+   v2.55.35 — واپسین دستهٔ بازبینی RNK-010: منابع (۷) + کارت‌های مرتبط (۱۰،۱۴)
+   (درس در docs/ARTICLE-COLUMN-STANDARD.md §۲٫۵۵٫۳۵)
+   (۷) دکمه‌های منابع موبایل دیگر با nowrap/… بریده نمی‌شوند: برچسب کامل می‌پیچد
+   (از جمله دامنه‌های بلند بی‌فاصله با overflow-wrap:anywhere).
+   (۱۴) عنوان کارت مرتبط تک‌خطیِ … نیست: دوخطی clamp می‌شود.
+   (۱۰) مرتبط در موبایل: دو ستون جمع‌وجور و چکیده پنهان — فقط در بخش «مقالات مرتبط».
+   ========================================================================== */
+body .sa-guide .sa-footnotes__item > a,
+body .sa-guide .sa-sources__list > li > a {
+	white-space: normal !important;
+	overflow: visible !important;
+	text-overflow: clip !important;
+	overflow-wrap: anywhere !important;
+	border-radius: 0.9rem !important;
+}
+body .sa-card__title {
+	white-space: normal !important;
+	overflow: hidden !important;
+	text-overflow: clip !important;
+	display: -webkit-box !important;
+	-webkit-box-orient: vertical !important;
+	-webkit-line-clamp: 2 !important;
+}
+@media (max-width: 640px) {
+	body #related-articles .sa-grid-cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 0.65rem !important;
+	}
+	body #related-articles .sa-card__excerpt {
+		display: none !important;
+	}
+	body #related-articles .sa-card__body {
+		padding: 0.65rem 0.75rem 0.8rem !important;
+	}
+	body #related-articles .sa-card__title {
+		font-size: 0.92rem !important;
+		line-height: 1.5 !important;
+	}
 }
