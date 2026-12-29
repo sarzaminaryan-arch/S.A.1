@@ -23,6 +23,7 @@ import argparse
 import io
 import json
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -40,6 +41,62 @@ ALLOWED = {"article.json", "content.html", "cover.webp", "serp_thumb.webp",
            "filter-report.json", "filter-report.md"}
 ORDER = ["article.json", "content.html", "cover.webp", "serp_thumb.webp",
          "filter-report.json", "filter-report.md"]
+
+
+def org_guess(title, url):
+    t = title or ""
+    if "sarzaminaryan.ir" in url:
+        return "سرزمین آریان"
+    if "تابناک" in t:
+        return "تابناک"
+    if "همشهری" in t:
+        return "همشهری آنلاین"
+    m = re.match(r"^https?://([^/\s]+)", url or "")
+    return m.group(1) if m else "سرزمین آریان"
+
+
+def normalize_article(raw):
+    """
+    Bring article.json into the dialect the GP importer validates
+    (sa_gp_article_meta): sources rows must be {title, org, url[, date,
+    accessed_on]} with string values and absolute URLs; faq rows must be
+    {q, a}. The RNK-021..030 originals use an older dialect
+    ({label, url} with site-relative URLs; {question, answer}) which the
+    importer rejects with 'ساختار منبع نادرست است.' / 'پرسش یا پاسخ ناقص است.'
+    Idempotent for already-valid packages (RNK-001..020).
+    """
+    data = json.loads(raw)
+    srcs = data.get("sources")
+    if isinstance(srcs, list):
+        fixed = []
+        for row in srcs:
+            if not isinstance(row, dict):
+                fixed.append(row)
+                continue
+            url = str(row.get("url") or "")
+            if url.startswith("/"):
+                url = "https://sarzaminaryan.ir" + url
+            title = str(row.get("title") or row.get("label") or "")
+            org = str(row.get("org") or "") or org_guess(title, url)
+            new = {"title": title, "org": org, "url": url}
+            for k in ("date", "accessed_on"):
+                if isinstance(row.get(k), str):
+                    new[k] = row[k]
+            fixed.append(new)
+        data["sources"] = fixed
+    faq = data.get("faq")
+    if isinstance(faq, list):
+        fixed = []
+        for row in faq:
+            if isinstance(row, dict):
+                fixed.append({
+                    "q": str(row.get("q") or row.get("question") or ""),
+                    "a": str(row.get("a") or row.get("answer") or ""),
+                })
+            else:
+                fixed.append(row)
+        data["faq"] = fixed
+    return json.dumps(data, ensure_ascii=False, indent=1).encode("utf-8")
 
 
 def load_originals(patterns):
@@ -102,6 +159,7 @@ def main():
                 return 1
             cover_path = find_cover(cover_dirs, rid)
             files = dict(orig)
+            files["article.json"] = normalize_article(orig["article.json"])
             files["cover.webp"] = cover_path.read_bytes()
             files["serp_thumb.webp"] = make_serp(cover_path, td)
             buf = io.BytesIO()
@@ -144,6 +202,23 @@ const AdmZip = null;
                     print(rid, "BAD id", meta.get("id")); ok = False
                 if meta.get("filter", {}).get("passed") is not True:
                     print(rid, "filter not passed"); ok = False
+                # simulate importer validation (sa_gp_article_meta)
+                src_allowed = {"title", "org", "url", "date", "accessed_on"}
+                for row in meta.get("sources") or []:
+                    if (not isinstance(row, dict) or set(row) - src_allowed
+                            or not all(isinstance(v, str) for v in row.values())
+                            or not re.match(r"^https?://[^/\s]+", row.get("url") or "")):
+                        print(rid, "BAD source row", row); ok = False
+                for row in meta.get("faq") or []:
+                    if not (isinstance(row, dict) and str(row.get("q") or "").strip()
+                            and str(row.get("a") or "").strip()):
+                        print(rid, "BAD faq row", row); ok = False
+                seo_allowed = {"title", "description", "keyword", "og_title",
+                               "og_description", "canonical", "noindex",
+                               "alt", "serp_alt", "schema_type"}
+                bad_seo = set(meta.get("seo") or {}) - seo_allowed
+                if bad_seo:
+                    print(rid, "BAD seo keys", bad_seo); ok = False
                 html = iz.read("content.html").decode("utf-8", "replace")
                 if html.count("{{INFOGRAPHIC_URL}}") != 1:
                     print(rid, "placeholder count", html.count("{{INFOGRAPHIC_URL}}")); ok = False
