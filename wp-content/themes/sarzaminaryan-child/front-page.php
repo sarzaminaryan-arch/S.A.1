@@ -45,6 +45,10 @@ $sa_tarin    = function_exists( 'sa_tarin_ha_page_url' ) ? (string) sa_tarin_ha_
 $sa_sports   = function_exists( 'sa_topic_hub_url' ) ? (string) sa_topic_hub_url( 'sport-iran' ) : '';
 $sa_rankings = ( function_exists( 'sa_rankings_enabled' ) && sa_rankings_enabled() && function_exists( 'sa_rankings_page_url' ) ) ? (string) sa_rankings_page_url() : '';
 $sa_lfs_url  = function_exists( 'sa_rankings_section_url' ) ? (string) sa_rankings_section_url( 'unemployment' ) : '';
+$sa_100      = function_exists( 'sa_topic_url' ) ? (string) sa_topic_url( '100-rankings' ) : '';
+if ( '' === $sa_100 && '' !== $sa_rankings ) {
+	$sa_100 = untrailingslashit( $sa_rankings ) . '#sa-100-rankings';
+}
 
 /* ---- Stats straight from the database (informational; no duplicate links) ---- */
 $sa_count = static function ( $type ) {
@@ -136,11 +140,11 @@ $sa_raw_hubs = array(
 		'icon'  => '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
 	),
 	array(
-		'title' => __( 'مقالات و دانستنی‌ها', $sa_td ),
-		'sub'   => __( 'فهرست کامل مطالب و نوشته‌ها', $sa_td ),
-		'url'   => $sa_url_posts,
+		'title' => __( '۱۰۰ رنکینگ', $sa_td ),
+		'sub'   => __( '۱۰۰ مقالهٔ رقابتی رتبه‌بندی استان‌ها و شهرستان‌ها', $sa_td ),
+		'url'   => $sa_100,
 		'tone'  => 'slate',
-		'icon'  => '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
+		'icon'  => '<path d="M4 19h16"/><path d="M7 15v-4M12 15V6M17 15v-7"/>',
 	),
 );
 $sa_hubs      = array();

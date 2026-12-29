@@ -173,6 +173,9 @@ hr_assert( false !== strpos( substr( $tpl, $recent_pos, 2000 ), 'loading="lazy"'
 hr_assert( false === strpos( $tpl, 'ترتیب: تازه‌ترین به‌روزرسانی اول' ), 'v2.38.0 (owner order 2026-12-02): the ordering note is no longer printed — it described the layout to the reader, not content' );
 hr_assert( false === strpos( $tpl, 'ده مقالهٔ آخر در کادرهای هم‌اندازه' ), 'v2.38.0 (owner order 2026-12-02): the layout description under «مقالات اخیر دانشنامه» is gone' );
 hr_assert( false !== strpos( $tpl, 'راهنماها و مقالات تازه' ), 'the section heading itself stays' );
+hr_assert( false !== strpos( $tpl, '۱۰۰ رنکینگ' ), 'v2.55.26 owner order: the home hub box is «۱۰۰ رنکینگ»' );
+hr_assert( false === strpos( $tpl, 'مقالات و دانستنی‌ها' ), 'v2.55.26 owner order: the «مقالات و دانستنی‌ها» hub box is replaced' );
+hr_assert( false !== strpos( $tpl, "sa_topic_url( '100-rankings' )" ), 'v2.55.26: the box links to the 100-rankings archive once its first article is published' );
 
 /* 4b — v2.32.0 owner order: the date is replaced by the article category in red. */
 $recent_block = substr( $tpl, $recent_pos, 3000 );
