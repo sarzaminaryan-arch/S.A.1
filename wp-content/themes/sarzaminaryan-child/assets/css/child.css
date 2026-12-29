@@ -12222,3 +12222,38 @@ body .sa-guide #sa-toc.sa-toc .sa-toc__num {
 		min-width: 560px;
 	}
 }
+
+/* ==========================================================================
+   v2.55.30 — ستون متن مقاله: پایان بریدگی برچسب‌های TOC و شکست تاریخ دسترسی
+   (درس کامل: docs/ARTICLE-COLUMN-STANDARD.md)
+   - برچسب فهرست مطالب: در sa-2026.css با white-space:nowrap قفل شده بود و چون
+     flex-item زیر min-content کوچک نمی‌شود، متن از لبهٔ چپ (پایان RTL) بریده
+     می‌شد. اینجا می‌پیچد؛ ویژگی گزینشگر از قاعدهٔ sa-2026.css بالاتر است.
+   - لینک TOC هنگام چندخطه‌شدن برچسب، از بالا تراز می‌شود تا نشان شماره روی
+     خط اول بنشیند.
+   - .sa-nowrap (خروجی فیلتر رندر sa_rank_enhance_content) تاریخ دسترسی را
+     هنگام شکست خط یکپارچه نگه می‌دارد.
+   - خانه‌های منابعِ بلند (عنوان/URLهای طولانی) داخل باکس می‌شکنند.
+   ========================================================================== */
+.sa-toc .sa-toc__list .sa-toc__label,
+.sa-2026 .sa-toc .sa-toc__list .sa-toc__label {
+	white-space: normal;
+	overflow: visible;
+	text-overflow: clip;
+	min-width: 0;
+	overflow-wrap: break-word;
+}
+.sa-toc .sa-toc__list .sa-toc__link,
+.sa-2026 .sa-toc .sa-toc__list .sa-toc__link {
+	align-items: flex-start;
+}
+.sa-toc__num {
+	margin-block-start: 0.12rem;
+}
+.sa-nowrap {
+	white-space: nowrap;
+}
+.sa-sources li,
+.sa-sources--compact li {
+	overflow-wrap: break-word;
+}

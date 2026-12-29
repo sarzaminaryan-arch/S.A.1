@@ -113,6 +113,32 @@ function sa_2026_tables_to_text( $content ) {
 add_filter( 'the_content', 'sa_2026_tables_to_text', 12 );
 
 /**
+ * 2.55.30 — نرمال‌سازی تراز متن بدنه هنگام نمایش.
+ *
+ * مقاله‌های واردشدهٔ دسته‌ای (بسته‌های ZIP) گاهی روی هر پاراگراف
+ * style="text-align: justify" اینلاین دارند که روی قاعدهٔ استایل‌شیت
+ * (text-align: start از 2.13.6 — درخواست مالک: فاصلهٔ طبیعی کلمات) می‌برد و
+ * فاصلهٔ کلمات فارسی را کشیده و ناهموار نشان می‌دهد. اینجا justify اینلاین و
+ * align="justify" به تراز شروع برمی‌گردند؛ ترازهای دیگر دست‌نخورده می‌مانند.
+ * درس: docs/ARTICLE-COLUMN-STANDARD.md
+ *
+ * @param string $content Post content HTML.
+ * @return string
+ */
+function sa_2026_normalize_alignment( $content ) {
+	if ( ! is_string( $content ) || '' === $content || false === stripos( $content, 'justify' ) ) {
+		return $content;
+	}
+	if ( is_feed() ) {
+		return $content;
+	}
+	$content = preg_replace( '#(text-align\s*:\s*)justify\b#i', '${1}start', $content );
+	$content = preg_replace( '#(\balign\s*=\s*["\'])justify(["\'])#i', '${1}right${2}', $content );
+	return $content;
+}
+add_filter( 'the_content', 'sa_2026_normalize_alignment', 11 );
+
+/**
  * First usable image of the body, used when a post has no featured image.
  *
  * Owner report: every card of «گنجینه دیدنی‌ها» showed the same placeholder while
@@ -215,6 +241,10 @@ function sa_rank_enhance_content( $content ) {
 
 	// 4) Tag existing <section class="sa-sources"> so compact delicate style applies uniformly.
 	$content = preg_replace( '#class=(["\'])sa-sources\1#i', 'class="sa-sources sa-sources--compact"', $content );
+
+	// 5) 2.55.30 — پرانتز تاریخ دسترسی («(دسترسی: ۲۰۲۶-۱۲-۲۶)») هنگام شکست خط تکه‌تکه
+	// و با جهت‌گیری دوزبانه وارونه دیده می‌شد؛ یکپارچه در <span class="sa-nowrap"> می‌نشیند.
+	$content = preg_replace( '#\(دسترسی:\s*[^()]*\d[^()]*\)#u', '<span class="sa-nowrap">$0</span>', $content );
 
 	return $content;
 }
