@@ -73,8 +73,9 @@
 	--color-link-hover: var(--sa-navy-950);
 	--color-border: #d8d2c4;
 	--focus-ring: 0 0 0 3px rgba(58, 83, 120, 0.32);
-	/* min(…,100%): روی صفحه‌های موبایل متن تمام‌عرض باشد (۷۲ch خام ستون خالی می‌ساخت) */
-	--sa-max-text: min(72ch, 100%);
+	/* استاندارد گوگل (Material): طول خط خوانا ۴۵–۷۵ نویسه؛ 44rem≈۷۰۴px در همهٔ فونت‌ها ثابت است
+	   (ch با Vazirmatn قابل اتکا نیست). min(…,100%) تا موبایل تمام‌عرض بماند. v2.55.34 */
+	--sa-max-text: min(44rem, 100%);
 }
 
 /* ---------- Header extras ---------- */
@@ -12414,4 +12415,24 @@ body .site-main #sa-toc .sa-toc__item--l3 .sa-toc__link {
 		height: 1.25rem !important;
 		flex-basis: 1.25rem !important;
 	}
+}
+
+/* ==========================================================================
+   v2.55.34 — دستهٔ پایانی بازبینی RNK-010، دو مورد (۴) و (۱۱) (درس در
+   docs/ARTICLE-COLUMN-STANDARD.md §۲٫۵۵٫۳۴)
+   (۱۱) ستون متن دسکتاپ «استاندارد گوگل شود»: سقف خوانایی در همهٔ عرض‌ها.
+   زیر ۱۱۹۹px متغیر --sa-max-text دست‌کم ۱۰۰٪ می‌شود و ستون پست تا عرض کامل
+   کانتینر کشیده می‌شد؛ این قانون با مقدار لفظی و !important ستون مقاله را
+   همیشه روی 44rem≈۷۰۴px (بازهٔ Material: ۴۵–۷۵ نویسه) و وسط‌چین نگه می‌دارد.
+   (۴) دکمهٔ بازگشت به بالا هنگام بازبودن منوی موبایل ناپدید می‌شود؛ مخفی‌شدن
+   بالای فوتر در motion.js (IntersectionObserver) است.
+   ========================================================================== */
+.sa-main--post .entry-content,
+.sa-article .entry-content {
+	max-width: min(44rem, 100%) !important;
+	margin-inline: auto !important;
+}
+body:has(.sa-mobile-glass.is-open) .sa-to-top {
+	opacity: 0 !important;
+	visibility: hidden !important;
 }

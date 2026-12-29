@@ -144,14 +144,25 @@
 		doc.body.appendChild( button );
 
 		var ticking = false;
+		var footerVisible = false;
 
 		function toggle() {
 			ticking = false;
-			if ( window.pageYOffset > window.innerHeight * 2 ) {
+			if ( window.pageYOffset > window.innerHeight * 2 && ! footerVisible ) {
 				button.classList.add( 'is-visible' );
 			} else {
 				button.classList.remove( 'is-visible' );
 			}
+		}
+
+		/* v2.55.34: دکمه هنگام دیده‌شدن فوتر ناپدید می‌شود تا روی لینک‌ها/محتوای
+		   پایانی ننشیند (تداخل گزارش‌شده در بازبینی RNK-010). */
+		var footer = doc.querySelector( 'footer.site-footer, .site-footer' );
+		if ( footer && 'IntersectionObserver' in window ) {
+			new IntersectionObserver( function ( entries ) {
+				footerVisible = !! ( entries[0] && entries[0].isIntersecting );
+				toggle();
+			} ).observe( footer );
 		}
 
 		button.addEventListener( 'click', function () {

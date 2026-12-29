@@ -5,6 +5,9 @@
  *    align="justify" راست می‌شود، ترازهای دیگر دست‌نخورده می‌مانند.
  * 2) sa_rank_enhance_content: پرانتز تاریخ دسترسی در <span class="sa-nowrap"> می‌نشیند.
  * 3) child.css: برچسب TOC می‌پیچد (غلبه بر nowrap در sa-2026.css با ویژگی بالاتر).
+ * 4) v2.55.34 — ستون دسکتاپ استاندارد گوگل: --sa-max-text برابر min(44rem,100%)،
+ *    سقف ستون مقاله در همهٔ عرض‌ها (قانون پایانی)، و دکمهٔ بازگشت بالای فوتر/
+ *    زیر منوی موبایل ناپدید می‌شود (motion.js + :has در child.css).
  * اجرای مستقل: php tests/test-body-typography.php
  */
 $sa_root = dirname( __DIR__ ) . '/';
@@ -37,5 +40,16 @@ $css = file_get_contents($sa_root . 'assets/css/child.css');
 sa_bt_check(false !== strpos($css, '.sa-toc .sa-toc__list .sa-toc__label'), 'TOC label override present');
 sa_bt_check(false !== strpos($css, '.sa-nowrap'), 'sa-nowrap rule present');
 
+// 4) v2.55.34 — desktop column to the Google/Material standard at every width
+sa_bt_check(false !== strpos($css, '--sa-max-text: min(44rem, 100%);'), 'text measure is the Google-standard 44rem');
+sa_bt_check(false === strpos($css, 'min(72ch'), 'retired 72ch measure is gone');
+sa_bt_check(false !== strpos($css, 'v2.55.34'), 'v2.55.34 law block present');
+sa_bt_check(false !== strpos($css, '.sa-main--post .entry-content'), 'post column capped at every width');
+sa_bt_check(false !== strpos($css, 'max-width: min(44rem, 100%) !important;'), 'post column measure is literal and forced');
+sa_bt_check(false !== strpos($css, 'body:has(.sa-mobile-glass.is-open) .sa-to-top'), 'back-to-top vacates the open mobile menu');
+$motion = file_get_contents($sa_root . 'assets/js/motion.js');
+sa_bt_check(false !== strpos($motion, 'IntersectionObserver'), 'back-to-top watches the footer');
+sa_bt_check(false !== strpos($motion, '! footerVisible'), 'back-to-top hides while the footer is on screen');
+
 if (!$ok) { exit(1); }
-echo "PASS body typography (inline justify normalized, access date kept whole, TOC labels wrap)\n";
+echo "PASS body typography (inline justify normalized, access date kept whole, TOC labels wrap, Google-standard desktop column, footer-aware back-to-top)\n";
