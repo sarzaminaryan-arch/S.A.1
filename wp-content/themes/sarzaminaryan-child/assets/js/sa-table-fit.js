@@ -83,11 +83,25 @@
 		table.style.setProperty('table-layout', 'fixed', 'important');
 		table.style.setProperty('width', '100%', 'important');
 		if (!simple) {
+			/* سقفِ میانه‌محور (v2.55.40): ستونِ متنِ بلند (مثل فهرست استان‌ها در یک
+			   خانه) با پهنای تک‌خطی‌اش نباید عرض ستون‌های عددی کوتاه را ببلعد و
+			   آن‌ها را به شکستن عدد وادار کند؛ سهم هر ستون حداکثر ۳× میانهٔ
+			   پهنای طبیعی ستون‌هاست و فضای آزاد بین همه تقسیم می‌شود. در جدول‌های
+			   یکنواخت (همهٔ ستون‌ها نزدیک هم) این سقف اصلاً عمل نمی‌کند. */
+			var sortedNat = colNatural.slice().sort(function (a, b) { return a - b; });
+			var midI = Math.floor(sortedNat.length / 2);
+			var medianNat = sortedNat.length % 2 ? sortedNat[midI] : (sortedNat[midI - 1] + sortedNat[midI]) / 2;
+			var capNat = medianNat * 3;
+			var effNat = [], effTotal = 0;
+			for (i = 0; i < colCount; i++) {
+				effNat[i] = Math.min(colNatural[i], capNat);
+				effTotal += effNat[i];
+			}
 			var group = doc.createElement('colgroup');
 			group.setAttribute('data-sa-fit', '1');
 			for (i = 0; i < colCount; i++) {
 				var col = doc.createElement('col');
-				col.style.width = px(colNatural[i] / total * 100) + '%';
+				col.style.width = px(effNat[i] / effTotal * 100) + '%';
 				group.appendChild(col);
 			}
 			table.insertBefore(group, table.firstChild);

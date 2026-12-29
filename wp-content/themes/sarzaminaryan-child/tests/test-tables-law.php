@@ -37,6 +37,8 @@ if ('' !== $gp) {
 // Auto-fit JS exists and is enqueued
 sa_tl_check(is_file($js), 'sa-table-fit.js exists');
 sa_tl_check(false !== strpos($func, "'sa-table-fit'"), 'sa-table-fit enqueued in functions.php');
+$jsrc = is_file($js) ? (string) file_get_contents($js) : '';
+sa_tl_check(false !== strpos($jsrc, 'effTotal'), 'column shares capped (2.55.40) so a long-text column cannot starve numeric columns');
 
 if (!$ok) { exit(1); }
 echo "PASS tables law (no scroll, no word-break, all-centered, JS auto-fit; old layers neutralised)\n";
