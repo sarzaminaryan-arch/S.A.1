@@ -188,6 +188,71 @@ function sa_2026_content_image( $post_id ) {
 }
 
 /**
+ * 2.55.32 — تبدیل متوازن آیتم‌های FAQ از دیالکت قدیمی به details بومی.
+ *
+ * دسته‌های ۱–۳ پاسخ را داخل <div class="sa-faq-item__answer"> می‌گذاشتند؛
+ * تبدیل قبلی با regex غیرحریص آن لایه را داخل .sa-faq-answer نگه می‌داشت و
+ * کادر خاکستریِ تو‌رفته و باریک‌تر از کادر سؤال می‌ساخت (گزارش مالک).
+ * این تابع با شمارش عمق div، هر آیتم را کامل می‌گیرد، لایهٔ پاسخِ تو‌رفته را
+ * باز می‌کند و دقیقاً یک <div class="sa-faq-answer"> تحویل می‌دهد.
+ * درس: docs/FAQ-STANDARD.md
+ *
+ * @param string $content Post content HTML.
+ * @return string
+ */
+function sa_rank_convert_faq_items( $content ) {
+	$out = '';
+	$pos = 0;
+	$len = strlen( $content );
+	while ( preg_match( '#<div\b[^>]*\bclass=["\'][^"\']*\bsa-faq-item\b[^"\']*["\'][^>]*>#i', $content, $m, PREG_OFFSET_CAPTURE, $pos ) ) {
+		$start    = $m[0][1];
+		$open_end = $start + strlen( $m[0][0] );
+		$depth    = 1;
+		$i        = $open_end;
+		$close_at = null;
+		while ( $i < $len ) {
+			$next_open  = stripos( $content, '<div', $i );
+			$next_close = stripos( $content, '</div>', $i );
+			if ( false === $next_close ) {
+				break;
+			}
+			if ( false !== $next_open && $next_open < $next_close ) {
+				$depth++;
+				$i = $next_open + 4;
+			} else {
+				$depth--;
+				if ( 0 === $depth ) {
+					$close_at = $next_close;
+					break;
+				}
+				$i = $next_close + 6;
+			}
+		}
+		if ( null === $close_at ) {
+			break;
+		}
+		$close_end = $close_at + 6;
+		$inner     = substr( $content, $open_end, $close_at - $open_end );
+		$converted = null;
+		if ( preg_match( '#^\s*<h[2-4][^>]*>(.*?)</h[2-4]>\s*(.*)$#is', $inner, $hm ) ) {
+			$q = trim( $hm[1] );
+			$a = trim( $hm[2] );
+			$a = preg_replace( '#^<div\b[^>]*\bclass=["\'][^"\']*\b(?:sa-faq-item__answer|sa-faq-answer)\b[^"\']*["\'][^>]*>#i', '', $a );
+			$a = preg_replace( '#</div>\s*$#i', '', $a );
+			$a = trim( (string) $a );
+			if ( '' !== $q && '' !== $a ) {
+				$converted = '<details class="sa-faq-item"><summary>' . $q . '</summary><div class="sa-faq-answer">' . $a . '</div></details>';
+			}
+		}
+		$out .= substr( $content, $pos, $start - $pos );
+		$out .= null !== $converted ? $converted : substr( $content, $start, $close_end - $start );
+		$pos = $close_end;
+	}
+	$out .= substr( $content, $pos );
+	return $out;
+}
+
+/**
  * 2.55.24 — بهینه‌سازی خودکار محتوای مقالات رتبه‌بندی هنگام نمایش:
  * 1) حذف تصویر تکراری sa-serp-figure / sa-serp-thumb از متن؛
  * 2) تبدیل پرسش‌های متداول (div.sa-faq-item) به آکاردئون واقعی (details/summary)؛
@@ -208,18 +273,7 @@ function sa_rank_enhance_content( $content ) {
 	$content = preg_replace( '#<figure\b[^>]*\bclass=["\'][^"\']*\bsa-serp-(?:thumb|figure)\b[^"\']*["\'][^>]*>.*?</figure>\s*#is', '', $content );
 
 	// 2) Convert static <div class="sa-faq-item"><h3>Q</h3>...</div> into native <details><summary> accordion.
-	$content = preg_replace_callback(
-		'#<div\b[^>]*\bclass=["\'][^"\']*\bsa-faq-item\b[^"\']*["\'][^>]*>\s*<h[2-4][^>]*>(.*?)</h[2-4]>\s*(.*?)\s*</div>#is',
-		static function ( $m ) {
-			$q = trim( $m[1] );
-			$a = trim( $m[2] );
-			if ( '' === $q || '' === $a ) {
-				return $m[0];
-			}
-			return '<details class="sa-faq-item"><summary>' . $q . '</summary><div class="sa-faq-answer">' . $a . '</div></details>';
-		},
-		$content
-	);
+	$content = sa_rank_convert_faq_items( $content );
 
 	// 3) Split <ul> sources out of <section class="sa-methodology"> into a separate delicate <aside class="sa-sources sa-sources--compact">.
 	$content = preg_replace_callback(

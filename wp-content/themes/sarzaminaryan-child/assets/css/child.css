@@ -12271,3 +12271,56 @@ body .sa-guide #sa-toc.sa-toc .sa-toc__num {
 		padding: 0.42rem 0.5rem !important;
 	}
 }
+
+/* ==========================================================================
+   v2.55.32 — قانون FAQ (درس: docs/FAQ-STANDARD.md)
+   دو سیستم رقیب روی هم افتاده بودند: آیکون مطلقِ child.css روی فلکسِ اینلاین
+   می‌نشست (تداخل با متن سؤال) و کادر پاسخ خاکستریِ تو‌رفته از لایهٔ قدیمی.
+   قانون یگانه: برای summaryهای برهنه (بدون .sa-faq-item__summary) آیکون
+   یکی از آیتم‌های فلکس است (هرگز مطلق، هرگز روی متن)، و پاسخ هم‌عرضِ کادر
+   سؤال و هم‌لبه با آن است. سیستم قالب‌ها (.sa-faq-item__summary/__icon/
+   __body) دست‌نخورده می‌ماند.
+   ========================================================================== */
+details.sa-faq-item > summary:not(.sa-faq-item__summary) {
+	display: flex !important;
+	align-items: center !important;
+	gap: 0.75rem !important;
+	position: static !important;
+	padding: 0.8rem 1rem !important;
+}
+details.sa-faq-item > summary:not(.sa-faq-item__summary)::after {
+	content: "+" !important;
+	position: static !important;
+	inset: auto !important;
+	transform: none !important;
+	flex: 0 0 1.6rem !important;
+	width: 1.6rem !important;
+	height: 1.6rem !important;
+	margin-inline-start: auto !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	border-radius: 999px !important;
+	background: #fef3c7 !important;
+	border: 1px solid #e5d5a7 !important;
+	color: #92400e !important;
+	font-size: 1rem !important;
+	font-weight: 800 !important;
+	line-height: 1 !important;
+}
+details.sa-faq-item[open] > summary:not(.sa-faq-item__summary)::after {
+	content: "−" !important;
+	background: #f59e0b !important;
+	color: #1a1200 !important;
+}
+details.sa-faq-item > .sa-faq-answer,
+details.sa-faq-item > .sa-faq-item__answer {
+	margin: 0 !important;
+	padding: 0.7rem 1rem 1rem !important;
+	background: transparent !important;
+	border: 0 !important;
+	border-top: 1px solid #f3ecd9 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	text-align: start !important;
+}
