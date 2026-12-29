@@ -12593,3 +12593,43 @@ body .sa-card__title {
 		display: none !important;
 	}
 }
+
+/* ==========================================================================
+   v2.55.37 — بازپس‌گیری عرض محتوا در موبایل (گزارش مالک با اسکرین‌شات:
+   «باریک شدن فضا در موبایل»). زنجیرهٔ گاتر قبلی روی مقالهٔ موبایل:
+   حاشیهٔ بیرونی قاب ۱۶px (توکن m3 یعنی --sa-box-inline-space:32px که بر
+   مقدار ≤640 لایهٔ فرزند غلبه می‌کرد) + پدینگ ۱۶px خودِ main در ۲.۵۵.۳۶
+   + پدینگ ۸px لایهٔ داخلی = حدود ۴۰px از هر سمت؛ ستون متن فقط ~۷۹٪ عرض بود.
+   حالا فقط صفحهٔ مقاله: حاشیهٔ قاب ۴px + پدینگ ۱۰px و لایهٔ داخلی بدون
+   پدینگ؛ گاتر نهایی ≈۱۴px از هر سمت. دسکتاپ و صفحات غیر مقاله دست‌نخورده.
+   گارد: tests/test-mobile-responsive.php.
+   ========================================================================== */
+@media (max-width: 768px) {
+	body.single-post main.site-main.container.sa-main--post {
+		width: calc(100% - 8px) !important;
+		padding-inline: 0.625rem !important;
+	}
+	body.single-post .sa-main--post .sa-entity__layout {
+		padding-inline: 0 !important;
+	}
+	body.single-post .sa-article > .entry-header {
+		padding: 0.875rem !important;
+	}
+	body.single-post #related-articles .sa-grid-cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 0.65rem !important;
+	}
+	body.single-post #related-articles .sa-card__excerpt {
+		display: none !important;
+	}
+	body.single-post #related-articles .sa-section__head {
+		flex-direction: row !important;
+		align-items: baseline !important;
+		gap: 0.75rem !important;
+	}
+	body.single-post #related-articles .sa-section__title {
+		white-space: normal !important;
+		overflow: visible !important;
+		text-overflow: clip !important;
+	}
+}

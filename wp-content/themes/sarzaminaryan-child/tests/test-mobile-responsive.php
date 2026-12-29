@@ -52,5 +52,11 @@ sa_mr_check( false !== strpos( $css, '@media (max-width: 400px)' ), 'tagline hid
 // 7) pre-existing overflow guardrail stays
 sa_mr_check( false !== strpos( $css, 'overflow-x: clip;' ), 'html/body overflow-x clip guardrail present' );
 
+// 8) 2.55.37: mobile article space reclaim (single gutter chain, no double padding)
+sa_mr_check( false !== strpos( $css, 'v2.55.37' ), 'v2.55.37 law block present in child.css' );
+sa_mr_check( false !== strpos( $css, 'width: calc(100% - 8px) !important;' ), 'mobile article sheet outer gutter shrunk to 4px per side' );
+sa_mr_check( false !== strpos( $css, 'body.single-post .sa-main--post .sa-entity__layout' ), 'inner layout double gutter removed on mobile posts' );
+sa_mr_check( false !== strpos( $css, 'body.single-post #related-articles .sa-grid-cards' ), 'related grid stays two columns up to 768px' );
+
 if ( ! $ok ) { exit( 1 ); }
 echo "PASS mobile responsive audit (mobile headings + bar, body measure, table weights with law intact, footer clearance, touch-safe hover, narrow header, overflow guardrail)\n";
