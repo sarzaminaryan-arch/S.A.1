@@ -12156,3 +12156,69 @@ body .sa-guide #sa-toc.sa-toc .sa-toc__num {
 		padding: 1.1rem;
 	}
 }
+
+/* ==========================================================================
+   v2.55.29 — استاندارد یکپارچهٔ جدول‌های بدنه (درس کامل: docs/TABLES-STANDARD.md)
+   قانون واحد برای همهٔ جدول‌های وردپرس در متن نوشته‌ها:
+   - چیدمان خودکار (ستون‌ها به‌اندازهٔ محتوا؛ هرگز فشرده نمی‌شوند)
+   - اگر جدول از قاب باریک‌تر بود، پیمایش افقی داخل .sa-table-scroll (WCAG 1.4.10)
+   - ترازها: سرستون‌ها و خانه‌ها وسط‌چین؛ ستون اولِ برچسبی راست‌چین (start) و بولد
+   - اعداد با tabular-nums هم‌عرض تا ستون‌ها منظم بمانند
+   - جدول‌های رتبه‌بندی (sa-rank-table) همین قانون + سرستون کهربایی را از
+     sa_rank_shared_css (content-2026.php) می‌گیرند؛ اینجا تکرار نمی‌شوند.
+   ========================================================================== */
+.entry-content table {
+	width: 100%;
+	max-width: 100%;
+	border-collapse: collapse;
+	font-size: 0.92rem;
+	line-height: 1.65;
+	font-variant-numeric: tabular-nums;
+}
+.entry-content table caption {
+	caption-side: top;
+	text-align: right;
+	font-weight: 700;
+	padding: 0 0 0.5rem;
+}
+.entry-content table thead th {
+	text-align: center;
+	font-weight: 700;
+	padding: 0.6rem 0.7rem;
+	vertical-align: middle;
+	background: #f7f3e8;
+}
+.entry-content table thead th:first-child {
+	text-align: right;
+}
+.entry-content table tbody td,
+.entry-content table tbody th {
+	text-align: center;
+	padding: 0.55rem 0.7rem;
+	vertical-align: middle;
+	overflow-wrap: anywhere;
+	border-bottom: 1px solid #ece5d3;
+}
+.entry-content table tbody td:first-child,
+.entry-content table tbody th:first-child {
+	text-align: right;
+	font-weight: 700;
+}
+.entry-content .sa-table-scroll {
+	margin: 1.1rem 0;
+}
+@media (max-width: 640px) {
+	.entry-content table {
+		font-size: 0.84rem;
+		line-height: 1.6;
+	}
+	.entry-content table thead th,
+	.entry-content table tbody td,
+	.entry-content table tbody th {
+		padding: 0.45rem 0.55rem;
+	}
+	/* قاب پیمایش جلوی فشردن ستون‌ها را می‌گیرد؛ جدول زیر این عرض اسکرول می‌شود */
+	.sa-table-scroll > table {
+		min-width: 560px;
+	}
+}
