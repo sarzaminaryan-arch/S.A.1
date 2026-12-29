@@ -80,9 +80,11 @@ function sa_topic_term_id( $slug ) {
 }
 
 /**
- * File a planned article in its category when it is published for the first time.
+ * File a planned article in its category when it is published for the first time
+ * (RNK articles: on every publish save, v2.55.28).
  *
- * A category chosen by the owner wins. `wp_after_insert_post` runs after the editor and the
+ * A category chosen by the owner wins — except RNK articles, which always belong
+ * to «۱۰۰ رنکینگ». `wp_after_insert_post` runs after the editor and the
  * REST API have saved their own terms.
  *
  * @since 2.51.1
@@ -93,16 +95,24 @@ function sa_topic_term_id( $slug ) {
  * @return void
  */
 function sa_topics_file_article( $post_id, $post, $update, $before ) {
-	if ( 'post' !== $post->post_type || 'publish' !== $post->post_status || ( $before && 'publish' === $before->post_status ) ) {
+	if ( 'post' !== $post->post_type || 'publish' !== $post->post_status ) {
 		return;
 	}
 	$slug = sa_topic_planned_for( $post->post_name );
 	if ( '' === $slug ) {
 		return;
 	}
-	$current = sa_topic_of_post( $post_id );
-	if ( '' !== $current && ( $current === $slug || '100-rankings' !== $slug ) ) {
-		return; // An owner-chosen category wins — except RNK articles, which belong to «۱۰۰ رنکینگ» (v2.55.27).
+	$is_100 = '100-rankings' === $slug;
+	// v2.55.28 (owner report): RNK articles must be re-filed on EVERY publish
+	// save, not only at first publish. The 30 already-published RNK articles
+	// (publish → publish edits, and the article-ZIP update path which sets a
+	// transitional category before its final wp_update_post) were missed by
+	// the first-publish-only gate. Other topics keep the owner-wins rule.
+	if ( ! $is_100 && $before && 'publish' === $before->post_status ) {
+		return;
+	}
+	if ( ! $is_100 && '' !== sa_topic_of_post( $post_id ) ) {
+		return; // An owner-chosen category wins for every topic except «۱۰۰ رنکینگ».
 	}
 	$term_id = sa_topic_term_id( $slug );
 	if ( $term_id ) {
@@ -118,7 +128,15 @@ function sa_topics_file_article( $post_id, $post, $update, $before ) {
 			}
 			$keep[] = $cat_id;
 		}
-		wp_set_post_categories( $post_id, array_merge( $keep, array( $term_id ) ) );
+		$new_cats = array_values( array_unique( array_merge( $keep, array( $term_id ) ) ) );
+		$old_cats = array_map( 'intval', wp_get_post_categories( $post_id ) );
+		$sorted_new = $new_cats;
+		$sorted_old = $old_cats;
+		sort( $sorted_new );
+		sort( $sorted_old );
+		if ( $sorted_new !== $sorted_old ) {
+			wp_set_post_categories( $post_id, $new_cats );
+		}
 	}
 }
 add_action( 'wp_after_insert_post', 'sa_topics_file_article', 10, 4 );
@@ -140,17 +158,26 @@ function sa_topics_file_existing_rankings() {
 	$planned = isset( $data['100-rankings']['articles'] ) ? (array) $data['100-rankings']['articles'] : array();
 	$filed   = 0;
 	$term_id = 0;
-	foreach ( $planned as $slug ) {
-		$posts = get_posts(
-			array(
-				'name'             => $slug,
-				'post_type'        => 'post',
-				'post_status'      => array( 'publish', 'draft', 'pending', 'private' ),
-				'numberposts'      => 2,
-				'suppress_filters' => true,
-			)
-		);
-		if ( ! $posts ) {
+	if ( ! $planned ) {
+		update_option( 'sa_100rankings_filed_25527', 0, false );
+		return 0;
+	}
+	// v2.55.28: one query for every planned RNK slug (was 100 queries), so the
+	// pass is cheap enough to run from the GP bridge as well as the legacy
+	// upgrade path. The pass itself stays idempotent.
+	$planned_set = array_flip( $planned );
+	$posts       = get_posts(
+		array(
+			'post_name__in'    => $planned,
+			'post_type'        => 'post',
+			'post_status'      => array( 'publish', 'draft', 'pending', 'private' ),
+			'posts_per_page'   => -1,
+			'no_found_rows'    => true,
+			'suppress_filters' => true,
+		)
+	);
+	foreach ( (array) $posts as $post ) {
+		if ( ! $post || ! isset( $post->ID, $post->post_name ) || ! isset( $planned_set[ $post->post_name ] ) ) {
 			continue;
 		}
 		if ( ! $term_id ) {
@@ -159,27 +186,22 @@ function sa_topics_file_existing_rankings() {
 		if ( ! $term_id ) {
 			break;
 		}
-		foreach ( $posts as $post ) {
-			if ( ! $post || $post->post_name !== $slug ) {
+		$keep    = array();
+		$dropped = false;
+		foreach ( array_map( 'intval', wp_get_post_categories( $post->ID ) ) as $cat_id ) {
+			$term = get_term( $cat_id, 'category' );
+			if ( $term && ! is_wp_error( $term ) && '100-rankings' !== $term->slug && isset( $data[ $term->slug ] ) ) {
+				$dropped = true;
 				continue;
 			}
-			$keep    = array();
-			$dropped = false;
-			foreach ( array_map( 'intval', wp_get_post_categories( $post->ID ) ) as $cat_id ) {
-				$term = get_term( $cat_id, 'category' );
-				if ( $term && ! is_wp_error( $term ) && '100-rankings' !== $term->slug && isset( $data[ $term->slug ] ) ) {
-					$dropped = true;
-					continue;
-				}
-				$keep[] = $cat_id;
-			}
-			if ( in_array( $term_id, $keep, true ) && ! $dropped ) {
-				continue; // Already filed only under «۱۰۰ رنکینگ».
-			}
-			$keep[] = $term_id;
-			wp_set_post_categories( $post->ID, array_values( array_unique( $keep ) ) );
-			++$filed;
+			$keep[] = $cat_id;
 		}
+		if ( in_array( $term_id, $keep, true ) && ! $dropped ) {
+			continue; // Already filed only under «۱۰۰ رنکینگ».
+		}
+		$keep[] = $term_id;
+		wp_set_post_categories( $post->ID, array_values( array_unique( $keep ) ) );
+		++$filed;
 	}
 	update_option( 'sa_100rankings_filed_25527', $filed, false );
 	return $filed;

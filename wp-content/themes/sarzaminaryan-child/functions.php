@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.55.27' );
+define( 'SA_CHILD_VERSION', '2.55.40' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
 define( 'SA_MODEL_VERSION', '1.6' );
@@ -209,6 +209,19 @@ function sa_child_assets() {
 		SA_CHILD_URI . 'assets/js/motion.js',
 		array(),
 		sa_child_asset_version( 'assets/js/motion.js' ),
+		array( 'in_footer' => true, 'strategy' => 'defer' )
+	);
+
+	/*
+	 * v2.55.31 — قانون نهایی جدول‌ها (docs/TABLES-STANDARD.md): هیچ کلمه‌ای نشکند،
+	 * هیچ اسکرول افقی‌ای نباشد؛ اگر جدول در قاب جا نشد فونت خانه‌ها خودکار کوچک
+	 * می‌شود تا کامل در یک خطِ ستون جا بگیرد.
+	 */
+	wp_enqueue_script(
+		'sa-table-fit',
+		SA_CHILD_URI . 'assets/js/sa-table-fit.js',
+		array(),
+		sa_child_asset_version( 'assets/js/sa-table-fit.js' ),
 		array( 'in_footer' => true, 'strategy' => 'defer' )
 	);
 

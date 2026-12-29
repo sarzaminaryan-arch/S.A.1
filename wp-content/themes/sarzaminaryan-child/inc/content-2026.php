@@ -80,8 +80,12 @@ function sa_2026_tables_to_text( $content ) {
 			 * هم‌ارزش) و 2.55.23 — جدول‌های رتبه‌بندی (class="sa-rank-table") به فهرست
 			 * تبدیل نمی‌شوند؛ تبدیل، سرستون‌ها را به «ستون ۱ — ستون ۲» می‌چسباند و معنا را
 			 * می‌برد. جدول‌های سادهٔ دوستونهٔ شناسنامه‌ای همچنان فهرست می‌شوند.
+			 * 2.55.29 — قانون دائمی جدول‌ها (درس: docs/TABLES-STANDARD.md): هر جدولی که
+			 * سرستون واقعی دارد (<thead> یا <th>) جدول داده است و همیشه به‌صورت جدول
+			 * می‌ماند؛ فقط جدول‌های بدون سرستون (نثر/شناسنامه‌ای) به فهرست تبدیل می‌شوند.
 			 */
-			if ( preg_match( '/\bclass\s*=\s*["\'][^"\']*\b(?:sa-table|sa-rank-table)\b/i', (string) $table[1] ) ) {
+			if ( preg_match( '/\bclass\s*=\s*["\'][^"\']*\b(?:sa-table|sa-rank-table)\b/i', (string) $table[1] )
+				|| preg_match( '#<(?:thead|th)\b#i', $table[2] ) ) {
 				return $table[0];
 			}
 			$rows = array();
@@ -107,6 +111,32 @@ function sa_2026_tables_to_text( $content ) {
 	return null === $out ? $content : $out;
 }
 add_filter( 'the_content', 'sa_2026_tables_to_text', 12 );
+
+/**
+ * 2.55.30 — نرمال‌سازی تراز متن بدنه هنگام نمایش.
+ *
+ * مقاله‌های واردشدهٔ دسته‌ای (بسته‌های ZIP) گاهی روی هر پاراگراف
+ * style="text-align: justify" اینلاین دارند که روی قاعدهٔ استایل‌شیت
+ * (text-align: start از 2.13.6 — درخواست مالک: فاصلهٔ طبیعی کلمات) می‌برد و
+ * فاصلهٔ کلمات فارسی را کشیده و ناهموار نشان می‌دهد. اینجا justify اینلاین و
+ * align="justify" به تراز شروع برمی‌گردند؛ ترازهای دیگر دست‌نخورده می‌مانند.
+ * درس: docs/ARTICLE-COLUMN-STANDARD.md
+ *
+ * @param string $content Post content HTML.
+ * @return string
+ */
+function sa_2026_normalize_alignment( $content ) {
+	if ( ! is_string( $content ) || '' === $content || false === stripos( $content, 'justify' ) ) {
+		return $content;
+	}
+	if ( is_feed() ) {
+		return $content;
+	}
+	$content = preg_replace( '#(text-align\s*:\s*)justify\b#i', '${1}start', $content );
+	$content = preg_replace( '#(\balign\s*=\s*["\'])justify(["\'])#i', '${1}right${2}', $content );
+	return $content;
+}
+add_filter( 'the_content', 'sa_2026_normalize_alignment', 11 );
 
 /**
  * First usable image of the body, used when a post has no featured image.
@@ -158,6 +188,71 @@ function sa_2026_content_image( $post_id ) {
 }
 
 /**
+ * 2.55.32 — تبدیل متوازن آیتم‌های FAQ از دیالکت قدیمی به details بومی.
+ *
+ * دسته‌های ۱–۳ پاسخ را داخل <div class="sa-faq-item__answer"> می‌گذاشتند؛
+ * تبدیل قبلی با regex غیرحریص آن لایه را داخل .sa-faq-answer نگه می‌داشت و
+ * کادر خاکستریِ تو‌رفته و باریک‌تر از کادر سؤال می‌ساخت (گزارش مالک).
+ * این تابع با شمارش عمق div، هر آیتم را کامل می‌گیرد، لایهٔ پاسخِ تو‌رفته را
+ * باز می‌کند و دقیقاً یک <div class="sa-faq-answer"> تحویل می‌دهد.
+ * درس: docs/FAQ-STANDARD.md
+ *
+ * @param string $content Post content HTML.
+ * @return string
+ */
+function sa_rank_convert_faq_items( $content ) {
+	$out = '';
+	$pos = 0;
+	$len = strlen( $content );
+	while ( preg_match( '#<div\b[^>]*\bclass=["\'][^"\']*\bsa-faq-item\b[^"\']*["\'][^>]*>#i', $content, $m, PREG_OFFSET_CAPTURE, $pos ) ) {
+		$start    = $m[0][1];
+		$open_end = $start + strlen( $m[0][0] );
+		$depth    = 1;
+		$i        = $open_end;
+		$close_at = null;
+		while ( $i < $len ) {
+			$next_open  = stripos( $content, '<div', $i );
+			$next_close = stripos( $content, '</div>', $i );
+			if ( false === $next_close ) {
+				break;
+			}
+			if ( false !== $next_open && $next_open < $next_close ) {
+				$depth++;
+				$i = $next_open + 4;
+			} else {
+				$depth--;
+				if ( 0 === $depth ) {
+					$close_at = $next_close;
+					break;
+				}
+				$i = $next_close + 6;
+			}
+		}
+		if ( null === $close_at ) {
+			break;
+		}
+		$close_end = $close_at + 6;
+		$inner     = substr( $content, $open_end, $close_at - $open_end );
+		$converted = null;
+		if ( preg_match( '#^\s*<h[2-4][^>]*>(.*?)</h[2-4]>\s*(.*)$#is', $inner, $hm ) ) {
+			$q = trim( $hm[1] );
+			$a = trim( $hm[2] );
+			$a = preg_replace( '#^<div\b[^>]*\bclass=["\'][^"\']*\b(?:sa-faq-item__answer|sa-faq-answer)\b[^"\']*["\'][^>]*>#i', '', $a );
+			$a = preg_replace( '#</div>\s*$#i', '', $a );
+			$a = trim( (string) $a );
+			if ( '' !== $q && '' !== $a ) {
+				$converted = '<details class="sa-faq-item"><summary>' . $q . '</summary><div class="sa-faq-answer">' . $a . '</div></details>';
+			}
+		}
+		$out .= substr( $content, $pos, $start - $pos );
+		$out .= null !== $converted ? $converted : substr( $content, $start, $close_end - $start );
+		$pos = $close_end;
+	}
+	$out .= substr( $content, $pos );
+	return $out;
+}
+
+/**
  * 2.55.24 — بهینه‌سازی خودکار محتوای مقالات رتبه‌بندی هنگام نمایش:
  * 1) حذف تصویر تکراری sa-serp-figure / sa-serp-thumb از متن؛
  * 2) تبدیل پرسش‌های متداول (div.sa-faq-item) به آکاردئون واقعی (details/summary)؛
@@ -178,18 +273,7 @@ function sa_rank_enhance_content( $content ) {
 	$content = preg_replace( '#<figure\b[^>]*\bclass=["\'][^"\']*\bsa-serp-(?:thumb|figure)\b[^"\']*["\'][^>]*>.*?</figure>\s*#is', '', $content );
 
 	// 2) Convert static <div class="sa-faq-item"><h3>Q</h3>...</div> into native <details><summary> accordion.
-	$content = preg_replace_callback(
-		'#<div\b[^>]*\bclass=["\'][^"\']*\bsa-faq-item\b[^"\']*["\'][^>]*>\s*<h[2-4][^>]*>(.*?)</h[2-4]>\s*(.*?)\s*</div>#is',
-		static function ( $m ) {
-			$q = trim( $m[1] );
-			$a = trim( $m[2] );
-			if ( '' === $q || '' === $a ) {
-				return $m[0];
-			}
-			return '<details class="sa-faq-item"><summary>' . $q . '</summary><div class="sa-faq-answer">' . $a . '</div></details>';
-		},
-		$content
-	);
+	$content = sa_rank_convert_faq_items( $content );
 
 	// 3) Split <ul> sources out of <section class="sa-methodology"> into a separate delicate <aside class="sa-sources sa-sources--compact">.
 	$content = preg_replace_callback(
@@ -212,6 +296,10 @@ function sa_rank_enhance_content( $content ) {
 	// 4) Tag existing <section class="sa-sources"> so compact delicate style applies uniformly.
 	$content = preg_replace( '#class=(["\'])sa-sources\1#i', 'class="sa-sources sa-sources--compact"', $content );
 
+	// 5) 2.55.30 — پرانتز تاریخ دسترسی («(دسترسی: ۲۰۲۶-۱۲-۲۶)») هنگام شکست خط تکه‌تکه
+	// و با جهت‌گیری دوزبانه وارونه دیده می‌شد؛ یکپارچه در <span class="sa-nowrap"> می‌نشیند.
+	$content = preg_replace( '#\(دسترسی:\s*[^()]*\d[^()]*\)#u', '<span class="sa-nowrap">$0</span>', $content );
+
 	return $content;
 }
 if ( function_exists( 'add_filter' ) ) {
@@ -221,7 +309,9 @@ if ( function_exists( 'add_filter' ) ) {
 /**
  * 2.55.24 — استایل یکپارچه برای موبایل (فرانت‌اند + پیش‌نمایش ویرایشگر گوتنبرگ):
  * - تصاویر اینفوگرافیک همیشه هم‌عرض صفحه با نسبت صحیح (بدون برش افقی)
- * - جدول‌های sa-rank-table با table-layout: fixed و فونت خودکار بدون اسکرول افقی و سرستون زرد کهربایی
+ * - جدول‌های sa-rank-table طبق قانون نهایی جدول‌ها (v2.55.31، درس: docs/TABLES-STANDARD.md):
+ *   هندسه/تراز/فونت فقط از بلاک قانون در child.css + فیت خودکار JS؛ اینجا فقط رنگ و هویت
+ *   (سرستون زرد کهربایی، حاشیه و سایه) می‌ماند
  * - آکاردئون شیک برای پرسش‌های متداول (details.sa-faq-item)
  * - باکس جداگانه، کوچک و ظریف برای منابع (aside/section.sa-sources)
  */
@@ -265,80 +355,44 @@ figure.sa-infographic-figure figcaption,
 	padding-inline: 0.35rem;
 }
 
-/* Zero-scroll responsive ranking tables — amber-yellow header */
+/* Ranking tables — colors/identity only. Geometry, alignment and type size
+   are governed solely by the final table law v2.55.31 in child.css
+   (no scroll, no word-break, all-centered, JS auto-fit; docs/TABLES-STANDARD.md). */
 .sa-table-scroll:has(> table.sa-rank-table),
 .sa-table-wrap:has(> table.sa-rank-table),
 .wp-block-table:has(> table.sa-rank-table) {
-	overflow-x: visible !important;
-	max-width: 100% !important;
-	width: 100% !important;
 	margin: 1.1rem 0 !important;
-	box-sizing: border-box !important;
 }
 table.sa-rank-table {
-	box-sizing: border-box !important;
-	width: 100% !important;
-	max-width: 100% !important;
-	min-width: 0 !important;
-	table-layout: fixed !important;
+	border: 1px solid #e5d5a7 !important;
 	border-collapse: separate !important;
 	border-spacing: 0 !important;
-	margin: 1.1rem 0 !important;
-	border: 1px solid #e5d5a7 !important;
 	border-radius: 10px !important;
-	overflow: hidden !important;
 	background: #ffffff !important;
-	font-size: clamp(0.64rem, 1.25vw, 0.88rem) !important;
-	line-height: 1.42 !important;
-	font-variant-numeric: tabular-nums;
 	box-shadow: 0 2px 10px rgba(24, 24, 27, 0.05);
 }
 table.sa-rank-table caption {
-	caption-side: top;
-	text-align: right;
 	font-weight: 700;
-	font-size: clamp(0.72rem, 1.4vw, 0.9rem);
 	color: #2a4262;
-	padding: 0 0 0.45rem;
 }
 table.sa-rank-table thead th {
 	background: #f59e0b !important;
 	color: #1a1200 !important;
 	font-weight: 800 !important;
-	text-align: center !important;
-	vertical-align: middle !important;
-	padding: 0.56rem 0.28rem !important;
 	border-bottom: 2px solid #d97706 !important;
 	border-inline-start: 1px solid rgba(120, 53, 15, 0.16) !important;
-	white-space: normal !important;
-	overflow-wrap: break-word !important;
-	word-break: break-word !important;
-	line-height: 1.3 !important;
-	min-width: 0 !important;
 }
 table.sa-rank-table thead th:first-child {
 	border-inline-start: 0 !important;
 }
 table.sa-rank-table tbody td {
-	padding: 0.44rem 0.22rem !important;
-	text-align: center !important;
-	vertical-align: middle !important;
 	color: #1f2937 !important;
 	border-top: 1px solid #efe7cf !important;
 	border-inline-start: 1px solid #f3ecd9 !important;
-	white-space: normal !important;
-	overflow-wrap: anywhere !important;
-	word-break: break-word !important;
-	min-width: 0 !important;
 }
-table.sa-rank-table tbody td:first-child {
+table.sa-rank-table tbody td:first-child,
+table.sa-rank-table tbody th:first-child {
 	border-inline-start: 0 !important;
-	font-weight: 700;
-	color: #92400e !important;
-}
-table.sa-rank-table tbody td:nth-child(2),
-table.sa-rank-table thead th:nth-child(2) {
-	text-align: right !important;
 }
 table.sa-rank-table tbody tr:nth-child(even) {
 	background: #fffbeb !important;
@@ -353,30 +407,6 @@ table.sa-rank-table tbody td a {
 }
 table.sa-rank-table tbody td a:hover {
 	text-decoration: underline !important;
-}
-
-@media (max-width: 640px) {
-	table.sa-rank-table {
-		font-size: clamp(0.49rem, 2.05vw, 0.68rem) !important;
-		line-height: 1.28 !important;
-		border-radius: 8px !important;
-	}
-	table.sa-rank-table thead th {
-		padding: 0.34rem 0.1rem !important;
-		font-size: clamp(0.47rem, 1.95vw, 0.64rem) !important;
-	}
-	table.sa-rank-table tbody td {
-		padding: 0.3rem 0.1rem !important;
-		line-height: 1.28 !important;
-	}
-	table.sa-rank-table thead th:first-child,
-	table.sa-rank-table tbody td:first-child {
-		width: 11% !important;
-		padding-inline: 0.08rem !important;
-	}
-	table.sa-rank-table caption {
-		font-size: 0.72rem;
-	}
 }
 
 /* FAQ Accordion styling */

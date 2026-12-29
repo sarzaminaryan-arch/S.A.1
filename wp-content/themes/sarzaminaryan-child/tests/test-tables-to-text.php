@@ -13,4 +13,7 @@ $facts='<table><tr><td>جمعیت</td><td>۱۲۰۰</td></tr></table>';
 $o1=sa_2026_tables_to_text($guide); $o2=sa_2026_tables_to_text($facts);
 if (false===strpos($o1,'<table class="sa-table">')) { echo "FAIL guide table converted\n"; exit(1);} 
 if (false===strpos($o2,'sa-facts-list') || false!==strpos($o2,'<table')) { echo "FAIL facts not converted\n"; exit(1);} 
-echo "PASS tables_to_text keeps sa-table, converts plain\n";
+$data='<table><thead><tr><th>رتبه</th><th>شهرستان</th></tr></thead><tbody><tr><td>۱</td><td>تهران</td></tr></tbody></table>';
+$o3=sa_2026_tables_to_text($data);
+if (false===strpos($o3,'<table>')) { echo "FAIL data table with thead converted\n"; exit(1);}
+echo "PASS tables_to_text keeps sa-table and thead tables, converts plain\n";

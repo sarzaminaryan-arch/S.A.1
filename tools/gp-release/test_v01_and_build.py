@@ -87,6 +87,25 @@ def check_v01_static(tg_source: str) -> None:
     print('✓ V01 static check: built sa_tgbot_sanitize() has no option writes or sa_tgbot_secret() recursion')
 
 
+def check_gp_bridge_rankings_filing() -> None:
+    """v2.55.28: the GP bridge removes sa_maybe_upgrade on purpose, so the
+    retro-filing pass must be re-hooked there (live-site owner report: 30
+    published RNK articles never filed under «۱۰۰ رنکینگ»)."""
+    bridge = (HERE / 'files' / 'inc' / 'gp-bridge.php').read_text(encoding='utf-8')
+    for needle in (
+        "remove_action( 'init', 'sa_maybe_upgrade', 100 );",
+        "add_action( 'init', 'sa_gp_file_existing_rankings_25528', 100 );",
+        'sa_100rankings_filed_25528',
+        'sa_topics_file_existing_rankings()',
+    ):
+        if needle not in bridge:
+            raise SystemExit(f'GP bridge rankings filing check: missing {needle!r} in gp-bridge.php')
+    article_zip = (HERE / 'files' / 'inc' / 'article-zip.php').read_text(encoding='utf-8')
+    if "'100-rankings' === sa_topic_planned_for( $slug )" not in article_zip:
+        raise SystemExit('GP bridge rankings filing check: article-zip must let the planned 100-rankings topic win over a stale package category_slug')
+    print('✓ GP bridge check: retro-filing runs on GP (sa_gp_file_existing_rankings_25528) and article-zip prefers the planned 100-rankings topic')
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument('--require-php', action='store_true', help='Fail if php CLI is unavailable.')
@@ -94,6 +113,7 @@ def main() -> int:
 
     check_v02_no_error_display_in_theme()
     check_v02_no_private_audit_screenshots()
+    check_gp_bridge_rankings_filing()
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = Path(tmp)

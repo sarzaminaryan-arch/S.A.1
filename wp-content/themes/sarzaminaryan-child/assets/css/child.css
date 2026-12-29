@@ -73,8 +73,9 @@
 	--color-link-hover: var(--sa-navy-950);
 	--color-border: #d8d2c4;
 	--focus-ring: 0 0 0 3px rgba(58, 83, 120, 0.32);
-	/* min(…,100%): روی صفحه‌های موبایل متن تمام‌عرض باشد (۷۲ch خام ستون خالی می‌ساخت) */
-	--sa-max-text: min(72ch, 100%);
+	/* استاندارد گوگل (Material): طول خط خوانا ۴۵–۷۵ نویسه؛ 44rem≈۷۰۴px در همهٔ فونت‌ها ثابت است
+	   (ch با Vazirmatn قابل اتکا نیست). min(…,100%) تا موبایل تمام‌عرض بماند. v2.55.34 */
+	--sa-max-text: min(44rem, 100%);
 }
 
 /* ---------- Header extras ---------- */
@@ -457,9 +458,11 @@
 	font-weight: 800;
 	margin: 0;
 	line-height: 1.5;
-	white-space: nowrap;
+	/* v2.55.35: عنوان کارت دوخطی clamp می‌شود، نه تک‌خطی با … */
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
 	overflow: hidden;
-	text-overflow: ellipsis;
 }
 
 .sa-card__title a {
@@ -8887,7 +8890,7 @@ body.sa-2026 .sa-map__frame {
 }
 
 /* 2) پشتیبان نهاییِ سرریز افقی؛ چیدمان اصلی با min-width:0 و اندازه‌گذاری
-      واکنش‌گرا انجام می‌شود و جدول‌ها فقط داخل قاب خودشان اسکرول می‌کنند. */
+      واکنش‌گرا انجام می‌شود و جدول‌ها طبق قانون ۲.۵۵.۳۱ بدون اسکرول در عرض ستون فیت می‌شوند. */
 body {
 	overflow-x: clip;
 	overflow-wrap: break-word;
@@ -11654,11 +11657,10 @@ html.sa-mobile-nav-open {
 	.sa-guide .sa-sources__list > li > a {
 		display: inline-block;
 		max-width: 100%;
-		overflow: hidden;
 		box-sizing: border-box;
 		padding: .45rem .85rem;
 		border: 1px solid rgba(31, 39, 57, .14);
-		border-radius: 999px;
+		border-radius: .9rem;
 		background: #fff;
 		box-shadow: 0 3px 8px rgba(31, 39, 57, .08);
 		color: #131f33; /* 2.47.8: !important حذف شد — لایهٔ M3 (m3.css) با همان ویژگی بعدتر می‌آید */
@@ -11666,8 +11668,9 @@ html.sa-mobile-nav-open {
 		font-weight: 700;
 		line-height: 1.4;
 		text-decoration: none;
-		text-overflow: ellipsis;
-		white-space: nowrap;
+		/* v2.55.35: برچسب منبع هرگز با … بریده نمی‌شود؛ کامل می‌پیچد (گارد: بلاک ۲.۵۵.۳۵ پایین) */
+		white-space: normal;
+		overflow-wrap: anywhere;
 	}
 }
 
@@ -12154,5 +12157,521 @@ body .sa-guide #sa-toc.sa-toc .sa-toc__num {
 
 	.sa-sports-rank {
 		padding: 1.1rem;
+	}
+}
+
+/* ==========================================================================
+   v2.55.29 (استاندارد قبلی جدول‌ها) با قانون نهایی 2.55.31 جایگزین شد؛
+   بلاک نهایی در انتهای فایل است. درس: docs/TABLES-STANDARD.md
+   ========================================================================== */
+
+/* ==========================================================================
+   v2.55.30 — ستون متن مقاله: پایان بریدگی برچسب‌های TOC و شکست تاریخ دسترسی
+   (درس کامل: docs/ARTICLE-COLUMN-STANDARD.md)
+   - برچسب فهرست مطالب: در sa-2026.css با white-space:nowrap قفل شده بود و چون
+     flex-item زیر min-content کوچک نمی‌شود، متن از لبهٔ چپ (پایان RTL) بریده
+     می‌شد. اینجا می‌پیچد؛ ویژگی گزینشگر از قاعدهٔ sa-2026.css بالاتر است.
+   - لینک TOC هنگام چندخطه‌شدن برچسب، از بالا تراز می‌شود تا نشان شماره روی
+     خط اول بنشیند.
+   - .sa-nowrap (خروجی فیلتر رندر sa_rank_enhance_content) تاریخ دسترسی را
+     هنگام شکست خط یکپارچه نگه می‌دارد.
+   - خانه‌های منابعِ بلند (عنوان/URLهای طولانی) داخل باکس می‌شکنند.
+   ========================================================================== */
+.sa-toc .sa-toc__list .sa-toc__label,
+.sa-2026 .sa-toc .sa-toc__list .sa-toc__label {
+	white-space: normal;
+	overflow: visible;
+	text-overflow: clip;
+	min-width: 0;
+	overflow-wrap: break-word;
+}
+.sa-toc .sa-toc__list .sa-toc__link,
+.sa-2026 .sa-toc .sa-toc__list .sa-toc__link {
+	align-items: flex-start;
+}
+.sa-toc__num {
+	margin-block-start: 0.12rem;
+}
+.sa-nowrap {
+	white-space: nowrap;
+}
+.sa-sources li,
+.sa-sources--compact li {
+	overflow-wrap: break-word;
+}
+
+/* ==========================================================================
+   v2.55.31 — قانون نهایی و یگانهٔ جدول‌ها (دستور مالک؛ جایگزین کامل قوانین
+   2.55.29 و لایه‌های قدیمی‌تر). این بلاک با !important بر هر سه لایهٔ پیشین
+   (child.css قدیمی، sa_rank_shared_css، sa-2026.css و gp-access) غالب است:
+   - هیچ جدولی اسکرول افقی ندارد؛ در موبایل مثل دسکتاپ است، فقط کوچک‌تر
+     (کوچک‌شدن خودکار فونت با assets/js/sa-table-fit.js).
+   - هیچ کلمه/عدد/جمله‌ای وسط کلمه نمی‌شکند؛ پیچیدن فقط در فاصله‌ها رخ می‌دهد.
+   - همهٔ خانه‌ها، سرستون‌ها و کپشن‌ها وسط‌چین‌اند، بدون استثنا.
+   - سرستون در صورت نیاز دوخطه می‌شود؛ عرض ستون‌ها را JS از روی محتوا می‌دهد.
+   درس کامل: docs/TABLES-STANDARD.md
+   ========================================================================== */
+.entry-content table,
+.sa-2026-prose table {
+	table-layout: fixed !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	margin-inline: 0 !important;
+	overflow: visible !important;
+	font-size: 0.92rem !important;
+	line-height: 1.6 !important;
+	font-variant-numeric: tabular-nums !important;
+}
+.entry-content table th,
+.entry-content table td,
+.sa-2026-prose table th,
+.sa-2026-prose table td {
+	text-align: center !important;
+	vertical-align: middle !important;
+	white-space: normal !important;
+	overflow-wrap: normal !important;
+	word-break: keep-all !important;
+	hyphens: none !important;
+	padding: 0.5rem 0.6rem !important;
+	line-height: 1.55 !important;
+}
+.entry-content table caption,
+.sa-2026-prose table caption {
+	caption-side: top !important;
+	text-align: center !important;
+	white-space: normal !important;
+	overflow-wrap: break-word !important;
+	overflow: visible !important;
+	font-weight: 700 !important;
+	padding: 0 0 0.5rem !important;
+}
+.entry-content .sa-table-scroll,
+.entry-content .wp-block-table,
+.sa-2026-prose .sa-table-scroll,
+.sa-2026-prose .wp-block-table {
+	overflow-x: visible !important;
+	overflow-y: visible !important;
+	max-width: 100% !important;
+}
+/* آخرین راه‌حل (JS فقط وقتی می‌زند که حتی کف فونت هم جا ندهد) */
+.entry-content table.sa-tablefit-overflow th,
+.entry-content table.sa-tablefit-overflow td,
+.sa-2026-prose table.sa-tablefit-overflow th,
+.sa-2026-prose table.sa-tablefit-overflow td {
+	overflow-wrap: anywhere !important;
+	word-break: break-word !important;
+}
+@media (max-width: 640px) {
+	.entry-content table,
+	.sa-2026-prose table {
+		font-size: 0.84rem !important;
+	}
+	.entry-content table th,
+	.entry-content table td,
+	.sa-2026-prose table th,
+	.sa-2026-prose table td {
+		padding: 0.42rem 0.5rem !important;
+	}
+}
+
+/* ==========================================================================
+   v2.55.32 — قانون FAQ (درس: docs/FAQ-STANDARD.md)
+   دو سیستم رقیب روی هم افتاده بودند: آیکون مطلقِ child.css روی فلکسِ اینلاین
+   می‌نشست (تداخل با متن سؤال) و کادر پاسخ خاکستریِ تو‌رفته از لایهٔ قدیمی.
+   قانون یگانه: برای summaryهای برهنه (بدون .sa-faq-item__summary) آیکون
+   یکی از آیتم‌های فلکس است (هرگز مطلق، هرگز روی متن)، و پاسخ هم‌عرضِ کادر
+   سؤال و هم‌لبه با آن است. سیستم قالب‌ها (.sa-faq-item__summary/__icon/
+   __body) دست‌نخورده می‌ماند.
+   ========================================================================== */
+details.sa-faq-item > summary:not(.sa-faq-item__summary) {
+	display: flex !important;
+	align-items: center !important;
+	gap: 0.75rem !important;
+	position: static !important;
+	padding: 0.8rem 1rem !important;
+}
+details.sa-faq-item > summary:not(.sa-faq-item__summary)::after {
+	content: "+" !important;
+	position: static !important;
+	inset: auto !important;
+	transform: none !important;
+	flex: 0 0 1.6rem !important;
+	width: 1.6rem !important;
+	height: 1.6rem !important;
+	margin-inline-start: auto !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	border-radius: 999px !important;
+	background: #fef3c7 !important;
+	border: 1px solid #e5d5a7 !important;
+	color: #92400e !important;
+	font-size: 1rem !important;
+	font-weight: 800 !important;
+	line-height: 1 !important;
+}
+details.sa-faq-item[open] > summary:not(.sa-faq-item__summary)::after {
+	content: "−" !important;
+	background: #f59e0b !important;
+	color: #1a1200 !important;
+}
+details.sa-faq-item > .sa-faq-answer,
+details.sa-faq-item > .sa-faq-item__answer {
+	margin: 0 !important;
+	padding: 0.7rem 1rem 1rem !important;
+	background: transparent !important;
+	border: 0 !important;
+	border-top: 1px solid #f3ecd9 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	text-align: start !important;
+}
+
+/* ==========================================================================
+   v2.55.33 — فهرست مطالب: تخت و جمع‌وجور (دستور مالک؛ درس در
+   docs/ARTICLE-COLUMN-STANDARD.md)
+   «قاب در قاب» حذف شد: TOC نه حاشیه/پس‌زمینه/سایه/گردیِ خودش را دارد و نه
+   پوستۀ اینلاین؛ فقط داخل قاب کلی صفحه زندگی می‌کند تا اول/آخر نوشته‌ها
+   معلوم باشد. نوشته‌ها کوچک‌تر و ردیف‌ها فشرده‌ترند (به جای هدف لمسی ۴۸px).
+   خنثی‌سازی در منبع انجام شده (m3.css بلوک ۱۹ + پوستۀ toc.php)؛ این بلاک با
+   !important و گزینشگر هم‌خانوادهٔ m3 تضمین نهایی است.
+   ========================================================================== */
+body .site-main #sa-toc.sa-toc,
+body.sa-2026 .site-main #sa-toc,
+body #sa-toc.sa-toc {
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	overflow: visible !important;
+	padding: 0 !important;
+	margin: 0 0 1.1rem !important;
+}
+body .site-main #sa-toc .sa-toc__summary,
+body.sa-2026 .site-main #sa-toc .sa-toc__summary {
+	background: transparent !important;
+	border: 0 !important;
+	padding: 0.3rem 0.1rem 0.45rem !important;
+}
+body .site-main #sa-toc .sa-toc__title,
+body.sa-2026 .site-main #sa-toc .sa-toc__title {
+	font-size: 0.92rem !important;
+	line-height: 1.5 !important;
+}
+body .site-main #sa-toc .sa-toc__list,
+body.sa-2026 .site-main #sa-toc .sa-toc__list {
+	background: transparent !important;
+	padding: 0.2rem 0 0 !important;
+	gap: 2px !important;
+	max-height: min(56vh, 20rem) !important;
+	overflow-y: auto !important;
+	overflow-x: visible !important;
+}
+body .site-main #sa-toc .sa-toc__link,
+body.sa-2026 .site-main #sa-toc .sa-toc__link {
+	font-size: 0.85rem !important;
+	font-weight: 600 !important;
+	line-height: 1.5 !important;
+	min-height: 0 !important;
+	padding: 0.3rem 0.5rem !important;
+	gap: 0.5rem !important;
+	align-items: flex-start !important;
+	border-radius: 8px !important;
+}
+body .site-main #sa-toc .sa-toc__num,
+body.sa-2026 .site-main #sa-toc .sa-toc__num {
+	width: 1.35rem !important;
+	height: 1.35rem !important;
+	flex-basis: 1.35rem !important;
+	font-size: 0.68rem !important;
+	border-radius: 6px !important;
+	margin-block-start: 0.12rem !important;
+}
+body .site-main #sa-toc .sa-toc__icon,
+body.sa-2026 .site-main #sa-toc .sa-toc__icon {
+	width: 12px !important;
+	height: 12px !important;
+}
+body .site-main #sa-toc .sa-toc__item--l2,
+body.sa-2026 .site-main #sa-toc .sa-toc__item--l2 {
+	padding-inline-start: 0.8rem !important;
+}
+body .site-main #sa-toc .sa-toc__item--l3,
+body.sa-2026 .site-main #sa-toc .sa-toc__item--l3 {
+	padding-inline-start: 1.5rem !important;
+}
+body .site-main #sa-toc .sa-toc__item--l2 .sa-toc__link,
+body .site-main #sa-toc .sa-toc__item--l3 .sa-toc__link {
+	padding-inline-start: 0.5rem !important;
+}
+@media (max-width: 640px) {
+	body .site-main #sa-toc .sa-toc__link,
+	body.sa-2026 .site-main #sa-toc .sa-toc__link {
+		font-size: 0.82rem !important;
+		padding: 0.26rem 0.45rem !important;
+	}
+	body .site-main #sa-toc .sa-toc__num,
+	body.sa-2026 .site-main #sa-toc .sa-toc__num {
+		width: 1.25rem !important;
+		height: 1.25rem !important;
+		flex-basis: 1.25rem !important;
+	}
+}
+
+/* ==========================================================================
+   v2.55.34 — دستهٔ پایانی بازبینی RNK-010، دو مورد (۴) و (۱۱) (درس در
+   docs/ARTICLE-COLUMN-STANDARD.md §۲٫۵۵٫۳۴)
+   (۱۱) ستون متن دسکتاپ «استاندارد گوگل شود»: سقف خوانایی در همهٔ عرض‌ها.
+   زیر ۱۱۹۹px متغیر --sa-max-text دست‌کم ۱۰۰٪ می‌شود و ستون پست تا عرض کامل
+   کانتینر کشیده می‌شد؛ این قانون با مقدار لفظی و !important ستون مقاله را
+   همیشه روی 44rem≈۷۰۴px (بازهٔ Material: ۴۵–۷۵ نویسه) و وسط‌چین نگه می‌دارد.
+   (۴) دکمهٔ بازگشت به بالا هنگام بازبودن منوی موبایل ناپدید می‌شود؛ مخفی‌شدن
+   بالای فوتر در motion.js (IntersectionObserver) است.
+   ========================================================================== */
+.sa-main--post .entry-content,
+.sa-article .entry-content {
+	max-width: min(44rem, 100%) !important;
+	margin-inline: auto !important;
+}
+body:has(.sa-mobile-glass.is-open) .sa-to-top {
+	opacity: 0 !important;
+	visibility: hidden !important;
+}
+
+/* ==========================================================================
+   v2.55.35 — واپسین دستهٔ بازبینی RNK-010: منابع (۷) + کارت‌های مرتبط (۱۰،۱۴)
+   (درس در docs/ARTICLE-COLUMN-STANDARD.md §۲٫۵۵٫۳۵)
+   (۷) دکمه‌های منابع موبایل دیگر با nowrap/… بریده نمی‌شوند: برچسب کامل می‌پیچد
+   (از جمله دامنه‌های بلند بی‌فاصله با overflow-wrap:anywhere).
+   (۱۴) عنوان کارت مرتبط تک‌خطیِ … نیست: دوخطی clamp می‌شود.
+   (۱۰) مرتبط در موبایل: دو ستون جمع‌وجور و چکیده پنهان — فقط در بخش «مقالات مرتبط».
+   ========================================================================== */
+body .sa-guide .sa-footnotes__item > a,
+body .sa-guide .sa-sources__list > li > a {
+	white-space: normal !important;
+	overflow: visible !important;
+	text-overflow: clip !important;
+	overflow-wrap: anywhere !important;
+	border-radius: 0.9rem !important;
+}
+body .sa-card__title {
+	white-space: normal !important;
+	overflow: hidden !important;
+	text-overflow: clip !important;
+	display: -webkit-box !important;
+	-webkit-box-orient: vertical !important;
+	-webkit-line-clamp: 2 !important;
+}
+@media (max-width: 640px) {
+	body #related-articles .sa-grid-cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 0.65rem !important;
+	}
+	body #related-articles .sa-card__excerpt {
+		display: none !important;
+	}
+	body #related-articles .sa-card__body {
+		padding: 0.65rem 0.75rem 0.8rem !important;
+	}
+	body #related-articles .sa-card__title {
+		font-size: 0.92rem !important;
+		line-height: 1.5 !important;
+	}
+}
+
+/* ==========================================================================
+   v2.55.36 — ممیزی موبایل‌محور (دستور مالک؛ مستندات: docs/CSS-AUDIT.md)
+   همهٔ قواعد این بلاک به مقاله/بخش‌های مشخص محدودند؛ دسکتاپ دست‌نخورده می‌ماند.
+   قانون جدول ۲.۵۵.۳۱ (وسط‌چین، فیت بدون اسکرول با JS) عمداً تغییر نمی‌کند؛
+   تعارض‌های سند عمومی با آن در سند ممیزی ثبت شده‌اند. گارد:
+   tests/test-mobile-responsive.php.
+   ========================================================================== */
+@media (max-width: 768px) {
+	/* گاتر مقاله: ۱۶px و جعبهٔ درست (به‌جای پدینگ کانتینر والد) */
+	body .sa-main--post {
+		padding-inline: 1rem !important;
+		box-sizing: border-box;
+	}
+	/* تیترهای موبایل: H1‏ ۲۵px، H2‏ ۲۱px/۷۰۰، H3‏ ۱۸px، H4‏ ۱۶px */
+	body.single-post .entry-header .entry-title {
+		font-size: 1.5625rem !important;
+		line-height: 1.4 !important;
+	}
+	body .sa-article .entry-content h2 {
+		font-size: 1.3125rem !important;
+		font-weight: 700 !important;
+		line-height: 1.45 !important;
+		margin: 1.75rem 0 0.75rem !important;
+	}
+	body .sa-article .entry-content h3 {
+		font-size: 1.125rem !important;
+		line-height: 1.5 !important;
+	}
+	body .sa-article .entry-content h4 {
+		font-size: 1rem !important;
+		line-height: 1.5 !important;
+	}
+	/* نوار عمودی تیتر: ۴px + فاصلهٔ ۱۲px + گردی ۲px؛ پدینگ فیزیکیِ چپِ لایهٔ قدیمی صفر */
+	body .sa-article .entry-content h2,
+	body .sa-article .entry-content h3 {
+		border-inline-start-width: 4px !important;
+		padding-inline-start: 0.75rem !important;
+		padding-left: 0 !important;
+		border-radius: 2px !important;
+	}
+	/* متن بدنهٔ موبایل: فقط پاراگراف‌ها و فهرست‌های مستقیم متن (نه باکس منابع/TOC/FAQ) */
+	body .sa-article .entry-content p {
+		font-size: 1rem !important;
+		line-height: 1.85 !important;
+	}
+	body .sa-article .entry-content .sa-2026-prose > ul > li,
+	body .sa-article .entry-content .sa-2026-prose > ol > li,
+	body .sa-article .entry-content > ul > li,
+	body .sa-article .entry-content > ol > li {
+		font-size: 1rem !important;
+		line-height: 1.85 !important;
+	}
+	/* جدول موبایل: وزن خوانایی (سرستون و رنگ‌ها از قانون ۲.۵۵.۳۱/اینلاین رتبه‌بندی می‌مانند) */
+	body .sa-article .entry-content table tbody td {
+		font-weight: 500 !important;
+	}
+	body .sa-article .entry-content table tbody td:first-child {
+		font-weight: 600 !important;
+	}
+	/* فوتر موبایل: زیر دکمهٔ شناور و نوار ناوبری اندروید جا بماند */
+	body .site-footer {
+		padding-block-end: max(5rem, calc(env(safe-area-inset-bottom) + 1.5rem)) !important;
+	}
+}
+
+/* هاور روی نمایش لمسی گیر نمی‌کند (کارت پس از لمس در حالت‌های hover نمی‌ماند) */
+@media (hover: none) {
+	body .sa-card:hover {
+		transform: none !important;
+		box-shadow: none !important;
+	}
+}
+
+/* بخش «مقالات مرتبط» در موبایل: تیتر و «مشاهده همه» در یک ردیف، عنوان کارت خواناتر */
+@media (max-width: 640px) {
+	body #related-articles .sa-section__head {
+		flex-direction: row !important;
+		align-items: baseline !important;
+		gap: 0.75rem !important;
+	}
+	body #related-articles .sa-section__title {
+		white-space: normal !important;
+		overflow: visible !important;
+		text-overflow: clip !important;
+		font-size: 1.125rem !important;
+		line-height: 1.5 !important;
+	}
+	body #related-articles .sa-section__more {
+		flex: 0 0 auto;
+		padding: 0.2rem 0.35rem !important;
+		font-size: 0.85rem !important;
+	}
+	body #related-articles .sa-card__title {
+		font-weight: 600 !important;
+		line-height: 1.65 !important;
+	}
+}
+
+/* هدر باریک (۳۲۰–۴۳۰px): لوگو کوچک‌تر، دکمهٔ منوی فشرده، زیرعنوان زیر ۴۰۰px مخفی */
+@media (max-width: 430px) {
+	body .sa-hf-brand__logo {
+		max-inline-size: 2rem !important;
+		height: auto !important;
+	}
+	body .sa-site-header [data-sa-toggle-nav] {
+		padding-inline: 0.4rem !important;
+	}
+}
+@media (max-width: 400px) {
+	body .sa-hf-brand__text span {
+		display: none !important;
+	}
+}
+
+/* ==========================================================================
+   v2.55.37 — بازپس‌گیری عرض محتوا در موبایل (گزارش مالک با اسکرین‌شات:
+   «باریک شدن فضا در موبایل»). زنجیرهٔ گاتر قبلی روی مقالهٔ موبایل:
+   حاشیهٔ بیرونی قاب ۱۶px (توکن m3 یعنی --sa-box-inline-space:32px که بر
+   مقدار ≤640 لایهٔ فرزند غلبه می‌کرد) + پدینگ ۱۶px خودِ main در ۲.۵۵.۳۶
+   + پدینگ ۸px لایهٔ داخلی = حدود ۴۰px از هر سمت؛ ستون متن فقط ~۷۹٪ عرض بود.
+   حالا فقط صفحهٔ مقاله: حاشیهٔ قاب ۴px + پدینگ ۱۰px و لایهٔ داخلی بدون
+   پدینگ؛ گاتر نهایی ≈۱۴px از هر سمت. دسکتاپ و صفحات غیر مقاله دست‌نخورده.
+   گارد: tests/test-mobile-responsive.php.
+   ========================================================================== */
+@media (max-width: 768px) {
+	body.single-post main.site-main.container.sa-main--post {
+		width: calc(100% - 8px) !important;
+		padding-inline: 0.625rem !important;
+	}
+	body.single-post .sa-main--post .sa-entity__layout {
+		padding-inline: 0 !important;
+	}
+	body.single-post .sa-article > .entry-header {
+		padding: 0.875rem !important;
+	}
+	body.single-post #related-articles .sa-grid-cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 0.65rem !important;
+	}
+	body.single-post #related-articles .sa-card__excerpt {
+		display: none !important;
+	}
+	body.single-post #related-articles .sa-section__head {
+		flex-direction: row !important;
+		align-items: baseline !important;
+		gap: 0.75rem !important;
+	}
+	body.single-post #related-articles .sa-section__title {
+		white-space: normal !important;
+		overflow: visible !important;
+		text-overflow: clip !important;
+	}
+}
+
+/* ==========================================================================
+   v2.55.38 — حذف قاب بیرونی مقاله در موبایل و یک گاتر واقعی (گزارش مالک با
+   اسکرین‌شات: «باید یک قاب دیگه حذف بشه و padding رعایت بشه» / «همین قابی که
+   الان هست، padding رعایت نشده»). در ۲.۵۵.۳۷ قاب بیرونی فقط باریک‌تر شد و
+   متن به لبهٔ آن چسبید؛ حالا روی موبایل شیت بیرونی مقاله کاملاً بی‌قاب
+   می‌شود (بدون پس‌زمینه/حاشیه/سایه/گردی، تمام‌عرض) و تنها گاتر، پدینگ
+   ۱۶px خودِ main است. قاب‌های داخلی (کارت هدر، جدول، باکس‌ها) سر جایشان‌اند.
+   فقط body.single-post و ≤768px؛ دسکتاپ دست‌نخورده.
+   ========================================================================== */
+@media (max-width: 768px) {
+	body.single-post main.site-main.container.sa-main--post {
+		width: 100% !important;
+		background: transparent !important;
+		border: 0 !important;
+		box-shadow: none !important;
+		border-radius: 0 !important;
+		padding-inline: 1rem !important;
+	}
+	body.single-post .sa-article > .entry-header {
+		padding: 1rem !important;
+	}
+}
+
+/* ==========================================================================
+   v2.55.39 — حذف قاب سوم مقاله در موبایل (ادامهٔ اصلاح مالک: «یک قاب دیگه
+   حذف بشه و padding رعایت بشه»). علتِ ماندن مشکل بعد از ۲.۵۵.۳۸: دورِ محتوای
+   مقاله یک قاب سوم هم بود — کارتِ `.sa-guide__layout` (پس‌زمینه سفید، حاشیه،
+   گردی ۱٫۵rem، سایه) — که در ۲.۵۵.۳۷ پدینگش صفر شده بود ولی خودش مانده بود؛
+   نتیجه: متن دقیقاً به لبهٔ همان قاب می‌چسبید. حالا در موبایلِ مقاله این قاب
+   هم کامل برداشته می‌شود (شفاف، بی‌حاشیه/سایه/گردی، پدینگ صفر) و تنها گاتر
+   همان پدینگ ۱۶pxِ main از ۲.۵۵.۳۸ است. کارت هدر (هیرو) قاب خودش را نگه می‌دارد.
+   ========================================================================== */
+@media (max-width: 768px) {
+	body.single-post .sa-main--post .sa-guide__layout {
+		background: transparent !important;
+		border: 0 !important;
+		box-shadow: none !important;
+		border-radius: 0 !important;
+		padding: 0 !important;
 	}
 }
