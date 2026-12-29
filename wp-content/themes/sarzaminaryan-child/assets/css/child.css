@@ -12633,3 +12633,26 @@ body .sa-card__title {
 		text-overflow: clip !important;
 	}
 }
+
+/* ==========================================================================
+   v2.55.38 — حذف قاب بیرونی مقاله در موبایل و یک گاتر واقعی (گزارش مالک با
+   اسکرین‌شات: «باید یک قاب دیگه حذف بشه و padding رعایت بشه» / «همین قابی که
+   الان هست، padding رعایت نشده»). در ۲.۵۵.۳۷ قاب بیرونی فقط باریک‌تر شد و
+   متن به لبهٔ آن چسبید؛ حالا روی موبایل شیت بیرونی مقاله کاملاً بی‌قاب
+   می‌شود (بدون پس‌زمینه/حاشیه/سایه/گردی، تمام‌عرض) و تنها گاتر، پدینگ
+   ۱۶px خودِ main است. قاب‌های داخلی (کارت هدر، جدول، باکس‌ها) سر جایشان‌اند.
+   فقط body.single-post و ≤768px؛ دسکتاپ دست‌نخورده.
+   ========================================================================== */
+@media (max-width: 768px) {
+	body.single-post main.site-main.container.sa-main--post {
+		width: 100% !important;
+		background: transparent !important;
+		border: 0 !important;
+		box-shadow: none !important;
+		border-radius: 0 !important;
+		padding-inline: 1rem !important;
+	}
+	body.single-post .sa-article > .entry-header {
+		padding: 1rem !important;
+	}
+}

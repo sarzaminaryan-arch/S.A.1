@@ -58,5 +58,10 @@ sa_mr_check( false !== strpos( $css, 'width: calc(100% - 8px) !important;' ), 'm
 sa_mr_check( false !== strpos( $css, 'body.single-post .sa-main--post .sa-entity__layout' ), 'inner layout double gutter removed on mobile posts' );
 sa_mr_check( false !== strpos( $css, 'body.single-post #related-articles .sa-grid-cards' ), 'related grid stays two columns up to 768px' );
 
+// 9) 2.55.38: outer article sheet frame removed on mobile; single 16px gutter remains
+sa_mr_check( false !== strpos( $css, 'v2.55.38' ), 'v2.55.38 law block present in child.css' );
+sa_mr_check( false !== strpos( $css, 'background: transparent !important;' ), 'mobile article sheet frame removed (transparent)' );
+sa_mr_check( false !== strpos( $css, 'body.single-post main.site-main.container.sa-main--post' ), 'frame removal scoped to single posts' );
+
 if ( ! $ok ) { exit( 1 ); }
 echo "PASS mobile responsive audit (mobile headings + bar, body measure, table weights with law intact, footer clearance, touch-safe hover, narrow header, overflow guardrail)\n";
