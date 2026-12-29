@@ -8,6 +8,21 @@ remove_action( 'init', 'sa_maybe_run_setup', 99 );
 remove_action( 'init', 'sa_maybe_upgrade', 100 );
 remove_action( 'admin_init', 'sa_dashboard_ensure_page', 30 );
 
+// v2.55.28 (owner report: 30 published RNK articles invisible under «۱۰۰ رنکینگ»):
+// sa_maybe_upgrade is removed above on purpose, but that also removed the
+// v2.55.27 retro-filing pass on the live GP site — the «۱۰۰ رنکینگ» term was
+// never created, so sa_topic_url('100-rankings') stayed '' and the home/hub
+// links fell back to the decorative /rankings/#sa-100-rankings anchor.
+// Re-run ONLY that idempotent pass here, latched by sa_100rankings_filed_25528
+// (the same key inc/activation.php uses on the legacy child).
+function sa_gp_file_existing_rankings_25528() {
+    if ( get_option( 'sa_100rankings_filed_25528' ) ) { return; }
+    if ( ! function_exists( 'sa_topics_file_existing_rankings' ) ) { return; }
+    sa_topics_file_existing_rankings();
+    update_option( 'sa_100rankings_filed_25528', 1, false );
+}
+add_action( 'init', 'sa_gp_file_existing_rankings_25528', 100 );
+
 /** Read only the previous theme's presentation settings, never operational credentials. */
 function sa_gp_previous_mods() {
     $old = (array) get_option( 'theme_mods_sarzaminaryan-child', array() );

@@ -38,7 +38,19 @@ function is_wp_error() { return false; }
 function get_option() { return 1; }
 function wp_get_post_categories( $id ) { return isset( $GLOBALS['t']['post_cats'][ $id ] ) ? $GLOBALS['t']['post_cats'][ $id ] : array( 1 ); }
 function wp_set_post_categories( $id, $cats ) { $GLOBALS['t']['post_cats'][ $id ] = array_values( $cats ); }
-function get_posts( $args ) { $name = isset( $args['name'] ) ? $args['name'] : ''; return isset( $GLOBALS['t']['find_posts'][ $name ] ) ? $GLOBALS['t']['find_posts'][ $name ] : array(); }
+function get_posts( $args ) {
+	if ( isset( $args['post_name__in'] ) && is_array( $args['post_name__in'] ) ) {
+		$found = array();
+		foreach ( $args['post_name__in'] as $slug ) {
+			foreach ( isset( $GLOBALS['t']['find_posts'][ $slug ] ) ? $GLOBALS['t']['find_posts'][ $slug ] : array() as $post ) {
+				$found[] = $post;
+			}
+		}
+		return $found;
+	}
+	$name = isset( $args['name'] ) ? $args['name'] : '';
+	return isset( $GLOBALS['t']['find_posts'][ $name ] ) ? $GLOBALS['t']['find_posts'][ $name ] : array();
+}
 function get_term( $id, $taxonomy = '' ) { foreach ( $GLOBALS['t']['terms'] as $term ) { if ( (int) $term->term_id === (int) $id ) { return $term; } } return null; }
 function update_option( $key, $value ) { $GLOBALS['t']['options'][ $key ] = $value; return true; }
 function get_objects_in_term( $id ) { return isset( $GLOBALS['t']['objects'][ $id ] ) ? $GLOBALS['t']['objects'][ $id ] : array(); }
@@ -251,6 +263,22 @@ $draft502                       = (object) array( 'ID' => 502, 'post_name' => 't
 $pub502                         = (object) array( 'ID' => 502, 'post_name' => 'top-10-most-populous-counties-iran', 'post_type' => 'post', 'post_status' => 'publish' );
 sa_topics_file_article( 502, $pub502, true, $draft502 );
 sa_topic_assert( array( (int) $cat100->term_id ) === array_map( 'intval', $GLOBALS['t']['post_cats'][502] ), 'v2.55.27: publishing an RNK article files it under ۱۰۰ رنکینگ even when the import package chose a transitional category' );
+
+/* 8 — v2.55.28: already-published RNK articles are re-filed on any publish save ------------------ */
+
+$GLOBALS['t']['cats'][503]      = array( $GLOBALS['t']['terms']['economy-jobs'] );
+$GLOBALS['t']['post_cats'][503] = array( 55 );
+$pub503a                        = (object) array( 'ID' => 503, 'post_name' => 'top-10-least-populous-counties-iran', 'post_type' => 'post', 'post_status' => 'publish' );
+$pub503b                        = (object) array( 'ID' => 503, 'post_name' => 'top-10-least-populous-counties-iran', 'post_type' => 'post', 'post_status' => 'publish' );
+sa_topics_file_article( 503, $pub503b, true, $pub503a );
+sa_topic_assert( array( (int) $cat100->term_id ) === array_map( 'intval', $GLOBALS['t']['post_cats'][503] ), 'v2.55.28: publish-to-publish edit of an RNK article re-files it under ۱۰۰ رنکینگ (the 30-article owner report)' );
+
+$GLOBALS['t']['cats'][504]      = array( $cat100 );
+$GLOBALS['t']['post_cats'][504] = array( (int) $cat100->term_id );
+sa_topics_file_article( 504, (object) array( 'ID' => 504, 'post_name' => 'top-10-least-populous-counties-iran', 'post_type' => 'post', 'post_status' => 'publish' ), true, $pub503a );
+sa_topic_assert( array( (int) $cat100->term_id ) === array_map( 'intval', $GLOBALS['t']['post_cats'][504] ), 'v2.55.28: an already-clean RNK article is left unchanged' );
+
+sa_topic_assert( false !== strpos( $read( 'inc/activation.php' ), 'sa_100rankings_filed_25528' ), 'v2.55.28: legacy upgrade path is latched by sa_100rankings_filed_25528' );
 
 echo $failures ? "\n{$failures} topic guard(s) failed\n" : "\nAll topic guards passed.\n";
 exit( $failures ? 1 : 0 );

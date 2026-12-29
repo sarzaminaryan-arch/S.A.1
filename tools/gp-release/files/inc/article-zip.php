@@ -410,6 +410,15 @@ function sa_gp_plan( $data, $allow_publish = false ) {
 	$serp_alt = sanitize_text_field( $data['serp_thumb_alt'] ?? $data['seo']['serp_alt'] ?? $alt );
 	$category_slug = sanitize_title( (string) ( $data['category_slug'] ?? '' ) );
 	$category_label = sanitize_text_field( (string) ( $data['category_label'] ?? $data['cluster'] ?? '' ) );
+	// v2.55.28: RNK packages built before model 1.6 carry a transitional
+	// category_slug (population-family, economy-jobs, …). The planned topic
+	// for an RNK slug is «۱۰۰ رنکینگ» — the plan wins over the stale package
+	// field, in both the create and the update path. (sa_topics_file_article
+	// also re-files on save; this keeps the importer's own assignment right.)
+	if ( $is_ranking && function_exists( 'sa_topic_planned_for' ) && '100-rankings' === sa_topic_planned_for( $slug ) ) {
+		$category_slug = '100-rankings';
+		$category_label = '۱۰۰ رنکینگ';
+	}
 	$plan_key = $create ? ( 'new:' . $slug ) : (string) $id;
 	return compact( 'post', 'fields', 'meta', 'terms', 'image', 'warnings', 'cover', 'cover_ext', 'serp_thumb', 'alt', 'serp_alt', 'create', 'create_status', 'type', 'slug', 'is_ranking', 'category_slug', 'category_label', 'plan_key' ) + array( 'ranking_id' => $data['id'] ?? '' );
 }

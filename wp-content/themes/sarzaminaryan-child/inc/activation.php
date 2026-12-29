@@ -67,8 +67,12 @@ function sa_maybe_upgrade() {
 		do_action( 'litespeed_purge_all', 'sarzaminaryan-child ' . SA_CHILD_VERSION );
 	}
 	// v2.55.27: فایل‌کردن مقالات RNK موجود در «۱۰۰ رنکینگ» — مستقل از گیت نسخه.
-	if ( ! get_option( 'sa_100rankings_filed_25527' ) ) {
+	// v2.55.28: گارد تازهٔ مستقل (`sa_100rankings_filed_25528`) — روی سایت GP
+	// هوک `sa_maybe_upgrade` عمداً برداشته می‌شود (gp-bridge)، پس پل GP همین
+	// گارد را با همین کلید اجرا می‌کند؛ کلید قدیمیِ 25527 روی GP هرگز ست نشد.
+	if ( ! get_option( 'sa_100rankings_filed_25528' ) ) {
 		sa_topics_file_existing_rankings();
+		update_option( 'sa_100rankings_filed_25528', 1, false );
 	}
 	// v2.55.4: تضمین یک‌بارهٔ ساخت/اتصال برگه‌های ورزش — مستقل از گیت نسخه؛
 	// روی سایت زنده (بازرسی جاب 03) معلوم شد تعمیر هرگز اجرا نشده است.
