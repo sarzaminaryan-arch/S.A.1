@@ -40,7 +40,7 @@ $city_tpl  = (string) file_get_contents( $sa_crc_dir . 'single-city.php' );
 $seo       = (string) file_get_contents( $sa_crc_dir . 'inc/seo.php' );
 
 sa_crc_assert( false !== strpos( $functions, "'inc/county-radar-card.php'" ), 'functions.php loads inc/county-radar-card.php' );
-sa_crc_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.55.32' )" ) && false !== strpos( $style, 'Version: 2.55.32' ), 'version pinned to 2.55.32' );
+sa_crc_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.55.33' )" ) && false !== strpos( $style, 'Version: 2.55.33' ), 'version pinned to 2.55.33' );
 sa_crc_assert( 1 === substr_count( $city_tpl, 'sa_share_render_button(' ), 'single-city.php keeps exactly ONE yellow page-share button' );
 sa_crc_assert( 1 === substr_count( $city_tpl, 'sa_county_radar_card_section(' ), 'single-city.php renders county radar card section once' );
 

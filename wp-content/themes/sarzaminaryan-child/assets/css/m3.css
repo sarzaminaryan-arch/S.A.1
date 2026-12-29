@@ -765,26 +765,24 @@ body .site-main #sa-toc details[open] .sa-toc__icon::before {
 }
 
 body .site-main #sa-toc .sa-toc__list {
-	max-height: none;
 	margin: 0;
-	padding: 6px;
+	padding: 2px 0;
 	gap: 0;
-	background: #fff;
 	min-width: 0;
 }
 
 body .site-main #sa-toc .sa-toc__link,
 body.sa-2026 .site-main #sa-toc .sa-toc__link {
 	display: flex;
-	align-items: center;
-	gap: 12px;
-	min-height: 48px;
-	padding: 8px 12px;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 5px 9px;
 	border-radius: var(--md-sys-shape-corner-small);
 	background: none;
 	color: var(--md-sys-color-on-surface);
-	font: var(--md-sys-typescale-body-large);
-	line-height: 1.6;
+	font-size: .86rem;
+	font-weight: 600;
+	line-height: 1.55;
 	text-decoration: none;
 }
 
@@ -793,9 +791,9 @@ body .site-main #sa-toc .sa-toc__link:hover {
 }
 
 body .site-main #sa-toc .sa-toc__num {
-	width: 28px;
-	height: 28px;
-	flex: 0 0 28px;
+	width: 22px;
+	height: 22px;
+	flex: 0 0 22px;
 	border-radius: var(--md-sys-shape-corner-full);
 	background: var(--md-sys-color-secondary-container);
 	color: var(--md-sys-color-on-secondary-container);
@@ -806,7 +804,7 @@ body .site-main #sa-toc .sa-toc__num {
 }
 
 body .site-main #sa-toc .sa-toc__item--l2 .sa-toc__link {
-	padding-inline-start: 36px;
+	padding-inline-start: 9px;
 }
 
 /* ==========================================================================
@@ -2137,22 +2135,19 @@ body .site-main #sa-toc .sa-toc__label {
    هدف لمسی ۴۸px دست‌نخورده می‌ماند (نگهبان: بند ۸ tests/test-toc.php).
    ۲.۵۰.۲۷: همین پوسته با `!important` از inc/toc.php (sa_toc_head_skin) هم
    تزریق می‌شود چون نصب دستیِ مالک PHP را اعمال می‌کند ولی CSS سرور کهنه می‌ماند.
+   ۲.۵۵.۳۳ (دستور تازهٔ مالک): «قاب در قاب» حذف شد — فقط قاب کلی صفحه می‌ماند؛
+   قاب/پس‌زمینه/سایهٔ این بلوک و پوستۀ toc.php خنثی، نوشته‌ها کوچک و جمع‌وجور.
+   قانون حاکم: بلاک «۲.۵۵.۳۳» در انتهای child.css؛ نگهبان: بند ۸ test-toc.php.
    ========================================================================== */
 body .site-main #sa-toc.sa-toc,
 body.sa-2026 .site-main #sa-toc {
 	--sa-toc-amber: #14161a;
 	--sa-toc-amber-soft: #f4f4f5;
 	--sa-toc-amber-hover: #f4f4f5;
-	border: 2px solid #14161a;
-	border-radius: 14px;
-	background: #fff;
-	box-shadow: 0 12px 26px -20px rgb(20 22 26 / 55%);
 }
 
 body .site-main #sa-toc .sa-toc__summary,
 body.sa-2026 .site-main #sa-toc .sa-toc__summary {
-	background: #fff;
-	border-bottom: 1px solid #d4d4d8;
 	color: #14161a;
 }
 
@@ -2172,10 +2167,6 @@ body.sa-2026 .site-main #sa-toc .sa-toc__badge {
 
 body .site-main #sa-toc .sa-toc__icon::before {
 	border-color: #14161a;
-}
-
-body .site-main #sa-toc .sa-toc__list {
-	background: #fff;
 }
 
 body .site-main #sa-toc .sa-toc__link:hover,

@@ -12324,3 +12324,94 @@ details.sa-faq-item > .sa-faq-item__answer {
 	box-shadow: none !important;
 	text-align: start !important;
 }
+
+/* ==========================================================================
+   v2.55.33 — فهرست مطالب: تخت و جمع‌وجور (دستور مالک؛ درس در
+   docs/ARTICLE-COLUMN-STANDARD.md)
+   «قاب در قاب» حذف شد: TOC نه حاشیه/پس‌زمینه/سایه/گردیِ خودش را دارد و نه
+   پوستۀ اینلاین؛ فقط داخل قاب کلی صفحه زندگی می‌کند تا اول/آخر نوشته‌ها
+   معلوم باشد. نوشته‌ها کوچک‌تر و ردیف‌ها فشرده‌ترند (به جای هدف لمسی ۴۸px).
+   خنثی‌سازی در منبع انجام شده (m3.css بلوک ۱۹ + پوستۀ toc.php)؛ این بلاک با
+   !important و گزینشگر هم‌خانوادهٔ m3 تضمین نهایی است.
+   ========================================================================== */
+body .site-main #sa-toc.sa-toc,
+body.sa-2026 .site-main #sa-toc,
+body #sa-toc.sa-toc {
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	overflow: visible !important;
+	padding: 0 !important;
+	margin: 0 0 1.1rem !important;
+}
+body .site-main #sa-toc .sa-toc__summary,
+body.sa-2026 .site-main #sa-toc .sa-toc__summary {
+	background: transparent !important;
+	border: 0 !important;
+	padding: 0.3rem 0.1rem 0.45rem !important;
+}
+body .site-main #sa-toc .sa-toc__title,
+body.sa-2026 .site-main #sa-toc .sa-toc__title {
+	font-size: 0.92rem !important;
+	line-height: 1.5 !important;
+}
+body .site-main #sa-toc .sa-toc__list,
+body.sa-2026 .site-main #sa-toc .sa-toc__list {
+	background: transparent !important;
+	padding: 0.2rem 0 0 !important;
+	gap: 2px !important;
+	max-height: min(56vh, 20rem) !important;
+	overflow-y: auto !important;
+	overflow-x: visible !important;
+}
+body .site-main #sa-toc .sa-toc__link,
+body.sa-2026 .site-main #sa-toc .sa-toc__link {
+	font-size: 0.85rem !important;
+	font-weight: 600 !important;
+	line-height: 1.5 !important;
+	min-height: 0 !important;
+	padding: 0.3rem 0.5rem !important;
+	gap: 0.5rem !important;
+	align-items: flex-start !important;
+	border-radius: 8px !important;
+}
+body .site-main #sa-toc .sa-toc__num,
+body.sa-2026 .site-main #sa-toc .sa-toc__num {
+	width: 1.35rem !important;
+	height: 1.35rem !important;
+	flex-basis: 1.35rem !important;
+	font-size: 0.68rem !important;
+	border-radius: 6px !important;
+	margin-block-start: 0.12rem !important;
+}
+body .site-main #sa-toc .sa-toc__icon,
+body.sa-2026 .site-main #sa-toc .sa-toc__icon {
+	width: 12px !important;
+	height: 12px !important;
+}
+body .site-main #sa-toc .sa-toc__item--l2,
+body.sa-2026 .site-main #sa-toc .sa-toc__item--l2 {
+	padding-inline-start: 0.8rem !important;
+}
+body .site-main #sa-toc .sa-toc__item--l3,
+body.sa-2026 .site-main #sa-toc .sa-toc__item--l3 {
+	padding-inline-start: 1.5rem !important;
+}
+body .site-main #sa-toc .sa-toc__item--l2 .sa-toc__link,
+body .site-main #sa-toc .sa-toc__item--l3 .sa-toc__link {
+	padding-inline-start: 0.5rem !important;
+}
+@media (max-width: 640px) {
+	body .site-main #sa-toc .sa-toc__link,
+	body.sa-2026 .site-main #sa-toc .sa-toc__link {
+		font-size: 0.82rem !important;
+		padding: 0.26rem 0.45rem !important;
+	}
+	body .site-main #sa-toc .sa-toc__num,
+	body.sa-2026 .site-main #sa-toc .sa-toc__num {
+		width: 1.25rem !important;
+		height: 1.25rem !important;
+		flex-basis: 1.25rem !important;
+	}
+}
