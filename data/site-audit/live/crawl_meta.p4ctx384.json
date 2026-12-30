@@ -1,0 +1,22 @@
+{
+ "generated_at": "2026-12-30T20:17:22Z",
+ "base": "https://sarzaminaryan.ir",
+ "max_pages": 0,
+ "delay": 0.5,
+ "no_follow": true,
+ "workers": 3,
+ "min_interval": 1.0,
+ "offset": 384,
+ "limit": 128,
+ "part_name": "p4ctx384",
+ "universe_size": 764,
+ "complete": true,
+ "queue_remaining": 0,
+ "pages_fetched": 128,
+ "sitemap_urls": 764,
+ "errors": [],
+ "error_count": 0,
+ "robots_status": 200,
+ "data_epoch": "live",
+ "source_system": "live crawl (crawl_site.py)"
+}
