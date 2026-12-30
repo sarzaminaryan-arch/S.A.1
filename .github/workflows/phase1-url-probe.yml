@@ -9,7 +9,15 @@ name: Phase 1 URL probe (read-only GET, collect only)
 # site-audit-crawl.yml. GET only; no secrets; nothing on the site changes.
 
 on:
+  # workflow_dispatch needs the file on the default branch, so on the
+  # working branch a testlist change is the trigger (results commits use a
+  # different path and do not retrigger).
   workflow_dispatch:
+  push:
+    branches:
+      - "arena/**"
+    paths:
+      - "data/site-audit/phase1/phase1_url_testlist.csv"
 
 permissions:
   contents: write

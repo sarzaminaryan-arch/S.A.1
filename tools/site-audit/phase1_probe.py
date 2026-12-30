@@ -17,16 +17,16 @@ import argparse
 import csv
 import ssl
 import sys
-import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 
 ALLOWED_HOST = "sarzaminaryan.ir"
 MAX_HOPS = 5
 TIMEOUT = 20
-DELAY = 0.3
+WORKERS = 4
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -134,8 +134,7 @@ def main(argv=None) -> int:
         "hops_detail", "final_status", "final_url", "title",
         "robots_meta", "canonical", "error", "collected_at",
     ]
-    out_rows = []
-    for i, row in enumerate(rows, 1):
+    def work(row):
         url = (row.get("url") or "").strip()
         parsed = urlparse(url)
         if parsed.netloc != ALLOWED_HOST or parsed.scheme != "https":
@@ -146,7 +145,8 @@ def main(argv=None) -> int:
             }
         else:
             result = probe(opener, url)
-        out_rows.append({
+        print(f"{result['final_status'] or 'ERR'} {url}", flush=True)
+        return {
             "url": url,
             "source_groups": row.get("source_groups", ""),
             "gsc_clicks_3m": row.get("gsc_clicks_3m", ""),
@@ -162,9 +162,10 @@ def main(argv=None) -> int:
             "canonical": result["canonical"],
             "error": result["error"],
             "collected_at": collected_at,
-        })
-        print(f"[{i}/{len(rows)}] {result['final_status'] or 'ERR'} {url}", flush=True)
-        time.sleep(DELAY)
+        }
+
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        out_rows = list(pool.map(work, rows))
 
     with open(args.out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
