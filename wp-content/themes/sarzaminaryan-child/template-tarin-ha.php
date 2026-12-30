@@ -32,7 +32,7 @@ $sa_th_era_cnt  = isset( $sa_th_data['eras'] ) ? $sa_th_data['eras'] : array(
 	'pre'  => 0,
 	'post' => 0,
 );
-$sa_th_title    = get_the_title() ? get_the_title() : 'ترین‌های سرزمین آریان';
+$sa_th_title    = get_the_title() ? get_the_title() : 'چهره‌های نامدار ایران';
 $sa_th_count    = 0;
 foreach ( $sa_th_grouped as $sa_th_cities ) {
 	foreach ( $sa_th_cities as $sa_th_list ) {
@@ -104,7 +104,7 @@ get_header();
 				type="search"
 				id="sa-tarin-search"
 				class="sa-tarin-search__input"
-				placeholder="جست‌وجوی نام چهره، استان، شهرستان یا دستاورد…"
+				placeholder="جست‌وجوی نام یا شهر"
 				aria-label="جست‌وجو در میان چهره‌ها"
 				autocomplete="off"
 				spellcheck="false"
@@ -178,6 +178,19 @@ get_header();
 
 		<div class="sa-tarin-filter-row sa-tarin-filter-row--prov">
 			<span class="sa-tarin-filter-label" id="sa-tarin-lbl-prov">استان:</span>
+			<label class="screen-reader-text" for="sa-tarin-prov-select">انتخاب استان</label>
+			<select id="sa-tarin-prov-select" class="sa-tarin-prov-select">
+				<option value="__all__">همهٔ استان‌ها (<?php echo esc_html( sa_tarin_ha_fa_num( (string) $sa_th_count ) ); ?> چهره)</option>
+				<?php foreach ( $sa_th_grouped as $sa_th_prov => $sa_th_cities ) : ?>
+					<?php
+					$sa_th_pn = 0;
+					foreach ( $sa_th_cities as $sa_th_list ) {
+						$sa_th_pn += count( $sa_th_list );
+					}
+					?>
+					<option value="<?php echo esc_attr( $sa_th_prov ); ?>"><?php echo esc_html( $sa_th_prov . ' (' . sa_tarin_ha_fa_num( (string) $sa_th_pn ) . ')' ); ?></option>
+				<?php endforeach; ?>
+			</select>
 			<div class="sa-tarin-chips sa-tarin-chips--scroll" role="group" aria-labelledby="sa-tarin-lbl-prov">
 				<button type="button" class="sa-tarin-chip sa-tarin-chip--prov" aria-pressed="true" data-prov="all">
 					<span>همه استان‌ها</span>

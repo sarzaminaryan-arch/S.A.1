@@ -1,5 +1,12 @@
 # هدف جاری — 2026-12-30 20:47 UTC
 
+## ۲۰۲۶-۱۲-۳۰ — تحویل دلتای قابل‌نصب ۲٫۵۶٫۰ (اصلاح بستهٔ دستی ناموفق)
+- بستهٔ دستی کاربر (`sa-theme-2.56.0-delta.zip`) سالم ولی در قالب `sa-gp-delta/1` نبود (مسیرهای `wp-content/...` + نبود `style.css`/manifest) و اینستالر پوسته ردش می‌کرد؛ هر ۱۲ فایل آن + `sa-main.css/js` در سورس ادغام و نسخه در `functions.php`/`style.css`/`build.py`/`theme.patch` و دو تست pinned به ۲٫۵۶٫۰ رفت.
+- دلتا **۲٫۵۵٫۴۵→۲٫۵۶٫۰**، ۱۴ فایل (۱۲ فایل بسته + `style.css` + `CHANGELOG.md`)، ۳۶۳٬۲۶۵ بایت؛ SHA-256 `1c44be6fdec628e653e51f55c25915a2a0aea26f4baf7e7dedcb78a3419eabf5`. Drive: ZIP=`1XbTzh2kwCCizEhDx9H45-8jrJI-hdHnh` و `.sha256`=`1NoONa_STN-jj088D68sX8yVP9BrCem5R`، هر دو anyone reader؛ دانلود مجدد از Drive بایت‌به‌بایت برابر تأیید شد. فول‌ریلیز `sa-gp-child-2.56.0.zip` SHA `b046a223…`.
+- راستی‌آزمایی: round-trip کامل در برابر baselineهای ۲٫۵۵٫۴۵/۲٫۵۶٫۰ (فقط همان ۱۴ فایل فرق دارند، ۱۰۲۹ فایل دیگر برابر)، `test_v01_and_build` سبز، هر ۶۹ تست PHP قالب با WASM پاس (سه گارد هم‌گام با طراحی جدید: بنر حذف‌شدهٔ F15 در `test-rankings-lfs`، لوگوی فوتر ۹۰×۳۶ در `test-brand-logo`، stub جاافتادهٔ `wp_style_is` در `test-dashboard-home` که روی HEAD هم خراب بود).
+- `child.min.css`/`m3.min.css` عمداً حذف نشدند (در `sa_child_css_path` لازم‌اند و `build.py` آن‌ها را بازسازی می‌کند)؛ REMOVED.txt بستهٔ دستی در این تحویل اعمال نشد.
+- گام بعد: مالک با backup از «سرزمین آریان ← به‌روزرسانی پوسته» (`admin.php?page=sa-gp-delta`) نصب و کش را پاک می‌کند؛ زنده تا آن موقع ۲٫۵۵٫۴۵ می‌ماند.
+
 ## ۲۰۲۶-۱۲-۳۰ 22:24 UTC — راستی‌آزمایی نصب موفق؛ آمادهٔ ادغام پس از گیت HEAD
 - run52851926718 موفق؛۳۳URL/۳۱×200/دو404شناخته‌شده/خطای اتصال۰. چهار منبع وپنج مقصد راهنما مستقیم200 وself-canonical/index هستند؛پنجhref باanchorقبلی مستقیم وhrefقدیمی حذف شده است.
 - title/meta/canonical/robots/H1 چهارمنبع برابر snapshotقبل؛ صفحه‌بندی واقعی حفظ شد. شواهد خامp4installed وگزارشPHASE-4-POSTINSTALL ذخیره شد، نه overlay تاریخیA2.

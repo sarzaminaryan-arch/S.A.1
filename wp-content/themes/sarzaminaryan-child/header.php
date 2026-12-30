@@ -76,7 +76,7 @@ $sa_cta     = function_exists( 'sa_2026_experience_cta' ) ? sa_2026_experience_c
 							<span class="sa-nav-accordion__plus" aria-hidden="true">+</span>
 						</button>
 						<ul class="sa-nav-submenu" id="sa-nav-submenu-<?php echo esc_attr( $sa_item['key'] ); ?>" role="list" hidden>
-							<li><a href="<?php echo esc_url( $sa_item['url'] ); ?>" class="sa-nav-submenu__link"><?php echo esc_html( $sa_item['label'] ); ?></a></li>
+							<li><a href="<?php echo esc_url( $sa_item['url'] ); ?>" class="sa-nav-submenu__link sa-nav-submenu__all"><?php echo esc_html( 'rankings' === $sa_item['key'] ? 'همهٔ رتبه‌بندی‌ها' : $sa_item['label'] ); ?></a></li>
 							<?php foreach ( $sa_children as $sa_child ) : ?>
 								<li><a href="<?php echo esc_url( $sa_child['url'] ); ?>" class="sa-nav-submenu__link<?php echo ! empty( $sa_child['active'] ) ? ' is-active' : ''; ?>"><?php echo esc_html( $sa_child['label'] ); ?></a></li>
 							<?php endforeach; ?>
@@ -198,8 +198,8 @@ $sa_cta     = function_exists( 'sa_2026_experience_cta' ) ? sa_2026_experience_c
 								</button>
 								<ul class="sa-mobile-glass__children" id="sa-accordion-<?php echo esc_attr( $sa_item['key'] ); ?>" role="list" hidden>
 									<li>
-										<a href="<?php echo esc_url( $sa_item['url'] ); ?>" class="sa-mobile-glass__child-link">
-											<span><?php echo esc_html( $sa_item['label'] ); ?></span>
+										<a href="<?php echo esc_url( $sa_item['url'] ); ?>" class="sa-mobile-glass__child-link sa-mobile-glass__child-link--all">
+											<span><?php echo esc_html( 'rankings' === $sa_item['key'] ? 'همهٔ رتبه‌بندی‌ها' : $sa_item['label'] ); ?></span>
 											<span class="sa-mobile-glass__card-arrow" aria-hidden="true">←</span>
 										</a>
 									</li>

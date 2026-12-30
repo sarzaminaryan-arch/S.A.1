@@ -95,7 +95,7 @@ while ( have_posts() ) :
 		<header class="sa-rank-page__head sa-rank-page__head--hero">
 			<div class="sa-rank-page__head-row">
 				<div class="sa-rank-page__head-copy">
-					<span class="sa-rank-page__eyebrow"><i class="sa-rank-pulse" aria-hidden="true"></i> مرجع رسمی رتبه‌بندی و مقایسه · سرزمین آریان</span>
+					<span class="sa-rank-page__eyebrow"><i class="sa-rank-pulse" aria-hidden="true"></i> رتبه‌بندی بر پایهٔ آمار رسمی · سرزمین آریان</span>
 					<h1 class="sa-rank-page__title"><?php echo esc_html( $sa_rank_title ); ?></h1>
 				</div>
 				<?php

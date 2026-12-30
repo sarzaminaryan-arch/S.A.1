@@ -56,6 +56,7 @@ if ( empty( $sa_ticker_names ) ) {
 $sa_ticker_copies = max( $sa_ticker_copies, 2 );
 ?>
 <div class="province-ticker" role="marquee" aria-label="<?php esc_attr_e( 'استان‌های ایران', 'sarzaminaryan-child' ); ?>" data-copies="<?php echo (int) $sa_ticker_copies; ?>">
+	<button type="button" class="sa-ticker-pause" aria-label="توقف نوار استان‌ها" aria-pressed="false">⏸</button>
 	<div class="province-ticker__track" style="--ticker-copies: <?php echo (int) $sa_ticker_copies; ?>;">
 		<?php for ( $sa_copy = 0; $sa_copy < $sa_ticker_copies; $sa_copy++ ) : ?>
 			<?php

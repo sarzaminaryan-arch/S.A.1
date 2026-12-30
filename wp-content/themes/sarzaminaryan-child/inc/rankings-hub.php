@@ -337,9 +337,9 @@ function sa_rankings_hub_strip_html( $current_key = '' ) {
 	$out = '<nav class="sa-rank-hub-strip" aria-label="بخش‌های رتبه‌بندی ایران">';
 	if ( '' === $current_key ) {
 		// Active item renders as <span> (not self-link <a>) so no self-link filter or plugin can unwrap it into bare flex text (v2.55.19).
-		$out .= '<span class="sa-rank-hub-strip__hub is-active" aria-current="page">هاب رتبه‌بندی ایران</span>';
+		$out .= '<span class="sa-rank-hub-strip__hub is-active" aria-current="page">همهٔ رتبه‌بندی‌ها</span>';
 	} else {
-		$out .= '<a class="sa-rank-hub-strip__hub" href="' . esc_url( $hub_url ) . '">هاب رتبه‌بندی ایران</a>';
+		$out .= '<a class="sa-rank-hub-strip__hub" href="' . esc_url( $hub_url ) . '">همهٔ رتبه‌بندی‌ها</a>';
 	}
 	foreach ( sa_rankings_sections() as $section ) {
 		$url = sa_rankings_section_url( $section['key'] );
@@ -482,7 +482,7 @@ function sa_rankings_hub_kpi_strip_html() {
 	$out  = '<ul class="sa-rank-hub-kpis" aria-label="خلاصهٔ آمار پایگاه داده رتبه‌بندی">';
 	$out .= '<li class="sa-rank-hub-kpis__item"><strong>' . esc_html( $fmt_num( 31 ) ) . '</strong><span>استان کشور</span></li>';
 	$out .= '<li class="sa-rank-hub-kpis__item"><strong>' . esc_html( $fmt_num( 483 ) ) . '</strong><span>شهرستان</span></li>';
-	$out .= '<li class="sa-rank-hub-kpis__item"><strong>' . esc_html( $fmt_num( 44 ) ) . '</strong><span>شاخص رسمی</span></li>';
+	$out .= '<li class="sa-rank-hub-kpis__item"><strong>' . esc_html( $fmt_num( 44 ) ) . '</strong><span>شاخص (رسمی و محاسبه‌شده)</span></li>';
 	if ( null !== $national && function_exists( 'sa_rankings_value_label' ) ) {
 		$nat_label = sa_rankings_value_label( $lfs_key, $national );
 		$sub       = '' !== $period ? 'نرخ بیکاری کشور (' . $period . ')' : 'میانگین نرخ بیکاری کشور';
@@ -627,7 +627,7 @@ function sa_rankings_hub_sidebar_html() {
 
 	// 4. Clean quick links to primary child pages.
 	$quick = array(
-		'indicators'  => 'جدول کامل ۴۴ شاخص رسمی',
+		'indicators'  => 'جدول کامل ۴۴ شاخص (رسمی و محاسبه‌شده)',
 		'compare'     => 'مقایسه رودرروی شهرستان‌ها',
 		'finder'      => 'پیشنهاد مقصد سفر (۴۸۳ شهر)',
 		'methodology' => 'منابع و روش‌شناسی رسمی',
@@ -783,7 +783,7 @@ function sa_rankings_seo_description( $post ) {
 	}
 	$id = (int) $post->ID;
 	if ( function_exists( 'sa_rankings_is_page' ) && sa_rankings_is_page( $id ) ) {
-		return 'دروازهٔ رسمی رتبه‌بندی ۳۱ استان و ۴۸۳ شهرستان ایران: نرخ بیکاری، جدول ۴۴ شاخص، مقایسهٔ شهرها، یونسکو، تقاضای فصلی و روش‌شناسی.';
+		return 'دروازهٔ رتبه‌بندی ۳۱ استان و ۴۸۳ شهرستان ایران: نرخ بیکاری، جدول ۴۴ شاخص، مقایسهٔ شهرها، یونسکو، تقاضای فصلی و روش‌شناسی.';
 	}
 	if ( ! sa_rankings_is_section_page( $id ) ) {
 		return '';
@@ -791,7 +791,7 @@ function sa_rankings_seo_description( $post ) {
 	$key   = sa_rankings_section_key_by_slug( (string) $post->post_name );
 	$descs = array(
 		'unemployment' => 'نقشه و جدول رسمی نرخ بیکاری و بازار کار ۳۱ استان ایران بر پایهٔ طرح آمارگیری نیروی کار مرکز آمار با دانلود CSV.',
-		'indicators'   => 'جدول لیگ قابل فیلتر و مرتب‌سازی ۴۴ شاخص رسمی برای ۳۱ استان و ۴۸۳ شهرستان ایران: جمعیت، باسوادی، شهرنشینی و اقلیم.',
+		'indicators'   => 'جدول لیگ قابل فیلتر و مرتب‌سازی ۴۴ شاخص (رسمی و محاسبه‌شده) برای ۳۱ استان و ۴۸۳ شهرستان ایران: جمعیت، باسوادی، شهرنشینی و اقلیم.',
 		'compare'      => 'مقایسهٔ رودررو و هم‌زمان دو یا سه شهرستان ایران در شاخص‌های جمعیت، باسوادی، اقلیم، مسافت و افتخارات جهانی.',
 		'unesco'       => 'رتبهٔ جهانی ایران در میراث یونسکو ۲۰۲۶، مقایسه با ۱۰ کشور برتر و همسایگان و شمار افتخارات جهانی هر یک از ۳۱ استان.',
 		'finder'       => 'فیلتر هوشمند ۴۸۳ شهرستان ایران بر اساس فصل سفر، اقلیم، فاصله از تهران و ثبت جهانی یونسکو برای انتخاب مقصد.',
@@ -844,7 +844,7 @@ function sa_rankings_schema_node( $post ) {
 			'about'       => array(
 				'@type'       => 'Dataset',
 				'name'        => 'پایگاه داده رتبه‌بندی استان‌ها و شهرستان‌های ایران',
-				'description' => '۴۴ شاخص رسمی استانی و ۲۵ شاخص شهرستانی برای ۳۱ استان و ۴۸۳ شهرستان ایران.',
+				'description' => '۴۴ شاخص استانی و ۲۵ شاخص شهرستانی برای ۳۱ استان و ۴۸۳ شهرستان ایران.',
 				'inLanguage'  => 'fa-IR',
 				'creator'     => array( '@id' => home_url( '/#organization' ) ),
 			),

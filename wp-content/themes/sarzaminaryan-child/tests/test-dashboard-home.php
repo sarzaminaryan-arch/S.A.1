@@ -50,6 +50,7 @@ function sa_dh_assert( $condition, $message ) {
 }
 function add_action() { return true; }
 function add_filter() { return true; }
+function wp_style_is() { return false; }
 function apply_filters( $tag, $value = null ) { return $value; }
 function is_page( $slug = '' ) { return '' !== $slug && $slug === $GLOBALS['t']['is_page']; }
 function is_page_template( $tpl = '' ) { return false; }

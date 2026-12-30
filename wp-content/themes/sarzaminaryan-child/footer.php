@@ -1,9 +1,11 @@
 <?php
 /**
- * Footer — Sarzamin Aryan, 2026 design refresh.
+ * Footer — Sarzamin Aryan, 2026 design refresh (v2.56.0 unified footer).
  *
- * Clean three-column footer from the approved mockups plus the shared
- * "ثبت تجربه" dialog used by the header CTA and the page-level CTAs.
+ * یک فوتر مشترک برای همهٔ صفحات (قالب‌های دیگر فوتر ندارند).
+ * پس‌زمینه آبی تیرهٔ فعلی #004884، متن سفید، متن فرعی #D6E2EE، تیتر و نقطه طلایی.
+ * دسکتاپ ۴ ستون هم‌تراز؛ موبایل معرفی تمام‌عرض و لینک‌ها دوستونه؛
+ * ارتفاع لمسی هر لینک ۴۴px. استایل در assets/css/sa-main.css است.
  *
  * @package Sarzaminaryan_Child
  */
@@ -19,11 +21,6 @@ if ( function_exists( 'sa_2026_render_legacy' ) && sa_2026_render_legacy( 'foote
 
 /**
  * Link to one of the seeded pages (about/contact/privacy/policy/…).
- *
- * Locked by tests/test-trust-bundle.php after the 2026-11-15 live audit:
- *   • a draft page (e.g. the «policy» page created by activation) is NEVER linked;
- *   • «policy» resolves the live «editorial-policy» page when it is published;
- *   • when no published page exists, no link is printed at all (no guessed 404).
  *
  * @param string $slug Page slug.
  * @return string URL or empty string.
@@ -46,68 +43,74 @@ function sa_seeded_page_link( $slug ) {
 
 $sa_brand     = function_exists( 'sa_brand_name' ) ? sa_brand_name() : get_bloginfo( 'name' );
 $sa_explore   = function_exists( 'sa_2026_footer_explore' ) ? sa_2026_footer_explore() : array();
-$sa_about_url = home_url( '/about/' );
-$sa_contact   = home_url( '/contact/' );
 $sa_contrib   = function_exists( 'sa_2026_contrib_url' ) ? sa_2026_contrib_url() : '#';
-$sa_year       = function_exists( 'sa_jalali_year' ) ? sa_jalali_year() : '۱۴۰۵';
+$sa_year      = function_exists( 'sa_jalali_year' ) ? sa_jalali_year() : '۱۴۰۵';
+$sa_tr_links  = array(
+	'about'   => 'درباره ما',
+	'contact' => 'تماس با تحریریه',
+	'policy'  => 'سیاست تحریریه',
+	'privacy' => 'حریم خصوصی',
+);
 ?>
-<footer class="bg-surface border-t border-line mt-12 sa-footer-dark">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-		<div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-line">
-			<div class="md:col-span-5 space-y-3">
-				<div class="flex items-center gap-2.5">
+<footer class="sa-footer">
+	<div class="sa-footer__in">
+		<div class="sa-footer__grid">
+
+			<div class="sa-footer__brand">
+				<div class="sa-footer__brand-row">
 					<?php /* Official white lockup for the dark-navy footer surface (brand rule: no redrawn logo). */ ?>
-					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( $sa_brand . ' — صفحه نخست' ); ?>" class="inline-flex items-center">
-						<img src="<?php echo esc_url( sa_brand_logo_url( 'light', 480 ) ); ?>" alt="<?php echo esc_attr( $sa_brand ); ?>"
-							width="72" height="30" class="h-[30px] w-auto object-contain" loading="lazy" decoding="async">
+					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( $sa_brand . ' — صفحه نخست' ); ?>" class="sa-footer__logo-link">
+						<img class="sa-footer__logo" src="<?php echo esc_url( sa_brand_logo_url( 'light', 480 ) ); ?>" alt="<?php echo esc_attr( $sa_brand ); ?>"
+							width="90" height="36" loading="lazy" decoding="async">
 					</a>
-					<span class="w-2.5 h-2.5 rounded-full bg-ochre" aria-hidden="true"></span>
-					<span class="text-[11px] font-bold text-ochreDark">رتبه‌بندی و مقایسهٔ شهرهای ایران</span>
+					<span class="sa-footer__dot" aria-hidden="true"></span>
+					<span class="sa-footer__tagline">رتبه‌بندی و مقایسهٔ شهرهای ایران</span>
 				</div>
-				<p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md">
+				<p class="sa-footer__intro">
 					رتبه‌بندی، مقایسه و چالش شهرها و استان‌های ایران در ۴۴ شاخص — اصالت، بیکاری، تحصیلات، جمعیت و اقتصاد — در کنار دانشنامهٔ کامل استان‌ها، شهرستان‌ها و جاذبه‌های ایران با دادهٔ رسمی و تجربهٔ واقعی مسافرها.
 				</p>
 			</div>
 
-			<div class="md:col-span-4 space-y-2.5">
-				<h2 class="text-xs font-bold text-ink uppercase tracking-wider">کاوش در دانشنامه</h2>
-				<ul class="grid grid-cols-2 gap-1 text-xs sm:text-sm text-slate-700 font-bold">
-				<?php foreach ( $sa_explore as $sa_link ) : ?>
-					<li><a href="<?php echo esc_url( $sa_link['url'] ); ?>" class="hover:text-petrol transition-colors"><?php echo esc_html( $sa_link['label'] ); ?></a></li>
-				<?php endforeach; ?>
+			<div class="sa-footer__col">
+				<h2 class="sa-footer__title">کاوش در دانشنامه</h2>
+				<ul class="sa-footer__links">
+					<?php foreach ( $sa_explore as $sa_link ) : ?>
+						<li><a href="<?php echo esc_url( $sa_link['url'] ); ?>"><?php echo esc_html( $sa_link['label'] ); ?></a></li>
+					<?php endforeach; ?>
 				</ul>
 			</div>
 
-			<div class="md:col-span-3 space-y-2.5">
-				<h2 class="text-xs font-bold text-ink uppercase tracking-wider">اعتماد و ارتباط</h2>
-				<ul class="space-y-0 text-xs sm:text-sm text-slate-700 font-bold">
+			<div class="sa-footer__col">
+				<h2 class="sa-footer__title">اعتماد و ارتباط</h2>
+				<ul class="sa-footer__links sa-footer__links--single">
 					<?php
-					/*
-					 * 2.22.73 rule (kept by tests/test-trust-bundle.php): only published pages are
-					 * linked; «policy» resolves the live «editorial-policy» page; nothing is guessed.
-					 */
-					$sa_trust_links = array(
-						'about'   => 'درباره ما',
-						'contact' => 'تماس با تحریریه',
-						'policy'  => 'سیاست تحریریه',
-						'privacy' => 'حریم خصوصی',
-					);
-					foreach ( $sa_trust_links as $sa_slug => $sa_label ) :
+					/* فقط برگه‌های منتشرشده پیوند می‌شوند؛ «policy» به «editorial-policy» می‌رسد؛ هیچ لینکی حدس زده نمی‌شود. */
+					foreach ( $sa_tr_links as $sa_slug => $sa_label ) :
 						$sa_page_url = sa_seeded_page_link( $sa_slug );
 						if ( ! $sa_page_url ) {
 							continue;
 						}
 						?>
-						<li><a href="<?php echo esc_url( $sa_page_url ); ?>" class="hover:text-petrol transition-colors"><?php echo esc_html( $sa_label ); ?></a></li>
+						<li><a href="<?php echo esc_url( $sa_page_url ); ?>"><?php echo esc_html( $sa_label ); ?></a></li>
 					<?php endforeach; ?>
-					<li><button type="button" data-sa-contrib-go="<?php echo esc_url( $sa_contrib ); ?>" class="hover:text-petrol transition-colors bg-transparent border-0 p-0 text-inherit cursor-pointer">ثبت تجربه و مشارکت</button></li>
 				</ul>
 			</div>
+
+			<div class="sa-footer__col">
+				<h2 class="sa-footer__title">مشارکت</h2>
+				<ul class="sa-footer__links sa-footer__links--single">
+					<li>
+						<button type="button" data-sa-contrib-go="<?php echo esc_url( $sa_contrib ); ?>" class="sa-footer__link">ثبت تجربه و مشارکت</button>
+					</li>
+				</ul>
+				<p class="sa-footer__quote">رتبه‌بندی شهرهای ایران؛ هر گوشه، یک رقابت.</p>
+			</div>
+
 		</div>
 
-		<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
+		<div class="sa-footer__bottom">
 			<p>© <?php echo esc_html( $sa_year ); ?> <?php echo esc_html( $sa_brand ); ?> — تمامی حقوق محفوظ است.</p>
-			<p>رتبه‌بندی شهرهای ایران؛ هر گوشه، یک رقابت.</p>
+			<p>دادهٔ رسمی و تجربهٔ واقعی مسافرها</p>
 		</div>
 	</div>
 </footer>

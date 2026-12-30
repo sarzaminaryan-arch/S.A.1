@@ -90,9 +90,9 @@ if ( function_exists( 'sa_experience_is_form_request' ) && sa_experience_is_form
 				<p class="text-sm sm:text-base text-muted leading-relaxed max-w-3xl"><?php echo esc_html( $sa_summary ); ?></p>
 			<?php endif; ?>
 			<div class="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-muted">
-				<span class="px-2.5 py-1 rounded-lg bg-canvas border border-line font-semibold"><?php echo esc_html( get_the_date() ); ?></span>
+				<span class="px-2.5 py-1 rounded-lg bg-canvas border border-line font-semibold"><bdi dir="ltr"><?php echo esc_html( get_the_date() ); ?></bdi></span>
 				<?php if ( get_the_modified_date() && get_the_modified_date() !== get_the_date() ) : ?>
-					<span class="px-2.5 py-1 rounded-lg bg-canvas border border-line">آخرین ویرایش: <?php echo esc_html( get_the_modified_date() ); ?></span>
+					<span class="px-2.5 py-1 rounded-lg bg-canvas border border-line">آخرین ویرایش: <bdi dir="ltr"><?php echo esc_html( get_the_modified_date() ); ?></bdi></span>
 				<?php endif; ?>
 			</div>
 		</header>

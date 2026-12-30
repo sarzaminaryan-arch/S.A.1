@@ -104,7 +104,7 @@ sa_brand_logo_assert( false !== strpos( $header, '<span class="sa-hf-brand__text
 sa_brand_logo_assert( 1 === preg_match( '~<a class="sa-hf-brand".*?<span class="sa-hf-brand__text~s', $header ), 'the wordmark sits inside the home link' );
 sa_brand_logo_assert( false !== strpos( $header, 'class="sa-hf-brand"' ), 'header brand link keeps the sa-hf-brand hook' );
 sa_brand_logo_assert( false !== strpos( $footer, "sa_brand_logo_url( 'light', 480 )" ), 'footer uses the bundled white lockup on its dark navy surface' );
-sa_brand_logo_assert( false !== strpos( $footer, 'width="72" height="30"' ), 'footer logo declares the wide 72x30 box (no CLS)' );
+sa_brand_logo_assert( false !== strpos( $footer, 'width="90" height="36"' ), 'footer logo declares the wide 90x36 box matching .sa-footer__logo height:36px (no CLS, v2.56.0)' );
 sa_brand_logo_assert( false !== strpos( $schema, "sa_brand_logo( 'dark', 1200 )" ), 'Organization schema uses the bundled dark lockup' );
 sa_brand_logo_assert( false !== strpos( $seo, "'site_icon_url', 'sa_brand_site_icon_url'" ), 'site icon URL filter uses the bundled logo' );
 sa_brand_logo_assert( false !== strpos( $seo, 'sa_brand_site_icon_fallback' ), 'site icon fallback exists when WordPress has no stored icon' );

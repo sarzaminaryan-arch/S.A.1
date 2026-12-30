@@ -217,29 +217,7 @@ if ( function_exists( 'sa_guide_types' ) ) {
 
 <main id="primary" tabindex="-1" class="sa-fp">
 
-	<?php if ( $sa_rankings ) : ?>
-		<a class="sa-fp-rank-banner" href="<?php echo esc_url( $sa_rankings ); ?>">
-			<span class="sa-fp-rank-banner__body">
-				<span class="sa-fp-rank-banner__tag"><span class="sa-fp-rank-banner__dot" aria-hidden="true"></span><?php echo esc_html( sprintf( 'تازه · %s استان و %s شهرستان', $sa_fa( $sa_prov_total ), $sa_fa( $sa_county_total ) ) ); ?></span>
-				<strong class="sa-fp-rank-banner__title"><?php esc_html_e( 'رتبه‌بندی و مقایسهٔ شهرها و استان‌های ایران', $sa_td ); ?></strong>
-				<?php
-				$sa_fp_rank_sub = '' !== $sa_fp_lfs_period
-					? sprintf( 'مقایسهٔ جمعیت، اقتصاد، اشتغال و تحصیلات دو یا سه شهر روی نقشه و جدول (با آمار %s).', $sa_fp_lfs_period )
-					: __( 'مقایسهٔ جمعیت، اقتصاد، اشتغال و تحصیلات دو یا سه شهر روی نقشه و جدول.', $sa_td );
-				?>
-				<span class="sa-fp-rank-banner__sub"><?php echo esc_html( $sa_fp_rank_sub ); ?></span>
-			</span>
-			<span class="sa-fp-rank-banner__viz" aria-hidden="true">
-				<i class="sa-fp-rank-bar sa-fp-rank-bar--1"></i>
-				<i class="sa-fp-rank-bar sa-fp-rank-bar--2"></i>
-				<i class="sa-fp-rank-bar sa-fp-rank-bar--3"></i>
-				<i class="sa-fp-rank-bar sa-fp-rank-bar--4"></i>
-				<i class="sa-fp-rank-bar sa-fp-rank-bar--5"></i>
-				<i class="sa-fp-rank-bar sa-fp-rank-bar--6"></i>
-			</span>
-			<span class="sa-fp-rank-banner__cta" aria-hidden="true"><?php esc_html_e( 'مشاهده و مقایسه ←', $sa_td ); ?></span>
-		</a>
-	<?php endif; ?>
+	<?php /* v2.56.0: بنر تکراری رتبه‌بندی بالای صفحهٔ اول حذف شد؛ ورودی آن کارت هیرو است. */ ?>
 
 	<section class="sa-fp-hero" aria-labelledby="hero-heading">
 		<?php if ( ! empty( $sa_lfs_rows ) && ( '' !== $sa_lfs_url || '' !== $sa_rankings ) ) : ?>
@@ -275,7 +253,7 @@ if ( function_exists( 'sa_guide_types' ) ) {
 			<div class="sa-fp-hero__scene">
 				<aside class="sa-fp-live" aria-label="<?php echo esc_attr( $sa_live_title ); ?>">
 					<div class="sa-fp-live__head">
-						<span class="sa-fp-live__eyebrow">پیش‌نمایش دادهٔ زنده</span>
+						<span class="sa-fp-live__eyebrow">آخرین داده</span>
 						<?php if ( null !== $sa_lfs_nat ) : ?>
 							<span class="sa-fp-live__nat">میانگین کشور: <?php echo esc_html( $sa_fmt_lfs( $sa_lfs_nat ) ); ?></span>
 						<?php endif; ?>

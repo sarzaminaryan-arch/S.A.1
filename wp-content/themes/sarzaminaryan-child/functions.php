@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.55.45' );
+define( 'SA_CHILD_VERSION', '2.56.0' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
 define( 'SA_MODEL_VERSION', '1.6' );
@@ -414,6 +414,37 @@ function sa_child_profile_body_class( $classes ) {
 	return array_values( array_unique( $classes ) );
 }
 add_filter( 'body_class', 'sa_child_profile_body_class', 20 );
+
+/**
+ * v2.56.0 — sa-main.css / sa-main.js: لایهٔ پایه و اصلاحات ظاهری ۱۴۰۵.
+ * آخرین برگهٔ بارگذاری‌شده (priority 50) تا روی child.css، sa-2026.css، m3.css و
+ * home.css بنشیند. نسخه = filemtime تا هر تغییر فوراً تازه شود.
+ */
+function sa_main_assets() {
+	if ( is_admin() ) {
+		return;
+	}
+	$css = SA_CHILD_DIR . 'assets/css/sa-main.css';
+	if ( file_exists( $css ) ) {
+		wp_enqueue_style(
+			'sa-main',
+			SA_CHILD_URI . 'assets/css/sa-main.css',
+			array( 'sarzaminaryan-child' ),
+			(string) filemtime( $css )
+		);
+	}
+	$js = SA_CHILD_DIR . 'assets/js/sa-main.js';
+	if ( file_exists( $js ) ) {
+		wp_enqueue_script(
+			'sa-main',
+			SA_CHILD_URI . 'assets/js/sa-main.js',
+			array(),
+			(string) filemtime( $js ),
+			array( 'in_footer' => true, 'strategy' => 'defer' )
+		);
+	}
+}
+add_action( 'wp_enqueue_scripts', 'sa_main_assets', 50 );
 
 /**
  * Rankings hub (v2.53.0): dedicated child page per rankings section —

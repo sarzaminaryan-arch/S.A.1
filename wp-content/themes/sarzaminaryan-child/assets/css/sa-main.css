@@ -1,0 +1,502 @@
+/*!
+ * sa-main.css — Sarzamin Aryan child theme (v2.56.0)
+ * لایهٔ پایه و اصلاحات ظاهری ۱۴۰۵. آخرین برگهٔ بارگذاری‌شده روی سایت.
+ * قواعد: کلاس‌ها با پیشوند sa-، بدون ID، خواص منطقی، موبایل‌اول،
+ * نقاط شکست 600 / 900 / 1200. استایل جدول‌ها (sa-tables.php) دست‌نخورده است.
+ */
+
+:root {
+	--sa-blue: #1B5FA7;
+	--sa-text: #17233F;
+	--sa-muted: #475569;
+	--sa-gold: #D6A21E;
+	--sa-bg: #FAFAFC;
+	--sa-footer: #004884;
+	--sa-footer-subtle: #D6E2EE;
+	--sa-navy: #0B2545;
+	--sa-white: #FFFFFF;
+	--sa-h1: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);
+	--sa-h2: clamp(1.375rem, 1.1rem + 1.1vw, 2rem);
+	--sa-h3: clamp(1.125rem, 1.05rem + .3vw, 1.375rem);
+	--sa-body: clamp(1rem, .96rem + .2vw, 1.125rem);
+	--sa-small: .875rem;
+	--sa-s1: .5rem;
+	--sa-s2: 1rem;
+	--sa-s3: 1.5rem;
+	--sa-s4: 2rem;
+	--sa-s6: 3rem;
+	--sa-radius: 1rem;
+	--sa-tap: 44px;
+}
+
+/* ---- ۱. پایه ---- */
+body {
+	font-size: var(--sa-body);
+	line-height: 1.8;
+	color: var(--sa-text);
+	background: var(--sa-bg);
+	letter-spacing: 0;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	overflow-x: clip;
+}
+
+h1, h2, h3 {
+	text-wrap: balance;
+	letter-spacing: 0;
+	margin-block: var(--sa-s4) var(--sa-s2);
+}
+h1 { font-size: var(--sa-h1); line-height: 1.4; font-weight: 800; }
+h2 { font-size: var(--sa-h2); line-height: 1.5; font-weight: 800; }
+h3 { font-size: var(--sa-h3); line-height: 1.6; font-weight: 700; }
+
+/* اعداد بدون فاصلهٔ حرفی و خواناتر */
+.sa-fp-stat__n,
+.sa-rank-hub-kpis__item strong,
+.sa-tarin-kpi__num,
+.sa-fp-live__val,
+.sa-fp-live__nat,
+.sa-rank-page__title,
+time,
+td,
+th {
+	letter-spacing: 0;
+	font-variant-numeric: tabular-nums;
+}
+
+.sa-subtitle { font-size: var(--sa-body); line-height: 1.8; color: var(--sa-muted); }
+.sa-meta { font-size: var(--sa-small); color: var(--sa-muted); }
+.sa-container { width: min(100% - 2rem, 80rem); margin-inline: auto; }
+.sa-section { padding-block: clamp(2rem, 5vw, 4rem); }
+.sa-card { padding: clamp(1rem, 3vw, 1.5rem); border-radius: var(--sa-radius); }
+.sa-grid {
+	display: grid;
+	gap: var(--sa-s2);
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+img { max-width: 100%; height: auto; }
+input, select, textarea { font-size: max(16px, 1rem); }
+:focus-visible { outline: 3px solid var(--sa-blue); outline-offset: 2px; }
+
+.sa-btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--sa-tap); padding-inline: var(--sa-s2); border-radius: 0.75rem; font-weight: 700; }
+.sa-btn--gold { background: var(--sa-gold); color: var(--sa-navy); border: 0; text-decoration: none; }
+.sa-btn--gold:hover, .sa-btn--gold:focus-visible { background: var(--sa-gold); color: var(--sa-navy); filter: brightness(.95); }
+
+/* ---- ۲. متن مقاله ---- */
+.sa-article {
+	max-width: 44rem;
+	margin-inline: auto;
+	padding-inline: 1rem;
+	text-align: start;
+	line-height: 1.95;
+	overflow-wrap: break-word;
+	word-break: normal;
+	hyphens: none;
+}
+.sa-article p { margin-block: 0 1.25em; text-wrap: pretty; }
+.sa-article h2 { margin-block: 2em .75em; }
+.sa-article h3 { margin-block: 1.5em .5em; }
+.sa-article :where(ul, ol) { padding-inline-start: 1.25rem; margin-block: 0 1.25em; }
+.sa-article li { margin-block-end: .5em; }
+.sa-article a { color: var(--sa-blue); text-decoration: underline; text-underline-offset: .3em; }
+.sa-article :where(img, video, iframe) { display: block; max-width: 100%; margin-block: 1.5rem; border-radius: .75rem; }
+.sa-article iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; }
+.sa-article h2, .sa-article h3 { scroll-margin-top: 5rem; }
+
+/* بدنهٔ برگه‌های معمولی (بدون دست‌زدن به جدول‌ها) */
+.sa-2026-prose { overflow-wrap: break-word; word-break: normal; hyphens: none; text-align: start; }
+.sa-2026-prose p { text-wrap: pretty; }
+
+/* ---- ۳. دکمهٔ بازگشت به بالا: کوچک‌تر و بالاتر از لبه و فوتر ---- */
+body .sa-to-top {
+	inset-block-end: calc(1rem + env(safe-area-inset-bottom));
+	inset-inline-start: 1rem;
+	width: 2.75rem;
+	height: 2.75rem;
+	min-width: 2.75rem;
+	min-height: 2.75rem;
+	padding: 0;
+	font-size: .75rem;
+	z-index: 40;
+}
+@media (min-width: 600px) {
+	body .sa-to-top {
+		inset-block-end: calc(1.25rem + env(safe-area-inset-bottom));
+	}
+}
+
+/* ---- ۴. هدر و منو ---- */
+.sa-site-header { padding-block-start: env(safe-area-inset-top); }
+.sa-site-header .sa-hf-brand { min-height: var(--sa-tap); display: inline-flex; align-items: center; gap: .5rem; min-width: 0; }
+.sa-site-header .sa-hf-brand__logo { height: 40px; min-height: 40px; width: auto; max-width: 180px; object-fit: contain; }
+.sa-site-header .sa-hf-brand__text { min-width: 0; }
+.sa-site-header .sa-hf-brand__text strong { display: block; font-size: 1rem; line-height: 1.3; white-space: nowrap; }
+.sa-site-header .sa-hf-brand__text span { display: none; font-size: .7rem; color: var(--sa-muted); line-height: 1.3; }
+@media (min-width: 900px) {
+	.sa-site-header .sa-hf-brand__text span { display: block; }
+}
+.sa-site-header .sa-hf-searchbtn {
+	width: var(--sa-tap);
+	height: var(--sa-tap);
+	display: inline-flex; align-items: center; justify-content: center;
+}
+.sa-site-header .sa-hf-searchbtn svg { width: 20px; height: 20px; }
+
+/* زیرمنوی «همهٔ رتبه‌بندی‌ها» تورفته (تو رفتگی از والد) */
+.sa-nav-submenu .sa-nav-submenu__all { font-weight: 800; padding-inline-start: 1.25rem; }
+.sa-nav-submenu__link { display: inline-flex; align-items: center; min-height: var(--sa-tap); }
+
+/* فقط یک دکمهٔ بستن در منوی موبایل */
+.sa-mobile-glass__close ~ .sa-mobile-glass__close,
+.sa-mobile-glass__head .sa-mobile-glass__close + .sa-mobile-glass__close { display: none; }
+.sa-mobile-glass__close { min-width: var(--sa-tap); min-height: var(--sa-tap); }
+
+/* ---- ۵. صفحهٔ اول ---- */
+/* در موبایل ورودی و دکمهٔ جست‌وجو زیر هم، تمام‌عرض و ۴۸ پیکسل */
+.sa-fp-search { display: flex; flex-direction: column; gap: .5rem; width: 100%; }
+.sa-fp-search input,
+.sa-fp-search button {
+	width: 100%;
+	min-height: 48px;
+	height: 48px;
+	border-radius: 12px;
+}
+@media (min-width: 600px) {
+	.sa-fp-search { flex-direction: row; }
+	.sa-fp-search input { flex: 1 1 auto; width: auto; min-width: 0; }
+	.sa-fp-search button { flex: 0 0 auto; width: auto; padding-inline: 1.5rem; }
+}
+.sa-fp .sa-fp-search button,
+.sa-fp-search button { color: var(--sa-white); }
+
+/* بخش‌های اصلی: موبایل دوستونه */
+.sa-fp-hubs { display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sa-fp-hubs .sa-fp-hub { min-height: 88px; min-width: 0; }
+.sa-fp-hubs .sa-fp-hub__icon { flex: 0 0 auto; }
+.sa-fp-hubs .sa-fp-row__copy,
+.sa-fp-hubs .sa-fp-row__copy strong,
+.sa-fp-hubs .sa-fp-row__copy small { min-width: 0; white-space: normal; }
+.sa-fp-hubs .sa-fp-row__copy strong { line-height: 1.4; }
+@media (min-width: 600px) {
+	.sa-fp-hubs { gap: 1rem; }
+	.sa-fp-hubs .sa-fp-hub { min-height: 96px; padding: 1rem; }
+}
+@media (min-width: 900px) {
+	.sa-fp-hubs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* دیدنی‌ها و مقالات: موبایل یک‌ستونه، دسکتاپ سه‌ستونه */
+.sa-fp-slim-list { display: grid; gap: .75rem; grid-template-columns: minmax(0, 1fr); }
+.sa-fp-slim-list .sa-fp-slim { min-width: 0; }
+@media (min-width: 900px) {
+	.sa-fp-slim-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+}
+.sa-fp-slim__title { min-width: 0; overflow-wrap: break-word; }
+.sa-fp-slim .sa-fp-slim__media { min-width: 0; }
+
+/* استان‌ها: بدون خانهٔ خالی؛ «خلیج فارس» در دو خط نشکند */
+.sa-fp-cards { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 600px) {
+	.sa-fp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+	.sa-fp-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.sa-fp-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.sa-fp-chips a { white-space: nowrap; min-height: var(--sa-tap); display: inline-flex; align-items: center; }
+
+/* بنر تکراری بالای صفحهٔ اول پنهان است (جای آن در هیرو هست) */
+.sa-fp > .sa-fp-rank-banner { display: none; }
+
+/* کارت پیش‌نمایش دادهٔ آخرین دوره */
+.sa-fp-live__eyebrow { letter-spacing: 0; }
+
+/* ---- ۶. رتبه‌بندی و هاب ---- */
+/* کارت‌های هاب: کل کارت کلیک‌پذیر، فاصلهٔ داخلی ۱۶ پیکسل، دسکتاپ سه‌ستونه */
+.sa-rank-light-hub__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.sa-rank-light-hub__card {
+	display: flex;
+	flex-direction: column;
+	gap: .5rem;
+	padding: 1rem;
+	min-height: var(--sa-tap);
+	border-radius: var(--sa-radius);
+	text-decoration: none;
+}
+@media (min-width: 600px) {
+	.sa-rank-light-hub__grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+}
+@media (min-width: 900px) {
+	.sa-rank-light-hub__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+	.sa-rank-light-hub__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* تب دوم/نوار بخش‌ها: به‌جای اسکرول افقی، شبکهٔ دوستونه در موبایل */
+.sa-rank-hub-tabs,
+.sa-rank-hub-strip {
+	overflow-x: visible;
+	flex-wrap: wrap;
+}
+@media (max-width: 599px) {
+	.sa-rank-hub-tabs,
+	.sa-rank-hub-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+	.sa-rank-hub-tabs > *,
+	.sa-rank-hub-strip > * { min-width: 0; white-space: normal; text-align: start; min-height: var(--sa-tap); }
+}
+
+/* دکمهٔ اشتراک‌گذاری ساده و خط‌دار، کم‌رنگ‌تر از محتوای اصلی */
+.sa-rank-page__head .sa-share-btn,
+.sa-share-btn {
+	background: transparent !important;
+	color: var(--sa-text) !important;
+	border: 1px solid currentColor !important;
+	box-shadow: none !important;
+	font-weight: 600 !important;
+	min-height: var(--sa-tap);
+}
+.sa-rank-page__head .sa-share-btn:hover,
+.sa-rank-page__head .sa-share-btn:focus-visible,
+.sa-share-btn:hover,
+.sa-share-btn:focus-visible {
+	background: var(--sa-bg) !important;
+	color: var(--sa-text) !important;
+}
+
+/* دکمهٔ «دانلود PDF»: متن سفید و بدون زیرخط روی سرمه‌ای */
+.sa-rank__pdf-btn,
+.sa-rank__pdf-btn--sm,
+.sa-2026-prose .sa-rank__pdf-btn {
+	background: #2a4262;
+	border: 1.5px solid #2a4262;
+	color: var(--sa-white);
+	text-decoration: none;
+	min-height: var(--sa-tap);
+}
+.sa-rank__pdf-btn--sm,
+.sa-rank__pdf-btn--sm:hover,
+.sa-rank__pdf-btn--sm:focus-visible {
+	background: #2a4262;
+	border-color: #2a4262;
+	color: var(--sa-white);
+}
+.sa-rank__pdf-btn:hover,
+.sa-rank__pdf-btn:focus-visible {
+	background: var(--sa-navy);
+	border-color: var(--sa-navy);
+	color: var(--sa-white);
+	text-decoration: none;
+}
+
+/* تاریخ‌های عددی داخل bdi چپ‌به‌راست */
+bdi[dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
+
+/* کادر جست‌وجوی صفحه‌های رتبه‌بندی: ورودی و دکمه زیر هم در موبایل، تمام‌عرض */
+.sa-rank-hub-search__form { display: flex; flex-direction: column; gap: .5rem; }
+.sa-rank-hub-search__row { display: flex; flex-direction: column; gap: .5rem; width: 100%; }
+.sa-rank-hub-search__input,
+.sa-rank-hub-search__btn { width: 100%; min-height: 48px; }
+@media (min-width: 600px) {
+	.sa-rank-hub-search__form { flex-direction: row; flex-wrap: wrap; align-items: stretch; }
+	.sa-rank-hub-search__row { flex-direction: row; flex: 1 1 auto; }
+	.sa-rank-hub-search__input { flex: 1 1 auto; width: auto; min-width: 0; }
+	.sa-rank-hub-search__btn { flex: 0 0 auto; width: auto; }
+}
+.sa-rank-hub-search__hint { font-size: var(--sa-small); color: var(--sa-muted); }
+
+/* سرستون و ستون اول کهربایی؛ ردیف‌ها یک‌درمیان — فقط برای جدول‌های غیر sa-tables
+   (افزونهٔ sa-tables.php دست‌نخورده است و جدول‌های خود را با کلاس خودش می‌سازد) */
+.sa-rank-table:not([data-sa-w]) { width: 100%; }
+
+/* راهنمای نقشه شبکهٔ دوستونه */
+.sa-lfs__legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1rem; }
+
+/* روش‌شناسی: بالای صفحه فهرست مطالب */
+.sa-rank-method__toc { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+@media (min-width: 600px) {
+	.sa-rank-method__toc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.sa-rank-method__sec code[dir="ltr"] { unicode-bidi: isolate; }
+
+/* ---- ۷. ترین‌ها ---- */
+.sa-tarin-search__input::placeholder { font-size: .85rem; }
+.sa-tarin-search__input { font-size: .9rem; }
+
+/* آیکون حروف اول پشت نام حذف شد */
+.sa-tarin-avatar__initials { display: none; }
+
+/* فیلتر فعال همه‌جا یک رنگ (آبی) و بدون حاشیهٔ دوتایی */
+.sa-tarin-chip[aria-pressed="true"],
+.sa-tarin-chip--era[aria-pressed="true"],
+.sa-tarin-chip--field[aria-pressed="true"],
+.sa-tarin-chip--prov[aria-pressed="true"] {
+	background: var(--sa-blue);
+	border-color: var(--sa-blue);
+	color: var(--sa-white);
+	box-shadow: none;
+}
+.sa-tarin-chip[aria-pressed="true"] .sa-tarin-chip__n {
+	background: transparent;
+	color: var(--sa-white);
+	border-color: transparent;
+}
+
+/* دکمهٔ طلایی با متن سرمه‌ای */
+.sa-tarin-head__dash,
+.sa-tarin-reset-btn--primary {
+	background: var(--sa-gold);
+	border-color: var(--sa-gold);
+	color: var(--sa-navy);
+}
+.sa-tarin-head__dash:hover,
+.sa-tarin-head__dash:focus-visible,
+.sa-tarin-reset-btn--primary:hover,
+.sa-tarin-reset-btn--primary:focus-visible {
+	background: var(--sa-gold);
+	color: var(--sa-navy);
+	filter: brightness(.95);
+}
+
+/* موبایل: ۲۳ دکمهٔ استان به‌جای انبوه دکمه‌ها، یک فهرست کشویی */
+.sa-tarin-prov-select {
+	display: block;
+	width: 100%;
+	min-height: var(--sa-tap);
+	padding: .5rem .75rem;
+	border-radius: 12px;
+	border: 1.5px solid var(--sa-blue);
+	background: var(--sa-white);
+	color: var(--sa-text);
+	font: inherit;
+}
+@media (min-width: 600px) {
+	.sa-tarin-prov-select { display: none; }
+}
+@media (max-width: 599px) {
+	.sa-tarin-filter-row--prov .sa-tarin-chips { display: none; }
+	.sa-tarin-filter-row--prov .sa-tarin-prov-select { display: block; }
+}
+
+/* دکمهٔ «نمایش بیشتر» */
+.sa-tarin-more {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--sa-tap);
+	margin-block: 1rem 2rem;
+	margin-inline: auto;
+	padding-inline: 1.5rem;
+	border-radius: 999px;
+	border: 1.5px solid var(--sa-blue);
+	background: var(--sa-white);
+	color: var(--sa-blue);
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+/* ---- ۸. فوتر یکسان ---- */
+.sa-footer {
+	background: var(--sa-footer);
+	color: var(--sa-white);
+	padding-block: 2rem calc(2rem + env(safe-area-inset-bottom));
+	margin-block-start: 3rem;
+}
+.sa-footer a { color: inherit; text-decoration: none; }
+.sa-footer__in { width: min(100% - 2rem, 80rem); margin-inline: auto; }
+.sa-footer__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.5rem;
+	padding-block-end: 1.5rem;
+	border-block-end: 1px solid rgb(255 255 255 / .18);
+}
+.sa-footer__brand { display: flex; flex-direction: column; gap: .75rem; min-width: 0; }
+.sa-footer__brand-row { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.sa-footer__logo { height: 36px; width: auto; max-width: 160px; object-fit: contain; }
+.sa-footer__dot { width: .625rem; height: .625rem; border-radius: 50%; background: var(--sa-gold); display: inline-block; }
+.sa-footer__tagline { color: var(--sa-gold); font-size: .75rem; font-weight: 700; }
+.sa-footer__intro { color: var(--sa-footer-subtle); font-size: var(--sa-small); line-height: 1.9; margin: 0; max-width: 34rem; }
+.sa-footer__col { min-width: 0; }
+.sa-footer__title {
+	color: var(--sa-gold);
+	font-size: .8125rem;
+	font-weight: 800;
+	margin: 0 0 .5rem;
+	letter-spacing: 0;
+}
+.sa-footer__links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .75rem; }
+.sa-footer__links li { margin: 0; padding: 0; }
+.sa-footer__links a,
+.sa-footer__links button,
+.sa-footer__link {
+	display: inline-flex;
+	align-items: center;
+	gap: .4rem;
+	min-height: var(--sa-tap);
+	font-size: .875rem;
+	color: var(--sa-white);
+	background: transparent;
+	border: 0;
+	padding: 0;
+	cursor: pointer;
+	font-family: inherit;
+	text-align: start;
+	line-height: 1.5;
+}
+.sa-footer__links a::before,
+.sa-footer__link::before {
+	content: "";
+	width: 6px; height: 6px; border-radius: 50%;
+	background: var(--sa-gold);
+	flex: 0 0 auto;
+}
+.sa-footer__links a:hover,
+.sa-footer__links button:hover,
+.sa-footer__links a:focus-visible,
+.sa-footer__links button:focus-visible { text-decoration: underline; text-underline-offset: .25em; }
+.sa-footer__quote { color: var(--sa-footer-subtle); font-size: var(--sa-small); margin: 0; }
+.sa-footer__bottom {
+	display: flex;
+	flex-direction: column;
+	gap: .5rem;
+	padding-block-start: 1.25rem;
+	font-size: .75rem;
+	color: var(--sa-footer-subtle);
+}
+.sa-footer__bottom p { margin: 0; }
+@media (min-width: 900px) {
+	.sa-footer__grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2rem; align-items: start; }
+	.sa-footer__links { grid-template-columns: minmax(0, 1fr); }
+	.sa-footer__bottom { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+/* ---- ۹. نوار متحرک استان‌ها: دکمهٔ توقف ---- */
+.province-ticker { position: relative; }
+.province-ticker.is-paused .province-ticker__track { animation-play-state: paused !important; }
+.sa-ticker-pause {
+	position: absolute;
+	inset-inline-start: .25rem;
+	inset-block-start: 50%;
+	transform: translateY(-50%);
+	z-index: 5;
+	width: 32px; height: 32px;
+	display: inline-flex; align-items: center; justify-content: center;
+	border: 0; border-radius: 50%;
+	background: rgb(255 255 255 / .9);
+	color: var(--sa-text);
+	font-size: .75rem; line-height: 1;
+	cursor: pointer;
+	box-shadow: 0 1px 4px rgb(0 0 0 / .15);
+}
+
+/* ---- ۱۰. احترام به کاهش حرکت ---- */
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---- ۱۱. ارتفاع‌های بزرگ: محتوای بلندتر از ۱۲۰۰ ---- */
+@media (min-width: 1200px) {
+	.sa-footer__grid { gap: 3rem; }
+}
