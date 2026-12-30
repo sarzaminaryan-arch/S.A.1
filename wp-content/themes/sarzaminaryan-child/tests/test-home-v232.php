@@ -32,6 +32,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', __DIR__ . '/' );
 }
 
+if ( ! defined( 'STDERR' ) ) {
+	define( 'STDERR', fopen( 'php://output', 'w' ) );
+}
+
 define( 'SA_V232_DIR', dirname( __DIR__ ) . '/' );
 
 $failures = 0;
@@ -104,15 +108,21 @@ v232_assert( false === strpos( $home, 'sa-dashcard' ) && false !== strpos( $home
 v232_assert( (bool) preg_match( '~\\.sa-dashcard\\s*\\{[^}]*background-color:\\s*#101c2c~s', $css ), 'the card surface is dark petrol' );
 v232_assert( false === stripos( $css, '--sa-dashboard: rgb(240 63 43' ), 'the dashboard was not turned into a pink card' );
 
-/* 5 — four compact pastel pillars ------------------------------------------ */
-v232_assert( false !== strpos( $home, 'class="sa-fp-rows sa-rows--2"' ), '2.49.0: the four main paths render as two-column link rows' );
-v232_assert( 4 === preg_match_all( "~'sub'\\s*=>~", $home ), 'exactly four paths are configured' );
-v232_assert( false !== strpos( $home, 'foreach ( $sa_paths as $sa_path )' ), 'one path markup renders inside the loop, so all four share it' );
+/* 5 — v2.55.17/26 owner-approved distinct section hubs (replaces four paths). */
+v232_assert( false !== strpos( $home, 'class="sa-fp-hubs"' ), '2.55.17: distinct icon hubs render in the current hub grid' );
+v232_assert( 8 === preg_match_all( "~'sub'\\s*=>~", $home ), '2.55.26: exactly eight distinct major section hubs are configured' );
+v232_assert( false !== strpos( $home, 'foreach ( $sa_hubs as $sa_hub )' ), 'all hubs share one consistent rendering loop' );
+v232_assert( false !== strpos( $home, 'isset( $sa_used_urls[ $sa_norm ] )' ) && false !== strpos( $home, '$sa_hubs[]' ), 'duplicate hub URLs are excluded before rendering' );
 v232_assert( false === strpos( $home, 'grid grid-cols-1 md:grid-cols-2 gap-6' ), 'the old tall two-column pillar grid is gone' );
 foreach ( array( 'استان‌های ایران', 'شهرستان‌ها', 'جاذبه‌های گردشگری', 'آموزش و مهارت در طبیعت' ) as $v232_label ) {
 	v232_assert( false !== strpos( $home, $v232_label ), 'pillar label «' . $v232_label . '» is present' );
 }
-v232_assert( false === strpos( $home, 'sa-tile' ) && false !== strpos( $home, '<a class="sa-fp-row" href="<?php echo esc_url( $sa_path[\'url\'] ); ?>">' ), 'every path is ONE anchor row (no inner links)' );
+v232_assert( false === strpos( $home, 'sa-tile' ) && false !== strpos( $home, 'href="<?php echo esc_url( $sa_hub[\'url\'] ); ?>"' ), 'each current hub uses its escaped real URL' );
+preg_match( '~foreach \( \$sa_hubs as \$sa_hub \) : \?>(.*?)<\?php endforeach;~s', $home, $v232_hub_markup );
+v232_assert( isset( $v232_hub_markup[1] ) && 1 === substr_count( $v232_hub_markup[1], '<a ' ) && 1 === substr_count( $v232_hub_markup[1], '</a>' ), 'every hub remains ONE anchor without nested links' );
+foreach ( array( 'نقشهٔ تعاملی ایران', 'ورزش ایران', 'ترین‌های ایران', '۱۰۰ رنکینگ' ) as $v232_extra_label ) {
+	v232_assert( false !== strpos( $home, $v232_extra_label ), 'current hub label «' . $v232_extra_label . '» is present' );
+}
 v232_assert( false === strpos( $home, 'sa-pillars-note' ), '2.48.0: no shared description box; each path carries its own one-line description' );
 v232_assert( (bool) preg_match( '~\\.sa-tiles\\s*\\{[^}]*grid-template-columns:\\s*repeat\\(2,~s', $css ), 'phones get a two-up compact grid' );
 v232_assert( (bool) preg_match( '~@media \\(min-width: 64rem\\)\\s*\\{\\s*\\.sa-tiles\\s*\\{[^}]*repeat\\(4,~s', $css ), 'desktops get four in a row' );
@@ -134,12 +144,13 @@ v232_assert( (bool) preg_match( '~\\.sa-recent__link\\s*\\{[^}]*box-shadow:\\s*[
 v232_assert( (bool) preg_match( '~\\.sa-recent--sky \\.sa-recent__link~s', $css ) && (bool) preg_match( '~\\.sa-recent--amber \\.sa-recent__link~s', $css ), 'the four pastel card tints exist' );
 v232_assert( false === strpos( $home, 'sa-recent__date' ) && false === strpos( $css, '.sa-recent__date' ), 'no dead date styles remain' );
 
-/* the popular treasures rail is untouched (owner said it is fine) ---------- */
-v232_assert( false !== strpos( $home, 'sa_home_popular_treasures( 6 )' ), '«گنجینه‌های محبوب» keeps its six-card rail' );
+/* v2.55.17 owner directive: five treasures and five recent articles. */
+v232_assert( false !== strpos( $home, 'sa_home_popular_treasures( 5 )' ), 'current selected treasures rail requests exactly five items' );
+v232_assert( false !== strpos( $home, 'sa_home_recent_articles( 5 )' ), 'current recent rail requests exactly five articles' );
 
 if ( $failures > 0 ) {
 	fwrite( STDERR, sprintf( "%d v2.32.0 assertion(s) failed.\n", $failures ) );
 	exit( 1 );
 }
 
-echo "PASS: v2.32.0 (header logo + blinking red dot + red name, new tagline, quick filter deleted, dropdown search, deeper dashboard, four compact pastel tiles with one note box, ten equal pastel recent cards with the category in red)\n";
+echo "PASS: v2.32.0 (header logo + blinking red dot + red name, new tagline, quick filter deleted, dropdown search, deeper dashboard, eight deduplicated section hubs, five selected treasures and five recent articles)\n";

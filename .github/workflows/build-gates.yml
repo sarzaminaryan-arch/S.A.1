@@ -45,7 +45,7 @@ jobs:
         run: python3 -m pytest -q
 
       - name: Phase-four read-only collector regression tests
-        run: python3 -m pytest -q tools/site-audit/test_phase4.py
+        run: python3 -m pytest -q tools/site-audit/test_phase4.py tools/wp-agent/test_wait_run.py
 
       - name: PHP runtime for the theme guards
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends php-cli php-sqlite3 php-mbstring php-xml php-zip
