@@ -64,3 +64,59 @@ def test_failed_fetch_never_claims_empty_context_coverage(monkeypatch):
         base='https://sarzaminaryan.ir', timeout=1, no_follow=True, collected_at='now', data_date='today')
     assert 'context_links' not in row
     assert error
+
+
+def test_graph_counts_sources_not_occurrences_and_never_self_links():
+    from analyze_phase4_links import build_graph
+    target = 'https://sarzaminaryan.ir/city/target/'
+    src = 'https://sarzaminaryan.ir/province/source/'
+    links = [{'target': target, 'scope': 'prose', 'anchor': 'نام', 'hidden': False, 'rel': ''},
+             {'target': target, 'scope': 'prose', 'anchor': 'نام دیگر', 'hidden': False, 'rel': ''},
+             {'target': src, 'scope': 'prose', 'anchor': 'self', 'hidden': False, 'rel': ''},
+             {'target': target, 'scope': 'navigation', 'anchor': 'nav', 'hidden': True, 'rel': ''},
+             {'target': target, 'scope': 'main', 'anchor': 'nofollow', 'hidden': False, 'rel': 'nofollow'}]
+    rows = {src: {'http_status': '200', 'final_url': src, 'link_targets': f'{src} | {target} | {target}',
+                  'context_schema': 'dom-regions/1', 'context_links': json.dumps(links)},
+            target: {'http_status': '0', 'link_targets': target}}
+    incoming, anchors, measured = build_graph(rows)
+    assert incoming['all'][target] == incoming['prose'][target] == {src}
+    assert not incoming['all'][src]
+    assert not incoming['main'][target]
+    assert not incoming['navigation'][target]
+    assert measured == {src}
+    assert len(anchors[target]) == 2
+
+
+def test_url_normalisation_preserves_encoded_slashes_queries_and_case():
+    from analyze_phase4_links import normalise
+    assert normalise('https://sarzaminaryan.ir/شهر/#toc') == 'https://sarzaminaryan.ir/%D8%B4%D9%87%D8%B1/'
+    assert normalise('https://sarzaminaryan.ir/A%2fb/?x=1') == 'https://sarzaminaryan.ir/A%2Fb/?x=1'
+    assert normalise('https://sarzaminaryan.ir/A/') != normalise('https://sarzaminaryan.ir/a/')
+    assert normalise('https://sarzaminaryan.ir/a/?x=1') != normalise('https://sarzaminaryan.ir/a/')
+
+
+def test_analysis_marks_failures_and_outside_inventory_unknown(tmp_path):
+    from analyze_phase4_links import analyze, write_csv
+    src, bad, outside = ['https://sarzaminaryan.ir/' + p for p in ('', 'bad/', 'outside/')]
+    part, gsc, sm, probe = [tmp_path / (name + '.csv') for name in ('part', 'gsc', 'sm', 'probe')]
+    write_csv(part, [{'url': src, 'http_status': '200', 'link_targets': f'{src} | {bad}'},
+                     {'url': bad, 'http_status': '0', 'link_targets': ''}], ['url', 'http_status', 'link_targets'])
+    write_csv(gsc, [{'url': bad, 'last_crawled': '1970-01-01'}, {'url': outside, 'last_crawled': ''}], ['url', 'last_crawled'])
+    write_csv(sm, [{'url': src}, {'url': bad}], ['url'])
+    write_csv(probe, [], ['url', 'final_status', 'redirect_hops', 'final_url'])
+    summary = analyze([part], gsc, sm, probe, tmp_path / 'results')
+    result = list(csv.DictReader((tmp_path / 'results/discovered_inlinks.csv').open(encoding='utf-8-sig')))
+    assert result[0]['finding'] == 'fetch_failed_unknown'
+    assert result[1]['finding'] == 'outside_inventory_unknown'
+    assert result[0]['gsc_last_crawled_known'] == 'no'
+    assert result[0]['gsc_bucket_is_current'] == 'not_verified'
+    assert summary['context_coverage'] == 'observed_lower_bound_incomplete_snapshot'
+
+
+def test_duplicate_parts_are_rejected_not_silently_merged(tmp_path):
+    import pytest
+    from analyze_phase4_links import load_inventory, write_csv
+    path = tmp_path / 'part.csv'
+    write_csv(path, [{'url': 'https://sarzaminaryan.ir/'}], ['url'])
+    with pytest.raises(ValueError, match='Duplicate source'):
+        load_inventory([path, path])

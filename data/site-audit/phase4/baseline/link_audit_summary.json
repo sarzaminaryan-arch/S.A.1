@@ -1,0 +1,59 @@
+{
+  "inventory_rows": 764,
+  "sitemap_universe": 764,
+  "missing_urls": [],
+  "unexpected_urls": [],
+  "fetch_status_counts": {
+    "200": 762,
+    "0": 2
+  },
+  "failed_fetch_urls": [
+    "https://sarzaminaryan.ir/province/chaharmahal-bakhtiari/",
+    "https://sarzaminaryan.ir/city/bukan/"
+  ],
+  "context_sources_measured": 0,
+  "context_coverage": "observed_lower_bound_incomplete_snapshot",
+  "healthy_urls_without_observed_inlinks": 0,
+  "discovered_rows": 147,
+  "discovered_unique_urls": 147,
+  "discovered_status_counts": {
+    "200": 147
+  },
+  "discovered_with_any_inlink": 147,
+  "discovered_with_prose_inlink": 0,
+  "discovered_with_main_inlink": 0,
+  "observed_links_to_historical_redirect_origins": 8,
+  "inputs": [
+    {
+      "path": "data/site-audit/live/live_inventory.linkg-a.csv",
+      "sha256": "64c7ebc487b6657475c0cea3de966ffb2a2ab97ec335546607b198844db43ba5",
+      "rows": 382
+    },
+    {
+      "path": "data/site-audit/live/live_inventory.linkg-b.csv",
+      "sha256": "05708e44e5646bcf339e9363dd1825c4139e505cc73442ef0c9f4b58ad000074",
+      "rows": 382
+    },
+    {
+      "path": "data/site-audit/live/gsc_indexing_drilldown_discovered_currently_not_indexed_all_known_pages_table.csv",
+      "sha256": "a115696593d7459bd5ba5dc12d6a1ff9e125468f100a0284c3e1bbc2ddf5dd24"
+    },
+    {
+      "path": "data/site-audit/live/live_sitemaps.csv",
+      "sha256": "3628da1c17bd3de05d657ccaa8f2cc5df3d7f62d2718a1f42a90d7bfe8fc07a5"
+    },
+    {
+      "path": "data/site-audit/phase1/phase1_probe_results.csv",
+      "sha256": "d43705522f232dd54276cf7f3044f30d0a3305fc775bb392280255f7b09e50b5"
+    }
+  ],
+  "limitations": [
+    "GSC bucket date is not a current indexing verdict.",
+    "1970-01-01 is unknown, not a real crawl date.",
+    "Source counts exclude self-links; all counts are observed, not Googlebot crawl evidence.",
+    "DOM prose/main classification is not editorial or topical relevance.",
+    "HTML response parsing does not execute JavaScript or prove computed CSS visibility.",
+    "Navigation includes header/footer/aside/breadcrumbs/TOC. Ordinary region counts exclude hidden and nofollow/ugc/sponsored links.",
+    "Historical redirect destinations require fresh verification before any edits."
+  ]
+}
