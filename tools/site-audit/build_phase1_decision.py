@@ -35,6 +35,18 @@ def classify(r: dict):
             "بدون تغییر فنی در فاز ۱؛ نمونهٔ لینک‌سازی داخلی و Inspect در فاز ۲ (SEO-01)",
             "🟡", "",
         )
+    if "gsc_404_full" in groups and st == "404":
+        return (
+            "gsc_404_live_confirmed",
+            "۴۰۴ زنده با کاوش تأیید شد؛ تصمیم فاز ۲ ردیف‌به‌ردیف مالک: ۴۱۰ اگر بی‌ارزش و بدون کلیک/بک‌لینک است، یا ۳۰۱ به همتای معنادار اگر دارد",
+            "🔴", "",
+        )
+    if "gsc_404_full" in groups and st == "200" and hops == 0:
+        return (
+            "stale_gsc_404_now_200",
+            "بدون تغییر؛ ۴۰۴ِ GSC قدیمی است و صفحه اکنون ۲۰۰ مستقیم است — راستی‌آزمایی نهایی با re-export در دروازه فاز ۲",
+            "🟢", "",
+        )
     if st == "200" and hops > 0 and cp and fin == cp:
         return (
             "already_301_to_counterpart",
