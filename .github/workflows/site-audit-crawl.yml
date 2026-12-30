@@ -1,10 +1,16 @@
 name: Site audit crawl (Phase 1, G-01)
 
 # Respectful Phase-1 HTML inventory crawl of sarzaminaryan.ir (owner-authorized
-# 2026-12-30). The Arena sandbox cannot reach the site (allowlist), so the crawl
-# runs here instead. Collect-only: tools/site-audit/crawl_site.py obeys
-# robots.txt, one request at a time, 1.5s default delay. Output is uploaded as
-# an artifact; nothing is committed back by this workflow.
+# 2026-12-30). The Arena sandbox cannot reach the site (allowlist), and it
+# cannot download Actions artifacts either (blob storage is off-allowlist),
+# so this workflow commits the crawl outputs back to the dispatch branch
+# (never to main) in addition to uploading an artifact for the owner.
+# Collect-only: tools/site-audit/crawl_site.py obeys robots.txt.
+# Fast segmented mode: --no-follow over the seed+sitemap universe, split into
+# short parallel segment runs (offset/limit/part_name), each with bounded
+# concurrency (--workers) and a global request-start spacing (--min-interval).
+# Each segment commits its own part file, so no segment's data waits for a
+# monolithic crawl; parts are merged later with merge_crawl_parts.py.
 
 on:
   workflow_dispatch:
@@ -15,7 +21,7 @@ on:
         default: "0"
         type: string
       delay:
-        description: "Delay between requests, seconds"
+        description: "Delay between requests, seconds (sequential mode; sitemap fetches)"
         required: true
         default: "1.5"
         type: string
@@ -24,35 +30,88 @@ on:
         required: true
         default: "https://sarzaminaryan.ir"
         type: string
+      no_follow:
+        description: "Fetch only seed + sitemap URLs (required for segments/parallel)"
+        required: true
+        default: true
+        type: boolean
+      workers:
+        description: "Parallel fetch threads in segment mode (request starts stay rate-limited)"
+        required: true
+        default: "4"
+        type: string
+      min_interval:
+        description: "Global spacing (seconds) between request starts in parallel mode"
+        required: true
+        default: "1.0"
+        type: string
+      offset:
+        description: "Segment start index into the seed+sitemap universe (0 = from start)"
+        required: true
+        default: "0"
+        type: string
+      limit:
+        description: "Segment size in pages (0 = all remaining from offset)"
+        required: true
+        default: "0"
+        type: string
+      part_name:
+        description: "Segment suffix; writes live_inventory.<part>.csv (empty = full outputs)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: site-audit-crawl-${{ github.ref }}
+  # Per-segment groups: different segments run in parallel on the same ref,
+  # re-dispatching the SAME segment queues behind its previous run.
+  group: site-audit-crawl-${{ inputs.part_name }}-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
   crawl:
     runs-on: ubuntu-22.04
-    timeout-minutes: 120
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Validate fixed target
+        env:
+          BASE: ${{ inputs.base }}
         run: |
-          if [ "${{ inputs.base }}" != "https://sarzaminaryan.ir" ]; then
-            echo "Refusing non-site-audit target: ${{ inputs.base }}" >&2
+          if [ "$BASE" != "https://sarzaminaryan.ir" ]; then
+            echo "Refusing non-site-audit target: $BASE" >&2
             exit 1
           fi
       - name: Crawl (robots-aware, collect only)
+        env:
+          BASE: ${{ inputs.base }}
+          MAX_PAGES: ${{ inputs.max_pages }}
+          DELAY: ${{ inputs.delay }}
+          NO_FOLLOW: ${{ inputs.no_follow }}
+          WORKERS: ${{ inputs.workers }}
+          MIN_INTERVAL: ${{ inputs.min_interval }}
+          OFFSET: ${{ inputs.offset }}
+          LIMIT: ${{ inputs.limit }}
+          PART_NAME: ${{ inputs.part_name }}
         run: |
+          EXTRA=""
+          if [ "$NO_FOLLOW" = "true" ]; then EXTRA="$EXTRA --no-follow"; fi
+          if [ -n "$PART_NAME" ]; then EXTRA="$EXTRA --part-name $PART_NAME"; fi
           python3 tools/site-audit/crawl_site.py \
-            --base "${{ inputs.base }}" \
-            --max-pages "${{ inputs.max_pages }}" \
-            --delay "${{ inputs.delay }}" \
+            --base "$BASE" \
+            --max-pages "$MAX_PAGES" \
+            --delay "$DELAY" \
+            --workers "$WORKERS" \
+            --min-interval "$MIN_INTERVAL" \
+            --offset "$OFFSET" \
+            --limit "$LIMIT" \
+            --flush-every 25 \
+            $EXTRA \
             --out crawl-out
       - name: Summarize outputs
         if: always()
@@ -61,8 +120,54 @@ jobs:
             echo "## Site-audit crawl outputs"
             ls -la crawl-out || true
             wc -l crawl-out/*.csv || true
-            cat crawl-out/crawl_meta.json || true
+            cat crawl-out/crawl_meta*.json || true
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit crawl outputs back to dispatch branch
+        # always(): a timed-out crawl still commits its flushed partial
+        # outputs (crawl_meta records complete=false) instead of losing them.
+        # Parallel segment runs may race on push: retry fetch+rebase a few
+        # times (segment files are distinct, so rebases stay clean).
+        if: always() && github.ref != 'refs/heads/main'
+        env:
+          PART_NAME: ${{ inputs.part_name }}
+          OFFSET: ${{ inputs.offset }}
+          LIMIT: ${{ inputs.limit }}
+          WORKERS: ${{ inputs.workers }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [ -n "$PART_NAME" ]; then
+            FILES="live_inventory.$PART_NAME.csv crawl_meta.$PART_NAME.json"
+          else
+            FILES="live_inventory.csv live_sitemaps.csv site_tree.json live_robots.txt crawl_meta.json"
+          fi
+          ADD_FILES=""
+          for f in $FILES; do
+            if [ ! -f "crawl-out/$f" ]; then echo "Missing crawl-out/$f" >&2; exit 1; fi
+            cp "crawl-out/$f" "data/site-audit/live/$f"
+            ADD_FILES="$ADD_FILES data/site-audit/live/$f"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898280+github-actions[bot]@users.noreply.github.com"
+          # shellcheck disable=SC2086
+          git add $ADD_FILES
+          if git diff --cached --quiet; then
+            echo "No crawl output changes to commit."
+            exit 0
+          fi
+          git commit -m "site-audit: G-01 live crawl outputs (run ${{ github.run_id }}, part=$PART_NAME offset=$OFFSET limit=$LIMIT workers=$WORKERS)"
+          for attempt in 1 2 3 4; do
+            git fetch origin "$REF_NAME"
+            git rebase "origin/$REF_NAME" || { git rebase --abort; echo "rebase conflict on attempt $attempt" >&2; exit 1; }
+            if git push origin "HEAD:$REF_NAME"; then
+              echo "Pushed crawl outputs (attempt $attempt)."
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt); retrying after fetch+rebase..."
+            sleep 8
+          done
+          echo "Failed to push crawl outputs after retries." >&2
+          exit 1
       - name: Upload crawl artifact
         if: always()
         uses: actions/upload-artifact@v4
