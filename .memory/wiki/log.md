@@ -1460,3 +1460,11 @@
 
 - دو بچ‌زیپ `RNK-Batch04a-031-to-035.zip` و `RNK-Batch04b-036-to-040.zip` + CSV ‏`v4-Batch4` در پوشهٔ درایو `RNK-100-Publish-Ready`؛ هر ۱۰ مقاله ۱۲/۱۲ فیلتر PASS (از جمله `ANTI_DUP` با حداکثر هم‌پوشانی ۲۴ شینگل ۸واژه‌ای — هم‌تراز سابقهٔ v3).
 - نکتهٔ نگاشت تصویر ۰۳۱/۰۳۲ در `build_batch04.py` (`IMG_PAIR_ID`) ثبت شد؛ تصاویر مبدأ در `tools/ranking-articles/assets-batch04/`.
+
+## ۲۰۲۶-۱۲-۳۰ | **استخراج گزارش PDF مالک (GA4 ۶ روزه + وضعیت سایت) — فاز ۱ بدون قضاوت**
+
+- مالک ۴۵ مین فایل را در پوشهٔ Drive `1XEdGgoJbkE9q7Fky7SijPx0oR_HuLDQr` گذاشت؛ دانلود و بایگانی خام در `data/site-audit/live/_raw_reports/report_2026-12-30.pdf`.
+- `pypdf` تنها راه استخراج در سندباکس است (pdftotext/poppler نیست). متن فارسی به‌صورت گلیف‌های نمایشی درمی‌آید ⇒ جدول‌های عددی ماشینی، بخش‌های متنی دستی با `validity=transcribed_from_report`.
+- `tools/site-audit/ingest_pdf_report.py` سه بار اصلاح شد: (۱) جدول ۵۰ URL پارامتری ستون‌هایش جابه‌جا می‌شود ⇒ اعداد خام + `numbers_count` به‌جای حدس؛ (۲) شماره‌های چسبیده به نام نقشهٔ سایت (`...province-1.xml31`); (۳) ردیف‌های صفحه که عدد اول به انتهای مسیر چسبیده بود (`/category/.../28`) با `fix_glued`; (۴) robots.txt با فیلتر ASCII به‌جای regex سخت‌گیرانه.
+- کنترل کیفیت: `page_view` رویدادها = ۳٬۶۹۴ = شاخص کل ✅ · جمع کانال‌ها ۲٬۶۵۵ ✅ · دستگاه ۲٬۶۴۰ و روزانه ۲٬۶۲۷ (اختلاف کوچک، `needs-review`).
+- مستندسازی: سند تازهٔ `PHASE-1-REPORT-2026-12-30.md` + به‌روزرسانی `README`، `ROADMAP`، `DATA-GAPS` (G-13/G-14)، `DATA-DICTIONARY §۸`، `LEGACY-QUALITY §۹`.

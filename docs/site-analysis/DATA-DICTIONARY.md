@@ -71,3 +71,26 @@
 ## ۷. آنچه هرگز در داده نمی‌نویسیم
 
 PII (نام/ایمیل/تلفن اشخاص)، رمز و توکن، نمرهٔ سئو در جدول‌های فاز ۱، توصیهٔ بهبود، و حدس دربارهٔ تاریخ داده.
+
+## ۸. جدول‌های گزارش PDF مالک (`live/report_*.csv`)
+
+همهٔ این جدول‌ها `data_epoch=live` دارند؛ `source_system` = «Google Drive PDF report «گزارش آماری و وضعیت سایت | sarzaminaryan.ir — 2026-12-30»»؛ `source_file` = `report_2026-12-30.pdf`؛ `collected_at = 2026-12-30`؛ `validity` = `as_reported` (مقدار مستقیماً از گزارش) یا `transcribed_from_report` (بخش متنی که ماشینی قابل استخراج نبود و دستی رونویسی شد).
+
+| فایل | کلید اصلی | یادداشت |
+|---|---|---|
+| `report_meta.csv` | `report_title` | ملک GA4، بازه، منطقهٔ زمانی، روش اتصال GSC |
+| `report_ga4_key_metrics.csv` | `metric` | سه برش: کل / بدون Direct / فقط Direct |
+| `report_ga4_pages.csv` | `page_path` | `data_date` = `2026-12-24/2026-12-29` |
+| `report_ga4_landing_pages.csv` | `landing_page_path` | `sessions` اول ستون‌هاست |
+| `report_ga4_events.csv` | `event_name` | — |
+| `report_ga4_cities.csv` / `report_ga4_countries.csv` | `city` / `country` | ردیف `(not set)` و ردیف خالی نگه داشته شد |
+| `report_ga4_devices.csv` / `report_ga4_channels.csv` / `report_ga4_source_medium.csv` | `device_category` / `session_default_channel_group` / `source_medium` | — |
+| `report_ga4_daily.csv` | `date` | ۶ روز |
+| `report_ga4_browser_screen.csv` | `browser` + `screen_resolution` | — |
+| `report_rankings_channel_device.csv` | `channel` + `device` | فقط مسیر `/rankings/` |
+| `report_rankings_url_params.csv` | `rank` | ستون‌های عددی در لایهٔ متن PDF جابه‌جا می‌شوند ⇒ اعداد خام در `numbers_after_path` (با `numbers_count`) و پرچم در `notes` |
+| `report_sitemap_child_counts.csv` | `sitemap_file` | ۸ نقشهٔ فرزند + ردیف `TOTAL` (۷۶۴) |
+| `report_site_status_checks.csv` | `item` | `response_bytes` و `robots_meta` از متن گزارش استخراج شد |
+| `report_gsc_email_metrics.csv` | `metric` (تکراری) | دو مقدار متفاوت برای کلیک ۲۸ روزه — عمداً هر دو نگه داشته شد |
+
+فایل متنی خام: `live/report_2026-12-30_text.txt` (۱۵ صفحه، ۱۸٬۸۴۸ کاراکتر) و robots استخراج‌شده: `live/live_robots_txt_from_report_2026-12-30.txt`.

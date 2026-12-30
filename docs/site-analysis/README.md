@@ -8,7 +8,8 @@
 | فاز ۱-الف — Legacy (۵ منبع) | ✅ | `data/site-audit/legacy/` (۸ فایل، ~۷۵۰ KB) |
 | فاز ۱-ب — Live crawl | ⏳ منتظر اجرا روی ماشین مالک | `tools/site-audit/crawl_site.py` → `data/site-audit/live/` |
 | فاز ۱-ج — GSC + درایو + اسکرین‌شات | ✅ استخراج شد (۲۰۲۶-۱۲-۳۰) | `data/site-audit/live/` (۵۵ جدول GSC + ۶ جدول واقعیت) |
-| فاز ۱-ج — GSC | ⏳ منتظر فایل | `live/gsc_*_TEMPLATE.csv` |
+| فاز ۱-ج — گزارش PDF مالک (GA4 + وضعیت سایت) | ✅ استخراج شد (۲۰۲۶-۱۲-۳۰) | `live/report_*.csv` (۱۷ فایل) + `live/report_2026-12-30_text.txt` |
+| فاز ۱-ج — GSC از API | 🟡 اختیاری (G-11/G-14) | `tools/site-audit/fetch_gsc_api.py` (ساخته نشده) |
 | فاز ۱-د — Mapping/Diff | 🟡 بذر legacy (۶۲۲) + نگاشت GSC (۶۲۲، ۴۳۲ تطبیق) | `mapping/mapping_legacy_to_live_seed.csv`، `mapping/mapping_legacy_gsc_pages.csv` |
 | فاز ۲ / ۳ | ⛔ شروع نشده (طبق دستور) | — |
 
@@ -23,6 +24,7 @@
 | `DATA-GAPS.md` | ۱۰ شکاف + دستور دقیق اجرای خزنده + روش export از GSC |
 | `LEGACY-QUALITY.md` | تناقض‌های عددی، تاریخ نامشخص، پرچم‌ها، پیشنهاد Pruning (اجرا نشده)، تناقض legacy↔live |
 | `PHASE-1-LIVE-BATCH2.md` | استخراج ۴۴ فایل Drive (GSC + اسکرین‌شات)، جدول‌های خروجی، کنترل کیفیت، تناقض‌ها |
+| `PHASE-1-REPORT-2026-12-30.md` | استخراج گزارش PDF مالک (GA4 شش‌روزه + وضعیت سایت + نقشه‌ها)، ۱۷ فایل، کنترل کیفیت، ۸ تناقض ثبت‌شده |
 
 ## داده‌ها (`data/site-audit/`)
 
@@ -45,6 +47,9 @@
 | `live/live_screenshots_index.csv` | ۲۵ | live | اسکرین‌شات‌های wp-admin/GSC |
 | `live/live_wp_admin_snapshot.csv` | ۱۳ | live | شمارش‌ها و نسخهٔ پوستهٔ زنده |
 | `live/live_gsc_*.csv` (headline/property/reasons/source/outputs) | ۵۰ | live | واقعیت‌های GSC و فهرست فایل‌های مبدأ |
+| `live/report_ga4_*.csv` (۹ فایل) | ۱۳۷ | live | GA4 شش‌روزه از گزارش PDF مالک (صفحه/رویداد/شهر/دستگاه/کانال/کشور/روزانه/منبع-واسط/لندینگ) |
+| `live/report_rankings_*.csv` + `report_sitemap_child_counts.csv` + `report_site_status_checks.csv` + `report_gsc_email_metrics.csv` + `report_meta.csv` + `report_ga4_browser_screen.csv` + `report_ga4_key_metrics.csv` (۸ فایل) | ۱۱۵ | live | `/rankings/` تفکیکی، شمار نقشه‌های سایت، وضعیت ۱۲ URL، اعداد ایمیلی GSC، هویت گزارش |
+| `live/_raw_reports/report_2026-12-30.pdf` | ۱۵ صفحه | live | نسخهٔ خام گزارش مالک (برای بازتولید) |
 
 ## بازتولید
 
