@@ -3,7 +3,7 @@
 
 > **آخرین به‌روزرسانی هدر:** ۲۰۲۶-۱۲-۳۰ · بستن نشست (پس از فاز A)
 > **شاخهٔ نشست:** `arena/7a1dfd14-s-a-1` (منشعب از `main` در `bdc4945091716d612430e7225ba53aa9dcc806f5`)
-> **LAST_COMMIT:** `22b196270a01e268e87f4d55aa46d3e6b24cf667` — «memory: close session (phase A done, A2 pending)» (HEAD پس از بستن نشست)
+> **LAST_COMMIT:** `22b196270a01e268e87f4d55aa46d3e6b24cf667` — «memory: phase A link-graph dispatch + PIT-22» (کامیت کد/داده آخر؛ کامیت بستن نشست `bc39bc2` فقط حافظه است)
 > **وضعیت فاز:** فاز A (گراف لینک داخلی) 🟢 داده‌برداری کامل: `live_inventory.linkg-{a,b}.csv` (۷۶۴ URL، ۷۶۲×۲۰۰ + ۲ خطای اتصال). یافته: ۰ صفحهٔ سالم بدون لینک ورودی؛ لینک‌های قالبی (`/privacy/`، `/iran-map/`) سیگنال واقعی نیستند.
 > **قدم بعدی (در نشست بعد):** A2 🟢 (فقط‌خواندنی): تطبیق ۱۴۷ Discovered-not-indexed با گراف، استخراج لینک‌های بدنه، بازبینی `/province/chaharmahal-bakhtiari/` و `/city/bukan/` (خطای اتصال) و سه URL قبلی. B (دلتای `/page/N/`، D-16) 🟡 منتظر تأیید مالک؛ C (بچ عنوان/متا D-18) 🟢 آماده؛ D (سنجش GSC D-01..05/D-21) 🔴 مسدود (export تازه + ۲۸ روز + credential).
 > **مرجع پلن:** `docs/site-analysis/PHASE-4-EXECUTION-2026-12-30.md`.
