@@ -217,3 +217,19 @@ https://sarzaminaryan.ir/?page_id=7,gsc_404_full_2026-12-30,,,,no,no,,probe: if 
 https://sarzaminaryan.ir/?page_id=8,gsc_404_full_2026-12-30,,,,no,no,,probe: if live 404 -> Phase2 row decision (410 vs 301); if 301/200 -> stale GSC 404 (owner export 2026-12-30),"curl -sIL --max-time 20 ""https://sarzaminaryan.ir/?page_id=8""",round3-gsc-full-2026-12-30
 https://sarzaminaryan.ir/attraction-type/beach/,verify_live_25541،Phase 2 verification of installed 2.55.41,,,,,,,,,
 https://sarzaminaryan.ir/category/camping-survival/,verify_live_25541،Phase 2 verification of installed 2.55.41,,,,,,,,,
+https://sarzaminaryan.ir/attraction-type/historical/,verify_live_25541,,,,,,,,"curl -sIL --max-time 20 ""https://sarzaminaryan.ir/attraction-type/historical/""",round6-verify-archive-metas
+https://sarzaminaryan.ir/attraction-type/cultural/,verify_live_25541,,,,,,,,"curl -sIL --max-time 20 ""https://sarzaminaryan.ir/attraction-type/cultural/""",round6-verify-archive-metas
+https://sarzaminaryan.ir/attraction-type/religious/,verify_live_25541,,,,,,,,"curl -sIL --max-time 20 ""https://sarzaminaryan.ir/attraction-type/religious/""",round6-verify-archive-metas
+https://sarzaminaryan.ir/attraction-type/nature/,verify_live_25541,,,,,,,,"curl -sIL --max-time 20 ""https://sarzaminaryan.ir/attraction-type/nature/""",round6-verify-archive-metas
+https://sarzaminaryan.ir/attraction-type/mountain/,verify_live_25541,,,,,,,,"curl -sIL --max-time 20 ""https://sarzaminaryan.ir/attraction-type/mountain/""",round6-verify-archive-metas
+https://sarzaminaryan.ir/attraction-type/forest/,verify_live_25541,,,,,,,,"curl -sIL --max-time 20 ""https://sarzaminaryan.ir/attraction-type/forest/""",round6-verify-archive-metas
+https://sarzaminaryan.ir/attraction-type/desert/,verify_live_25541,,,,,,,,"curl -sIL --max-time 20 ""https://sarzaminaryan.ir/attraction-type/desert/""",round6-verify-archive-metas
+https://sarzaminaryan.ir/attraction-type/island/,verify_live_25541,,,,,,,,"curl -sIL --max-time 20 ""https://sarzaminaryan.ir/attraction-type/island/""",round6-verify-archive-metas
+https://sarzaminaryan.ir/attraction-type/village/,verify_live_25541,,,,,,,,"curl -sIL --max-time 20 ""https://sarzaminaryan.ir/attraction-type/village/""",round6-verify-archive-metas
+https://sarzaminaryan.ir/attraction-type/ecotourism/,verify_live_25541,,,,,,,,"curl -sIL --max-time 20 ""https://sarzaminaryan.ir/attraction-type/ecotourism/""",round6-verify-archive-metas
+https://sarzaminaryan.ir/attraction-type/adventure/,verify_live_25541,,,,,,,,"curl -sIL --max-time 20 ""https://sarzaminaryan.ir/attraction-type/adventure/""",round6-verify-archive-metas
+https://sarzaminaryan.ir/attraction-type/recreational/,verify_live_25541,,,,,,,,"curl -sIL --max-time 20 ""https://sarzaminaryan.ir/attraction-type/recreational/""",round6-verify-archive-metas
+https://sarzaminaryan.ir/attraction-type/waterfall/,verify_live_25541,,,,,,,,"curl -sIL --max-time 20 ""https://sarzaminaryan.ir/attraction-type/waterfall/""",round6-verify-archive-metas
+https://sarzaminaryan.ir/attraction-type/bazaar/,verify_live_25541,,,,,,,,"curl -sIL --max-time 20 ""https://sarzaminaryan.ir/attraction-type/bazaar/""",round6-verify-archive-metas
+https://sarzaminaryan.ir/attraction-type/museum/,verify_live_25541,,,,,,,,"curl -sIL --max-time 20 ""https://sarzaminaryan.ir/attraction-type/museum/""",round6-verify-archive-metas
+https://sarzaminaryan.ir/attraction-type/family/,verify_live_25541,,,,,,,,"curl -sIL --max-time 20 ""https://sarzaminaryan.ir/attraction-type/family/""",round6-verify-archive-metas

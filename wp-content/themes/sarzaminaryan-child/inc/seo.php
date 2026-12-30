@@ -1881,8 +1881,34 @@ add_action( 'edited_term', 'sa_sitemap_thin_flush_cache' );
  * @return array
  */
 function sa_seo_thumbnail_alt( $attr, $attachment ) {
-	if ( empty( $attr['alt'] ) && in_the_loop() ) {
-		$attr['alt'] = get_the_title();
+	// v2.55.43 (Phase-3 SEO-10): the live crawl found 1,156 rendered <img> with
+	// empty alt (32% of 3,605) although the export shows content images are
+	// alted — the gaps were theme/parent render paths outside the loop (cards,
+	// heroes) and 40 featured attachments whose alt meta is empty. Widen the
+	// fallback chain: caption → attachment title → loop title → queried title.
+	// Explicitly decorative images keep their empty alt.
+	if ( ! empty( $attr['alt'] ) ) {
+		return $attr;
+	}
+	if ( ( isset( $attr['role'] ) && 'presentation' === $attr['role'] )
+		|| ( ! empty( $attr['aria-hidden'] ) && 'true' === (string) $attr['aria-hidden'] ) ) {
+		return $attr;
+	}
+	$alt = '';
+	if ( $attachment instanceof WP_Post ) {
+		$alt = trim( wp_strip_all_tags( (string) $attachment->post_excerpt ) );
+		if ( '' === $alt ) {
+			$alt = trim( wp_strip_all_tags( (string) $attachment->post_title ) );
+		}
+	}
+	if ( '' === $alt && function_exists( 'in_the_loop' ) && in_the_loop() ) {
+		$alt = trim( (string) get_the_title() );
+	}
+	if ( '' === $alt && function_exists( 'is_singular' ) && is_singular() && function_exists( 'get_queried_object_id' ) ) {
+		$alt = trim( (string) get_the_title( get_queried_object_id() ) );
+	}
+	if ( '' !== $alt ) {
+		$attr['alt'] = $alt;
 	}
 	return $attr;
 }

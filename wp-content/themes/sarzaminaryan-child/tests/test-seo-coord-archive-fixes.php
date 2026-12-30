@@ -635,12 +635,26 @@ scaf_assert( false !== strpos( $seo_robots, 'is_front_page()' ), 'paged front-pa
 scaf_assert( false !== strpos( $seo_src, 'sa_seo_send_sample_gone_header' ) && false !== strpos( $seo_src, 'status_header( 410 )' ), 'deleted WP sample slugs answer 410 Gone (Phase-2 index cleanup)' );
 
 /* =========================================================================
+ * 5d — Phase-3 SEO (2026-12-30): image alt completion at render time. The
+ * crawl counted 1,156 empty alts (32%) while content images are alted in the
+ * export — the gaps were the card helper's hardcoded alt="" and the loop-only
+ * thumbnail filter. Guard both load-bearing facts.
+ * ========================================================================= */
+
+$design_src = (string) file_get_contents( SA_SCAF_DIR . 'inc/design-2026.php' );
+scaf_assert( false === strpos( $design_src, '" alt="" class="' ), 'card covers never hardcode an empty alt (Phase-3 SEO-10)' );
+scaf_assert( false !== strpos( $design_src, '_wp_attachment_image_alt' ) && false !== strpos( $design_src, 'sa_2026_cover_markup' ), 'card cover alt falls back to attachment meta then post title (Phase-3 SEO-10)' );
+scaf_assert( false !== strpos( $seo_src, 'post_excerpt' ) && false !== strpos( $seo_src, "role'] ) && 'presentation'" ), 'thumbnail alt filter falls back to caption/title outside the loop (Phase-3 SEO-10)' );
+$sports_src = (string) file_get_contents( SA_SCAF_DIR . 'inc/sports-hub.php' );
+scaf_assert( false !== strpos( $sports_src, 'mb_strlen( $probe' ) && false !== strpos( $sports_src, '<= 72' ), 'sports titles respect the 72-char cap (Phase-3 SEO-11)' );
+
+/* =========================================================================
  * 6 — the release names itself, so this guard pins the build it protects.
  * ========================================================================= */
 
 $functions = (string) file_get_contents( SA_SCAF_DIR . 'functions.php' );
 $style     = (string) file_get_contents( SA_SCAF_DIR . 'style.css' );
-scaf_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.55.42' )" ), 'functions.php carries the current version' );
+scaf_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.55.43' )" ), 'functions.php carries the current version' );
 // The style.css version is read from functions.php, so the two pins cannot drift apart
 // (the 2.50.1 bump updated only the first line and this guard went red unnoticed).
 if ( preg_match( "/define\( 'SA_CHILD_VERSION', '([^']+)' \)/", $functions, $scaf_ver ) ) {
