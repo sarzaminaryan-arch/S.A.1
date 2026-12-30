@@ -1,0 +1,168 @@
+# Owner-provided WordPress Site Health Info copy
+# Screenshot (Status tab): wp-site-health-status-2026-12-30.jpg
+# Screenshot sha256: 8e838112619f0b17b3ea1056c14d6b24e94dfdfa71e2afd4648c7484e74687bf
+# Collected: 2026-12-30; server current in Info: 2026-12-30T13:12:42+00:00
+
+### wp-core ###
+
+version: 7.2
+site_language: fa_IR
+user_language: fa_IR
+timezone: +03:30
+permalink: /%postname%/
+https_status: true
+multisite: false
+user_registration: 0
+blog_public: 1
+default_comment_status: open
+environment_type: production
+user_count: 2
+dotorg_communication: true
+
+### wp-paths-sizes ###
+
+wordpress_path: /home/haftpair/public_html
+wordpress_size: loading...
+uploads_path: /home/haftpair/public_html/wp-content/uploads
+uploads_size: loading...
+themes_path: /home/haftpair/public_html/wp-content/themes
+themes_size: loading...
+plugins_path: /home/haftpair/public_html/wp-content/plugins
+plugins_size: loading...
+fonts_path: /home/haftpair/public_html/wp-content/uploads/fonts
+fonts_size: loading...
+database_size: loading...
+total_size: loading...
+
+### wp-dropins (1) ###
+
+maintenance.php: true
+
+### wp-active-theme ###
+
+name: سرزمین آریان — فرزند GeneratePress (sa-gp-child)
+version: 2.55.40
+author: محمدرضا لک
+author_website: https://sarzaminaryan.ir
+parent_theme: GeneratePress — SA Parent (generatepress)
+theme_features: core-block-patterns, widgets-block-editor, automatic-feed-links, post-thumbnails, post-formats, woocommerce, title-tag, html5, customize-selective-refresh-widgets, align-wide, responsive-embeds, editor-color-palette, custom-logo, menus, editor-styles, editor-style, wp-block-styles, widgets
+theme_path: /home/haftpair/public_html/wp-content/themes/sa-gp-child
+auto_update: غیرفعال‌ شده
+
+### wp-parent-theme ###
+
+name: GeneratePress — SA Parent (generatepress)
+version: 3.6.1
+author: تام آسبورن
+author_website: (undefined)
+theme_path: /home/haftpair/public_html/wp-content/themes/generatepress
+auto_update: فعال شد
+
+### wp-themes-inactive (1) ###
+
+Sarzamin Aryan: version: 1.1.0, author: محمدرضا لک, به‌روز‌رسانی خودکار غیرفعال است
+
+### wp-mu-plugins (3) ###
+
+Mizbanfa One-Click Login: version: 2.0.0, author: Mizbanfa
+Sarzamin Aryan - Remove Unused Sections & Rankings Hub: version: 1.2.0, author: Sarzamin Aryan SEO Automation
+WP Toolkit plugin: author: (undefined), version: 6.12.0-11039
+
+### wp-plugins-active (3) ###
+
+LiteSpeed Cache: version: 7.9.6, author: LiteSpeed Technologies, به‌روزرسانی فعال است
+UpdraftPlus - Backup/Restore: version: 1.26.17, author: TeamUpdraft, DavidAnderson, به‌روزرسانی فعال است
+ممیزی مقالات زنده — تطبیق با مخزن (سرزمین آریان): version: 2.1.0, author: سرزمین آریان, به‌روز‌رسانی خودکار غیرفعال است
+
+### wp-plugins-inactive (1) ###
+
+Perfmatters: version: 2.6.4, author: forgemedia, به‌روز‌رسانی خودکار غیرفعال است
+
+### wp-media ###
+
+image_editor: WP_Image_Editor_Imagick
+imagick_module_version: 1693
+imagemagick_version: ImageMagick 6.9.13-61 Q16 x86_64 19963 https://legacy.imagemagick.org
+imagick_version: 3.8.0
+file_uploads: 1
+post_max_size: 1124M
+upload_max_filesize: 1024M
+max_effective_size: 1 گیگابایت
+max_file_uploads: 20
+imagick_limits:
+	imagick::RESOURCETYPE_AREA: 1 ترابایت
+	imagick::RESOURCETYPE_DISK: 9.2233720368548E+18
+	imagick::RESOURCETYPE_FILE: 196608
+	imagick::RESOURCETYPE_MAP: 754 گیگابایت
+	imagick::RESOURCETYPE_MEMORY: 377 گیگابایت
+	imagick::RESOURCETYPE_THREAD: 1
+	imagick::RESOURCETYPE_TIME: 9.2233720368548E+18
+imagemagick_file_formats: 3FR, 3G2, 3GP, AAI, AI, APNG, ART, ARW, AVI, AVS, BGR, BGRA, BGRO, BIE, JBIG, JNG, JNX, JP2, JPC, JPE, JPEG, JPG, JPM, JPS, JPT, JSON, K25, KDC, LABEL, M2V, M4V, MAP, MASK, MAT, MATTE, MEF, MIFF, MKV, MNG, MONO, MOV, MP4, MPC, MPEG, MPG, MRW, MSL, MSVG, MTV, MVG, NEF, NRW, NULL, ORF, OTB, OTF, PAL, PALM, PATTERN, PBM, PCD, PCDS, PCL, PCT, PCX, PDB, PDF, PDFA, PEF, PES, PFA, PFB, PFM, PGM, PGX, PICON, PICT, PIX, PJPEG, PLASMA, PNG, PNG00, PNG24, PNG32, PNG48, PNG64, PNG8, PNM, POCKETMOD, PPM, PREVIEW, PS, PS2, PS3, PSB, PSD, PTIF, PWP, RADIAL-GRADIENT, RAF, RAS, RAW, RGB, RGBA, RGBO, RGF, RSVG, RW2, SCR, SCT, SFW, SGI, SGRAY, SHTML, SIX, SIXEL, SPARSE-COLOR, SR2, SRF, SRT, SSET, SUN, SUNRISE, SVG, SVGZ, TEXT, TGA, THUMBNAIL, TIFF, TIFF64, TIM, TTC, TTF, TXT, UBRL, UBRL6, UIL, UYV, UYVY, VDA, VICAR, VID, VIDEO, VIFF, VIPS, VST, WBMP, WEBM, WEBP, WMF, WMV, WMZ, WPG, X, XBM, XC, XCF, XPM, XPS, XV, XWD, YCbCr, YCbCrA, YUV
+image_format_transforms: image/heic → image/jpeg, image/heif → image/jpeg, image/heic-sequence → image/jpeg, image/heif-sequence → image/jpeg, image/jpeg → image/webp, image/png → image/webp
+gd_version: bundled (2.1.0 compatible)
+gd_formats: GIF, JPEG, PNG, WebP, BMP, AVIF, XPM
+ghostscript_version: 9.27
+
+### wp-server ###
+
+server_architecture: Linux 4.18.0-553.121.1.lve.el8.x86_64 x86_64
+httpd_software: LiteSpeed
+php_version: 8.4.29 64bit
+php_sapi: litespeed
+max_input_variables: 10000
+time_limit: 300
+memory_limit: 512M
+max_input_time: 600
+upload_max_filesize: 1024M
+php_post_max_size: 1124M
+curl_version: 7.61.1 OpenSSL/1.1.1k
+suhosin: false
+imagick_availability: true
+opcode_cache: true
+opcode_cache_memory_usage: 74677768 of 268435456
+opcode_cache_interned_strings_usage: 97.89% of 16777216 (354504 free)
+opcode_cache_hit_rate: 99.98
+opcode_cache_full: false
+pretty_permalinks: true
+htaccess_extra_rules: true
+static_robotstxt_file: false
+current: 2026-12-30T13:12:42+00:00
+utc-time: Wednesday, 30-Dec-26 13:12:42 UTC
+server-time: 2026-12-30T16:42:39+03:30
+
+### wp-database ###
+
+extension: mysqli
+server_version: 11.4.14-MariaDB-cll-lve-log
+client_version: mysqlnd 8.4.29
+max_allowed_packet: 268435456
+max_connections: 720
+
+### wp-constants ###
+
+WP_HOME: undefined
+WP_SITEURL: undefined
+WP_CONTENT_DIR: /home/haftpair/public_html/wp-content
+WP_PLUGIN_DIR: /home/haftpair/public_html/wp-content/plugins
+WP_MEMORY_LIMIT: 40M
+WP_MAX_MEMORY_LIMIT: 512M
+WP_DEBUG: false
+WP_DEBUG_DISPLAY: false
+WP_DEBUG_LOG: false
+SCRIPT_DEBUG: false
+WP_CACHE: true
+WP_ENVIRONMENT_TYPE: undefined
+WP_DEVELOPMENT_MODE: undefined
+DB_CHARSET: utf8
+DB_COLLATE: undefined
+EMPTY_TRASH_DAYS: 30
+
+### wp-filesystem ###
+
+wordpress: writable
+wp-content: writable
+uploads: writable
+plugins: writable
+themes: writable
+fonts: does not exist
+mu-plugins: writable

@@ -103,10 +103,11 @@ Performance (۳ و ۶ ماه، Queries/Pages/Countries/Devices)، Generative AI 
 
 ---
 
-## G-12 — گزارش‌های امنیتی/سلامت وردپرس
+## G-12 — گزارش‌های امنیتی/سلامت وردپرس ✅ بخش سلامت سایت دریافت شد (۲۰۲۶-۱۲-۳۰)
 
-**کم است:** ویجت WP Toolkit در پیشخوان خطای `Failed to load security risk data (Unauthorized)` می‌دهد و «وضعیت سلامت سایت» هم بارگذاری نشده است.
-**روش:** اگر خواستید این بخش هم در فاز ۱ ثبت شود، از Plesk → WP Toolkit یک export/اسکرین‌شات تازه بگیرید؛ در غیر این صورت به‌عنوان «قابل دریافت نبود» ثبت می‌ماند.
+**دریافت شد:** اسکرین‌شات زبانهٔ Status سلامت سایت (وضعیت **Good/خوب** + ‏۴ پیشنهاد بهبود) و متن کپی‌شدهٔ زبانهٔ Info از مالک رسید و ثبت شد: `data/site-audit/phase1/wp-site-health-status-2026-12-30.jpg`، `wp-site-health-info_2026-12-30.txt` و جدول ساخت‌یافتهٔ `phase1_wp_site_health_2026-12-30.csv` (۵۸ ردیف)؛ منبع: `SRC-WP-SITE-HEALTH-20261230` در `live/live_source_inventory.csv`.
+**یافته‌های اصلی:** قالب فعال `sa-gp-child 2.55.40`؛ افزونه‌های فعال: LiteSpeed Cache ‏۷٫۹٫۶، UpdraftPlus ‏۱٫۲۶٫۱۷، «ممیزی مقالات زنده» ‏۲٫۱٫۰؛ افزونهٔ غیرفعال: Perfmatters ‏۲٫۶٫۴؛ mu-plugins: Mizbanfa One-Click Login ‏۲٫۰٫۰، حذف بخش‌های اضافی/هاب رتبه‌بندی ‏۱٫۲٫۰، WP Toolkit ‏۶٫۱۲٫۰-۱۱۰۳۹؛ سرور LiteSpeed/PHP ‏۸٫۴٫۲۹ و MariaDB ‏۱۱٫۴٫۱۴؛ ‏`WP_CACHE=true`؛ رویداد ازموعدگذشتهٔ `sa_social_bulk_event` و نبود آبجکت‌کش دائمی از پیشنهادهای Status هستند.
+**هنوز کم است:** اندازهٔ مسیرها/دیتابیس در متن Info `loading...` مانده (**داده ندارم**، نه صفر)؛ دادهٔ ریسک امنیتی ویجت WP Toolkit جداگانه نیامده؛ نسخهٔ والد در Info ‏۳٫۶٫۱ است ولی در snapshot قبلی ۳٫۱ ثبت شده بود (`needs-review`).
 
 ---
 
@@ -131,5 +132,5 @@ Performance (۳ و ۶ ماه، Queries/Pages/Countries/Devices)، Generative AI 
 1. ~~**G-01** (خزش HTML رندرشده)~~ ✅ کامل شد (۷۶۴/۷۶۴). قدم بعدیِ فاز ۱: Mapping نهایی legacy↔live (۱-د) ← آمار بدون قضاوت (۱-ه).
 2. G-05، G-06، G-04 — تکمیل legacy (Linear/Notion/Docs).
 3. G-11 (اختیاری) — برای دادهٔ کامل GSC بدون سقف ۱۰۰۰ ردیف.
-4. G-02، G-08، G-10، G-12 — تکمیل قطعیت.
+4. G-02، G-10 — تکمیل قطعیت (G-08 ✅ بسته شد؛ G-12 سلامت سایت ✅، فقط اندازهٔ مسیرها و دادهٔ ریسک امنیتی WP Toolkit داده ندارم).
 5. ~~G-03~~ ✅ دریافت و استخراج شد.
