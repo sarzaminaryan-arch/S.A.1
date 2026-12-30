@@ -1,0 +1,25 @@
+{
+ "generated_at": "2026-12-30T20:14:24Z",
+ "base": "https://sarzaminaryan.ir",
+ "max_pages": 0,
+ "delay": 0.5,
+ "no_follow": true,
+ "workers": 3,
+ "min_interval": 1.0,
+ "offset": 128,
+ "limit": 128,
+ "part_name": "p4ctx128",
+ "universe_size": 764,
+ "complete": true,
+ "queue_remaining": 0,
+ "pages_fetched": 128,
+ "sitemap_urls": 764,
+ "errors": [
+  "https://sarzaminaryan.ir/city/falavarjan/ :: __ERROR__ URLError: <urlopen error [Errno 111] Connection refused>",
+  "https://sarzaminaryan.ir/city/pardis/ :: __ERROR__ URLError: <urlopen error [Errno 111] Connection refused>"
+ ],
+ "error_count": 2,
+ "robots_status": 200,
+ "data_epoch": "live",
+ "source_system": "live crawl (crawl_site.py)"
+}
