@@ -1,0 +1,5 @@
+﻿metric,verdict,data_epoch,source_system,source_file,source_member,collected_at,data_date,validity,notes
+Overall,Problems in the last 90 days,live,GSC export (Google Drive folder 'اسکرین صفحات سایت برای انالیز'),https___sarzaminaryan.ir_-Crawl-stats-Host-status-2026-12-30.zip,Availability.csv,2026-12-30T02:07:18Z,unknown,gsc_export_filter_unknown,
+Server connectivity,Problems in the last 90 days,live,GSC export (Google Drive folder 'اسکرین صفحات سایت برای انالیز'),https___sarzaminaryan.ir_-Crawl-stats-Host-status-2026-12-30.zip,Availability.csv,2026-12-30T02:07:18Z,unknown,gsc_export_filter_unknown,
+DNS resolution,No significant problems in the last 90 days,live,GSC export (Google Drive folder 'اسکرین صفحات سایت برای انالیز'),https___sarzaminaryan.ir_-Crawl-stats-Host-status-2026-12-30.zip,Availability.csv,2026-12-30T02:07:18Z,unknown,gsc_export_filter_unknown,
+robots.txt fetch,No significant problems in the last 90 days,live,GSC export (Google Drive folder 'اسکرین صفحات سایت برای انالیز'),https___sarzaminaryan.ir_-Crawl-stats-Host-status-2026-12-30.zip,Availability.csv,2026-12-30T02:07:18Z,unknown,gsc_export_filter_unknown,

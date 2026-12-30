@@ -1,0 +1,9 @@
+# source: Google Drive screenshot 2026-12-30 05:02 — https://sarzaminaryan.ir/wp-sitemap.xml
+https://sarzaminaryan.ir/wp-sitemap-posts-post-1.xml
+https://sarzaminaryan.ir/wp-sitemap-posts-page-1.xml
+https://sarzaminaryan.ir/wp-sitemap-posts-province-1.xml
+https://sarzaminaryan.ir/wp-sitemap-posts-city-1.xml
+https://sarzaminaryan.ir/wp-sitemap-posts-attraction-1.xml
+https://sarzaminaryan.ir/wp-sitemap-posts-guide-1.xml
+https://sarzaminaryan.ir/wp-sitemap-taxonomies-category-1.xml
+https://sarzaminaryan.ir/wp-sitemap-taxonomies-attraction_type-1.xml

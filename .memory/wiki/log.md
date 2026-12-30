@@ -2,6 +2,26 @@
 - پوشهٔ Drive تحویل `1kYkiOCKmh8ppyVLeP9qIFxNUnlsIhR5k`: عمومی/فقط‌خواندنی، ۳ آیتم (HANDOFF + ‏`SITE-AUDIT-2026-12-30.zip` ‏۶٬۲۱۱٬۲۶۲B + ‏`MANIFEST.csv`)؛ کار روی شاخهٔ خواهر `arena/5c9c7631-s-a-1` (۷ کامیت جلوتر از `c477883`)، بدون PR؛ پوشهٔ منبع مالک (۴۶ فایل) بدون خروجی G-01.
 - فاز ۲/۳ طبق HANDOFF §۷ بدون دستور مالک شروع نشد؛ درس `PIT-12` (شاخهٔ خواهر) در `pitfalls.md` ثبت شد.
 
+## ۲۰۲۶-۱۲-۳۰ | **استخراج کامل درایو: ۱۹ export سرچ کنسول + ۲۵ اسکرین‌شات → دادهٔ سایت**
+
+- دو ابزار تازه: `ingest_gsc_exports.py` (نرمال‌سازی ۵۵ جدول با provenance و dedupe هشی) و `build_live_batch2.py` (ایندکس اسکرین‌شات‌ها، واقعیت‌های wp-admin/GSC، robots/sitemap، mapping legacy↔GSC).
+- تصاویر در گیت نمی‌مانند (`.gitignore`)، شناسهٔ Drive در `live_screenshots_index.csv`؛ فایل‌های خام zip در `live/_raw_gsc/`.
+- PII: ایمیل مالک در صفحهٔ GSC ماسک شد.
+- سند تازه: `docs/site-analysis/PHASE-1-LIVE-BATCH2.md`؛ `DATA-GAPS` (G-03 بسته، G-11/G-12 تازه)، `LEGACY-QUALITY` (§۸ تناقض legacy↔live)، `ROADMAP` و `README` هم‌گام شدند.
+
+## ۲۰۲۶-۱۲-۳۰ | **آنالیز کل سایت — فاز ۰ کامل، فاز ۱ legacy تحویل‌شده**
+
+- `docs/site-analysis/` ساخته شد: رودمپ ۰→۱۰۰، دامنه/دسترسی، نقشهٔ جمع‌آوری، واژه‌نامهٔ داده، شکاف‌ها، کیفیت legacy.
+- `data/site-audit/{legacy,live,mapping,diff}` با تفکیک اجباری epoch؛ legacy ۸ فایل، live فقط قالب، mapping بذر ۶۲۲ سطری.
+- `tools/site-audit/build_legacy_inventory.py` (بازتولید legacy) و `tools/site-audit/crawl_site.py` (خزش محترمانه، بدون تحلیل).
+- هیچ حذف/ادغام/تغییری روی داده یا سایت انجام نشد؛ پیشنهاد Pruning فقط در سند.
+
+## ۲۰۲۶-۱۲-۳۰ | **هم‌گام‌سازی حافظه در شروع نشست (بدون تغییر محصول)**
+
+- هدر ماشین‌خوان به بالای `SESSION-STATE.md` افزوده شد (شاخه `arena/5c9c7631-s-a-1`، `LAST_COMMIT` = `c477883`، درخت پاک، ۰۱:۲۵ UTC) چون هدر قبلی ۱۲ نسخه/۱۷ روز کهنه بود (`2.55.14` → واقعی `2.55.40`).
+- `hot.md` و `roadmap.md` با واقعیت هم‌گام شدند: آخرین تحویل `2.55.40`، آخرین نسخهٔ زندهٔ تأییدشده `2.55.19`، `DEBT-22` متن ۴۰/۱۰۰ و انیمیشن ۶۰/۹۹.
+- فایل گمشدهٔ `.memory/wiki/pitfalls.md` ساخته شد (۱۰ دام عملیاتی با ارجاع به `bugs.md`/`learnings.md`) تا چک‌لیست «اول pitfalls» قابل اجرا باشد.
+
 ## ۲۰۲۶-۱۲-۲۹ | **زیردستهٔ «۱۰۰ رنکینگ» (`100-rankings`) برای `DEBT-22` ثبت شد**
 
 - مدل داده ۱٫۶: `100-rankings` فرزند مستقیم `rankings-iran` در کنار زیردسته‌های موضوعی رتبه‌بندی؛ هر ۱۰۰ اسلاگ `RNK-001..100` در `data/topics.php` برنامه‌ریزی شدند (`build_topics.py` + `build_json.py` بازتولید شدند، ۱۱ ترم).
@@ -1444,3 +1464,25 @@
 
 - دو بچ‌زیپ `RNK-Batch04a-031-to-035.zip` و `RNK-Batch04b-036-to-040.zip` + CSV ‏`v4-Batch4` در پوشهٔ درایو `RNK-100-Publish-Ready`؛ هر ۱۰ مقاله ۱۲/۱۲ فیلتر PASS (از جمله `ANTI_DUP` با حداکثر هم‌پوشانی ۲۴ شینگل ۸واژه‌ای — هم‌تراز سابقهٔ v3).
 - نکتهٔ نگاشت تصویر ۰۳۱/۰۳۲ در `build_batch04.py` (`IMG_PAIR_ID`) ثبت شد؛ تصاویر مبدأ در `tools/ranking-articles/assets-batch04/`.
+
+## ۲۰۲۶-۱۲-۳۰ | **استخراج گزارش PDF مالک (GA4 ۶ روزه + وضعیت سایت) — فاز ۱ بدون قضاوت**
+
+- مالک ۴۵ مین فایل را در پوشهٔ Drive `1XEdGgoJbkE9q7Fky7SijPx0oR_HuLDQr` گذاشت؛ دانلود و بایگانی خام در `data/site-audit/live/_raw_reports/report_2026-12-30.pdf`.
+- `pypdf` تنها راه استخراج در سندباکس است (pdftotext/poppler نیست). متن فارسی به‌صورت گلیف‌های نمایشی درمی‌آید ⇒ جدول‌های عددی ماشینی، بخش‌های متنی دستی با `validity=transcribed_from_report`.
+- `tools/site-audit/ingest_pdf_report.py` سه بار اصلاح شد: (۱) جدول ۵۰ URL پارامتری ستون‌هایش جابه‌جا می‌شود ⇒ اعداد خام + `numbers_count` به‌جای حدس؛ (۲) شماره‌های چسبیده به نام نقشهٔ سایت (`...province-1.xml31`); (۳) ردیف‌های صفحه که عدد اول به انتهای مسیر چسبیده بود (`/category/.../28`) با `fix_glued`; (۴) robots.txt با فیلتر ASCII به‌جای regex سخت‌گیرانه.
+- کنترل کیفیت: `page_view` رویدادها = ۳٬۶۹۴ = شاخص کل ✅ · جمع کانال‌ها ۲٬۶۵۵ ✅ · دستگاه ۲٬۶۴۰ و روزانه ۲٬۶۲۷ (اختلاف کوچک، `needs-review`).
+- مستندسازی: سند تازهٔ `PHASE-1-REPORT-2026-12-30.md` + به‌روزرسانی `README`، `ROADMAP`، `DATA-GAPS` (G-13/G-14)، `DATA-DICTIONARY §۸`، `LEGACY-QUALITY §۹`.
+
+## ۲۰۲۶-۱۲-۳۰ | **استخراج نسخهٔ کلین‌شدهٔ گزارش PDF (v2) + جدول مقایسه**
+
+- پوشهٔ Drive به ۴۶ آیتم رسید؛ آیتم تازه نسخهٔ دوم همان گزارش (۱۶ صفحه) بود — کلین‌شده یعنی افزودن بخش «ترافیک تمیز».
+- `ingest_pdf_report_v2.py` بخش تازه را ماشینی پارس می‌کند ولی برچسب‌های فارسی گلیف نمایشی‌اند، پس خلاصهٔ ۸ سطری **بر اساس ترتیب چاپ** نگاشت شد (`metric_key_source=printed_row_order`)؛ دو ردیف چسبیدهٔ جدول صفحات با `fix_glued` ترمیم شد.
+- QC شمارشی نوشته شد (۱۱ بررسی) — ۴ مورد «مساوی» و ۵ مورد `differs_needs_review` (جمع کانال/دستگاه با جمع کل) و یک مورد برش نمایشی.
+- درس: نسخهٔ دوم را جای v1 ننویس؛ پیشوند `report_v2_` + `diff/report_v1_vs_v2.csv` + تأیید «جدول‌های v1 بدون تغییر» با مقایسهٔ متن.
+
+## ۲۰۲۶-۱۲-۳۰ | **بسته‌بندی کامل تحویل + سند ادامهٔ کار**
+
+- ساخت درخت تحویل: `01-docs`, `02-data-legacy`, `03-data-live/{gsc,facts,report-v1,report-v2,_raw_reports,screenshots}`, `04-mapping`, `05-diff`, `06-tools` + `MANIFEST.csv` (sha256، تعداد سطر، data_epoch) + `00-HANDOFF.md`.
+- آپلود در Drive: ساخت پوشهٔ `1kYkiOCKmh8ppyVLeP9qIFxNUnlsIhR5k`، آپلود zip (۶MB) + MANIFEST + تبدیل HANDOFF به Google Doc؛ `make_public` با نقش reader.
+- نسخه‌دار کردن سند در مخزن: `docs/site-analysis/HANDOFF-2026-12-30.md` (کامیت `1b8b7f2`) و افزودن لینک پوشه به README.
+- نکته: zipهای خام GSC در بسته نیستند (در پوشهٔ اصلی Drive مالک باقی‌اند و هش‌شان در `live_gsc_source_files.csv` ثبت است) — در HANDOFF صریح ذکر شد.

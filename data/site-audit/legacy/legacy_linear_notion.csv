@@ -1,0 +1,6 @@
+﻿source_system,item_id,item_type,name,state,data_date,data_epoch,collected_at,notes
+Linear,46619ff1-c402-412e-a3b0-94a986ccaed5,team,Sarzaminaryan (SAR),active,2026-12-21,legacy,2026-12-30T01:30:00Z,
+Linear,c50db5c2-e30b-4140-8f6b-ff47164ca099,project,SEO Masterplan — sarzaminaryan.ir (5 Pillars / 30 Tasks),started · priority 1 · progress 0.1 · target 2027-02-28,2026-12-21,legacy,2026-12-30T01:30:00Z,issue list not exported yet (G-07)
+Notion,fd266d34-d94c-441f-b354-aab492dac51a,database,SEO Findings Register — Sarzamin Aryan,inline data source 4a707cb7-3115-4e7e-920b-7108de8edc24,2026-10-16,legacy,2026-12-30T01:30:00Z,fields: Category/State/Priority/Confidence/Evidence/Next action/Source link
+Notion,3fb31fb0-22c0-819d-bfc4-d27a70adc163,page,A-20 · SEO metadata fields differ in storage,State=Unverified · Priority=P3 · Confidence=Medium,2026-10-16,legacy,2026-12-30T01:30:00Z,claims 536 records with both sa_seo_title and rank_math_title; 10 differ
+Notion,3fb31fb0-22c0-81bd-a7cd-e0ba41fdb612,page,SEO audit — workstreams & benchmark method,method page,2026-10-16,legacy,2026-12-30T01:30:00Z,
