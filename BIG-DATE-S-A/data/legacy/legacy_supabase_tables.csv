@@ -1,0 +1,12 @@
+﻿table_name,row_count,project_ref,data_epoch,source_system,collected_at,data_date,validity,notes
+cm_posts,681,yesseutgyatmxsaswghb,legacy,Supabase · execute_query,2026-12-30T01:30:00Z,"2026-12-11 (cm_*) / rolling (articles, ranking_article_topics)",snapshot_mirror_of_wordpress_dump,mirror of 2026-12-11 WP dump
+cm_links,4330,yesseutgyatmxsaswghb,legacy,Supabase · execute_query,2026-12-30T01:30:00Z,"2026-12-11 (cm_*) / rolling (articles, ranking_article_topics)",snapshot_mirror_of_wordpress_dump,mirror of 2026-12-11 WP dump
+cm_link_targets,925,yesseutgyatmxsaswghb,legacy,Supabase · execute_query,2026-12-30T01:30:00Z,"2026-12-11 (cm_*) / rolling (articles, ranking_article_topics)",snapshot_mirror_of_wordpress_dump,mirror of 2026-12-11 WP dump
+cm_post_meta,681,yesseutgyatmxsaswghb,legacy,Supabase · execute_query,2026-12-30T01:30:00Z,"2026-12-11 (cm_*) / rolling (articles, ranking_article_topics)",snapshot_mirror_of_wordpress_dump,mirror of 2026-12-11 WP dump
+sources,204,yesseutgyatmxsaswghb,legacy,Supabase · execute_query,2026-12-30T01:30:00Z,"2026-12-11 (cm_*) / rolling (articles, ranking_article_topics)",snapshot_mirror_of_wordpress_dump,mirror of 2026-12-11 WP dump
+articles,19,yesseutgyatmxsaswghb,legacy,Supabase · execute_query,2026-12-30T01:30:00Z,"2026-12-11 (cm_*) / rolling (articles, ranking_article_topics)",snapshot_mirror_of_wordpress_dump,project working table
+ranking_article_topics,30,yesseutgyatmxsaswghb,legacy,Supabase · execute_query,2026-12-30T01:30:00Z,"2026-12-11 (cm_*) / rolling (articles, ranking_article_topics)",snapshot_mirror_of_wordpress_dump,project working table
+cm_imports,2,yesseutgyatmxsaswghb,legacy,Supabase · execute_query,2026-12-30T01:30:00Z,"2026-12-11 (cm_*) / rolling (articles, ranking_article_topics)",snapshot_mirror_of_wordpress_dump,mirror of 2026-12-11 WP dump
+cm_dup_pairs,0,yesseutgyatmxsaswghb,legacy,Supabase · execute_query,2026-12-30T01:30:00Z,"2026-12-11 (cm_*) / rolling (articles, ranking_article_topics)",snapshot_mirror_of_wordpress_dump,mirror of 2026-12-11 WP dump
+embeddings,0,yesseutgyatmxsaswghb,legacy,Supabase · execute_query,2026-12-30T01:30:00Z,"2026-12-11 (cm_*) / rolling (articles, ranking_article_topics)",snapshot_mirror_of_wordpress_dump,project working table
+cm_config,unknown,yesseutgyatmxsaswghb,legacy,Supabase · execute_query,2026-12-30T01:30:00Z,"2026-12-11 (cm_*) / rolling (articles, ranking_article_topics)",snapshot_mirror_of_wordpress_dump,mirror of 2026-12-11 WP dump

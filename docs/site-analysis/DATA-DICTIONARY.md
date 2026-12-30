@@ -109,3 +109,32 @@ PII (نام/ایمیل/تلفن اشخاص)، رمز و توکن، نمرهٔ س
 | `report_v2_clean_pages.csv` | `page_path` | ۲۰ سطر برش نمایشی |
 | `report_v2_qc.csv` | `check` | فقط جمع‌زدن سطرها و مقایسه با عدد گزارش؛ `status` = `equal` / `differs_needs_review` / `partial_table_as_printed` |
 | `diff/report_v1_vs_v2.csv` | `check` | مقایسهٔ دو نسخه (`data_epoch=live`, `validity=comparison_of_two_report_variants`) |
+
+## ۱۰. گراف لینک داخلی (`live/live_link_edges.csv`، `live/live_link_graph_nodes.csv`)
+
+**یال‌ها (`live_link_edges.csv`)** — یک ردیف به‌ازای (مبدأ، مقصد، `rel`، ناحیه)؛ تولید: `crawl_site.py` (پارت‌های `live_link_edges.<part>.csv`) → ادغام با `build_link_graph.py`.
+
+| ستون | معنا |
+|---|---|
+| `source_url` | صفحهٔ مبدأ (از جهان خزش) |
+| `target_url` | مقصد همان‌طور که در HTML بود (نرمال‌شده به URL مطلق) |
+| `rel` | مقدار `rel` لنگر (مثلاً `nofollow`؛ خالی = معمولی) |
+| `region` | نزدیک‌ترین عنصر محیطی: `nav` / `header` / `footer` / `aside` / `main` / `article` / `body` |
+| `anchor_text` | متن لنگر اولین نمونه (تا ۸۰ نویسه) |
+| `count` | تعداد تکرار همین (مبدأ، مقصد، rel، ناحیه) در صفحه |
+| `self_link` | `yes` اگر مقصد = مبدأ |
+| provenance | `data_epoch=live`، `source_system`، `collected_at`، `data_date` |
+
+**گره‌ها (`live_link_graph_nodes.csv`)** — یک ردیف به‌ازای هر URL که یا خزیده شده یا مقصد لینک است.
+
+| ستون | معنا |
+|---|---|
+| `crawled` | `yes` (در جهان seed+sitemap) / `second_pass` (در گذر دوم فقط وضعیت گرفته شد) / `no` |
+| `in_sitemap`, `http_status`, `final_url`, `page_type` | از موجودی خزش |
+| `out_links_total/body/follow`, `out_unique_targets` | درجهٔ خروجی (کل / فقط ناحیه‌های غیر nav-header-footer-aside / بدون nofollow) |
+| `in_links_total/body/follow`, `in_unique_pages`, `in_unique_pages_body` | درجهٔ ورودی (بدون خودارجاع) |
+| `link_depth_from_home` | کمینهٔ تعداد گام از `/` روی یال‌های follow (خالی = دست‌نیافتنی) |
+| `no_inbound`, `no_inbound_body` | پرچم‌های شمارشی (بدون قضاوت) |
+| `top_anchor_text`, `distinct_anchor_texts` | پرتکرارترین متن لنگر ورودی و تعداد متن‌های متمایز |
+
+**فایل‌های کمکی:** `live_link_graph_stats.csv` (metric,value) · `live_link_targets_unknown.txt` (مقصدهای خارج از جهان که هنوز وضعیت ندارند) · `pass2_urls.txt` / `retry_urls_g.txt` (ورودی‌های `--urls-file`).

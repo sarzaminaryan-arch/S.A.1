@@ -11,10 +11,10 @@
 | **B3** | لینک‌چک تاریخی | `links-report.json` | `legacy/legacy_link_checks_2026-12-11.csv` (۹۲۵ مقصد با کد HTTP) | ✅ تحویل‌شده |
 | **B4** | شاخص‌های تأییدشدهٔ قبلی | `db-truth.json` + `seo-audit.json` | `legacy/legacy_kpis_2026-12-11.csv` (۵۰ شاخص) | ✅ تحویل‌شده |
 | **B5** | منابع ابری تفکیک‌شده | Drive/Sheets/Docs، Supabase، Linear، Notion | `legacy_drive_sheets.csv`، `legacy_supabase_tables.csv`، `legacy_linear_notion.csv` | ✅ تحویل‌شده (Docs/Linear/Notion نمونه‌اند) |
-| **B6** | موجودی زندهٔ صفحات | خزش `crawl_site.py` | `live/live_inventory.csv` + `live/site_tree.json` + `live/live_sitemaps.csv` + `live/live_robots.txt` | ⏳ منتظر اجرا روی ماشین مالک |
-| **B7** | دادهٔ GSC | فایل مالک | `live/gsc_query_page.csv` و `live/gsc_page_query.csv` | ⏳ منتظر فایل |
-| **B8** | تطبیق و مقایسه | B2–B7 | `mapping/mapping_legacy_to_live.csv` + `diff/` | ⏳ (بذر ۶۲۲ سطری آماده است) |
-| **B9** | آمار بدون قضاوت + کیفیت داده | B1–B8 | `STATS-UNJUDGED.md`، تکمیل `LEGACY-QUALITY.md` | ⏳ |
+| **B6** | موجودی زندهٔ صفحات | خزش `crawl_site.py` | `live/live_inventory.csv` + `live/site_tree.json` + `live/live_sitemaps.csv` + `live/live_robots.txt` | ✅ تحویل‌شده (۷۶۴/۷۶۴، همه 200، ۲۰۲۶-۱۲-۳۰) |
+| **B7** | دادهٔ GSC | فایل مالک | `live/gsc_*.csv` (۵۵ جدول) | ✅ تحویل‌شده (export مالک) |
+| **B8** | تطبیق و مقایسه | B2–B7 | `mapping/mapping_legacy_to_live.csv` (۶۲۲ سطر: ۵۵۱ high · ۶۷ medium · ۱ low · ۳ none) | ✅ تحویل‌شده (`build_final_mapping.py`) |
+| **B9** | آمار بدون قضاوت + کیفیت داده | B1–B8 | `STATS-UNJUDGED.md` + `live/live_crawl_stats.csv` | ✅ تحویل‌شده (۲۰۲۶-۱۲-۳۰) |
 
 ## ۲. روش جداسازی legacy / live (اجباری)
 

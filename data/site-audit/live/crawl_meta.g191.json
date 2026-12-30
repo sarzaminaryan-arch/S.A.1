@@ -1,0 +1,27 @@
+{
+ "generated_at": "2026-12-30T09:53:56Z",
+ "base": "https://sarzaminaryan.ir",
+ "max_pages": 0,
+ "delay": 1.0,
+ "no_follow": true,
+ "workers": 4,
+ "min_interval": 1.0,
+ "offset": 191,
+ "limit": 191,
+ "part_name": "g191",
+ "universe_size": 764,
+ "complete": true,
+ "queue_remaining": 0,
+ "pages_fetched": 191,
+ "sitemap_urls": 764,
+ "errors": [
+  "https://sarzaminaryan.ir/city/khash/ :: __ERROR__ URLError: <urlopen error timed out>",
+  "https://sarzaminaryan.ir/city/zarrin-dasht/ :: __ERROR__ URLError: <urlopen error timed out>"
+ ],
+ "link_edges": 16129,
+ "urls_file": "",
+ "error_count": 2,
+ "robots_status": 200,
+ "data_epoch": "live",
+ "source_system": "live crawl (crawl_site.py)"
+}

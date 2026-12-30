@@ -60,6 +60,11 @@ on:
         required: false
         default: ""
         type: string
+      urls_file:
+        description: "Repo path of an explicit URL list (one per line) to crawl instead of seed+sitemap (e.g. second pass over discovered link targets)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -98,10 +103,15 @@ jobs:
           OFFSET: ${{ inputs.offset }}
           LIMIT: ${{ inputs.limit }}
           PART_NAME: ${{ inputs.part_name }}
+          URLS_FILE: ${{ inputs.urls_file }}
         run: |
           EXTRA=""
           if [ "$NO_FOLLOW" = "true" ]; then EXTRA="$EXTRA --no-follow"; fi
           if [ -n "$PART_NAME" ]; then EXTRA="$EXTRA --part-name $PART_NAME"; fi
+          if [ -n "$URLS_FILE" ]; then
+            case "$URLS_FILE" in data/site-audit/*) ;; *) echo "urls_file must live under data/site-audit/: $URLS_FILE" >&2; exit 1;; esac
+            EXTRA="$EXTRA --urls-file $URLS_FILE"
+          fi
           python3 tools/site-audit/crawl_site.py \
             --base "$BASE" \
             --max-pages "$MAX_PAGES" \
@@ -137,9 +147,9 @@ jobs:
         run: |
           set -euo pipefail
           if [ -n "$PART_NAME" ]; then
-            FILES="live_inventory.$PART_NAME.csv crawl_meta.$PART_NAME.json"
+            FILES="live_inventory.$PART_NAME.csv crawl_meta.$PART_NAME.json live_link_edges.$PART_NAME.csv"
           else
-            FILES="live_inventory.csv live_sitemaps.csv site_tree.json live_robots.txt crawl_meta.json"
+            FILES="live_inventory.csv live_sitemaps.csv site_tree.json live_robots.txt crawl_meta.json live_link_edges.csv"
           fi
           ADD_FILES=""
           for f in $FILES; do
@@ -155,7 +165,7 @@ jobs:
             echo "No crawl output changes to commit."
             exit 0
           fi
-          git commit -m "site-audit: G-01 live crawl outputs (run ${{ github.run_id }}, part=$PART_NAME offset=$OFFSET limit=$LIMIT workers=$WORKERS)"
+          git commit -m "site-audit: live crawl outputs + link edges (run ${{ github.run_id }}, part=$PART_NAME offset=$OFFSET limit=$LIMIT workers=$WORKERS)"
           for attempt in 1 2 3 4; do
             git fetch origin "$REF_NAME"
             git rebase "origin/$REF_NAME" || { git rebase --abort; echo "rebase conflict on attempt $attempt" >&2; exit 1; }
