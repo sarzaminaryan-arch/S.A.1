@@ -1475,3 +1475,10 @@
 - `ingest_pdf_report_v2.py` بخش تازه را ماشینی پارس می‌کند ولی برچسب‌های فارسی گلیف نمایشی‌اند، پس خلاصهٔ ۸ سطری **بر اساس ترتیب چاپ** نگاشت شد (`metric_key_source=printed_row_order`)؛ دو ردیف چسبیدهٔ جدول صفحات با `fix_glued` ترمیم شد.
 - QC شمارشی نوشته شد (۱۱ بررسی) — ۴ مورد «مساوی» و ۵ مورد `differs_needs_review` (جمع کانال/دستگاه با جمع کل) و یک مورد برش نمایشی.
 - درس: نسخهٔ دوم را جای v1 ننویس؛ پیشوند `report_v2_` + `diff/report_v1_vs_v2.csv` + تأیید «جدول‌های v1 بدون تغییر» با مقایسهٔ متن.
+
+## ۲۰۲۶-۱۲-۳۰ | **بسته‌بندی کامل تحویل + سند ادامهٔ کار**
+
+- ساخت درخت تحویل: `01-docs`, `02-data-legacy`, `03-data-live/{gsc,facts,report-v1,report-v2,_raw_reports,screenshots}`, `04-mapping`, `05-diff`, `06-tools` + `MANIFEST.csv` (sha256، تعداد سطر، data_epoch) + `00-HANDOFF.md`.
+- آپلود در Drive: ساخت پوشهٔ `1kYkiOCKmh8ppyVLeP9qIFxNUnlsIhR5k`، آپلود zip (۶MB) + MANIFEST + تبدیل HANDOFF به Google Doc؛ `make_public` با نقش reader.
+- نسخه‌دار کردن سند در مخزن: `docs/site-analysis/HANDOFF-2026-12-30.md` (کامیت `1b8b7f2`) و افزودن لینک پوشه به README.
+- نکته: zipهای خام GSC در بسته نیستند (در پوشهٔ اصلی Drive مالک باقی‌اند و هش‌شان در `live_gsc_source_files.csv` ثبت است) — در HANDOFF صریح ذکر شد.

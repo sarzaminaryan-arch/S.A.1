@@ -8,6 +8,10 @@
 - ابزارها: `build_legacy_inventory.py`، `crawl_site.py`، `ingest_gsc_exports.py`، `build_live_batch2.py`، `ingest_pdf_report.py`، `ingest_pdf_report_v2.py`.
 - اسناد: `ROADMAP-0-100`، `PHASE-0`، `PHASE-1-collection-plan`، `PHASE-1-LIVE-BATCH2`، `PHASE-1-REPORT-2026-12-30`، `PHASE-1-REPORT-2026-12-30-v2`، `DATA-DICTIONARY`، `DATA-GAPS`، `LEGACY-QUALITY`، `README`.
 
+## تحویل
+- پوشهٔ Drive: https://drive.google.com/drive/folders/1kYkiOCKmh8ppyVLeP9qIFxNUnlsIhR5k (HANDOFF + zip ۱۵۱ فایل + MANIFEST)
+- سند ادامه در مخزن: `docs/site-analysis/HANDOFF-2026-12-30.md`
+
 ## منتظر مالک
 - G-01 خزش HTML (تنها شکاف بزرگ) · G-13 تاریخچهٔ بلندمدت GA4 · G-14/G-11 دادهٔ GSC از API.
 
