@@ -1,0 +1,392 @@
+ﮔزارش آﻣﺎری و وﺿﻌﯾت ﺳﺎﯾت
+ﺳﺎﯾت https://sarzaminaryan.ir/
+ﺗﺎرﯾﺦ ﮔزارش 2026-12-30
+GA4 دوره داده روز(۶ )29-12-2026  ﺗﺎ2026-12-24
+GA4 ﻣﻠﮏ properties/570202014 — Sarzaminaryan.ir
+ﻣﻧطﻘﮫ زﻣﺎﻧﯽ Europe/Berlin
+Search Console API اﺳﺗﺧراج ﺷدGmail  درSearch Console وﺻل ﻧﺑود؛ داده از اﯾﻣﯾلھﺎی
+ روز(GA4۶ ،ﺷﺎﺧص ﮐﻠﯾدی )ﻣﻘدار 
+ﮐﺎرﺑران )ﺟﻣﻊ ﮐﺎﻧﺎلھﺎ( 2558
+ﮐﺎرﺑران ﺟدﯾد 2749
+(ﻧﺷﺳتھﺎ )ﺟﻣﻊ ﮐﺎﻧﺎلھﺎ 2655
+ﻧﺷﺳتھﺎی ﻣﺗﻌﺎﻣل 872
+ﺑﺎزدﯾد ﺻﻔﺣﮫ 3694
+ﻧرخ ﺗﻌﺎﻣل 32.84%
+ﻣﯾﺎﻧﮕﯾن ﻣدت ﻧﺷﺳت 53.0s
+ﻧرخ ﭘرش 67.16%
+روﯾداد ﮐﻠﯾدی ﺛﺑتﺷده 0
+( )ﮐﺎﻧﺎلھﺎی ﻏﯾرﻣﺳﺗﻘﯾمDirect ﺑدونﻣﻘدار 
+ﮐﺎرﺑران 810
+ﻧﺷﺳتھﺎ 882
+ﻧﺷﺳتھﺎی ﻣﺗﻌﺎﻣل 607
+ﺑﺎزدﯾد ﺻﻔﺣﮫ 1592
+ﻧرخ ﺗﻌﺎﻣل 68.82%
+ﻣﯾﺎﻧﮕﯾن ﻣدت ﻧﺷﺳت 140.4s
+ﻧرخ ﭘرش 31.18%
+ ﺑﮫ ﺗﻧﮭﺎﯾﯽDirect ﻣﻘدار
+ﮐﺎرﺑران 1748
+ﻧﺷﺳتھﺎ 1773
+ﻧﺷﺳتھﺎی ﻣﺗﻌﺎﻣل 265
+ﺑﺎزدﯾد ﺻﻔﺣﮫ 2102
+ﻧرخ ﺗﻌﺎﻣل 14.95%
+ﻣﯾﺎﻧﮕﯾن ﻣدت ﻧﺷﺳت 9.56s
+ﻧرخ ﭘرش 85.05%
+وﺿﻌﯾت ﮐﻠﯾدی ﺳﺎﯾت
+robots.txt. ﻓﻌﺎل اﺳتGooglebot/Bingbot  ﺑرایAllow /?* ﺑرای * وDisallow /rankings ؛HTTP 200
+sitemapURL ٧۶۴  زﯾرﻧﻘﺷﮫ؛٨؛ HTTP 200
+llms.txt ؛ ﻓﻌﺎلHTTP 200
+ﺻﻔﺣﮫ اﺻﻠﯽ HTTP 200؛ robots index,follow؛ canonical ﺳﺎﻟم
+/rankings/ HTTP 200؛ robots index,follow؛ title و canonical ﺳﺎﻟم
+Search Console (Gmail)٢٠٢۶  دﺳﺎﻣﺑر۴٢ روز ﻣﻧﺗﮭﯽ ﺑﮫ ٨٢ در Google Search  ﮐﻠﯾﮏ از٢.١K
+GSC ﺧطﺎھﺎی اﯾﻧدﮐسدر ﺣﺎل اﻋﺗﺑﺎرﺳﻧﺟﯽ  :Discovered 147 ،Not found 404 48 ،Page with redirect 53 ،Duplicate canonical 85 ،Excluded by noindex 146 ،Crawled not indexed 9
+ﻧﮑﺗﮫ و اﻟﮕوی رﺑﺎت اﺳت.viewport 375x812  دﺳﮑﺗﺎپ ﺑﺎDirect / ﻋﻣدﺗﺎًrankings/  ﻗﺎﺑل اﺳﺗﺧراج ﻧﺑود. ﺗراﻓﯾﮏquery/click/impression  در اﺗﺻﺎلھﺎ ﻧﺑود؛ ﺟدولSearch Console API
+ﺗﺣﻠﯾل ﺗراﻓﯾﮏ ﺗﻣﯾز Clean_Traffic ﺗب
+ﺳﮭم ﺗراﻓﯾﮏ ﺗﻣﯾز از ﻧﺷﺳتھﺎ 35.5%
+ﺳﮭم ﺗراﻓﯾﮏ ﺗﻣﯾز از ﺑﺎزدﯾدھﺎ 48.0%
+Pages ﺗب ﮐوﺋری ﺑﺎ ﻣﺳﯾر دﻗﯾق ﺛﺑت ﺷد٣
+pagePath screenPageViewsactiveUsers sessions engagedSessionsaverageSessionDuration
+/rankings/ 1915 1674 1688 218 6.86623533
+/ 145 29 61 53 184.3084728
+/city/baharestan/ 61 46 47 31 78.5932167
+/iran-map/ 55 22 29 24 117.5973301
+/city/ 31 15 22 17 81.96242827
+/category/rankings-iran/100-rankings/28 2 4 3 57.177438
+/city/andika/ 26 18 18 13 59.08195711
+/travel-guide/wild-boar-encounter/25 19 22 16 163.5749623
+/city/naqadeh/ 22 14 14 9 127.4881359
+/city/andimeshk/ 21 15 15 12 42.44101273
+/rankings/indicators/ 21 8 12 9 40.22026808
+/rankings/unemployment/ 21 14 14 13 204.0101699
+/city/varamin/ 20 9 11 7 77.54573909
+/travel-guide/diy-compass/ 19 14 15 11 87.77411113
+/city/khomeyni-shahr/ 18 10 10 8 305.1833236
+/city/dezpart/ 17 9 9 8 62.66518389
+/city/lenjan/ 17 9 9 8 132.9327347
+/city/marand/ 17 10 10 8 104.5874836
+/city/showt/ 17 12 13 7 73.61881823
+/sports/ 17 4 9 8 27.495709
+/city/golbahar/ 14 8 10 6 74.2328229
+/city/gonabad/ 14 9 9 7 114.265748
+/city/khoda-afarin/ 14 10 10 4 35.5811175
+/city/maragheh/ 14 7 7 6 82.89294971
+/city/boyer-ahmad/ 13 8 8 5 34.26101413
+/city/miandoab/ 13 9 9 8 75.11919811
+/city/mianeh/ 13 8 9 6 54.63271878
+/city/omidiyeh/ 13 10 10 5 101.0430608
+/city/alborz-qazvin/ 12 7 8 5 25.06038588
+/city/ramhormoz/ 12 8 8 4 353.8400598
+/city/ 0 0 0 0 0
+eventName eventCount activeUsers sessions screenPageViews
+page_view 3694 2531 2607 3694
+session_start 2843 2530 2621 0
+first_visit 2749 2530 2527 0
+user_engagement 2522 1989 2044 0
+scroll 282 127 155 0
+form_start 24 12 14 0
+form_submit 24 11 13 0
+view_search_results 13 5 7 0
+click 7 6 6 0
+city sessions activeUsers engagedSessionsscreenPageViewsengagementRateaverageSessionDuration
+(not set) 755 740 189 955 0.2503311258 31.26630989
+Tehran 258 238 194 423 0.7519379845 134.4326017
+Frankfurt am Main 191 190 32 212 0.167539267 3.892642283
+163 153 40 233 0.245398773 76.57033645
+Isfahan 151 136 104 354 0.6887417219 130.8230899
+Tabriz 114 103 81 214 0.7105263158 192.1082006
+Suginami City 97 97 26 105 0.2680412371 1.886140227
+Ahvaz 88 85 54 151 0.6136363636 86.27308157
+London 85 85 15 89 0.1764705882 1.695527718
+Marseille 63 63 11 67 0.1746031746 2.346320937
+Bucharest 62 62 10 64 0.1612903226 1.730955194
+Warsaw 62 62 7 64 0.1129032258 1.608620823
+Santa Clara 59 59 12 61 0.2033898305 1.257685576
+Amsterdam 42 42 6 44 0.1428571429 1.969924524
+Paris 40 40 5 41 0.125 2.85456475
+Aspen 38 38 9 43 0.2368421053 2.371294132
+Shiraz 34 32 26 67 0.7647058824 148.5936914
+Stockholm 27 27 3 27 0.1111111111 1.143211444
+Karaj 25 25 18 40 0.72 212.1609406
+Sydney 25 25 6 25 0.24 3.50368264
+Berlin 22 22 1 22 0.04545454545 1.371806955
+Milan 21 21 4 22 0.1904761905 1.876385714
+Hinganghat 17 17 4 18 0.2352941176 1.273048
+Rasht 17 16 10 29 0.5882352941 77.36306382
+Mexico City 16 16 1 17 0.0625 2.0934695
+deviceCategory activeUsers newUsers sessions engagedSessionsscreenPageViewsengagementRateaverageSessionDurationbounceRate
+desktop 1772 1873 1793 293 2172 0.1634132738 13.72838149 0.8365867262
+mobile 757 868 838 580 1506 0.692124105 137.4242075 0.307875895
+tablet 7 8 9 7 16 0.7777777778 112.9024236 0.2222222222
+sessionDefaultChannelGroupactiveUsers newUsers sessions engagedSessionsscreenPageViewsengagementRateaverageSessionDurationbounceRate
+Direct 1748 1847 1773 265 2102 0.149464185 9.561677354 0.850535815
+Organic Search 759 873 819 578 1429 0.7057387057 128.8850506 0.2942612943
+Unassigned 27 2 28 1 83 0.03571428571 384.8275514 0.9642857143
+AI Assistant 20 24 24 20 62 0.8333333333 165.5314559 0.1666666667
+Referral 4 3 11 8 18 0.7272727273 321.3599082 0.2727272727
+country sessions activeUsers engagedSessionsscreenPageViewsengagementRateaverageSessionDuration
+Iran 904 816 638 1737 0.7057522124 149.7405946
+United States 467 466 93 518 0.199143469 3.01007234
+Germany 236 235 37 258 0.156779661 4.149674123
+United Kingdom 220 219 32 234 0.1454545455 1.827016086
+Netherlands 191 191 32 206 0.167539267 2.460122152
+France 129 129 20 136 0.1550387597 2.496617078
+Romania 115 116 14 122 0.1217391304 1.781212696
+India 110 110 21 122 0.1909090909 1.878111336
+Japan 100 100 27 108 0.27 1.88327148
+Poland 70 70 8 72 0.1142857143 2.116818114
+Italy 44 44 5 46 0.1136363636 1.723461091
+Sweden 29 29 3 29 0.1034482759 1.176487793
+Australia 25 25 6 25 0.24 3.50368264
+Mexico 16 16 1 17 0.0625 2.0934695
+Lithuania 13 13 3 15 0.2307692308 1.989367077
+Brazil 8 8 2 8 0.25 5.969331625
+Canada 7 7 0 7 0 1.261809714
+(not set) 5 5 1 6 0.2 0.406804
+Austria 5 5 2 5 0.4 1.1403856
+Türkiye 4 3 1 7 0.25 26.42298725
+Hong Kong 2 2 0 2 0 3.063336
+Singapore 2 2 1 3 0.5 5.091273
+United Arab Emirates 2 2 1 3 0.5 11.708773
+Bangladesh 1 1 1 1 1 168.34217
+China 1 1 1 2 1 1.868909
+date activeUsers newUsers sessions engagedSessionsscreenPageViewsengagementRateaverageSessionDurationbounceRate
+2026-12-24 120 138 124 49 184 0.3951612903 28.6422884 0.6048387097
+2026-12-25 489 560 499 185 709 0.370741483 49.2240519 0.629258517
+2026-12-26 485 540 498 187 667 0.375502008 43.6134539 0.624497992
+2026-12-27 519 546 530 162 683 0.3056603774 48.81902394 0.6943396226
+2026-12-28 503 525 520 151 803 0.2903846154 62.78094287 0.7096153846
+2026-12-29 432 440 456 137 648 0.3004385965 71.13701104 0.6995614035
+sessionSourceMediumsessions activeUsers engagedSessionsscreenPageViewsengagementRateaverageSessionDuration
+(direct) / (none) 1773 1748 265 2102 0.149464185 9.561677354
+google / organic 816 757 576 1424 0.7058823529 128.5191063
+(not set) 27 26 0 80 0 392.453858
+chatgpt.com / ai-assistant 24 20 20 62 0.8333333333 165.5314559
+my.mizbanfa.net / referral 8 1 5 13 0.625 373.0376144
+bing / organic 3 2 2 5 0.6666666667 228.421887
+zarebin.ir / referral 3 3 3 5 1 183.5526917
+perplexity / (not set) 1 1 1 3 1 178.917274
+date type issue pages_affected status source
+2026-12-27 23:10:49Validation startedDiscovered - currently not indexed147 در ﺣﺎل اﻋﺗﺑﺎرﺳﻧﺟﯽ Search Console email
+2026-12-27 23:10:21Validation startedNot found (404) 48 در ﺣﺎل اﻋﺗﺑﺎرﺳﻧﺟﯽ Search Console email
+2026-12-27 23:09:57Validation startedPage with redirect 53 در ﺣﺎل اﻋﺗﺑﺎرﺳﻧﺟﯽ Search Console email
+2026-12-27 23:09:39Validation startedDuplicate without user-selected canonical85 در ﺣﺎل اﻋﺗﺑﺎرﺳﻧﺟﯽ Search Console email
+2026-12-27 23:08:59Validation startedExcluded by 'noindex' tag 146 در ﺣﺎل اﻋﺗﺑﺎرﺳﻧﺟﯽ Search Console email
+2026-12-27 22:51:32Validation startedCrawled - currently not indexed 9 در ﺣﺎل اﻋﺗﺑﺎرﺳﻧﺟﯽ Search Console email
+2026-12-27 22:46:46Validation started (property URL)Crawled - currently not indexed 9 در ﺣﺎل اﻋﺗﺑﺎرﺳﻧﺟﯽ Search Console email
+2026-12-27 22:45:49Validation started (property URL)Page with redirect 52 در ﺣﺎل اﻋﺗﺑﺎرﺳﻧﺟﯽ Search Console email
+2026-12-27 22:45:10Validation started (sitemap)Crawled - currently not indexed 7 در ﺣﺎل اﻋﺗﺑﺎرﺳﻧﺟﯽ Search Console email
+2026-12-27 19:42:44Validated fixed Alternate page with proper canonical tag1 ﺗﺄﯾﯾد ﺷد Search Console email
+2026-12-20 22:31:04New indexing reasons (sitemap)Excluded by noindex; Not found (404) اطﻼعرﺳﺎﻧﯽ Search Console email
+2026-12-20 22:31:01New indexing reasons (property)Excluded by noindex; Duplicate without canonical; Page with redirect; Not found 404; Alternate page with canonicalاطﻼعرﺳﺎﻧﯽ Search Console email
+2026-12-20 21:53:33Validation failed Crawled - currently not indexed ﻧﺎﻣوﻓق Search Console email
+2026-12-20 21:52:13Validation failed (sitemap)Crawled - currently not indexed ﻧﺎﻣوﻓق Search Console email
+2026-12-17 02:14:33Validation failed Not found (404) ﻧﺎﻣوﻓق Search Console email
+metric value date note
+Clicks Google Search (28 days)1.2K 2026-12-24. در دﺳﺗرس ﻧﺑودquery/click/impression ؛ ﺟزﺋﯾﺎتSearch Console اﯾﻣﯾل
+Search Console API وﺻل ﻧﺑود ﺑودﻧد.Drive  وGA4 ،Gmail ،Sheets ،Docs در اﺗﺻﺎلھﺎی ﻓﻌﻠﯽ ﻓﻘط
+ﺑﺧش/ — ﺗﺣﻠﯾل ﺗراﻓﯾﮏrankings/
+ﮐﺎﻧﺎل / دﺳﺗﮕﺎهﻧﺷﺳت ﮐﺎرﺑرﻧﺷﺳت ﻣﺗﻌﺎﻣل ﺑﺎزدﯾدﻧرخ ﺗﻌﺎﻣل ﻣﯾﺎﻧﮕﯾن ﻧﺷﺳت
+Direct / desktop 1667 1664 199 1856 0.1193761248 2.165121514
+Organic Search / mobile 9 5 9 23 1 272.7058767
+Organic Search / desktop 6 5 6 19 1 241.0027757
+Direct / mobile 5 1 5 11 1 567.9831898
+Unassigned / desktop 2 2 0 2 0 332.858823
+Unassigned / mobile 2 2 0 4 0 287.472267
+/Direct /rankings — اﻟﮕوی رﺑﺎت
+browser operatingSystem screenResolutionsessions activeUsers screenPageViewsaverageSessionDuration
+Chrome Macintosh 375x812 680 682 756 2.121891557
+Chrome Windows 375x812 675 674 758 2.225038979
+Chrome Linux 375x812 306 306 340 1.937941778
+Firefox Android 396x880 5 1 11 567.9831898
+Chrome Windows 1024x768 1 1 1 50.789038
+Opera Linux 393x873 1 1 1 20.670772
+( ردﯾف اول٠۵/ )rankings/ ھﺎی ﭘﺎراﻣﺗریURL
+rank pagePathPlusQueryStringscreenPageViewssessions activeUsers engagedSessionsaverageSessionDuration
+1 /rankings/ 32 14 5 13 433.1243674
+2 /rankings/?county=bavanat&dir=asc&indicator=unemployment_rate&level=county&rank_page=15 3 3 2 11.14514033
+3 /rankings/?county=naqadeh&dir=desc&indicator=youth_share&level=county5 3 3 2 7.995685333
+4 /rankings/?county=naqadeh&indicator=aging_index&level=county&rank_page=84 3 3 1 1.013047333
+5 /rankings/?county=ravar&dir=asc&indicator=female_participation_rate&level=county4 3 3 1 2.684092667
+6 /rankings/?county=zirkuh&dir=desc&indicator=dependency_ratio&level=county4 3 3 1 1.277949
+7 /rankings/?county=zirkuh&indicator=elevation_m&level=county&rank_page=44 3 3 1 2.965468333
+8 /rankings/?county=baneh&indicator=sex_ratio&level=county&rank_page=23 3 3 0 2.44439
+9 /rankings/?county=bavanat&indicator=higher_education_share&level=county&rank_page=33 2 2 1 1.206695
+10 /rankings/?county=bavanat&indicator=participation_rate&level=county&rank_page=33 2 2 1 17.2972895
+11 /rankings/?county=bijar&dir=asc&indicator=dependency_ratio&level=county&rank_page=73 2 2 1 6.295152
+12 /rankings/?county=chaypareh&dir=asc&indicator=literacy_rate&level=county&rank_page=13 2 2 1 7.6432885
+13 /rankings/?county=chaypareh&dir=asc&indicator=male_unemployment_rate&level=county&rank_page=43 2 2 1 1.2810105
+14 /rankings/?county=chaypareh&indicator=female_literacy_rate&level=county&rank_page=23 3 3 0 1.502682667
+15 /rankings/?county=chenaran&dir=asc&indicator=unemployment_rate&level=county&rank_page=53 2 2 1 0.3352595
+16 /rankings/?county=chenaran&indicator=literacy_rate&level=county&rank_page=23 2 2 1 2.110109
+17 /rankings/?county=chenaran&indicator=participation_rate&level=county&rank_page=53 2 2 1 2.2556285
+18 /rankings/?county=deylam&dir=desc&indicator=unemployment_rate&level=county3 2 2 1 4.250211
+19 /rankings/?county=dezful&indicator=latitude_deg&level=county&rank_page=23 2 2 1 2.233933
+20 /rankings/?county=fahraj&dir=asc&indicator=longitude_deg&level=county3 2 2 1 4.334806
+21 /rankings/?county=famenin&dir=asc&indicator=elevation_m&level=county&rank_page=73 2 2 1 5.456586
+22 /rankings/?county=famenin&dir=asc&indicator=sis&level=county&rank_page=73 2 2 1 4.2240985
+23 /rankings/?county=famenin&dir=asc&indicator=working_age_share&level=county3 2 2 1 7.6273535
+24 /rankings/?county=famenin&dir=desc&indicator=higher_education_share&level=county3 2 2 1 0.6258815
+25 /rankings/?county=farahan&dir=asc&indicator=elevation_m&level=county&rank_page=63 2 2 1 4.0220085
+26 /rankings/?county=fars&indicator=graduate_unemployment_rate&level=province&rank_page=13 2 2 1 5.0160675
+27 /rankings/?county=fasa&indicator=dependency_ratio&level=county&rank_page=53 2 2 1 6.5727095
+28 /rankings/?county=golpayegan&dir=asc&indicator=female_unemployment_rate&level=county&rank_page=43 2 2 1 3.6267205
+29 /rankings/?county=jajarm&dir=asc&indicator=female_unemployment_rate&level=county&rank_page=23 2 2 1 5.5589765
+30 /rankings/?county=jajarm&dir=asc&indicator=participation_rate&level=county3 2 2 2 8.955583
+31 /rankings/?county=jajarm&indicator=sis&level=county&rank_page=23 2 2 1 5.441228
+32 /rankings/?county=kelardasht&dir=asc&indicator=female_unemployment_rate&level=county&rank_page=43 2 2 1 2.779086
+33 /rankings/?county=kelardasht&indicator=longitude_deg&level=county&rank_page=33 2 2 1 5.8628445
+34 /rankings/?county=khorrambid&dir=desc&indicator=distance_to_tehran_km&level=county3 2 2 1 5.9755425
+35 /rankings/?county=mahallat&dir=asc&indicator=median_age&level=county3 2 2 1 8.1449095
+36 /rankings/?county=mahneshan&indicator=sex_ratio&level=county&rank_page=53 1 1 1 4.276699
+37 /rankings/?county=naqadeh&indicator=latitude_deg&level=county&rank_page=53 3 3 0 1.500612333
+38 /rankings/?county=neka&dir=asc&indicator=male_unemployment_rate&level=county&rank_page=23 2 2 1 1.9402065
+39 /rankings/?county=neka&indicator=aging_index&level=county&rank_page=53 2 2 1 1.1929585
+40 /rankings/?county=qom-city&dir=asc&indicator=median_age&level=county&rank_page=53 1 1 1 6.495086
+41 /rankings/?county=qom-city&indicator=urban_share&level=county&rank_page=83 2 2 1 1.3849635
+42 /rankings/?county=sarbisheh&dir=asc&indicator=distance_to_tehran_km&level=county&rank_page=83 2 2 1 1.7266525
+43 /rankings/?county=sarbisheh&dir=asc&indicator=median_age&level=county3 1 1 1 6.777224
+44 /rankings/?county=sarbisheh&indicator=elevation_m&level=county&rank_page=93 2 2 1 4.9092375
+45 /rankings/?county=shahr-e-babak&dir=desc&indicator=male_unemployment_rate&level=county3 2 2 1 5.051034
+46 /rankings/?county=tafresh&dir=asc&indicator=elevation_m&level=county&rank_page=83 2 2 1 1.599318
+47 /rankings/?county=tafresh&indicator=sex_ratio&level=county&rank_page=73 3 3 0 2.039634
+48 /rankings/?county=tafresh&indicator=sex_ratio&level=county&rank_page=83 2 2 1 7.8545135
+49 /rankings/?county=zirkuh&dir=asc&indicator=youth_share&level=county3 2 2 1 4.8197825
+50 /rankings/?county=zirkuh&dir=desc&indicator=aging_index&level=county3 2 2 1 0.7401755
+item url http_status details
+robots.txt https://sarzaminaryan.ir/robots.txt200Sitemap  وAI ؛ ﮔروهھﺎیGooglebot/Bingbot  ﺑرایAllow /?* ﺑرای *؛Disallow /rankings ؛593B
+llms.txt https://sarzaminaryan.ir/llms.txt200؛ ﻓﻌﺎل؛ ﻋﻧوان و ﺗوﺿﯾﺢ ﺳﺎﯾت1834B
+wp-sitemap.xml https://sarzaminaryan.ir/wp-sitemap.xml200URL ٧۶۴  زﯾرﻧﻘﺷﮫ؛ ﻣﺟﻣوع٨؛ 813B
+ﺻﻔﺣﮫ اﺻﻠﯽ https://sarzaminaryan.ir/ 200 ﺳﺎﻟمcanonical ؛robots index,follow  رﺗﺑﮫﺑﻧدی و ﻣﻘﺎﯾﺳﮫٔ ﺷﮭرھﺎی اﯾران؛| : ﺳرزﻣﯾن آرﯾﺎنtitle
+/rankings/ https://sarzaminaryan.ir/rankings/200 ﺳﺎﻟمcanonical ؛robots index,follow  اﺑزار رﺳﻣﯽ؛٩: رﺗﺑﮫﺑﻧدی اﺳﺗﺎنھﺎ و ﺷﮭرﺳﺗﺎنھﺎی اﯾران؛ ھﺎب title
+/rankings/methodology/https://sarzaminaryan.ir/rankings/methodology/200robots index,follow : روشﺷﻧﺎﺳﯽ، ﻓرﻣولھﺎ و ﻣﻧﺎﺑﻊ رﺗﺑﮫﺑﻧدی اﯾران؛title
+/rankings/unemployment/https://sarzaminaryan.ir/rankings/unemployment/200robots index,follow  اﺳﺗﺎن اﯾران؛١٣: رﺗﺑﮫﺑﻧدی ﻧرخ ﺑﯾﮑﺎری title
+/rankings/indicators/https://sarzaminaryan.ir/rankings/indicators/200robots index,follow  ﺷﮭرﺳﺗﺎن؛٣٨۴ اﺳﺗﺎن و ١٣: ﺟدول ﺷﺎﺧصھﺎ و رﺗﺑﮫﺑﻧدی title
+/rankings/compare/https://sarzaminaryan.ir/rankings/compare/200robots index,follow  ﺷﺎﺧص رﺳﻣﯽ؛۵٢: ﻣﻘﺎﯾﺳﮫٔ دو ﯾﺎ ﺳﮫ ﺷﮭرﺳﺗﺎن اﯾران در title
+/city/baharestan/ https://sarzaminaryan.ir/city/baharestan/200robots index,follow : ﺷﮭرﺳﺗﺎن ﺑﮭﺎرﺳﺗﺎن ﮐﺟﺎﺳت؟؛title
+/iran-map/ https://sarzaminaryan.ir/iran-map/200 title: داﺷﺑورد اﯾراﻧﮕردی؛ robots index,follow
+/travel-guide/wild-boar-encounter/https://sarzaminaryan.ir/travel-guide/wild-boar-encounter/200robots index,follow : ﻣواﺟﮭﮫ ﺑﺎ ﮔراز در طﺑﯾﻌت؛title
+sitemap
+sitemap_url url_count
+wp-sitemap-posts-post-1.xml 20 posts
+wp-sitemap-posts-page-1.xml 49 pages
+wp-sitemap-posts-province-1.xml31 province
+wp-sitemap-posts-city-1.xml 483 city
+wp-sitemap-posts-attraction-1.xml94 attraction
+wp-sitemap-posts-guide-1.xml 68 guide
+wp-sitemap-taxonomies-category-1.xml2 category
+wp-sitemap-taxonomies-attraction_type-1.xml17 attraction_type
+TOTAL 764 ھﺎی ﻧﻘﺷﮫ ﺳﺎﯾتURL ﻣﺟﻣوع
+robots.txt content
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Sitemap: https://sarzaminaryan.ir/wp-sitemap.xml
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: GPTBot
+Disallow: /
+User-agent: *
+Disallow: /rankings/?*
+Disallow: /rankings/*/?*
+User-agent: Googlebot
+Allow: /rankings/
+Allow: /rankings/?*
+Allow: /rankings/*/
+Allow: /rankings/*/?*
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+User-agent: Bingbot
+Allow: /rankings/
+Allow: /rankings/?*
+Allow: /rankings/*/
+Allow: /rankings/*/?*
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+landingPage sessions activeUsers engagedSessionsscreenPageViewsengagementRateaverageSessionDuration
+/rankings 1667 1664 199 1866 0.1193761248 2.753270117
+/ 53 24 45 373 0.8490566038 562.3036028
+/city/baharestan 45 45 30 59 0.6666666667 76.31686507
+25 19 0 0 0 33.6442866
+/iran-map 25 20 21 64 0.84 153.3121959
+/travel-guide/wild-boar-encounter20 19 16 26 0.8 180.2224773
+/city/andika 17 17 12 29 0.7058823529 89.76111947
+/travel-guide/diy-compass 15 14 11 19 0.7333333333 87.77411113
+/city/naqadeh 14 14 9 22 0.6428571429 127.4881359
+/city/andimeshk 13 13 10 21 0.7692307692 49.08870269
+/city/showt 13 12 7 17 0.5384615385 73.61881823
+(not set) 12 11 0 0 0 0
+/city 12 10 7 17 0.5833333333 84.23758458
+/city/varamin 11 9 7 20 0.6363636364 77.54573909
+/city/khoda-afarin 10 10 4 14 0.4 35.5811175
+/city/khomeyni-shahr 10 10 8 18 0.8 305.1833236
+/city/marand 10 10 8 17 0.8 104.5874836
+/city/omidiyeh 10 10 5 13 0.5 101.0430608
+/rankings/unemployment 10 10 9 20 0.9 136.8620604
+/city/dezpart 9 9 8 17 0.8888888889 62.66518389
+/city/gonabad 9 9 7 14 0.7777777778 114.265748
+/city/lenjan 9 9 8 17 0.8888888889 132.9327347
+/city/aghajari 8 8 6 10 0.75 81.80334525
+/city/alborz-qazvin 8 7 5 12 0.625 25.06038588
+/city/boyer-ahmad 8 8 5 13 0.625 34.26101413
+ دﺳﮑﺗﺎپ ﻣﺷﮑوکDirect ﺗﺣﻠﯾل ﺗراﻓﯾﮏ ﺗﻣﯾز — ﺑدون
+ﺗﻌرﯾفdesktop  روی دﺳﺗﮕﺎهDirect ھﻣﮫ ﻧﺷﺳتھﺎ ﺑﮫﺟز ﮐﺎﻧﺎل
+دوره29-12-2026  ﺗﺎ2026-12-24
+ﺷﺎﺧصﮐل ﺳﺎﯾت  دﺳﮑﺗﺎپ ﻣﺷﮑوکDirect ﺗراﻓﯾﮏ ﺗﻣﯾزﺳﮭم ﺗراﻓﯾﮏ ﺗﻣﯾز 
+ﮐﺎرﺑران 2533 1695 839 33.1%
+ﮐﺎرﺑران ﺟدﯾد 2749 1783 966 35.1%
+ﻧﺷﺳت 2626 1699 933 35.5%
+ﻧﺷﺳت ﻣﺗﻌﺎﻣل 873 220 654 74.9%
+ﺑﺎزدﯾد ﺻﻔﺣﮫ 3694 1919 1775 48.0%
+ﻧرخ ﺗﻌﺎﻣل 0.3324 0.1295 0.701 —
+ﻣﯾﺎﻧﮕﯾن ﻧﺷﺳت 53.61 2.47 146.41 —
+ﻧرخ ﭘرش 0.6676 0.8705 0.299 —
+ﺳﮭم روزاﻧﮫ ﺗراﻓﯾﮏ ﺗﻣﯾز
+date ﻧﺷﺳت ﮐل دﺳﮑﺗﺎپDirect ﻧﺷﺳتﻧﺷﺳت ﺗﻣﯾز ﺳﮭم ﻧﺷﺳت ﺗﻣﯾزﺑﺎزدﯾد ﮐل ﺑﺎزدﯾد ﺗﻣﯾزﺳﮭم ﺑﺎزدﯾد ﺗﻣﯾز ﻧرخ ﺗﻌﺎﻣل ﺗﻣﯾزﻣﯾﺎﻧﮕﯾن ﻧﺷﺳت ﺗﻣﯾز 
+2026-12-24 124 81 44 35.5% 184 73 39.7% 0.6136 70.72
+2026-12-25 499 347 151 30.3% 709 285 40.2% 0.7219 156.77
+2026-12-26 498 299 201 40.4% 667 326 48.9% 0.7264 104.08
+2026-12-27 530 350 181 34.2% 683 302 44.2% 0.7072 137.87
+2026-12-28 520 370 150 28.9% 803 394 49.1% 0.74 210.81
+2026-12-29 456 249 206 45.2% 648 395 61.0% 0.6408 156.91
+ﯾﺎدداﺷت اﺳت.GA4  ﻧﺷﺳت ﺑﯾن ﺟﻣﻊ ﺑﺧشھﺎ و ﮔزارش روزاﻧﮫ ﺑﮫدﻟﯾل ﺗﻔﮑﯾﮏ٣ ﺗﺎ ١اﺧﺗﻼف 
+ﮐﺎﻧﺎلھﺎی ﺗراﻓﯾﮏ ﺗﻣﯾز
+channel activeUsers newUsers sessions engagedSessionsscreenPageViewsengagementRateaverageSessionDurationbounceRate
+Organic Search 759 873 819 578 1429 0.7057387057 128.8850506 0.2942612943
+Direct (mobile/tablet) 54 64 75 46 183 0.6133333333 170.1831991 0.3866666667
+Unassigned 27 2 28 1 83 0.03571428571 384.8275514 0.9642857143
+AI Assistant 20 24 24 20 62 0.8333333333 165.5314559 0.1666666667
+Referral 4 3 11 8 18 0.7272727273 321.3599082 0.2727272727
+دﺳﺗﮕﺎهھﺎی ﺗراﻓﯾﮏ ﺗﻣﯾز
+deviceCategory activeUsers newUsers sessions engagedSessionsscreenPageViewsengagementRateaverageSessionDurationbounceRate
+mobile 757 868 838 580 1506 0.692124105 137.4242075 0.307875895
+desktop 78 90 94 73 253 0.7765957447 217.2965318 0.2234042553
+tablet 7 8 9 7 16 0.7777777778 112.9024236 0.2222222222
+ﺻﻔﺣﺎت ﭘرﺑﺎزدﯾد ﺗراﻓﯾﮏ ﺗﻣﯾز
+pagePath screenPageViewsactiveUsers sessions engagedSessionsaverageSessionDuration
+/ 111 14 45 37 242.9520016
+/city/baharestan/ 61 46 47 31 78.5932167
+/rankings/ 59 11 21 19 380.0451273
+/iran-map/ 55 22 29 24 117.5973301
+/city/ 31 15 22 17 81.96242827
+/category/rankings-iran/100-rankings/28 2 4 3 57.177438
+/city/andika/ 26 18 18 13 59.08195711
+/travel-guide/wild-boar-encounter/25 19 22 16 163.5749623
+/city/naqadeh/ 22 14 14 9 127.4881359
+/city/andimeshk/ 21 15 15 12 42.44101273
+/city/varamin/ 20 9 11 7 77.54573909
+/rankings/indicators/ 20 7 11 9 43.87665609
+/rankings/unemployment/ 20 13 13 12 219.3141592
+/travel-guide/diy-compass/ 19 14 15 11 87.77411113
+/city/khomeyni-shahr/ 18 10 10 8 305.1833236
+/city/dezpart/ 17 9 9 8 62.66518389
+/city/lenjan/ 17 9 9 8 132.9327347
+/city/marand/ 17 10 10 8 104.5874836
+/city/showt/ 17 12 13 7 73.61881823
+/sports/ 17 4 9 8 27.495709
+ ﮐوﺋری٣ — ﻣﺳﯾر دﻗﯾق Pages ﺗب
+ﮐوﺋریﻣﺳﯾر دﻗﯾق (Title) ﻋﻧوان ﺻﻔﺣﮫ H1 HTTP وﺿﻌﯾتوﺿﻌﯾت ﺛﺑت ﻣﻧﺑﻊ ﻣﺳﯾرﯾﺎدداﺷت 
+اﻧدﯾﻣﺷﮏ ﮐﺟﺎﺳت/ city/andimeshk/ ﺳرزﻣﯾن آرﯾﺎن|  ﺷﺎﺧص۵٢ ﮐﺷور در ﺟﻣﻌﯾت و ﻣﻘﺎﯾﺳﮫ ۴٠١اﻧدﯾﻣﺷﮏ ﮐﺟﺎﺳت؟ رﺗﺑﮫ ﺷﮭرﺳﺗﺎن اﻧدﯾﻣﺷﮏ 200 ﺛﺑت ﺷد٠٣-٢١-۶٢٠٢ﺑررﺳﯽ زﻧده  دﺳﺎﻣﺑر(٠٢ )ﮔزارش ١٨٫٩، ﻣوﻗﻌﯾت CTR ٠٫۴٢٪  ﮐﻠﯾﮏ،۵ ﻧﻣﺎﯾش، GSC: ١٠٩١،در 
+ﻣﻼرد ﮐﺟﺎﺳت/ city/malard/ ﺳرزﻣﯾن آرﯾﺎن|  ﺷﺎﺧص۵٢ ﮐﺷور در ﺟﻣﻌﯾت و ﻣﻘﺎﯾﺳﮫ ٢٣ﻣﻼرد ﮐﺟﺎﺳت؟ رﺗﺑﮫ ﺷﮭرﺳﺗﺎن ﻣﻼرد 200 ﺛﺑت ﺷد٠٣-٢١-۶٢٠٢ﺑررﺳﯽ زﻧده  و درﺳت اﺳت٠٠٢ﻣﺳﯾر زﻧده 
+ﮔراز/ travel-guide/wild-boar-encounter/ رﻓﺗﺎر اﯾﻣن ھﻧﮕﺎم دﯾدن ﮔراز وﺣﺷﯽ| ﻣواﺟﮭﮫ ﺑﺎ ﮔراز در طﺑﯾﻌتﻣواﺟﮭﮫ ﺑﺎ ﮔراز وﺣﺷﯽ؛ ﭼﮫ ﮐﻧﯾم ﮐﮫ دﯾدار، ﺑﯽﺣﺎدﺛﮫ ﺑﻣﺎﻧد؟ 200 ﺛﺑت ﺷد٠٣-٢١-۶٢٠٢ﺑررﺳﯽ زﻧده  ﺑﮫ اﯾن ﻣﺳﯾر ﻣﯽرود301 / ﺑﺎwild-boar-encounter/ ﻣﺳﯾر ﻗدﯾﻣﯽ
+ﯾﺎدداﺷت ﺑرای ﻣﻼرد و ﮔراز در ﻣﻧﺎﺑﻊ ﻓﻌﻠﯽ ﻣوﺟود ﻧﺑود.GSC  ﺗﺄﯾﯾد ﺷدﻧد. داده ﻋﻣﻠﮑرد٠٣-٢١-۶٢٠٢ﻣﺳﯾرھﺎ ﺑﺎ ﺑررﺳﯽ زﻧده در 
