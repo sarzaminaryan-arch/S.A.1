@@ -1,0 +1,13 @@
+{
+ "generated_at": "2026-12-30T02:35:20Z",
+ "base": "https://sarzaminaryan.ir",
+ "max_pages": 25,
+ "delay": 1.5,
+ "pages_fetched": 25,
+ "sitemap_urls": 764,
+ "errors": [],
+ "error_count": 0,
+ "robots_status": 200,
+ "data_epoch": "live",
+ "source_system": "live crawl (crawl_site.py)"
+}
