@@ -65,6 +65,6 @@ flowchart LR
 
 ## ارجاع عمیق (اینجا کپی نمی‌شود)
 
-- کار باز و ۷ روز اخیر: `.memory/wiki/hot.md` | نقشهٔ راه: `.memory/wiki/roadmap.md` | تله‌ها: `.memory/wiki/pitfalls.md`
+- کار باز و ۷ روز اخیر: `.memory/wiki/hot.md` | نقشهٔ راه: `.memory/wiki/roadmap.md` | تله‌ها: `.memory/wiki/pitfalls.md` | دفتر عملیات ایجنت: `.memory/wiki/agent-playbook.md` | رودمپ رشد سه‌فازی: `.memory/wiki/growth-roadmap.md`
 - قوانین اجرایی نشست: `AGENTS.md` (بالا) | نقشهٔ خواندن: `.memory/wiki/index.md` | بررسی سلامت حافظه: `bash scripts/check_memory.sh`
 - موضوع بچ‌ها و داده: `content-catalog/ranking-articles/topics-100.json`، `tools/ranking-articles/`، `irangeo/data/out/`

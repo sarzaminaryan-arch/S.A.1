@@ -4,7 +4,7 @@
 
 1. **`SESSION-STATE.md` را بخوان** (اتاق فرمان؛ هدر ماشین‌خوان در ابتدای فایل: وضعیت، آخرین کامیت، برنچ، کار بعدی).
 2. **هدر را با واقعیت چک کن:** `git log -1 --format="%H %h %ad %s" --date=iso`، `git branch --show-current`، `git status` و زمان فعلی UTC (`date -u`). اگر هدر کهنه بود: `git log LAST_COMMIT..HEAD --oneline` و `git status` را بخوان و `LAST_COMMIT`/`LAST_UPDATED` هدر + `.memory/wiki/hot.md` + `.memory/wiki/roadmap.md` را **همان نشست** اصلاح کن.
-3. **سپس `.memory/wiki/hot.md` و `.memory/wiki/roadmap.md` را بخوان.** برای هر خطا/تله اول `.memory/wiki/pitfalls.md` را چک کن؛ راه‌حل ثبت‌شده (P1..P11) را اجرا کن و مسیر شکست‌خوردهٔ مستند را تکرار نکن.
+3. **سپس `.memory/wiki/hot.md` و `.memory/wiki/roadmap.md` را بخوان.** برای هر خطا/تله اول `.memory/wiki/pitfalls.md` را چک کن؛ راه‌حل ثبت‌شده (P1..P11) را اجرا کن و مسیر شکست‌خوردهٔ مستند را تکرار نکن. برای هر عملیات نوع‌دار (انتشار، بچ تازه، رفع اشکال قالب، تغییر ساختار، آنالیز) اول دستورکار همان عملیات در `.memory/wiki/agent-playbook.md` §۴ را بخوان؛ در نشست اول کار، §۲ همان فایل (DNA سایت) را هم بدان.
 4. **قوانین سخت زیر را بدون استثنا اجرا کن:**
    - ۱۰ تلهٔ ممنوعه در `SESSION-STATE.md` (جزئیات در `pitfalls.md`)؛
    - انتظار CI بیش از سه دقیقه و `gh run watch` ممنوع — قاعدهٔ سه‌دقیقه در پایین همین فایل؛
