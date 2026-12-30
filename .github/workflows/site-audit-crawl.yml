@@ -51,10 +51,13 @@ jobs:
           fi
       - name: Crawl (robots-aware, collect only)
         run: |
+          EXTRA=""
+          if [ "${{ inputs.no_follow }}" = "true" ]; then EXTRA="--no-follow"; fi
           python3 tools/site-audit/crawl_site.py \
             --base "${{ inputs.base }}" \
             --max-pages "${{ inputs.max_pages }}" \
             --delay "${{ inputs.delay }}" \
+            $EXTRA \
             --out crawl-out
       - name: Summarize outputs
         if: always()
@@ -66,7 +69,9 @@ jobs:
             cat crawl-out/crawl_meta.json || true
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Commit crawl outputs back to dispatch branch
-        if: success() && github.ref != 'refs/heads/main'
+        # always(): a timed-out crawl still commits its flushed partial
+        # outputs (crawl_meta.json records complete=false) instead of losing them.
+        if: always() && github.ref != 'refs/heads/main'
         run: |
           set -euo pipefail
           for f in live_inventory.csv live_sitemaps.csv site_tree.json live_robots.txt crawl_meta.json; do

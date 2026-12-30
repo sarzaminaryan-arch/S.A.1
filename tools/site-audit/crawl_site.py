@@ -257,6 +257,29 @@ def crawl(args) -> int:
             w.writerow([url, sm, "live", "sitemap.xml", collected_at, data_date])
     log(f"sitemap urls: {len(sm_rows)}")
 
+    def write_outputs(complete: bool, queue_len: int = 0) -> None:
+        fieldnames: list[str] = []
+        for r in rows:
+            for k in r:
+                if k not in fieldnames:
+                    fieldnames.append(k)
+        with (out_dir / "live_inventory.csv").open("w", encoding="utf-8-sig", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=fieldnames, restval="")
+            w.writeheader()
+            w.writerows(rows)
+        tree = {"generated_at": collected_at, "base": base, "data_epoch": "live",
+                "source_system": "live crawl (crawl_site.py)", "roots": [start], "nodes": nodes}
+        (out_dir / "site_tree.json").write_text(json.dumps(tree, ensure_ascii=False, indent=1), encoding="utf-8")
+        meta = {
+            "generated_at": collected_at, "base": base, "max_pages": args.max_pages, "delay": args.delay,
+            "no_follow": bool(getattr(args, "no_follow", False)),
+            "complete": complete, "queue_remaining": queue_len,
+            "pages_fetched": len(rows), "sitemap_urls": len(sm_rows), "errors": errors[:200],
+            "error_count": len(errors), "robots_status": status,
+            "data_epoch": "live", "source_system": "live crawl (crawl_site.py)",
+        }
+        (out_dir / "crawl_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+
     # crawl queue ----------------------------------------------------------
     start = f"{base}/"
     queue: deque[tuple[str, int, str | None, str]] = deque([(start, 0, None, "seed")])
@@ -317,7 +340,8 @@ def crawl(args) -> int:
                     internal += 1
                     if target.startswith(base) and target not in seen and target not in children:
                         children.append(target)
-                        queue.append((target, depth + 1, url, "internal_link"))
+                        if not args.no_follow:
+                            queue.append((target, depth + 1, url, "internal_link"))
                 else:
                     external += 1
             schema_types: list[str] = []
@@ -366,30 +390,12 @@ def crawl(args) -> int:
         rows.append(row)
         if len(rows) % 25 == 0:
             log(f"fetched {len(rows)} pages (queue {len(queue)})")
+        if args.flush_every and len(rows) % args.flush_every == 0:
+            write_outputs(False, len(queue))
+            log(f"flushed partial outputs at {len(rows)} rows (queue {len(queue)})")
         time.sleep(args.delay)
 
-    # write inventory ------------------------------------------------------
-    fieldnames: list[str] = []
-    for r in rows:
-        for k in r:
-            if k not in fieldnames:
-                fieldnames.append(k)
-    with (out_dir / "live_inventory.csv").open("w", encoding="utf-8-sig", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=fieldnames, restval="")
-        w.writeheader()
-        w.writerows(rows)
-
-    tree = {"generated_at": collected_at, "base": base, "data_epoch": "live",
-            "source_system": "live crawl (crawl_site.py)", "roots": [start], "nodes": nodes}
-    (out_dir / "site_tree.json").write_text(json.dumps(tree, ensure_ascii=False, indent=1), encoding="utf-8")
-
-    meta = {
-        "generated_at": collected_at, "base": base, "max_pages": args.max_pages, "delay": args.delay,
-        "pages_fetched": len(rows), "sitemap_urls": len(sm_rows), "errors": errors[:200],
-        "error_count": len(errors), "robots_status": status,
-        "data_epoch": "live", "source_system": "live crawl (crawl_site.py)",
-    }
-    (out_dir / "crawl_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    write_outputs(True, len(queue))
     log(f"done: {len(rows)} rows, {len(errors)} errors -> {out_dir}")
     return 0
 
@@ -401,6 +407,10 @@ def main() -> int:
     ap.add_argument("--max-pages", type=int, default=300)
     ap.add_argument("--delay", type=float, default=1.5)
     ap.add_argument("--timeout", type=int, default=30)
+    ap.add_argument("--no-follow", action="store_true",
+                    help="fetch only seed + sitemap URLs; record internal links but do not enqueue them")
+    ap.add_argument("--flush-every", type=int, default=100,
+                    help="flush partial outputs every N rows (0 = only at end)")
     return crawl(ap.parse_args())
 
 
