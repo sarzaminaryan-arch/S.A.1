@@ -1,3 +1,8 @@
+## ۲۰۲۶-۱۲-۳۰ | **✅ فاز ۱ سئو: کاوش ۱۶۳ URL تمام شد — فرضیهٔ دوگانگی ریشه‌ای رد شد (همه 301 فعال‌اند)**
+- نتیجهٔ کاوش زنده (۲ دور Actions، دور۲ نهایی): ۱۶۲×‏200 + ‎`/food/`‎ ‏410؛ صفر 404/خطا/زنجیرهٔ چندپرشه. جدول تصمیم پیش‌نویس: `data/site-audit/phase1/PHASE-1-DECISION-TABLE.csv` (۱۶۳ ردیف؛ ۸۵ ردیف «بدون تغییر — ریدایرکت فعال»، شامل هر ۶۵ جفت ریشه‌ای→‎`/travel-guide/‎` و `/city/isfahan/`→`isfahan-city` با ۳۴۷ کلیک GSC مجموع).
+- نکات تازهٔ تأییدشده: ۶۲ URL خارج از sitemap با `noindex,follow` (صفحه‌بندی آرشیوها — توضیح بخشی از شمار noindex در GSC)؛ فقط ۶ URL زندهٔ index خارج از sitemap که صفحات ۲–۴ ‎`/category/camping-survival/‎` در آن‌اند؛ نمونه‌های 404 اکتبر (`vank-cathedral`، `shah-cheragh`) اکنون 200 مستقیم؛ ۷ شهر Crawled-not-indexed فنی سالم.
+- باقی‌ماندهٔ فاز ۱: دادهٔ مالک (re-export GSC کامل ۴۸/۵۲/۸۵، سلامت سایت/PSI، Query×Page برای ۳ کوئری) ← تأیید ردیفی جدول تصمیم ← تأیید دروازه. فاز ۲ ⛔.
+
 ## ۲۰۲۶-۱۲-۳۰ | **▶ فاز ۱ سئو شروع شد (فقط خواندنی) — کاوش خودکار ۱۶۳ URL در GitHub Actions**
 - دستور مالک: «فاز یک رو شروع کن». سند اجرا: `docs/site-analysis/PHASE-1-EXECUTION-2026-12-30.md`.
 - ساخته شد: `data/site-audit/phase1/phase1_url_testlist.csv` (۱۶۳ URL = GSC Top1000/ایندکس‌شده‌های خارج خزش + ۲ نمونهٔ 404 + ۷ شهر Crawled-not-indexed؛ ۶۵ همتای زندهٔ مشخص)؛ ابزار `tools/site-audit/phase1_probe.py` (GET فقط‌خواندنی، ثبت زنجیرهٔ ریدایرکت+وضعیت نهایی+title/robots/canonical) و گردش‌کار `.github/workflows/phase1-url-probe.yml` (خروجی به شاخه کامیت می‌شود)؛ سندباکس به دامنه TLS نمی‌رسد (PIT-11، دوباره تأیید شد).
