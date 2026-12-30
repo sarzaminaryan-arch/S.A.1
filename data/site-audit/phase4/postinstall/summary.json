@@ -1,0 +1,33 @@
+{
+  "release": "2.55.45",
+  "read_only_run_id": 52851926718,
+  "urls": 33,
+  "http_status_counts": {
+    "200": 31,
+    "404": 2
+  },
+  "request_errors": 0,
+  "faq_href_pairs_passed": 5,
+  "source_pages": 4,
+  "direct_targets": 5,
+  "source_title_meta_h1_canonical_robots_unchanged": true,
+  "pagination_policy_preserved": true,
+  "deployed_package_reported_by_owner": true,
+  "host_private_files_byte_comparison": false,
+  "stored_db_meta_body_changed": false,
+  "scope_limitation": "DOM main region includes FAQ and related blocks; preserved anchors identify the five reviewed links. No full FAQ body or private host filesystem snapshot collected. No indexing/ranking claim.",
+  "input_sha256": {
+    "data/site-audit/live/live_inventory.p4installed.csv": "ea5734b6bb2951d833071df8a28f326bca18585139a287f5a6aef05b9e13e756",
+    "data/site-audit/live/crawl_meta.p4installed.json": "12a357089d4387c8905909cc21f40cfc9f14c46bea236529eae7a49f17670d4c",
+    "data/site-audit/live/live_inventory.p4ctx000.csv": "43496bc16671b5264dac9d63acd784ee3318089079688fd20b74893217197b8c",
+    "data/site-audit/live/live_inventory.p4ctx128.csv": "aa6069ae1ebc1adbc0874c25bd08c31f3fcaec35618307b1db95c39cd252c29f",
+    "data/site-audit/live/live_inventory.p4ctx256.csv": "db0c1127d07e0109449d6cccbed3e8f6e81c4625d622c35690edb440dc754117",
+    "data/site-audit/live/live_inventory.p4ctx384.csv": "b784cfc79683c43ac805809d60d5955f617d20a27875c79e0066f203016e562b",
+    "data/site-audit/live/live_inventory.p4ctx512.csv": "231fd08ce45892fff2c35d4d451ccb2945bd8ae629faa9ca0bf7bdc6c9a2dfbb",
+    "data/site-audit/live/live_inventory.p4ctx640.csv": "8a300b31e97906bc97e2021a4a636d393c4be2600631bb3640b925dc9a4bfa2a"
+  },
+  "collection_stamp": "2026-12-30T22:20:58Z",
+  "collection_stamp_semantics": "Run-wide initialization stamp, not individual fetch start/end.",
+  "workflow_started_at": "2026-12-30T22:20:43Z",
+  "workflow_completed_at": "2026-12-30T22:21:54Z"
+}

@@ -64,6 +64,8 @@ from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 
+from context_links import ContextLinkParser
+
 DEFAULT_BASE = "https://sarzaminaryan.ir"
 USER_AGENT = "SarzaminAryan-SiteAudit/1.0 (+contact: owner of sarzaminaryan.ir; phase-1 inventory only)"
 
@@ -125,13 +127,16 @@ class MetaParser(HTMLParser):
         self._capture: str | None = None
         self._buf: list[str] = []
         self._in_script_jsonld = False
+        self._svg_depth = 0
 
     # -- tags ---------------------------------------------------------------
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "svg":
+            self._svg_depth += 1
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
             self._start_capture(int(tag[1]))
-        elif tag == "title":
+        elif tag == "title" and not self._svg_depth:
             self._start_capture("title")
         elif tag == "meta":
             name = (a.get("name") or a.get("property") or "").lower()
@@ -163,11 +168,13 @@ class MetaParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
             self._end_capture(int(tag[1]))
-        elif tag == "title":
+        elif tag == "title" and self._capture == "title" and not self._svg_depth:
             self._end_capture("title")
         elif tag == "script" and self._in_script_jsonld:
             self.jsonld.append("".join(self._buf))
             self._in_script_jsonld = False
+        if tag == "svg":
+            self._svg_depth = max(0, self._svg_depth - 1)
         if tag in self._stack:
             while self._stack and self._stack.pop() != tag:
                 pass
@@ -307,17 +314,33 @@ def make_row(url, depth, parent, discovered, *, base, timeout, no_follow,
         text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", body, flags=re.S | re.I)
         text = re.sub(r"<[^>]+>", " ", text)
         words = [w for w in re.split(r"\s+", text) if len(w) > 1]
-        internal = external = 0
+        internal = external = fragment_links = 0
         for href in p.links:
-            target = norm(base, href)
+            target = norm(final or url, href)
             if not target:
                 continue
             if urllib.parse.urlsplit(target).netloc == urllib.parse.urlsplit(base).netloc:
                 internal += 1
+                if "#" in href:
+                    fragment_links += 1
                 if target.startswith(base) and target not in children:
                     children.append(target)
             else:
                 external += 1
+        context = ContextLinkParser()
+        context.feed(body)
+        context.close()
+        contextual = []
+        seen_context = set()
+        for link in context.links:
+            target = norm(final or url, link["href"])
+            if not target or urllib.parse.urlsplit(target).netloc != urllib.parse.urlsplit(base).netloc:
+                continue
+            key = (target, link["scope"], link["anchor"], link["rel"], link["hidden"])
+            if key in seen_context:
+                continue
+            seen_context.add(key)
+            contextual.append({"target": target, **{k: v for k, v in link.items() if k != "href"}})
         schema_types: list[str] = []
         for blob in p.jsonld:
             try:
@@ -348,18 +371,44 @@ def make_row(url, depth, parent, discovered, *, base, timeout, no_follow,
             "h6_count": len(p.headings[6]),
             "h1_texts": " | ".join(p.headings[1]),
             "canonical": p.canonical,
-            "canonical_self": "yes" if p.canonical and norm(base, p.canonical) == url else "no",
+            "canonical_self": "yes" if p.canonical and norm(final or url, p.canonical) == (final or url) else "no",
             "robots_meta": p.robots_meta,
             "schema_types": "|".join(sorted(set(schema_types))),
             "word_count": len(words),
             "internal_links": internal,
             "external_links": external,
+            "link_targets": " | ".join(children),
+            "fragment_links": fragment_links,
+            "context_links": json.dumps(contextual, ensure_ascii=False, separators=(",", ":")),
+            "context_schema": "dom-regions/1",
+            "prose_regions": context.prose_regions,
+            "main_regions": context.main_regions,
             "images_total": p.images,
             "images_without_alt": p.images_without_alt,
         })
     elif status == 0:
         error_line = f"{url} :: {body[:200]}"
     return row, children, error_line
+
+
+
+def selected_urls(path: str, base: str) -> list[str]:
+    """Strict, same-origin public URL testlist for bounded read-only rechecks."""
+    with Path(path).open(encoding="utf-8-sig", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    result = []
+    for row in rows:
+        url = (row.get("url") or "").strip()
+        parts = urllib.parse.urlsplit(url)
+        if (parts.scheme, parts.netloc) != (urllib.parse.urlsplit(base).scheme, urllib.parse.urlsplit(base).netloc):
+            raise ValueError("Testlist URL must use the fixed site origin")
+        if parts.fragment or parts.username or parts.password or parts.query or re.search(r"/(?:wp-admin|wp-login\.php)(?:/|$)", urllib.parse.unquote(parts.path), re.I):
+            raise ValueError("Testlist must contain public URLs without query/fragment/credentials")
+        if url not in result:
+            result.append(url)
+    if not result:
+        raise ValueError("Empty testlist")
+    return result
 
 
 def crawl(args) -> int:
@@ -414,6 +463,12 @@ def crawl(args) -> int:
             seen_u.add(u)
             universe.append(u)
 
+    selection_file = getattr(args, "urls_file", "")
+    if selection_file:
+        if not args.no_follow or not part:
+            raise ValueError("--urls-file requires --no-follow and --part-name (preserves full inventory)")
+        universe = selected_urls(selection_file, base)
+
     rows: list[dict] = []
     errors: list[str] = []
     nodes: dict[str, dict] = {}
@@ -437,6 +492,7 @@ def crawl(args) -> int:
             "no_follow": bool(getattr(args, "no_follow", False)),
             "workers": workers, "min_interval": effective_interval,
             "offset": offset, "limit": limit_n, "part_name": part,
+            "selection_source": selection_file or "seed+sitemaps",
             "universe_size": len(universe),
             "complete": complete, "queue_remaining": queue_len,
             "pages_fetched": len(rows), "sitemap_urls": len(sm_rows), "errors": errors[:200],
@@ -466,7 +522,7 @@ def crawl(args) -> int:
         seg = universe[offset: offset + limit_n if limit_n > 0 else None]
         if args.max_pages and args.max_pages > 0:
             seg = seg[: args.max_pages]
-        tasks = [(u, 0 if u == start else 1, None, "seed" if u == start else "sitemap") for u in seg]
+        tasks = [(u, 0 if u == start else 1, None, "testlist" if selection_file else ("seed" if u == start else "sitemap")) for u in seg]
         log(f"segment: universe={len(universe)} offset={offset} limit={limit_n} tasks={len(tasks)} workers={workers} min_interval={effective_interval}")
         allowed = []
         for url, depth, parent, discovered in tasks:
@@ -569,6 +625,7 @@ def main() -> int:
                     help="segment start index into the seed+sitemap universe (requires --no-follow)")
     ap.add_argument("--limit", type=int, default=0,
                     help="segment size in pages (0 = all remaining from --offset; requires --no-follow)")
+    ap.add_argument("--urls-file", default="", help="same-origin public URL CSV; requires --no-follow and --part-name")
     ap.add_argument("--part-name", default="",
                     help="segment output suffix: writes live_inventory.<part>.csv + crawl_meta.<part>.json only")
     return crawl(ap.parse_args())

@@ -115,6 +115,26 @@ def test_default_budget_is_three_minutes():
     assert W.DEFAULT_INTERVAL <= 10
 
 
+
+def test_missing_step_timestamp_is_unknown_not_zero():
+    run = _run("in_progress", steps=[{"name": "Render contract", "status": "in_progress"}])
+    _, message = W.summarize(run)
+    assert "elapsed unknown" in message and "0s" not in message
+    out = io.StringIO()
+    W.print_running_steps(run, file=out)
+    assert "elapsed unknown" in out.getvalue() and "0s" not in out.getvalue()
+
+
+def test_both_rest_and_graphql_timestamp_spellings_work():
+    real = W._now
+    W._now = lambda: T0 + dt.timedelta(seconds=12)
+    try:
+        for key in ("started_at", "startedAt"):
+            assert W.elapsed_label({key: T0.isoformat()}) == "12s"
+    finally:
+        W._now = real
+
+
 if __name__ == "__main__":
     failures = 0
     for name, fn in sorted(globals().items()):

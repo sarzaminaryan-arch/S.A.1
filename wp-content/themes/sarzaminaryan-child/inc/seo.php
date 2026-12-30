@@ -1132,6 +1132,16 @@ function sa_seo_description() {
 		if ( is_tax( 'province_tax' ) ) {
 			return sprintf( 'همه‌چیز درباره‌ی سفر به استان %s: شهرها، دیدنی‌ها، تصاویر و راهنمای به‌روز.', $term->name );
 		}
+		// v2.55.41 (Phase-1 SEO-06): attraction_type and category archives shipped
+		// with no meta description at all (live crawl 2026-12-30: all 17
+		// attraction_type archives + the camping category). A named fallback
+		// beats an empty tag; a real term description above still wins.
+		if ( $term && is_tax( 'attraction_type' ) ) {
+			return sa_truncate_to_155( sprintf( 'فهرست دیدنی‌های ایران با نوع «%s» در سرزمین آریان، همراه با راهنمای بازدید و اطلاعات هر جاذبه.', $term->name ) );
+		}
+		if ( $term && is_category() ) {
+			return sa_truncate_to_155( sprintf( 'راهنماها و مطالب دستهٔ «%s» در سرزمین آریان؛ نکات سفر، تجهیزات و تجربه‌های میدانی.', $term->name ) );
+		}
 	}
 	if ( is_post_type_archive() ) {
 		$obj   = get_queried_object();
@@ -1462,6 +1472,19 @@ function sa_seo_robots( $robots ) {
 	if ( function_exists( 'is_tax' ) && is_tax( 'attraction_type', 'natural' ) ) {
 		$noindex = true;
 	}
+	// v2.55.41 (Phase-1 SEO-13): paged category archives (e.g. camping-survival
+	// page/2..7) stayed index,follow while every other paginated archive is
+	// noindex,follow — align them. The /page/N/ canonical stays self-referencing.
+	if ( function_exists( 'is_paged' ) && is_paged() && function_exists( 'is_category' ) && is_category() ) {
+		$noindex = true;
+	}
+	// v2.55.42 (Phase-2 index cleanup): paged front-page views (/page/4/) serve
+	// the homepage again (canonical already points home) yet stayed
+	// index,follow and entered GSC as separate impressions (2 clicks / 11
+	// impressions in 3m). Same alignment as paged categories: noindex,follow.
+	if ( function_exists( 'is_paged' ) && is_paged() && function_exists( 'is_front_page' ) && is_front_page() ) {
+		$noindex = true;
+	}
 	// v2.22.50: آرشیوِ خالیِ موجودیت‌ها (سوغات/غذای محلی/مسیر سفر تا وقتی نوشته‌ای
 	// منتشر نشده) ایندکس نمی‌شود؛ با اولین انتشار، خودش برمی‌گردد. این همان
 	// تصمیم «بخش سوغات می‌ماند ولی پر می‌شود» است، بدون صفحهٔ خالیِ قابل ایندکس.
@@ -1524,6 +1547,37 @@ function sa_seo_send_search_noindex_header() {
 	}
 }
 add_action( 'template_redirect', 'sa_seo_send_search_noindex_header', 4 );
+
+/**
+ * Legacy WordPress sample content → 410 Gone (v2.55.42, Phase-2 index cleanup).
+ *
+ * The installer sample post/page (`/hello-world/`, `/sample-page/`,
+ * `/برگه-نمونه/`) was deleted on the live site, so it answers 404 and GSC keeps
+ * re-reporting it in Coverage. These URLs are gone for good and have no
+ * meaningful counterpart, so 410 (not a 301 to home) is the honest answer and
+ * makes Google drop them faster. Only fires on an already-404 main query whose
+ * entire request path is exactly one of the sample slugs — a real page that
+ * happens to reuse a slug would 200 and never reach this branch.
+ *
+ * @since 2.55.42
+ * @return void
+ */
+function sa_seo_send_sample_gone_header() {
+	if ( headers_sent() || ! function_exists( 'is_404' ) || ! is_404() ) {
+		return;
+	}
+	$path = function_exists( 'sa_request_path' ) ? sa_request_path() : '/';
+	$slug = trim( (string) $path, '/' );
+	// urldecode so the Persian slug matches however the request was encoded.
+	$slug = function_exists( 'wpurldecode' ) ? wpurldecode( $slug ) : urldecode( $slug );
+	if ( ! in_array( $slug, array( 'hello-world', 'sample-page', 'برگه-نمونه' ), true ) ) {
+		return;
+	}
+	if ( function_exists( 'status_header' ) ) {
+		status_header( 410 );
+	}
+}
+add_action( 'template_redirect', 'sa_seo_send_sample_gone_header', 5 );
 
 /**
  * Sitemaps: drop thin helper taxonomies, redirecting province_tax (/ostan/*), retired empty CPTs and users.
@@ -1827,8 +1881,34 @@ add_action( 'edited_term', 'sa_sitemap_thin_flush_cache' );
  * @return array
  */
 function sa_seo_thumbnail_alt( $attr, $attachment ) {
-	if ( empty( $attr['alt'] ) && in_the_loop() ) {
-		$attr['alt'] = get_the_title();
+	// v2.55.43 (Phase-3 SEO-10): the live crawl found 1,156 rendered <img> with
+	// empty alt (32% of 3,605) although the export shows content images are
+	// alted — the gaps were theme/parent render paths outside the loop (cards,
+	// heroes) and 40 featured attachments whose alt meta is empty. Widen the
+	// fallback chain: caption → attachment title → loop title → queried title.
+	// Explicitly decorative images keep their empty alt.
+	if ( ! empty( $attr['alt'] ) ) {
+		return $attr;
+	}
+	if ( ( isset( $attr['role'] ) && 'presentation' === $attr['role'] )
+		|| ( ! empty( $attr['aria-hidden'] ) && 'true' === (string) $attr['aria-hidden'] ) ) {
+		return $attr;
+	}
+	$alt = '';
+	if ( $attachment instanceof WP_Post ) {
+		$alt = trim( wp_strip_all_tags( (string) $attachment->post_excerpt ) );
+		if ( '' === $alt ) {
+			$alt = trim( wp_strip_all_tags( (string) $attachment->post_title ) );
+		}
+	}
+	if ( '' === $alt && function_exists( 'in_the_loop' ) && in_the_loop() ) {
+		$alt = trim( (string) get_the_title() );
+	}
+	if ( '' === $alt && function_exists( 'is_singular' ) && is_singular() && function_exists( 'get_queried_object_id' ) ) {
+		$alt = trim( (string) get_the_title( get_queried_object_id() ) );
+	}
+	if ( '' !== $alt ) {
+		$attr['alt'] = $alt;
 	}
 	return $attr;
 }

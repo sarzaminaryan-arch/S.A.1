@@ -58,6 +58,13 @@ def gh_run(run_id: int, runner=subprocess.run) -> dict:
     return json.loads(proc.stdout)
 
 
+
+def elapsed_label(step: dict) -> str:
+    """Some gh versions omit step timestamps; unknown must never look like 0s."""
+    started = parse_ts(step.get("started_at") or step.get("startedAt"))
+    return f"{max(0, int((_now() - started).total_seconds()))}s" if started else "elapsed unknown"
+
+
 def summarize(run: dict) -> tuple[str, str]:
     """(state, one-line human summary). state ∈ running|success|failed."""
     status = (run.get("status") or "").lower()
@@ -68,9 +75,7 @@ def summarize(run: dict) -> tuple[str, str]:
     for job in run.get("jobs") or []:
         for step in job.get("steps") or []:
             if (step.get("status") or "").lower() == "in_progress":
-                started = parse_ts(step.get("started_at"))
-                elapsed = int((_now() - started).total_seconds()) if started else 0
-                parts.append(f"step «{step.get('name')}» {elapsed}s")
+                parts.append(f"step «{step.get('name')}» {elapsed_label(step)}")
     return "running", (f"status={status}" + (f" · {' · '.join(parts)}" if parts else ""))
 
 
@@ -107,9 +112,7 @@ def print_running_steps(run: dict, file=sys.stdout) -> None:
         print(f"  job «{job.get('name')}» ({job.get('status')})", file=file)
         for step in job.get("steps") or []:
             if (step.get("status") or "").lower() == "in_progress":
-                started = parse_ts(step.get("started_at"))
-                elapsed = int((_now() - started).total_seconds()) if started else 0
-                print(f"    ⏳ step «{step.get('name')}» — {elapsed}s", file=file)
+                print(f"    ⏳ step «{step.get('name')}» — {elapsed_label(step)}", file=file)
 
 
 def print_failing_steps(run: dict) -> None:

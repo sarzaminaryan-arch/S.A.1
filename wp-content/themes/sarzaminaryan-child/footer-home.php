@@ -20,7 +20,7 @@ $sa_logo  = function_exists( 'sa_brand_logo' ) ? sa_brand_logo( 'light', 480 ) :
 	<div class="sa-fp-footer__in">
 		<a class="sa-fp-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( $sa_brand ); ?>">
 			<?php if ( ! empty( $sa_logo['url'] ) ) : ?>
-				<img class="sa-fp-brand__logo" src="<?php echo esc_url( $sa_logo['url'] ); ?>" alt="" width="<?php echo (int) round( $sa_logo['width'] / 6 ); ?>" height="<?php echo (int) round( $sa_logo['height'] / 6 ); ?>" loading="lazy" decoding="async">
+				<img class="sa-fp-brand__logo" src="<?php echo esc_url( $sa_logo['url'] ); ?>" alt="<?php echo esc_attr( $sa_brand ); ?>" width="<?php echo (int) round( $sa_logo['width'] / 6 ); ?>" height="<?php echo (int) round( $sa_logo['height'] / 6 ); ?>" loading="lazy" decoding="async">
 			<?php else : ?>
 				<strong class="sa-fp-brand__name"><?php echo esc_html( $sa_brand ); ?></strong>
 			<?php endif; ?>

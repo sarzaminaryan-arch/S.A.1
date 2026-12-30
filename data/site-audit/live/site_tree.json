@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T06:17:01Z",
+ "generated_at": "2026-12-30T19:21:02Z",
  "base": "https://sarzaminaryan.ir",
  "data_epoch": "live",
  "source_system": "merged crawl parts (merge_crawl_parts.py)",
@@ -2305,7 +2305,7 @@
   },
   "https://sarzaminaryan.ir/city/dezful/": {
    "type": "city",
-   "status": 200,
+   "status": 0,
    "depth": 1,
    "children": [],
    "parent": null,
@@ -2593,7 +2593,7 @@
   },
   "https://sarzaminaryan.ir/city/qasr-e-qand/": {
    "type": "city",
-   "status": 200,
+   "status": 0,
    "depth": 1,
    "children": [],
    "parent": null,
@@ -4489,7 +4489,7 @@
   },
   "https://sarzaminaryan.ir/city/ghorveh/": {
    "type": "city",
-   "status": 200,
+   "status": 0,
    "depth": 1,
    "children": [],
    "parent": null,

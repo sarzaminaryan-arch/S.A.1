@@ -1,11 +1,19 @@
 # پشتهٔ فنی فعلی سایت (Stack)
 
-> **آخرین راستی‌آزمایی:** ۲۰۲۶-۱۲-۰۸ (`v2.46.0` فعال روی تولید · `SA_MODEL_VERSION = 1.3`). پیش از انتخاب هر کتابخانه، ابزار یا الگوی جدید این فایل و `SESSION-STATE.md` را بررسی کن.
+> **22:24 UTC:** نصب۲٫۵۵٫۴۵ با مشاهدهٔ پنجhref روی سایت وچهارمنبع/پنج مقصد200/selfcanonical تأیید عملکردی شد؛ بیلد باbaselineتحویل یکسان؛ ادغامmain هنوز منتظرگیت است.
+
+> **21:20 UTC:** نسخهٔ۲٫۵۵٫۴۵ طبق اعلام مالک نصب و کش پاک شد؛ مدل۱٫۶. کاوش مستقل پس از نصب هنوز باقی است؛ یادداشت‌های انتظار نصب پایین تاریخی‌اند.
+
+> **تحویل نهایی ۲۰۲۶-۱۲-۳۰ 21:00 UTC:** نسخهٔ بسته `2.55.45` در Drive، سورس50ba325 ودوCI کاملسبز؛ زندهٔ تأییدشده هنوز `2.55.44` است، نصب جدید ادعا نمی‌شود. مرجع: PHASE-4-DELIVERY-2.55.45-2026-12-30.md.
+
+> **به‌روزرسانی ۲۰۲۶-۱۲-۳۰ 20:54 UTC:** سورس/بستهٔ GP `2.55.45` (رفع مسیر FAQ) آماده شد؛ آخرین نسخهٔ زندهٔ تأییدشده `2.55.44` است. مدل `1.6`؛ CI/تحویل جدید هنوز منتظر.
+
+> **آخرین راستی‌آزمایی مخزن:** 2026-12-30 20:09 UTC؛ قالب `2.55.44` و مدل `1.6` از سورس تحویل بازیابی‌شده تأیید شد. نصب ۲٫۵۵٫۴۴ در تحویل قبلی با اعلام مالک و خزش ثبت شده؛ در این نشست نصب تازه انجام نشده است.
 
 ## ۱. هستهٔ وردپرس و قالب‌ها
 - **وردپرس هدف:** Requires at least `6.4`, Tested up to `7.1`, Requires PHP `7.4+`.
 - **قالب والد:** `sarzaminaryan` نسخهٔ `1.1.0` (`wp-content/themes/sarzaminaryan/`) — **ممنوعیت تغییر قطعی** (محافظت‌شده در `.github/workflows/protect.yml`). تمام توسعه فقط در قالب فرزند انجام می‌شود.
-- **قالب فرزند فعال:** `sarzaminaryan-child` نسخهٔ مخزن **`2.50.4`** (۲۰۲۶-۱۲-۱۷؛ زنده تا پایان فاز F12 روی نصب قبلی است) — شامل:
+- **قالب فرزند فعال:** `sarzaminaryan-child` نسخهٔ مخزن **`2.55.44`** (بازیابی تحویل و راستی‌آزمایی سورس در ۲۰۲۶-۱۲-۳۰؛ بدون تغییر محصول در این نشست) — شامل:
   - صفحهٔ نخست هاب سئو و تجربهٔ کاربری (`front-page.php`, `inc/home-sections.php`, `inc/schema.php`): هیرو دوقلو با قاب منظرهٔ ایران و جست‌وجوی فراگیر (استان، شهر، جاذبه و ۶۷ راهنمای سفر)، ۶ گنجینهٔ ملی از ۶ استان متمایز، کاوشگر ۵پهنه‌ای ۳۱ استان، ویترین ۴ راهنمای سفر با کاور WebP، و اسکیمای `CollectionPage` (`hasPart`).
   - داشبورد و نقشهٔ تعاملی ۲مرحله‌ای قاب‌دار (`template-dashboard.php`, `inc/dashboard.php`, `assets/css/dashboard.css`, `assets/js/dashboard.js`) با دو تم تیره/روشن آنی، `vector-effect: non-scaling-stroke` و حذف تکرار لوگو/بازگشت در حالت `body.sa-dash--framed`.
   - دانشنامهٔ «ترین‌های سرزمین آریان» (`/tarin-ha/` — `template-tarin-ha.php`, `inc/tarin-ha.php`, `assets/css/tarin-ha.css`, `assets/js/tarin-ha.js`) با ۱۳۶ چهره در ۲۳ استان، فیلتر قطعی دورهٔ زمانی (`sa_tarin_ha_resolve_era`: `pre + post === 136`) و جست‌وجوی آنی فارسی.
@@ -13,7 +21,7 @@
   - دروازهٔ ۷۰۰ واژه (`SA_COUNTY_MIN_INDEX_WORDS` در `inc/helpers.php`)، تبصرهٔ سرشماری رسمی ۱۳۹۵ (`sa_2026_census_note`) و کریدیت تصاویر مجوزدار (`.sa-license-credit`).
   - رتبه‌بندی ملی شهرستان‌ها و استان‌ها (`inc/rankings.php`, `data/rankings.php`, `assets/css/rankings.css`, `template-rankings.php`, `tests/test-rankings.php`): ۴۲۹ شهرستان و ۳۱ استان در ۱۴ شاخص سرشماری ۱۳۹۵؛ داده با `tools/rankings/build_rankings.py` (نیازمند `xlrd==2.0.1`) از پروندهٔ `jalilian/iran2016census` ساخته می‌شود؛ کلید خاموشی `SA_RANKINGS`.
   - **نرخ بیکاری استان‌ها (v2.50.4، عملیات ۰.۱):** لایهٔ `data/rankings-lfs.php` (شاخص `lfs_unemployment`، تابستان ۱۴۰۴، `precise` یک اعشار، صعودی) + `inc/rankings-lfs.php` (جست‌وجو، کارت، نقشه، فهرست، CSV `?sa_lfs_csv=1`، بازخورد) + `data/rankings-map.php` (نقشهٔ ۳۱ استان، **ODbL** — نسبت‌دهی الزامی). گاردها: `tests/test-rankings-lfs.php` (۱۱۸) و `tests/test-rankings.php` (۲۷٬۲۰۷). مرجع مسیر: `docs/iran-city-ranking/v0.1/PHASES.md`.
-- **مدل داده:** `SA_MODEL_VERSION = '1.3'`.
+- **مدل داده:** `SA_MODEL_VERSION = '1.6'`.
 - **نوع‌های محتوای اختصاصی (CPT) و طبقه‌بندی‌ها (`inc/post-types.php`, `inc/taxonomies.php`, `inc/guide-cpt.php`):**
   - فعال: `province`, `city`, `attraction`, `guide` (`/travel-guide/`), `travel_route`, `local_food`, `souvenir`.
   - رزرو/غیرفعال: `accommodation` (`SA_ENABLE_ACCOMMODATION = false`).

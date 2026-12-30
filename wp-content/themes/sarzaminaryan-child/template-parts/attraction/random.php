@@ -156,7 +156,7 @@ $sa_ran_badge = function_exists( 'sa_type_badge' ) ? sa_type_badge( 'attraction'
 					<span class="sa-rand__thumb">
 						<img
 							src="<?php echo esc_url( $sa_ran_thumb ); ?>"
-							alt=""
+							alt="<?php echo esc_attr( $sa_ran_title ); ?>"
 							width="160"
 							height="120"
 							loading="lazy"

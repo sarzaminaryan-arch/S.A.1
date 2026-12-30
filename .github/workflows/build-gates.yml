@@ -44,6 +44,9 @@ jobs:
       - name: Cleaner regression tests
         run: python3 -m pytest -q
 
+      - name: Phase-four read-only collector regression tests
+        run: python3 -m pytest -q tools/site-audit/test_phase4.py tools/wp-agent/test_wait_run.py
+
       - name: PHP runtime for the theme guards
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends php-cli php-sqlite3 php-mbstring php-xml php-zip
 
@@ -259,6 +262,9 @@ jobs:
 
       - name: Diff-backup and retention rules (v2.22.120)
         run: php wp-content/themes/sarzaminaryan-child/tests/test-agent-bridge.php
+
+      - name: 'FAQ migrated-guide links (real templates, no stored content edits)'
+        run: php wp-content/themes/sarzaminaryan-child/tests/test-faq-guide-links.php
 
       - name: 'Agent ops guards (index gate, storage, prune, theme rollback)'
         run: |

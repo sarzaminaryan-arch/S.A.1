@@ -1,0 +1,79 @@
+name: Phase 1 URL probe (read-only GET, collect only)
+
+# Phase-1 (SEO cleanup) evidence: for every URL in the committed testlist,
+# record the real HTTP status chain (redirect hops, final status, title,
+# robots meta, canonical) from a runner that can reach the site.
+# The dev sandbox cannot reach sarzaminaryan.ir (allowlist), and Actions
+# artifacts cannot be downloaded from the sandbox, so results are committed
+# back to the dispatch branch (never to main) — same pattern as
+# site-audit-crawl.yml. GET only; no secrets; nothing on the site changes.
+
+on:
+  # workflow_dispatch needs the file on the default branch, so on the
+  # working branch a testlist change is the trigger (results commits use a
+  # different path and do not retrigger).
+  workflow_dispatch:
+  push:
+    branches:
+      - "arena/**"
+    paths:
+      - "data/site-audit/phase1/phase1_url_testlist.csv"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: phase1-url-probe-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Probe testlist URLs (GET only)
+        run: |
+          python3 tools/site-audit/phase1_probe.py \
+            --input data/site-audit/phase1/phase1_url_testlist.csv \
+            --out data/site-audit/phase1/phase1_probe_results.csv
+      - name: Summarize
+        if: always()
+        run: |
+          {
+            echo "## Phase 1 probe results"
+            wc -l data/site-audit/phase1/phase1_probe_results.csv || true
+            head -n 5 data/site-audit/phase1/phase1_probe_results.csv || true
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit probe results back to dispatch branch
+        if: always()
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          FILE="data/site-audit/phase1/phase1_probe_results.csv"
+          if [ ! -f "$FILE" ]; then echo "Missing $FILE" >&2; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898280+github-actions[bot]@users.noreply.github.com"
+          git add "$FILE"
+          if git diff --cached --quiet; then
+            echo "No probe output changes to commit."
+            exit 0
+          fi
+          git commit -m "phase1: URL probe results (run ${{ github.run_id }})"
+          for attempt in 1 2 3 4; do
+            git fetch origin "$REF_NAME"
+            git rebase "origin/$REF_NAME" || { git rebase --abort; echo "rebase conflict" >&2; exit 1; }
+            if git push origin "HEAD:$REF_NAME"; then
+              echo "Pushed probe results (attempt $attempt)."
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt); retrying..."
+            sleep 8
+          done
+          echo "Failed to push probe results after retries." >&2
+          exit 1

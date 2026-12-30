@@ -230,7 +230,21 @@ if ( ! function_exists( 'mb_strlen' ) ) {
 
 // 7. robots.txt.
 $seo = file_get_contents( $theme_dir . '/inc/seo.php' );
-sa_ig_assert( false !== strpos( $seo, "stripos( (string) \$output, 'Sitemap:' )" ), 'robots.txt adds Sitemap only when absent' );
+// Exercise the contract instead of coupling the guard to a local variable name.
+function sa_seo_plugin_active() { return ! empty( $GLOBALS['ig']['seo_plugin'] ); } // phpcs:ignore
+function home_url( $path = '' ) { return 'https://example.test' . $path; } // phpcs:ignore
+sa_ig_load_function( $theme_dir . '/inc/seo.php', 'sa_ai_robots_txt' );
+$existing_robots = "User-agent: *\nAllow: /\nSitemap: https://example.test/custom-map.xml\n";
+$robots_result = sa_ai_robots_txt( $existing_robots, true );
+sa_ig_assert( 1 === substr_count( $robots_result, 'Sitemap:' ) && false !== strpos( $robots_result, 'custom-map.xml' ), 'existing Sitemap is preserved without a second declaration' );
+sa_ig_assert( $robots_result === sa_ai_robots_txt( $robots_result, true ), 'robots filter is idempotent' );
+$lowercase_map = str_replace( 'Sitemap:', 'sitemap:', $existing_robots );
+sa_ig_assert( 1 === substr_count( strtolower( sa_ai_robots_txt( $lowercase_map, true ) ), 'sitemap:' ), 'Sitemap detection is case insensitive' );
+sa_ig_assert( 1 === substr_count( sa_ai_robots_txt( "User-agent: *\nAllow: /\n", true ), 'Sitemap: https://example.test/wp-sitemap.xml' ), 'missing Sitemap is added exactly once' );
+sa_ig_assert( $existing_robots === sa_ai_robots_txt( $existing_robots, false ), 'private site robots remain untouched' );
+$GLOBALS['ig']['seo_plugin'] = true;
+sa_ig_assert( $existing_robots === sa_ai_robots_txt( $existing_robots, true ), 'SEO plugin robots remain untouched' );
+$GLOBALS['ig']['seo_plugin'] = false;
 sa_ig_assert( false !== strpos( $seo, 'sa_seo_city_pick_description(' ), 'city description uses the picker' );
 // v2.24.22 — قواعد نهایی مالک: خروجی `noindex, follow` فقط با متای HTML؛ بدون Disallow روی /city/.
 sa_ig_assert( false !== strpos( $seo, '$robots' . "['noindex'] = true;" ) && false !== strpos( $seo, '$robots' . "['follow']  = true;" ), 'noindex pages emit noindex, follow (crawlable HTML meta)' );

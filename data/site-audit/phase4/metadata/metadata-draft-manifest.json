@@ -1,0 +1,65 @@
+{
+  "executable": false,
+  "site_writes_performed": false,
+  "title_drafts": 6,
+  "potential_review_rows": 20,
+  "project_title_budget": 72,
+  "google_hard_character_limit": false,
+  "query_page_join_performed": false,
+  "metadata_snapshot_available": false,
+  "prerequisites_to_apply": [
+    "Re-read exact sa_seo_title/sa_seo_description meta (rendered title is not raw meta).",
+    "Review each draft against current article content; no new opening-hours claims.",
+    "Create verified metadata/body backup and a rollback record preserving absent versus empty meta.",
+    "Bind preview to fresh old-meta and body hashes; abort on concurrent change.",
+    "Only then create an apply job under the established owner-approved workflow.",
+    "After apply: verify canonical/robots/slug/body unchanged, clear cache, and measure without ranking promises."
+  ],
+  "inputs": [
+    {
+      "path": "data/site-audit/live/live_inventory.p4ctx000.csv",
+      "sha256": "43496bc16671b5264dac9d63acd784ee3318089079688fd20b74893217197b8c",
+      "rows": 128
+    },
+    {
+      "path": "data/site-audit/live/live_inventory.p4ctx128.csv",
+      "sha256": "aa6069ae1ebc1adbc0874c25bd08c31f3fcaec35618307b1db95c39cd252c29f",
+      "rows": 128
+    },
+    {
+      "path": "data/site-audit/live/live_inventory.p4ctx256.csv",
+      "sha256": "db0c1127d07e0109449d6cccbed3e8f6e81c4625d622c35690edb440dc754117",
+      "rows": 128
+    },
+    {
+      "path": "data/site-audit/live/live_inventory.p4ctx384.csv",
+      "sha256": "b784cfc79683c43ac805809d60d5955f617d20a27875c79e0066f203016e562b",
+      "rows": 128
+    },
+    {
+      "path": "data/site-audit/live/live_inventory.p4ctx512.csv",
+      "sha256": "231fd08ce45892fff2c35d4d451ccb2945bd8ae629faa9ca0bf7bdc6c9a2dfbb",
+      "rows": 128
+    },
+    {
+      "path": "data/site-audit/live/live_inventory.p4ctx640.csv",
+      "sha256": "8a300b31e97906bc97e2021a4a636d393c4be2600631bb3640b925dc9a4bfa2a",
+      "rows": 124
+    },
+    {
+      "path": "data/site-audit/live/live_inventory.p4recheck.csv",
+      "sha256": "22aca418eb49ab57280f583cd0bf6adeb505a552aa5e66d5e2fcd1209ea07a6b",
+      "rows": 24,
+      "applied_rechecks": 12,
+      "extra_probes_reviewed_separately": 12
+    },
+    {
+      "path": "data/site-audit/live/gsc_performance_Last_3_months_pages.csv",
+      "sha256": "98af89bc69daada87b029e665936f1111facb6448904589075490ab09d085e77"
+    },
+    {
+      "path": "data/site-audit/live/live_wp_export_inventory.csv",
+      "sha256": "3ec869aefea8d28207b78222b887a1a84d31acc1d2cb7db3c1e0273385408cba"
+    }
+  ]
+}

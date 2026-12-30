@@ -61,6 +61,12 @@ on:
         default: ""
         type: string
 
+      urls_file:
+        description: "Optional fixed public recheck testlist (preserves full crawl inventory)"
+        required: false
+        default: ""
+        type: string
+
 permissions:
   contents: write
 
@@ -98,8 +104,15 @@ jobs:
           OFFSET: ${{ inputs.offset }}
           LIMIT: ${{ inputs.limit }}
           PART_NAME: ${{ inputs.part_name }}
+          URLS_FILE: ${{ inputs.urls_file }}
         run: |
           EXTRA=""
+          if [ -n "$URLS_FILE" ]; then
+            if [ "$URLS_FILE" != "data/site-audit/phase4/recheck_urls.csv" ]; then
+              echo "Refusing arbitrary testlist path" >&2; exit 1
+            fi
+            EXTRA="$EXTRA --urls-file $URLS_FILE"
+          fi
           if [ "$NO_FOLLOW" = "true" ]; then EXTRA="$EXTRA --no-follow"; fi
           if [ -n "$PART_NAME" ]; then EXTRA="$EXTRA --part-name $PART_NAME"; fi
           python3 tools/site-audit/crawl_site.py \

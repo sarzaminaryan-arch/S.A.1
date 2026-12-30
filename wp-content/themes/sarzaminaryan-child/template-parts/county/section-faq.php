@@ -33,7 +33,15 @@ if ( function_exists( 'sa_toc_register' ) ) {
 	<?php foreach ( $sa_faq as $sa_i => $sa_row ) : ?>
 		<details class="sa-faq-item" <?php echo 0 === $sa_i ? 'open' : ''; ?>>
 			<summary><?php echo esc_html( $sa_row['q'] ); ?></summary>
-			<div class="sa-faq-item__answer"><?php echo sa_render_markers( wp_kses_post( wpautop( sa_digits( $sa_row['a'] ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+			<?php
+			// v2.55.45: FAQ meta bypasses the_content; use the same published-guide
+			// URL resolver as the body, without modifying any stored answer.
+			$sa_answer = wp_kses_post( wpautop( sa_digits( $sa_row['a'] ) ) );
+			if ( function_exists( 'sa_guide_canonicalize_body_links' ) ) {
+				$sa_answer = sa_guide_canonicalize_body_links( $sa_answer );
+			}
+			?>
+			<div class="sa-faq-item__answer"><?php echo sa_render_markers( $sa_answer ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 		</details>
 	<?php endforeach; ?>
 </section>
