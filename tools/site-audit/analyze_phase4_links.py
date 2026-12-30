@@ -164,7 +164,7 @@ def analyze(parts, discovered, sitemaps, probe, out):
     write_csv(out / 'root_origin_inlinks.csv', redirect_rows,
               ['source_url', 'redirect_origin', 'final_destination', 'observed_regions', 'historical_redirect_hops', 'redirect_collected_at', 'current_redirect_verified'])
     # Five historical fetch failures are explicitly checked against this snapshot.
-    checks = ('/province/chaharmahal-bakhtiari/', '/city/bukan/', '/city/dezful/', '/city/qorveh/', '/city/qasr-qand/')
+    checks = ('/province/chaharmahal-bakhtiari/', '/city/bukan/', '/city/dezful/', '/city/ghorveh/', '/city/qasr-e-qand/')
     rechecks = [facts(BASE + p) for p in checks]
     write_csv(out / 'fetch_rechecks.csv', rechecks, fields)
     summary = {'inventory_rows': len(rows), 'sitemap_universe': len(universe), 'missing_urls': missing,

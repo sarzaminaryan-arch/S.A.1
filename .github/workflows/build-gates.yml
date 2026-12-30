@@ -44,6 +44,9 @@ jobs:
       - name: Cleaner regression tests
         run: python3 -m pytest -q
 
+      - name: Phase-four read-only collector regression tests
+        run: python3 -m pytest -q tools/site-audit/test_phase4.py
+
       - name: PHP runtime for the theme guards
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends php-cli php-sqlite3 php-mbstring php-xml php-zip
 

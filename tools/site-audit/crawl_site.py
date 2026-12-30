@@ -391,6 +391,26 @@ def make_row(url, depth, parent, discovered, *, base, timeout, no_follow,
     return row, children, error_line
 
 
+
+def selected_urls(path: str, base: str) -> list[str]:
+    """Strict, same-origin public URL testlist for bounded read-only rechecks."""
+    with Path(path).open(encoding="utf-8-sig", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    result = []
+    for row in rows:
+        url = (row.get("url") or "").strip()
+        parts = urllib.parse.urlsplit(url)
+        if (parts.scheme, parts.netloc) != (urllib.parse.urlsplit(base).scheme, urllib.parse.urlsplit(base).netloc):
+            raise ValueError("Testlist URL must use the fixed site origin")
+        if parts.fragment or parts.username or parts.password or parts.query or re.search(r"/(?:wp-admin|wp-login\.php)(?:/|$)", urllib.parse.unquote(parts.path), re.I):
+            raise ValueError("Testlist must contain public URLs without query/fragment/credentials")
+        if url not in result:
+            result.append(url)
+    if not result:
+        raise ValueError("Empty testlist")
+    return result
+
+
 def crawl(args) -> int:
     base = args.base.rstrip("/")
     out_dir = Path(args.out)
@@ -443,6 +463,12 @@ def crawl(args) -> int:
             seen_u.add(u)
             universe.append(u)
 
+    selection_file = getattr(args, "urls_file", "")
+    if selection_file:
+        if not args.no_follow or not part:
+            raise ValueError("--urls-file requires --no-follow and --part-name (preserves full inventory)")
+        universe = selected_urls(selection_file, base)
+
     rows: list[dict] = []
     errors: list[str] = []
     nodes: dict[str, dict] = {}
@@ -466,6 +492,7 @@ def crawl(args) -> int:
             "no_follow": bool(getattr(args, "no_follow", False)),
             "workers": workers, "min_interval": effective_interval,
             "offset": offset, "limit": limit_n, "part_name": part,
+            "selection_source": selection_file or "seed+sitemaps",
             "universe_size": len(universe),
             "complete": complete, "queue_remaining": queue_len,
             "pages_fetched": len(rows), "sitemap_urls": len(sm_rows), "errors": errors[:200],
@@ -495,7 +522,7 @@ def crawl(args) -> int:
         seg = universe[offset: offset + limit_n if limit_n > 0 else None]
         if args.max_pages and args.max_pages > 0:
             seg = seg[: args.max_pages]
-        tasks = [(u, 0 if u == start else 1, None, "seed" if u == start else "sitemap") for u in seg]
+        tasks = [(u, 0 if u == start else 1, None, "testlist" if selection_file else ("seed" if u == start else "sitemap")) for u in seg]
         log(f"segment: universe={len(universe)} offset={offset} limit={limit_n} tasks={len(tasks)} workers={workers} min_interval={effective_interval}")
         allowed = []
         for url, depth, parent, discovered in tasks:
@@ -598,6 +625,7 @@ def main() -> int:
                     help="segment start index into the seed+sitemap universe (requires --no-follow)")
     ap.add_argument("--limit", type=int, default=0,
                     help="segment size in pages (0 = all remaining from --offset; requires --no-follow)")
+    ap.add_argument("--urls-file", default="", help="same-origin public URL CSV; requires --no-follow and --part-name")
     ap.add_argument("--part-name", default="",
                     help="segment output suffix: writes live_inventory.<part>.csv + crawl_meta.<part>.json only")
     return crawl(ap.parse_args())

@@ -120,3 +120,18 @@ def test_duplicate_parts_are_rejected_not_silently_merged(tmp_path):
     write_csv(path, [{'url': 'https://sarzaminaryan.ir/'}], ['url'])
     with pytest.raises(ValueError, match='Duplicate source'):
         load_inventory([path, path])
+
+
+def test_public_testlist_rejects_offsite_admin_query_and_credentials(tmp_path):
+    import pytest
+    from analyze_phase4_links import write_csv
+    path = tmp_path / 'urls.csv'
+    for url in ('https://evil.example/x/', 'http://sarzaminaryan.ir/x/',
+                'https://sarzaminaryan.ir/wp-admin/', 'https://sarzaminaryan.ir/wp-login.php',
+                'https://sarzaminaryan.ir/x/?token=not-a-real-token',
+                'https://name@sarzaminaryan.ir/x/', 'https://sarzaminaryan.ir/x/#f'):
+        write_csv(path, [{'url': url}], ['url'])
+        with pytest.raises(ValueError):
+            crawl_site.selected_urls(str(path), 'https://sarzaminaryan.ir')
+    write_csv(path, [{'url': 'https://sarzaminaryan.ir/city/bukan/'}] * 2, ['url'])
+    assert crawl_site.selected_urls(str(path), 'https://sarzaminaryan.ir') == ['https://sarzaminaryan.ir/city/bukan/']
