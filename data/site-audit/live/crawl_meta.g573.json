@@ -1,0 +1,31 @@
+{
+ "generated_at": "2026-12-30T09:54:01Z",
+ "base": "https://sarzaminaryan.ir",
+ "max_pages": 0,
+ "delay": 1.0,
+ "no_follow": true,
+ "workers": 4,
+ "min_interval": 1.0,
+ "offset": 573,
+ "limit": 0,
+ "part_name": "g573",
+ "universe_size": 764,
+ "complete": true,
+ "queue_remaining": 0,
+ "pages_fetched": 191,
+ "sitemap_urls": 764,
+ "errors": [
+  "https://sarzaminaryan.ir/attraction/tang-e-sayad-national-park/ :: __ERROR__ URLError: <urlopen error timed out>",
+  "https://sarzaminaryan.ir/attraction/tangeh-vashi/ :: __ERROR__ URLError: <urlopen error timed out>",
+  "https://sarzaminaryan.ir/attraction/vistan-lake-rudbar/ :: __ERROR__ URLError: <urlopen error timed out>",
+  "https://sarzaminaryan.ir/travel-guide/fire-without-lighter/ :: __ERROR__ URLError: <urlopen error timed out>",
+  "https://sarzaminaryan.ir/travel-guide/trash-bag-emergency-raincoat/ :: __ERROR__ URLError: <urlopen error timed out>",
+  "https://sarzaminaryan.ir/travel-guide/leg-fracture-first-aid/ :: __ERROR__ URLError: <urlopen error timed out>"
+ ],
+ "link_edges": 9959,
+ "urls_file": "",
+ "error_count": 6,
+ "robots_status": 200,
+ "data_epoch": "live",
+ "source_system": "live crawl (crawl_site.py)"
+}
