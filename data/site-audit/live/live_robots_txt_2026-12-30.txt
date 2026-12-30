@@ -1,0 +1,30 @@
+# source: Google Drive screenshot 2026-12-30 05:02 (transcribed verbatim)
+# machine-readable size reported by GSC: 593 bytes, fetched 2026-12-29 05:10
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: https://sarzaminaryan.ir/wp-sitemap.xml
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: *
+Disallow: /rankings/?$
+Disallow: /rankings/?*
+User-agent: Googlebot
+Allow: /rankings/?$
+Allow: /rankings/?*
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+User-agent: Bingbot
+Allow: /rankings/?$
+Allow: /rankings/?*
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php

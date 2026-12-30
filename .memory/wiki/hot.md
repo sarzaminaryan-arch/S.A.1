@@ -1,3 +1,13 @@
+## ۲۰۲۶-۱۲-۳۰ | **📥 فاز ۱-ج: استخراج کامل درایو (GSC + ۲۵ اسکرین‌شات) — ۵۵ جدول، ۸٬۵۳۷ سطر**
+
+- **پوشهٔ Drive «اسکرین صفحات سایت برای انالیز»** (`1XEdGgoJbkE9q7Fky7SijPx0oR_HuLDQr`) ۴۴ فایل داشت: ۱۹ export سرچ کنسول + ۲۵ اسکرین‌شات موبایل. همه دانلود شد.
+- **GSC:** `tools/site-audit/ingest_gsc_exports.py` → ۵۵ جدول `data/site-audit/live/gsc_*.csv` (Performance ۳/۶ ماه، Generative AI، Page indexing + ۴ drilldown + ۳ برش URLهای ایندکس‌شده، Crawl stats، Breadcrumbs). `live_gsc_source_files.csv` هش و تکراری‌ها را ثبت می‌کند.
+- **اسکرین‌شات‌ها:** `tools/site-audit/build_live_batch2.py` → `live_screenshots_index.csv` (۲۵) + `live_wp_admin_snapshot.csv` (۱۳) + `live_gsc_property_facts.csv` (۱۰) + `live_gsc_headline_metrics.csv` (۲۲) + `live_gsc_indexing_reasons.csv` (۱۵) + رونویسی robots.txt و sitemap index.
+- **اعداد تأییدشدهٔ زنده:** ۳٬۲۰۹ کلیک / ۲۲۳٬۸۵۲ نمایش (۳ ماه) · ۵۸۹ ایندکس‌شده / ۴۸۷ ایندکس‌نشده · ۸٫۰۲K خزش ۹۰ روزه · پوستهٔ زنده ۲٫۵۵٫۴۰ (بازگشت ۲٫۵۵٫۳۹) · robots ۵۹۳ بایت.
+- **Mapping:** `mapping/mapping_legacy_gsc_pages.csv` — ۴۳۲/۶۲۲ رکورد legacy در ۱٬۰۰۰ صفحهٔ اول GSC؛ ۱۱۴ URL تازه در GSC.
+- **تناقض‌های تازه (ثبت‌شده):** جاذبه ۳۹ ↔ ۴۹ · شهرستان ۴۸۵ ↔ ۴۸۳ · راهنما ۶۷ ↔ ۶۸ · property GSC افزوده ۱۲/۱۶ ولی داده از ۹/۲۹.
+- **تنها شکاف بزرگ باقی‌مانده:** خزش HTML (G-01). گزینهٔ خودکار تازه: سرویس‌اکانت `gsc-arian-bot` Owner در GSC است → با کلید در Secrets می‌توان GSC را کامل کشید (G-11).
+
 ## ۲۰۲۶-۱۲-۳۰ | **🗺️ فاز ۰ + شروع فاز ۱ آنالیز کل سایت (جمع‌آوری بدون قضاوت)**
 
 - **رودمپ ۴ فازی نوشته شد:** `docs/site-analysis/ROADMAP-0-100.md` (۰ آماده‌سازی، ۱ جمع‌آوری، ۲ تحلیل، ۳ گزارش/اولویت) + `PHASE-0-scope-and-access.md`، `PHASE-1-collection-plan.md`، `DATA-DICTIONARY.md`، `DATA-GAPS.md`، `LEGACY-QUALITY.md`، `README.md`.

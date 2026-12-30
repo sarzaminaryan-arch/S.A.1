@@ -4,7 +4,9 @@
 
 ---
 
-## G-01 — خزش زندهٔ سایت (بحرانی)
+## G-01 — خزش زندهٔ سایت (بحرانی، تنها شکاف بزرگ باقی‌مانده)
+
+> **به‌روزرسانی ۲۰۲۶-۱۲-۳۰:** robots.txt زنده (۵۹۳ بایت) و فهرست ۸ نقشهٔ sitemap از اسکرین‌شات‌ها استخراج و در `live/live_robots_txt_2026-12-30.txt` و `live/live_sitemap_index_2026-12-30.txt` ثبت شد. آنچه هنوز نداریم **HTML خود صفحه‌ها** است.
 
 **کم است:** وضعیت HTTP، عنوان/متا/تیترهای واقعیِ امروز، canonical، robots meta، schema، لینک‌ها، تصاویر، عمق و والدِ هر صفحه.
 **چرا:** بدون آن «وضعیت فعلی» وجود ندارد و مقایسهٔ legacy↔live ممکن نیست.
@@ -32,12 +34,13 @@ python3 tools/site-audit/crawl_site.py --max-pages 0 --delay 1.5 --out data/site
 
 ---
 
-## G-03 — Google Search Console (بحرانی برای فاز ۳)
+## G-03 — Google Search Console ✅ دریافت شد (۲۰۲۶-۱۲-۳۰)
 
-**کم است:** Performance (Queries/Pages/Countries/Devices، بازهٔ ۱۶ ماه) + Pages/Indexing + Sitemaps.
-**روش (ساده‌ترین):** در GSC → Performance → دکمهٔ Export → هر چهار تب را CSV کنید، یا «Bulk Export» به BigQuery/Sheets. برای Indexing: Pages → Export.
-**فرمت:** CSV خام همان‌طور که GSC می‌دهد (من خودم به قالب استاندارد و `epoch=live` تبدیل می‌کنم). اگر دسترسی مستقیم API بدهید (`Search Console API` با سرویس‌اکانت فقط-خواندنی)، خودم می‌کشم؛ رمز را در چت نفرستید — در GitHub Secrets بگذارید.
-**قالب مقصد:** `data/site-audit/live/gsc_query_page_TEMPLATE.csv` و `gsc_page_query_TEMPLATE.csv`.
+**دریافت شد:** ۴۴ فایل از پوشهٔ Drive «اسکرین صفحات سایت برای انالیز» → ۵۵ جدول نرمال‌شده (۸٬۵۳۷ سطر):
+Performance (۳ و ۶ ماه، Queries/Pages/Countries/Devices)، Generative AI performance، Page indexing + ۴ drilldown + فهرست URLهای ایندکس‌شده، Crawl stats (خلاصه/Discovery/Host status)، Breadcrumbs، Subscribed Content.
+خروجی: `data/site-audit/live/gsc_*.csv` · جزئیات: `PHASE-1-LIVE-BATCH2.md`.
+
+**آنچه هنوز از GSC کم است (اختیاری):** دادهٔ بیش از ۱٬۰۰۰ ردیف اول هر جدول، بازهٔ ۱۶ ماهه، و Sitemaps report. برای این‌ها یا exportهای بیشتر بفرستید یا G-11 را فعال کنید.
 
 ---
 
@@ -89,9 +92,25 @@ python3 tools/site-audit/crawl_site.py --max-pages 0 --delay 1.5 --out data/site
 
 ---
 
+## G-11 — GSC API با سرویس‌اکانت (اختیاری، جایگزین کامل export)
+
+**یافته:** در GSC یک سرویس‌اکانت با نقش Owner وجود دارد: `gsc-arian-bot@site-audit-reporting-q.iam.gserviceaccount.com`.
+**چرا مهم:** با آن می‌توان بدون سقف ۱٬۰۰۰ ردیف و روزانه دادهٔ Performance/Indexing را خودکار کشید.
+**روش:** کلید JSON سرویس‌اکانت را در GitHub Secrets بگذارید (`GSC_SA_KEY`) — کلید را در چت نفرستید. بعد از آن من اسکریپت `tools/site-audit/fetch_gsc_api.py` را می‌سازم و اجرا می‌کنم.
+
+---
+
+## G-12 — گزارش‌های امنیتی/سلامت وردپرس
+
+**کم است:** ویجت WP Toolkit در پیشخوان خطای `Failed to load security risk data (Unauthorized)` می‌دهد و «وضعیت سلامت سایت» هم بارگذاری نشده است.
+**روش:** اگر خواستید این بخش هم در فاز ۱ ثبت شود، از Plesk → WP Toolkit یک export/اسکرین‌شات تازه بگیرید؛ در غیر این صورت به‌عنوان «قابل دریافت نبود» ثبت می‌ماند.
+
+---
+
 ## اولویت درخواست
 
-1. **G-01** (خزش) — بدون آن فاز ۱-ب متوقف است.
-2. **G-03** (GSC) — بدون آن فاز ۳ نمی‌تواند اولویت‌بندی کند.
-3. G-05، G-06، G-04 — تکمیل legacy.
-4. G-02، G-08، G-10 — تکمیل قطعیت.
+1. **G-01** (خزش HTML) — تنها ورودی بزرگ باقی‌مانده؛ بدون آن ستون‌های live در mapping خالی می‌مانند.
+2. G-05، G-06، G-04 — تکمیل legacy (Linear/Notion/Docs).
+3. G-11 (اختیاری) — برای دادهٔ کامل GSC بدون سقف ۱۰۰۰ ردیف.
+4. G-02، G-08، G-10، G-12 — تکمیل قطعیت.
+5. ~~G-03~~ ✅ دریافت و استخراج شد.

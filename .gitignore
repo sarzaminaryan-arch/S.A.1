@@ -126,3 +126,7 @@ tools/content-metadata/runs/*
 # The production vendor tree is included in the installable ZIP and rebuildable from composer.lock.
 /wp-persian-extractor/vendor/
 /deliverables/
+
+# Site-audit: screenshot evidence stays in Drive (IDs + links are in live/live_screenshots_index.csv).
+# Local copies are used only for transcription and are not committed.
+/data/site-audit/live/screenshots/

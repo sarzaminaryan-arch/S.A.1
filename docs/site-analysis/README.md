@@ -7,8 +7,9 @@
 | فاز ۰ — دامنه/منابع/دسترسی | ✅ | `PHASE-0-scope-and-access.md` |
 | فاز ۱-الف — Legacy (۵ منبع) | ✅ | `data/site-audit/legacy/` (۸ فایل، ~۷۵۰ KB) |
 | فاز ۱-ب — Live crawl | ⏳ منتظر اجرا روی ماشین مالک | `tools/site-audit/crawl_site.py` → `data/site-audit/live/` |
+| فاز ۱-ج — GSC + درایو + اسکرین‌شات | ✅ استخراج شد (۲۰۲۶-۱۲-۳۰) | `data/site-audit/live/` (۵۵ جدول GSC + ۶ جدول واقعیت) |
 | فاز ۱-ج — GSC | ⏳ منتظر فایل | `live/gsc_*_TEMPLATE.csv` |
-| فاز ۱-د — Mapping/Diff | 🟡 بذر legacy آماده (۶۲۲ سطر) | `mapping/mapping_legacy_to_live_seed.csv` |
+| فاز ۱-د — Mapping/Diff | 🟡 بذر legacy (۶۲۲) + نگاشت GSC (۶۲۲، ۴۳۲ تطبیق) | `mapping/mapping_legacy_to_live_seed.csv`، `mapping/mapping_legacy_gsc_pages.csv` |
 | فاز ۲ / ۳ | ⛔ شروع نشده (طبق دستور) | — |
 
 ## سند‌ها
@@ -20,7 +21,8 @@
 | `PHASE-1-collection-plan.md` | ترتیب ۹ دسته (B1–B9)، روش تفکیک، کنترل کیفیت |
 | `DATA-DICTIONARY.md` | تعریف همهٔ ستون‌ها، مقادیر مجاز، قواعد provenance |
 | `DATA-GAPS.md` | ۱۰ شکاف + دستور دقیق اجرای خزنده + روش export از GSC |
-| `LEGACY-QUALITY.md` | تناقض‌های عددی، تاریخ نامشخص، پرچم‌ها، پیشنهاد Pruning (اجرا نشده) |
+| `LEGACY-QUALITY.md` | تناقض‌های عددی، تاریخ نامشخص، پرچم‌ها، پیشنهاد Pruning (اجرا نشده)، تناقض legacy↔live |
+| `PHASE-1-LIVE-BATCH2.md` | استخراج ۴۴ فایل Drive (GSC + اسکرین‌شات)، جدول‌های خروجی، کنترل کیفیت، تناقض‌ها |
 
 ## داده‌ها (`data/site-audit/`)
 
@@ -38,6 +40,11 @@
 | `live/gsc_query_page_TEMPLATE.csv` | قالب | live | GSC |
 | `live/gsc_page_query_TEMPLATE.csv` | قالب | live | GSC |
 | `mapping/mapping_legacy_to_live_seed.csv` | ۶۲۲ | mapping | legacy side only |
+| `mapping/mapping_legacy_gsc_pages.csv` | ۶۲۲ | mixed | legacy × GSC (۴۳۲ تطبیق، ۱۱۴ URL تازه) |
+| `live/gsc_*.csv` (۵۵ فایل) | ۸٬۵۳۷ | live | Google Search Console export |
+| `live/live_screenshots_index.csv` | ۲۵ | live | اسکرین‌شات‌های wp-admin/GSC |
+| `live/live_wp_admin_snapshot.csv` | ۱۳ | live | شمارش‌ها و نسخهٔ پوستهٔ زنده |
+| `live/live_gsc_*.csv` (headline/property/reasons/source/outputs) | ۵۰ | live | واقعیت‌های GSC و فهرست فایل‌های مبدأ |
 
 ## بازتولید
 
@@ -49,8 +56,8 @@ python3 tools/site-audit/crawl_site.py --max-pages 0 --delay 1.5       # خزش 
 
 ## گام بعدی (نیازمند مالک)
 
-1. **G-01:** اجرای خزنده و ارسال ZIP (`DATA-GAPS.md`).
-2. **G-03:** خروجی CSV از Google Search Console.
-3. اجازهٔ خواندن کامل Drive Docs، ایشوهای Linear و ردیف‌های Notion (G-04/G-05/G-06).
+1. **G-01 (تنها شکاف بزرگ):** اجرای `python3 tools/site-audit/crawl_site.py --max-pages 0 --delay 1.5` و ارسال ZIP.
+2. G-05/G-06/G-04: تکمیل Linear/Notion/Docs.
+3. G-11 (اختیاری): کلید سرویس‌اکانت GSC در GitHub Secrets برای دادهٔ کامل بدون سقف ۱۰۰۰ ردیف.
 
-بدون موارد ۱ و ۳، فاز ۱ ناقص می‌ماند؛ فاز ۲/۳ آغاز نمی‌شود.
+~~G-03~~ ✅ انجام شد (۲۰۲۶-۱۲-۳۰).

@@ -1,3 +1,10 @@
+## ۲۰۲۶-۱۲-۳۰ | **استخراج کامل درایو: ۱۹ export سرچ کنسول + ۲۵ اسکرین‌شات → دادهٔ سایت**
+
+- دو ابزار تازه: `ingest_gsc_exports.py` (نرمال‌سازی ۵۵ جدول با provenance و dedupe هشی) و `build_live_batch2.py` (ایندکس اسکرین‌شات‌ها، واقعیت‌های wp-admin/GSC، robots/sitemap، mapping legacy↔GSC).
+- تصاویر در گیت نمی‌مانند (`.gitignore`)، شناسهٔ Drive در `live_screenshots_index.csv`؛ فایل‌های خام zip در `live/_raw_gsc/`.
+- PII: ایمیل مالک در صفحهٔ GSC ماسک شد.
+- سند تازه: `docs/site-analysis/PHASE-1-LIVE-BATCH2.md`؛ `DATA-GAPS` (G-03 بسته، G-11/G-12 تازه)، `LEGACY-QUALITY` (§۸ تناقض legacy↔live)، `ROADMAP` و `README` هم‌گام شدند.
+
 ## ۲۰۲۶-۱۲-۳۰ | **آنالیز کل سایت — فاز ۰ کامل، فاز ۱ legacy تحویل‌شده**
 
 - `docs/site-analysis/` ساخته شد: رودمپ ۰→۱۰۰، دامنه/دسترسی، نقشهٔ جمع‌آوری، واژه‌نامهٔ داده، شکاف‌ها، کیفیت legacy.
