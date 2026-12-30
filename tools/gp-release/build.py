@@ -16,7 +16,7 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 THEMES = ROOT / 'wp-content/themes'
-VERSION = '2.55.40'
+VERSION = '2.55.41'
 
 
 def build(dest):

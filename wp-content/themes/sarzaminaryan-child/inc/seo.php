@@ -1132,6 +1132,16 @@ function sa_seo_description() {
 		if ( is_tax( 'province_tax' ) ) {
 			return sprintf( 'همه‌چیز درباره‌ی سفر به استان %s: شهرها، دیدنی‌ها، تصاویر و راهنمای به‌روز.', $term->name );
 		}
+		// v2.55.41 (Phase-1 SEO-06): attraction_type and category archives shipped
+		// with no meta description at all (live crawl 2026-12-30: all 17
+		// attraction_type archives + the camping category). A named fallback
+		// beats an empty tag; a real term description above still wins.
+		if ( $term && is_tax( 'attraction_type' ) ) {
+			return sa_truncate_to_155( sprintf( 'فهرست دیدنی‌های ایران با نوع «%s» در سرزمین آریان، همراه با راهنمای بازدید و اطلاعات هر جاذبه.', $term->name ) );
+		}
+		if ( $term && is_category() ) {
+			return sa_truncate_to_155( sprintf( 'راهنماها و مطالب دستهٔ «%s» در سرزمین آریان؛ نکات سفر، تجهیزات و تجربه‌های میدانی.', $term->name ) );
+		}
 	}
 	if ( is_post_type_archive() ) {
 		$obj   = get_queried_object();
@@ -1460,6 +1470,12 @@ function sa_seo_robots( $robots ) {
 		$noindex = true;
 	}
 	if ( function_exists( 'is_tax' ) && is_tax( 'attraction_type', 'natural' ) ) {
+		$noindex = true;
+	}
+	// v2.55.41 (Phase-1 SEO-13): paged category archives (e.g. camping-survival
+	// page/2..7) stayed index,follow while every other paginated archive is
+	// noindex,follow — align them. The /page/N/ canonical stays self-referencing.
+	if ( function_exists( 'is_paged' ) && is_paged() && function_exists( 'is_category' ) && is_category() ) {
 		$noindex = true;
 	}
 	// v2.22.50: آرشیوِ خالیِ موجودیت‌ها (سوغات/غذای محلی/مسیر سفر تا وقتی نوشته‌ای

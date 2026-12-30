@@ -609,12 +609,29 @@ $unknown = sa_county_parse_neighbor( 'نامک-ناموجود - شمال' );
 scaf_eq( 'نامک-ناموجود', $unknown['label'], 'an unknown neighbour still prints its own text' );
 
 /* =========================================================================
+ * 5b — Phase-1 SEO (2026-12-30): archive meta fallbacks + category
+ * pagination noindex. The live crawl found all 17 attraction_type archives
+ * and the camping category rendering with NO meta description, and camping
+ * page/2..7 as the only index,follow paginated archive.
+ * ========================================================================= */
+
+/* sa_seo_description() cannot be slice-extracted: its body holds a ':root{'
+ * string literal, which defeats the brace counter. Check the whole module
+ * for the two fallback strings instead — they exist nowhere else. */
+$seo_src = (string) file_get_contents( SA_SCAF_DIR . 'inc/seo.php' );
+scaf_assert( false !== strpos( $seo_src, 'دیدنی‌های ایران با نوع' ), 'attraction_type archives get a named meta-description fallback (Phase-1 SEO-06)' );
+scaf_assert( false !== strpos( $seo_src, 'راهنماها و مطالب دستهٔ' ), 'category archives get a named meta-description fallback (Phase-1 SEO-06)' );
+
+$seo_robots = scaf_function_body( 'inc/seo.php', 'sa_seo_robots' );
+scaf_assert( false !== strpos( $seo_robots, 'is_paged()' ) && false !== strpos( $seo_robots, 'is_category()' ), 'paged category archives are noindex (Phase-1 SEO-13)' );
+
+/* =========================================================================
  * 6 — the release names itself, so this guard pins the build it protects.
  * ========================================================================= */
 
 $functions = (string) file_get_contents( SA_SCAF_DIR . 'functions.php' );
 $style     = (string) file_get_contents( SA_SCAF_DIR . 'style.css' );
-scaf_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.55.40' )" ), 'functions.php carries the current version' );
+scaf_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.55.41' )" ), 'functions.php carries the current version' );
 // The style.css version is read from functions.php, so the two pins cannot drift apart
 // (the 2.50.1 bump updated only the first line and this guard went red unnoticed).
 if ( preg_match( "/define\( 'SA_CHILD_VERSION', '([^']+)' \)/", $functions, $scaf_ver ) ) {
