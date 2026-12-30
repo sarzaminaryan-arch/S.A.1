@@ -135,3 +135,25 @@ def test_public_testlist_rejects_offsite_admin_query_and_credentials(tmp_path):
             crawl_site.selected_urls(str(path), 'https://sarzaminaryan.ir')
     write_csv(path, [{'url': 'https://sarzaminaryan.ir/city/bukan/'}] * 2, ['url'])
     assert crawl_site.selected_urls(str(path), 'https://sarzaminaryan.ir') == ['https://sarzaminaryan.ir/city/bukan/']
+
+
+def test_newer_overlay_is_explicit_and_does_not_hide_a_new_failure(tmp_path):
+    from analyze_phase4_links import write_csv, load_inventory
+    url = 'https://sarzaminaryan.ir/'
+    primary, overlay = tmp_path / 'primary.csv', tmp_path / 'retry.csv'
+    fields = ['url', 'http_status', 'collected_at']
+    write_csv(primary, [{'url': url, 'http_status': '200', 'collected_at': '2026-12-30T20:00:00Z'}], fields)
+    write_csv(overlay, [{'url': url, 'http_status': '0', 'collected_at': '2026-12-30T21:00:00Z'},
+                        {'url': url + 'attraction/page/2/', 'http_status': '200', 'collected_at': '2026-12-30T21:00:00Z'}], fields)
+    rows, provenance = load_inventory([primary], [overlay])
+    assert rows[url]['http_status'] == '0'
+    assert len(rows) == 1
+    assert provenance[-1]['extra_probes_reviewed_separately'] == 1
+
+
+def test_six_title_drafts_obey_project_budget_not_google_limit():
+    from prepare_phase4_metadata import TITLES
+    assert len(TITLES) == len(set(TITLES.values())) == 6
+    assert all(0 < len(t) <= 72 for t in TITLES.values())
+    assert all('ساعت' not in t for t in TITLES.values())
+    assert 'فیروزکوه' not in TITLES['veresk-bridge']

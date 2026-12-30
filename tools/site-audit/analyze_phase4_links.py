@@ -42,7 +42,7 @@ def normalise(url):
     return urlunsplit((p.scheme.lower(), p.netloc.lower(), path, p.query, ''))
 
 
-def load_inventory(paths):
+def load_inventory(paths, overlays=()):
     rows = {}
     provenance = []
     for path in paths:
@@ -56,6 +56,20 @@ def load_inventory(paths):
             if url in rows:
                 raise ValueError(f'Duplicate source URL across parts: {url}')
             rows[url] = row
+    for path in overlays:
+        path = Path(path)
+        batch = read_csv(path)
+        applied = 0
+        for row in batch:
+            url = normalise(row['url'])
+            if url not in rows:
+                continue  # Additional pagination probes are reviewed separately, not part of the sitemap graph.
+            if row.get('collected_at', '') < rows[url].get('collected_at', ''):
+                raise ValueError(f'Recheck is older than primary measurement: {url}')
+            rows[url] = row  # Even a new error replaces an old success; never hide a failed recheck.
+            applied += 1
+        provenance.append({'path': str(path), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+                           'rows': len(batch), 'applied_rechecks': applied, 'extra_probes_reviewed_separately': len(batch) - applied})
     return rows, provenance
 
 
@@ -91,10 +105,10 @@ def build_graph(rows):
     return incoming, anchor_evidence, context_sources
 
 
-def analyze(parts, discovered, sitemaps, probe, out):
+def analyze(parts, discovered, sitemaps, probe, out, overlays=()):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    rows, provenance = load_inventory(parts)
+    rows, provenance = load_inventory(parts, overlays)
     incoming, anchors, context_sources = build_graph(rows)
     universe = {normalise(BASE + '/')} | {normalise(r['url']) for r in read_csv(sitemaps)}
     missing = sorted(universe - rows.keys())
@@ -191,12 +205,13 @@ def analyze(parts, discovered, sitemaps, probe, out):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--part', action='append', required=True)
+    ap.add_argument('--overlay', action='append', default=[], help='Explicit newer recheck; non-sitemap probes are reviewed separately')
     ap.add_argument('--discovered', default=DEFAULT_DISCOVERED)
     ap.add_argument('--sitemaps', default='data/site-audit/live/live_sitemaps.csv')
     ap.add_argument('--probe', default='data/site-audit/phase1/phase1_probe_results.csv')
     ap.add_argument('--out', default='data/site-audit/phase4')
     a = ap.parse_args()
-    print(json.dumps(analyze(a.part, a.discovered, a.sitemaps, a.probe, a.out), ensure_ascii=False, indent=2))
+    print(json.dumps(analyze(a.part, a.discovered, a.sitemaps, a.probe, a.out, a.overlay), ensure_ascii=False, indent=2))
 
 
 if __name__ == '__main__':
