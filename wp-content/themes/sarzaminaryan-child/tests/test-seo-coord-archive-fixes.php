@@ -649,12 +649,26 @@ $sports_src = (string) file_get_contents( SA_SCAF_DIR . 'inc/sports-hub.php' );
 scaf_assert( false !== strpos( $sports_src, 'mb_strlen( $probe' ) && false !== strpos( $sports_src, '<= 72' ), 'sports titles respect the 72-char cap (Phase-3 SEO-11)' );
 
 /* =========================================================================
+ * 5e — Phase-3 SEO round 2 (2026-12-30): the post-install crawl showed the
+ * remaining empty alts were the header logo (1 per page) and the hard-coded
+ * alt="" on random-attraction cards (4 per attraction page). Both now carry
+ * meaningful alt text. Guard the exact templates.
+ * ========================================================================= */
+
+$random_src = (string) file_get_contents( SA_SCAF_DIR . 'template-parts/attraction/random.php' );
+scaf_assert( false === strpos( $random_src, 'alt=""' ) && false !== strpos( $random_src, 'esc_attr( $sa_ran_title )' ), 'random attraction cards carry the attraction title as alt (Phase-3 SEO-10)' );
+foreach ( array( 'header.php', 'header-home.php', 'footer-home.php' ) as $hdr_file ) {
+	$hdr_src = (string) file_get_contents( SA_SCAF_DIR . $hdr_file );
+	scaf_assert( false !== strpos( $hdr_src, 'esc_attr( $sa_brand )' ) && false === strpos( $hdr_src, 'alt="" width=' ) && false === strpos( $hdr_src, "alt=\"\"\n" ), $hdr_file . ' logo carries the brand name as alt (Phase-3 SEO-10)' );
+}
+
+/* =========================================================================
  * 6 — the release names itself, so this guard pins the build it protects.
  * ========================================================================= */
 
 $functions = (string) file_get_contents( SA_SCAF_DIR . 'functions.php' );
 $style     = (string) file_get_contents( SA_SCAF_DIR . 'style.css' );
-scaf_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.55.43' )" ), 'functions.php carries the current version' );
+scaf_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.55.44' )" ), 'functions.php carries the current version' );
 // The style.css version is read from functions.php, so the two pins cannot drift apart
 // (the 2.50.1 bump updated only the first line and this guard went red unnoticed).
 if ( preg_match( "/define\( 'SA_CHILD_VERSION', '([^']+)' \)/", $functions, $scaf_ver ) ) {

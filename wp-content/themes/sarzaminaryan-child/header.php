@@ -52,7 +52,7 @@ $sa_cta     = function_exists( 'sa_2026_experience_cta' ) ? sa_2026_experience_c
 				<img
 					class="sa-hf-brand__logo"
 					src="<?php echo esc_url( $sa_logo['url'] ); ?>"
-					alt=""
+					alt="<?php echo esc_attr( $sa_brand ); ?>"
 					width="<?php echo (int) round( $sa_logo['width'] / 8 ); ?>"
 					height="<?php echo (int) round( $sa_logo['height'] / 8 ); ?>"
 					decoding="async">
