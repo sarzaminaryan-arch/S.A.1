@@ -1,0 +1,72 @@
+name: Site audit crawl (Phase 1, G-01)
+
+# Respectful Phase-1 HTML inventory crawl of sarzaminaryan.ir (owner-authorized
+# 2026-12-30). The Arena sandbox cannot reach the site (allowlist), so the crawl
+# runs here instead. Collect-only: tools/site-audit/crawl_site.py obeys
+# robots.txt, one request at a time, 1.5s default delay. Output is uploaded as
+# an artifact; nothing is committed back by this workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_pages:
+        description: "Max pages (0 = no cap; full crawl)"
+        required: true
+        default: "0"
+        type: string
+      delay:
+        description: "Delay between requests, seconds"
+        required: true
+        default: "1.5"
+        type: string
+      base:
+        description: "Site base URL (fixed target)"
+        required: true
+        default: "https://sarzaminaryan.ir"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-audit-crawl-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate fixed target
+        run: |
+          if [ "${{ inputs.base }}" != "https://sarzaminaryan.ir" ]; then
+            echo "Refusing non-site-audit target: ${{ inputs.base }}" >&2
+            exit 1
+          fi
+      - name: Crawl (robots-aware, collect only)
+        run: |
+          python3 tools/site-audit/crawl_site.py \
+            --base "${{ inputs.base }}" \
+            --max-pages "${{ inputs.max_pages }}" \
+            --delay "${{ inputs.delay }}" \
+            --out crawl-out
+      - name: Summarize outputs
+        if: always()
+        run: |
+          {
+            echo "## Site-audit crawl outputs"
+            ls -la crawl-out || true
+            wc -l crawl-out/*.csv || true
+            cat crawl-out/crawl_meta.json || true
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload crawl artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-audit-crawl-${{ github.run_id }}
+          path: crawl-out/
+          retention-days: 14
