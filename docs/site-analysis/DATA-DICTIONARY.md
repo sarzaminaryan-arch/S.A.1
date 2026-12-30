@@ -1,0 +1,73 @@
+# واژه‌نامهٔ داده (Data Dictionary)
+
+قواعد عمومی برای همهٔ خروجی‌های `data/site-audit/`.
+
+## ۱. ستون‌های provenance — در هر ردیف، در هر فایل، اجباری
+
+| ستون | معنا | مقادیر مجاز |
+|---|---|---|
+| `data_epoch` | دورهٔ داده | `legacy` (تاریخی/اسنپ‌شات) · `live` (جمع‌آوری امروز از سایت/GSC) · `mixed` (جدول عمداً شامل هر دو، با تفکیک در `validity`) |
+| `source_system` | سامانه‌ای که داده از آن آمده | `GitHub-Repo`, `Supabase`, `Google Drive (Sheets|Docs)`, `Linear`, `Notion`, `live crawl`, `sitemap.xml`, `robots.txt`, `GSC`, `manual` — با جزئیات بعد از `·` |
+| `source_detail` | مسیر فایل/جدول/شناسهٔ دقیق در آن سامانه | مسیر ریپو یا `project_ref.table` یا شناسهٔ فایل Drive |
+| `collected_at` | زمان جمع‌آوری داده توسط ما (UTC، ISO‑8601) | مثال `2026-12-30T01:30:00Z` |
+| `data_date` | زمان واقعیِ داده (نه زمان جمع‌آوری) | تاریخ ISO یا `unknown` — هرگز حدس زده نمی‌شود |
+| `validity` | دامنهٔ اعتبار | `as_of_snapshot`, `dated_http_check`, `verified_now`, `supabase_verified_snapshot`, `stale_unknown`, `out_of_domain` |
+| `notes` | توضیح آزاد کوتاه | — |
+
+## ۲. رجیستری legacy (`legacy_live_registry_snapshot_2026-11-11.csv`)
+
+| ستون | معنا |
+|---|---|
+| `record_key` | هویت رکورد: `<post_type>:<slug>` (یکتا) |
+| `wp_id` | شناسهٔ پست در وردپرس (عدد یا `unknown`) |
+| `url` | پیوند یکتای ثبت‌شده در اسنپ‌شات |
+| `post_type` | `city` · `post` · `attraction` · `province` · `page` |
+| `slug` / `title` | نامک و عنوان ثبت‌شده |
+| `wp_status` | وضعیت وردپرس در اسنپ‌شات (`publish`/…) |
+| `date_published`, `date_modified` | تاریخ‌های وردپرس |
+| `word_count` | شمارش واژهٔ ذخیره‌شده در اسنپ‌شات |
+| `h1_count` … `h6_count`, `heading_total` | تعداد تیترها در HTML ذخیره‌شده |
+| `has_featured_image` | `yes`/`no` |
+| `content_image_count` | تعداد تصویر داخل محتوا |
+| `meta_count` | تعداد ردیف متای پست |
+| `seo_title_present` / `seo_title_len` / `seo_desc_present` / `seo_desc_len` | حضور و طول عنوان/توضیح سئو (مقدار خام، بدون داوری) |
+| `focus_keyword` | کلیدواژهٔ کانونی ثبت‌شده |
+| `faq_count` | تعداد بلوک پرسش‌وپاسخ |
+| `internal_link_count` / `external_link_count` | تعداد لینک در محتوا |
+| `province_terms` | نام استان‌های اشاره‌شده در متن |
+| `flags` | پرچم‌های ابزارهای قبلی — **میراثی، نه قضاوت فاز ۱** |
+| `repo_match` | `identical` / `different` / `live_only` (تطبیق با نسخهٔ ریپو) |
+
+> فیلد `author` وردپرس عمداً در خروجی نیست (قاعدهٔ PII).
+
+## ۳. لینک‌چک (`legacy_link_checks_2026-12-11.csv`)
+
+`url`, `http_status` (کد HTTP یا `no_response`), `final_url`, `redirected`, `content_type`, `tls_error` + provenance.
+`http_status` هرگز بازنویسی نمی‌شود؛ اگر خزش زنده کد دیگری داد، در `diff/` مقایسه می‌شود نه جایگزین.
+
+## ۴. موجودی زنده (`live/live_inventory.csv`)
+
+ستون‌های کامل در `live/live_inventory_TEMPLATE.csv` و در docstring ابزار `crawl_site.py`.
+نکات: `page_type` فقط دسته‌بندی ساختاری است (`home`, `city`, `province`, `attraction`, `guide`, `archive`, `page`, `app`, `sitemap`, `feed`)؛ `canonical_self` = `yes|no`؛ `schema_types` جدا‌شده با `|`؛ `robots_meta` متن خام.
+
+## ۵. GSC (`live/gsc_*_TEMPLATE.csv`)
+
+`date` (YYYY-MM-DD), `query` (برای تب Pages خالی), `page`, `country` (ISO‑3), `device` (`DESKTOP|MOBILE|TABLET`), `clicks`, `impressions`, `ctr`, `position`, `search_type` (`web|image|video|news`).
+قواعد: بازهٔ تاریخ با `data_date` والد هم‌خوان باشد؛ صفرها حذف نشوند؛ ردیف‌های `(not set)` نگه داشته شوند.
+
+## ۶. Mapping (`mapping/mapping_legacy_to_live.csv`)
+
+| ستون | معنا |
+|---|---|
+| `mapping_id` | شناسهٔ ردیف (در بذر خالی است، در نسخهٔ نهایی پر می‌شود) |
+| `match_key` | کلید تطبیق (slug + post_type، یا canonical نرمال‌شده) |
+| `match_type` | `slug+post_type` · `canonical` · `redirect_chain` · `title_fuzzy` · `gsc_page` |
+| `legacy_record_key`, `legacy_wp_id`, `legacy_url`, `legacy_source_system`, `legacy_data_date` | سمت legacy — **تغییرناپذیر** |
+| `live_url`, `live_http_status`, `live_source_system`, `live_collected_at` | سمت live |
+| `match_confidence` | `pending` · `high` · `medium` · `low` · `none` |
+| `conflict_flag` | `no` · `url_changed` · `status_mismatch` · `missing_live` · `duplicate_live` |
+| `notes` | توضیح |
+
+## ۷. آنچه هرگز در داده نمی‌نویسیم
+
+PII (نام/ایمیل/تلفن اشخاص)، رمز و توکن، نمرهٔ سئو در جدول‌های فاز ۱، توصیهٔ بهبود، و حدس دربارهٔ تاریخ داده.

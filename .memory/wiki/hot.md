@@ -1,3 +1,12 @@
+## ۲۰۲۶-۱۲-۳۰ | **🗺️ فاز ۰ + شروع فاز ۱ آنالیز کل سایت (جمع‌آوری بدون قضاوت)**
+
+- **رودمپ ۴ فازی نوشته شد:** `docs/site-analysis/ROADMAP-0-100.md` (۰ آماده‌سازی، ۱ جمع‌آوری، ۲ تحلیل، ۳ گزارش/اولویت) + `PHASE-0-scope-and-access.md`، `PHASE-1-collection-plan.md`، `DATA-DICTIONARY.md`، `DATA-GAPS.md`، `LEGACY-QUALITY.md`، `README.md`.
+- **دستهٔ اول داده (legacy) تحویل شد:** `data/site-audit/legacy/` — ۸ فایل (~۷۵۰KB): منابع ۹، رجیستری ۶۲۲ سطری (۳۸ ستون)، لینک‌چک ۹۲۵، مسیرهای صفحه ۷، KPI ۵۰، Drive Sheets ۱۱، Supabase ۱۱، Linear/Notion ۵. همه با `data_epoch/source_system/collected_at/data_date/validity`.
+- **بذر Mapping:** `mapping/mapping_legacy_to_live_seed.csv` ۶۲۲ سطر (سمت legacy، `match_confidence=pending`) — بدون هیچ ادغام.
+- **ابزار خزش آماده:** `tools/site-audit/crawl_site.py` (robots-aware، تأخیر ۱٫۵s، سقف ۳۰۰، خروجی inventory CSV + site_tree.json + sitemaps + robots + meta). در سندباکس خود دامنه در دسترس نیست — اجرا روی ماشین مالک.
+- **تناقض‌های ثبت‌شده (نه رفع‌شده):** ۶۸۱ / ۶۷۴ / ۶۲۲ برای کل پست‌ها · جاذبه ۳۹ ↔ ۹۳ · `cm_imports` ۲ ↔ ۴.
+- **قدم بعدی:** دریافت ZIP خزش (G-01) + CSV گوگل سرچ کنسول (G-03)؛ سپس فاز ۱-د Mapping/Diff و آمار بدون قضاوت.
+
 ## ۲۰۲۶-۱۲-۳۰ | **🔎 هم‌گام‌سازی حافظه (بدون تغییر محصول) — `hot.md` و `roadmap.md` ۱۲ نسخه عقب بودند**
 
 - **وضعیت واقعی (از `SESSION-STATE.md` + `git log`):** شاخهٔ `arena/5c9c7631-s-a-1` روی `c477883` (merge PR #567)، درخت پاک؛ آخرین تحویل قالب **`2.55.40`** (۲۹ دسامبر — اصلاح توزیع عرض ستون در `sa-table-fit.js`).
