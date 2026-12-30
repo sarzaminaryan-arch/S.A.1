@@ -1,3 +1,9 @@
+## ۲۰۲۶-۱۲-۳۰ · ~10:50 UTC | **🕸 گراف کامل لینک داخلی گرفته شد (به درخواست مالک، تکمیل داده‌های فاز ۱)**
+- `crawl_site.py` اکنون یال‌ها را ثبت می‌کند (`live_link_edges.<part>.csv`: مبدأ/مقصد/rel/ناحیه/لنگر/تعداد) و `--urls-file` برای گذر دوم دارد؛ ابزار تازه `build_link_graph.py` → `live_link_edges.csv` (۵۸٬۱۳۰ یال / ۷۱٬۹۴۸ نمونه)، `live_link_graph_nodes.csv` (۱۳٬۳۵۵ گره)، `live_link_graph_stats.csv`.
+- اجرا: ۴ سگمنت موازی (`g000..g573`، ~۲٫۵ دقیقه) + `retry8` (۸ timeout → همه 200) + `pass2` روی ۵۸۲ مقصد خارج از sitemap (همه 200، ۱۰ ریدایرکت). `live_inventory.csv` از پارت‌های تازه بازسازی شد (۷۶۴/۷۶۴، 200).
+- یافته‌های شمارشی: ۰ صفحهٔ یتیم، همه از خانه دست‌یافتنی (عمق ≤ ۴؛ راهنماها عمق ۳–۴)، ۱۲٬۱۶۴ URL پارامتری `/rankings/` هدف لینک‌اند، ۴ ریشهٔ آرشیو (`/province/`, `/attraction/`, `/city/`, `/travel-guide/`) بیرون sitemap ولی با هزاران لینک ورودی. سند: `STATS-UNJUDGED.md` بخش ۱۲. درس: PIT-20.
+- **فاز ۲ همچنان ⛔ تا دستور صریح مالک.** مالک تأیید کرد سایت زیر ۶ ماه عمر دارد → دادهٔ GSC/GA4 بلندمدت‌تر وجود ندارد (G-13/G-14 دیگر «کمبود» نیستند).
+
 ## ۲۰۲۶-۱۲-۳۰ · ~10:00 UTC | **✅ فاز ۱ بسته شد — Mapping نهایی (۱-د) + آمار بدون قضاوت (۱-ه)**
 - `python3 tools/site-audit/build_final_mapping.py` اجرا شد → `data/site-audit/mapping/mapping_legacy_to_live.csv` (۶۲۲: ۵۵۱ high · ۶۷ medium `post→/travel-guide/` · ۱ low `city:isfahan` · ۳ none) + `data/site-audit/live/live_crawl_stats.csv`.
 - ۴ رکورد بدون همتا (wp_id 153/202/211/2570) در خروجی دیتابیس ۷۴۵تایی هم نیستند؛ فقط ثبت شد، علت‌یابی فاز ۲.

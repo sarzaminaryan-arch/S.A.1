@@ -60,7 +60,8 @@ def write_csv(path: Path, fields: list[str], rows: list[dict]) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Merge link-edge parts and build the internal link graph")
-    ap.add_argument("--edges-glob", default="data/site-audit/live/live_link_edges.*.csv")
+    ap.add_argument("--edges-glob", action="append", default=None,
+                    help="glob of edge part files (repeatable); default live_link_edges.*.csv minus the merged file")
     ap.add_argument("--inventory", default="data/site-audit/live/live_inventory.csv")
     ap.add_argument("--sitemaps", default="data/site-audit/live/live_sitemaps.csv")
     ap.add_argument("--out-dir", default="data/site-audit/live")
@@ -71,7 +72,8 @@ def main() -> int:
 
     # ---- merge edge parts: latest collected_at per source page wins --------
     per_source: dict[str, tuple[str, list[dict]]] = {}
-    part_files = sorted(p for p in glob.glob(args.edges_glob) if not p.endswith("live_link_edges.csv"))
+    globs = args.edges_glob or ["data/site-audit/live/live_link_edges.*.csv"]
+    part_files = sorted({p for g in globs for p in glob.glob(g) if not p.endswith("live_link_edges.csv")})
     for pf in part_files:
         groups: dict[str, list[dict]] = defaultdict(list)
         for r in read_csv(Path(pf)):

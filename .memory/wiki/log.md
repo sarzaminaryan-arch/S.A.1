@@ -1501,3 +1501,9 @@
 - `build_final_mapping.py` اجرا → `mapping_legacy_to_live.csv` (۵۵۱ high / ۶۷ medium / ۱ low / ۳ none) + `live_crawl_stats.csv`.
 - `docs/site-analysis/STATS-UNJUDGED.md` نوشته شد؛ `PHASE-1-collection-plan.md` B6–B9 ✅؛ `DATA-GAPS.md` به‌روز.
 - فاز ۲ شروع نشد (نیازمند دستور مالک).
+
+## ۲۰۲۶-۱۲-۳۰ · ~10:50 UTC — گراف کامل لینک داخلی (شاخهٔ `arena/e86954b2-s-a-1`)
+- crawl_site.py: ثبت یال + `--urls-file`؛ workflow: ورودی `urls_file` و کامیت `live_link_edges.*`؛ ابزار `build_link_graph.py`.
+- runها: g000 ‏`52725339310`، g191 ‏`52725343271`، g382 ‏`52725347175`، g573 ‏`52725350779`، retry8 ‏`52726244249`، pass2 ‏`52726247816` — همه success.
+- خروجی: `live_link_edges.csv`، `live_link_graph_nodes.csv`، `live_link_graph_stats.csv`، `live_link_targets_unknown.txt`؛ `STATS-UNJUDGED.md` §۱۲؛ `DATA-DICTIONARY.md` §۱۰؛ PIT-20.
+
