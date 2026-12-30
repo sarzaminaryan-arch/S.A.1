@@ -668,7 +668,7 @@ foreach ( array( 'header.php', 'header-home.php', 'footer-home.php' ) as $hdr_fi
 
 $functions = (string) file_get_contents( SA_SCAF_DIR . 'functions.php' );
 $style     = (string) file_get_contents( SA_SCAF_DIR . 'style.css' );
-scaf_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.55.44' )" ), 'functions.php carries the current version' );
+scaf_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.55.45' )" ), 'functions.php carries the current version' );
 // The style.css version is read from functions.php, so the two pins cannot drift apart
 // (the 2.50.1 bump updated only the first line and this guard went red unnoticed).
 if ( preg_match( "/define\( 'SA_CHILD_VERSION', '([^']+)' \)/", $functions, $scaf_ver ) ) {

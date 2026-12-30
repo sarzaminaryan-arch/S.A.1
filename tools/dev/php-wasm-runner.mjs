@@ -12,7 +12,7 @@
  *   node tools/dev/php-wasm-runner.mjs inc/county-import.php          # any theme file
  * Env: PHPWASM_NODE_MODULES (default /tmp/phpwasm/node_modules), PHPWASM_VERSION (default 8.3).
  *
- * Limits: request-style SAPI — no STDERR/STDOUT constants (tests may define them), no popen/proc_open,
+ * Limits: request-style SAPI — STDERR/STDOUT map to captured output, no popen/proc_open,
  * no pdo_sqlite; anything needing a real WordPress install still belongs to CI.
  */
 import { pathToFileURL } from 'node:url';
@@ -22,7 +22,8 @@ const nm = process.env.PHPWASM_NODE_MODULES || '/tmp/phpwasm/node_modules';
 const { PHP } = await import(pathToFileURL(join(nm, '@php-wasm/universal/index.js')).href);
 const { loadNodeRuntime, createNodeFsMountHandler } = await import(pathToFileURL(join(nm, '@php-wasm/node/index.js')).href);
 
-const theme = new URL('../../wp-content/themes/sarzaminaryan-child/', import.meta.url).pathname.replace(/\/$/, '');
+const root = new URL('../../', import.meta.url).pathname.replace(/\/$/, '');
+const theme = '/repo/wp-content/themes/sarzaminaryan-child';
 const [file, ...rest] = process.argv.slice(2);
 if (!file) {
 	console.error('usage: php-wasm-runner.mjs <theme-relative php file> [args...]');
@@ -30,11 +31,12 @@ if (!file) {
 }
 
 const php = new PHP(await loadNodeRuntime(process.env.PHPWASM_VERSION || '8.3', { emscriptenOptions: { processId: 1 } }));
-await php.mount('/t', createNodeFsMountHandler(theme));
-php.chdir('/t/tests');
+// Preserve repository-relative fixture paths used by the native CLI guards.
+await php.mount('/repo', createNodeFsMountHandler(root));
+php.chdir(theme + '/tests');
 const rel = file.replace(/^\/+/, '');
 try {
-	const res = await php.run({ code: `<?php $argv = ${JSON.stringify([rel, ...rest])}; require ${JSON.stringify('/t/' + rel)};` });
+	const res = await php.run({ code: `<?php if (!defined("STDERR")) define("STDERR", fopen("php://output", "w")); if (!defined("STDOUT")) define("STDOUT", fopen("php://output", "w")); $argv = ${JSON.stringify([rel, ...rest])}; require ${JSON.stringify(theme + '/' + rel)};` });
 	if (res.errors) process.stderr.write(res.errors);
 	process.stdout.write(res.text);
 	process.exit(res.exitCode || 0);
