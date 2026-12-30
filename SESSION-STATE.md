@@ -1,7 +1,7 @@
 # SESSION-STATE — ری‌انکر (ReAnchor)
 
 - LAST_UPDATED: 2026-12-30
-- LAST_COMMIT: این کامیت (بچ نهم RNK-081..090)
+- LAST_COMMIT: d9643f7 (بچ نهم RNK-081..090)
 - BRANCH: arena/6a4acf20-s-a-1 (PR #567 merge شده: c4778831)
 - THEME: 2.55.40 بسته و تأیید مالک — باز نشود مگر درخواست مالک. QA بصری زنده (نصب مالک، 360/390/414/768/1280px) ⏳ با مالک.
 - پوشهٔ تحویل درایو: «۱۰۰ مقاله رنکینگ» `1ruHWgKk6zyffAobVMrpwuY5Dv0RIPVo_` (عمومی)
