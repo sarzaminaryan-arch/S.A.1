@@ -45,6 +45,7 @@ Performance (۳ و ۶ ماه، Queries/Pages/Countries/Devices)، Generative AI 
 خروجی: `data/site-audit/live/gsc_*.csv` · جزئیات: `PHASE-1-LIVE-BATCH2.md`.
 
 **آنچه هنوز از GSC کم است (اختیاری):** دادهٔ بیش از ۱٬۰۰۰ ردیف اول هر جدول، بازهٔ ۱۶ ماهه، و Sitemaps report. برای این‌ها یا exportهای بیشتر بفرستید یا G-11 را فعال کنید.
+> **به‌روزرسانی ۲۰۲۶-۱۲-۳۰:** Drilldownهای Coverage (redirect ‏۵۲، ‏404 ‏۴۸، ‏crawled ‏۷ + ‏Validation ‏404 با ۴۵ ‏Pending و ۳ ‏Failed) از پوشهٔ «ممیزی» درایو رسید و در `phase1/gsc_coverage_2026-12-30/` ثبت و با کاوش زندهٔ دور سوم تطبیق خورد (منبع `SRC-GSC-COVERAGE-20261230`). هنوز **داده ندارم**: فهرست تازهٔ Duplicate/noindex/Discovered، گزارش Sitemaps به‌ازای هر زیرنقشه و Links.
 
 ---
 
