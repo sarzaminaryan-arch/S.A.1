@@ -1,0 +1,31 @@
+{
+ "generated_at": "2026-12-30T15:18:10Z",
+ "base": "https://sarzaminaryan.ir",
+ "max_pages": 0,
+ "delay": 1.5,
+ "no_follow": true,
+ "workers": 4,
+ "min_interval": 1.0,
+ "offset": 0,
+ "limit": 600,
+ "part_name": "seg600r2",
+ "universe_size": 764,
+ "complete": true,
+ "queue_remaining": 0,
+ "pages_fetched": 600,
+ "sitemap_urls": 764,
+ "errors": [
+  "https://sarzaminaryan.ir/city/ejrud/ :: __ERROR__ URLError: <urlopen error [Errno 111] Connection refused>",
+  "https://sarzaminaryan.ir/city/maragheh/ :: __ERROR__ URLError: <urlopen error [Errno 111] Connection refused>",
+  "https://sarzaminaryan.ir/city/maku/ :: __ERROR__ URLError: <urlopen error [Errno 111] Connection refused>",
+  "https://sarzaminaryan.ir/city/showt/ :: __ERROR__ URLError: <urlopen error [Errno 111] Connection refused>",
+  "https://sarzaminaryan.ir/city/aslanduz/ :: __ERROR__ URLError: <urlopen error [Errno 111] Connection refused>",
+  "https://sarzaminaryan.ir/city/nehbandan/ :: __ERROR__ URLError: <urlopen error [Errno 111] Connection refused>",
+  "https://sarzaminaryan.ir/city/zehak/ :: __ERROR__ URLError: <urlopen error timed out>",
+  "https://sarzaminaryan.ir/city/mamasani/ :: __ERROR__ URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+ ],
+ "error_count": 8,
+ "robots_status": 200,
+ "data_epoch": "live",
+ "source_system": "live crawl (crawl_site.py)"
+}
