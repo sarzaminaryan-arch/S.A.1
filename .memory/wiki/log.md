@@ -1504,3 +1504,8 @@
 - Commit 5981daf: crawl_site.py now records `link_targets` (target URLs joined by " | ") and `fragment_links` per row; smoke-tested on local server (OK).
 - Plan doc: docs/site-analysis/PHASE-4-EXECUTION-2026-12-30.md (phases A–D; D blocked on GSC export + 28-day window).
 - Dispatched workflow 473793498 (Site audit crawl) on arena/7a1dfd14-s-a-1: part linkg-a (offset 0, limit 382) run 52828202387; part linkg-b (offset 382, limit 382) run 52828206375. Outputs will commit to this branch as live_inventory.linkg-{a,b}.csv.
+
+## 2026-12-30 — بستن نشست
+- فاز A داده‌برداری کامل (runs 52828202387 و 52828206375 موفق؛ کامیت‌های 22b1962 و 0274230). نتیجه: ۰ صفحهٔ سالم بدون لینک ورودی؛ فرضیهٔ کمبود لینک داخلی رد شد (لینک‌های قالبی).
+- نامکمل: A2 (تطبیق ۱۴۷ Discovered، بازبینی ۲ URL خطای اتصال)، B (منتظر تأیید)، C (آماده)، D (مسدود).
+- HEAD ثبت‌شده در SESSION-STATE: 22b196270a01e268e87f4d55aa46d3e6b24cf667.
