@@ -1,3 +1,8 @@
+## ۲۰۲۶-۱۲-۳۰ | **خزش G-01 کامل: ۶۰۰ صفحهٔ salvage + دو سگمنت موازی (seg600/seg696) = ۷۶۴/۷۶۴**
+- run ترتیبی 52688568222 (بدون no-follow چون ورودی در workflow تعریف نشده بود) در ۶۰۰ صفحه لغو و خروجی جزئی‌اش کامیت شد؛ ترتیب آن دقیقاً `universe[:600]` جهان seed+sitemap بود، پس سگمنت‌های باقی‌مانده فقط offset=600 (‏۹۶) و offset=696 (‏۶۸) شدند.
+- `crawl_site.py`: افزوده شد `--workers`، `--min-interval` (RateLimiter سراسری)، `--offset/--limit/--part-name` (خروجی `live_inventory.<part>.csv`)؛ workflow: ورودی‌های `no_follow/workers/min_interval/offset/limit/part_name`، گروه concurrency به‌ازای سگمنت، `--flush-every 25`، کامیت با `always()` + تلاش مجدد fetch/rebase/push. تست محلی با سرور لوکال (ترتیبی/موازی/سگمنت/گارد) سبز.
+- PR ‏#569 برای نشاندن گردش‌کار جدید روی main ادغام شد؛ دو سگمنت موازی (≈۲٫۵ دقیقه) موفق؛ ادغام پارت‌ها و ingest: ۷۶۴ ردیف، همه 200، خطا ۰؛ G-01 بسته شد (PIT-19).
+
 ## ۲۰۲۶-۱۲-۳۰ | **دانلود و ورود خروجی دیتابیس زندهٔ وردپرس (۷۴۵ قلم) + گزارش ممیزی + بک‌آپ Updraft**
 - مالک در پوشهٔ منبع Drive خروجی افزونهٔ `sa-live-article-audit 2.1.0` را گذاشت: `live-articles-20261230-023657.json` (۲۶٬۸۶۶٬۴۷۷B) + CSV هم‌ارز (۰ ناهمخوانی هش/واژه) و `audit-report-*` (مبنا `sa_ready_articles_data()`، ‏۱۰۵ قلم)؛ هر دو دانلود و با `ingest_wp_live_export.py` نرمال‌سازی شدند (`live_wp_export_inventory.csv` ‏۷۴۵ ردیف، `live_wp_audit_summary.csv`، `live_wp_audit_field_differences.csv` ‏۹۱۵ ردیف).
 - بک‌آپ Updraft ‏2026-12-30-0558 (nonce `7c2d2fe6426c`): mu-plugins/plugins/db.gz دانلود و تست سلامت شدند (در گیت نمی‌روند)، `themes.zip` ‏۱۰۹٬۱۲۱٬۵۴۹B بالای سقف ۱۰۰MiB ابزار ماند (PIT-17)؛ لاگ: «backup succeeded and is now complete».
