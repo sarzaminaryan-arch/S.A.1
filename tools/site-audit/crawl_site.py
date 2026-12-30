@@ -64,6 +64,8 @@ from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 
+from context_links import ContextLinkParser
+
 DEFAULT_BASE = "https://sarzaminaryan.ir"
 USER_AGENT = "SarzaminAryan-SiteAudit/1.0 (+contact: owner of sarzaminaryan.ir; phase-1 inventory only)"
 
@@ -125,13 +127,16 @@ class MetaParser(HTMLParser):
         self._capture: str | None = None
         self._buf: list[str] = []
         self._in_script_jsonld = False
+        self._svg_depth = 0
 
     # -- tags ---------------------------------------------------------------
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "svg":
+            self._svg_depth += 1
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
             self._start_capture(int(tag[1]))
-        elif tag == "title":
+        elif tag == "title" and not self._svg_depth:
             self._start_capture("title")
         elif tag == "meta":
             name = (a.get("name") or a.get("property") or "").lower()
@@ -163,11 +168,13 @@ class MetaParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
             self._end_capture(int(tag[1]))
-        elif tag == "title":
+        elif tag == "title" and self._capture == "title" and not self._svg_depth:
             self._end_capture("title")
         elif tag == "script" and self._in_script_jsonld:
             self.jsonld.append("".join(self._buf))
             self._in_script_jsonld = False
+        if tag == "svg":
+            self._svg_depth = max(0, self._svg_depth - 1)
         if tag in self._stack:
             while self._stack and self._stack.pop() != tag:
                 pass
@@ -309,7 +316,7 @@ def make_row(url, depth, parent, discovered, *, base, timeout, no_follow,
         words = [w for w in re.split(r"\s+", text) if len(w) > 1]
         internal = external = fragment_links = 0
         for href in p.links:
-            target = norm(base, href)
+            target = norm(final or url, href)
             if not target:
                 continue
             if urllib.parse.urlsplit(target).netloc == urllib.parse.urlsplit(base).netloc:
@@ -320,6 +327,20 @@ def make_row(url, depth, parent, discovered, *, base, timeout, no_follow,
                     children.append(target)
             else:
                 external += 1
+        context = ContextLinkParser()
+        context.feed(body)
+        context.close()
+        contextual = []
+        seen_context = set()
+        for link in context.links:
+            target = norm(final or url, link["href"])
+            if not target or urllib.parse.urlsplit(target).netloc != urllib.parse.urlsplit(base).netloc:
+                continue
+            key = (target, link["scope"], link["anchor"], link["rel"], link["hidden"])
+            if key in seen_context:
+                continue
+            seen_context.add(key)
+            contextual.append({"target": target, **{k: v for k, v in link.items() if k != "href"}})
         schema_types: list[str] = []
         for blob in p.jsonld:
             try:
@@ -350,7 +371,7 @@ def make_row(url, depth, parent, discovered, *, base, timeout, no_follow,
             "h6_count": len(p.headings[6]),
             "h1_texts": " | ".join(p.headings[1]),
             "canonical": p.canonical,
-            "canonical_self": "yes" if p.canonical and norm(base, p.canonical) == url else "no",
+            "canonical_self": "yes" if p.canonical and norm(final or url, p.canonical) == (final or url) else "no",
             "robots_meta": p.robots_meta,
             "schema_types": "|".join(sorted(set(schema_types))),
             "word_count": len(words),
@@ -358,6 +379,10 @@ def make_row(url, depth, parent, discovered, *, base, timeout, no_follow,
             "external_links": external,
             "link_targets": " | ".join(children),
             "fragment_links": fragment_links,
+            "context_links": json.dumps(contextual, ensure_ascii=False, separators=(",", ":")),
+            "context_schema": "dom-regions/1",
+            "prose_regions": context.prose_regions,
+            "main_regions": context.main_regions,
             "images_total": p.images,
             "images_without_alt": p.images_without_alt,
         })
