@@ -1,0 +1,31 @@
+{
+ "generated_at": "2026-12-30T06:17:01Z",
+ "base": "https://sarzaminaryan.ir",
+ "source_system": "merged crawl parts (merge_crawl_parts.py)",
+ "data_epoch": "live",
+ "complete": true,
+ "universe_size": 764,
+ "pages_fetched": 764,
+ "sitemap_urls": 763,
+ "merged_from": [
+  {
+   "file": "live_inventory.partial600.csv",
+   "rows": 600
+  },
+  {
+   "file": "live_inventory.seg600.csv",
+   "rows": 96
+  },
+  {
+   "file": "live_inventory.seg696.csv",
+   "rows": 68
+  }
+ ],
+ "status_counts": {
+  "200": 764
+ },
+ "error_count": 0,
+ "errors": [],
+ "no_follow": true,
+ "segmented": true
+}
