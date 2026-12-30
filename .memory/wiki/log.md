@@ -1,3 +1,8 @@
+## ۲۰۲۶-۱۲-۳۰ | **دانلود و ورود خروجی دیتابیس زندهٔ وردپرس (۷۴۵ قلم) + گزارش ممیزی + بک‌آپ Updraft**
+- مالک در پوشهٔ منبع Drive خروجی افزونهٔ `sa-live-article-audit 2.1.0` را گذاشت: `live-articles-20261230-023657.json` (۲۶٬۸۶۶٬۴۷۷B) + CSV هم‌ارز (۰ ناهمخوانی هش/واژه) و `audit-report-*` (مبنا `sa_ready_articles_data()`، ‏۱۰۵ قلم)؛ هر دو دانلود و با `ingest_wp_live_export.py` نرمال‌سازی شدند (`live_wp_export_inventory.csv` ‏۷۴۵ ردیف، `live_wp_audit_summary.csv`، `live_wp_audit_field_differences.csv` ‏۹۱۵ ردیف).
+- بک‌آپ Updraft ‏2026-12-30-0558 (nonce `7c2d2fe6426c`): mu-plugins/plugins/db.gz دانلود و تست سلامت شدند (در گیت نمی‌روند)، `themes.zip` ‏۱۰۹٬۱۲۱٬۵۴۹B بالای سقف ۱۰۰MiB ابزار ماند (PIT-17)؛ لاگ: «backup succeeded and is now complete».
+- راستی‌آزمایی متقاطع: sitemap ‏۷۶۴ = ۷۴۵ + ۱۹ تاکسونومی؛ legacy ‏۶۲۲ به زنده با wp_id ‏۶۱۸ وصل (۵۵۱ دقیق + ۶۷ post→guide)، ۴ مورد بی‌همتا فهرست شد (PIT-18)؛ G-08/G-09 در DATA-GAPS بسته شدند؛ گردش‌کار/ابزار خزش محدود از شاخهٔ قبلی به این شاخه منتقل شد (منتظر PR به main طبق PIT-13). خزش HTML کامل هنوز در جریان است.
+
 ## ۲۰۲۶-۱۲-۳۰ | **واگذاری site-audit راستی‌آزمایی و در حافظهٔ این شاخه ثبت شد**
 - پوشهٔ Drive تحویل `1kYkiOCKmh8ppyVLeP9qIFxNUnlsIhR5k`: عمومی/فقط‌خواندنی، ۳ آیتم (HANDOFF + ‏`SITE-AUDIT-2026-12-30.zip` ‏۶٬۲۱۱٬۲۶۲B + ‏`MANIFEST.csv`)؛ کار روی شاخهٔ خواهر `arena/5c9c7631-s-a-1` (۷ کامیت جلوتر از `c477883`)، بدون PR؛ پوشهٔ منبع مالک (۴۶ فایل) بدون خروجی G-01.
 - فاز ۲/۳ طبق HANDOFF §۷ بدون دستور مالک شروع نشد؛ درس `PIT-12` (شاخهٔ خواهر) در `pitfalls.md` ثبت شد.
