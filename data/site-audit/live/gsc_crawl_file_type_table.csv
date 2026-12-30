@@ -1,0 +1,9 @@
+﻿file_type,total_requests_ratio,data_epoch,source_system,source_file,source_member,collected_at,data_date,validity,notes
+HTML,0.3379,live,GSC export (Google Drive folder 'اسکرین صفحات سایت برای انالیز'),https___sarzaminaryan.ir_-Crawl-stats-2026-12-30.zip,File type table.csv,2026-12-30T02:07:18Z,unknown,gsc_export_filter_unknown,
+JavaScript,0.1788,live,GSC export (Google Drive folder 'اسکرین صفحات سایت برای انالیز'),https___sarzaminaryan.ir_-Crawl-stats-2026-12-30.zip,File type table.csv,2026-12-30T02:07:18Z,unknown,gsc_export_filter_unknown,
+CSS,0.1760,live,GSC export (Google Drive folder 'اسکرین صفحات سایت برای انالیز'),https___sarzaminaryan.ir_-Crawl-stats-2026-12-30.zip,File type table.csv,2026-12-30T02:07:18Z,unknown,gsc_export_filter_unknown,
+JSON,0.1063,live,GSC export (Google Drive folder 'اسکرین صفحات سایت برای انالیز'),https___sarzaminaryan.ir_-Crawl-stats-2026-12-30.zip,File type table.csv,2026-12-30T02:07:18Z,unknown,gsc_export_filter_unknown,
+Image,0.0958,live,GSC export (Google Drive folder 'اسکرین صفحات سایت برای انالیز'),https___sarzaminaryan.ir_-Crawl-stats-2026-12-30.zip,File type table.csv,2026-12-30T02:07:18Z,unknown,gsc_export_filter_unknown,
+Other file type,0.0437,live,GSC export (Google Drive folder 'اسکرین صفحات سایت برای انالیز'),https___sarzaminaryan.ir_-Crawl-stats-2026-12-30.zip,File type table.csv,2026-12-30T02:07:18Z,unknown,gsc_export_filter_unknown,
+Syndication,0.0012,live,GSC export (Google Drive folder 'اسکرین صفحات سایت برای انالیز'),https___sarzaminaryan.ir_-Crawl-stats-2026-12-30.zip,File type table.csv,2026-12-30T02:07:18Z,unknown,gsc_export_filter_unknown,
+Unknown (failed requests),0.0604,live,GSC export (Google Drive folder 'اسکرین صفحات سایت برای انالیز'),https___sarzaminaryan.ir_-Crawl-stats-2026-12-30.zip,File type table.csv,2026-12-30T02:07:18Z,unknown,gsc_export_filter_unknown,
