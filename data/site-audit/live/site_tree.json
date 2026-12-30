@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T15:29:12Z",
+ "generated_at": "2026-12-30T19:13:28Z",
  "base": "",
  "data_epoch": "live",
  "source_system": "merged crawl parts (merge_crawl_parts.py)",
@@ -1257,7 +1257,7 @@
   },
   "https://sarzaminaryan.ir/city/aslanduz/": {
    "type": "city",
-   "status": 0,
+   "status": 200,
    "depth": 1,
    "children": [],
    "parent": null,
@@ -1985,7 +1985,7 @@
   },
   "https://sarzaminaryan.ir/city/dezful/": {
    "type": "city",
-   "status": 200,
+   "status": 0,
    "depth": 1,
    "children": [],
    "parent": null,
@@ -2017,7 +2017,7 @@
   },
   "https://sarzaminaryan.ir/city/ejrud/": {
    "type": "city",
-   "status": 0,
+   "status": 200,
    "depth": 1,
    "children": [],
    "parent": null,
@@ -2329,7 +2329,7 @@
   },
   "https://sarzaminaryan.ir/city/ghorveh/": {
    "type": "city",
-   "status": 200,
+   "status": 0,
    "depth": 1,
    "children": [],
    "parent": null,
@@ -3249,7 +3249,7 @@
   },
   "https://sarzaminaryan.ir/city/maku/": {
    "type": "city",
-   "status": 0,
+   "status": 200,
    "depth": 1,
    "children": [],
    "parent": null,
@@ -3289,7 +3289,7 @@
   },
   "https://sarzaminaryan.ir/city/mamasani/": {
    "type": "city",
-   "status": 0,
+   "status": 200,
    "depth": 1,
    "children": [],
    "parent": null,
@@ -3321,7 +3321,7 @@
   },
   "https://sarzaminaryan.ir/city/maragheh/": {
    "type": "city",
-   "status": 0,
+   "status": 200,
    "depth": 1,
    "children": [],
    "parent": null,
@@ -3609,7 +3609,7 @@
   },
   "https://sarzaminaryan.ir/city/nehbandan/": {
    "type": "city",
-   "status": 0,
+   "status": 200,
    "depth": 1,
    "children": [],
    "parent": null,
@@ -3809,7 +3809,7 @@
   },
   "https://sarzaminaryan.ir/city/qasr-e-qand/": {
    "type": "city",
-   "status": 200,
+   "status": 0,
    "depth": 1,
    "children": [],
    "parent": null,
@@ -4425,7 +4425,7 @@
   },
   "https://sarzaminaryan.ir/city/showt/": {
    "type": "city",
-   "status": 0,
+   "status": 200,
    "depth": 1,
    "children": [],
    "parent": null,
@@ -4809,7 +4809,7 @@
   },
   "https://sarzaminaryan.ir/city/zehak/": {
    "type": "city",
-   "status": 0,
+   "status": 200,
    "depth": 1,
    "children": [],
    "parent": null,
@@ -5977,7 +5977,7 @@
   },
   "https://sarzaminaryan.ir/travel-guide/rescue-signaling-guide/": {
    "type": "guide",
-   "status": 0,
+   "status": 200,
    "depth": 1,
    "children": [],
    "parent": null,
