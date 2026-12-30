@@ -106,6 +106,23 @@ def check_gp_bridge_rankings_filing() -> None:
     print('✓ GP bridge check: retro-filing runs on GP (sa_gp_file_existing_rankings_25528) and article-zip prefers the planned 100-rankings topic')
 
 
+def check_presence_endpoint_get_204() -> None:
+    """Phase-2 (v2.55.42): the POST-only presence endpoint logged a Coverage 404
+    when crawlers fetched it with GET. It must answer GET with 204, keep POST
+    tab validation, and mark sa-public REST responses noindex."""
+    src = (HERE / 'files' / 'inc' / 'visit-guide.php').read_text(encoding='utf-8')
+    for needle, why in (
+        ("'methods' => array( 'POST', 'GET' )", 'presence route must accept GET'),
+        ("'GET' === $request->get_method()", 'GET probe must branch before POST handling'),
+        ('new WP_REST_Response( null, 204 )', 'GET probe must answer 204, not rest_no_route 404'),
+        ("preg_match( '/^[a-f0-9]{24}$/', $tab )", 'POST tab validation must stay manual after GET was added'),
+        ("'X-Robots-Tag: noindex, nofollow'", 'sa-public REST responses must carry X-Robots-Tag'),
+    ):
+        if needle not in src:
+            raise SystemExit(f'presence endpoint check (v2.55.42): {why} — missing {needle!r} in visit-guide.php')
+    print('✓ presence endpoint check: GET answers 204, POST tab validation kept, X-Robots-Tag set')
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument('--require-php', action='store_true', help='Fail if php CLI is unavailable.')
@@ -114,6 +131,7 @@ def main() -> int:
     check_v02_no_error_display_in_theme()
     check_v02_no_private_audit_screenshots()
     check_gp_bridge_rankings_filing()
+    check_presence_endpoint_get_204()
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = Path(tmp)

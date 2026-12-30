@@ -626,12 +626,21 @@ $seo_robots = scaf_function_body( 'inc/seo.php', 'sa_seo_robots' );
 scaf_assert( false !== strpos( $seo_robots, 'is_paged()' ) && false !== strpos( $seo_robots, 'is_category()' ), 'paged category archives are noindex (Phase-1 SEO-13)' );
 
 /* =========================================================================
+ * 5c — Phase-2 SEO (2026-12-30): front-page pagination noindex + WP sample
+ * slugs answer 410 on 404. `is_front_page()` in the robots body and the 410
+ * helper in the module (status_header call) are the two load-bearing facts.
+ * ========================================================================= */
+
+scaf_assert( false !== strpos( $seo_robots, 'is_front_page()' ), 'paged front-page views are noindex (Phase-2 index cleanup)' );
+scaf_assert( false !== strpos( $seo_src, 'sa_seo_send_sample_gone_header' ) && false !== strpos( $seo_src, 'status_header( 410 )' ), 'deleted WP sample slugs answer 410 Gone (Phase-2 index cleanup)' );
+
+/* =========================================================================
  * 6 — the release names itself, so this guard pins the build it protects.
  * ========================================================================= */
 
 $functions = (string) file_get_contents( SA_SCAF_DIR . 'functions.php' );
 $style     = (string) file_get_contents( SA_SCAF_DIR . 'style.css' );
-scaf_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.55.41' )" ), 'functions.php carries the current version' );
+scaf_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.55.42' )" ), 'functions.php carries the current version' );
 // The style.css version is read from functions.php, so the two pins cannot drift apart
 // (the 2.50.1 bump updated only the first line and this guard went red unnoticed).
 if ( preg_match( "/define\( 'SA_CHILD_VERSION', '([^']+)' \)/", $functions, $scaf_ver ) ) {

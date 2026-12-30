@@ -1478,6 +1478,13 @@ function sa_seo_robots( $robots ) {
 	if ( function_exists( 'is_paged' ) && is_paged() && function_exists( 'is_category' ) && is_category() ) {
 		$noindex = true;
 	}
+	// v2.55.42 (Phase-2 index cleanup): paged front-page views (/page/4/) serve
+	// the homepage again (canonical already points home) yet stayed
+	// index,follow and entered GSC as separate impressions (2 clicks / 11
+	// impressions in 3m). Same alignment as paged categories: noindex,follow.
+	if ( function_exists( 'is_paged' ) && is_paged() && function_exists( 'is_front_page' ) && is_front_page() ) {
+		$noindex = true;
+	}
 	// v2.22.50: آرشیوِ خالیِ موجودیت‌ها (سوغات/غذای محلی/مسیر سفر تا وقتی نوشته‌ای
 	// منتشر نشده) ایندکس نمی‌شود؛ با اولین انتشار، خودش برمی‌گردد. این همان
 	// تصمیم «بخش سوغات می‌ماند ولی پر می‌شود» است، بدون صفحهٔ خالیِ قابل ایندکس.
@@ -1540,6 +1547,37 @@ function sa_seo_send_search_noindex_header() {
 	}
 }
 add_action( 'template_redirect', 'sa_seo_send_search_noindex_header', 4 );
+
+/**
+ * Legacy WordPress sample content → 410 Gone (v2.55.42, Phase-2 index cleanup).
+ *
+ * The installer sample post/page (`/hello-world/`, `/sample-page/`,
+ * `/برگه-نمونه/`) was deleted on the live site, so it answers 404 and GSC keeps
+ * re-reporting it in Coverage. These URLs are gone for good and have no
+ * meaningful counterpart, so 410 (not a 301 to home) is the honest answer and
+ * makes Google drop them faster. Only fires on an already-404 main query whose
+ * entire request path is exactly one of the sample slugs — a real page that
+ * happens to reuse a slug would 200 and never reach this branch.
+ *
+ * @since 2.55.42
+ * @return void
+ */
+function sa_seo_send_sample_gone_header() {
+	if ( headers_sent() || ! function_exists( 'is_404' ) || ! is_404() ) {
+		return;
+	}
+	$path = function_exists( 'sa_request_path' ) ? sa_request_path() : '/';
+	$slug = trim( (string) $path, '/' );
+	// urldecode so the Persian slug matches however the request was encoded.
+	$slug = function_exists( 'wpurldecode' ) ? wpurldecode( $slug ) : urldecode( $slug );
+	if ( ! in_array( $slug, array( 'hello-world', 'sample-page', 'برگه-نمونه' ), true ) ) {
+		return;
+	}
+	if ( function_exists( 'status_header' ) ) {
+		status_header( 410 );
+	}
+}
+add_action( 'template_redirect', 'sa_seo_send_sample_gone_header', 5 );
 
 /**
  * Sitemaps: drop thin helper taxonomies, redirecting province_tax (/ostan/*), retired empty CPTs and users.
