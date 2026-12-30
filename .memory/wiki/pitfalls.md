@@ -27,3 +27,8 @@
 - **نشانه:** `gh workflow run site-audit-crawl.yml --ref <branch>` و POST به `.../dispatches` هر دو `404` دادند، هرچند فایل روی شاخه پوش شده بود.
 - **علت:** GitHub گردش‌کارها را فقط از شاخهٔ پیش‌فرض (`main`) کشف می‌کند؛ فایل تازهٔ فقط‌روی‌شاخه dispatchپذیر نیست.
 - **قاعده:** گردش‌کار تازه را اول با PR روی `main` بنشان (چک `check-protected-files` در `protect.yml` با `check_workflows_yaml.py` خودش YAML همهٔ گردش‌کارها را اعتبارسنجی می‌کند)، بعد با `--ref <branch>` دیسپچ کن.
+
+## PIT-14 — دانلود artifact گردش‌کار از سندباکس ممکن نیست؛ خروجی باید روی شاخه کامیت شود
+- **نشانه:** `gh run download` برای artifact خزش موفق (run سبز) با `EOF` از `*.blob.core.windows.net` شکست خورد — دو بار تکرار شد.
+- **علت:** دانلود artifact به Azure Blob می‌رود که در allowlist سندباکس (`github.com` و …) نیست؛ خود run روی GitHub سالم است.
+- **قاعده:** گردش‌کاری که خروجی‌اش باید به ایجنت برسد، خروجی را با `contents: write` روی شاخهٔ دیسپچ (هرگز `main`) کامیت کند + artifact برای مرور مالک؛ artifact تنها مسیر تحویل به ایجنت نیست.
