@@ -98,6 +98,9 @@ def probe(opener: urllib.request.OpenerDirector, url: str) -> dict:
         "redirect_hops": len(chain),
         "hops_detail": " | ".join(chain),
         "title": _first(r"<title[^>]*>(.*?)</title>", html),
+        "meta_description": _first(
+            r"<meta[^>]+name=[\"']description[\"'][^>]*content=[\"']([^\"']*)[\"']", html
+        ),
         "robots_meta": _first(
             r"<meta[^>]+name=[\"']robots[\"'][^>]*content=[\"']([^\"']*)[\"']", html
         ),
@@ -138,7 +141,7 @@ def main(argv=None) -> int:
         "url", "source_groups", "gsc_clicks_3m", "gsc_impressions_3m",
         "in_live_crawl", "candidate_counterpart", "redirect_hops",
         "hops_detail", "final_status", "final_url", "title",
-        "robots_meta", "canonical", "error", "collected_at",
+        "meta_description", "robots_meta", "canonical", "error", "collected_at",
     ]
     def work(row):
         url = (row.get("url") or "").strip()
@@ -146,8 +149,9 @@ def main(argv=None) -> int:
         if parsed.netloc != ALLOWED_HOST or parsed.scheme != "https":
             result = {
                 "final_status": "", "final_url": "", "redirect_hops": "",
-                "hops_detail": "", "title": "", "robots_meta": "",
-                "canonical": "", "error": "skipped: non-allowed host/scheme",
+                "hops_detail": "", "title": "", "meta_description": "",
+                "robots_meta": "", "canonical": "",
+                "error": "skipped: non-allowed host/scheme",
             }
         else:
             result = probe(opener, url)
@@ -164,6 +168,7 @@ def main(argv=None) -> int:
             "final_status": result["final_status"],
             "final_url": result["final_url"],
             "title": result["title"],
+            "meta_description": result.get("meta_description", ""),
             "robots_meta": result["robots_meta"],
             "canonical": result["canonical"],
             "error": result["error"],

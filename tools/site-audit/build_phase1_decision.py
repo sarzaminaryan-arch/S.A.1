@@ -35,6 +35,12 @@ def classify(r: dict):
             "بدون تغییر فنی در فاز ۱؛ نمونهٔ لینک‌سازی داخلی و Inspect در فاز ۲ (SEO-01)",
             "🟡", "",
         )
+    if "verify_live_25541" in groups and st == "200":
+        return (
+            "verified_live_25541",
+            "راستی‌آزمایی پس از نصب قالب ۲٫۵۵٫۴۱ روی زنده؛ وضعیت فعلی درست است و تغییری لازم نیست",
+            "🟢", "",
+        )
     if "gsc_404_full" in groups and st == "404":
         return (
             "gsc_404_live_confirmed",
