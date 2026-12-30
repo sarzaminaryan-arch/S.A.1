@@ -118,6 +118,9 @@ class MetaParser(HTMLParser):
         self.robots_meta = ""
         self.headings: dict[int, list[str]] = {i: [] for i in range(1, 7)}
         self.links: list[str] = []
+        # internal-link graph facts: (href, rel, region, anchor_text)
+        self.anchors: list[tuple[str, str, str, str]] = []
+        self._anchor: dict | None = None
         self.images = 0
         self.images_without_alt = 0
         self.jsonld: list[str] = []
@@ -150,6 +153,13 @@ class MetaParser(HTMLParser):
             href = (a.get("href") or "").strip()
             if href:
                 self.links.append(href)
+                region = "body"
+                for t in reversed(self._stack):
+                    if t in ("nav", "header", "footer", "aside", "main", "article"):
+                        region = t
+                        break
+                self._anchor = {"href": href, "rel": (a.get("rel") or "").strip().lower(),
+                                "region": region, "text": []}
         elif tag == "img":
             self.images += 1
             if not (a.get("alt") or "").strip():
@@ -168,6 +178,10 @@ class MetaParser(HTMLParser):
         elif tag == "script" and self._in_script_jsonld:
             self.jsonld.append("".join(self._buf))
             self._in_script_jsonld = False
+        elif tag == "a" and self._anchor is not None:
+            text = re.sub(r"\s+", " ", "".join(self._anchor["text"])).strip()[:80]
+            self.anchors.append((self._anchor["href"], self._anchor["rel"], self._anchor["region"], text))
+            self._anchor = None
         if tag in self._stack:
             while self._stack and self._stack.pop() != tag:
                 pass
@@ -177,6 +191,8 @@ class MetaParser(HTMLParser):
             self._buf.append(data)
         elif self._in_script_jsonld:
             self._buf.append(data)
+        if self._anchor is not None:
+            self._anchor["text"].append(data)
 
     # -- capture helpers ----------------------------------------------------
     def _start_capture(self, key):
@@ -272,7 +288,7 @@ def make_row(url, depth, parent, discovered, *, base, timeout, no_follow,
              collected_at, data_date, limiter=None):
     """Fetch one page and build its inventory row.
 
-    Returns (row, children, error_line_or_None). Children are same-host links
+    Returns (row, children, error_line_or_None, edges). Children are same-host links
     not yet known to the caller; the caller decides whether to enqueue them
     (follow mode) or only record them in the tree (no-follow segment mode).
     """
@@ -297,6 +313,7 @@ def make_row(url, depth, parent, discovered, *, base, timeout, no_follow,
         "notes": "",
     }
     children: list[str] = []
+    edges: list[dict] = []
     error_line = None
     if status == 200 and "html" in (ctype or "").lower():
         p = MetaParser()
@@ -318,6 +335,19 @@ def make_row(url, depth, parent, discovered, *, base, timeout, no_follow,
                     children.append(target)
             else:
                 external += 1
+        edge_acc: dict[tuple, dict] = {}
+        for href, rel, region, text in p.anchors:
+            target = norm(base, href)
+            if not target or not target.startswith(base):
+                continue
+            k = (target, rel, region)
+            e = edge_acc.get(k)
+            if e is None:
+                edge_acc[k] = {"source_url": url, "target_url": target, "rel": rel, "region": region,
+                               "anchor_text": text, "count": 1, "self_link": "yes" if target == url else "no"}
+            else:
+                e["count"] += 1
+        edges = list(edge_acc.values())
         schema_types: list[str] = []
         for blob in p.jsonld:
             try:
@@ -359,7 +389,7 @@ def make_row(url, depth, parent, discovered, *, base, timeout, no_follow,
         })
     elif status == 0:
         error_line = f"{url} :: {body[:200]}"
-    return row, children, error_line
+    return row, children, error_line, edges
 
 
 def crawl(args) -> int:
@@ -379,9 +409,13 @@ def crawl(args) -> int:
         raise SystemExit("--workers >1 requires --no-follow (parallel segment mode)")
     if (offset > 0 or limit_n > 0) and not args.no_follow:
         raise SystemExit("--offset/--limit require --no-follow (segment mode over the sitemap universe)")
+    if (getattr(args, "urls_file", "") or "").strip() and not args.no_follow:
+        raise SystemExit("--urls-file requires --no-follow (explicit universe mode)")
 
     inv_name = f"live_inventory.{part}.csv" if part else "live_inventory.csv"
     meta_name = f"crawl_meta.{part}.json" if part else "crawl_meta.json"
+    edges_name = f"live_link_edges.{part}.csv" if part else "live_link_edges.csv"
+    urls_file = (getattr(args, "urls_file", "") or "").strip()
 
     def log(msg: str) -> None:
         print(msg, flush=True)
@@ -409,7 +443,14 @@ def crawl(args) -> int:
     # appears in the page sitemap too). Segments slice THIS list.
     universe: list[str] = []
     seen_u: set[str] = set()
-    for u in [start] + [u for u, _sm in sm_rows]:
+    universe_src = [start] + [u for u, _sm in sm_rows]
+    if urls_file:
+        # explicit universe (e.g. second pass over link targets discovered
+        # outside the sitemap): one URL per line, '#' comments allowed.
+        universe_src = [ln.strip() for ln in Path(urls_file).read_text(encoding="utf-8").splitlines()
+                        if ln.strip() and not ln.lstrip().startswith("#")]
+        log(f"universe from --urls-file {urls_file}: {len(universe_src)} urls")
+    for u in universe_src:
         if u not in seen_u:
             seen_u.add(u)
             universe.append(u)
@@ -417,6 +458,9 @@ def crawl(args) -> int:
     rows: list[dict] = []
     errors: list[str] = []
     nodes: dict[str, dict] = {}
+    all_edges: list[dict] = []
+    edge_fields = ["source_url", "target_url", "rel", "region", "anchor_text", "count", "self_link",
+                   "data_epoch", "source_system", "collected_at", "data_date"]
 
     def write_outputs(complete: bool, queue_len: int = 0) -> None:
         fieldnames: list[str] = []
@@ -428,6 +472,12 @@ def crawl(args) -> int:
             w = csv.DictWriter(fh, fieldnames=fieldnames, restval="")
             w.writeheader()
             w.writerows(rows)
+        with (out_dir / edges_name).open("w", encoding="utf-8-sig", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=edge_fields, restval="", extrasaction="ignore")
+            w.writeheader()
+            for e in all_edges:
+                w.writerow({**e, "data_epoch": "live", "source_system": "live crawl (crawl_site.py)",
+                            "collected_at": collected_at, "data_date": data_date})
         if not part:
             tree = {"generated_at": collected_at, "base": base, "data_epoch": "live",
                     "source_system": "live crawl (crawl_site.py)", "roots": [start], "nodes": nodes}
@@ -440,6 +490,7 @@ def crawl(args) -> int:
             "universe_size": len(universe),
             "complete": complete, "queue_remaining": queue_len,
             "pages_fetched": len(rows), "sitemap_urls": len(sm_rows), "errors": errors[:200],
+            "link_edges": len(all_edges), "urls_file": urls_file,
             "error_count": len(errors), "robots_status": status,
             "data_epoch": "live", "source_system": "live crawl (crawl_site.py)",
         }
@@ -451,9 +502,11 @@ def crawl(args) -> int:
                 "data_date": data_date, "depth": depth, "parent_url": parent or "",
                 "discovered_via": discovered}
 
-    def record(row, children, error_line, depth, parent, discovered):
+    def record(row, children, error_line, depth, parent, discovered, edges=None):
         if error_line:
             errors.append(error_line)
+        if edges:
+            all_edges.extend(edges)
         if row.get("http_status") not in ("blocked_by_robots",):
             nodes[row["url"]] = {"type": row.get("page_type", ""), "status": row.get("http_status"),
                                  "depth": depth, "children": children, "parent": parent,
@@ -486,9 +539,9 @@ def crawl(args) -> int:
                 }
                 for fut in as_completed(futures):
                     url, depth, parent, discovered = futures[fut]
-                    row, children, error_line = fut.result()
+                    row, children, error_line, edges = fut.result()
                     rows.append(row)
-                    record(row, children, error_line, depth, parent, discovered)
+                    record(row, children, error_line, depth, parent, discovered, edges)
                     remaining -= 1
                     if len(rows) % 25 == 0:
                         log(f"fetched {len(rows)} pages (remaining {remaining})")
@@ -497,11 +550,11 @@ def crawl(args) -> int:
                         log(f"flushed partial outputs at {len(rows)} rows (remaining {remaining})")
         else:
             for i, (url, depth, parent, discovered) in enumerate(allowed):
-                row, children, error_line = make_row(
+                row, children, error_line, edges = make_row(
                     url, depth, parent, discovered, base=base, timeout=args.timeout,
                     no_follow=True, collected_at=collected_at, data_date=data_date)
                 rows.append(row)
-                record(row, children, error_line, depth, parent, discovered)
+                record(row, children, error_line, depth, parent, discovered, edges)
                 if len(rows) % 25 == 0:
                     log(f"fetched {len(rows)} pages (remaining {len(allowed) - i - 1})")
                 if flush_every and len(rows) % flush_every == 0:
@@ -524,11 +577,12 @@ def crawl(args) -> int:
             if not rp.can_fetch(USER_AGENT, url):
                 rows.append(blocked_row(url, depth, parent, discovered))
                 continue
-            row, children, error_line = make_row(
+            row, children, error_line, edges = make_row(
                 url, depth, parent, discovered, base=base, timeout=args.timeout,
                 no_follow=False, collected_at=collected_at, data_date=data_date)
             if error_line:
                 errors.append(error_line)
+            all_edges.extend(edges)
             if row.get("http_status") == 200:
                 nodes[url] = {"type": row.get("page_type", ""), "status": row.get("http_status"),
                               "depth": depth,
@@ -569,6 +623,8 @@ def main() -> int:
                     help="segment start index into the seed+sitemap universe (requires --no-follow)")
     ap.add_argument("--limit", type=int, default=0,
                     help="segment size in pages (0 = all remaining from --offset; requires --no-follow)")
+    ap.add_argument("--urls-file", default="",
+                    help="explicit universe file (one URL per line) instead of seed+sitemap; requires --no-follow")
     ap.add_argument("--part-name", default="",
                     help="segment output suffix: writes live_inventory.<part>.csv + crawl_meta.<part>.json only")
     return crawl(ap.parse_args())
