@@ -130,3 +130,7 @@ tools/content-metadata/runs/*
 # Site-audit: screenshot evidence stays in Drive (IDs + links are in live/live_screenshots_index.csv).
 # Local copies are used only for transcription and are not committed.
 /data/site-audit/live/screenshots/
+
+# Drive delivery bundles (ساخته‌شده برای آپلود؛ در مخزن نگه داشته نمی‌شوند)
+deliverables/build/
+deliverables/*.zip
