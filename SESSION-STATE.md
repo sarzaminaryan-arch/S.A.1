@@ -3,7 +3,7 @@
 PROJECT: S.A.1 — سایت مقالات رنکینگ/تحلیلی ایران (سرزمین آریان)
 SITE_PURPOSE: ۱۰۰ مقالهٔ رقابتی تحلیلی RNK-001..100 با خروجی آمادهٔ انتشار وردپرس؛ هر عدد فقط از دادهٔ مخزن، صفر عدد ساختگی.
 LAST_UPDATED: 2026-12-30T00:29:50Z
-LAST_COMMIT: c8f5198
+LAST_COMMIT: df7a2d9
 ACTIVE_BRANCH: arena/6a4acf20-s-a-1
 STATUS: COMPLETE_100_ARTICLES_READY_FOR_PUBLISH
 CURRENT_STAGE: PUBLICATION_AND_LIVE_QA_PENDING
