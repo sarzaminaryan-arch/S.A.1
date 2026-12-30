@@ -2,7 +2,7 @@
 
 > **آخرین به‌روزرسانی هدر:** ۲۰۲۶-۱۲-۳۰ · 10:55 UTC
 > **شاخهٔ نشست:** `arena/e86954b2-s-a-1` (منشعب از `main` در `bdc4945`؛ HEAD فعلی همان است)
-> **LAST_COMMIT:** `65b5374b1147f30387457ef78d1170c780734f3f` — «site-audit: Phase 1-D final mapping + 1-E unjudged stats» (روی `bdc4945` = merge PR #570)
+> **LAST_COMMIT:** `b5c13de934666cb5faa947d5a9323d6315551f4f` — «site-audit: full internal link graph …» (روی `bdc4945` = merge PR #570؛ PR #571 باز)
 > **وضعیت درخت کاری:** پاک (۰ تغییر).
 > **کار جاری:** آنالیز کل سایت (`docs/site-analysis/`) — فاز ۱ بسته شد: خزش HTML ‏۷۶۴/۷۶۴‏ همه ‏200‏ + Mapping نهایی (۶۱۸/۶۲۲) + آمار بدون قضاوت (`STATS-UNJUDGED.md`) + **گراف کامل لینک داخلی** (`live/live_link_edges.csv` ۵۸٬۱۳۰ یال، `live_link_graph_nodes.csv`، گذر دوم ۵۸۲ مقصد). PR #571 باز. فاز ۲ ⛔ تا دستور صریح مالک.
 > **آخرین رکورد تحویل قالب:** `2.55.40` (۲۰۲۶-۱۲-۲۹)؛ خط اصلی قبلی `DEBT-22` (RNK ‏۴۰/۱۰۰ متن، بچ بعدی `RNK-041..050`).
