@@ -1499,3 +1499,8 @@
 - آپلود در Drive: ساخت پوشهٔ `1kYkiOCKmh8ppyVLeP9qIFxNUnlsIhR5k`، آپلود zip (۶MB) + MANIFEST + تبدیل HANDOFF به Google Doc؛ `make_public` با نقش reader.
 - نسخه‌دار کردن سند در مخزن: `docs/site-analysis/HANDOFF-2026-12-30.md` (کامیت `1b8b7f2`) و افزودن لینک پوشه به README.
 - نکته: zipهای خام GSC در بسته نیستند (در پوشهٔ اصلی Drive مالک باقی‌اند و هش‌شان در `live_gsc_source_files.csv` ثبت است) — در HANDOFF صریح ذکر شد.
+
+## 2026-12-30 — Phase 4 / Phase A (Google-guideline plan, owner order)
+- Commit 5981daf: crawl_site.py now records `link_targets` (target URLs joined by " | ") and `fragment_links` per row; smoke-tested on local server (OK).
+- Plan doc: docs/site-analysis/PHASE-4-EXECUTION-2026-12-30.md (phases A–D; D blocked on GSC export + 28-day window).
+- Dispatched workflow 473793498 (Site audit crawl) on arena/7a1dfd14-s-a-1: part linkg-a (offset 0, limit 382) run 52828202387; part linkg-b (offset 382, limit 382) run 52828206375. Outputs will commit to this branch as live_inventory.linkg-{a,b}.csv.

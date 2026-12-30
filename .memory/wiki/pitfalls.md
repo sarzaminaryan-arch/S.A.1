@@ -64,3 +64,5 @@
 - **نشانه:** پس از ادغام دو سگمنت سنجش نهایی ۲٫۵۵٫۴۴، `crawl_meta.json`/`site_tree.json` دارای `base=""`، `universe_size=0`، `sitemap_urls=0`، `complete=false` شدند، هرچند ۷۶۴ ردیف کامل در `live_inventory.csv` بود.
 - **علت:** در غیاب `--sitemaps` ابزار جهان را نامعین و اندازهٔ آن را صفر فرض می‌کند و فقط همان ردیف‌ها را مرتب می‌سازد؛ آرگومان اختیاری است و حذفش خطا یا هشدار نمی‌دهد.
 - **قاعده:** هر ادغام نهایی حتماً با `--sitemaps data/site-audit/live/live_sitemaps.csv` اجرا شود؛ پیش از کامیت `crawl_meta.json` چک شود (`base`, `universe_size=764`, `sitemap_urls=763`, `status_counts`, `error_count`). فقدان `--sitemaps` به‌معنای ناقص‌بودن موجودی نیست، ولی متادیتا را خراب می‌کند و با یک بازاجرای همان پارت‌ها بدون تغییر ردیف‌ها قابل ترمیم است.
+
+- PIT-22 (2026-12-30): `gh workflow run "<display name>"` fails ("could not find any workflows") when the display name has extra text; use the numeric workflow ID (473793498) from `gh workflow list`.
