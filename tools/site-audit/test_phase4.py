@@ -157,3 +157,49 @@ def test_six_title_drafts_obey_project_budget_not_google_limit():
     assert all(0 < len(t) <= 72 for t in TITLES.values())
     assert all('ساعت' not in t for t in TITLES.values())
     assert 'فیروزکوه' not in TITLES['veresk-bridge']
+
+
+def test_metadata_batch_is_review_only_and_does_not_invent_query_joins(tmp_path):
+    from analyze_phase4_links import write_csv
+    from prepare_phase4_metadata import prepare, TITLES
+    urls = ['https://sarzaminaryan.ir/attraction/' + slug + '/' for slug in TITLES]
+    urls += ['https://sarzaminaryan.ir/city/c' + str(i) + '/' for i in range(20)]
+    inv_rows = [{'url': u, 'http_status': '200', 'page_type': 'city' if '/city/' in u else 'attraction',
+                 'title': 'عنوان فعلی', 'meta_description': 'توضیح فعلی', 'collected_at': '2026-12-30T20:00:00Z'} for u in urls]
+    wp_rows = [{'permalink': u, 'wp_id': i + 1, 'title': 'صفحه ' + str(i)} for i, u in enumerate(urls)]
+    pages = [{'top_pages': u, 'clicks': 1, 'impressions': 100 + i, 'position': '8', 'ctr': '1%',
+              'source_file': 'pages.csv', 'data_date': 'Last 3 months'} for i, u in enumerate(urls[6:])]
+    inv, wp, gsc = [tmp_path / (name + '.csv') for name in ('inventory', 'wp', 'gsc')]
+    for path, rows in ((inv, inv_rows), (wp, wp_rows), (gsc, pages)):
+        write_csv(path, rows, list(rows[0]))
+    manifest = prepare([inv], gsc, wp, tmp_path / 'draft')
+    assert manifest['executable'] is False
+    assert manifest['site_writes_performed'] is False
+    assert manifest['query_page_join_performed'] is False
+    assert manifest['title_drafts'] == 6
+    assert manifest['potential_review_rows'] == 20
+    rows = list(csv.DictReader((tmp_path / 'draft/potential-20-review.csv').open(encoding='utf-8-sig')))
+    assert all(r['title_action'] == 'KEEP_PENDING_QUERY_PAGE_EVIDENCE' for r in rows)
+    assert all(r['query_page_evidence'] == 'NOT_AVAILABLE' for r in rows)
+
+
+def test_pagination_review_preserves_distinct_pages_and_records_missing_pages(tmp_path):
+    from analyze_phase4_links import write_csv
+    from review_phase4_pagination import review
+    base = 'https://sarzaminaryan.ir/attraction/'
+    rows = []
+    for i, article in ((1, 'first'), (2, 'second')):
+        url = base if i == 1 else base + 'page/2/'
+        rows.append({'url': url, 'http_status': '200', 'final_url': url, 'canonical_self': 'yes',
+                     'link_targets': base + ' | ' + base + 'page/2/', 'robots_meta': 'index,follow',
+                     'context_links': json.dumps([{'target': base + article + '/', 'scope': 'main', 'hidden': False}])})
+    missing = 'https://sarzaminaryan.ir/attraction-type/nature/page/2/'
+    rows.append({'url': missing, 'http_status': '404', 'final_url': missing})
+    path = tmp_path / 'probe.csv'
+    fields = sorted({k for r in rows for k in r})
+    write_csv(path, rows, fields)
+    result = review([path], tmp_path / 'review.csv')
+    by_url = {r['url']: r for r in result}
+    assert by_url[base + 'page/2/']['decision'] == 'DISTINCT_LISTING_KEEP_SELF_CANONICAL_AND_LINKS'
+    assert by_url[base + 'page/2/']['new_article_targets_vs_page1'] == 1
+    assert by_url[missing]['decision'] == 'MISSING_PAGE_404_NO_NOINDEX_CHANGE'

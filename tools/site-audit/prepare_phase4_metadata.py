@@ -18,10 +18,10 @@ TITLES = {
 }
 
 
-def prepare(parts, gsc, wp, out):
+def prepare(parts, gsc, wp, out, overlays=()):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    inventory, provenance = load_inventory(parts)
+    inventory, provenance = load_inventory(parts, overlays)
     wp_rows = {normalise(r['permalink']): r for r in read_csv(wp)}
     drafts = []
     for slug, title in TITLES.items():
@@ -79,11 +79,12 @@ def prepare(parts, gsc, wp, out):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--part', action='append', required=True)
+    ap.add_argument('--overlay', action='append', default=[])
     ap.add_argument('--gsc', default='data/site-audit/live/gsc_performance_Last_3_months_pages.csv')
     ap.add_argument('--wp', default='data/site-audit/live/live_wp_export_inventory.csv')
     ap.add_argument('--out', default='data/site-audit/phase4/metadata')
     a = ap.parse_args()
-    print(json.dumps(prepare(a.part, a.gsc, a.wp, a.out), ensure_ascii=False, indent=2))
+    print(json.dumps(prepare(a.part, a.gsc, a.wp, a.out, a.overlay), ensure_ascii=False, indent=2))
 
 
 if __name__ == '__main__':
