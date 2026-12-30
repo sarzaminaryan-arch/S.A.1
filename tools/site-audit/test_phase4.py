@@ -203,3 +203,13 @@ def test_pagination_review_preserves_distinct_pages_and_records_missing_pages(tm
     assert by_url[base + 'page/2/']['decision'] == 'DISTINCT_LISTING_KEEP_SELF_CANONICAL_AND_LINKS'
     assert by_url[base + 'page/2/']['new_article_targets_vs_page1'] == 1
     assert by_url[missing]['decision'] == 'MISSING_PAGE_404_NO_NOINDEX_CHANGE'
+
+
+def test_public_probe_does_not_disable_certificate_or_hostname_checks():
+    import ssl
+    import urllib.request
+    from phase1_probe import make_opener
+    opener = make_opener()
+    https = next(h for h in opener.handlers if isinstance(h, urllib.request.HTTPSHandler))
+    assert https._context.check_hostname is True
+    assert https._context.verify_mode == ssl.CERT_REQUIRED

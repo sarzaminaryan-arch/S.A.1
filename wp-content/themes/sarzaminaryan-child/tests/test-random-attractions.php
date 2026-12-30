@@ -10,7 +10,7 @@
  *      `orderby => rand`, every already-picked id excluded;
  *   3. the ids the page already shows arrive through `$args['exclude']` and are
  *      removed from the query;
- *   4. the markup is escaped, uses real featured images with empty alt (the
+ *   4. the markup is escaped, uses real featured images with escaped descriptive alt (the
  *      title carries the name), lazy loading, and links to each attraction;
  *   5. it is rendered on single-attraction.php after the story/nearby content and
  *      before the closing CTA, exactly once;
@@ -133,6 +133,9 @@ function esc_url( $url ) {
 function esc_html( $text ) {
 	return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' );
 }
+function esc_attr( $text ) {
+	return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' );
+}
 function absint( $value ) {
 	return abs( (int) $value );
 }
@@ -161,6 +164,8 @@ for ( $i = 1; $i <= 30; $i++ ) {
 		$GLOBALS['ra']['meta'][ $id ]['sa_province_id'] = 7;
 	}
 }
+
+$GLOBALS['ra']['posts'][901]->post_title = 'دیدنی "۱" & <آزمون>';
 
 /* The nearby grid passes the ids it already shows; the block must drop them. */
 $args = array( 'exclude' => array( 42, 43 ) );
@@ -204,7 +209,11 @@ ra_assert( 'post__in' === $last['orderby'] || ! isset( $last['orderby'] ) || 'po
 /* 4 — markup safety and structure. */
 ra_assert( false !== strpos( $html, 'href="https://example.test/attraction/' ), 'each card links to its attraction' );
 ra_assert( 4 === substr_count( $html, 'loading="lazy"' ), 'thumbnails are lazy' );
-ra_assert( 4 === substr_count( $html, 'alt=""' ), 'thumbnails carry empty alt (the title names the link)' );
+ra_assert( 0 === substr_count( $html, 'alt=""' ), 'thumbnails must not regress to empty alt (v2.55.44)' );
+foreach ( (array) $last['post__in'] as $ra_selected_id ) {
+	ra_assert( false !== strpos( $html, 'alt="' . esc_attr( get_the_title( $GLOBALS['ra']['posts'][ $ra_selected_id ] ) ) . '"' ), 'each image alt is its escaped attraction title' );
+}
+ra_assert( false !== strpos( $html, 'alt="دیدنی &quot;۱&quot; &amp; &lt;آزمون&gt;"' ), 'quotes, ampersands and angle brackets cannot break the alt attribute' );
 ra_assert( false === strpos( $html, 'http://' ), 'no insecure URLs' );
 
 /* 5 — one render, at the end of the attraction template. */

@@ -1,0 +1,84 @@
+{
+  "snapshot_collected_at_min": "2026-12-30T20:14:17Z",
+  "snapshot_collected_at_max": "2026-12-30T20:23:45Z",
+  "inventory_rows": 764,
+  "sitemap_universe": 764,
+  "missing_urls": [],
+  "unexpected_urls": [],
+  "fetch_status_counts": {
+    "200": 764
+  },
+  "failed_fetch_urls": [],
+  "context_sources_measured": 764,
+  "context_coverage": "complete_dom_snapshot",
+  "healthy_urls_without_observed_inlinks": 0,
+  "discovered_rows": 147,
+  "discovered_unique_urls": 147,
+  "discovered_status_counts": {
+    "200": 147
+  },
+  "discovered_with_any_inlink": 147,
+  "discovered_with_prose_inlink": 136,
+  "discovered_with_main_inlink": 146,
+  "observed_links_to_historical_redirect_origins": 8,
+  "inputs": [
+    {
+      "path": "data/site-audit/live/live_inventory.p4ctx000.csv",
+      "sha256": "43496bc16671b5264dac9d63acd784ee3318089079688fd20b74893217197b8c",
+      "rows": 128
+    },
+    {
+      "path": "data/site-audit/live/live_inventory.p4ctx128.csv",
+      "sha256": "aa6069ae1ebc1adbc0874c25bd08c31f3fcaec35618307b1db95c39cd252c29f",
+      "rows": 128
+    },
+    {
+      "path": "data/site-audit/live/live_inventory.p4ctx256.csv",
+      "sha256": "db0c1127d07e0109449d6cccbed3e8f6e81c4625d622c35690edb440dc754117",
+      "rows": 128
+    },
+    {
+      "path": "data/site-audit/live/live_inventory.p4ctx384.csv",
+      "sha256": "b784cfc79683c43ac805809d60d5955f617d20a27875c79e0066f203016e562b",
+      "rows": 128
+    },
+    {
+      "path": "data/site-audit/live/live_inventory.p4ctx512.csv",
+      "sha256": "231fd08ce45892fff2c35d4d451ccb2945bd8ae629faa9ca0bf7bdc6c9a2dfbb",
+      "rows": 128
+    },
+    {
+      "path": "data/site-audit/live/live_inventory.p4ctx640.csv",
+      "sha256": "8a300b31e97906bc97e2021a4a636d393c4be2600631bb3640b925dc9a4bfa2a",
+      "rows": 124
+    },
+    {
+      "path": "data/site-audit/live/live_inventory.p4recheck.csv",
+      "sha256": "22aca418eb49ab57280f583cd0bf6adeb505a552aa5e66d5e2fcd1209ea07a6b",
+      "rows": 24,
+      "applied_rechecks": 12,
+      "extra_probes_reviewed_separately": 12
+    },
+    {
+      "path": "data/site-audit/live/gsc_indexing_drilldown_discovered_currently_not_indexed_all_known_pages_table.csv",
+      "sha256": "a115696593d7459bd5ba5dc12d6a1ff9e125468f100a0284c3e1bbc2ddf5dd24"
+    },
+    {
+      "path": "data/site-audit/live/live_sitemaps.csv",
+      "sha256": "3628da1c17bd3de05d657ccaa8f2cc5df3d7f62d2718a1f42a90d7bfe8fc07a5"
+    },
+    {
+      "path": "data/site-audit/phase1/phase1_probe_results.csv",
+      "sha256": "8eebc19ca39d8eb52ab8d4b02f9cde346c99ede16601ad3a7e0b3f25e1cd88aa"
+    }
+  ],
+  "limitations": [
+    "GSC bucket date is not a current indexing verdict.",
+    "1970-01-01 is unknown, not a real crawl date.",
+    "Source counts exclude self-links; all counts are observed, not Googlebot crawl evidence.",
+    "DOM prose/main classification is not editorial or topical relevance.",
+    "HTML response parsing does not execute JavaScript or prove computed CSS visibility.",
+    "Navigation includes header/footer/aside/breadcrumbs/TOC. Ordinary region counts exclude hidden and nofollow/ugc/sponsored links.",
+    "Historical redirect hops are not re-counted; final destinations are verified only when an explicit recheck matches."
+  ]
+}

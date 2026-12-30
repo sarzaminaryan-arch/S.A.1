@@ -1,4 +1,6 @@
 {
+  "snapshot_collected_at_min": "2026-12-30T19:55:53Z",
+  "snapshot_collected_at_max": "2026-12-30T19:55:58Z",
   "inventory_rows": 764,
   "sitemap_universe": 764,
   "missing_urls": [],
@@ -44,7 +46,7 @@
     },
     {
       "path": "data/site-audit/phase1/phase1_probe_results.csv",
-      "sha256": "d43705522f232dd54276cf7f3044f30d0a3305fc775bb392280255f7b09e50b5"
+      "sha256": "8eebc19ca39d8eb52ab8d4b02f9cde346c99ede16601ad3a7e0b3f25e1cd88aa"
     }
   ],
   "limitations": [
@@ -54,6 +56,6 @@
     "DOM prose/main classification is not editorial or topical relevance.",
     "HTML response parsing does not execute JavaScript or prove computed CSS visibility.",
     "Navigation includes header/footer/aside/breadcrumbs/TOC. Ordinary region counts exclude hidden and nofollow/ugc/sponsored links.",
-    "Historical redirect destinations require fresh verification before any edits."
+    "Historical redirect hops are not re-counted; final destinations are verified only when an explicit recheck matches."
   ]
 }

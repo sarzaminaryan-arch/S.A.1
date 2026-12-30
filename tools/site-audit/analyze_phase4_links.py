@@ -28,7 +28,7 @@ def read_csv(path):
 
 def write_csv(path, rows, fields):
     with Path(path).open('w', encoding='utf-8-sig', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=fields)
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
@@ -161,6 +161,7 @@ def analyze(parts, discovered, sitemaps, probe, out, overlays=()):
                      for u in sorted({r['url'] for r in discovered_rows})
                      for source, scope, anchor in sorted(anchors[u])]
     write_csv(out / 'discovered_anchor_evidence.csv', evidence_rows, ['target_url', 'source_url', 'region', 'anchor'])
+    recheck_measurements = {normalise(r['url']): r for p in overlays for r in read_csv(p)}
     redirect_rows = []
     for old in read_csv(probe):
         if old.get('final_status') != '200' or not old.get('redirect_hops', '').isdigit() or int(old['redirect_hops']) == 0:
@@ -168,20 +169,25 @@ def analyze(parts, discovered, sitemaps, probe, out, overlays=()):
         source, dest = normalise(old['url']), normalise(old['final_url'])
         if source == dest:
             continue
+        check = recheck_measurements.get(source, {})
+        verified = check.get('http_status') == '200' and normalise(check.get('final_url', '')) == dest and check.get('redirected') == 'yes'
         for origin in sorted(incoming['all'][source]):
             scopes = [scope for scope in ('prose', 'main', 'navigation', 'other') if origin in incoming[scope][source]]
             redirect_rows.append({'source_url': origin, 'redirect_origin': source, 'final_destination': dest,
                                   'observed_regions': '|'.join(scopes) or 'unknown',
                                   'historical_redirect_hops': old['redirect_hops'],
                                   'redirect_collected_at': old.get('collected_at', ''),
-                                  'current_redirect_verified': 'no'})
+                                  'current_redirect_verified': 'yes' if verified else 'no',
+                                  'redirect_verified_at': check.get('collected_at', '') if verified else ''})
     write_csv(out / 'root_origin_inlinks.csv', redirect_rows,
-              ['source_url', 'redirect_origin', 'final_destination', 'observed_regions', 'historical_redirect_hops', 'redirect_collected_at', 'current_redirect_verified'])
+              ['source_url', 'redirect_origin', 'final_destination', 'observed_regions', 'historical_redirect_hops', 'redirect_collected_at', 'current_redirect_verified', 'redirect_verified_at'])
     # Five historical fetch failures are explicitly checked against this snapshot.
     checks = ('/province/chaharmahal-bakhtiari/', '/city/bukan/', '/city/dezful/', '/city/ghorveh/', '/city/qasr-e-qand/')
     rechecks = [facts(BASE + p) for p in checks]
     write_csv(out / 'fetch_rechecks.csv', rechecks, fields)
-    summary = {'inventory_rows': len(rows), 'sitemap_universe': len(universe), 'missing_urls': missing,
+    dates = [r['collected_at'] for r in rows.values() if r.get('collected_at')]
+    summary = {'snapshot_collected_at_min': min(dates) if dates else '',
+               'snapshot_collected_at_max': max(dates) if dates else '', 'inventory_rows': len(rows), 'sitemap_universe': len(universe), 'missing_urls': missing,
                'unexpected_urls': sorted(rows.keys() - universe), 'fetch_status_counts': dict(Counter(r['http_status'] for r in rows.values())),
                'failed_fetch_urls': errors, 'context_sources_measured': len(context_sources), 'context_coverage': coverage,
                'healthy_urls_without_observed_inlinks': sum(r['http_status'] == '200' and r['all_source_count'] == 0 for r in graph_rows),
@@ -197,7 +203,7 @@ def analyze(parts, discovered, sitemaps, probe, out, overlays=()):
                               'DOM prose/main classification is not editorial or topical relevance.',
                               'HTML response parsing does not execute JavaScript or prove computed CSS visibility.',
                               'Navigation includes header/footer/aside/breadcrumbs/TOC. Ordinary region counts exclude hidden and nofollow/ugc/sponsored links.',
-                              'Historical redirect destinations require fresh verification before any edits.']}
+                              'Historical redirect hops are not re-counted; final destinations are verified only when an explicit recheck matches.']}
     (out / 'link_audit_summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n')
     return summary
 

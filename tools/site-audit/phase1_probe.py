@@ -111,6 +111,13 @@ def probe(opener: urllib.request.OpenerDirector, url: str) -> dict:
     }
 
 
+def make_opener():
+    """Keep TLS certificate and hostname checks enabled on public evidence."""
+    return urllib.request.build_opener(
+        urllib.request.HTTPSHandler(context=ssl.create_default_context()), _NoRedirect
+    )
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Phase-1 read-only URL probe")
     ap.add_argument(
@@ -124,12 +131,7 @@ def main(argv=None) -> int:
     ap.add_argument("--limit", type=int, default=0, help="0 = all rows")
     args = ap.parse_args(argv)
 
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-    opener = urllib.request.build_opener(
-        urllib.request.HTTPSHandler(context=ctx), _NoRedirect
-    )
+    opener = make_opener()
 
     with open(args.input, newline="", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
