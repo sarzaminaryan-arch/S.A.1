@@ -45,8 +45,14 @@ def _first(pattern: str, html: str) -> str:
 
 def probe_once(opener: urllib.request.OpenerDirector, url: str):
     """One GET with no redirect following. Returns (status, location, html)."""
+    # Testlist URLs from GSC exports can carry raw non-ASCII paths or stray
+    # whitespace; percent-encode them so urllib accepts the request.
+    clean = url.replace("\r", "").replace("\n", "").replace("\t", "").strip()
+    from urllib.parse import quote
+
+    encoded = quote(clean, safe=":/?&=%#@!$&'()*+,;=-._~")
     req = urllib.request.Request(
-        url, headers={"User-Agent": "SarzaminPhase1Probe/1.0 (read-only)"}
+        encoded, headers={"User-Agent": "SarzaminPhase1Probe/1.0 (read-only)"}
     )
     try:
         with opener.open(req, timeout=TIMEOUT) as resp:
