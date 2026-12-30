@@ -94,3 +94,18 @@ PII (نام/ایمیل/تلفن اشخاص)، رمز و توکن، نمرهٔ س
 | `report_gsc_email_metrics.csv` | `metric` (تکراری) | دو مقدار متفاوت برای کلیک ۲۸ روزه — عمداً هر دو نگه داشته شد |
 
 فایل متنی خام: `live/report_2026-12-30_text.txt` (۱۵ صفحه، ۱۸٬۸۴۸ کاراکتر) و robots استخراج‌شده: `live/live_robots_txt_from_report_2026-12-30.txt`.
+
+## ۹. جدول‌های نسخهٔ کلین‌شدهٔ گزارش (`live/report_v2_*.csv`)
+
+همه با `data_epoch=live`، `source_system` = «… PDF report v2 (cleaned) …»، `source_file=report_2026-12-30_v2.pdf`، `collected_at=2026-12-30`، `data_date=2026-12-24..2026-12-29`.
+
+| فایل | کلید | یادداشت |
+|---|---|---|
+| `report_v2_meta.csv` | `variant` | هویت فایل کلین‌شده + تفاوت با v1 |
+| `report_v2_clean_summary.csv` | `row_order` | ۴ ستون: `whole_site` · `suspicious_direct_desktop` · `clean_traffic` · `clean_share`. برچسب‌های فارسی در PDF گلیف نمایشی‌اند؛ `metric_key` بر اساس **ترتیب چاپ** تعیین شده و در ستون `metric_key_source` ثبت است |
+| `report_v2_clean_daily.csv` | `date` | ۴ گروه ستون: نشست/بازدید (کل، مشکوک، تمیز، سهم) + تعامل و مدت تمیز |
+| `report_v2_clean_channels.csv` | `session_default_channel_group` | مقدار `Direct (mobile/tablet)` عیناً از گزارش |
+| `report_v2_clean_devices.csv` | `device_category` | — |
+| `report_v2_clean_pages.csv` | `page_path` | ۲۰ سطر برش نمایشی |
+| `report_v2_qc.csv` | `check` | فقط جمع‌زدن سطرها و مقایسه با عدد گزارش؛ `status` = `equal` / `differs_needs_review` / `partial_table_as_printed` |
+| `diff/report_v1_vs_v2.csv` | `check` | مقایسهٔ دو نسخه (`data_epoch=live`, `validity=comparison_of_two_report_variants`) |
