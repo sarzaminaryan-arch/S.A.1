@@ -736,7 +736,17 @@ function sa_sports_seo_title( $post ) {
 	}
 	if ( '' !== $kind ) {
 		$province = sa_sports_province( $kind );
-		return 'ورزش ' . $province['name'] . '؛ باشگاه‌ها و قهرمانان استان فصل ۱۴۰۵–۱۴۰۶';
+		// v2.55.43 (Phase-3 SEO-11): with long province names the season suffix
+		// pushed 8 sports titles past the 72-char cap (crawl: 73–81 chars incl.
+		// brand). Keep ≤72 by dropping the season when it does not fit.
+		$base = 'ورزش ' . $province['name'] . '؛ باشگاه‌ها و قهرمانان استان';
+		$full = $base . ' فصل ۱۴۰۵–۱۴۰۶';
+		$brand = function_exists( 'sa_brand_name' ) ? (string) sa_brand_name() : '';
+		$probe = $full . ( '' !== $brand ? ' | ' . $brand : '' );
+		if ( function_exists( 'mb_strlen' ) && mb_strlen( $probe, 'UTF-8' ) <= 72 ) {
+			return $full;
+		}
+		return $base;
 	}
 	return '';
 }

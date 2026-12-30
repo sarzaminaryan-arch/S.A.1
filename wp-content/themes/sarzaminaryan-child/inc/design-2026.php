@@ -826,7 +826,23 @@ function sa_2026_cover_markup( $post_id, $classes = 'w-full h-full object-cover'
 	}
 
 	if ( $url ) {
-		return '<img src="' . esc_url( $url ) . '" alt="" class="' . esc_attr( $classes ) . '" loading="lazy" decoding="async">';
+		// v2.55.43 (Phase-3 SEO-10): never render alt="" — the crawl counted this
+		// hardcoded empty alt on every card. Chain: content-image alt →
+		// featured attachment alt meta → post title.
+		$alt = '';
+		if ( ! $thumb && isset( $found['alt'] ) ) {
+			$alt = trim( (string) $found['alt'] );
+		}
+		if ( '' === $alt && function_exists( 'get_post_thumbnail_id' ) ) {
+			$thumb_id = (int) get_post_thumbnail_id( $post_id );
+			if ( $thumb_id ) {
+				$alt = trim( (string) get_post_meta( $thumb_id, '_wp_attachment_image_alt', true ) );
+			}
+		}
+		if ( '' === $alt && function_exists( 'get_the_title' ) ) {
+			$alt = trim( wp_strip_all_tags( (string) get_the_title( $post_id ) ) );
+		}
+		return '<img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '" class="' . esc_attr( $classes ) . '" loading="lazy" decoding="async">';
 	}
 
 	return '<span class="w-full h-full flex items-center justify-center bg-brand-forestSoft text-brand-forest text-[11px] font-bold px-3 text-center">'

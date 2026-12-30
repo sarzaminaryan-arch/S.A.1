@@ -307,13 +307,15 @@ def make_row(url, depth, parent, discovered, *, base, timeout, no_follow,
         text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", body, flags=re.S | re.I)
         text = re.sub(r"<[^>]+>", " ", text)
         words = [w for w in re.split(r"\s+", text) if len(w) > 1]
-        internal = external = 0
+        internal = external = fragment_links = 0
         for href in p.links:
             target = norm(base, href)
             if not target:
                 continue
             if urllib.parse.urlsplit(target).netloc == urllib.parse.urlsplit(base).netloc:
                 internal += 1
+                if "#" in href:
+                    fragment_links += 1
                 if target.startswith(base) and target not in children:
                     children.append(target)
             else:
@@ -354,6 +356,8 @@ def make_row(url, depth, parent, discovered, *, base, timeout, no_follow,
             "word_count": len(words),
             "internal_links": internal,
             "external_links": external,
+            "link_targets": " | ".join(children),
+            "fragment_links": fragment_links,
             "images_total": p.images,
             "images_without_alt": p.images_without_alt,
         })

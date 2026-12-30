@@ -1,0 +1,15 @@
+metric,value,kind,url,device,data_epoch,source_system,collected_at,validity
+category_performance_score,86,lab_score_mobile_homepage,https://sarzaminaryan.ir/,Mobile,live,PageSpeed Insights screenshot psi-mobile.png 2026-12-30 + transcription in user message,2026-12-30,transcribed_from_screenshot
+category_accessibility_score,100,lab_score_mobile_homepage,https://sarzaminaryan.ir/,Mobile,live,PageSpeed Insights screenshot psi-mobile.png 2026-12-30 + transcription in user message,2026-12-30,transcribed_from_screenshot
+category_best_practices_score,100,lab_score_mobile_homepage,https://sarzaminaryan.ir/,Mobile,live,PageSpeed Insights screenshot psi-mobile.png 2026-12-30 + transcription in user message,2026-12-30,transcribed_from_screenshot
+category_seo_score,100,lab_score_mobile_homepage,https://sarzaminaryan.ir/,Mobile,live,PageSpeed Insights screenshot psi-mobile.png 2026-12-30 + transcription in user message,2026-12-30,transcribed_from_screenshot
+category_agentic_browsing,3/3,lab_score_mobile_homepage,https://sarzaminaryan.ir/,Mobile,live,PageSpeed Insights screenshot psi-mobile.png 2026-12-30 + transcription in user message,2026-12-30,transcribed_from_screenshot
+field_lcp,1.9 s,field_data_pass,https://sarzaminaryan.ir/,Mobile,live,PageSpeed Insights screenshot psi-mobile.png 2026-12-30 + transcription in user message,2026-12-30,transcribed_from_screenshot
+field_inp,213 ms,field_data_FAIL,https://sarzaminaryan.ir/,Mobile,live,PageSpeed Insights screenshot psi-mobile.png 2026-12-30 + transcription in user message,2026-12-30,transcribed_from_screenshot
+field_cls,0,field_data_pass,https://sarzaminaryan.ir/,Mobile,live,PageSpeed Insights screenshot psi-mobile.png 2026-12-30 + transcription in user message,2026-12-30,transcribed_from_screenshot
+field_assessment,Failed,field_data,https://sarzaminaryan.ir/,Mobile,live,PageSpeed Insights screenshot psi-mobile.png 2026-12-30 + transcription in user message,2026-12-30,transcribed_from_screenshot
+lab_fcp,2.7 s,lab_mobile,https://sarzaminaryan.ir/,Mobile,live,PageSpeed Insights screenshot psi-mobile.png 2026-12-30 + transcription in user message,2026-12-30,transcribed_from_screenshot
+lab_lcp,2.7 s,lab_mobile,https://sarzaminaryan.ir/,Mobile,live,PageSpeed Insights screenshot psi-mobile.png 2026-12-30 + transcription in user message,2026-12-30,transcribed_from_screenshot
+lab_tbt,0 ms,lab_mobile,https://sarzaminaryan.ir/,Mobile,live,PageSpeed Insights screenshot psi-mobile.png 2026-12-30 + transcription in user message,2026-12-30,transcribed_from_screenshot
+lab_cls,0.007,lab_mobile,https://sarzaminaryan.ir/,Mobile,live,PageSpeed Insights screenshot psi-mobile.png 2026-12-30 + transcription in user message,2026-12-30,transcribed_from_screenshot
+lab_speed_index,4.6 s,lab_mobile_transcribed_from_screenshot,https://sarzaminaryan.ir/,Mobile,live,PageSpeed Insights screenshot psi-mobile.png 2026-12-30 + transcription in user message,2026-12-30,transcribed_from_screenshot
