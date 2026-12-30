@@ -1507,3 +1507,7 @@
 - runها: g000 ‏`52725339310`، g191 ‏`52725343271`، g382 ‏`52725347175`، g573 ‏`52725350779`، retry8 ‏`52726244249`، pass2 ‏`52726247816` — همه success.
 - خروجی: `live_link_edges.csv`، `live_link_graph_nodes.csv`، `live_link_graph_stats.csv`، `live_link_targets_unknown.txt`؛ `STATS-UNJUDGED.md` §۱۲؛ `DATA-DICTIONARY.md` §۱۰؛ PIT-20.
 
+
+## ۲۰۲۶-۱۲-۳۰ · ~10:25 UTC — بستهٔ BIG-DATE-S-A
+- پوشهٔ `BIG-DATE-S-A/` در ریشهٔ مخزن (۱۷۶ فایل، ~۳۷ MB؛ کپی `data/site-audit` + `docs/site-analysis` + `tools/site-audit`) با `INDEX.md` و `MANIFEST.csv` (نوع/اندازه/تاریخ/SHA-256) — کامیت `b1fee27`.
+- کپی در Google Drive (عمومی-خواندنی): پوشهٔ `BIG-DATE-S-A` id `1jJ7tB0TnlfGN7cSMqpZysYFR8Snbhq4g` شامل `BIG-DATE-S-A.zip` (sha256 dca0dbac…55e140)، `INDEX.md`، `MANIFEST.csv`، `STATS-UNJUDGED.md`.
