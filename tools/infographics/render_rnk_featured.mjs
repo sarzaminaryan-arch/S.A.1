@@ -77,6 +77,13 @@ const CLUSTER_PALETTES = {
   "جمعیت و مقیاس": { accent: "#1D4ED8", accentSoft: ["#1D4ED8", "#3D6BE0", "#6489EC", "#8EA9F2", "#B4C6F6"], soft: "#DBEAFE" },
   "سن و نیروی انسانی": { accent: "#0F766E", accentSoft: ["#0F766E", "#2A9D8F", "#57B8A5", "#8FD0C2", "#BFE3DB"], soft: "#CCFBF1" },
   "ثروت، فقر و اقتصاد": { accent: "#15803D", accentSoft: ["#15803D", "#389E5B", "#63BC83", "#93D3AC", "#C2E6D2"], soft: "#DCFCE7" },
+  "بازار کار و بیکاری": { accent: "#6D28D9", accentSoft: ["#6D28D9", "#7C4AE0", "#9370EA", "#AE97F2", "#C9BDF8"], soft: "#EDE9FE" },
+  "آموزش، سواد و فرهنگ": { accent: "#C2410C", accentSoft: ["#C2410C", "#D15A24", "#DE7740", "#EAA06E", "#F4C6A3"], soft: "#FFEDD5" },
+  "اقلیم و آب‌وهوا": { accent: "#0284C7", accentSoft: ["#0284C7", "#2799D4", "#4FAEE0", "#7DC3EC", "#AEDBF5"], soft: "#E0F2FE" },
+  "جغرافیا، مرز و فاصله": { accent: "#854D0E", accentSoft: ["#854D0E", "#9A6A2B", "#AE884B", "#C2A470", "#D6C29E"], soft: "#FEF3C7" },
+  "سلامت، درمان و امنیت": { accent: "#059669", accentSoft: ["#059669", "#1FA97E", "#41B694", "#6CC7AB", "#97D8C4"], soft: "#D1FAE5" },
+  "گردشگری، یونسکو و اصالت": { accent: "#DB2777", accentSoft: ["#DB2777", "#E24A8A", "#E971A3", "#F09DC1", "#F7C5DB"], soft: "#FCE7F3" },
+  "ورزش، SIS و نبردها": { accent: "#DC2626", accentSoft: ["#DC2626", "#E0443A", "#E9675F", "#F08F89", "#F6BBB7"], soft: "#FEE2E2" },
 };
 let P = { ...BASE_P, ...CLUSTER_PALETTES["جمعیت و مقیاس"] };
 
@@ -111,6 +118,76 @@ const SHORT_TITLE = {
   "RNK-028": "پرتورم‌ترین و کم‌تورم‌ترین استان‌های ایران",
   "RNK-029": "بیشترین سهم سه دهک بالای درآمدی",
   "RNK-030": "سپردهٔ بانکی ۱۰ استان برتر ایران",
+  "RNK-031": "پربیکارترین شهرستان‌های ایران",
+  "RNK-032": "کم‌بیکارترین شهرستان‌های ایران",
+  "RNK-033": "بیکارترین و پرکارترین استان‌ها",
+  "RNK-034": "فعال‌ترین شهرستان‌های ایران",
+  "RNK-035": "کمترین مشارکت اقتصادی زنان در شهرستان‌ها",
+  "RNK-036": "۱۰ شهرستان با بیشترین بیکاری زنان",
+  "RNK-037": "بالاترین بیکاری مردان در شهرستان‌ها",
+  "RNK-038": "بالاترین بیکاری فارغ‌التحصیلان در شهرستان‌ها",
+  "RNK-039": "بهترین شهرها برای اشتغال فارغ‌التحصیلان",
+  "RNK-040": "بالاترین و پایین‌ترین نرخ بیکاری استان‌ها",
+  "RNK-041": "تحصیل‌کرده‌ترین شهرستان‌های ایران",
+  "RNK-042": "کمترین سهم تحصیلات دانشگاهی در شهرستان‌ها",
+  "RNK-043": "باسوادترین شهرستان‌های ایران",
+  "RNK-044": "پایین‌ترین نرخ باسوادی در شهرستان‌ها",
+  "RNK-045": "باسوادترین زنان شهرستان‌های ایران",
+  "RNK-046": "باسوادترین استان‌های ایران",
+  "RNK-047": "۶ شهر خلاق ایران در یونسکو",
+  "RNK-048": "سرانهٔ کتابخانهٔ عمومی در استان‌ها",
+  "RNK-049": "۱۰ استان برتر کنکور ایران",
+  "RNK-050": "پرافتخارترین استان‌های ایران در یونسکو",
+  "RNK-051": "گرم‌ترین و سردترین استان‌های ایران",
+  "RNK-052": "پربارش‌ترین و کم‌بارش‌ترین استان",
+  "RNK-053": "آفتابی‌ترین استان‌های ایران",
+  "RNK-054": "مرطوب‌ترین و خشک‌ترین استان‌ها",
+  "RNK-055": "سردترین زمستان‌های استان‌های ایران",
+  "RNK-056": "داغ‌ترین تابستان‌های ایران",
+  "RNK-057": "چهارفصل‌ترین استان‌های ایران",
+  "RNK-058": "خوش‌آب‌وهواترین استان‌های ایران",
+  "RNK-059": "برترین استان‌ها برای انرژی خورشیدی",
+  "RNK-060": "پرطرفدارترین مقاصد سفر ایران",
+  "RNK-061": "مرتفع‌ترین شهرستان‌های ایران",
+  "RNK-062": "کم‌ارتفاع‌ترین شهرستان‌های ایران",
+  "RNK-063": "دورترین شهرستان‌ها از تهران",
+  "RNK-064": "دورترین شهرهای بزرگ ایران از تهران",
+  "RNK-065": "دورترین شهرستان از مرکز استان",
+  "RNK-066": "پرهمسایه‌ترین استان‌های ایران",
+  "RNK-067": "کم‌همسایه‌ترین استان‌های ایران",
+  "RNK-068": "شمالی‌ترین و جنوبی‌ترین شهرستان‌های ایران",
+  "RNK-069": "بلندترین و پست‌ترین مراکز استان",
+  "RNK-070": "بیشترین کد پلاک خودرو در استان‌ها",
+  "RNK-071": "۱۰ استان پرافتخار جهانی ایران",
+  "RNK-072": "۷ استان صدرنشین میراث جهانی یونسکو",
+  "RNK-073": "میزبانان ذخیره‌گاه‌های زیست‌کره در ایران",
+  "RNK-074": "۳ ژئوپارک جهانی ایران در یونسکو",
+  "RNK-075": "روستاهای جهانی گردشگری در ایران",
+  "RNK-076": "۱۰ شهرستان کهن و اصیل ایران",
+  "RNK-077": "برترین استان‌ها در جاذبه‌های طبیعی",
+  "RNK-078": "برترین استان‌ها در آثار تاریخی ثبت‌شده",
+  "RNK-079": "جایگاه ایران در میراث جهانی یونسکو",
+  "RNK-080": "استان‌های دارای بیشترین شهر گردشگرپذیر",
+  "RNK-081": "۹ قطب بزرگ پزشکی ایران",
+  "RNK-082": "۱۰ استان با بیشترین تعداد پزشک",
+  "RNK-083": "بیشترین و کمترین سرانهٔ پزشک در ایران",
+  "RNK-084": "۷ شهر امن ایران",
+  "RNK-085": "بیشترین مراجعهٔ نزاع به پزشکی قانونی",
+  "RNK-086": "آلوده‌ترین و پاک‌ترین شهرهای ایران",
+  "RNK-087": "پرتلفات‌ترین استان‌ها در تصادفات جاده‌ای",
+  "RNK-088": "زلزله‌خیزترین استان‌های ایران",
+  "RNK-089": "رکوردداران فرونشست زمین در ایران",
+  "RNK-090": "امید به زندگی در استان‌های ایران",
+  "RNK-091": "ورزشی‌ترین استان‌های ایران",
+  "RNK-092": "بزرگ‌ترین قطب‌های باشگاهی فوتبال ایران",
+  "RNK-093": "پرافتخارترین شهرستان‌های ورزشی ایران",
+  "RNK-094": "فوتبال‌خیزترین شهرستان‌های ایران",
+  "RNK-095": "۱۰ شهرستان صدرنشین شاخص SIS",
+  "RNK-096": "ضعیف‌ترین شهرستان‌ها در شاخص SIS",
+  "RNK-097": "برترین و ضعیف‌ترین استان‌ها در شاخص SIS",
+  "RNK-098": "برترین استان‌های گردشگری و فرهنگی ایران",
+  "RNK-099": "برترین استان‌های همه‌جانبهٔ ایران",
+  "RNK-100": "بهترین استان ایران برای زندگی",
 };
 const UNIT_LINE = {
   "RNK-007": "درصد رشد سالانهٔ جمعیت",
@@ -132,11 +209,27 @@ const UNIT_LINE = {
   "RNK-028": "درصد تورم سالانه",
   "RNK-029": "درصد خانوارهای سه دهک بالا",
   "RNK-030": "هزار میلیارد تومان (همت) سپرده",
+  "RNK-033": "درصد نرخ بیکاری · تابستان ۱۴۰۵",
+  "RNK-040": "درصد نرخ بیکاری · تابستان ۱۴۰۵",
+  "RNK-051": "درجهٔ سلسیوس · میانگین سالانه",
+  "RNK-052": "میلی‌متر · بارش سالانه",
+  "RNK-053": "کیلووات‌ساعت بر مترمربع در روز",
+  "RNK-054": "درصد رطوبت نسبی",
+  "RNK-057": "درجهٔ سلسیوس · اختلاف تابستان و زمستان",
+  "RNK-059": "کیلووات‌ساعت بر مترمربع در روز",
+  "RNK-062": "متر زیر سطح دریا",
+  "RNK-068": "عرض جغرافیایی",
+  "RNK-069": "متر · ارتفاع مرکز استان",
+  "RNK-083": "پزشک به ازای هر ۱۰ هزار نفر",
+  "RNK-088": "تعداد زمین‌لرزهٔ ثبت‌شده",
+  "RNK-090": "سال · امید به زندگی",
+  "RNK-097": "امتیاز شاخص ترکیبی SIS",
+  "RNK-100": "امتیاز شاخص ترکیبی SIS",
 };
 
 function loadArticles() {
   const map = new Map();
-  for (const fn of ["pilot-data.json", "batch2-data.json", "batch3-data.json", "batch4-data.json", "batch5-data.json", "batch6-data.json", "batch7-data.json"]) {
+  for (const fn of ["pilot-data.json", "batch2-data.json", "batch3-data.json", "batch4-data.json", "batch5-data.json", "batch6-data.json", "batch7-data.json", "extra-data.json"]) {
     const p = path.join(INFO, fn);
     if (!fs.existsSync(p)) continue;
     const d = JSON.parse(fs.readFileSync(p, "utf8"));
@@ -251,14 +344,14 @@ function podium(items, { fmt = fmtDisplay } = {}) {
 }
 
 // Two extremes as vertical bars (linear; the tiny bar is the story when the ratio is huge).
-function versusBars(top, bot, { topFmt, botFmt, pillBig, pillSmall }) {
+function versusBars(top, bot, { topFmt, botFmt, pillBig, pillSmall, insideTop = false }) {
   const baseline = 520;
   const hTop = 248;
   const hBot = Math.max(12, Math.round(hTop * (bot.value / top.value)));
   const topX = R - 308, botX = L;
   let s = ground(baseline);
   s += `<rect x="${topX}" y="${baseline - hTop}" width="308" height="${hTop}" rx="14" fill="${P.accent}"/>`;
-  s += rtlText(topX + 154, baseline - hTop - 22, topFmt(top), { size: 33, color: P.accent, anchor: "middle" });
+  s += insideTop ? rtlText(topX + 154, baseline - hTop + 44, topFmt(top), { size: 33, color: "#FFFFFF", anchor: "middle" }) : rtlText(topX + 154, baseline - hTop - 22, topFmt(top), { size: 33, color: P.accent, anchor: "middle" });
   s += rtlText(topX + 154, baseline + 48, top.name, { size: 34, anchor: "middle" });
   s += `<rect x="${botX}" y="${baseline - hBot}" width="308" height="${hBot}" rx="7" fill="${P.orange}"/>`;
   const labelY = Math.min(baseline - hBot - 66, baseline - 92);
@@ -485,6 +578,38 @@ function chart019(a) {
   return s;
 }
 
+const hi = (arr) => arr.reduce((m, x) => (x.value > m.value ? x : m), arr[0]);
+const lo = (arr) => arr.reduce((m, x) => (x.value < m.value ? x : m), arr[0]);
+const degFmt = (it) => fmtDisplay(it).replace("°C", " درجه");
+const meterFmt = (it) => fmtDisplay(it).replace(/m$/, " متر");
+const cmFmt = (it) => fmtDisplay(it).replace(/cm$/, " سانتی‌متر");
+const northFmt = (it) => fmtDisplay(it).replace("°N", " شمالی");
+// All-negative series (cold months, below-sea elevations): bar length by depth/coldness.
+function signedBars(a, fmt) {
+  return vBars(a.items.map((it) => ({ ...it, value: Math.abs(it.value) })), { fmt });
+}
+// Ranked rows without proportional encoding (mixed-unit series like RNK-074).
+function listRows(items) {
+  let s = "";
+  items.forEach((it, i) => {
+    const y = 292 + i * 52;
+    s += rtlText(R, y, it.name, { size: 27 });
+    s += ltrText(L, y, fa(String(it.display ?? it.value)), { size: 27, color: P.accent });
+    if (i < items.length - 1) s += `<line x1="${L}" y1="${y + 16}" x2="${R}" y2="${y + 16}" stroke="${P.line}" stroke-width="1.5"/>`;
+  });
+  return s;
+}
+
+// RNK-084 — the article itself states no official per-city crime table is published;
+// honest header-only cover (shield + note), no fabricated ranking.
+function chart084() {
+  let s = "";
+  s += `<path d="M600 288 L712 330 V424 C712 496 600 540 600 540 C600 540 488 496 488 424 V330 Z" fill="${P.soft}" stroke="${P.accent}" stroke-width="10" stroke-linejoin="round"/>`;
+  s += rtlText(CX, 462, "؟", { size: 120, color: P.accent, anchor: "middle" });
+  s += rtlText(CX, 592, "بدون جدول رسمی نرخ جرم، رتبه‌بندی شهرها ممکن نیست", { size: 26, color: P.muted, anchor: "middle" });
+  return s;
+}
+
 const CHARTS = {
   "RNK-001": chart001,
   "RNK-002": chart002,
@@ -498,7 +623,7 @@ const CHARTS = {
   "RNK-010": chart010,
   "RNK-011": (a) => hBars(a.items),
   "RNK-012": (a) => vBars(a.items),
-  "RNK-013": (a) => versusBars(a.top_items[0], a.bottom_items[0], { topFmt: fmtDisplay, botFmt: fmtDisplay, ...ratioPill(a.top_items[0], a.bottom_items[0], "سالمندی") }),
+  "RNK-013": (a) => versusBars(a.top_items[0], a.bottom_items[0], { topFmt: fmtDisplay, botFmt: fmtDisplay, insideTop: true, ...ratioPill(a.top_items[0], a.bottom_items[0], "سالمندی") }),
   "RNK-014": (a) => vBars(a.items),
   "RNK-015": (a) => vBars(a.items),
   "RNK-016": (a) => versusBars(a.top_items[0], a.bottom_items[0], {
@@ -516,10 +641,80 @@ const CHARTS = {
   "RNK-024": (a) => vBars(a.items),
   "RNK-025": (a) => hBars(a.items),
   "RNK-026": (a) => vBars(a.items),
-  "RNK-027": (a) => versusBars(a.top_items[0], a.bottom_items[0], { topFmt: fmtDisplay, botFmt: fmtDisplay, pillBig: "۰٫۱۵", pillSmall: "فاصله" }),
-  "RNK-028": (a) => versusBars(a.top_items[0], a.bottom_items[0], { topFmt: fmtDisplay, botFmt: fmtDisplay, ...ratioPill(a.top_items[0], a.bottom_items[0], "تورم") }),
+  "RNK-027": (a) => versusBars(a.top_items[0], a.bottom_items[0], { insideTop: true, topFmt: fmtDisplay, botFmt: fmtDisplay, pillBig: "۰٫۱۵", pillSmall: "فاصله" }),
+  "RNK-028": (a) => versusBars(a.top_items[0], a.bottom_items[0], { topFmt: fmtDisplay, botFmt: fmtDisplay, insideTop: true, ...ratioPill(a.top_items[0], a.bottom_items[0], "تورم") }),
   "RNK-029": (a) => vBars(a.items),
   "RNK-030": (a) => vBars(a.items, { scale: "sqrt", fmt: (it) => `${fmtDisplay(it)} همت` }),
+  "RNK-031": (a) => vBars(a.items),
+  "RNK-032": (a) => vBars(a.items),
+  "RNK-034": (a) => vBars(a.items),
+  "RNK-035": (a) => vBars(a.items),
+  "RNK-036": (a) => vBars(a.items),
+  "RNK-037": (a) => vBars(a.items),
+  "RNK-038": (a) => vBars(a.items),
+  "RNK-039": (a) => vBars(a.items),
+  "RNK-041": (a) => vBars(a.items),
+  "RNK-042": (a) => vBars(a.items),
+  "RNK-043": (a) => vBars(a.items),
+  "RNK-044": (a) => vBars(a.items),
+  "RNK-045": (a) => vBars(a.items),
+  "RNK-046": (a) => vBars(a.items),
+  "RNK-047": (a) => listRows(a.items),
+  "RNK-048": (a) => vBars(a.items),
+  "RNK-049": (a) => vBars(a.items),
+  "RNK-050": (a) => vBars(a.items),
+  "RNK-053": (a) => vBars(a.items),
+  "RNK-059": (a) => vBars(a.items),
+  "RNK-060": (a) => vBars(a.items),
+  "RNK-063": (a) => vBars(a.items),
+  "RNK-064": (a) => vBars(a.items),
+  "RNK-065": (a) => vBars(a.items),
+  "RNK-066": (a) => vBars(a.items),
+  "RNK-067": (a) => vBars(a.items),
+  "RNK-070": (a) => vBars(a.items),
+  "RNK-071": (a) => vBars(a.items),
+  "RNK-072": (a) => vBars(a.items),
+  "RNK-073": (a) => vBars(a.items),
+  "RNK-075": (a) => vBars(a.items),
+  "RNK-076": (a) => vBars(a.items),
+  "RNK-077": (a) => vBars(a.items),
+  "RNK-078": (a) => vBars(a.items),
+  "RNK-079": (a) => vBars(a.items),
+  "RNK-080": (a) => vBars(a.items),
+  "RNK-081": (a) => vBars(a.items),
+  "RNK-082": (a) => vBars(a.items),
+  "RNK-086": (a) => vBars(a.items),
+  "RNK-087": (a) => vBars(a.items),
+  "RNK-091": (a) => vBars(a.items),
+  "RNK-092": (a) => vBars(a.items),
+  "RNK-093": (a) => vBars(a.items),
+  "RNK-094": (a) => vBars(a.items),
+  "RNK-095": (a) => vBars(a.items),
+  "RNK-096": (a) => vBars(a.items),
+  "RNK-098": (a) => vBars(a.items),
+  "RNK-099": (a) => vBars(a.items),
+  "RNK-033": (a) => versusBars(hi(a.top_items), lo(a.bottom_items), { topFmt: fmtDisplay, botFmt: fmtDisplay, insideTop: true, ...ratioPill(hi(a.top_items), lo(a.bottom_items), "بیکاری") }),
+  "RNK-040": (a) => versusBars(hi(a.top_items), lo(a.bottom_items), { topFmt: fmtDisplay, botFmt: fmtDisplay, insideTop: true, ...ratioPill(hi(a.top_items), lo(a.bottom_items), "بیکاری") }),
+  "RNK-052": (a) => versusBars(hi(a.top_items), lo(a.bottom_items), { topFmt: fmtDisplay, botFmt: fmtDisplay, insideTop: true, ...ratioPill(hi(a.top_items), lo(a.bottom_items), "بارش") }),
+  "RNK-054": (a) => versusBars(hi(a.top_items), lo(a.bottom_items), { topFmt: fmtDisplay, botFmt: fmtDisplay, insideTop: true, ...ratioPill(hi(a.top_items), lo(a.bottom_items), "رطوبت") }),
+  "RNK-083": (a) => versusBars(hi(a.top_items), lo(a.bottom_items), { topFmt: fmtDisplay, botFmt: fmtDisplay, insideTop: true, ...ratioPill(hi(a.top_items), lo(a.bottom_items), "پزشک") }),
+  "RNK-085": (a) => versusBars(hi(a.top_items), lo(a.bottom_items), { topFmt: fmtDisplay, botFmt: fmtDisplay, ...ratioPill(hi(a.top_items), lo(a.bottom_items), "نزاع") }),
+  "RNK-088": (a) => versusBars(hi(a.top_items), lo(a.bottom_items), { topFmt: fmtDisplay, botFmt: fmtDisplay, insideTop: true, ...ratioPill(hi(a.top_items), lo(a.bottom_items), "زلزله") }),
+  "RNK-090": (a) => versusBars(hi(a.top_items), lo(a.bottom_items), { topFmt: fmtDisplay, botFmt: fmtDisplay, insideTop: true, ...ratioPill(hi(a.top_items), lo(a.bottom_items), "عمر") }),
+  "RNK-097": (a) => versusBars(hi(a.top_items), lo(a.bottom_items), { topFmt: fmtDisplay, botFmt: fmtDisplay, insideTop: true, ...ratioPill(hi(a.top_items), lo(a.bottom_items), "امتیاز") }),
+  "RNK-100": (a) => versusBars(hi(a.top_items), lo(a.bottom_items), { topFmt: fmtDisplay, botFmt: fmtDisplay, insideTop: true, ...ratioPill(hi(a.top_items), lo(a.bottom_items), "امتیاز") }),
+  "RNK-069": (a) => versusBars(hi(a.top_items), lo(a.bottom_items), { topFmt: meterFmt, botFmt: meterFmt, insideTop: true, ...ratioPill(hi(a.top_items), lo(a.bottom_items), "ارتفاع") }),
+  "RNK-051": (a) => versusBars(a.hot_items[0], a.cold_items[0], { insideTop: true, topFmt: degFmt, botFmt: degFmt, pillBig: null, pillSmall: "" }),
+  "RNK-055": (a) => signedBars(a, degFmt),
+  "RNK-056": (a) => vBars(a.items, { fmt: degFmt }),
+  "RNK-057": (a) => versusBars(hi(a.top_items), lo(a.bottom_items), { insideTop: true, topFmt: degFmt, botFmt: degFmt, pillBig: null, pillSmall: "" }),
+  "RNK-058": (a) => vBars(a.items, { fmt: degFmt }),
+  "RNK-061": (a) => vBars(a.items, { fmt: meterFmt }),
+  "RNK-062": (a) => signedBars(a, (it) => `${fa(String(Math.abs(it.value)))} متر`),
+  "RNK-068": (a) => versusBars(hi(a.top_items), lo(a.bottom_items), { insideTop: true, topFmt: northFmt, botFmt: northFmt, pillBig: null, pillSmall: "" }),
+  "RNK-074": (a) => listRows(a.items),
+  "RNK-089": (a) => vBars(a.items, { fmt: cmFmt }),
+  "RNK-084": (a) => chart084(a),
 };
 
 function svgFor(art) {

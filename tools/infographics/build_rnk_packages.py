@@ -168,8 +168,23 @@ def main():
             # Body image = the ORIGINAL cover, riding the serp slot (see
             # module docstring): infographic figure -> {{SERP_THUMB_URL}}.
             files["serp_thumb.webp"] = orig["cover.webp"]
-            files["content.html"] = orig["content.html"].replace(
+            html = orig["content.html"].replace(
                 b"{{INFOGRAPHIC_URL}}", b"{{SERP_THUMB_URL}}")
+            # Batch04+ originals carry the misspelled {{INFOGRAFIC_URL}} token
+            # and a single sa-infographic figure (no serp figure). Normalize
+            # to the approved package shape (001-020): swap the typo token,
+            # upgrade figure classes, and insert the (theme-stripped) serp
+            # figure so the body infographic rides {{SERP_THUMB_URL}} twice.
+            if b"{{INFOGRAFIC_URL}}" in html:
+                html = html.replace(b"{{INFOGRAFIC_URL}}", b"{{SERP_THUMB_URL}}")
+                art = json.loads(orig["article.json"].decode("utf-8", "replace"))
+                alt = (art.get("serp_thumb_alt") or art.get("featured_image_alt") or "").replace('"', "&quot;")
+                serp_fig = (f'<figure class="sa-serp-figure"><img src="{{{{SERP_THUMB_URL}}}}" alt="{alt}" '
+                            'width="600" height="450" loading="eager" decoding="async" /></figure> ').encode("utf-8")
+                html = html.replace(b'<figure class="sa-infographic">', serp_fig + b'<figure class="sa-infographic">', 1)
+            html = html.replace(b'class="sa-serp-thumb"', b'class="sa-serp-figure"')
+            html = html.replace(b'class="sa-infographic"', b'class="sa-infographic-figure"')
+            files["content.html"] = html
             buf = io.BytesIO()
             with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
                 for name in ORDER:
@@ -231,9 +246,9 @@ const AdmZip = null;
                 html = iz.read("content.html").decode("utf-8", "replace")
                 # After the swap: no {{INFOGRAPHIC_URL}}; {{SERP_THUMB_URL}}
                 # appears twice (infographic figure + stripped serp figure).
-                if html.count("{{INFOGRAPHIC_URL}}") != 0 or html.count("{{SERP_THUMB_URL}}") != 2:
-                    print(rid, "placeholder counts INFO/SERP",
-                          html.count("{{INFOGRAPHIC_URL}}"), html.count("{{SERP_THUMB_URL}}")); ok = False
+                if html.count("{{INFOGRAPHIC_URL}}") != 0 or html.count("{{INFOGRAFIC_URL}}") != 0 or html.count("{{SERP_THUMB_URL}}") != 2:
+                    print(rid, "placeholder counts INFO/TYPO/SERP",
+                          html.count("{{INFOGRAPHIC_URL}}"), html.count("{{INFOGRAFIC_URL}}"), html.count("{{SERP_THUMB_URL}}")); ok = False
                 if iz.read("serp_thumb.webp") != orig_cover_bytes[rid]:
                     print(rid, "serp_thumb is not the original cover"); ok = False
                 pathlib.Path(f"/tmp/validate-{rid}-cover.webp").write_bytes(iz.read("cover.webp"))
