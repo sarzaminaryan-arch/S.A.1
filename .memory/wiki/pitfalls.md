@@ -155,3 +155,13 @@
 - نشانه: همه۳۳ردیفp4installed همان22:20:58Z دارند، با اینکهworkflow حدود۷۱ثانیه اجرا شد.
 - رفع: گزارشpostinstall زمانمهر را ازبازهworkflow22:20:43..22:21:54 جدا ثبت کرد؛ دادهخام بازنویسی نشد.
 - قاعده: ازmin/max ردیف‌های هم‌مهر، بازهٔ واقعی واکشی ادعا نکن؛ provenance و محدودیت زمانی صریح بماند.
+
+## PIT-40 — نسخه را در `theme.patch` هم باید بالا ببرید، نه فقط `build.py`
+- نشانه: `python3 tools/gp-release/build.py` با `CalledProcessError: git apply theme.patch` و «patch does not apply: functions.php» شکست خورد.
+- علت: این patch سوگندنامهٔ نسخه دارد (`SA_CHILD_VERSION` و `Version:`) و با نسخهٔ `VERSION` در `build.py` هم‌گام می‌شود؛ فقط یکی عوض شده بود.
+- قاعده: با هر bump، `tools/gp-release/build.py` **و** `tools/gp-release/theme.patch` و `style.css`/`functions.php` را یک‌جا ببرید، بعد بسازید (`grep -n "2.55.4" theme.patch`).
+
+## PIT-41 — سنجش TTFB/کش فقط با کامیت خروجی از رانر به دست می‌آید
+- نشانه: خروجی `site-probe` در artifact است و از سندباکس دانلود نمی‌شود (`PIT-14`)؛ job summary هم از API خواندنی نیست.
+- راه‌حل: حالت `ttfb-cache` در `site-probe.yml` (`tools/site-audit/ttfb_cache_probe.py`) خروجی CSV/JSON را روی **همان شاخهٔ دیسپچ** کامیت می‌کند؛ یک `git fetch` و خواندن فایل کافی است.
+- قاعده: قبل از هر ادعای «کش کار می‌کند/نمی‌کند»، همین کاوش را اجرا کن؛ در این سایت هر ۷ صفحهٔ سنگین `x-litespeed-cache=hit` با TTFB گرم ~۵۲۰ms بودند (صفحهٔ نخست ۱٬۱۰۲ms).

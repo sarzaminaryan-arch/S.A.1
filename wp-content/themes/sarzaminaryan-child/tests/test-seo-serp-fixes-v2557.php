@@ -259,15 +259,17 @@ sa_v2557_assert( 'https://sarzaminaryan.ir/img/11-hero.webp' === ( $wp_node['thu
 
 /* ---- 7. Province «کجاست؟» title template ---- */
 $t_h = sa_seo_province_title( 'هرمزگان' );
-sa_v2557_assert( 'استان هرمزگان کجاست؟ نقشه، شهرستان‌ها و جاهای دیدنی | سرزمین آریان' === $t_h, "hormozgan title (got: {$t_h})" );
-sa_v2557_assert( mb_strlen( $t_h, 'UTF-8' ) <= 72, 'hormozgan title <= 72 chars' );
+sa_v2557_assert( 'استان هرمزگان کجاست؟ نقشه، شهرستان‌ها و جاهای دیدنی' === $t_h, "hormozgan title (got: {$t_h})" );
+/* v2.55.46 (دستور مالک ۲۰۲۶-۱۲-۳۱): سقف ۶۰ نویسه و حذف نام سایت از عنوان استان. */
+sa_v2557_assert( mb_strlen( $t_h, 'UTF-8' ) <= 60, 'hormozgan title <= 60 chars' );
+sa_v2557_assert( false === mb_strpos( $t_h, 'سرزمین آریان' ), 'hormozgan title carries no brand' );
 $t_b = sa_seo_province_title( 'استان بوشهر' );
 sa_v2557_assert( false === mb_strpos( $t_b, 'استان استان' ), 'no duplicate استان prefix' );
-sa_v2557_assert( false !== mb_strpos( $t_b, 'کجاست؟' ) && false !== mb_strpos( $t_b, ' | سرزمین آریان' ), 'bushehr title keeps کجاست؟ + | + brand' );
+sa_v2557_assert( false !== mb_strpos( $t_b, 'کجاست؟' ) && false === mb_strpos( $t_b, ' | سرزمین آریان' ), 'bushehr title keeps کجاست؟ and drops the brand (v2.55.46)' );
 foreach ( array( 'چهارمحال و بختیاری', 'سیستان و بلوچستان', 'کهگیلویه و بویراحمد', 'آذربایجان غربی', 'خراسان شمالی' ) as $long_p ) {
 	$tl = sa_seo_province_title( $long_p );
-	sa_v2557_assert( mb_strlen( $tl, 'UTF-8' ) <= 72, "long province <= 72 chars ({$long_p}): {$tl}" );
-	sa_v2557_assert( false !== mb_strpos( $tl, 'کجاست؟' ) && false !== mb_strpos( $tl, ' | سرزمین آریان' ), "long province keeps کجاست؟ + brand ({$long_p})" );
+	sa_v2557_assert( mb_strlen( $tl, 'UTF-8' ) <= 60, "long province <= 60 chars ({$long_p}): {$tl}" );
+	sa_v2557_assert( false !== mb_strpos( $tl, 'کجاست؟' ) && false === mb_strpos( $tl, ' | سرزمین آریان' ), "long province keeps کجاست؟ without brand ({$long_p})" );
 }
 
 /* ---- 8. Global sa_noindex sitemap exclusion ---- */
