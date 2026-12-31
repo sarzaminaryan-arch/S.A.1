@@ -7,6 +7,7 @@
 افزونه,sa-faq-restore,wp-content/plugins/sa-faq-restore,1.0.2,یک‌بارمصرف,بازگرداندن متای sa_faq هشت راهنما فقط وقتی خالی باشد,python3 tools/build-faq-restore-plugin.py
 افزونه,sa-refs-tables-fix,wp-content/plugins/sa-refs-tables-fix,1.0.0,یک‌بارمصرف,حذف نشانگر پانویس درون‌متن + تبدیل جدول به فهرست گلوله‌ای؛ پشتیبان + بازگردانی,python3 tools/build-refs-tables-fix-plugin.py
 افزونه,sa-seo-meta-fix,wp-content/plugins/sa-seo-meta-fix,1.0.0,یک‌بارمصرف,همگام‌سازی sa_seo_title/description شش راهنما با نگهبان مقدار مورد انتظار,python3 tools/build-seo-meta-fix-plugin.py
+ربات,sa_openrouter.py,tools/openrouter/sa_openrouter.py,-,فعال,کلاینت OpenRouter با SDK رسمی: یک درخواست کامل، کلید فقط از محیط/.env، خطاهای خوانا (401/402/404/429/5xx) و تلاش دوبارهٔ محدود؛ تست آفلاین با سرور قلابی,python3 tools/openrouter/sa_openrouter.py check
 ربات,wp_agent.py,tools/wp-agent/wp_agent.py,-,فعال,خط مستقیم ایجنت به وردپرس: خواندن، پیش‌نویس، انتشار، بازگردانی؛ تنها راه تغییر post_content,python3 tools/wp-agent/wp_agent.py probe
 ربات,prose_guard.py,tools/wp-agent/prose_guard.py,-,فعال,هشت سنجهٔ کیفیت نثر؛ پیش از هر نوشتن اجرا می‌شود,درون زنجیرهٔ نوشتن
 ربات,content_fix.py,tools/wp-agent/content_fix.py,-,فعال,موتور مرجع ترمیم یادداشت‌های ویرایشی (قلب sa-editorial-fix),python3 tools/wp-agent/content_fix.py --dry-run

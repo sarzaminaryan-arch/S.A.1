@@ -213,7 +213,19 @@
 
 **اجرا:** `python3 -m ai_cleaner scan` — راهنمای کامل در `ai_cleaner/README.md`.
 
-### ۲.۸ ساخت بستهٔ افزونه
+### ۲.۸ هوش مصنوعی — `tools/openrouter/`
+
+| فایل | کار |
+|---|---|
+| `sa_openrouter.py` | کلاینت OpenRouter با SDK رسمی (`openrouter` = `@openrouter/sdk`): `ask` \| `check` \| `models`، خواندن کلید از `OPENROUTER_API_KEY` یا `.env`، ترجمهٔ خطاهای 401/402/404/429/5xx به پیام فارسی‌فهم، تلاش دوبارهٔ محدود فقط برای خطاهای گذرا. |
+| `test_sa_openrouter.py` | ۲۱ تست آفلاین با سرور قلابی محلی — بدون کلید و بدون شبکه. |
+| `requirements.txt` | نسخهٔ SDK (`openrouter>=1.3.358,<2`). |
+
+**اجرا:** `python3 tools/openrouter/sa_openrouter.py check` — کلید فقط از محیط/`.env`
+(هرگز کامیت یا چت). راهنمای کامل: `tools/openrouter/README.md`. گیت: Build gates ←
+`OpenRouter client (offline fake-server test)`.
+
+### ۲.۹ ساخت بستهٔ افزونه
 
 | ابزار | خروجی |
 |---|---|

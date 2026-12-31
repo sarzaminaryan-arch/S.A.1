@@ -9,6 +9,7 @@
 - **صندوق ابزار — [docs/TOOLBOX.md](docs/TOOLBOX.md):** فهرست یگانهٔ همهٔ ابزارها، ربات‌ها، افزونه‌ها، شیت‌ها، درایو، Supabase، Linear و Notion با آدرس و قابلیت. **از اینجا شروع کنید اگر دنبال «چه چیزی کجاست» هستید.**
 - پیش از کار، [AGENTS.md](AGENTS.md) و سیاست [نگه‌داری مخزن](docs/repository-retention-policy.md) را بخوانید.
 - ارتباط با وردپرس و اجرای کارهای بازبینی‌شده: [راهنمای WP agent](tools/wp-agent/README.md). اجرای production فقط با dispatch دستی روی `main` و پس از گذر از gate همان commit است؛ تا تأیید CI و بررسی ایمنی end-to-end از آن استفاده نکنید.
+- **OpenRouter (دسترسی به مدل‌های هوش مصنوعی با یک کلید):** [راهنمای openrouter](tools/openrouter/README.md) — کلید فقط در `OPENROUTER_API_KEY` / `.env`، یک درخواست کامل با خطاهای خوانا و تست آفلاین: `python3 tools/openrouter/sa_openrouter.py check`؛ نصب SDK: `python3 -m pip install -r tools/openrouter/requirements.txt`.
 - پاک‌سازی مقالات و گزینه‌های خط فرمان: [راهنمای ai_cleaner](ai_cleaner/README.md). پیش از اجرای عملیات نوشتن یا انتشار، محدودیت‌ها و وضعیت پیشرفت را بررسی کنید.
 - نگه‌داری و بازگردانی پایگاه داده: [راهنمای db-cleanup](tools/db-cleanup/README.md).
 
