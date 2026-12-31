@@ -60,10 +60,10 @@ $bushehr_rank = array(
 	'indicators' => 25,
 );
 $t_bu = sa_seo_city_title( 'بوشهر', 'بوشهر', 'سرزمین آریان', $bushehr_rank );
-sa_v2559_assert( mb_strlen( $t_bu, 'UTF-8' ) <= 72, "bushehr title <= 72 chars: {$t_bu}" );
+sa_v2559_assert( mb_strlen( $t_bu, 'UTF-8' ) <= 60, "bushehr title <= 60 chars (v2.55.46): {$t_bu}" );
 sa_v2559_assert( false !== mb_strpos( $t_bu, 'کجاست؟' ), "bushehr title keeps کجاست؟: {$t_bu}" );
 sa_v2559_assert( false !== mb_strpos( $t_bu, '۵۱' ) && false !== mb_strpos( $t_bu, '۴ باسوادی' ), "bushehr title showcases #51 pop and #4 literacy: {$t_bu}" );
-sa_v2559_assert( false !== mb_strpos( $t_bu, ' | سرزمین آریان' ), "bushehr title keeps brand: {$t_bu}" );
+sa_v2559_assert( false === mb_strpos( $t_bu, 'سرزمین آریان' ), "bushehr title drops the brand (v2.55.46): {$t_bu}" );
 
 $d_bu = sa_seo_city_rank_description( 'بوشهر', 'بوشهر', $bushehr_rank );
 sa_v2559_assert( mb_strlen( $d_bu, 'UTF-8' ) <= 155 && mb_strlen( $d_bu, 'UTF-8' ) >= 70, "bushehr meta len 70..155: {$d_bu}" );
@@ -82,7 +82,7 @@ $tabriz_rank = array(
 	'indicators' => 25,
 );
 $t_tb = sa_seo_city_title( 'تبریز', 'آذربایجان شرقی', 'سرزمین آریان', $tabriz_rank );
-sa_v2559_assert( mb_strlen( $t_tb, 'UTF-8' ) <= 72, "tabriz title <= 72 chars: {$t_tb}" );
+sa_v2559_assert( mb_strlen( $t_tb, 'UTF-8' ) <= 60, "tabriz title <= 60 chars (v2.55.46): {$t_tb}" );
 sa_v2559_assert( false !== mb_strpos( $t_tb, 'رتبه ۶' ) && false !== mb_strpos( $t_tb, '۲۵ شاخص' ), "tabriz title showcases #6 + 25 indicators: {$t_tb}" );
 
 // 4. Province #1 superlative hook (Hormozgan: warmest province in Iran).
@@ -96,7 +96,7 @@ $hormozgan_rank = array(
 	'indicators' => 43,
 );
 $t_hz = sa_seo_province_title( 'هرمزگان', 'سرزمین آریان', $hormozgan_rank );
-sa_v2559_assert( mb_strlen( $t_hz, 'UTF-8' ) <= 72, "hormozgan title <= 72 chars: {$t_hz}" );
+sa_v2559_assert( mb_strlen( $t_hz, 'UTF-8' ) <= 60, "hormozgan title <= 60 chars (v2.55.46): {$t_hz}" );
 sa_v2559_assert( false !== mb_strpos( $t_hz, 'گرم‌ترین استان ایران' ) && false !== mb_strpos( $t_hz, 'رتبه ۱۵ جمعیت' ), "hormozgan title showcases #1 warmest + #15 pop: {$t_hz}" );
 
 $d_hz = sa_seo_province_rank_description( 'هرمزگان', $hormozgan_rank );
@@ -105,9 +105,9 @@ sa_v2559_assert( false !== mb_strpos( $d_hz, 'گرم‌ترین استان ای�
 
 // 5. Backward compatibility when ranking is null.
 $t_legacy = sa_seo_city_title( 'اندیکا', 'خوزستان' );
-sa_v2559_assert( 'شهرستان اندیکا کجاست؟ جمعیت، نقشه و جاهای دیدنی (خوزستان) | سرزمین آریان' === $t_legacy, 'legacy city title unchanged when ranking is null' );
+sa_v2559_assert( 'شهرستان اندیکا کجاست؟ جمعیت، نقشه و جاهای دیدنی (خوزستان)' === $t_legacy, 'legacy city title has no brand and <= 60 chars (v2.55.46)' );
 $t_legacy_p = sa_seo_province_title( 'هرمزگان' );
-sa_v2559_assert( 'استان هرمزگان کجاست؟ نقشه، شهرستان‌ها و جاهای دیدنی | سرزمین آریان' === $t_legacy_p, 'legacy province title unchanged when ranking is null' );
+sa_v2559_assert( 'استان هرمزگان کجاست؟ نقشه، شهرستان‌ها و جاهای دیدنی' === $t_legacy_p, 'legacy province title has no brand (v2.55.46)' );
 
 if ( $failed > 0 ) {
 	fwrite( STDERR, "FAILED {$failed} assertions.\n" );

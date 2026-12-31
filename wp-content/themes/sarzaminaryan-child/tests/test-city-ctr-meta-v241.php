@@ -84,22 +84,23 @@ sa_v241_assert( false !== strpos( $seo_src, 'return sa_seo_city_title(' ), 'sa_s
 // 2. County <title> formatting & length bounds.
 $t_andika = sa_seo_city_title( 'اندیکا', 'خوزستان' );
 sa_v241_assert(
-	'شهرستان اندیکا کجاست؟ جمعیت، نقشه و جاهای دیدنی (خوزستان) | سرزمین آریان' === $t_andika,
+	'شهرستان اندیکا کجاست؟ جمعیت، نقشه و جاهای دیدنی (خوزستان)' === $t_andika,
 	"standard county title exact match (got: {$t_andika})"
 );
-sa_v241_assert( mb_strlen( $t_andika, 'UTF-8' ) <= 72, 'standard county title <= 72 chars' );
+sa_v241_assert( mb_strlen( $t_andika, 'UTF-8' ) <= 60, 'standard county title <= 60 chars (v2.55.46)' );
+sa_v241_assert( false === mb_strpos( $t_andika, 'سرزمین آریان' ), 'county title carries no brand (v2.55.46)' );
 
 // County === Province deduplication (no «(تهران)»).
 $t_tehran = sa_seo_city_title( 'تهران', 'تهران' );
 sa_v241_assert(
-	'شهرستان تهران کجاست؟ جمعیت، نقشه و جاهای دیدنی | سرزمین آریان' === $t_tehran,
+	'شهرستان تهران کجاست؟ جمعیت، نقشه و جاهای دیدنی' === $t_tehran,
 	"same-as-province county omits duplicate province parens (got: {$t_tehran})"
 );
 sa_v241_assert( false === mb_strpos( $t_tehran, '(تهران)' ), 'tehran title has no redundant (تهران)' );
 
-// Long county + long province must stay compact (≤ 72 chars).
+// Long county + long province must stay compact (≤ 60 chars, v2.55.46).
 $t_long = sa_seo_city_title( 'شاهین‌شهر و میمه', 'چهارمحال و بختیاری' );
-sa_v241_assert( mb_strlen( $t_long, 'UTF-8' ) <= 72, "long county+province title stays <= 72 chars (got: {$t_long})" );
+sa_v241_assert( mb_strlen( $t_long, 'UTF-8' ) <= 60, "long county+province title stays <= 60 chars (got: {$t_long})" );
 sa_v241_assert( false !== mb_strpos( $t_long, 'کجاست؟' ), 'long county title still leads with کجاست؟' );
 
 // Strips accidental leading prefixes.

@@ -623,7 +623,12 @@ scaf_assert( false !== strpos( $seo_src, 'دیدنی‌های ایران با ن
 scaf_assert( false !== strpos( $seo_src, 'راهنماها و مطالب دستهٔ' ), 'category archives get a named meta-description fallback (Phase-1 SEO-06)' );
 
 $seo_robots = scaf_function_body( 'inc/seo.php', 'sa_seo_robots' );
-scaf_assert( false !== strpos( $seo_robots, 'is_paged()' ) && false !== strpos( $seo_robots, 'is_category()' ), 'paged category archives are noindex (Phase-1 SEO-13)' );
+/* v2.55.46 (دستور مالک ۲۰۲۶-۱۲-۳۱): به‌جای قاعدهٔ صفحه‌بندی‌شدهٔ دسته، «همهٔ آرشیوهای
+ * فرعی» (دسته/برچسب/تاریخ/نویسنده) از یک تابع بسته می‌شوند و آرشیو دسته از نقشهٔ
+ * سایت هم حذف می‌شود. گارد به خود تابع گره خورده است، نه به جزئیات بدنه. */
+scaf_assert( false !== strpos( $seo_robots, 'sa_seo_is_secondary_archive()' ), 'sa_seo_robots() closes every secondary archive through sa_seo_is_secondary_archive() (v2.55.46)' );
+$seo_secondary = scaf_function_body( 'inc/seo.php', 'sa_seo_is_secondary_archive' );
+scaf_assert( false !== strpos( $seo_secondary, 'is_category()' ) && false !== strpos( $seo_secondary, 'is_tag()' ) && false !== strpos( $seo_secondary, 'is_date()' ) && false !== strpos( $seo_secondary, 'is_author()' ), 'secondary archives cover category, tag, date and author (v2.55.46)' );
 
 /* =========================================================================
  * 5c — Phase-2 SEO (2026-12-30): front-page pagination noindex + WP sample
@@ -668,7 +673,7 @@ foreach ( array( 'header.php', 'header-home.php', 'footer-home.php' ) as $hdr_fi
 
 $functions = (string) file_get_contents( SA_SCAF_DIR . 'functions.php' );
 $style     = (string) file_get_contents( SA_SCAF_DIR . 'style.css' );
-scaf_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.55.45' )" ), 'functions.php carries the current version' );
+scaf_assert( false !== strpos( $functions, "define( 'SA_CHILD_VERSION', '2.55.46' )" ), 'functions.php carries the current version' );
 // The style.css version is read from functions.php, so the two pins cannot drift apart
 // (the 2.50.1 bump updated only the first line and this guard went red unnoticed).
 if ( preg_match( "/define\( 'SA_CHILD_VERSION', '([^']+)' \)/", $functions, $scaf_ver ) ) {

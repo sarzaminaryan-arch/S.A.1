@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SA_CHILD_VERSION', '2.55.45' );
+define( 'SA_CHILD_VERSION', '2.55.46' );
 define( 'SA_CHILD_DIR', trailingslashit( get_stylesheet_directory() ) );
 define( 'SA_CHILD_URI', trailingslashit( get_stylesheet_directory_uri() ) );
 define( 'SA_MODEL_VERSION', '1.6' );
@@ -182,6 +182,55 @@ function sa_child_css_path( $relative ) {
 	return 'min' === $cached ? $min : $relative;
 }
 
+/**
+ * v2.55.46 (دستور مالک ۲۰۲۶-۱۲-۳۱، بخش TTFB) — آیا این نما جدول دارد؟
+ *
+ * `assets/js/sa-table-fit.js` تا نسخهٔ ۲٫۵۵٫۴۵ روی همهٔ صفحات بار می‌شد. اکنون فقط
+ * جاهایی بار می‌شود که جدول واقعی رندر می‌شود: صفحهٔ شهرستان/استان (جدول داده)،
+ * آرشیو شهرستان/استان، صفحه‌های رتبه‌بندی و متدولوژی و برگه‌های فرزند، ورزش، ترین‌ها،
+ * داشبورد و هر نوشته‌ای که در بدنه‌اش `<table` دارد. فیلتر `sa_table_fit_needed`
+ * برای استثناها باز است.
+ *
+ * @since 2.55.46
+ * @return bool
+ */
+function sa_table_fit_needed() {
+	$needed = false;
+
+	if ( function_exists( 'is_singular' ) && is_singular() ) {
+		if ( is_singular( array( 'city', 'province' ) ) ) {
+			$needed = true;
+		} else {
+			$sa_post = function_exists( 'get_post' ) ? get_post() : null;
+			if ( $sa_post && isset( $sa_post->post_content ) && false !== strpos( (string) $sa_post->post_content, '<table' ) ) {
+				$needed = true;
+			}
+		}
+	}
+
+	if ( function_exists( 'is_post_type_archive' ) && is_post_type_archive( array( 'city', 'province' ) ) ) {
+		$needed = true;
+	}
+
+	foreach ( array( 'template-rankings.php', 'template-tarin-ha.php', 'template-dashboard.php', 'page-sports.php' ) as $sa_tpl ) {
+		if ( function_exists( 'is_page_template' ) && is_page_template( $sa_tpl ) ) {
+			$needed = true;
+		}
+	}
+
+	if ( function_exists( 'sa_rankings_is_page' ) && function_exists( 'is_page' ) && is_page() && sa_rankings_is_page() ) {
+		$needed = true;
+	}
+	if ( function_exists( 'sa_rankings_is_methodology_page' ) && function_exists( 'is_page' ) && is_page() && sa_rankings_is_methodology_page() ) {
+		$needed = true;
+	}
+	if ( function_exists( 'sa_rankings_is_section_page' ) && function_exists( 'is_page' ) && is_page() && sa_rankings_is_section_page() ) {
+		$needed = true;
+	}
+
+	return (bool) apply_filters( 'sa_table_fit_needed', $needed );
+}
+
 function sa_child_assets() {
 	$sa_child_css = sa_child_css_path( 'assets/css/child.css' );
 	wp_enqueue_style(
@@ -217,13 +266,15 @@ function sa_child_assets() {
 	 * هیچ اسکرول افقی‌ای نباشد؛ اگر جدول در قاب جا نشد فونت خانه‌ها خودکار کوچک
 	 * می‌شود تا کامل در یک خطِ ستون جا بگیرد.
 	 */
-	wp_enqueue_script(
-		'sa-table-fit',
-		SA_CHILD_URI . 'assets/js/sa-table-fit.js',
-		array(),
-		sa_child_asset_version( 'assets/js/sa-table-fit.js' ),
-		array( 'in_footer' => true, 'strategy' => 'defer' )
-	);
+	if ( sa_table_fit_needed() ) {
+		wp_enqueue_script(
+			'sa-table-fit',
+			SA_CHILD_URI . 'assets/js/sa-table-fit.js',
+			array(),
+			sa_child_asset_version( 'assets/js/sa-table-fit.js' ),
+			array( 'in_footer' => true, 'strategy' => 'defer' )
+		);
+	}
 
 	// 2026 refresh: the front page now uses the 2026 template (assets/css/sa-2026.css),
 	// so the legacy landing stylesheet only loads where the old page template is used.

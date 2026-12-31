@@ -31,6 +31,33 @@ function sa_perf_disable_emojis() {
 add_action( 'init', 'sa_perf_disable_emojis' );
 
 /**
+ * v2.55.46 (دستور مالک ۲۰۲۶-۱۲-۳۱، بخش TTFB) — آیا این درخواست به CSS کتابخانهٔ بلوک نیاز دارد؟
+ *
+ * قالب‌های این سایت کلاسیک‌اند و صفحهٔ نخست/آرشیوها/شهر/استان/رتبه‌بندی/ورزش/ترین‌ها/
+ * داشبورد را خودشان می‌سازند؛ تنها نوشته/برگه‌ای که در بدنه‌اش بلوک دارد به CSS بلوک
+ * نیاز دارد. پیش از این فقط نماهای موجودیتی از این CSS محروم بودند و صفحهٔ نخست و
+ * آرشیوها ۳ تا ۴ برگهٔ CSS اضافه (~۳۵KB) می‌گرفتند.
+ *
+ * @since 2.55.46
+ * @return bool
+ */
+function sa_perf_blocks_needed() {
+	$needed = false;
+
+	if ( function_exists( 'is_singular' ) && is_singular() ) {
+		$sa_post = function_exists( 'get_post' ) ? get_post() : null;
+		if ( $sa_post && isset( $sa_post->post_content ) ) {
+			$sa_content = (string) $sa_post->post_content;
+			if ( false !== strpos( $sa_content, '<!-- wp:' ) ) {
+				$needed = true;
+			}
+		}
+	}
+
+	return (bool) apply_filters( 'sa_perf_blocks_needed', $needed );
+}
+
+/**
  * Front-end asset diet.
  */
 function sa_perf_dequeue() {
@@ -42,7 +69,23 @@ function sa_perf_dequeue() {
 		wp_dequeue_style( 'dashicons' );
 	}
 	// Classic-themes block CSS: keep the block library only where block content can appear.
-	if ( sa_is_entity() || is_post_type_archive( sa_entity_types() ) || is_tax( array_keys( sa_taxonomies_config() ) ) || is_404() || is_search() ) {
+	// v2.55.46 — قاعده از «نماهای موجودیتی» به «هر نمایی که بلوک ندارد» گسترش یافت.
+	// نماهای موجودیتی و آرشیوها همیشه (رفتار ۲٫۲۲ به بعد)؛ صفحهٔ نخست/وبلاگ/آرشیوها
+	// وقتی بلوک در بدنه نباشد (v2.55.46).
+	$sa_block_css_unused = sa_is_entity()
+		|| is_post_type_archive( sa_entity_types() )
+		|| is_tax( array_keys( sa_taxonomies_config() ) )
+		|| is_404()
+		|| is_search()
+		|| (
+			! sa_perf_blocks_needed()
+			&& (
+				( function_exists( 'is_front_page' ) && is_front_page() )
+				|| ( function_exists( 'is_home' ) && is_home() )
+				|| ( function_exists( 'is_archive' ) && is_archive() )
+			)
+		);
+	if ( $sa_block_css_unused ) {
 		wp_dequeue_style( 'wp-block-library' );
 		wp_dequeue_style( 'wp-block-library-theme' );
 		wp_dequeue_style( 'classic-theme-styles' );

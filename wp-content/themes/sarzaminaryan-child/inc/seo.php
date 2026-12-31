@@ -214,7 +214,75 @@ function sa_seo_fa_digits( $val ) {
  * @param string $slug  Post slug (`post_name`).
  * @return array|null Ranking summary array, or null when unavailable.
  */
+/*
+ * v2.55.46 (دستور مالک ۲۰۲۶-۱۲-۳۱، بخش TTFB) — نتیجهٔ قلاب رتبه‌بندی حافظه‌ای می‌شود.
+ *
+ * هر صفحهٔ شهرستان این قلاب را دست‌کم دو بار صدا می‌زند (عنوان و توضیح متا) و هر بار
+ * ۷ تا ۱۲ شاخص روی ۴۸۳ ردیف مرتب می‌شد. اکنون نتیجه یک‌بار در هر درخواست (static)
+ * و برای درخواست‌های بعدی در کش شیء/ترنزینت نسخه‌دار نگه داشته می‌شود؛ با تغییر
+ * `SA_RANKINGS_DATA_UPDATED` کلید عوض می‌شود و دادهٔ کهنه سرو نمی‌شود.
+ *
+ * @since 2.55.46
+ * @param string $level `county` یا `province`.
+ * @param string $slug  اسلاگ صفحه یا رکورد.
+ * @return array|null
+ */
 function sa_seo_ranking_hook( $level, $slug ) {
+	static $memo = array();
+
+	$level = ( 'province' === $level ) ? 'province' : 'county';
+	$slug  = trim( (string) $slug );
+	if ( '' === $slug ) {
+		return null;
+	}
+
+	$memo_key = $level . '|' . $slug;
+	if ( array_key_exists( $memo_key, $memo ) ) {
+		return $memo[ $memo_key ];
+	}
+
+	$version  = defined( 'SA_RANKINGS_DATA_UPDATED' ) ? (string) SA_RANKINGS_DATA_UPDATED : '1';
+	$cache_key = 'sa_seo_rh_' . md5( $level . '|' . $slug . '|' . $version );
+
+	$found  = false;
+	$cached = null;
+	if ( function_exists( 'wp_cache_get' ) ) {
+		$cached = wp_cache_get( $cache_key, 'sa_seo_rankhook' );
+		$found  = ( false !== $cached );
+	}
+	if ( ! $found && function_exists( 'get_transient' ) ) {
+		$cached = get_transient( $cache_key );
+		$found  = ( false !== $cached );
+	}
+	if ( $found ) {
+		$value = ( is_array( $cached ) && ! empty( $cached ) ) ? $cached : null;
+		$memo[ $memo_key ] = $value;
+
+		return $value;
+	}
+
+	$value = sa_seo_ranking_hook_uncached( $level, $slug );
+	$memo[ $memo_key ] = $value;
+	if ( function_exists( 'wp_cache_set' ) ) {
+		wp_cache_set( $cache_key, null === $value ? array() : $value, 'sa_seo_rankhook', 12 * 3600 );
+	}
+	if ( function_exists( 'set_transient' ) ) {
+		set_transient( $cache_key, null === $value ? array() : $value, 12 * 3600 );
+	}
+
+	return $value;
+}
+
+/**
+ * v2.55.9 — محاسبهٔ خام قلاب رتبه‌بندی (بدون کش). فقط از طریق `sa_seo_ranking_hook()`
+ * صدا زده می‌شود تا نتیجه یک‌بار محاسبه و کش شود.
+ *
+ * @since 2.55.9
+ * @param string $level `county` or `province`.
+ * @param string $slug  Post slug (`post_name`).
+ * @return array|null
+ */
+function sa_seo_ranking_hook_uncached( $level, $slug ) {
 	$level = ( 'province' === $level ) ? 'province' : 'county';
 	$slug  = trim( (string) $slug );
 	if ( '' === $slug ) {
@@ -336,7 +404,85 @@ function sa_seo_ranking_hook( $level, $slug ) {
 }
 
 /**
- * v2.41.0 + v2.55.9 — Build CTR-optimized county <title> matching real Iranian Search
+ * v2.55.46 (دستور مالک ۲۰۲۶-۱۲-۳۱) — سقف نویسهٔ عنوان الگو.
+ *
+ * سقف قبلی ۷۲ بود و در خزش زندهٔ ۲۰۲۶-۱۲-۳۰ روی ۷۶۴ صفحه، ۵۰۵ عنوان بلندتر از
+ * ۶۰ نویسه و ۶ عنوان بلندتر از ۷۲ نویسه دیده شد. سقف با فیلتر قابل تغییر است تا
+ * اگر مالک روزی عدد دیگری خواست، فقط یک فیلتر عوض شود.
+ *
+ * @since 2.55.46
+ * @return int
+ */
+function sa_seo_title_limit() {
+	$limit = function_exists( 'apply_filters' ) ? (int) apply_filters( 'sa_seo_title_limit', 60 ) : 60;
+
+	return $limit > 0 ? $limit : 60;
+}
+
+/**
+ * v2.55.46 — کوتاه‌کردن عنوان به سقف نویسه، بدون شکستن کلمه.
+ *
+ * اگر عنوان از سقف بلندتر باشد، در نزدیک‌ترین مرز کلمه پیش از سقف بریده می‌شود و
+ * نشانه‌ها/حروف ربط دنباله («،»، «؛»، «|»، «-»، «–»، «و»، «در»، «با»، «از»، «به»، «بر»)
+ * پاک می‌شوند تا عنوان نیمه‌کاره و بی‌معنا نماند.
+ *
+ * @since 2.55.46
+ * @param string   $title عنوان ورودی.
+ * @param int|null $max   سقف نویسه (پیش‌فرض: sa_seo_title_limit()).
+ * @return string
+ */
+function sa_seo_trim_title( $title, $max = null ) {
+	$title = trim( (string) preg_replace( '/[ \t\x{00A0}]{2,}/u', ' ', (string) $title ) );
+	$max   = null === $max ? sa_seo_title_limit() : (int) $max;
+	if ( '' === $title || $max < 1 || mb_strlen( $title, 'UTF-8' ) <= $max ) {
+		return $title;
+	}
+
+	$cut = mb_substr( $title, 0, $max, 'UTF-8' );
+	$pos = mb_strrpos( $cut, ' ', 0, 'UTF-8' );
+	if ( false !== $pos && $pos > 10 ) {
+		$cut = mb_substr( $cut, 0, $pos, 'UTF-8' );
+	}
+
+	$cut = (string) preg_replace( '~[\s،؛,;|\-–—:/]+$~u', '', $cut );
+	// حروف ربط/حروف اضافهٔ دنباله که جمله را نیمه‌کاره می‌گذارند.
+	$cut = (string) preg_replace( '~\s+(?:و|یا|در|با|از|به|بر|که|تا|برای)$~u', '', $cut );
+	$cut = (string) preg_replace( '~[\s،؛,;|\-–—:/]+$~u', '', $cut );
+
+	return '' !== $cut ? $cut : mb_substr( $title, 0, $max, 'UTF-8' );
+}
+
+/**
+ * v2.55.46 — عنوان دست‌نویس برای ۱۲ موردی که در خزش زنده بلندترین‌ها بودند.
+ *
+ * کلید = slug نوشته، مقدار = عنوان نهایی ≤۶۰ نویسه (بدون نام سایت). این نقشه فقط
+ * عنوان‌هایی را جایگزین می‌کند که متای `sa_seo_title` آن‌ها از سقف بلندتر است؛ وقتی
+ * متای نوشته در پیشخوان کوتاه شد، همان مقدار دست می‌دهد و این ردیف بی‌اثر می‌شود.
+ *
+ * @since 2.55.46
+ * @return array<string,string>
+ */
+function sa_seo_title_overrides() {
+	$map = array(
+		'veresk-bridge'            => 'پل ورسک؛ تاریخچه مهندسی و بهترین نقطه عکاسی',
+		'tangeh-vashi'             => 'تنگه واشی فیروزکوه؛ مسیر، کتیبه و فصل بازدید',
+		'varamin-jameh-mosque'     => 'مسجد جامع ورامین؛ معماری ایلخانی و ساعت بازدید',
+		'afjeh-carrot-plain'       => 'افجه و دشت هویج لواسان؛ مسیر پیاده‌روی و آبشار',
+		'tabiat-bridge'            => 'پل طبیعت تهران؛ دسترسی با مترو و ساعت کاری',
+		'chitgar-lake'             => 'دریاچه چیتگر تهران؛ بام‌لند، دوچرخه و مترو',
+		'abali-ski-resort'         => 'پیست اسکی آبعلی؛ مسیر جاده هراز و امکانات',
+		'joughin-mound-shahriari'  => 'تپه جوقین شهریار؛ قلعه ساسانی و فصل شکوفه',
+		'azadi-tower'              => 'برج آزادی تهران؛ معماری، موزه و مسیر مترو',
+		'tehran-grand-bazaar'      => 'بازار بزرگ تهران؛ راسته‌ها، تیمچه و مترو',
+		'darband-darakeh'          => 'دربند و درکه تهران؛ مقایسه مسیر و کوهپیمایی',
+		'tar-havir-lakes'          => 'دریاچه تار و هویر دماوند؛ جاده، فصل و کمپینگ',
+	);
+
+	return (array) apply_filters( 'sa_seo_title_overrides', $map );
+}
+
+/**
+ * v2.41.0 + v2.55.9 + v2.55.46 — Build CTR-optimized county <title> matching real Iranian Search
  * Console intents («کجاست؟») while leading with a verified national ranking & comparison
  * hook when `$ranking` is provided (keeping ≤ 72 chars overall).
  *
@@ -358,73 +504,63 @@ function sa_seo_city_title( $county_name, $province_name, $site = '', $ranking =
 		return $site;
 	}
 
+	$max = sa_seo_title_limit();
+	$candidates = array();
+
 	if ( is_array( $ranking ) && ( ! empty( $ranking['best'] ) || ! empty( $ranking['pop'] ) ) ) {
 		$ind_fa   = sa_seo_fa_digits( isset( $ranking['indicators'] ) ? (int) $ranking['indicators'] : 25 );
 		$pop      = isset( $ranking['pop'] ) && is_array( $ranking['pop'] ) ? $ranking['pop'] : null;
 		$best     = isset( $ranking['best'] ) && is_array( $ranking['best'] ) ? $ranking['best'] : null;
 		$best_alt = isset( $ranking['best_alt'] ) && is_array( $ranking['best_alt'] ) ? $ranking['best_alt'] : null;
 
-		$candidates = array();
-
-		// 1) National #1 standout earns the authentic «ترین» superlative right after «کجاست؟».
+		// v2.55.46 — نام سایت از عنوان شهرستان حذف شد و سقف ۶۰ نویسه است.
 		if ( $best && 1 === (int) $best['rank'] && ! empty( $best['top1'] ) ) {
-			$candidates[] = sprintf( '%s کجاست؟ %s، مقایسه %s شاخص | %s', $county_name, $best['top1'], $ind_fa, $site );
-			$candidates[] = sprintf( '%s کجاست؟ %s | %s', $county_name, $best['top1'], $site );
+			$candidates[] = sprintf( '%s کجاست؟ %s و مقایسه %s شاخص', $county_name, $best['top1'], $ind_fa );
+			$candidates[] = sprintf( '%s کجاست؟ %s', $county_name, $best['top1'] );
 		}
 
-		// 2) Dual hook: population rank + a stronger non-population standout (e.g. بوشهر: ۵۱ جمعیت و ۴ باسوادی).
 		if ( $pop && $best_alt && (int) $best_alt['rank'] < (int) $pop['rank'] && (int) $best_alt['rank'] <= 25 ) {
-			$pr = sa_seo_fa_digits( (int) $pop['rank'] );
-			$br = sa_seo_fa_digits( (int) $best_alt['rank'] );
-			$candidates[] = sprintf( 'شهرستان %s کجاست؟ رتبه %s جمعیت و %s %s | %s', $county_name, $pr, $br, $best_alt['short'], $site );
-			$candidates[] = sprintf( '%s کجاست؟ رتبه %s جمعیت و %s %s کشور | %s', $county_name, $pr, $br, $best_alt['short'], $site );
-			$candidates[] = sprintf( '%s کجاست؟ رتبه %s جمعیت، %s %s | %s', $county_name, $pr, $br, $best_alt['short'], $site );
-			$candidates[] = sprintf( '%s کجاست؟ رتبه %s %s کشور | %s', $county_name, $br, $best_alt['short'], $site );
+			$pr           = sa_seo_fa_digits( (int) $pop['rank'] );
+			$br           = sa_seo_fa_digits( (int) $best_alt['rank'] );
+			$candidates[] = sprintf( 'شهرستان %s کجاست؟ رتبه %s جمعیت و %s %s', $county_name, $pr, $br, $best_alt['short'] );
+			$candidates[] = sprintf( '%s کجاست؟ رتبه %s جمعیت، %s %s', $county_name, $pr, $br, $best_alt['short'] );
+			$candidates[] = sprintf( '%s کجاست؟ رتبه %s %s کشور', $county_name, $br, $best_alt['short'] );
 		}
 
-		// 3) Population rank + multi-indicator comparison hook (e.g. تبریز: رتبه ۶ کشور در جمعیت).
 		if ( $pop ) {
-			$pr = sa_seo_fa_digits( (int) $pop['rank'] );
-			$pt = sa_seo_fa_digits( (int) $pop['total'] );
-			$candidates[] = sprintf( '%s کجاست؟ رتبه %s کشور در جمعیت و مقایسه %s شاخص | %s', $county_name, $pr, $ind_fa, $site );
-			$candidates[] = sprintf( '%s کجاست؟ رتبه %s در %s شهر؛ مقایسه %s شاخص | %s', $county_name, $pr, $pt, $ind_fa, $site );
-			$candidates[] = sprintf( '%s کجاست؟ رتبه %s کشور؛ مقایسه %s شاخص | %s', $county_name, $pr, $ind_fa, $site );
-			$candidates[] = sprintf( '%s کجاست؟ رتبه %s کشور (%s) | %s', $county_name, $pr, $province_name, $site );
-			$candidates[] = sprintf( '%s کجاست؟ رتبه %s کشور | %s', $county_name, $pr, $site );
+			$pr           = sa_seo_fa_digits( (int) $pop['rank'] );
+			$candidates[] = sprintf( '%s کجاست؟ رتبه %s کشور در جمعیت و مقایسه %s شاخص', $county_name, $pr, $ind_fa );
+			$candidates[] = sprintf( '%s کجاست؟ رتبه %s جمعیت و مقایسه %s شاخص', $county_name, $pr, $ind_fa );
+			$candidates[] = sprintf( '%s کجاست؟ رتبه %s کشور در جمعیت', $county_name, $pr );
 		} elseif ( $best ) {
-			$br = sa_seo_fa_digits( (int) $best['rank'] );
-			$candidates[] = sprintf( '%s کجاست؟ رتبه %s %s؛ مقایسه %s شاخص | %s', $county_name, $br, $best['short'], $ind_fa, $site );
-			$candidates[] = sprintf( '%s کجاست؟ رتبه %s %s | %s', $county_name, $br, $best['short'], $site );
-		}
-
-		foreach ( $candidates as $cand ) {
-			if ( mb_strlen( $cand, 'UTF-8' ) <= 72 ) {
-				return $cand;
-			}
+			$br           = sa_seo_fa_digits( (int) $best['rank'] );
+			$candidates[] = sprintf( '%s کجاست؟ رتبه %s %s', $county_name, $br, $best['short'] );
 		}
 	}
 
 	$same_as_province = ( '' === $province_name || 'ایران' === $province_name || $county_name === $province_name );
 
 	if ( $same_as_province ) {
-		$candidate = sprintf( 'شهرستان %s کجاست؟ جمعیت، نقشه و جاهای دیدنی | %s', $county_name, $site );
-		if ( mb_strlen( $candidate, 'UTF-8' ) <= 72 ) {
-			return $candidate;
+		$candidates[] = sprintf( 'شهرستان %s کجاست؟ جمعیت، نقشه و جاهای دیدنی', $county_name );
+		$candidates[] = sprintf( 'شهرستان %s کجاست؟ نقشه، جمعیت و دیدنی‌ها', $county_name );
+	} else {
+		$candidates[] = sprintf( 'شهرستان %s کجاست؟ جمعیت، نقشه و جاهای دیدنی (%s)', $county_name, $province_name );
+		$candidates[] = sprintf( 'شهرستان %s کجاست؟ جمعیت و جاهای دیدنی (%s)', $county_name, $province_name );
+		$candidates[] = sprintf( 'شهرستان %s کجاست؟ جمعیت، نقشه و جاهای دیدنی', $county_name );
+		$candidates[] = sprintf( 'شهرستان %s کجاست؟ نقشه، جمعیت و دیدنی‌ها', $county_name );
+	}
+
+	foreach ( $candidates as $cand ) {
+		$cand = trim( (string) $cand );
+		if ( '' !== $cand && mb_strlen( $cand, 'UTF-8' ) <= $max ) {
+			return $cand;
 		}
-		return sprintf( 'شهرستان %s کجاست؟ نقشه، جمعیت و دیدنی‌ها | %s', $county_name, $site );
 	}
 
-	$full = sprintf( 'شهرستان %s کجاست؟ جمعیت، نقشه و جاهای دیدنی (%s) | %s', $county_name, $province_name, $site );
-	if ( mb_strlen( $full, 'UTF-8' ) <= 72 ) {
-		return $full;
-	}
+	// آخرین چاره: کوتاه‌ترین نامزدی که ساخته شد، تا سقف نویسه بریده می‌شود.
+	$shortest = (string) end( $candidates );
 
-	$medium = sprintf( 'شهرستان %s کجاست؟ جمعیت و جاهای دیدنی (%s) | %s', $county_name, $province_name, $site );
-	if ( mb_strlen( $medium, 'UTF-8' ) <= 72 ) {
-		return $medium;
-	}
-
-	return sprintf( 'شهرستان %s کجاست؟ جمعیت، نقشه و دیدنی‌ها | %s', $county_name, $site );
+	return '' !== $shortest ? sa_seo_trim_title( $shortest, $max ) : $site;
 }
 
 /**
@@ -445,58 +581,50 @@ function sa_seo_province_title( $province_name, $site = '', $ranking = null ) {
 		return $site;
 	}
 
+	$max        = sa_seo_title_limit();
+	$candidates = array();
+
 	if ( is_array( $ranking ) && ( ! empty( $ranking['best'] ) || ! empty( $ranking['pop'] ) ) ) {
 		$ind_fa   = sa_seo_fa_digits( isset( $ranking['indicators'] ) ? (int) $ranking['indicators'] : 43 );
 		$pop      = isset( $ranking['pop'] ) && is_array( $ranking['pop'] ) ? $ranking['pop'] : null;
 		$best     = isset( $ranking['best'] ) && is_array( $ranking['best'] ) ? $ranking['best'] : null;
 		$best_alt = isset( $ranking['best_alt'] ) && is_array( $ranking['best_alt'] ) ? $ranking['best_alt'] : null;
 
-		$candidates = array();
-
+		// v2.55.46 — نام سایت از عنوان استان هم حذف شد و سقف ۶۰ نویسه است.
 		if ( $best && 1 === (int) $best['rank'] && ! empty( $best['top1'] ) ) {
 			if ( $pop && 'population' !== $best['key'] ) {
-				$pr = sa_seo_fa_digits( (int) $pop['rank'] );
-				$candidates[] = sprintf( 'استان %s کجاست؟ %s، رتبه %s جمعیت | %s', $province_name, $best['top1'], $pr, $site );
+				$pr           = sa_seo_fa_digits( (int) $pop['rank'] );
+				$candidates[] = sprintf( 'استان %s کجاست؟ %s، رتبه %s جمعیت', $province_name, $best['top1'], $pr );
 			}
-			$candidates[] = sprintf( 'استان %s کجاست؟ %s و مقایسه %s شاخص | %s', $province_name, $best['top1'], $ind_fa, $site );
-			$candidates[] = sprintf( 'استان %s کجاست؟ %s | %s', $province_name, $best['top1'], $site );
+			$candidates[] = sprintf( 'استان %s کجاست؟ %s', $province_name, $best['top1'] );
 		}
 
 		if ( $best_alt && (int) $best_alt['rank'] <= 15 ) {
-			$br = sa_seo_fa_digits( (int) $best_alt['rank'] );
-			$candidates[] = sprintf( 'استان %s کجاست؟ رتبه %s %s و مقایسه %s شاخص | %s', $province_name, $br, $best_alt['short'], $ind_fa, $site );
-			if ( $pop ) {
-				$pr = sa_seo_fa_digits( (int) $pop['rank'] );
-				$candidates[] = sprintf( 'استان %s کجاست؟ رتبه %s %s، %s جمعیت | %s', $province_name, $br, $best_alt['short'], $pr, $site );
-			}
-			$candidates[] = sprintf( 'استان %s کجاست؟ رتبه %s %s کشور | %s', $province_name, $br, $best_alt['short'], $site );
+			$br           = sa_seo_fa_digits( (int) $best_alt['rank'] );
+			$candidates[] = sprintf( 'استان %s کجاست؟ رتبه %s %s کشور', $province_name, $br, $best_alt['short'] );
 		}
 
 		if ( $pop ) {
-			$pr = sa_seo_fa_digits( (int) $pop['rank'] );
-			$candidates[] = sprintf( 'استان %s کجاست؟ رتبه %s جمعیت و مقایسه %s شاخص | %s', $province_name, $pr, $ind_fa, $site );
-			$candidates[] = sprintf( 'استان %s کجاست؟ رتبه %s کشور؛ مقایسه %s شاخص | %s', $province_name, $pr, $ind_fa, $site );
-			$candidates[] = sprintf( 'استان %s کجاست؟ رتبه %s جمعیت کشور | %s', $province_name, $pr, $site );
-		}
-
-		foreach ( $candidates as $cand ) {
-			if ( mb_strlen( $cand, 'UTF-8' ) <= 72 ) {
-				return $cand;
-			}
+			$pr           = sa_seo_fa_digits( (int) $pop['rank'] );
+			$candidates[] = sprintf( 'استان %s کجاست؟ رتبه %s جمعیت و مقایسه %s شاخص', $province_name, $pr, $ind_fa );
+			$candidates[] = sprintf( 'استان %s کجاست؟ رتبه %s جمعیت', $province_name, $pr );
 		}
 	}
 
-	$full = sprintf( 'استان %s کجاست؟ نقشه، شهرستان‌ها و جاهای دیدنی | %s', $province_name, $site );
-	if ( mb_strlen( $full, 'UTF-8' ) <= 72 ) {
-		return $full;
+	$candidates[] = sprintf( 'استان %s کجاست؟ نقشه، شهرستان‌ها و جاهای دیدنی', $province_name );
+	$candidates[] = sprintf( 'استان %s کجاست؟ نقشه، شهرها و دیدنی‌ها', $province_name );
+	$candidates[] = sprintf( 'استان %s کجاست؟ نقشه و دیدنی‌ها', $province_name );
+
+	foreach ( $candidates as $cand ) {
+		$cand = trim( (string) $cand );
+		if ( '' !== $cand && mb_strlen( $cand, 'UTF-8' ) <= $max ) {
+			return $cand;
+		}
 	}
 
-	$medium = sprintf( 'استان %s کجاست؟ نقشه، شهرها و دیدنی‌ها | %s', $province_name, $site );
-	if ( mb_strlen( $medium, 'UTF-8' ) <= 72 ) {
-		return $medium;
-	}
+	$shortest = (string) end( $candidates );
 
-	return sprintf( 'استان %s کجاست؟ نقشه و دیدنی‌ها | %s', $province_name, $site );
+	return '' !== $shortest ? sa_seo_trim_title( $shortest, $max ) : $site;
 }
 
 /**
@@ -524,6 +652,16 @@ function sa_seo_title() {
 	if ( is_singular() ) {
 		$id   = get_queried_object_id();
 		$post = get_queried_object();
+		// v2.55.46 (دستور مالک ۲۰۲۶-۱۲-۳۱) — عنوان دست‌نویس ۱۲ مورد بلند (خزش ۲۰۲۶-۱۲-۳۰).
+		if ( $post && ! empty( $post->post_name ) && function_exists( 'sa_seo_title_overrides' ) ) {
+			$sa_overrides = sa_seo_title_overrides();
+			if ( isset( $sa_overrides[ (string) $post->post_name ] ) ) {
+				$sa_override = trim( (string) $sa_overrides[ (string) $post->post_name ] );
+				if ( '' !== $sa_override ) {
+					return sa_seo_trim_title( $sa_override );
+				}
+			}
+		}
 		// v2.55.5: dedicated sports-hub / province titles (helper returns
 		// '' for every other page, so archive/city behaviour is untouched).
 		if ( function_exists( 'sa_sports_seo_title' ) ) {
@@ -1292,7 +1430,8 @@ function sa_seo_document_title( $title ) {
 	$t = $t ? $t : $title;
 	// v2.22.73 — فاصله‌های تکراری (مثلاً در «توضیح کوتاه» تنظیمات) در عنوان یکی می‌شوند.
 	// v2.40.0 — جلوگیری از تکرار نام برند در انتهای عنوان («| سرزمین آریان | سرزمین آریان»).
-	return sa_seo_dedupe_brand_title( (string) $t, sa_brand_name() );
+	// v2.55.46 — سقف ۶۰ نویسه روی همهٔ خروجی‌ها (دستور مالک ۲۰۲۶-۱۲-۳۱).
+	return sa_seo_trim_title( sa_seo_dedupe_brand_title( (string) $t, sa_brand_name() ) );
 }
 add_filter( 'pre_get_document_title', 'sa_seo_document_title', 20 );
 
@@ -1438,6 +1577,54 @@ function sa_seo_head_cleanup() {
 add_action( 'init', 'sa_seo_head_cleanup' );
 
 /**
+ * v2.55.46 — آرشیوهای فرعی (دسته، برچسب، تاریخ، نویسنده) هرگز ایندکس نمی‌شوند.
+ *
+ * دستور مالک (۲۰۲۶-۱۲-۳۱): «آرشیو دسته، تاریخ، برچسب و نویسنده با noindex بسته شوند؛
+ * فقط صفحه‌های اصلی بمانند.» پیش از این، آرشیو دستهٔ صفحهٔ ۱ و برچسب‌های دارای ۳ نوشته
+ * یا بیشتر `index, follow` می‌گرفتند و `/category/camping-survival/` با همان حالت در
+ * خزش زندهٔ ۲۰۲۶-۱۲-۳۰ دیده شد. صفحه‌های اصلی (صفحهٔ نخست، نوشته، برگه، شهر، استان،
+ * جاذبه، راهنما و آرشیو نوع‌های اصلی) از این قاعده بیرون‌اند.
+ *
+ * @since 2.55.46
+ * @return bool
+ */
+function sa_seo_is_secondary_archive() {
+	$secondary = false;
+
+	if ( function_exists( 'is_category' ) && is_category() ) {
+		$secondary = true;
+	}
+	if ( function_exists( 'is_tag' ) && is_tag() ) {
+		$secondary = true;
+	}
+	if ( function_exists( 'is_date' ) && is_date() ) {
+		$secondary = true;
+	}
+	if ( function_exists( 'is_author' ) && is_author() ) {
+		$secondary = true;
+	}
+
+	return (bool) apply_filters( 'sa_seo_is_secondary_archive', $secondary );
+}
+
+/**
+ * v2.55.46 — تاکسونومی‌هایی که آرشیوشان noindex است (دسته، برچسب و تاکسونومی‌های کمکی).
+ *
+ * نقشهٔ سایت با همین تابع هم‌گام می‌شود تا هیچ زیرنقشه‌ای از یک آرشیو noindex در
+ * `wp-sitemap.xml` نماند. `attraction_type` عمداً در فهرست نیست (نوع اصلی گردشگری).
+ *
+ * @since 2.55.46
+ * @param string $taxonomy نام تاکسونومی.
+ * @return bool
+ */
+function sa_seo_is_noindex_taxonomy( $taxonomy ) {
+	$list = array( 'category', 'post_tag', 'province_tax', 'travel_season', 'travel_budget', 'travel_duration' );
+	$list = (array) apply_filters( 'sa_seo_noindex_taxonomies', $list );
+
+	return in_array( (string) $taxonomy, array_map( 'strval', $list ), true );
+}
+
+/**
  * Robots directives.
  *
  * @param array $robots Robots.
@@ -1454,6 +1641,11 @@ function sa_seo_robots( $robots ) {
 	if ( is_author() ) {
 		$noindex = true;
 	}
+	// v2.55.46 (دستور مالک ۲۰۲۶-۱۲-۳۱) — آرشیو دسته/برچسب/تاریخ/نویسنده کامل بسته می‌شود؛
+	// تنها صفحه‌های اصلی (خانه، نوشته، برگه، شهر، استان، جاذبه، راهنما و آرشیو نوع اصلی) index می‌مانند.
+	if ( function_exists( 'sa_seo_is_secondary_archive' ) && sa_seo_is_secondary_archive() ) {
+		$noindex = true;
+	}
 	// v2.40.0 — فرم مشارکت «ثبت تجربه» (/city-contrib/ و پارامترهای ?city=...)
 	// صفحهٔ کاربردی/فرم است و نباید ایندکس یا تکراری شود.
 	if ( ( function_exists( 'get_query_var' ) && get_query_var( 'sa_experience_form' ) )
@@ -1465,19 +1657,14 @@ function sa_seo_robots( $robots ) {
 	if ( function_exists( 'is_tax' ) && is_tax( array( 'travel_season', 'travel_budget', 'travel_duration', 'province_tax' ) ) ) {
 		$noindex = true;
 	}
-	// v2.40.0 — دستهٔ پیش‌فرض بی‌نام و اسلاگ تکراری natural در attraction_type.
-	if ( function_exists( 'is_category' ) && is_category( array( 'uncategorized', 'دستهبندی-نشده' ) ) ) {
-		$noindex = true;
-	}
+	// v2.40.0 — اسلاگ تکراری natural در attraction_type.
+	// v2.55.46 — شرط دستهٔ بی‌نام (v2.40.0) زیر چتر sa_seo_is_secondary_archive() رفت؛
+	// کل آرشیو دسته noindex است، پس این شرط جداگانه حذف شد.
 	if ( function_exists( 'is_tax' ) && is_tax( 'attraction_type', 'natural' ) ) {
 		$noindex = true;
 	}
-	// v2.55.41 (Phase-1 SEO-13): paged category archives (e.g. camping-survival
-	// page/2..7) stayed index,follow while every other paginated archive is
-	// noindex,follow — align them. The /page/N/ canonical stays self-referencing.
-	if ( function_exists( 'is_paged' ) && is_paged() && function_exists( 'is_category' ) && is_category() ) {
-		$noindex = true;
-	}
+	// v2.55.46 — قاعدهٔ دستهٔ صفحه‌بندی‌شده (v2.55.41) هم زیر چتر
+	// sa_seo_is_secondary_archive() رفت: همهٔ آرشیوهای دسته noindex شده‌اند.
 	// v2.55.42 (Phase-2 index cleanup): paged front-page views (/page/4/) serve
 	// the homepage again (canonical already points home) yet stayed
 	// index,follow and entered GSC as separate impressions (2 clicks / 11
@@ -1498,12 +1685,8 @@ function sa_seo_robots( $robots ) {
 			}
 		}
 	}
-	if ( is_tag() ) {
-		$term = get_queried_object();
-		if ( $term && $term->count < 3 ) {
-			$noindex = true;
-		}
-	}
+	// v2.55.46 — برچسب با هر تعداد نوشته ایندکس نمی‌شود؛ قاعدهٔ کامل در
+	// sa_seo_is_secondary_archive() است (شرط «کمتر از ۳ نوشته» حذف شد).
 	if ( is_singular() && '1' === get_post_meta( get_queried_object_id(), 'sa_noindex', true ) ) {
 		$noindex = true;
 	}
@@ -1543,6 +1726,13 @@ function sa_seo_send_search_noindex_header() {
 		return;
 	}
 	if ( is_search() ) {
+		header( 'X-Robots-Tag: noindex, follow', true );
+		return;
+	}
+	// v2.55.46 (دستور مالک ۲۰۲۶-۱۲-۳۱) — هدر برای آرشیو دسته/برچسب/تاریخ/نویسنده هم
+	// فرستاده می‌شود، نه فقط متای <head>؛ اگر نسخهٔ کش‌شدهٔ کهنه بدون متا سرو شود،
+	// خزنده بازهم سیگنال noindex را از هدر می‌گیرد.
+	if ( function_exists( 'sa_seo_is_secondary_archive' ) && sa_seo_is_secondary_archive() && ! sa_seo_plugin_active() ) {
 		header( 'X-Robots-Tag: noindex, follow', true );
 	}
 }
@@ -1594,6 +1784,17 @@ add_filter(
 			$taxonomies['travel_duration'],
 			$taxonomies['post_tag']
 		);
+		// v2.55.46 (دستور مالک ۲۰۲۶-۱۲-۳۱) — نقشهٔ سایت فقط «نوع‌های اصلی» را نشان دهد:
+		// زیرنقشهٔ دسته‌ها حذف می‌شود چون آرشیو دسته دیگر ایندکس نمی‌شود. attraction_type
+		// (نوع اصلی گردشگری) می‌ماند و «تاکسونومی‌های noindex» از فیلتر زیر هم کنار می‌روند.
+		unset( $taxonomies['category'] );
+		if ( function_exists( 'sa_seo_is_noindex_taxonomy' ) ) {
+			foreach ( array_keys( (array) $taxonomies ) as $sa_tax ) {
+				if ( sa_seo_is_noindex_taxonomy( (string) $sa_tax ) ) {
+					unset( $taxonomies[ $sa_tax ] );
+				}
+			}
+		}
 		return $taxonomies;
 	}
 );

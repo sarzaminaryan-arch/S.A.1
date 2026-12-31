@@ -106,6 +106,14 @@ function get_the_title( $id = 0 ) { return 'داشبورد'; }
 function wp_enqueue_style( $handle ) { $GLOBALS['t']['enqueued'][] = $handle; return true; }
 function wp_enqueue_script( $handle ) { $GLOBALS['t']['enqueued'][] = $handle; return true; }
 function wp_dequeue_style( $handle ) { $GLOBALS['t']['dequeued_styles'][] = $handle; return true; }
+/* v2.55.46 — استاب گمشده: inc/dashboard.php بدون گارد به wp_style_is() وابسته است،
+ * پس تست محلی (PHP-WASM) و گردش release-child-theme با خطای «undefined function» می‌افتاد. */
+if ( ! function_exists( 'wp_style_is' ) ) {
+	function wp_style_is( $handle, $list = 'enqueued' ) {
+		$bag = 'enqueued' === $list ? 'enqueued_styles' : 'registered_styles';
+		return in_array( $handle, (array) ( $GLOBALS['t'][ $bag ] ?? array() ), true );
+	}
+}
 function wp_dequeue_script( $handle ) { $GLOBALS['t']['dequeued_scripts'][] = $handle; return true; }
 function update_post_meta( $id, $key, $value ) { $GLOBALS['t']['meta'][ $id ][ $key ] = $value; $GLOBALS['t']['updated'][ 'meta:' . $id . ':' . $key ] = $value; return true; }
 function wp_update_post( $args ) {
