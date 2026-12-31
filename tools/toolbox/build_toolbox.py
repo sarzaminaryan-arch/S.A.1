@@ -59,6 +59,10 @@ TOOLS = [
     ("افزونه", "sa-seo-meta-fix", "wp-content/plugins/sa-seo-meta-fix", "1.0.0", "یک‌بارمصرف",
      "همگام‌سازی sa_seo_title/description شش راهنما با نگهبان مقدار مورد انتظار",
      "python3 tools/build-seo-meta-fix-plugin.py"),
+    # --- هوش مصنوعی (OpenRouter) --------------------------------------------
+    ("ربات", "sa_openrouter.py", "tools/openrouter/sa_openrouter.py", "-", "فعال",
+     "کلاینت OpenRouter با SDK رسمی: یک درخواست کامل، کلید فقط از محیط/.env، خطاهای خوانا (401/402/404/429/5xx) و تلاش دوبارهٔ محدود؛ تست آفلاین با سرور قلابی",
+     "python3 tools/openrouter/sa_openrouter.py check"),
     # --- پل وردپرس ----------------------------------------------------------
     ("ربات", "wp_agent.py", "tools/wp-agent/wp_agent.py", "-", "فعال",
      "خط مستقیم ایجنت به وردپرس: خواندن، پیش‌نویس، انتشار، بازگردانی؛ تنها راه تغییر post_content",

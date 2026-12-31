@@ -66,6 +66,11 @@ jobs:
       - name: 'Content metadata extractor (offline fake-server test, no secrets)'
         run: python3 tools/content-metadata/test_extract.py
 
+      - name: 'OpenRouter client (offline fake-server test, no key, no external network)'
+        run: |
+          python3 -m pip install --disable-pip-version-check -r tools/openrouter/requirements.txt
+          python3 tools/openrouter/test_sa_openrouter.py
+
       - name: 'Persian spelling filter (ماه میلادی، نیم‌فاصله، حروف عربی، ارقام عربی)'
         run: python3 tools/wp-agent/test_fa_lint.py
 

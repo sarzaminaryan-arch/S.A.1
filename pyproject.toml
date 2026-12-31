@@ -11,6 +11,8 @@ dependencies = []
 
 [project.optional-dependencies]
 test = ["pytest>=7,<10"]
+# کلاینت OpenRouter (tools/openrouter) — نصب: python3 -m pip install '.[openrouter]'
+openrouter = ["openrouter>=1.3.358,<2"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

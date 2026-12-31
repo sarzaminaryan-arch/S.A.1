@@ -10,6 +10,8 @@
 
 ## Unreleased
 
+- **OpenRouter (`tools/openrouter/`):** کلاینت رسمی `openrouter` (همان `@openrouter/sdk`) با یک درخواست کامل سرتاسری: `ask` / `check` / `models`، انتخاب مدل با اسلاگ (پیش‌فرض `anthropic/claude-opus-5.5`)، کلید فقط از `OPENROUTER_API_KEY` یا `.env` (در `.gitignore`؛ در خروجی ماسک می‌شود)، ترجمهٔ خطاهای 401/402/404/429/5xx/شبکه به پیام خوانا با کد خروج ۳ (پیکربندی) و ۴ (درخواست)، و تلاش دوبارهٔ محدود فقط برای خطاهای گذرا. ۲۱ تست آفلاین با سرور قلابی محلی + گیت تازهٔ Build gates. نصب: `python3 -m pip install -r tools/openrouter/requirements.txt`؛ اجرا: `python3 tools/openrouter/sa_openrouter.py check`. راهنما: `tools/openrouter/README.md`؛ ثبت در صندوق ابزار (§۲.۸).
+
 ## 2.52.0 — کنسول مدیریت سرزمین آریان در پیشخوان (۲۳ دسامبر ۲۰۲۶)
 
 - ویجت‌های تازهٔ پیشخوان: وضعیت محتوا و پیش‌نویس‌ها، رده‌بندی‌ها و دسته‌ها با شمار زنده، مشارکت مردمی، ابزارهای نگهداری (`inc/setup.php`).
