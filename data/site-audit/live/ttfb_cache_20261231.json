@@ -1,0 +1,62 @@
+{
+  "base": "https://sarzaminaryan.ir",
+  "rounds": 2,
+  "pages": {
+    "/": {
+      "label": "home",
+      "status": 200,
+      "ttfb_ms_median_warm": 1102,
+      "cache": "x-litespeed-cache=hit",
+      "cache_control": "",
+      "error": ""
+    },
+    "/city/tabriz/": {
+      "label": "city",
+      "status": 200,
+      "ttfb_ms_median_warm": 516,
+      "cache": "x-litespeed-cache=hit",
+      "cache_control": "",
+      "error": ""
+    },
+    "/city/kharadere/": {
+      "label": "city",
+      "status": 200,
+      "ttfb_ms_median_warm": 529,
+      "cache": "x-litespeed-cache=hit",
+      "cache_control": "",
+      "error": ""
+    },
+    "/province/tehran/": {
+      "label": "province",
+      "status": 200,
+      "ttfb_ms_median_warm": 522,
+      "cache": "x-litespeed-cache=hit",
+      "cache_control": "",
+      "error": ""
+    },
+    "/rankings/": {
+      "label": "rankings",
+      "status": 200,
+      "ttfb_ms_median_warm": 562,
+      "cache": "x-litespeed-cache=hit",
+      "cache_control": "",
+      "error": ""
+    },
+    "/kermanshah/": {
+      "label": "sports",
+      "status": 200,
+      "ttfb_ms_median_warm": 520,
+      "cache": "x-litespeed-cache=hit",
+      "cache_control": "",
+      "error": ""
+    },
+    "/attraction/si-o-se-pol/": {
+      "label": "attraction",
+      "status": 200,
+      "ttfb_ms_median_warm": 522,
+      "cache": "x-litespeed-cache=hit",
+      "cache_control": "",
+      "error": ""
+    }
+  }
+}
