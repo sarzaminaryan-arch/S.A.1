@@ -5,6 +5,7 @@
 - `WebSite.alternateName` زنده شد: «رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir»؛ `/attraction-type/forest|village/` از `index` به **`noindex, follow`**؛ نقشهٔ سایت ۸۱۲→**۷۹۵** و خانوادهٔ `attraction-type` حذف؛ عنوان `/blog/` از «سرزمین ایرانی ها» به **«سرزمین آریان»**؛ توضیح خانه تک‌فاصله شد.
 - **باز (مالک):** `/feed/` هنوز «سرزمین ایرانی ها» (مقدار تنظیمات وردپرس)؛ درخواست ایندکس/حذف در GSC. هشت نشانی کهنه ۴۰۴ مانده‌اند تا خزش.
 - سند: `docs/site-analysis/PHASE-6-POSTINSTALL-2027-01-01.md`؛ ابزار کاوش نسخهٔ نصب را از `style.css` می‌خواند (`installed_theme_version`).
+- **PR576 MERGED** (ثبت نصب)؛ گیت‌ها: lint ۴m۵۳s، build ۱۷s، protected-files ۱۶s — سبز. هیچ کار باز دیگری در مخزن نیست؛ فقط کارهای GSC/تنظیمات مالک.
 
 ## ۲۰۲۷-۰۱-۰۱ 00:10 UTC — فاز ۶: قالب ۲٫۵۵٫۴۷ (هویت سایت در گوگل + آرشیو تاکسونومی)
 - شاهد زندهٔ ران `53059297848` (حالت تازهٔ `identity`): `og:site_name` همه‌جا «سرزمین آریان» ولی عنوان `/blog/` و خوراک «… | سرزمین ایرانی ها»؛ `WebSite.alternateName` فقط لاتین+دامنه؛ `/attraction-type/forest|village/` با `index, follow`؛ `/forest/`، `/village/`، `/family/`، `/page/` همه ۴۰۴.
