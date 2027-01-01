@@ -16,7 +16,7 @@ on:
       mode:
         description: 'Standard URL probe, bounded SEO evidence, or TTFB/server-cache probe (all GET-only)'
         type: choice
-        options: [standard, seo-evidence, ttfb-cache]
+        options: [standard, seo-evidence, ttfb-cache, identity]
         default: standard
   push:
     branches:
@@ -143,4 +143,65 @@ jobs:
             sleep 8
           done
           echo "Failed to push TTFB output." >&2
+          exit 1
+
+  # v2.55.47 (دستور مالک ۲۰۲۷-۰۱-۰۱): هویت سایت در نتایج گوگل (نام/عنوان/robots) و
+  # فهرست نقشهٔ سایت. فقط GET؛ خروجی CSV/JSON روی همان شاخهٔ دیسپچ کامیت می‌شود
+  # تا ایجنت بخواند (دانلود artifact از سندباکس ممکن نیست — PIT-14).
+  identity:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'identity'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Probe SERP identity and sitemap (read-only GET)
+        env:
+          BASE: ${{ inputs.base }}
+        run: |
+          set -euo pipefail
+          python3 tools/site-audit/serp_identity_probe.py \
+            --base "${BASE:-https://sarzaminaryan.ir}" \
+            --out data/site-audit/live/serp_identity_$(date -u +%Y%m%d).csv \
+            --json data/site-audit/live/serp_identity_$(date -u +%Y%m%d).json | tee identity.txt
+
+      - name: Write result into the job summary
+        if: always()
+        run: |
+          {
+            echo '## هویت سایت در نتایج گوگل'
+            echo '```'
+            cat identity.txt 2>/dev/null || echo 'خروجی تولید نشد'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit probe output to the dispatched branch
+        if: always()
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/site-audit/live/serp_identity_*.csv data/site-audit/live/serp_identity_*.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No identity output to commit."
+            exit 0
+          fi
+          git commit -m "site-audit: SERP identity and sitemap probe (run ${{ github.run_id }})"
+          for attempt in 1 2 3; do
+            git fetch origin "$REF_NAME"
+            git rebase "origin/$REF_NAME" || { git rebase --abort; echo "rebase conflict" >&2; exit 1; }
+            if git push origin "HEAD:$REF_NAME"; then
+              echo "Pushed identity probe output (attempt $attempt)."
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "Failed to push identity output." >&2
           exit 1
