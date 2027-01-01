@@ -3,7 +3,7 @@
  * Standalone regression guard for v2.55.46 (دستور مالک ۲۰۲۶-۱۲-۳۱):
  *
  *  1. آرشیو دسته/برچسب/تاریخ/نویسنده با noindex بسته می‌شود و فقط صفحه‌های اصلی index می‌مانند.
- *  2. نقشهٔ سایت فقط نوع‌های اصلی را نشان می‌دهد (زیرنقشهٔ category حذف، attraction_type حفظ).
+ *  2. نقشهٔ سایت فقط آرشیوهای CPT را نشان می‌دهد (زیرنقشهٔ category حذف؛ از v2.55.47 attraction_type هم حذف).
  *  3. سقف الگوی عنوان ۶۰ نویسه است و نام سایت از عنوان شهرستان/استان حذف شده است.
  *  4. نقشهٔ ۱۲ عنوان دست‌نویس برای بلندترین عنوان‌های خزش ۲۰۲۶-۱۲-۳۰ وجود دارد.
  *  5. رژیم دارایی‌ها: sa-table-fit.js شرطی شد و CSS کتابخانهٔ بلوک گسترده‌تر حذف می‌شود.
@@ -233,7 +233,9 @@ sa_v2546_assert( ! empty( $robots['index'] ) && ! empty( $robots['follow'] ), 'a
 /* ---- 2. sitemap shows main types only ---- */
 sa_v2546_assert( true === sa_seo_is_noindex_taxonomy( 'category' ), 'category is a noindex taxonomy' );
 sa_v2546_assert( true === sa_seo_is_noindex_taxonomy( 'post_tag' ), 'post_tag is a noindex taxonomy' );
-sa_v2546_assert( false === sa_seo_is_noindex_taxonomy( 'attraction_type' ), 'attraction_type stays in the sitemap' );
+// v2.55.47 (دستور مالک ۲۰۲۷-۰۱-۰۱) — attraction_type هم از ایندکس بیرون رفت؛
+// آرشیوهای «جنگلی/روستایی/زمستان» همان چیزی بودند که مالک در گوگل دید.
+sa_v2546_assert( true === sa_seo_is_noindex_taxonomy( 'attraction_type' ), 'attraction_type is a noindex taxonomy since 2.55.47' );
 
 $tax_filter = null;
 foreach ( (array) ( $GLOBALS['sa_v2557_filters']['wp_sitemaps_taxonomies'] ?? array() ) as $cb ) {
@@ -246,7 +248,7 @@ if ( $tax_filter ) {
 	$out = $tax_filter( array( 'category' => 'object', 'post_tag' => 'object', 'attraction_type' => 'object' ) );
 	sa_v2546_assert( ! isset( $out['category'] ), 'category sub-sitemap is removed' );
 	sa_v2546_assert( ! isset( $out['post_tag'] ), 'tag sub-sitemap is removed' );
-	sa_v2546_assert( isset( $out['attraction_type'] ), 'attraction_type sub-sitemap is kept' );
+	sa_v2546_assert( ! isset( $out['attraction_type'] ), 'attraction_type sub-sitemap is removed since 2.55.47' );
 }
 
 /* ---- 3. title limit, trimming and brand-free city/province titles ---- */
@@ -290,7 +292,9 @@ sa_v2546_assert( false !== strpos( $perf_src, 'function sa_perf_blocks_needed()'
 $seo_src = (string) file_get_contents( $theme_dir . '/inc/seo.php' );
 sa_v2546_assert( false !== strpos( $seo_src, 'function sa_seo_ranking_hook_uncached(' ), 'inc/seo.php keeps the uncached ranking hook' );
 sa_v2546_assert( false !== strpos( $seo_src, 'set_transient( $cache_key' ), 'ranking hook result is cached in a transient (TTFB)' );
-sa_v2546_assert( false !== strpos( $seo_src, 'unset( $taxonomies[\'category\'] )' ), 'category sub-sitemap is removed in inc/seo.php' );
+// v2.55.47 — همان unset حالا attraction_type و ostan را هم در همان خط برمی‌دارد.
+$seo_src = (string) file_get_contents( $theme_dir . '/inc/seo.php' );
+sa_v2546_assert( false !== strpos( $seo_src, "unset( \$taxonomies['category']" ), 'category sub-sitemap is removed in inc/seo.php' );
 
 if ( $GLOBALS['sa_v2546_failures'] > 0 ) {
 	fwrite( STDERR, "FAILED {$GLOBALS['sa_v2546_failures']} assertions.\n" );

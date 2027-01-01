@@ -128,15 +128,19 @@ class MetaParser(HTMLParser):
         self._buf: list[str] = []
         self._in_script_jsonld = False
         self._svg_depth = 0
+        # v2.55.47 — عنوان فقط از سربرگ خوانده می‌شود (قاعدهٔ PIT-42).
+        self._in_head = False
 
     # -- tags ---------------------------------------------------------------
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "head":
+            self._in_head = True
         if tag == "svg":
             self._svg_depth += 1
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
             self._start_capture(int(tag[1]))
-        elif tag == "title" and not self._svg_depth:
+        elif tag == "title" and self._in_head and not self._svg_depth and not self.title:
             self._start_capture("title")
         elif tag == "meta":
             name = (a.get("name") or a.get("property") or "").lower()
@@ -166,6 +170,8 @@ class MetaParser(HTMLParser):
         self._stack.append(tag)
 
     def handle_endtag(self, tag):
+        if tag == "head":
+            self._in_head = False
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
             self._end_capture(int(tag[1]))
         elif tag == "title" and self._capture == "title" and not self._svg_depth:

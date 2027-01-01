@@ -31,6 +31,22 @@ function sa_home_tagline() {
 }
 
 /**
+ * v2.55.47 — یک‌خط معرفی سایت، تک‌منبع برای داده ساخت‌یافته و متن هویت.
+ *
+ * گوگل نام سایت را از `WebSite`/`og:site_name`/عنوان/سرخط‌های صفحهٔ نخست می‌سازد
+ * و می‌گوید این منابع باید یک چیز بگویند. این تابع همان یک چیز است: برند +
+ * معرفی کوتاه مالک («رتبه‌بندی شهرهای ایران») + گسترهٔ پوشش.
+ *
+ * @since 2.55.47
+ * @return string
+ */
+function sa_site_identity_description() {
+	$desc = sa_brand_name() . '؛ ' . sa_home_tagline() . ' در ۴۴ شاخص (۴۳ استانی، ۲۵ شهرستانی) همراه با شناسنامهٔ استان‌ها، شهرستان‌ها، مفاخر و ورزش ایران.';
+
+	return trim( (string) apply_filters( 'sa_site_identity_description', $desc ) );
+}
+
+/**
  * Official bundled brand logo — the single source used by the header,
  * footer, Organization schema and the WordPress site icon.
  *
@@ -634,7 +650,8 @@ function sa_seo_province_title( $province_name, $site = '', $ranking = null ) {
  */
 function sa_seo_title() {
 	$site = sa_brand_name();
-	// Fallback to filtered blogname if somehow empty
+	// v2.55.47 — نام سایت تک‌منبع است؛ عنوان سایت وردپرس («سرزمین ایرانی ها» در خوراک
+	// و پوستهٔ قدیم) هرگز به عنوان/برند نشت نمی‌کند.
 	if ( '' === $site ) {
 		$site = get_bloginfo( 'name' );
 	}
@@ -1178,7 +1195,12 @@ function sa_seo_description() {
 				return $custom;
 			}
 		}
-		return get_theme_mod( 'sa_home_description', 'سرزمین آریان؛ رقابت شهرها و استان‌های ایران در ۴۴ شاخص (۴۳ استانی، ۲۵ شهرستانی): اصالت، بیکاری، تحصیلات، جمعیت و اقتصاد — مقایسه، چالش و رتبه‌بندی با دادهٔ رسمی.' );
+		$sa_home_desc = (string) get_theme_mod( 'sa_home_description', 'سرزمین آریان؛ رقابت شهرها و استان‌های ایران در ۴۴ شاخص (۴۳ استانی، ۲۵ شهرستانی): اصالت، بیکاری، تحصیلات، جمعیت و اقتصاد — مقایسه، چالش و رتبه‌بندی با دادهٔ رسمی.' );
+		// v2.55.47 — متن دست‌مالک گاهی فاصلهٔ دوتایی/خط تازه دارد؛ همان‌جا تمیز می‌شود
+		// (شاهد زندهٔ ۲۰۲۷-۰۱-۰۱: «رتبه بندی  استان‌ها…» با دو فاصله در نتایج گوگل).
+		$sa_home_desc = trim( (string) preg_replace( '/\s{2,}/u', ' ', $sa_home_desc ) );
+
+		return sa_truncate_to_155( $sa_home_desc );
 	}
 	if ( function_exists( 'sa_is_dashboard_request' ) && sa_is_dashboard_request() && ! is_singular() ) {
 		return 'داشبورد و نقشهٔ تعاملی ۳۱ استان و ۴۸۳ شهرستان ایران در سرزمین آریان؛ مقایسهٔ جمعیت، مساحت، تراکم، مرزها و جاذبه‌های گردشگری.';
@@ -1603,6 +1625,23 @@ function sa_seo_is_secondary_archive() {
 	if ( function_exists( 'is_author' ) && is_author() ) {
 		$secondary = true;
 	}
+	/*
+	 * v2.55.47 (دستور مالک ۲۰۲۷-۰۱-۰۱) — آرشیو همهٔ تاکسونومی‌ها هم بسته شد.
+	 *
+	 * شاهد زندهٔ ۲۰۲۷-۰۱-۰۱: `/attraction-type/forest/` و `/attraction-type/village/`
+	 * با `index, follow` پاسخ ۲۰۰ می‌دادند و در گوگل زیر عنوان‌های «جنگلی» و «روستایی»
+	 * دیده می‌شدند؛ مالک این‌ها را «دسته‌بندی‌های کهنه» می‌داند. از این نسخه فقط هاب‌ها
+	 * (آرشیو CPT: شهر، استان، جاذبه، راهنما) و صفحه‌های تک index می‌مانند.
+	 * فهرست سفید با فیلتر `sa_seo_indexable_taxonomies` قابل بازگردانی است.
+	 */
+	if ( function_exists( 'is_tax' ) && is_tax() ) {
+		$white = (array) apply_filters( 'sa_seo_indexable_taxonomies', array() );
+		$term  = function_exists( 'get_queried_object' ) ? get_queried_object() : null;
+		$tax   = ( $term && isset( $term->taxonomy ) ) ? (string) $term->taxonomy : '';
+		if ( '' === $tax || ! in_array( $tax, array_map( 'strval', $white ), true ) ) {
+			$secondary = true;
+		}
+	}
 
 	return (bool) apply_filters( 'sa_seo_is_secondary_archive', $secondary );
 }
@@ -1618,7 +1657,8 @@ function sa_seo_is_secondary_archive() {
  * @return bool
  */
 function sa_seo_is_noindex_taxonomy( $taxonomy ) {
-	$list = array( 'category', 'post_tag', 'province_tax', 'travel_season', 'travel_budget', 'travel_duration' );
+	// v2.55.47 — تاکسونومی‌هایی که آرشیوشان دیگر index نمی‌شود، از نقشهٔ سایت هم بیرون می‌روند.
+	$list = array( 'category', 'post_tag', 'province_tax', 'travel_season', 'travel_budget', 'travel_duration', 'attraction_type', 'ostan' );
 	$list = (array) apply_filters( 'sa_seo_noindex_taxonomies', $list );
 
 	return in_array( (string) $taxonomy, array_map( 'strval', $list ), true );
@@ -1785,9 +1825,10 @@ add_filter(
 			$taxonomies['post_tag']
 		);
 		// v2.55.46 (دستور مالک ۲۰۲۶-۱۲-۳۱) — نقشهٔ سایت فقط «نوع‌های اصلی» را نشان دهد:
-		// زیرنقشهٔ دسته‌ها حذف می‌شود چون آرشیو دسته دیگر ایندکس نمی‌شود. attraction_type
-		// (نوع اصلی گردشگری) می‌ماند و «تاکسونومی‌های noindex» از فیلتر زیر هم کنار می‌روند.
-		unset( $taxonomies['category'] );
+		// زیرنقشهٔ دسته‌ها حذف می‌شود چون آرشیو دسته دیگر ایندکس نمی‌شود.
+		// v2.55.47 (دستور مالک ۲۰۲۷-۰۱-۰۱) — attraction_type هم که در گوگل با عنوان‌های
+		// «جنگلی/روستایی/زمستان» دیده می‌شد از نقشه بیرون رفت؛ فقط آرشیو CPT می‌ماند.
+		unset( $taxonomies['category'], $taxonomies['attraction_type'], $taxonomies['ostan'] );
 		if ( function_exists( 'sa_seo_is_noindex_taxonomy' ) ) {
 			foreach ( array_keys( (array) $taxonomies ) as $sa_tax ) {
 				if ( sa_seo_is_noindex_taxonomy( (string) $sa_tax ) ) {

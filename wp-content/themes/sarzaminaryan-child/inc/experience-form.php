@@ -241,7 +241,7 @@ function sa_experience_is_form_request() {
  */
 function sa_experience_document_title( $title ) {
 	if ( get_query_var( 'sa_experience_form' ) ) {
-		return 'ثبت تجربه | ' . get_bloginfo( 'name' );
+		return 'ثبت تجربه | ' . ( function_exists( 'sa_brand_name' ) ? sa_brand_name() : get_bloginfo( 'name' ) ); // v2.55.47
 	}
 
 	return $title;

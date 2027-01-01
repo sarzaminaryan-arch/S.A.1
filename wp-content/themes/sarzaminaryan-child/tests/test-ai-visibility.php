@@ -114,7 +114,9 @@ sa_ai_assert( false !== strpos( $seo_src, "'Content-Type: text/plain; charset=ut
 
 $org = sa_schema_organization();
 sa_ai_assert( 'Organization' === $org['@type'], 'schema: Organization node type' );
-sa_ai_assert( 'Sarzamin Aryan' === $org['alternateName'], 'schema: alternateName is the Latin brand (AI-4)' );
+// v2.55.47 — alternateName فهرست مرتب است: برند فارسی، «رتبه‌بندی شهرهای ایران» و نام لاتین.
+sa_ai_assert( in_array( 'Sarzamin Aryan', (array) $org['alternateName'], true ), 'schema: alternateName keeps the Latin brand (AI-4)' );
+sa_ai_assert( in_array( 'رتبه‌بندی شهرهای ایران', (array) $org['alternateName'], true ), 'schema: alternateName carries the Persian short identity (v2.55.47)' );
 sa_ai_assert( isset( $org['description'] ) && '' !== trim( (string) $org['description'] ) && false !== strpos( $org['description'], 'ایران' ), 'schema: Persian description present (AI-4)' );
 sa_ai_assert( isset( $org['logo']['url'] ) && false !== strpos( $org['logo']['url'], 'logo-dark-1200.webp' ), 'schema: bundled dark logo kept' );
 
