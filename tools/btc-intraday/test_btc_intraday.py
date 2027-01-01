@@ -154,4 +154,24 @@ if cov["bars"]:
     assert piece.t[-1] + 15 * MIN <= cov["last_ms"] + MIN
     assert all(piece.t[i] % (15 * MIN) == 0 for i in range(len(piece))), "مرز کندل ۱۵ دقیقه‌ای"
 
+# ------------------------------------------------------- تصویر (اختیاری)
+try:
+    import matplotlib  # noqa: F401
+    import arabic_reshaper  # noqa: F401
+    from bidi.algorithm import get_display  # noqa: F401
+except ImportError:
+    print("توجه: matplotlib/arabic-reshaper نصب نیست؛ آزمون تصویر رد شد (اختیاری).")
+else:
+    import tempfile
+    import chart_image as CI
+
+    assert CI.fa("خوانش") != "خوانش", "متن فارسی باید شکل‌دهی و راست‌به‌چپ شود"
+    assert cov["bars"] > 0, "برای آزمون تصویر، دادهٔ محلی لازم است"
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "smoke.png"
+        info = CI.render("15m", cov["last_ms"] - 3 * B.MS_DAY, cov["last_ms"] + B.MS_MIN, out, panels="vol,rsi")
+        assert out.exists() and out.stat().st_size > 20_000, "تصویر تولید نشد"
+        assert len(info["levels"]["fib"]) >= 7
+
+
 print("همهٔ آزمون‌های موتور تحلیل درون‌روزی BTCUSDT پاس شد ✓")

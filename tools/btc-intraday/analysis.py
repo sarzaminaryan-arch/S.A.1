@@ -305,15 +305,15 @@ def analyze(candles: B.Candles, note: str | None = None) -> dict:
     raw_score = sum(f["score"] * f["weight"] for f in factors) / wsum
     bias_score = round(100 * raw_score, 1)
     if bias_score >= 45:
-        bias_label = "صعودی قوی"
+        bias_label, bias_label_en = "صعودی قوی", "STRONG BULLISH"
     elif bias_score >= 15:
-        bias_label = "صعودی"
+        bias_label, bias_label_en = "صعودی", "BULLISH"
     elif bias_score > -15:
-        bias_label = "خنثی / دوطرفه"
+        bias_label, bias_label_en = "خنثی / دوطرفه", "NEUTRAL"
     elif bias_score > -45:
-        bias_label = "نزولی"
+        bias_label, bias_label_en = "نزولی", "BEARISH"
     else:
-        bias_label = "نزولی قوی"
+        bias_label, bias_label_en = "نزولی قوی", "STRONG BEARISH"
 
     # ---- سطوح کلیدی ----
     key_levels = {
@@ -410,7 +410,7 @@ def analyze(candles: B.Candles, note: str | None = None) -> dict:
         },
         "levels": key_levels,
         "sessions": sessions,
-        "bias": {"score": bias_score, "label": bias_label, "factors": factors},
+        "bias": {"score": bias_score, "label": bias_label, "label_en": bias_label_en, "factors": factors},
         "scenarios": scenarios,
         "candles": {
             "t": c.t,
