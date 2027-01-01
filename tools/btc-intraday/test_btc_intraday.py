@@ -171,6 +171,11 @@ else:
         out = Path(tmp) / "smoke.png"
         info = CI.render("15m", cov["last_ms"] - 3 * B.MS_DAY, cov["last_ms"] + B.MS_MIN, out, panels="vol,rsi")
         assert out.exists() and out.stat().st_size > 20_000, "تصویر تولید نشد"
+        out2 = Path(tmp) / "smoke-line.png"
+        CI.render("1h", cov["last_ms"] - 5 * B.MS_DAY, cov["last_ms"] + B.MS_MIN, out2,
+                  style="line", swing_k=2, ema_keys=(20, 50),
+                  show_levels=False, panels="vol")
+        assert out2.exists() and out2.stat().st_size > 20_000, "تصویر خطی تولید نشد"
         assert len(info["levels"]["fib"]) >= 7
 
 

@@ -96,7 +96,15 @@ python3 tools/btc-intraday/chart_image.py --tf 1d --last 365d --out samples/btc-
 # زوم چهارروزه روی ۱۵ دقیقه + پنل حجم، RSI و MACD
 python3 tools/btc-intraday/chart_image.py --tf 15m --start "2026-12-23 00:00" --end "2026-12-27 00:00" \
         --out /tmp/btc-15m.png --panels vol,rsi,macd --height 9
+
+# نمودار خطی یک‌ساعتهٔ پنج روز آخر با علامت قله‌ها و کف‌ها
+python3 tools/btc-intraday/chart_image.py --tf 1h --last 5d --style line --swings -1 \
+        --ema 20,50 --no-levels --panels vol --out samples/btc-1h-5d-line-swings.png
 ```
+
+کلیدهای تصویر: `--style candle|line` (شمعی/خطی)، `--swings -1` (تشخیص خودکار قله/کف با
+خط زیگزاگ و برچسب H1/L1 و خط افقی هر سطح)، `--ema 20,50` (یا `none`)،
+`--no-levels` (پنهان‌کردن مقاومت/حمایت/POC) و `--panels vol,rsi,macd`.
 
 تصویر شامل کندل‌ها، EMA20/50/200، خطوط مقاومت/حمایت نزدیک، POC پروفایل حجم،
 پنل‌های حجم/RSI/MACD و یک سرنویس با اعداد کلیدی همان برش است. متن فارسی با
@@ -105,7 +113,8 @@ python3 tools/btc-intraday/chart_image.py --tf 15m --start "2026-12-23 00:00" --
 می‌شوند تا دوسویه‌نویسی ترتیبشان را به‌هم نریزد.
 
 نمونه‌های آماده: [`samples/btc-1d-2026.png`](samples/btc-1d-2026.png) (کل سال) و
-[`samples/btc-15m-dec23-27.png`](samples/btc-15m-dec23-27.png) (زوم ۴ روزه).
+[`samples/btc-15m-dec23-27.png`](samples/btc-15m-dec23-27.png) (زوم ۴ روزه) و
+[`samples/btc-1h-5d-line-swings.png`](samples/btc-1h-5d-line-swings.png) (خطی ۱ ساعته با قله/کف).
 
 ## ۶. فایل‌ها
 

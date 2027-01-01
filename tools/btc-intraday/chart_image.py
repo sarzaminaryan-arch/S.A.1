@@ -74,6 +74,31 @@ def _dt(ms: int) -> datetime:
     return datetime.fromtimestamp(ms / 1000, tz=timezone.utc)
 
 
+def _swing_points(c: B.Candles, k: int) -> list[dict]:
+    """قله‌ها و کف‌های فرکتالی، متناوب و پاک‌شده (هر نوع پشت‌سرهم: شدیدتر می‌مانَد)."""
+    hi_idx, lo_idx = B.swings(c.h, c.l, k)
+    pts = [{"i": i, "price": c.h[i], "kind": "high"} for i in hi_idx]
+    pts += [{"i": i, "price": c.l[i], "kind": "low"} for i in lo_idx]
+    pts.sort(key=lambda d: d["i"])
+    out: list[dict] = []
+    for p in pts:
+        if out and out[-1]["kind"] == p["kind"]:
+            keep = p["price"] > out[-1]["price"] if p["kind"] == "high" else p["price"] < out[-1]["price"]
+            if keep:
+                out[-1] = p
+        else:
+            out.append(p)
+    return out
+
+
+def _auto_swing_k(c: B.Candles, max_points: int = 9) -> int:
+    """کوچک‌ترین k که تعداد نقاط را به حد معقول برساند."""
+    for k in (1, 2, 3, 4, 5):
+        if len(_swing_points(c, k)) <= max_points:
+            return k
+    return 5
+
+
 def render(
     tf: str,
     start_ms: int,
@@ -85,6 +110,10 @@ def render(
     panels: str = "vol,rsi",
     title: str | None = None,
     dpi: int = 130,
+    style: str = "candle",
+    ema_keys: tuple[int, ...] = (20, 50, 200),
+    swing_k: int = 0,
+    show_levels: bool = True,
 ) -> dict:
     """رندر یک برش به PNG؛ دیکشنری تحلیل را برمی‌گرداند."""
     _require_deps()
@@ -133,8 +162,15 @@ def render(
     step = B.TF_MINUTES[tf] * B.MS_MIN / 86_400_000.0  # عرض کندل برحسب روز (matplotlib date)
     dense = len(c) > 260
 
-    # ---- کندل‌ها ----
-    if dense:
+    # ---- بدنهٔ نمودار: شمعی یا خطی ----
+    if style == "line":
+        ax.plot(x, c.c, color="#4c8dff", linewidth=1.7, solid_capstyle="round", zorder=4)
+        base = min(c.l) - (max(c.h) - min(c.l)) * 0.15
+        ax.fill_between(x, base, c.c, color="#4c8dff", alpha=0.10, linewidth=0, zorder=1)
+        ax.set_xlim(x[0] - step * 0.8, x[-1] + step * (12 if show_levels else 3.5))
+        for key in ema_keys:
+            ax.plot(x, info["series"][f"ema{key}"], color=EMA_COLORS[key], linewidth=1.0, alpha=0.85, zorder=3)
+    elif dense:
         segs_up, segs_dn = [], []
         for i in range(len(c)):
             seg = [(x[i], c.l[i]), (x[i], c.h[i])]
@@ -142,10 +178,8 @@ def render(
         ax.add_collection(LineCollection(segs_up, colors=UP, linewidths=0.7, alpha=0.95))
         ax.add_collection(LineCollection(segs_dn, colors=DOWN, linewidths=0.7, alpha=0.95))
         ax.set_xlim(x[0] - step, x[-1] + step)
-        for key, color, lw in ((20, EMA_COLORS[20], 0.9), (50, EMA_COLORS[50], 0.9), (200, EMA_COLORS[200], 0.9)):
-            series = info["series"][f"ema{key}"]
-            ys = [v for v in series]
-            ax.plot(x, ys, color=color, linewidth=lw, alpha=0.9, label=f"EMA{key}")
+        for key in ema_keys:
+            ax.plot(x, info["series"][f"ema{key}"], color=EMA_COLORS[key], linewidth=0.9, alpha=0.9, label=f"EMA{key}")
     else:
         band = step * 0.62
         for i in range(len(c)):
@@ -159,7 +193,7 @@ def render(
                 )
             )
         ax.set_xlim(x[0] - step, x[-1] + step)
-        for key in (20, 50, 200):
+        for key in ema_keys:
             ax.plot(x, info["series"][f"ema{key}"], color=EMA_COLORS[key], linewidth=1.0, alpha=0.95, label=f"EMA{key}")
         if info["series"].get("vwap"):
             ax.plot(x, info["series"]["vwap"], color="#26c6da", linewidth=0.9, linestyle="--", alpha=0.85, label="VWAP")
@@ -170,14 +204,17 @@ def render(
     # ---- سطوح کلیدی ----
     levels = info["levels"]
     price = info["price"]["last"]
-    line_specs = []
-    for i, item in enumerate(levels["resistance"][:3]):
-        line_specs.append((item["price"], DOWN, f"R{i+1}*" if i == 0 else f"R{i+1}"))
-    for i, item in enumerate(levels["support"][:3]):
-        line_specs.append((item["price"], UP, f"S{i+1}*" if i == 0 else f"S{i+1}"))
-    line_specs.append((levels["poc"], "#f0b429", "POC"))
+    line_specs = [] if show_levels else None
+    if line_specs is not None:
+        for i, item in enumerate(levels["resistance"][:3]):
+            line_specs.append((item["price"], DOWN, f"R{i+1}*" if i == 0 else f"R{i+1}"))
+        for i, item in enumerate(levels["support"][:3]):
+            line_specs.append((item["price"], UP, f"S{i+1}*" if i == 0 else f"S{i+1}"))
+        line_specs.append((levels["poc"], "#f0b429", "POC"))
     # برچسب سطوح با جلوگیری از روی‌هم‌افتادن (جابه‌جایی عمودی حداقلی)
     span = max(c.h) - min(c.l)
+    if line_specs is None:
+        line_specs = []
     min_gap = span * 0.032
     used: list[float] = []
     for lvl, color, label in sorted(line_specs, key=lambda d: d[0]):
@@ -188,19 +225,67 @@ def render(
         used.append(y_lab)
         ax.text(x[-1] + step * 2.5, y_lab, f" {label} {lvl:,.0f}", color=color, fontsize=7, va="center", ha="left")
     ax.axhline(price, color=TXT, linewidth=0.6, alpha=0.35)
-    ax.set_xlim(x[0] - step * 0.8, x[-1] + step * 18)  # فضای برچسب سطوح در سمت راست
-    ax.set_ylim(min(c.l) - (info["volatility"]["atr"] * 0.6), max(c.h) + info["volatility"]["atr"] * 0.6)
+    ax.set_xlim(x[0] - step * 0.8, x[-1] + step * (18 if show_levels else 3.5))  # فضای برچسب سطوح
+    pad_y = max(info["volatility"]["atr"] * 0.6, (max(c.h) - min(c.l)) * (0.10 if swing_k else 0.03))
+    ax.set_ylim(min(c.l) - pad_y, max(c.h) + pad_y)
 
     if title:
         ax.set_title(fa(title), loc="right", fontsize=11.5, color=TXT, pad=10)
-    handles = [plt.Line2D([], [], color=EMA_COLORS[20], lw=1.2, label="EMA20"),
-               plt.Line2D([], [], color=EMA_COLORS[50], lw=1.2, label="EMA50"),
-               plt.Line2D([], [], color=EMA_COLORS[200], lw=1.2, label="EMA200")]
-    if not dense and info["series"].get("vwap"):
+    handles = [plt.Line2D([], [], color="#4c8dff", lw=1.7, label="close (line)")] if style == "line" else []
+    handles += [plt.Line2D([], [], color=EMA_COLORS[k], lw=1.2, label=f"EMA{k}") for k in ema_keys]
+    if style != "line" and not dense and info["series"].get("vwap"):
         handles.append(plt.Line2D([], [], color="#26c6da", lw=1.0, ls="--", label="VWAP"))
+    if swing_k:
+        handles += [plt.Line2D([], [], color=DOWN, marker="v", lw=0, label="peak (H)"),
+                    plt.Line2D([], [], color=UP, marker="^", lw=0, label="trough (L)")]
     leg = ax.legend(handles=handles, loc="upper left", fontsize=7.5, frameon=False, ncol=len(handles))
     for text in leg.get_texts():
         text.set_color(MUTED)
+
+    # ---- قله‌ها و کف‌ها (سوئینگ) ----
+    swing_pts: list[dict] = []
+    if swing_k:
+        swing_pts = _swing_points(c, swing_k)
+        if len(swing_pts) > 1:
+            ax.plot(
+                [x[p["i"]] for p in swing_pts], [p["price"] for p in swing_pts],
+                color="#f0b429", linewidth=1.1, linestyle=(0, (4, 3)), alpha=0.9, zorder=6,
+            )
+        gapy = span * 0.035
+        used_hi: list[float] = []
+        used_lo: list[float] = []
+        n_h = sum(1 for p in swing_pts if p["kind"] == "high")
+        n_l = len(swing_pts) - n_h
+        seen_h = seen_l = 0
+        x_right = x[-1] + step * 3.5
+        for p in swing_pts:
+            xi = x[p["i"]]
+            if p["kind"] == "high":
+                seen_h += 1
+                tag = f"H{seen_h}" if n_h > 1 else "H"
+                color = DOWN
+                y_lab = p["price"] + gapy
+                while any(abs(y_lab - u) < gapy for u in used_hi):
+                    y_lab += gapy
+                used_hi.append(y_lab)
+                ax.scatter([xi], [p["price"]], marker="v", s=30, color=color, zorder=7, edgecolors=BG, linewidths=0.6)
+                ax.text(xi, y_lab, f"{tag} {p['price']:,.0f}", color=color, fontsize=7.5,
+                        ha="center", va="bottom", zorder=7)
+            else:
+                seen_l += 1
+                tag = f"L{seen_l}" if n_l > 1 else "L"
+                color = UP
+                y_lab = p["price"] - gapy
+                while any(abs(y_lab - u) < gapy for u in used_lo):
+                    y_lab -= gapy
+                used_lo.append(y_lab)
+                ax.scatter([xi], [p["price"]], marker="^", s=30, color=color, zorder=7, edgecolors=BG, linewidths=0.6)
+                ax.text(xi, y_lab, f"{tag} {p['price']:,.0f}", color=color, fontsize=7.5,
+                        ha="center", va="top", zorder=7)
+            # خط افقی سطح قله/کف تا لبهٔ راست
+            ax.plot([xi, x_right], [p["price"], p["price"]], color=color, linewidth=0.7,
+                    linestyle=(0, (2, 3)), alpha=0.45, zorder=5)
+
     ax.yaxis.tick_left()  # مقیاس قیمت سمت چپ تا برچسب سطوح در راست جا شود
     ax.yaxis.set_label_position("left")
     ax.grid(True, axis="y", linewidth=0.5)
@@ -297,14 +382,23 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--width", type=float, default=15.0)
     ap.add_argument("--height", type=float, default=None)
     ap.add_argument("--dpi", type=int, default=130)
+    ap.add_argument("--style", choices=["candle", "line"], default="candle", help="شمعی یا خطی")
+    ap.add_argument("--ema", default="20,50,200", help="میانگین‌های نمایی مثل 20,50 یا none")
+    ap.add_argument("--swings", type=int, default=0, help="k سوئینگ برای علامت قله/کف (۰=خاموش، -۱=خودکار)")
+    ap.add_argument("--no-levels", action="store_true", help="پنهان‌کردن مقاومت/حمایت/POC")
     args = ap.parse_args(argv)
 
     start_ms, end_ms = A.resolve_window(args.tf, args.start, args.end, args.last, args.store)
     t0 = time.time()
+    ema_keys = tuple(int(x) for x in args.ema.split(",") if x.strip().isdigit() and x.strip() != "none")
+    swing_k = args.swings
+    if swing_k < 0:
+        swing_k = _auto_swing_k(B.candles_between(args.tf, start_ms, end_ms, args.store).closed())
     info = render(
         args.tf, start_ms, end_ms, Path(args.out),
         store=args.store, width=args.width, height=args.height,
         panels=args.panels, title=args.title, dpi=args.dpi,
+        style=args.style, ema_keys=ema_keys, swing_k=swing_k, show_levels=not args.no_levels,
     )
     print(f"تصویر نوشته شد: {args.out} ({Path(args.out).stat().st_size/1024:.0f}KB، {time.time()-t0:.1f}s)")
     print(f"بازه: {info['meta']['start_utc']} → {info['meta']['end_utc']} · {info['meta']['bars']} کندل · امتیاز {info['bias']['score']:+.0f} ({info['bias']['label']})")
