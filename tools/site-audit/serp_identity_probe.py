@@ -206,17 +206,31 @@ def probe(url: str, timeout: float = 45.0) -> dict:
 
 
 def installed_theme_version(base: str, timeout: float = 45.0) -> str:
-    """نسخهٔ واقعی فایل style.css قالب نصب‌شده (شاهد فنی نصب، نه ادعا)."""
-    url = base + "/wp-content/themes/sarzaminaryan-child/style.css"
-    try:
-        with urllib.request.urlopen(
-            urllib.request.Request(url, headers={"User-Agent": "SarzaminIdentityProbe/1.0"}), timeout=timeout
-        ) as resp:
-            head = resp.read(4096).decode("utf-8", "replace")
-    except Exception:  # noqa: BLE001
-        return ""
-    match = re.search(r"^\s*Version:\s*([0-9][0-9.]+)", head, re.IGNORECASE | re.MULTILINE)
-    return match.group(1)[:12] if match else ""
+    """نسخهٔ واقعی فایل style.css قالب نصب‌شده (شاهد فنی نصب، نه ادعا).
+
+    نام پوشهٔ نصب قالب با نام بسته یکی نیست (بستهٔ تحویل `sa-gp-child` است و پوشهٔ
+    سایت معمولاً `sarzaminaryan-child`)، پس هر دو نام و مسیر استاندارد وردپرس
+    آزمایش می‌شوند و نخستین پاسخ ۲۰۰ با سربرگ `Version:` برگردانده می‌شود.
+    """
+    candidates = (
+        "/wp-content/themes/sarzaminaryan-child/style.css",
+        "/wp-content/themes/sa-gp-child/style.css",
+    )
+    for path in candidates:
+        try:
+            with urllib.request.urlopen(
+                urllib.request.Request(
+                    base + path, headers={"User-Agent": "SarzaminIdentityProbe/1.0"}
+                ),
+                timeout=timeout,
+            ) as resp:
+                head = resp.read(4096).decode("utf-8", "replace")
+        except Exception:  # noqa: BLE001
+            continue
+        match = re.search(r"^\s*Version:\s*([0-9][0-9.]+)", head, re.IGNORECASE | re.MULTILINE)
+        if match:
+            return match.group(1)[:12]
+    return ""
 
 
 def sitemap_summary(base: str, timeout: float = 45.0) -> dict:
