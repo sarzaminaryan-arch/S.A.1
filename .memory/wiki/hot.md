@@ -7,6 +7,7 @@
 - **۳ 🟢 ابزار/گارد:** حالت `identity` در `site-probe.yml` + `serp_identity_probe.py`؛ باگ عنوان خزش (`PIT-42`) اصلاح و با `test_crawl_meta.py` گارد شد؛ گارد تازه `test-seo-site-identity-v2547.php` (۷۱/۷۱ PHP، ۲۳+۲۶ Python سبز).
 - **تحویل:** دلتا ۸ فایل/۲۹۲٬۲۳۴B، SHA-256 `4a01249b6c1d3a9fb9920d49dd2841cb5cbb507d95da6463cc92a958806ad69f`، Drive `1M_8PvCFtC8D7nxa9zcpdRKTjGRug_xtU`؛ round-trip PASS.
 - **باز (مالک):** عنوان سایت وردپرس در تنظیمات هنوز «سرزمین ایرانی ها» است؛ درخواست ایندکس/حذف در GSC و خزش دوباره لازم است تا تغییر در نتایج دیده شود.
+- **PR575 MERGED** 2027-01-01T00:16:15Z (merge commit `46c6f57`)؛ گیت‌ها: lint ۳m۵۸s، build ۲۰s، protected-files ۱۶s — همه سبز.
 
 ## ۲۰۲۶-۱۲-۳۱ 23:40 UTC — فاز ۵: قالب ۲٫۵۵٫۴۶ ساخته و تحویل شد (آرشیو/عنوان/TTFB)
 - **۱ 🟢 آرشیوها:** `sa_seo_is_secondary_archive()` دسته/برچسب/تاریخ/نویسنده را `noindex, follow` + هدر `X-Robots-Tag` کرد؛ زیرنقشهٔ `category` از `wp-sitemap.xml` حذف شد و `attraction_type` ماند. شاهد پیشین: `/category/camping-survival/` با `index,follow` در خزش ۲۰۲۶-۱۲-۳۰.
