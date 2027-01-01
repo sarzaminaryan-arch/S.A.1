@@ -77,6 +77,8 @@ FIELDS = [
     "website_name",
     "website_alternate",
     "x_robots",
+    "theme_version",
+    "theme_style_version",
     "collected_at",
     "error",
 ]
@@ -194,9 +196,41 @@ def probe(url: str, timeout: float = 45.0) -> dict:
             if isinstance(alt, list):
                 alt = " | ".join(str(item) for item in alt)
             out["website_alternate"] = str(alt)[:200]
+    # v2.55.47 — دارایی‌های قالب با filemtime نسخه می‌گیرند، پس ?ver= نسخه را لو نمی‌دهد؛
+    # نسخهٔ نصب‌شده از سربرگ خودِ style.css خوانده می‌شود (GET عمومی، فایل ایستا).
+    version = re.search(r"ver=([0-9]+\.[0-9]+\.[0-9]+)", html)
+    out["theme_version"] = version.group(1)[:12] if version else ""
     out["schema_types"] = "|".join(sorted(types))[:200]
     out["collected_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     return out
+
+
+def installed_theme_version(base: str, timeout: float = 45.0) -> str:
+    """نسخهٔ واقعی فایل style.css قالب نصب‌شده (شاهد فنی نصب، نه ادعا).
+
+    نام پوشهٔ نصب قالب با نام بسته یکی نیست (بستهٔ تحویل `sa-gp-child` است و پوشهٔ
+    سایت معمولاً `sarzaminaryan-child`)، پس هر دو نام و مسیر استاندارد وردپرس
+    آزمایش می‌شوند و نخستین پاسخ ۲۰۰ با سربرگ `Version:` برگردانده می‌شود.
+    """
+    candidates = (
+        "/wp-content/themes/sarzaminaryan-child/style.css",
+        "/wp-content/themes/sa-gp-child/style.css",
+    )
+    for path in candidates:
+        try:
+            with urllib.request.urlopen(
+                urllib.request.Request(
+                    base + path, headers={"User-Agent": "SarzaminIdentityProbe/1.0"}
+                ),
+                timeout=timeout,
+            ) as resp:
+                head = resp.read(4096).decode("utf-8", "replace")
+        except Exception:  # noqa: BLE001
+            continue
+        match = re.search(r"^\s*Version:\s*([0-9][0-9.]+)", head, re.IGNORECASE | re.MULTILINE)
+        if match:
+            return match.group(1)[:12]
+    return ""
 
 
 def sitemap_summary(base: str, timeout: float = 45.0) -> dict:
@@ -244,15 +278,18 @@ def main() -> int:
         paths = [(path.strip("/") or "home", path.strip()) for path in args.paths.split(",") if path.strip()]
 
     rows = []
+    theme_version = installed_theme_version(base)
+    print(f"installed theme style.css version: {theme_version or 'unknown'}")
     for label, path in paths:
         row = probe(base + path)
         row["label"] = label
         row["path"] = path
+        row["theme_style_version"] = theme_version
         rows.append(row)
         print(
             f"{label:<26} {path:<34} {row['http_status'] or 'ERR':<4} "
             f"robots={row['robots_meta'][:24] or '-':<24} site={row['og_site_name'][:18] or '-':<18} "
-            f"title={row['title'][:48] or '-'} {row['error']}"
+            f"robots={row['robots_meta'][:18] or '-':<18} title={row['title'][:38] or '-'} {row['error']}"
         )
 
     if args.out:
@@ -265,6 +302,7 @@ def main() -> int:
     if args.json:
         payload = {
             "base": base,
+            "installed_theme_version": theme_version,
             "collected_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "pages": {row["path"]: {key: row[key] for key in FIELDS if key not in ("url",)} for row in rows},
             "sitemap": sitemap_summary(base),
