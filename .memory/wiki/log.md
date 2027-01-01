@@ -1,3 +1,8 @@
+## ۲۰۲۷-۰۱-۰۱ 00:45 UTC | ثبت نصب ۲٫۵۵٫۴۷ با شاهد زنده
+- کاوش `identity` پس از نصب (ران `53064015335`) نسخهٔ ۲٫۵۵٫۴۷، `alternateName` فارسی، `noindex` آرشیوهای تاکسونومی و نقشهٔ سایت ۷۹۵ نشانی را تأیید کرد؛ کاوش مبنا ران `53059297848`.
+- ابزار: `serp_identity_probe.py` حالا `installed_theme_version` را از سربرگ `style.css` (هر دو نام پوشه) می‌خواند؛ باگ «نسخهٔ خالی» با همان اصلاح رفع شد.
+- سند `docs/site-analysis/PHASE-6-POSTINSTALL-2027-01-01.md` ثبت شد؛ بدهی‌ها بدون تغییر (blogname در تنظیمات، GSC، TTFB سمت هاست).
+
 ## ۲۰۲۷-۰۱-۰۱ 00:10 UTC | فاز ۶ — قالب ۲٫۵۵٫۴۷: هویت سایت در گوگل و آرشیوهای تاکسنومی
 - کاوش `identity` (run `53059297848`, ۲۶ نشانی + نقشهٔ سایت ۸۱۲ URL): نشت نام «سرزمین ایرانی ها» در عنوان `/blog/` و `/feed/`، `alternateName` ناقص، `attraction-type` باز، هشت نشانی مردهٔ ۴۰۴.
 - کد: `inc/seo.php` (هویت تک‌منبع، `is_tax` در آرشیو ثانویه، `attraction_type`/`ostan` در فهرست noindex، پاک‌سازی توضیح)، `inc/schema.php` (alternateName/description)، `inc/guide-hub.php`، `inc/experience-form.php`، `404.php`؛ دلتا ۸ فایل/۲۹۲٬۲۳۴B با SHA-256 `4a01249b…` و Drive `1M_8PvCFtC8D7nxa9zcpdRKTjGRug_xtU`.

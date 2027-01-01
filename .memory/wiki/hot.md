@@ -1,5 +1,11 @@
 ## ۲۰۲۶-۱۲-۳۰ | فاز چهارم — A2 کامل، تصمیم B ثبت، C پیش‌نویس، D باز (2026-12-30 20:31 UTC)
 
+## ۲۰۲۷-۰۱-۰۱ 00:45 UTC — نصب ۲٫۵۵٫۴۷ تأیید و ثبت شد (شاهد پس از نصب)
+- نسخهٔ `style.css` نصب‌شده از GET عمومی: **۲٫۵۵٫۴۷** (ران `53064015335`, `2027-01-01T00:43:49Z`).
+- `WebSite.alternateName` زنده شد: «رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir»؛ `/attraction-type/forest|village/` از `index` به **`noindex, follow`**؛ نقشهٔ سایت ۸۱۲→**۷۹۵** و خانوادهٔ `attraction-type` حذف؛ عنوان `/blog/` از «سرزمین ایرانی ها» به **«سرزمین آریان»**؛ توضیح خانه تک‌فاصله شد.
+- **باز (مالک):** `/feed/` هنوز «سرزمین ایرانی ها» (مقدار تنظیمات وردپرس)؛ درخواست ایندکس/حذف در GSC. هشت نشانی کهنه ۴۰۴ مانده‌اند تا خزش.
+- سند: `docs/site-analysis/PHASE-6-POSTINSTALL-2027-01-01.md`؛ ابزار کاوش نسخهٔ نصب را از `style.css` می‌خواند (`installed_theme_version`).
+
 ## ۲۰۲۷-۰۱-۰۱ 00:10 UTC — فاز ۶: قالب ۲٫۵۵٫۴۷ (هویت سایت در گوگل + آرشیو تاکسونومی)
 - شاهد زندهٔ ران `53059297848` (حالت تازهٔ `identity`): `og:site_name` همه‌جا «سرزمین آریان» ولی عنوان `/blog/` و خوراک «… | سرزمین ایرانی ها»؛ `WebSite.alternateName` فقط لاتین+دامنه؛ `/attraction-type/forest|village/` با `index, follow`؛ `/forest/`، `/village/`، `/family/`، `/page/` همه ۴۰۴.
 - **۱ 🟢 نام سایت:** `sa_site_identity_description()` + `WebSite.alternateName` = [«رتبه‌بندی شهرهای ایران»، «Sarzamin Aryan»، `sarzaminaryan.ir`]؛ نشت `get_bloginfo('name')` در هاب راهنما/فرم تجربه بسته شد؛ توضیح خانه از فاصلهٔ دوتایی پاک شد.
