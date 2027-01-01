@@ -312,7 +312,8 @@ function sa_guide_document_title( $title ) {
 		$name = 'جست‌وجوی «' . $search . '» در مهارت‌های طبیعت‌گردی و سفر';
 	}
 
-	return $name . ' | ' . get_bloginfo( 'name' );
+	// v2.55.47 — نام سایت تک‌منبع (sa_brand_name)؛ «سرزمین ایرانی ها» از تنظیمات وردپرس نشت نمی‌کند.
+	return $name . ' | ' . ( function_exists( 'sa_brand_name' ) ? sa_brand_name() : get_bloginfo( 'name' ) );
 }
 add_filter( 'pre_get_document_title', 'sa_guide_document_title', 20 );
 

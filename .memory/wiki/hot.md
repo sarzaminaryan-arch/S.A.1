@@ -1,5 +1,13 @@
 ## ۲۰۲۶-۱۲-۳۰ | فاز چهارم — A2 کامل، تصمیم B ثبت، C پیش‌نویس، D باز (2026-12-30 20:31 UTC)
 
+## ۲۰۲۷-۰۱-۰۱ 00:10 UTC — فاز ۶: قالب ۲٫۵۵٫۴۷ (هویت سایت در گوگل + آرشیو تاکسونومی)
+- شاهد زندهٔ ران `53059297848` (حالت تازهٔ `identity`): `og:site_name` همه‌جا «سرزمین آریان» ولی عنوان `/blog/` و خوراک «… | سرزمین ایرانی ها»؛ `WebSite.alternateName` فقط لاتین+دامنه؛ `/attraction-type/forest|village/` با `index, follow`؛ `/forest/`، `/village/`، `/family/`، `/page/` همه ۴۰۴.
+- **۱ 🟢 نام سایت:** `sa_site_identity_description()` + `WebSite.alternateName` = [«رتبه‌بندی شهرهای ایران»، «Sarzamin Aryan»، `sarzaminaryan.ir`]؛ نشت `get_bloginfo('name')` در هاب راهنما/فرم تجربه بسته شد؛ توضیح خانه از فاصلهٔ دوتایی پاک شد.
+- **۲ 🟢 آرشیوها:** `sa_seo_is_secondary_archive()` همهٔ `is_tax()` را noindex می‌کند؛ `attraction_type`/`ostan` از نقشهٔ سایت بیرون (۱۷ نشانی کمتر)؛ ۴۰۴ به سه هاب پیوند می‌دهد.
+- **۳ 🟢 ابزار/گارد:** حالت `identity` در `site-probe.yml` + `serp_identity_probe.py`؛ باگ عنوان خزش (`PIT-42`) اصلاح و با `test_crawl_meta.py` گارد شد؛ گارد تازه `test-seo-site-identity-v2547.php` (۷۱/۷۱ PHP، ۲۳+۲۶ Python سبز).
+- **تحویل:** دلتا ۸ فایل/۲۹۲٬۲۳۴B، SHA-256 `4a01249b6c1d3a9fb9920d49dd2841cb5cbb507d95da6463cc92a958806ad69f`، Drive `1M_8PvCFtC8D7nxa9zcpdRKTjGRug_xtU`؛ round-trip PASS.
+- **باز (مالک):** عنوان سایت وردپرس در تنظیمات هنوز «سرزمین ایرانی ها» است؛ درخواست ایندکس/حذف در GSC و خزش دوباره لازم است تا تغییر در نتایج دیده شود.
+
 ## ۲۰۲۶-۱۲-۳۱ 23:40 UTC — فاز ۵: قالب ۲٫۵۵٫۴۶ ساخته و تحویل شد (آرشیو/عنوان/TTFB)
 - **۱ 🟢 آرشیوها:** `sa_seo_is_secondary_archive()` دسته/برچسب/تاریخ/نویسنده را `noindex, follow` + هدر `X-Robots-Tag` کرد؛ زیرنقشهٔ `category` از `wp-sitemap.xml` حذف شد و `attraction_type` ماند. شاهد پیشین: `/category/camping-survival/` با `index,follow` در خزش ۲۰۲۶-۱۲-۳۰.
 - **۲ 🟢 عنوان‌ها:** سقف ۷۲→۶۰ نویسه (`sa_seo_title_limit()`/`sa_seo_trim_title()` با برش روی مرز کلمه)، حذف نام سایت از عنوان شهرستان/استان، و ۱۲ عنوان دست‌نویس (`sa_seo_title_overrides()`). مبنا: ۵۰۵ از ۷۶۱ عنوان >۶۰ نویسه و ۴۸۰ شهرستان همه با برند.

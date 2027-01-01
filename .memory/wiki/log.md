@@ -1,3 +1,9 @@
+## ۲۰۲۷-۰۱-۰۱ 00:10 UTC | فاز ۶ — قالب ۲٫۵۵٫۴۷: هویت سایت در گوگل و آرشیوهای تاکسنومی
+- کاوش `identity` (run `53059297848`, ۲۶ نشانی + نقشهٔ سایت ۸۱۲ URL): نشت نام «سرزمین ایرانی ها» در عنوان `/blog/` و `/feed/`، `alternateName` ناقص، `attraction-type` باز، هشت نشانی مردهٔ ۴۰۴.
+- کد: `inc/seo.php` (هویت تک‌منبع، `is_tax` در آرشیو ثانویه، `attraction_type`/`ostan` در فهرست noindex، پاک‌سازی توضیح)، `inc/schema.php` (alternateName/description)، `inc/guide-hub.php`، `inc/experience-form.php`، `404.php`؛ دلتا ۸ فایل/۲۹۲٬۲۳۴B با SHA-256 `4a01249b…` و Drive `1M_8PvCFtC8D7nxa9zcpdRKTjGRug_xtU`.
+- ابزار: `tools/site-audit/serp_identity_probe.py` + حالت `identity` در `site-probe.yml`؛ اصلاح پارسر عنوان `crawl_site.py` (PIT-42) و `test_crawl_meta.py`.
+- گاردها: `tests/test-seo-site-identity-v2547.php` تازه؛ سه گارد نسخه/AI و گارد ۲٫۵۵٫۴۶ با قرارداد تازه هم‌گام؛ ۷۱/۷۱ PHP، ۲۳ پروژه، ۲۶ site-audit سبز.
+
 ## ۲۰۲۶-۱۲-۳۱ 23:40 UTC | فاز ۵ — قالب ۲٫۵۵٫۴۶: آرشیو noindex، عنوان ≤۶۰، TTFB/دارایی
 - دلتای `2.55.45→2.55.46` (۵ فایل، ۲۷۲٬۹۹۸B، SHA-256 `9226c24dd127001c639d2314128a604a01f58a2441eb3950fe117d2fecabda29`) با baseline ۲٫۵۵٫۴۶ و round-trip PASS؛ Drive `1wnmRIDlgi1-7n73d6TuToWC5NllwVS3o` (عمومی/خواندنی) + فایل هش `1b_Dk3rRAczGOA3H7Uw3IginR6CvQUpLa`.
 - سنجش واقعی کش/TTFB از رانر (run `53056428386`): هر ۷ صفحهٔ سنگین `hit` و TTFB گرم ~۵۲۰ms؛ صفحهٔ نخست ۱٬۱۰۲ms؛ ابزار `tools/site-audit/ttfb_cache_probe.py` + حالت `ttfb-cache` در `site-probe.yml`.

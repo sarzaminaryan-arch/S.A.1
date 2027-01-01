@@ -20,7 +20,8 @@ function sa_schema_organization() {
 		'@type'         => 'Organization',
 		'@id'           => home_url( '/#organization' ),
 		'name'          => $brand,
-		'alternateName' => 'Sarzamin Aryan',
+		// v2.55.47 — نام‌های جایگزین فارسی/انگلیسی؛ گوگل از همین فهرست نامِ نمایشی را برمی‌دارد.
+		'alternateName' => array( 'رتبه‌بندی شهرهای ایران', 'Sarzamin Aryan' ),
 		'url'           => home_url( '/' ),
 		'description'   => 'رتبه‌بندی، مقایسه و رقابت شهرها و استان‌های ایران در ۴۴ شاخص (۴۳ شاخص استانی و ۲۵ شاخص شهرستانی) — اصالت، بیکاری، تحصیلات، جمعیت و اقتصاد — در کنار دانشنامهٔ کامل استان‌ها، شهرستان‌ها و جاذبه‌های ایران.',
 		'keywords'      => array(
@@ -69,12 +70,26 @@ function sa_schema_organization() {
  */
 function sa_schema_website() {
 	$brand = function_exists( 'sa_brand_name' ) ? sa_brand_name() : get_bloginfo( 'name' );
+	/*
+	 * v2.55.47 (دستور مالک ۲۰۲۷-۰۱-۰۱) — «نام سایت» گوگل.
+	 *
+	 * شاهد زندهٔ ۲۰۲۷-۰۱-۰۱: در نتایج، بالای نشانی، «sarzaminaryan.ir» نشان داده می‌شد،
+	 * نه برند فارسی. مستند گوگل (Site names, updated 2025-12-10) می‌گوید منبع اصلی
+	 * `WebSite` در صفحهٔ نخست است و `alternateName` جایگزین‌ها را به سامانه می‌دهد؛
+	 * دامنهٔ کامل کوچک‌نویس هم باید آخرین جایگزین باشد.
+	 * ترتیب: برند فارسی ← معرفی کوتاه مالک («رتبه‌بندی شهرهای ایران») ← نام لاتین ← دامنه.
+	 */
 	$node = array(
 		'@type'         => 'WebSite',
 		'@id'           => home_url( '/#website' ),
 		'url'           => home_url( '/' ),
 		'name'          => $brand,
-		'alternateName' => array( 'Sarzamin Aryan', 'sarzaminaryan.ir' ),
+		'alternateName' => array(
+			'رتبه‌بندی شهرهای ایران',
+			'Sarzamin Aryan',
+			'sarzaminaryan.ir',
+		),
+		'description'   => function_exists( 'sa_site_identity_description' ) ? sa_site_identity_description() : '',
 		'inLanguage'    => 'fa-IR',
 		'publisher'     => array( '@id' => home_url( '/#organization' ) ),
 	);

@@ -18,6 +18,24 @@ get_header();
 		<p>شاید نشانی تغییر کرده باشد. جست‌وجو کنید یا از بخش‌های اصلی شروع کنید:</p>
 		<?php get_search_form(); ?>
 		<ul class="sa-404__links">
+			<?php
+			/*
+			 * v2.55.47 (دستور مالک ۲۰۲۷-۰۱-۰۱) — نشانی‌های کهنه (/forest/، /village/،
+			 * /family/، /page/…) در گوگل مانده‌اند و به ۴۰۴ می‌رسند؛ این صفحه به‌جای
+			 * بن‌بست، کاربر و ربات را به هاب‌های واقعی (رتبه‌بندی، ترین‌ها، ورزش) می‌برد.
+			 */
+			$sa_404_hubs = array(
+				array( 'label' => 'رتبه‌بندی شهرها و استان‌ها', 'url' => home_url( '/rankings/' ) ),
+				array( 'label' => '۷۷ ترین‌های ایران', 'url' => function_exists( 'sa_tarin_ha_page_url' ) ? sa_tarin_ha_page_url() : home_url( '/tarin-ha/' ) ),
+				array( 'label' => 'ورزش ایران', 'url' => home_url( '/sports/' ) ),
+			);
+			foreach ( $sa_404_hubs as $sa_hub ) :
+				if ( '' === (string) $sa_hub['url'] ) {
+					continue;
+				}
+				?>
+				<li><a class="sa-chip" href="<?php echo esc_url( $sa_hub['url'] ); ?>"><?php echo esc_html( $sa_hub['label'] ); ?></a></li>
+			<?php endforeach; ?>
 			<?php foreach ( sa_entity_types() as $sa_type ) : ?>
 				<?php if ( function_exists( 'sa_type_has_published' ) && ! sa_type_has_published( $sa_type ) ) { continue; } // v2.22.73: بی‌پیوند به بخشِ خالی. ?>
 				<li><a class="sa-chip" href="<?php echo esc_url( sa_archive_url( $sa_type ) ); ?>"><?php echo esc_html( sa_entity_label( $sa_type, true ) ); ?></a></li>
