@@ -6,7 +6,7 @@
 
 | فایل | ردیف | چه دارد |
 |---|---|---|
-| [`tools.csv`](tools.csv) | 111 | نام |
+| [`tools.csv`](tools.csv) | 116 | نام |
 | [`drive.csv`](drive.csv) | 45 | نام |
 | [`sheets.csv`](sheets.csv) | 11 | شناسه |
 | [`supabase.csv`](supabase.csv) | 38 | نام |

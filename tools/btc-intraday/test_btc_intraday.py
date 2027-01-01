@@ -230,4 +230,21 @@ if cov["bars"] > 500:
     assert _r["breaks"]["up"]["all"]["n"] > 5
     assert TS.to_markdown(_r).count("|") > 50
 
+# --- شبیه‌سازی هج (hedge_sim) ------------------------------------------------
+import hedge_sim as HS  # noqa: E402
+
+_be = HS.breakeven_table(100.0, 0.05, 0.01)
+assert abs(_be["both_legs_round_trip"] - 0.24) < 1e-9, "هزینهٔ چرخهٔ کامل دو پا باید ۰٫۲۴ دلار باشد"
+assert abs(_be["monthly_bleed_full_hedge"] - 172.8) < 1e-6
+
+if cov["bars"] > 5_000:
+    _hc = B.candles_between("1m", cov["last_ms"] - 2 * B.MS_DAY, cov["last_ms"] + B.MS_MIN).closed()
+    _hold = HS.run_variant(_hc, "hold", 10_000.0, 100.0, 1.0, 1.0, 0.05, 0.01, None)
+    assert abs(_hold["gross_pnl"]) < 1e-6, "هج متقارن باید سود ناخالص صفر بدهد"
+    assert _hold["net_pnl"] < 0 and abs(_hold["net_pnl"] + _hold["fees_paid"]) < 1e-6
+    _tp = HS.run_variant(_hc, "tp_sl", 10_000.0, 100.0, 1.0, 1.0, 0.05, 0.01, None)
+    assert _tp["trades"] > 0 and _tp["win_rate"] is not None
+    assert _tp["net_pnl"] < _hold["net_pnl"], "چرخهٔ بیشتر ⇒ هزینهٔ بیشتر"
+    assert _hold["curve"] and len(_hold["curve"]) > 10, "منحنی سرمایه باید ساخته شود"
+
 print("همهٔ آزمون‌های موتور تحلیل درون‌روزی BTCUSDT پاس شد ✓")

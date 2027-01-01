@@ -244,6 +244,11 @@ Binance خوانده می‌شود (API صرافی در دسترس نیست) و 
 | **`analysis.py`** | گزارش فارسی یک برش: روند، مومنتوم، نوسان، حجم و خریدار تیکر، سطوح، سشن‌ها، امتیاز جهت‌دار شفاف | `python3 …/analysis.py --tf 15m --last 3d` |
 | **`fetch_btc_1m.py`** | دانلود/کش ماهانهٔ ۱-دقیقه + بررسی شکاف و شمارش کندل گمشده | `python3 …/fetch_btc_1m.py --from 2026-01 --to 2026-12` |
 | **`btclib.py`** | بازنمونه‌گیری و اندیکاتورها، فقط کتابخانهٔ استاندارد پایتون | کتابخانه‌ای |
+| **`chart_image.py`** | رندر PNG هر برش: کندل، EMA، سطوح، POC، پنل RSI/MACD، سرنویس کلیدی (matplotlib) | `python3 …/chart_image.py --tf 1d --last 365d --out year.png` |
+| **`trend_stats.py`** | آمار روند: عمق برگشت، احتمال ادامه، بقا، اعتبار شکست ساختار، فیک‌اوت، حساسیت | `python3 …/trend_stats.py --struct 3 --micro 0.8 --md report.md` |
+| **`trend_stats_charts.py`** | شش پنل نمودار برای `trend_stats.py` | `python3 …/trend_stats.py --charts-dir samples/` |
+| **`hedge_sim.py`** | شبیه‌سازی لانگ+شورت هم‌زمان با کارمزد/اسلیپیج در چهار حالت + نقطهٔ سربه‌سر | `python3 …/hedge_sim.py --days 90 --notional 100 --md report.md` |
+| **`hedge_sim_charts.py`** | سه پنل نمودار برای `hedge_sim.py` | `python3 …/hedge_sim.py --charts-dir samples/` |
 | **`test_btc_intraday.py`** | آزمون آفلاین بازنمونه‌گیری/اندیکاتور/تحلیل با دادهٔ ساختگی | `python3 tools/btc-intraday/test_btc_intraday.py` |
 
 راهنمای کامل: [tools/btc-intraday/README.md](../tools/btc-intraday/README.md).
