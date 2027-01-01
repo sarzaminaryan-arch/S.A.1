@@ -1,7 +1,7 @@
 {
   "base": "https://sarzaminaryan.ir",
-  "installed_theme_version": "",
-  "collected_at": "2027-01-01T00:42:35Z",
+  "installed_theme_version": "2.55.47",
+  "collected_at": "2027-01-01T00:43:49Z",
   "pages": {
     "/": {
       "label": "home",
@@ -23,8 +23,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:08Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:20Z",
       "error": ""
     },
     "/rankings/": {
@@ -47,8 +47,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:09Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:22Z",
       "error": ""
     },
     "/tarin-ha/": {
@@ -71,8 +71,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:11Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:24Z",
       "error": ""
     },
     "/sports/": {
@@ -95,8 +95,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:13Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:25Z",
       "error": ""
     },
     "/province/": {
@@ -119,8 +119,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:14Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:27Z",
       "error": ""
     },
     "/city/": {
@@ -143,8 +143,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:15Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:28Z",
       "error": ""
     },
     "/attraction/": {
@@ -167,8 +167,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:17Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:30Z",
       "error": ""
     },
     "/category/camping-survival/": {
@@ -191,8 +191,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "noindex, follow",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:18Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:31Z",
       "error": ""
     },
     "/category/rankings-iran/100-rankings/": {
@@ -215,8 +215,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "noindex, follow",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:19Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:32Z",
       "error": ""
     },
     "/blog/": {
@@ -239,8 +239,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:21Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:34Z",
       "error": ""
     },
     "/page/": {
@@ -263,8 +263,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:22Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:35Z",
       "error": "http:404"
     },
     "/quiz/": {
@@ -287,8 +287,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:24Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:37Z",
       "error": ""
     },
     "/family/": {
@@ -311,8 +311,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:25Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:38Z",
       "error": "http:404"
     },
     "/village/": {
@@ -335,8 +335,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:26Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:38Z",
       "error": "http:404"
     },
     "/forest/": {
@@ -359,8 +359,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:26Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:39Z",
       "error": "http:404"
     },
     "/spring/": {
@@ -383,8 +383,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:27Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:40Z",
       "error": "http:404"
     },
     "/summer/": {
@@ -407,8 +407,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:28Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:40Z",
       "error": "http:404"
     },
     "/autumn/": {
@@ -431,8 +431,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:28Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:41Z",
       "error": "http:404"
     },
     "/winter/": {
@@ -455,8 +455,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:29Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:41Z",
       "error": "http:404"
     },
     "/attraction-type/": {
@@ -479,8 +479,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:30Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:42Z",
       "error": "http:404"
     },
     "/attraction-type/forest/": {
@@ -503,8 +503,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "noindex, follow",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:31Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:43Z",
       "error": ""
     },
     "/attraction-type/village/": {
@@ -527,8 +527,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "noindex, follow",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:32Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:44Z",
       "error": ""
     },
     "/season/winter/": {
@@ -551,8 +551,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "noindex, follow",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:33Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:45Z",
       "error": ""
     },
     "/season/spring/": {
@@ -575,8 +575,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "noindex, follow",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:34Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:47Z",
       "error": ""
     },
     "/feed/": {
@@ -599,8 +599,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:35Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:48Z",
       "error": ""
     },
     "/wp-sitemap.xml": {
@@ -623,8 +623,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "theme_style_version": "",
-      "collected_at": "2027-01-01T00:42:35Z",
+      "theme_style_version": "2.55.47",
+      "collected_at": "2027-01-01T00:43:49Z",
       "error": ""
     }
   },
