@@ -154,6 +154,47 @@ if cov["bars"]:
     assert piece.t[-1] + 15 * MIN <= cov["last_ms"] + MIN
     assert all(piece.t[i] % (15 * MIN) == 0 for i in range(len(piece))), "مرز کندل ۱۵ دقیقه‌ای"
 
+
+# ------------------------------------------------------ آمار روند (بدون تصویر)
+import trend_stats as TS  # noqa: E402
+
+
+def _saw(n_cycles: int = 6, up_pct: float = 5.0, down_pct: float = 4.0, leg: int = 20, start: float = 100.0):
+    """سری ارّه‌ای: هر چرخه یک ساق صعودی up_pct٪ و یک اصلاح down_pct٪ (بزرگ‌تر از آستانه)."""
+    highs, lows = [], []
+    p = start
+    for _ in range(n_cycles):
+        for k in range(leg):
+            p_step = p * (1 + up_pct / 100 / leg)
+            highs.append(max(p, p_step) * 1.0005)
+            lows.append(min(p, p_step) * 0.9995)
+            p = p_step
+        for k in range(leg):
+            p_step = p * (1 - down_pct / 100 / leg)
+            highs.append(max(p, p_step) * 1.0005)
+            lows.append(min(p, p_step) * 0.9995)
+            p = p_step
+    return highs, lows
+
+
+_h, _l = _saw()
+_piv = TS.zigzag(_h, _l, 3.0)
+assert len(_piv) >= 8, f"زیگزاگ باید پیوت‌های سقف/کف را پیدا کند، شد {len(_piv)}"
+assert all(a.kind != b.kind for a, b in zip(_piv, _piv[1:])), "پیوت‌ها باید متناوب باشند"
+_legs = TS.legs_from_pivots(_piv)
+assert len(_legs) == len(_piv) - 1
+assert all(l.size_pct >= 3.0 for l in _legs), "هر پا باید حداقل آستانه را داشته باشد"
+
+_s = TS.summarize([1.0, 2.0, 3.0, 4.0, 5.0])
+assert _s["n"] == 5 and _s["median"] == 3.0 and _s["min"] == 1.0
+
+_tbl = TS.break_table([
+    {"depth_atr": 0.1, "reclaim_bars": 2, "new_extreme_bars": 30, "worse_2atr": False},
+    {"depth_atr": 3.0, "reclaim_bars": None, "new_extreme_bars": None, "worse_2atr": True},
+])
+assert _tbl["all"]["n"] == 2 and _tbl["all"]["reclaim_pct"] == 50.0
+assert _tbl["by_depth"], "جدول عمق شکست باید پر شود"
+
 # ------------------------------------------------------- تصویر (اختیاری)
 try:
     import matplotlib  # noqa: F401
@@ -178,5 +219,15 @@ else:
         assert out2.exists() and out2.stat().st_size > 20_000, "تصویر خطی تولید نشد"
         assert len(info["levels"]["fib"]) >= 7
 
+
+
+if cov["bars"] > 500:
+    _c = B.candles_between("1h", cov["first_ms"], cov["last_ms"] + B.MS_MIN).closed()
+    _r = TS.analyze(_c, 3.0, 0.8)
+    assert _r["legs"]["total"] > 50
+    assert _r["pullbacks"]["total"] > 50
+    assert 0 <= _r["pullbacks"]["up"]["continue_pct"] <= 100
+    assert _r["breaks"]["up"]["all"]["n"] > 5
+    assert TS.to_markdown(_r).count("|") > 50
 
 print("همهٔ آزمون‌های موتور تحلیل درون‌روزی BTCUSDT پاس شد ✓")

@@ -112,11 +112,28 @@ python3 tools/btc-intraday/chart_image.py --tf 1h --last 5d --style line --swing
 رندر می‌شود؛ برای همین تاریخ‌ها و اعداد لاتین در خطی جدا و ASCII نگه داشته
 می‌شوند تا دوسویه‌نویسی ترتیبشان را به‌هم نریزد.
 
-نمونه‌های آماده: [`samples/btc-1d-2026.png`](samples/btc-1d-2026.png) (کل سال) و
+نمونه‌های آماده: `samples/trend-stats-1h.png` (آمار روند) · [`samples/btc-1d-2026.png`](samples/btc-1d-2026.png) (کل سال) و
 [`samples/btc-15m-dec23-27.png`](samples/btc-15m-dec23-27.png) (زوم ۴ روزه) و
 [`samples/btc-1h-5d-line-swings.png`](samples/btc-1h-5d-line-swings.png) (خطی ۱ ساعته با قله/کف).
 
-## ۶. فایل‌ها
+## ۶. آمار روند (`trend_stats.py`)
+
+پرسش‌هایی از جنس «هر روند یک‌ساعته چند درصد برگشت می‌خورد؟ تا چه عمقی ادامه می‌دهد؟
+بعد از شکست کف چند درصد مواقع فقط فیک‌اوت است؟» با یک اسکریپت پاسخ داده می‌شوند:
+
+```sh
+python3 tools/btc-intraday/trend_stats.py --tf 1h --struct 3 --micro 0.8 \
+        --md data/market/reports/trend-stats-1h.md --json data/market/reports/trend-stats-1h.json
+
+# با نمودار (نیازمند matplotlib)
+python3 tools/btc-intraday/trend_stats.py --struct 3 --micro 0.8 --charts-dir tools/btc-intraday/samples
+```
+
+روش: زیگزاگ آستانه‌ای دو لایه (θ_struct برای روند، θ_micro برای برگشت‌های ریز)، سنجش
+عمق برگشت نسبت به صعود انباشته، مسابقهٔ «سقف تازه در برابر شکست ساختار»، و جدول
+اعتبار شکست کف/سقف برحسب ATR. تحلیل حساسیت θ هم خودکار محاسبه می‌شود.
+
+## ۷. فایل‌ها
 
 | فایل | نقش |
 |---|---|
@@ -127,6 +144,8 @@ python3 tools/btc-intraday/chart_image.py --tf 1h --last 5d --style line --swing
 | `web/` | صفحهٔ نمودار (`index.html`, `app.js`, `style.css`) |
 | `web/vendor/` | Lightweight Charts 5.4.0 (آفلاین، مجوز Apache-2.0 در همان پوشه) |
 | `chart_image.py` | رندر PNG هر برش (کندل + EMA + سطوح + حجم/RSI/MACD) |
+| `trend_stats.py` | آمار برگشت/ادامهٔ روند و اعتبار شکست ساختار (مارک‌داون + JSON) |
+| `trend_stats_charts.py` | شش نمودار آماری (توزیع عمق برگشت، احتمال ادامه، فیک‌اوت، حساسیت) |
 | `fonts/` | فونت Vazirmatn (OFL) برای متن فارسی تصویر |
 | `samples/` | دو تصویر نمونهٔ تولیدشده با همین ابزار |
 | `test_btc_intraday.py` | آزمون آفلاین بازنمونه‌گیری، اندیکاتورها، تحلیل و رندر تصویر |
@@ -134,7 +153,7 @@ python3 tools/btc-intraday/chart_image.py --tf 1h --last 5d --style line --swing
 دادهٔ خام در `data/market/btc/1m/` می‌نشیند و **در Git نیست** (`.gitignore`)؛
 با `fetch_btc_1m.py` هر وقت لازم شد بازساخته می‌شود.
 
-## ۷. محدودیت‌های صادقانه
+## ۸. محدودیت‌های صادقانه
 
 1. **تازگی داده:** آینهٔ گیت‌هابی تا ۲۰۲۶-۱۲-۲۷ UTC کامل است؛ کندل‌های بعد از آن
    وجود ندارند. تاریخ پایان در هر گزارش و در نوار بالای صفحه نشان داده می‌شود.
