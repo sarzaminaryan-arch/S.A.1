@@ -77,6 +77,7 @@ FIELDS = [
     "website_name",
     "website_alternate",
     "x_robots",
+    "theme_version",
     "collected_at",
     "error",
 ]
@@ -194,6 +195,10 @@ def probe(url: str, timeout: float = 45.0) -> dict:
             if isinstance(alt, list):
                 alt = " | ".join(str(item) for item in alt)
             out["website_alternate"] = str(alt)[:200]
+    # v2.55.47 — نسخهٔ نصب‌شدهٔ قالب از رشتهٔ ?ver= دارایی‌های قالب خوانده می‌شود
+    # تا «نصب شد» با شاهد فنی ثبت شود، نه با ادعا.
+    version = re.search(r"sarzaminaryan-child/[^\"'?]+\?ver=([0-9][0-9.]+)", html)
+    out["theme_version"] = version.group(1)[:12] if version else ""
     out["schema_types"] = "|".join(sorted(types))[:200]
     out["collected_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     return out
@@ -252,7 +257,7 @@ def main() -> int:
         print(
             f"{label:<26} {path:<34} {row['http_status'] or 'ERR':<4} "
             f"robots={row['robots_meta'][:24] or '-':<24} site={row['og_site_name'][:18] or '-':<18} "
-            f"title={row['title'][:48] or '-'} {row['error']}"
+            f"ver={row['theme_version'] or '-':<8} title={row['title'][:40] or '-'} {row['error']}"
         )
 
     if args.out:
