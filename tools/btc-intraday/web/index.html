@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>تحلیل درون‌روزی بیت‌کوین — بُرش زمانی</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="dot"></span>
+    <h1>تحلیل درون‌روزی BTCUSDT</h1>
+    <span class="tag" id="coverageTag">…</span>
+  </div>
+  <div class="topbar-actions">
+    <label class="tz">
+      ساعت:
+      <select id="tzSelect">
+        <option value="UTC">UTC</option>
+        <option value="Europe/Berlin">برلین</option>
+        <option value="Asia/Tehran">تهران</option>
+        <option value="America/New_York">نیویورک</option>
+        <option value="Asia/Tokyo">توکیو</option>
+      </select>
+    </label>
+    <button class="ghost" id="reportBtn" title="گزارش مارک‌داون همین برش">گزارش</button>
+    <button class="ghost" id="refreshBtn" title="بارگذاری دوباره">↻</button>
+  </div>
+</header>
+
+<section class="controls">
+  <div class="ctl-group" role="group" aria-label="تایم‌فریم">
+    <span class="ctl-label">تایم‌فریم</span>
+    <div class="chips" id="tfChips"></div>
+  </div>
+  <div class="ctl-group" role="group" aria-label="طول برش">
+    <span class="ctl-label">بُرش</span>
+    <div class="chips" id="rangeChips"></div>
+  </div>
+  <div class="ctl-group custom">
+    <span class="ctl-label">بازهٔ دلخواه (UTC)</span>
+    <input type="datetime-local" id="startInput" step="60" />
+    <span class="sep">→</span>
+    <input type="datetime-local" id="endInput" step="60" />
+    <button class="primary" id="applyBtn">اعمال</button>
+  </div>
+  <div class="ctl-group toggles">
+    <span class="ctl-label">لایه‌ها</span>
+    <label><input type="checkbox" id="tEma" checked /> EMA</label>
+    <label><input type="checkbox" id="tVwap" checked /> VWAP</label>
+    <label><input type="checkbox" id="tBb" /> بولینگر</label>
+    <label><input type="checkbox" id="tLevels" checked /> سطوح</label>
+    <label><input type="checkbox" id="tRsi" checked /> RSI</label>
+    <label><input type="checkbox" id="tMacd" checked /> MACD</label>
+  </div>
+</section>
+
+<main class="layout">
+  <div class="chart-wrap">
+    <div class="chart-head">
+      <div id="priceBox" class="price-box">—</div>
+      <div id="metaBox" class="meta-box"></div>
+    </div>
+    <div id="chart" class="chart"></div>
+    <div id="loader" class="loader hidden"><div class="spinner"></div><span>در حال محاسبه…</span></div>
+    <div id="errorBox" class="error hidden"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <aside class="panel" id="panel">
+    <div class="panel-inner" id="panelInner">
+      <p class="muted">برای دیدن تحلیل، یک برش زمانی انتخاب کنید.</p>
+    </div>
+  </aside>
+</main>
+
+<script src="/vendor/lightweight-charts.standalone.production.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

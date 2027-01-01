@@ -256,6 +256,16 @@ TOOLS = [
      "پست چهره‌های شهرها", "python3 tools/instagram/post_faces_cities.py"),
     ("ربات", "pilot.py", "tools/instagram/pilot.py", "-", "فعال",
      "اجرای آزمایشی", "python3 tools/instagram/pilot.py"),
+    # --- تحلیل بازار ---------------------------------------------------------
+    ("ربات", "btc-intraday/server.py", "tools/btc-intraday/", "1.0.0", "فعال",
+     "نمودار شمعی تعاملی + تحلیل کمی BTCUSDT در تایم‌فریم ۱ دقیقه تا روزانه برای هر برش زمانی (دادهٔ ۱-دقیقه از آینهٔ گیت‌هابی، بدون API صرافی)",
+     "python3 tools/btc-intraday/server.py --port 8787"),
+    ("ربات", "btc-intraday/analysis.py", "tools/btc-intraday/", "1.0.0", "فعال",
+     "گزارش فارسی یک برش زمانی: روند، مومنتوم، نوسان، حجم/تیکر، سطوح کلیدی، سشن‌ها و امتیاز جهت‌دار شفاف",
+     "python3 tools/btc-intraday/analysis.py --tf 15m --last 3d"),
+    ("ربات", "btc-intraday/fetch_btc_1m.py", "tools/btc-intraday/", "1.0.0", "فعال",
+     "دانلود/کش فایل‌های ماهانهٔ ۱-دقیقهٔ BTCUSDT از مخزن آینه + بررسی شکاف؛ داده در data/market (خارج از Git)",
+     "python3 tools/btc-intraday/fetch_btc_1m.py --from 2026-01 --to 2026-12"),
     # --- پاک‌کننده -----------------------------------------------------------
     ("پکیج", "ai_cleaner.cli", "ai_cleaner/cli.py", "-", "فعال",
      "خط فرمان: scan | next | status | revert",

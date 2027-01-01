@@ -90,6 +90,9 @@
 ربات,parse_places.py,tools/instagram/parse_places.py,-,فعال,تجزیهٔ دادهٔ مکان,python3 tools/instagram/parse_places.py
 ربات,post_faces_cities.py,tools/instagram/post_faces_cities.py,-,فعال,پست چهره‌های شهرها,python3 tools/instagram/post_faces_cities.py
 ربات,pilot.py,tools/instagram/pilot.py,-,فعال,اجرای آزمایشی,python3 tools/instagram/pilot.py
+ربات,btc-intraday/server.py,tools/btc-intraday/,1.0.0,فعال,نمودار شمعی تعاملی + تحلیل کمی BTCUSDT در تایم‌فریم ۱ دقیقه تا روزانه برای هر برش زمانی (دادهٔ ۱-دقیقه از آینهٔ گیت‌هابی، بدون API صرافی),python3 tools/btc-intraday/server.py --port 8787
+ربات,btc-intraday/analysis.py,tools/btc-intraday/,1.0.0,فعال,گزارش فارسی یک برش زمانی: روند، مومنتوم، نوسان، حجم/تیکر، سطوح کلیدی، سشن‌ها و امتیاز جهت‌دار شفاف,python3 tools/btc-intraday/analysis.py --tf 15m --last 3d
+ربات,btc-intraday/fetch_btc_1m.py,tools/btc-intraday/,1.0.0,فعال,دانلود/کش فایل‌های ماهانهٔ ۱-دقیقهٔ BTCUSDT از مخزن آینه + بررسی شکاف؛ داده در data/market (خارج از Git),python3 tools/btc-intraday/fetch_btc_1m.py --from 2026-01 --to 2026-12
 پکیج,ai_cleaner.cli,ai_cleaner/cli.py,-,فعال,خط فرمان: scan | next | status | revert,python3 -m ai_cleaner scan
 پکیج,ai_cleaner.cleaner,ai_cleaner/cleaner.py,-,فعال,موتور اصلی: تطبیق الگو و حذف کل جمله (نه بخشی از آن),کتابخانه‌ای
 پکیج,ai_cleaner.patterns,ai_cleaner/patterns.py,-,فعال,بارگذاری patterns.yaml بدون وابستگی بیرونی,کتابخانه‌ای

@@ -134,3 +134,7 @@ tools/content-metadata/runs/*
 # Drive delivery bundles (ساخته‌شده برای آپلود؛ در مخزن نگه داشته نمی‌شوند)
 deliverables/build/
 deliverables/*.zip
+
+# BTC intraday analysis (tools/btc-intraday): raw 1-minute market data is large and
+# re-downloadable, so it lives outside Git. Run fetch_btc_1m.py to rebuild it.
+/data/market/
