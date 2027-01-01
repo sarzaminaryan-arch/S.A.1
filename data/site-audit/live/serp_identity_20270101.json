@@ -1,6 +1,7 @@
 {
   "base": "https://sarzaminaryan.ir",
-  "collected_at": "2027-01-01T00:41:09Z",
+  "installed_theme_version": "",
+  "collected_at": "2027-01-01T00:42:35Z",
   "pages": {
     "/": {
       "label": "home",
@@ -22,7 +23,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:40:26Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:08Z",
       "error": ""
     },
     "/rankings/": {
@@ -45,7 +47,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:40:28Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:09Z",
       "error": ""
     },
     "/tarin-ha/": {
@@ -68,7 +71,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:40:30Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:11Z",
       "error": ""
     },
     "/sports/": {
@@ -91,7 +95,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:40:32Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:13Z",
       "error": ""
     },
     "/province/": {
@@ -114,7 +119,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:40:34Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:14Z",
       "error": ""
     },
     "/city/": {
@@ -137,7 +143,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:40:37Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:15Z",
       "error": ""
     },
     "/attraction/": {
@@ -160,7 +167,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:40:39Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:17Z",
       "error": ""
     },
     "/category/camping-survival/": {
@@ -183,7 +191,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "noindex, follow",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:40:40Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:18Z",
       "error": ""
     },
     "/category/rankings-iran/100-rankings/": {
@@ -206,7 +215,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "noindex, follow",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:40:42Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:19Z",
       "error": ""
     },
     "/blog/": {
@@ -229,7 +239,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:40:45Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:21Z",
       "error": ""
     },
     "/page/": {
@@ -252,7 +263,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:40:47Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:22Z",
       "error": "http:404"
     },
     "/quiz/": {
@@ -275,7 +287,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:40:50Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:24Z",
       "error": ""
     },
     "/family/": {
@@ -298,7 +311,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:40:51Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:25Z",
       "error": "http:404"
     },
     "/village/": {
@@ -321,7 +335,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:40:52Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:26Z",
       "error": "http:404"
     },
     "/forest/": {
@@ -344,7 +359,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:40:54Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:26Z",
       "error": "http:404"
     },
     "/spring/": {
@@ -367,7 +383,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:40:55Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:27Z",
       "error": "http:404"
     },
     "/summer/": {
@@ -390,7 +407,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:40:57Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:28Z",
       "error": "http:404"
     },
     "/autumn/": {
@@ -413,7 +431,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:40:58Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:28Z",
       "error": "http:404"
     },
     "/winter/": {
@@ -436,7 +455,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:40:59Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:29Z",
       "error": "http:404"
     },
     "/attraction-type/": {
@@ -459,7 +479,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:41:01Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:30Z",
       "error": "http:404"
     },
     "/attraction-type/forest/": {
@@ -482,7 +503,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "noindex, follow",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:41:02Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:31Z",
       "error": ""
     },
     "/attraction-type/village/": {
@@ -505,7 +527,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "noindex, follow",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:41:04Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:32Z",
       "error": ""
     },
     "/season/winter/": {
@@ -528,7 +551,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "noindex, follow",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:41:06Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:33Z",
       "error": ""
     },
     "/season/spring/": {
@@ -551,7 +575,8 @@
       "website_alternate": "رتبه‌بندی شهرهای ایران | Sarzamin Aryan | sarzaminaryan.ir",
       "x_robots": "noindex, follow",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:41:08Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:34Z",
       "error": ""
     },
     "/feed/": {
@@ -574,7 +599,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:41:09Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:35Z",
       "error": ""
     },
     "/wp-sitemap.xml": {
@@ -597,7 +623,8 @@
       "website_alternate": "",
       "x_robots": "",
       "theme_version": "",
-      "collected_at": "2027-01-01T00:41:09Z",
+      "theme_style_version": "",
+      "collected_at": "2027-01-01T00:42:35Z",
       "error": ""
     }
   },
